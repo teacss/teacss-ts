@@ -1,0 +1,41 @@
+import type { CSSEntries, DynamicMatcher } from "@teacss/core";
+import type { Theme } from "../types";
+import { handler } from "./index";
+import { directionMap } from "./mappings";
+
+export function numberResolver(size: string, defaultValue?: string | number): number | undefined {
+  const v = handler.fraction.number(size) ?? defaultValue;
+
+  if (v != null) {
+    let num = Number(v);
+    if (String(v).endsWith("%")) {
+      num = Number(String(v).slice(0, -1)) / 100;
+    }
+
+    return num;
+  }
+}
+
+export function directionSize(propertyPrefix: string): DynamicMatcher<Theme> {
+  return (([_, direction, size]: string[], { theme }): CSSEntries | undefined => {
+    let v: string | number | undefined;
+
+    v = numberResolver(size, theme.spacing?.[size]);
+
+    if (v != null) {
+      if (!Number.isNaN(v)) {
+        const propertyValue = v === 0 ? 0 : `calc(var(--spacing) * ${v})`;
+        return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, propertyValue]);
+      } else {
+        const propertyValue = `var(--spacing-${size})`;
+        return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, propertyValue]);
+      }
+    }
+
+    v = handler.bracket.cssvar.global.auto.fraction.rem(size);
+
+    if (v != null) {
+      return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, v]);
+    }
+  }) as DynamicMatcher<Theme>;
+}

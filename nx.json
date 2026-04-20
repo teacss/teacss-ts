@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "analytics": false,
+  "targetDefaults": {
+    "nx-release-publish": {
+      "options": {
+        "tag": "latest"
+      }
+    }
+  },
+  "release": {
+    "projects": ["@teacss/autocomplete", "@teacss/cli", "@teacss/config", "@teacss/core", "@teacss/language-server", "@teacss/preset-standard", "@teacss/rule-helpers", "@teacss/shared", "@teacss/transformer-directives"],
+    "projectsRelationship": "fixed",
+    "version": {
+      "conventionalCommits": false,
+      "preVersionCommand": "bun run test && bun run build"
+    },
+    "changelog": {
+      "workspaceChangelog": false,
+      "projectChangelogs": false
+    }
+  }
+}

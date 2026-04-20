@@ -1,0 +1,103 @@
+import { describe, expect, it } from "bun:test";
+import { preflights } from "./index";
+import { preflightTheme } from "./theme";
+
+async function getPreflightCSS(options: Parameters<typeof preflightTheme>[0], theme?: object): Promise<string> {
+  const css = await preflightTheme(options).getCSS({
+    theme: (theme ?? {}) as never,
+    generator: {
+      activatedRules: new Set(),
+    } as never,
+  });
+  return css ?? "";
+}
+
+describe("preflightTheme", () => {
+  it("emits nothing when preflightBase is empty", async () => {
+    const css = await getPreflightCSS({ preflight: true }, { preflightBase: {} });
+    expect(css).toBe("");
+  });
+
+  it("generates default variables from theme groups", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        breakpoint: { sm: "640px" },
+        container: { content: "72rem" },
+        radius: { md: "6px" },
+        spacing: { sm: "4px" },
+      },
+    );
+    expect(css).toBe(":where(:root){--breakpoint-sm:640px;--container-content:72rem;--radius-md:6px;--spacing-sm:4px;}");
+  });
+
+  it("treats preflightBase as extra additions and overrides", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        spacing: { sm: "4px" },
+        preflightBase: {
+          "--spacing-sm": "8px",
+          "--color-brand": "red",
+        },
+      },
+    );
+    expect(css).toBe(":where(:root){--spacing-sm:8px;--color-brand:red;}");
+  });
+
+  it("emits nothing when preflight option is not set", async () => {
+    expect(preflights({})).toBeUndefined();
+  });
+
+  it("emits CSS variables into :where(:root) by default", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        preflightBase: { "--T-color": "red", "--T-spacing": "1rem" },
+      },
+    );
+    expect(css).toBe(":where(:root){--T-color:red;--T-spacing:1rem;}");
+  });
+
+  it("uses custom preflightRoot when provided", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        preflightBase: { "--T-color": "blue" },
+        preflightRoot: ":root",
+      },
+    );
+    expect(css).toBe(":root{--T-color:blue;}");
+  });
+
+  it("uses multiple preflightRoot selectors when provided as array", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        preflightBase: { "--T-color": "blue" },
+        preflightRoot: [":root", ".dark"],
+      },
+    );
+    expect(css).toBe(":root{--T-color:blue;}.dark{--T-color:blue;}");
+  });
+
+  it("replaces --T- prefix with custom variablePrefix", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true, variablePrefix: "my-" },
+      {
+        preflightBase: { "--T-color": "green" },
+      },
+    );
+    expect(css).toBe(":where(:root){--my-color:green;}");
+  });
+
+  it("does not replace prefix when variablePrefix is the default T-", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true, variablePrefix: "T-" },
+      {
+        preflightBase: { "--T-color": "green" },
+      },
+    );
+    expect(css).toBe(":where(:root){--T-color:green;}");
+  });
+});
