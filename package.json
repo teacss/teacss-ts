@@ -1,0 +1,29 @@
+{
+  "name": "teacss",
+  "version": "0.1.0-alpha.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "description": "Workspace for the TeaCSS packages.",
+  "author": "Billgo <hi@billgo.me>",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "bun run --workspaces build",
+    "release": "NX_DAEMON=false bunx nx release -y",
+    "start": "bun run --watch examples/index.tsx",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.12",
+    "@devjskit/biome-config": "^0.2.1",
+    "@nx/js": "^22.6.5",
+    "bun-types": "^1.3.13",
+    "nx": "^22.6.5",
+    "tsdown": "^0.21.9",
+    "typescript": "^6.0.3"
+  }
+}

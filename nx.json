@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "analytics": false,
+  "targetDefaults": {
+    "nx-release-publish": {
+      "options": {
+        "tag": "latest"
+      }
+    }
+  },
+  "release": {
+    "projects": ["@teacss/core", "@teacss/cli"],
+    "projectsRelationship": "fixed",
+    "version": {
+      "conventionalCommits": false,
+      "preVersionCommand": "bun run test && bun run build"
+    },
+    "changelog": {
+      "workspaceChangelog": false,
+      "projectChangelogs": false
+    }
+  }
+}

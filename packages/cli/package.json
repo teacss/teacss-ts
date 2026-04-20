@@ -1,0 +1,27 @@
+{
+  "name": "@teacss/cli",
+  "version": "0.1.0-alpha.0",
+  "license": "MIT",
+  "description": "CLI package for TeaCSS.",
+  "author": "Billgo <hi@billgo.me>",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "type": "module",
+  "bin": {
+    "teacss": "./dist/cli.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./dist/index.js",
+    "./cli": "./dist/cli.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "test": "bun test"
+  }
+}
