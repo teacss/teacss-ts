@@ -9,8 +9,21 @@
     "baseUrl": ".",
     "ignoreDeprecations": "6.0",
     "paths": {
+      "@teacss/autocomplete": ["packages/autocomplete/src/index.ts"],
+      "@teacss/cli": ["packages/cli/src/index.ts"],
+      "@teacss/config": ["packages/config/src/index.ts"],
       "@teacss/core": ["packages/core/src/index.ts"],
-      "@teacss/cli": ["packages/cli/src/index.ts"]
+      "@teacss/extractor-arbitrary-variants": ["packages/extractor-arbitrary-variants/src/index.ts"],
+      "@teacss/language-server": ["packages/language-server/src/index.ts"],
+      "@teacss/preset-icons": ["packages/preset-icons/src/index.ts"],
+      "@teacss/postcss": ["packages/postcss/src/index.ts"],
+      "@teacss/postcss/esm": ["packages/postcss/src/esm.ts"],
+      "@teacss/preset-standard": ["packages/preset-standard/src/index.ts"],
+      "@teacss/rule-helpers": ["packages/rule-helpers/src/index.ts"],
+      "@teacss/rule-testers": ["packages/rule-testers/src/index.ts"],
+      "@teacss/shared": ["packages/shared/src/index.ts"],
+      "@teacss/transformer-directives": ["packages/transformer-directives/src/index.ts"],
+      "@teacss/transformer-variant-group": ["packages/transformer-variant-group/src/index.ts"]
     },
     "types": ["bun-types"],
     "removeComments": true,

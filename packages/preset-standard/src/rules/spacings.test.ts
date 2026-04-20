@@ -1,0 +1,89 @@
+import { describe, expect, it } from "bun:test";
+import { assertRule, tester } from "../testers";
+
+describe("padding spacing rules", () => {
+  assertRule("p:4", ".p\\:4{padding:calc(var(--spacing) * 4);}");
+  assertRule("px:4", ".px\\:4{padding-inline:calc(var(--spacing) * 4);}");
+  assertRule("py:4", ".py\\:4{padding-block:calc(var(--spacing) * 4);}");
+  assertRule("pt:4", ".pt\\:4{padding-top:calc(var(--spacing) * 4);}");
+  assertRule("pr:4", ".pr\\:4{padding-right:calc(var(--spacing) * 4);}");
+  assertRule("pb:4", ".pb\\:4{padding-bottom:calc(var(--spacing) * 4);}");
+  assertRule("pl:4", ".pl\\:4{padding-left:calc(var(--spacing) * 4);}");
+  assertRule("ps:4", ".ps\\:4{padding-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("pe:4", ".pe\\:4{padding-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("p:0", ".p\\:0{padding:0;}");
+  assertRule("p:0.5", ".p\\:0\\.5{padding:calc(var(--spacing) * 0.5);}");
+  assertRule("p:1/2", ".p\\:1\\/2{padding:calc(var(--spacing) * 0.5);}");
+  assertRule("p:auto", ".p\\:auto{padding:auto;}");
+  assertRule("p:10px", ".p\\:10px{padding:10px;}");
+  assertRule("p:1rem", ".p\\:1rem{padding:1rem;}");
+  assertRule("p:[--my-var]", ".p\\:\\[--my-var\\]{padding:var(--my-var);}");
+  assertRule("p:$my-var", ".p\\:\\$my-var{padding:var(--my-var);}");
+  assertRule("-p:4", ".-p\\:4{padding:calc(calc(var(--spacing) * 4) * -1);}");
+  assertRule("-px:1x", ".-px\\:1x{padding-inline:calc(var(--spacing-1x) * -1);}");
+});
+
+describe("margin spacing rules", () => {
+  assertRule("m:4", ".m\\:4{margin:calc(var(--spacing) * 4);}");
+  assertRule("mx:4", ".mx\\:4{margin-inline:calc(var(--spacing) * 4);}");
+  assertRule("my:4", ".my\\:4{margin-block:calc(var(--spacing) * 4);}");
+  assertRule("mt:4", ".mt\\:4{margin-top:calc(var(--spacing) * 4);}");
+  assertRule("mr:4", ".mr\\:4{margin-right:calc(var(--spacing) * 4);}");
+  assertRule("mb:4", ".mb\\:4{margin-bottom:calc(var(--spacing) * 4);}");
+  assertRule("ml:4", ".ml\\:4{margin-left:calc(var(--spacing) * 4);}");
+  assertRule("ms:4", ".ms\\:4{margin-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("me:4", ".me\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("-m:4", ".-m\\:4{margin:calc(calc(var(--spacing) * 4) * -1);}");
+  assertRule("-mx:4", ".-mx\\:4{margin-inline:calc(calc(var(--spacing) * 4) * -1);}");
+  assertRule("-mx:1x", ".-mx\\:1x{margin-inline:calc(var(--spacing-1x) * -1);}");
+  assertRule("m:0", ".m\\:0{margin:0;}");
+  assertRule("m:auto", ".m\\:auto{margin:auto;}");
+  assertRule("mx:auto", ".mx\\:auto{margin-inline:auto;}");
+  assertRule("my:auto", ".my\\:auto{margin-block:auto;}");
+});
+
+describe("spacing theme token keys", () => {
+  // positive — all 9 default spacing keys resolve to var(--spacing-Nx)
+  assertRule("p:1x", ".p\\:1x{padding:var(--spacing-1x);}");
+  assertRule("p:2x", ".p\\:2x{padding:var(--spacing-2x);}");
+  assertRule("p:3x", ".p\\:3x{padding:var(--spacing-3x);}");
+  assertRule("p:4x", ".p\\:4x{padding:var(--spacing-4x);}");
+  assertRule("p:5x", ".p\\:5x{padding:var(--spacing-5x);}");
+  assertRule("p:6x", ".p\\:6x{padding:var(--spacing-6x);}");
+  assertRule("p:7x", ".p\\:7x{padding:var(--spacing-7x);}");
+  assertRule("p:8x", ".p\\:8x{padding:var(--spacing-8x);}");
+  assertRule("p:9x", ".p\\:9x{padding:var(--spacing-9x);}");
+
+  // negative via -prefix variant — all 9 spacing token keys
+  assertRule("-m:1x", ".-m\\:1x{margin:calc(var(--spacing-1x) * -1);}");
+  assertRule("-m:2x", ".-m\\:2x{margin:calc(var(--spacing-2x) * -1);}");
+  assertRule("-m:3x", ".-m\\:3x{margin:calc(var(--spacing-3x) * -1);}");
+  assertRule("-m:4x", ".-m\\:4x{margin:calc(var(--spacing-4x) * -1);}");
+  assertRule("-m:5x", ".-m\\:5x{margin:calc(var(--spacing-5x) * -1);}");
+  assertRule("-m:6x", ".-m\\:6x{margin:calc(var(--spacing-6x) * -1);}");
+  assertRule("-m:7x", ".-m\\:7x{margin:calc(var(--spacing-7x) * -1);}");
+  assertRule("-m:8x", ".-m\\:8x{margin:calc(var(--spacing-8x) * -1);}");
+  assertRule("-m:9x", ".-m\\:9x{margin:calc(var(--spacing-9x) * -1);}");
+});
+
+describe("block/inline axis directions", () => {
+  assertRule("pbs:4", ".pbs\\:4{padding-block-start:calc(var(--spacing) * 4);}");
+  assertRule("pbe:4", ".pbe\\:4{padding-block-end:calc(var(--spacing) * 4);}");
+  assertRule("pis:4", ".pis\\:4{padding-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("pie:4", ".pie\\:4{padding-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("mbs:4", ".mbs\\:4{margin-block-start:calc(var(--spacing) * 4);}");
+  assertRule("mbe:4", ".mbe\\:4{margin-block-end:calc(var(--spacing) * 4);}");
+  assertRule("mis:4", ".mis\\:4{margin-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("mie:4", ".mie\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("pbs:0", ".pbs\\:0{padding-block-start:0;}");
+  assertRule("pbs:auto", ".pbs\\:auto{padding-block-start:auto;}");
+  assertRule("pbs:1x", ".pbs\\:1x{padding-block-start:var(--spacing-1x);}");
+  assertRule("-mbs:4", ".-mbs\\:4{margin-block-start:calc(calc(var(--spacing) * 4) * -1);}");
+  assertRule("-mbs:1x", ".-mbs\\:1x{margin-block-start:calc(var(--spacing-1x) * -1);}");
+});
+
+describe("legacy spacing syntax", () => {
+  it("does not match compact legacy tokens", async () => {
+    expect([...(await tester.matched("p4 px4 py4 pt4 m4 mx4 my4 mt4 p-4 m-4 p:-4 m:-4 p:-1x m:-1x"))]).toEqual([]);
+  });
+});

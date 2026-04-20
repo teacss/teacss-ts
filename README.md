@@ -1,25 +1,28 @@
 # TeaCSS Workspace
 
-This repository is now organized as a workspace. The publishable packages live in `packages/core` as `@teacss/core` and `packages/cli` as `@teacss/cli`.
+TeaCSS is a Bun workspace for the core language, CLI, presets, transformers, and integration packages.
 
 ## Structure
 
-- `packages/core`: core package source, build config, and package manifest.
-- `packages/cli`: CLI package source, build config, and package manifest.
-- `examples`: workspace-level examples that import `@teacss/core`.
+- `packages/*`: workspace packages, including publishable packages such as `@teacss/core`, `@teacss/cli`, `@teacss/postcss`, and shared helpers used across the repo.
+- `stories`: Storybook stories for workspace packages.
+- `examples`: small example entrypoints and experiments.
 
 ## Commands
 
-- `bun run build`: build `@teacss/core` and `@teacss/cli`.
-- `bun test`: run tests from the workspace root.
-- `bun run start`: run the example entry with watch mode.
+- `bun run start`: start Storybook on port `3000`.
+- `bun run build`: build all workspace packages.
+- `bun test`: run the workspace test suite.
+- `bun run lint`: run Biome checks across the repository.
+- `bun run typecheck`: run the TypeScript type checker from the workspace root.
+- `bun run release`: run the standard Nx release flow for the workspace.
 
 ## Release
 
-This workspace uses Nx release with a fixed version strategy, so `@teacss/core` and `@teacss/cli` always share the same version.
+This workspace uses Nx release with a fixed version strategy, so the releasable packages listed in `nx.json` are versioned together.
 
 - Release defaults live in `nx.json`, including the publish dist-tag.
-- `bun run release`: runs the standard Nx release flow for the workspace.
+- The release flow runs `bun test` and `bun run build` before publishing.
 
 For the first tagged release, run `bun run release -- patch --first-release`.
 

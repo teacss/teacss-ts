@@ -1,0 +1,38 @@
+{
+  "name": "@teacss/preset-standard",
+  "version": "0.1.0-alpha.0",
+  "license": "MIT",
+  "description": "Standard preset for TeaCSS.",
+  "author": "Billgo <hi@billgo.me>",
+  "funding": "https://github.com/sponsors/billgo",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "test": "bun test",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@teacss/core": "workspace:*",
+    "@teacss/rule-helpers": "workspace:*",
+    "@teacss/transformer-variant-group": "workspace:*",
+    "magic-string": "catalog:"
+  },
+  "devDependencies": {
+    "@teacss/rule-testers": "workspace:*"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}

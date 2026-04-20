@@ -1,9 +1,4 @@
-#!/usr/bin/env bun
+import { startCli } from "./cli-start";
+import { handleError } from "./errors";
 
-import { runCli } from "./index";
-
-const exitCode = runCli(process.argv.slice(2));
-
-if (exitCode !== 0) {
-  process.exit(exitCode);
-}
+startCli().catch(handleError);

@@ -47,6 +47,7 @@ Do not push output-specific assumptions deep into parsing unless the task clearl
 Use the repository commands when relevant:
 
 - `bun test`
+- `bun test:rules`
 - `bun run build`
 - `bun run start`
 - `bun run release`

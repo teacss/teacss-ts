@@ -5,16 +5,11 @@ export default defineConfig({
     index: "src/index.ts",
     cli: "src/cli.ts",
   },
-  format: ["esm"],
-  sourcemap: false,
-  treeshake: true,
-  exports: true,
+  exports: {
+    exclude: ["cli"],
+  },
   minify: true,
   clean: true,
   dts: true,
-  fixedExtension: false,
-  outExtensions: () => ({
-    js: ".js",
-    dts: ".d.ts",
-  }),
+  failOnWarn: true,
 });
