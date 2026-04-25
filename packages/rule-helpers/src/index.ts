@@ -3,6 +3,7 @@ export * from "./constants";
 export * from "./directive";
 export * from "./handlers";
 export * from "./icon";
+export * from "./properties";
 export * from "./pseudo";
 export * from "./utilities";
 export * from "./variants";
