@@ -1,5 +1,5 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, directionSize, h, notLastChildSelector, resolveVariable } from "../helpers";
+import { defineProperty, directionMap, directionSize, h, notLastChildSelector, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
@@ -20,7 +20,7 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
     return;
   }
 
-  const value = resolveVariable("spacing", size, theme.spacing) ?? h.bracket.cssvar.auto.spacing.fraction.rem(size);
+  const value = resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.auto.spacing.fraction.rem(size);
   if (value == null) return;
 
   yield {

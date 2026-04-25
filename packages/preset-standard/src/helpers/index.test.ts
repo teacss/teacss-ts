@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import * as constants from "../constants";
-import { h, hyphenToSpace, makeStaticRules } from "./index";
+import { h, hyphenToSpace, makeStaticRules, resolveThemeVariable } from "./index";
 
 describe("value handler", () => {
   it("bracket math function", () => {
@@ -170,6 +170,43 @@ describe("value handler", () => {
 });
 
 describe("static rule helpers", () => {
+  it("resolves theme variable references with fast string and array keys", () => {
+    const theme = {
+      spacing: {
+        "1x": "0.25rem",
+        "inset-sm": "1rem",
+      },
+      preflightBase: {
+        "--ignored": 1,
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "spacing", "1x")).toEqual("var(--spacing-1x)");
+    expect(resolveThemeVariable(theme, "spacing", ["inset", "sm"])).toEqual("var(--spacing-inset-sm)");
+  });
+
+  it("passes through raw theme values when configured as passthrough keys", () => {
+    const theme = {
+      spacing: {
+        auto: "auto",
+        DEFAULT: ["0.5rem", "1rem"],
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "spacing", "auto")).toEqual("auto");
+    expect(resolveThemeVariable(theme, "spacing", "DEFAULT")).toEqual("0.5rem 1rem");
+  });
+
+  it("allows overriding the emitted css variable prefix", () => {
+    const theme = {
+      spacing: {
+        "1x": "0.25rem",
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "spacing", "1x", "theme")).toEqual("var(--theme-1x)");
+  });
+
   it("converts hyphenated keys to space-separated values", () => {
     expect(hyphenToSpace(["light-dark", "only-dark", "only-light"])).toEqual({
       "light-dark": "light dark",
