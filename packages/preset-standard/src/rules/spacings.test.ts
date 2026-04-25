@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertRule, tester } from "../testers";
+import { assertProperties, assertRule, tester } from "../testers";
 
 describe("padding spacing rules", () => {
   assertRule("p:4", ".p\\:4{padding:calc(var(--spacing) * 4);}");
@@ -64,6 +64,15 @@ describe("spacing theme token keys", () => {
   assertRule("-m:7x", ".-m\\:7x{margin:calc(var(--spacing-7x) * -1);}");
   assertRule("-m:8x", ".-m\\:8x{margin:calc(var(--spacing-8x) * -1);}");
   assertRule("-m:9x", ".-m\\:9x{margin:calc(var(--spacing-9x) * -1);}");
+});
+
+describe("space rules", () => {
+  assertRule("space-x-4", ":where(.space-x-4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse)));}");
+  assertProperties("space-x-4", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
+  assertRule("space-y-1x", ":where(.space-y-1x>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-1x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-y-reverse)));}");
+  assertProperties("space-y-1x", '@property --T-space-y-reverse{syntax:"*";inherits:false;initial-value:0;}');
+  assertRule("space-x-reverse", ":where(.space-x-reverse>:not(:last-child)){--T-space-x-reverse:1;}");
+  assertProperties("space-x-reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
 });
 
 describe("block/inline axis directions", () => {
