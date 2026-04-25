@@ -7,6 +7,7 @@ export { directionSize, numberResolver } from "./directionSize";
 export * from "./makeStaticRules";
 export * from "./mappings";
 export * from "./resolveVariable";
+export * from "./utilities";
 
 export const handler = createValueHandler(valueHandlers);
 export const h = handler;
