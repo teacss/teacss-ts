@@ -1,12 +1,7 @@
 import type { Arrayable } from "@teacss/core";
 import { toArray } from "@teacss/core";
 
-export function notLastChildSelector(s: string) {
-  const not = ">:not(:last-child)";
-  return s.includes(not) ? `:where(${s})` : `:where(${s}${not})`;
-}
-
-export const passThemeKey = ["DEFAULT", "none", "auto", "full", "base"];
+const passThemeKey = ["DEFAULT", "none", "auto", "full", "base"];
 
 const defaultPassthroughSet = new Set(passThemeKey);
 

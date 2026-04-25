@@ -1,5 +1,5 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { defineProperty, directionMap, directionSize, h, notLastChildSelector, resolveVariable } from "../helpers";
+import { defineProperty, directionMap, directionSize, h, resolveVariable } from "../helpers";
 import type { Theme } from "../types";
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
@@ -18,6 +18,11 @@ export const spacings: Rule<Theme>[] = [
 
   [/^space-([xy])(?:-(reverse)|-(.+))$/, handlerSpace, { autocomplete: ["space-(x|y)", "space-(x|y)-$spacings", "space-(x|y)-reverse"] }],
 ];
+
+function notLastChildSelector(s: string) {
+  const not = ">:not(:last-child)";
+  return s.includes(not) ? `:where(${s})` : `:where(${s}${not})`;
+}
 
 function getSpaceReverseProperty(direction: keyof typeof spaceDirectionMap) {
   return `--T-space-${direction}-reverse`;
