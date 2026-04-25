@@ -21,17 +21,17 @@ function* handlerSpaceDefault([, d, s]: string[], { theme, symbols }: RuleContex
   if (v != null) {
     const results = directionMap[d === "x" ? "inline" : "block"].map((item, index): [string, string] => {
       const key = `margin${item}`;
-      const value = ` calc(${v} * ${index === 0 ? `var(--ts-space-${d}-reverse)` : `calc(1 - var(--ts-space-${d}-reverse))`})`;
+      const value = ` calc(${v} * ${index === 0 ? `var(--T-space-${d}-reverse)` : `calc(1 - var(--T-space-${d}-reverse))`})`;
       return [key, value];
     });
     if (results) {
-      yield { [symbols.selector]: notLastChildSelector, [`--ts-space-${d}-reverse`]: "0", ...Object.fromEntries(results) };
-      yield defineProperty(`--ts-space-${d}-reverse`, { initialValue: 0 });
+      yield { [symbols.selector]: notLastChildSelector, [`--T-space-${d}-reverse`]: "0", ...Object.fromEntries(results) };
+      yield defineProperty(`--T-space-${d}-reverse`, { initialValue: 0 });
     }
   }
 }
 
 function* handlerSpaceReverse([, d]: string[], { symbols }: RuleContext<Theme>) {
-  yield { [symbols.selector]: notLastChildSelector, [`--ts-space-${d}-reverse`]: "1" };
-  yield defineProperty(`--ts-space-${d}-reverse`, { initialValue: 0 });
+  yield { [symbols.selector]: notLastChildSelector, [`--T-space-${d}-reverse`]: "1" };
+  yield defineProperty(`--T-space-${d}-reverse`, { initialValue: 0 });
 }
