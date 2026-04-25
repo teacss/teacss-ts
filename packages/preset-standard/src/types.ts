@@ -28,6 +28,7 @@ export interface PresetStandardOptions extends PresetOptions {
   preflight?: boolean | "on-demand";
   important?: boolean | string;
   variablePrefix?: string;
+  arbitraryVariants?: boolean;
   shortcuts?: CustomShortcut[];
   recipes?: CustomRecipe[];
 }
