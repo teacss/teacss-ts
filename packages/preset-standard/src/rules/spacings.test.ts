@@ -72,6 +72,7 @@ describe("space rules", () => {
   assertRule("space-x:4", ":where(.space-x\\:4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse)));}");
   assertProperties("space-x:4", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-x:[--my-var]", ":where(.space-x\\:\\[--my-var\\]>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(var(--my-var) * var(--T-space-x-reverse));margin-inline-end: calc(var(--my-var) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x:$my-var", ":where(.space-x\\:\\$my-var>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(var(--my-var) * var(--T-space-x-reverse));margin-inline-end: calc(var(--my-var) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:1/2", ":where(.space-y\\:1\\/2>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(calc(var(--spacing) * 0.5) * var(--T-space-y-reverse));margin-block-end: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-y-reverse)));}");
   assertRule("space-y:1x", ":where(.space-y\\:1x>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-1x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-y-reverse)));}");
   assertProperties("space-y:1x", '@property --T-space-y-reverse{syntax:"*";inherits:false;initial-value:0;}');

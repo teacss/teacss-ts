@@ -4,10 +4,6 @@ import type { Theme } from "../types";
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
 
-function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", autocomplete: string[]): Rule<Theme> {
-  return [new RegExp(`^${prefix}(${directionPattern}):([^-].*)$`), directionSize(property), { autocomplete }];
-}
-
 const spaceDirectionMap = {
   x: { directions: directionMap.inline, reverseProperty: "--T-space-x-reverse" },
   y: { directions: directionMap.block, reverseProperty: "--T-space-y-reverse" },
@@ -33,6 +29,10 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
     ...Object.fromEntries(directions.map((item, index): [string, string] => [`margin${item}`, ` calc(${value} * ${index === 0 ? `var(${reverseProperty})` : `calc(1 - var(${reverseProperty}))`})`])),
   };
   yield defineProperty(reverseProperty, { initialValue: 0 });
+}
+
+function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", autocomplete: string[]): Rule<Theme> {
+  return [new RegExp(`^${prefix}(${directionPattern}):([^-].*)$`), directionSize(property), { autocomplete }];
 }
 
 export const spacings: Rule<Theme>[] = [
