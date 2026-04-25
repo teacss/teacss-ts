@@ -39,5 +39,5 @@ export const spacings: Rule<Theme>[] = [
   createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "p:0", "p(x|y|t|r|b|l|s|e|bs|be|is|ie):0", "p:<num>", "p(x|y|t|r|b|l|s|e|bs|be|is|ie):<num>"]),
   createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "m:auto", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):auto", "m:0", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):0", "m:<num>", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):<num>"]),
 
-  [/^space-([xy])(?:-(reverse)|-(.+))$/, handlerSpace, { autocomplete: ["space-(x|y)-$spacing", "space-(x|y)-reverse"] }],
+  [/^space-([xy])(?:-(reverse)|-([^-].*))$/, handlerSpace, { autocomplete: ["space-(x|y)-$spacing", "space-(x|y)-reverse"] }],
 ];

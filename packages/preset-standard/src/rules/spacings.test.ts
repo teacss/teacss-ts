@@ -67,12 +67,22 @@ describe("spacing theme token keys", () => {
 });
 
 describe("space rules", () => {
+  assertRule("space-x-0", ":where(.space-x-0>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(0 * var(--T-space-x-reverse));margin-inline-end: calc(0 * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x-0.5", ":where(.space-x-0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 0.5) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-x-4", ":where(.space-x-4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse)));}");
   assertProperties("space-x-4", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
+  assertRule("space-x-[--my-var]", ":where(.space-x-\\[--my-var\\]>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(var(--my-var) * var(--T-space-x-reverse));margin-inline-end: calc(var(--my-var) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-y-1/2", ":where(.space-y-1\\/2>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(calc(var(--spacing) * 0.5) * var(--T-space-y-reverse));margin-block-end: calc(calc(var(--spacing) * 0.5) * calc(1 - var(--T-space-y-reverse)));}");
   assertRule("space-y-1x", ":where(.space-y-1x>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(var(--spacing-1x) * var(--T-space-y-reverse));margin-block-end: calc(var(--spacing-1x) * calc(1 - var(--T-space-y-reverse)));}");
   assertProperties("space-y-1x", '@property --T-space-y-reverse{syntax:"*";inherits:false;initial-value:0;}');
+  assertRule("space-y-[12px]", ":where(.space-y-\\[12px\\]>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(12px * var(--T-space-y-reverse));margin-block-end: calc(12px * calc(1 - var(--T-space-y-reverse)));}");
   assertRule("space-x-reverse", ":where(.space-x-reverse>:not(:last-child)){--T-space-x-reverse:1;}");
   assertProperties("space-x-reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
+  assertRule("space-y-reverse", ":where(.space-y-reverse>:not(:last-child)){--T-space-y-reverse:1;}");
+
+  it("does not match malformed space tokens", async () => {
+    expect([...(await tester.matched("space-x space-z-4 space-x- space-x--4"))]).toEqual([]);
+  });
 });
 
 describe("block/inline axis directions", () => {
