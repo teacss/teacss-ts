@@ -22,8 +22,7 @@
       "@teacss/rule-helpers": ["packages/rule-helpers/src/index.ts"],
       "@teacss/rule-testers": ["packages/rule-testers/src/index.ts"],
       "@teacss/shared": ["packages/shared/src/index.ts"],
-      "@teacss/transformer-directives": ["packages/transformer-directives/src/index.ts"],
-      "@teacss/transformer-variant-group": ["packages/transformer-variant-group/src/index.ts"]
+      "@teacss/transformer-directives": ["packages/transformer-directives/src/index.ts"]
     },
     "types": ["bun-types"],
     "removeComments": true,

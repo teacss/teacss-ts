@@ -319,7 +319,7 @@ instance utility -> p:2rem
 
 公开语言模型不依赖某个具体包，但 v0 实现可以通过 source transformer 在提取前做语法归一化。
 
-`@teacss/transformer-variant-group` 的职责是在提取前展开 grouped syntax，把紧凑写法转为普通 token。它本身不生成 CSS，只改写源码文本，让后续 extractor、matcher 和 generator 使用统一路径处理。
+variant group transformer 的职责是在提取前展开 grouped syntax，把紧凑写法转为普通 token。它本身不生成 CSS，只改写源码文本，让后续 extractor、matcher 和 generator 使用统一路径处理。
 
 示例：
 
@@ -343,7 +343,7 @@ hover(cursor:pointer cursor:wait)
 hover(cursor:pointer) hover(cursor:wait)
 ```
 
-因此，`@teacss/transformer-variant-group` 可以理解为 v0 block/grouping 语法的预处理层。
+因此，这个 transformer 可以理解为 v0 block/grouping 语法的预处理层。
 
 ## v0 首发范围
 

@@ -8,7 +8,6 @@ export async function sortRules(rules: string, generator: TeacssGenerator) {
   if (!generator.config.details) generator.config.details = true;
 
   // const hasAttributify = !!generator.config.presets.find(i => i.name === '@teacss/preset-attributify')
-  // const hasVariantGroup = !!generator.config.transformers?.find(i => i.name === '@teacss/transformer-variant-group')
 
   const expandedResult = parseVariantGroup(rules); // todo read seperators from config
   rules = expandedResult.expanded;

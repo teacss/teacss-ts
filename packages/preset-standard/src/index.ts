@@ -1,6 +1,5 @@
 import type { Preset, UserConfig } from "@teacss/core";
 import { definePreset } from "@teacss/core";
-import { transformerVariantGroup } from "@teacss/transformer-variant-group";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
 import { recipes } from "./recipes";
@@ -8,6 +7,7 @@ import { rules } from "./rules";
 import { shortcuts } from "./shortcuts";
 import { shorthands } from "./shorthands";
 import { theme } from "./theme";
+import { transformerVariantGroup } from "./transformers/variant-group";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 

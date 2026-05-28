@@ -26,7 +26,6 @@
   "dependencies": {
     "@teacss/core": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",
-    "@teacss/transformer-variant-group": "workspace:*",
     "magic-string": "catalog:"
   },
   "devDependencies": {
