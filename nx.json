@@ -9,7 +9,7 @@
     }
   },
   "release": {
-    "projects": ["@teacss/autocomplete", "@teacss/cli", "@teacss/config", "@teacss/core", "@teacss/extractor-arbitrary-variants", "@teacss/language-server", "@teacss/preset-standard", "@teacss/rule-helpers", "@teacss/shared", "@teacss/transformer-directives"],
+    "projects": ["@teacss/autocomplete", "@teacss/cli", "@teacss/config", "@teacss/core", "@teacss/language-server", "@teacss/preset-standard", "@teacss/rule-helpers", "@teacss/shared", "@teacss/transformer-directives"],
     "projectsRelationship": "fixed",
     "version": {
       "conventionalCommits": false,

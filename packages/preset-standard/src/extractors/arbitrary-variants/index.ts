@@ -37,7 +37,7 @@ export function splitCodeWithArbitraryVariants(code: string): string[] {
 
 export function extractorArbitraryVariants(): Extractor {
   return {
-    name: "@teacss/extractor-arbitrary-variants",
+    name: "extractor-arbitrary-variants",
     order: 0,
     extract({ code }) {
       return splitCodeWithArbitraryVariants(removeSourceMap(code));
