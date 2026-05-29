@@ -13,6 +13,8 @@ describe("sort rules", async () => {
   }
 
   it("basic", async () => {
-    expect(await sort("pt-2 p-4 foo")).toMatchInlineSnapshot('"foo p-4 pt-2"');
+    // teacss uses a colon separator (`p:4`), not Tailwind's dash (`p-4`).
+    // `foo` is not a known utility, so it is kept untouched at the front.
+    expect(await sort("pt:2 p:4 foo")).toMatchInlineSnapshot('"foo p:4 pt:2"');
   });
 });
