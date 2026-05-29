@@ -1,0 +1,78 @@
+import { describe, expect, it } from "bun:test";
+import { getPath, hash, isCssId, replaceAsync, restoreSkipCode, transformSkipCode } from "../src/utils";
+
+describe("getPath", () => {
+  it("strips the query string", () => {
+    expect(getPath("a.css?x=1")).toBe("a.css");
+    expect(getPath("a.css?x=1&y=2")).toBe("a.css");
+  });
+
+  it("leaves paths without a query untouched", () => {
+    expect(getPath("a.css")).toBe("a.css");
+    expect(getPath("/abs/path/file.ts")).toBe("/abs/path/file.ts");
+  });
+});
+
+describe("isCssId", () => {
+  it("matches css-like ids with or without query", () => {
+    expect(isCssId("a.css")).toBe(true);
+    expect(isCssId("a.css?v=1")).toBe(true);
+    expect(isCssId("a.scss")).toBe(true);
+  });
+
+  it("rejects non-css ids", () => {
+    expect(isCssId("a.ts")).toBe(false);
+    expect(isCssId("a.tsx")).toBe(false);
+  });
+});
+
+describe("hash", () => {
+  it("is deterministic", () => {
+    expect(hash("hello")).toBe(hash("hello"));
+  });
+
+  it("always returns a 6-character base36 string", () => {
+    expect(hash("hello")).toHaveLength(6);
+    expect(hash("")).toHaveLength(6);
+    expect(hash("a-very-long-string-value-to-hash")).toHaveLength(6);
+  });
+
+  it("produces different hashes for different input", () => {
+    expect(hash("a")).not.toBe(hash("b"));
+  });
+});
+
+describe("transformSkipCode / restoreSkipCode", () => {
+  it("round-trips skipped code back to the original", () => {
+    const SKIP_RE = /@skip\([^)]*\)/g;
+    const code = `start @skip(a) middle @skip(b) end`;
+    const map = new Map<string, string>();
+
+    const transformed = transformSkipCode(code, map, SKIP_RE, "TEA_SKIP_");
+    expect(transformed).not.toContain("@skip(a)");
+    expect(transformed).not.toContain("@skip(b)");
+    expect(map.size).toBe(2);
+
+    expect(restoreSkipCode(transformed, map)).toBe(code);
+  });
+
+  it("is a no-op when nothing matches", () => {
+    const map = new Map<string, string>();
+    const code = "nothing to skip here";
+    const transformed = transformSkipCode(code, map, /@skip\([^)]*\)/g, "TEA_SKIP_");
+    expect(transformed).toBe(code);
+    expect(map.size).toBe(0);
+  });
+});
+
+describe("replaceAsync", () => {
+  it("replaces matches with the resolved replacer values", async () => {
+    const result = await replaceAsync("a1 b2 c3", /\d/g, async (digit) => `<${digit}>`);
+    expect(result).toBe("a<1> b<2> c<3>");
+  });
+
+  it("returns the original string when there are no matches", async () => {
+    const result = await replaceAsync("abc", /\d/g, async (d) => d);
+    expect(result).toBe("abc");
+  });
+});
