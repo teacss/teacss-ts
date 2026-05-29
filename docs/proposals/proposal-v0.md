@@ -40,6 +40,7 @@ bg:red!>li::after@hover&md
    - 条件前缀 `!` = NOT:`@!disabled`、`@hover&!disabled`。
    - 不提供 OR;"或"的需求拆成多个 token。
    - **断点(mobile-first)**:`@sm`…`@2xl` = min-width ≥;`@max-sm`…`@max-2xl` = max-width <;区间用 `&` 叠(`@sm&max-lg`);任意值 `@min-[600px]`、`@max-[600px]`。不使用 `<` / `>`。
+   - **容器查询**:加 `container-` 前缀,与视口同构 —— `@container-sm`(容器 ≥ sm)、`@container-max-sm`、`@container-min-[475px]`;命名容器复用 `/label`(`@container-sm/sidebar`)。区分:**裸 `@sm` = 视口,`@container-*` = 容器**。建立容器用普通声明(`container-type:inline-size`、`container-name:sidebar`);容器尺寸 token 由 preset 定义,可与视口不同。
    - 层级由引擎规范化:媒体类 → `@media`,伪类 / 关系 → 选择器。
 
 6. **原文区 `()` 与 `[]`(内部按字面,不参与符号解析)。**
@@ -77,7 +78,7 @@ bg:red!>li::after@hover&md
 - **伪元素** → `::`(规则 4),不写 `@before`。
 - **`not-*`** → 条件前缀 `!`(`@!disabled`),不另造。
 - **`*` / `**`(子 / 后代)** → 目标轴 `>*` / `_*`(规则 3),属定位而非条件。
-- **容器查询** → 待定(`@` 已被视口条件占用,需另立区分标记)。
+- **容器查询** → `@container-*` 前缀(见条件规则),区分于视口的裸 `@sm`。
 
 ## 值
 
