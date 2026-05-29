@@ -47,6 +47,11 @@ bg:red!>li::after@hover&md
    - `()` = CSS 函数:`_` 保持字面(`var(--my_var)`),`calc` 运算符空格由引擎规范化。
    - `[]` = 任意值 / 任意选择器:**`_` 表空格**、`\_` 表字面下划线(`border:[1px_solid_red]`);如 `content:[""]`、`@has-[.active]`。
 
+7. **多声明分组 `{…}`(DRY,纯展开)。** 写作 `{decl;decl;…}` + 共享尾随修饰。
+   - `{}` 内多条声明用 `;` 分隔,每条是 `property:value[!]`。
+   - `}` 之后的**目标 / `::pseudo` / `@cond` 分配给组内每条声明**。
+   - 生成前展开成单声明原子类,`{}` 自身不产 CSS。例:`{bg:red;c:white;p:4}@hover` = `bg:red@hover c:white@hover p:4@hover`;`{p:2;m:2}>li` = `p:2>li m:2>li`。
+
 ## 条件词汇
 
 条件名**沿用 Tailwind 变体名**,前缀改 `@`、多条件用 `&` 叠、否定用前缀 `!`(即 Tailwind 的 `not-*`)。
@@ -64,7 +69,7 @@ bg:red!>li::after@hover&md
 | has | `@has-[.active]` |
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
-| 媒体·特性 | `@dark` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` `@supports-[…]` |
+| 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` `@supports-[…]` |
 | 任意 | `@[&.is-dragging]`(任意选择器,`[]` 原文) |
 
 不走 `@` 平移的例外:
@@ -82,6 +87,41 @@ bg:red!>li::after@hover&md
 
 3. **透明度用 `/`(0–100):`bg:red/50` = 50% 不透明度。** 例:`bg:red-06/50`。值侧 `/`(透明度)与条件侧关系 label 的 `/` 靠 `@` 边界区分。
 
+4. **负值写在值里:`m:-4`** (= `margin:-1rem`)。负号属于值的一部分;**不支持** `-m:4`(属性侧不带符号),与 `property:value` 分离一致。
+
+5. **主题变量用 `$`:`m:$gap`** → `margin:var(--gap)`。`$name` 引用主题变量(映射到 CSS 自定义属性)。
+   - 与模式条件组合即得"该模式下的变量值":`m:$gap@dark`(暗色)、`m:$gap@light`(亮色)。因 CSS 变量按模式级联,各模式作用域内 `$gap` 自然解析为该模式的值;不带模式的 `m:$gap` 跟随当前模式。
+
+## Shortcuts
+
+与 UnoCSS 一致:在配置里定义、**构建时展开**、引用即类名;不引入新符号。
+
+**静态**(名称 → 工具串):
+
+```ts
+shortcuts: {
+  btn: 'inline-flex items-center p:4 r:md',
+  'btn-green': 'c:white bg:green-06',
+}
+```
+
+**动态**(`[RegExp, fn]`,同动态 rule):
+
+```ts
+shortcuts: [
+  { btn: 'inline-flex items-center p:4 r:md' },
+  [/^btn-(.*)$/, ([, c]) => `bg:${c}-04 c:${c}-12 p:2 r:md`],
+]
+```
+
+用法:`<button class="btn btn-green">`。
+
+要点(对齐 UnoCSS):
+
+- 构建时展开,非运行时;输出到 `shortcuts` 层。
+- 后定义的优先级更高;shortcut 可引用其他 shortcut。
+- **条件 / 目标作用于整个 shortcut**(后缀写法):`btn@hover`、`btn@dark`、`btn>li` —— 即把修饰分配到展开后的每条(同分组语义)。
+
 ## 符号职责
 
 | 符号 | 职责 |
@@ -92,5 +132,7 @@ bg:red!>li::after@hover&md
 | `::` | 伪元素(目标盒子) |
 | `@` | 条件标记 |
 | `&` | 条件 AND(恒为与) |
+| `$` | 主题变量引用(值侧) |
 | `/` | 颜色透明度(值侧,0–100) |
+| `{ ; }` | 多声明分组(`;` 分隔,尾随修饰分配到每条) |
 | `()` `[]` | 原文区(`()` 函数 / `[]` 任意值·选择器) |
