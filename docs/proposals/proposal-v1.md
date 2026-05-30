@@ -15,7 +15,7 @@ v0 只保留原子工具语言核心;以上扩展不影响 v0 能否表达全部
 
 ## Shortcuts
 
-与 UnoCSS 一致:配置里定义、**构建时展开**、引用即类名;不引入新符号。
+与 UnoCSS 一致:配置里定义,**编译成同名 class**(`.btn { …合并后的工具样式… }`),引用即类名;不引入新符号。
 
 **静态**(名称 → 工具串):
 
@@ -35,11 +35,12 @@ shortcuts: [
 ]
 ```
 
-用法:`<button class="btn btn-green">`。要点:
+用法:`<button class="btn btn-green">`。要点(对齐 UnoCSS):
 
-- 构建时展开,非运行时;输出到 `shortcuts` 层。
-- 后定义优先级更高;shortcut 可引用其他 shortcut。
-- **`@cond` 作用于整个 shortcut**(后缀写法):`btn@hover`、`btn@dark`、`btn@>li` —— 分配到展开后的每条(同分组语义)。
+- **编译成同名 class**(非元素上展开成原子类、非内联):`btn` → `.btn { …解析后的工具样式… }`;shortcut 内含**带条件的工具**(如 `bg:blue-07@hover`)会生成附加规则 `.btn:hover { … }`。
+- **构建时解析**(非运行时);输出到 `shortcuts` 层(-10);后定义优先;shortcut 可引用其他 shortcut。
+- **`@cond` 作用于整个 shortcut class**(后缀写法):`btn@hover` → `.btn\@hover:hover { … }`(整条 shortcut 在该条件下),**不是**分配到每条。
+- 与**分组 `{}`(v0)的区别**:`{}` 是**内联、无名、展开成单声明原子类**;Shortcut 是**命名 class、编译合并样式**(UnoCSS 式)。
 
 ## Recipes
 
