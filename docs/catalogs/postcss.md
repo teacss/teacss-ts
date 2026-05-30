@@ -62,7 +62,7 @@ export default {
 - 当前任务只涉及 TeaCSS 语法、规则或 preset 设计
 - 项目没有 CSS 构建流水线
 
-这些场景下直接使用 `@teacss/cli` 或 `@teacss/core` 会更简单。
+这些场景下直接使用 `teacss` 或 `@teacss/core` 会更简单。
 
 ## 使用建议
 

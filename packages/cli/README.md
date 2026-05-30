@@ -1,3 +1,3 @@
-# @teacss/cli
+# teacss
 
 CLI package for TeaCSS.
