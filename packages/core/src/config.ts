@@ -1,17 +1,10 @@
 import { DEFAULT_LAYERS } from "./constants";
-import { extractorRecipes, extractorSplit } from "./extractors";
-import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, Recipe, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserRecipes, UserShortcuts } from "./types";
-import { clone, escapeSelector, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
+import { extractorSplit } from "./extractors";
+import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
+import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
 
 export function resolveShortcuts<Theme extends object = object>(shortcuts: UserShortcuts<Theme>): Shortcut<Theme>[] {
   return toArray(shortcuts).flatMap((s) => {
-    if (Array.isArray(s)) return [s];
-    return Object.entries(s);
-  });
-}
-
-export function resolveRecipes<Theme extends object = object>(recipes: UserRecipes<Theme>): Recipe<Theme>[] {
-  return toArray(recipes).flatMap((s) => {
     if (Array.isArray(s)) return [s];
     return Object.entries(s);
   });
@@ -35,18 +28,15 @@ export async function resolvePreset<Theme extends object = object>(presetInput: 
 
   const shortcuts = preset.shortcuts ? resolveShortcuts(preset.shortcuts) : undefined;
   preset.shortcuts = shortcuts as any;
-  const recipes = preset.recipes ? resolveRecipes(preset.recipes) : undefined;
-  preset.recipes = recipes as any;
 
   if (preset.prefix || preset.layer) {
-    const apply = (i: Rule<Theme> | Shortcut | Recipe<Theme>) => {
+    const apply = (i: Rule<Theme> | Shortcut) => {
       if (!i[2]) i[2] = {};
       const meta = i[2];
       if (meta.prefix == null && preset.prefix) meta.prefix = toArray(preset.prefix);
       if (meta.layer == null && preset.layer) meta.layer = preset.layer;
     };
     shortcuts?.forEach(apply);
-    recipes?.forEach(apply);
     preset.rules?.forEach(apply);
   }
 
@@ -125,7 +115,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const layers = Object.assign({}, DEFAULT_LAYERS, ...sources.map((i) => i.layers));
 
-  function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "recipes" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
+  function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
     return uniq(sources.flatMap((p) => toArray(p[key] || []) as any[])) as any;
   }
 
@@ -133,7 +123,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   let extractorDefault = sourcesReversed.find((i) => i.extractorDefault !== undefined)?.extractorDefault;
   if (extractorDefault === undefined) extractorDefault = extractorSplit;
   if (extractorDefault && !extractors.includes(extractorDefault)) extractors.unshift(extractorDefault);
-  if (!extractors.some((extractor) => extractor.name === extractorRecipes.name)) extractors.unshift(extractorRecipes);
 
   extractors.sort((a, b) => (a.order || 0) - (b.order || 0));
 
@@ -168,7 +157,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const contents = getMerged("content");
   const content = mergeContentOptions(contents);
-  const recipeSelector = sourcesReversed.find((i) => i.recipeSelector !== undefined)?.recipeSelector ?? ((selector: string) => `[data-recipe="${escapeSelector(selector)}"]`);
 
   const resolved: ResolvedConfig<Theme> = {
     mergeSelectors: true,
@@ -179,8 +167,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     presets: sortedPresets,
     envMode: config.envMode || "build",
     shortcutsLayer: config.shortcutsLayer || "shortcuts",
-    recipesLayer: config.recipesLayer || "recipes",
-    recipeSelector,
     layers,
     theme: mergeThemes(sources.map((p) => p.theme)),
     rules,
@@ -195,7 +181,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
       .map(normalizeVariant)
       .sort((a, b) => (a.order || 0) - (b.order || 0)),
     shortcuts: resolveShortcuts(getMerged("shortcuts")).reverse(),
-    recipes: resolveRecipes(getMerged("recipes")).reverse(),
     extractors,
     safelist: getMerged("safelist"),
     separators,
@@ -216,12 +201,11 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
  * Merge multiple configs into one, later ones have higher priority
  */
 export function mergeConfigs<Theme extends object = object>(configs: UserConfig<Theme>[]): UserConfig<Theme> {
-  const maybeArrays = ["shortcuts", "recipes", "preprocess", "postprocess"];
+  const maybeArrays = ["shortcuts", "preprocess", "postprocess"];
   const config = configs
     .map((config) =>
       Object.entries(config).reduce<UserConfig<Theme>>(
         (acc, [key, value]) => ({
-          // biome-ignore lint/performance/noAccumulatingSpread: ignore
           ...acc,
           [key]: maybeArrays.includes(key) ? toArray(value) : value,
         }),
@@ -253,7 +237,6 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
       else rs[key] = value;
     }
     return {
-      // biome-ignore lint/performance/noAccumulatingSpread: ignore
       ...a,
       ...rs,
     };
