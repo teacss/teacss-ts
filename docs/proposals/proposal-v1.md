@@ -105,7 +105,8 @@ defineRecipe({
 :where([data-scope="button"][data-part="root"][data-size="sm"][data-tone="primary"]) { … }
 ```
 
-- **层级**:输出进 `recipes` 层(-5),低于工具类的 `default` 层;`:where()`(特异性 0)+ 低层 = **双保险**,className/utility 一定盖得过 recipe 默认值。
+- **覆盖契约**:recipe 规则裹 `:where()`(**特异性 0**),其默认值**让位于任何 class**(utility / shortcut / 用户 `className` 都能盖过)。覆盖**主要由特异性保证**(任何 class > `:where` 的 0)。
+- **层级**:recipe 进 `recipes` 层(-5,低于 `default`);该层序仅在开启原生 `@layer`(`outputToCssLayers`)时额外生效——否则以特异性为准(见上)。
 - **排序(覆盖靠源序)**:都裹 `:where()`、特异性恒 0,故只看源序。发射顺序固定 **base → variant → compoundVariants**,得 **compound > variant > base**。同组 variant(`sm`/`md`)data 值互斥不同时命中;跨组(`size`+`tone`)都命中时按配置声明序、后者胜。
 
 ### variant vs 运行时 state
