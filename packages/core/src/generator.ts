@@ -1,7 +1,6 @@
 import { version } from "../package.json";
 import { resolveConfig } from "./config";
 import { LAYER_DEFAULT, LAYER_PREFLIGHTS } from "./constants";
-import { parseRecipeToken } from "./extractors";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -23,7 +22,6 @@ import type {
   PreflightContext,
   PreparedRule,
   RawUtil,
-  Recipe,
   ResolvedConfig,
   Rule,
   RuleContext,
@@ -54,7 +52,7 @@ export const symbols: ControlSymbols = {
   body: "$$symbol-body" as unknown as ControlSymbols["body"],
 };
 
-type ExpansionEntry<Theme extends object = object> = Shortcut<Theme> | Recipe<Theme>;
+type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
 
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
@@ -140,8 +138,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     // use caches if possible
     if (this.cache.has(cacheKey)) return this.cache.get(cacheKey);
 
-    const recipeRaw = parseRecipeToken(raw);
-    const source = recipeRaw ?? raw;
+    const source = raw;
     const current = this.config.preprocess.reduce((acc, p) => p(acc) ?? acc, source);
 
     if (this.isBlocked(current)) {
@@ -162,11 +159,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       const context = this.makeContext(source, [alias || matched[0], matched[1], matched[2], matched[3]]);
 
       if (this.config.details) context.variants = [...matched[3]];
-
-      const expandedRecipe = recipeRaw == null ? undefined : await this.expandRecipe(context.currentSelector, context);
-      if (recipeRaw != null) {
-        return expandedRecipe && (await this.stringifyRecipes(context.variantMatch, context, expandedRecipe[0], expandedRecipe[1]));
-      }
 
       const expandedShortcut = await this.expandShortcut(context.currentSelector, context);
       const utils = expandedShortcut ? await this.stringifyShortcuts(context.variantMatch, context, expandedShortcut[0], expandedShortcut[1]) : (await this.parseUtil(context.variantMatch, context))?.flatMap((i) => this.stringifyUtil(i, context)).filter(notNull);
@@ -682,29 +674,20 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return this.expandConfiguredExpansions(input, context, depth, this.config.shortcuts, "shortcut");
   }
 
-  async expandRecipe(input: string, context: RuleContext<Theme>, depth = 5): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
-    return this.expandConfiguredExpansions(input, context, depth, this.config.recipes, "recipe", (nextInput, nextContext, nextDepth) => this.expandShortcut(nextInput, nextContext, nextDepth));
-  }
-
   async expandConfiguredExpansions(
     input: string,
     context: RuleContext<Theme>,
     depth: number,
     entries: ExpansionEntry<Theme>[],
-    label: "shortcut" | "recipe",
+    label: "shortcut",
     fallback?: (input: string, context: RuleContext<Theme>, depth: number) => Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined>,
   ): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
     if (depth === 0 || !entries.length) return;
 
     const recordExpansion = this.config.details
       ? (entry: ExpansionEntry<Theme>) => {
-          if (label === "shortcut") {
-            context.shortcuts = context.shortcuts ?? [];
-            context.shortcuts.push(entry as Shortcut<Theme>);
-          } else {
-            context.recipes = context.recipes ?? [];
-            context.recipes.push(entry as Recipe<Theme>);
-          }
+          context.shortcuts = context.shortcuts ?? [];
+          context.shortcuts.push(entry as Shortcut<Theme>);
         }
       : noop;
 
@@ -787,11 +770,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     return this.stringifyExpandedUtilities(parent, context, expanded, meta, "shortcut");
   }
 
-  async stringifyRecipes(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta: RuleMeta = {}): Promise<StringifiedUtil<Theme>[] | undefined> {
-    return this.stringifyExpandedUtilities(parent, context, expanded, { layer: this.config.recipesLayer, ...meta }, "recipe", this.config.recipeSelector?.(parent[0], context));
-  }
-
-  async stringifyExpandedUtilities(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta: RuleMeta, label: "shortcut" | "recipe", outputSelector?: string): Promise<StringifiedUtil<Theme>[] | undefined> {
+  async stringifyExpandedUtilities(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta: RuleMeta, label: "shortcut", outputSelector?: string): Promise<StringifiedUtil<Theme>[] | undefined> {
     const layerMap = new BetterMap<string | undefined, TwoKeyMap<string, string | undefined, [[CSSEntries, boolean, number][], number]>>();
 
     const parsed = (

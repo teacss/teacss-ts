@@ -30,12 +30,6 @@ export function assertPreflights(input: string, expected: string) {
   });
 }
 
-export function assertRecipe(input: string, expected: string) {
-  it(`${input}`, async () => {
-    await tester.assertRecipe(input, expected);
-  });
-}
-
 export function assertShortcut(input: string, expected: string) {
   it(`${input}`, async () => {
     await tester.assertShortcut(input, expected);
