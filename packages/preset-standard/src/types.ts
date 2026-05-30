@@ -3,6 +3,8 @@ import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } 
 export interface Theme {
   aria?: Record<string, string>;
   data?: Record<string, string>;
+  /** Named color palette; each color is a 12-step scale `01`–`12` (#13). */
+  colors?: Record<string, Record<string, string>>;
   breakpoint?: Record<string, string>;
   container?: Record<string, string>;
   spacing?: Record<string, string>;
