@@ -1,5 +1,5 @@
 {
-  "name": "@teacss/cli",
+  "name": "teacss",
   "version": "0.1.0-alpha.0",
   "license": "MIT",
   "description": "CLI package for TeaCSS.",
