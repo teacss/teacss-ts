@@ -236,7 +236,7 @@ Recipe selector = data-scope + data-part + data-variant
 User override   = className + classPart
 ```
 
-生成 CSS 默认用 `:where()` **降低优先级**(便于用户用 className 覆盖):
+recipe 输出进 **`recipes` 层(-5)**,低于工具类的 `default` 层;再用 `:where()` 把特异性降到 0 —— **双保险确保 className/utility 能覆盖 recipe 默认值**:
 
 ```css
 :where([data-scope="button"][data-part="root"]) {}
@@ -286,13 +286,22 @@ rules: [
 
 ## 层级与覆盖
 
-**与 UnoCSS 对齐**:
+默认层级顺序(数字越大越靠后输出、优先级越高):
 
 ```ts
-layers: { components: -1, default: 1, utilities: 2 }
+layers: {
+  imports: -200,     // @import
+  properties: -150,  // @property
+  preflights: -100,  // reset / base
+  shortcuts: -10,
+  recipes: -5,
+  dynamic: -1,       // 动态 rule
+  default: 0,        // 静态 / 默认工具
+}
 ```
 
-- 输出按 layer order 升序;未指定的 rule 进 `default` 层,shortcuts 进 `shortcuts` 层。
+- 输出按 layer order 升序;覆盖优先级:**default > dynamic > recipes > shortcuts > preflights**。
+- 因此**工具类(`default`)能覆盖 recipe(`recipes`)默认值**;recipe 另用 `:where()` 把特异性降到 0,双保险。
 - 同层内:覆盖靠源序 + 排序(更靠后者胜);`!`(important)最高优先。
 - 可选输出为原生 CSS `@layer`(`outputToCssLayers`)。
 
