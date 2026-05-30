@@ -1,0 +1,95 @@
+import { describe, expect, test } from "bun:test";
+import { expandUnderscores, isArbitrary, normalizeArbitraryValue, spaceCalcOperators } from "./literal";
+
+describe("expandUnderscores", () => {
+  test("_ becomes a space", () => {
+    expect(expandUnderscores("1px_solid_red")).toBe("1px solid red");
+  });
+
+  test("\\_ stays a literal underscore", () => {
+    expect(expandUnderscores("a\\_b")).toBe("a_b");
+  });
+
+  test("mix of _ and \\_", () => {
+    expect(expandUnderscores("a_b\\_c_d")).toBe("a b_c d");
+  });
+
+  test("_ inside () is kept literal (var custom property name)", () => {
+    expect(expandUnderscores("var(--my_var)")).toBe("var(--my_var)");
+  });
+
+  test("_ outside () expands, _ inside () preserved (mixed)", () => {
+    expect(expandUnderscores("calc(var(--a_b)_+_1px)")).toBe("calc(var(--a_b) + 1px)");
+  });
+});
+
+describe("spaceCalcOperators", () => {
+  test("calc operators get surrounding spaces", () => {
+    expect(spaceCalcOperators("calc(100%-1rem)")).toBe("calc(100% - 1rem)");
+  });
+
+  test("clamp / min / max are handled", () => {
+    expect(spaceCalcOperators("min(100%-1rem,50px)")).toBe("min(100% - 1rem,50px)");
+  });
+
+  test("var() custom-property dashes are not treated as operators", () => {
+    expect(spaceCalcOperators("calc(var(--gap-x)-1px)")).toBe("calc(var(--gap-x) - 1px)");
+  });
+
+  test("non-calc values are untouched", () => {
+    expect(spaceCalcOperators("16px/1.5")).toBe("16px/1.5");
+  });
+});
+
+describe("isArbitrary", () => {
+  test("recognizes [...] regions", () => {
+    expect(isArbitrary("[1px_solid_red]")).toBe(true);
+    expect(isArbitrary("[]")).toBe(true);
+  });
+
+  test("rejects non-bracket values", () => {
+    expect(isArbitrary("red")).toBe(false);
+    expect(isArbitrary("calc(1px)")).toBe(false);
+    expect(isArbitrary("[unterminated")).toBe(false);
+  });
+});
+
+describe("normalizeArbitraryValue — spec acceptance criteria", () => {
+  test("[1px_solid_red] -> 1px solid red", () => {
+    expect(normalizeArbitraryValue("[1px_solid_red]")).toBe("1px solid red");
+  });
+
+  test("[1rem_2rem] -> 1rem 2rem", () => {
+    expect(normalizeArbitraryValue("[1rem_2rem]")).toBe("1rem 2rem");
+  });
+
+  test("var(--my_var) keeps its underscore literal", () => {
+    expect(normalizeArbitraryValue("var(--my_var)")).toBe("var(--my_var)");
+  });
+
+  test("calc(100%-1rem) -> calc(100% - 1rem)", () => {
+    expect(normalizeArbitraryValue("calc(100%-1rem)")).toBe("calc(100% - 1rem)");
+  });
+
+  test("\\_ inside [] outputs a literal underscore", () => {
+    expect(normalizeArbitraryValue("[a\\_b]")).toBe("a_b");
+  });
+
+  test("[] with a calc combines underscore expansion + operator spacing", () => {
+    expect(normalizeArbitraryValue("[calc(100%-1rem)]")).toBe("calc(100% - 1rem)");
+  });
+
+  test("literal operator chars survive inside [] (not parsed as @ / ! / /)", () => {
+    // The depth-0 parser (#01/#02) keeps these inside [], and normalization keeps them verbatim.
+    expect(normalizeArbitraryValue("[a@b!c/d]")).toBe("a@b!c/d");
+  });
+
+  test("calc spacing can be disabled", () => {
+    expect(normalizeArbitraryValue("calc(100%-1rem)", { calc: false })).toBe("calc(100%-1rem)");
+  });
+
+  test("a raw (non-bracket) value keeps _ literal — only [] uses _ for spaces", () => {
+    expect(normalizeArbitraryValue("var(--my_var)")).toBe("var(--my_var)");
+    expect(normalizeArbitraryValue("a_b")).toBe("a_b");
+  });
+});
