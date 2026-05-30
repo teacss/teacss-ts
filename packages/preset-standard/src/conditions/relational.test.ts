@@ -1,0 +1,104 @@
+import { describe, expect, test } from "bun:test";
+import { buildConditionSelector, parseClassToken, parseConditions, resolveConditions } from "@teacss/core";
+import { conditionResolvers } from "./index";
+
+function build(token: string, subject: string, options = {}) {
+  const parsed = parseClassToken(token);
+  const { resolved, unresolved } = resolveConditions(parseConditions(parsed.conditions), conditionResolvers(options));
+  const built = buildConditionSelector(subject, resolved);
+  return { ...built, unresolved };
+}
+
+describe("#06 relations", () => {
+  test("c:red@group-hover -> .group:hover .…", () => {
+    const { selector } = build("c:red@group-hover", ".c\\:red");
+    expect(selector).toBe(".group:hover .c\\:red");
+  });
+
+  test("named group: @group-hover/card -> .group\\/card:hover .…", () => {
+    const { selector } = build("x@group-hover/card", ".x");
+    expect(selector).toBe(".group\\/card:hover .x");
+  });
+
+  test("@peer-checked -> .peer:checked ~ .…", () => {
+    const { selector } = build("x@peer-checked", ".x");
+    expect(selector).toBe(".peer:checked ~ .x");
+  });
+
+  test("@group-has-[…] -> .group:has(…) .…", () => {
+    const { selector } = build("x@group-has-[.active]", ".x");
+    expect(selector).toBe(".group:has(.active) .x");
+  });
+
+  test("@in-focus -> :where(:focus) .…", () => {
+    const { selector } = build("x@in-focus", ".x");
+    expect(selector).toBe(":where(:focus) .x");
+  });
+});
+
+describe("#06 attributes", () => {
+  test("@data-active -> [data-active]", () => {
+    expect(build("x@data-active", ".x").selector).toBe(".x[data-active]");
+  });
+
+  test('@data-[size=large] -> [data-size="large"]', () => {
+    expect(build("x@data-[size=large]", ".x").selector).toBe('.x[data-size="large"]');
+  });
+
+  test('@aria-checked -> [aria-checked="true"]', () => {
+    expect(build("x@aria-checked", ".x").selector).toBe('.x[aria-checked="true"]');
+  });
+
+  test('@aria-[expanded=true] -> [aria-expanded="true"]', () => {
+    expect(build("x@aria-[expanded=true]", ".x").selector).toBe('.x[aria-expanded="true"]');
+  });
+
+  test("NOT on a data attribute -> :not([data-active])", () => {
+    expect(build("x@!data-active", ".x").selector).toBe(".x:not([data-active])");
+  });
+});
+
+describe("#06 direction", () => {
+  test('@rtl -> [dir="rtl"] ancestor', () => {
+    expect(build("x@rtl", ".x").selector).toBe('[dir="rtl"] .x');
+  });
+  test('@ltr -> [dir="ltr"] ancestor', () => {
+    expect(build("x@ltr", ".x").selector).toBe('[dir="ltr"] .x');
+  });
+});
+
+describe("#06 media features", () => {
+  test("@dark (default media trigger) -> @media (prefers-color-scheme: dark)", () => {
+    const { parents } = build("x@dark", ".x");
+    expect(parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+  });
+
+  test("@dark with class trigger -> .dark ancestor (soft dep #16)", () => {
+    const { selector, parents } = build("x@dark", ".x", { dark: "class" });
+    expect(selector).toBe(".dark .x");
+    expect(parents).toEqual([]);
+  });
+
+  test("@motion-reduce / @contrast-more / @forced-colors", () => {
+    expect(build("x@motion-reduce", ".x").parents).toEqual(["@media (prefers-reduced-motion: reduce)"]);
+    expect(build("x@contrast-more", ".x").parents).toEqual(["@media (prefers-contrast: more)"]);
+    expect(build("x@forced-colors", ".x").parents).toEqual(["@media (forced-colors: active)"]);
+  });
+
+  test("@portrait / @print / @starting", () => {
+    expect(build("x@portrait", ".x").parents).toEqual(["@media (orientation: portrait)"]);
+    expect(build("x@print", ".x").parents).toEqual(["@media print"]);
+    expect(build("x@starting", ".x").parents).toEqual(["@starting-style"]);
+  });
+});
+
+describe("#06 stacking with #05 (selector-first normalization)", () => {
+  test("relation prefix + pseudo suffix + media parent compose regardless of order", () => {
+    const a = build("x@group-hover@hover@dark", ".x");
+    const b = build("x@dark@hover@group-hover", ".x");
+    expect(a.selector).toBe(b.selector);
+    expect(a.parents).toEqual(b.parents);
+    expect(a.selector).toBe(".group:hover .x:hover");
+    expect(a.parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+  });
+});
