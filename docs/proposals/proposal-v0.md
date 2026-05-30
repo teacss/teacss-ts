@@ -50,7 +50,8 @@ bg:red@[&.is-dragging]@md
 5. **条件 `@cond` —— 改"什么情况下生效"。**
    - 一个 token 可尾随**多个** `@cond`,**恒为 AND**(全部成立才生效),顺序无关:`@hover@md@dark`。
    - 条件前缀 `!` = NOT(`@!disabled`、`@hover@!disabled`)。**不提供 OR**,"或"拆成多个 token。
-   - **`&` 不再作为条件连接符**;`&` 仅保留在 `[]` 任意选择器内表示 CSS 当前元素(`@[&.is-dragging]@md`)。
+   - **`&` 不再作为条件连接符**;`&` 仅在 `[]` 任意选择器内表示 CSS 当前元素。**`@[&…]` 是自我限定条件**(`&` = 当前元素,主体不变,如 `@[&.is-dragging]`);**换目标到子 / 后代请用目标轴**(`>[…]` / `_[…]`),二者勿混。
+   - 任意 at-rule **直接写** `@media(...)` / `@supports(...)` / `@container(...)`(`()` 内为原文查询,读起来即 CSS;不用 `[]` 或 `at-`)。
    - **视口断点(mobile-first)**:`@sm`…`@2xl` = min-width ≥;`@max-sm`…`@max-2xl` = max-width <;区间叠两个条件 `@sm@max-lg`;任意值 `@min-[600px]` / `@max-[600px]`。不使用 `<` / `>`。
    - **容器查询**:加 `container-` 前缀,与视口同构 —— `@container-sm`、`@container-max-sm`、`@container-min-[475px]`,命名容器复用 `/label`(`@container-sm/sidebar`)。**裸 `@sm` = 视口,`@container-*` = 容器**。建立容器用普通声明(`container-type:inline-size`、`container-name:sidebar`);容器尺寸 token 由 preset 定义。
    - 层级由引擎规范化:媒体类 → `@media`,伪类 / 关系 → 选择器。
@@ -83,8 +84,9 @@ bg:red@[&.is-dragging]@md
 | has | `@has-[.active]` |
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
-| 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` `@supports-[…]` |
-| 任意 | 选择器:`@[&.is-dragging]`(`&` = 当前元素);at-rule 用 **`at-` 前缀**:`@[at-media(...)]`、`@[at-supports(...)]`(`at-` 代替内层 `@`,引擎还原为 `@media` / `@supports`) |
+| 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` |
+| at-rule | 直接写 `@media(...)`、`@supports(...)`、`@container(...)`(`()` 内为原文查询,读起来即 CSS) |
+| 任意选择器 | `@[&.is-dragging]` —— `&` = 当前元素,**自我限定条件**(主体不变);**换目标**到子 / 后代请用目标轴 `>[…]` / `_[…]`,勿混 |
 
 **不走 `@` 平移的例外**:
 
