@@ -221,7 +221,6 @@ export function mergeConfigs<Theme extends object = object>(configs: UserConfig<
     .map((config) =>
       Object.entries(config).reduce<UserConfig<Theme>>(
         (acc, [key, value]) => ({
-          // biome-ignore lint/performance/noAccumulatingSpread: ignore
           ...acc,
           [key]: maybeArrays.includes(key) ? toArray(value) : value,
         }),
@@ -253,7 +252,6 @@ function mergeAutocompleteShorthands(shorthands: Record<string, string | string[
       else rs[key] = value;
     }
     return {
-      // biome-ignore lint/performance/noAccumulatingSpread: ignore
       ...a,
       ...rs,
     };

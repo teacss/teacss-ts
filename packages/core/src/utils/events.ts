@@ -74,7 +74,6 @@ export function createNanoEvents<Events extends EventsMap = DefaultEvents>(): Em
   return {
     events: {},
     emit(event, ...args) {
-      // biome-ignore lint/suspicious/useIterableCallbackReturn: ignore
       (this.events[event] || ([] as any)).forEach((i: any) => i(...args));
     },
     on(event, cb) {
