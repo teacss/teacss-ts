@@ -1,4 +1,4 @@
-import { createGenerator, type GenerateOptions, type GenerateResult, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PROPERTIES, LAYER_RECIPES, LAYER_SHORTCUTS, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
+import { createGenerator, type GenerateOptions, type GenerateResult, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PROPERTIES, LAYER_SHORTCUTS, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
 
 export type RuleTesterInput = string | string[] | Set<string>;
 
@@ -47,12 +47,10 @@ export interface RuleTester<Theme extends object = object> {
   properties: RuleTesterLayerGetter;
   preflights: RuleTesterLayerGetter;
   shortcuts: RuleTesterLayerGetter;
-  recipes: RuleTesterLayerGetter;
   dynamic: RuleTesterLayerGetter;
   default: RuleTesterLayerGetter;
   rule: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
   shortcut: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
-  recipe: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
   matched: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<Set<string>>;
   assertCss: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertLayer: (input: RuleTesterInput, layer: string | undefined, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
@@ -60,12 +58,10 @@ export interface RuleTester<Theme extends object = object> {
   assertProperties: RuleTesterLayerAssert;
   assertPreflights: RuleTesterLayerAssert;
   assertShortcuts: RuleTesterLayerAssert;
-  assertRecipes: RuleTesterLayerAssert;
   assertDynamic: RuleTesterLayerAssert;
   assertDefault: RuleTesterLayerAssert;
   assertRule: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertShortcut: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
-  assertRecipe: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertMatched: (input: RuleTesterInput, expected: string[], options?: RuleTesterGenerateOptions) => Promise<GenerateResult<Set<string>>>;
 }
 
@@ -74,11 +70,6 @@ export type CreateTesterInput<Theme extends object = object> = UserConfig<Theme>
 
 export function normalizeCss(css: string) {
   return css.replace(/\r\n?/g, "\n").trim();
-}
-
-export function createRecipeTestInput(input: RuleTesterInput) {
-  const value = Array.isArray(input) ? input.join(" ") : input instanceof Set ? [...input].join(" ") : input;
-  return `<div data-recipe="${value}"></div>`;
 }
 
 export function assertCssEquals(actual: string | undefined, expected: string, options: CssCompareOptions = {}) {
@@ -143,10 +134,6 @@ export async function createTester<Theme extends object = object>(input: CreateT
       return tester.layer(input, LAYER_SHORTCUTS, generate);
     },
 
-    async recipes(input, generate) {
-      return tester.layer(input, LAYER_RECIPES, generate);
-    },
-
     async dynamic(input, generate) {
       return tester.layer(input, LAYER_DYNAMIC, generate);
     },
@@ -161,10 +148,6 @@ export async function createTester<Theme extends object = object>(input: CreateT
 
     async shortcut(input, generate) {
       return tester.layer(input, generator.config.shortcutsLayer, generate);
-    },
-
-    async recipe(input, generate) {
-      return tester.layer(createRecipeTestInput(input), generator.config.recipesLayer, generate);
     },
 
     async matched(input, generate) {
@@ -199,10 +182,6 @@ export async function createTester<Theme extends object = object>(input: CreateT
       return tester.assertLayer(input, LAYER_SHORTCUTS, expected, assertOptions);
     },
 
-    async assertRecipes(input, expected, assertOptions = {}) {
-      return tester.assertLayer(input, LAYER_RECIPES, expected, assertOptions);
-    },
-
     async assertDynamic(input, expected, assertOptions = {}) {
       return tester.assertLayer(input, LAYER_DYNAMIC, expected, assertOptions);
     },
@@ -217,12 +196,6 @@ export async function createTester<Theme extends object = object>(input: CreateT
 
     async assertShortcut(input, expected, assertOptions = {}) {
       return tester.assertLayer(input, generator.config.shortcutsLayer, expected, assertOptions);
-    },
-
-    async assertRecipe(input, expected, assertOptions = {}) {
-      const result = await tester.generate(createRecipeTestInput(input), assertOptions.generate);
-      assertCssEquals(result.getLayer(generator.config.recipesLayer), expected, assertOptions);
-      return result;
     },
 
     async assertMatched(input, expected, generate) {

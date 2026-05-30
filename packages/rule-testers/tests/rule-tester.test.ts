@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { definePreset, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PROPERTIES } from "@teacss/core";
-import { assertCssEquals, createRecipeTestInput, createTester, normalizeCss } from "../src";
+import { assertCssEquals, createTester, normalizeCss } from "../src";
 
 describe("rule tester", () => {
   it("can create a tester from a preset", async () => {
@@ -120,9 +120,6 @@ describe("rule tester", () => {
         shortcuts: {
           btn: "c:red",
         },
-        recipes: {
-          card: "c:red",
-        },
         preflights: [
           {
             getCSS: () => ".preflight{color:red;}",
@@ -138,7 +135,6 @@ describe("rule tester", () => {
     expect(await tester.properties("property")).toBe(".property{color:blue;}");
     expect(await tester.preflights("", { preflights: true })).toBe(".preflight{color:red;}");
     expect(await tester.shortcuts("btn")).toBe(".btn{color:red;}");
-    expect(await tester.recipes(createRecipeTestInput("card"))).toBe('[data-recipe="card"]{color:red;}');
     expect(await tester.dynamic("dynamic-layer")).toBe(".dynamic-layer{color:green;}");
     expect(await tester.default("default-layer")).toBe(".default-layer{color:black;}");
 
@@ -146,28 +142,8 @@ describe("rule tester", () => {
     await tester.assertProperties("property", ".property{color:blue;}");
     await tester.assertPreflights("", ".preflight{color:red;}", { generate: { preflights: true } });
     await tester.assertShortcuts("btn", ".btn{color:red;}");
-    await tester.assertRecipes(createRecipeTestInput("card"), '[data-recipe="card"]{color:red;}');
     await tester.assertDynamic("dynamic-layer", ".dynamic-layer{color:green;}");
     await tester.assertDefault("default-layer", ".default-layer{color:black;}");
-  });
-
-  it("can assert recipes by recipe name", async () => {
-    const tester = await createTester({
-      config: {
-        rules: [["c:red", { color: "red" }]],
-        recipes: {
-          btn: "c:red",
-        },
-      },
-      generate: {
-        minify: true,
-      },
-    });
-
-    expect(createRecipeTestInput("btn")).toBe('<div data-recipe="btn"></div>');
-    expect(await tester.recipe("btn")).toBe('[data-recipe="btn"]{color:red;}');
-    await tester.assertRecipe("btn", '[data-recipe="btn"]{color:red;}');
-    await tester.assertLayer("btn", "recipes", "");
   });
 
   it("reports css assertion failures", () => {

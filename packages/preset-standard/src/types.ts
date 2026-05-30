@@ -1,4 +1,4 @@
-import type { Arrayable, DynamicRecipe, DynamicShortcut, PresetOptions, Rule, StaticRecipe, StaticShortcut } from "@teacss/core";
+import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } from "@teacss/core";
 
 export interface Theme {
   aria?: Record<string, string>;
@@ -15,7 +15,6 @@ export interface Theme {
 
 export type CustomRule = Rule<Theme>;
 export type CustomShortcut = StaticShortcut | DynamicShortcut<Theme>;
-export type CustomRecipe = StaticRecipe | DynamicRecipe<Theme>;
 
 export interface DarkModeSelectors {
   light?: string;
@@ -30,5 +29,4 @@ export interface PresetStandardOptions extends PresetOptions {
   variablePrefix?: string;
   arbitraryVariants?: boolean;
   shortcuts?: CustomShortcut[];
-  recipes?: CustomRecipe[];
 }

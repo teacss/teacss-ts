@@ -2,7 +2,6 @@ import type { Preset, UserConfig } from "@teacss/core";
 import { definePreset } from "@teacss/core";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
-import { recipes } from "./recipes";
 import { rules } from "./rules";
 import { shortcuts } from "./shortcuts";
 import { shorthands } from "./shorthands";
@@ -24,7 +23,6 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     name: "@teacss/preset-standard",
     rules,
     shortcuts,
-    recipes,
     theme,
     variants: variants(options),
     preflights: preflights(options),

@@ -27,10 +27,7 @@ export type CSSObjectInput = CSSObject | Partial<ControlSymbolsValue>;
 export type CSSEntriesInput = (CSSEntry | ControlSymbolsEntry)[];
 export type CSSValueInput = CSSObjectInput | CSSEntriesInput | CSSValue;
 
-export type RecipeSelector<Theme extends object = object> = (selector: string, context: RuleContext<Theme>) => string;
-
-export interface PresetOptions<Theme extends object = object> {
-  recipeSelector?: RecipeSelector<Theme>;
+export interface PresetOptions {
   [key: string]: any;
 }
 
@@ -77,10 +74,6 @@ export interface RuleContext<Theme extends object = object> {
    * Available only when `details` option is enabled.
    */
   shortcuts?: Shortcut<Theme>[];
-  /**
-   * Available only when `details` option is enabled.
-   */
-  recipes?: Recipe<Theme>[];
   /**
    * Available only when `details` option is enabled.
    */
@@ -288,14 +281,6 @@ export type Shortcut<Theme extends object = object> = StaticShortcut | DynamicSh
 export type ShortcutInlineValue = ExpansionInlineValue;
 export type ShortcutValue = ExpansionValue;
 
-export type DynamicRecipeMatcher<Theme extends object = object> = DynamicExpansionMatcher<Theme>;
-
-export type StaticRecipe = [string, string | ExpansionValue[], RuleMeta?];
-export type StaticRecipeMap = Record<string, string | ExpansionValue[]>;
-export type DynamicRecipe<Theme extends object = object> = [RegExp, DynamicRecipeMatcher<Theme>, RuleMeta?];
-export type UserRecipes<Theme extends object = object> = StaticRecipeMap | (StaticRecipe | DynamicRecipe<Theme> | StaticRecipeMap)[];
-export type Recipe<Theme extends object = object> = StaticRecipe | DynamicRecipe<Theme>;
-
 export type FilterPattern = ReadonlyArray<string | RegExp> | string | RegExp | null;
 
 export interface Preflight<Theme extends object = object> {
@@ -452,20 +437,6 @@ export interface ConfigBase<Theme extends object = object> {
   shortcuts?: UserShortcuts<Theme>;
 
   /**
-   * Structural recipes that expand into normal Teacss declarations.
-   *
-   * Later entries have higher priority.
-   */
-  recipes?: UserRecipes<Theme>;
-
-  /**
-   * Generate the output selector for recipes.
-   *
-   * @default `[data-recipe="..."]`
-   */
-  recipeSelector?: RecipeSelector<Theme>;
-
-  /**
    * Rules to exclude the selectors for your design system (to narrow down the possibilities).
    * Combining `warnExcluded` options it can also help you identify wrong usages.
    */
@@ -573,7 +544,7 @@ export interface ConfigBase<Theme extends object = object> {
   /**
    * Expose internal details for debugging / inspecting
    *
-   * Added `rules`, `shortcuts`, `recipes`, `variants` to the context and expose the context object in `StringifiedUtil`
+   * Added `rules`, `shortcuts`, `variants` to the context and expose the context object in `StringifiedUtil`
    *
    * You don't usually need to set this.
    *
@@ -673,13 +644,13 @@ export interface Preset<Theme extends object = object> extends ConfigBase<Theme>
   /**
    * Preset options for other tools like IDE to consume
    */
-  options?: PresetOptions<Theme>;
+  options?: PresetOptions;
   /**
-   * Apply prefix to all utilities, shortcuts, and recipes
+   * Apply prefix to all utilities and shortcuts
    */
   prefix?: string | string[];
   /**
-   * Apply layer to all utilities, shortcuts, and recipes
+   * Apply layer to all utilities and shortcuts
    */
   layer?: string;
   /**
@@ -728,13 +699,6 @@ export interface UserOnlyOptions<Theme extends object = object> {
    * @default 'shortcuts'
    */
   shortcutsLayer?: string;
-
-  /**
-   * Layout name of recipes
-   *
-   * @default 'recipes'
-   */
-  recipesLayer?: string;
 
   /**
    * Environment mode
@@ -937,10 +901,9 @@ export interface PluginOptions {
 export interface UserConfig<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme>, GeneratorOptions, PluginOptions, CliOptions {}
 export interface UserConfigDefaults<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme> {}
 
-export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "sortLayers">, "rules" | "shortcuts" | "recipes" | "autocomplete" | "presets"> {
+export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "sortLayers">, "rules" | "shortcuts" | "autocomplete" | "presets"> {
   presets: Preset<Theme>[];
   shortcuts: Shortcut<Theme>[];
-  recipes: Recipe<Theme>[];
   variants: VariantObject<Theme>[];
   preprocess: Preprocessor[];
   postprocess: Postprocessor[];
