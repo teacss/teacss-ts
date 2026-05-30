@@ -59,9 +59,8 @@ Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种�
 ```ts
 defineRecipe({
   name: 'button',
-  parts: ['root', 'icon', 'label'],
 
-  base: {
+  base: {                                  // base 的 key = 部件(parts),无需单列
     root: 'inline-flex items-center justify-center gap:2 r:md',
     icon: 'shrink:0 size:4',
     label: 'truncate',
@@ -85,6 +84,9 @@ defineRecipe({
   defaultVariants: { size: 'md', tone: 'primary' },
 })
 ```
+
+- **部件(parts)从 `base` 的 key 推断**,不单列。约定:**每个部件都要在 `base` 出现**(无基础样式写 `''`),保证推断完整、且 TS 可由 `keyof typeof base` 导出 `classPart` / 部件类型。
+- `variants` / `compoundVariants` 里的部件 key 必须是 `base` 已有的部件。
 
 ### 内部归一化(normalize 成 block)
 
