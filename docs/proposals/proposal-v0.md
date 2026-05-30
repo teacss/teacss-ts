@@ -35,6 +35,8 @@ bg:red!>li::after@hover@md
 bg:red@[&.is-dragging]@md
 ```
 
+> **选择器生成**:token 整体作为 class 名,生成 CSS 时**转义其中的特殊字符**(`:` `@` `/` `[` `]` `!` `.` 等),如 `bg:red` → `.bg\:red`、`p:4@hover` → `.p\:4\@hover:hover`。条件 / 伪元素再追加真实选择器(`@hover` → `…:hover`、`::after` → `…::after`)。引擎自动处理。
+
 ## 结构规则
 
 1. **声明 `property:value`。** 按**第一个 depth-0 的 `:`** 切分(`()` / `[]` 内的 `:` 不算),左属性、右值。value 可直接写 CSS 函数值(`calc` / `var` / `rgb` / `min` / `max` / `clamp` / `url` / `env` …),无需 `[]`。
