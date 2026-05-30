@@ -104,6 +104,34 @@ bg:red!>li::after@hover&md
 
 6. **多值只能走 `[]`,没有裸多值。** 多值 shorthand 用 `[]` + `_`(原文区):`m:[1rem_2rem]`、`border:[1px_solid_red]`;**不支持裸多值**(`m:4 8` / `m:4|8`)。`[]` 内按原文,scale 不生效,需写明单位。
 
+## 主题 / Theme
+
+在 `teacss.config.ts` 的 `theme` 里定义设计 token(TS 对象),rules 通过 `ctx.theme` 读取。
+
+```ts
+defineConfig({
+  theme: {
+    colors: { red: { '01': '…', /* … */ '12': '…' }, brand: '#942192' },  // 默认色板(含色阶)
+    spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
+    breakpoints: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
+    containers: { sm: '24rem', md: '28rem' },    // 容器独立尺度
+    radius: { sm: '…', md: '…' }, font: { sans: '…', mono: '…' }, shadow: { md: '…' },
+  },
+  modes: {                                       // 只写非默认模式的颜色覆盖(可含色阶)
+    dark: { colors: { bg: '#1a1a1a', fg: '#fff' } },
+  },
+  modeTrigger: 'media',   // 'media' | 'class'
+  defaultMode: 'light',   // 默认模式 = theme.colors,无需在 modes 里重复
+})
+```
+
+要点:
+
+- **token = CSS 变量**(Tailwind v4 式):每个 token 编译成命名空间 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),既驱动工具(`bg:red-06` → `var(--color-red-06)`),又可经 `$name` → `var(--name)` 直接引用(值规则 5)。
+- **合并默认,所有类别一致**:`theme` 与默认主题**深合并**(含 breakpoints,不像 UnoCSS 给它开特例);整类替换用显式重置(`{ $reset: true, … }`)。
+- **模式(Master 式)**:`theme.colors` 是**默认模式(`defaultMode`)的色板**;`modes` 只声明**非默认模式**的颜色覆盖(如 `dark`,同样可含色阶 01–12),默认模式不必在 `modes` 里重复。编译成 `:root` + `@media (prefers-color-scheme)` / `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发。模式感知 `$var` / 颜色因此随模式自动切换。
+- **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色色阶 `01`–`12`。
+
 ## Shortcuts
 
 与 UnoCSS 一致:配置里定义、**构建时展开**、引用即类名;不引入新符号。
