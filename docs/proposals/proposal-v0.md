@@ -55,7 +55,7 @@ bg:red@[&.is-dragging]@md
    - 一个 token 可尾随**多个** `@cond`,**恒为 AND**(全部成立才生效),顺序无关:`@hover@md@dark`。
    - 条件前缀 `!` = NOT(`@!disabled`、`@hover@!disabled`)。**不提供 OR**,"或"拆成多个 token。
    - **`&` 不再作为条件连接符**;`&` 仅在 `[]` 任意选择器内表示 CSS 当前元素。**`@[&…]` 是自我限定条件**(`&` = 当前元素,主体不变,如 `@[&.is-dragging]`);**换目标到子 / 后代请用目标轴**(`>[…]` / `_[…]`),二者勿混。
-   - 任意 at-rule **直接写** `@media(...)` / `@supports(...)` / `@container(...)`(`()` 内为原文查询,读起来即 CSS;不用 `[]` 或 `at-`)。
+   - 任意 at-rule **直接写** `@media(...)` / `@supports(...)`(`()` 内为原文查询,读起来即 CSS;不用 `[]` 或 `at-`)。容器查询只用 `@container-*` 前缀(下条),不提供 `@container(...)`。
    - **视口断点(mobile-first)**:`@sm`…`@2xl` = min-width ≥;`@max-sm`…`@max-2xl` = max-width <;区间叠两个条件 `@sm@max-lg`;任意值 `@min-[600px]` / `@max-[600px]`。不使用 `<` / `>`。
    - **容器查询**:加 `container-` 前缀,与视口同构 —— `@container-sm`、`@container-max-sm`、`@container-min-[475px]`,命名容器复用 `/label`(`@container-sm/sidebar`)。**裸 `@sm` = 视口,`@container-*` = 容器**。建立容器用普通声明(`container-type:inline-size`、`container-name:sidebar`);容器尺寸 token 由 preset 定义。
    - 层级由引擎规范化:媒体类 → `@media`,伪类 / 关系 → 选择器。
@@ -89,7 +89,7 @@ bg:red@[&.is-dragging]@md
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
 | 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` |
-| at-rule | 直接写 `@media(...)`、`@supports(...)`、`@container(...)`(`()` 内为原文查询,读起来即 CSS) |
+| at-rule | 直接写 `@media(...)`、`@supports(...)`(`()` 内为原文查询,读起来即 CSS;容器查询用 `@container-*`,不用 `@container(...)`) |
 | 任意选择器 | `@[&.is-dragging]` —— `&` = 当前元素,**自我限定条件**(主体不变);**换目标**到子 / 后代请用目标轴 `>[…]` / `_[…]`,勿混 |
 
 **不走 `@` 平移的例外**:
@@ -103,7 +103,7 @@ bg:red@[&.is-dragging]@md
 
 1. **数值默认用原值;scale 由 rule 启用。** 默认 `value` 原样输出,**不自动补单位**(`w:50` → `width:50`)。若属性 rule 启用 scale,则 `4` = `1rem`(1 步 = `0.25rem`,`n` → `n × 0.25rem`),如 `p:4` → `padding:1rem`、`m:2` → `0.5rem`;需要 scale 的属性(如 `w`)在其 rule 里声明。
 
-2. **调色板颜色必须带色阶 `01`–`12`(两位零填充)。** `bg:red-06`、`c:slate-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`c:currentColor`、`c:transparent`、`bg:#fff` 均原样输出。无色阶的**语义色**不属调色板,作为 CSS 变量用 `$` 逐字引用(`c:$color-card`,见规则 5)。
+2. **所有调色板颜色都必须带色阶 `01`–`12`(两位零填充),语义色(`surface` / `accent` 等)也不例外。** `bg:red-06`、`c:surface-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量经 `$` 逐字引用(`c:$color-card`,见规则 5)。
 
 3. **`/`:颜色后表透明度,其余原样。** 颜色后 `/`(0–100)= 透明度(`bg:red-06/50` = 50% 不透明度);其他位置 `/` **原样保留为 CSS 字面**(`aspect:16/9` → `aspect-ratio:16/9`、`grid-row:1/3`、字体简写 `16px/1.5`),**不做分数解释**。值侧 `/` 与条件侧关系 label 的 `/` 靠 `@` 边界区分。
 
@@ -123,14 +123,18 @@ bg:red@[&.is-dragging]@md
 ```ts
 defineConfig({
   theme: {
-    colors: { red: { '01': '…', /* … */ '12': '…' }, brand: { '01': '…', /* … */ '12': '…' } },  // 每色含 01–12 色阶
+    colors: {                                    // 语义色,每色都含 01–12 色阶
+      accent:  { '01': '…', /* … */ '12': '…' },
+      surface: { '01': '…', /* … */ '12': '…' },
+      text:    { '01': '…', /* … */ '12': '…' },
+    },
     spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
     breakpoints: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
     containers: { sm: '24rem', md: '28rem' },    // 容器独立尺度
     radius: { sm: '…', md: '…' }, font: { sans: '…', mono: '…' }, shadow: { md: '…' },
   },
-  modes: {                                       // 只写非默认模式的颜色覆盖(可含色阶)
-    dark: { colors: { bg: '#1a1a1a', fg: '#fff' } },
+  modes: {                                       // 非默认模式覆盖:同样带 01–12 色阶
+    dark: { colors: { surface: { '01': '…', /* … */ '12': '…' } } },
   },
   modeTrigger: 'media',   // 'media' | 'class'
   defaultMode: 'light',   // 默认模式 = theme.colors,无需在 modes 里重复
@@ -141,7 +145,7 @@ defineConfig({
 
 - **token = CSS 变量**(Tailwind v4 式):每个 token 编译成命名空间 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性 rule 驱动工具(`bg:red-06` → `var(--color-red-06)`)。**`$` 为逐字引用**(写变量全名,如 `$color-red-06` → `var(--color-red-06)`、`$gap` → `var(--gap)`);它与调色板短写 `name-NN` 是两条独立路径,不互相映射。
 - **合并默认,所有类别一致**:`theme` 与默认主题**深合并**(含 breakpoints,不像 UnoCSS 给它开特例);整类替换用显式重置(`{ $reset: true, … }`)。
-- **模式(Master 式)**:`theme.colors` 是**默认模式(`defaultMode`)的色板**;`modes` 只声明**非默认模式**的颜色覆盖(如 `dark`,同样可含色阶 01–12),默认模式不必在 `modes` 里重复。编译成 `:root` + `@media (prefers-color-scheme)` / `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发。模式感知 `$var` / 颜色因此随模式自动切换。
+- **模式(Master 式)**:`theme.colors` 是**默认模式(`defaultMode`)的色板**;`modes` 只声明**非默认模式**的颜色覆盖(如 `dark`,**同样带色阶 01–12**),默认模式不必在 `modes` 里重复。编译成 `:root` + `@media (prefers-color-scheme)` / `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发。模式感知 `$var` / 颜色因此随模式自动切换。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色色阶 `01`–`12`。
 
 ## Shortcuts
