@@ -90,6 +90,7 @@ defineRecipe({
 - **不设 `defaultVariant`**:默认值由组件自身的 prop 默认值决定(`function Button({ size = 'md' })`),recipe 只描述样式。
 - **部件从 `part` 的 key 推断**,不单列;每个部件都要在 `part` 出现(无基础样式写 `''`),便于 TS 由 `keyof typeof part` 导出部件类型。
 - `variant` / `compoundVariants` 里的部件 key 必须是 `part` 已有的部件。
+- **variant 组名编译成 `data-<name>`,禁用 `scope` / `part` / `state`**(会与结构属性 `data-scope`/`data-part` 及库的运行时 `data-state` 撞名)。
 
 ### CSS 产出:selector 与排序
 
