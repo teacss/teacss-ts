@@ -19,7 +19,14 @@ describe("expandUnderscores", () => {
   });
 
   test("_ outside () expands, _ inside () preserved (mixed)", () => {
-    expect(expandUnderscores("calc(var(--a_b)_+_1px)")).toBe("calc(var(--a_b) + 1px)");
+    // Spec: `_` inside any `()` stays literal; only `_` at paren depth 0 becomes a space.
+    expect(expandUnderscores("a_b(c_d)_e")).toBe("a b(c_d) e");
+  });
+
+  test("_ stays literal everywhere inside () — including between calc tokens", () => {
+    // Users get calc spaces from spaceCalcOperators (around +-*/), not from `_`,
+    // so keeping `_` literal inside () is consistent and unambiguous.
+    expect(expandUnderscores("calc(var(--a_b)_+_1px)")).toBe("calc(var(--a_b)_+_1px)");
   });
 });
 
