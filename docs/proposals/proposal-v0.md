@@ -8,28 +8,30 @@ Draft。本文**只记录已确认的规则**;讨论中尚未定的想法不写�
 
 一个 class token = **一条声明 + `!` + 一串 `@`**。
 
-- 声明永远是 `property:value` —— **`:` 只做属性/值分隔这一件事**。
+- 声明是 `property:value`,或无 `:` 的**裸关键字**(值-only,如 `flex`、`items-center`)—— `:` 只做属性/值分隔这一件事。
 - **`@` 统管所有"相对 `&`(带类元素)的选择器 / 条件"** —— 伪类、伪元素、目标(子/后代/兄弟)、关系、媒体、任意选择器,全是同一回事;可叠多个,恒 AND,**最右元素被样式**。
 - 跨声明能力:**分组 `{}`**(局部 DRY)、**Shortcuts**(扁平 token 复用)、**Recipes**(结构化组件样式)。
 
 ## Token 形态
 
 ```txt
-property:value[!](@cond)*
+(property:value | keyword)[!](@cond)*
 ```
 
+- **声明两种形态**:`property:value`(如 `p:4`)或**裸关键字**(无 `:`、值-only,由静态 rule 解析,如 `flex`、`items-center`、`truncate`)。
 - 从左到右 **"主体 → 修饰"**;一个 token 可尾随**多个** `@cond`;**token 内无空格**,`[]` `()` 不嵌套。
 
 ```txt
+flex
+items-center
 bg:red
 bg:red!
 w:calc(100%-1rem)
+hidden@max-sm
 bg:red@hover
 bg:red@::after
-bg:red@>li
 bg:red@>li:hover
 bg:red@.is-dragging@md
-bg:red@hover@md@dark
 content:[""]@>li::after
 ```
 
@@ -37,7 +39,9 @@ content:[""]@>li::after
 
 ## 结构规则
 
-1. **声明 `property:value`。** 按**第一个 depth-0 的 `:`** 切分(`()` / `[]` 内的 `:` 不算),左属性、右值。value 延伸到**第一个 depth-0 的 `!` 或 `@`** 为止。value 可直接写 CSS 函数值(`calc` / `var` / `rgb` / `min` / `max` / `clamp` / `url` / `env` …),无需 `[]`。
+1. **声明 = `property:value` 或裸关键字。**
+   - 含 depth-0 `:` 时按**第一个 depth-0 的 `:`** 切分(`()` / `[]` 内的 `:` 不算),左属性、右值;value 延伸到**第一个 depth-0 的 `!` 或 `@`** 为止。value 可直接写 CSS 函数值(`calc` / `var` / `rgb` / `min` / `max` / `clamp` / `url` / `env` …),无需 `[]`。
+   - **不含 depth-0 `:` 的 token = 裸关键字**(值-only,由静态 rule 解析:`flex` → `display:flex`、`items-center`、`truncate`),同样可挂 `!` 与 `@cond`(`flex@md`、`hidden@max-sm`)。
 
 2. **`!important` —— 紧跟 value 的后缀 `!`。** 例:`bg:red!`、`bg:red!@hover`。与条件 NOT 靠位置区分:**value 后 `!` = important,`@` 后 `!` = NOT**(`@!disabled`)。
 
