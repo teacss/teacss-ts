@@ -89,6 +89,28 @@ defineRecipe({
 - **部件从 `part` 的 key 推断**,不单列。约定:**每个部件都要在 `part` 出现**(无基础样式写 `''`),保证推断完整、且 TS 可由 `keyof typeof part` 导出 `classPart` / 部件类型。
 - `variant` / `compoundVariants` 里的部件 key 必须是 `part` 已有的部件。
 
+### variant vs 运行时 state
+
+**分界:这个值是不是组件当 prop 传的?**
+
+- **设计 variant**(prop 驱动、封闭集合、要 TS 类型)→ 放 `variant` 字段。
+- **运行时 state**(浏览器 / 库设的,如 hover、`data-state=open`)→ **不进字段**,在 part 的 token 里用 `@` 条件写。
+
+```ts
+part: {
+  trigger: 'p:4 bg:slate-02@hover bg:slate-03@data-[state=open]',
+  //                浏览器伪类        库设的 data-state(属性条件)
+},
+variant: {
+  size: { sm: { … }, md: { … } },   // prop 驱动的设计轴
+}
+```
+
+- 伪类:`@hover` `@focus` `@disabled` `@checked`;库 data-state:`@data-[state=open]` `@aria-[expanded=true]`。
+- token 里的 state 编译后落到 `:where([data-scope][data-part][data-state=open])`,**与 variant 同族选择器**,无需新机制;跟随所在 stage 排序。
+- 好处:`VariantProps` 只含真正的 prop,不被库状态污染。
+- 你**主动传**的布尔仍是 variant(`selected: { true: { … } }`);**跨部件 / 父态驱动**(content 随 trigger 状态变)见复合组件一节。
+
 ### 内部归一化(normalize 成 block)
 
 ```ts
