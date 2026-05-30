@@ -112,13 +112,27 @@ Recipe selector = data-scope + data-part + data-variant
 User override   = className + classPart
 ```
 
-recipe 输出进 **`recipes` 层(-5)**,低于工具类的 `default` 层;再用 `:where()` 把特异性降到 0 —— **双保险确保 className/utility 能覆盖 recipe 默认值**:
+recipe 输出进 **`recipes` 层(-5)**,低于工具类的 `default` 层;再用 `:where()` 把特异性降到 0 —— **双保险确保 className/utility 能覆盖 recipe 默认值**。
+
+**三段 selector**(每个 part 一组):
 
 ```css
-:where([data-scope="button"][data-part="root"]) {}
-:where([data-scope="button"][data-part="root"][data-size="md"]) {}
-:where([data-scope="button"][data-part="root"][data-tone="primary"]) {}
+/* base —— part 基础样式 */
+:where([data-scope="button"][data-part="root"]) { … }
+/* variant —— 加单个 data-* */
+:where([data-scope="button"][data-part="root"][data-size="md"]) { … }
+/* compound —— 加多个 data-*(全部命中才生效) */
+:where([data-scope="button"][data-part="root"][data-size="sm"][data-tone="primary"]) { … }
 ```
+
+**排序(覆盖靠源序)**:所有 recipe 规则都裹 `:where()`,**特异性恒为 0**,故谁覆盖谁只看源序。发射顺序固定:
+
+```txt
+base  →  variant  →  compoundVariants
+(早)                         (晚 → 胜)
+```
+
+得到 **compound > variant > base**;同组 variant(`sm`/`md`)data 值互斥不同时命中;跨组(`size`+`tone`)都命中时按**配置里 variant 的声明顺序**发射、后者胜。`NormalizedRecipeBlock.sort` 编码此顺序。
 
 React DOM 结构:
 
