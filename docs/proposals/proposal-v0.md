@@ -103,7 +103,7 @@ bg:red@[&.is-dragging]@md
 
 1. **数值默认用原值;scale 由 rule 启用。** 默认 `value` 原样输出,**不自动补单位**(`w:50` → `width:50`)。若属性 rule 启用 scale,则 `4` = `1rem`(1 步 = `0.25rem`,`n` → `n × 0.25rem`),如 `p:4` → `padding:1rem`、`m:2` → `0.5rem`;需要 scale 的属性(如 `w`)在其 rule 里声明。
 
-2. **所有调色板颜色都必须带色阶 `01`–`12`(两位零填充),语义色(`surface` / `accent` 等)也不例外。** `bg:red-06`、`c:surface-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量经 `$` 逐字引用(`c:$color-card`,见规则 5)。
+2. **调色板颜色必须带色阶 `01`–`12`(两位零填充)。** 只提供 `red` / `blue` / `slate` 这类**具名色**(各 12 档),**不内置语义色**(`primary`/`surface` 等由使用者自行用 shortcut 或变量组织)。`bg:red-06`、`c:slate-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量经 `$` 逐字引用(`c:$color-card`,见规则 5)。
 
 3. **`/`:颜色后表透明度,其余原样。** 颜色后 `/`(0–100)= 透明度(`bg:red-06/50` = 50% 不透明度);其他位置 `/` **原样保留为 CSS 字面**(`aspect:16/9` → `aspect-ratio:16/9`、`grid-row:1/3`、字体简写 `16px/1.5`),**不做分数解释**。值侧 `/` 与条件侧关系 label 的 `/` 靠 `@` 边界区分。
 
@@ -123,10 +123,10 @@ bg:red@[&.is-dragging]@md
 ```ts
 defineConfig({
   theme: {
-    colors: {                                    // 语义色,每色都含 01–12 色阶
-      accent:  { '01': '…', /* … */ '12': '…' },
-      surface: { '01': '…', /* … */ '12': '…' },
-      text:    { '01': '…', /* … */ '12': '…' },
+    colors: {                                    // 具名色(red/blue/slate…),每色含 01–12 色阶;不内置语义色
+      red:   { '01': '…', /* … */ '12': '…' },
+      blue:  { '01': '…', /* … */ '12': '…' },
+      slate: { '01': '…', /* … */ '12': '…' },
     },
     spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
     breakpoints: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
@@ -134,7 +134,7 @@ defineConfig({
     radius: { sm: '…', md: '…' }, font: { sans: '…', mono: '…' }, shadow: { md: '…' },
   },
   modes: {                                       // 非默认模式覆盖:同样带 01–12 色阶
-    dark: { colors: { surface: { '01': '…', /* … */ '12': '…' } } },
+    dark: { colors: { slate: { '01': '…', /* … */ '12': '…' } } },
   },
   modeTrigger: 'media',   // 'media' | 'class'
   defaultMode: 'light',   // 默认模式 = theme.colors,无需在 modes 里重复
@@ -208,7 +208,7 @@ defineRecipe({
       md: { root: 'h:10 px:4 text:base', icon: 'size:4' },
     },
     tone: {
-      primary: { root: 'bg:brand-06 c:white bg:brand-07@hover' },
+      primary: { root: 'bg:blue-06 c:white bg:blue-07@hover' },
       neutral: { root: 'bg:slate-03 c:slate-12 bg:slate-04@hover' },
     },
   },
