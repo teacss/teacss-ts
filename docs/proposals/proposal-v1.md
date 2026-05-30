@@ -1,0 +1,146 @@
+# TeaCSS v1 提案
+
+## 状态
+
+Draft。v1 是建立在 **v0(原子工具语言,见 `proposal-v0.md`)** 之上的**扩展层**:复用、组件、以及在 CSS 文件里使用 TeaCSS 的能力。
+
+本文收纳:
+
+- **Shortcuts** —— 扁平 token 复用(已从 v0 迁入)。
+- **Recipes** —— 结构化组件样式(已从 v0 迁入,v1 的重点,正在讨论)。
+- **`@apply` / CSS 文件内用法**(待定)。
+- **自定义条件 / 变体**(待定)。
+
+v0 只保留原子工具语言核心;以上扩展不影响 v0 能否表达全部工具类。
+
+## Shortcuts
+
+与 UnoCSS 一致:配置里定义、**构建时展开**、引用即类名;不引入新符号。
+
+**静态**(名称 → 工具串):
+
+```ts
+shortcuts: {
+  btn: 'inline-flex items-center p:4 r:md',
+  'btn-green': 'c:white bg:green-06',
+}
+```
+
+**动态**(`[RegExp, fn]`,同动态 rule):
+
+```ts
+shortcuts: [
+  { btn: 'inline-flex items-center p:4 r:md' },
+  [/^btn-(.*)$/, ([, c]) => `bg:${c}-04 c:${c}-12 p:2 r:md`],
+]
+```
+
+用法:`<button class="btn btn-green">`。要点:
+
+- 构建时展开,非运行时;输出到 `shortcuts` 层。
+- 后定义优先级更高;shortcut 可引用其他 shortcut。
+- **`@cond` 作用于整个 shortcut**(后缀写法):`btn@hover`、`btn@dark`、`btn@>li` —— 分配到展开后的每条(同分组语义)。
+
+## Recipes
+
+**职责边界**:
+
+```txt
+Shortcuts = 扁平 token 复用(name → 一串 utilities)
+Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
+```
+
+Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种源码触发。它是 **config-driven full emit**:只要配置里定义了 recipe,就完整生成其 base / variants / compoundVariants 的 CSS,**不依赖源码扫描**(React 组件的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,无法静态扫出)。
+
+> 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe` 这种 `name → class string` 的 tuple。
+
+### 定义
+
+```ts
+defineRecipe({
+  name: 'button',
+  parts: ['root', 'icon', 'label'],
+
+  base: {
+    root: 'inline-flex items-center justify-center gap:2 r:md',
+    icon: 'shrink:0 size:4',
+    label: 'truncate',
+  },
+
+  variants: {
+    size: {
+      sm: { root: 'h:8 px:3 text:sm', icon: 'size:3' },
+      md: { root: 'h:10 px:4 text:base', icon: 'size:4' },
+    },
+    tone: {
+      primary: { root: 'bg:blue-06 c:white bg:blue-07@hover' },
+      neutral: { root: 'bg:slate-03 c:slate-12 bg:slate-04@hover' },
+    },
+  },
+
+  compoundVariants: [
+    { size: 'sm', tone: 'primary', class: { root: 'gap:1.5' } },
+  ],
+
+  defaultVariants: { size: 'md', tone: 'primary' },
+})
+```
+
+### 内部归一化(normalize 成 block)
+
+```ts
+type RecipeStage = 'base' | 'variant' | 'compound'
+
+type NormalizedRecipeBlock = {
+  recipe: string
+  part: string
+  stage: RecipeStage
+  attrs?: Record<string, string | boolean>
+  tokens: string | ExpansionValue[]
+  sort: number
+  layer: string
+}
+```
+
+### Selector:`data-scope` + `data-part` + `data-variant`
+
+```txt
+Recipe selector = data-scope + data-part + data-variant
+User override   = className + classPart
+```
+
+recipe 输出进 **`recipes` 层(-5)**,低于工具类的 `default` 层;再用 `:where()` 把特异性降到 0 —— **双保险确保 className/utility 能覆盖 recipe 默认值**:
+
+```css
+:where([data-scope="button"][data-part="root"]) {}
+:where([data-scope="button"][data-part="root"][data-size="md"]) {}
+:where([data-scope="button"][data-part="root"][data-tone="primary"]) {}
+```
+
+React DOM 结构:
+
+```tsx
+<button
+  data-scope="button"
+  data-part="root"
+  data-size={size}
+  data-tone={tone}
+  className={cn(classPart?.root, className)}
+>
+  <span data-scope="button" data-part="icon" className={classPart?.icon} />
+  <span data-scope="button" data-part="label" className={classPart?.label} />
+</button>
+```
+
+命名含义:
+
+```txt
+data-scope = 组件范围(button / card / tabs)
+data-part  = 组件部件(root / icon / label / trigger / content)
+data-*     = variant 或 state(data-size / data-tone / data-state)
+```
+
+## 待定(继续讨论)
+
+- **`@apply` / CSS 文件内用法**:在 `.css` / CSS-in-JS 里组合 token。
+- **自定义条件 / 变体**:用户定义 `@xxx`(类似 Tailwind `@custom-variant`)。
