@@ -99,7 +99,7 @@ bg:red@[&.is-dragging]@md
 
 1. **数值默认用原值;scale 由 rule 启用。** 默认 `value` 原样输出,**不自动补单位**(`w:50` → `width:50`)。若属性 rule 启用 scale,则 `4` = `1rem`(1 步 = `0.25rem`,`n` → `n × 0.25rem`),如 `p:4` → `padding:1rem`、`m:2` → `0.5rem`;需要 scale 的属性(如 `w`)在其 rule 里声明。
 
-2. **颜色走调色板,色阶 `01`–`12`(12 档,两位零填充)。** 例:`bg:red-06`、`c:slate-12`。**不带色阶的颜色默认解析为 `currentColor`**。
+2. **调色板颜色必须带色阶 `01`–`12`(两位零填充)。** `bg:red-06`、`c:slate-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`c:currentColor`、`c:transparent`、`bg:#fff` 均原样输出。
 
 3. **`/`:颜色后表透明度,其余表分数。** 颜色后 `/`(0–100)= 透明度(`bg:red-06/50` = 50% 不透明度);其他位置 `/` = 分数(`w:1/2` = 50%)。值侧 `/` 与条件侧关系 label 的 `/` 靠 `@` 边界区分。
 
@@ -119,7 +119,7 @@ bg:red@[&.is-dragging]@md
 ```ts
 defineConfig({
   theme: {
-    colors: { red: { '01': '…', /* … */ '12': '…' }, brand: '#942192' },  // 默认色板(含色阶)
+    colors: { red: { '01': '…', /* … */ '12': '…' }, brand: { '01': '…', /* … */ '12': '…' } },  // 每色含 01–12 色阶
     spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
     breakpoints: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
     containers: { sm: '24rem', md: '28rem' },    // 容器独立尺度
