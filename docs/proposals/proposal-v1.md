@@ -111,6 +111,46 @@ variant: {
 - 好处:`VariantProps` 只含真正的 prop,不被库状态污染。
 - 你**主动传**的布尔仍是 variant(`selected: { true: { … } }`);**跨部件 / 父态驱动**(content 随 trigger 状态变)见复合组件一节。
 
+### 复合组件 / 嵌套(Tabs)
+
+复合组件**不需要新字段**,现有模型即可:
+
+```ts
+defineRecipe({
+  name: 'tabs',
+  part: {                                   // ① 多部件 = 扁平 map
+    root: 'flex',
+    list: 'flex gap:1',
+    trigger: 'p:2 c:slate-11 c:slate-12@data-[state=active] bg:slate-03@hover',
+    content: 'p:4',
+  },
+  variant: {
+    orientation: {                          // ② 一个 variant 可跨多个 part
+      horizontal: { root: 'flex-row' },
+      vertical:   { root: 'flex-col', list: 'flex-col' },
+    },
+  },
+})
+```
+
+- **多部件** → `part` 扁平 map;**一个 variant 影响多部件** → variant 值本就是 `{ part: tokens }`,可同时给 `root`/`list`…。
+- **每部件自身 state** → 库(Radix/Ark)在每个 part 上设 `data-state`,在该 part 的 token 写 `@data-[state=active]`。
+- **嵌套不同组件** → 各自独立 `data-scope`,靠 scope **命名空间隔离**,互不冲突。
+- **组合**(Tabs.Trigger 同时是 Button)→ 一个元素只挂**一对** `data-scope/part`;组合靠 **DOM 嵌套或 className/shortcut**,不在一个元素叠两个 scope。
+- **跨部件 / 父态驱动**(逃生口):content 随 trigger 状态变、且库没在 content 设状态时,在 content 的 token 用 `@[…]` 引用兄弟 `[data-part=trigger][data-state=active]`。少用。
+- `recipe-extends-recipe`(跨 recipe 共享 variant)留作以后,v1 不做。
+
+### 响应式 variant
+
+**不做**:variant 值不随断点切;响应式放 **token 内的 `@md`**,或在**组件层条件切 prop**。
+
+```ts
+part: { root: 'p:2 p:4@md text:sm text:base@md' }   // 响应式在 token 内
+variant: { size: { sm: { … }, md: { … } } }          // variant 是单值,不随断点切
+```
+
+理由:响应式 variant(Panda 式 `size={{base:'sm',md:'lg'}}`)要为"每断点 × 每 variant"各发一遍规则 → **CSS 组合爆炸**,且需运行时把响应式值编码进 `data-*`;而逐属性响应式 token 已能覆盖。真要按断点切 size,在组件层 `size={isWide ? 'lg' : 'sm'}`。
+
 ### 内部归一化(normalize 成 block)
 
 ```ts
