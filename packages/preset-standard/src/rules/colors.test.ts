@@ -1,0 +1,21 @@
+import { describe } from "bun:test";
+import { assertRule } from "../testers";
+
+describe("colors (#13)", () => {
+  // palette: name-NN -> var(--color-name-NN)
+  assertRule("bg:red-06", ".bg\\:red-06{background-color:var(--color-red-06)}");
+  assertRule("c:slate-12", ".c\\:slate-12{color:var(--color-slate-12)}");
+
+  // bare color name / keyword / hex = raw CSS value
+  assertRule("c:red", ".c\\:red{color:red}");
+  assertRule("c:transparent", ".c\\:transparent{color:transparent}");
+  assertRule("c:currentColor", ".c\\:currentColor{color:currentColor}");
+  // hex passes through as a raw value (selector `#` escaping is #04's concern)
+  assertRule("c:#fff", ".c\\:#fff{color:#fff}");
+
+  // opacity after a palette color
+  assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in srgb, var(--color-red-06) 50%, transparent)}");
+
+  // unknown scale falls back to raw passthrough (red-13 is not in palette)
+  assertRule("c:red-13", ".c\\:red-13{color:red-13}");
+});
