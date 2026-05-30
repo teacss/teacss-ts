@@ -50,7 +50,7 @@ Shortcuts = 扁平 token 复用(name → 一串 utilities)
 Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
 ```
 
-Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种源码触发。它是 **config-driven full emit**:只要配置里定义了 recipe,就完整生成其 structure / variants / compoundVariants 的 CSS,**不依赖源码扫描**(React 组件的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,无法静态扫出)。
+Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种源码触发。它是 **config-driven full emit**:只要配置里定义了 recipe,就完整生成其 parts / variants / compoundVariants 的 CSS,**不依赖源码扫描**(React 组件的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,无法静态扫出)。
 
 > 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe` 这种 `name → class string` 的 tuple。
 
@@ -60,7 +60,7 @@ Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种�
 defineRecipe({
   name: 'button',
 
-  structure: {                             // structure 的 key = 部件(parts),无需单列
+  parts: {                                 // 部件 → 基础样式;key 即 part,无需单列
     root: 'inline-flex items-center justify-center gap:2 r:md',
     icon: 'shrink:0 size:4',
     label: 'truncate',
@@ -85,13 +85,13 @@ defineRecipe({
 })
 ```
 
-- **部件(parts)从 `structure` 的 key 推断**,不单列。约定:**每个部件都要在 `structure` 出现**(无基础样式写 `''`),保证推断完整、且 TS 可由 `keyof typeof structure` 导出 `classPart` / 部件类型。
-- `variants` / `compoundVariants` 里的部件 key 必须是 `structure` 已有的部件。
+- **部件从 `parts` 的 key 推断**,不单列。约定:**每个部件都要在 `parts` 出现**(无基础样式写 `''`),保证推断完整、且 TS 可由 `keyof typeof parts` 导出 `classPart` / 部件类型。
+- `variants` / `compoundVariants` 里的部件 key 必须是 `parts` 已有的部件。
 
 ### 内部归一化(normalize 成 block)
 
 ```ts
-type RecipeStage = 'structure' | 'variant' | 'compound'
+type RecipeStage = 'base' | 'variant' | 'compound'
 
 type NormalizedRecipeBlock = {
   recipe: string
