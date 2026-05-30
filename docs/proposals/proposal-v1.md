@@ -50,7 +50,7 @@ Shortcuts = 扁平 token 复用(name → 一串 utilities)
 Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
 ```
 
-Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种源码触发。它是 **config-driven full emit**:只要配置里定义了 recipe,就完整生成其 part / variants / compoundVariants 的 CSS,**不依赖源码扫描**(React 组件的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,无法静态扫出)。
+Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种源码触发。它是 **config-driven full emit**:只要配置里定义了 recipe,就完整生成其 part / variant / compoundVariants 的 CSS,**不依赖源码扫描**(React 组件的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,无法静态扫出)。
 
 > 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe` 这种 `name → class string` 的 tuple。
 
@@ -66,7 +66,7 @@ defineRecipe({
     label: 'truncate',
   },
 
-  variants: {
+  variant: {                               // 对象映射 → 单数
     size: {
       sm: { root: 'h:8 px:3 text:sm', icon: 'size:3' },
       md: { root: 'h:10 px:4 text:base', icon: 'size:4' },
@@ -77,16 +77,17 @@ defineRecipe({
     },
   },
 
-  compoundVariants: [
+  compoundVariants: [                       // 数组 → 复数
     { size: 'sm', tone: 'primary', class: { root: 'gap:1.5' } },
   ],
 
-  defaultVariants: { size: 'md', tone: 'primary' },
+  defaultVariant: { size: 'md', tone: 'primary' },  // 对象映射 → 单数
 })
 ```
 
+- **命名反映形态**:单数 = 对象映射(`part` / `variant` / `defaultVariant`),复数 = 数组(`compoundVariants`)。
 - **部件从 `part` 的 key 推断**,不单列。约定:**每个部件都要在 `part` 出现**(无基础样式写 `''`),保证推断完整、且 TS 可由 `keyof typeof part` 导出 `classPart` / 部件类型。
-- `variants` / `compoundVariants` 里的部件 key 必须是 `part` 已有的部件。
+- `variant` / `compoundVariants` 里的部件 key 必须是 `part` 已有的部件。
 
 ### 内部归一化(normalize 成 block)
 
