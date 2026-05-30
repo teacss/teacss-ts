@@ -81,12 +81,11 @@ defineRecipe({
   compoundVariants: [                       // 数组 → 复数
     { size: 'sm', tone: 'primary', class: { root: 'gap:1.5' } },
   ],
-
-  defaultVariant: { size: 'md', tone: 'primary' },  // 对象映射 → 单数
 })
 ```
 
-- **命名反映形态**:单数 = 对象映射(`part` / `variant` / `defaultVariant`),复数 = 数组(`compoundVariants`)。
+- **命名反映形态**:单数 = 对象映射(`part` / `variant`),复数 = 数组(`compoundVariants`)。
+- **不设 `defaultVariant`**:默认值由组件自身的 prop 默认值决定(如 `function Button({ size = 'md' })`),recipe 只描述样式。
 - **部件从 `part` 的 key 推断**,不单列。约定:**每个部件都要在 `part` 出现**(无基础样式写 `''`),保证推断完整、且 TS 可由 `keyof typeof part` 导出 `classPart` / 部件类型。
 - `variant` / `compoundVariants` 里的部件 key 必须是 `part` 已有的部件。
 
