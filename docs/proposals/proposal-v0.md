@@ -103,14 +103,14 @@ bg:red@[&.is-dragging]@md
 
 1. **数值默认用原值;scale 由 rule 启用。** 默认 `value` 原样输出,**不自动补单位**(`w:50` → `width:50`)。若属性 rule 启用 scale,则 `4` = `1rem`(1 步 = `0.25rem`,`n` → `n × 0.25rem`),如 `p:4` → `padding:1rem`、`m:2` → `0.5rem`;需要 scale 的属性(如 `w`)在其 rule 里声明。
 
-2. **调色板颜色必须带色阶 `01`–`12`(两位零填充)。** `bg:red-06`、`c:slate-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`c:currentColor`、`c:transparent`、`bg:#fff` 均原样输出。
+2. **调色板颜色必须带色阶 `01`–`12`(两位零填充)。** `bg:red-06`、`c:slate-12` → 查调色板(`var(--color-red-06)`)。**不带色阶的裸名 = CSS 原始值**(即值规则 1):`c:red` → `color:red`、`c:currentColor`、`c:transparent`、`bg:#fff` 均原样输出。无色阶的**语义色**不属调色板,作为 CSS 变量用 `$` 逐字引用(`c:$color-card`,见规则 5)。
 
 3. **`/`:颜色后表透明度,其余原样。** 颜色后 `/`(0–100)= 透明度(`bg:red-06/50` = 50% 不透明度);其他位置 `/` **原样保留为 CSS 字面**(`aspect:16/9` → `aspect-ratio:16/9`、`grid-row:1/3`、字体简写 `16px/1.5`),**不做分数解释**。值侧 `/` 与条件侧关系 label 的 `/` 靠 `@` 边界区分。
 
 4. **负值写在值里:`m:-4`**(= `margin:-1rem`)。负号属于值;**不支持** `-m:4`(属性侧不带符号),与 `property:value` 分离一致。
 
-5. **主题变量用 `$`(引用 / 定义靠位置区分)。**
-   - **值侧 = 引用**:`m:$gap` → `margin:var(--gap)`。
+5. **主题变量用 `$`(逐字引用 / 定义,靠位置区分)。**
+   - **值侧 = 逐字引用**(写变量**全名**):`m:$gap` → `margin:var(--gap)`、`c:$color-card-red` → `color:var(--color-card-red)`。`$` **不做命名空间映射**;要用调色板色走短写 `bg:red-06`(规则 2),两条路径独立。
    - **属性侧 = 定义**:`$size:2.5rem` → `--size:2.5rem`;可带条件,如 `$size:2.5rem@dark`(暗色下定义该变量)。
    - 组合模式条件即得"该模式下的变量值":`m:$gap@dark`(暗)、`m:$gap@light`(亮)。CSS 变量按模式级联,各模式作用域内 `$gap` 自动解析为该模式的值;不带模式则跟随当前模式。
 
@@ -139,7 +139,7 @@ defineConfig({
 
 要点:
 
-- **token = CSS 变量**(Tailwind v4 式):每个 token 编译成命名空间 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),既驱动工具(`bg:red-06` → `var(--color-red-06)`),又可经 `$name` → `var(--name)` 直接引用(值规则 5)。
+- **token = CSS 变量**(Tailwind v4 式):每个 token 编译成命名空间 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性 rule 驱动工具(`bg:red-06` → `var(--color-red-06)`)。**`$` 为逐字引用**(写变量全名,如 `$color-red-06` → `var(--color-red-06)`、`$gap` → `var(--gap)`);它与调色板短写 `name-NN` 是两条独立路径,不互相映射。
 - **合并默认,所有类别一致**:`theme` 与默认主题**深合并**(含 breakpoints,不像 UnoCSS 给它开特例);整类替换用显式重置(`{ $reset: true, … }`)。
 - **模式(Master 式)**:`theme.colors` 是**默认模式(`defaultMode`)的色板**;`modes` 只声明**非默认模式**的颜色覆盖(如 `dark`,同样可含色阶 01–12),默认模式不必在 `modes` 里重复。编译成 `:root` + `@media (prefers-color-scheme)` / `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发。模式感知 `$var` / 颜色因此随模式自动切换。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色色阶 `01`–`12`。
