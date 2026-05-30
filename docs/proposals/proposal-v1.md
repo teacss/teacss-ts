@@ -70,22 +70,33 @@ defineRecipe({
   },
 
   variant: {                               // 对象映射 → 单数
-    size: {
+    size: {                                // 跨多 part → 对象
       sm: { root: 'h:8 px:3 text:sm', icon: 'size:3' },
       md: { root: 'h:10 px:4 text:base', icon: 'size:4' },
     },
-    tone: {
-      primary: { root: 'bg:blue-06 c:white bg:blue-07@hover' },
-      neutral: { root: 'bg:slate-03 c:slate-12 bg:slate-04@hover' },
+    tone: {                                // 只动 root → 字符串(= { root })
+      primary: 'bg:blue-06 c:white bg:blue-07@hover',
+      neutral: 'bg:slate-03 c:slate-12 bg:slate-04@hover',
     },
   },
 
-  compoundVariants: [                       // 数组 → 复数;每项 { when 匹配, then 样式 }
-    { when: { size: 'sm', tone: 'primary' }, then: { root: 'gap:1.5' } },
+  compoundVariants: [                       // { when 匹配, then 样式 }
+    { when: { size: 'sm', tone: 'primary' }, then: 'gap:1.5' },   // 字符串 = { root }
   ],
 })
 ```
 
+单 part recipe 可整体免 part 键:
+
+```ts
+defineRecipe({
+  name: 'badge',
+  part: 'inline-flex px:2 r:full text:xs',                  // 字符串 = { root }
+  variant: { tone: { red: 'bg:red-03 c:red-11', green: 'bg:green-03 c:green-11' } },
+})
+```
+
+- **字符串简写**:凡需"`{ part: tokens }` 映射"处(`part` base、`variant` 取值、compound `then`),**裸字符串 = `{ root: <string> }`**(`root` 为主部件)。只动 root 时免写 `root:`;单 part recipe 整体免 part 键。
 - **命名反映形态**:单数 = 对象映射(`part` / `variant`),复数 = 数组(`compoundVariants`)。
 - **不设 `defaultVariant`**:默认值由组件自身的 prop 默认值决定(`function Button({ size = 'md' })`),recipe 只描述样式。
 - **部件从 `part` 的 key 推断**,不单列;每个部件都要在 `part` 出现(无基础样式写 `''`),便于 TS 由 `keyof typeof part` 导出部件类型。
