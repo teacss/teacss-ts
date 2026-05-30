@@ -41,7 +41,8 @@ content:[""]@>li::after
 
 1. **声明 = `property:value` 或裸关键字。**
    - 含 depth-0 `:` 时按**第一个 depth-0 的 `:`** 切分(`()` / `[]` 内的 `:` 不算),左属性、右值;value 延伸到**第一个 depth-0 的 `!` 或 `@`** 为止。value 可直接写 CSS 函数值(`calc` / `var` / `rgb` / `min` / `max` / `clamp` / `url` / `env` …),无需 `[]`。
-   - **不含 depth-0 `:` 的 token = 裸关键字**(值-only,由静态 rule 解析:`flex` → `display:flex`、`items-center`、`truncate`),同样可挂 `!` 与 `@cond`(`flex@md`、`hidden@max-sm`)。
+   - **不含 depth-0 `:` 的 token = 裸关键字**(值-only,由静态 rule 解析:`flex` → `display:flex`、`items-center`),同样可挂 `!` 与 `@cond`(`flex@md`、`hidden@max-sm`)。
+   - 一个 token(`property:value` 或关键字)的 rule **可输出多条声明 / 整段机制 CSS**(如 `truncate`、`sr-only`);`!` 与 `@cond` 作用于**整段输出**,故 `sr-only@hover`、`truncate@md` 合法。
 
 2. **`!important` —— 紧跟 value 的后缀 `!`。** 例:`bg:red!`、`bg:red!@hover`。与条件 NOT 靠位置区分:**value 后 `!` = important,`@` 后 `!` = NOT**(`@!disabled`)。
 
@@ -165,6 +166,7 @@ rules: [
 ```
 
 - 函数收到 `[match, ctx]`,`ctx` 含 `theme` 等;CSS 属性用连字符写法(`font-weight`)。
+- rule 可返回**多条声明**(对象多键)、二维数组(浏览器 fallback)、改选择器(子元素如 `space-x`)、或**整段 raw CSS**(如 `@keyframes`、`sr-only` 机制块);token 的 `@cond` / `!` 作用于该 rule 的**整段输出**。
 - 后定义的 rule 优先级更高;相同 CSS body 的 token 自动合并;动态规则组内按字母序排。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在 rule / preset 里定义**,不属于本文语法。
 
