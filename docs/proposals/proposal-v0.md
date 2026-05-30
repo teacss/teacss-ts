@@ -11,16 +11,16 @@ Draft。本文**只记录已确认的规则**;讨论中尚未定的想法不写�
 - 声明永远是 `property:value` —— **`:` 只做属性/值分隔这一件事**。
 - 修饰沿固定顺序尾随,各用专属符号,职责互不重叠:
   **important(`!`)→ 目标(哪个元素)→ 伪元素(哪个盒子)→ 条件(什么情况)**。
-- 另有两个跨声明能力:**分组 `{}`**(局部 DRY)与 **Shortcuts**(命名复用),都只是展开糖。
+- 另有跨声明能力:**分组 `{}`**(局部 DRY)、**Shortcuts**(扁平 token 复用)、**Recipes**(结构化组件样式)。
 
 ## Token 形态
 
 ```txt
-property:value[!] [target] [::pseudo] [@cond(&cond)*]
+property:value[!][target][::pseudo](@cond)*
 ```
 
 - `target` = `>sel` | `_sel` | `+sel` | `~sel`(可接 `*` 通配)。
-- 从左到右 **"主体 → 修饰"**;`[]` 为可选槽,均不嵌套;**token 内无空格**。
+- 一个 token 可尾随**多个** `@cond`;从左到右 **"主体 → 修饰"**;`[]` 为可选槽,均不嵌套;**token 内无空格**。
 
 ```txt
 bg:red
@@ -29,14 +29,17 @@ w:calc(100%-1rem)
 bg:red>li
 p:2_*
 c:var(--brand)@dark
-bg:red!>li::after@hover&md
+bg:red@hover@md@dark
+bg:red@hover@!disabled
+bg:red!>li::after@hover@md
+bg:red@[&.is-dragging]@md
 ```
 
 ## 结构规则
 
 1. **声明 `property:value`。** 按**第一个 depth-0 的 `:`** 切分(`()` / `[]` 内的 `:` 不算),左属性、右值。value 可直接写 CSS 函数值(`calc` / `var` / `rgb` / `min` / `max` / `clamp` / `url` / `env` …),无需 `[]`。
 
-2. **`!important` —— 紧跟 value 的后缀 `!`。** 例:`bg:red!`、`bg:red!>li`。与条件 NOT 靠位置区分:**value 后 `!` = important,条件前 `!`(`@` / `&` 后)= NOT**。
+2. **`!important` —— 紧跟 value 的后缀 `!`。** 例:`bg:red!`、`bg:red!>li`。与条件 NOT 靠位置区分:**value 后 `!` = important,条件前 `!`(`@` 后)= NOT**。
 
 3. **目标轴 —— 改"作用到哪个元素"。** 紧跟 `value[!]`:
    - `>` 子、`_` 后代、`+` 相邻兄弟、`~` 后续兄弟;`>*` 所有子、`_*` 所有后代;复杂目标进 `[]`。例:`bg:red>li`、`p:2_*`、`c:gray>[li.active]`。
@@ -45,16 +48,17 @@ bg:red!>li::after@hover&md
 4. **伪元素 `::pseudo` —— 改"哪个生成盒子"。** 例:`bg:red::after`。`::` 是独立词元,不与单冒号冲突;每个 token 至多一个伪元素。
 
 5. **条件 `@cond` —— 改"什么情况下生效"。**
-   - 多条件用 `&` 连接,**恒为 AND**(全部成立才生效),顺序无关:`@hover&md&dark`。
-   - 条件前缀 `!` = NOT(`@!disabled`、`@hover&!disabled`)。**不提供 OR**,"或"拆成多个 token。
-   - **视口断点(mobile-first)**:`@sm`…`@2xl` = min-width ≥;`@max-sm`…`@max-2xl` = max-width <;区间 `@sm&max-lg`;任意值 `@min-[600px]` / `@max-[600px]`。不使用 `<` / `>`。
+   - 一个 token 可尾随**多个** `@cond`,**恒为 AND**(全部成立才生效),顺序无关:`@hover@md@dark`。
+   - 条件前缀 `!` = NOT(`@!disabled`、`@hover@!disabled`)。**不提供 OR**,"或"拆成多个 token。
+   - **`&` 不再作为条件连接符**;`&` 仅保留在 `[]` 任意选择器内表示 CSS 当前元素(`@[&.is-dragging]@md`)。
+   - **视口断点(mobile-first)**:`@sm`…`@2xl` = min-width ≥;`@max-sm`…`@max-2xl` = max-width <;区间叠两个条件 `@sm@max-lg`;任意值 `@min-[600px]` / `@max-[600px]`。不使用 `<` / `>`。
    - **容器查询**:加 `container-` 前缀,与视口同构 —— `@container-sm`、`@container-max-sm`、`@container-min-[475px]`,命名容器复用 `/label`(`@container-sm/sidebar`)。**裸 `@sm` = 视口,`@container-*` = 容器**。建立容器用普通声明(`container-type:inline-size`、`container-name:sidebar`);容器尺寸 token 由 preset 定义。
    - 层级由引擎规范化:媒体类 → `@media`,伪类 / 关系 → 选择器。
 
 6. **原文区 `()` 与 `[]` —— 内部按字面,不参与符号解析。**
    - 操作符只在**原文区之外(depth 0)**生效。
    - `()` = CSS 函数:`_` 保持字面(`var(--my_var)`),`calc` 运算符空格由引擎补全。
-   - `[]` = 任意值 / 任意选择器:**`_` 表空格**、`\_` 表字面下划线(`border:[1px_solid_red]`);如 `content:[""]`、`@has-[.active]`。
+   - `[]` = 任意值 / 任意选择器:**`_` 表空格**、`\_` 表字面下划线(`border:[1px_solid_red]`、`m:[1rem_2rem]`);如 `content:[""]`、`@has-[.active]`。**不使用 `|` 表空格**(避免与 OR 心智、CSS selector namespace、未来扩展冲突)。
    - 值里需**字面的操作符字符**(`@` `&` `!` `::` `/` 等)时,用 `[]` 包裹。
 
 7. **分组 `{decl;decl;…}` —— 局部 DRY,纯展开。**
@@ -64,7 +68,7 @@ bg:red!>li::after@hover&md
 
 ## 条件词汇
 
-条件名**沿用 Tailwind 变体名**,前缀改 `@`、多条件用 `&` 叠、否定用前缀 `!`(对应 Tailwind 的 `not-*`)。
+条件名**沿用 Tailwind 变体名**,前缀改 `@`、多条件**重复 `@`**、否定用前缀 `!`(对应 Tailwind 的 `not-*`)。
 
 | 类别 | 示例 |
 | --- | --- |
@@ -80,7 +84,7 @@ bg:red!>li::after@hover&md
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
 | 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` `@supports-[…]` |
-| 任意 | 选择器:`@[&.is-dragging]`;at-rule 用 **`at-` 前缀**:`@[at-media(...)]`、`@[at-supports(...)]`(`at-` 代替内层 `@`,引擎还原为 `@media` / `@supports`) |
+| 任意 | 选择器:`@[&.is-dragging]`(`&` = 当前元素);at-rule 用 **`at-` 前缀**:`@[at-media(...)]`、`@[at-supports(...)]`(`at-` 代替内层 `@`,引擎还原为 `@media` / `@supports`) |
 
 **不走 `@` 平移的例外**:
 
@@ -160,6 +164,105 @@ shortcuts: [
 - 后定义优先级更高;shortcut 可引用其他 shortcut。
 - **条件 / 目标作用于整个 shortcut**(后缀写法):`btn@hover`、`btn@dark`、`btn>li` —— 修饰分配到展开后的每条(同分组语义)。
 
+## Recipes
+
+**职责边界**:
+
+```txt
+Shortcuts = 扁平 token 复用(name → 一串 utilities)
+Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
+```
+
+Recipe **不是** flat shortcut,也**不再**用 `data-recipe="button"` 这种源码触发。它是 **config-driven full emit**:只要配置里定义了 recipe,就完整生成其 base / variants / compoundVariants 的 CSS,**不依赖源码扫描**(React 组件的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,无法静态扫出)。
+
+> 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe` 这种 `name → class string` 的 tuple。
+
+### 定义
+
+```ts
+defineRecipe({
+  name: 'button',
+  parts: ['root', 'icon', 'label'],
+
+  base: {
+    root: 'inline-flex items-center justify-center gap:2 r:md',
+    icon: 'shrink:0 size:4',
+    label: 'truncate',
+  },
+
+  variants: {
+    size: {
+      sm: { root: 'h:8 px:3 text:sm', icon: 'size:3' },
+      md: { root: 'h:10 px:4 text:base', icon: 'size:4' },
+    },
+    tone: {
+      primary: { root: 'bg:brand-06 c:white bg:brand-07@hover' },
+      neutral: { root: 'bg:slate-03 c:slate-12 bg:slate-04@hover' },
+    },
+  },
+
+  compoundVariants: [
+    { size: 'sm', tone: 'primary', class: { root: 'gap:1.5' } },
+  ],
+
+  defaultVariants: { size: 'md', tone: 'primary' },
+})
+```
+
+### 内部归一化(normalize 成 block)
+
+```ts
+type RecipeStage = 'base' | 'variant' | 'compound'
+
+type NormalizedRecipeBlock = {
+  recipe: string
+  part: string
+  stage: RecipeStage
+  attrs?: Record<string, string | boolean>
+  tokens: string | ExpansionValue[]
+  sort: number
+  layer: string
+}
+```
+
+### Selector:`data-scope` + `data-part` + `data-variant`
+
+```txt
+Recipe selector = data-scope + data-part + data-variant
+User override   = className + classPart
+```
+
+生成 CSS 默认用 `:where()` **降低优先级**(便于用户用 className 覆盖):
+
+```css
+:where([data-scope="button"][data-part="root"]) {}
+:where([data-scope="button"][data-part="root"][data-size="md"]) {}
+:where([data-scope="button"][data-part="root"][data-tone="primary"]) {}
+```
+
+React DOM 结构:
+
+```tsx
+<button
+  data-scope="button"
+  data-part="root"
+  data-size={size}
+  data-tone={tone}
+  className={cn(classPart?.root, className)}
+>
+  <span data-scope="button" data-part="icon" className={classPart?.icon} />
+  <span data-scope="button" data-part="label" className={classPart?.label} />
+</button>
+```
+
+命名含义:
+
+```txt
+data-scope = 组件范围(button / card / tabs)
+data-part  = 组件部件(root / icon / label / trigger / content)
+data-*     = variant 或 state(data-size / data-tone / data-state)
+```
+
 ## Rules
 
 规则定义"token → CSS",**与 UnoCSS 对齐**(matcher 用 TeaCSS 语法):
@@ -197,8 +300,8 @@ layers: { components: -1, default: 1, utilities: 2 }
 | `!` | value 后缀 = `!important`;条件前缀 = NOT |
 | `> _ + ~` | 目标轴(子 / 后代 / 相邻兄弟 / 后续兄弟);`*` 通配 |
 | `::` | 伪元素(目标盒子) |
-| `@` | 条件标记 |
-| `&` | 条件 AND(恒为与) |
+| `@` | 条件标记(多条件重复 `@`,恒 AND) |
+| `&` | 仅 `[]` 内 = CSS 当前元素选择器(非 TeaCSS 操作符) |
 | `$` | 主题变量引用(值侧) |
 | `/` | 颜色后 = 透明度(0–100);其余 = 分数 |
 | `{ ; }` | 多声明分组(`;` 分隔,尾随修饰分配到每条) |
