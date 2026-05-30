@@ -41,7 +41,19 @@ export function isObject(item: any): item is Record<string, any> {
 }
 
 /**
- * Deep merge two objects
+ * Marker key on a patch object that forces a full replacement of the
+ * corresponding original value instead of a deep merge (proposal-v0 §主题:
+ * "整类替换用显式重置 `{ $reset: true, … }`"). The marker is stripped from output.
+ */
+export const RESET_KEY = "$reset";
+
+/**
+ * Deep merge two objects.
+ *
+ * A patch object whose own `$reset` is truthy is treated as a *replacement*: the
+ * original value at that position is discarded and the patch (minus the `$reset`
+ * marker) is used as-is. This applies recursively, so a single theme category can
+ * opt out of deep-merging (`theme.colors = { $reset: true, … }`).
  */
 export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = false): T {
   const o = original as any;
@@ -52,14 +64,43 @@ export function mergeDeep<T>(original: T, patch: DeepPartial<T>, mergeArray = fa
     else return [...p] as any;
   }
 
+  // `$reset: true` on the patch → replace, don't merge. Strip the marker.
+  if (isObject(p) && p[RESET_KEY]) {
+    const { [RESET_KEY]: _omit, ...rest } = p;
+    return stripReset(rest) as any;
+  }
+
   const output = { ...o };
   if (isObject(o) && isObject(p)) {
     Object.keys(p).forEach((key) => {
-      if ((isObject(o[key]) && isObject(p[key])) || (Array.isArray(o[key]) && Array.isArray(p[key]))) output[key] = mergeDeep(o[key], p[key], mergeArray);
-      else Object.assign(output, { [key]: p[key] });
+      if (key === RESET_KEY) return;
+      const pv = p[key];
+      // A nested value carrying its own `$reset` replaces rather than merges.
+      if (isObject(pv) && pv[RESET_KEY]) {
+        const { [RESET_KEY]: _omit, ...rest } = pv;
+        output[key] = stripReset(rest);
+      } else if ((isObject(o[key]) && isObject(pv)) || (Array.isArray(o[key]) && Array.isArray(pv))) {
+        output[key] = mergeDeep(o[key], pv, mergeArray);
+      } else {
+        output[key] = pv;
+      }
     });
   }
   return output;
+}
+
+/** Recursively drop any `$reset` markers from a replacement subtree. */
+function stripReset(value: any): any {
+  if (Array.isArray(value)) return value.map(stripReset);
+  if (isObject(value)) {
+    const out: any = {};
+    for (const key of Object.keys(value)) {
+      if (key === RESET_KEY) continue;
+      out[key] = stripReset(value[key]);
+    }
+    return out;
+  }
+  return value;
 }
 
 export function clone<T>(val: T): T {
