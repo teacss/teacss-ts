@@ -58,7 +58,8 @@ content:[""]@>li::after
      | `!` | NOT | `@!disabled` |
      | 字母 | 具名条件(伪类 / 媒体 / 关系 / 断点 / at-rule) | `@hover`、`@md`、`@group-hover`、`@media(...)` |
 
-   - **多个 `@` 恒为 AND、顺序无关**(`@hover@md@dark`);**不提供 OR**,"或"拆成多个 token。
+   - **多个 `@` 语义上恒为 AND**;**不提供 OR**,"或"拆成多个 token。
+   - **规范书写顺序(selector-first)**:① 目标/元素选择器(`@>li` `@_svg` `@.cls` `@[…]` `@::after`)→ ② 状态/关系(`@hover` `@checked` `@group-hover`)→ ③ 媒体/环境(`@md` `@dark` `@supports(…)` `@container-*`)。即 `rotate:90@_svg@group-hover@md`。书写顺序 ≈ CSS 嵌套(**选择器在里、at-rule 在外**),读作"改谁 → 何种状态 → 何种环境"。
    - **被样式元素 = 选择器最右**:`@>li` 落在 li、`@hover`/`@.is-dragging` 落在自己。**状态落目标**写进同段:`@>li:hover`(li 自己 hover),而非 `@>li@hover`(= 自己 hover 时的子 li)。跨元素(父态 → 子)用 `@group-*` / `@peer-*`。
    - **断点(mobile-first)**:`@sm`…`@2xl`(min-width ≥)、`@max-sm`…`@max-2xl`(max-width <)、区间叠两条 `@sm@max-lg`、任意 `@min-[600px]` / `@max-[600px]`。不用 `<` / `>`。
    - **容器查询**:`container-` 前缀 —— `@container-sm`、`@container-max-sm`、`@container-min-[475px]`、命名 `@container-sm/sidebar`;**裸 `@sm` = 视口,`@container-*` = 容器**。

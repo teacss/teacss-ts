@@ -219,7 +219,7 @@
 
 ## Variants / 条件(状态 & 响应式)
 
-Tailwind 前缀 `xxx:` → TeaCSS **后缀 `@xxx`**;多个**重复 `@`**(恒 AND);否定用前缀 `!`。
+Tailwind 前缀 `xxx:` → TeaCSS **后缀 `@xxx`**;多个**重复 `@`**(恒 AND);否定用前缀 `!`。**规范顺序 selector-first**:目标/元素选择器(`@_svg` `@>li` `@.cls` `@::`)→ 状态/关系(`@hover` `@group-hover`)→ 媒体/环境(`@md` `@dark`)。
 
 | Tailwind | TeaCSS |
 | --- | --- |
@@ -260,7 +260,7 @@ Tailwind:  dark:lg:grid-cols-4
 TeaCSS:    grid-cols:4@lg@dark
 
 Tailwind:  group-hover:[&_svg]:rotate-90
-TeaCSS:    rotate:90@group-hover@_svg
+TeaCSS:    rotate:90@_svg@group-hover          # selector-first:目标 @_svg 在前
 ```
 
 ---
