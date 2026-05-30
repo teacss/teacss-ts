@@ -1,3 +1,10 @@
 {
-  "extends": ["@devjskit/biome-config"]
+  "extends": ["@devjskit/biome-config"],
+  "linter": {
+    "rules": {
+      "suspicious": {
+        "noThenProperty": "off"
+      }
+    }
+  }
 }
