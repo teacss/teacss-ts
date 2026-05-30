@@ -1,0 +1,273 @@
+# Tailwind v4 → TeaCSS 对照表
+
+把 Tailwind v4 的工具类逐族映射到 TeaCSS 写法(见 `proposals/proposal-v0.md`)。
+
+## 约定
+
+- **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**值-only 关键字**(`flex`/`block`/`italic`)两边同名。
+- **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
+- **颜色**:Tailwind 色阶 `50–950` → TeaCSS **`01–12`**(非 1:1;`500 ≈ 06`、`950 ≈ 12`)。`bg-red-500` → `bg:red-06`。透明度 `/n`:`bg-red-500/50` → `bg:red-06/50`。
+- **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
+- **负值**:`-mt-4` → `mt:-4`。
+- **important**:`!p-4` / `p-4!` → `p:4!`。
+- **变体/状态**:`hover:` `md:` `dark:` → 后缀 `@hover` `@md` `@dark`(见末节)。
+- 别名(`p`/`bg`/`c`/`r`…)由 preset 定义;下表采用常用约定。
+
+---
+
+## Layout
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `aspect-square` / `aspect-video` / `aspect-[16/9]` | `aspect:square` / `aspect:video` / `aspect:16/9` |
+| `columns-3` / `columns-[10rem]` | `columns:3` / `columns:[10rem]` |
+| `break-after-page` / `break-before-*` / `break-inside-avoid` | `break-after:page` / `break-before:*` / `break-inside:avoid` |
+| `box-border` / `box-content` | `box:border` / `box:content`(或关键字 `box-border`) |
+| `block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `contents` `table` `hidden` `flow-root` | 同名关键字 |
+| `float-left` / `float-right` / `float-none` | `float:left` / `float:right` / `float:none` |
+| `clear-both` | `clear:both` |
+| `isolate` / `isolation-auto` | `isolate` / `isolation:auto` |
+| `object-cover` / `object-center` / `object-[...]` | `object:cover` / `object:center` / `object:[...]` |
+| `overflow-auto` / `overflow-x-hidden` / `overflow-clip` | `overflow:auto` / `overflow-x:hidden` / `overflow:clip` |
+| `overscroll-contain` | `overscroll:contain` |
+| `static` `fixed` `absolute` `relative` `sticky` | 同名关键字 |
+| `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `top:0` `inset-x:4` `bottom:-2` `left:1/2` |
+| `visible` / `invisible` / `collapse` | 同名关键字 |
+| `z-10` / `z-auto` / `z-[100]` | `z:10` / `z:auto` / `z:100` |
+
+## Flexbox & Grid
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `basis-1/2` / `basis-64` | `basis:1/2` / `basis:64` |
+| `flex-row` `flex-col` `flex-row-reverse` | `flex-row` `flex-col` `flex-row-reverse`(关键字) |
+| `flex-wrap` / `flex-nowrap` | `flex-wrap` / `flex-nowrap` |
+| `flex-1` / `flex-auto` / `flex-none` / `flex-[2_2_0%]` | `flex:1` / `flex:auto` / `flex:none` / `flex:[2_2_0%]` |
+| `grow` / `grow-0` / `shrink` / `shrink-0` | `grow` / `grow:0` / `shrink` / `shrink:0` |
+| `order-1` / `order-first` / `order-last` | `order:1` / `order:first` / `order:last` |
+| `grid-cols-3` / `grid-cols-[1fr_2fr]` | `grid-cols:3` / `grid-cols:[1fr_2fr]` |
+| `col-span-2` / `col-start-1` / `col-end-3` / `col-auto` | `col-span:2` / `col-start:1` / `col-end:3` / `col:auto` |
+| `grid-rows-4` / `row-span-2` | `grid-rows:4` / `row-span:2` |
+| `grid-flow-row-dense` | `grid-flow:row-dense` |
+| `auto-cols-fr` / `auto-rows-min` | `auto-cols:fr` / `auto-rows:min` |
+| `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
+| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-center` `justify-between` `justify-items:start` `justify-self:end` |
+| `items-center` `content-center` `self-start` | `items-center` `content-center` `self-start`(关键字) |
+| `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |
+
+## Spacing
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `px:4` `py:2` `pt:1` `ps:3` `pe:3` |
+| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `mx:auto` `mt:-2` `ms:4` |
+| `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
+
+## Sizing
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `w-4` `w-full` `w-1/2` `w-screen` `w-[50vw]` | `w:4` `w:full` `w:1/2` `w:screen` `w:[50vw]` |
+| `min-w-0` `max-w-md` `max-w-prose` | `min-w:0` `max-w:md` `max-w:prose` |
+| `h-4` `h-full` `h-dvh` | `h:4` `h:full` `h:dvh` |
+| `min-h-screen` `max-h-96` | `min-h:screen` `max-h:96` |
+| `size-4` `size-full` | `size:4` `size:full` |
+
+## Typography
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `font-sans` `font-mono` `font-[Inter]` | `font:sans` `font:mono` `font:[Inter]` |
+| `text-sm` `text-lg` `text-[15px]` | `text:sm` `text:lg` `text:[15px]`(font-size + line-height) |
+| `font-bold` `font-medium` `font-[550]` | `font:bold` `font:medium` `font:[550]`(weight) |
+| `italic` / `not-italic` | `italic` / `not-italic` |
+| `antialiased` / `subpixel-antialiased` | 同名关键字 |
+| `tracking-wide` / `tracking-[.1em]` | `tracking:wide` / `tracking:[.1em]` |
+| `leading-tight` / `leading-6` | `leading:tight` / `leading:6` |
+| `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
+| `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
+| `text-red-500` `text-[#333]` | `c:red-06` `c:[#333]` |
+| `underline` `line-through` `no-underline` `overline` | 同名关键字 |
+| `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration:red-06` / `decoration:2` / `decoration:wavy` |
+| `underline-offset-4` | `underline-offset:4` |
+| `uppercase` `lowercase` `capitalize` `normal-case` | 同名关键字 |
+| `truncate` / `text-ellipsis` / `text-clip` | `truncate`(关键字,多声明) / `text-ellipsis` / `text-clip` |
+| `text-wrap` `text-nowrap` `text-balance` `text-pretty` | 同名关键字 |
+| `indent-4` | `indent:4` |
+| `align-middle` / `align-[4px]` | `align:middle` / `align:[4px]` |
+| `whitespace-nowrap` `whitespace-pre` | `whitespace:nowrap` `whitespace:pre` |
+| `break-words` `break-all` `break-keep` | `break-words` `break-all` `break-keep` |
+| `wrap-anywhere` `wrap-break-word`(v4.1) | 同名关键字 |
+| `hyphens-auto` | `hyphens:auto` |
+| `content-['x']` / `content-none` | `content:['x']` / `content:none` |
+| `list-disc` `list-inside` `list-image-[url(...)]` | `list:disc` `list:inside` `list-image:[url(...)]` |
+
+## Backgrounds
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `bg-red-500` `bg-[#fff]` `bg-red-500/40` | `bg:red-06` `bg:[#fff]` `bg:red-06/40` |
+| `bg-transparent` `bg-current` `bg-white` | `bg:transparent` `bg:current` `bg:white`(裸名 = CSS 原值) |
+| `bg-fixed` `bg-local` `bg-scroll` | `bg-attach:fixed` …(或关键字) |
+| `bg-clip-text` `bg-clip-border` | `bg-clip:text` `bg-clip:border` |
+| `bg-center` `bg-[center_top]` | `bg-position:center` `bg-position:[center_top]` |
+| `bg-no-repeat` `bg-repeat-x` | `bg-repeat:no-repeat` `bg-repeat:repeat-x` |
+| `bg-cover` `bg-contain` `bg-[length:200px]` | `bg-size:cover` `bg-size:contain` `bg-size:[200px]` |
+| `bg-[url(/x.png)]` | `bg:[url(/x.png)]` |
+| `bg-linear-to-r` / `bg-radial` / `bg-conic` | `bg-linear:to-r` / `bg-radial` / `bg-conic` |
+| `from-blue-500` `via-50%` `to-red-500` | `from:blue-06` `via:50%` `to:red-06`(rule 协调渐变变量) |
+
+## Borders
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | `r:DEFAULT` `r:md` `rt:lg` `r:[6px]` |
+| `border` `border-2` `border-x` `border-[3px]` | `border:1` `border:2` `border-x:1` `border:[3px]` |
+| `border-red-500` `border-[#333]` | `border:red-06` `border:[#333]` |
+| `border-solid` `border-dashed` `border-none` | `border:solid` `border:dashed` `border:none` |
+| `outline` `outline-2` `outline-hidden` | `outline:1` `outline:2` `outline:hidden` |
+| `outline-red-500` `outline-offset-2` `outline-dashed` | `outline:red-06` `outline-offset:2` `outline:dashed` |
+| `divide-x` `divide-y-2` `divide-red-500` `divide-dashed` | `divide-x:1` `divide-y:2` `divide:red-06` `divide:dashed`(rule 输出子选择器) |
+
+## Effects
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `shadow` `shadow-md` `shadow-none` `shadow-[...]` | `shadow:DEFAULT` `shadow:md` `shadow:none` `shadow:[...]` |
+| `shadow-red-500/50` (彩色阴影) | `shadow:red-06/50` |
+| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring:1` `ring:2` `ring:red-06` `ring:inset`(rule 协调变量) |
+| `text-shadow-sm`(v4.1) | `text-shadow:sm` |
+| `opacity-50` `opacity-[.67]` | `opacity:50` `opacity:[.67]` |
+| `mix-blend-multiply` `bg-blend-overlay` | `mix-blend:multiply` `bg-blend:overlay` |
+| `mask-...`(v4.1) | `mask-*:...`(rule) |
+
+## Filters & Backdrop
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `blur` `blur-sm` `blur-[2px]` | `blur:DEFAULT` `blur:sm` `blur:[2px]`(→ filter,rule 协调) |
+| `brightness-50` `contrast-125` `saturate-150` | `brightness:50` `contrast:125` `saturate:150` |
+| `grayscale` `invert` `sepia` `hue-rotate-90` | `grayscale` `invert` `sepia` `hue-rotate:90` |
+| `drop-shadow-md` | `drop-shadow:md` |
+| `backdrop-blur-sm` `backdrop-brightness-50` | `backdrop-blur:sm` `backdrop-brightness:50` |
+
+## Tables
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `border-collapse` / `border-separate` | `border-collapse` / `border-separate` |
+| `border-spacing-2` | `border-spacing:2` |
+| `table-auto` / `table-fixed` | `table:auto` / `table:fixed` |
+| `caption-top` | `caption:top` |
+
+## Transitions & Animation
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `transition` `transition-colors` `transition-none` | `transition:DEFAULT` `transition:colors` `transition:none` |
+| `duration-200` `duration-[120ms]` | `duration:200` `duration:[120ms]` |
+| `ease-in-out` `ease-[...]` | `ease:in-out` `ease:[...]` |
+| `delay-150` | `delay:150` |
+| `animate-spin` `animate-pulse` `animate-none` `animate-[...]` | `animate:spin` `animate:pulse` `animate:none` `animate:[...]`(rule 发 `@keyframes`) |
+
+## Transforms
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `scale-110` `scale-x-50` `scale-[1.7]` | `scale:110` `scale-x:50` `scale:[1.7]`(rule 协调 transform 变量) |
+| `rotate-45` `-rotate-12` | `rotate:45` `rotate:-12` |
+| `translate-x-4` `-translate-y-1/2` | `translate-x:4` `translate-y:-1/2` |
+| `skew-x-6` | `skew-x:6` |
+| `transform-gpu` `transform-none` | `transform:gpu` `transform:none` |
+| `origin-center` `origin-top-left` | `origin:center` `origin:top-left` |
+| `perspective-near` `perspective-[800px]` | `perspective:near` `perspective:[800px]` |
+| `backface-hidden` `transform-3d` | `backface:hidden` `transform-style:3d` |
+
+## Interactivity
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `accent-red-500` `caret-blue-500` | `accent:red-06` `caret:blue-06` |
+| `appearance-none` | `appearance:none` |
+| `color-scheme-dark`(若有) / `scheme-*` | `color-scheme:dark` |
+| `cursor-pointer` `cursor-[grab]` | `cursor:pointer` `cursor:[grab]` |
+| `field-sizing-content` | `field-sizing:content` |
+| `pointer-events-none` | `pointer-events:none` |
+| `resize` `resize-none` `resize-y` | `resize` `resize:none` `resize:y` |
+| `scroll-auto` `scroll-smooth` | `scroll:auto` `scroll:smooth` |
+| `scroll-m-4` `scroll-p-2` | `scroll-m:4` `scroll-p:2` |
+| `snap-x` `snap-mandatory` `snap-center` `snap-always` | `snap:x` `snap:mandatory` `snap-align:center` `snap-stop:always` |
+| `touch-pan-x` `touch-none` | `touch:pan-x` `touch:none` |
+| `select-none` `select-text` | `select:none` `select:text` |
+| `will-change-transform` | `will-change:transform` |
+
+## SVG
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `fill-red-500` `fill-none` | `fill:red-06` `fill:none` |
+| `stroke-blue-500` `stroke-2` | `stroke:blue-06` `stroke:2` |
+
+## Accessibility
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `sr-only` / `not-sr-only` | `sr-only` / `not-sr-only`(关键字,rule 输出机制块;可 `sr-only@focus`) |
+| `forced-color-adjust-auto` | `forced-color-adjust:auto` |
+
+---
+
+## Variants / 条件(状态 & 响应式)
+
+Tailwind 前缀 `xxx:` → TeaCSS **后缀 `@xxx`**;多个**重复 `@`**(恒 AND);否定用前缀 `!`。
+
+| Tailwind | TeaCSS |
+| --- | --- |
+| `hover:` `focus:` `focus-visible:` `active:` `visited:` `target:` | `@hover` `@focus` `@focus-visible` `@active` `@visited` `@target` |
+| `first:` `last:` `odd:` `even:` `only:` `empty:` | `@first` `@last` `@odd` `@even` `@only` `@empty` |
+| `nth-3:` `nth-[2n+1]:` | `@nth-[3]` `@nth-[2n+1]` |
+| `disabled:` `checked:` `required:` `invalid:` `read-only:` `indeterminate:` | `@disabled` `@checked` `@required` `@invalid` `@read-only` `@indeterminate` |
+| `open:` `inert:` | `@open` `@inert` |
+| `before:` `after:` `placeholder:` `selection:` `marker:` `file:` `backdrop:` | `@::before` `@::after` `@::placeholder` `@::selection` `@::marker` `@::file-selector-button` `@::backdrop` |
+| `first-letter:` `first-line:` | `@::first-letter` `@::first-line` |
+| `*:`(直接子) `**:`(后代) | `@>*` `@_*` |
+| `[&_p]:` `[&>svg]:` `[&.is-open]:` | `@[_p]` / `@_p`、`@[>svg]` / `@>svg`、`@.is-open` |
+| `group-hover:` `group-hover/name:` `group-has-[...]:` | `@group-hover` `@group-hover/name` `@group-has-[...]` |
+| `peer-checked:` `peer-focus/name:` | `@peer-checked` `@peer-focus/name` |
+| `in-focus:`(隐式父态) | `@in-focus` |
+| `has-[...]:` `not-hover:` `not-[...]:` | `@has-[...]` `@!hover` `@![...]` |
+| `aria-checked:` `aria-[sort=asc]:` | `@aria-checked` `@aria-[sort=asc]` |
+| `data-active:` `data-[state=open]:` | `@data-active` `@data-[state=open]` |
+| `rtl:` `ltr:` | `@rtl` `@ltr` |
+| `dark:` (+ v4 自定义) | `@dark`(`@light` 同理) |
+| `motion-reduce:` `motion-safe:` `contrast-more:` `forced-colors:` `inverted-colors:` | `@motion-reduce` `@motion-safe` `@contrast-more` `@forced-colors` `@inverted-colors` |
+| `pointer-coarse:` `pointer-fine:` `any-pointer-*:` | `@pointer-coarse` `@pointer-fine` `@any-pointer-*` |
+| `portrait:` `landscape:` `print:` `noscript:` `starting:` | `@portrait` `@landscape` `@print` `@noscript` `@starting` |
+| `sm:` `md:` `lg:` `xl:` `2xl:` | `@sm` `@md` `@lg` `@xl` `@2xl` |
+| `max-sm:` `max-md:` | `@max-sm` `@max-md` |
+| `min-[600px]:` `max-[960px]:` | `@min-[600px]` `@max-[960px]` |
+| `@sm:`(容器) `@max-md:` `@md/name:` | `@container-sm` `@container-max-md` `@container-sm/name` |
+| `@min-[475px]:`(容器) | `@container-min-[475px]` |
+| `supports-[display:grid]:` `[@media(...)]:` | `@supports(display:grid)` `@media(...)` |
+| 叠加 `dark:md:hover:` | `@dark@md@hover`(顺序无关) |
+
+**对应示例**:
+```txt
+Tailwind:  md:hover:bg-red-500/50
+TeaCSS:    bg:red-06/50@hover@md
+
+Tailwind:  dark:lg:grid-cols-4
+TeaCSS:    grid-cols:4@lg@dark
+
+Tailwind:  group-hover:[&_svg]:rotate-90
+TeaCSS:    rotate:90@group-hover@_svg
+```
+
+---
+
+## 说明
+
+- 颜色色阶 `50–950 → 01–12` 非线性 1:1,需在 preset 的调色板里给出对应值。
+- 凡 Tailwind 用"自定义属性协调"的族(渐变 `from/via/to`、`ring`、`shadow` 叠加、`filter`/`backdrop`、`transform`),TeaCSS 都靠 **rule** 实现(token 写法已给出),输出多声明 / 协调变量;语法层无障碍。
+- 别名(`p`/`bg`/`c`/`r`/`text`/`font`…)与是否启用 scale、`/` 是否解析分数,均由 preset 的 rule 决定;本表用常用约定。
+- 完整语法规则见 `proposals/proposal-v0.md`。
