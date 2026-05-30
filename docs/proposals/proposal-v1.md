@@ -80,8 +80,8 @@ defineRecipe({
     },
   },
 
-  compoundVariants: [                       // 数组 → 复数
-    { size: 'sm', tone: 'primary', class: { root: 'gap:1.5' } },
+  compoundVariants: [                       // 数组 → 复数;每项 { when 匹配, then 样式 }
+    { when: { size: 'sm', tone: 'primary' }, then: { root: 'gap:1.5' } },
   ],
 })
 ```
@@ -89,7 +89,8 @@ defineRecipe({
 - **命名反映形态**:单数 = 对象映射(`part` / `variant`),复数 = 数组(`compoundVariants`)。
 - **不设 `defaultVariant`**:默认值由组件自身的 prop 默认值决定(`function Button({ size = 'md' })`),recipe 只描述样式。
 - **部件从 `part` 的 key 推断**,不单列;每个部件都要在 `part` 出现(无基础样式写 `''`),便于 TS 由 `keyof typeof part` 导出部件类型。
-- `variant` / `compoundVariants` 里的部件 key 必须是 `part` 已有的部件。
+- **`compoundVariants` 每项 = `{ when: 匹配, then: { part: tokens } }`**(读作"when…then…"):`when` 的键是 variant 组名、`then` 的键是 part。匹配与样式分开,无 `class` 保留键之争。
+- `variant` 取值与 `then` 里的部件 key 必须是 `part` 已有的部件。
 - **variant 组名编译成 `data-<name>`,禁用 `scope` / `part` / `state`**(会与结构属性 `data-scope`/`data-part` 及库的运行时 `data-state` 撞名)。
 
 ### CSS 产出:selector 与排序
