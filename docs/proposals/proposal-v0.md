@@ -55,6 +55,7 @@ bg:red!>li::after@hover&md
    - 操作符只在**原文区之外(depth 0)**生效。
    - `()` = CSS 函数:`_` 保持字面(`var(--my_var)`),`calc` 运算符空格由引擎补全。
    - `[]` = 任意值 / 任意选择器:**`_` 表空格**、`\_` 表字面下划线(`border:[1px_solid_red]`);如 `content:[""]`、`@has-[.active]`。
+   - 值里需**字面的操作符字符**(`@` `&` `!` `::` `/` 等)时,用 `[]` 包裹。
 
 7. **分组 `{decl;decl;…}` —— 局部 DRY,纯展开。**
    - `{}` 内多条声明用 `;` 分隔,每条是 `property:value[!]`。
@@ -79,7 +80,7 @@ bg:red!>li::after@hover&md
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
 | 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@pointer-coarse` `@portrait` `@print` `@starting` `@supports-[…]` |
-| 任意 | `@[&.is-dragging]`(任意选择器,`[]` 原文) |
+| 任意 | 选择器:`@[&.is-dragging]`;at-rule 用 **`at-` 前缀**:`@[at-media(...)]`、`@[at-supports(...)]`(`at-` 代替内层 `@`,引擎还原为 `@media` / `@supports`) |
 
 **不走 `@` 平移的例外**:
 
@@ -90,16 +91,18 @@ bg:red!>li::after@hover&md
 
 ## 值
 
-1. **数值默认用原值;scale 由 rule 启用。** 默认 `value` 原样输出;若属性 rule 启用 scale,则 `4` = `1rem`(1 步 = `0.25rem`,`n` → `n × 0.25rem`),如 `p:4` → `padding:1rem`、`m:2` → `0.5rem`。
+1. **数值默认用原值;scale 由 rule 启用。** 默认 `value` 原样输出,**不自动补单位**(`w:50` → `width:50`)。若属性 rule 启用 scale,则 `4` = `1rem`(1 步 = `0.25rem`,`n` → `n × 0.25rem`),如 `p:4` → `padding:1rem`、`m:2` → `0.5rem`;需要 scale 的属性(如 `w`)在其 rule 里声明。
 
-2. **颜色走调色板,色阶 `01`–`12`(12 档,两位零填充)。** 例:`bg:red-06`、`c:slate-12`。
+2. **颜色走调色板,色阶 `01`–`12`(12 档,两位零填充)。** 例:`bg:red-06`、`c:slate-12`。**不带色阶的颜色默认解析为 `currentColor`**。
 
-3. **透明度用 `/`(0–100)。** `bg:red/50` = 50% 不透明度,`bg:red-06/50`。值侧 `/`(透明度)与条件侧关系 label 的 `/` 靠 `@` 边界区分。
+3. **`/`:颜色后表透明度,其余表分数。** 颜色后 `/`(0–100)= 透明度(`bg:red-06/50` = 50% 不透明度);其他位置 `/` = 分数(`w:1/2` = 50%)。值侧 `/` 与条件侧关系 label 的 `/` 靠 `@` 边界区分。
 
 4. **负值写在值里:`m:-4`**(= `margin:-1rem`)。负号属于值;**不支持** `-m:4`(属性侧不带符号),与 `property:value` 分离一致。
 
 5. **主题变量用 `$`:`m:$gap`** → `margin:var(--gap)`。`$name` 引用主题变量(映射到 CSS 自定义属性)。
    - 组合模式条件即得"该模式下的变量值":`m:$gap@dark`(暗)、`m:$gap@light`(亮)。CSS 变量按模式级联,各模式作用域内 `$gap` 自动解析为该模式的值;不带模式则跟随当前模式。
+
+6. **多值只能走 `[]`,没有裸多值。** 多值 shorthand 用 `[]` + `_`(原文区):`m:[1rem_2rem]`、`border:[1px_solid_red]`;**不支持裸多值**(`m:4 8` / `m:4|8`)。`[]` 内按原文,scale 不生效,需写明单位。
 
 ## Shortcuts
 
@@ -129,6 +132,35 @@ shortcuts: [
 - 后定义优先级更高;shortcut 可引用其他 shortcut。
 - **条件 / 目标作用于整个 shortcut**(后缀写法):`btn@hover`、`btn@dark`、`btn>li` —— 修饰分配到展开后的每条(同分组语义)。
 
+## Rules
+
+规则定义"token → CSS",**与 UnoCSS 对齐**(matcher 用 TeaCSS 语法):
+
+```ts
+rules: [
+  // 静态:token → CSS
+  ['flex', { display: 'flex' }],
+  // 动态:正则 + 函数(match, ctx)
+  [/^p:(.+)$/, ([, v], { theme }) => ({ padding: theme.scale(v) })],
+]
+```
+
+- 函数收到 `[match, ctx]`,`ctx` 含 `theme` 等;CSS 属性用连字符写法(`font-weight`)。
+- 后定义的 rule 优先级更高;相同 CSS body 的 token 自动合并;动态规则组内按字母序排。
+- **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在 rule / preset 里定义**,不属于本文语法。
+
+## 层级与覆盖
+
+**与 UnoCSS 对齐**:
+
+```ts
+layers: { components: -1, default: 1, utilities: 2 }
+```
+
+- 输出按 layer order 升序;未指定的 rule 进 `default` 层,shortcuts 进 `shortcuts` 层。
+- 同层内:覆盖靠源序 + 排序(更靠后者胜);`!`(important)最高优先。
+- 可选输出为原生 CSS `@layer`(`outputToCssLayers`)。
+
 ## 符号职责
 
 | 符号 | 职责 |
@@ -140,6 +172,6 @@ shortcuts: [
 | `@` | 条件标记 |
 | `&` | 条件 AND(恒为与) |
 | `$` | 主题变量引用(值侧) |
-| `/` | 颜色透明度(值侧,0–100) |
+| `/` | 颜色后 = 透明度(0–100);其余 = 分数 |
 | `{ ; }` | 多声明分组(`;` 分隔,尾随修饰分配到每条) |
 | `()` `[]` | 原文区(`()` 函数 / `[]` 任意值 · 选择器) |
