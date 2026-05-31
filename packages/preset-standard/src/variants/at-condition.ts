@@ -5,7 +5,7 @@ import type { Theme } from "../types";
 
 /**
  * Bridge the `@` condition axis (#02–#11) into the live generator (integration
- * for #18 / recipes).
+ * for #18).
  *
  * The core `@` primitives (`parseClassToken` / `resolveConditions`) are pure and
  * were not wired to `matchVariants`. This variant connects them: when a token
