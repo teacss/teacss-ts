@@ -106,7 +106,7 @@ describe("recipe generator emit (#20–#23)", () => {
         },
       ],
     });
-    const css = (await gen.generate("", { preflights: false, minify: true })).getLayer("recipes");
+    const css = (await gen.generate("", { preflights: false, minify: true })).getLayer("recipes") ?? "";
     expect(css.indexOf("background-color:blue")).toBeLessThan(css.indexOf("background-color:navy"));
   });
 
