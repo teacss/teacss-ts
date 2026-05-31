@@ -7,7 +7,7 @@ Draft。v1 是 **v0(原子工具语言,见 `proposal-v0.md`)** 之上的扩展�
 **本文已定**:
 
 - **Shortcuts** —— 扁平 token 复用(编译成同名 class,对齐 UnoCSS)。
-- **Recipes** —— 结构化组件样式(config-driven;默认 full-emit,支持组件级按需 opt-in)。
+- **Recipes** —— 结构化组件样式(config-driven;**默认组件级按需**,无信号源时回退全量,可关闭)。
 
 **不在 v1 范围**:Recipes 的 React 运行时 helper(props → `data-*`)与 `VariantProps` 类型生成。v1 只定义 **CSS 产出 + DOM 数据属性契约**;运行时另议。
 
@@ -55,7 +55,7 @@ Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
 
 Recipe 是 **config-driven**:配置里定义了 recipe,其 `part` / `variant` / `compoundVariants` 的 CSS **完整成组生成**——一个 recipe 一旦被产出,就输出它的全部 variant,**绝不按 variant 值裁剪**(React 的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,静态扫不到具体值,裁了会在运行时切 prop 时缺样式)。
 
-**默认 full-emit;支持组件级按需(opt-in)。** 默认下,配置里的每个 recipe 一律全量输出(零配置、最稳)。但**「整个组件用没用到」是静态可判定的**(不同于 variant 值),因此 v1 额外提供**组件级按需构建**:开启后,只有判定为「被使用」的 recipe 才产出(且仍是全 variant 成组产出)。粒度严格限定在**组件级**,不下探到 variant 级。详见 §按需构建。
+**默认组件级按需。** 因为**「整个组件用没用到」是静态可判定的**(不同于 variant 值),v1 **默认**按组件裁剪:只有判定为「被使用」的 recipe 才产出(仍是全 variant 成组产出)。粒度严格限定在**组件级**,不下探到 variant 级。**安全回退**:当配置里没有任何可用的「使用」信号源时(纯引擎、未接集成层),不裁剪、退回全量——「拿不准 = 产出」,避免误删导致漏样式;因此默认按需在裸引擎下等价于 full-emit,接上集成层后自动开始裁剪、升级无感。可经 `recipesOnDemand: false` 关闭。详见 §按需构建。
 
 > 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe`(`name → class string`)。
 
@@ -194,9 +194,10 @@ variant: { size: { sm: { … }, md: { … } } }          // variant 是单值
 
 因此裁剪**只在组件级生效**:一个 recipe 一旦判定「被使用」,就**全 variant 成组产出**(与 full-emit 一致);判定「未使用」则整个 recipe 跳过。**绝不下探到 variant 级。**
 
-**形态(opt-in,默认仍 full-emit):**
+**形态(默认开启,可关闭):**
 
-- 全局开关 `recipesOnDemand: true`,或 per-recipe `onDemand: true`。不开 → 维持默认全量(零配置、向后兼容)。
+- 全局默认 `recipesOnDemand: true`(按需);设 `recipesOnDemand: false` 全局退回全量。per-recipe `onDemand: false` 让单个 recipe 始终全量(如 critical / above-the-fold 组件)。
+- **无信号源时的回退(关键安全语义)**:按需只在「有可用使用信号」时真正裁剪;若配置中没有任何使用信号源(未接 `data-scope` extractor / import 图),则视为「全部拿不准」→ 全量产出。这保证「默认按需」永不因缺信号而漏样式。
 - **判定信号**(满足其一即视为「被使用」):
   1. 源码扫描集合中出现该 recipe 的 `data-scope="<name>"`(复用 §消费契约的既有 DOM 约定,无需新语法);
   2. 显式声明(safelist 式「强制包含」逃生口,应对扫不到的动态场景);
