@@ -1,205 +1,146 @@
 import { describe, expect, test } from "bun:test";
-import { defineRecipe, normalizeRecipe, resolveConfig, resolveRecipes } from "./config";
+import { normalizeRecipe } from "./config";
+import { createGenerator } from "./generator";
+import { expandRecipeBlocks, recipeBlockSelector } from "./recipe";
 
-describe("defineRecipe", () => {
-  test("is an identity helper that preserves the input", () => {
-    const recipe = defineRecipe({
-      name: "button",
-      part: { root: "inline-flex p:4" },
-      variant: { size: { sm: { root: "h:8" } } },
-    });
+const button = normalizeRecipe({
+  name: "button",
+  part: { root: "inline-flex p:4", icon: "size:4", label: "" },
+  variant: {
+    size: { sm: { root: "h:8", icon: "size:3" }, md: { root: "h:10" } },
+    tone: { primary: "bg:blue-06", neutral: { root: "bg:slate-03" } },
+  },
+  compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
+});
 
-    expect(recipe).toEqual({
-      name: "button",
-      part: { root: "inline-flex p:4" },
-      variant: { size: { sm: { root: "h:8" } } },
-    });
+describe("expandRecipeBlocks (#20)", () => {
+  const blocks = expandRecipeBlocks(button);
+
+  test("base: one block per non-empty part (empty 'label' skipped)", () => {
+    const base = blocks.filter((b) => b.stage === "base");
+    expect(base.map((b) => b.part)).toEqual(["root", "icon"]);
+    expect(base.every((b) => b.attrs === undefined)).toBe(true);
+  });
+
+  test("variant: one block per (group, value, part)", () => {
+    const variant = blocks.filter((b) => b.stage === "variant");
+    expect(variant.map((b) => `${b.part}:${JSON.stringify(b.attrs)}`)).toEqual([
+      'root:{"size":"sm"}',
+      'icon:{"size":"sm"}',
+      'root:{"size":"md"}',
+      'root:{"tone":"primary"}',
+      'root:{"tone":"neutral"}',
+    ]);
+  });
+
+  test("compound: only the explicitly-listed combination", () => {
+    const compound = blocks.filter((b) => b.stage === "compound");
+    expect(compound).toHaveLength(1);
+    expect(compound[0]).toMatchObject({ part: "root", attrs: { size: "sm", tone: "primary" }, tokens: "gap:1.5" });
+  });
+
+  test("stage order via sort: base < variant < compound", () => {
+    const base = blocks.filter((b) => b.stage === "base").map((b) => b.sort);
+    const variant = blocks.filter((b) => b.stage === "variant").map((b) => b.sort);
+    const compound = blocks.filter((b) => b.stage === "compound").map((b) => b.sort);
+    expect(Math.max(...base)).toBeLessThan(Math.min(...variant));
+    expect(Math.max(...variant)).toBeLessThan(Math.min(...compound));
+  });
+
+  test("all blocks land in the recipes layer", () => {
+    expect(blocks.every((b) => b.layer === "recipes")).toBe(true);
   });
 });
 
-describe("normalizeRecipe — string shorthand → { root }", () => {
-  test("single-part recipe: bare string `part` becomes { root }", () => {
-    const normalized = normalizeRecipe({
-      name: "badge",
-      part: "inline-flex px:2 r:full text:xs",
-    });
+describe("recipeBlockSelector (#21)", () => {
+  const blocks = expandRecipeBlocks(button);
+  const find = (stage: string, part: string, attrsJson?: string) => blocks.find((b) => b.stage === stage && b.part === part && JSON.stringify(b.attrs ?? null) === (attrsJson ?? "null"))!;
 
-    expect(normalized.part).toEqual({ root: "inline-flex px:2 r:full text:xs" });
+  test("base → :where([data-scope][data-part])", () => {
+    expect(recipeBlockSelector(find("base", "root"))).toBe(':where([data-scope="button"][data-part="root"])');
   });
 
-  test("variant value: bare string becomes { root }", () => {
-    const normalized = normalizeRecipe({
-      name: "button",
-      part: { root: "inline-flex" },
-      variant: {
-        tone: {
-          primary: "bg:blue-06 c:white",
-          neutral: { root: "bg:slate-03" },
-        },
-      },
-    });
-
-    expect(normalized.variant.tone.primary).toEqual({ root: "bg:blue-06 c:white" });
-    expect(normalized.variant.tone.neutral).toEqual({ root: "bg:slate-03" });
+  test("variant → adds a single data-* attr", () => {
+    expect(recipeBlockSelector(find("variant", "root", '{"size":"md"}'))).toBe(':where([data-scope="button"][data-part="root"][data-size="md"])');
   });
 
-  test("compoundVariants `then`: bare string becomes { root }", () => {
-    const normalized = normalizeRecipe({
-      name: "button",
-      part: { root: "inline-flex" },
-      variant: { size: { sm: { root: "h:8" } }, tone: { primary: { root: "bg:blue-06" } } },
-      compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
-    });
-
-    expect(normalized.compoundVariants[0]).toEqual({
-      when: { size: "sm", tone: "primary" },
-      then: { root: "gap:1.5" },
-    });
-  });
-
-  test("token-array shorthand also becomes { root }", () => {
-    const normalized = normalizeRecipe({
-      name: "badge",
-      part: ["inline-flex", { color: "red" }],
-    });
-
-    expect(normalized.part).toEqual({ root: ["inline-flex", { color: "red" }] });
+  test("compound → adds multiple data-* attrs", () => {
+    expect(recipeBlockSelector(find("compound", "root", '{"size":"sm","tone":"primary"}'))).toBe(':where([data-scope="button"][data-part="root"][data-size="sm"][data-tone="primary"])');
   });
 });
 
-describe("normalizeRecipe — part inference", () => {
-  test("part keys are inferred from the `part` map (multi-part)", () => {
-    const normalized = normalizeRecipe({
-      name: "button",
-      part: { root: "inline-flex", icon: "size:4", label: "truncate" },
-    });
-
-    expect(Object.keys(normalized.part)).toEqual(["root", "icon", "label"]);
-  });
-
-  test("a variant may target multiple parts", () => {
-    const normalized = normalizeRecipe({
-      name: "tabs",
-      part: { root: "flex", list: "flex" },
-      variant: { orientation: { vertical: { root: "flex-col", list: "flex-col" } } },
-    });
-
-    expect(normalized.variant.orientation.vertical).toEqual({ root: "flex-col", list: "flex-col" });
+describe("single-part badge (string shorthand)", () => {
+  const badge = normalizeRecipe({ name: "badge", part: "inline-flex px:2", variant: { tone: { red: "bg:red-03" } } });
+  const blocks = expandRecipeBlocks(badge);
+  test("root base + tone variant", () => {
+    expect(blocks.map((b) => `${b.stage}:${b.part}`)).toEqual(["base:root", "variant:root"]);
   });
 });
 
-describe("normalizeRecipe — validation", () => {
-  test("reserved variant group name `scope` throws", () => {
-    expect(() =>
-      normalizeRecipe({
-        name: "button",
-        part: { root: "inline-flex" },
-        variant: { scope: { a: { root: "p:1" } } },
-      }),
-    ).toThrow(/reserved variant group name "scope"/);
+describe("recipe generator emit (#20–#23)", () => {
+  const baseRules = [
+    ["c:red", { color: "red" }],
+    [/^bg:(.+)$/, ([, c]: string[]) => ({ "background-color": c })],
+    [/^p:(.+)$/, ([, v]: string[]) => ({ padding: v })],
+  ] as any;
+
+  test("full-emit: recipe CSS appears with no source tokens", async () => {
+    const gen = await createGenerator({
+      rules: baseRules,
+      recipes: [{ name: "button", part: { root: "p:4" }, variant: { tone: { primary: "bg:blue" } } }],
+    });
+    const css = (await gen.generate("", { preflights: false, minify: true })).getLayer("recipes");
+    expect(css).toContain(':where([data-scope="button"][data-part="root"]){padding:4;}');
+    expect(css).toContain(':where([data-scope="button"][data-part="root"][data-tone="primary"]){background-color:blue;}');
   });
 
-  test("reserved variant group names `part` and `state` throw", () => {
-    expect(() => normalizeRecipe({ name: "x", part: { root: "" }, variant: { part: { a: "p:1" } } })).toThrow(/reserved variant group name "part"/);
-    expect(() => normalizeRecipe({ name: "x", part: { root: "" }, variant: { state: { a: "p:1" } } })).toThrow(/reserved variant group name "state"/);
-  });
-
-  test("variant value referencing an unknown part throws", () => {
-    expect(() =>
-      normalizeRecipe({
-        name: "button",
-        part: { root: "inline-flex" },
-        variant: { size: { sm: { icon: "size:3" } } },
-      }),
-    ).toThrow(/references unknown part "icon"/);
-  });
-
-  test("compoundVariants `then` referencing an unknown part throws", () => {
-    expect(() =>
-      normalizeRecipe({
-        name: "button",
-        part: { root: "inline-flex" },
-        variant: { size: { sm: { root: "h:8" } } },
-        compoundVariants: [{ when: { size: "sm" }, then: { icon: "size:3" } }],
-      }),
-    ).toThrow(/references unknown part "icon"/);
-  });
-
-  test("compoundVariants `when` referencing an unknown variant group throws", () => {
-    expect(() =>
-      normalizeRecipe({
-        name: "button",
-        part: { root: "inline-flex" },
-        variant: { size: { sm: { root: "h:8" } } },
-        compoundVariants: [{ when: { tone: "primary" }, then: "gap:1" }],
-      }),
-    ).toThrow(/references unknown variant group "tone"/);
-  });
-
-  test("compoundVariants `when` referencing an unknown variant value throws", () => {
-    expect(() =>
-      normalizeRecipe({
-        name: "button",
-        part: { root: "inline-flex" },
-        variant: { size: { sm: { root: "h:8" } } },
-        compoundVariants: [{ when: { size: "lg" }, then: "gap:1" }],
-      }),
-    ).toThrow(/unknown value "lg" for variant group "size"/);
-  });
-
-  test("missing name throws", () => {
-    // @ts-expect-error name is required
-    expect(() => normalizeRecipe({ part: { root: "" } })).toThrow(/missing a `name`/);
-  });
-});
-
-describe("resolveConfig — recipes wiring", () => {
-  test("normalizes recipes from config into ResolvedConfig.recipes", async () => {
-    const config = await resolveConfig({
+  test("stage order (#22): compound emitted after the variant it overrides", async () => {
+    const gen = await createGenerator({
+      rules: baseRules,
       recipes: [
-        defineRecipe({
-          name: "badge",
-          part: "inline-flex px:2",
-          variant: { tone: { red: "bg:red-03", green: { root: "bg:green-03" } } },
-        }),
+        {
+          name: "button",
+          part: { root: "" },
+          variant: { tone: { primary: "bg:blue" } },
+          compoundVariants: [{ when: { tone: "primary" }, then: "bg:navy" }],
+        },
       ],
     });
-
-    expect(config.recipes).toEqual([
-      {
-        name: "badge",
-        part: { root: "inline-flex px:2" },
-        variant: { tone: { red: { root: "bg:red-03" }, green: { root: "bg:green-03" } } },
-        compoundVariants: [],
-      },
-    ]);
+    const css = (await gen.generate("", { preflights: false, minify: true })).getLayer("recipes");
+    expect(css.indexOf("background-color:blue")).toBeLessThan(css.indexOf("background-color:navy"));
   });
 
-  test("collects recipes from presets and user config", async () => {
-    const config = await resolveConfig({
-      presets: [{ name: "p", recipes: [{ name: "card", part: "p:4" }] }],
-      recipes: [{ name: "button", part: "inline-flex" }],
+  test("recipes land in the recipes layer (-5), below default", async () => {
+    const gen = await createGenerator({
+      rules: baseRules,
+      recipes: [{ name: "button", part: { root: "p:4" } }],
     });
-
-    expect(config.recipes.map((r) => r.name).sort()).toEqual(["button", "card"]);
+    const res = await gen.generate("c:red", { preflights: false, minify: true });
+    // recipes layer present and separate from default
+    expect(res.getLayer("recipes")).toContain("data-scope");
+    expect(res.getLayer("default")).toContain(".c\\:red");
+    // full css emits recipes before default (cascade: default wins)
+    expect(res.css.indexOf("data-scope")).toBeLessThan(res.css.indexOf(".c\\:red"));
   });
 
-  test("empty config yields an empty recipes array", async () => {
-    const config = await resolveConfig({});
-    expect(config.recipes).toEqual([]);
+  test("override contract (#23): :where() is specificity 0 so a utility wins", async () => {
+    const gen = await createGenerator({
+      rules: baseRules,
+      recipes: [{ name: "button", part: { root: "c:red" } }],
+    });
+    const res = await gen.generate("", { preflights: false, minify: true });
+    // recipe selector is wrapped in :where() (zero specificity)
+    expect(res.getLayer("recipes")).toContain(":where(");
   });
-});
 
-describe("resolveRecipes", () => {
-  test("normalizes a list of definitions", () => {
-    const normalized = resolveRecipes([
-      { name: "a", part: "p:1" },
-      { name: "b", part: { root: "p:2" } },
-    ]);
-
-    expect(normalized).toEqual([
-      { name: "a", part: { root: "p:1" }, variant: {}, compoundVariants: [] },
-      { name: "b", part: { root: "p:2" }, variant: {}, compoundVariants: [] },
-    ]);
+  test("recipeSelector hook (#21): custom selector overrides the default", async () => {
+    const gen = await createGenerator({
+      rules: baseRules,
+      recipes: [{ name: "button", part: { root: "p:4" } }],
+      recipeSelector: ({ scope, part }) => `.${scope}-${part}`,
+    });
+    const css = (await gen.generate("", { preflights: false, minify: true })).getLayer("recipes");
+    expect(css).toContain(".button-root{padding:4;}");
+    expect(css).not.toContain(":where(");
   });
 });

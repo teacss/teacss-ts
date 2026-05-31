@@ -358,6 +358,16 @@ export interface NormalizedRecipeBlock {
   layer: string;
 }
 
+/** Input to the {@link RecipeSelector} hook: a block's scope (recipe), part, and data-* attrs. */
+export interface RecipeSelectorInput {
+  scope: string;
+  part: string;
+  attrs?: Record<string, string | boolean>;
+}
+
+/** Hook to build a recipe block's selector (#21). Default: `:where([data-scope][data-part][data-*])`. */
+export type RecipeSelector = (block: RecipeSelectorInput) => string;
+
 export type FilterPattern = ReadonlyArray<string | RegExp> | string | RegExp | null;
 
 export interface Preflight<Theme extends object = object> {
