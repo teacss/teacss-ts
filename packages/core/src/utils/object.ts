@@ -42,8 +42,9 @@ export function isObject(item: any): item is Record<string, any> {
 
 /**
  * Marker key on a patch object that forces a full replacement of the
- * corresponding original value instead of a deep merge (proposal-v0 §主题:
- * "整类替换用显式重置 `{ $reset: true, … }`"). The marker is stripped from output.
+ * corresponding original value instead of a deep merge (proposal-v0 §Theme:
+ * "replace an entire category with an explicit reset `{ $reset: true, … }`").
+ * The marker is stripped from output.
  */
 export const RESET_KEY = "$reset";
 
