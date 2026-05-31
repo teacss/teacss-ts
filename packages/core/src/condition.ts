@@ -147,7 +147,7 @@ export interface ResolveConditionsResult {
  * Anything left over is returned in `unresolved` (it stays unresolved until a
  * feature registers a hook for it).
  *
- * Enforces "at most one pseudo-element per token" (proposal-v0 §结构规则 3).
+ * Enforces "at most one pseudo-element per token" (proposal-v0 §Structure Rules 3).
  */
 export function resolveConditions(conditions: ParsedCondition[], resolvers: ConditionResolver[] = []): ResolveConditionsResult {
   const ctx: ConditionResolveContext = { conditions };
