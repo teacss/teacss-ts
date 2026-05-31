@@ -1,0 +1,48 @@
+import { describe, expect, test } from "bun:test";
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "../index";
+
+/** Generate just the preflights layer for a token. */
+async function preflightCss(themeOverride?: object) {
+  const gen = await createGenerator({
+    presets: [presetStandard()],
+    ...(themeOverride ? { theme: themeOverride } : {}),
+  });
+  const res = await gen.generate("bg:slate-12", { preflights: true, minify: true });
+  return res.getLayer("preflights") ?? res.css;
+}
+
+describe("modes (#16)", () => {
+  test("default mode palette is emitted into :root", async () => {
+    const css = await preflightCss();
+    expect(css).toContain(":where(:root)");
+    expect(css).toContain("--color-slate-12:#11181c"); // light default
+  });
+
+  test("class trigger (default): .dark overrides palette variables", async () => {
+    const css = await preflightCss();
+    expect(css).toContain(":where(.dark)");
+    const darkBlock = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
+    expect(darkBlock).toContain("--color-slate-01:#111113");
+    expect(darkBlock).toContain("--color-slate-12:#edeef0");
+  });
+
+  test("media trigger: @media (prefers-color-scheme: dark) overrides", async () => {
+    const css = await preflightCss({ modeTrigger: "media" });
+    expect(css).toContain("@media (prefers-color-scheme: dark)");
+    expect(css).toContain("--color-slate-12:#edeef0");
+    expect(css).not.toContain(":where(.dark)");
+  });
+
+  test("default mode is not duplicated as a mode override", async () => {
+    const css = await preflightCss();
+    // there is no `.light` override block — light is the base :root
+    expect(css).not.toContain(":where(.light)");
+  });
+
+  test("user can disable modes via $reset", async () => {
+    const css = await preflightCss({ modes: { $reset: true } });
+    expect(css).not.toContain(":where(.dark)");
+    expect(css).not.toContain("@media (prefers-color-scheme");
+  });
+});
