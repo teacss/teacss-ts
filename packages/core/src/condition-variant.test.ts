@@ -11,10 +11,7 @@ import { createGenerator } from "./generator";
  */
 
 // A minimal vocabulary: `@hi` → `:hover` suffix, `@big` → a media parent.
-const fakeResolvers: ConditionResolver[] = [
-  (cond) => (cond.kind === "named" && cond.value === "hi" ? { suffix: ":hover" } : undefined),
-  (cond) => (cond.kind === "named" && cond.value === "big" ? { parent: "@media (min-width: 60rem)" } : undefined),
-];
+const fakeResolvers: ConditionResolver[] = [(cond) => (cond.kind === "named" && cond.value === "hi" ? { suffix: ":hover" } : undefined), (cond) => (cond.kind === "named" && cond.value === "big" ? { parent: "@media (min-width: 60rem)" } : undefined)];
 
 async function css(input: string, resolvers: ConditionResolver[] = fakeResolvers) {
   const gen = await createGenerator({
