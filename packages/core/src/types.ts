@@ -532,6 +532,13 @@ export interface ConfigBase<Theme extends object = object> {
   recipes?: RecipeDefinition[];
 
   /**
+   * Override how a recipe block compiles to a selector (#21). Default is the v1
+   * contract `:where([data-scope][data-part][data-*])` (specificity 0). Dropping
+   * `:where()` or switching to classes forfeits the override contract (#23).
+   */
+  recipeSelector?: RecipeSelector;
+
+  /**
    * Rules to exclude the selectors for your design system (to narrow down the possibilities).
    * Combining `warnExcluded` options it can also help you identify wrong usages.
    */

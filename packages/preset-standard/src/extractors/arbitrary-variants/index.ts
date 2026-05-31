@@ -1,5 +1,5 @@
 import type { Extractor } from "@teacss/core";
-import { defaultSplitRE, isValidSelector } from "@teacss/core";
+import { defaultSplitRE, expandGroups, isValidSelector } from "@teacss/core";
 import { restoreSkipCode, transformSkipCode } from "@teacss/shared";
 import { removeSourceMap } from "./source-map";
 
@@ -10,6 +10,10 @@ export const arbitraryPropertyRE = /\[(\\\W|[\w-]){1,64}:[^\s:]{0,64}?("\S{1,64}
 const arbitraryPropertyCandidateRE = /^\[(?:\\\W|[\w-]){1,64}:['"]?\S{1,64}?['"]?\]$/;
 
 export function splitCodeWithArbitraryVariants(code: string): string[] {
+  // Expand `{decl;decl}@cond` grouping (#24) before any splitting; otherwise the
+  // `}` / whitespace split shreds the group and detaches its trailing @cond.
+  code = expandGroups(code);
+
   const result: string[] = [];
 
   for (const match of code.matchAll(arbitraryPropertyRE)) {
