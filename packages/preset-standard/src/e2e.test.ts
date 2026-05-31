@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type RecipeDefinition } from "@teacss/core";
 import { presetStandard } from "./index";
 
 /**
@@ -8,7 +8,7 @@ import { presetStandard } from "./index";
  * layers) so a regression anywhere surfaces here.
  */
 
-async function css(input: string, recipes?: object[]) {
+async function css(input: string, recipes?: RecipeDefinition[]) {
   const gen = await createGenerator({ presets: [presetStandard()], ...(recipes ? { recipes } : {}) });
   return (await gen.generate(input, { preflights: false, minify: true })).css;
 }
