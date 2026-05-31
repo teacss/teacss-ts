@@ -7,11 +7,19 @@ import { e } from "./utils";
  *
  * A normalized recipe (#19) is expanded into a bounded list of
  * {@link NormalizedRecipeBlock}s — one per (part, stage[, attrs]) — and each block
- * compiles to a `:where(...)` selector (#21) over `data-scope` / `data-part` /
- * `data-*`. The whole set is emitted unconditionally (does not depend on source
- * scanning). Stage order base < variant < compound drives the `sort` key (#22),
- * which — since every selector is `:where()` at specificity 0 — is what decides
- * overrides within the recipes layer.
+ * compiles to a selector via the active `recipeSelector` hook (#21). The whole set
+ * is emitted unconditionally (does not depend on source scanning). Stage order
+ * base < variant < compound drives the `sort` key (#22), which — when selectors
+ * are specificity-0 `:where()` — is what decides overrides within the recipes layer.
+ *
+ * Design stance (purity): the block *model* (part / variant / compound expansion,
+ * stage ordering) is a generic, DOM-agnostic component-styling primitive and is
+ * the engine's concern. The specific output convention — the v1
+ * `:where([data-scope][data-part][data-*])` shape implemented by
+ * {@link defaultRecipeSelector} — is only a **built-in default**, overridable per
+ * config via `recipeSelector`. This mirrors how core ships `extractorSplit` and
+ * `DEFAULT_LAYERS`: a sensible default that any preset or user can replace. Core
+ * therefore owns the recipe *mechanism* without hard-coding a DOM contract.
  */
 
 /** Sort bases per stage; later stages win within the recipes layer (#22). */
@@ -69,7 +77,12 @@ function attrsToSelector(attrs: Record<string, string | boolean> | undefined): s
     .join("");
 }
 
-/** Default `recipeSelector`: the v1 `:where([data-scope][data-part][data-*])` contract. */
+/**
+ * The built-in default `recipeSelector`: the v1
+ * `:where([data-scope][data-part][data-*])` contract (specificity 0). This is a
+ * replaceable default — set `recipeSelector` in config to emit any other shape;
+ * core does not hard-code this DOM convention into the engine.
+ */
 export const defaultRecipeSelector: RecipeSelector = (block: RecipeSelectorInput): string => {
   const inner = `[data-scope="${e(block.scope)}"][data-part="${e(block.part)}"]${attrsToSelector(block.attrs)}`;
   return `:where(${inner})`;
