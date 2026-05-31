@@ -24,7 +24,9 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
 
     for (const [name, value] of Object.entries(values)) {
       if (value == null) continue;
-      base[`--${themeKey}-${name}`] = value;
+      // `DEFAULT` is the un-suffixed base, compiled to the bare `--<group>`
+      // variable (e.g. `--spacing`), not `--<group>-DEFAULT`.
+      base[name === "DEFAULT" ? `--${themeKey}` : `--${themeKey}-${name}`] = value;
     }
   }
 

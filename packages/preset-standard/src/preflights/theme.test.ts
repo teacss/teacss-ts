@@ -31,6 +31,13 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--breakpoint-sm:640px;--container-content:72rem;--radius-md:6px;--spacing-sm:4px;}");
   });
 
+  it("compiles a DEFAULT theme key to the bare --<group> variable", async () => {
+    // `p:4` emits calc(var(--spacing) * 4); the base must exist un-suffixed, not
+    // as --spacing-DEFAULT, so numeric spacing tokens resolve.
+    const css = await getPreflightCSS({ preflight: true }, { spacing: { DEFAULT: "0.25rem", "1x": "0.25rem" } });
+    expect(css).toBe(":where(:root){--spacing:0.25rem;--spacing-1x:0.25rem;}");
+  });
+
   it("treats preflightBase as extra additions and overrides", async () => {
     const css = await getPreflightCSS(
       { preflight: true },
