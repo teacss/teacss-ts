@@ -40,6 +40,10 @@
 | 24 | [分组 `{decl;decl}@cond`](./24-grouping.md) | P5 | core | 01,02 | S–M | M |
 | 25 | [移除旧 recipe 模型](./25-remove-legacy-recipe.md) | P5 | core | 20 | S | M |
 | 26 | [端到端测试 + 文档](./26-e2e-and-docs.md) | P5 | all | 全部 | M | L |
+| 27 | [颜色规则任意值归一化(缺口)](./27-arbitrary-value-in-color-rules.md) | P2 | preset | 03,13 | S | L |
+| 28 | [标准 preset 词汇扩充(缺口)](./28-standard-vocabulary-expansion.md) | P2 | preset | 01,12 | L | L |
+
+> #27 / #28 是 2026-05 审查发现的**实现缺口**(非语言缺陷,见各文件)。已记录待后续统一处理。
 
 ## 落地节奏
 
