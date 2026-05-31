@@ -7,7 +7,7 @@ Draft。v1 是 **v0(原子工具语言,见 `proposal-v0.md`)** 之上的扩展�
 **本文已定**:
 
 - **Shortcuts** —— 扁平 token 复用(编译成同名 class,对齐 UnoCSS)。
-- **Recipes** —— 结构化组件样式(config-driven;**默认组件级按需**,无信号源时回退全量,可关闭)。
+- **Recipes** —— 结构化组件样式(config-driven full-emit)。
 
 **不在 v1 范围**:Recipes 的 React 运行时 helper(props → `data-*`)与 `VariantProps` 类型生成。v1 只定义 **CSS 产出 + DOM 数据属性契约**;运行时另议。
 
@@ -53,9 +53,9 @@ Shortcuts = 扁平 token 复用(name → 一串 utilities)
 Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
 ```
 
-Recipe 是 **config-driven**:配置里定义了 recipe,其 `part` / `variant` / `compoundVariants` 的 CSS **完整成组生成**——一个 recipe 一旦被产出,就输出它的全部 variant,**绝不按 variant 值裁剪**(React 的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,静态扫不到具体值,裁了会在运行时切 prop 时缺样式)。
+Recipe 是 **config-driven full-emit**:配置里定义了 recipe,就完整生成其 `part` / `variant` / `compoundVariants` 的 CSS,**不依赖源码扫描**(React 的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,静态扫不到)。
 
-**默认组件级按需。** 因为**「整个组件用没用到」是静态可判定的**(不同于 variant 值),v1 **默认**按组件裁剪:只有判定为「被使用」的 recipe 才产出(仍是全 variant 成组产出)。粒度严格限定在**组件级**,不下探到 variant 级。**安全回退**:当配置里没有任何可用的「使用」信号源时(纯引擎、未接集成层),不裁剪、退回全量——「拿不准 = 产出」,避免误删导致漏样式;因此默认按需在裸引擎下等价于 full-emit,接上集成层后自动开始裁剪、升级无感。可经 `recipesOnDemand: false` 关闭。详见 §按需构建。
+**不做按需裁剪。** recipe 描述的是核心组件(Button / Input / Card …),基本都会用到;按组件裁剪省下的 CSS 有限,却要引入扫描 / 使用信号源 / 误裁兜底等额外复杂度,不划算。已定义的 recipe 一律全量输出,简单且可预测;体积靠 gzip + HTTP 缓存摊薄。
 
 > 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe`(`name → class string`)。
 
@@ -183,28 +183,9 @@ variant: { size: { sm: { … }, md: { … } } }          // variant 是单值
 
 理由:响应式 variant(Panda 式 `size={{base:'sm',md:'lg'}}`)要为"每断点 × 每 variant"各发一遍规则 → **CSS 组合爆炸**,且需运行时把响应式值编码进 `data-*`;逐属性响应式 token 已能覆盖。
 
-### 按需构建(组件级裁剪)
+### 按需 / 裁剪
 
-**目标**:组件库 / 设计系统里 recipe 可能有几十上百个,而某个应用只用其中一部分。引入了 `Button` 就构建 button recipe;没引入就不构建——按「组件是否被使用」裁剪产出。
-
-**核心区分:组件级可裁,variant 级不可裁。**
-
-- ✅ **组件级**(用没用 `Button`)——**静态可判定**:`import { Button }`、JSX `<Button>`、或 DOM 上的 `data-scope="button"` 都是源码里能扫到的确定信号。
-- ❌ **variant 级**(用没用 `size=sm`)——**动态不可判定**:variant 多为运行时 props,静态扫不到具体值;裁了会在切 prop 时缺样式。
-
-因此裁剪**只在组件级生效**:一个 recipe 一旦判定「被使用」,就**全 variant 成组产出**(与 full-emit 一致);判定「未使用」则整个 recipe 跳过。**绝不下探到 variant 级。**
-
-**形态(默认开启,可关闭):**
-
-- 全局开关 `recipesOnDemand: true`(默认,按需)/ `false`(退回全量)。**不提供 per-recipe 开关**:裁切是组件级 all-or-nothing,单个 recipe 要么被用而全量产出、要么未用而整体跳过,没有「半裁」可调;需让某个 critical / above-the-fold 组件无条件产出时,用下方「强制包含」逃生口即可(同一能力,不重复造开关)。
-- **无信号源时的回退(关键安全语义)**:按需只在「有可用使用信号」时真正裁剪;若配置中没有任何使用信号源(未接 `data-scope` extractor / import 图),则视为「全部拿不准」→ 全量产出。这保证「默认按需」永不因缺信号而漏样式。
-- **判定信号**(满足其一即视为「被使用」):
-  1. 源码扫描集合中出现该 recipe 的 `data-scope="<name>"`(复用 §消费契约的既有 DOM 约定,无需新语法);
-  2. 显式声明(safelist 式「强制包含」逃生口,应对扫不到的动态场景);
-  3. 打包器 import 图(集成层增强:`import { Button }` → 标记 button 被使用)。最准、最自动,但**依赖集成层**。
-- **安全网**:必须提供「强制包含某 recipe」的逃生口,避免误裁导致漏样式;判定保守——**拿不准时倾向产出**(漏构建比多构建更糟)。
-
-**边界**:可靠的「组件被使用」信号源(扫 `data-scope` 的 extractor、或接打包器 import 图)主要落在**集成层**(`@teacss/postcss` / Vite 等),与 v1「运行时 / 集成另议」一致。引擎侧只需在 emit 时按上述信号决定「产出 / 跳过」整个 recipe;信号源的成熟度决定该特性的可用时机。
+**不做。** recipe 一律 full-emit(见 §职责边界)。原因:recipe 用于核心组件,基本都会用到,裁剪收益小;而任何按组件裁剪都需要可靠的「组件是否被使用」信号源(源码扫描 `data-scope` / 打包器 import 图等),在 npm 包分发下这些信号都不充分或复杂,且误裁会静默漏样式。权衡下来:**全量 + gzip/缓存** 比「为省一点体积引入一套易错的裁剪机制」更值。variant 级更是从不裁(动态 props)。
 
 ### 消费契约:DOM 与命名
 
