@@ -7,7 +7,7 @@ Draft。v1 是 **v0(原子工具语言,见 `proposal-v0.md`)** 之上的扩展�
 **本文已定**:
 
 - **Shortcuts** —— 扁平 token 复用(编译成同名 class,对齐 UnoCSS)。
-- **Recipes** —— 结构化组件样式(config-driven full-emit)。
+- **Recipes** —— 结构化组件样式(config-driven;默认 full-emit,支持组件级按需 opt-in)。
 
 **不在 v1 范围**:Recipes 的 React 运行时 helper(props → `data-*`)与 `VariantProps` 类型生成。v1 只定义 **CSS 产出 + DOM 数据属性契约**;运行时另议。
 
@@ -53,7 +53,9 @@ Shortcuts = 扁平 token 复用(name → 一串 utilities)
 Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
 ```
 
-Recipe 是 **config-driven full-emit**:配置里定义了 recipe,就完整生成其 `part` / `variant` / `compoundVariants` 的 CSS,**不依赖源码扫描**(React 的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,静态扫不到)。
+Recipe 是 **config-driven**:配置里定义了 recipe,其 `part` / `variant` / `compoundVariants` 的 CSS **完整成组生成**——一个 recipe 一旦被产出,就输出它的全部 variant,**绝不按 variant 值裁剪**(React 的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,静态扫不到具体值,裁了会在运行时切 prop 时缺样式)。
+
+**默认 full-emit;支持组件级按需(opt-in)。** 默认下,配置里的每个 recipe 一律全量输出(零配置、最稳)。但**「整个组件用没用到」是静态可判定的**(不同于 variant 值),因此 v1 额外提供**组件级按需构建**:开启后,只有判定为「被使用」的 recipe 才产出(且仍是全 variant 成组产出)。粒度严格限定在**组件级**,不下探到 variant 级。详见 §按需构建。
 
 > 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe`(`name → class string`)。
 
