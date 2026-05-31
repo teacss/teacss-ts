@@ -1,4 +1,5 @@
 import type { Rule, RuleContext } from "@teacss/core";
+import { isArbitrary, normalizeArbitraryValue } from "@teacss/core";
 import type { Theme } from "../types";
 
 /**
@@ -31,8 +32,12 @@ function splitOpacity(value: string): [color: string, opacity?: string] {
   return [value];
 }
 
-/** Resolve the color portion to a CSS value: palette var or raw passthrough. */
+/** Resolve the color portion to a CSS value: arbitrary `[…]`, palette var, or raw passthrough. */
 function resolveColor(color: string, theme: Theme): string {
+  // arbitrary value `[…]` (#27): strip brackets + expand `_`→space (e.g. `[#fff]`
+  // → `#fff`, `[var(--x)]` → `var(--x)`), the same normalization spacing uses.
+  if (isArbitrary(color)) return normalizeArbitraryValue(color);
+
   // palette: name-NN
   const dash = color.lastIndexOf("-");
   if (dash > 0) {
