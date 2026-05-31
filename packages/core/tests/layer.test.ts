@@ -8,7 +8,6 @@ describe("layers (#17)", () => {
       properties: -150,
       preflights: -100,
       shortcuts: -10,
-      recipes: -5,
       dynamic: -1,
       default: 0,
     });
