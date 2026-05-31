@@ -5,7 +5,7 @@
  * element)": pseudo-classes, pseudo-elements, target combinators, relations, media,
  * and arbitrary selectors are all the same axis. A token may carry many `@cond`
  * segments; they are always AND (there is no OR), and the rightmost element is the
- * one styled. See `proposal-v0.md` §结构规则 3 / §符号职责.
+ * one styled. See `proposal-v0.md` §Structure Rules 3 / §Symbol Responsibilities.
  *
  * This module is the **core parsing primitive**, consistent with `parseClassToken`
  * (#01): it classifies each condition by first-character dispatch, resolves the
@@ -13,8 +13,9 @@
  * and routes everything it cannot resolve — named conditions (`hover`, `md`,
  * `group-hover`, `media(...)`) and arbitrary selectors (`[…]`) — through a
  * **resolver hook** so later features extend the vocabulary:
- *   - #05 伪类/伪元素, #06 关系/属性/方向/媒体, #07 NOT, #08 断点,
- *     #10 任意 at-rule, #11 容器查询 register named resolvers;
+ *   - #05 pseudo-classes/elements, #06 relations/attributes/direction/media,
+ *     #07 NOT, #08 breakpoints, #10 arbitrary at-rules, #11 container queries
+ *     register named resolvers;
  *   - #09 registers the arbitrary-selector resolver.
  *
  * Core owns the mechanism (classification, the hook registry, canonical assembly);
@@ -57,7 +58,7 @@ const COMBINATORS: Record<string, string> = {
  * Classify a single condition segment (without its leading `@`).
  *
  * Pure and total. A leading `!` sets `negate` and is stripped before dispatch.
- * First-character dispatch follows proposal-v0 §结构规则 3:
+ * First-character dispatch follows proposal-v0 §Structure Rules 3:
  *   `::` → pseudo-element · `.`/`#` → self · `> _ + ~` → target · `[` → arbitrary · else → named.
  */
 export function parseCondition(raw: string): ParsedCondition {
@@ -122,7 +123,8 @@ function resolveStructural(cond: ParsedCondition): ResolvedCondition | undefined
     }
     case "target": {
       // First char is the combinator, the rest is the target selector (kept verbatim,
-      // so `@>li:hover` keeps its state on the target — "状态落目标写进同段").
+      // so `@>li:hover` keeps its state on the target — write the state onto the
+      // target within the same segment).
       const combinator = COMBINATORS[cond.value[0]];
       const target = cond.value.slice(1);
       return { combinator: `${combinator}${target}` };

@@ -4,7 +4,7 @@
  * Inside `()` (a CSS function) and `[]` (an arbitrary value / selector), characters
  * are taken literally and operators do not participate in symbol parsing — they only
  * act at depth 0 (handled by #01 / #02). This module turns the *contents* of those
- * regions into their final CSS form, per proposal-v0 §结构规则 4 / §值 6:
+ * regions into their final CSS form, per proposal-v0 §Structure Rules 4 / §Values 6:
  *
  * - `()` = CSS function: `_` stays literal (`var(--my_var)`), and `calc` / `clamp` /
  *   `min` / `max` operators get surrounding spaces the engine fills in.
@@ -81,7 +81,7 @@ export interface NormalizeArbitraryOptions {
 }
 
 /**
- * Normalize a value's literal regions to final CSS, per v0 §结构规则 4 / §值 6.
+ * Normalize a value's literal regions to final CSS, per v0 §Structure Rules 4 / §Values 6.
  *
  * - A `[…]` arbitrary value has its brackets stripped and underscores expanded
  *   (`_`→space, `\_`→`_`, `_` inside `()` kept).
