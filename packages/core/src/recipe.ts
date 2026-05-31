@@ -1,4 +1,3 @@
-import { RECIPE_ROOT_PART } from "./config";
 import { LAYER_RECIPES } from "./constants";
 import type { NormalizedRecipe, NormalizedRecipeBlock, RecipeSelector, RecipeSelectorInput } from "./types";
 import { e } from "./utils";
