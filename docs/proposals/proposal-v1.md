@@ -11,7 +11,7 @@ Draft。v1 是 **v0(原子工具语言,见 `proposal-v0.md`)** 之上的扩展�
 
 **不在 v1 范围**:Recipes 的 React 运行时 helper(props → `data-*`)与 `VariantProps` 类型生成。v1 只定义 **CSS 产出 + DOM 数据属性契约**;运行时另议。
 
-**待定**:`@apply` / CSS 文件内用法;自定义条件 / 变体(`@custom-variant`)。
+**待定**:见文末 §待定。
 
 > v0 只保留原子工具语言核心;以上扩展不影响 v0 表达全部工具类。
 
@@ -53,11 +53,7 @@ Shortcuts = 扁平 token 复用(name → 一串 utilities)
 Recipes   = 结构化组件样式(Button / Card / Tabs / Dialog …)
 ```
 
-Recipe 是 **config-driven full-emit**:配置里定义了 recipe,就完整生成其 `part` / `variant` / `compoundVariants` 的 CSS,**不依赖源码扫描**(React 的 variant 多为动态 props,如 `<Button size={size} tone={tone} />`,静态扫不到)。
-
-**不做按需裁剪。** recipe 描述的是核心组件(Button / Input / Card …),基本都会用到;按组件裁剪省下的 CSS 有限,却要引入扫描 / 使用信号源 / 误裁兜底等额外复杂度,不划算。已定义的 recipe 一律全量输出,简单且可预测;体积靠 gzip + HTTP 缓存摊薄。
-
-> 废弃旧模型:`data-recipe` extractor、recipe token 前缀、`parseRecipeToken`、以及 `StaticRecipe` / `DynamicRecipe`(`name → class string`)。
+Recipe 是 **config-driven full-emit**:配置里定义了 recipe,就完整生成其 `part` / `variant` / `compoundVariants` 的 CSS,**不依赖源码扫描、不做按需裁剪**。recipe 描述的是核心组件(Button / Input / Card …),基本都会用到——按组件裁剪省下的 CSS 有限,却要引入扫描 / 使用信号源 / 误裁兜底等复杂度,不划算;一律全量输出,简单可预测,体积靠 gzip + HTTP 缓存摊薄。
 
 ### 定义
 
@@ -182,10 +178,6 @@ variant: { size: { sm: { … }, md: { … } } }          // variant 是单值
 ```
 
 理由:响应式 variant(Panda 式 `size={{base:'sm',md:'lg'}}`)要为"每断点 × 每 variant"各发一遍规则 → **CSS 组合爆炸**,且需运行时把响应式值编码进 `data-*`;逐属性响应式 token 已能覆盖。
-
-### 按需 / 裁剪
-
-**不做。** recipe 一律 full-emit(见 §职责边界)。原因:recipe 用于核心组件,基本都会用到,裁剪收益小;而任何按组件裁剪都需要可靠的「组件是否被使用」信号源(源码扫描 `data-scope` / 打包器 import 图等),在 npm 包分发下这些信号都不充分或复杂,且误裁会静默漏样式。权衡下来:**全量 + gzip/缓存** 比「为省一点体积引入一套易错的裁剪机制」更值。variant 级更是从不裁(动态 props)。
 
 ### 消费契约:DOM 与命名
 
