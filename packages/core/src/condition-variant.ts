@@ -15,8 +15,8 @@
  * core owns the `@` mechanism, presets own the `@` vocabulary.
  */
 
-import { parseConditions, resolveConditions } from "./condition";
 import type { ConditionResolver } from "./condition";
+import { parseConditions, resolveConditions } from "./condition";
 import { parseClassToken } from "./token";
 import type { VariantObject } from "./types";
 
