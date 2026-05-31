@@ -20,6 +20,17 @@ export function directionSize(propertyPrefix: string): DynamicMatcher<Theme> {
   return (([_, direction, size]: string[], { theme }): CSSEntries | undefined => {
     let v: string | number | undefined;
 
+    // Negative theme-token key, e.g. `m:-1x` -> calc(var(--spacing-1x) * -1).
+    // Numeric negatives (`m:-4`) are handled by numberResolver below; this branch
+    // only covers named scale keys, which can't be negated arithmetically.
+    if (size.startsWith("-")) {
+      const key = size.slice(1);
+      if (theme.spacing?.[key] != null && numberResolver(key) == null) {
+        const propertyValue = `calc(var(--spacing-${key}) * -1)`;
+        return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, propertyValue]);
+      }
+    }
+
     v = numberResolver(size, theme.spacing?.[size]);
 
     if (v != null) {

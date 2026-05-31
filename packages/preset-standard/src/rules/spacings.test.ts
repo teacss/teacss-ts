@@ -19,8 +19,9 @@ describe("padding spacing rules", () => {
   assertRule("p:1rem", ".p\\:1rem{padding:1rem;}");
   assertRule("p:[--my-var]", ".p\\:\\[--my-var\\]{padding:var(--my-var);}");
   assertRule("p:$my-var", ".p\\:\\$my-var{padding:var(--my-var);}");
-  assertRule("-p:4", ".-p\\:4{padding:calc(calc(var(--spacing) * 4) * -1);}");
-  assertRule("-px:1x", ".-px\\:1x{padding-inline:calc(var(--spacing-1x) * -1);}");
+  // negatives are written in the value (proposal-v0 §值 4): `p:-4`, not `-p:4`
+  assertRule("p:-4", ".p\\:-4{padding:calc(var(--spacing) * -4);}");
+  assertRule("px:-1x", ".px\\:-1x{padding-inline:calc(var(--spacing-1x) * -1);}");
 });
 
 describe("margin spacing rules", () => {
@@ -33,9 +34,9 @@ describe("margin spacing rules", () => {
   assertRule("ml:4", ".ml\\:4{margin-left:calc(var(--spacing) * 4);}");
   assertRule("ms:4", ".ms\\:4{margin-inline-start:calc(var(--spacing) * 4);}");
   assertRule("me:4", ".me\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
-  assertRule("-m:4", ".-m\\:4{margin:calc(calc(var(--spacing) * 4) * -1);}");
-  assertRule("-mx:4", ".-mx\\:4{margin-inline:calc(calc(var(--spacing) * 4) * -1);}");
-  assertRule("-mx:1x", ".-mx\\:1x{margin-inline:calc(var(--spacing-1x) * -1);}");
+  assertRule("m:-4", ".m\\:-4{margin:calc(var(--spacing) * -4);}");
+  assertRule("mx:-4", ".mx\\:-4{margin-inline:calc(var(--spacing) * -4);}");
+  assertRule("mx:-1x", ".mx\\:-1x{margin-inline:calc(var(--spacing-1x) * -1);}");
   assertRule("m:0", ".m\\:0{margin:0;}");
   assertRule("m:auto", ".m\\:auto{margin:auto;}");
   assertRule("mx:auto", ".mx\\:auto{margin-inline:auto;}");
@@ -54,16 +55,16 @@ describe("spacing theme token keys", () => {
   assertRule("p:8x", ".p\\:8x{padding:var(--spacing-8x);}");
   assertRule("p:9x", ".p\\:9x{padding:var(--spacing-9x);}");
 
-  // negative via -prefix variant — all 9 spacing token keys
-  assertRule("-m:1x", ".-m\\:1x{margin:calc(var(--spacing-1x) * -1);}");
-  assertRule("-m:2x", ".-m\\:2x{margin:calc(var(--spacing-2x) * -1);}");
-  assertRule("-m:3x", ".-m\\:3x{margin:calc(var(--spacing-3x) * -1);}");
-  assertRule("-m:4x", ".-m\\:4x{margin:calc(var(--spacing-4x) * -1);}");
-  assertRule("-m:5x", ".-m\\:5x{margin:calc(var(--spacing-5x) * -1);}");
-  assertRule("-m:6x", ".-m\\:6x{margin:calc(var(--spacing-6x) * -1);}");
-  assertRule("-m:7x", ".-m\\:7x{margin:calc(var(--spacing-7x) * -1);}");
-  assertRule("-m:8x", ".-m\\:8x{margin:calc(var(--spacing-8x) * -1);}");
-  assertRule("-m:9x", ".-m\\:9x{margin:calc(var(--spacing-9x) * -1);}");
+  // negative theme-token keys — value-side negative (`m:-Nx`), all 9 keys
+  assertRule("m:-1x", ".m\\:-1x{margin:calc(var(--spacing-1x) * -1);}");
+  assertRule("m:-2x", ".m\\:-2x{margin:calc(var(--spacing-2x) * -1);}");
+  assertRule("m:-3x", ".m\\:-3x{margin:calc(var(--spacing-3x) * -1);}");
+  assertRule("m:-4x", ".m\\:-4x{margin:calc(var(--spacing-4x) * -1);}");
+  assertRule("m:-5x", ".m\\:-5x{margin:calc(var(--spacing-5x) * -1);}");
+  assertRule("m:-6x", ".m\\:-6x{margin:calc(var(--spacing-6x) * -1);}");
+  assertRule("m:-7x", ".m\\:-7x{margin:calc(var(--spacing-7x) * -1);}");
+  assertRule("m:-8x", ".m\\:-8x{margin:calc(var(--spacing-8x) * -1);}");
+  assertRule("m:-9x", ".m\\:-9x{margin:calc(var(--spacing-9x) * -1);}");
 });
 
 describe("space rules", () => {
@@ -98,12 +99,16 @@ describe("block/inline axis directions", () => {
   assertRule("pbs:0", ".pbs\\:0{padding-block-start:0;}");
   assertRule("pbs:auto", ".pbs\\:auto{padding-block-start:auto;}");
   assertRule("pbs:1x", ".pbs\\:1x{padding-block-start:var(--spacing-1x);}");
-  assertRule("-mbs:4", ".-mbs\\:4{margin-block-start:calc(calc(var(--spacing) * 4) * -1);}");
-  assertRule("-mbs:1x", ".-mbs\\:1x{margin-block-start:calc(var(--spacing-1x) * -1);}");
+  assertRule("mbs:-4", ".mbs\\:-4{margin-block-start:calc(var(--spacing) * -4);}");
+  assertRule("mbs:-1x", ".mbs\\:-1x{margin-block-start:calc(var(--spacing-1x) * -1);}");
 });
 
 describe("legacy spacing syntax", () => {
   it("does not match compact legacy tokens", async () => {
-    expect([...(await tester.matched("p4 px4 py4 pt4 m4 mx4 my4 mt4 p-4 m-4 p:-4 m:-4 p:-1x m:-1x"))]).toEqual([]);
+    expect([...(await tester.matched("p4 px4 py4 pt4 m4 mx4 my4 mt4 p-4 m-4"))]).toEqual([]);
+  });
+
+  it("does not match property-side negatives (-m:4); negatives go in the value (m:-4)", async () => {
+    expect([...(await tester.matched("-p:4 -m:4 -px:1x -mx:1x -mbs:4"))]).toEqual([]);
   });
 });

@@ -32,7 +32,9 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
 }
 
 function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", autocomplete: string[]): Rule<Theme> {
-  return [new RegExp(`^${prefix}(${directionPattern}):([^-].*)$`), directionSize(property), { autocomplete }];
+  // Negative is written in the value (`m:-4`), per proposal-v0 §值 4 — there is no
+  // property-side `-m:4`. The value may therefore start with `-`.
+  return [new RegExp(`^${prefix}(${directionPattern}):(.+)$`), directionSize(property), { autocomplete }];
 }
 
 export const spacings: Rule<Theme>[] = [
