@@ -1,10 +1,10 @@
 import { expandGroups } from "../group";
 import type { Extractor } from "../types";
 
-// 遇到空白、引号、反引号、分号、大括号这些字符时，把源码切开
+// Split source on whitespace, quotes, backticks, semicolons, and braces.
 export const defaultSplitRE = /[\\:]?[\s'"`;{}]+/g;
 
-// 处理带 :(...) 的语法时，需要不同于普通空白分割的规则
+// A different rule than the plain-whitespace split, for handling `:(...)` syntax.
 export const splitWithVariantGroupRE = /([\\:]?[\s"'`;<>]|:\(|\)"|\)\s)/g;
 
 export function splitCode(code: string): string[] {
