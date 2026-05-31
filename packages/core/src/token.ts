@@ -4,7 +4,7 @@
  * Splits a single TeaCSS class token into its stable structural parts so every
  * later stage (the `@` condition axis, escaping, rules) can build on one source
  * of truth. This module is pure structure: it does not resolve rules, variants,
- * or CSS — see `proposal-v0.md` §核心 / §Token 形态 / §结构规则 1–2.
+ * or CSS — see `proposal-v0.md` §Core / §Token Shape / §Structure Rules 1–2.
  *
  * Token shape:
  *

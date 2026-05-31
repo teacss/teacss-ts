@@ -1,5 +1,5 @@
 /**
- * Grouping `{decl;decl;…}@cond` (feature #24, proposal-v0 §结构规则 5).
+ * Grouping `{decl;decl;…}@cond` (feature #24, proposal-v0 §Structure Rules 5).
  *
  * A pure, textual expansion run before the whitespace split: a `{ }` group is
  * local DRY sugar that expands to individual atomic tokens and itself emits no
