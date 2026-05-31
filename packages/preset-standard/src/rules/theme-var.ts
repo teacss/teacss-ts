@@ -24,6 +24,4 @@ function themeVarDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<The
   return { [`--${name}`]: value };
 }
 
-export const themeVarRules: Rule<Theme>[] = [
-  [themeVarDefineRE, themeVarDefine, { autocomplete: ["$<name>:<value>"] }],
-];
+export const themeVarRules: Rule<Theme>[] = [[themeVarDefineRE, themeVarDefine, { autocomplete: ["$<name>:<value>"] }]];

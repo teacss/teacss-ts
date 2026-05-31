@@ -1,7 +1,6 @@
 import { version } from "../package.json";
 import { resolveConfig } from "./config";
-import { LAYER_DEFAULT, LAYER_PREFLIGHTS, LAYER_RECIPES } from "./constants";
-import { expandRecipeBlocks, recipeBlockSelector } from "./recipe";
+import { LAYER_DEFAULT, LAYER_PREFLIGHTS } from "./constants";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -232,17 +231,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
     });
 
     await Promise.all(tokenPromises);
-
-    // Recipes (#20): config-driven full-emit, independent of the scanned tokens.
-    if (this.config.recipes.length) {
-      for (const item of await this.emitRecipes()) {
-        const parent = item[3] || "";
-        const layer = item[4]?.layer;
-        if (!sheet.has(parent)) sheet.set(parent, []);
-        sheet.get(parent)!.push(item);
-        if (layer) layerSet.add(layer);
-      }
-    }
 
     await (async () => {
       if (!preflights) return;
@@ -685,39 +673,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
   async expandShortcut(input: string, context: RuleContext<Theme>, depth = 5): Promise<[(string | ExpansionInlineValue)[], RuleMeta | undefined] | undefined> {
     return this.expandConfiguredExpansions(input, context, depth, this.config.shortcuts, "shortcut");
-  }
-
-  /**
-   * Emit all configured recipes (#20–#23), config-driven and independent of the
-   * scanned token set. Each recipe is expanded into blocks (#20); each block's
-   * tokens are stringified onto its `:where(...)` selector (#21) in the recipes
-   * layer with a stage-ordered sort (#22). Conditions inside part tokens
-   * (`bg:blue@hover`) flow through the normal variant pipeline, appending to the
-   * `:where(...)` selector. Returns StringifiedUtil rows to merge into the sheet.
-   */
-  async emitRecipes(): Promise<StringifiedUtil<Theme>[]> {
-    const out: StringifiedUtil<Theme>[] = [];
-
-    for (const recipe of this.config.recipes) {
-      for (const block of expandRecipeBlocks(recipe, LAYER_RECIPES)) {
-        const outputSelector = recipeBlockSelector(block, this.config.recipeSelector);
-        // Build the token list for this block (string → split into utilities).
-        const expanded: (string | ExpansionInlineValue)[] = typeof block.tokens === "string" ? expandVariantGroup(block.tokens.trim()).split(/\s+/g).filter(Boolean) : [{ handles: [], value: block.tokens } as unknown as ExpansionInlineValue];
-
-        if (!expanded.length) continue;
-
-        // A synthetic parent/context: the recipe block has no incoming variants;
-        // conditions come from the tokens themselves.
-        const raw = `${recipe.name}:${block.part}`;
-        const parent: VariantMatchedResult<Theme> = [raw, raw, [], new Set()];
-        const context = this.makeContext(raw, parent);
-
-        const rows = await this.stringifyExpandedUtilities(parent, context, expanded, { layer: LAYER_RECIPES, sort: block.sort }, "shortcut", outputSelector);
-        if (rows) out.push(...rows);
-      }
-    }
-
-    return out;
   }
 
   async expandConfiguredExpansions(
