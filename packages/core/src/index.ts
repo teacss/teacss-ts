@@ -3,6 +3,7 @@ export * from "./config";
 export * from "./constants";
 export * from "./extractors";
 export * from "./generator";
+export * from "./group";
 export * from "./literal";
 export * from "./recipe";
 export * from "./token";
