@@ -196,7 +196,7 @@ variant: { size: { sm: { … }, md: { … } } }          // variant 是单值
 
 **形态(默认开启,可关闭):**
 
-- 全局默认 `recipesOnDemand: true`(按需);设 `recipesOnDemand: false` 全局退回全量。per-recipe `onDemand: false` 让单个 recipe 始终全量(如 critical / above-the-fold 组件)。
+- 全局开关 `recipesOnDemand: true`(默认,按需)/ `false`(退回全量)。**不提供 per-recipe 开关**:裁切是组件级 all-or-nothing,单个 recipe 要么被用而全量产出、要么未用而整体跳过,没有「半裁」可调;需让某个 critical / above-the-fold 组件无条件产出时,用下方「强制包含」逃生口即可(同一能力,不重复造开关)。
 - **无信号源时的回退(关键安全语义)**:按需只在「有可用使用信号」时真正裁剪;若配置中没有任何使用信号源(未接 `data-scope` extractor / import 图),则视为「全部拿不准」→ 全量产出。这保证「默认按需」永不因缺信号而漏样式。
 - **判定信号**(满足其一即视为「被使用」):
   1. 源码扫描集合中出现该 recipe 的 `data-scope="<name>"`(复用 §消费契约的既有 DOM 约定,无需新语法);
