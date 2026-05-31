@@ -280,6 +280,94 @@ export type UserShortcuts<Theme extends object = object> = StaticShortcutMap | (
 export type Shortcut<Theme extends object = object> = StaticShortcut | DynamicShortcut<Theme>;
 export type ShortcutInlineValue = ExpansionInlineValue;
 export type ShortcutValue = ExpansionValue;
+
+/**
+ * Recipes — config-driven structured component styles (Button / Card / Tabs …).
+ *
+ * Unlike shortcuts (flat `name → tokens`), a recipe is a structured definition of
+ * `part` / `variant` / `compoundVariants` that is fully emitted from config, without
+ * relying on source scanning. See `proposal-v1.md`.
+ */
+
+/** Utility tokens for a single part: a whitespace-separated token string or expansion values. */
+export type RecipeTokens = string | ExpansionValue[];
+
+/** A `{ part: tokens }` map keyed by part name. */
+export type RecipePartMap = Record<string, RecipeTokens>;
+
+/**
+ * Anywhere a `{ part: tokens }` map is expected (`part` base, a `variant` value, a
+ * compound `then`), a bare string / token array is shorthand for `{ root: <value> }`.
+ */
+export type RecipePartInput = RecipeTokens | RecipePartMap;
+
+/** A single variant group: maps each value name (e.g. `sm`, `md`) to its part styles. */
+export type RecipeVariantGroup = Record<string, RecipePartInput>;
+
+/** All variant groups: maps each group name (e.g. `size`, `tone`) to its values. */
+export type RecipeVariants = Record<string, RecipeVariantGroup>;
+
+/** A compound variant: applies `then` styles only when every `when` value matches. */
+export interface RecipeCompoundVariant {
+  /** Variant group → required value. */
+  when: Record<string, string>;
+  /** Styles to apply when matched; bare string = `{ root }`. */
+  then: RecipePartInput;
+}
+
+/** User-facing recipe definition passed to `defineRecipe` / the `recipes` config slot. */
+export interface RecipeDefinition {
+  /** Component scope name; compiled to `data-scope="<name>"`. */
+  name: string;
+  /** Part → base styles. Part names are inferred from the keys; bare string = `{ root }`. */
+  part: RecipePartInput;
+  /** Design variants (prop-driven). Group names compile to `data-<name>`. */
+  variant?: RecipeVariants;
+  /** Styles applied when multiple variant values match together. */
+  compoundVariants?: RecipeCompoundVariant[];
+}
+
+/** Normalized compound variant: `then` expanded to a full part map. */
+export interface NormalizedRecipeCompoundVariant {
+  when: Record<string, string>;
+  then: RecipePartMap;
+}
+
+/** Resolved + validated recipe: every part-input slot normalized to a `{ part: tokens }` map. */
+export interface NormalizedRecipe {
+  name: string;
+  part: RecipePartMap;
+  /** group → value → part map. */
+  variant: Record<string, Record<string, RecipePartMap>>;
+  compoundVariants: NormalizedRecipeCompoundVariant[];
+}
+
+/** Emit stage of a recipe block; controls source order (base < variant < compound). */
+export type RecipeStage = "base" | "variant" | "compound";
+
+/** Internal: one (recipe, part, stage[, attrs]) unit, later compiled to a `:where(...)` selector. */
+export interface NormalizedRecipeBlock {
+  recipe: string;
+  part: string;
+  stage: RecipeStage;
+  /** `data-*` attributes that must match for this block (variant values / states). */
+  attrs?: Record<string, string | boolean>;
+  tokens: RecipeTokens;
+  /** Sort key within the recipes layer: base < variant < compound. */
+  sort: number;
+  layer: string;
+}
+
+/** Input to the {@link RecipeSelector} hook: a block's scope (recipe), part, and data-* attrs. */
+export interface RecipeSelectorInput {
+  scope: string;
+  part: string;
+  attrs?: Record<string, string | boolean>;
+}
+
+/** Hook to build a recipe block's selector (#21). Default: `:where([data-scope][data-part][data-*])`. */
+export type RecipeSelector = (block: RecipeSelectorInput) => string;
+
 export type FilterPattern = ReadonlyArray<string | RegExp> | string | RegExp | null;
 
 export interface Preflight<Theme extends object = object> {
@@ -434,6 +522,21 @@ export interface ConfigBase<Theme extends object = object> {
    * Later entries have higher priority.
    */
   shortcuts?: UserShortcuts<Theme>;
+
+  /**
+   * Config-driven structured component styles (recipes).
+   *
+   * Each definition is fully emitted to the `recipes` layer; it does not rely on
+   * source scanning. See `proposal-v1.md`.
+   */
+  recipes?: RecipeDefinition[];
+
+  /**
+   * Override how a recipe block compiles to a selector (#21). Default is the v1
+   * contract `:where([data-scope][data-part][data-*])` (specificity 0). Dropping
+   * `:where()` or switching to classes forfeits the override contract (#23).
+   */
+  recipeSelector?: RecipeSelector;
 
   /**
    * Rules to exclude the selectors for your design system (to narrow down the possibilities).
@@ -900,9 +1003,10 @@ export interface PluginOptions {
 export interface UserConfig<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme>, GeneratorOptions, PluginOptions, CliOptions {}
 export interface UserConfigDefaults<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme> {}
 
-export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "sortLayers">, "rules" | "shortcuts" | "autocomplete" | "presets"> {
+export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "sortLayers">, "rules" | "shortcuts" | "recipes" | "autocomplete" | "presets"> {
   presets: Preset<Theme>[];
   shortcuts: Shortcut<Theme>[];
+  recipes: NormalizedRecipe[];
   variants: VariantObject<Theme>[];
   preprocess: Preprocessor[];
   postprocess: Postprocessor[];
