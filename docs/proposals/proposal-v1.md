@@ -183,6 +183,28 @@ variant: { size: { sm: { … }, md: { … } } }          // variant 是单值
 
 理由:响应式 variant(Panda 式 `size={{base:'sm',md:'lg'}}`)要为"每断点 × 每 variant"各发一遍规则 → **CSS 组合爆炸**,且需运行时把响应式值编码进 `data-*`;逐属性响应式 token 已能覆盖。
 
+### 按需构建(组件级裁剪)
+
+**目标**:组件库 / 设计系统里 recipe 可能有几十上百个,而某个应用只用其中一部分。引入了 `Button` 就构建 button recipe;没引入就不构建——按「组件是否被使用」裁剪产出。
+
+**核心区分:组件级可裁,variant 级不可裁。**
+
+- ✅ **组件级**(用没用 `Button`)——**静态可判定**:`import { Button }`、JSX `<Button>`、或 DOM 上的 `data-scope="button"` 都是源码里能扫到的确定信号。
+- ❌ **variant 级**(用没用 `size=sm`)——**动态不可判定**:variant 多为运行时 props,静态扫不到具体值;裁了会在切 prop 时缺样式。
+
+因此裁剪**只在组件级生效**:一个 recipe 一旦判定「被使用」,就**全 variant 成组产出**(与 full-emit 一致);判定「未使用」则整个 recipe 跳过。**绝不下探到 variant 级。**
+
+**形态(opt-in,默认仍 full-emit):**
+
+- 全局开关 `recipesOnDemand: true`,或 per-recipe `onDemand: true`。不开 → 维持默认全量(零配置、向后兼容)。
+- **判定信号**(满足其一即视为「被使用」):
+  1. 源码扫描集合中出现该 recipe 的 `data-scope="<name>"`(复用 §消费契约的既有 DOM 约定,无需新语法);
+  2. 显式声明(safelist 式「强制包含」逃生口,应对扫不到的动态场景);
+  3. 打包器 import 图(集成层增强:`import { Button }` → 标记 button 被使用)。最准、最自动,但**依赖集成层**。
+- **安全网**:必须提供「强制包含某 recipe」的逃生口,避免误裁导致漏样式;判定保守——**拿不准时倾向产出**(漏构建比多构建更糟)。
+
+**边界**:可靠的「组件被使用」信号源(扫 `data-scope` 的 extractor、或接打包器 import 图)主要落在**集成层**(`@teacss/postcss` / Vite 等),与 v1「运行时 / 集成另议」一致。引擎侧只需在 emit 时按上述信号决定「产出 / 跳过」整个 recipe;信号源的成熟度决定该特性的可用时机。
+
 ### 消费契约:DOM 与命名
 
 recipe 编译出的 CSS 靠这套 data 属性命中;**生成 `data-*` 的运行时 helper 不在 v1 范围**。
