@@ -24,13 +24,7 @@ describe("expandRecipeBlocks (#20)", () => {
 
   test("variant: one block per (group, value, part)", () => {
     const variant = blocks.filter((b) => b.stage === "variant");
-    expect(variant.map((b) => `${b.part}:${JSON.stringify(b.attrs)}`)).toEqual([
-      'root:{"size":"sm"}',
-      'icon:{"size":"sm"}',
-      'root:{"size":"md"}',
-      'root:{"tone":"primary"}',
-      'root:{"tone":"neutral"}',
-    ]);
+    expect(variant.map((b) => `${b.part}:${JSON.stringify(b.attrs)}`)).toEqual(['root:{"size":"sm"}', 'icon:{"size":"sm"}', 'root:{"size":"md"}', 'root:{"tone":"primary"}', 'root:{"tone":"neutral"}']);
   });
 
   test("compound: only the explicitly-listed combination", () => {
