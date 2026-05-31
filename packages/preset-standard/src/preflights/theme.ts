@@ -2,6 +2,19 @@ import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
 import type { PresetStandardOptions, Theme } from "../types";
 
+/** Flatten a color palette to `--color-<name>-<step>` entries. */
+function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [name, scale] of Object.entries(colors)) {
+    if (!scale) continue;
+    for (const [step, value] of Object.entries(scale)) {
+      if (value == null) continue;
+      out[`--color-${name}-${step}`] = value;
+    }
+  }
+  return out;
+}
+
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
   const base: NonNullable<Theme["preflightBase"]> = {};
 
@@ -15,7 +28,35 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
     }
   }
 
+  // Named color palette → `--color-<name>-<NN>` (#13), i.e. the default mode (#16).
+  if (theme.colors) Object.assign(base, paletteToEntries(theme.colors));
+
   return base;
+}
+
+/**
+ * Mode override CSS (#16). `theme.colors` is the default mode (emitted into the
+ * base `:root`); each entry in `theme.modes` overrides palette variables under a
+ * media query (`modeTrigger: "media"`) or a class (`modeTrigger: "class"`,
+ * default). The default mode itself is skipped (it is already the base).
+ */
+function createModeCSS(theme: Theme): string {
+  if (!theme.modes) return "";
+  const trigger = theme.modeTrigger ?? "class";
+  const defaultMode = theme.defaultMode ?? "light";
+
+  const blocks: string[] = [];
+  for (const [mode, def] of Object.entries(theme.modes)) {
+    if (mode === defaultMode || !def?.colors) continue;
+    const body = entriesToCss(Object.entries(paletteToEntries(def.colors)));
+    if (!body) continue;
+    if (trigger === "media") {
+      blocks.push(`@media (prefers-color-scheme: ${mode}){:where(:root){${body}}}`);
+    } else {
+      blocks.push(`:where(.${mode}){${body}}`);
+    }
+  }
+  return blocks.join("");
 }
 
 export function preflightTheme(options: PresetStandardOptions): Preflight<Theme> {
@@ -34,14 +75,18 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
         entries = entries.filter(([k]) => keys.has(k));
       }
 
+      const applyPrefix = (input: string) => (options.variablePrefix && options.variablePrefix !== "T-" ? input.replace(/--T-/g, `--${options.variablePrefix}`) : input);
+
+      // Mode overrides (#16) are independent of on-demand filtering of the base.
+      const modeCSS = applyPrefix(createModeCSS(theme));
+
       if (entries.length > 0) {
-        let css = entriesToCss(entries);
-        if (options.variablePrefix && options.variablePrefix !== "T-") {
-          css = css.replace(/--T-/g, `--${options.variablePrefix}`);
-        }
+        const css = applyPrefix(entriesToCss(entries));
         const roots = toArray(theme.preflightRoot ?? [":where(:root)"]);
-        return roots.map((root) => `${root}{${css}}`).join("");
+        const rootCSS = roots.map((root) => `${root}{${css}}`).join("");
+        return rootCSS + modeCSS;
       }
+      return modeCSS || undefined;
     },
   };
 }
