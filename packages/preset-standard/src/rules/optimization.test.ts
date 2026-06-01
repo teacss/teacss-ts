@@ -44,6 +44,10 @@ describe("text-rendering", () => {
   assertRule("text-rendering:optimizeSpeed", ".text-rendering\\:optimizeSpeed{text-rendering:optimizeSpeed;}");
   assertRule("text-rendering:optimizeLegibility", ".text-rendering\\:optimizeLegibility{text-rendering:optimizeLegibility;}");
   assertRule("text-rendering:geometricPrecision", ".text-rendering\\:geometricPrecision{text-rendering:geometricPrecision;}");
+  // short aliases
+  assertRule("text-rendering:speed", ".text-rendering\\:speed{text-rendering:optimizeSpeed;}");
+  assertRule("text-rendering:legibility", ".text-rendering\\:legibility{text-rendering:optimizeLegibility;}");
+  assertRule("text-rendering:precision", ".text-rendering\\:precision{text-rendering:geometricPrecision;}");
   assertRule("text-rendering:inherit", ".text-rendering\\:inherit{text-rendering:inherit;}");
   // arbitrary / css-var fallback
   assertRule("text-rendering:$x", ".text-rendering\\:\\$x{text-rendering:var(--x);}");

@@ -201,7 +201,7 @@ export const willChangeValues = ["auto", "scroll", "contents", "transform", ...g
 export const containValues = ["none", "strict", "content", "size", "inline-size", "layout", "style", "paint", ...globalKeywords] as const;
 
 // optimization
-export const textRenderingValues = ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision", ...globalKeywords] as const;
+export const textRenderingValues = ["auto", "optimizeSpeed", "speed", "optimizeLegibility", "legibility", "geometricPrecision", "precision", ...globalKeywords] as const;
 // No standard `font-smoothing` property exists, so global keywords are omitted —
 // they would emit a bogus `font-smoothing: inherit`. Only the two vendor-pair utilities.
 export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as const;

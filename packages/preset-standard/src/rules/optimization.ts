@@ -16,7 +16,10 @@ import type { Theme } from "../types";
 export const optimization: Rule<Theme>[] = [
   ...makeStaticRules(["will-change"], { values: constants.willChangeValues, valueMap: { scroll: "scroll-position" } }),
   ...makeStaticRules(["contain"], { values: constants.containValues }),
-  ...makeStaticRules(["text-rendering"], { values: constants.textRenderingValues }),
+  ...makeStaticRules(["text-rendering"], {
+    values: constants.textRenderingValues,
+    valueMap: { speed: "optimizeSpeed", legibility: "optimizeLegibility", precision: "geometricPrecision" },
+  }),
   ...makeStaticRules(["image-rendering"], { values: constants.imageRenderingValues, valueMap: { edge: "crisp-edges" } }),
   // font-smoothing: no standard property — emit the vendor-prefixed pair.
   ...makeStaticRules(["font-smoothing"], {

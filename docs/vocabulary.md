@@ -146,6 +146,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-rendering:auto` / `optimizeSpeed` / `optimizeLegibility` / `geometricPrecision` | `text-rendering: <值>` | + 全局关键字 |
+| `text-rendering:speed` / `legibility` / `precision` | `text-rendering: optimizeSpeed` / `optimizeLegibility` / `geometricPrecision` | 简写别名(valueMap) |
 | `text-rendering:$x` | `text-rendering: var(--x)` | 任意值/变量兜底 |
 
 ### `image-rendering:` → `image-rendering`
