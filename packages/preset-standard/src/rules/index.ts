@@ -14,6 +14,7 @@ import { scroll } from "./scroll";
 import { sizing } from "./sizing";
 import { spacings } from "./spacings";
 import { transforms } from "./transforms";
+import { transitions } from "./transitions";
 import { typography } from "./typography";
 import { variableRules } from "./variable";
 
@@ -33,6 +34,7 @@ export const rules: Rule<Theme>[] = [
   scroll,
   sizing,
   transforms,
+  transitions,
   typography,
   variableRules,
 ].flat(1);
