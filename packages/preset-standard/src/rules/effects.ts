@@ -1,7 +1,28 @@
-import type { CSSObject, Rule, RuleContext } from "@teacss/core";
+import type { CSSValueInput, CSSObject, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { boxMap, colorHandler, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
+import { boxMap, colorHandler, defineProperty, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
 import type { Theme } from "../types";
+
+// ring composition: an optional offset gap (ring-offset) then the ring itself.
+const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
+const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
+
+/** ring / inset-ring / ring-color / ring-offset / ring-offset-color rules. */
+function ring(): Rule<Theme>[] {
+  const shadow = (inset: string, w: string): (CSSValueInput | CSSObject)[] => [
+    { "box-shadow": `${RING_OFFSET_SHADOW}, ${inset}0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)` },
+    ...RING_PROPS,
+  ];
+  return [
+    ["ring", shadow("", "1px") as never],
+    [/^ring:(.+)$/, (([, d]: string[]) => { const w = h.bracket.cssvar.px(d); return w != null ? shadow("", String(w)) : undefined; }) as never, { autocomplete: ["ring:<num>"] }],
+    ["inset-ring", shadow("inset ", "1px") as never],
+    [/^inset-ring:(.+)$/, (([, d]: string[]) => { const w = h.bracket.cssvar.px(d); return w != null ? shadow("inset ", String(w)) : undefined; }) as never],
+    [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
+    [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
+    [/^ring-offset-color:(.+)$/, colorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$colors" }],
+  ];
+}
 
 /**
  * Effects utilities (teasim/Master CSS "Effect" group): opacity, mix-blend-mode,
@@ -64,18 +85,10 @@ export const effects: Rule<Theme>[] = [
     { autocomplete: ["text-shadow:$textShadow"] },
   ],
 
-  // ── ring / inset-ring (box-shadow composition) ─────────────────────────────
-  ["ring", { "box-shadow": "0 0 0 1px var(--T-ring-color, currentColor)" }],
-  [/^ring:(.+)$/, ([, d]) => {
-    const w = h.bracket.cssvar.px(d);
-    return w != null ? { "box-shadow": `0 0 0 ${w} var(--T-ring-color, currentColor)` } : undefined;
-  }, { autocomplete: ["ring:<num>"] }],
-  [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
-  ["inset-ring", { "box-shadow": "inset 0 0 0 1px var(--T-ring-color, currentColor)" }],
-  [/^inset-ring:(.+)$/, ([, d]) => {
-    const w = h.bracket.cssvar.px(d);
-    return w != null ? { "box-shadow": `inset 0 0 0 ${w} var(--T-ring-color, currentColor)` } : undefined;
-  }],
+  // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
+  // The ring sits outside an optional offset gap; box-shadow composes the offset
+  // shadow then the ring shadow. ring-offset-* are @property vars (default 0).
+  ...ring(),
 
   // ── mask static properties ─────────────────────────────────────────────────
   ...makeStaticRules(["mask-clip"], { property: "mask-clip", values: constants.maskClipValues, valueMap: { ...boxMap, none: "no-clip" } }),
