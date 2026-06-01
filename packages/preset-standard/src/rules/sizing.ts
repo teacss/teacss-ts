@@ -14,7 +14,7 @@ import type { Theme } from "../types";
  * 5. fallback chain: arbitrary `[…]`, `$x`, global, `auto`, `none`, fraction,
  *    `full`/px/viewport units (dvw/svh/…) via the value handler.
  */
-function resolveSize(theme: Theme, axis: "w" | "h", value: string): string | number | undefined {
+function resolveSize(theme: Theme, axis: "w" | "h", value: string, allowNone = false): string | number | undefined {
   // container / spacing theme vars
   const themeVar = resolveThemeVariable(theme, "container", value) ?? resolveThemeVariable(theme, "spacing", value);
   if (themeVar != null) return themeVar;
@@ -34,8 +34,12 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string): string | num
   const n = h.number(value);
   if (n != null) return `calc(var(--spacing) * ${n})`;
 
-  // arbitrary / css-var / global / auto / none / fraction / full / px / viewport units
-  return h.bracket.cssvar.global.auto.none.fraction.rem(value);
+  // `none` is only valid on max-* (removes the upper limit); for width/min-*/height
+  // `none` is invalid CSS, so emit nothing.
+  if (value === "none") return allowNone ? "none" : undefined;
+
+  // arbitrary / css-var / global / auto / fraction / full / px / viewport units
+  return h.bracket.cssvar.global.auto.fraction.rem(value);
 }
 
 const SIZE_PROP = { w: "width", h: "height" } as const;
@@ -52,12 +56,13 @@ export const sizing: Rule<Theme>[] = [
   [
     /^size(?:-(min|max))?:(.+)$/,
     (([, mm, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = resolveSize(theme, "w", s);
+      const allowNone = mm === "max";
+      const v = resolveSize(theme, "w", s, allowNone);
       if (v == null) return;
       const prefix = mm ? `${mm}-` : "";
       return [
         [sizeProp(prefix, "w"), v],
-        [sizeProp(prefix, "h"), resolveSize(theme, "h", s) ?? v],
+        [sizeProp(prefix, "h"), resolveSize(theme, "h", s, allowNone) ?? v],
       ];
     }) as never,
     { autocomplete: ["size:<num>", "size:$container", "size:(full|screen|fit|min|max|auto)", "size-(min|max):<num>"] },
@@ -67,7 +72,7 @@ export const sizing: Rule<Theme>[] = [
   [
     /^(?:(min|max)-)?([wh]):(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = resolveSize(theme, axis as "w" | "h", s);
+      const v = resolveSize(theme, axis as "w" | "h", s, mm === "max");
       if (v == null) return;
       return [[sizeProp(mm ? `${mm}-` : "", axis as "w" | "h"), v]];
     }) as never,
@@ -81,7 +86,7 @@ export const sizing: Rule<Theme>[] = [
     /^(?:(min|max)-)?(is|bs):(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       // resolve via the inline (w) or block (h) screen axis
-      const v = resolveSize(theme, axis === "is" ? "w" : "h", s);
+      const v = resolveSize(theme, axis === "is" ? "w" : "h", s, mm === "max");
       if (v == null) return;
       return [[`${mm ? `${mm}-` : ""}${LOGICAL_PROP[axis as "is" | "bs"]}`, v]];
     }) as never,
