@@ -231,7 +231,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### optimization.ts
 - [x] `will-change`
-- [ ] `contain`
+- [x] `contain`
 - [ ] `text-rendering`
 - [ ] `font-smoothing`
 
