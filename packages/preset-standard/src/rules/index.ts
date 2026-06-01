@@ -6,7 +6,7 @@ import { interactivity } from "./interactivity";
 import { optimization } from "./optimization";
 import { scroll } from "./scroll";
 import { spacings } from "./spacings";
-import { themeVarRules } from "./theme-var";
+import { variableRules } from "./variable";
 
 export const rules: Rule<Theme>[] = [
   //
@@ -16,5 +16,5 @@ export const rules: Rule<Theme>[] = [
   interactivity,
   optimization,
   scroll,
-  themeVarRules,
+  variableRules,
 ].flat(1);
