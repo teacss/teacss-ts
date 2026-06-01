@@ -179,6 +179,7 @@ export const scrollSnapStrictnessValues = ["proximity", "mandatory"] as const;
 export const scrollSnapTypeValues = ["x", "y", "both", "none"] as const;
 export const touchActionValues = ["auto", "none", "pan-x", "pan-y", "pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom", "manipulation", ...globalKeywords] as const;
 export const userSelectValues = ["auto", "text", "none", "contain", "all", ...globalKeywords] as const;
+export const userDragValues = ["auto", "element", "none", ...globalKeywords] as const;
 export const willChangeValues = ["auto", "scroll", "contents", "transform", ...globalKeywords] as const;
 export const containValues = ["none", "strict", "content", "size", "inline-size", "layout", "style", "paint", ...globalKeywords] as const;
 // svgs
