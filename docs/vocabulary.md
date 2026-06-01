@@ -51,5 +51,7 @@
 
 `@cond` 与 `!important` 走现有管线(如 `appearance:none@hover`、`appearance:[foo]!`)，无需额外处理。枚举值经 `rulesStaticMap` 精确匹配优先于动态兜底。
 
+> autocomplete 只用 `appearance:[]`（提示此处可填任意值）。**不加 `appearance:$`** —— 在 autocomplete 模板里 `$` 是主题组展开的保留语法（如 `c:$colors`，须跟合法 theme key），不用于表达任意 CSS 变量引用；裸 `$` 只会变成无意义的字面建议。变量引用（`appearance:$x`）由规则运行时支持，但没有对应的 autocomplete 占位符（全仓库无先例）。
+
 - 现状:**已实现**。[interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) 静态枚举(`constants.appearanceValues` 全集)+ 动态任意值/变量兜底规则;测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
 - 参考:[Master CSS · appearance](https://css.master.co/docs/appearance)。
