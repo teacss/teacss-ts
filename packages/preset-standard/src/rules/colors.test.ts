@@ -13,18 +13,18 @@ describe("colors (#13)", () => {
   // `current` is the shorthand alias for the CSS `currentColor` keyword
   assertRule("c:current", ".c\\:current{color:currentColor;}");
   assertRule("bg:current", ".bg\\:current{background-color:currentColor;}");
-  assertRule("c:current/50", ".c\\:current\\/50{color:color-mix(in srgb, currentColor 50%, transparent);}");
+  assertRule("c:current/50", ".c\\:current\\/50{color:color-mix(in oklab, currentColor 50%, transparent);}");
 
   // css-var shorthand `$x` -> var(--x) (family-wide)
   assertRule("c:$x", ".c\\:\\$x{color:var(--x);}");
   assertRule("bg:$x", ".bg\\:\\$x{background-color:var(--x);}");
   assertRule("c:$x,red", ".c\\:\\$x\\,red{color:var(--x, red);}");
-  assertRule("c:$x/50", ".c\\:\\$x\\/50{color:color-mix(in srgb, var(--x) 50%, transparent);}");
+  assertRule("c:$x/50", ".c\\:\\$x\\/50{color:color-mix(in oklab, var(--x) 50%, transparent);}");
   // hex passes through as a raw value; the `#` in the class name is escaped (#04)
   assertRule("c:#fff", ".c\\:\\#fff{color:#fff;}");
 
   // opacity after a palette color
-  assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in srgb, var(--color-red-06) 50%, transparent);}");
+  assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
 
   // unknown scale falls back to raw passthrough (red-13 is not in palette)
   assertRule("c:red-13", ".c\\:red-13{color:red-13;}");
