@@ -58,7 +58,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `max-block-size`
 
 ### accessibility.ts
-- [ ] `forced-color-adjust`
+- [x] `forced-color-adjust`
 - [ ] `screen-reader`(`sr` 视觉隐藏)
 
 ### layouts.ts

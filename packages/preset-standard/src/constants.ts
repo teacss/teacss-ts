@@ -214,7 +214,7 @@ export const strokeLinecapValues = ["butt", "round", "square", "auto"] as const;
 export const strokeLinejoinValues = ["miter", "round", "bevel", "clip", "arcs", "auto"] as const;
 
 // accessibility
-export const forcedColorAdjustValues = ["auto", "none", ...globalKeywords] as const;
+export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
 // `edge` is an alias for the standard `crisp-edges` (see accessibility.ts valueMap).
 export const imageRenderingValues = ["auto", "edge", "crisp-edges", "pixelated", "smooth", "high-quality", ...globalKeywords] as const;
 export const screenReadersValues = ["only", "visible"] as const;
