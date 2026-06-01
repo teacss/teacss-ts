@@ -44,7 +44,7 @@ describe("accent-color", () => {
   // current alias
   assertRule("accent:current", ".accent\\:current{accent-color:currentColor;}");
   // opacity via color-mix
-  assertRule("accent:blue-09/50", ".accent\\:blue-09\\/50{accent-color:color-mix(in srgb, var(--color-blue-09) 50%, transparent);}");
+  assertRule("accent:blue-09/50", ".accent\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
 });
 
 describe("color-scheme", () => {
