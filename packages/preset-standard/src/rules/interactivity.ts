@@ -12,9 +12,6 @@ export const interactivity: Rule<Theme>[] = [
   ...makeStaticRules(["field-sizing"], { values: constants.fieldSizingValues }),
   ...makeStaticRules(["pointer-events"], { values: constants.pointerEventsValues }),
   ...makeStaticRules(["resize"], { values: constants.resizeValues, valueMap: { x: "horizontal", y: "vertical" } }),
-  ...makeStaticRules(["scroll-behavior", "scroll"], { values: constants.scrollBehaviorValues }),
-  ...makeStaticRules(["scroll-snap-align", "snap-align"], { values: constants.scrollSnapAlignValues }),
-  ...makeStaticRules(["scroll-snap-stop", "snap-stop"], { values: constants.scrollSnapStopValues }),
   ...makeStaticRules(["touch-action"], { values: constants.touchActionValues }),
   ...makeStaticRules(["user-select"], { values: constants.userSelectValues }),
   // user-drag has no standard property — only the -webkit- prefixed one is real.
