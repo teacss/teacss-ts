@@ -606,3 +606,50 @@
 > - 现状:**已实现(非渐变)**。常量/映射(placementMap/boxMap/repeatMap)已就绪。
 > - 待办:渐变子系统(`from`/`via`/`to`/`linear`/`radial`/`conic`,`--T-gradient-*` 变量)单独 PR。
 > - 参考:teasim `styles/src/unocss/rules/backgrounds.ts`。
+
+## Borders
+
+边框相关(对应 teasim/Master CSS 的 Border 分组):border 宽/色/样式、radius(rounded)、outline、divide。规则在 [borders.ts](../packages/preset-standard/src/rules/borders.ts);测试见 [borders.test.ts](../packages/preset-standard/src/rules/borders.test.ts)。颜色复用 colorHandler;宽度走 spacing scale;radius 消费 `theme.radius`。
+
+### border 宽度 / 颜色 / 样式
+
+| 名称 | 结果 |
+|---|---|
+| `border` / `b` | `border-width: 1px`（裸 = 四边 1px） |
+| `border-x` / `border-t` … | 方向 1px（`border-inline-width` / `border-top-width`） |
+| `border:2` / `border-t:2` / `border:[3px]` | `border*-width`（spacing scale / 任意值） |
+| `border-color:red-09` / `border-t-color:blue-09` / `[#abc]` | `border*-color`（颜色全语法） |
+| `border-style:solid` / `dashed` … | `border-style` |
+
+> 方向后缀同 spacing(`x/y/t/r/b/l/s/e/bs/be/is/ie`)。`border:` 只解析宽度;边框色用 `border-color:`。
+
+### radius — `rounded:` / `rd:`
+
+| 名称 | 结果 |
+|---|---|
+| `rounded` / `rd` | `border-radius`（默认 radius） |
+| `rounded:3x` | `border-radius: var(--radius-3x)`（消费 theme.radius） |
+| `rounded:full` / `rounded:none` | `calc(infinity * 1px)` / `0px` |
+| `rounded-t:2x` / `rounded-tl:1x` | 角后缀（`t`→上两角、`tl`→左上角） |
+| `rounded:[10px]` | 任意值 |
+
+### outline
+
+| 名称 | 结果 |
+|---|---|
+| `outline:2` / `outline-width:2` | `outline-width` |
+| `outline-offset:2` | `outline-offset` |
+| `outline-color:red-09` | `outline-color`（颜色） |
+| `outline-style:dashed` … | `outline-style` |
+
+### divide(子元素分隔边框)
+
+| 名称 | 结果 |
+|---|---|
+| `divide-x:2` / `divide-y:1` | `> :not(:last-child)` 的 `border-left/right-width`（x）或 `border-top/bottom-width`（y） |
+| `divide-color:red-09` | 子元素 `border-color`（颜色） |
+| `divide-style:dashed` | 子元素 `border-style` |
+
+> `@cond`/`!important` 走现有管线。teasim 的逐方向 opacity CSS-var 机制未移植(改用颜色 `/NN` oklab 混合);divide 用 `notLastChildSelector` 作用于 `> :not(:last-child)`(teasim 的 reverse 变量暂未移植)。
+> - 现状:**已实现**。常量/映射(cornerMap/directionMap/borderStyleValues/radius)已就绪。
+> - 参考:teasim `styles/src/unocss/rules/borders.ts`。

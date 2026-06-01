@@ -1,0 +1,111 @@
+import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import * as constants from "../constants";
+import { colorHandler, cornerMap, directionMap, h, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
+import type { Theme } from "../types";
+
+/**
+ * Border utilities (teasim/Master CSS "Border" group): border width/color/style,
+ * radius (rounded), outline-*, and divide-*. TeaCSS colon syntax.
+ *
+ * Colors reuse the shared colorHandler; widths walk the spacing scale; radius
+ * consumes theme.radius. teasim's per-direction opacity CSS-var machinery is not
+ * ported (use the color `/NN` form instead).
+ */
+
+const dirPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
+const cornerPattern = "(?:bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|ss|se|es|ee|x|y|r|l|t|b|s|e)?";
+
+function borderWidth(dir: string, value: string | number): CSSEntries {
+  return directionMap[dir].map((i) => [`border${i}-width`, value]);
+}
+
+export const borders: Rule<Theme>[] = [
+  // ── border width ───────────────────────────────────────────────────────────
+  // bare `border:` / `b:` → 1px all sides; `border-x` etc → directional 1px.
+  [new RegExp(`^(?:border|b)(?:-(${dirPattern}))?$`), (([, d = ""]: string[]) => borderWidth(d, "1px")) as never, { autocomplete: ["border", "border-(x|y|t|r|b|l)"] }],
+  [
+    new RegExp(`^(?:border|b)(?:-(${dirPattern}))?:(.+)$`),
+    (([, d = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
+      if (width != null) return borderWidth(d, width);
+    }) as never,
+    { autocomplete: ["border:<num>", "border-(x|y|t|r|b|l):<num>"] },
+  ],
+  // border-color (full + directional)
+  [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors"] }],
+  // border style
+  ...makeStaticRules(["border-style"], { property: "border-style", values: constants.borderStyleValues }),
+  [/^border-style:(.+)$/, ([, s]) => ({ "border-style": h.bracket.cssvar.global(s) })],
+
+  // ── radius (rounded / rd) ──────────────────────────────────────────────────
+  [
+    new RegExp(`^(?:rounded|rd)(?:-(${cornerPattern}))?$`),
+    (([, c = ""]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = resolveThemeVariable(theme, "radius", "DEFAULT") ?? "0.25rem";
+      return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
+    }) as never,
+    { autocomplete: ["rounded", "rounded-(t|r|b|l|tl|tr|bl|br)"] },
+  ],
+  [
+    new RegExp(`^(?:rounded|rd)(?:-(${cornerPattern}))?:(.+)$`),
+    (([, c = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      let v: string | number | undefined;
+      if (s === "full") v = "calc(infinity * 1px)";
+      else if (s === "none") v = "0px";
+      else v = resolveThemeVariable(theme, "radius", s) ?? h.bracket.cssvar.none.global.fraction.rem(s);
+      if (v == null) return;
+      return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
+    }) as never,
+    { autocomplete: ["rounded:$radius", "rounded:full", "rounded:none"] },
+  ],
+
+  // ── outline ────────────────────────────────────────────────────────────────
+  ...makeStaticRules(["outline-style"], { property: "outline-style", values: constants.borderStyleValues }),
+  [/^outline-width:(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-width:<num>" }],
+  [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],
+  [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
+  [/^outline:(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline:<num>" }],
+
+  // ── divide (child borders, x/y with reverse) ───────────────────────────────
+  [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$colors" }],
+  [
+    /^divide-style:(.+)$/,
+    (([, s]: string[], { symbols }: RuleContext<Theme>): Record<string, string> | undefined => {
+      if (!(constants.borderStyleValues as readonly string[]).includes(s)) return;
+      return { [symbols.selector]: notLastChildSelector, "border-style": s };
+    }) as never,
+    { autocomplete: "divide-style:(solid|dashed|dotted|double)" },
+  ],
+  [
+    /^divide-([xy]):(.+)$/,
+    (([, axis, s]: string[], { symbols }: RuleContext<Theme>) => {
+      let v = h.bracket.cssvar.px(s);
+      if (v === "0") v = "0px";
+      if (v == null) return;
+      const sides = axis === "x" ? ["-left", "-right"] : ["-top", "-bottom"];
+      return {
+        [symbols.selector]: notLastChildSelector,
+        ...Object.fromEntries(sides.map((side) => [`border${side}-width`, v])),
+      };
+    }) as never,
+    { autocomplete: ["divide-(x|y):<num>"] },
+  ],
+];
+
+// Apply a color to one-or-more border-direction color properties.
+function colorHandlerForDirs(dir: string, value: string, ctx: RuleContext<Theme>) {
+  const dirs = directionMap[dir];
+  if (!dirs) return;
+  const out: Record<string, string> = {};
+  for (const i of dirs) {
+    const r = colorHandler(`border${i}-color`)(["", value] as unknown as RegExpMatchArray, ctx) as Record<string, string> | undefined;
+    if (r) Object.assign(out, r);
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+function divideColor(value: string, ctx: RuleContext<Theme>) {
+  const r = colorHandler("border-color")(["", value] as unknown as RegExpMatchArray, ctx) as Record<string, string> | undefined;
+  if (!r) return;
+  return { [ctx.symbols.selector]: notLastChildSelector, ...r };
+}

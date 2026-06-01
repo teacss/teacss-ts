@@ -2,6 +2,7 @@ import type { Rule } from "@teacss/core";
 import type { Theme } from "../types";
 import { accessibility } from "./accessibility";
 import { backgrounds } from "./backgrounds";
+import { borders } from "./borders";
 import { colorRules } from "./colors";
 import { flexbox } from "./flexbox";
 import { interactivity } from "./interactivity";
@@ -19,6 +20,7 @@ export const rules: Rule<Theme>[] = [
   colorRules,
   accessibility,
   backgrounds,
+  borders,
   flexbox,
   interactivity,
   layouts,
