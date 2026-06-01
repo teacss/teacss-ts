@@ -10,7 +10,7 @@ describe("appearance", () => {
   assertRule("appearance:none", ".appearance\\:none{appearance:none;}");
   assertRule("appearance:auto", ".appearance\\:auto{appearance:auto;}");
   assertRule("appearance:textfield", ".appearance\\:textfield{appearance:textfield;}");
-  // Master CSS full set
+  // full value set
   assertRule("appearance:menulist-button", ".appearance\\:menulist-button{appearance:menulist-button;}");
   assertRule("appearance:button", ".appearance\\:button{appearance:button;}");
   assertRule("appearance:searchfield", ".appearance\\:searchfield{appearance:searchfield;}");
@@ -154,7 +154,7 @@ describe("pointer-events", () => {
   assertRule("pointer-events:unset", ".pointer-events\\:unset{pointer-events:unset;}");
   assertRule("pointer-events:auto", ".pointer-events\\:auto{pointer-events:auto;}");
   assertRule("pointer-events:none", ".pointer-events\\:none{pointer-events:none;}");
-  // SVG values (Master CSS full set)
+  // SVG values
   assertRule("pointer-events:visiblePainted", ".pointer-events\\:visiblePainted{pointer-events:visiblePainted;}");
   assertRule("pointer-events:visibleFill", ".pointer-events\\:visibleFill{pointer-events:visibleFill;}");
   assertRule("pointer-events:visibleStroke", ".pointer-events\\:visibleStroke{pointer-events:visibleStroke;}");
