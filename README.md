@@ -59,7 +59,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### accessibility.ts
 - [x] `forced-color-adjust`
-- [ ] `screen-reader`(`sr` 视觉隐藏)
+- [x] `screen-reader`(`sr`)
 
 ### layouts.ts
 - [ ] `columns`
