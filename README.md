@@ -37,7 +37,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 ### spacings.ts
 - [x] `padding`(`p*`)
 - [x] `margin`(`m*`)
-- [ ] `space`(`space-x` / `space-y`)
+- [x] `space`(`space-x` / `space-y`)
 
 ### sizing.ts
 - [ ] `width`(`w`)
