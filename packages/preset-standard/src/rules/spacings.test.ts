@@ -22,6 +22,20 @@ describe("padding spacing rules", () => {
   // negatives are written in the value (proposal-v0 §值 4): `p:-4`, not `-p:4`
   assertRule("p:-4", ".p\\:-4{padding:calc(var(--spacing) * -4);}");
   assertRule("px:-1x", ".px\\:-1x{padding-inline:calc(var(--spacing-1x) * -1);}");
+  // logical block/inline directions
+  assertRule("pbs:4", ".pbs\\:4{padding-block-start:calc(var(--spacing) * 4);}");
+  assertRule("pbe:4", ".pbe\\:4{padding-block-end:calc(var(--spacing) * 4);}");
+  assertRule("pis:4", ".pis\\:4{padding-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("pie:4", ".pie\\:4{padding-inline-end:calc(var(--spacing) * 4);}");
+  // trailing `!` → !important
+  assertRule("p:4!", ".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
+  assertRule("px:4!", ".px\\:4\\!{padding-inline:calc(var(--spacing) * 4) !important;}");
+  // arbitrary value: brackets stripped, `_` → space
+  assertRule("p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}");
+  // css-var with fallback
+  assertRule("p:$x,2px", ".p\\:\\$x\\,2px{padding:var(--x, 2px);}");
+  // invalid value → no output
+  assertRule("p:foo", "");
 });
 
 describe("margin spacing rules", () => {
