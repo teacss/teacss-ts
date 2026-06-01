@@ -9,14 +9,6 @@ describe("logical sizing (is/bs)", () => {
   assertRule("max-bs:full", ".max-bs\\:full{max-block-size:100%;}");
 });
 
-describe("scrollbar", () => {
-  assertRule("scrollbar-width:thin", ".scrollbar-width\\:thin{scrollbar-width:thin;}");
-  assertRule("scrollbar-width:none", ".scrollbar-width\\:none{scrollbar-width:none;}");
-  assertRule("scrollbar-gutter:stable", ".scrollbar-gutter\\:stable{scrollbar-gutter:stable;}");
-  assertRule("scrollbar-gutter:both-edges", ".scrollbar-gutter\\:both-edges{scrollbar-gutter:stable both-edges;}");
-  assertRule("scrollbar-color:red-09", ".scrollbar-color\\:red-09{scrollbar-color:var(--color-red-09);}");
-});
-
 describe("zoom", () => {
   assertRule("zoom:50", ".zoom\\:50{zoom:50%;}");
   assertRule("zoom:normal", ".zoom\\:normal{zoom:normal;}");
