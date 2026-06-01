@@ -17,6 +17,8 @@ export const interactivity: Rule<Theme>[] = [
   ...makeStaticRules(["scroll-snap-stop", "snap-stop"], { values: constants.scrollSnapStopValues }),
   ...makeStaticRules(["touch-action"], { values: constants.touchActionValues }),
   ...makeStaticRules(["user-select"], { values: constants.userSelectValues }),
+  // user-drag has no standard property — only the -webkit- prefixed one is real.
+  ...makeStaticRules(["user-drag"], { property: "-webkit-user-drag", values: constants.userDragValues }),
   ...makeStaticRules(["will-change"], { values: constants.willChangeValues, valueMap: { scroll: "scroll-position" } }),
   ...makeStaticRules(["contain"], { values: constants.containValues }),
 
@@ -30,6 +32,9 @@ export const interactivity: Rule<Theme>[] = [
   [/^field-sizing:(.+)$/, ([, v]) => ({ "field-sizing": h.bracket.cssvar(v) }), { autocomplete: "field-sizing:[]" }],
   [/^pointer-events:(.+)$/, ([, v]) => ({ "pointer-events": h.bracket.cssvar(v) }), { autocomplete: "pointer-events:[]" }],
   [/^resize:(.+)$/, ([, v]) => ({ resize: h.bracket.cssvar(v) }), { autocomplete: "resize:[]" }],
+  [/^touch-action:(.+)$/, ([, v]) => ({ "touch-action": h.bracket.cssvar(v) }), { autocomplete: "touch-action:[]" }],
+  [/^user-select:(.+)$/, ([, v]) => ({ "user-select": h.bracket.cssvar(v) }), { autocomplete: "user-select:[]" }],
+  [/^user-drag:(.+)$/, ([, v]) => ({ "-webkit-user-drag": h.bracket.cssvar(v) }), { autocomplete: "user-drag:[]" }],
 
   // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
   // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,

@@ -260,6 +260,9 @@ describe("touch-action", () => {
   assertRule("touch-action:pan-down", ".touch-action\\:pan-down{touch-action:pan-down;}");
   assertRule("touch-action:pinch-zoom", ".touch-action\\:pinch-zoom{touch-action:pinch-zoom;}");
   assertRule("touch-action:manipulation", ".touch-action\\:manipulation{touch-action:manipulation;}");
+  // arbitrary (multi-value) / css-var fallback
+  assertRule("touch-action:[pan-x_pan-y]", ".touch-action\\:\\[pan-x_pan-y\\]{touch-action:pan-x pan-y;}");
+  assertRule("touch-action:$x", ".touch-action\\:\\$x{touch-action:var(--x);}");
 });
 
 describe("user-select", () => {
@@ -273,6 +276,18 @@ describe("user-select", () => {
   assertRule("user-select:none", ".user-select\\:none{user-select:none;}");
   assertRule("user-select:contain", ".user-select\\:contain{user-select:contain;}");
   assertRule("user-select:all", ".user-select\\:all{user-select:all;}");
+  // css-var fallback
+  assertRule("user-select:$x", ".user-select\\:\\$x{user-select:var(--x);}");
+});
+
+describe("user-drag", () => {
+  // maps to -webkit-user-drag (no standard property exists)
+  assertRule("user-drag:none", ".user-drag\\:none{-webkit-user-drag:none;}");
+  assertRule("user-drag:element", ".user-drag\\:element{-webkit-user-drag:element;}");
+  assertRule("user-drag:auto", ".user-drag\\:auto{-webkit-user-drag:auto;}");
+  assertRule("user-drag:inherit", ".user-drag\\:inherit{-webkit-user-drag:inherit;}");
+  // css-var fallback
+  assertRule("user-drag:$x", ".user-drag\\:\\$x{-webkit-user-drag:var(--x);}");
 });
 
 describe("will-change", () => {

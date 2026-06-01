@@ -163,3 +163,37 @@
 > 以上 5 条均为静态枚举规则,统一加了动态任意值/变量兜底(`[…]` / `$x`),模式同 `appearance`:静态枚举经 `rulesStaticMap` 精确匹配优先,兜底规则只在未命中时运行,值无法解析则被引擎丢弃。`@cond` / `!important` 走现有管线。autocomplete 用 `[]`(不用 `$`)。
 > - 现状:**已实现**。规则与 constants 见 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
 > - 参考:[Master CSS · cursor](https://css.master.co/docs/cursor) / [pointer-events](https://css.master.co/docs/pointer-events) / [resize](https://css.master.co/docs/resize)（color-scheme / field-sizing 取 MDN 标准值）。
+
+### `touch-action:` → `touch-action`
+
+| 名称 | 结果 |
+|---|---|
+| `touch-action:auto` / `none` / `pan-x` / `pan-y` / `pan-left` / `pan-right` / `pan-up` / `pan-down` / `pinch-zoom` / `manipulation` | 对应 `touch-action` 值 |
+| `touch-action:[pan-x_pan-y]` | `touch-action: pan-x pan-y`（任意值，多值用 `_` → 空格） |
+| `touch-action:$x` | `touch-action: var(--x)` |
+
+加全局关键字。
+
+### `user-select:` → `user-select`
+
+| 名称 | 结果 |
+|---|---|
+| `user-select:auto` / `text` / `none` / `contain` / `all` | 对应 `user-select` 值 |
+| `user-select:$x` | `user-select: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+### `user-drag:` → `-webkit-user-drag`
+
+`user-drag` **没有标准 CSS 属性**,只有 `-webkit-user-drag`,故输出该前缀属性。
+
+| 名称 | 结果 |
+|---|---|
+| `user-drag:auto` / `element` / `none` | `-webkit-user-drag: auto` / `element` / `none` |
+| `user-drag:$x` | `-webkit-user-drag: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+> 三条同 interactivity 枚举模式:静态枚举优先 + `[…]`/`$x` 动态兜底,`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。见 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
+> - 参考:[Master CSS · touch-action](https://css.master.co/docs/touch-action) / [user-select](https://css.master.co/docs/user-select) / [user-drag](https://css.master.co/docs/user-drag)。
