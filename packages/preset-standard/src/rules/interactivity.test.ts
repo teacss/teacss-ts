@@ -23,6 +23,9 @@ describe("appearance", () => {
   assertRule("appearance:listbox", ".appearance\\:listbox{appearance:listbox;}");
   assertRule("appearance:meter", ".appearance\\:meter{appearance:meter;}");
   assertRule("appearance:progress-bar", ".appearance\\:progress-bar{appearance:progress-bar;}");
+  assertRule("appearance:radio", ".appearance\\:radio{appearance:radio;}");
+  assertRule("appearance:base", ".appearance\\:base{appearance:base;}");
+  assertRule("appearance:base-select", ".appearance\\:base-select{appearance:base-select;}");
   // arbitrary-value / css-var fallback
   assertRule("appearance:[foo]", ".appearance\\:\\[foo\\]{appearance:foo;}");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
