@@ -26,6 +26,6 @@ describe("colors (#13)", () => {
   // opacity after a palette color
   assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
 
-  // unknown scale falls back to raw passthrough (red-13 is not in palette)
-  assertRule("c:red-13", ".c\\:red-13{color:red-13;}");
+  // invalid palette reference: `red` is a known family but step 13 is absent → no output
+  assertRule("c:red-13", "");
 });
