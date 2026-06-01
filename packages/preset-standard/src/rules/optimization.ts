@@ -27,7 +27,8 @@ export const optimization: Rule<Theme>[] = [
   }),
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
-  [/^will-change:(.+)$/, ([, v]) => ({ "will-change": h.bracket.cssvar(v) }), { autocomplete: "will-change:[]" }],
+  // will-change values are <custom-ident> (property names) — pass bare idents through (e.g. opacity, scroll-position).
+  [/^will-change:(.+)$/, ([, v]) => ({ "will-change": h.bracket.cssvar(v) ?? v }), { autocomplete: "will-change:[]" }],
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
   [/^text-rendering:(.+)$/, ([, v]) => ({ "text-rendering": h.bracket.cssvar(v) }), { autocomplete: "text-rendering:[]" }],
 ];

@@ -130,7 +130,8 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `will-change:auto` / `scroll` / `contents` / `transform` | `will-change: <值>` | `scroll` → `scroll-position`(valueMap);+ 全局关键字 |
-| `will-change:$x` | `will-change: var(--x)` | 任意值/变量兜底 |
+| `will-change:scroll-position` / `opacity` / `top` … | `will-change: <值>` | 裸 `<custom-ident>`(属性名)直接透传 |
+| `will-change:[transform,opacity]` / `$x` | `will-change: transform,opacity` / `var(--x)` | 逗号列表 / 变量 |
 
 ### `contain:` → `contain`
 
