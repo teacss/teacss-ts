@@ -33,8 +33,7 @@ export const interactivity: Rule<Theme>[] = [
   // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
   // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,
   // raw passthrough). The CSS keyword `auto` passes through as a raw value.
-  [/^accent-color:([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent-color:$colors", "accent-color:<color>", "accent-color:auto"] }],
-  [/^accent:([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent:$colors", "accent:<color>", "accent:auto"] }],
+  [/^(?:accent-color|accent):([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent-color:$colors", "accent-color:<color>", "accent-color:auto", "accent:$colors", "accent:<color>", "accent:auto"] }],
 
   // caret-color (full + `caret:` shorthand). Same color grammar as accent-color;
   // the CSS keyword `auto` passes through as a raw value.
