@@ -78,6 +78,5 @@ export const layouts: Rule<Theme>[] = [
   [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar(v) }), { autocomplete: "display:[]" }],
   [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
   [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar(v) }), { autocomplete: "object-position:[]" }],
-  [/^z-index:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: "z-index:[]" }],
-  [/^z:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: "z:[]" }],
+  [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: ["z-index:[]", "z:[]"] }],
 ];

@@ -61,10 +61,10 @@ export const borders: Rule<Theme>[] = [
 
   // ── outline ────────────────────────────────────────────────────────────────
   ...makeStaticRules(["outline-style"], { property: "outline-style", values: constants.borderStyleValues }),
-  [/^outline-width:(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-width:<num>" }],
+  // `outline-width:` + the `outline:` width shorthand.
+  [/^(?:outline-width|outline):(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: ["outline-width:<num>", "outline:<num>"] }],
   [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],
   [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
-  [/^outline:(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline:<num>" }],
 
   // ── divide (child borders, x/y with reverse) ───────────────────────────────
   [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$colors" }],
