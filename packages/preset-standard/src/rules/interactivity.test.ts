@@ -68,6 +68,9 @@ describe("accent-color", () => {
   // full `accent-color:` name parity (auto + opacity)
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
   assertRule("accent-color:blue-09/50", ".accent-color\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  // trailing `!` → !important
+  assertRule("accent:blue-09!", ".accent\\:blue-09\\!{accent-color:var(--color-blue-09) !important;}");
+  assertRule("accent:blue-09/50!", ".accent\\:blue-09\\/50\\!{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent) !important;}");
 });
 
 describe("caret-color", () => {
@@ -109,6 +112,12 @@ describe("caret-color", () => {
   // invalid palette reference: known family, absent step → no output
   assertRule("caret:red-20", "");
   assertRule("caret:blue-99", "");
+
+  // trailing `!` → !important, appended after the resolved value (incl. color-mix)
+  assertRule("caret:red-09!", ".caret\\:red-09\\!{caret-color:var(--color-red-09) !important;}");
+  assertRule("caret:[#abc]!", ".caret\\:\\[\\#abc\\]\\!{caret-color:#abc !important;}");
+  assertRule("caret:current!", ".caret\\:current\\!{caret-color:currentColor !important;}");
+  assertRule("caret:blue-09/50!", ".caret\\:blue-09\\/50\\!{caret-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent) !important;}");
 });
 
 describe("color-scheme", () => {
