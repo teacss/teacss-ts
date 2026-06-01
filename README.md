@@ -35,7 +35,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `background-color`(`bg`)
 
 ### spacings.ts
-- [ ] `padding`(`p*`)
+- [x] `padding`(`p*`)
 - [ ] `margin`(`m*`)
 - [ ] `space`(`space-x` / `space-y`)
 
