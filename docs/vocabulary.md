@@ -13,23 +13,43 @@
 
 ### `appearance:` → `appearance`
 
-静态规则,取值对齐 Master CSS 全集 + 全局关键字。
+静态枚举(对齐 Master CSS 全集 + 全局关键字),外加任意值 / CSS 变量兜底。
 
-| matcher | 输出 |
+**枚举值**（名称 → 结果）:
+
+| 名称 | 结果 |
 |---|---|
-| `appearance:<value>` | `appearance: <value>` |
+| `appearance:none` | `appearance: none` |
+| `appearance:auto` | `appearance: auto` |
+| `appearance:textfield` | `appearance: textfield` |
+| `appearance:menulist-button` | `appearance: menulist-button` |
+| `appearance:button` | `appearance: button` |
+| `appearance:searchfield` | `appearance: searchfield` |
+| `appearance:textarea` | `appearance: textarea` |
+| `appearance:push-button` | `appearance: push-button` |
+| `appearance:slider-horizontal` | `appearance: slider-horizontal` |
+| `appearance:checkbox` | `appearance: checkbox` |
+| `appearance:square-button` | `appearance: square-button` |
+| `appearance:menulist` | `appearance: menulist` |
+| `appearance:listbox` | `appearance: listbox` |
+| `appearance:meter` | `appearance: meter` |
+| `appearance:progress-bar` | `appearance: progress-bar` |
+| `appearance:inherit` | `appearance: inherit` |
+| `appearance:initial` | `appearance: initial` |
+| `appearance:unset` | `appearance: unset` |
+| `appearance:revert` | `appearance: revert` |
+| `appearance:revert-layer` | `appearance: revert-layer` |
 
-**接受的值**(全集):
+**任意值 / 变量**（枚举未命中时的动态兜底，名称 → 结果）:
 
-```
-none  auto  textfield  menulist-button  button  searchfield  textarea
-push-button  slider-horizontal  checkbox  square-button  menulist  listbox
-meter  progress-bar
-```
+| 名称 | 结果 |
+|---|---|
+| `appearance:[foo]` | `appearance: foo` |
+| `appearance:[bar_baz]` | `appearance: bar baz`（`_` → 空格） |
+| `appearance:$x` | `appearance: var(--x)` |
+| `appearance:`（空值） | （丢弃，不产出） |
 
-加全局关键字:`inherit` `initial` `unset` `revert` `revert-layer`。
+`@cond` 与 `!important` 走现有管线(如 `appearance:none@hover`、`appearance:[foo]!`)，无需额外处理。枚举值经 `rulesStaticMap` 精确匹配优先于动态兜底。
 
-`@cond` 与 `!important` 走现有管线(如 `appearance:none@hover`、`appearance:auto!`），无需额外处理。
-
-- 现状:[interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) 已实现,但当前 `constants.appearanceValues` 仅 `none` / `auto` / `textfield` + 全局关键字 → **需扩充到上面全集**。
+- 现状:**已实现**。[interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) 静态枚举(`constants.appearanceValues` 全集)+ 动态任意值/变量兜底规则;测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
 - 参考:[Master CSS · appearance](https://css.master.co/docs/appearance)。

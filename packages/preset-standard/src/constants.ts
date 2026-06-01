@@ -164,7 +164,8 @@ export const transitionBehaviorValues = ["normal", "discrete"] as const;
 export const transitionTimingFunctionValues = ["linear", "ease-in", "ease-out", "ease-in-out", "initial"] as const;
 
 // interactivity
-export const appearanceValues = ["none", "auto", "textfield", ...globalKeywords] as const; // ok
+// biome-ignore format: display-array-line-length: display array has many values
+export const appearanceValues = ["none", "auto", "textfield", "menulist-button", "button", "searchfield", "textarea", "push-button", "slider-horizontal", "checkbox", "square-button", "menulist", "listbox", "meter", "progress-bar", ...globalKeywords] as const;
 export const colorSchemeValues = ["normal", "dark", "light", "light-dark", "only-dark", "only-light", ...globalKeywords] as const;
 // biome-ignore format: display-array-line-length: display array has many values
 export const cursorValues = ["auto", "default", "none", "context-menu", "help", "pointer", "progress", "wait", "cell", "crosshair", "text", "vertical-text", "alias", "copy", "move", "no-drop", "not-allowed","grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", ...globalKeywords] as const;
