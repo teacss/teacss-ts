@@ -3,7 +3,7 @@ import * as valueHandlers from "./handlers";
 
 export * from "@teacss/rule-helpers";
 export * from "./color";
-export { directionSize, numberResolver } from "./directionSize";
+export { directionSize, numberResolver, resolveSpacingValue } from "./directionSize";
 export * from "./makeStaticRules";
 export * from "./mappings";
 export * from "./resolveThemeVariable";

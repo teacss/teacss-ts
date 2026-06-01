@@ -16,37 +16,40 @@ export function numberResolver(size: string, defaultValue?: string | number): nu
   }
 }
 
+/**
+ * Resolve a spacing-scale value (shared by `p`/`m`, `scroll-m`/`scroll-p`, and the
+ * layout edge rules `top`/`inset`/…):
+ * - `-1x` (negative named key) → `calc(var(--spacing-1x) * -1)`
+ * - `4` (number) → `calc(var(--spacing) * 4)` (`0` → `0`)
+ * - `1x` (named scale key) → `var(--spacing-1x)`
+ * - `full` / `auto` / fraction / `[…]` / `$x` → via the value handler chain
+ *
+ * Returns `undefined` when nothing matches (caller drops the declaration).
+ */
+export function resolveSpacingValue(size: string, theme: Theme): string | number | undefined {
+  // Negative theme-token key, e.g. `m:-1x` -> calc(var(--spacing-1x) * -1).
+  // Numeric negatives (`m:-4`) are handled by numberResolver below; this branch
+  // only covers named scale keys, which can't be negated arithmetically.
+  if (size.startsWith("-")) {
+    const key = size.slice(1);
+    if (theme.spacing?.[key] != null && numberResolver(key) == null) {
+      return `calc(var(--spacing-${key}) * -1)`;
+    }
+  }
+
+  const v = numberResolver(size, theme.spacing?.[size]);
+  if (v != null) {
+    if (!Number.isNaN(v)) return v === 0 ? 0 : `calc(var(--spacing) * ${v})`;
+    return `var(--spacing-${size})`;
+  }
+
+  return handler.bracket.cssvar.global.auto.fraction.rem(size);
+}
+
 export function directionSize(propertyPrefix: string): DynamicMatcher<Theme> {
   return (([_, direction, size]: string[], { theme }): CSSEntries | undefined => {
-    let v: string | number | undefined;
-
-    // Negative theme-token key, e.g. `m:-1x` -> calc(var(--spacing-1x) * -1).
-    // Numeric negatives (`m:-4`) are handled by numberResolver below; this branch
-    // only covers named scale keys, which can't be negated arithmetically.
-    if (size.startsWith("-")) {
-      const key = size.slice(1);
-      if (theme.spacing?.[key] != null && numberResolver(key) == null) {
-        const propertyValue = `calc(var(--spacing-${key}) * -1)`;
-        return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, propertyValue]);
-      }
-    }
-
-    v = numberResolver(size, theme.spacing?.[size]);
-
-    if (v != null) {
-      if (!Number.isNaN(v)) {
-        const propertyValue = v === 0 ? 0 : `calc(var(--spacing) * ${v})`;
-        return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, propertyValue]);
-      } else {
-        const propertyValue = `var(--spacing-${size})`;
-        return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, propertyValue]);
-      }
-    }
-
-    v = handler.bracket.cssvar.global.auto.fraction.rem(size);
-
-    if (v != null) {
-      return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, v]);
-    }
+    const v = resolveSpacingValue(size, theme);
+    if (v == null) return;
+    return directionMap[direction].map((i) => [`${propertyPrefix}${i}`, v]);
   }) as DynamicMatcher<Theme>;
 }

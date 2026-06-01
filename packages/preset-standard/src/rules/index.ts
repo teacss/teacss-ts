@@ -3,6 +3,7 @@ import type { Theme } from "../types";
 import { accessibility } from "./accessibility";
 import { colorRules } from "./colors";
 import { interactivity } from "./interactivity";
+import { layouts } from "./layouts";
 import { optimization } from "./optimization";
 import { scroll } from "./scroll";
 import { spacings } from "./spacings";
@@ -14,6 +15,7 @@ export const rules: Rule<Theme>[] = [
   colorRules,
   accessibility,
   interactivity,
+  layouts,
   optimization,
   scroll,
   variableRules,
