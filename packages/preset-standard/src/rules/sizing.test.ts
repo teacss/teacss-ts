@@ -29,6 +29,15 @@ describe("width", () => {
   assertRule("w:[2px]", ".w\\:\\[2px\\]{width:2px;}");
   assertRule("w:[--var]", ".w\\:\\[--var\\]{width:var(--var);}");
   assertRule("w:$x", ".w\\:\\$x{width:var(--x);}");
+  // css-var with fallback + arbitrary calc (`_` → space)
+  assertRule("w:$x,2px", ".w\\:\\$x\\,2px{width:var(--x, 2px);}");
+  assertRule("w:[calc(100%_-_2rem)]", ".w\\:\\[calc\\(100\\%_-_2rem\\)\\]{width:calc(100% - 2rem);}");
+  // trailing `!` → !important
+  assertRule("w:4!", ".w\\:4\\!{width:calc(var(--spacing) * 4) !important;}");
+  // `none` is invalid for width → no output (only max-* allows it)
+  assertRule("w:none", "");
+  // invalid value → no output
+  assertRule("w:foo", "");
 });
 
 describe("height", () => {
@@ -47,6 +56,11 @@ describe("min/max width & height", () => {
   assertRule("min-h:0", ".min-h\\:0{min-height:calc(var(--spacing) * 0);}");
   assertRule("max-h:screen", ".max-h\\:screen{max-height:100vh;}");
   assertRule("max-w:[40ch]", ".max-w\\:\\[40ch\\]{max-width:40ch;}");
+  // `none` is valid only on max-* (no upper limit); min-/width/height reject it
+  assertRule("max-w:none", ".max-w\\:none{max-width:none;}");
+  assertRule("max-h:none", ".max-h\\:none{max-height:none;}");
+  assertRule("min-w:none", "");
+  assertRule("min-h:none", "");
 });
 
 describe("size (both axes)", () => {
@@ -56,4 +70,7 @@ describe("size (both axes)", () => {
   assertRule("size:auto", ".size\\:auto{width:auto;height:auto;}");
   assertRule("size-min:4", ".size-min\\:4{min-width:calc(var(--spacing) * 4);min-height:calc(var(--spacing) * 4);}");
   assertRule("size-max:9c", ".size-max\\:9c{max-width:var(--container-9c);max-height:var(--container-9c);}");
+  // `none` only on size-max (both max-*); plain size rejects it
+  assertRule("size-max:none", ".size-max\\:none{max-width:none;max-height:none;}");
+  assertRule("size:none", "");
 });

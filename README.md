@@ -40,7 +40,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `space`(`space-x` / `space-y`)
 
 ### sizing.ts
-- [ ] `width`(`w`)
+- [x] `width`(`w`)
 - [ ] `height`(`h`)
 - [ ] `min-width`(`min-w`)
 - [ ] `max-width`(`max-w`)
