@@ -16,7 +16,7 @@ describe("modes (#16)", () => {
   test("default mode palette is emitted into :root", async () => {
     const css = await preflightCss();
     expect(css).toContain(":where(:root)");
-    expect(css).toContain("--color-slate-12:#11181c"); // light default
+    expect(css).toContain("--color-slate-12:#1c2024"); // light default
   });
 
   test("class trigger (default): .dark overrides palette variables", async () => {

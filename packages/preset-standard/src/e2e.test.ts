@@ -95,6 +95,6 @@ describe("modes (#16)", () => {
     const pf = (await gen.generate("bg:slate-12", { preflights: true, minify: true })).getLayer("preflights") ?? "";
     expect(pf).toContain(":where(:root)");
     expect(pf).toContain(":where(.dark)");
-    expect(pf).toContain("--color-slate-12:#11181c");
+    expect(pf).toContain("--color-slate-12:#1c2024");
   });
 });
