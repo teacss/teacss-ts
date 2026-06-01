@@ -1,0 +1,72 @@
+import type { RuleContext } from "@teacss/core";
+import { isArbitrary, normalizeArbitraryValue } from "@teacss/core";
+import type { Theme } from "../types";
+import { h } from "./index";
+
+/**
+ * Shared color grammar (#13), reused by every color-valued rule (`c:`, `bg:`,
+ * `accent:`, `caret:`, …): palette `name-NN`, arbitrary `[…]`, `$x` css-var,
+ * `current` alias, raw passthrough, and a trailing `/NN` opacity compiled with
+ * `color-mix(in oklab, …)`.
+ */
+
+const SCALE_RE = /^(\d{2})$/;
+
+/** Split a color value on a depth-0 `/` into [color, opacity?]. */
+export function splitOpacity(value: string): [color: string, opacity?: string] {
+  let depth = 0;
+  for (let i = value.length - 1; i >= 0; i--) {
+    const ch = value[i];
+    if (ch === ")" || ch === "]") depth++;
+    else if (ch === "(" || ch === "[") depth--;
+    else if (ch === "/" && depth === 0) {
+      return [value.slice(0, i), value.slice(i + 1)];
+    }
+  }
+  return [value];
+}
+
+/** Resolve the color portion to a CSS value: arbitrary `[…]`, `$x` var, palette var, `current`, or raw passthrough. */
+export function resolveColor(color: string, theme: Theme): string {
+  // arbitrary value `[…]` (#27): strip brackets + expand `_`→space (e.g. `[#fff]`
+  // → `#fff`, `[var(--x)]` → `var(--x)`), the same normalization spacing uses.
+  if (isArbitrary(color)) return normalizeArbitraryValue(color);
+
+  // css-var shorthand: `$x` → `var(--x)`, `$x,fallback` → `var(--x, fallback)`.
+  const cssVar = h.cssvar(color);
+  if (cssVar != null) return cssVar;
+
+  // `current` is the shorthand for the CSS `currentColor` keyword.
+  if (color === "current") return "currentColor";
+
+  // palette: name-NN
+  const dash = color.lastIndexOf("-");
+  if (dash > 0) {
+    const name = color.slice(0, dash);
+    const step = color.slice(dash + 1);
+    if (SCALE_RE.test(step) && theme.colors?.[name]?.[step] != null) {
+      return `var(--color-${name}-${step})`;
+    }
+  }
+  // raw CSS value (bare keyword, hex, function, currentColor, transparent, …)
+  return color;
+}
+
+/**
+ * Build a color-rule handler for any CSS property (`color`, `background-color`,
+ * `accent-color`, …). Handles the shared color grammar plus a trailing `/NN`
+ * opacity compiled with `color-mix(in oklab, …)`.
+ */
+export function colorHandler(property: string) {
+  return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
+    const [colorPart, opacity] = splitOpacity(value);
+    const resolved = resolveColor(colorPart, theme);
+
+    // Opacity only applies when `/NN` is a number 0–100.
+    if (opacity != null && /^\d{1,3}$/.test(opacity)) {
+      const pct = Math.min(100, Number(opacity));
+      return { [property]: `color-mix(in oklab, ${resolved} ${pct}%, transparent)` };
+    }
+    return { [property]: resolved };
+  };
+}
