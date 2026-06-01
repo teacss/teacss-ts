@@ -432,3 +432,41 @@
 > `@cond`/`!important` 走现有管线。取值解析无效则丢弃。
 > - 现状:**已实现**。语义照搬 teasim `getSizeValue`,语法改为 TeaCSS 冒号(`w:1` 而非 `w-1`);teasim 专有的裸 `w`→`var(--ts-w)` 与 `w:screen-<bp>` 断点变体**未移植**(非核心取值)。
 > - 参考:teasim `styles/src/unocss/rules/sizings.ts`;[Master CSS · width](https://css.master.co/docs/width) 等。
+
+## Spacing
+
+内外边距与子元素间距。规则在 [spacings.ts](../packages/preset-standard/src/rules/spacings.ts);测试见 [spacings.test.ts](../packages/preset-standard/src/rules/spacings.test.ts)。
+
+### `p*:` → `padding*` · `m*:` → `margin*`
+
+数值走 spacing scale,带方向后缀,支持任意值、命名 key、分数、负值(负号写在值里,无 `-m:4` 属性侧写法)。
+
+| 名称 | 结果 |
+|---|---|
+| `p:4` | `padding: calc(var(--spacing) * 4)` |
+| `px:4` / `py:4` | `padding-inline` / `padding-block` |
+| `pt:1` / `pr` / `pb` / `pl` | `padding-top` 等物理方向 |
+| `ps:4` / `pe:4` | `padding-inline-start` / `padding-inline-end` |
+| `pbs:2` / `pbe` / `pis` / `pie` | `padding-block-start` 等逻辑方向 |
+| `m:4` / `mt:` / `mx:` … | `margin*` 同理(全部方向后缀同 `p`) |
+| `m:auto` / `mx:auto` | `margin: auto` / `margin-inline: auto` |
+| `m:1x` | `margin: var(--spacing-1x)`（命名 scale key） |
+| `m:1/2` | `margin: calc(var(--spacing) * 0.5)`（分数） |
+| `m:-4` | `margin: calc(var(--spacing) * -4)`（负值写在值里） |
+| `m:[10px]` / `m:$x` | 任意值 / 变量 |
+
+方向后缀全集(p/m 通用):无后缀、`x`/`y`(inline/block 轴)、`t`/`r`/`b`/`l`(物理)、`s`/`e`(inline-start/end)、`bs`/`be`/`is`/`ie`(逻辑)。
+
+### `space-x:` / `space-y:` → 子元素间距
+
+给 `> :not(:last-child)` 加 margin,用 `--T-space-{x,y}-reverse` 变量支持反向。
+
+| 名称 | 结果 |
+|---|---|
+| `space-x:4` | `:where(.space-x\:4>:not(:last-child)){--T-space-x-reverse:0; margin-inline-start: calc(… * var(--T-space-x-reverse)); margin-inline-end: calc(… * calc(1 - var(--T-space-x-reverse)))}` + `@property` 声明 |
+| `space-y:2` | 同理,作用于 `margin-block-*` |
+| `space-x:reverse` | `--T-space-x-reverse: 1`（翻转间距方向） |
+
+> `@cond`/`!important` 走现有管线。`p`/`m` 复用 `directionSize`(同 sizing/scroll 的 `resolveSpacingValue`);`space-*` 发射 `@property` 注册 reverse 变量。
+> - 现状:**已实现**(本次仅补文档)。语义与 teasim `spacings.ts` 一致,语法为 TeaCSS 冒号。
+> - 参考:teasim `styles/src/unocss/rules/spacings.ts`;[Master CSS · margin](https://css.master.co/docs/margin) / [padding](https://css.master.co/docs/padding) / [gap](https://css.master.co/docs/gap)。
