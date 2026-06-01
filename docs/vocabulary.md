@@ -245,3 +245,72 @@
 > - 实现说明:`will-change` / `contain` 原在 interactivity,本次迁入新建的 Optimization 系列。
 > - 现状:**已实现**。见 [optimization.ts](../packages/preset-standard/src/rules/optimization.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [optimization.test.ts](../packages/preset-standard/src/rules/optimization.test.ts)。
 > - 参考:[Master CSS · will-change](https://css.master.co/docs/will-change) / [contain](https://css.master.co/docs/contain) / [text-rendering](https://css.master.co/docs/text-rendering) / [font-smoothing](https://css.master.co/docs/font-smoothing)。
+
+## Scroll
+
+滚动相关(对应 Master CSS 的 Scroll 分组)。规则在 [scroll.ts](../packages/preset-standard/src/rules/scroll.ts)。
+
+### `scroll-behavior:` / `scroll:` → `scroll-behavior`
+
+| 名称 | 结果 |
+|---|---|
+| `scroll-behavior:auto` / `smooth` / `instant` | 对应值（`scroll:` 为简写） |
+| `scroll-behavior:$x` | `scroll-behavior: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+### `overscroll-behavior:` / `overscroll:` (+ `-x` / `-y`)
+
+| 名称 | 结果 |
+|---|---|
+| `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: …`（`overscroll:` 为简写） |
+| `overscroll-x:none` / `overscroll-behavior-x:none` | `overscroll-behavior-x: none` |
+| `overscroll-y:auto` / `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` |
+| `overscroll-behavior:$x` | `overscroll-behavior: var(--x)`（兜底） |
+
+加全局关键字。
+
+### `scroll-snap-type:` / `scroll-snap:` → `scroll-snap-type`
+
+| 名称 | 结果 |
+|---|---|
+| `scroll-snap:none` / `x` / `y` / `both` / `block` / `inline` | `scroll-snap-type: …`（`scroll-snap:` 为简写） |
+| `scroll-snap:x-mandatory` | `scroll-snap-type: x mandatory`（轴-严格度，连字号 → 空格） |
+| `scroll-snap:both-proximity` | `scroll-snap-type: both proximity` |
+| `scroll-snap-type:$x` | `scroll-snap-type: var(--x)`（兜底） |
+
+加全局关键字。轴 × 严格度(`mandatory`/`proximity`)的组合用 `轴-严格度` 写,经 valueMap 映射为空格分隔。
+
+### `scroll-snap-align:` / `snap-align:` → `scroll-snap-align`
+
+| 名称 | 结果 |
+|---|---|
+| `scroll-snap-align:none` / `start` / `end` / `center` | 对应值（`snap-align:` 为简写） |
+
+加全局关键字。
+
+### `scroll-snap-stop:` / `snap-stop:` → `scroll-snap-stop`
+
+| 名称 | 结果 |
+|---|---|
+| `scroll-snap-stop:normal` / `always` | 对应值（`snap-stop:` 为简写） |
+
+加全局关键字。
+
+### `scroll-m*:` → `scroll-margin*` · `scroll-p*:` → `scroll-padding*`
+
+间距类,镜像 `m:` / `p:`:数值走 spacing scale,带方向后缀,支持任意值与负值。
+
+| 名称 | 结果 |
+|---|---|
+| `scroll-m:4` | `scroll-margin: calc(var(--spacing) * 4)` |
+| `scroll-mt:2` / `scroll-mr` / `scroll-mb` / `scroll-ml` | `scroll-margin-top: …` 等方向 |
+| `scroll-mx:4` / `scroll-my:4` | `scroll-margin-inline` / `scroll-margin-block` |
+| `scroll-m:[10px]` | `scroll-margin: 10px`（任意值） |
+| `scroll-m:-4` | `scroll-margin: calc(var(--spacing) * -4)`（负值写在值里） |
+| `scroll-p:4` / `scroll-pt:2` / `scroll-px:4` … | `scroll-padding*` 同理 |
+
+> 枚举类(behavior / overscroll / snap-*)走静态枚举 + `[…]`/`$x` 兜底;`scroll-margin`/`scroll-padding` 复用 `directionSize`(同 `p`/`m`)。`@cond`/`!important` 走现有管线。
+> - 实现说明:`scroll-behavior` / `scroll-snap-align` / `scroll-snap-stop` 原在 interactivity,本次迁入新建的 Scroll 系列;`overscroll-behavior`(+轴)、`scroll-snap-type`、`scroll-margin`/`scroll-padding` 为本次新增。
+> - 现状:**已实现**。见 [scroll.ts](../packages/preset-standard/src/rules/scroll.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [scroll.test.ts](../packages/preset-standard/src/rules/scroll.test.ts)。
+> - 参考:[Master CSS · scroll-behavior](https://css.master.co/docs/scroll-behavior) / [overscroll-behavior](https://css.master.co/docs/overscroll-behavior) / [scroll-snap-type](https://css.master.co/docs/scroll-snap-type) / [scroll-margin](https://css.master.co/docs/scroll-margin) / [scroll-padding](https://css.master.co/docs/scroll-padding)。

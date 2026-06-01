@@ -187,63 +187,6 @@ describe("resize", () => {
   assertRule("resize:$x", ".resize\\:\\$x{resize:var(--x);}");
 });
 
-describe("scroll-behavior", () => {
-  assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
-  assertRule("scroll-behavior:initial", ".scroll-behavior\\:initial{scroll-behavior:initial;}");
-  assertRule("scroll-behavior:revert", ".scroll-behavior\\:revert{scroll-behavior:revert;}");
-  assertRule("scroll-behavior:revert-layer", ".scroll-behavior\\:revert-layer{scroll-behavior:revert-layer;}");
-  assertRule("scroll-behavior:unset", ".scroll-behavior\\:unset{scroll-behavior:unset;}");
-  assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
-  assertRule("scroll-behavior:smooth", ".scroll-behavior\\:smooth{scroll-behavior:smooth;}");
-  assertRule("scroll-behavior:instant", ".scroll-behavior\\:instant{scroll-behavior:instant;}");
-  assertRule("scroll:inherit", ".scroll\\:inherit{scroll-behavior:inherit;}");
-  assertRule("scroll:initial", ".scroll\\:initial{scroll-behavior:initial;}");
-  assertRule("scroll:revert", ".scroll\\:revert{scroll-behavior:revert;}");
-  assertRule("scroll:revert-layer", ".scroll\\:revert-layer{scroll-behavior:revert-layer;}");
-  assertRule("scroll:unset", ".scroll\\:unset{scroll-behavior:unset;}");
-  assertRule("scroll:auto", ".scroll\\:auto{scroll-behavior:auto;}");
-  assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
-  assertRule("scroll:instant", ".scroll\\:instant{scroll-behavior:instant;}");
-});
-
-describe("scroll-snap-align", () => {
-  assertRule("scroll-snap-align:inherit", ".scroll-snap-align\\:inherit{scroll-snap-align:inherit;}");
-  assertRule("scroll-snap-align:initial", ".scroll-snap-align\\:initial{scroll-snap-align:initial;}");
-  assertRule("scroll-snap-align:revert", ".scroll-snap-align\\:revert{scroll-snap-align:revert;}");
-  assertRule("scroll-snap-align:revert-layer", ".scroll-snap-align\\:revert-layer{scroll-snap-align:revert-layer;}");
-  assertRule("scroll-snap-align:unset", ".scroll-snap-align\\:unset{scroll-snap-align:unset;}");
-  assertRule("scroll-snap-align:none", ".scroll-snap-align\\:none{scroll-snap-align:none;}");
-  assertRule("scroll-snap-align:start", ".scroll-snap-align\\:start{scroll-snap-align:start;}");
-  assertRule("scroll-snap-align:end", ".scroll-snap-align\\:end{scroll-snap-align:end;}");
-  assertRule("scroll-snap-align:center", ".scroll-snap-align\\:center{scroll-snap-align:center;}");
-  assertRule("snap-align:inherit", ".snap-align\\:inherit{scroll-snap-align:inherit;}");
-  assertRule("snap-align:initial", ".snap-align\\:initial{scroll-snap-align:initial;}");
-  assertRule("snap-align:revert", ".snap-align\\:revert{scroll-snap-align:revert;}");
-  assertRule("snap-align:revert-layer", ".snap-align\\:revert-layer{scroll-snap-align:revert-layer;}");
-  assertRule("snap-align:unset", ".snap-align\\:unset{scroll-snap-align:unset;}");
-  assertRule("snap-align:none", ".snap-align\\:none{scroll-snap-align:none;}");
-  assertRule("snap-align:start", ".snap-align\\:start{scroll-snap-align:start;}");
-  assertRule("snap-align:end", ".snap-align\\:end{scroll-snap-align:end;}");
-  assertRule("snap-align:center", ".snap-align\\:center{scroll-snap-align:center;}");
-});
-
-describe("scroll-snap-stop", () => {
-  assertRule("scroll-snap-stop:inherit", ".scroll-snap-stop\\:inherit{scroll-snap-stop:inherit;}");
-  assertRule("scroll-snap-stop:initial", ".scroll-snap-stop\\:initial{scroll-snap-stop:initial;}");
-  assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");
-  assertRule("scroll-snap-stop:revert-layer", ".scroll-snap-stop\\:revert-layer{scroll-snap-stop:revert-layer;}");
-  assertRule("scroll-snap-stop:unset", ".scroll-snap-stop\\:unset{scroll-snap-stop:unset;}");
-  assertRule("scroll-snap-stop:normal", ".scroll-snap-stop\\:normal{scroll-snap-stop:normal;}");
-  assertRule("scroll-snap-stop:always", ".scroll-snap-stop\\:always{scroll-snap-stop:always;}");
-  assertRule("snap-stop:inherit", ".snap-stop\\:inherit{scroll-snap-stop:inherit;}");
-  assertRule("snap-stop:initial", ".snap-stop\\:initial{scroll-snap-stop:initial;}");
-  assertRule("snap-stop:revert", ".snap-stop\\:revert{scroll-snap-stop:revert;}");
-  assertRule("snap-stop:revert-layer", ".snap-stop\\:revert-layer{scroll-snap-stop:revert-layer;}");
-  assertRule("snap-stop:unset", ".snap-stop\\:unset{scroll-snap-stop:unset;}");
-  assertRule("snap-stop:normal", ".snap-stop\\:normal{scroll-snap-stop:normal;}");
-  assertRule("snap-stop:always", ".snap-stop\\:always{scroll-snap-stop:always;}");
-});
-
 describe("touch-action", () => {
   assertRule("touch-action:inherit", ".touch-action\\:inherit{touch-action:inherit;}");
   assertRule("touch-action:initial", ".touch-action\\:initial{touch-action:initial;}");

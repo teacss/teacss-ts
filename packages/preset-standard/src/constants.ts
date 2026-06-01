@@ -30,7 +30,7 @@ export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"
 export const objectPositionValues = [...placementKeywords] as const;
 export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay"] as const;
 export const overflowWrapValues = ["normal", "break", "anywhere"] as const;
-export const overscrollBehaviorValues = ["auto", "contain", "none"] as const;
+export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKeywords] as const;
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky"] as const;
 export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const visibilityValues = ["visible", "hidden", "collapse"] as const;
@@ -175,7 +175,26 @@ export const scrollBehaviorValues = ["auto", "smooth", "instant", ...globalKeywo
 export const scrollSnapAlignValues = ["none", "start", "end", "center", ...globalKeywords] as const;
 export const scrollSnapStopValues = ["normal", "always", ...globalKeywords] as const;
 export const scrollSnapStrictnessValues = ["proximity", "mandatory"] as const;
-export const scrollSnapTypeValues = ["x", "y", "both", "none"] as const;
+// Axis alone, plus axis-strictness combos (`x-mandatory` → `x mandatory`).
+export const scrollSnapTypeValues = [
+  "none",
+  "x",
+  "y",
+  "both",
+  "block",
+  "inline",
+  "x-mandatory",
+  "y-mandatory",
+  "both-mandatory",
+  "block-mandatory",
+  "inline-mandatory",
+  "x-proximity",
+  "y-proximity",
+  "both-proximity",
+  "block-proximity",
+  "inline-proximity",
+  ...globalKeywords,
+] as const;
 export const touchActionValues = ["auto", "none", "pan-x", "pan-y", "pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom", "manipulation", ...globalKeywords] as const;
 export const userSelectValues = ["auto", "text", "none", "contain", "all", ...globalKeywords] as const;
 export const userDragValues = ["auto", "element", "none", ...globalKeywords] as const;
