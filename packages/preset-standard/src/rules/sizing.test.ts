@@ -78,6 +78,23 @@ describe("min/max width & height", () => {
   assertRule("max-h:none", ".max-h\\:none{max-height:none;}");
   assertRule("min-w:none", "");
   assertRule("min-h:none", "");
+  // each property: named/container token, keyword, css-var(+fallback), !important
+  assertRule("min-w:1x", ".min-w\\:1x{min-width:var(--spacing-1x);}");
+  assertRule("min-w:auto", ".min-w\\:auto{min-width:auto;}");
+  assertRule("min-w:$x", ".min-w\\:\\$x{min-width:var(--x);}");
+  assertRule("min-w:4!", ".min-w\\:4\\!{min-width:calc(var(--spacing) * 4) !important;}");
+  assertRule("max-w:full", ".max-w\\:full{max-width:100%;}");
+  assertRule("max-w:auto", ".max-w\\:auto{max-width:auto;}");
+  assertRule("max-w:$x,2px", ".max-w\\:\\$x\\,2px{max-width:var(--x, 2px);}");
+  assertRule("max-w:4!", ".max-w\\:4\\!{max-width:calc(var(--spacing) * 4) !important;}");
+  assertRule("min-h:1c", ".min-h\\:1c{min-height:var(--container-1c);}");
+  assertRule("min-h:[calc(100%_-_1rem)]", ".min-h\\:\\[calc\\(100\\%_-_1rem\\)\\]{min-height:calc(100% - 1rem);}");
+  assertRule("max-h:9c", ".max-h\\:9c{max-height:var(--container-9c);}");
+  assertRule("max-h:fit", ".max-h\\:fit{max-height:fit-content;}");
+  assertRule("max-h:4!", ".max-h\\:4\\!{max-height:calc(var(--spacing) * 4) !important;}");
+  // invalid → no output
+  assertRule("max-w:foo", "");
+  assertRule("min-h:foo", "");
 });
 
 describe("size (both axes)", () => {
