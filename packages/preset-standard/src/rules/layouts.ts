@@ -1,0 +1,74 @@
+import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import * as constants from "../constants";
+import { h, makeStaticRules, resolveSpacingValue } from "../helpers";
+import type { Theme } from "../types";
+
+/**
+ * Layout utilities (Master CSS "Layout" group): aspect-ratio, columns, break-*,
+ * box-decoration-break, box-sizing, display, float, clear, isolation, object-fit
+ * / object-position, overflow (+ -x/-y), position, the inset edge rules
+ * (top/right/bottom/left/inset[-x/-y]), visibility, z-index.
+ *
+ * `overscroll-behavior` lives in the Scroll group; `aspect-ratio` keywords reuse
+ * the `square`/`video`/fraction handlers. Edge rules walk the spacing scale via
+ * the shared `resolveSpacingValue` (so `top:4` mirrors `m:4`).
+ */
+
+// Edge rules: token suffix → physical/logical inset properties.
+const insetEdgeMap: Record<string, string[]> = {
+  inset: ["inset"],
+  "inset-x": ["left", "right"],
+  "inset-y": ["top", "bottom"],
+  top: ["top"],
+  right: ["right"],
+  bottom: ["bottom"],
+  left: ["left"],
+  start: ["inset-inline-start"],
+  end: ["inset-inline-end"],
+};
+
+function edgeRule(token: string, properties: string[]): Rule<Theme> {
+  return [
+    new RegExp(`^${token}:(.+)$`),
+    (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = resolveSpacingValue(size, theme);
+      if (v == null) return;
+      return properties.map((p) => [p, v]);
+    }) as never,
+    { autocomplete: [`${token}:<multiplier>`, `${token}:<num>`, `${token}:auto`, `${token}:full`] },
+  ];
+}
+
+export const layouts: Rule<Theme>[] = [
+  // aspect-ratio: square → 1/1, video → 16/9, otherwise fraction (`16/9`) or raw.
+  [/^aspect:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect:square", "aspect:video", "aspect:<num>/<num>"] }],
+
+  ...makeStaticRules(["columns"], { values: constants.columnsValues }),
+  ...makeStaticRules(["break-before"], { values: constants.breakBeforeValues }),
+  ...makeStaticRules(["break-after"], { values: constants.breakAfterValues }),
+  ...makeStaticRules(["break-inside"], { values: constants.breakInsideValues }),
+  ...makeStaticRules(["box-decoration-break", "box-decoration"], { property: "box-decoration-break", values: constants.boxDecorationValues }),
+  ...makeStaticRules(["box-sizing"], { property: "box-sizing", values: constants.boxSizingValues, valueMap: { border: "border-box", content: "content-box" } }),
+  ...makeStaticRules(["display"], { values: constants.displayValues, valueMap: { hidden: "none" } }),
+  ...makeStaticRules(["float"], { values: constants.floatValues, valueMap: { start: "inline-start", end: "inline-end" } }),
+  ...makeStaticRules(["clear"], { values: constants.clearValues, valueMap: { start: "inline-start", end: "inline-end" } }),
+  ...makeStaticRules(["isolation"], { values: constants.isolationValues }),
+  ...makeStaticRules(["object-fit", "object"], { property: "object-fit", values: constants.objectFitValues }),
+  ...makeStaticRules(["object-position"], { values: constants.objectPositionValues, valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
+  ...makeStaticRules(["overflow"], { values: constants.overflowValues }),
+  ...makeStaticRules(["overflow-x"], { property: "overflow-x", values: constants.overflowValues }),
+  ...makeStaticRules(["overflow-y"], { property: "overflow-y", values: constants.overflowValues }),
+  ...makeStaticRules(["position"], { values: constants.positionValues }),
+  ...makeStaticRules(["visibility"], { values: constants.visibilityValues }),
+  ...makeStaticRules(["z-index", "z"], { property: "z-index", values: constants.zIndexValues }),
+
+  // inset edge rules (spacing scale, mirrors m:/p:)
+  ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
+
+  // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
+  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar(v) }), { autocomplete: "display:[]" }],
+  [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
+  [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar(v) }), { autocomplete: "object-position:[]" }],
+  [/^z-index:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: "z-index:[]" }],
+  [/^z:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: "z:[]" }],
+];
