@@ -1,5 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { isArbitrary, normalizeArbitraryValue } from "@teacss/core";
+import { h } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -38,6 +39,10 @@ function resolveColor(color: string, theme: Theme): string {
   // arbitrary value `[…]` (#27): strip brackets + expand `_`→space (e.g. `[#fff]`
   // → `#fff`, `[var(--x)]` → `var(--x)`), the same normalization spacing uses.
   if (isArbitrary(color)) return normalizeArbitraryValue(color);
+
+  // css-var shorthand: `$x` → `var(--x)`, `$x,fallback` → `var(--x, fallback)`.
+  const cssVar = h.cssvar(color);
+  if (cssVar != null) return cssVar;
 
   // `current` is the shorthand for the CSS `currentColor` keyword.
   if (color === "current") return "currentColor";
