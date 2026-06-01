@@ -248,7 +248,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `scrollbar-gutter`
 
 ### variable.ts
-- [ ] `$name:value`(自定义属性定义 / 值侧引用)
+- [x] `$name:value`(自定义属性定义 / 值侧引用)
 
 ## License
 
