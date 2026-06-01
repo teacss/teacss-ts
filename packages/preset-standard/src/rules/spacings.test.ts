@@ -55,6 +55,21 @@ describe("margin spacing rules", () => {
   assertRule("m:auto", ".m\\:auto{margin:auto;}");
   assertRule("mx:auto", ".mx\\:auto{margin-inline:auto;}");
   assertRule("my:auto", ".my\\:auto{margin-block:auto;}");
+  // logical block/inline directions (incl. auto)
+  assertRule("mbs:4", ".mbs\\:4{margin-block-start:calc(var(--spacing) * 4);}");
+  assertRule("mbe:4", ".mbe\\:4{margin-block-end:calc(var(--spacing) * 4);}");
+  assertRule("mis:4", ".mis\\:4{margin-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("mie:4", ".mie\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("mis:auto", ".mis\\:auto{margin-inline-start:auto;}");
+  // trailing `!` → !important (incl. negative)
+  assertRule("m:4!", ".m\\:4\\!{margin:calc(var(--spacing) * 4) !important;}");
+  assertRule("mx:-4!", ".mx\\:-4\\!{margin-inline:calc(var(--spacing) * -4) !important;}");
+  // arbitrary value: brackets stripped, `_` → space
+  assertRule("m:[calc(1rem_+_2px)]", ".m\\:\\[calc\\(1rem_\\+_2px\\)\\]{margin:calc(1rem + 2px);}");
+  // css-var with fallback
+  assertRule("m:$x,2px", ".m\\:\\$x\\,2px{margin:var(--x, 2px);}");
+  // invalid value → no output
+  assertRule("m:foo", "");
 });
 
 describe("spacing theme token keys", () => {
