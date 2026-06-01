@@ -18,6 +18,13 @@ describe("columns", () => {
   assertRule("columns:3", ".columns\\:3{columns:3;}");
   assertRule("columns:[2]", ".columns\\:\\[2\\]{columns:2;}");
   assertRule("columns:$x", ".columns\\:\\$x{columns:var(--x);}");
+  // combined width + count (shorthand) via arbitrary, `_` → space
+  assertRule("columns:[200px_3]", ".columns\\:\\[200px_3\\]{columns:200px 3;}");
+  // global keyword + trailing `!` (!important)
+  assertRule("columns:inherit", ".columns\\:inherit{columns:inherit;}");
+  assertRule("columns:3!", ".columns\\:3\\!{columns:3 !important;}");
+  // invalid value → no output
+  assertRule("columns:foo", "");
 });
 
 describe("break-before / break-after / break-inside", () => {
