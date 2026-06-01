@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 export const interactivity: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
   ...makeStaticRules(["appearance"], { values: constants.appearanceValues }),
-  ...makeStaticRules(["color-scheme"], { values: constants.colorSchemeValues, valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
+  ...makeStaticRules(["color-scheme", "scheme"], { values: constants.colorSchemeValues, valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
   ...makeStaticRules(["cursor"], { values: constants.cursorValues }),
   ...makeStaticRules(["field-sizing"], { values: constants.fieldSizingValues }),
   ...makeStaticRules(["pointer-events"], { values: constants.pointerEventsValues }),
@@ -21,7 +21,7 @@ export const interactivity: Rule<Theme>[] = [
   // handler result (un-parseable value) is dropped by the engine.
   // `appearance:[foo]` -> appearance:foo, `appearance:$x` -> appearance:var(--x).
   [/^appearance:(.+)$/, ([, v]) => ({ appearance: h.bracket.cssvar(v) }), { autocomplete: "appearance:[]" }],
-  [/^color-scheme:(.+)$/, ([, v]) => ({ "color-scheme": h.bracket.cssvar(v) }), { autocomplete: "color-scheme:[]" }],
+  [/^(?:color-scheme|scheme):(.+)$/, ([, v]) => ({ "color-scheme": h.bracket.cssvar(v) }), { autocomplete: ["color-scheme:[]", "scheme:[]"] }],
   [/^cursor:(.+)$/, ([, v]) => ({ cursor: h.bracket.cssvar(v) }), { autocomplete: "cursor:[]" }],
   [/^field-sizing:(.+)$/, ([, v]) => ({ "field-sizing": h.bracket.cssvar(v) }), { autocomplete: "field-sizing:[]" }],
   [/^pointer-events:(.+)$/, ([, v]) => ({ "pointer-events": h.bracket.cssvar(v) }), { autocomplete: "pointer-events:[]" }],
