@@ -2,6 +2,7 @@ import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, hyphenToSpace, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
+import { colorHandler } from "./colors";
 
 export const interactivity: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
@@ -24,4 +25,10 @@ export const interactivity: Rule<Theme>[] = [
   // handler result (un-parseable value) is dropped by the engine.
   // `appearance:[foo]` -> appearance:foo, `appearance:$x` -> appearance:var(--x).
   [/^appearance:(.+)$/, ([, v]) => ({ appearance: h.bracket.cssvar(v) }), { autocomplete: "appearance:[]" }],
+
+  // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
+  // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,
+  // raw passthrough). The CSS keyword `auto` passes through as a raw value.
+  [/^accent-color:([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent-color:$colors", "accent-color:<color>", "accent-color:auto"] }],
+  [/^accent:([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent:$colors", "accent:<color>", "accent:auto"] }],
 ];
