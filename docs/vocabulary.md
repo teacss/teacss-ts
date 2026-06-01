@@ -311,6 +311,7 @@
 | `size:4` | `width` + `height` | 同时设两轴 |
 | `size-min:4` / `size-max:9c` | `min-width`+`min-height` / `max-width`+`max-height` | |
 | `is:4` / `bs:1c` | `inline-size` / `block-size` | 逻辑尺寸;支持 `min-`/`max-` 前缀 |
+| `max-w:none` / `max-h:none` / `size-max:none` | `max-*: none` | `none` 仅对 `max-*` 有效;`w:none`/`min-*:none`/`h:none` 非法,不输出 |
 
 ## Spacing
 
