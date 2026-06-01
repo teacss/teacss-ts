@@ -217,7 +217,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### interactivity.ts
 - [x] `appearance`
-- [ ] `accent-color`(`accent`)
+- [x] `accent-color`(`accent`)
 - [ ] `caret-color`(`caret`)
 - [x] `color-scheme`(`scheme`)
 - [x] `cursor`
