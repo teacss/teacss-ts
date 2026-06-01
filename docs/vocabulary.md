@@ -100,3 +100,66 @@
 
 - 现状:**已实现**。规则在 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts)（复用 `colorHandler`）;测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
 - 参考:[Master CSS · caret-color](https://css.master.co/docs/caret-color)。
+
+### `color-scheme:` → `color-scheme`
+
+静态枚举 + 任意值/变量兜底。
+
+| 名称 | 结果 |
+|---|---|
+| `color-scheme:normal` / `dark` / `light` | `color-scheme: normal` / `dark` / `light` |
+| `color-scheme:light-dark` | `color-scheme: light dark`（连字符 → 空格） |
+| `color-scheme:only-dark` / `only-light` | `color-scheme: only dark` / `only light` |
+| `color-scheme:$x` | `color-scheme: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。`hyphenToSpace` 仅作用于 `light-dark` / `only-dark` / `only-light`。
+
+### `cursor:` → `cursor`
+
+静态枚举(对齐 Master CSS 全集 36 值)+ 任意值/变量兜底。
+
+| 名称 | 结果 |
+|---|---|
+| `cursor:pointer` / `default` / `wait` / … | 对应 `cursor` 关键字（共 36 个：`auto` `default` `none` `context-menu` `help` `pointer` `progress` `wait` `cell` `crosshair` `text` `vertical-text` `alias` `copy` `move` `no-drop` `not-allowed` `grab` `grabbing` `all-scroll` `*-resize`×16 `zoom-in` `zoom-out`） |
+| `cursor:[url(hand.cur)]` | `cursor: url(hand.cur)`（任意值，自定义光标） |
+| `cursor:$x` | `cursor: var(--x)` |
+
+加全局关键字。
+
+### `field-sizing:` → `field-sizing`
+
+| 名称 | 结果 |
+|---|---|
+| `field-sizing:fixed` / `content` | `field-sizing: fixed` / `content` |
+| `field-sizing:$x` | `field-sizing: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+### `pointer-events:` → `pointer-events`
+
+静态枚举(含 SVG 全集)+ 任意值/变量兜底。
+
+| 名称 | 结果 |
+|---|---|
+| `pointer-events:auto` / `none` | `pointer-events: auto` / `none` |
+| `pointer-events:visiblePainted` / `visibleFill` / `visibleStroke` / `visible` / `painted` / `fill` / `stroke` / `all` / `bounding-box` | 对应 SVG 值（Master CSS 全集） |
+| `pointer-events:$x` | `pointer-events: var(--x)` |
+
+加全局关键字。
+
+### `resize:` → `resize`
+
+静态枚举(标准值 + `x`/`y` 简写)+ 任意值/变量兜底。
+
+| 名称 | 结果 |
+|---|---|
+| `resize:none` / `both` / `horizontal` / `vertical` / `block` / `inline` | 对应 `resize` 值 |
+| `resize:x` | `resize: horizontal`（简写，valueMap） |
+| `resize:y` | `resize: vertical`（简写，valueMap） |
+| `resize:$x` | `resize: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+> 以上 5 条均为静态枚举规则,统一加了动态任意值/变量兜底(`[…]` / `$x`),模式同 `appearance`:静态枚举经 `rulesStaticMap` 精确匹配优先,兜底规则只在未命中时运行,值无法解析则被引擎丢弃。`@cond` / `!important` 走现有管线。autocomplete 用 `[]`(不用 `$`)。
+> - 现状:**已实现**。规则与 constants 见 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
+> - 参考:[Master CSS · cursor](https://css.master.co/docs/cursor) / [pointer-events](https://css.master.co/docs/pointer-events) / [resize](https://css.master.co/docs/resize)（color-scheme / field-sizing 取 MDN 标准值）。

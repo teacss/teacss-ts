@@ -170,8 +170,8 @@ export const colorSchemeValues = ["normal", "dark", "light", "light-dark", "only
 // biome-ignore format: display-array-line-length: display array has many values
 export const cursorValues = ["auto", "default", "none", "context-menu", "help", "pointer", "progress", "wait", "cell", "crosshair", "text", "vertical-text", "alias", "copy", "move", "no-drop", "not-allowed","grab", "grabbing", "all-scroll", "col-resize", "row-resize", "n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize", "ew-resize", "ns-resize", "nesw-resize", "nwse-resize", "zoom-in", "zoom-out", ...globalKeywords] as const;
 export const fieldSizingValues = ["fixed", "content", ...globalKeywords] as const;
-export const pointerEventsValues = ["auto", "none", ...globalKeywords] as const;
-export const resizeValues = ["none", "both", "x", "y", ...globalKeywords] as const;
+export const pointerEventsValues = ["auto", "none", "visiblePainted", "visibleFill", "visibleStroke", "visible", "painted", "fill", "stroke", "all", "bounding-box", ...globalKeywords] as const;
+export const resizeValues = ["none", "both", "horizontal", "vertical", "block", "inline", "x", "y", ...globalKeywords] as const;
 export const scrollBehaviorValues = ["auto", "smooth", "instant", ...globalKeywords] as const;
 export const scrollSnapAlignValues = ["none", "start", "end", "center", ...globalKeywords] as const;
 export const scrollSnapStopValues = ["normal", "always", ...globalKeywords] as const;
