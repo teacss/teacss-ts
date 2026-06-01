@@ -232,7 +232,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `will-change`
 - [x] `contain`
 - [x] `text-rendering`
-- [ ] `image-rendering`
+- [x] `image-rendering`
 - [x] `font-smoothing`
 
 ### scroll.ts
