@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 export const interactivity: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
   ...makeStaticRules(["appearance"], { values: constants.appearanceValues }),
-  ...makeStaticRules(["color-scheme"], { values: constants.colorSchemeValues, valueMap: hyphenToSpace(["light-dark", "only-dark", "only-light"]) }),
+  ...makeStaticRules(["color-scheme"], { values: constants.colorSchemeValues, valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
   ...makeStaticRules(["cursor"], { values: constants.cursorValues }),
   ...makeStaticRules(["field-sizing"], { values: constants.fieldSizingValues }),
   ...makeStaticRules(["pointer-events"], { values: constants.pointerEventsValues }),
