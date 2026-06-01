@@ -34,11 +34,7 @@ export const flexbox: Rule<Theme>[] = [
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
   // ── flex-basis ───────────────────────────────────────────────────────────
-  [
-    /^basis:(.+)$/,
-    ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? h.bracket.cssvar.auto.full.spacing.fraction.rem(d) }),
-    { autocomplete: ["basis:$containers", "basis:<num>", "basis:auto", "basis:full"] },
-  ],
+  [/^basis:(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? h.bracket.cssvar.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["basis:$container", "basis:<num>", "basis:auto", "basis:full"] }],
 
   // ── flex-grow / flex-shrink ──────────────────────────────────────────────
   [/^grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.number(d) }), { autocomplete: ["grow:<num>"] }],
