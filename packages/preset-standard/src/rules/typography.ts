@@ -20,11 +20,10 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules(["font-stretch"], { property: "font-stretch", values: constants.fontStretchValues }),
   ...makeStaticRules(["font-synthesis"], { property: "font-synthesis", values: constants.fontSynthesisValues }),
   ...makeStaticRules(["font-variant-numeric"], { property: "font-variant-numeric", values: constants.fontNumericValues, valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
-  [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? h.bracket.cssvar.global.rem(s) }), { autocomplete: "font-size:$font-size" }],
+  // `font-size:` + the `font:<size>` shorthand — theme font-size key, else raw length.
+  [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? h.bracket.cssvar.global.rem(s) }), { autocomplete: ["font-size:$font-size", "font:$font-size"] }],
   [/^font-weight:(.+)$/, ([, s]) => ({ "font-weight": h.bracket.global.number.cssvar(s) })],
   [/^font-family:(.+)$/, ([, s]) => ({ "font-family": h.bracket.cssvar.global(s) })],
-  // font:<size> shorthand — theme font-size key, else raw length.
-  [/^font:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? h.bracket.cssvar.global.rem(s) }), { autocomplete: "font:$font-size" }],
 
   // ── text: align / transform / wrap / overflow / orientation ──────────────
   ...makeStaticRules(["text"], { property: "text-align", values: constants.textAlignValues }),

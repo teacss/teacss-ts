@@ -37,6 +37,5 @@ export const interactivity: Rule<Theme>[] = [
 
   // caret-color (full + `caret:` shorthand). Same color grammar as accent-color;
   // the CSS keyword `auto` passes through as a raw value.
-  [/^caret-color:([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret-color:$colors", "caret-color:<color>", "caret-color:auto"] }],
-  [/^caret:([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret:$colors", "caret:<color>", "caret:auto"] }],
+  [/^(?:caret-color|caret):([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret-color:$colors", "caret-color:<color>", "caret-color:auto", "caret:$colors", "caret:<color>", "caret:auto"] }],
 ];
