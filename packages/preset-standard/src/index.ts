@@ -5,7 +5,7 @@ import { preflights } from "./preflights";
 import { rules } from "./rules";
 import { shortcuts } from "./shortcuts";
 import { shorthands } from "./shorthands";
-import { theme } from "./theme";
+import { theme } from "./themes";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 
