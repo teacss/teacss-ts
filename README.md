@@ -62,7 +62,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `screen-reader`(`sr`)
 
 ### layouts.ts
-- [ ] `columns`
+- [x] `columns`
 - [ ] `break-before` / `break-after`
 - [ ] `break-inside`
 - [ ] `box-decoration-break`(`box-decoration`)
