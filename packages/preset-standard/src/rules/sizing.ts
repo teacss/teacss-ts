@@ -39,6 +39,8 @@ function resolveSize(theme: Theme, axis: "w" | "h", value: string): string | num
 }
 
 const SIZE_PROP = { w: "width", h: "height" } as const;
+// Logical sizes: `is` → inline-size, `bs` → block-size.
+const LOGICAL_PROP = { is: "inline-size", bs: "block-size" } as const;
 
 /** Build `min-`/`max-` prefixed property for an axis (e.g. min + h → min-height). */
 function sizeProp(minmax: string, axis: "w" | "h"): string {
@@ -79,5 +81,17 @@ export const sizing: Rule<Theme>[] = [
         "(min|max)-(w|h):(full|screen|fit|min|max|auto)",
       ],
     },
+  ],
+
+  // logical sizes: is: → inline-size, bs: → block-size (+ min/max)
+  [
+    /^(?:(min|max)-)?(is|bs):(.+)$/,
+    (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      // resolve via the inline (w) or block (h) screen axis
+      const v = resolveSize(theme, axis === "is" ? "w" : "h", s);
+      if (v == null) return;
+      return [[`${mm ? `${mm}-` : ""}${LOGICAL_PROP[axis as "is" | "bs"]}`, v]];
+    }) as never,
+    { autocomplete: ["(is|bs):<num>", "(min|max)-(is|bs):<num>"] },
   ],
 ];
