@@ -225,7 +225,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `field-sizing`
 - [x] `pointer-events`
 - [x] `resize`
-- [ ] `touch-action`
+- [x] `touch-action`
 - [ ] `user-select`
 - [ ] `user-drag`
 - [ ] `scrollbar`(`scrollbar-width` / `-color` / `-gutter`)
