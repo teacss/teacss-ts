@@ -603,9 +603,26 @@
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size`（`full`→`100%`） |
 
 > background-position 用显式 `bg-position:` 前缀(不占 `bg:`),避免与 `bg:<color>` 冲突(`bg:center` 否则会被当颜色)。枚举类经 map 映射 + 任意值兜底。`@cond`/`!important` 走现有管线。
-> - 现状:**已实现(非渐变)**。常量/映射(placementMap/boxMap/repeatMap)已就绪。
-> - 待办:渐变子系统(`from`/`via`/`to`/`linear`/`radial`/`conic`,`--T-gradient-*` 变量)单独 PR。
+> - 现状:**已实现(非渐变)**。常量/映射(placementMap/boxMap/repeatMap)已就绪。渐变见下。
 > - 参考:teasim `styles/src/unocss/rules/backgrounds.ts`。
+
+### 背景渐变
+
+规则在 [gradients.ts](../packages/preset-standard/src/rules/gradients.ts);测试见 [gradients.test.ts](../packages/preset-standard/src/rules/gradients.test.ts)。用 `--T-gradient-*` CSS 变量族 + `@property` 声明,`bg-linear/radial/conic` 建立渐变,`bg-from/via/to` 设色标。
+
+| 名称 | 结果 |
+|---|---|
+| `bg-linear-45` / `bg-conic-90` | `--T-gradient-position: 45deg in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` |
+| `bg-linear-to-top-right` | `--T-gradient-position: to top right in oklab` + image |
+| `bg-radial` | radial-gradient |
+| `bg-linear-45/oklch` | 插值方法修饰(`/oklch`→`in oklch`、`/longer`→`in oklch longer hue`、`/[…]`自定义) |
+| `bg-from:red-09` / `bg-to:[#abc]` / `bg-from:current` | `--T-gradient-from/to` 色标(颜色全语法)+ stops 链 |
+| `bg-via:blue-09` | `--T-gradient-via` + via-stops 链 |
+| `bg-from-position:20%` | `--T-gradient-from-position`（色标位置） |
+
+> 用法:`bg-linear-45 bg-from:red-09 bg-to:blue-09` 组合成 `linear-gradient(45deg in oklab, var(--color-red-09) 0%, var(--color-blue-09) 100%)`。色标复用 colorHandler 的 resolveColor;插值默认 `in oklab`。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/backgrounds.ts`(gradient 部分)。
 
 ## Borders
 
