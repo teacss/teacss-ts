@@ -25,7 +25,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `appearance:none` / `auto` / `textfield` / `menulist-button` / `button` / `searchfield` / `textarea` / `push-button` / `slider-horizontal` / `checkbox` / `square-button` / `menulist` / `listbox` / `meter` / `progress-bar` | `appearance: <值>` | 全量值集 + 全局关键字 |
+| `appearance:none` / `auto` / `base` / `base-select` / `textfield` / `menulist-button` / `button` / `searchfield` / `textarea` / `push-button` / `slider-horizontal` / `checkbox` / `radio` / `square-button` / `menulist` / `listbox` / `meter` / `progress-bar` | `appearance: <值>` | W3C 全量值集 + 全局关键字 |
 | `appearance:[foo]` | `appearance: foo` | 任意值兜底 |
 | `appearance:[bar_baz]` | `appearance: bar baz` | `_` → 空格 |
 | `appearance:$x` | `appearance: var(--x)` | css-var |
