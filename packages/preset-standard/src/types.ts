@@ -23,6 +23,9 @@ export interface Theme {
   boxShadow?: Record<string, string[]>;
   insetShadow?: Record<string, string[]>;
   textShadow?: Record<string, string[]>;
+  /** Filter scales (#15). */
+  blur?: Record<string, string>;
+  dropShadow?: Record<string, string[]>;
   /**
    * Non-default mode color overrides (#16). `theme.colors` is the default mode;
    * each entry here (e.g. `dark`) overrides palette variables under a media query

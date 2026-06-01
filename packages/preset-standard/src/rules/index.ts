@@ -5,6 +5,7 @@ import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
 import { colorRules } from "./colors";
 import { effects } from "./effects";
+import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { interactivity } from "./interactivity";
 import { layouts } from "./layouts";
@@ -23,6 +24,7 @@ export const rules: Rule<Theme>[] = [
   backgrounds,
   borders,
   effects,
+  filters,
   flexbox,
   interactivity,
   layouts,
