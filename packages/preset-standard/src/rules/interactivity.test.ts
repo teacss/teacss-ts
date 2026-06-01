@@ -10,6 +10,22 @@ describe("appearance", () => {
   assertRule("appearance:none", ".appearance\\:none{appearance:none;}");
   assertRule("appearance:auto", ".appearance\\:auto{appearance:auto;}");
   assertRule("appearance:textfield", ".appearance\\:textfield{appearance:textfield;}");
+  // Master CSS full set
+  assertRule("appearance:menulist-button", ".appearance\\:menulist-button{appearance:menulist-button;}");
+  assertRule("appearance:button", ".appearance\\:button{appearance:button;}");
+  assertRule("appearance:searchfield", ".appearance\\:searchfield{appearance:searchfield;}");
+  assertRule("appearance:textarea", ".appearance\\:textarea{appearance:textarea;}");
+  assertRule("appearance:push-button", ".appearance\\:push-button{appearance:push-button;}");
+  assertRule("appearance:slider-horizontal", ".appearance\\:slider-horizontal{appearance:slider-horizontal;}");
+  assertRule("appearance:checkbox", ".appearance\\:checkbox{appearance:checkbox;}");
+  assertRule("appearance:square-button", ".appearance\\:square-button{appearance:square-button;}");
+  assertRule("appearance:menulist", ".appearance\\:menulist{appearance:menulist;}");
+  assertRule("appearance:listbox", ".appearance\\:listbox{appearance:listbox;}");
+  assertRule("appearance:meter", ".appearance\\:meter{appearance:meter;}");
+  assertRule("appearance:progress-bar", ".appearance\\:progress-bar{appearance:progress-bar;}");
+  // arbitrary-value / css-var fallback
+  assertRule("appearance:[foo]", ".appearance\\:\\[foo\\]{appearance:foo;}");
+  assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
 });
 
 describe("color-scheme", () => {
