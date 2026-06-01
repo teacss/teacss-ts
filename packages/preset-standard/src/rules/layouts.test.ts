@@ -11,7 +11,13 @@ describe("aspect-ratio", () => {
 
 describe("columns", () => {
   assertRule("columns:auto", ".columns\\:auto{columns:auto;}");
-  assertRule("columns:3c", ".columns\\:3c{columns:3c;}");
+  // container keys consume theme.container -> var(--container-Nc)
+  assertRule("columns:1c", ".columns\\:1c{columns:var(--container-1c);}");
+  assertRule("columns:3c", ".columns\\:3c{columns:var(--container-3c);}");
+  // column count, arbitrary, css-var
+  assertRule("columns:3", ".columns\\:3{columns:3;}");
+  assertRule("columns:[2]", ".columns\\:\\[2\\]{columns:2;}");
+  assertRule("columns:$x", ".columns\\:\\$x{columns:var(--x);}");
 });
 
 describe("break-before / break-after / break-inside", () => {
