@@ -514,7 +514,7 @@
 |---|---|
 | `justify:` | `justify-content`（`between`→`space-between` 等,值经 align map） |
 | `justify-items:` / `justify-self:` | `justify-items` / `justify-self` |
-| `content:` | `align-content` |
+| `align-content:` | `align-content` |
 | `items:` | `align-items`（`start`→`flex-start`、`end`→`flex-end`） |
 | `self:` | `align-self` |
 | `place-content:` / `place-items:` / `place-self:` | `place-*` |
@@ -522,3 +522,67 @@
 > 对齐值经 `flexboxAlignMap`(flex 容器,`start`→`flex-start`)/`flexboxPlaceMap`(grid,`start`→`start`)映射。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。语义照搬 teasim `flexbox.ts`,语法改为 TeaCSS 冒号(`flex:row` 而非 `flex-row`、`justify:center` 而非 `justify-center`);teasim 专有的裸值 `flex`→`var(--ts-*)` 未移植。grid 行级(`grid-col`)用单数属性、模板/auto(`grid-cols`/`grid-auto-cols`)用复数属性。
 > - 参考:teasim `styles/src/unocss/rules/flexbox.ts`。
+
+## Typography
+
+字体与文本(对应 teasim/Master CSS 的 Font + Text + List 分组)。规则在 [typography.ts](../packages/preset-standard/src/rules/typography.ts);测试见 [typography.test.ts](../packages/preset-standard/src/rules/typography.test.ts)。消费主题排版 scale(`font-weight`/`font-size`/`line-height`/`letter-spacing`/`word-spacing`/`font-family`,由 preflight 发为 CSS 变量)。
+
+### font
+
+| 名称 | 结果 |
+|---|---|
+| `font:italic` / `oblique` / `normal` | `font-style` |
+| `font:sans` / `serif` / `mono` | `font-family: var(--font-family-sans)` 等 |
+| `font:thin` / `light` / `regular` / `medium` / `bold` | `font-weight: var(--font-weight-bold)` 等 |
+| `font:3x` / `font:[20px]` | `font-size`（shorthand;主题 key → `var(--font-size-3x)`,否则 raw） |
+| `font-size:3x` / `font-weight:600` / `font-family:[Inter]` | 显式属性 |
+| `font-stretch:` / `font-synthesis:` / `font-variant-numeric:` | 各自属性(`normal-nums`→`normal`) |
+
+### text
+
+| 名称 | 结果 |
+|---|---|
+| `text:left` / `center` / `right` / `justify` / `start` / `end` | `text-align` |
+| `text:uppercase` / `lowercase` / `capitalize` / `normalcase` | `text-transform`（`normalcase`→`none`） |
+| `text:wrap` / `nowrap` / `balance` / `pretty` | `text-wrap` |
+| `text:ellipsis` / `clip` / `truncate` | `text-overflow`（`truncate`→`ellipsis`） |
+| `text:mixed` / `upright` / `sideways` | `text-orientation` |
+| `text-truncate` | `overflow:hidden; text-overflow:ellipsis; white-space:nowrap`（固定组） |
+| `text:red-09` / `text:[#abc]` / `text:current` / `text:blue-09/50` | **颜色**(动态兜底,复用 colorHandler;`/NN`→oklab 混合) |
+| `text-indent:4` | `text-indent`（spacing scale / 任意值） |
+
+> `text:` 重载:对齐/变换等枚举值经 rulesStaticMap 优先;其余落到 `text:<color>` 颜色兜底。
+
+### decoration / line / list
+
+| 名称 | 结果 |
+|---|---|
+| `decoration:underline` / `overline` / `strikeline` / `none` | `text-decoration-line`（`strikeline`→`line-through`） |
+| `decoration:solid` / `dashed` / `wavy` … | `text-decoration-style` |
+| `decoration:auto` / `from-font` | `text-decoration-thickness` |
+| `decoration:red-09` | `text-decoration-color`（颜色） |
+| `decoration-thickness:2` / `underline-offset:2` | 厚度 / 下划线偏移 |
+| `leading:tight` / `none` / `1x` / `[1.4]` | `line-height`（主题 key → var、`none`→`1`、否则 raw） |
+| `line-clamp:3` / `line-clamp:none` | `-webkit-line-clamp` 固定组 |
+| `list:inside` / `outside` | `list-style-position` |
+| `list-type:disc` / `zero` / … | `list-style-type`（`zero`→`decimal-leading-zero`） |
+| `list-image:[url(x.png)]` | `list-style-image` |
+
+### 间距 / 换行 / 其它
+
+| 名称 | 结果 |
+|---|---|
+| `tracking:normal` / `widest` / `1x` | `letter-spacing`（主题 key → var,否则 raw） |
+| `word-spacing:1x` | `word-spacing` |
+| `word-break:normal` / `all` / `keep` | `word-break`（`all`→`break-all`,经 map） |
+| `white-space:` | `white-space` |
+| `align:middle` / `vertical-align:` | `vertical-align` |
+| `writing-mode:vertical-rl` … | `writing-mode`（`normal`→`horizontal-tb`） |
+| `hyphens:auto` … | `hyphens` |
+| `content-visibility:auto` … | `content-visibility` |
+| `content:[…]` | `content`（CSS content 属性,任意值/`none`/`empty`/`$x`） |
+| `tab:4` | `tab-size` |
+
+> 主题排版 scale 本批新增(`themes/typography.ts`),preflight 循环发为 `--font-weight-bold`/`--font-size-3x`/… 等变量。`@cond`/`!important` 走现有管线。
+> - 实现说明:语义照搬 teasim `typography.ts`,语法改冒号;teasim 的 opacity CSS-var 机制改用颜色 `/NN` oklab 混合;新增 6 个排版主题 scale + 扩展 preflight 发射。**`content:` 释放**——flexbox 的 align-content 同批从 `content:` 改回全名 `align-content:`,`content:` 现专用于 CSS content 属性。
+> - 参考:teasim `styles/src/unocss/rules/typography.ts`。

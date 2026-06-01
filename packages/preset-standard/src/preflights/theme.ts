@@ -18,7 +18,7 @@ function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, 
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
   const base: NonNullable<Theme["preflightBase"]> = {};
 
-  for (const themeKey of ["breakpoint", "container", "radius", "spacing"] as const) {
+  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "font-family", "font-weight", "font-size", "line-height", "letter-spacing", "word-spacing"] as const) {
     const values = theme[themeKey];
     if (!values) continue;
 

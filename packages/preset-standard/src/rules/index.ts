@@ -9,6 +9,7 @@ import { optimization } from "./optimization";
 import { scroll } from "./scroll";
 import { sizing } from "./sizing";
 import { spacings } from "./spacings";
+import { typography } from "./typography";
 import { variableRules } from "./variable";
 
 export const rules: Rule<Theme>[] = [
@@ -22,5 +23,6 @@ export const rules: Rule<Theme>[] = [
   optimization,
   scroll,
   sizing,
+  typography,
   variableRules,
 ].flat(1);
