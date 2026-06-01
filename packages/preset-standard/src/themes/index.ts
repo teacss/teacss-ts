@@ -1,3 +1,4 @@
+import { duration, timing } from "./animation";
 import { breakpoint } from "./breakpoint";
 import { colors } from "./colors";
 import { container } from "./container";
@@ -29,4 +30,6 @@ export const theme = {
   textShadow,
   blur,
   dropShadow,
+  duration,
+  timing,
 };
