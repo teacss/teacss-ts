@@ -784,11 +784,11 @@
 | `transition:[width]` | 任意 property |
 | `transition-behavior:normal` / `discrete` | `transition-behavior`（`discrete`→`allow-discrete`） |
 | `property:transform` / `[width,height]` | `transition-property`（关键字 / 任意值） |
-| `duration:150` / `[2s]` | `transition-duration`（time:150→150ms） |
+| `duration:150` / `none` / `[2s]` | `transition-duration`（theme.duration:`none`→`0s`,否则 time:150→150ms） |
 | `delay:100` / `[0.5s]` | `transition-delay` |
-| `timing:ease-in` / `linear` / `[cubic-bezier(...)]` | `transition-timing-function` |
+| `timing:ease-in` / `tooltip` / `linear` / `[cubic-bezier(...)]` | `transition-timing-function`（theme.timing 缓动曲线 → 关键字 → 任意值） |
 
-> teasim 的 `theme.property`/`duration`/`timing` scale 未移植,值经 value handler(time/bracket/cssvar)+ 属性关键字 map 解析。`@cond`/`!important` 走现有管线。
+> `duration:`/`timing:` 先查 theme.duration/theme.timing(如 `timing:ease-in`→tuned cubic-bezier、`duration:none`→`0s`),再回退 time handler / 关键字。property 经关键字 map。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/transitions.ts`。
 
@@ -808,7 +808,7 @@
 | `animation-fill:none` / `forwards` / `backwards` / `both` | `animation-fill-mode` |
 | `animation-play:paused` / `running` | `animation-play-state` |
 
-> teasim 的 `theme.animation` keyframes/durations scale 未移植(keyframes 由用户定义);采用显式子属性(而非 teasim 的重载式 `animate-*`)。`@cond`/`!important` 走现有管线。
+> animation-duration:/timing: 复用 theme.duration/timing scale;keyframes 由用户定义未做 scale;采用显式子属性(而非 teasim 的重载式 `animate-*`)。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/animations.ts`。
 

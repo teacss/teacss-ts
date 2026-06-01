@@ -1,4 +1,4 @@
-import type { Rule } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
@@ -39,11 +39,10 @@ export const transitions: Rule<Theme>[] = [
   // transition-property (explicit)
   [/^property:(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) }), { autocomplete: "property:<property>" }],
 
-  // duration / delay (time)
-  [/^duration:(.+)$/, ([, d]) => ({ "transition-duration": h.bracket.cssvar.time(d) }), { autocomplete: "duration:<time>" }],
-  [/^delay:(.+)$/, ([, d]) => ({ "transition-delay": h.bracket.cssvar.time(d) }), { autocomplete: "delay:<time>" }],
+  // duration / delay (theme scale → time handler)
+  [/^duration:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-duration": theme.duration?.[d] ?? h.bracket.cssvar.time(d) }), { autocomplete: "duration:<time>" }],
+  [/^delay:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-delay": theme.duration?.[d] ?? h.bracket.cssvar.time(d) }), { autocomplete: "delay:<time>" }],
 
-  // timing-function
-  ...makeStaticRules(["timing"], { property: "transition-timing-function", values: constants.transitionTimingFunctionValues }),
-  [/^timing:(.+)$/, ([, d]) => ({ "transition-timing-function": h.bracket.cssvar(d) })],
+  // timing-function (theme easing curves → keyword → arbitrary)
+  [/^timing:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-timing-function": theme.timing?.[d] ?? h.bracket.cssvar(d) ?? d }), { autocomplete: "timing:$timing" }],
 ];
