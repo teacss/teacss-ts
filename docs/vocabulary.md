@@ -291,7 +291,7 @@
 
 ## Sizing
 
-`w:` `h:`、`min-w:` `max-w:` `min-h:` `max-h:`、`size:`(同时设宽高)、`size-min:` `size-max:`。取值解析对所有词条统一:
+`w:` `h:`、`min-w:` `max-w:` `min-h:` `max-h:`、`size:`(同时设宽高)、`min-size:` `max-size:`。取值解析对所有词条统一:
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
@@ -309,9 +309,9 @@
 | `w:[2px]` / `w:[--var]` / `w:$x` | 任意值 / 变量 | |
 | `min-w:4` / `max-h:full` … | `min-width` / `max-height` … | `min-`/`max-` 前缀加到对应属性 |
 | `size:4` | `width` + `height` | 同时设两轴 |
-| `size-min:4` / `size-max:9c` | `min-width`+`min-height` / `max-width`+`max-height` | |
+| `min-size:4` / `max-size:9c` | `min-width`+`min-height` / `max-width`+`max-height` | |
 | `is:4` / `bs:1c` | `inline-size` / `block-size` | 逻辑尺寸;支持 `min-`/`max-` 前缀 |
-| `max-w:none` / `max-h:none` / `size-max:none` | `max-*: none` | `none` 仅对 `max-*` 有效;`w:none`/`min-*:none`/`h:none` 非法,不输出 |
+| `max-w:none` / `max-h:none` / `max-size:none` | `max-*: none` | `none` 仅对 `max-*` 有效;`w:none`/`min-*:none`/`h:none` 非法,不输出 |
 
 ## Spacing
 

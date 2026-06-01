@@ -52,9 +52,9 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
 }
 
 export const sizing: Rule<Theme>[] = [
-  // size: / size-min: / size-max: — both axes at once.
+  // size: / min-size: / max-size: — both axes at once.
   [
-    /^size(?:-(min|max))?:(.+)$/,
+    /^(?:(min|max)-)?size:(.+)$/,
     (([, mm, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const allowNone = mm === "max";
       const v = resolveSize(theme, "w", s, allowNone);
@@ -65,7 +65,7 @@ export const sizing: Rule<Theme>[] = [
         [sizeProp(prefix, "h"), resolveSize(theme, "h", s, allowNone) ?? v],
       ];
     }) as never,
-    { autocomplete: ["size:<num>", "size:$container", "size:(full|screen|fit|min|max|auto)", "size-(min|max):<num>"] },
+    { autocomplete: ["size:<num>", "size:$container", "size:(full|screen|fit|min|max|auto)", "(min|max)-size:<num>"] },
   ],
 
   // w: / h: / min-w: / max-w: / min-h: / max-h:
