@@ -470,3 +470,55 @@
 > `@cond`/`!important` 走现有管线。`p`/`m` 复用 `directionSize`(同 sizing/scroll 的 `resolveSpacingValue`);`space-*` 发射 `@property` 注册 reverse 变量。
 > - 现状:**已实现**(本次仅补文档)。语义与 teasim `spacings.ts` 一致,语法为 TeaCSS 冒号。
 > - 参考:teasim `styles/src/unocss/rules/spacings.ts`;[Master CSS · margin](https://css.master.co/docs/margin) / [padding](https://css.master.co/docs/padding) / [gap](https://css.master.co/docs/gap)。
+
+## Flexbox & Grid
+
+弹性盒与网格(对应 teasim/Master CSS 的 Flex + Grid 分组)。规则在 [flexbox.ts](../packages/preset-standard/src/rules/flexbox.ts);测试见 [flexbox.test.ts](../packages/preset-standard/src/rules/flexbox.test.ts)。
+
+### flex
+
+| 名称 | 结果 |
+|---|---|
+| `flex:1` / `auto` / `initial` / `none` | `flex: 1 1 0%` / `1 1 auto` / `0 1 auto` / `none` |
+| `flex:2` / `flex:[4]` / `flex:$x` | `flex: 2` / `4` / `var(--x)`（数值/任意值/变量） |
+| `flex:row` / `row-reverse` / `column` / `column-reverse` | `flex-direction: …` |
+| `flex:wrap` / `nowrap` / `wrap-reverse` | `flex-wrap: …` |
+| `basis:2` / `1x` / `1c` / `auto` / `full` / `px` | `flex-basis`（spacing scale / 命名 / container / 关键字） |
+| `grow:2` / `grow:[--var]` | `flex-grow` |
+| `shrink:none` / `shrink:2` | `flex-shrink`（`none`→`0`） |
+| `order:first` / `last` / `none` / `2` / `-2` | `order`（`first`→`calc(-infinity)`、`last`→`calc(infinity)`） |
+
+### gap
+
+| 名称 | 结果 |
+|---|---|
+| `gap:2` / `gap:1x` / `gap:[2]` | `gap`（spacing scale / 命名 / 任意值） |
+| `gap-x:2` / `gap-y:2` | `column-gap` / `row-gap` |
+
+### grid
+
+| 名称 | 结果 |
+|---|---|
+| `grid-cols:3` / `grid-rows:2` | `grid-template-columns/rows: repeat(N,minmax(0,1fr))` |
+| `grid-cols:none` / `subgrid` / `stretch` / `[…]` | `grid-template-columns: none` / `subgrid` / `minmax(0, 1fr)` / 任意值 |
+| `grid-col:2` / `grid-row:auto` | `grid-column` / `grid-row`（行级定位,单数属性） |
+| `grid-col-span:2` / `grid-col-span:full` | `grid-column: span 2/span 2` / `1/-1` |
+| `grid-col-start:2` / `grid-row-end:3` | `grid-column-start` / `grid-row-end` |
+| `grid-flow:row` / `row-dense` / `column` … | `grid-auto-flow`（`row-dense`→`row dense`） |
+| `grid-auto-cols:min` / `grid-auto-rows:max` | `grid-auto-columns/rows`（`min`→`min-content`） |
+| `grid-area:[a]` | `grid-area` |
+
+### justify / align / place(对齐)
+
+| 词条 | 属性 |
+|---|---|
+| `justify:` | `justify-content`（`between`→`space-between` 等,值经 align map） |
+| `justify-items:` / `justify-self:` | `justify-items` / `justify-self` |
+| `content:` | `align-content` |
+| `items:` | `align-items`（`start`→`flex-start`、`end`→`flex-end`） |
+| `self:` | `align-self` |
+| `place-content:` / `place-items:` / `place-self:` | `place-*` |
+
+> 对齐值经 `flexboxAlignMap`(flex 容器,`start`→`flex-start`)/`flexboxPlaceMap`(grid,`start`→`start`)映射。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。语义照搬 teasim `flexbox.ts`,语法改为 TeaCSS 冒号(`flex:row` 而非 `flex-row`、`justify:center` 而非 `justify-center`);teasim 专有的裸值 `flex`→`var(--ts-*)` 未移植。grid 行级(`grid-col`)用单数属性、模板/auto(`grid-cols`/`grid-auto-cols`)用复数属性。
+> - 参考:teasim `styles/src/unocss/rules/flexbox.ts`。
