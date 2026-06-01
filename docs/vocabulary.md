@@ -403,3 +403,32 @@
 > - 现状:**已实现**。常量见 [constants.ts](../packages/preset-standard/src/constants.ts)。
 > - 实现说明:`overscroll-behavior` 已在 Scroll 分组,layouts 不重复;`resolveSpacingValue` 本次从 `directionSize` 抽出复用。
 > - 参考:Master CSS Layout 分组 / MDN 标准值。
+
+## Sizing
+
+尺寸相关(对应 teasim/Master CSS 的 Sizing 分组)。规则在 [sizing.ts](../packages/preset-standard/src/rules/sizing.ts);测试见 [sizing.test.ts](../packages/preset-standard/src/rules/sizing.test.ts)。
+
+词条:`w:` `h:`、`min-w:` `max-w:` `min-h:` `max-h:`、`size:`(同时设宽高)、`size-min:` `size-max:`。
+
+**取值解析(所有词条统一,镜像 teasim `getSizeValue`)**:
+
+| 输入 | 结果 | 说明 |
+|---|---|---|
+| `w:4` | `width: calc(var(--spacing) * 4)` | 数值 → spacing scale |
+| `w:0.5` | `width: calc(var(--spacing) * 0.5)` | 小数同理 |
+| `w:1/2` | `width: 50%` | 分数 → 百分比 |
+| `w:1x` … `9x` | `width: var(--spacing-Nx)` | 命名 spacing key |
+| `w:1c` … `9c` | `width: var(--container-Nc)` | container key(消费 `theme.container`) |
+| `w:auto` | `width: auto` | |
+| `w:full` | `width: 100%` | |
+| `w:screen` | `width: 100vw`（`h:screen` → `100vh`） | 轴相关 |
+| `w:min` / `max` / `fit` | `width: min-content` / `max-content` / `fit-content` | |
+| `w:stretch` | `width: stretch` | |
+| `w:dvw` / `svh` / `lvh` / `px` … | `width: 100dvw` / `100svh` / … / `1px` | 视口单位 / px |
+| `w:[2px]` / `w:[--var]` / `w:$x` | 任意值 / 变量 | |
+
+**词条 → 属性**:`w:`→`width`、`h:`→`height`,`min-`/`max-` 前缀加到对应属性(`min-w:`→`min-width` 等);`size:`→`width`+`height`,`size-min:`→`min-width`+`min-height`,`size-max:`→`max-width`+`max-height`。
+
+> `@cond`/`!important` 走现有管线。取值解析无效则丢弃。
+> - 现状:**已实现**。语义照搬 teasim `getSizeValue`,语法改为 TeaCSS 冒号(`w:1` 而非 `w-1`);teasim 专有的裸 `w`→`var(--ts-w)` 与 `w:screen-<bp>` 断点变体**未移植**(非核心取值)。
+> - 参考:teasim `styles/src/unocss/rules/sizings.ts`;[Master CSS · width](https://css.master.co/docs/width) 等。
