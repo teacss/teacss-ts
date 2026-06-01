@@ -53,4 +53,7 @@ describe("font-smoothing", () => {
   // no standard property — emits the vendor-prefixed pair
   assertRule("font-smoothing:antialiased", ".font-smoothing\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
   assertRule("font-smoothing:subpixel-antialiased", ".font-smoothing\\:subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}");
+  // global keywords must NOT emit a bogus standard `font-smoothing` property
+  assertRule("font-smoothing:inherit", "");
+  assertRule("font-smoothing:initial", "");
 });
