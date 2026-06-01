@@ -123,14 +123,6 @@
 | `user-drag:auto` / `element` / `none` | `-webkit-user-drag: <值>` | 无标准属性,只输出 webkit 前缀;+ 全局关键字 |
 | `user-drag:$x` | `-webkit-user-drag: var(--x)` | 任意值/变量兜底 |
 
-### scrollbar
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width: <值>` | |
-| `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter: <值>` | `both-edges` → `stable both-edges` |
-| `scrollbar-color:red-09` | `scrollbar-color: var(--color-red-09)` | 颜色,复用 colorHandler |
-
 ## Optimization
 
 ### `will-change:` → `will-change`
@@ -213,6 +205,14 @@
 | `scroll-p:4` / `scroll-pt:2` / `scroll-px:4` … | `scroll-padding*` | 同 `scroll-m` |
 
 镜像 `m:`/`p:`,复用 `directionSize`。
+
+### scrollbar
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width: <值>` | |
+| `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter: <值>` | `both-edges` → `stable both-edges` |
+| `scrollbar-color:red-09` | `scrollbar-color: var(--color-red-09)` | 颜色,复用 colorHandler |
 
 ## Accessibility
 

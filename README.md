@@ -228,7 +228,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `touch-action`
 - [x] `user-select`
 - [x] `user-drag`
-- [ ] `scrollbar`(`scrollbar-width` / `-color` / `-gutter`)
 
 ### optimization.ts
 - [ ] `will-change`
@@ -244,6 +243,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `scroll-snap-stop`(`snap-stop`)
 - [ ] `scroll-margin`(`scroll-m*`)
 - [ ] `scroll-padding`(`scroll-p*`)
+- [ ] `scrollbar`(`scrollbar-width` / `scrollbar-color` / `scrollbar-gutter`)
 
 ### variable.ts
 - [ ] `$name:value`(自定义属性定义 / 值侧引用)
