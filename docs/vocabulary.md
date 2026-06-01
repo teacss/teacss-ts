@@ -72,7 +72,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `cursor:pointer` / `default` / `wait` / … | `cursor: <值>` | 全量 36 值(`auto` `default` `none` `context-menu` `help` `pointer` `progress` `wait` `cell` `crosshair` `text` `vertical-text` `alias` `copy` `move` `no-drop` `not-allowed` `grab` `grabbing` `all-scroll` `*-resize`×16 `zoom-in` `zoom-out`)+ 全局关键字 |
+| `cursor:pointer` / `default` / `wait` / … | `cursor: <值>` | 全量 36 值(`auto` `default` `none` `context-menu` `help` `pointer` `progress` `wait` `cell` `crosshair` `text` `vertical-text` `alias` `copy` `move` `no-drop` `not-allowed` `grab` `grabbing` `all-scroll` `*-resize`×14 `zoom-in` `zoom-out`)+ 全局关键字 |
+| `cursor:[url(c.png)_4_4,auto]` | `cursor: url(c.png) 4 4,auto` | url 光标 + `<x> <y>` 热点 + 回退 |
 | `cursor:[url(hand.cur)]` | `cursor: url(hand.cur)` | 任意值(自定义光标) |
 | `cursor:$x` | `cursor: var(--x)` | css-var |
 
