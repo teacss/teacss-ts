@@ -1,8 +1,7 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { h, hyphenToSpace, makeStaticRules } from "../helpers";
+import { colorHandler, h, hyphenToSpace, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
-import { colorHandler } from "./colors";
 
 export const interactivity: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
