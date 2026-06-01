@@ -51,7 +51,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### accessibility.ts
 - [ ] `forced-color-adjust`
-- [ ] `image-rendering`
 - [ ] `screen-reader`(`sr` 视觉隐藏)
 
 ### layouts.ts
@@ -233,6 +232,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `will-change`
 - [x] `contain`
 - [x] `text-rendering`
+- [ ] `image-rendering`
 - [x] `font-smoothing`
 
 ### scroll.ts
