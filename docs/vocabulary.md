@@ -362,7 +362,7 @@
 
 | 词条 | 属性 | 取值要点 |
 |---|---|---|
-| `columns:` | `columns` | `auto` + `1c`–`9c` |
+| `columns:` | `columns` | `1c`–`9c`→`var(--container-Nc)`(消费 `theme.container`)、`auto`、列数(number)、任意值/`$x` |
 | `break-before:` / `break-after:` | 同名 | `auto` `avoid` `all` `avoid-page` `page` `left` `right` `column` |
 | `break-inside:` | `break-inside` | `auto` `avoid` `avoid-page` `avoid-column` |
 | `box-decoration-break:` / `box-decoration:` | `box-decoration-break` | `slice` `clone` |

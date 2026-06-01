@@ -15,7 +15,6 @@ export const neutralColorValues = ["auto", ...neutralColors] as const;
 
 // layout
 export const aspectValues = ["auto", "square", "video"] as const; // ok
-export const columnsValues = ["auto", ...containerKeywords] as const;
 export const breakBeforeValues = ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"] as const;
 export const breakInsideValues = ["auto", "avoid", "avoid-page", "avoid-column"] as const;
 export const breakAfterValues = ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"] as const;

@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveSpacingValue } from "../helpers";
+import { h, makeStaticRules, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -43,7 +43,16 @@ export const layouts: Rule<Theme>[] = [
   // aspect-ratio: square → 1/1, video → 16/9, otherwise fraction (`16/9`) or raw.
   [/^aspect:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect:square", "aspect:video", "aspect:<num>/<num>"] }],
 
-  ...makeStaticRules(["columns"], { values: constants.columnsValues }),
+  // columns: container keys (`3c` → var(--container-3c)), `auto`, a column count
+  // (number), or arbitrary / css-var.
+  [
+    /^columns:(.+)$/,
+    ([, v], { theme }) => {
+      const value = resolveThemeVariable(theme, "container", v) ?? h.bracket.cssvar.global.auto.number(v);
+      return value == null ? undefined : { columns: value };
+    },
+    { autocomplete: ["columns:auto", "columns:(1c|2c|3c|4c|5c|6c|7c|8c|9c)", "columns:<num>"] },
+  ],
   ...makeStaticRules(["break-before"], { values: constants.breakBeforeValues }),
   ...makeStaticRules(["break-after"], { values: constants.breakAfterValues }),
   ...makeStaticRules(["break-inside"], { values: constants.breakInsideValues }),
