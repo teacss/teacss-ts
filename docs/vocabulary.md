@@ -699,15 +699,17 @@
 | `shadow:2x` / `shadow:none` / `shadow:[…]` | `box-shadow`（主题 scale 层叠 / `none` / 任意值） |
 | `inset-shadow:1x` | `box-shadow`（inset 主题 scale） |
 | `text-shadow:2x` / `none` | `text-shadow`（主题 scale） |
-| `ring` / `ring:2` | `box-shadow: 0 0 0 Npx var(--T-ring-color, currentColor)` |
+| `ring` / `ring:2` | 环形 box-shadow（含 offset 间隙合成:`offset-shadow, 0 0 0 calc(Npx + offset) var(--T-ring-color, currentColor)`） |
 | `ring-color:blue-09` | `--T-ring-color`（颜色） |
 | `inset-ring` / `inset-ring:2` | inset 版 ring |
+| `ring-offset:2` | `--T-ring-offset-width`（环与元素间的间隙） |
+| `ring-offset-color:red-09` | `--T-ring-offset-color`（间隙填充色） |
 | `mask-clip:` / `mask-origin:` / `mask-repeat:` / `mask-type:` / `mask-mode:` / `mask-size:` / `mask-position:` / `mask-composite:` | 各 mask 属性（经 map:`border`→`*-box`、`x`→`repeat-x`、`match`→`match-source`、`full`→`100%`、`none`→`no-clip`） |
 | `mask-image:[…]` | `mask-image`（任意值） |
 
-> shadow scale 用**自包含字面 rgba**(不依赖透明色板),`themes/shadow.ts` 的 `boxShadow`/`insetShadow`/`textShadow` 每项是层列表,规则 join 成一条。ring 用 box-shadow 组合 + `--T-ring-color` 变量。`@cond`/`!important` 走现有管线。
-> - 现状:**已实现(核心)**。
-> - mask 渐变图像引擎见下;teasim 的逐层 opacity CSS-var、ring-offset 等高级机制未移植。
+> shadow scale 用**自包含字面 rgba**(不依赖透明色板),`themes/shadow.ts` 的 `boxShadow`/`insetShadow`/`textShadow` 每项是层列表,规则 join 成一条。ring 用 box-shadow 组合 + `--T-ring-color` / `--T-ring-offset-*` 变量(`@property` 默认 offset 0)。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现(核心 + ring-offset)**。
+> - mask 渐变图像引擎见下;teasim 的逐层 opacity CSS-var 等高级机制未移植(用颜色 `/NN`)。
 > - 参考:teasim `styles/src/unocss/rules/effects.ts`。
 
 ### mask 渐变图像

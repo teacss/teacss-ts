@@ -24,12 +24,15 @@ describe("text-shadow", () => {
   assertRule("text-shadow:2x", ".text-shadow\\:2x{text-shadow:0 1px 1px rgb(0 0 0 / 0.2);}");
 });
 
-describe("ring", () => {
-  assertRule("ring", ".ring{box-shadow:0 0 0 1px var(--T-ring-color, currentColor);}");
-  assertRule("ring:2", ".ring\\:2{box-shadow:0 0 0 2px var(--T-ring-color, currentColor);}");
+describe("ring (with offset composition)", () => {
+  const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
+  assertRule("ring", `.ring{box-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+  assertRule("ring:2", `.ring\\:2{box-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+  assertRule("inset-ring", `.inset-ring{box-shadow:${OFFSET}, inset 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+  assertRule("inset-ring:2", `.inset-ring\\:2{box-shadow:${OFFSET}, inset 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
   assertRule("ring-color:blue-09", ".ring-color\\:blue-09{--T-ring-color:var(--color-blue-09);}");
-  assertRule("inset-ring", ".inset-ring{box-shadow:inset 0 0 0 1px var(--T-ring-color, currentColor);}");
-  assertRule("inset-ring:2", ".inset-ring\\:2{box-shadow:inset 0 0 0 2px var(--T-ring-color, currentColor);}");
+  assertRule("ring-offset:2", ".ring-offset\\:2{--T-ring-offset-width:2px;}");
+  assertRule("ring-offset-color:red-09", ".ring-offset-color\\:red-09{--T-ring-offset-color:var(--color-red-09);}");
 });
 
 describe("mask", () => {
