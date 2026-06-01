@@ -83,6 +83,8 @@ describe("color-scheme", () => {
   assertRule("color-scheme:light-dark", ".color-scheme\\:light-dark{color-scheme:light dark;}");
   assertRule("color-scheme:only-dark", ".color-scheme\\:only-dark{color-scheme:only dark;}");
   assertRule("color-scheme:only-light", ".color-scheme\\:only-light{color-scheme:only light;}");
+  // arbitrary / css-var fallback
+  assertRule("color-scheme:$x", ".color-scheme\\:\\$x{color-scheme:var(--x);}");
 });
 
 describe("cursor", () => {
@@ -127,6 +129,9 @@ describe("cursor", () => {
   assertRule("cursor:nwse-resize", ".cursor\\:nwse-resize{cursor:nwse-resize;}");
   assertRule("cursor:zoom-in", ".cursor\\:zoom-in{cursor:zoom-in;}");
   assertRule("cursor:zoom-out", ".cursor\\:zoom-out{cursor:zoom-out;}");
+  // arbitrary (custom cursor url) / css-var fallback
+  assertRule("cursor:[url(hand.cur)]", ".cursor\\:\\[url\\(hand\\.cur\\)\\]{cursor:url(hand.cur);}");
+  assertRule("cursor:$x", ".cursor\\:\\$x{cursor:var(--x);}");
 });
 
 describe("field-sizing", () => {
@@ -137,6 +142,8 @@ describe("field-sizing", () => {
   assertRule("field-sizing:unset", ".field-sizing\\:unset{field-sizing:unset;}");
   assertRule("field-sizing:fixed", ".field-sizing\\:fixed{field-sizing:fixed;}");
   assertRule("field-sizing:content", ".field-sizing\\:content{field-sizing:content;}");
+  // arbitrary / css-var fallback
+  assertRule("field-sizing:$x", ".field-sizing\\:\\$x{field-sizing:var(--x);}");
 });
 
 describe("pointer-events", () => {
@@ -147,6 +154,18 @@ describe("pointer-events", () => {
   assertRule("pointer-events:unset", ".pointer-events\\:unset{pointer-events:unset;}");
   assertRule("pointer-events:auto", ".pointer-events\\:auto{pointer-events:auto;}");
   assertRule("pointer-events:none", ".pointer-events\\:none{pointer-events:none;}");
+  // SVG values (Master CSS full set)
+  assertRule("pointer-events:visiblePainted", ".pointer-events\\:visiblePainted{pointer-events:visiblePainted;}");
+  assertRule("pointer-events:visibleFill", ".pointer-events\\:visibleFill{pointer-events:visibleFill;}");
+  assertRule("pointer-events:visibleStroke", ".pointer-events\\:visibleStroke{pointer-events:visibleStroke;}");
+  assertRule("pointer-events:visible", ".pointer-events\\:visible{pointer-events:visible;}");
+  assertRule("pointer-events:painted", ".pointer-events\\:painted{pointer-events:painted;}");
+  assertRule("pointer-events:fill", ".pointer-events\\:fill{pointer-events:fill;}");
+  assertRule("pointer-events:stroke", ".pointer-events\\:stroke{pointer-events:stroke;}");
+  assertRule("pointer-events:all", ".pointer-events\\:all{pointer-events:all;}");
+  assertRule("pointer-events:bounding-box", ".pointer-events\\:bounding-box{pointer-events:bounding-box;}");
+  // arbitrary / css-var fallback
+  assertRule("pointer-events:$x", ".pointer-events\\:\\$x{pointer-events:var(--x);}");
 });
 
 describe("resize", () => {
@@ -159,6 +178,13 @@ describe("resize", () => {
   assertRule("resize:both", ".resize\\:both{resize:both;}");
   assertRule("resize:x", ".resize\\:x{resize:horizontal;}");
   assertRule("resize:y", ".resize\\:y{resize:vertical;}");
+  // direct standard values
+  assertRule("resize:horizontal", ".resize\\:horizontal{resize:horizontal;}");
+  assertRule("resize:vertical", ".resize\\:vertical{resize:vertical;}");
+  assertRule("resize:block", ".resize\\:block{resize:block;}");
+  assertRule("resize:inline", ".resize\\:inline{resize:inline;}");
+  // arbitrary / css-var fallback
+  assertRule("resize:$x", ".resize\\:\\$x{resize:var(--x);}");
 });
 
 describe("scroll-behavior", () => {
