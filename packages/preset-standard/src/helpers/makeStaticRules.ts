@@ -75,102 +75,44 @@ function normalizeValues(values: readonly StaticRuleValue[]): string[] {
   return out;
 }
 
+/** Resolve a `valueMap` (record / Map / function / absent) to a uniform lookup. */
+function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleValueMapEntry | undefined {
+  if (!valueMap) return () => undefined;
+  if (typeof valueMap === "function") return valueMap;
+  if (valueMap instanceof Map) return (v) => valueMap.get(v);
+  const rec = valueMap as Readonly<Record<string, StaticRuleValueMapEntry>>;
+  return (v) => rec[v];
+}
+
 export function makeStaticRules(name: StaticRuleName, options: StaticRuleOptions): StaticRule[] {
   const { values, valueMap, meta } = options;
 
-  // Fast path: avoid Set allocation for the common single-element case
-  const ruleNames: string[] = name.length === 1 ? (name[0] ? [name[0]] : []) : normalizeNames(name);
+  const ruleNames = normalizeNames(name);
   if (ruleNames.length === 0) return [];
 
-  const ruleValues: string[] = values.length === 1 ? [String(values[0])] : normalizeValues(values);
+  const ruleValues = normalizeValues(values);
   if (ruleValues.length === 0) return [];
 
   const property = (options.property ?? ruleNames[0] ?? "").trim();
-  const namesLen = ruleNames.length;
-  const valuesLen = ruleValues.length;
-  const rules = new Array<StaticRule>(namesLen * valuesLen);
+  const resolve = toResolver(valueMap);
+  const rules: StaticRule[] = [];
 
-  if (!valueMap) {
-    if (!property) throw new Error("makeStaticRules requires a non-empty property");
+  for (const n of ruleNames) {
+    for (const v of ruleValues) {
+      const sel = v ? `${n}:${v}` : n;
+      const mapped = resolve(v);
 
-    let i = 0;
-    if (meta) {
-      for (let ni = 0; ni < namesLen; ni++) {
-        const n = ruleNames[ni]!;
-        for (let vi = 0; vi < valuesLen; vi++) {
-          const v = ruleValues[vi]!;
-          rules[i++] = [v ? `${n}:${v}` : n, { [property]: v }, meta];
-        }
+      // A mapped object is a complete declaration body, used as-is. Otherwise the
+      // body is `{ property: <mapped scalar ?? value> }`, which needs a property.
+      let body: StaticRuleBody;
+      if (mapped != null && typeof mapped !== "string" && typeof mapped !== "number") {
+        body = mapped;
+      } else {
+        if (!property) throw new Error("makeStaticRules requires a non-empty property");
+        body = { [property]: mapped ?? v };
       }
-    } else {
-      for (let ni = 0; ni < namesLen; ni++) {
-        const n = ruleNames[ni]!;
-        for (let vi = 0; vi < valuesLen; vi++) {
-          const v = ruleValues[vi]!;
-          rules[i++] = [v ? `${n}:${v}` : n, { [property]: v }];
-        }
-      }
-    }
-    return rules;
-  }
 
-  // Resolve valueMap lookup once, before the loops
-  let resolve: (v: string) => StaticRuleValueMapEntry | undefined;
-  if (typeof valueMap === "function") {
-    resolve = valueMap;
-  } else if (valueMap instanceof Map) {
-    const m = valueMap;
-    resolve = (v) => m.get(v);
-  } else {
-    const rec = valueMap as Readonly<Record<string, StaticRuleValueMapEntry>>;
-    resolve = (v) => rec[v];
-  }
-
-  let i = 0;
-
-  if (!property) {
-    for (let ni = 0; ni < namesLen; ni++) {
-      const n = ruleNames[ni]!;
-      for (let vi = 0; vi < valuesLen; vi++) {
-        const v = ruleValues[vi]!;
-        const mapped = resolve(v);
-        if (mapped === undefined || typeof mapped === "string" || typeof mapped === "number") {
-          throw new Error("makeStaticRules requires a non-empty property");
-        }
-        rules[i++] = meta ? [v ? `${n}:${v}` : n, mapped, meta] : [v ? `${n}:${v}` : n, mapped];
-      }
-    }
-    return rules;
-  }
-
-  // Split meta/no-meta outside the loop to eliminate the branch from the hot path
-  if (meta) {
-    for (let ni = 0; ni < namesLen; ni++) {
-      const n = ruleNames[ni]!;
-      for (let vi = 0; vi < valuesLen; vi++) {
-        const v = ruleValues[vi]!;
-        const mapped = resolve(v);
-        const sel = v ? `${n}:${v}` : n;
-        if (mapped !== undefined && typeof mapped !== "string" && typeof mapped !== "number") {
-          rules[i++] = [sel, mapped, meta];
-        } else {
-          rules[i++] = [sel, { [property]: mapped ?? v }, meta];
-        }
-      }
-    }
-  } else {
-    for (let ni = 0; ni < namesLen; ni++) {
-      const n = ruleNames[ni]!;
-      for (let vi = 0; vi < valuesLen; vi++) {
-        const v = ruleValues[vi]!;
-        const mapped = resolve(v);
-        const sel = v ? `${n}:${v}` : n;
-        if (mapped !== undefined && typeof mapped !== "string" && typeof mapped !== "number") {
-          rules[i++] = [sel, mapped];
-        } else {
-          rules[i++] = [sel, { [property]: mapped ?? v }];
-        }
-      }
+      rules.push(meta ? [sel, body, meta] : [sel, body]);
     }
   }
 
