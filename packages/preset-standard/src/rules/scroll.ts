@@ -1,6 +1,6 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { directionSize, h, makeStaticRules } from "../helpers";
+import { colorHandler, directionSize, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -12,6 +12,9 @@ import type { Theme } from "../types";
  * spacing scale (`scroll-m:4` → `calc(var(--spacing) * 4)`), with direction
  * suffixes (`scroll-mt`, `scroll-mx`, …) and arbitrary values, all via the
  * shared `directionSize` handler. Enum rules carry an `[…]` / `$x` fallback.
+ *
+ * Also the scrollbar utilities: `scrollbar-width`, `scrollbar-gutter`, and
+ * `scrollbar-color` (thumb color, reusing the shared color grammar).
  */
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
@@ -33,6 +36,11 @@ export const scroll: Rule<Theme>[] = [
   ...makeStaticRules(["scroll-snap-type", "scroll-snap"], { property: "scroll-snap-type", values: constants.scrollSnapTypeValues, valueMap: snapTypeMap }),
   ...makeStaticRules(["scroll-snap-align", "snap-align"], { values: constants.scrollSnapAlignValues }),
   ...makeStaticRules(["scroll-snap-stop", "snap-stop"], { values: constants.scrollSnapStopValues }),
+
+  // scrollbar: width / gutter / color (thumb).
+  ...makeStaticRules(["scrollbar-width"], { property: "scrollbar-width", values: ["auto", "thin", "none"] }),
+  ...makeStaticRules(["scrollbar-gutter"], { property: "scrollbar-gutter", values: ["auto", "stable", "both-edges"], valueMap: { "both-edges": "stable both-edges" } }),
+  [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "scroll-m:<num>"] }],
