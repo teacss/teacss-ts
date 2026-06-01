@@ -1,0 +1,51 @@
+import { describe } from "bun:test";
+import { assertRule } from "../testers";
+
+describe("will-change", () => {
+  assertRule("will-change:inherit", ".will-change\\:inherit{will-change:inherit;}");
+  assertRule("will-change:initial", ".will-change\\:initial{will-change:initial;}");
+  assertRule("will-change:revert", ".will-change\\:revert{will-change:revert;}");
+  assertRule("will-change:revert-layer", ".will-change\\:revert-layer{will-change:revert-layer;}");
+  assertRule("will-change:unset", ".will-change\\:unset{will-change:unset;}");
+  assertRule("will-change:auto", ".will-change\\:auto{will-change:auto;}");
+  assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll-position;}");
+  assertRule("will-change:contents", ".will-change\\:contents{will-change:contents;}");
+  assertRule("will-change:transform", ".will-change\\:transform{will-change:transform;}");
+  // arbitrary / css-var fallback
+  assertRule("will-change:$x", ".will-change\\:\\$x{will-change:var(--x);}");
+});
+
+describe("contain", () => {
+  assertRule("contain:inherit", ".contain\\:inherit{contain:inherit;}");
+  assertRule("contain:initial", ".contain\\:initial{contain:initial;}");
+  assertRule("contain:revert", ".contain\\:revert{contain:revert;}");
+  assertRule("contain:revert-layer", ".contain\\:revert-layer{contain:revert-layer;}");
+  assertRule("contain:unset", ".contain\\:unset{contain:unset;}");
+  assertRule("contain:none", ".contain\\:none{contain:none;}");
+  assertRule("contain:strict", ".contain\\:strict{contain:strict;}");
+  assertRule("contain:content", ".contain\\:content{contain:content;}");
+  assertRule("contain:size", ".contain\\:size{contain:size;}");
+  assertRule("contain:inline-size", ".contain\\:inline-size{contain:inline-size;}");
+  assertRule("contain:layout", ".contain\\:layout{contain:layout;}");
+  assertRule("contain:style", ".contain\\:style{contain:style;}");
+  assertRule("contain:paint", ".contain\\:paint{contain:paint;}");
+  // arbitrary (multi-value) / css-var fallback
+  assertRule("contain:[layout_paint]", ".contain\\:\\[layout_paint\\]{contain:layout paint;}");
+  assertRule("contain:$x", ".contain\\:\\$x{contain:var(--x);}");
+});
+
+describe("text-rendering", () => {
+  assertRule("text-rendering:auto", ".text-rendering\\:auto{text-rendering:auto;}");
+  assertRule("text-rendering:optimizeSpeed", ".text-rendering\\:optimizeSpeed{text-rendering:optimizeSpeed;}");
+  assertRule("text-rendering:optimizeLegibility", ".text-rendering\\:optimizeLegibility{text-rendering:optimizeLegibility;}");
+  assertRule("text-rendering:geometricPrecision", ".text-rendering\\:geometricPrecision{text-rendering:geometricPrecision;}");
+  assertRule("text-rendering:inherit", ".text-rendering\\:inherit{text-rendering:inherit;}");
+  // arbitrary / css-var fallback
+  assertRule("text-rendering:$x", ".text-rendering\\:\\$x{text-rendering:var(--x);}");
+});
+
+describe("font-smoothing", () => {
+  // no standard property — emits the vendor-prefixed pair
+  assertRule("font-smoothing:antialiased", ".font-smoothing\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
+  assertRule("font-smoothing:subpixel-antialiased", ".font-smoothing\\:subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}");
+});

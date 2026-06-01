@@ -19,8 +19,6 @@ export const interactivity: Rule<Theme>[] = [
   ...makeStaticRules(["user-select"], { values: constants.userSelectValues }),
   // user-drag has no standard property — only the -webkit- prefixed one is real.
   ...makeStaticRules(["user-drag"], { property: "-webkit-user-drag", values: constants.userDragValues }),
-  ...makeStaticRules(["will-change"], { values: constants.willChangeValues, valueMap: { scroll: "scroll-position" } }),
-  ...makeStaticRules(["contain"], { values: constants.containValues }),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   // (exact rulesStaticMap match); these only run when no enum matched. A null
