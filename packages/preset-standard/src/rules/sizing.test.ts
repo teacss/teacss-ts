@@ -42,11 +42,28 @@ describe("width", () => {
 
 describe("height", () => {
   assertRule("h:4", ".h\\:4{height:calc(var(--spacing) * 4);}");
+  assertRule("h:1/2", ".h\\:1\\/2{height:50%;}");
+  assertRule("h:1x", ".h\\:1x{height:var(--spacing-1x);}");
   assertRule("h:1c", ".h\\:1c{height:var(--container-1c);}");
+  assertRule("h:auto", ".h\\:auto{height:auto;}");
   assertRule("h:full", ".h\\:full{height:100%;}");
+  // axis-dependent: screen → 100vh (vs 100vw for width)
   assertRule("h:screen", ".h\\:screen{height:100vh;}");
   assertRule("h:dvh", ".h\\:dvh{height:100dvh;}");
   assertRule("h:min", ".h\\:min{height:min-content;}");
+  assertRule("h:max", ".h\\:max{height:max-content;}");
+  assertRule("h:fit", ".h\\:fit{height:fit-content;}");
+  assertRule("h:stretch", ".h\\:stretch{height:stretch;}");
+  // arbitrary / css-var (+ fallback) / calc
+  assertRule("h:[2px]", ".h\\:\\[2px\\]{height:2px;}");
+  assertRule("h:$x", ".h\\:\\$x{height:var(--x);}");
+  assertRule("h:$x,2px", ".h\\:\\$x\\,2px{height:var(--x, 2px);}");
+  assertRule("h:[calc(100%_-_2rem)]", ".h\\:\\[calc\\(100\\%_-_2rem\\)\\]{height:calc(100% - 2rem);}");
+  // trailing `!` → !important
+  assertRule("h:4!", ".h\\:4\\!{height:calc(var(--spacing) * 4) !important;}");
+  // `none` invalid for height → no output; invalid value → no output
+  assertRule("h:none", "");
+  assertRule("h:foo", "");
 });
 
 describe("min/max width & height", () => {
