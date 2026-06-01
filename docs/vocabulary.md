@@ -696,3 +696,28 @@
 > 复合机制照搬 teasim(`--T-<name>` 变量 + `@property` 声明)。blur 消费 `theme.blur`,drop-shadow 消费 `theme.dropShadow`(层列表 join 成多个 `drop-shadow()`)。drop-shadow 的颜色拆分(teasim colorableShadows)未移植,用 theme scale + 任意值。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/filters.ts`。
+
+## Transforms
+
+变换(对应 teasim/Master CSS 的 Transform 分组)。规则在 [transforms.ts](../packages/preset-standard/src/rules/transforms.ts);测试见 [transforms.test.ts](../packages/preset-standard/src/rules/transforms.test.ts)。用 CSS 现代独立变换属性(`translate`/`rotate`/`scale`),skew 走 `transform`。
+
+| 名称 | 结果 |
+|---|---|
+| `translate:4` / `translate-x:4` / `translate-y:full` / `translate-z:2` | `translate`（数值→spacing scale、`full`→100%、轴定位补 0） |
+| `translate:none` / `translate:[10px]` | `translate: none` / 任意值 |
+| `rotate:45` / `rotate-x:90` | `rotate: 45deg` / `rotate: x 90deg` |
+| `rotate:none` / `rotate:[0.5turn]` | `rotate: none` / 任意值 |
+| `scale:50` / `scale-x:75` | `scale: 50%` / `scale: 75% 1`（轴补 1） |
+| `scale:none` / `scale:[1.5]` | `scale: none` / 任意值 |
+| `skew-x:6` / `skew-y:12` | `transform: skewX(6deg)` / `skewY(12deg)` |
+| `backface:hidden` / `visible` | `backface-visibility` |
+| `perspective:none` / `perspective:[800px]` | `perspective` |
+| `perspective-origin:center` … | `perspective-origin`（placement） |
+| `origin:center` / `top-left` / `[…]` | `transform-origin`（placement / 任意值） |
+| `transform:border` | `transform-box: border-box` |
+| `transform:flat` / `3d` | `transform-style`（`3d`→`preserve-3d`） |
+| `transform:none` / `transform:[…]` | `transform` shorthand |
+
+> 用独立变换属性(非 `transform` 简写),所以多个变换通过 `translate`/`rotate`/`scale` 各自属性叠加;teasim 的 `--ts-*` xyz 变量组合 + gpu/cpu 模式未移植。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/transforms.ts`。
