@@ -646,6 +646,8 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 | `$size:2.5rem` | `--size: 2.5rem` | **属性侧** = 定义自定义属性(`$`-去除后的名字,无命名空间映射) |
 | `$gap:1rem` | `--gap: 1rem` | 同上 |
 | `$color-card-red:#f00` | `--color-card-red: #f00` | 名字可含连字符 |
+| `$shadow:[0_0_4px_red]` | `--shadow: 0 0 4px red` | 值走 bracket 处理:`[…]` 去括号、`_` → 空格 |
+| `$x:$y` | `--x: var(--y)` | 值侧 `$` 引用也解析 |
 | `m:$gap` | `margin: var(--gap)` | **值侧** = 逐字引用(由各规则的 cssvar handler / 颜色 resolveColor 处理) |
 
 尾随 `@cond`(如 `$size:2.5rem@dark`)由 `@` 条件轴作用于整条声明,即"在该条件/模式下定义此变量"。
