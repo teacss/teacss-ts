@@ -20,7 +20,9 @@ function* handlerSpace([, direction, size]: string[], { theme, symbols }: RuleCo
     return;
   }
 
-  const value = resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.auto.spacing.fraction.rem(size);
+  // No `.auto`: the value is always wrapped in `calc(… * reverse)`, and
+  // `calc(auto * …)` is invalid CSS — so `space-*:auto` must not resolve.
+  const value = resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.fraction.rem(size);
   if (value == null) return;
 
   yield {
