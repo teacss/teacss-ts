@@ -28,6 +28,25 @@ describe("appearance", () => {
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
 });
 
+describe("accent-color", () => {
+  // palette name-NN -> var(--color-name-NN)
+  assertRule("accent-color:blue-09", ".accent-color\\:blue-09{accent-color:var(--color-blue-09);}");
+  // `accent:` shorthand, same handler
+  assertRule("accent:blue-09", ".accent\\:blue-09{accent-color:var(--color-blue-09);}");
+  // CSS keyword `auto` passes through raw
+  assertRule("accent:auto", ".accent\\:auto{accent-color:auto;}");
+  // raw hex
+  assertRule("accent:#fff", ".accent\\:\\#fff{accent-color:#fff;}");
+  // arbitrary value
+  assertRule("accent:[#abc]", ".accent\\:\\[\\#abc\\]{accent-color:#abc;}");
+  // css-var shorthand
+  assertRule("accent:$x", ".accent\\:\\$x{accent-color:var(--x);}");
+  // current alias
+  assertRule("accent:current", ".accent\\:current{accent-color:currentColor;}");
+  // opacity via color-mix
+  assertRule("accent:blue-09/50", ".accent\\:blue-09\\/50{accent-color:color-mix(in srgb, var(--color-blue-09) 50%, transparent);}");
+});
+
 describe("color-scheme", () => {
   assertRule("color-scheme:inherit", ".color-scheme\\:inherit{color-scheme:inherit;}");
   assertRule("color-scheme:initial", ".color-scheme\\:initial{color-scheme:initial;}");
