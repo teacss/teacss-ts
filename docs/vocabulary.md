@@ -586,3 +586,23 @@
 > 主题排版 scale 本批新增(`themes/typography.ts`),preflight 循环发为 `--font-weight-bold`/`--font-size-3x`/… 等变量。`@cond`/`!important` 走现有管线。
 > - 实现说明:语义照搬 teasim `typography.ts`,语法改冒号;teasim 的 opacity CSS-var 机制改用颜色 `/NN` oklab 混合;新增 6 个排版主题 scale + 扩展 preflight 发射。**`content:` 释放**——flexbox 的 align-content 同批从 `content:` 改回全名 `align-content:`,`content:` 现专用于 CSS content 属性。
 > - 参考:teasim `styles/src/unocss/rules/typography.ts`。
+
+## Backgrounds
+
+背景相关(对应 teasim/Master CSS 的 Background 分组),**非渐变部分**。规则在 [backgrounds.ts](../packages/preset-standard/src/rules/backgrounds.ts);测试见 [backgrounds.test.ts](../packages/preset-standard/src/rules/backgrounds.test.ts)。`bg:<color>` 背景色在 [colors.ts](../packages/preset-standard/src/rules/colors.ts)(见 §Interactivity 同款 colorHandler);渐变(from/via/to、linear/radial/conic)留后续 PR。
+
+| 名称 | 结果 |
+|---|---|
+| `bg-position:center` / `top-left` / `[10px_20px]` | `background-position`（placement → 空格,任意值） |
+| `bg-origin:border` / `content` | `background-origin`（→ `*-box`） |
+| `bg-clip:border` / `text` | `background-clip`（→ `*-box` / `text`） |
+| `bg-repeat:x` / `y` / `both` / `none` / `space` / `round` | `background-repeat`（`x`→`repeat-x`、`none`→`no-repeat`、`both`→`repeat`） |
+| `bg-image:none` / `[url(x.png)]` | `background-image` |
+| `bg-attach:fixed` / `local` / `scroll` | `background-attachment` |
+| `bg-blend:multiply` … | `background-blend-mode` |
+| `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size`（`full`→`100%`） |
+
+> background-position 用显式 `bg-position:` 前缀(不占 `bg:`),避免与 `bg:<color>` 冲突(`bg:center` 否则会被当颜色)。枚举类经 map 映射 + 任意值兜底。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现(非渐变)**。常量/映射(placementMap/boxMap/repeatMap)已就绪。
+> - 待办:渐变子系统(`from`/`via`/`to`/`linear`/`radial`/`conic`,`--T-gradient-*` 变量)单独 PR。
+> - 参考:teasim `styles/src/unocss/rules/backgrounds.ts`。
