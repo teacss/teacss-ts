@@ -102,34 +102,6 @@ defineRecipe({
 - `variant` 取值与 `then` 里的部件 key 必须是 `part` 已有的部件。
 - **variant 组名编译成 `data-<name>`,禁用 `scope` / `part` / `state`**(会与结构属性 `data-scope`/`data-part` 及库的运行时 `data-state` 撞名)。
 
-### 分发与编写形态(规划中)
-
-**定位**:TeaCSS 是**开发期工具**(构建时扫源码生成 CSS),理想下组件代码**不 import `@teacss/*` 任何运行时**——和 Tailwind 一致。当前 `defineRecipe` 要求 `import { defineRecipe } from '@teacss/core'`,即便它是 identity(0 运行时),也在组件与 core 之间建立了一条 import 边界,与该定位有张力。
-
-**规划方向:纯对象 + glob 收集(零依赖编写)。**
-
-```ts
-// components/Button/button.recipe.ts —— 零 import,纯对象
-export default {
-  name: 'button',
-  part: { root: 'inline-flex items-center p:4 r:md', icon: 'w:4 h:4' },
-  variant: { tone: { primary: 'bg:blue-06 c:slate-12', danger: 'bg:red-06' } },
-}
-```
-
-```ts
-// teacss.config.ts(工具配置,本就不是项目运行时代码)
-export default defineConfig({
-  recipes: './src/**/*.recipe.ts',   // glob 字符串:工具扫描收集,而非手动逐个 import
-})
-```
-
-- **组件目录零 `@teacss/*` 依赖**:`recipes` 配置项除现有 `RecipeDefinition[]` 外,新增接受 **glob 字符串**;工具构建时扫文件、取每个 default export 作为 recipe。
-- **类型校验从写码期移到构建期**:纯对象无 `defineRecipe` 的字面量类型推导;合法性(part 引用、保留名等)由 `normalizeRecipe` 在 `resolveConfig` 时校验并抛清晰错误。想要写码期类型提示者,仍可选 `satisfies RecipeDefinition`(`import type`,0 运行时),但这会引回类型层依赖,非纯零依赖路径。
-- **`name` 字段保留**(不从文件名推导):显式、与 `data-scope="<name>"` 一一对应。
-
-> 现状(`defineRecipe` identity + `RecipeDefinition[]`)暂时保留;此方向待 feature #29 讨论定稿后实现。
-
 ### CSS 产出:selector 与排序
 
 每个 part 一组,**三段 selector** = `data-scope` + `data-part` + `data-*`,全裹 `:where()`(特异性归 0):
