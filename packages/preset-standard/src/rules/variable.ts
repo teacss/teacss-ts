@@ -17,11 +17,11 @@ import type { Theme } from "../types";
 
 // `$name:value` — name is everything after `$` up to the first `:` (the token
 // parser already split property/value, so `match[1]` is the name, `match[2]` value).
-const themeVarDefineRE = /^\$([\w-]+):(.+)$/;
+const variableDefineRE = /^\$([\w-]+):(.+)$/;
 
-function themeVarDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<Theme>) {
+function variableDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<Theme>) {
   // Custom property, verbatim name (no namespace mapping).
   return { [`--${name}`]: value };
 }
 
-export const themeVarRules: Rule<Theme>[] = [[themeVarDefineRE, themeVarDefine, { autocomplete: ["$<name>:<value>"] }]];
+export const variableRules: Rule<Theme>[] = [[variableDefineRE, variableDefine, { autocomplete: ["$<name>:<value>"] }]];
