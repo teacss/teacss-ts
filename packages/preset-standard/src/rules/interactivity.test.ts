@@ -50,6 +50,24 @@ describe("accent-color", () => {
   assertRule("accent:current", ".accent\\:current{accent-color:currentColor;}");
   // opacity via color-mix
   assertRule("accent:blue-09/50", ".accent\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+
+  // bare CSS keyword passthrough (distinct from hex/fn)
+  assertRule("accent:transparent", ".accent\\:transparent{accent-color:transparent;}");
+  // css-var with fallback: `$x,fallback` -> var(--x, fallback)
+  assertRule("accent:$x,red", ".accent\\:\\$x\\,red{accent-color:var(--x, red);}");
+  // arbitrary var form
+  assertRule("accent:[var(--x)]", ".accent\\:\\[var\\(--x\\)\\]{accent-color:var(--x);}");
+  // opacity combined with other color forms
+  assertRule("accent:[#abc]/50", ".accent\\:\\[\\#abc\\]\\/50{accent-color:color-mix(in oklab, #abc 50%, transparent);}");
+  assertRule("accent:$x/50", ".accent\\:\\$x\\/50{accent-color:color-mix(in oklab, var(--x) 50%, transparent);}");
+  assertRule("accent:current/50", ".accent\\:current\\/50{accent-color:color-mix(in oklab, currentColor 50%, transparent);}");
+  // opacity boundaries: 0, 100, and >100 clamps to 100
+  assertRule("accent:blue-09/0", ".accent\\:blue-09\\/0{accent-color:color-mix(in oklab, var(--color-blue-09) 0%, transparent);}");
+  assertRule("accent:blue-09/100", ".accent\\:blue-09\\/100{accent-color:color-mix(in oklab, var(--color-blue-09) 100%, transparent);}");
+  assertRule("accent:blue-09/150", ".accent\\:blue-09\\/150{accent-color:color-mix(in oklab, var(--color-blue-09) 100%, transparent);}");
+  // full `accent-color:` name parity (auto + opacity)
+  assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
+  assertRule("accent-color:blue-09/50", ".accent-color\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
 });
 
 describe("caret-color", () => {
