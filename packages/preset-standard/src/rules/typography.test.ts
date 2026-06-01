@@ -76,7 +76,7 @@ describe("spacing / wrapping / misc", () => {
   assertRule("tab:4", ".tab\\:4{tab-size:4;}");
   // CSS content property (arbitrary value) — `content:` no longer collides with align-content
   assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
-  // overflow-wrap + font-feature-settings (Tailwind v4 parity)
+  // overflow-wrap + font-feature-settings
   assertRule("wrap:normal", ".wrap\\:normal{overflow-wrap:normal;}");
   assertRule("wrap:break", ".wrap\\:break{overflow-wrap:break-word;}");
   assertRule("wrap:anywhere", ".wrap\\:anywhere{overflow-wrap:anywhere;}");

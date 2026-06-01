@@ -4,7 +4,7 @@
 
 - 语法以 proposal-v0 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 已覆盖 teasim / Master CSS 全部规则分类 + 背景/遮罩渐变引擎。
+- 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ---
 
@@ -17,7 +17,7 @@
 | `c:#fff` / `bg:rgb(...)` / `c:transparent` | 原值 | 裸值透传 |
 | `c:current` | `color: currentColor` | `current` 简写 |
 | `c:[var(--x)]` / `c:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
-| `c:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合(对齐 Tailwind v4);`()` 内的 `/` 不算分隔 |
+| `c:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
 
 ## Interactivity
 
@@ -25,7 +25,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `appearance:none` / `auto` / `textfield` / `menulist-button` / `button` / `searchfield` / `textarea` / `push-button` / `slider-horizontal` / `checkbox` / `square-button` / `menulist` / `listbox` / `meter` / `progress-bar` | `appearance: <值>` | Master CSS 全集 + 全局关键字 |
+| `appearance:none` / `auto` / `textfield` / `menulist-button` / `button` / `searchfield` / `textarea` / `push-button` / `slider-horizontal` / `checkbox` / `square-button` / `menulist` / `listbox` / `meter` / `progress-bar` | `appearance: <值>` | 全量值集 + 全局关键字 |
 | `appearance:[foo]` | `appearance: foo` | 任意值兜底 |
 | `appearance:[bar_baz]` | `appearance: bar baz` | `_` → 空格 |
 | `appearance:$x` | `appearance: var(--x)` | css-var |
@@ -71,7 +71,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `cursor:pointer` / `default` / `wait` / … | `cursor: <值>` | Master CSS 全集 36 值(`auto` `default` `none` `context-menu` `help` `pointer` `progress` `wait` `cell` `crosshair` `text` `vertical-text` `alias` `copy` `move` `no-drop` `not-allowed` `grab` `grabbing` `all-scroll` `*-resize`×16 `zoom-in` `zoom-out`)+ 全局关键字 |
+| `cursor:pointer` / `default` / `wait` / … | `cursor: <值>` | 全量 36 值(`auto` `default` `none` `context-menu` `help` `pointer` `progress` `wait` `cell` `crosshair` `text` `vertical-text` `alias` `copy` `move` `no-drop` `not-allowed` `grab` `grabbing` `all-scroll` `*-resize`×16 `zoom-in` `zoom-out`)+ 全局关键字 |
 | `cursor:[url(hand.cur)]` | `cursor: url(hand.cur)` | 任意值(自定义光标) |
 | `cursor:$x` | `cursor: var(--x)` | css-var |
 
@@ -87,7 +87,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `pointer-events:auto` / `none` | `pointer-events: <值>` | |
-| `pointer-events:visiblePainted` / `visibleFill` / `visibleStroke` / `visible` / `painted` / `fill` / `stroke` / `all` / `bounding-box` | `pointer-events: <值>` | SVG 全集(Master CSS) |
+| `pointer-events:visiblePainted` / `visibleFill` / `visibleStroke` / `visible` / `painted` / `fill` / `stroke` / `all` / `bounding-box` | `pointer-events: <值>` | SVG 全集 |
 | `pointer-events:$x` | `pointer-events: var(--x)` | 任意值/变量兜底 |
 
 ### `resize:` → `resize`
@@ -121,7 +121,7 @@
 | `user-drag:auto` / `element` / `none` | `-webkit-user-drag: <值>` | 无标准属性,只输出 webkit 前缀;+ 全局关键字 |
 | `user-drag:$x` | `-webkit-user-drag: var(--x)` | 任意值/变量兜底 |
 
-### scrollbar(Tailwind v4)
+### scrollbar
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
@@ -283,7 +283,7 @@
 
 ## Sizing
 
-`w:` `h:`、`min-w:` `max-w:` `min-h:` `max-h:`、`size:`(同时设宽高)、`size-min:` `size-max:`。取值解析对所有词条统一(镜像 teasim `getSizeValue`):
+`w:` `h:`、`min-w:` `max-w:` `min-h:` `max-h:`、`size:`(同时设宽高)、`size-min:` `size-max:`。取值解析对所有词条统一:
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
@@ -302,7 +302,7 @@
 | `min-w:4` / `max-h:full` … | `min-width` / `max-height` … | `min-`/`max-` 前缀加到对应属性 |
 | `size:4` | `width` + `height` | 同时设两轴 |
 | `size-min:4` / `size-max:9c` | `min-width`+`min-height` / `max-width`+`max-height` | |
-| `is:4` / `bs:1c` | `inline-size` / `block-size` | 逻辑尺寸(Tailwind v4);支持 `min-`/`max-` 前缀 |
+| `is:4` / `bs:1c` | `inline-size` / `block-size` | 逻辑尺寸;支持 `min-`/`max-` 前缀 |
 
 ## Spacing
 
@@ -575,7 +575,7 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 | `transform:border` | `transform-box: border-box` | |
 | `transform:flat` / `3d` | `transform-style: <值>` | `3d` → `preserve-3d` |
 | `transform:none` / `[…]` | `transform: <值>` | shorthand |
-| `zoom:50` / `normal` / `reset` / `[1.5]` | `zoom: <值>` | 数值 → `%`(Tailwind v4) |
+| `zoom:50` / `normal` / `reset` / `[1.5]` | `zoom: <值>` | 数值 → `%` |
 
 ## Transitions
 
@@ -592,7 +592,7 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 
 ## Animations
 
-显式子属性形式(非 teasim 的重载式 `animate-*`)。
+显式子属性形式(每个子属性独立词条)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
