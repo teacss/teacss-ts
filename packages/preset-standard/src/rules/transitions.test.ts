@@ -27,8 +27,16 @@ describe("duration / delay", () => {
   assertRule("delay:[0.5s]", ".delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
 });
 
-describe("timing-function", () => {
-  assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:ease-in;}");
+describe("timing-function (theme easing)", () => {
+  // theme.timing easing curves
+  assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1);}");
+  assertRule("timing:tooltip", ".timing\\:tooltip{transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1);}");
+  // CSS keyword fall-through
   assertRule("timing:linear", ".timing\\:linear{transition-timing-function:linear;}");
   assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", ".timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
+});
+
+describe("duration theme scale", () => {
+  assertRule("duration:none", ".duration\\:none{transition-duration:0s;}");
+  assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
 });

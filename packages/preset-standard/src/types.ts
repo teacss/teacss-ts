@@ -26,6 +26,9 @@ export interface Theme {
   /** Filter scales (#15). */
   blur?: Record<string, string>;
   dropShadow?: Record<string, string[]>;
+  /** Animation/transition scales (#15). */
+  duration?: Record<string, string>;
+  timing?: Record<string, string>;
   /**
    * Non-default mode color overrides (#16). `theme.colors` is the default mode;
    * each entry here (e.g. `dark`) overrides palette variables under a media query
