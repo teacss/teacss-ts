@@ -760,3 +760,21 @@
 > teasim 的 `theme.animation` keyframes/durations scale 未移植(keyframes 由用户定义);采用显式子属性(而非 teasim 的重载式 `animate-*`)。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/animations.ts`。
+
+## Tables
+
+表格(对应 teasim/Master CSS 的 Table 分组)。规则在 [tables.ts](../packages/preset-standard/src/rules/tables.ts);测试见 [tables.test.ts](../packages/preset-standard/src/rules/tables.test.ts)。
+
+| 名称 | 结果 |
+|---|---|
+| `border-collapse:collapse` / `separate` | `border-collapse` |
+| `table-layout:fixed` / `table:auto` | `table-layout` |
+| `caption-side:top` / `caption:bottom` | `caption-side` |
+| `cells-empty:show` / `hide` | `empty-cells` |
+| `border-spacing:4` / `bsp:2` | `border-spacing`（spacing scale,x/y 同值) |
+| `bsp-x:4` / `bsp-y:2` | 单轴(`--T-bsp-x`/`--T-bsp-y` 变量组合) |
+| `bsp:[3px]` | 任意值 |
+
+> **命名注意**:用 `cells-empty:`(非 `empty-cells:`)——`empty-` 前缀会与 `:empty` 伪类变体冲突(被解析成 `empty` 伪类 + `cells:hide`)。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/tables.ts`。
