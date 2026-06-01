@@ -12,6 +12,13 @@ export interface Theme {
   container?: Record<string, string>;
   spacing?: Record<string, string>;
   radius?: Record<string, string>;
+  /** Typography scales (#15) — hyphenated keys so vars read as `--font-weight-bold`, etc. */
+  "font-family"?: Record<string, string>;
+  "font-weight"?: Record<string, string>;
+  "font-size"?: Record<string, string>;
+  "line-height"?: Record<string, string>;
+  "letter-spacing"?: Record<string, string>;
+  "word-spacing"?: Record<string, string>;
   /**
    * Non-default mode color overrides (#16). `theme.colors` is the default mode;
    * each entry here (e.g. `dark`) overrides palette variables under a media query

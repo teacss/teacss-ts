@@ -87,7 +87,7 @@ describe("justify / align / place", () => {
   assertRule("justify:between", ".justify\\:between{justify-content:space-between;}");
   assertRule("justify-items:stretch", ".justify-items\\:stretch{justify-items:stretch;}");
   assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
-  assertRule("content:between", ".content\\:between{align-content:space-between;}");
+  assertRule("align-content:between", ".align-content\\:between{align-content:space-between;}");
   assertRule("items:center", ".items\\:center{align-items:center;}");
   assertRule("items:start", ".items\\:start{align-items:flex-start;}");
   assertRule("self:end", ".self\\:end{align-self:flex-end;}");
