@@ -47,7 +47,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `min-height`(`min-h`)
 - [x] `max-height`(`max-h`)
 - [x] `size`(`size` / `min-size` / `max-size`)
-- [ ] `inline-size` / `block-size`(`is` / `bs` + min/max)
+- [x] `inline-size` / `block-size`(+ min/max,无缩写)
 
 ### accessibility.ts
 - [ ] `forced-color-adjust`
