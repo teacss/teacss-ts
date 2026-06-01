@@ -197,3 +197,51 @@
 > 三条同 interactivity 枚举模式:静态枚举优先 + `[…]`/`$x` 动态兜底,`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。见 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
 > - 参考:[Master CSS · touch-action](https://css.master.co/docs/touch-action) / [user-select](https://css.master.co/docs/user-select) / [user-drag](https://css.master.co/docs/user-drag)。
+
+## Optimization
+
+渲染优化提示类(对应 Master CSS 的 Optimization 分组):`will-change` / `contain` / `text-rendering` / `font-smoothing`。规则在 [optimization.ts](../packages/preset-standard/src/rules/optimization.ts)。
+
+### `will-change:` → `will-change`
+
+| 名称 | 结果 |
+|---|---|
+| `will-change:auto` / `scroll` / `contents` / `transform` | `will-change: auto` / `scroll-position` / `contents` / `transform`（`scroll` → `scroll-position`，valueMap） |
+| `will-change:$x` | `will-change: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+### `contain:` → `contain`
+
+| 名称 | 结果 |
+|---|---|
+| `contain:none` / `strict` / `content` / `size` / `inline-size` / `layout` / `style` / `paint` | 对应 `contain` 值 |
+| `contain:[layout_paint]` | `contain: layout paint`（任意值，多值 `_` → 空格） |
+| `contain:$x` | `contain: var(--x)` |
+
+加全局关键字。
+
+### `text-rendering:` → `text-rendering`
+
+| 名称 | 结果 |
+|---|---|
+| `text-rendering:auto` / `optimizeSpeed` / `optimizeLegibility` / `geometricPrecision` | 对应 `text-rendering` 值 |
+| `text-rendering:$x` | `text-rendering: var(--x)`（任意值/变量兜底） |
+
+加全局关键字。
+
+### `font-smoothing:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
+
+`font-smoothing` **没有标准 CSS 属性**,两个预设各发射一对厂商前缀声明。
+
+| 名称 | 结果 |
+|---|---|
+| `font-smoothing:antialiased` | `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` |
+| `font-smoothing:subpixel-antialiased` | `-webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto` |
+
+加全局关键字。
+
+> will-change / contain / text-rendering 同枚举模式:静态枚举优先 + `[…]`/`$x` 动态兜底。font-smoothing 是固定双声明映射,无兜底。`@cond`/`!important` 走现有管线。
+> - 实现说明:`will-change` / `contain` 原在 interactivity,本次迁入新建的 Optimization 系列。
+> - 现状:**已实现**。见 [optimization.ts](../packages/preset-standard/src/rules/optimization.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [optimization.test.ts](../packages/preset-standard/src/rules/optimization.test.ts)。
+> - 参考:[Master CSS · will-change](https://css.master.co/docs/will-change) / [contain](https://css.master.co/docs/contain) / [text-rendering](https://css.master.co/docs/text-rendering) / [font-smoothing](https://css.master.co/docs/font-smoothing)。

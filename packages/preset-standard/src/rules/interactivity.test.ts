@@ -289,31 +289,3 @@ describe("user-drag", () => {
   // css-var fallback
   assertRule("user-drag:$x", ".user-drag\\:\\$x{-webkit-user-drag:var(--x);}");
 });
-
-describe("will-change", () => {
-  assertRule("will-change:inherit", ".will-change\\:inherit{will-change:inherit;}");
-  assertRule("will-change:initial", ".will-change\\:initial{will-change:initial;}");
-  assertRule("will-change:revert", ".will-change\\:revert{will-change:revert;}");
-  assertRule("will-change:revert-layer", ".will-change\\:revert-layer{will-change:revert-layer;}");
-  assertRule("will-change:unset", ".will-change\\:unset{will-change:unset;}");
-  assertRule("will-change:auto", ".will-change\\:auto{will-change:auto;}");
-  assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll-position;}");
-  assertRule("will-change:contents", ".will-change\\:contents{will-change:contents;}");
-  assertRule("will-change:transform", ".will-change\\:transform{will-change:transform;}");
-});
-
-describe("contain", () => {
-  assertRule("contain:inherit", ".contain\\:inherit{contain:inherit;}");
-  assertRule("contain:initial", ".contain\\:initial{contain:initial;}");
-  assertRule("contain:revert", ".contain\\:revert{contain:revert;}");
-  assertRule("contain:revert-layer", ".contain\\:revert-layer{contain:revert-layer;}");
-  assertRule("contain:unset", ".contain\\:unset{contain:unset;}");
-  assertRule("contain:none", ".contain\\:none{contain:none;}");
-  assertRule("contain:strict", ".contain\\:strict{contain:strict;}");
-  assertRule("contain:content", ".contain\\:content{contain:content;}");
-  assertRule("contain:size", ".contain\\:size{contain:size;}");
-  assertRule("contain:inline-size", ".contain\\:inline-size{contain:inline-size;}");
-  assertRule("contain:layout", ".contain\\:layout{contain:layout;}");
-  assertRule("contain:style", ".contain\\:style{contain:style;}");
-  assertRule("contain:paint", ".contain\\:paint{contain:paint;}");
-});
