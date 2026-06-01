@@ -49,6 +49,20 @@ describe("text-rendering", () => {
   assertRule("text-rendering:$x", ".text-rendering\\:\\$x{text-rendering:var(--x);}");
 });
 
+describe("image-rendering", () => {
+  assertRule("image-rendering:auto", ".image-rendering\\:auto{image-rendering:auto;}");
+  // `edge` is an alias for the standard `crisp-edges`
+  assertRule("image-rendering:edge", ".image-rendering\\:edge{image-rendering:crisp-edges;}");
+  assertRule("image-rendering:crisp-edges", ".image-rendering\\:crisp-edges{image-rendering:crisp-edges;}");
+  assertRule("image-rendering:pixelated", ".image-rendering\\:pixelated{image-rendering:pixelated;}");
+  assertRule("image-rendering:smooth", ".image-rendering\\:smooth{image-rendering:smooth;}");
+  assertRule("image-rendering:high-quality", ".image-rendering\\:high-quality{image-rendering:high-quality;}");
+  // global keyword
+  assertRule("image-rendering:inherit", ".image-rendering\\:inherit{image-rendering:inherit;}");
+  // arbitrary / css-var fallback
+  assertRule("image-rendering:$x", ".image-rendering\\:\\$x{image-rendering:var(--x);}");
+});
+
 describe("font-smoothing", () => {
   // no standard property — emits the vendor-prefixed pair
   assertRule("font-smoothing:antialiased", ".font-smoothing\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");

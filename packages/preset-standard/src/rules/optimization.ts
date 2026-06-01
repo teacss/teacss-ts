@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 /**
  * Optimization utilities (Master CSS "Optimization" group): hints that tune how
  * the engine renders rather than what it renders — `will-change`, `contain`,
- * `text-rendering`, `font-smoothing`.
+ * `text-rendering`, `image-rendering`, `font-smoothing`.
  *
  * `font-smoothing` has no standard property; the two presets each emit the
  * vendor-prefixed pair (`-webkit-font-smoothing` + `-moz-osx-font-smoothing`).
@@ -17,6 +17,7 @@ export const optimization: Rule<Theme>[] = [
   ...makeStaticRules(["will-change"], { values: constants.willChangeValues, valueMap: { scroll: "scroll-position" } }),
   ...makeStaticRules(["contain"], { values: constants.containValues }),
   ...makeStaticRules(["text-rendering"], { values: constants.textRenderingValues }),
+  ...makeStaticRules(["image-rendering"], { values: constants.imageRenderingValues, valueMap: { edge: "crisp-edges" } }),
   // font-smoothing: no standard property — emit the vendor-prefixed pair.
   ...makeStaticRules(["font-smoothing"], {
     values: constants.fontSmoothingValues,
@@ -31,4 +32,5 @@ export const optimization: Rule<Theme>[] = [
   [/^will-change:(.+)$/, ([, v]) => ({ "will-change": h.bracket.cssvar(v) ?? v }), { autocomplete: "will-change:[]" }],
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
   [/^text-rendering:(.+)$/, ([, v]) => ({ "text-rendering": h.bracket.cssvar(v) }), { autocomplete: "text-rendering:[]" }],
+  [/^image-rendering:(.+)$/, ([, v]) => ({ "image-rendering": h.bracket.cssvar(v) }), { autocomplete: "image-rendering:[]" }],
 ];

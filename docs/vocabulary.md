@@ -148,6 +148,18 @@
 | `text-rendering:auto` / `optimizeSpeed` / `optimizeLegibility` / `geometricPrecision` | `text-rendering: <值>` | + 全局关键字 |
 | `text-rendering:$x` | `text-rendering: var(--x)` | 任意值/变量兜底 |
 
+### `image-rendering:` → `image-rendering`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `image-rendering:auto` | `image-rendering: auto` | |
+| `image-rendering:edge` | `image-rendering: crisp-edges` | `edge` 是 `crisp-edges` 别名(valueMap) |
+| `image-rendering:crisp-edges` | `image-rendering: crisp-edges` | 标准值直接写 |
+| `image-rendering:pixelated` | `image-rendering: pixelated` | |
+| `image-rendering:smooth` | `image-rendering: smooth` | |
+| `image-rendering:high-quality` | `image-rendering: high-quality` | + 全局关键字 |
+| `image-rendering:$x` | `image-rendering: var(--x)` | 任意值/变量兜底 |
+
 ### `font-smoothing:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
 
 | 名称 | 结果 | 说明 |
@@ -222,17 +234,6 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `forced-color-adjust:auto` / `none` | `forced-color-adjust: <值>` | + 全局关键字 |
-
-### `image-rendering:` → `image-rendering`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `image-rendering:auto` | `image-rendering: auto` | |
-| `image-rendering:edge` | `image-rendering: crisp-edges` | `edge` 是 `crisp-edges` 别名(valueMap) |
-| `image-rendering:crisp-edges` | `image-rendering: crisp-edges` | 标准值直接写 |
-| `image-rendering:pixelated` | `image-rendering: pixelated` | |
-| `image-rendering:smooth` | `image-rendering: smooth` | |
-| `image-rendering:high-quality` | `image-rendering: high-quality` | + 全局关键字 |
 
 ### `screen-reader:` / `sr:` → 视觉隐藏工具
 
