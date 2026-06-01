@@ -84,6 +84,7 @@ describe("color-scheme", () => {
   assertRule("color-scheme:dark", ".color-scheme\\:dark{color-scheme:dark;}");
   assertRule("color-scheme:light", ".color-scheme\\:light{color-scheme:light;}");
   assertRule("color-scheme:light-dark", ".color-scheme\\:light-dark{color-scheme:light dark;}");
+  assertRule("color-scheme:dark-light", ".color-scheme\\:dark-light{color-scheme:dark light;}");
   assertRule("color-scheme:only-dark", ".color-scheme\\:only-dark{color-scheme:only dark;}");
   assertRule("color-scheme:only-light", ".color-scheme\\:only-light{color-scheme:only light;}");
   // arbitrary / css-var fallback

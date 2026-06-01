@@ -63,9 +63,10 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `color-scheme:normal` / `dark` / `light` | `color-scheme: <值>` | + 全局关键字 |
-| `color-scheme:light-dark` | `color-scheme: light dark` | 连字符 → 空格 |
+| `color-scheme:light-dark` / `dark-light` | `color-scheme: light dark` / `dark light` | 连字符 → 空格;顺序表偏好 |
 | `color-scheme:only-dark` / `only-light` | `color-scheme: only dark` / `only light` | 连字符 → 空格 |
-| `color-scheme:$x` | `color-scheme: var(--x)` | 任意值/变量兜底 |
+| `color-scheme:[light_dark_only]` | `color-scheme: light dark only` | 任意组合 / `<custom-ident>`,`_` → 空格 |
+| `color-scheme:$x` | `color-scheme: var(--x)` | 变量兜底 |
 
 ### `cursor:` → `cursor`
 
