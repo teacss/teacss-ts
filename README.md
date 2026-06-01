@@ -222,7 +222,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `caret-color`(`caret`)
 - [x] `color-scheme`(`scheme`)
 - [x] `cursor`
-- [ ] `field-sizing`
+- [x] `field-sizing`
 - [x] `pointer-events`
 - [ ] `resize`
 - [ ] `touch-action`
