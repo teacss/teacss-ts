@@ -690,8 +690,23 @@
 
 > shadow scale 用**自包含字面 rgba**(不依赖透明色板),`themes/shadow.ts` 的 `boxShadow`/`insetShadow`/`textShadow` 每项是层列表,规则 join 成一条。ring 用 box-shadow 组合 + `--T-ring-color` 变量。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现(核心)**。
-> - 待办:mask 渐变图像引擎(`mask-linear/radial/conic-from/to`,与背景渐变同类)单独 PR;teasim 的逐层 opacity CSS-var、ring-offset 等高级机制未移植。
+> - mask 渐变图像引擎见下;teasim 的逐层 opacity CSS-var、ring-offset 等高级机制未移植。
 > - 参考:teasim `styles/src/unocss/rules/effects.ts`。
+
+### mask 渐变图像
+
+规则在 [mask-gradients.ts](../packages/preset-standard/src/rules/mask-gradients.ts);测试见 [mask-gradients.test.ts](../packages/preset-standard/src/rules/mask-gradients.test.ts)。用 `--T-mask-*` 变量族 + `@property`,把 `--T-mask-linear/radial/conic` 合成 `mask-image`(`mask-composite: intersect`)。
+
+| 名称 | 结果 |
+|---|---|
+| `mask-linear-45` / `mask-conic-90` | `--T-mask-linear: linear-gradient(...)` + 位置 |
+| `mask-linear-from-black` / `mask-conic-from-red-09` / `mask-linear-to-transparent` | 设 `--T-mask-<g>-stops` 链 + `--T-mask-<g>-from/to-color`（颜色全语法） |
+| `mask-radial-from-0%` | radial stops |
+| `mask-t-from-50%` / `mask-b-to-red-09` / `mask-x-from-20%` | 边缘遮罩(`mask-t/r/b/l/x/y`),各方向 linear-gradient |
+
+> 移植自 teasim 的 `handleMaskImage`(`--ts-mask-*`→`--T-mask-*`),颜色经 resolveColor。未命中色标时由 `@property` 初值(from=black/to=transparent)兜底。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/effects.ts`(mask 部分)。
 
 ## Filters
 

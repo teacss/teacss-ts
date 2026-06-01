@@ -11,6 +11,7 @@ import { flexbox } from "./flexbox";
 import { gradients } from "./gradients";
 import { interactivity } from "./interactivity";
 import { layouts } from "./layouts";
+import { maskGradients } from "./mask-gradients";
 import { optimization } from "./optimization";
 import { scroll } from "./scroll";
 import { sizing } from "./sizing";
@@ -36,6 +37,7 @@ export const rules: Rule<Theme>[] = [
   gradients,
   interactivity,
   layouts,
+  maskGradients,
   optimization,
   scroll,
   sizing,
