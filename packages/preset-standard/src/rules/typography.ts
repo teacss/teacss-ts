@@ -67,4 +67,8 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules(["content-visibility"], { property: "content-visibility", values: constants.contentVisibilityValues }),
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar(v) })],
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
+  // overflow-wrap (`break`→`break-word`)
+  ...makeStaticRules(["wrap"], { property: "overflow-wrap", values: constants.overflowWrapValues, valueMap: { break: "break-word" } }),
+  // font-feature-settings
+  [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": h.bracket.cssvar.global(s) }), { autocomplete: "font-feature:[]" }],
 ];

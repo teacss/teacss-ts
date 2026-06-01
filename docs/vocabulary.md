@@ -599,6 +599,8 @@
 | `content-visibility:auto` … | `content-visibility` |
 | `content:[…]` | `content`（CSS content 属性,任意值/`none`/`empty`/`$x`） |
 | `tab:4` | `tab-size` |
+| `wrap:normal` / `break` / `anywhere` | `overflow-wrap`（`break`→`break-word`） |
+| `font-feature:[…]` | `font-feature-settings`（任意值/变量） |
 
 > 主题排版 scale 本批新增(`themes/typography.ts`),preflight 循环发为 `--font-weight-bold`/`--font-size-3x`/… 等变量。`@cond`/`!important` 走现有管线。
 > - 实现说明:语义照搬 teasim `typography.ts`,语法改冒号;teasim 的 opacity CSS-var 机制改用颜色 `/NN` oklab 混合;新增 6 个排版主题 scale + 扩展 preflight 发射。**`content:` 释放**——flexbox 的 align-content 同批从 `content:` 改回全名 `align-content:`,`content:` 现专用于 CSS content 属性。
