@@ -26,6 +26,228 @@ This workspace uses Nx release with a fixed version strategy, so the releasable 
 
 For the first tagged release, run `bun run release -- patch --first-release`.
 
+## Rules coverage / 规则审查进度
+
+按 `packages/preset-standard/src/rules/` 结构分组,每个属性词条算一条。详见 [docs/vocabulary.md](docs/vocabulary.md)。勾选 = 已逐条检查并确认通过。
+
+### colors.ts
+- [ ] `color`(`c:`)
+- [ ] `background-color`(`bg:`)
+
+### spacings.ts
+- [ ] `padding`(`p*:`)
+- [ ] `margin`(`m*:`)
+- [ ] `space`(`space-x:` / `space-y:`)
+
+### sizing.ts
+- [ ] `width`(`w:`)
+- [ ] `height`(`h:`)
+- [ ] `min-width`(`min-w:`)
+- [ ] `max-width`(`max-w:`)
+- [ ] `min-height`(`min-h:`)
+- [ ] `max-height`(`max-h:`)
+- [ ] `size`(`size:` / `size-min:` / `size-max:`)
+- [ ] `inline-size` / `block-size`(`is:` / `bs:` + min/max)
+
+### accessibility.ts
+- [ ] `forced-color-adjust`
+- [ ] `image-rendering`
+- [ ] `screen-reader`(`sr:` 视觉隐藏)
+
+### layouts.ts
+- [ ] `columns`
+- [ ] `break-before` / `break-after`
+- [ ] `break-inside`
+- [ ] `box-decoration-break`(`box-decoration:`)
+- [ ] `box-sizing`
+- [ ] `display`
+- [ ] `float`
+- [ ] `clear`
+- [ ] `isolation`
+- [ ] `object-fit`(`object:`)
+- [ ] `object-position`
+- [ ] `overflow`(+ `overflow-x` / `overflow-y`)
+- [ ] `position`
+- [ ] `visibility`
+- [ ] `z-index`(`z:`)
+- [ ] `aspect-ratio`(`aspect:`)
+- [ ] inset 定位边(`top:` / `right:` / `bottom:` / `left:` / `inset:` / `inset-x:` / `inset-y:` / `start:` / `end:`)
+
+### flexbox.ts
+- [ ] `flex`
+- [ ] `flex-direction` / `flex-wrap`
+- [ ] `flex-basis`(`basis:`)
+- [ ] `flex-grow`(`grow:`)
+- [ ] `flex-shrink`(`shrink:`)
+- [ ] `order`
+- [ ] `gap`(+ `gap-x` / `gap-y`)
+- [ ] `grid-template-columns` / `-rows`(`grid-cols:` / `grid-rows:`)
+- [ ] `grid-column` / `grid-row`(span/start/end)
+- [ ] `grid-auto-flow`(`grid-flow:`)
+- [ ] `grid-auto-columns` / `-rows`
+- [ ] `grid-area`
+- [ ] `justify-content` / `justify-items` / `justify-self`
+- [ ] `align-content` / `align-items`(`items:`) / `align-self`(`self:`)
+- [ ] `place-content` / `place-items` / `place-self`
+
+### typography.ts
+- [ ] `font`(style/family/weight/size shorthand)
+- [ ] `font-size`
+- [ ] `font-weight`
+- [ ] `font-family`
+- [ ] `text-align`(`text:`)
+- [ ] `text-transform`
+- [ ] `text-wrap`
+- [ ] `text-overflow`
+- [ ] `text-orientation`
+- [ ] `color`(`text:<color>`)
+- [ ] `text-indent`
+- [ ] `text-decoration`(`decoration:` line/style/color)
+- [ ] `text-decoration-thickness`
+- [ ] `text-underline-offset`(`underline-offset:`)
+- [ ] `line-height`(`leading:`)
+- [ ] `line-clamp`
+- [ ] `list-style-position`(`list:`)
+- [ ] `list-style-type`(`list-type:`)
+- [ ] `list-style-image`(`list-image:`)
+- [ ] `letter-spacing`(`tracking:`)
+- [ ] `word-spacing`
+- [ ] `word-break`
+- [ ] `overflow-wrap`(`wrap:`)
+- [ ] `white-space`
+- [ ] `vertical-align`(`align:`)
+- [ ] `writing-mode`
+- [ ] `hyphens`
+- [ ] `content-visibility`
+- [ ] `content`
+- [ ] `tab-size`(`tab:`)
+- [ ] `font-feature-settings`(`font-feature:`)
+
+### backgrounds.ts
+- [ ] `background-position`(`bg-position:`)
+- [ ] `background-origin`(`bg-origin:`)
+- [ ] `background-clip`(`bg-clip:`)
+- [ ] `background-repeat`(`bg-repeat:`)
+- [ ] `background-image`(`bg-image:`)
+- [ ] `background-attachment`(`bg-attach:`)
+- [ ] `background-blend-mode`(`bg-blend:`)
+- [ ] `background-size`(`bg-size:`)
+
+### gradients.ts
+- [ ] 背景渐变(`bg-linear:` / `bg-radial:` / `bg-conic:` / `bg-from:` / `bg-via:` / `bg-to:` + position)
+
+### borders.ts
+- [ ] `border-width`(`border:` / `b:`)
+- [ ] `border-color`
+- [ ] `border-style`
+- [ ] `border-radius`(`rounded:` / `rd:`)
+- [ ] `outline-width`(`outline:`) / `-offset` / `-color` / `-style`
+- [ ] `divide`(`divide-x:` / `divide-y:` / `divide-color:` / `divide-style:`)
+
+### effects.ts
+- [ ] `opacity`(`op:`)
+- [ ] `mix-blend-mode`(`mix-blend:`)
+- [ ] `box-shadow`(`shadow:` / `inset-shadow:`)
+- [ ] `text-shadow`
+- [ ] `ring`(`ring:` / `ring-color:` / `inset-ring:` / `ring-offset:` / `ring-offset-color:`)
+- [ ] `mask-*`(`mask-clip:` / `-origin:` / `-repeat:` / `-type:` / `-mode:` / `-size:` / `-position:` / `-composite:`)
+- [ ] `mask-image`
+
+### mask-gradients.ts
+- [ ] mask 渐变图像(`mask-linear/radial/conic-from/to:` + 边缘遮罩 `mask-t/r/b/l/x/y:`)
+
+### filters.ts
+- [ ] `filter` / `backdrop-filter`(复合)
+- [ ] `blur`
+- [ ] `brightness`
+- [ ] `contrast`
+- [ ] `grayscale`
+- [ ] `hue-rotate`
+- [ ] `invert`
+- [ ] `saturate`
+- [ ] `sepia`
+- [ ] `drop-shadow`
+- [ ] `backdrop-opacity`
+
+### transforms.ts
+- [ ] `translate`
+- [ ] `rotate`
+- [ ] `scale`
+- [ ] `skew`(`skew-x:` / `skew-y:`)
+- [ ] `backface-visibility`(`backface:`)
+- [ ] `perspective` / `perspective-origin`
+- [ ] `transform-origin`(`origin:`)
+- [ ] `transform-box`
+- [ ] `transform-style`
+- [ ] `transform`
+- [ ] `zoom`
+
+### transitions.ts
+- [ ] `transition`
+- [ ] `transition-property`(`property:`)
+- [ ] `transition-behavior`
+- [ ] `transition-duration`(`duration:`)
+- [ ] `transition-delay`(`delay:`)
+- [ ] `transition-timing-function`(`timing:`)
+
+### animations.ts
+- [ ] `animation`
+- [ ] `animation-name`
+- [ ] `animation-duration`
+- [ ] `animation-delay`
+- [ ] `animation-timing`
+- [ ] `animation-iteration-count`(`animation-count:`)
+- [ ] `animation-direction`
+- [ ] `animation-fill-mode`(`animation-fill:`)
+- [ ] `animation-play-state`(`animation-play:`)
+
+### tables.ts
+- [ ] `border-collapse`
+- [ ] `table-layout`(`table:`)
+- [ ] `caption-side`(`caption:`)
+- [ ] `empty-cells`(`cells-empty:`)
+- [ ] `border-spacing`(`bsp:` + `bsp-x` / `bsp-y`)
+
+### svg.ts
+- [ ] `fill`
+- [ ] `stroke`(color / width)
+- [ ] `stroke-dasharray`(`stroke-array:`)
+- [ ] `stroke-dashoffset`(`stroke-offset:`)
+- [ ] `stroke-linecap`(`stroke-cap:`)
+- [ ] `stroke-linejoin`(`stroke-join:`)
+
+### interactivity.ts
+- [x] `appearance`
+- [ ] `accent-color`(`accent:`)
+- [ ] `caret-color`(`caret:`)
+- [ ] `color-scheme`
+- [ ] `cursor`
+- [ ] `field-sizing`
+- [ ] `pointer-events`
+- [ ] `resize`
+- [ ] `touch-action`
+- [ ] `user-select`
+- [ ] `user-drag`
+- [ ] `scrollbar`(`scrollbar-width` / `-color` / `-gutter`)
+
+### optimization.ts
+- [ ] `will-change`
+- [ ] `contain`
+- [ ] `text-rendering`
+- [ ] `font-smoothing`
+
+### scroll.ts
+- [ ] `scroll-behavior`(`scroll:`)
+- [ ] `overscroll-behavior`(+ `-x` / `-y`)
+- [ ] `scroll-snap-type`(`scroll-snap:`)
+- [ ] `scroll-snap-align`(`snap-align:`)
+- [ ] `scroll-snap-stop`(`snap-stop:`)
+- [ ] `scroll-margin`(`scroll-m*:`)
+- [ ] `scroll-padding`(`scroll-p*:`)
+
+### variable.ts
+- [ ] `$name:value`(自定义属性定义 / 值侧引用)
+
 ## License
 
 MIT © BILLGO. See LICENSE for details.
