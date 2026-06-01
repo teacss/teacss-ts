@@ -37,7 +37,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 ### spacings.ts
 - [x] `padding`(`p*`)
 - [x] `margin`(`m*`)
-- [x] `space`(`space-x` / `space-y`)
+- [x] `space-x`
+- [x] `space-y`
 
 ### sizing.ts
 - [x] `width`(`w`)
@@ -46,8 +47,15 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `max-width`(`max-w`)
 - [x] `min-height`(`min-h`)
 - [x] `max-height`(`max-h`)
-- [x] `size`(`size` / `min-size` / `max-size`)
-- [x] `inline-size` / `block-size`(+ min/max,无缩写)
+- [x] `size`
+- [x] `min-size`
+- [x] `max-size`
+- [x] `inline-size`
+- [x] `block-size`
+- [x] `min-inline-size`
+- [x] `max-inline-size`
+- [x] `min-block-size`
+- [x] `max-block-size`
 
 ### accessibility.ts
 - [ ] `forced-color-adjust`
