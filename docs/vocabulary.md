@@ -211,9 +211,17 @@
 
 加全局关键字。
 
-> 三条同 interactivity 枚举模式:静态枚举优先 + `[…]`/`$x` 动态兜底,`@cond`/`!important` 走现有管线。
+### scrollbar(Tailwind v4)
+
+| 名称 | 结果 |
+|---|---|
+| `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width` |
+| `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter`（`both-edges`→`stable both-edges`） |
+| `scrollbar-color:red-09` | `scrollbar-color`（颜色） |
+
+> user-drag/scrollbar 等同 interactivity 枚举模式:静态枚举优先 + `[…]`/`$x` 动态兜底,`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。见 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
-> - 参考:[Master CSS · touch-action](https://css.master.co/docs/touch-action) / [user-select](https://css.master.co/docs/user-select) / [user-drag](https://css.master.co/docs/user-drag)。
+> - 参考:[Master CSS · touch-action](https://css.master.co/docs/touch-action) / [user-select](https://css.master.co/docs/user-select) / [user-drag](https://css.master.co/docs/user-drag);scrollbar 取 Tailwind v4 / MDN。
 
 ## Optimization
 
@@ -445,6 +453,8 @@
 | `w:[2px]` / `w:[--var]` / `w:$x` | 任意值 / 变量 | |
 
 **词条 → 属性**:`w:`→`width`、`h:`→`height`,`min-`/`max-` 前缀加到对应属性(`min-w:`→`min-width` 等);`size:`→`width`+`height`,`size-min:`→`min-width`+`min-height`,`size-max:`→`max-width`+`max-height`。
+
+**逻辑尺寸**(Tailwind v4):`is:`→`inline-size`、`bs:`→`block-size`,同样支持 `min-`/`max-` 前缀(`min-is:`→`min-inline-size`)。取值解析同上(`is` 走 inline/`bs` 走 block 的 screen 轴)。
 
 > `@cond`/`!important` 走现有管线。取值解析无效则丢弃。
 > - 现状:**已实现**。语义照搬 teasim `getSizeValue`,语法改为 TeaCSS 冒号(`w:1` 而非 `w-1`);teasim 专有的裸 `w`→`var(--ts-w)` 与 `w:screen-<bp>` 断点变体**未移植**(非核心取值)。
@@ -770,6 +780,7 @@
 | `transform:border` | `transform-box: border-box` |
 | `transform:flat` / `3d` | `transform-style`（`3d`→`preserve-3d`） |
 | `transform:none` / `transform:[…]` | `transform` shorthand |
+| `zoom:50` / `normal` / `reset` / `[1.5]` | `zoom`（数值→`%`,Tailwind v4） |
 
 > 用独立变换属性(非 `transform` 简写),所以多个变换通过 `translate`/`rotate`/`scale` 各自属性叠加;teasim 的 `--ts-*` xyz 变量组合 + gpu/cpu 模式未移植。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。

@@ -40,4 +40,9 @@ export const interactivity: Rule<Theme>[] = [
   // the CSS keyword `auto` passes through as a raw value.
   [/^caret-color:([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret-color:$colors", "caret-color:<color>", "caret-color:auto"] }],
   [/^caret:([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret:$colors", "caret:<color>", "caret:auto"] }],
+
+  // scrollbar (Tailwind v4): width / color (thumb) / gutter.
+  ...makeStaticRules(["scrollbar-width"], { property: "scrollbar-width", values: ["auto", "thin", "none"] }),
+  ...makeStaticRules(["scrollbar-gutter"], { property: "scrollbar-gutter", values: ["auto", "stable", "both-edges"], valueMap: { "both-edges": "stable both-edges" } }),
+  [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
 ];
