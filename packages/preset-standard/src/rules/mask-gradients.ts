@@ -20,7 +20,7 @@ function isColor(val: string, theme: Theme): boolean {
   if (val.startsWith("[") || val.startsWith("$") || val === "current" || val === "transparent") return true;
   // palette name-NN
   const dash = val.lastIndexOf("-");
-  if (dash > 0 && /^\d{2}$/.test(val.slice(dash + 1)) && theme.colors?.[val.slice(0, dash)]) return true;
+  if (dash > 0 && theme.colors?.[val.slice(0, dash)]?.[val.slice(dash + 1)] != null) return true;
   return /^#|^rgb|^hsl|^oklch|^oklab/.test(val);
 }
 

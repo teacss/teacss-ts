@@ -90,6 +90,25 @@ describe("caret-color", () => {
   assertRule("caret:current", ".caret\\:current{caret-color:currentColor;}");
   // opacity via color-mix (oklab)
   assertRule("caret:blue-09/50", ".caret\\:blue-09\\/50{caret-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+
+  // css-var with fallback: `$x,fallback` -> var(--x, fallback)
+  assertRule("caret:$x,red", ".caret\\:\\$x\\,red{caret-color:var(--x, red);}");
+  // arbitrary var form
+  assertRule("caret:[var(--x)]", ".caret\\:\\[var\\(--x\\)\\]{caret-color:var(--x);}");
+  // opacity combined with other color forms
+  assertRule("caret:[#abc]/50", ".caret\\:\\[\\#abc\\]\\/50{caret-color:color-mix(in oklab, #abc 50%, transparent);}");
+  assertRule("caret:$x/50", ".caret\\:\\$x\\/50{caret-color:color-mix(in oklab, var(--x) 50%, transparent);}");
+  assertRule("caret:current/50", ".caret\\:current\\/50{caret-color:color-mix(in oklab, currentColor 50%, transparent);}");
+  // opacity boundaries: 0, 100, and >100 clamps to 100
+  assertRule("caret:blue-09/0", ".caret\\:blue-09\\/0{caret-color:color-mix(in oklab, var(--color-blue-09) 0%, transparent);}");
+  assertRule("caret:blue-09/100", ".caret\\:blue-09\\/100{caret-color:color-mix(in oklab, var(--color-blue-09) 100%, transparent);}");
+  assertRule("caret:blue-09/150", ".caret\\:blue-09\\/150{caret-color:color-mix(in oklab, var(--color-blue-09) 100%, transparent);}");
+  // full `caret-color:` name parity (auto + opacity)
+  assertRule("caret-color:auto", ".caret-color\\:auto{caret-color:auto;}");
+  assertRule("caret-color:blue-09/50", ".caret-color\\:blue-09\\/50{caret-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  // invalid palette reference: known family, absent step → no output
+  assertRule("caret:red-20", "");
+  assertRule("caret:blue-99", "");
 });
 
 describe("color-scheme", () => {

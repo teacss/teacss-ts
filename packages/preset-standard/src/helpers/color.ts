@@ -10,8 +10,6 @@ import { h } from "./index";
  * `color-mix(in oklab, …)`.
  */
 
-const SCALE_RE = /^(\d{2})$/;
-
 /** Split a color value on a depth-0 `/` into [color, opacity?]. */
 export function splitOpacity(value: string): [color: string, opacity?: string] {
   let depth = 0;
@@ -26,8 +24,14 @@ export function splitOpacity(value: string): [color: string, opacity?: string] {
   return [value];
 }
 
-/** Resolve the color portion to a CSS value: arbitrary `[…]`, `$x` var, palette var, `current`, or raw passthrough. */
-export function resolveColor(color: string, theme: Theme): string {
+/**
+ * Resolve the color portion to a CSS value: arbitrary `[…]`, `$x` var, palette
+ * var, `current`, or raw passthrough. Returns `undefined` for an invalid palette
+ * reference — a value shaped `name-step` whose `name` is a known palette family
+ * but whose `step` is absent (e.g. `red-20`), so the caller emits nothing rather
+ * than bogus raw CSS like `color: red-20`.
+ */
+export function resolveColor(color: string, theme: Theme): string | undefined {
   // arbitrary value `[…]` (#27): strip brackets + expand `_`→space (e.g. `[#fff]`
   // → `#fff`, `[var(--x)]` → `var(--x)`), the same normalization spacing uses.
   if (isArbitrary(color)) return normalizeArbitraryValue(color);
@@ -39,13 +43,15 @@ export function resolveColor(color: string, theme: Theme): string {
   // `current` is the shorthand for the CSS `currentColor` keyword.
   if (color === "current") return "currentColor";
 
-  // palette: name-NN
+  // palette: name-step. When `name` is a known palette family, the step must
+  // resolve — otherwise it's an invalid reference and we emit nothing.
   const dash = color.lastIndexOf("-");
   if (dash > 0) {
     const name = color.slice(0, dash);
-    const step = color.slice(dash + 1);
-    if (SCALE_RE.test(step) && theme.colors?.[name]?.[step] != null) {
-      return `var(--color-${name}-${step})`;
+    const family = theme.colors?.[name];
+    if (family != null && typeof family === "object") {
+      const step = color.slice(dash + 1);
+      return (family as Record<string, unknown>)[step] != null ? `var(--color-${name}-${step})` : undefined;
     }
   }
   // raw CSS value (bare keyword, hex, function, currentColor, transparent, …)
@@ -61,6 +67,8 @@ export function colorHandler(property: string) {
   return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
     const [colorPart, opacity] = splitOpacity(value);
     const resolved = resolveColor(colorPart, theme);
+    // Invalid palette reference (e.g. `red-20`) — emit no declaration.
+    if (resolved == null) return undefined;
 
     // Opacity only applies when `/NN` is a number 0–100.
     if (opacity != null && /^\d{1,3}$/.test(opacity)) {

@@ -18,6 +18,9 @@
 | `c:current` | `color: currentColor` | `current` 简写 |
 | `c:[var(--x)]` / `c:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
 | `c:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
+| `c:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
+
+所有颜色规则(`c` `bg` `accent` `caret` `text` `decoration` `fill` `stroke` `border-color` …)共用此语法。
 
 ## Interactivity
 
