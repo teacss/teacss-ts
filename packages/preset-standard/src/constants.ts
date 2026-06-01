@@ -71,7 +71,6 @@ export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerK
 export const fontFamilyValues = ["sans", "serif", "mono"] as const;
 export const fontWeightValues = ["thin", "light", "regular", "medium", "bold"] as const;
 export const fontSizeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-export const fontSmoothingValues = ["antialiased", "subpixel"] as const;
 export const fontStyleValues = ["normal", "italic", "oblique"] as const;
 export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded"] as const;
 export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions"] as const;
@@ -182,6 +181,11 @@ export const userSelectValues = ["auto", "text", "none", "contain", "all", ...gl
 export const userDragValues = ["auto", "element", "none", ...globalKeywords] as const;
 export const willChangeValues = ["auto", "scroll", "contents", "transform", ...globalKeywords] as const;
 export const containValues = ["none", "strict", "content", "size", "inline-size", "layout", "style", "paint", ...globalKeywords] as const;
+
+// optimization
+export const textRenderingValues = ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision", ...globalKeywords] as const;
+export const fontSmoothingValues = ["antialiased", "subpixel-antialiased", ...globalKeywords] as const;
+
 // svgs
 export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeArrayValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
