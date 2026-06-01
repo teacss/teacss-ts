@@ -96,7 +96,7 @@ export const flexbox: Rule<Theme>[] = [
   ...makeStaticRules(["justify"], { property: "justify-content", values: constants.justifyContentValues, valueMap: flexboxAlignMap }),
   ...makeStaticRules(["justify-items"], { property: "justify-items", values: constants.justifyItemsValues, valueMap: flexboxPlaceMap }),
   ...makeStaticRules(["justify-self"], { property: "justify-self", values: constants.justifySelfValues, valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["content"], { property: "align-content", values: constants.alignContentValues, valueMap: flexboxAlignMap }),
+  ...makeStaticRules(["align-content"], { property: "align-content", values: constants.alignContentValues, valueMap: flexboxAlignMap }),
   ...makeStaticRules(["items"], { property: "align-items", values: constants.alignItemsValues, valueMap: flexboxAlignMap }),
   ...makeStaticRules(["self"], { property: "align-self", values: constants.alignSelfValues, valueMap: flexboxAlignMap }),
   ...makeStaticRules(["place-content"], { property: "place-content", values: constants.placeContentValues, valueMap: flexboxPlaceMap }),

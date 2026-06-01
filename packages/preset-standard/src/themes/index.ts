@@ -4,6 +4,7 @@ import { container } from "./container";
 import { modes } from "./modes";
 import { radius } from "./radius";
 import { spacing } from "./spacing";
+import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacing } from "./typography";
 
 export const theme = {
   colors,
@@ -14,4 +15,11 @@ export const theme = {
   container,
   radius,
   spacing,
+  // Typography scales — hyphenated keys so vars read as `--font-weight-bold`, etc.
+  "font-family": fontFamily,
+  "font-weight": fontWeight,
+  "font-size": fontSize,
+  "line-height": lineHeight,
+  "letter-spacing": letterSpacing,
+  "word-spacing": wordSpacing,
 };
