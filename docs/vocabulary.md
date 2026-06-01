@@ -237,7 +237,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `forced-color-adjust:auto` / `none` | `forced-color-adjust: <值>` | + 全局关键字 |
+| `forced-color-adjust:auto` / `none` / `preserve-parent-color` | `forced-color-adjust: <值>` | `preserve-parent-color` 为 L2 值(实验);+ 全局关键字 |
 
 ### `screen-reader:` / `sr:` → 视觉隐藏工具
 
