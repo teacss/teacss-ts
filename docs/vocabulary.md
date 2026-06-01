@@ -740,3 +740,23 @@
 > teasim 的 `theme.property`/`duration`/`timing` scale 未移植,值经 value handler(time/bracket/cssvar)+ 属性关键字 map 解析。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/transitions.ts`。
+
+## Animations
+
+动画(对应 teasim/Master CSS 的 Animation 分组),显式子属性形式。规则在 [animations.ts](../packages/preset-standard/src/rules/animations.ts);测试见 [animations.test.ts](../packages/preset-standard/src/rules/animations.test.ts)。
+
+| 名称 | 结果 |
+|---|---|
+| `animation:none` / `animation:spin` / `animation:[…]` | `animation`（name / 简写任意值） |
+| `animation-name:spin` | `animation-name` |
+| `animation-duration:1s` / `[2000ms]` | `animation-duration`（time） |
+| `animation-delay:100` | `animation-delay`（100→100ms） |
+| `animation-timing:linear` / `[ease-in-out]` | `animation-timing-function` |
+| `animation-count:3` / `infinite` | `animation-iteration-count` |
+| `animation-direction:normal` / `reverse` / `alternate` / `alternate-reverse` | `animation-direction` |
+| `animation-fill:none` / `forwards` / `backwards` / `both` | `animation-fill-mode` |
+| `animation-play:paused` / `running` | `animation-play-state` |
+
+> teasim 的 `theme.animation` keyframes/durations scale 未移植(keyframes 由用户定义);采用显式子属性(而非 teasim 的重载式 `animate-*`)。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/animations.ts`。
