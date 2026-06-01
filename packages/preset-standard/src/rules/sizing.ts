@@ -60,7 +60,7 @@ export const sizing: Rule<Theme>[] = [
         [sizeProp(prefix, "h"), resolveSize(theme, "h", s) ?? v],
       ];
     }) as never,
-    { autocomplete: ["size:<num>", "size:$containers", "size:(full|screen|fit|min|max|auto)", "size-(min|max):<num>"] },
+    { autocomplete: ["size:<num>", "size:$container", "size:(full|screen|fit|min|max|auto)", "size-(min|max):<num>"] },
   ],
 
   // w: / h: / min-w: / max-w: / min-h: / max-h:
@@ -72,14 +72,7 @@ export const sizing: Rule<Theme>[] = [
       return [[sizeProp(mm ? `${mm}-` : "", axis as "w" | "h"), v]];
     }) as never,
     {
-      autocomplete: [
-        "(w|h):<num>",
-        "(w|h):$containers",
-        "(w|h):(full|screen|fit|min|max|auto|stretch)",
-        "(min|max)-(w|h):<num>",
-        "(min|max)-(w|h):$containers",
-        "(min|max)-(w|h):(full|screen|fit|min|max|auto)",
-      ],
+      autocomplete: ["(w|h):<num>", "(w|h):$container", "(w|h):(full|screen|fit|min|max|auto|stretch)", "(min|max)-(w|h):<num>", "(min|max)-(w|h):$container", "(min|max)-(w|h):(full|screen|fit|min|max|auto)"],
     },
   ],
 

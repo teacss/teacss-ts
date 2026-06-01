@@ -24,4 +24,4 @@ function variableDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<The
   return { [`--${name}`]: value };
 }
 
-export const variableRules: Rule<Theme>[] = [[variableDefineRE, variableDefine, { autocomplete: ["$<name>:<value>"] }]];
+export const variableRules: Rule<Theme>[] = [[variableDefineRE, variableDefine]];
