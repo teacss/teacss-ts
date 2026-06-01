@@ -338,6 +338,7 @@
 |---|---|---|
 | `space-x:4` | `:where(.space-x\:4>:not(:last-child))` 上的 `margin-inline-*` | 用 `--T-space-x-reverse` 变量 + `@property` 声明支持反向 |
 | `space-y:2` | 同理,`margin-block-*` | |
+| `space-x:-4` / `space-y:-1x` | 负间距 | 值侧负数(与 `m` 对齐):数值与负命名 scale key 均可;`auto` 不支持 |
 | `space-x:reverse` | `--T-space-x-reverse: 1` | 翻转间距方向 |
 
 ## Flexbox & Grid

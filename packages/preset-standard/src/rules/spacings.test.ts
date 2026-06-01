@@ -119,9 +119,13 @@ describe("space rules", () => {
   assertRule("space-x:auto", "");
   // invalid value → no output
   assertRule("space-x:foo", "");
+  // value-side negatives (parity with margin): numeric and negative named scale key
+  assertRule("space-x:-4", ":where(.space-x\\:-4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -4) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-x:-0.5", ":where(.space-x\\:-0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -0.5) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -0.5) * calc(1 - var(--T-space-x-reverse)));}");
+  assertRule("space-y:-1x", ":where(.space-y\\:-1x>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(calc(var(--spacing-1x) * -1) * var(--T-space-y-reverse));margin-block-end: calc(calc(var(--spacing-1x) * -1) * calc(1 - var(--T-space-y-reverse)));}");
 
   it("does not match malformed space tokens", async () => {
-    expect([...(await tester.matched("space-x space-x-0 space-y-reverse space-z:4 space-x: space-x:-4 space-x--4"))]).toEqual([]);
+    expect([...(await tester.matched("space-x space-x-0 space-y-reverse space-z:4 space-x: space-x--4"))]).toEqual([]);
   });
 });
 
