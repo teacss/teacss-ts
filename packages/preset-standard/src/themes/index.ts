@@ -1,6 +1,7 @@
 import { breakpoint } from "./breakpoint";
 import { colors } from "./colors";
 import { container } from "./container";
+import { blur, dropShadow } from "./filter";
 import { modes } from "./modes";
 import { radius } from "./radius";
 import { boxShadow, insetShadow, textShadow } from "./shadow";
@@ -26,4 +27,6 @@ export const theme = {
   boxShadow,
   insetShadow,
   textShadow,
+  blur,
+  dropShadow,
 };

@@ -675,3 +675,24 @@
 > - 现状:**已实现(核心)**。
 > - 待办:mask 渐变图像引擎(`mask-linear/radial/conic-from/to`,与背景渐变同类)单独 PR;teasim 的逐层 opacity CSS-var、ring-offset 等高级机制未移植。
 > - 参考:teasim `styles/src/unocss/rules/effects.ts`。
+
+## Filters
+
+滤镜(对应 teasim/Master CSS 的 Filter 分组):filter 各子滤镜 + backdrop-* 对应项。规则在 [filters.ts](../packages/preset-standard/src/rules/filters.ts);测试见 [filters.test.ts](../packages/preset-standard/src/rules/filters.test.ts)。blur/dropShadow scale 见 [themes/filter.ts](../packages/preset-standard/src/themes/filter.ts)。
+
+每个子滤镜写一个 `--T-<name>` 变量,复合 `filter` / `backdrop-filter` 重读全部变量 → 多滤镜可叠加。
+
+| 名称 | 结果 |
+|---|---|
+| `filter` / `backdrop-filter` | 复合滤镜(重读所有子变量) |
+| `blur-2x` / `blur-[2px]` | `--T-blur: blur(0.5rem)`（消费 theme.blur）+ 复合 |
+| `brightness-50` / `contrast-125` / `saturate-150` | `--T-*: brightness(50%)` 等 + 复合 |
+| `grayscale` / `grayscale-50` / `invert` / `sepia` | percent（默认 100%）+ 复合 |
+| `hue-rotate-90` | `--T-hue-rotate: hue-rotate(90deg)` |
+| `backdrop-blur-3x` / `backdrop-grayscale` / `backdrop-opacity-50` … | backdrop 版(发 `-webkit-` + 标准) |
+| `drop-shadow` / `drop-shadow-2x` / `drop-shadow-[…]` / `drop-shadow-none` | `--T-drop-shadow: drop-shadow(...)`（theme.dropShadow 层叠 / 任意值） |
+| `filter:[…]` / `backdrop-filter:[…]` | 复合任意值 |
+
+> 复合机制照搬 teasim(`--T-<name>` 变量 + `@property` 声明)。blur 消费 `theme.blur`,drop-shadow 消费 `theme.dropShadow`(层列表 join 成多个 `drop-shadow()`)。drop-shadow 的颜色拆分(teasim colorableShadows)未移植,用 theme scale + 任意值。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/filters.ts`。
