@@ -333,10 +333,13 @@
 | 名称 | 结果 |
 |---|---|
 | `image-rendering:auto` | `image-rendering: auto` |
-| `image-rendering:edge` | `image-rendering: crisp-edges`（`edge` → `crisp-edges`，valueMap） |
+| `image-rendering:edge` | `image-rendering: crisp-edges`（`edge` 是 `crisp-edges` 的别名，valueMap） |
+| `image-rendering:crisp-edges` | `image-rendering: crisp-edges`（标准值，直接写） |
 | `image-rendering:pixelated` | `image-rendering: pixelated` |
+| `image-rendering:smooth` | `image-rendering: smooth` |
+| `image-rendering:high-quality` | `image-rendering: high-quality` |
 
-> 缺口:尚未覆盖标准值 `crisp-edges`(直接写)与 `smooth` / `high-quality`;`edge` 是 `crisp-edges` 的别名。待后续补齐。
+加全局关键字。
 
 ### `screen-reader:` / `sr:` → 视觉隐藏工具
 
