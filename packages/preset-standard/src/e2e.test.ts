@@ -24,7 +24,7 @@ describe("v0 — utilities & values", () => {
     expect(await css("bg:red-06")).toBe(".bg\\:red-06{background-color:var(--color-red-06);}");
   });
   test("opacity after color: bg:red-06/50 → color-mix", async () => {
-    expect(await css("bg:red-06/50")).toBe(".bg\\:red-06\\/50{background-color:color-mix(in srgb, var(--color-red-06) 50%, transparent);}");
+    expect(await css("bg:red-06/50")).toBe(".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
   });
   test("$ theme variable define: $size:2.5rem → --size", async () => {
     expect(await css("$size:2.5rem")).toBe(".\\$size\\:2\\.5rem{--size:2.5rem;}");

@@ -74,7 +74,7 @@ export function colorHandler(property: string) {
     // Opacity only applies when `/NN` is a number 0–100.
     if (opacity != null && /^\d{1,3}$/.test(opacity)) {
       const pct = Math.min(100, Number(opacity));
-      return { [property]: `color-mix(in srgb, ${resolved} ${pct}%, transparent)` };
+      return { [property]: `color-mix(in oklab, ${resolved} ${pct}%, transparent)` };
     }
     return { [property]: resolved };
   };
