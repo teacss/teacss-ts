@@ -202,7 +202,9 @@ export const containValues = ["none", "strict", "content", "size", "inline-size"
 
 // optimization
 export const textRenderingValues = ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision", ...globalKeywords] as const;
-export const fontSmoothingValues = ["antialiased", "subpixel-antialiased", ...globalKeywords] as const;
+// No standard `font-smoothing` property exists, so global keywords are omitted —
+// they would emit a bogus `font-smoothing: inherit`. Only the two vendor-pair utilities.
+export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as const;
 
 // svgs
 export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;

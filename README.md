@@ -233,7 +233,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `will-change`
 - [x] `contain`
 - [x] `text-rendering`
-- [ ] `font-smoothing`
+- [x] `font-smoothing`
 
 ### scroll.ts
 - [ ] `scroll-behavior`(`scroll`)
