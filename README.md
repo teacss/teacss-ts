@@ -223,7 +223,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `color-scheme`(`scheme`)
 - [x] `cursor`
 - [ ] `field-sizing`
-- [ ] `pointer-events`
+- [x] `pointer-events`
 - [ ] `resize`
 - [ ] `touch-action`
 - [ ] `user-select`
