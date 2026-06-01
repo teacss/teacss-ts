@@ -176,7 +176,7 @@ mode under `:where(.dark)` (class trigger, the default) or
 | `dark` | `"class" \| "media" \| { light?, dark? }` | How `@dark` / `@light` resolve. Default `"class"`. |
 | `prefix` | `string \| string[]` | Required class prefix. |
 | `preflight` | `boolean \| "on-demand"` | Emit base/reset + theme variables. |
-| `important` | `boolean \| string` | Force every declaration `!important`, or scope under a selector. |
+| `important` | `boolean` | Force every declaration `!important` (orthogonal to the token-level `!` suffix). |
 | `variablePrefix` | `string` | Namespace for generated CSS variables. |
 | `shortcuts` | `CustomShortcut[]` | Preset-level shortcuts. |
 

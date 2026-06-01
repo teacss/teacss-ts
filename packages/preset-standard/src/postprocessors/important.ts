@@ -1,26 +1,23 @@
 import type { Postprocessor } from "@teacss/core";
 import type { PresetStandardOptions } from "../types";
 
-export function postprocessImportant({ important: option }: PresetStandardOptions): Postprocessor[] {
-  if (option == null || option === false) return [];
-
-  const wrapWithIs = (selector: string) => {
-    if (selector.startsWith(":is(") && selector.endsWith(")")) return selector;
-
-    if (selector.includes("::")) return selector.replace(/(.*?)((?:\s\*)?::.*)/, ":is($1)$2");
-
-    return `:is(${selector})`;
-  };
+/**
+ * The preset `important` option (force every declaration `!important`).
+ *
+ * Distinct from the token-level `!` suffix (`p:4!`, handled by `importantVariant`):
+ * this is a global switch that marks *all* generated declarations important.
+ *
+ * `important: true` → append ` !important` to every declaration value.
+ * `important: false` / unset → no-op.
+ */
+export function postprocessImportant({ important }: PresetStandardOptions): Postprocessor[] {
+  if (!important) return [];
 
   return [
-    option === true
-      ? (util) => {
-          util.entries.forEach((i) => {
-            if (i[1] != null && !String(i[1]).endsWith("!important")) i[1] += " !important";
-          });
-        }
-      : (util) => {
-          if (!util.selector.startsWith(option)) util.selector = `${option} ${wrapWithIs(util.selector)}`;
-        },
+    (util) => {
+      util.entries.forEach((entry) => {
+        if (entry[1] != null && !String(entry[1]).endsWith("!important")) entry[1] += " !important";
+      });
+    },
   ];
 }

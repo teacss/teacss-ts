@@ -44,7 +44,7 @@ export interface PresetStandardOptions extends PresetOptions {
   dark?: "class" | "media" | DarkModeSelectors;
   prefix?: string | string[];
   preflight?: boolean | "on-demand";
-  important?: boolean | string;
+  important?: boolean;
   variablePrefix?: string;
   arbitraryVariants?: boolean;
   shortcuts?: CustomShortcut[];
