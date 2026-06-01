@@ -353,3 +353,53 @@
 > `@cond` / `!important` 走现有管线。`screen-reader` 经 valueMap 发射固定声明组(模式同 Tailwind 的 `sr-only` / `not-sr-only`)。
 > - 现状:**已实现**(本次仅补文档)。`forced-color-adjust` / `image-rendering` 为静态枚举(无任意值兜底);`screen-reader` 为固定声明组。
 > - 参考:[Master CSS · screen-readers](https://css.master.co/docs/screen-readers);`forced-color-adjust` / `image-rendering` 取 MDN 标准值。
+
+## Layout
+
+布局相关(对应 Master CSS 的 Layout 分组)。规则在 [layouts.ts](../packages/preset-standard/src/rules/layouts.ts);测试见 [layouts.test.ts](../packages/preset-standard/src/rules/layouts.test.ts)。`overscroll-behavior` 归在 [Scroll](#scroll) 分组。
+
+### 枚举类(名称 → 属性 / 取值)
+
+| 词条 | 属性 | 取值要点 |
+|---|---|---|
+| `columns:` | `columns` | `auto` + `1c`–`9c` |
+| `break-before:` / `break-after:` | 同名 | `auto` `avoid` `all` `avoid-page` `page` `left` `right` `column` |
+| `break-inside:` | `break-inside` | `auto` `avoid` `avoid-page` `avoid-column` |
+| `box-decoration-break:` / `box-decoration:` | `box-decoration-break` | `slice` `clone` |
+| `box-sizing:` | `box-sizing` | `border`→`border-box`、`content`→`content-box` |
+| `display:` | `display` | 全量 display 值;`hidden`→`none`;任意值兜底 |
+| `float:` | `float` | `left` `right` `none`;`start`→`inline-start`、`end`→`inline-end` |
+| `clear:` | `clear` | `left` `right` `both` `none`;`start`/`end`→`inline-*` |
+| `isolation:` | `isolation` | `auto` `isolate` |
+| `object-fit:` / `object:` | `object-fit` | `contain` `cover` `fill` `none` `scale-down` |
+| `object-position:` | `object-position` | placement 关键字(`top-left`→`top left`);任意值兜底 |
+| `overflow:` / `overflow-x:` / `overflow-y:` | 同名 | `auto` `hidden` `clip` `visible` `scroll` `overlay`;任意值兜底 |
+| `position:` | `position` | `static` `fixed` `absolute` `relative` `sticky` |
+| `visibility:` | `visibility` | `visible` `hidden` `collapse` |
+| `z-index:` / `z:` | `z-index` | `auto` `1` `10` `100` `-1`;任意值兜底 |
+
+### `aspect:` → `aspect-ratio`
+
+| 名称 | 结果 |
+|---|---|
+| `aspect:square` | `aspect-ratio: 1/1` |
+| `aspect:video` | `aspect-ratio: 16/9` |
+| `aspect:16/9` | `aspect-ratio: 16/9`（直接分数） |
+| `aspect:[4/3]` | `aspect-ratio: 4/3`（任意值） |
+| `aspect:auto` | `aspect-ratio: auto` |
+
+### inset 定位边(spacing scale,镜像 `m:`/`p:`)
+
+| 名称 | 结果 |
+|---|---|
+| `top:4` / `right:` / `bottom:` / `left:` | `top: calc(var(--spacing) * 4)` 等单边 |
+| `inset:4` | `inset: calc(var(--spacing) * 4)`（四边） |
+| `inset-x:2` | `left` + `right` |
+| `inset-y:2` | `top` + `bottom` |
+| `start:4` / `end:4` | `inset-inline-start` / `inset-inline-end` |
+| `top:1x` / `left:-4` / `top:full` / `top:[10px]` | 命名 scale / 负值 / 分数 / 任意值（同 `m:`） |
+
+> 枚举类经 `rulesStaticMap` 优先,部分(display/overflow/object-position/z-index)带 `[…]`/`$x` 兜底;inset 边复用 `resolveSpacingValue`(同 `m:`/`p:`/`scroll-m:`)。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。常量见 [constants.ts](../packages/preset-standard/src/constants.ts)。
+> - 实现说明:`overscroll-behavior` 已在 Scroll 分组,layouts 不重复;`resolveSpacingValue` 本次从 `directionSize` 抽出复用。
+> - 参考:Master CSS Layout 分组 / MDN 标准值。
