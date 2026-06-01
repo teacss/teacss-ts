@@ -14,6 +14,7 @@ import { optimization } from "./optimization";
 import { scroll } from "./scroll";
 import { sizing } from "./sizing";
 import { spacings } from "./spacings";
+import { tables } from "./tables";
 import { transforms } from "./transforms";
 import { transitions } from "./transitions";
 import { typography } from "./typography";
@@ -35,6 +36,7 @@ export const rules: Rule<Theme>[] = [
   optimization,
   scroll,
   sizing,
+  tables,
   transforms,
   transitions,
   typography,
