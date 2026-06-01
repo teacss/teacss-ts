@@ -60,7 +60,13 @@ function resolveColor(color: string, theme: Theme): string {
   return color;
 }
 
-function colorHandler(property: "color" | "background-color") {
+/**
+ * Build a color-rule handler for any CSS property (`color`, `background-color`,
+ * `accent-color`, …). Handles the shared color grammar: palette `name-NN`,
+ * arbitrary `[…]`, `$x` css-var, `current` alias, raw passthrough, and a
+ * trailing `/NN` opacity compiled with `color-mix`.
+ */
+export function colorHandler(property: string) {
   return ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
     const [colorPart, opacity] = splitOpacity(value);
     const resolved = resolveColor(colorPart, theme);
