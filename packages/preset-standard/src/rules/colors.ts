@@ -10,6 +10,6 @@ import type { Theme } from "../types";
  * via {@link colorHandler}, reused by `accent:` / `caret:` etc.
  */
 export const colorRules: Rule<Theme>[] = [
-  [/^c:([^-].*)$/, colorHandler("color"), { autocomplete: ["c:$colors", "c:<color>"] }],
-  [/^bg:([^-].*)$/, colorHandler("background-color"), { autocomplete: ["bg:$colors", "bg:<color>"] }],
+  [/^c:([^-].*)$/, colorHandler("color"), { autocomplete: "c:$colors" }],
+  [/^bg:([^-].*)$/, colorHandler("background-color"), { autocomplete: "bg:$colors" }],
 ];

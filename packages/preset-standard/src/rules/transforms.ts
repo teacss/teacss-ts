@@ -1,4 +1,4 @@
-import type { CSSObject, Rule, RuleContext } from "@teacss/core";
+import type { CSSObject, Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
@@ -56,7 +56,6 @@ export const transforms: Rule<Theme>[] = [
       if (v == null) return;
       return { rotate: axis ? `${axis} ${v}` : v };
     }) as never,
-    { autocomplete: ["rotate:<deg>", "rotate-(x|y|z):<deg>"] },
   ],
 
   // scale (individual property)
@@ -81,7 +80,6 @@ export const transforms: Rule<Theme>[] = [
       if (v == null) return;
       return { transform: `skew${axis.toUpperCase()}(${v})` };
     }) as never,
-    { autocomplete: ["skew-(x|y):<deg>"] },
   ],
 
   // transform-box / transform-style / transform shorthand
