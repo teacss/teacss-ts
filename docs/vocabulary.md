@@ -653,3 +653,25 @@
 > `@cond`/`!important` 走现有管线。teasim 的逐方向 opacity CSS-var 机制未移植(改用颜色 `/NN` oklab 混合);divide 用 `notLastChildSelector` 作用于 `> :not(:last-child)`(teasim 的 reverse 变量暂未移植)。
 > - 现状:**已实现**。常量/映射(cornerMap/directionMap/borderStyleValues/radius)已就绪。
 > - 参考:teasim `styles/src/unocss/rules/borders.ts`。
+
+## Effects
+
+视觉效果(对应 teasim/Master CSS 的 Effect 分组):opacity、mix-blend-mode、box-shadow/text-shadow、ring、mask 静态属性。规则在 [effects.ts](../packages/preset-standard/src/rules/effects.ts);测试见 [effects.test.ts](../packages/preset-standard/src/rules/effects.test.ts)。shadow scale 见 [themes/shadow.ts](../packages/preset-standard/src/themes/shadow.ts)。
+
+| 名称 | 结果 |
+|---|---|
+| `op:50` / `opacity:50` / `op:[0.5]` | `opacity`（percent / 任意值） |
+| `mix-blend:multiply` … | `mix-blend-mode` |
+| `shadow:2x` / `shadow:none` / `shadow:[…]` | `box-shadow`（主题 scale 层叠 / `none` / 任意值） |
+| `inset-shadow:1x` | `box-shadow`（inset 主题 scale） |
+| `text-shadow:2x` / `none` | `text-shadow`（主题 scale） |
+| `ring` / `ring:2` | `box-shadow: 0 0 0 Npx var(--T-ring-color, currentColor)` |
+| `ring-color:blue-09` | `--T-ring-color`（颜色） |
+| `inset-ring` / `inset-ring:2` | inset 版 ring |
+| `mask-clip:` / `mask-origin:` / `mask-repeat:` / `mask-type:` / `mask-mode:` / `mask-size:` / `mask-position:` / `mask-composite:` | 各 mask 属性（经 map:`border`→`*-box`、`x`→`repeat-x`、`match`→`match-source`、`full`→`100%`、`none`→`no-clip`） |
+| `mask-image:[…]` | `mask-image`（任意值） |
+
+> shadow scale 用**自包含字面 rgba**(不依赖透明色板),`themes/shadow.ts` 的 `boxShadow`/`insetShadow`/`textShadow` 每项是层列表,规则 join 成一条。ring 用 box-shadow 组合 + `--T-ring-color` 变量。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现(核心)**。
+> - 待办:mask 渐变图像引擎(`mask-linear/radial/conic-from/to`,与背景渐变同类)单独 PR;teasim 的逐层 opacity CSS-var、ring-offset 等高级机制未移植。
+> - 参考:teasim `styles/src/unocss/rules/effects.ts`。

@@ -19,6 +19,10 @@ export interface Theme {
   "line-height"?: Record<string, string>;
   "letter-spacing"?: Record<string, string>;
   "word-spacing"?: Record<string, string>;
+  /** Shadow scales (#15): each entry is a list of shadow layers. */
+  boxShadow?: Record<string, string[]>;
+  insetShadow?: Record<string, string[]>;
+  textShadow?: Record<string, string[]>;
   /**
    * Non-default mode color overrides (#16). `theme.colors` is the default mode;
    * each entry here (e.g. `dark`) overrides palette variables under a media query
