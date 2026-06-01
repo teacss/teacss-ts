@@ -71,10 +71,32 @@
 | `accent:current` | `accent-color: currentColor`（`current` 别名） |
 | `accent:[#abc]` | `accent-color: #abc`（任意值 `[…]`） |
 | `accent:$x` | `accent-color: var(--x)`（css-var 简写；`$x,fallback` → `var(--x, fallback)`） |
-| `accent:blue-09/50` | `accent-color: color-mix(in srgb, var(--color-blue-09) 50%, transparent)`（`/NN` 透明度） |
+| `accent:blue-09/50` | `accent-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)`（`/NN` 透明度） |
 
 `@cond` 与 `!important` 走现有管线。颜色全集 = `theme.colors` 中定义的所有调色板。
 
 - 现状:**已实现**。规则在 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts)（复用 `colorHandler`,放在 interactivity 类);测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
 - 实现说明:`accent-color` 属 interactivity 类(Master CSS 亦如此归类),但语义上是颜色规则,故复用 colors.ts 的 `colorHandler`(将其从私有泛化为 export、接受任意属性名)。依赖 `$x` css-var 简写支持(见 [#67](https://github.com/teacss/teacss/pull/67))。
 - 参考:[Master CSS · accent-color](https://css.master.co/docs/accent-color)。
+
+### `caret-color:` / `caret:` → `caret-color`
+
+颜色规则,与 `accent-color` 完全平行。`caret:` 是简写,两者共用 `colorHandler`,继承整套颜色语法,并额外把 CSS 关键字 `auto` 作为裸值透传。
+
+**取值**（名称 → 结果）:
+
+| 名称 | 结果 |
+|---|---|
+| `caret:blue-09` | `caret-color: var(--color-blue-09)`（调色板 `name-NN` → CSS 变量） |
+| `caret-color:blue-09` | 同上（全名写法） |
+| `caret:auto` | `caret-color: auto`（CSS 关键字，裸值透传） |
+| `caret:transparent` / `caret:#fff` | `caret-color: transparent` / `#fff`（裸值透传） |
+| `caret:current` | `caret-color: currentColor`（`current` 别名） |
+| `caret:[#abc]` | `caret-color: #abc`（任意值 `[…]`） |
+| `caret:$x` | `caret-color: var(--x)`（css-var 简写；`$x,fallback` → `var(--x, fallback)`） |
+| `caret:blue-09/50` | `caret-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)`（`/NN` 透明度） |
+
+`@cond` 与 `!important` 走现有管线。颜色全集 = `theme.colors` 中定义的所有调色板。
+
+- 现状:**已实现**。规则在 [interactivity.ts](../packages/preset-standard/src/rules/interactivity.ts)（复用 `colorHandler`）;测试见 [interactivity.test.ts](../packages/preset-standard/src/rules/interactivity.test.ts)。
+- 参考:[Master CSS · caret-color](https://css.master.co/docs/caret-color)。

@@ -35,8 +35,10 @@ describe("accent-color", () => {
   assertRule("accent:blue-09", ".accent\\:blue-09{accent-color:var(--color-blue-09);}");
   // CSS keyword `auto` passes through raw
   assertRule("accent:auto", ".accent\\:auto{accent-color:auto;}");
-  // raw hex
+  // raw hex / rgb / hsl pass through unchanged
   assertRule("accent:#fff", ".accent\\:\\#fff{accent-color:#fff;}");
+  assertRule("accent:rgb(0,0,0)", ".accent\\:rgb\\(0\\,0\\,0\\){accent-color:rgb(0,0,0);}");
+  assertRule("accent:hsl(200,50%,50%)", ".accent\\:hsl\\(200\\,50\\%\\,50\\%\\){accent-color:hsl(200,50%,50%);}");
   // arbitrary value
   assertRule("accent:[#abc]", ".accent\\:\\[\\#abc\\]{accent-color:#abc;}");
   // css-var shorthand
@@ -45,6 +47,28 @@ describe("accent-color", () => {
   assertRule("accent:current", ".accent\\:current{accent-color:currentColor;}");
   // opacity via color-mix
   assertRule("accent:blue-09/50", ".accent\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+});
+
+describe("caret-color", () => {
+  // palette name-NN -> var(--color-name-NN)
+  assertRule("caret-color:blue-09", ".caret-color\\:blue-09{caret-color:var(--color-blue-09);}");
+  // `caret:` shorthand, same handler
+  assertRule("caret:blue-09", ".caret\\:blue-09{caret-color:var(--color-blue-09);}");
+  // CSS keyword `auto` passes through raw
+  assertRule("caret:auto", ".caret\\:auto{caret-color:auto;}");
+  // raw keyword / hex / rgb / hsl pass through unchanged
+  assertRule("caret:transparent", ".caret\\:transparent{caret-color:transparent;}");
+  assertRule("caret:#fff", ".caret\\:\\#fff{caret-color:#fff;}");
+  assertRule("caret:rgb(0,0,0)", ".caret\\:rgb\\(0\\,0\\,0\\){caret-color:rgb(0,0,0);}");
+  assertRule("caret:hsl(200,50%,50%)", ".caret\\:hsl\\(200\\,50\\%\\,50\\%\\){caret-color:hsl(200,50%,50%);}");
+  // arbitrary value
+  assertRule("caret:[#abc]", ".caret\\:\\[\\#abc\\]{caret-color:#abc;}");
+  // css-var shorthand
+  assertRule("caret:$x", ".caret\\:\\$x{caret-color:var(--x);}");
+  // current alias
+  assertRule("caret:current", ".caret\\:current{caret-color:currentColor;}");
+  // opacity via color-mix (oklab)
+  assertRule("caret:blue-09/50", ".caret\\:blue-09\\/50{caret-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
 });
 
 describe("color-scheme", () => {
