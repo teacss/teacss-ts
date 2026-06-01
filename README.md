@@ -227,7 +227,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `resize`
 - [x] `touch-action`
 - [x] `user-select`
-- [ ] `user-drag`
+- [x] `user-drag`
 - [ ] `scrollbar`(`scrollbar-width` / `-color` / `-gutter`)
 
 ### optimization.ts
