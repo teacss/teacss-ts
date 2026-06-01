@@ -5,9 +5,26 @@
 - 语法以 proposal-v0 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 参考源:[styles.teasim.com](https://styles.teasim.com/)(UnoCSS 端口)、[css.master.co](https://css.master.co/docs)(语法最贴近 TeaCSS)。仅作参考,语义以 proposal-v0 为准。
 
-> 状态:空表。逐条确认后逐步补入。
+> 状态:已覆盖 teasim/Master CSS 全部规则分类 + 背景/遮罩渐变引擎。
 
 ---
+
+## Colors
+
+颜色(proposal-v0 §值 2)。规则在 [colors.ts](../packages/preset-standard/src/rules/colors.ts);共享颜色语法在 [helpers/color.ts](../packages/preset-standard/src/helpers/color.ts) 的 `colorHandler`(被 `accent:`/`caret:`/`fill:`/`stroke:`/`border-color:` 等复用)。
+
+| 名称 | 结果 |
+|---|---|
+| `c:red-09` | `color: var(--color-red-09)`（调色板 `name-NN` → CSS 变量） |
+| `bg:blue-09` | `background-color: var(--color-blue-09)` |
+| `c:#fff` / `bg:rgb(...)` / `c:transparent` | 裸值透传 |
+| `c:current` | `color: currentColor`（`current` 简写） |
+| `c:[var(--x)]` / `c:$x` | `color: var(--x)`（任意值 / `$` css-var 简写） |
+| `c:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)`（`/NN` 透明度） |
+
+> `c:` → `color`,`bg:` → `background-color`。`/NN`(0–100)透明度用 `color-mix(in oklab, …)`(对齐 Tailwind v4)。`/` 在 `()` 内(如 `rgb(0 0 0 / .5)`)不是透明度分隔。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。`$x` 全颜色家族支持(见 [#67](https://github.com/teacss/teacss/pull/67));`current` 别名(见 [#64](https://github.com/teacss/teacss/pull/64))。
+> - 参考:proposal-v0 §值 2 / §值 3;teasim 调色板(OKLCH)。
 
 ## Interactivity
 
@@ -830,3 +847,20 @@ SVG 描边/填充(对应 teasim/Master CSS 的 SVG 分组)。规则在 [svg.ts](
 > `fill:`/`stroke:` 颜色复用 colorHandler。`stroke:` 重载:**数值/分数→stroke-width**,否则当描边色。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/svg.ts`。
+
+## Variables
+
+`$` 主题变量(proposal-v0 §值 5,#14)。规则在 [variable.ts](../packages/preset-standard/src/rules/variable.ts);测试见 [variable.test.ts](../packages/preset-standard/src/rules/variable.test.ts)。
+
+`$` 按位置区分引用与定义:
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `$size:2.5rem` | `--size: 2.5rem` | **属性侧** = 定义自定义属性(`$`-去除后的名字,无命名空间映射) |
+| `$gap:1rem` | `--gap: 1rem` | 同上 |
+| `$color-card-red:#f00` | `--color-card-red: #f00` | 名字可含连字符 |
+| `m:$gap` | `margin: var(--gap)` | **值侧** = 逐字引用(由各规则的 cssvar handler / 颜色 resolveColor 处理) |
+
+> 属性侧 `$name:value` → `--name:value`;值侧 `$name` → `var(--name)`。尾随 `@cond`(如 `$size:2.5rem@dark`)由 `@` 条件轴作用于整条声明,即"在该条件/模式下定义此变量"。`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:proposal-v0 §值 5。
