@@ -16,21 +16,21 @@ describe("modes (#16)", () => {
   test("default mode palette is emitted into :root", async () => {
     const css = await preflightCss();
     expect(css).toContain(":where(:root)");
-    expect(css).toContain("--color-slate-12:#1c2024"); // light default
+    expect(css).toContain("--color-slate-12:oklch(24.1% 0.01 249.517)"); // light default
   });
 
   test("class trigger (default): .dark overrides palette variables", async () => {
     const css = await preflightCss();
     expect(css).toContain(":where(.dark)");
     const darkBlock = css.match(/:where\(\.dark\)\{([^}]*)\}/)?.[1] ?? "";
-    expect(darkBlock).toContain("--color-slate-01:#111113");
-    expect(darkBlock).toContain("--color-slate-12:#edeef0");
+    expect(darkBlock).toContain("--color-slate-01:oklch(0.179 0.004 285.992)");
+    expect(darkBlock).toContain("--color-slate-12:oklch(0.949 0.003 264.572)");
   });
 
   test("media trigger: @media (prefers-color-scheme: dark) overrides", async () => {
     const css = await preflightCss({ modeTrigger: "media" });
     expect(css).toContain("@media (prefers-color-scheme: dark)");
-    expect(css).toContain("--color-slate-12:#edeef0");
+    expect(css).toContain("--color-slate-12:oklch(0.949 0.003 264.572)");
     expect(css).not.toContain(":where(.dark)");
   });
 
