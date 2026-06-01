@@ -6,7 +6,6 @@ import { rules } from "./rules";
 import { shortcuts } from "./shortcuts";
 import { shorthands } from "./shorthands";
 import { theme } from "./theme";
-import { transformerVariantGroup } from "./transformers/variant-group";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 
@@ -27,7 +26,6 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     variants: variants(options),
     preflights: preflights(options),
     postprocess: postprocessors(options),
-    transformers: [transformerVariantGroup()],
     autocomplete: { shorthands },
   };
   return preset;
