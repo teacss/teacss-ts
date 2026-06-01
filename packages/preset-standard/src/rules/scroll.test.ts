@@ -60,18 +60,48 @@ describe("scroll-snap-stop", () => {
 });
 
 describe("scroll-margin", () => {
-  // spacing scale (mirrors m:)
+  // every direction suffix → scroll-margin* property (spacing scale)
   assertRule("scroll-m:4", ".scroll-m\\:4{scroll-margin:calc(var(--spacing) * 4);}");
-  assertRule("scroll-mt:2", ".scroll-mt\\:2{scroll-margin-top:calc(var(--spacing) * 2);}");
+  assertRule("scroll-mt:4", ".scroll-mt\\:4{scroll-margin-top:calc(var(--spacing) * 4);}");
+  assertRule("scroll-mr:4", ".scroll-mr\\:4{scroll-margin-right:calc(var(--spacing) * 4);}");
+  assertRule("scroll-mb:4", ".scroll-mb\\:4{scroll-margin-bottom:calc(var(--spacing) * 4);}");
+  assertRule("scroll-ml:4", ".scroll-ml\\:4{scroll-margin-left:calc(var(--spacing) * 4);}");
   assertRule("scroll-mx:4", ".scroll-mx\\:4{scroll-margin-inline:calc(var(--spacing) * 4);}");
-  // arbitrary + negative
-  assertRule("scroll-m:[10px]", ".scroll-m\\:\\[10px\\]{scroll-margin:10px;}");
+  assertRule("scroll-my:4", ".scroll-my\\:4{scroll-margin-block:calc(var(--spacing) * 4);}");
+  assertRule("scroll-ms:4", ".scroll-ms\\:4{scroll-margin-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("scroll-me:4", ".scroll-me\\:4{scroll-margin-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-mbs:4", ".scroll-mbs\\:4{scroll-margin-block-start:calc(var(--spacing) * 4);}");
+  assertRule("scroll-mbe:4", ".scroll-mbe\\:4{scroll-margin-block-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-mis:4", ".scroll-mis\\:4{scroll-margin-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("scroll-mie:4", ".scroll-mie\\:4{scroll-margin-inline-end:calc(var(--spacing) * 4);}");
+  // value types
+  assertRule("scroll-m:0", ".scroll-m\\:0{scroll-margin:0;}");
   assertRule("scroll-m:-4", ".scroll-m\\:-4{scroll-margin:calc(var(--spacing) * -4);}");
+  assertRule("scroll-m:1/2", ".scroll-m\\:1\\/2{scroll-margin:calc(var(--spacing) * 0.5);}");
+  assertRule("scroll-m:auto", ".scroll-m\\:auto{scroll-margin:auto;}");
+  assertRule("scroll-m:[10px]", ".scroll-m\\:\\[10px\\]{scroll-margin:10px;}");
+  assertRule("scroll-m:[calc(1rem+2px)]", ".scroll-m\\:\\[calc\\(1rem\\+2px\\)\\]{scroll-margin:calc(1rem + 2px);}");
+  assertRule("scroll-m:$x", ".scroll-m\\:\\$x{scroll-margin:var(--x);}");
 });
 
 describe("scroll-padding", () => {
+  // every direction suffix → scroll-padding* property (spacing scale)
   assertRule("scroll-p:4", ".scroll-p\\:4{scroll-padding:calc(var(--spacing) * 4);}");
-  assertRule("scroll-pt:2", ".scroll-pt\\:2{scroll-padding-top:calc(var(--spacing) * 2);}");
+  assertRule("scroll-pt:4", ".scroll-pt\\:4{scroll-padding-top:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pr:4", ".scroll-pr\\:4{scroll-padding-right:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pb:4", ".scroll-pb\\:4{scroll-padding-bottom:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pl:4", ".scroll-pl\\:4{scroll-padding-left:calc(var(--spacing) * 4);}");
   assertRule("scroll-px:4", ".scroll-px\\:4{scroll-padding-inline:calc(var(--spacing) * 4);}");
+  assertRule("scroll-py:4", ".scroll-py\\:4{scroll-padding-block:calc(var(--spacing) * 4);}");
+  assertRule("scroll-ps:4", ".scroll-ps\\:4{scroll-padding-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pe:4", ".scroll-pe\\:4{scroll-padding-inline-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pbs:4", ".scroll-pbs\\:4{scroll-padding-block-start:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pbe:4", ".scroll-pbe\\:4{scroll-padding-block-end:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pis:4", ".scroll-pis\\:4{scroll-padding-inline-start:calc(var(--spacing) * 4);}");
+  assertRule("scroll-pie:4", ".scroll-pie\\:4{scroll-padding-inline-end:calc(var(--spacing) * 4);}");
+  // value types
+  assertRule("scroll-p:0", ".scroll-p\\:0{scroll-padding:0;}");
+  assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");
+  assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
 });
