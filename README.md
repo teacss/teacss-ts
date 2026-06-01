@@ -224,7 +224,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `cursor`
 - [x] `field-sizing`
 - [x] `pointer-events`
-- [ ] `resize`
+- [x] `resize`
 - [ ] `touch-action`
 - [ ] `user-select`
 - [ ] `user-drag`
