@@ -230,7 +230,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `user-drag`
 
 ### optimization.ts
-- [ ] `will-change`
+- [x] `will-change`
 - [ ] `contain`
 - [ ] `text-rendering`
 - [ ] `font-smoothing`

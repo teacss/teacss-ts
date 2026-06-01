@@ -11,7 +11,12 @@ describe("will-change", () => {
   assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll-position;}");
   assertRule("will-change:contents", ".will-change\\:contents{will-change:contents;}");
   assertRule("will-change:transform", ".will-change\\:transform{will-change:transform;}");
-  // arbitrary / css-var fallback
+  // bare <custom-ident> passthrough (property names + the canonical scroll-position)
+  assertRule("will-change:scroll-position", ".will-change\\:scroll-position{will-change:scroll-position;}");
+  assertRule("will-change:opacity", ".will-change\\:opacity{will-change:opacity;}");
+  assertRule("will-change:top", ".will-change\\:top{will-change:top;}");
+  // arbitrary (comma list) / css-var fallback
+  assertRule("will-change:[transform,opacity]", ".will-change\\:\\[transform\\,opacity\\]{will-change:transform,opacity;}");
   assertRule("will-change:$x", ".will-change\\:\\$x{will-change:var(--x);}");
 });
 
