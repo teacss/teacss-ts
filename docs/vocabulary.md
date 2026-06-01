@@ -778,3 +778,23 @@
 > **命名注意**:用 `cells-empty:`(非 `empty-cells:`)——`empty-` 前缀会与 `:empty` 伪类变体冲突(被解析成 `empty` 伪类 + `cells:hide`)。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/tables.ts`。
+
+## SVG
+
+SVG 描边/填充(对应 teasim/Master CSS 的 SVG 分组)。规则在 [svg.ts](../packages/preset-standard/src/rules/svg.ts);测试见 [svg.test.ts](../packages/preset-standard/src/rules/svg.test.ts)。
+
+| 名称 | 结果 |
+|---|---|
+| `fill:none` / `fill:red-09` / `[#abc]` / `current` | `fill`（颜色全语法 + none） |
+| `stroke:none` | `stroke: none` |
+| `stroke:2` / `stroke:1/2` | `stroke-width`（数值/分数 → 宽度） |
+| `stroke:blue-09` / `[#abc]` / `current` | `stroke`（非数值 → 描边色） |
+| `stroke-width:2` | `stroke-width` |
+| `stroke-array:4` | `stroke-dasharray` |
+| `stroke-offset:2` | `stroke-dashoffset`（2→2px） |
+| `stroke-cap:round` / `auto` / `square` | `stroke-linecap`（`auto`→`butt`） |
+| `stroke-join:bevel` / `auto` / `clip` | `stroke-linejoin`（`auto`→`miter`、`clip`→`miter-clip`） |
+
+> `fill:`/`stroke:` 颜色复用 colorHandler。`stroke:` 重载:**数值/分数→stroke-width**,否则当描边色。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/svg.ts`。
