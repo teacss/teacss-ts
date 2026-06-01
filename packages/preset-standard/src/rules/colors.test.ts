@@ -10,6 +10,10 @@ describe("colors (#13)", () => {
   assertRule("c:red", ".c\\:red{color:red;}");
   assertRule("c:transparent", ".c\\:transparent{color:transparent;}");
   assertRule("c:currentColor", ".c\\:currentColor{color:currentColor;}");
+  // `current` is the shorthand alias for the CSS `currentColor` keyword
+  assertRule("c:current", ".c\\:current{color:currentColor;}");
+  assertRule("bg:current", ".bg\\:current{background-color:currentColor;}");
+  assertRule("c:current/50", ".c\\:current\\/50{color:color-mix(in srgb, currentColor 50%, transparent);}");
   // hex passes through as a raw value; the `#` in the class name is escaped (#04)
   assertRule("c:#fff", ".c\\:\\#fff{color:#fff;}");
 

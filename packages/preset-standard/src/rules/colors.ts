@@ -7,8 +7,9 @@ import type { Theme } from "../types";
  *
  * - Palette color `name-NN` (NN = `01`–`12`) → `var(--color-name-NN)` when the
  *   theme defines `colors[name][NN]` (#15 emits the variable).
- * - A bare color (`red`, `currentColor`, `transparent`, `#fff`, `rgb(...)`) is a
- *   raw CSS value, passed through unchanged (proposal-v0 §值 2).
+ * - A bare color (`red`, `transparent`, `#fff`, `rgb(...)`) is a raw CSS value,
+ *   passed through unchanged (proposal-v0 §值 2). `current` is the shorthand for
+ *   the CSS `currentColor` keyword.
  * - A trailing `/NN` (0–100) after a color = opacity, compiled with `color-mix`
  *   (visually equivalent to an alpha; implementation is free per spec). `/` inside
  *   `()` (e.g. `rgb(0 0 0 / .5)`) is NOT an opacity split (it's a literal region).
@@ -37,6 +38,9 @@ function resolveColor(color: string, theme: Theme): string {
   // arbitrary value `[…]` (#27): strip brackets + expand `_`→space (e.g. `[#fff]`
   // → `#fff`, `[var(--x)]` → `var(--x)`), the same normalization spacing uses.
   if (isArbitrary(color)) return normalizeArbitraryValue(color);
+
+  // `current` is the shorthand for the CSS `currentColor` keyword.
+  if (color === "current") return "currentColor";
 
   // palette: name-NN
   const dash = color.lastIndexOf("-");
