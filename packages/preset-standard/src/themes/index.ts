@@ -3,6 +3,7 @@ import { colors } from "./colors";
 import { container } from "./container";
 import { modes } from "./modes";
 import { radius } from "./radius";
+import { boxShadow, insetShadow, textShadow } from "./shadow";
 import { spacing } from "./spacing";
 import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacing } from "./typography";
 
@@ -22,4 +23,7 @@ export const theme = {
   "line-height": lineHeight,
   "letter-spacing": letterSpacing,
   "word-spacing": wordSpacing,
+  boxShadow,
+  insetShadow,
+  textShadow,
 };
