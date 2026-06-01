@@ -314,3 +314,39 @@
 > - 实现说明:`scroll-behavior` / `scroll-snap-align` / `scroll-snap-stop` 原在 interactivity,本次迁入新建的 Scroll 系列;`overscroll-behavior`(+轴)、`scroll-snap-type`、`scroll-margin`/`scroll-padding` 为本次新增。
 > - 现状:**已实现**。见 [scroll.ts](../packages/preset-standard/src/rules/scroll.ts) / [constants.ts](../packages/preset-standard/src/constants.ts);测试见 [scroll.test.ts](../packages/preset-standard/src/rules/scroll.test.ts)。
 > - 参考:[Master CSS · scroll-behavior](https://css.master.co/docs/scroll-behavior) / [overscroll-behavior](https://css.master.co/docs/overscroll-behavior) / [scroll-snap-type](https://css.master.co/docs/scroll-snap-type) / [scroll-margin](https://css.master.co/docs/scroll-margin) / [scroll-padding](https://css.master.co/docs/scroll-padding)。
+
+## Accessibility
+
+无障碍相关。规则在 [accessibility.ts](../packages/preset-standard/src/rules/accessibility.ts);测试见 [accessibility.test.ts](../packages/preset-standard/src/rules/accessibility.test.ts)。
+
+### `forced-color-adjust:` → `forced-color-adjust`
+
+| 名称 | 结果 |
+|---|---|
+| `forced-color-adjust:auto` | `forced-color-adjust: auto` |
+| `forced-color-adjust:none` | `forced-color-adjust: none` |
+
+加全局关键字。
+
+### `image-rendering:` → `image-rendering`
+
+| 名称 | 结果 |
+|---|---|
+| `image-rendering:auto` | `image-rendering: auto` |
+| `image-rendering:edge` | `image-rendering: crisp-edges`（`edge` → `crisp-edges`，valueMap） |
+| `image-rendering:pixelated` | `image-rendering: pixelated` |
+
+> 缺口:尚未覆盖标准值 `crisp-edges`(直接写)与 `smooth` / `high-quality`;`edge` 是 `crisp-edges` 的别名。待后续补齐。
+
+### `screen-reader:` / `sr:` → 视觉隐藏工具
+
+固定声明组(无单一属性映射),`sr:` 为简写。
+
+| 名称 | 结果 |
+|---|---|
+| `screen-reader:only` / `sr:only` | `position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0`（屏幕阅读器可读、视觉隐藏） |
+| `screen-reader:visible` / `sr:visible` | `position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip:auto; white-space:normal`（取消隐藏） |
+
+> `@cond` / `!important` 走现有管线。`screen-reader` 经 valueMap 发射固定声明组(模式同 Tailwind 的 `sr-only` / `not-sr-only`)。
+> - 现状:**已实现**(本次仅补文档)。`forced-color-adjust` / `image-rendering` 为静态枚举(无任意值兜底);`screen-reader` 为固定声明组。
+> - 参考:[Master CSS · screen-readers](https://css.master.co/docs/screen-readers);`forced-color-adjust` / `image-rendering` 取 MDN 标准值。
