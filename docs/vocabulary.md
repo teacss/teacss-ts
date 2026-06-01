@@ -721,3 +721,22 @@
 > 用独立变换属性(非 `transform` 简写),所以多个变换通过 `translate`/`rotate`/`scale` 各自属性叠加;teasim 的 `--ts-*` xyz 变量组合 + gpu/cpu 模式未移植。`@cond`/`!important` 走现有管线。
 > - 现状:**已实现**。
 > - 参考:teasim `styles/src/unocss/rules/transforms.ts`。
+
+## Transitions
+
+过渡(对应 teasim/Master CSS 的 Transition 分组)。规则在 [transitions.ts](../packages/preset-standard/src/rules/transitions.ts);测试见 [transitions.test.ts](../packages/preset-standard/src/rules/transitions.test.ts)。
+
+| 名称 | 结果 |
+|---|---|
+| `transition` | 默认过渡(常用属性集 + `ease` + `150ms`) |
+| `transition:colors` / `opacity` / `shadow` / `transform` / `none` | `transition-property` 关键字映射(`colors`→色相关属性列表等) + 默认 timing/duration |
+| `transition:[width]` | 任意 property |
+| `transition-behavior:normal` / `discrete` | `transition-behavior`（`discrete`→`allow-discrete`） |
+| `property:transform` / `[width,height]` | `transition-property`（关键字 / 任意值） |
+| `duration:150` / `[2s]` | `transition-duration`（time:150→150ms） |
+| `delay:100` / `[0.5s]` | `transition-delay` |
+| `timing:ease-in` / `linear` / `[cubic-bezier(...)]` | `transition-timing-function` |
+
+> teasim 的 `theme.property`/`duration`/`timing` scale 未移植,值经 value handler(time/bracket/cssvar)+ 属性关键字 map 解析。`@cond`/`!important` 走现有管线。
+> - 现状:**已实现**。
+> - 参考:teasim `styles/src/unocss/rules/transitions.ts`。

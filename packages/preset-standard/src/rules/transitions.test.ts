@@ -1,0 +1,34 @@
+import { describe } from "bun:test";
+import { assertRule } from "../testers";
+
+const COMMON = "color, background-color, border-color, text-decoration-color, fill, stroke";
+
+describe("transition", () => {
+  assertRule("transition:colors", `.transition\\:colors{transition-property:${COMMON};transition-timing-function:ease;transition-duration:150ms;}`);
+  assertRule("transition:opacity", ".transition\\:opacity{transition-property:opacity;transition-timing-function:ease;transition-duration:150ms;}");
+  assertRule("transition:none", ".transition\\:none{transition-property:none;transition-timing-function:ease;transition-duration:150ms;}");
+  assertRule("transition:[width]", ".transition\\:\\[width\\]{transition-property:width;transition-timing-function:ease;transition-duration:150ms;}");
+});
+
+describe("transition-behavior", () => {
+  assertRule("transition-behavior:normal", ".transition-behavior\\:normal{transition-behavior:normal;}");
+  assertRule("transition-behavior:discrete", ".transition-behavior\\:discrete{transition-behavior:allow-discrete;}");
+});
+
+describe("transition-property", () => {
+  assertRule("property:transform", ".property\\:transform{transition-property:transform, translate, scale, rotate;}");
+  assertRule("property:[width,height]", ".property\\:\\[width\\,height\\]{transition-property:width,height;}");
+});
+
+describe("duration / delay", () => {
+  assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
+  assertRule("duration:[2s]", ".duration\\:\\[2s\\]{transition-duration:2s;}");
+  assertRule("delay:100", ".delay\\:100{transition-delay:100ms;}");
+  assertRule("delay:[0.5s]", ".delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
+});
+
+describe("timing-function", () => {
+  assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:ease-in;}");
+  assertRule("timing:linear", ".timing\\:linear{transition-timing-function:linear;}");
+  assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", ".timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
+});
