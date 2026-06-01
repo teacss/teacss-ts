@@ -58,11 +58,11 @@
 
 与 `accent-color` 完全平行,复用 `colorHandler`。
 
-### `color-scheme:` → `color-scheme`
+### `color-scheme:` / `scheme:` → `color-scheme`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `color-scheme:normal` / `dark` / `light` | `color-scheme: <值>` | + 全局关键字 |
+| `color-scheme:normal` / `dark` / `light` | `color-scheme: <值>` | `scheme:` 是简写;+ 全局关键字 |
 | `color-scheme:light-dark` / `dark-light` | `color-scheme: light dark` / `dark light` | 连字符 → 空格;顺序表偏好 |
 | `color-scheme:only-dark` / `only-light` | `color-scheme: only dark` / `only light` | 连字符 → 空格 |
 | `color-scheme:[light_dark_only]` | `color-scheme: light dark only` | 任意组合 / `<custom-ident>`,`_` → 空格 |
