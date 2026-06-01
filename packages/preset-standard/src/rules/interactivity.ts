@@ -13,8 +13,8 @@ export const interactivity: Rule<Theme>[] = [
   ...makeStaticRules(["resize"], { values: constants.resizeValues, valueMap: { x: "horizontal", y: "vertical" } }),
   ...makeStaticRules(["touch-action"], { values: constants.touchActionValues }),
   ...makeStaticRules(["user-select"], { values: constants.userSelectValues }),
-  // user-drag has no standard property — only the -webkit- prefixed one is real.
-  ...makeStaticRules(["user-drag"], { property: "-webkit-user-drag", values: constants.userDragValues }),
+  // Emit the unprefixed `user-drag`; browser-specific prefixing is handled by PostCSS.
+  ...makeStaticRules(["user-drag"], { property: "user-drag", values: constants.userDragValues }),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   // (exact rulesStaticMap match); these only run when no enum matched. A null
@@ -28,7 +28,7 @@ export const interactivity: Rule<Theme>[] = [
   [/^resize:(.+)$/, ([, v]) => ({ resize: h.bracket.cssvar(v) }), { autocomplete: "resize:[]" }],
   [/^touch-action:(.+)$/, ([, v]) => ({ "touch-action": h.bracket.cssvar(v) }), { autocomplete: "touch-action:[]" }],
   [/^user-select:(.+)$/, ([, v]) => ({ "user-select": h.bracket.cssvar(v) }), { autocomplete: "user-select:[]" }],
-  [/^user-drag:(.+)$/, ([, v]) => ({ "-webkit-user-drag": h.bracket.cssvar(v) }), { autocomplete: "user-drag:[]" }],
+  [/^user-drag:(.+)$/, ([, v]) => ({ "user-drag": h.bracket.cssvar(v) }), { autocomplete: "user-drag:[]" }],
 
   // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
   // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,
