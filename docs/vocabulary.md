@@ -116,12 +116,12 @@
 | `user-select:auto` / `text` / `none` / `contain` / `all` | `user-select: <值>` | + 全局关键字 |
 | `user-select:$x` | `user-select: var(--x)` | 任意值/变量兜底 |
 
-### `user-drag:` → `-webkit-user-drag`
+### `user-drag:` → `user-drag`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `user-drag:auto` / `element` / `none` | `-webkit-user-drag: <值>` | 无标准属性,只输出 webkit 前缀;+ 全局关键字 |
-| `user-drag:$x` | `-webkit-user-drag: var(--x)` | 任意值/变量兜底 |
+| `user-drag:auto` / `element` / `none` | `user-drag: <值>` | 输出无前缀属性,浏览器前缀交给 PostCSS;+ 全局关键字 |
+| `user-drag:$x` | `user-drag: var(--x)` | 任意值/变量兜底 |
 
 ## Optimization
 

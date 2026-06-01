@@ -232,11 +232,11 @@ describe("user-select", () => {
 });
 
 describe("user-drag", () => {
-  // maps to -webkit-user-drag (no standard property exists)
-  assertRule("user-drag:none", ".user-drag\\:none{-webkit-user-drag:none;}");
-  assertRule("user-drag:element", ".user-drag\\:element{-webkit-user-drag:element;}");
-  assertRule("user-drag:auto", ".user-drag\\:auto{-webkit-user-drag:auto;}");
-  assertRule("user-drag:inherit", ".user-drag\\:inherit{-webkit-user-drag:inherit;}");
+  // emits unprefixed user-drag; browser prefixing handled by PostCSS
+  assertRule("user-drag:none", ".user-drag\\:none{user-drag:none;}");
+  assertRule("user-drag:element", ".user-drag\\:element{user-drag:element;}");
+  assertRule("user-drag:auto", ".user-drag\\:auto{user-drag:auto;}");
+  assertRule("user-drag:inherit", ".user-drag\\:inherit{user-drag:inherit;}");
   // css-var fallback
-  assertRule("user-drag:$x", ".user-drag\\:\\$x{-webkit-user-drag:var(--x);}");
+  assertRule("user-drag:$x", ".user-drag\\:\\$x{user-drag:var(--x);}");
 });
