@@ -378,7 +378,7 @@
 | `grid-column:` · `grid-row:` | `grid-column` / `grid-row` | 行级定位(不缩写 column);`<整数>`(含负)/ `auto` / `[…]` / `$var` / 全局 |
 | `grid-column-span:2` / `grid-column-span:full` | `grid-column: span 2/span 2` / `1/-1` | `span:full` → `1/-1` |
 | `grid-column-start:2` / `grid-column-end:3` / `grid-row-end:3` | `grid-column-start` / `grid-column-end` / `grid-row-*` | |
-| `grid-flow:row` / `row-dense` / `column` … | `grid-auto-flow: <值>` | `row-dense` → `row dense` |
+| `grid-auto-flow:` / `grid-flow:` | `grid-auto-flow: <值>` | 短写与全称等价;`row` / `column` / `dense` / `row-dense` → `row dense` / `column-dense` → `column dense` / 全局 |
 | `grid-auto-columns:min` / `grid-auto-rows:max` | `grid-auto-columns/rows: <值>` | `min` → `min-content` |
 | `grid-area:[a]` | `grid-area: a` | |
 
