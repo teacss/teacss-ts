@@ -17,6 +17,34 @@ describe("font", () => {
   assertRule("font-family:[Inter]", ".font-family\\:\\[Inter\\]{font-family:Inter;}");
 });
 
+describe("font-size (font-size / font)", () => {
+  // theme scale + arbitrary length + css-var, via both prefixes
+  assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
+  assertRule("font:3x", ".font\\:3x{font-size:var(--font-size-3x);}");
+  assertRule("font-size:[20px]", ".font-size\\:\\[20px\\]{font-size:20px;}");
+  assertRule("font-size:$x", ".font-size\\:\\$x{font-size:var(--x);}");
+  // W3C <absolute-size> / <relative-size> keywords
+  assertRule("font-size:xx-small", ".font-size\\:xx-small{font-size:xx-small;}");
+  assertRule("font-size:x-small", ".font-size\\:x-small{font-size:x-small;}");
+  assertRule("font-size:small", ".font-size\\:small{font-size:small;}");
+  assertRule("font-size:medium", ".font-size\\:medium{font-size:medium;}");
+  assertRule("font-size:large", ".font-size\\:large{font-size:large;}");
+  assertRule("font-size:x-large", ".font-size\\:x-large{font-size:x-large;}");
+  assertRule("font-size:xx-large", ".font-size\\:xx-large{font-size:xx-large;}");
+  assertRule("font-size:xxx-large", ".font-size\\:xxx-large{font-size:xxx-large;}");
+  assertRule("font-size:larger", ".font-size\\:larger{font-size:larger;}");
+  assertRule("font-size:smaller", ".font-size\\:smaller{font-size:smaller;}");
+  assertRule("font:large", ".font\\:large{font-size:large;}"); // keyword via the font shorthand
+  // `font:medium` stays font-weight (static enum wins over the size keyword)
+  assertRule("font:medium", ".font\\:medium{font-weight:var(--font-weight-medium);}");
+  // global keywords
+  assertRule("font-size:inherit", ".font-size\\:inherit{font-size:inherit;}");
+  assertRule("font-size:initial", ".font-size\\:initial{font-size:initial;}");
+  assertRule("font-size:revert", ".font-size\\:revert{font-size:revert;}");
+  assertRule("font-size:revert-layer", ".font-size\\:revert-layer{font-size:revert-layer;}");
+  assertRule("font-size:unset", ".font-size\\:unset{font-size:unset;}");
+});
+
 describe("text align / transform / wrap / overflow / orientation", () => {
   assertRule("text:center", ".text\\:center{text-align:center;}");
   assertRule("text:left", ".text\\:left{text-align:left;}");

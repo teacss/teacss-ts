@@ -12,6 +12,9 @@ import type { Theme } from "../types";
  * `text:` and `font:` are overloaded: static enums (align/transform/weight/…)
  * win first via rulesStaticMap; the dynamic `text:` color fallback runs last.
  */
+// W3C font-size keywords (absolute-/relative-size) that pass through verbatim.
+const fontSizeKeywordSet = new Set<string>(constants.fontSizeKeywords);
+
 export const typography: Rule<Theme>[] = [
   // ── font ─────────────────────────────────────────────────────────────────
   ...makeStaticRules("font", constants.fontStyleValues, { property: "font-style" }),
@@ -20,8 +23,8 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("font-stretch", constants.fontStretchValues),
   ...makeStaticRules("font-synthesis", constants.fontSynthesisValues),
   ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
-  // `font-size:` + the `font:<size>` shorthand — theme font-size key, else raw length.
-  [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? h.bracket.cssvar.global.rem(s) }), { autocomplete: ["font-size:$font-size", "font:$font-size"] }],
+  // `font-size:` + the `font:<size>` shorthand — theme font-size key, W3C size keyword, else raw length.
+  [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   [/^font-weight:(.+)$/, ([, s]) => ({ "font-weight": h.bracket.global.number.cssvar(s) })],
   [/^font-family:(.+)$/, ([, s]) => ({ "font-family": h.bracket.cssvar.global(s) })],
 
