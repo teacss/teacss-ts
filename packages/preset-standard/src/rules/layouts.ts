@@ -71,7 +71,7 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules(false, "overflow-x", constants.overflowValues),
   ...makeStaticRules(false, "overflow-y", constants.overflowValues),
   ...makeStaticRules(false, "position", constants.positionValues),
-  ...makeStaticRules(false, "visibility", constants.visibilityValues),
+  ...makeStaticRules("vis", "visibility", constants.visibilityValues),
   ...makeStaticRules("z", "z-index", constants.zIndexValues),
 
   // inset edge rules (spacing scale, mirrors m:/p:)
