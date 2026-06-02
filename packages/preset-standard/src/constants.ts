@@ -23,7 +23,7 @@ export const boxDecorationValues = ["slice", "clone", ...globalKeywords] as cons
 // `border`/`content` are aliases; the canonical `border-box`/`content-box` pass through as-is.
 export const boxSizingValues = ["border", "content", "border-box", "content-box", ...globalKeywords] as const;
 // biome-ignore format: display-array-line-length: display array has many values
-export const displayValues = ["block", "inline", "inline-block", "inline-flex", "inline-grid", "inline-table","flex", "grid", "table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row", "table-row-group", "flow-root", "list-item", "contents", "none", "hidden"] as const;
+export const displayValues = ["block", "inline", "inline-block", "inline-flex", "inline-grid", "inline-table","flex", "grid", "table", "table-caption", "table-cell", "table-column", "table-column-group", "table-footer-group", "table-header-group", "table-row", "table-row-group", "flow", "flow-root", "ruby", "ruby-base", "ruby-text", "ruby-base-container", "ruby-text-container", "list-item", "contents", "none", "hidden"] as const;
 export const floatValues = ["left", "right", "start", "end", "none"] as const;
 export const clearValues = ["left", "right", "both", "start", "end", "none"] as const;
 export const isolationValues = ["auto", "isolate"] as const;
