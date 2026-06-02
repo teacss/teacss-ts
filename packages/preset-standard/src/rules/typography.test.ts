@@ -53,9 +53,26 @@ describe("text-transform (text-transform / text)", () => {
   assertRule("text-transform:unset", ".text-transform\\:unset{text-transform:unset;}");
 });
 
-describe("text wrap / overflow / orientation", () => {
+describe("text-wrap (text-wrap / text)", () => {
+  // full prefix — every value (W3C text-wrap: wrap | nowrap | balance | pretty | stable)
+  assertRule("text-wrap:wrap", ".text-wrap\\:wrap{text-wrap:wrap;}");
+  assertRule("text-wrap:nowrap", ".text-wrap\\:nowrap{text-wrap:nowrap;}");
+  assertRule("text-wrap:balance", ".text-wrap\\:balance{text-wrap:balance;}");
+  assertRule("text-wrap:pretty", ".text-wrap\\:pretty{text-wrap:pretty;}");
+  assertRule("text-wrap:stable", ".text-wrap\\:stable{text-wrap:stable;}");
+  // abbrev `text:` — every value
+  assertRule("text:wrap", ".text\\:wrap{text-wrap:wrap;}");
   assertRule("text:nowrap", ".text\\:nowrap{text-wrap:nowrap;}");
   assertRule("text:balance", ".text\\:balance{text-wrap:balance;}");
+  assertRule("text:pretty", ".text\\:pretty{text-wrap:pretty;}");
+  assertRule("text:stable", ".text\\:stable{text-wrap:stable;}");
+  // globals / arbitrary / css-var via the full prefix
+  assertRule("text-wrap:$x", ".text-wrap\\:\\$x{text-wrap:var(--x);}");
+  assertRule("text-wrap:inherit", ".text-wrap\\:inherit{text-wrap:inherit;}");
+  assertRule("text-wrap:unset", ".text-wrap\\:unset{text-wrap:unset;}");
+});
+
+describe("text overflow / orientation", () => {
   assertRule("text:ellipsis", ".text\\:ellipsis{text-overflow:ellipsis;}");
   assertRule("text:truncate", ".text\\:truncate{text-overflow:ellipsis;}");
   assertRule("text:mixed", ".text\\:mixed{text-orientation:mixed;}");
@@ -123,6 +140,4 @@ describe("W3C: global keywords + values", () => {
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
   assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
   assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
-  // CSS Text L4 keyword value (via the `text:` prefix)
-  assertRule("text:stable", ".text\\:stable{text-wrap:stable;}");
 });

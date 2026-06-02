@@ -22,7 +22,9 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("text-transform", constants.textTransformValues, { valueMap: { normalcase: "none" } }),
   ...makeStaticRules("text", ["uppercase", "lowercase", "capitalize", "normalcase"], { property: "text-transform", valueMap: { normalcase: "none" } }),
   [/^text-transform:(.+)$/, ([, s]) => ({ "text-transform": h.bracket.cssvar.global(s) }), { autocomplete: "text-transform:[]" }],
-  ...makeStaticRules("text", constants.textWrapValues, { property: "text-wrap" }),
+  // text-wrap: `text-wrap:` (full) + `text:` (abbrev). Full prefix also takes globals/arbitrary.
+  ...makeStaticRules(["text-wrap", "text"], constants.textWrapValues),
+  [/^text-wrap:(.+)$/, ([, s]) => ({ "text-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "text-wrap:[]" }],
   ...makeStaticRules("text", constants.textOrientationValues, { property: "text-orientation" }),
   ...makeStaticRules("text", constants.textOverflowValues, { property: "text-overflow", valueMap: { truncate: "ellipsis" } }),
   ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
