@@ -136,6 +136,18 @@ describe("jui / jus — justify-items / justify-self (place map)", () => {
   assertRule("jus:inherit", ".jus\\:inherit{justify-self:inherit;}");
 });
 
+// Full property-name prefixes are kept as aliases of the short forms.
+describe("justify-* full-name aliases", () => {
+  assertRule("justify-content:center", ".justify-content\\:center{justify-content:center;}");
+  assertRule("justify-content:start", ".justify-content\\:start{justify-content:flex-start;}");
+  assertRule("justify-content:between", ".justify-content\\:between{justify-content:space-between;}");
+  assertRule("justify-content:baseline", "");
+  assertRule("justify-items:start", ".justify-items\\:start{justify-items:start;}");
+  assertRule("justify-items:end-safe", ".justify-items\\:end-safe{justify-items:safe end;}");
+  assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
+  assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
+});
+
 describe("W3C: global keywords", () => {
   assertRule("grow:inherit", ".grow\\:inherit{flex-grow:inherit;}");
   assertRule("basis:inherit", ".basis\\:inherit{flex-basis:inherit;}");

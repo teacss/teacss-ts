@@ -386,8 +386,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `juc:center` / `between` / … | `justify-content: <值>` | `juc` = justify-content;`between` → `space-between` 等,`start`/`end` → `flex-start`/`flex-end`(align map);不含 `baseline`(非 `justify-content` 合法值) |
-| `jui:` / `jus:` | `justify-items` / `justify-self` | `jui` = justify-items,`jus` = justify-self;place map(`start`/`end` 保持);`jus` 额外含 `auto` |
+| `juc:` / `justify-content:` | `justify-content: <值>` | `juc` = 全称 `justify-content`(两者等价);`between` → `space-between` 等,`start`/`end` → `flex-start`/`flex-end`(align map);不含 `baseline`(非 `justify-content` 合法值) |
+| `jui:` / `justify-items:` · `jus:` / `justify-self:` | `justify-items` / `justify-self` | 短写与全称等价;place map(`start`/`end` 保持);`jus` 额外含 `auto` |
 | `align-content:` | `align-content` | |
 | `items:` | `align-items` | `start`/`end` → `flex-start`/`flex-end`(align map) |
 | `self:` | `align-self` | |

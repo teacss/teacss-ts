@@ -89,9 +89,9 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global(v) })],
 
   // ── justify / align / place ──────────────────────────────────────────────
-  ...makeStaticRules(false, "juc", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),
-  ...makeStaticRules(false, "jui", constants.justifyItemsValues, { property: "justify-items", valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(false, "jus", constants.justifySelfValues, { property: "justify-self", valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("justify-content", "juc", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),
+  ...makeStaticRules("justify-items", "jui", constants.justifyItemsValues, { property: "justify-items", valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("justify-self", "jus", constants.justifySelfValues, { property: "justify-self", valueMap: flexboxPlaceMap }),
   ...makeStaticRules(false, "align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
   ...makeStaticRules(false, "items", constants.alignItemsValues, { property: "align-items", valueMap: flexboxAlignMap }),
   ...makeStaticRules(false, "self", constants.alignSelfValues, { property: "align-self", valueMap: flexboxAlignMap }),
