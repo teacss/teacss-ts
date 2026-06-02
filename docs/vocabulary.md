@@ -357,7 +357,7 @@
 | `flex:2` / `flex:[4]` / `flex:[2_2_0%]` / `flex:$x` | `flex: 2` / `4` / `2 2 0%` / `var(--x)` | 数值/任意值(三值简写)/变量;+ 全局关键字 |
 | `flex-direction:row` / `row-reverse` / `column` / `column-reverse` | `flex-direction: <值>` | 便捷裸写:`flex-row` / `flex-row-reverse` / `flex-column` / `flex-column-reverse` |
 | `flex-wrap:wrap` / `nowrap` / `wrap-reverse` | `flex-wrap: <值>` | 便捷裸写:`flex-wrap` / `flex-nowrap` / `flex-wrap-reverse` |
-| `basis:2` / `1x` / `1c` / `auto` / `full` / `px` | `flex-basis: <值>` | spacing scale / 命名 / container / 关键字 |
+| `flex-basis:` / `basis:` | `flex-basis: <值>` | 两前缀等价;spacing scale(`2`)/ 命名(`1x`)/ container(`1c`)/ `auto` / `full`(100%)/ `content` / `min`·`max`·`fit`(→ `*-content`)/ `stretch` / 任意值 / `$var` / 全局 |
 | `grow:2` / `grow:[--var]` | `flex-grow: <值>` | |
 | `shrink:none` / `shrink:2` | `flex-shrink: 0` / `2` | `none` → `0` |
 | `order:first` / `last` / `none` / `2` / `-2` | `order: <值>` | `first` → `calc(-infinity)`、`last` → `calc(infinity)` |

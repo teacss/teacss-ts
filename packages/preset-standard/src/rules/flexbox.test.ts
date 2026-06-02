@@ -43,14 +43,42 @@ describe("flex-wrap", () => {
   assertRule("flex:wrap", "");
 });
 
-describe("flex-basis", () => {
-  assertRule("basis:2", ".basis\\:2{flex-basis:calc(var(--spacing) * 2);}");
-  assertRule("basis:1x", ".basis\\:1x{flex-basis:var(--spacing-1x);}");
+describe("flex-basis (basis / flex-basis)", () => {
+  // basis: short prefix — theme scales, length/percentage, intrinsic keywords, globals
   assertRule("basis:1c", ".basis\\:1c{flex-basis:var(--container-1c);}");
+  assertRule("basis:1x", ".basis\\:1x{flex-basis:var(--spacing-1x);}");
+  assertRule("basis:2", ".basis\\:2{flex-basis:calc(var(--spacing) * 2);}");
   assertRule("basis:auto", ".basis\\:auto{flex-basis:auto;}");
   assertRule("basis:full", ".basis\\:full{flex-basis:100%;}");
   assertRule("basis:px", ".basis\\:px{flex-basis:1px;}");
+  assertRule("basis:content", ".basis\\:content{flex-basis:content;}");
+  assertRule("basis:min", ".basis\\:min{flex-basis:min-content;}");
+  assertRule("basis:max", ".basis\\:max{flex-basis:max-content;}");
+  assertRule("basis:fit", ".basis\\:fit{flex-basis:fit-content;}");
+  assertRule("basis:stretch", ".basis\\:stretch{flex-basis:stretch;}");
+  assertRule("basis:$x", ".basis\\:\\$x{flex-basis:var(--x);}");
+  assertRule("basis:[10px]", ".basis\\:\\[10px\\]{flex-basis:10px;}");
   assertRule("basis:inherit", ".basis\\:inherit{flex-basis:inherit;}");
+  assertRule("basis:initial", ".basis\\:initial{flex-basis:initial;}");
+  assertRule("basis:revert", ".basis\\:revert{flex-basis:revert;}");
+  assertRule("basis:revert-layer", ".basis\\:revert-layer{flex-basis:revert-layer;}");
+  assertRule("basis:unset", ".basis\\:unset{flex-basis:unset;}");
+  // flex-basis: full property-name prefix (alias of basis:)
+  assertRule("flex-basis:1c", ".flex-basis\\:1c{flex-basis:var(--container-1c);}");
+  assertRule("flex-basis:1x", ".flex-basis\\:1x{flex-basis:var(--spacing-1x);}");
+  assertRule("flex-basis:2", ".flex-basis\\:2{flex-basis:calc(var(--spacing) * 2);}");
+  assertRule("flex-basis:auto", ".flex-basis\\:auto{flex-basis:auto;}");
+  assertRule("flex-basis:full", ".flex-basis\\:full{flex-basis:100%;}");
+  assertRule("flex-basis:px", ".flex-basis\\:px{flex-basis:1px;}");
+  assertRule("flex-basis:content", ".flex-basis\\:content{flex-basis:content;}");
+  assertRule("flex-basis:min", ".flex-basis\\:min{flex-basis:min-content;}");
+  assertRule("flex-basis:max", ".flex-basis\\:max{flex-basis:max-content;}");
+  assertRule("flex-basis:fit", ".flex-basis\\:fit{flex-basis:fit-content;}");
+  assertRule("flex-basis:stretch", ".flex-basis\\:stretch{flex-basis:stretch;}");
+  assertRule("flex-basis:$x", ".flex-basis\\:\\$x{flex-basis:var(--x);}");
+  assertRule("flex-basis:[10px]", ".flex-basis\\:\\[10px\\]{flex-basis:10px;}");
+  assertRule("flex-basis:inherit", ".flex-basis\\:inherit{flex-basis:inherit;}");
+  assertRule("flex-basis:unset", ".flex-basis\\:unset{flex-basis:unset;}");
 });
 
 describe("flex-grow / flex-shrink", () => {
