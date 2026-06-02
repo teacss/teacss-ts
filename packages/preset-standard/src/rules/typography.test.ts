@@ -18,10 +18,16 @@ describe("font", () => {
 });
 
 describe("font-size", () => {
-  // theme scale + arbitrary length + css-var
+  // theme scale + css-var
   assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
-  assertRule("font-size:[20px]", ".font-size\\:\\[20px\\]{font-size:20px;}");
   assertRule("font-size:$x", ".font-size\\:\\$x{font-size:var(--x);}");
+  // bare <length-percentage> (units pass through; bare number → rem scale)
+  assertRule("font-size:20px", ".font-size\\:20px{font-size:20px;}");
+  assertRule("font-size:2rem", ".font-size\\:2rem{font-size:2rem;}");
+  assertRule("font-size:1.5em", ".font-size\\:1\\.5em{font-size:1.5em;}");
+  assertRule("font-size:50%", ".font-size\\:50\\%{font-size:50%;}");
+  // arbitrary
+  assertRule("font-size:[20px]", ".font-size\\:\\[20px\\]{font-size:20px;}");
   // W3C <absolute-size> / <relative-size> keywords
   assertRule("font-size:xx-small", ".font-size\\:xx-small{font-size:xx-small;}");
   assertRule("font-size:x-small", ".font-size\\:x-small{font-size:x-small;}");
