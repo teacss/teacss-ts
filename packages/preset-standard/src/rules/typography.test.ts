@@ -146,6 +146,16 @@ describe("font-variant-numeric", () => {
   assertRule("font-variant-numeric:$x", ".font-variant-numeric\\:\\$x{font-variant-numeric:var(--x);}");
   assertRule("font-variant-numeric:inherit", ".font-variant-numeric\\:inherit{font-variant-numeric:inherit;}");
   assertRule("font-variant-numeric:unset", ".font-variant-numeric\\:unset{font-variant-numeric:unset;}");
+  // bare mode — value as a prefix-less class (globals excluded)
+  assertRule("normal-nums", ".normal-nums{font-variant-numeric:normal;}");
+  assertRule("ordinal-nums", ".ordinal-nums{font-variant-numeric:ordinal;}");
+  assertRule("slashed-zero", ".slashed-zero{font-variant-numeric:slashed-zero;}");
+  assertRule("lining-nums", ".lining-nums{font-variant-numeric:lining-nums;}");
+  assertRule("oldstyle-nums", ".oldstyle-nums{font-variant-numeric:oldstyle-nums;}");
+  assertRule("proportional-nums", ".proportional-nums{font-variant-numeric:proportional-nums;}");
+  assertRule("tabular-nums", ".tabular-nums{font-variant-numeric:tabular-nums;}");
+  assertRule("diagonal-fractions", ".diagonal-fractions{font-variant-numeric:diagonal-fractions;}");
+  assertRule("stacked-fractions", ".stacked-fractions{font-variant-numeric:stacked-fractions;}");
 });
 
 describe("font-feature-settings (font-feature-settings / font-feature)", () => {

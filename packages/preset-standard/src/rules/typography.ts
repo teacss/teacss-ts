@@ -22,8 +22,6 @@ const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 // Enum keyword sets for the remaining font-* properties; combinations / percentages go via arbitrary `[…]`.
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-const fontNumericKeywordSet = new Set<string>(constants.fontNumericValues);
-const fontNumericValueMap: Record<string, string> = { "normal-nums": "normal", "ordinal-nums": "ordinal" };
 
 export const typography: Rule<Theme>[] = [
   // ── font ─────────────────────────────────────────────────────────────────
@@ -32,8 +30,9 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("font", constants.fontWeightValues, { property: "font-weight", valueMap: Object.fromEntries(constants.fontWeightValues.map((i) => [i, `var(--font-weight-${i})`])) }),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global.
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  // `font-variant-numeric:` — keyword (normal-nums→normal, ordinal-nums→ordinal, else as-is), combinations via `[…]`.
-  [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": fontNumericKeywordSet.has(s) ? (fontNumericValueMap[s] ?? s) : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:(normal-nums|ordinal-nums|slashed-zero|lining-nums|oldstyle-nums|proportional-nums|tabular-nums|diagonal-fractions|stacked-fractions)"] }],
+  // `font-variant-numeric:` — enum + bare mode (`tabular-nums` etc. without a prefix); combinations via `[…]`.
+  ...makeStaticRules(["font-variant-numeric", false], constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
+  [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:[lining-nums_tabular-nums]"] }],
   // `font-size:` + the `font:<size>` shorthand — theme font-size key, W3C size keyword, else raw length.
   [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global (mirrors font-size:).
