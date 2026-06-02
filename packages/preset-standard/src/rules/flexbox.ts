@@ -5,7 +5,7 @@ import type { Theme } from "../types";
 
 /**
  * Flexbox & Grid utilities (teasim/Master CSS "Flex" + "Grid" groups), in TeaCSS
- * colon syntax: `flex:row`, `justify:center`, `gap:4`, `grid-cols:3`, etc.
+ * colon syntax: `flex:row`, `juc:center`, `gap:4`, `grid-cols:3`, etc.
  *
  * Mirrors teasim's flexbox.ts semantics; teasim's bare-value `flex`→var(--ts-*)
  * convention is not ported (core value semantics only, as with sizing).
@@ -89,9 +89,9 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global(v) })],
 
   // ── justify / align / place ──────────────────────────────────────────────
-  ...makeStaticRules(false, "justify", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),
-  ...makeStaticRules(false, "justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(false, "justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "juc", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),
+  ...makeStaticRules(false, "jui", constants.justifyItemsValues, { property: "justify-items", valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "jus", constants.justifySelfValues, { property: "justify-self", valueMap: flexboxPlaceMap }),
   ...makeStaticRules(false, "align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
   ...makeStaticRules(false, "items", constants.alignItemsValues, { property: "align-items", valueMap: flexboxAlignMap }),
   ...makeStaticRules(false, "self", constants.alignSelfValues, { property: "align-self", valueMap: flexboxAlignMap }),

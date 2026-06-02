@@ -51,7 +51,7 @@
 | `grid-flow-row-dense` | `grid-flow:row-dense` |
 | `auto-cols-fr` / `auto-rows-min` | `auto-cols:fr` / `auto-rows:min` |
 | `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
-| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-center` `justify-between` `justify-items:start` `justify-self:end` |
+| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `juc:center` `juc:between` `jui:start` `jus:end` |
 | `items-center` `content-center` `self-start` | `items-center` `content-center` `self-start`(关键字) |
 | `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |
 
