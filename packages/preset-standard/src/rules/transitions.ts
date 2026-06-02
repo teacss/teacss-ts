@@ -40,8 +40,8 @@ export const transitions: Rule<Theme>[] = [
   [/^property:(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) })],
 
   // duration / delay (theme scale → time handler)
-  [/^duration:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-duration": theme.duration?.[d] ?? h.bracket.cssvar.time(d) }), { autocomplete: "duration:$duration" }],
-  [/^delay:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-delay": theme.duration?.[d] ?? h.bracket.cssvar.time(d) }), { autocomplete: "delay:$duration" }],
+  [/^duration:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-duration": theme.duration?.[d] ?? h.bracket.cssvar.global.time(d) }), { autocomplete: "duration:$duration" }],
+  [/^delay:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-delay": theme.duration?.[d] ?? h.bracket.cssvar.global.time(d) }), { autocomplete: "delay:$duration" }],
 
   // timing-function (theme easing curves → keyword → arbitrary)
   [/^timing:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-timing-function": theme.timing?.[d] ?? h.bracket.cssvar(d) ?? d }), { autocomplete: "timing:$timing" }],

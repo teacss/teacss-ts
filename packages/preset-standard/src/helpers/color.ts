@@ -1,5 +1,5 @@
 import type { RuleContext } from "@teacss/core";
-import { isArbitrary, normalizeArbitraryValue } from "@teacss/core";
+import { isArbitrary } from "@teacss/core";
 import type { Theme } from "../types";
 import { h } from "./index";
 
@@ -32,9 +32,10 @@ export function splitOpacity(value: string): [color: string, opacity?: string] {
  * than bogus raw CSS like `color: red-20`.
  */
 export function resolveColor(color: string, theme: Theme): string | undefined {
-  // arbitrary value `[…]` (#27): strip brackets + expand `_`→space (e.g. `[#fff]`
-  // → `#fff`, `[var(--x)]` → `var(--x)`), the same normalization spacing uses.
-  if (isArbitrary(color)) return normalizeArbitraryValue(color);
+  // arbitrary value `[…]` (#27): strip brackets + expand `_`→space via the shared
+  // bracket handler, so space-separated color syntaxes work (`[oklch(0.7_0.1_200)]`
+  // → `oklch(0.7 0.1 200)`, `[#fff]` → `#fff`, `[var(--x)]` → `var(--x)`).
+  if (isArbitrary(color)) return h.bracket(color);
 
   // css-var shorthand: `$x` → `var(--x)`, `$x,fallback` → `var(--x, fallback)`.
   const cssVar = h.cssvar(color);

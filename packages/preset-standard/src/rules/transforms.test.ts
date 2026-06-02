@@ -46,3 +46,10 @@ describe("transform-box / style / shorthand", () => {
   assertRule("transform:none", ".transform\\:none{transform:none;}");
   assertRule("transform:[rotate(5deg)]", ".transform\\:\\[rotate\\(5deg\\)\\]{transform:rotate(5deg);}");
 });
+
+describe("W3C: translate global keywords (no doubling)", () => {
+  assertRule("translate:inherit", ".translate\\:inherit{translate:inherit;}");
+  assertRule("translate:[inherit]", ".translate\\:\\[inherit\\]{translate:inherit;}");
+  assertRule("transform:inherit", ".transform\\:inherit{transform:inherit;}");
+  assertRule("backface:inherit", ".backface\\:inherit{backface-visibility:inherit;}");
+});

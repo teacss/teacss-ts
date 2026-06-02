@@ -51,11 +51,11 @@ function shadowFromTheme(scale: Record<string, string[]> | undefined, key: strin
 
 export const effects: Rule<Theme>[] = [
   // ── opacity ────────────────────────────────────────────────────────────────
-  [/^op(?:acity)?:(.+)$/, ([, d]) => ({ opacity: h.bracket.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>", "op:<percent>"] }],
+  [/^op(?:acity)?:(.+)$/, ([, d]) => ({ opacity: h.bracket.global.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>", "op:<percent>"] }],
 
   // ── mix-blend-mode ───────────────────────────────────────────────────────
   ...makeStaticRules(false, "mix-blend", constants.mixBlendModeValues, { property: "mix-blend-mode" }),
-  [/^mix-blend:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar(s) })],
+  [/^mix-blend:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) })],
 
   // ── box-shadow ───────────────────────────────────────────────────────────
   ["shadow:none", { "box-shadow": "0 0 #0000" }],
@@ -64,7 +64,7 @@ export const effects: Rule<Theme>[] = [
     ([, d], { theme }: RuleContext<Theme>): CSSObject | undefined => {
       const themed = shadowFromTheme(theme.boxShadow, d);
       if (themed != null) return { "box-shadow": themed };
-      const arb = h.bracket.cssvar(d);
+      const arb = h.bracket.cssvar.global(d);
       if (arb != null) return { "box-shadow": arb };
       // otherwise treat as a shadow color
       return colorHandler("--T-shadow-color")(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
@@ -76,7 +76,7 @@ export const effects: Rule<Theme>[] = [
     ([, d], { theme }: RuleContext<Theme>): CSSObject | undefined => {
       const themed = shadowFromTheme(theme.insetShadow, d);
       if (themed != null) return { "box-shadow": themed };
-      const arb = h.bracket.cssvar(d);
+      const arb = h.bracket.cssvar.global(d);
       if (arb != null) return { "box-shadow": arb };
     },
     { autocomplete: ["inset-shadow:$insetShadow"] },
@@ -89,7 +89,7 @@ export const effects: Rule<Theme>[] = [
     ([, d], { theme }: RuleContext<Theme>): CSSObject | undefined => {
       const themed = shadowFromTheme(theme.textShadow, d);
       if (themed != null) return { "text-shadow": themed };
-      const arb = h.bracket.cssvar(d);
+      const arb = h.bracket.cssvar.global(d);
       if (arb != null) return { "text-shadow": arb };
     },
     { autocomplete: ["text-shadow:$textShadow"] },

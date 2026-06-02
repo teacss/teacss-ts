@@ -26,3 +26,9 @@ describe("animation direction / fill-mode / play-state", () => {
   assertRule("animation-play:paused", ".animation-play\\:paused{animation-play-state:paused;}");
   assertRule("animation-play:running", ".animation-play\\:running{animation-play-state:running;}");
 });
+
+describe("W3C: global keywords", () => {
+  assertRule("animation-direction:inherit", ".animation-direction\\:inherit{animation-direction:inherit;}");
+  assertRule("animation-fill:inherit", ".animation-fill\\:inherit{animation-fill-mode:inherit;}");
+  assertRule("animation-duration:inherit", ".animation-duration\\:inherit{animation-duration:inherit;}");
+});

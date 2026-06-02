@@ -100,3 +100,13 @@ describe("justify / align / place", () => {
   assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
   assertRule("place-self:start", ".place-self\\:start{place-self:start;}");
 });
+
+describe("W3C: global keywords", () => {
+  assertRule("grow:inherit", ".grow\\:inherit{flex-grow:inherit;}");
+  assertRule("basis:inherit", ".basis\\:inherit{flex-basis:inherit;}");
+  assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
+  assertRule("grid-area:inherit", ".grid-area\\:inherit{grid-area:inherit;}");
+  assertRule("justify:inherit", ".justify\\:inherit{justify-content:inherit;}");
+  assertRule("items:inherit", ".items\\:inherit{align-items:inherit;}");
+  assertRule("place-content:inherit", ".place-content\\:inherit{place-content:inherit;}");
+});

@@ -1,4 +1,5 @@
 import type { Rule } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { colorHandler, directionSize, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
@@ -38,8 +39,8 @@ export const scroll: Rule<Theme>[] = [
   ...makeStaticRules("snap-stop", "scroll-snap-stop", constants.scrollSnapStopValues),
 
   // scrollbar: width / gutter / color (thumb).
-  ...makeStaticRules(false, "scrollbar-width", ["auto", "thin", "none"]),
-  ...makeStaticRules(false, "scrollbar-gutter", ["auto", "stable", "both-edges"], { valueMap: { "both-edges": "stable both-edges" } }),
+  ...makeStaticRules(false, "scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
+  ...makeStaticRules(false, "scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
   [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.

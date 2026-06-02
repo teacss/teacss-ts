@@ -47,3 +47,8 @@ describe("divide", () => {
   assertRule("divide-color:red-09", ":where(.divide-color\\:red-09>:not(:last-child)){border-color:var(--color-red-09);}");
   assertRule("divide-style:dashed", ":where(.divide-style\\:dashed>:not(:last-child)){border-style:dashed;}");
 });
+
+describe("W3C: global keywords", () => {
+  assertRule("border-style:inherit", ".border-style\\:inherit{border-style:inherit;}");
+  assertRule("outline-style:inherit", ".outline-style\\:inherit{outline-style:inherit;}");
+});
