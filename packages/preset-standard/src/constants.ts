@@ -71,7 +71,7 @@ export const marginValues = ["auto", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7
 export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerKeywords, "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch"] as const;
 
 // typography
-export const fontFamilyValues = ["sans", "serif", "mono"] as const;
+export const fontFamilyValues = ["sans", "classic", "mono"] as const;
 // W3C <generic-family> keywords (pass through verbatim); `serif` also resolves as a theme key first.
 export const fontFamilyKeywords = ["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "emoji", "math", "fangsong"] as const;
 export const fontWeightValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;

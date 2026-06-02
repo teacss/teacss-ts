@@ -71,11 +71,12 @@ describe("font-weight", () => {
 });
 
 describe("font-family", () => {
-  // theme family keys (resolve to vars)
+  // theme family keys (resolve to vars); `classic` is the serif stack (renamed to free up W3C `serif`)
   assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
-  assertRule("font-family:serif", ".font-family\\:serif{font-family:var(--font-family-serif);}");
+  assertRule("font-family:classic", ".font-family\\:classic{font-family:var(--font-family-classic);}");
   assertRule("font-family:mono", ".font-family\\:mono{font-family:var(--font-family-mono);}");
-  // W3C <generic-family> keywords (non-theme) pass through verbatim
+  // W3C <generic-family> keywords (non-theme) pass through verbatim — `serif` is no longer shadowed
+  assertRule("font-family:serif", ".font-family\\:serif{font-family:serif;}");
   assertRule("font-family:sans-serif", ".font-family\\:sans-serif{font-family:sans-serif;}");
   assertRule("font-family:monospace", ".font-family\\:monospace{font-family:monospace;}");
   assertRule("font-family:cursive", ".font-family\\:cursive{font-family:cursive;}");

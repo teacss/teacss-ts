@@ -6,7 +6,8 @@
 
 export const fontFamily = {
   sans: "ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji'",
-  serif: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif",
+  // `classic` (not `serif`) so the theme key doesn't shadow the W3C `serif` generic family.
+  classic: "ui-serif, Georgia, Cambria, 'Times New Roman', Times, serif",
   mono: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace",
 } satisfies Record<string, string>;
 
