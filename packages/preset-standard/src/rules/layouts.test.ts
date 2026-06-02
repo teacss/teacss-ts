@@ -108,6 +108,9 @@ describe("box-sizing", () => {
   assertRule("box-sizing:inherit", ".box-sizing\\:inherit{box-sizing:inherit;}");
   // invalid → no output
   assertRule("box-sizing:foo", "");
+  // bare `border-box` / `content-box` set box-sizing directly (no prefix)
+  assertRule("border-box", ".border-box{box-sizing:border-box;}");
+  assertRule("content-box", ".content-box{box-sizing:content-box;}");
 });
 
 describe("display", () => {

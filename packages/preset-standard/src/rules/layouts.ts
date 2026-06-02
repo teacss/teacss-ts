@@ -58,6 +58,9 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules(["break-inside"], { values: constants.breakInsideValues }),
   ...makeStaticRules(["box-decoration-break", "box-decoration"], { property: "box-decoration-break", values: constants.boxDecorationValues }),
   ...makeStaticRules(["box-sizing"], { property: "box-sizing", values: constants.boxSizingValues, valueMap: { border: "border-box", content: "content-box" } }),
+  // bare `border-box` / `content-box` also set box-sizing directly.
+  ["border-box", { "box-sizing": "border-box" }],
+  ["content-box", { "box-sizing": "content-box" }],
   ...makeStaticRules(["display"], { values: constants.displayValues, valueMap: { hidden: "none" } }),
   ...makeStaticRules(["float"], { values: constants.floatValues, valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules(["clear"], { values: constants.clearValues, valueMap: { start: "inline-start", end: "inline-end" } }),
