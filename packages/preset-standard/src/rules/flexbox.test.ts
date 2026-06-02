@@ -1,6 +1,21 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
+// Assert `<prefix>:<value>` → expected CSS for every prefix (short form + full-name alias),
+// so the alias is covered exhaustively alongside the short form.
+// `decl` is the declaration body (e.g. "justify-content:center;"), or null when the value is invalid.
+function eachPrefix(prefixes: readonly string[], cases: ReadonlyArray<readonly [string, string | null]>) {
+  for (const [value, decl] of cases) {
+    for (const prefix of prefixes) {
+      assertRule(`${prefix}:${value}`, decl === null ? "" : `.${prefix}\\:${value}{${decl}}`);
+    }
+  }
+}
+
+// The five CSS-wide keywords, which every alignment property accepts and passes through verbatim.
+const globals = (prop: string): ReadonlyArray<readonly [string, string]> =>
+  (["inherit", "initial", "revert", "revert-layer", "unset"] as const).map((g) => [g, `${prop}:${g};`]);
+
 describe("flex shorthand", () => {
   assertRule("flex:1", ".flex\\:1{flex:1 1 0%;}");
   assertRule("flex:auto", ".flex\\:auto{flex:1 1 auto;}");
@@ -92,182 +107,140 @@ describe("grid-area", () => {
 });
 
 // ── Alignment ─────────────────────────────────────────────────────────────────
-// One block per property: short prefix is primary, full property name is an alias.
-// content/items/self of `justify`+`align` map start/end → flex-start/flex-end (align map);
-// `justify-items`/`justify-self` and all `place-*` keep start/end (place map).
-// Every value in the property's set is asserted, including all five global keywords.
+// One block per property; every value is asserted for BOTH the short prefix and the
+// full-name alias (via eachPrefix), including all five global keywords and negatives.
+// justify-content + all align-* use the align map (start/end → flex-start/flex-end);
+// justify-items/justify-self and all place-* keep start/end (place map).
 
-describe("justify-content (juc)", () => {
-  assertRule("juc:center", ".juc\\:center{justify-content:center;}");
-  assertRule("juc:center-safe", ".juc\\:center-safe{justify-content:safe center;}");
-  assertRule("juc:start", ".juc\\:start{justify-content:flex-start;}");
-  assertRule("juc:end", ".juc\\:end{justify-content:flex-end;}");
-  assertRule("juc:end-safe", ".juc\\:end-safe{justify-content:safe flex-end;}");
-  assertRule("juc:normal", ".juc\\:normal{justify-content:normal;}");
-  assertRule("juc:between", ".juc\\:between{justify-content:space-between;}");
-  assertRule("juc:around", ".juc\\:around{justify-content:space-around;}");
-  assertRule("juc:evenly", ".juc\\:evenly{justify-content:space-evenly;}");
-  assertRule("juc:stretch", ".juc\\:stretch{justify-content:stretch;}");
-  // W3C: baseline is an align-content value, not valid for justify-content.
-  assertRule("juc:baseline", "");
-  assertRule("juc:inherit", ".juc\\:inherit{justify-content:inherit;}");
-  assertRule("juc:initial", ".juc\\:initial{justify-content:initial;}");
-  assertRule("juc:revert", ".juc\\:revert{justify-content:revert;}");
-  assertRule("juc:revert-layer", ".juc\\:revert-layer{justify-content:revert-layer;}");
-  assertRule("juc:unset", ".juc\\:unset{justify-content:unset;}");
-  // full-name alias
-  assertRule("justify-content:start", ".justify-content\\:start{justify-content:flex-start;}");
-  assertRule("justify-content:baseline", "");
+describe("justify-content (juc / justify-content)", () => {
+  eachPrefix(["juc", "justify-content"], [
+    ["center", "justify-content:center;"],
+    ["center-safe", "justify-content:safe center;"],
+    ["start", "justify-content:flex-start;"],
+    ["end", "justify-content:flex-end;"],
+    ["end-safe", "justify-content:safe flex-end;"],
+    ["normal", "justify-content:normal;"],
+    ["between", "justify-content:space-between;"],
+    ["around", "justify-content:space-around;"],
+    ["evenly", "justify-content:space-evenly;"],
+    ["stretch", "justify-content:stretch;"],
+    ["baseline", null], // W3C: baseline is an align-content value, invalid for justify-content
+    ...globals("justify-content"),
+  ]);
 });
 
-describe("justify-items (jui)", () => {
-  assertRule("jui:center", ".jui\\:center{justify-items:center;}");
-  assertRule("jui:center-safe", ".jui\\:center-safe{justify-items:safe center;}");
-  assertRule("jui:start", ".jui\\:start{justify-items:start;}");
-  assertRule("jui:end", ".jui\\:end{justify-items:end;}");
-  assertRule("jui:end-safe", ".jui\\:end-safe{justify-items:safe end;}");
-  assertRule("jui:normal", ".jui\\:normal{justify-items:normal;}");
-  assertRule("jui:stretch", ".jui\\:stretch{justify-items:stretch;}");
-  assertRule("jui:inherit", ".jui\\:inherit{justify-items:inherit;}");
-  assertRule("jui:initial", ".jui\\:initial{justify-items:initial;}");
-  assertRule("jui:revert", ".jui\\:revert{justify-items:revert;}");
-  assertRule("jui:revert-layer", ".jui\\:revert-layer{justify-items:revert-layer;}");
-  assertRule("jui:unset", ".jui\\:unset{justify-items:unset;}");
-  // full-name alias
-  assertRule("justify-items:end-safe", ".justify-items\\:end-safe{justify-items:safe end;}");
+describe("justify-items (jui / justify-items)", () => {
+  eachPrefix(["jui", "justify-items"], [
+    ["center", "justify-items:center;"],
+    ["center-safe", "justify-items:safe center;"],
+    ["start", "justify-items:start;"],
+    ["end", "justify-items:end;"],
+    ["end-safe", "justify-items:safe end;"],
+    ["normal", "justify-items:normal;"],
+    ["stretch", "justify-items:stretch;"],
+    ...globals("justify-items"),
+  ]);
 });
 
-describe("justify-self (jus)", () => {
-  assertRule("jus:auto", ".jus\\:auto{justify-self:auto;}");
-  assertRule("jus:center", ".jus\\:center{justify-self:center;}");
-  assertRule("jus:center-safe", ".jus\\:center-safe{justify-self:safe center;}");
-  assertRule("jus:start", ".jus\\:start{justify-self:start;}");
-  assertRule("jus:end", ".jus\\:end{justify-self:end;}");
-  assertRule("jus:end-safe", ".jus\\:end-safe{justify-self:safe end;}");
-  assertRule("jus:stretch", ".jus\\:stretch{justify-self:stretch;}");
-  assertRule("jus:inherit", ".jus\\:inherit{justify-self:inherit;}");
-  assertRule("jus:initial", ".jus\\:initial{justify-self:initial;}");
-  assertRule("jus:revert", ".jus\\:revert{justify-self:revert;}");
-  assertRule("jus:revert-layer", ".jus\\:revert-layer{justify-self:revert-layer;}");
-  assertRule("jus:unset", ".jus\\:unset{justify-self:unset;}");
-  // full-name alias
-  assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
+describe("justify-self (jus / justify-self)", () => {
+  eachPrefix(["jus", "justify-self"], [
+    ["auto", "justify-self:auto;"],
+    ["center", "justify-self:center;"],
+    ["center-safe", "justify-self:safe center;"],
+    ["start", "justify-self:start;"],
+    ["end", "justify-self:end;"],
+    ["end-safe", "justify-self:safe end;"],
+    ["stretch", "justify-self:stretch;"],
+    ...globals("justify-self"),
+  ]);
 });
 
-describe("align-content (alc)", () => {
-  assertRule("alc:center", ".alc\\:center{align-content:center;}");
-  assertRule("alc:start", ".alc\\:start{align-content:flex-start;}");
-  assertRule("alc:end", ".alc\\:end{align-content:flex-end;}");
-  assertRule("alc:normal", ".alc\\:normal{align-content:normal;}");
-  assertRule("alc:between", ".alc\\:between{align-content:space-between;}");
-  assertRule("alc:around", ".alc\\:around{align-content:space-around;}");
-  assertRule("alc:evenly", ".alc\\:evenly{align-content:space-evenly;}");
-  // W3C: baseline IS valid for align-content (unlike justify-content).
-  assertRule("alc:baseline", ".alc\\:baseline{align-content:baseline;}");
-  assertRule("alc:stretch", ".alc\\:stretch{align-content:stretch;}");
-  assertRule("alc:inherit", ".alc\\:inherit{align-content:inherit;}");
-  assertRule("alc:initial", ".alc\\:initial{align-content:initial;}");
-  assertRule("alc:revert", ".alc\\:revert{align-content:revert;}");
-  assertRule("alc:revert-layer", ".alc\\:revert-layer{align-content:revert-layer;}");
-  assertRule("alc:unset", ".alc\\:unset{align-content:unset;}");
-  // full-name alias
-  assertRule("align-content:baseline", ".align-content\\:baseline{align-content:baseline;}");
+describe("align-content (alc / align-content)", () => {
+  eachPrefix(["alc", "align-content"], [
+    ["center", "align-content:center;"],
+    ["start", "align-content:flex-start;"],
+    ["end", "align-content:flex-end;"],
+    ["normal", "align-content:normal;"],
+    ["between", "align-content:space-between;"],
+    ["around", "align-content:space-around;"],
+    ["evenly", "align-content:space-evenly;"],
+    ["baseline", "align-content:baseline;"], // W3C: baseline IS valid for align-content
+    ["stretch", "align-content:stretch;"],
+    ...globals("align-content"),
+  ]);
 });
 
-describe("align-items (ali)", () => {
-  assertRule("ali:center", ".ali\\:center{align-items:center;}");
-  assertRule("ali:center-safe", ".ali\\:center-safe{align-items:safe center;}");
-  assertRule("ali:start", ".ali\\:start{align-items:flex-start;}");
-  assertRule("ali:end", ".ali\\:end{align-items:flex-end;}");
-  assertRule("ali:end-safe", ".ali\\:end-safe{align-items:safe flex-end;}");
-  assertRule("ali:baseline", ".ali\\:baseline{align-items:baseline;}");
-  assertRule("ali:baseline-last", ".ali\\:baseline-last{align-items:last baseline;}");
-  assertRule("ali:stretch", ".ali\\:stretch{align-items:stretch;}");
-  assertRule("ali:inherit", ".ali\\:inherit{align-items:inherit;}");
-  assertRule("ali:initial", ".ali\\:initial{align-items:initial;}");
-  assertRule("ali:revert", ".ali\\:revert{align-items:revert;}");
-  assertRule("ali:revert-layer", ".ali\\:revert-layer{align-items:revert-layer;}");
-  assertRule("ali:unset", ".ali\\:unset{align-items:unset;}");
-  // full-name alias
-  assertRule("align-items:baseline-last", ".align-items\\:baseline-last{align-items:last baseline;}");
+describe("align-items (ali / align-items)", () => {
+  eachPrefix(["ali", "align-items"], [
+    ["center", "align-items:center;"],
+    ["center-safe", "align-items:safe center;"],
+    ["start", "align-items:flex-start;"],
+    ["end", "align-items:flex-end;"],
+    ["end-safe", "align-items:safe flex-end;"],
+    ["baseline", "align-items:baseline;"],
+    ["baseline-last", "align-items:last baseline;"],
+    ["stretch", "align-items:stretch;"],
+    ...globals("align-items"),
+  ]);
   // legacy `items:` prefix removed in favour of ali:
   assertRule("items:center", "");
 });
 
-describe("align-self (als)", () => {
-  assertRule("als:auto", ".als\\:auto{align-self:auto;}");
-  assertRule("als:center", ".als\\:center{align-self:center;}");
-  assertRule("als:center-safe", ".als\\:center-safe{align-self:safe center;}");
-  assertRule("als:start", ".als\\:start{align-self:flex-start;}");
-  assertRule("als:end", ".als\\:end{align-self:flex-end;}");
-  assertRule("als:end-safe", ".als\\:end-safe{align-self:safe flex-end;}");
-  assertRule("als:baseline", ".als\\:baseline{align-self:baseline;}");
-  assertRule("als:baseline-last", ".als\\:baseline-last{align-self:last baseline;}");
-  assertRule("als:stretch", ".als\\:stretch{align-self:stretch;}");
-  assertRule("als:inherit", ".als\\:inherit{align-self:inherit;}");
-  assertRule("als:initial", ".als\\:initial{align-self:initial;}");
-  assertRule("als:revert", ".als\\:revert{align-self:revert;}");
-  assertRule("als:revert-layer", ".als\\:revert-layer{align-self:revert-layer;}");
-  assertRule("als:unset", ".als\\:unset{align-self:unset;}");
-  // full-name alias
-  assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
+describe("align-self (als / align-self)", () => {
+  eachPrefix(["als", "align-self"], [
+    ["auto", "align-self:auto;"],
+    ["center", "align-self:center;"],
+    ["center-safe", "align-self:safe center;"],
+    ["start", "align-self:flex-start;"],
+    ["end", "align-self:flex-end;"],
+    ["end-safe", "align-self:safe flex-end;"],
+    ["baseline", "align-self:baseline;"],
+    ["baseline-last", "align-self:last baseline;"],
+    ["stretch", "align-self:stretch;"],
+    ...globals("align-self"),
+  ]);
   // legacy `self:` prefix removed in favour of als:
   assertRule("self:end", "");
 });
 
-describe("place-content (plc)", () => {
-  assertRule("plc:center", ".plc\\:center{place-content:center;}");
-  assertRule("plc:center-safe", ".plc\\:center-safe{place-content:safe center;}");
-  assertRule("plc:start", ".plc\\:start{place-content:start;}");
-  assertRule("plc:end", ".plc\\:end{place-content:end;}");
-  assertRule("plc:end-safe", ".plc\\:end-safe{place-content:safe end;}");
-  assertRule("plc:between", ".plc\\:between{place-content:space-between;}");
-  assertRule("plc:around", ".plc\\:around{place-content:space-around;}");
-  assertRule("plc:evenly", ".plc\\:evenly{place-content:space-evenly;}");
-  assertRule("plc:stretch", ".plc\\:stretch{place-content:stretch;}");
-  // W3C: single `baseline` is invalid for place-content (justify-content rejects it).
-  assertRule("plc:baseline", "");
-  assertRule("plc:inherit", ".plc\\:inherit{place-content:inherit;}");
-  assertRule("plc:initial", ".plc\\:initial{place-content:initial;}");
-  assertRule("plc:revert", ".plc\\:revert{place-content:revert;}");
-  assertRule("plc:revert-layer", ".plc\\:revert-layer{place-content:revert-layer;}");
-  assertRule("plc:unset", ".plc\\:unset{place-content:unset;}");
-  // full-name alias
-  assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
-  assertRule("place-content:baseline", "");
+describe("place-content (plc / place-content)", () => {
+  eachPrefix(["plc", "place-content"], [
+    ["center", "place-content:center;"],
+    ["center-safe", "place-content:safe center;"],
+    ["start", "place-content:start;"],
+    ["end", "place-content:end;"],
+    ["end-safe", "place-content:safe end;"],
+    ["between", "place-content:space-between;"],
+    ["around", "place-content:space-around;"],
+    ["evenly", "place-content:space-evenly;"],
+    ["stretch", "place-content:stretch;"],
+    ["baseline", null], // W3C: single baseline invalid for place-content (justify-content rejects it)
+    ...globals("place-content"),
+  ]);
 });
 
-describe("place-items (pli)", () => {
-  assertRule("pli:center", ".pli\\:center{place-items:center;}");
-  assertRule("pli:center-safe", ".pli\\:center-safe{place-items:safe center;}");
-  assertRule("pli:start", ".pli\\:start{place-items:start;}");
-  assertRule("pli:end", ".pli\\:end{place-items:end;}");
-  assertRule("pli:end-safe", ".pli\\:end-safe{place-items:safe end;}");
-  // place-items: single `baseline` is valid (both align-items and justify-items accept it).
-  assertRule("pli:baseline", ".pli\\:baseline{place-items:baseline;}");
-  assertRule("pli:stretch", ".pli\\:stretch{place-items:stretch;}");
-  assertRule("pli:inherit", ".pli\\:inherit{place-items:inherit;}");
-  assertRule("pli:initial", ".pli\\:initial{place-items:initial;}");
-  assertRule("pli:revert", ".pli\\:revert{place-items:revert;}");
-  assertRule("pli:revert-layer", ".pli\\:revert-layer{place-items:revert-layer;}");
-  assertRule("pli:unset", ".pli\\:unset{place-items:unset;}");
-  // full-name alias
-  assertRule("place-items:baseline", ".place-items\\:baseline{place-items:baseline;}");
+describe("place-items (pli / place-items)", () => {
+  eachPrefix(["pli", "place-items"], [
+    ["center", "place-items:center;"],
+    ["center-safe", "place-items:safe center;"],
+    ["start", "place-items:start;"],
+    ["end", "place-items:end;"],
+    ["end-safe", "place-items:safe end;"],
+    ["baseline", "place-items:baseline;"], // valid: both align-items and justify-items accept it
+    ["stretch", "place-items:stretch;"],
+    ...globals("place-items"),
+  ]);
 });
 
-describe("place-self (pls)", () => {
-  assertRule("pls:auto", ".pls\\:auto{place-self:auto;}");
-  assertRule("pls:center", ".pls\\:center{place-self:center;}");
-  assertRule("pls:center-safe", ".pls\\:center-safe{place-self:safe center;}");
-  assertRule("pls:start", ".pls\\:start{place-self:start;}");
-  assertRule("pls:end", ".pls\\:end{place-self:end;}");
-  assertRule("pls:end-safe", ".pls\\:end-safe{place-self:safe end;}");
-  assertRule("pls:stretch", ".pls\\:stretch{place-self:stretch;}");
-  assertRule("pls:inherit", ".pls\\:inherit{place-self:inherit;}");
-  assertRule("pls:initial", ".pls\\:initial{place-self:initial;}");
-  assertRule("pls:revert", ".pls\\:revert{place-self:revert;}");
-  assertRule("pls:revert-layer", ".pls\\:revert-layer{place-self:revert-layer;}");
-  assertRule("pls:unset", ".pls\\:unset{place-self:unset;}");
-  // full-name alias
-  assertRule("place-self:auto", ".place-self\\:auto{place-self:auto;}");
+describe("place-self (pls / place-self)", () => {
+  eachPrefix(["pls", "place-self"], [
+    ["auto", "place-self:auto;"],
+    ["center", "place-self:center;"],
+    ["center-safe", "place-self:safe center;"],
+    ["start", "place-self:start;"],
+    ["end", "place-self:end;"],
+    ["end-safe", "place-self:safe end;"],
+    ["stretch", "place-self:stretch;"],
+    ...globals("place-self"),
+  ]);
 });
