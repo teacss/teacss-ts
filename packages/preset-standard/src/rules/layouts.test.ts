@@ -73,9 +73,16 @@ describe("break-after (CSS Fragmentation L4 full value set)", () => {
   assertRule("break-after:inherit", ".break-after\\:inherit{break-after:inherit;}");
 });
 
-describe("break-inside", () => {
+describe("break-inside (CSS Fragmentation L4 full value set)", () => {
+  assertRule("break-inside:auto", ".break-inside\\:auto{break-inside:auto;}");
   assertRule("break-inside:avoid", ".break-inside\\:avoid{break-inside:avoid;}");
   assertRule("break-inside:avoid-page", ".break-inside\\:avoid-page{break-inside:avoid-page;}");
+  assertRule("break-inside:avoid-column", ".break-inside\\:avoid-column{break-inside:avoid-column;}");
+  assertRule("break-inside:avoid-region", ".break-inside\\:avoid-region{break-inside:avoid-region;}");
+  // global keyword
+  assertRule("break-inside:inherit", ".break-inside\\:inherit{break-inside:inherit;}");
+  // not a break-inside value (page/column/left/right are break-before/after only) → no output
+  assertRule("break-inside:page", "");
 });
 
 describe("box-decoration-break", () => {
