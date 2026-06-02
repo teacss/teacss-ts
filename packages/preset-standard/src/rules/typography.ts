@@ -14,6 +14,8 @@ import type { Theme } from "../types";
  */
 // W3C font-size keywords (absolute-/relative-size) that pass through verbatim.
 const fontSizeKeywordSet = new Set<string>(constants.fontSizeKeywords);
+// W3C font-weight keywords that pass through verbatim.
+const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 
 export const typography: Rule<Theme>[] = [
   // ── font ─────────────────────────────────────────────────────────────────
@@ -25,7 +27,8 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
   // `font-size:` + the `font:<size>` shorthand — theme font-size key, W3C size keyword, else raw length.
   [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
-  [/^font-weight:(.+)$/, ([, s]) => ({ "font-weight": h.bracket.global.number.cssvar(s) })],
+  // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global (mirrors font-size:).
+  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "font-weight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }), { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
   [/^font-family:(.+)$/, ([, s]) => ({ "font-family": h.bracket.cssvar.global(s) })],
 
   // ── text: align / transform / wrap / overflow / orientation ──────────────

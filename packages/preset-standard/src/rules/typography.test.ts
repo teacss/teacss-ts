@@ -47,6 +47,29 @@ describe("font-size", () => {
   assertRule("font-size:unset", ".font-size\\:unset{font-size:unset;}");
 });
 
+describe("font-weight", () => {
+  // theme weight keys (resolve to vars, like font-size theme keys)
+  assertRule("font-weight:thin", ".font-weight\\:thin{font-weight:var(--font-weight-thin);}");
+  assertRule("font-weight:light", ".font-weight\\:light{font-weight:var(--font-weight-light);}");
+  assertRule("font-weight:regular", ".font-weight\\:regular{font-weight:var(--font-weight-regular);}");
+  assertRule("font-weight:medium", ".font-weight\\:medium{font-weight:var(--font-weight-medium);}");
+  assertRule("font-weight:bold", ".font-weight\\:bold{font-weight:var(--font-weight-bold);}");
+  // W3C keywords (non-theme) pass through verbatim
+  assertRule("font-weight:normal", ".font-weight\\:normal{font-weight:normal;}");
+  assertRule("font-weight:bolder", ".font-weight\\:bolder{font-weight:bolder;}");
+  assertRule("font-weight:lighter", ".font-weight\\:lighter{font-weight:lighter;}");
+  // <number> + arbitrary + css-var
+  assertRule("font-weight:600", ".font-weight\\:600{font-weight:600;}");
+  assertRule("font-weight:[350]", ".font-weight\\:\\[350\\]{font-weight:350;}");
+  assertRule("font-weight:$x", ".font-weight\\:\\$x{font-weight:var(--x);}");
+  // global keywords
+  assertRule("font-weight:inherit", ".font-weight\\:inherit{font-weight:inherit;}");
+  assertRule("font-weight:initial", ".font-weight\\:initial{font-weight:initial;}");
+  assertRule("font-weight:revert", ".font-weight\\:revert{font-weight:revert;}");
+  assertRule("font-weight:revert-layer", ".font-weight\\:revert-layer{font-weight:revert-layer;}");
+  assertRule("font-weight:unset", ".font-weight\\:unset{font-weight:unset;}");
+});
+
 describe("text align / transform / wrap / overflow / orientation", () => {
   assertRule("text:center", ".text\\:center{text-align:center;}");
   assertRule("text:left", ".text\\:left{text-align:left;}");
