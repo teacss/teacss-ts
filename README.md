@@ -112,15 +112,15 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `grid-auto-columns`
 - [x] `grid-auto-rows`
 - [x] `grid-area`
-- [x] `justify-content`(`juc`)
-- [x] `justify-items`(`jui`)
-- [x] `justify-self`(`jus`)
-- [x] `align-content`(`alc`)
-- [x] `align-items`(`ali`)
-- [x] `align-self`(`als`)
-- [x] `place-content`(`plc`)
-- [x] `place-items`(`pli`)
-- [x] `place-self`(`pls`)
+- [x] `justify-content`(`justify-c`)
+- [x] `justify-items`(`justify-i`)
+- [x] `justify-self`(`justify-s`)
+- [x] `align-content`(`align-c`)
+- [x] `align-items`(`align-i`)
+- [x] `align-self`(`align-s`)
+- [x] `place-content`(`place-c`)
+- [x] `place-items`(`place-i`)
+- [x] `place-self`(`place-s`)
 
 ### fonts.ts
 - [x] `font-style`
