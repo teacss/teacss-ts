@@ -72,9 +72,22 @@ describe("text-wrap (text-wrap / text)", () => {
   assertRule("text-wrap:unset", ".text-wrap\\:unset{text-wrap:unset;}");
 });
 
-describe("text overflow / orientation", () => {
+describe("text-overflow (text-overflow / text)", () => {
+  // full prefix — W3C clip | ellipsis (+ TeaCSS `truncate`→`ellipsis`)
+  assertRule("text-overflow:clip", ".text-overflow\\:clip{text-overflow:clip;}");
+  assertRule("text-overflow:ellipsis", ".text-overflow\\:ellipsis{text-overflow:ellipsis;}");
+  assertRule("text-overflow:truncate", ".text-overflow\\:truncate{text-overflow:ellipsis;}");
+  // abbrev `text:`
+  assertRule("text:clip", ".text\\:clip{text-overflow:clip;}");
   assertRule("text:ellipsis", ".text\\:ellipsis{text-overflow:ellipsis;}");
   assertRule("text:truncate", ".text\\:truncate{text-overflow:ellipsis;}");
+  // <string> / globals / css-var via the full prefix
+  assertRule("text-overflow:$x", ".text-overflow\\:\\$x{text-overflow:var(--x);}");
+  assertRule("text-overflow:inherit", ".text-overflow\\:inherit{text-overflow:inherit;}");
+  assertRule("text-overflow:unset", ".text-overflow\\:unset{text-overflow:unset;}");
+});
+
+describe("text-orientation", () => {
   assertRule("text:mixed", ".text\\:mixed{text-orientation:mixed;}");
 });
 
