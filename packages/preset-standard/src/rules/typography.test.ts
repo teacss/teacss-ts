@@ -114,6 +114,53 @@ describe("font-style", () => {
   assertRule("font-style:unset", ".font-style\\:unset{font-style:unset;}");
 });
 
+describe("font-stretch", () => {
+  // W3C: normal | <percentage> | *-condensed | *-expanded
+  assertRule("font-stretch:normal", ".font-stretch\\:normal{font-stretch:normal;}");
+  assertRule("font-stretch:ultra-condensed", ".font-stretch\\:ultra-condensed{font-stretch:ultra-condensed;}");
+  assertRule("font-stretch:extra-condensed", ".font-stretch\\:extra-condensed{font-stretch:extra-condensed;}");
+  assertRule("font-stretch:condensed", ".font-stretch\\:condensed{font-stretch:condensed;}");
+  assertRule("font-stretch:semi-condensed", ".font-stretch\\:semi-condensed{font-stretch:semi-condensed;}");
+  assertRule("font-stretch:semi-expanded", ".font-stretch\\:semi-expanded{font-stretch:semi-expanded;}");
+  assertRule("font-stretch:expanded", ".font-stretch\\:expanded{font-stretch:expanded;}");
+  assertRule("font-stretch:extra-expanded", ".font-stretch\\:extra-expanded{font-stretch:extra-expanded;}");
+  assertRule("font-stretch:ultra-expanded", ".font-stretch\\:ultra-expanded{font-stretch:ultra-expanded;}");
+  assertRule("font-stretch:[75%]", ".font-stretch\\:\\[75\\%\\]{font-stretch:75%;}"); // <percentage> via arbitrary
+  assertRule("font-stretch:$x", ".font-stretch\\:\\$x{font-stretch:var(--x);}");
+  assertRule("font-stretch:inherit", ".font-stretch\\:inherit{font-stretch:inherit;}");
+  assertRule("font-stretch:unset", ".font-stretch\\:unset{font-stretch:unset;}");
+});
+
+describe("font-synthesis", () => {
+  // W3C: none | [ weight || style || small-caps || position ]
+  assertRule("font-synthesis:none", ".font-synthesis\\:none{font-synthesis:none;}");
+  assertRule("font-synthesis:weight", ".font-synthesis\\:weight{font-synthesis:weight;}");
+  assertRule("font-synthesis:style", ".font-synthesis\\:style{font-synthesis:style;}");
+  assertRule("font-synthesis:small-caps", ".font-synthesis\\:small-caps{font-synthesis:small-caps;}");
+  assertRule("font-synthesis:position", ".font-synthesis\\:position{font-synthesis:position;}");
+  assertRule("font-synthesis:[weight_style]", ".font-synthesis\\:\\[weight_style\\]{font-synthesis:weight style;}"); // combination via arbitrary
+  assertRule("font-synthesis:$x", ".font-synthesis\\:\\$x{font-synthesis:var(--x);}");
+  assertRule("font-synthesis:inherit", ".font-synthesis\\:inherit{font-synthesis:inherit;}");
+  assertRule("font-synthesis:unset", ".font-synthesis\\:unset{font-synthesis:unset;}");
+});
+
+describe("font-variant-numeric", () => {
+  // teasim `-nums` naming: normal-nums→normal, ordinal-nums→ordinal, rest as-is
+  assertRule("font-variant-numeric:normal-nums", ".font-variant-numeric\\:normal-nums{font-variant-numeric:normal;}");
+  assertRule("font-variant-numeric:ordinal-nums", ".font-variant-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
+  assertRule("font-variant-numeric:slashed-zero", ".font-variant-numeric\\:slashed-zero{font-variant-numeric:slashed-zero;}");
+  assertRule("font-variant-numeric:lining-nums", ".font-variant-numeric\\:lining-nums{font-variant-numeric:lining-nums;}");
+  assertRule("font-variant-numeric:oldstyle-nums", ".font-variant-numeric\\:oldstyle-nums{font-variant-numeric:oldstyle-nums;}");
+  assertRule("font-variant-numeric:proportional-nums", ".font-variant-numeric\\:proportional-nums{font-variant-numeric:proportional-nums;}");
+  assertRule("font-variant-numeric:tabular-nums", ".font-variant-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
+  assertRule("font-variant-numeric:diagonal-fractions", ".font-variant-numeric\\:diagonal-fractions{font-variant-numeric:diagonal-fractions;}");
+  assertRule("font-variant-numeric:stacked-fractions", ".font-variant-numeric\\:stacked-fractions{font-variant-numeric:stacked-fractions;}");
+  assertRule("font-variant-numeric:[lining-nums_tabular-nums]", ".font-variant-numeric\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}"); // combination via arbitrary
+  assertRule("font-variant-numeric:$x", ".font-variant-numeric\\:\\$x{font-variant-numeric:var(--x);}");
+  assertRule("font-variant-numeric:inherit", ".font-variant-numeric\\:inherit{font-variant-numeric:inherit;}");
+  assertRule("font-variant-numeric:unset", ".font-variant-numeric\\:unset{font-variant-numeric:unset;}");
+});
+
 describe("text align / transform / wrap / overflow / orientation", () => {
   assertRule("text:center", ".text\\:center{text-align:center;}");
   assertRule("text:left", ".text\\:left{text-align:left;}");
@@ -188,7 +235,6 @@ describe("W3C: global keywords + values", () => {
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
   assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
   assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
-  assertRule("font-stretch:inherit", ".font-stretch\\:inherit{font-stretch:inherit;}");
   // CSS Text L4 keyword values (via the `text:` prefix)
   assertRule("text:justify-all", ".text\\:justify-all{text-align:justify-all;}");
   assertRule("text:full-width", ".text\\:full-width{text-transform:full-width;}");
