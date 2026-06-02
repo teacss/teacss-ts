@@ -140,6 +140,12 @@ describe("float", () => {
   assertRule("float:none", ".float\\:none{float:none;}");
   assertRule("float:start", ".float\\:start{float:inline-start;}");
   assertRule("float:end", ".float\\:end{float:inline-end;}");
+  // literal logical values (pass through) + global keyword
+  assertRule("float:inline-start", ".float\\:inline-start{float:inline-start;}");
+  assertRule("float:inline-end", ".float\\:inline-end{float:inline-end;}");
+  assertRule("float:inherit", ".float\\:inherit{float:inherit;}");
+  // invalid → no output
+  assertRule("float:foo", "");
 });
 
 describe("clear", () => {
