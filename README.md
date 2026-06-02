@@ -104,9 +104,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `grid-auto-flow`(`grid-flow`)
 - [ ] `grid-auto-columns` / `-rows`
 - [ ] `grid-area`
-- [ ] `justify-content`(`juc`)
-- [ ] `justify-items`(`jui`)
-- [ ] `justify-self`(`jus`)
+- [x] `justify-content`(`juc`)
+- [x] `justify-items`(`jui`)
+- [x] `justify-self`(`jus`)
 - [ ] `align-content`(`alc`)
 - [ ] `align-items`(`ali`)
 - [ ] `align-self`(`als`)
