@@ -5,7 +5,7 @@ import type { Theme } from "../types";
 
 /**
  * Flexbox & Grid utilities (teasim/Master CSS "Flex" + "Grid" groups), in TeaCSS
- * colon syntax: `flex:row`, `juc:center`, `gap:4`, `grid-cols:3`, etc.
+ * colon syntax: `flex-direction:row`, `juc:center`, `gap:4`, `grid-cols:3`, etc.
  *
  * Mirrors teasim's flexbox.ts semantics; teasim's bare-value `flex`→var(--ts-*)
  * convention is not ported (core value semantics only, as with sizing).
@@ -27,9 +27,12 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:auto", { flex: "1 1 auto" }],
   ["flex:initial", { flex: "0 1 auto" }],
   ["flex:none", { flex: "none" }],
-  // flex-direction / flex-wrap (compound keywords)
-  ...makeStaticRules("flex", constants.flexDirectionValues, { property: "flex-direction" }),
-  ...makeStaticRules("flex", constants.flexWrapValues, { property: "flex-wrap" }),
+  // flex-direction: colon `flex-direction:row` + bare convenience `flex-row` / `flex-row-reverse` / `flex-column` / `flex-column-reverse`
+  ...makeStaticRules("flex-direction", constants.flexDirectionValues),
+  ...constants.flexDirectionValues.map((v): Rule<Theme> => [`flex-${v}`, { "flex-direction": v }]),
+  // flex-wrap: colon `flex-wrap:nowrap` + bare convenience `flex-wrap` / `flex-nowrap` / `flex-wrap-reverse`
+  ...makeStaticRules("flex-wrap", constants.flexWrapValues),
+  ...constants.flexWrapValues.map((v): Rule<Theme> => [`flex-${v}`, { "flex-wrap": v }]),
   // flex:<number> / flex:[…] / flex:$x
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 

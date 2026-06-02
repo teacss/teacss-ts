@@ -15,14 +15,32 @@ describe("flex shorthand", () => {
   assertRule("flex:foo", "");
 });
 
-describe("flex-direction / flex-wrap", () => {
-  assertRule("flex:row", ".flex\\:row{flex-direction:row;}");
-  assertRule("flex:row-reverse", ".flex\\:row-reverse{flex-direction:row-reverse;}");
-  assertRule("flex:column", ".flex\\:column{flex-direction:column;}");
-  assertRule("flex:column-reverse", ".flex\\:column-reverse{flex-direction:column-reverse;}");
-  assertRule("flex:wrap", ".flex\\:wrap{flex-wrap:wrap;}");
-  assertRule("flex:nowrap", ".flex\\:nowrap{flex-wrap:nowrap;}");
-  assertRule("flex:wrap-reverse", ".flex\\:wrap-reverse{flex-wrap:wrap-reverse;}");
+describe("flex-direction", () => {
+  // colon syntax, full property name
+  assertRule("flex-direction:row", ".flex-direction\\:row{flex-direction:row;}");
+  assertRule("flex-direction:row-reverse", ".flex-direction\\:row-reverse{flex-direction:row-reverse;}");
+  assertRule("flex-direction:column", ".flex-direction\\:column{flex-direction:column;}");
+  assertRule("flex-direction:column-reverse", ".flex-direction\\:column-reverse{flex-direction:column-reverse;}");
+  // bare convenience shortcuts
+  assertRule("flex-row", ".flex-row{flex-direction:row;}");
+  assertRule("flex-row-reverse", ".flex-row-reverse{flex-direction:row-reverse;}");
+  assertRule("flex-column", ".flex-column{flex-direction:column;}");
+  assertRule("flex-column-reverse", ".flex-column-reverse{flex-direction:column-reverse;}");
+  // old `flex:row` colon form removed
+  assertRule("flex:row", "");
+});
+
+describe("flex-wrap", () => {
+  // colon syntax, full property name
+  assertRule("flex-wrap:wrap", ".flex-wrap\\:wrap{flex-wrap:wrap;}");
+  assertRule("flex-wrap:nowrap", ".flex-wrap\\:nowrap{flex-wrap:nowrap;}");
+  assertRule("flex-wrap:wrap-reverse", ".flex-wrap\\:wrap-reverse{flex-wrap:wrap-reverse;}");
+  // bare convenience shortcuts
+  assertRule("flex-wrap", ".flex-wrap{flex-wrap:wrap;}");
+  assertRule("flex-nowrap", ".flex-nowrap{flex-wrap:nowrap;}");
+  assertRule("flex-wrap-reverse", ".flex-wrap-reverse{flex-wrap:wrap-reverse;}");
+  // old `flex:wrap` colon form removed
+  assertRule("flex:wrap", "");
 });
 
 describe("flex-basis", () => {
