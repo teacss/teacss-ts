@@ -18,6 +18,8 @@ const fontSizeKeywordSet = new Set<string>(constants.fontSizeKeywords);
 const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 // W3C generic-family keywords that pass through verbatim.
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
+// font-style keywords (normal | italic | oblique); the `oblique <angle>` form goes via arbitrary `[…]`.
+const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 
 export const typography: Rule<Theme>[] = [
   // ── font ─────────────────────────────────────────────────────────────────
@@ -33,6 +35,8 @@ export const typography: Rule<Theme>[] = [
   [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "font-weight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }), { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
   // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global (custom names via `[…]`).
   [/^font-family:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveThemeVariable(theme, "font-family", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }), { autocomplete: ["font-family:$font-family", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] }],
+  // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global.
+  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
 
   // ── text: align / transform / wrap / overflow / orientation ──────────────
   ...makeStaticRules("text", constants.textAlignValues, { property: "text-align" }),
