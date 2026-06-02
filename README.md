@@ -68,12 +68,12 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `break-inside`
 - [x] `box-decoration-break`(`box-decoration`)
 - [x] `box-sizing`
-- [x] `display`
+- [x] `display`(`d`)
 - [x] `float`
 - [x] `clear`
-- [x] `isolation`
+- [x] `isolation`(`iso`)
 - [x] `object-fit`(`object`)
-- [x] `object-position`
+- [x] `object-position`(`object`)
 - [x] `overflow`
 - [x] `overflow-x`
 - [x] `overflow-y`
