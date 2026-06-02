@@ -83,6 +83,8 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules(false, "overflow-x", constants.overflowValues),
   ...makeStaticRules(false, "overflow-y", constants.overflowValues),
   ...makeStaticRules(false, "position", constants.positionValues),
+  // bare `static` / `fixed` / `absolute` / `relative` / `sticky` also set position directly.
+  ...(["static", "fixed", "absolute", "relative", "sticky"] as const).map((v): Rule<Theme> => [v, { position: v }]),
   ...makeStaticRules("vis", "visibility", constants.visibilityValues),
   ...makeStaticRules("z", "z-index", constants.zIndexValues),
 
