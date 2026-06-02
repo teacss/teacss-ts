@@ -45,7 +45,7 @@
 | `flex-1` / `flex-auto` / `flex-none` / `flex-[2_2_0%]` | `flex:1` / `flex:auto` / `flex:none` / `flex:[2_2_0%]` |
 | `grow` / `grow-0` / `shrink` / `shrink-0` | `grow` / `grow:0` / `shrink` / `shrink:0` |
 | `order-1` / `order-first` / `order-last` | `order:1` / `order:first` / `order:last` |
-| `grid-cols-3` / `grid-cols-[1fr_2fr]` | `grid-cols:3` / `grid-cols:[1fr_2fr]` |
+| `grid-cols-3` / `grid-cols-[1fr_2fr]` | `grid-columns:3` / `grid-columns:[1fr_2fr]` |
 | `col-span-2` / `col-start-1` / `col-end-3` / `col-auto` | `col-span:2` / `col-start:1` / `col-end:3` / `col:auto` |
 | `grid-rows-4` / `row-span-2` | `grid-rows:4` / `row-span:2` |
 | `grid-flow-row-dense` | `grid-flow:row-dense` |
@@ -257,7 +257,7 @@ Tailwind:  md:hover:bg-red-500/50
 TeaCSS:    bg:red-06/50@hover@md
 
 Tailwind:  dark:lg:grid-cols-4
-TeaCSS:    grid-cols:4@lg@dark
+TeaCSS:    grid-columns:4@lg@dark
 
 Tailwind:  group-hover:[&_svg]:rotate-90
 TeaCSS:    rotate:90@_svg@group-hover          # selector-first:目标 @_svg 在前
