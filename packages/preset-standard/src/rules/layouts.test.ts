@@ -220,6 +220,8 @@ describe("visibility", () => {
   assertRule("visibility:visible", ".visibility\\:visible{visibility:visible;}");
   assertRule("visibility:hidden", ".visibility\\:hidden{visibility:hidden;}");
   assertRule("visibility:collapse", ".visibility\\:collapse{visibility:collapse;}");
+  assertRule("visibility:inherit", ".visibility\\:inherit{visibility:inherit;}");
+  assertRule("visibility:foo", "");
 });
 
 describe("z-index", () => {
