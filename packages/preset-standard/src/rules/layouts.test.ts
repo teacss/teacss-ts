@@ -221,6 +221,9 @@ describe("visibility", () => {
   assertRule("visibility:hidden", ".visibility\\:hidden{visibility:hidden;}");
   assertRule("visibility:collapse", ".visibility\\:collapse{visibility:collapse;}");
   assertRule("visibility:inherit", ".visibility\\:inherit{visibility:inherit;}");
+  // `vis:` shorthand
+  assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");
+  assertRule("vis:collapse", ".vis\\:collapse{visibility:collapse;}");
   assertRule("visibility:foo", "");
 });
 
