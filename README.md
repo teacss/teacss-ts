@@ -69,7 +69,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `box-decoration-break`(`box-decoration`)
 - [x] `box-sizing`
 - [x] `display`
-- [ ] `float`
+- [x] `float`
 - [ ] `clear`
 - [ ] `isolation`
 - [ ] `object-fit`(`object`)
