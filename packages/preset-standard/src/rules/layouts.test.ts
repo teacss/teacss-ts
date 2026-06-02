@@ -207,9 +207,13 @@ describe("overflow", () => {
 });
 
 describe("position", () => {
+  assertRule("position:static", ".position\\:static{position:static;}");
+  assertRule("position:fixed", ".position\\:fixed{position:fixed;}");
   assertRule("position:absolute", ".position\\:absolute{position:absolute;}");
   assertRule("position:relative", ".position\\:relative{position:relative;}");
   assertRule("position:sticky", ".position\\:sticky{position:sticky;}");
+  assertRule("position:inherit", ".position\\:inherit{position:inherit;}");
+  assertRule("position:foo", "");
 });
 
 describe("visibility", () => {
