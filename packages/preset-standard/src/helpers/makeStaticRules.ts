@@ -15,8 +15,8 @@ export interface StaticRuleOptions {
   meta?: RuleMeta;
 }
 
-/** Shorthand alias(es) for a static rule: a single name, a list, or `false`/none. */
-export type StaticRuleAlias = string | StaticRuleName | false | null | undefined;
+/** One prefix, or several. The first prefix is primary and supplies the default CSS property. */
+export type StaticRuleNames = string | StaticRuleName;
 
 export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (key: string) => StaticRuleValueMapEntry, options: { as?: "record" | "map"; dedupe?: boolean; ignores?: readonly StaticRuleValue[] } = {}): StaticRuleValueMapStore {
   const { as = "record", dedupe = true, ignores = [] } = options;
@@ -89,22 +89,21 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
 /**
  * Build static enum rules.
  *
- * @param aliases shorthand alias name(s), or `false`/none for no alias
- * @param name primary class name (also the default CSS property)
+ * @param names one prefix (`"cursor"`) or several (`["display", "d"]`); the first
+ *   prefix is primary and supplies the default CSS property
  * @param values enum values
- * @param options `property` (defaults to `name`), `valueMap`, `meta`
+ * @param options `property` (defaults to the first prefix), `valueMap`, `meta`
  */
-export function makeStaticRules(aliases: StaticRuleAlias, name: string, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): StaticRule[] {
+export function makeStaticRules(names: StaticRuleNames, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): StaticRule[] {
   const { valueMap, meta } = options;
 
-  const aliasList = aliases === false || aliases == null ? [] : typeof aliases === "string" ? [aliases] : aliases;
-  const ruleNames = normalizeNames([name, ...aliasList]);
+  const ruleNames = normalizeNames(typeof names === "string" ? [names] : names);
   if (ruleNames.length === 0) return [];
 
   const ruleValues = normalizeValues(values);
   if (ruleValues.length === 0) return [];
 
-  const property = (options.property ?? name ?? "").trim();
+  const property = (options.property ?? ruleNames[0] ?? "").trim();
   const resolve = toResolver(valueMap);
   const rules: StaticRule[] = [];
 

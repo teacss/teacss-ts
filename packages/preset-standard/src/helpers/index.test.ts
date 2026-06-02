@@ -216,37 +216,37 @@ describe("static rule helpers", () => {
   });
 
   it("infers property from name", () => {
-    expect(makeStaticRules(false, "cursor", ["pointer"])).toEqual([["cursor:pointer", { cursor: "pointer" }]]);
+    expect(makeStaticRules("cursor", ["pointer"])).toEqual([["cursor:pointer", { cursor: "pointer" }]]);
   });
 
   it("uses a property different from the name", () => {
-    expect(makeStaticRules(false, "scroll", ["smooth"], { property: "scroll-behavior" })).toEqual([["scroll:smooth", { "scroll-behavior": "smooth" }]]);
+    expect(makeStaticRules("scroll", ["smooth"], { property: "scroll-behavior" })).toEqual([["scroll:smooth", { "scroll-behavior": "smooth" }]]);
   });
 
   it("creates rules for shorthand aliases", () => {
-    expect(makeStaticRules("pev", "pointer-events", ["none"])).toEqual([
+    expect(makeStaticRules(["pointer-events", "pev"], ["none"])).toEqual([
       ["pointer-events:none", { "pointer-events": "none" }],
       ["pev:none", { "pointer-events": "none" }],
     ]);
   });
 
   it("creates a single fixed rule", () => {
-    expect(makeStaticRules(false, "clearfix", [""], { valueMap: { "": { clear: "both" } } })).toEqual([["clearfix", { clear: "both" }]]);
+    expect(makeStaticRules("clearfix", [""], { valueMap: { "": { clear: "both" } } })).toEqual([["clearfix", { clear: "both" }]]);
   });
 
   it("creates rules with mapped values", () => {
-    const rules = makeStaticRules(false, "resize", constants.resizeValues, { valueMap: { x: "horizontal" } });
+    const rules = makeStaticRules("resize", constants.resizeValues, { valueMap: { x: "horizontal" } });
 
     expect(rules.find(([selector]) => selector === "resize:inherit")).toEqual(["resize:inherit", { resize: "inherit" }]);
     expect(rules.find(([selector]) => selector === "resize:x")).toEqual(["resize:x", { resize: "horizontal" }]);
   });
 
   it("maps values with a function", () => {
-    expect(makeStaticRules(false, "display", ["hidden"], { valueMap: (value) => (value === "hidden" ? "none" : value) })).toEqual([["display:hidden", { display: "none" }]]);
+    expect(makeStaticRules("display", ["hidden"], { valueMap: (value) => (value === "hidden" ? "none" : value) })).toEqual([["display:hidden", { display: "none" }]]);
   });
 
   it("creates fixed rules for aliases", () => {
-    expect(makeStaticRules("screen-reader", "sr", ["visible"], { valueMap: { visible: { position: "static" } } })).toEqual([
+    expect(makeStaticRules(["sr", "screen-reader"], ["visible"], { valueMap: { visible: { position: "static" } } })).toEqual([
       ["sr:visible", { position: "static" }],
       ["screen-reader:visible", { position: "static" }],
     ]);
@@ -255,37 +255,37 @@ describe("static rule helpers", () => {
   it("passes meta to fixed rules", () => {
     const meta = { layer: "utilities" };
 
-    expect(makeStaticRules(false, "clearfix", [""], { valueMap: { "": { clear: "both" } }, meta })).toEqual([["clearfix", { clear: "both" }, meta]]);
+    expect(makeStaticRules("clearfix", [""], { valueMap: { "": { clear: "both" } }, meta })).toEqual([["clearfix", { clear: "both" }, meta]]);
   });
 
   it("passes meta to generated static rules", () => {
     const meta = { layer: "utilities" };
 
-    expect(makeStaticRules(false, "cursor", ["pointer"], { meta })).toEqual([["cursor:pointer", { cursor: "pointer" }, meta]]);
+    expect(makeStaticRules("cursor", ["pointer"], { meta })).toEqual([["cursor:pointer", { cursor: "pointer" }, meta]]);
   });
 
   it("throws when property is empty for generated declarations", () => {
-    expect(() => makeStaticRules(false, "cursor", ["pointer"], { property: "" })).toThrow("makeStaticRules requires a non-empty property");
+    expect(() => makeStaticRules("cursor", ["pointer"], { property: "" })).toThrow("makeStaticRules requires a non-empty property");
   });
 
-  it("defaults property to the name when omitted", () => {
-    expect(makeStaticRules(false, "cursor", ["pointer"])).toEqual([["cursor:pointer", { cursor: "pointer" }]]);
+  it("defaults property to the first prefix when omitted", () => {
+    expect(makeStaticRules("cursor", ["pointer"])).toEqual([["cursor:pointer", { cursor: "pointer" }]]);
   });
 
-  it("emits the name then each alias", () => {
-    expect(makeStaticRules("c", "cursor", ["pointer"])).toEqual([
+  it("emits the first prefix then the rest", () => {
+    expect(makeStaticRules(["cursor", "c"], ["pointer"])).toEqual([
       ["cursor:pointer", { cursor: "pointer" }],
       ["c:pointer", { cursor: "pointer" }],
     ]);
   });
 
   it("ignores empty names", () => {
-    expect(makeStaticRules("sr", "", ["visible"], { valueMap: { visible: { position: "static" } } })).toEqual([["sr:visible", { position: "static" }]]);
+    expect(makeStaticRules(["", "sr"], ["visible"], { valueMap: { visible: { position: "static" } } })).toEqual([["sr:visible", { position: "static" }]]);
   });
 
   it("accepts fixed bodies in makeStaticRules", () => {
     expect(
-      makeStaticRules("sr", "screen-reader", ["only", "visible"], {
+      makeStaticRules(["screen-reader", "sr"], ["only", "visible"], {
         valueMap: {
           only: { position: "absolute" },
           visible: { position: "static" },

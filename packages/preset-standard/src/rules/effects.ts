@@ -54,7 +54,7 @@ export const effects: Rule<Theme>[] = [
   [/^op(?:acity)?:(.+)$/, ([, d]) => ({ opacity: h.bracket.global.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>", "op:<percent>"] }],
 
   // ── mix-blend-mode ───────────────────────────────────────────────────────
-  ...makeStaticRules(false, "mix-blend", constants.mixBlendModeValues, { property: "mix-blend-mode" }),
+  ...makeStaticRules("mix-blend", constants.mixBlendModeValues, { property: "mix-blend-mode" }),
   [/^mix-blend:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) })],
 
   // ── box-shadow ───────────────────────────────────────────────────────────
@@ -101,14 +101,14 @@ export const effects: Rule<Theme>[] = [
   ...ring(),
 
   // ── mask static properties ─────────────────────────────────────────────────
-  ...makeStaticRules(false, "mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
-  ...makeStaticRules(false, "mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
-  ...makeStaticRules(false, "mask-repeat", constants.maskRepeatValues, { valueMap: repeatMap }),
-  ...makeStaticRules(false, "mask-type", constants.maskTypeValues),
-  ...makeStaticRules(false, "mask-mode", constants.maskModeValues, { valueMap: { match: "match-source" } }),
-  ...makeStaticRules(false, "mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
-  ...makeStaticRules(false, "mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
-  ...makeStaticRules(false, "mask-composite", constants.maskCompositeValues),
+  ...makeStaticRules("mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
+  ...makeStaticRules("mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
+  ...makeStaticRules("mask-repeat", constants.maskRepeatValues, { valueMap: repeatMap }),
+  ...makeStaticRules("mask-type", constants.maskTypeValues),
+  ...makeStaticRules("mask-mode", constants.maskModeValues, { valueMap: { match: "match-source" } }),
+  ...makeStaticRules("mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
+  ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
+  ...makeStaticRules("mask-composite", constants.maskCompositeValues),
   [/^mask-image:(.+)$/, ([, v]) => ({ "mask-image": h.bracket.global.cssvar(v) }), { autocomplete: "mask-image:[]" }],
   [/^mask-position:(.+)$/, ([, s]) => ({ "mask-position": h.bracket.global.cssvar(s) })],
   [/^mask-size:(.+)$/, ([, s]) => ({ "mask-size": h.bracket.global.cssvar(s) })],
