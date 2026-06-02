@@ -133,7 +133,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `font-weight`
 - [x] `font-family`
 - [x] `font-stretch`
-- [x] `font-synthesis`
 - [x] `font-variant-numeric`
 - [ ] `text-align`(`text`)
 - [ ] `text-transform`
@@ -277,6 +276,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-rendering`
 - [x] `image-rendering`
 - [x] `font-smoothing`
+- [x] `font-synthesis`
 
 ### scroll.ts
 - [ ] `scroll-behavior`(`scroll`)

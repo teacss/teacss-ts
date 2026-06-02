@@ -172,6 +172,12 @@
 | `font-smoothing:antialiased` | `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` | 无标准属性,发射厂商前缀对 |
 | `font-smoothing:subpixel-antialiased` | `-webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto` | 固定双声明,无兜底 |
 
+### `font-synthesis:` → `font-synthesis`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-synthesis:` | `font-synthesis: <值>` | `none` / `weight`·`style`·`small-caps`·`position` / 组合走 `[weight_style]` / `$var` / 全局 |
+
 ## Scroll
 
 ### `scroll-behavior:` / `scroll:` → `scroll-behavior`
@@ -409,7 +415,6 @@
 | `font-weight:` | `font-weight: <值>` | 主题 key(`thin`…`bold` → var)/ W3C 关键字(`normal`/`bold`/`bolder`/`lighter`)/ `<number>` / `[…]` / `$var` / 全局 |
 | `font-family:` | `font-family: <值>` | 主题 key(`sans`/`serif`/`mono` → var)/ W3C generic-family(`sans-serif`/`monospace`/`system-ui`/`ui-*`/`cursive`/`fantasy`/`emoji`/`math`/`fangsong`)/ 自定义名走 `[…]` / `$var` / 全局 |
 | `font-stretch:` | `font-stretch: <值>` | `normal` / `*-condensed`·`*-expanded` 关键字 / `<percentage>` 走 `[75%]` / `$var` / 全局 |
-| `font-synthesis:` | `font-synthesis: <值>` | `none` / `weight`·`style`·`small-caps`·`position` / 组合走 `[weight_style]` / `$var` / 全局 |
 | `font-variant-numeric:` | `font-variant-numeric: <值>` | `normal-nums`→`normal`、`ordinal-nums`→`ordinal`,其余 `*-nums`/`*-fractions`/`slashed-zero` 原样;组合走 `[…]`;`$var` / 全局 |
 | `font-feature:[…]` | `font-feature-settings: …` | 任意值/变量 |
 
