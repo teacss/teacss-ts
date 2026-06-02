@@ -8,6 +8,7 @@ import { colorRules } from "./colors";
 import { effects } from "./effects";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
+import { fonts } from "./fonts";
 import { gradients } from "./gradients";
 import { interactivity } from "./interactivity";
 import { layouts } from "./layouts";
@@ -34,6 +35,7 @@ export const rules: Rule<Theme>[] = [
   effects,
   filters,
   flexbox,
+  fonts,
   gradients,
   interactivity,
   layouts,
