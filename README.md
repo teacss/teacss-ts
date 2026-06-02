@@ -78,7 +78,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `overflow-x`
 - [x] `overflow-y`
 - [x] `position`
-- [ ] `visibility`
+- [x] `visibility`
 - [ ] `z-index`(`z`)
 - [ ] `aspect-ratio`(`aspect`)
 - [ ] inset 定位边(`top` / `right` / `bottom` / `left` / `inset` / `inset-x` / `inset-y` / `start` / `end`)
