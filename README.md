@@ -132,6 +132,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `font-size`
 - [x] `font-weight`
 - [x] `font-family`
+- [x] `font-stretch`
+- [x] `font-synthesis`
+- [x] `font-variant-numeric`
 - [ ] `text-align`(`text`)
 - [ ] `text-transform`
 - [ ] `text-wrap`
