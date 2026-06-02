@@ -78,7 +78,7 @@ export const layouts: Rule<Theme>[] = [
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
-  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar(v) }), { autocomplete: "display:[]" }],
+  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: "display:[]" }],
   [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
   [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar(v) }), { autocomplete: "object-position:[]" }],
   [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: ["z-index:[]", "z:[]"] }],

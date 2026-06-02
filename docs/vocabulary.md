@@ -258,7 +258,7 @@
 | `box-decoration-break:slice` / `clone` | `box-decoration-break: <值>` | `box-decoration:` 是简写;+ 全局关键字 |
 | `box-sizing:border` / `content` | `box-sizing: border-box` / `content-box` | 别名(valueMap);字面 `border-box`/`content-box` 也可;+ 全局关键字 |
 | `border-box` / `content-box`（裸类名） | `box-sizing: border-box` / `content-box` | 无需 `box-sizing:` 前缀,直接作为值 |
-| `display:flex` / `grid` / `block` / … / `hidden` | `display: <值>` | 全量 display 值;`hidden`→`none`;任意值兜底 |
+| `display:flex` / `grid` / `block` / … / `flow` / `ruby` / `ruby-*` / `hidden` | `display: <值>` | CSS Display L3 全量(含 ruby 系);`hidden`→`none`;双值用 `[inline_flow-root]`;+ 全局关键字 / 任意值兜底 |
 | `float:left` / `right` / `none` / `start` / `end` | `float: <值>` | `start`/`end` → `inline-start`/`inline-end` |
 | `clear:left` / `right` / `both` / `none` / `start` / `end` | `clear: <值>` | `start`/`end` → `inline-*` |
 | `isolation:auto` / `isolate` | `isolation: <值>` | |
