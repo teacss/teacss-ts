@@ -27,10 +27,53 @@ describe("columns", () => {
   assertRule("columns:foo", "");
 });
 
-describe("break-before / break-after / break-inside", () => {
+describe("break-before (CSS Fragmentation L4 full value set)", () => {
+  // generic
+  assertRule("break-before:auto", ".break-before\\:auto{break-before:auto;}");
+  assertRule("break-before:avoid", ".break-before\\:avoid{break-before:avoid;}");
+  assertRule("break-before:always", ".break-before\\:always{break-before:always;}");
+  assertRule("break-before:all", ".break-before\\:all{break-before:all;}");
+  // page
+  assertRule("break-before:avoid-page", ".break-before\\:avoid-page{break-before:avoid-page;}");
   assertRule("break-before:page", ".break-before\\:page{break-before:page;}");
+  assertRule("break-before:left", ".break-before\\:left{break-before:left;}");
+  assertRule("break-before:right", ".break-before\\:right{break-before:right;}");
+  assertRule("break-before:recto", ".break-before\\:recto{break-before:recto;}");
+  assertRule("break-before:verso", ".break-before\\:verso{break-before:verso;}");
+  // column
+  assertRule("break-before:avoid-column", ".break-before\\:avoid-column{break-before:avoid-column;}");
   assertRule("break-before:column", ".break-before\\:column{break-before:column;}");
+  // region
+  assertRule("break-before:avoid-region", ".break-before\\:avoid-region{break-before:avoid-region;}");
+  assertRule("break-before:region", ".break-before\\:region{break-before:region;}");
+  // global keyword
+  assertRule("break-before:inherit", ".break-before\\:inherit{break-before:inherit;}");
+});
+
+describe("break-after (CSS Fragmentation L4 full value set)", () => {
+  // generic
+  assertRule("break-after:auto", ".break-after\\:auto{break-after:auto;}");
   assertRule("break-after:avoid", ".break-after\\:avoid{break-after:avoid;}");
+  assertRule("break-after:always", ".break-after\\:always{break-after:always;}");
+  assertRule("break-after:all", ".break-after\\:all{break-after:all;}");
+  // page
+  assertRule("break-after:avoid-page", ".break-after\\:avoid-page{break-after:avoid-page;}");
+  assertRule("break-after:page", ".break-after\\:page{break-after:page;}");
+  assertRule("break-after:left", ".break-after\\:left{break-after:left;}");
+  assertRule("break-after:right", ".break-after\\:right{break-after:right;}");
+  assertRule("break-after:recto", ".break-after\\:recto{break-after:recto;}");
+  assertRule("break-after:verso", ".break-after\\:verso{break-after:verso;}");
+  // column
+  assertRule("break-after:avoid-column", ".break-after\\:avoid-column{break-after:avoid-column;}");
+  assertRule("break-after:column", ".break-after\\:column{break-after:column;}");
+  // region
+  assertRule("break-after:avoid-region", ".break-after\\:avoid-region{break-after:avoid-region;}");
+  assertRule("break-after:region", ".break-after\\:region{break-after:region;}");
+  // global keyword
+  assertRule("break-after:inherit", ".break-after\\:inherit{break-after:inherit;}");
+});
+
+describe("break-inside", () => {
   assertRule("break-inside:avoid", ".break-inside\\:avoid{break-inside:avoid;}");
   assertRule("break-inside:avoid-page", ".break-inside\\:avoid-page{break-inside:avoid-page;}");
 });

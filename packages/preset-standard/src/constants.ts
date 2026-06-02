@@ -15,9 +15,10 @@ export const neutralColorValues = ["auto", ...neutralColors] as const;
 
 // layout
 export const aspectValues = ["auto", "square", "video"] as const; // ok
-export const breakBeforeValues = ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"] as const;
+// CSS Fragmentation L4 full value set (generic | page | column | region) + global keywords.
+export const breakBeforeValues = ["auto", "avoid", "always", "all", "avoid-page", "page", "left", "right", "recto", "verso", "avoid-column", "column", "avoid-region", "region", ...globalKeywords] as const;
 export const breakInsideValues = ["auto", "avoid", "avoid-page", "avoid-column"] as const;
-export const breakAfterValues = ["auto", "avoid", "all", "avoid-page", "page", "left", "right", "column"] as const;
+export const breakAfterValues = ["auto", "avoid", "always", "all", "avoid-page", "page", "left", "right", "recto", "verso", "avoid-column", "column", "avoid-region", "region", ...globalKeywords] as const;
 export const boxDecorationValues = ["slice", "clone"] as const;
 export const boxSizingValues = ["border", "content"] as const;
 // biome-ignore format: display-array-line-length: display array has many values
