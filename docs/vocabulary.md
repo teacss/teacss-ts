@@ -259,7 +259,7 @@
 | `box-sizing:border` / `content` | `box-sizing: border-box` / `content-box` | 别名(valueMap);字面 `border-box`/`content-box` 也可;+ 全局关键字 |
 | `border-box` / `content-box`（裸类名） | `box-sizing: border-box` / `content-box` | 无需 `box-sizing:` 前缀,直接作为值 |
 | `display:flex` / `grid` / `block` / … / `flow` / `ruby` / `ruby-*` / `hidden` | `display: <值>` | CSS Display L3 全量(含 ruby 系);`d:` 是简写;`hidden`→`none`;双值用 `[inline_flow-root]`;+ 全局关键字 / 任意值兜底 |
-| `flex` / `block` / `grid` / `hidden` / `none` …（裸类名） | `display: <值>` | 非全局值的单值模式,无需 `display:` 前缀;`hidden`→`none` |
+| `flex` / `block` / `grid` / `hidden` …（裸类名） | `display: <值>` | 非全局值的单值模式,无需 `display:` 前缀;`hidden`→`none`(裸 `none` 不用,用 `hidden`) |
 | `float:left` / `right` / `none` / `start` / `end` | `float: <值>` | `start`/`end` → `inline-start`/`inline-end`(字面 `inline-start`/`inline-end` 也可);+ 全局关键字 |
 | `clear:left` / `right` / `both` / `none` / `start` / `end` | `clear: <值>` | `start`/`end` → `inline-*`(字面 `inline-start`/`inline-end` 也可);+ 全局关键字 |
 | `isolation:auto` / `isolate` | `isolation: <值>` | `iso:` 是简写;+ 全局关键字 |

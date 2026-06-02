@@ -151,7 +151,8 @@ describe("display", () => {
   assertRule("inline-block", ".inline-block{display:inline-block;}");
   assertRule("contents", ".contents{display:contents;}");
   assertRule("hidden", ".hidden{display:none;}");
-  assertRule("none", ".none{display:none;}");
+  // bare `none` is NOT a display utility (use `hidden`); `display:none` still works
+  assertRule("none", "");
 });
 
 describe("float", () => {
