@@ -231,7 +231,14 @@ describe("z-index", () => {
   assertRule("z-index:10", ".z-index\\:10{z-index:10;}");
   assertRule("z:100", ".z\\:100{z-index:100;}");
   assertRule("z-index:auto", ".z-index\\:auto{z-index:auto;}");
+  // bare arbitrary integers (incl. negative) — no brackets needed
+  assertRule("z-index:7", ".z-index\\:7{z-index:7;}");
+  assertRule("z-index:-5", ".z-index\\:-5{z-index:-5;}");
+  // arbitrary / css-var / global keyword
   assertRule("z-index:[5]", ".z-index\\:\\[5\\]{z-index:5;}");
+  assertRule("z:$x", ".z\\:\\$x{z-index:var(--x);}");
+  assertRule("z-index:inherit", ".z-index\\:inherit{z-index:inherit;}");
+  assertRule("z-index:foo", "");
 });
 
 describe("inset edges", () => {
