@@ -421,7 +421,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-align:` / `text:`(align) | `text-align: <值>` | 短写与全称等价;`left`/`center`/`right`/`justify`/`start`/`end`/`match-parent`(W3C)/`justify-all`(CSS Text L4);全称前缀另收 `[…]` / `$var` / 全局(`text:` 重载,`text:<color>` 走颜色兜底) |
-| `text:uppercase` / `lowercase` / `capitalize` / `normalcase` / `full-width` / `full-size-kana` | `text-transform: <值>` | `normalcase` → `none`;`full-width`/`full-size-kana` 为 L4 |
+| `text-transform:` / `text:`(transform) | `text-transform: <值>` | 短写与全称等价;`none`/`uppercase`/`lowercase`/`capitalize`/`normalcase`(→`none`)/`full-width`/`full-size-kana`;组合走 `[…]`;全称前缀另收 `$var`/全局 |
 | `text:wrap` / `nowrap` / `balance` / `pretty` / `stable` | `text-wrap: <值>` | `stable` 为 L4 |
 | `text:ellipsis` / `clip` / `truncate` | `text-overflow: <值>` | `truncate` → `ellipsis` |
 | `text:mixed` / `upright` / `sideways` | `text-orientation: <值>` | |

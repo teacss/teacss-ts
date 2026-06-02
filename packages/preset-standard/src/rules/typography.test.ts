@@ -29,9 +29,31 @@ describe("text-align (text-align / text)", () => {
   assertRule("text-align:unset", ".text-align\\:unset{text-align:unset;}");
 });
 
-describe("text transform / wrap / overflow / orientation", () => {
+describe("text-transform (text-transform / text)", () => {
+  // full prefix — every value (`normalcase`→`none`, plus raw W3C `none`)
+  assertRule("text-transform:none", ".text-transform\\:none{text-transform:none;}");
+  assertRule("text-transform:uppercase", ".text-transform\\:uppercase{text-transform:uppercase;}");
+  assertRule("text-transform:lowercase", ".text-transform\\:lowercase{text-transform:lowercase;}");
+  assertRule("text-transform:capitalize", ".text-transform\\:capitalize{text-transform:capitalize;}");
+  assertRule("text-transform:normalcase", ".text-transform\\:normalcase{text-transform:none;}");
+  assertRule("text-transform:full-width", ".text-transform\\:full-width{text-transform:full-width;}");
+  assertRule("text-transform:full-size-kana", ".text-transform\\:full-size-kana{text-transform:full-size-kana;}");
+  // abbrev `text:` — every value
+  assertRule("text:none", ".text\\:none{text-transform:none;}");
   assertRule("text:uppercase", ".text\\:uppercase{text-transform:uppercase;}");
+  assertRule("text:lowercase", ".text\\:lowercase{text-transform:lowercase;}");
+  assertRule("text:capitalize", ".text\\:capitalize{text-transform:capitalize;}");
   assertRule("text:normalcase", ".text\\:normalcase{text-transform:none;}");
+  assertRule("text:full-width", ".text\\:full-width{text-transform:full-width;}");
+  assertRule("text:full-size-kana", ".text\\:full-size-kana{text-transform:full-size-kana;}");
+  // combination + globals / arbitrary / css-var via the full prefix
+  assertRule("text-transform:[uppercase_full-width]", ".text-transform\\:\\[uppercase_full-width\\]{text-transform:uppercase full-width;}");
+  assertRule("text-transform:$x", ".text-transform\\:\\$x{text-transform:var(--x);}");
+  assertRule("text-transform:inherit", ".text-transform\\:inherit{text-transform:inherit;}");
+  assertRule("text-transform:unset", ".text-transform\\:unset{text-transform:unset;}");
+});
+
+describe("text wrap / overflow / orientation", () => {
   assertRule("text:nowrap", ".text\\:nowrap{text-wrap:nowrap;}");
   assertRule("text:balance", ".text\\:balance{text-wrap:balance;}");
   assertRule("text:ellipsis", ".text\\:ellipsis{text-overflow:ellipsis;}");
@@ -101,7 +123,6 @@ describe("W3C: global keywords + values", () => {
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
   assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
   assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
-  // CSS Text L4 keyword values (via the `text:` prefix)
-  assertRule("text:full-width", ".text\\:full-width{text-transform:full-width;}");
+  // CSS Text L4 keyword value (via the `text:` prefix)
   assertRule("text:stable", ".text\\:stable{text-wrap:stable;}");
 });
