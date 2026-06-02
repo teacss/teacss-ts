@@ -99,6 +99,21 @@ describe("font-family", () => {
   assertRule("font-family:unset", ".font-family\\:unset{font-family:unset;}");
 });
 
+describe("font-style", () => {
+  // W3C: normal | italic | oblique <angle>?
+  assertRule("font-style:normal", ".font-style\\:normal{font-style:normal;}");
+  assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
+  assertRule("font-style:oblique", ".font-style\\:oblique{font-style:oblique;}");
+  assertRule("font-style:[oblique_14deg]", ".font-style\\:\\[oblique_14deg\\]{font-style:oblique 14deg;}"); // oblique <angle> via arbitrary
+  assertRule("font-style:$x", ".font-style\\:\\$x{font-style:var(--x);}");
+  // global keywords
+  assertRule("font-style:inherit", ".font-style\\:inherit{font-style:inherit;}");
+  assertRule("font-style:initial", ".font-style\\:initial{font-style:initial;}");
+  assertRule("font-style:revert", ".font-style\\:revert{font-style:revert;}");
+  assertRule("font-style:revert-layer", ".font-style\\:revert-layer{font-style:revert-layer;}");
+  assertRule("font-style:unset", ".font-style\\:unset{font-style:unset;}");
+});
+
 describe("text align / transform / wrap / overflow / orientation", () => {
   assertRule("text:center", ".text\\:center{text-align:center;}");
   assertRule("text:left", ".text\\:left{text-align:left;}");
