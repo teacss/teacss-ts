@@ -13,13 +13,13 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `c:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量 |
+| `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量 |
 | `bg:blue-09` | `background-color: var(--color-blue-09)` | `bg:` → `background-color` |
-| `c:#fff` / `bg:rgb(...)` / `c:transparent` | 原值 | 裸值透传 |
-| `c:current` | `color: currentColor` | `current` 简写 |
-| `c:[var(--x)]` / `c:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
-| `c:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
-| `c:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
+| `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
+| `text:current` | `color: currentColor` | `current` 简写 |
+| `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
+| `text:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
+| `text:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
 
 所有颜色规则(`c` `bg` `accent` `caret` `text` `decoration` `fill` `stroke` `border-color` …)共用此语法。
 
@@ -46,7 +46,7 @@
 | `accent:$x` | `accent-color: var(--x)` | css-var(`$x,fallback` → `var(--x, fallback)`) |
 | `accent:blue-09/50` | `accent-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)` | `/NN` 透明度 |
 
-复用 `colorHandler`,继承整套颜色语法(同 `c:`/`bg:`)。
+复用 `colorHandler`,继承整套颜色语法(同 `text:`/`bg:`)。
 
 ### `caret-color:` / `caret:` → `caret-color`
 

@@ -92,9 +92,9 @@ describe("rule tester", () => {
   it("can assert shortcuts in the configured shortcuts layer", async () => {
     const tester = await createTester({
       config: {
-        rules: [["c:red", { color: "red" }]],
+        rules: [["text:red", { color: "red" }]],
         shortcuts: {
-          btn: "c:red",
+          btn: "text:red",
         },
         shortcutsLayer: "utilities",
       },
@@ -115,10 +115,10 @@ describe("rule tester", () => {
           ["property", { color: "blue" }, { layer: LAYER_PROPERTIES }],
           ["dynamic-layer", { color: "green" }, { layer: LAYER_DYNAMIC }],
           ["default-layer", { color: "black" }],
-          ["c:red", { color: "red" }],
+          ["text:red", { color: "red" }],
         ],
         shortcuts: {
-          btn: "c:red",
+          btn: "text:red",
         },
         preflights: [
           {
