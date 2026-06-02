@@ -288,7 +288,8 @@
 | `inset-x:2` | `left` + `right` | |
 | `inset-y:2` | `top` + `bottom` | |
 | `start:4` / `end:4` | `inset-inline-start` / `inset-inline-end` | |
-| `top:1x` / `left:-4` / `top:full` / `top:[10px]` | 命名 scale / 负值 / 分数 / 任意值 | 同 `m:`,复用 `resolveSpacingValue` |
+| `top:1x` / `left:-4` / `top:[10px]` / `top:$x` | 命名 scale / 负值 / 任意值 / 变量 | 整数与命名键走 spacing scale + 全局关键字 |
+| `top:1/2` / `inset:full` | `top: 50%` / `inset: 100%` | 分数与 `full` 按定位惯例解析为**百分比**(非 spacing 倍数) |
 
 ## Sizing
 

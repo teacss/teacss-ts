@@ -27,11 +27,23 @@ const insetEdgeMap: Record<string, string[]> = {
   end: ["inset-inline-end"],
 };
 
+// Inset values mirror the spacing scale for integers/named keys, but — per
+// positioned-layout convention — fractions and `full` resolve to a percentage of
+// the containing block (`top:1/2` → 50%, `inset:full` → 100%), not a spacing
+// multiplier. Everything else delegates to the shared spacing resolver.
+function resolveInsetValue(size: string, theme: Theme): string | number | undefined {
+  if (size === "full" || /^-?\d+\/\d+$/.test(size)) {
+    const pct = h.fraction(size);
+    if (pct != null) return pct;
+  }
+  return resolveSpacingValue(size, theme);
+}
+
 function edgeRule(token: string, properties: string[]): Rule<Theme> {
   return [
     new RegExp(`^${token}:(.+)$`),
     (([, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = resolveSpacingValue(size, theme);
+      const v = resolveInsetValue(size, theme);
       if (v == null) return;
       return properties.map((p) => [p, v]);
     }) as never,
