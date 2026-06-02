@@ -306,8 +306,15 @@ describe("grid-auto-rows", () => {
 });
 
 describe("grid-area", () => {
-  assertRule("grid-area:[a]", ".grid-area\\:\\[a\\]{grid-area:a;}");
+  assertRule("grid-area:auto", ".grid-area\\:auto{grid-area:auto;}"); // W3C: auto keyword
+  assertRule("grid-area:[a]", ".grid-area\\:\\[a\\]{grid-area:a;}"); // named area via arbitrary
+  assertRule("grid-area:[1/1/3/3]", ".grid-area\\:\\[1\\/1\\/3\\/3\\]{grid-area:1/1/3/3;}"); // line-based form
+  assertRule("grid-area:$x", ".grid-area\\:\\$x{grid-area:var(--x);}");
   assertRule("grid-area:inherit", ".grid-area\\:inherit{grid-area:inherit;}");
+  assertRule("grid-area:initial", ".grid-area\\:initial{grid-area:initial;}");
+  assertRule("grid-area:revert", ".grid-area\\:revert{grid-area:revert;}");
+  assertRule("grid-area:revert-layer", ".grid-area\\:revert-layer{grid-area:revert-layer;}");
+  assertRule("grid-area:unset", ".grid-area\\:unset{grid-area:unset;}");
 });
 
 // ── Alignment ─────────────────────────────────────────────────────────────────

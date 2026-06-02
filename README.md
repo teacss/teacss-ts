@@ -115,7 +115,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `grid-auto-flow`(`grid-flow`)
 - [x] `grid-auto-columns`
 - [x] `grid-auto-rows`
-- [ ] `grid-area`
+- [x] `grid-area`
 - [x] `justify-content`(`juc`)
 - [x] `justify-items`(`jui`)
 - [x] `justify-self`(`jus`)
