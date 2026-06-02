@@ -42,7 +42,7 @@ export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox
 export const flexDirectionValues = ["row", "row-reverse", "column", "column-reverse"] as const;
-export const flexBasisValues = ["auto", "full", "px", ...containerKeywords] as const;
+export const flexBasisValues = ["auto", "full", "content", "min", "max", "fit", "stretch", "px", ...containerKeywords] as const;
 export const flexWrapValues = ["wrap", "nowrap", "wrap-reverse"] as const;
 export const flexShrinkValues = ["0", "1", "none"] as const;
 export const flexGrowValues = ["0", "1"] as const;
