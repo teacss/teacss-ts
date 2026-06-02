@@ -70,6 +70,35 @@ describe("font-weight", () => {
   assertRule("font-weight:unset", ".font-weight\\:unset{font-weight:unset;}");
 });
 
+describe("font-family", () => {
+  // theme family keys (resolve to vars)
+  assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
+  assertRule("font-family:serif", ".font-family\\:serif{font-family:var(--font-family-serif);}");
+  assertRule("font-family:mono", ".font-family\\:mono{font-family:var(--font-family-mono);}");
+  // W3C <generic-family> keywords (non-theme) pass through verbatim
+  assertRule("font-family:sans-serif", ".font-family\\:sans-serif{font-family:sans-serif;}");
+  assertRule("font-family:monospace", ".font-family\\:monospace{font-family:monospace;}");
+  assertRule("font-family:cursive", ".font-family\\:cursive{font-family:cursive;}");
+  assertRule("font-family:fantasy", ".font-family\\:fantasy{font-family:fantasy;}");
+  assertRule("font-family:system-ui", ".font-family\\:system-ui{font-family:system-ui;}");
+  assertRule("font-family:ui-serif", ".font-family\\:ui-serif{font-family:ui-serif;}");
+  assertRule("font-family:ui-sans-serif", ".font-family\\:ui-sans-serif{font-family:ui-sans-serif;}");
+  assertRule("font-family:ui-monospace", ".font-family\\:ui-monospace{font-family:ui-monospace;}");
+  assertRule("font-family:ui-rounded", ".font-family\\:ui-rounded{font-family:ui-rounded;}");
+  assertRule("font-family:emoji", ".font-family\\:emoji{font-family:emoji;}");
+  assertRule("font-family:math", ".font-family\\:math{font-family:math;}");
+  assertRule("font-family:fangsong", ".font-family\\:fangsong{font-family:fangsong;}");
+  // custom family-name via arbitrary + css-var
+  assertRule("font-family:[Inter]", ".font-family\\:\\[Inter\\]{font-family:Inter;}");
+  assertRule("font-family:$x", ".font-family\\:\\$x{font-family:var(--x);}");
+  // global keywords
+  assertRule("font-family:inherit", ".font-family\\:inherit{font-family:inherit;}");
+  assertRule("font-family:initial", ".font-family\\:initial{font-family:initial;}");
+  assertRule("font-family:revert", ".font-family\\:revert{font-family:revert;}");
+  assertRule("font-family:revert-layer", ".font-family\\:revert-layer{font-family:revert-layer;}");
+  assertRule("font-family:unset", ".font-family\\:unset{font-family:unset;}");
+});
+
 describe("text align / transform / wrap / overflow / orientation", () => {
   assertRule("text:center", ".text\\:center{text-align:center;}");
   assertRule("text:left", ".text\\:left{text-align:left;}");

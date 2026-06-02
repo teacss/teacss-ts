@@ -407,7 +407,7 @@
 | `font:thin` / `light` / `regular` / `medium` / `bold` | `font-weight: var(--font-weight-bold)` 等 | 消费 `theme.font-weight` |
 | `font-size:` / `font:`(size) | `font-size: <值>` | 两前缀等价;主题 key(`3x`)/ 长度(`20px` / `[…]`)/ `$var` / W3C 关键字(`small`…`xxx-large`、`larger`/`smaller`)/ 全局 |
 | `font-weight:` | `font-weight: <值>` | 主题 key(`thin`…`bold` → var)/ W3C 关键字(`normal`/`bold`/`bolder`/`lighter`)/ `<number>` / `[…]` / `$var` / 全局 |
-| `font-family:[Inter]` | `font-family: <值>` | 显式写法 |
+| `font-family:` | `font-family: <值>` | 主题 key(`sans`/`serif`/`mono` → var)/ W3C generic-family(`sans-serif`/`monospace`/`system-ui`/`ui-*`/`cursive`/`fantasy`/`emoji`/`math`/`fangsong`)/ 自定义名走 `[…]` / `$var` / 全局 |
 | `font-stretch:` / `font-synthesis:` / `font-variant-numeric:` | 各自属性 | `normal-nums` → `normal` 等 |
 | `font-feature:[…]` | `font-feature-settings: …` | 任意值/变量 |
 
