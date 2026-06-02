@@ -87,7 +87,14 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
 
 describe("box-decoration-break", () => {
   assertRule("box-decoration-break:slice", ".box-decoration-break\\:slice{box-decoration-break:slice;}");
+  assertRule("box-decoration-break:clone", ".box-decoration-break\\:clone{box-decoration-break:clone;}");
+  // `box-decoration:` shorthand
+  assertRule("box-decoration:slice", ".box-decoration\\:slice{box-decoration-break:slice;}");
   assertRule("box-decoration:clone", ".box-decoration\\:clone{box-decoration-break:clone;}");
+  // global keyword
+  assertRule("box-decoration-break:inherit", ".box-decoration-break\\:inherit{box-decoration-break:inherit;}");
+  // invalid → no output
+  assertRule("box-decoration-break:foo", "");
 });
 
 describe("box-sizing", () => {
