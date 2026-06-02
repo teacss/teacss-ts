@@ -148,6 +148,22 @@ describe("font-variant-numeric", () => {
   assertRule("font-variant-numeric:unset", ".font-variant-numeric\\:unset{font-variant-numeric:unset;}");
 });
 
+describe("font-feature-settings (font-feature-settings / font-feature)", () => {
+  // W3C: normal | <feature-tag-value>#. `normal` keyword, both prefixes
+  assertRule("font-feature:normal", ".font-feature\\:normal{font-feature-settings:normal;}");
+  assertRule("font-feature-settings:normal", ".font-feature-settings\\:normal{font-feature-settings:normal;}");
+  // feature-tag list via css-var (quoted tags can't be written inline in `[…]`)
+  assertRule("font-feature:$x", ".font-feature\\:\\$x{font-feature-settings:var(--x);}");
+  assertRule("font-feature-settings:$x", ".font-feature-settings\\:\\$x{font-feature-settings:var(--x);}");
+  // global keywords
+  assertRule("font-feature:inherit", ".font-feature\\:inherit{font-feature-settings:inherit;}");
+  assertRule("font-feature-settings:inherit", ".font-feature-settings\\:inherit{font-feature-settings:inherit;}");
+  assertRule("font-feature-settings:initial", ".font-feature-settings\\:initial{font-feature-settings:initial;}");
+  assertRule("font-feature-settings:revert", ".font-feature-settings\\:revert{font-feature-settings:revert;}");
+  assertRule("font-feature-settings:revert-layer", ".font-feature-settings\\:revert-layer{font-feature-settings:revert-layer;}");
+  assertRule("font-feature-settings:unset", ".font-feature-settings\\:unset{font-feature-settings:unset;}");
+});
+
 describe("text align / transform / wrap / overflow / orientation", () => {
   assertRule("text:center", ".text\\:center{text-align:center;}");
   assertRule("text:left", ".text\\:left{text-align:left;}");

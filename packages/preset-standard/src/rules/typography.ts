@@ -86,6 +86,6 @@ export const typography: Rule<Theme>[] = [
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
   // overflow-wrap (`break`→`break-word`)
   ...makeStaticRules("wrap", constants.overflowWrapValues, { property: "overflow-wrap", valueMap: { break: "break-word" } }),
-  // font-feature-settings
-  [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": h.bracket.cssvar.global(s) }), { autocomplete: "font-feature:[]" }],
+  // `font-feature-settings:` / `font-feature:` — `normal`, or feature-tag list via arbitrary `["liga"_1]`; $var/global.
+  [/^(?:font-feature-settings|font-feature):(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["(font-feature-settings|font-feature):normal", "(font-feature-settings|font-feature):[]"] }],
 ];
