@@ -5,16 +5,16 @@ import type { Theme } from "../types";
 
 export const interactivity: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
-  ...makeStaticRules(false, "appearance", constants.appearanceValues),
-  ...makeStaticRules("scheme", "color-scheme", constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
-  ...makeStaticRules(false, "cursor", constants.cursorValues),
-  ...makeStaticRules(false, "field-sizing", constants.fieldSizingValues),
-  ...makeStaticRules(false, "pointer-events", constants.pointerEventsValues),
-  ...makeStaticRules(false, "resize", constants.resizeValues, { valueMap: { x: "horizontal", y: "vertical" } }),
-  ...makeStaticRules(false, "touch-action", constants.touchActionValues),
-  ...makeStaticRules(false, "user-select", constants.userSelectValues),
+  ...makeStaticRules("appearance", constants.appearanceValues),
+  ...makeStaticRules(["color-scheme", "scheme"], constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
+  ...makeStaticRules("cursor", constants.cursorValues),
+  ...makeStaticRules("field-sizing", constants.fieldSizingValues),
+  ...makeStaticRules("pointer-events", constants.pointerEventsValues),
+  ...makeStaticRules("resize", constants.resizeValues, { valueMap: { x: "horizontal", y: "vertical" } }),
+  ...makeStaticRules("touch-action", constants.touchActionValues),
+  ...makeStaticRules("user-select", constants.userSelectValues),
   // Emit the unprefixed `user-drag`; browser-specific prefixing is handled by PostCSS.
-  ...makeStaticRules(false, "user-drag", constants.userDragValues),
+  ...makeStaticRules("user-drag", constants.userDragValues),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   // (exact rulesStaticMap match); these only run when no enum matched. A null

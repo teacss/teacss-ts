@@ -13,14 +13,14 @@ import type { Theme } from "../types";
  * color.
  */
 export const backgrounds: Rule<Theme>[] = [
-  ...makeStaticRules(false, "bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
-  ...makeStaticRules(false, "bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
-  ...makeStaticRules(false, "bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),
-  ...makeStaticRules(false, "bg-clip", constants.backgroundClipValues, { property: "background-clip", valueMap: boxMap }),
-  ...makeStaticRules(false, "bg-image", constants.backgroundImageValues, { property: "background-image" }),
-  ...makeStaticRules(false, "bg-attach", constants.backgroundAttachmentValues, { property: "background-attachment" }),
-  ...makeStaticRules(false, "bg-blend", constants.backgroundBlendModeValues, { property: "background-blend-mode" }),
-  ...makeStaticRules(false, "bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
+  ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
+  ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
+  ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),
+  ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip", valueMap: boxMap }),
+  ...makeStaticRules("bg-image", constants.backgroundImageValues, { property: "background-image" }),
+  ...makeStaticRules("bg-attach", constants.backgroundAttachmentValues, { property: "background-attachment" }),
+  ...makeStaticRules("bg-blend", constants.backgroundBlendModeValues, { property: "background-blend-mode" }),
+  ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
 
   // Arbitrary-value / css-var fallbacks.
   [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global(s) }), { autocomplete: "bg-position:[]" }],
