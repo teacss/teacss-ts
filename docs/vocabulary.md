@@ -267,7 +267,7 @@
 | `overflow:auto` / `hidden` / `clip` / `visible` / `scroll` / `overlay` | `overflow: <值>` | `overflow-x:` / `overflow-y:` 同值集;双值用 `[hidden_scroll]`;任意值 / `$x` / 全局关键字(三者均支持) |
 | `position:static` / `fixed` / `absolute` / `relative` / `sticky` | `position: <值>` | + 全局关键字 |
 | `visibility:visible` / `hidden` / `collapse` | `visibility: <值>` | `vis:` 是简写;+ 全局关键字 |
-| `z-index:auto` / `1` / `10` / `100` / `-1` | `z-index: <值>` | `z:` 是简写;任意值兜底 |
+| `z-index:auto` / `7` / `-5` / `100` | `z-index: <值>` | `z:` 是简写;裸整数(含负数)、`[…]` / `$x` / 全局关键字 |
 
 ### `aspect:` → `aspect-ratio`
 
