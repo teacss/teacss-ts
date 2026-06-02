@@ -107,9 +107,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `justify-content`(`juc`)
 - [x] `justify-items`(`jui`)
 - [x] `justify-self`(`jus`)
-- [ ] `align-content`(`alc`)
-- [ ] `align-items`(`ali`)
-- [ ] `align-self`(`als`)
+- [x] `align-content`(`alc`)
+- [x] `align-items`(`ali`)
+- [x] `align-self`(`als`)
 - [ ] `place-content`
 - [ ] `place-items`
 - [ ] `place-self`
