@@ -188,9 +188,22 @@ describe("object-fit / object-position", () => {
 describe("overflow", () => {
   assertRule("overflow:hidden", ".overflow\\:hidden{overflow:hidden;}");
   assertRule("overflow:auto", ".overflow\\:auto{overflow:auto;}");
+  assertRule("overflow:overlay", ".overflow\\:overlay{overflow:overlay;}");
   assertRule("overflow-x:scroll", ".overflow-x\\:scroll{overflow-x:scroll;}");
   assertRule("overflow-y:auto", ".overflow-y\\:auto{overflow-y:auto;}");
+  // two-value shorthand + arbitrary / $x
   assertRule("overflow:[clip]", ".overflow\\:\\[clip\\]{overflow:clip;}");
+  assertRule("overflow:[hidden_scroll]", ".overflow\\:\\[hidden_scroll\\]{overflow:hidden scroll;}");
+  assertRule("overflow:$x", ".overflow\\:\\$x{overflow:var(--x);}");
+  // -x / -y now carry the arbitrary / $x fallback too
+  assertRule("overflow-x:[clip]", ".overflow-x\\:\\[clip\\]{overflow-x:clip;}");
+  assertRule("overflow-y:$x", ".overflow-y\\:\\$x{overflow-y:var(--x);}");
+  // global keywords on all three
+  assertRule("overflow:inherit", ".overflow\\:inherit{overflow:inherit;}");
+  assertRule("overflow-x:inherit", ".overflow-x\\:inherit{overflow-x:inherit;}");
+  assertRule("overflow-y:initial", ".overflow-y\\:initial{overflow-y:initial;}");
+  // invalid → no output
+  assertRule("overflow:foo", "");
 });
 
 describe("position", () => {
