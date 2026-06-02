@@ -51,7 +51,7 @@ export const layouts: Rule<Theme>[] = [
       const value = resolveThemeVariable(theme, "container", v) ?? h.bracket.cssvar.global.auto.number(v);
       return value == null ? undefined : { columns: value };
     },
-    { autocomplete: ["columns:auto", "columns:(1c|2c|3c|4c|5c|6c|7c|8c|9c)", "columns:<num>"] },
+    { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
   ...makeStaticRules(["break-before"], { values: constants.breakBeforeValues }),
   ...makeStaticRules(["break-after"], { values: constants.breakAfterValues }),
