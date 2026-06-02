@@ -221,6 +221,12 @@ describe("position", () => {
   assertRule("position:sticky", ".position\\:sticky{position:sticky;}");
   assertRule("position:inherit", ".position\\:inherit{position:inherit;}");
   assertRule("position:foo", "");
+  // bare standalone tokens set position directly (no `position:` prefix)
+  assertRule("static", ".static{position:static;}");
+  assertRule("fixed", ".fixed{position:fixed;}");
+  assertRule("absolute", ".absolute{position:absolute;}");
+  assertRule("relative", ".relative{position:relative;}");
+  assertRule("sticky", ".sticky{position:sticky;}");
 });
 
 describe("visibility", () => {

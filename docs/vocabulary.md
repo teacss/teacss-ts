@@ -266,6 +266,7 @@
 | `object-position:top-left` / … | `object-position: top left` / … | placement 关键字;任意值 / `$x` / 全局关键字兜底 |
 | `overflow:auto` / `hidden` / `clip` / `visible` / `scroll` / `overlay` | `overflow: <值>` | `overflow-x:` / `overflow-y:` 同值集;双值用 `[hidden_scroll]`;任意值 / `$x` / 全局关键字(三者均支持) |
 | `position:static` / `fixed` / `absolute` / `relative` / `sticky` | `position: <值>` | + 全局关键字 |
+| `static` / `fixed` / `absolute` / `relative` / `sticky`（裸类名） | `position: <值>` | 无需 `position:` 前缀,直接作为值 |
 | `visibility:visible` / `hidden` / `collapse` | `visibility: <值>` | `vis:` 是简写;+ 全局关键字 |
 | `z-index:auto` / `7` / `-5` / `100` | `z-index: <值>` | `z:` 是简写;裸整数(含负数)、`[…]` / `$x` / 全局关键字 |
 
