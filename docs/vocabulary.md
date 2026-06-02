@@ -358,8 +358,8 @@
 | `flex-direction:row` / `row-reverse` / `column` / `column-reverse` | `flex-direction: <值>` | 便捷裸写:`flex-row` / `flex-row-reverse` / `flex-column` / `flex-column-reverse` |
 | `flex-wrap:wrap` / `nowrap` / `wrap-reverse` | `flex-wrap: <值>` | 便捷裸写:`flex-wrap` / `flex-nowrap` / `flex-wrap-reverse` |
 | `flex-basis:` / `basis:` | `flex-basis: <值>` | 两前缀等价;spacing scale(`2`)/ 命名(`1x`)/ container(`1c`)/ `auto` / `full`(100%)/ `content` / `min`·`max`·`fit`(→ `*-content`)/ `stretch` / 任意值 / `$var` / 全局 |
-| `grow:2` / `grow:[--var]` | `flex-grow: <值>` | |
-| `shrink:none` / `shrink:2` | `flex-shrink: 0` / `2` | `none` → `0` |
+| `flex-grow:` / `grow:` | `flex-grow: <值>` | 两前缀等价;数值 / 任意值 `[…]` / `$var` / 全局 |
+| `flex-shrink:` / `shrink:` | `flex-shrink: <值>` | 两前缀等价;数值 / 任意值 / `$var` / 全局;`none` → `0`(便捷) |
 | `order:first` / `last` / `none` / `2` / `-2` | `order: <值>` | `first` → `calc(-infinity)`、`last` → `calc(infinity)` |
 
 ### gap
