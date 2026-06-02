@@ -98,8 +98,16 @@ describe("box-decoration-break", () => {
 });
 
 describe("box-sizing", () => {
+  // aliases
   assertRule("box-sizing:border", ".box-sizing\\:border{box-sizing:border-box;}");
   assertRule("box-sizing:content", ".box-sizing\\:content{box-sizing:content-box;}");
+  // canonical W3C values (pass through)
+  assertRule("box-sizing:border-box", ".box-sizing\\:border-box{box-sizing:border-box;}");
+  assertRule("box-sizing:content-box", ".box-sizing\\:content-box{box-sizing:content-box;}");
+  // global keyword
+  assertRule("box-sizing:inherit", ".box-sizing\\:inherit{box-sizing:inherit;}");
+  // invalid → no output
+  assertRule("box-sizing:foo", "");
 });
 
 describe("display", () => {
