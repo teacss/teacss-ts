@@ -1,9 +1,30 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("text align / transform / wrap / overflow / orientation", () => {
-  assertRule("text:center", ".text\\:center{text-align:center;}");
+describe("text-align (text-align / text)", () => {
+  // every value, full prefix
+  assertRule("text-align:left", ".text-align\\:left{text-align:left;}");
+  assertRule("text-align:center", ".text-align\\:center{text-align:center;}");
+  assertRule("text-align:right", ".text-align\\:right{text-align:right;}");
+  assertRule("text-align:justify", ".text-align\\:justify{text-align:justify;}");
+  assertRule("text-align:start", ".text-align\\:start{text-align:start;}");
+  assertRule("text-align:end", ".text-align\\:end{text-align:end;}");
+  assertRule("text-align:match-parent", ".text-align\\:match-parent{text-align:match-parent;}"); // W3C
+  assertRule("text-align:justify-all", ".text-align\\:justify-all{text-align:justify-all;}"); // CSS Text L4
+  // abbrev `text:` shares the value set (text: is overloaded — color is the last fallback)
   assertRule("text:left", ".text\\:left{text-align:left;}");
+  assertRule("text:justify", ".text\\:justify{text-align:justify;}");
+  assertRule("text:match-parent", ".text\\:match-parent{text-align:match-parent;}");
+  // globals / arbitrary / css-var via the full prefix
+  assertRule("text-align:$x", ".text-align\\:\\$x{text-align:var(--x);}");
+  assertRule("text-align:inherit", ".text-align\\:inherit{text-align:inherit;}");
+  assertRule("text-align:initial", ".text-align\\:initial{text-align:initial;}");
+  assertRule("text-align:revert", ".text-align\\:revert{text-align:revert;}");
+  assertRule("text-align:revert-layer", ".text-align\\:revert-layer{text-align:revert-layer;}");
+  assertRule("text-align:unset", ".text-align\\:unset{text-align:unset;}");
+});
+
+describe("text transform / wrap / overflow / orientation", () => {
   assertRule("text:uppercase", ".text\\:uppercase{text-transform:uppercase;}");
   assertRule("text:normalcase", ".text\\:normalcase{text-transform:none;}");
   assertRule("text:nowrap", ".text\\:nowrap{text-wrap:nowrap;}");

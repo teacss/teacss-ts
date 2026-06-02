@@ -15,7 +15,9 @@ import type { Theme } from "../types";
  */
 export const typography: Rule<Theme>[] = [
   // ── text: align / transform / wrap / overflow / orientation ──────────────
-  ...makeStaticRules("text", constants.textAlignValues, { property: "text-align" }),
+  // text-align: `text-align:` (full) + `text:` (abbrev). The full prefix also takes globals/arbitrary.
+  ...makeStaticRules(["text-align", "text"], constants.textAlignValues),
+  [/^text-align:(.+)$/, ([, s]) => ({ "text-align": h.bracket.cssvar.global(s) }), { autocomplete: "text-align:[]" }],
   ...makeStaticRules("text", constants.textTransformValues, { property: "text-transform", valueMap: { normalcase: "none" } }),
   ...makeStaticRules("text", constants.textWrapValues, { property: "text-wrap" }),
   ...makeStaticRules("text", constants.textOrientationValues, { property: "text-orientation" }),
