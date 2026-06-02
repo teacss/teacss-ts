@@ -1,4 +1,8 @@
 import type { RuleMeta, StaticRule } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
+
+/** Values whose bare (prefix-less) class would be ambiguous, so the `false` bare mode skips them. */
+const bareExcluded = new Set<string>([...globalKeywords, "none"]);
 
 export type StaticRuleName = readonly string[];
 export type StaticRuleValue = string | number;
@@ -15,8 +19,10 @@ export interface StaticRuleOptions {
   meta?: RuleMeta;
 }
 
-/** One prefix, or several. The first prefix is primary and supplies the default CSS property. */
-export type StaticRuleNames = string | StaticRuleName;
+/** A class prefix, or `false` to also emit each value as a bare class (`flex` → `display:flex`). */
+export type StaticRulePrefix = string | false;
+/** One prefix, or several. The first string prefix is primary and supplies the default CSS property. */
+export type StaticRuleNames = StaticRulePrefix | readonly StaticRulePrefix[];
 
 export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (key: string) => StaticRuleValueMapEntry, options: { as?: "record" | "map"; dedupe?: boolean; ignores?: readonly StaticRuleValue[] } = {}): StaticRuleValueMapStore {
   const { as = "record", dedupe = true, ignores = [] } = options;
@@ -90,15 +96,19 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
  * Build static enum rules.
  *
  * @param names one prefix (`"cursor"`) or several (`["display", "d"]`); the first
- *   prefix is primary and supplies the default CSS property
+ *   string prefix is primary and supplies the default CSS property. Include `false`
+ *   (e.g. `["display", "d", false]`) to also emit each value as a bare, prefix-less
+ *   class (`flex` → `display:flex`); global keywords and `none` are skipped.
  * @param values enum values
  * @param options `property` (defaults to the first prefix), `valueMap`, `meta`
  */
 export function makeStaticRules(names: StaticRuleNames, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): StaticRule[] {
   const { valueMap, meta } = options;
 
-  const ruleNames = normalizeNames(typeof names === "string" ? [names] : names);
-  if (ruleNames.length === 0) return [];
+  const nameList = typeof names === "string" || names === false ? [names] : names;
+  const bare = nameList.includes(false);
+  const ruleNames = normalizeNames(nameList.filter((n): n is string => typeof n === "string"));
+  if (ruleNames.length === 0 && !bare) return [];
 
   const ruleValues = normalizeValues(values);
   if (ruleValues.length === 0) return [];
@@ -107,22 +117,27 @@ export function makeStaticRules(names: StaticRuleNames, values: readonly StaticR
   const resolve = toResolver(valueMap);
   const rules: StaticRule[] = [];
 
+  const bodyFor = (v: string): StaticRuleBody => {
+    const mapped = resolve(v);
+    // A mapped object is a complete declaration body, used as-is. Otherwise the
+    // body is `{ property: <mapped scalar ?? value> }`, which needs a property.
+    if (mapped != null && typeof mapped !== "string" && typeof mapped !== "number") return mapped;
+    if (!property) throw new Error("makeStaticRules requires a non-empty property");
+    return { [property]: mapped ?? v };
+  };
+
+  const push = (sel: string, v: string) => rules.push(meta ? [sel, bodyFor(v), meta] : [sel, bodyFor(v)]);
+
+  // Prefixed rules: `name:value` (or bare `name` when the value is empty).
   for (const n of ruleNames) {
+    for (const v of ruleValues) push(v ? `${n}:${v}` : n, v);
+  }
+
+  // Bare single-value rules: the value itself is the class.
+  if (bare) {
     for (const v of ruleValues) {
-      const sel = v ? `${n}:${v}` : n;
-      const mapped = resolve(v);
-
-      // A mapped object is a complete declaration body, used as-is. Otherwise the
-      // body is `{ property: <mapped scalar ?? value> }`, which needs a property.
-      let body: StaticRuleBody;
-      if (mapped != null && typeof mapped !== "string" && typeof mapped !== "number") {
-        body = mapped;
-      } else {
-        if (!property) throw new Error("makeStaticRules requires a non-empty property");
-        body = { [property]: mapped ?? v };
-      }
-
-      rules.push(meta ? [sel, body, meta] : [sel, body]);
+      if (!v || bareExcluded.has(v)) continue;
+      push(v, v);
     }
   }
 

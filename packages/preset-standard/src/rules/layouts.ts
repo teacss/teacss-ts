@@ -1,12 +1,7 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
-
-// Non-global display values for the bare single-value class form (`flex`, `block`, …).
-// `none` is excluded — the bare class for `display:none` is `hidden`.
-const bareDisplayValues = constants.displayValues.filter((v) => v !== "none" && !(globalKeywords as readonly string[]).includes(v));
 
 /**
  * Layout utilities (Master CSS "Layout" group): aspect-ratio, columns, break-*,
@@ -78,9 +73,8 @@ export const layouts: Rule<Theme>[] = [
   // bare `border-box` / `content-box` also set box-sizing directly.
   ["border-box", { "box-sizing": "border-box" }],
   ["content-box", { "box-sizing": "content-box" }],
-  ...makeStaticRules(["display", "d"], constants.displayValues, { valueMap: { hidden: "none" } }),
-  // bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
-  ...bareDisplayValues.map((v): Rule<Theme> => [v, { display: v === "hidden" ? "none" : v }]),
+  // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
+  ...makeStaticRules(["display", "d", false], constants.displayValues, { valueMap: { hidden: "none" } }),
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules(["isolation", "iso"], constants.isolationValues),
