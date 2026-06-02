@@ -178,7 +178,11 @@ describe("object-fit / object-position", () => {
   assertRule("object-fit:foo", "");
   assertRule("object-position:center", ".object-position\\:center{object-position:center;}");
   assertRule("object-position:top-left", ".object-position\\:top-left{object-position:top left;}");
+  assertRule("object-position:bottom-right", ".object-position\\:bottom-right{object-position:bottom right;}");
   assertRule("object-position:[50%_50%]", ".object-position\\:\\[50\\%_50\\%\\]{object-position:50% 50%;}");
+  assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
+  // global keyword
+  assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
 });
 
 describe("overflow", () => {
