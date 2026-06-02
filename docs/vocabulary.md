@@ -264,7 +264,7 @@
 | `isolation:auto` / `isolate` | `isolation: <值>` | + 全局关键字 |
 | `object-fit:contain` / `cover` / `fill` / `none` / `scale-down` | `object-fit: <值>` | `object:` 是简写;+ 全局关键字 |
 | `object-position:top-left` / … | `object-position: top left` / … | placement 关键字;任意值 / `$x` / 全局关键字兜底 |
-| `overflow:auto` / `hidden` / `clip` / `visible` / `scroll` / `overlay` | `overflow: <值>` | `overflow-x:` / `overflow-y:` 同值集;任意值兜底 |
+| `overflow:auto` / `hidden` / `clip` / `visible` / `scroll` / `overlay` | `overflow: <值>` | `overflow-x:` / `overflow-y:` 同值集;双值用 `[hidden_scroll]`;任意值 / `$x` / 全局关键字(三者均支持) |
 | `position:static` / `fixed` / `absolute` / `relative` / `sticky` | `position: <值>` | |
 | `visibility:visible` / `hidden` / `collapse` | `visibility: <值>` | |
 | `z-index:auto` / `1` / `10` / `100` / `-1` | `z-index: <值>` | `z:` 是简写;任意值兜底 |

@@ -80,6 +80,8 @@ export const layouts: Rule<Theme>[] = [
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
   [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: "display:[]" }],
   [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
+  [/^overflow-x:(.+)$/, ([, v]) => ({ "overflow-x": h.bracket.cssvar(v) }), { autocomplete: "overflow-x:[]" }],
+  [/^overflow-y:(.+)$/, ([, v]) => ({ "overflow-y": h.bracket.cssvar(v) }), { autocomplete: "overflow-y:[]" }],
   [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: "object-position:[]" }],
   [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar(v) }), { autocomplete: ["z-index:[]", "z:[]"] }],
 ];
