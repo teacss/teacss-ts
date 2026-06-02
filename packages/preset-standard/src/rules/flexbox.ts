@@ -96,7 +96,7 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row):<num>", "(grid-column|grid-row):auto"] }],
 
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeStaticRules("grid-flow", constants.gridAutoFlowValues, { property: "grid-auto-flow", valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
+  ...makeStaticRules(["grid-auto-flow", "grid-flow"], constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 
   // ── grid-area ────────────────────────────────────────────────────────────
