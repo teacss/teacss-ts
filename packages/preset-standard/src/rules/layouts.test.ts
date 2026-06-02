@@ -172,7 +172,10 @@ describe("isolation", () => {
 
 describe("object-fit / object-position", () => {
   assertRule("object-fit:cover", ".object-fit\\:cover{object-fit:cover;}");
+  assertRule("object-fit:scale-down", ".object-fit\\:scale-down{object-fit:scale-down;}");
   assertRule("object:contain", ".object\\:contain{object-fit:contain;}");
+  assertRule("object-fit:inherit", ".object-fit\\:inherit{object-fit:inherit;}");
+  assertRule("object-fit:foo", "");
   assertRule("object-position:center", ".object-position\\:center{object-position:center;}");
   assertRule("object-position:top-left", ".object-position\\:top-left{object-position:top left;}");
   assertRule("object-position:[50%_50%]", ".object-position\\:\\[50\\%_50\\%\\]{object-position:50% 50%;}");

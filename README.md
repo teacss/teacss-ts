@@ -72,7 +72,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `float`
 - [x] `clear`
 - [x] `isolation`
-- [ ] `object-fit`(`object`)
+- [x] `object-fit`(`object`)
 - [ ] `object-position`
 - [ ] `overflow`(+ `overflow-x` / `overflow-y`)
 - [ ] `position`
