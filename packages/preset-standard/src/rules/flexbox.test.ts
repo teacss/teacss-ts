@@ -97,43 +97,43 @@ describe("justify / align / place", () => {
   assertRule("place-self:start", ".place-self\\:start{place-self:start;}");
 });
 
-// justify-content uses the flexbox align map: start/end → flex-start/flex-end.
-describe("justify-content (align map)", () => {
-  assertRule("justify:center", ".justify\\:center{justify-content:center;}");
-  assertRule("justify:start", ".justify\\:start{justify-content:flex-start;}");
-  assertRule("justify:end", ".justify\\:end{justify-content:flex-end;}");
-  assertRule("justify:normal", ".justify\\:normal{justify-content:normal;}");
-  assertRule("justify:between", ".justify\\:between{justify-content:space-between;}");
-  assertRule("justify:around", ".justify\\:around{justify-content:space-around;}");
-  assertRule("justify:evenly", ".justify\\:evenly{justify-content:space-evenly;}");
-  assertRule("justify:stretch", ".justify\\:stretch{justify-content:stretch;}");
-  assertRule("justify:center-safe", ".justify\\:center-safe{justify-content:safe center;}");
-  assertRule("justify:end-safe", ".justify\\:end-safe{justify-content:safe flex-end;}");
+// juc = justify-content; uses the flexbox align map: start/end → flex-start/flex-end.
+describe("juc — justify-content (align map)", () => {
+  assertRule("juc:center", ".juc\\:center{justify-content:center;}");
+  assertRule("juc:start", ".juc\\:start{justify-content:flex-start;}");
+  assertRule("juc:end", ".juc\\:end{justify-content:flex-end;}");
+  assertRule("juc:normal", ".juc\\:normal{justify-content:normal;}");
+  assertRule("juc:between", ".juc\\:between{justify-content:space-between;}");
+  assertRule("juc:around", ".juc\\:around{justify-content:space-around;}");
+  assertRule("juc:evenly", ".juc\\:evenly{justify-content:space-evenly;}");
+  assertRule("juc:stretch", ".juc\\:stretch{justify-content:stretch;}");
+  assertRule("juc:center-safe", ".juc\\:center-safe{justify-content:safe center;}");
+  assertRule("juc:end-safe", ".juc\\:end-safe{justify-content:safe flex-end;}");
   // W3C: baseline is an align-content value, not valid for justify-content.
-  assertRule("justify:baseline", "");
-  assertRule("justify:inherit", ".justify\\:inherit{justify-content:inherit;}");
-  assertRule("justify:unset", ".justify\\:unset{justify-content:unset;}");
+  assertRule("juc:baseline", "");
+  assertRule("juc:inherit", ".juc\\:inherit{justify-content:inherit;}");
+  assertRule("juc:unset", ".juc\\:unset{justify-content:unset;}");
 });
 
-// justify-items / justify-self use the place map: start/end stay start/end (grid axis).
-describe("justify-items / justify-self (place map)", () => {
-  assertRule("justify-items:start", ".justify-items\\:start{justify-items:start;}");
-  assertRule("justify-items:end", ".justify-items\\:end{justify-items:end;}");
-  assertRule("justify-items:center", ".justify-items\\:center{justify-items:center;}");
-  assertRule("justify-items:center-safe", ".justify-items\\:center-safe{justify-items:safe center;}");
-  assertRule("justify-items:end-safe", ".justify-items\\:end-safe{justify-items:safe end;}");
-  assertRule("justify-items:normal", ".justify-items\\:normal{justify-items:normal;}");
-  assertRule("justify-items:stretch", ".justify-items\\:stretch{justify-items:stretch;}");
-  assertRule("justify-items:inherit", ".justify-items\\:inherit{justify-items:inherit;}");
+// jui = justify-items, jus = justify-self; both use the place map: start/end stay start/end.
+describe("jui / jus — justify-items / justify-self (place map)", () => {
+  assertRule("jui:start", ".jui\\:start{justify-items:start;}");
+  assertRule("jui:end", ".jui\\:end{justify-items:end;}");
+  assertRule("jui:center", ".jui\\:center{justify-items:center;}");
+  assertRule("jui:center-safe", ".jui\\:center-safe{justify-items:safe center;}");
+  assertRule("jui:end-safe", ".jui\\:end-safe{justify-items:safe end;}");
+  assertRule("jui:normal", ".jui\\:normal{justify-items:normal;}");
+  assertRule("jui:stretch", ".jui\\:stretch{justify-items:stretch;}");
+  assertRule("jui:inherit", ".jui\\:inherit{justify-items:inherit;}");
 
-  assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
-  assertRule("justify-self:start", ".justify-self\\:start{justify-self:start;}");
-  assertRule("justify-self:end", ".justify-self\\:end{justify-self:end;}");
-  assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
-  assertRule("justify-self:center-safe", ".justify-self\\:center-safe{justify-self:safe center;}");
-  assertRule("justify-self:end-safe", ".justify-self\\:end-safe{justify-self:safe end;}");
-  assertRule("justify-self:stretch", ".justify-self\\:stretch{justify-self:stretch;}");
-  assertRule("justify-self:inherit", ".justify-self\\:inherit{justify-self:inherit;}");
+  assertRule("jus:auto", ".jus\\:auto{justify-self:auto;}");
+  assertRule("jus:start", ".jus\\:start{justify-self:start;}");
+  assertRule("jus:end", ".jus\\:end{justify-self:end;}");
+  assertRule("jus:center", ".jus\\:center{justify-self:center;}");
+  assertRule("jus:center-safe", ".jus\\:center-safe{justify-self:safe center;}");
+  assertRule("jus:end-safe", ".jus\\:end-safe{justify-self:safe end;}");
+  assertRule("jus:stretch", ".jus\\:stretch{justify-self:stretch;}");
+  assertRule("jus:inherit", ".jus\\:inherit{justify-self:inherit;}");
 });
 
 describe("W3C: global keywords", () => {
@@ -141,7 +141,7 @@ describe("W3C: global keywords", () => {
   assertRule("basis:inherit", ".basis\\:inherit{flex-basis:inherit;}");
   assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
   assertRule("grid-area:inherit", ".grid-area\\:inherit{grid-area:inherit;}");
-  assertRule("justify:inherit", ".justify\\:inherit{justify-content:inherit;}");
+  assertRule("juc:inherit", ".juc\\:inherit{justify-content:inherit;}");
   assertRule("items:inherit", ".items\\:inherit{align-items:inherit;}");
   assertRule("place-content:inherit", ".place-content\\:inherit{place-content:inherit;}");
 });
