@@ -121,8 +121,17 @@ describe("display", () => {
   // `hidden` alias -> none
   assertRule("display:hidden", ".display\\:hidden{display:none;}");
   assertRule("display:none", ".display\\:none{display:none;}");
-  // fallback
+  // display-inside / ruby family (CSS Display L3)
+  assertRule("display:flow", ".display\\:flow{display:flow;}");
+  assertRule("display:ruby", ".display\\:ruby{display:ruby;}");
+  assertRule("display:ruby-text", ".display\\:ruby-text{display:ruby-text;}");
+  assertRule("display:ruby-base-container", ".display\\:ruby-base-container{display:ruby-base-container;}");
+  // global keyword + two-value syntax + arbitrary fallback
+  assertRule("display:inherit", ".display\\:inherit{display:inherit;}");
+  assertRule("display:[inline_flow-root]", ".display\\:\\[inline_flow-root\\]{display:inline flow-root;}");
   assertRule("display:[grid]", ".display\\:\\[grid\\]{display:grid;}");
+  // invalid → no output
+  assertRule("display:foo", "");
 });
 
 describe("float", () => {
