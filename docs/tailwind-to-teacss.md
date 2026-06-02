@@ -53,7 +53,7 @@
 | `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
 | `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `juc:center` `juc:between` `jui:start` `jus:end` |
 | `items-center` `content-center` `self-start` | `ali:center` `alc:center` `als:start` |
-| `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |
+| `place-content-center` `place-items-center` `place-self-center` | `plc:center` `pli:center` `pls:center` |
 
 ## Spacing
 
