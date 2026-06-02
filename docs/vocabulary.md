@@ -416,7 +416,7 @@
 | `font-family:` | `font-family: <值>` | 主题 key(`sans`/`serif`/`mono` → var)/ W3C generic-family(`sans-serif`/`monospace`/`system-ui`/`ui-*`/`cursive`/`fantasy`/`emoji`/`math`/`fangsong`)/ 自定义名走 `[…]` / `$var` / 全局 |
 | `font-stretch:` | `font-stretch: <值>` | `normal` / `*-condensed`·`*-expanded` 关键字 / `<percentage>` 走 `[75%]` / `$var` / 全局 |
 | `font-variant-numeric:` | `font-variant-numeric: <值>` | `normal-nums`→`normal`、`ordinal-nums`→`ordinal`,其余 `*-nums`/`*-fractions`/`slashed-zero` 原样;组合走 `[…]`;`$var` / 全局 |
-| `font-feature:[…]` | `font-feature-settings: …` | 任意值/变量 |
+| `font-feature-settings:` / `font-feature:` | `font-feature-settings: <值>` | 两前缀等价;`normal` / feature-tag 列表走 `$var`(带引号的标签无法内联)/ 全局 |
 
 ### text
 
