@@ -1,4 +1,6 @@
 import { describe } from "bun:test";
+import { globalKeywords } from "@teacss/rule-helpers";
+import { displayValues } from "../constants";
 import { assertRule } from "../testers";
 
 describe("aspect-ratio", () => {
@@ -144,13 +146,10 @@ describe("display", () => {
   assertRule("d:grid", ".d\\:grid{display:grid;}");
   assertRule("d:hidden", ".d\\:hidden{display:none;}");
   assertRule("d:inherit", ".d\\:inherit{display:inherit;}");
-  // bare single-value mode (non-global values), `hidden`→none
-  assertRule("flex", ".flex{display:flex;}");
-  assertRule("block", ".block{display:block;}");
-  assertRule("grid", ".grid{display:grid;}");
-  assertRule("inline-block", ".inline-block{display:inline-block;}");
-  assertRule("contents", ".contents{display:contents;}");
-  assertRule("hidden", ".hidden{display:none;}");
+  // bare single-value mode — every non-global display value (`hidden`→none; `none` excluded)
+  for (const v of displayValues.filter((x) => x !== "none" && !(globalKeywords as readonly string[]).includes(x))) {
+    assertRule(v, `.${v}{display:${v === "hidden" ? "none" : v};}`);
+  }
   // bare `none` is NOT a display utility (use `hidden`); `display:none` still works
   assertRule("none", "");
 });
