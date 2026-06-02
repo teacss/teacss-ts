@@ -72,6 +72,8 @@ export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerK
 
 // typography
 export const fontFamilyValues = ["sans", "serif", "mono"] as const;
+// W3C <generic-family> keywords (pass through verbatim); `serif` also resolves as a theme key first.
+export const fontFamilyKeywords = ["serif", "sans-serif", "monospace", "cursive", "fantasy", "system-ui", "ui-serif", "ui-sans-serif", "ui-monospace", "ui-rounded", "emoji", "math", "fangsong"] as const;
 export const fontWeightValues = ["thin", "light", "regular", "medium", "bold"] as const;
 // W3C font-weight keywords (pass through verbatim); `bold` is also a theme key (resolves to its var first).
 export const fontWeightKeywords = ["normal", "bold", "bolder", "lighter"] as const;
