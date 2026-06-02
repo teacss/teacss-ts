@@ -35,7 +35,7 @@ export const transitions: Rule<Theme>[] = [
     { autocomplete: ["transition:(none|all|colors|opacity|shadow|transform)"] },
   ],
   // transition-behavior
-  ...makeStaticRules(["transition-behavior"], { property: "transition-behavior", values: constants.transitionBehaviorValues, valueMap: { discrete: "allow-discrete" } }),
+  ...makeStaticRules(false, "transition-behavior", constants.transitionBehaviorValues, { valueMap: { discrete: "allow-discrete" } }),
   // transition-property (explicit)
   [/^property:(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) })],
 

@@ -13,11 +13,11 @@ function bspValue(theme: Theme, s: string): string | number | undefined {
 }
 
 export const tables: Rule<Theme>[] = [
-  ...makeStaticRules(["border-collapse"], { property: "border-collapse", values: constants.borderCollapseValues }),
-  ...makeStaticRules(["table-layout", "table"], { property: "table-layout", values: constants.tableLayoutValues }),
-  ...makeStaticRules(["caption-side", "caption"], { property: "caption-side", values: constants.captionSideValues }),
+  ...makeStaticRules(false, "border-collapse", constants.borderCollapseValues),
+  ...makeStaticRules("table", "table-layout", constants.tableLayoutValues),
+  ...makeStaticRules("caption", "caption-side", constants.captionSideValues),
   // `cells-empty:` (not `empty-cells:`) — `empty-` collides with the `:empty` pseudo variant.
-  ...makeStaticRules(["cells-empty"], { property: "empty-cells", values: constants.emptyCellsValues }),
+  ...makeStaticRules(false, "cells-empty", constants.emptyCellsValues, { property: "empty-cells" }),
 
   // border-spacing / bsp (spacing scale, x/y axes)
   [

@@ -14,16 +14,12 @@ import type { Theme } from "../types";
  * static enums winning first via `rulesStaticMap`.
  */
 export const optimization: Rule<Theme>[] = [
-  ...makeStaticRules(["will-change"], { values: constants.willChangeValues, valueMap: { scroll: "scroll-position" } }),
-  ...makeStaticRules(["contain"], { values: constants.containValues }),
-  ...makeStaticRules(["text-rendering"], {
-    values: constants.textRenderingValues,
-    valueMap: { speed: "optimizeSpeed", legibility: "optimizeLegibility", precision: "geometricPrecision" },
-  }),
-  ...makeStaticRules(["image-rendering"], { values: constants.imageRenderingValues, valueMap: { edge: "crisp-edges" } }),
+  ...makeStaticRules(false, "will-change", constants.willChangeValues, { valueMap: { scroll: "scroll-position" } }),
+  ...makeStaticRules(false, "contain", constants.containValues),
+  ...makeStaticRules(false, "text-rendering", constants.textRenderingValues, { valueMap: { speed: "optimizeSpeed", legibility: "optimizeLegibility", precision: "geometricPrecision" } }),
+  ...makeStaticRules(false, "image-rendering", constants.imageRenderingValues, { valueMap: { edge: "crisp-edges" } }),
   // font-smoothing: no standard property — emit the vendor-prefixed pair.
-  ...makeStaticRules(["font-smoothing"], {
-    values: constants.fontSmoothingValues,
+  ...makeStaticRules(false, "font-smoothing", constants.fontSmoothingValues, {
     valueMap: {
       antialiased: { "-webkit-font-smoothing": "antialiased", "-moz-osx-font-smoothing": "grayscale" },
       "subpixel-antialiased": { "-webkit-font-smoothing": "auto", "-moz-osx-font-smoothing": "auto" },

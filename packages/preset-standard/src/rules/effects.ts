@@ -1,4 +1,4 @@
-import type { CSSValueInput, CSSObject, Rule, RuleContext } from "@teacss/core";
+import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { boxMap, colorHandler, defineProperty, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
 import type { Theme } from "../types";
@@ -9,15 +9,25 @@ const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-offset-width", { s
 
 /** ring / inset-ring / ring-color / ring-offset / ring-offset-color rules. */
 function ring(): Rule<Theme>[] {
-  const shadow = (inset: string, w: string): (CSSValueInput | CSSObject)[] => [
-    { "box-shadow": `${RING_OFFSET_SHADOW}, ${inset}0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)` },
-    ...RING_PROPS,
-  ];
+  const shadow = (inset: string, w: string): (CSSValueInput | CSSObject)[] => [{ "box-shadow": `${RING_OFFSET_SHADOW}, ${inset}0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)` }, ...RING_PROPS];
   return [
     ["ring", shadow("", "1px") as never],
-    [/^ring:(.+)$/, (([, d]: string[]) => { const w = h.bracket.cssvar.px(d); return w != null ? shadow("", String(w)) : undefined; }) as never, { autocomplete: ["ring:<num>"] }],
+    [
+      /^ring:(.+)$/,
+      (([, d]: string[]) => {
+        const w = h.bracket.cssvar.px(d);
+        return w != null ? shadow("", String(w)) : undefined;
+      }) as never,
+      { autocomplete: ["ring:<num>"] },
+    ],
     ["inset-ring", shadow("inset ", "1px") as never],
-    [/^inset-ring:(.+)$/, (([, d]: string[]) => { const w = h.bracket.cssvar.px(d); return w != null ? shadow("inset ", String(w)) : undefined; }) as never],
+    [
+      /^inset-ring:(.+)$/,
+      (([, d]: string[]) => {
+        const w = h.bracket.cssvar.px(d);
+        return w != null ? shadow("inset ", String(w)) : undefined;
+      }) as never,
+    ],
     [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
     [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
     [/^ring-offset-color:(.+)$/, colorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$colors" }],
@@ -44,7 +54,7 @@ export const effects: Rule<Theme>[] = [
   [/^op(?:acity)?:(.+)$/, ([, d]) => ({ opacity: h.bracket.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>", "op:<percent>"] }],
 
   // ── mix-blend-mode ───────────────────────────────────────────────────────
-  ...makeStaticRules(["mix-blend"], { property: "mix-blend-mode", values: constants.mixBlendModeValues }),
+  ...makeStaticRules(false, "mix-blend", constants.mixBlendModeValues, { property: "mix-blend-mode" }),
   [/^mix-blend:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar(s) })],
 
   // ── box-shadow ───────────────────────────────────────────────────────────
@@ -57,7 +67,7 @@ export const effects: Rule<Theme>[] = [
       const arb = h.bracket.cssvar(d);
       if (arb != null) return { "box-shadow": arb };
       // otherwise treat as a shadow color
-      return colorHandler("--T-shadow-color")([, d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
+      return colorHandler("--T-shadow-color")(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
     },
     { autocomplete: ["shadow:$boxShadow", "shadow:$colors", "shadow:none"] },
   ],
@@ -91,14 +101,14 @@ export const effects: Rule<Theme>[] = [
   ...ring(),
 
   // ── mask static properties ─────────────────────────────────────────────────
-  ...makeStaticRules(["mask-clip"], { property: "mask-clip", values: constants.maskClipValues, valueMap: { ...boxMap, none: "no-clip" } }),
-  ...makeStaticRules(["mask-origin"], { property: "mask-origin", values: constants.maskOriginValues, valueMap: boxMap }),
-  ...makeStaticRules(["mask-repeat"], { property: "mask-repeat", values: constants.maskRepeatValues, valueMap: repeatMap }),
-  ...makeStaticRules(["mask-type"], { property: "mask-type", values: constants.maskTypeValues }),
-  ...makeStaticRules(["mask-mode"], { property: "mask-mode", values: constants.maskModeValues, valueMap: { match: "match-source" } }),
-  ...makeStaticRules(["mask-size"], { property: "mask-size", values: constants.maskSizeValues, valueMap: { full: "100%" } }),
-  ...makeStaticRules(["mask-position"], { property: "mask-position", values: constants.backgroundPositionValues, valueMap: placementMap }),
-  ...makeStaticRules(["mask-composite"], { property: "mask-composite", values: constants.maskCompositeValues }),
+  ...makeStaticRules(false, "mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
+  ...makeStaticRules(false, "mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
+  ...makeStaticRules(false, "mask-repeat", constants.maskRepeatValues, { valueMap: repeatMap }),
+  ...makeStaticRules(false, "mask-type", constants.maskTypeValues),
+  ...makeStaticRules(false, "mask-mode", constants.maskModeValues, { valueMap: { match: "match-source" } }),
+  ...makeStaticRules(false, "mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
+  ...makeStaticRules(false, "mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
+  ...makeStaticRules(false, "mask-composite", constants.maskCompositeValues),
   [/^mask-image:(.+)$/, ([, v]) => ({ "mask-image": h.bracket.global.cssvar(v) }), { autocomplete: "mask-image:[]" }],
   [/^mask-position:(.+)$/, ([, s]) => ({ "mask-position": h.bracket.global.cssvar(s) })],
   [/^mask-size:(.+)$/, ([, s]) => ({ "mask-size": h.bracket.global.cssvar(s) })],

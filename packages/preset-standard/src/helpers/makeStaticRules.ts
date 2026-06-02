@@ -11,10 +11,12 @@ export type StaticRuleValueMap = StaticRuleValueMapStore | StaticRuleValueMapRes
 
 export interface StaticRuleOptions {
   property?: StaticRuleProperty;
-  values: readonly StaticRuleValue[];
   valueMap?: StaticRuleValueMap;
   meta?: RuleMeta;
 }
+
+/** Shorthand alias(es) for a static rule: a single name, a list, or `false`/none. */
+export type StaticRuleAlias = string | StaticRuleName | false | null | undefined;
 
 export function propsToValueMap(arr: readonly StaticRuleValue[], transform?: (key: string) => StaticRuleValueMapEntry, options: { as?: "record" | "map"; dedupe?: boolean; ignores?: readonly StaticRuleValue[] } = {}): StaticRuleValueMapStore {
   const { as = "record", dedupe = true, ignores = [] } = options;
@@ -84,16 +86,25 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
   return (v) => rec[v];
 }
 
-export function makeStaticRules(name: StaticRuleName, options: StaticRuleOptions): StaticRule[] {
-  const { values, valueMap, meta } = options;
+/**
+ * Build static enum rules.
+ *
+ * @param aliases shorthand alias name(s), or `false`/none for no alias
+ * @param name primary class name (also the default CSS property)
+ * @param values enum values
+ * @param options `property` (defaults to `name`), `valueMap`, `meta`
+ */
+export function makeStaticRules(aliases: StaticRuleAlias, name: string, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): StaticRule[] {
+  const { valueMap, meta } = options;
 
-  const ruleNames = normalizeNames(name);
+  const aliasList = aliases === false || aliases == null ? [] : typeof aliases === "string" ? [aliases] : aliases;
+  const ruleNames = normalizeNames([name, ...aliasList]);
   if (ruleNames.length === 0) return [];
 
   const ruleValues = normalizeValues(values);
   if (ruleValues.length === 0) return [];
 
-  const property = (options.property ?? ruleNames[0] ?? "").trim();
+  const property = (options.property ?? name ?? "").trim();
   const resolve = toResolver(valueMap);
   const rules: StaticRule[] = [];
 

@@ -40,12 +40,7 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
         css[`--T-mask-${dir}-${direction}-position`] = h.bracket.cssvar.fraction.rem(val) ?? "";
       }
       if (isColor(val, theme)) css[`--T-mask-${dir}-${direction}-color`] = resolveColor(val, theme);
-      props.push(
-        ...["from", "to"].flatMap((p) => [
-          defineProperty(`--T-mask-${dir}-${p}-position`, { syntax: "<length-percentage>", initialValue: p === "from" ? "0%" : "100%" }),
-          defineProperty(`--T-mask-${dir}-${p}-color`, { syntax: "<color>", initialValue: p === "from" ? "black" : "transparent" }),
-        ]),
-      );
+      props.push(...["from", "to"].flatMap((p) => [defineProperty(`--T-mask-${dir}-${p}-position`, { syntax: "<length-percentage>", initialValue: p === "from" ? "0%" : "100%" }), defineProperty(`--T-mask-${dir}-${p}-color`, { syntax: "<color>", initialValue: p === "from" ? "black" : "transparent" })]));
     }
     props.push(...["top", "right", "bottom", "left"].map((d) => defineProperty(`--T-mask-${d}`, { initialValue: MASK_INITIAL })));
   } else {

@@ -52,11 +52,7 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 
 export const gradients: Rule<Theme>[] = [
   // angle: bg-linear-45 (deg) / bg-conic-90
-  [
-    /^bg-(linear|radial|conic)-(\d+)(?:\/(.+))?$/,
-    (([, type, deg, mod]: string[]) => ({ "--T-gradient-position": `${deg}deg ${resolveModifier(mod)}`.trim(), "background-image": `${type}-gradient(var(--T-gradient-stops))` })) as never,
-    { autocomplete: ["bg-(linear|radial|conic)-<num>"] },
-  ],
+  [/^bg-(linear|radial|conic)-(\d+)(?:\/(.+))?$/, (([, type, deg, mod]: string[]) => ({ "--T-gradient-position": `${deg}deg ${resolveModifier(mod)}`.trim(), "background-image": `${type}-gradient(var(--T-gradient-stops))` })) as never, { autocomplete: ["bg-(linear|radial|conic)-<num>"] }],
   // direction: bg-linear-to-top-right (+ optional /modifier)
   [
     /^bg-(linear|radial|conic)(?:-to-(top|top-right|top-left|bottom|bottom-right|bottom-left|left|right))?(?:\/(.+))?$/,

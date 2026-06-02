@@ -29,17 +29,17 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 }
 
 export const scroll: Rule<Theme>[] = [
-  ...makeStaticRules(["scroll-behavior", "scroll"], { values: constants.scrollBehaviorValues }),
-  ...makeStaticRules(["overscroll-behavior", "overscroll"], { property: "overscroll-behavior", values: constants.overscrollBehaviorValues }),
-  ...makeStaticRules(["overscroll-behavior-x", "overscroll-x"], { property: "overscroll-behavior-x", values: constants.overscrollBehaviorValues }),
-  ...makeStaticRules(["overscroll-behavior-y", "overscroll-y"], { property: "overscroll-behavior-y", values: constants.overscrollBehaviorValues }),
-  ...makeStaticRules(["scroll-snap-type", "scroll-snap"], { property: "scroll-snap-type", values: constants.scrollSnapTypeValues, valueMap: snapTypeMap }),
-  ...makeStaticRules(["scroll-snap-align", "snap-align"], { values: constants.scrollSnapAlignValues }),
-  ...makeStaticRules(["scroll-snap-stop", "snap-stop"], { values: constants.scrollSnapStopValues }),
+  ...makeStaticRules("scroll", "scroll-behavior", constants.scrollBehaviorValues),
+  ...makeStaticRules("overscroll", "overscroll-behavior", constants.overscrollBehaviorValues),
+  ...makeStaticRules("overscroll-x", "overscroll-behavior-x", constants.overscrollBehaviorValues),
+  ...makeStaticRules("overscroll-y", "overscroll-behavior-y", constants.overscrollBehaviorValues),
+  ...makeStaticRules("scroll-snap", "scroll-snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
+  ...makeStaticRules("snap-align", "scroll-snap-align", constants.scrollSnapAlignValues),
+  ...makeStaticRules("snap-stop", "scroll-snap-stop", constants.scrollSnapStopValues),
 
   // scrollbar: width / gutter / color (thumb).
-  ...makeStaticRules(["scrollbar-width"], { property: "scrollbar-width", values: ["auto", "thin", "none"] }),
-  ...makeStaticRules(["scrollbar-gutter"], { property: "scrollbar-gutter", values: ["auto", "stable", "both-edges"], valueMap: { "both-edges": "stable both-edges" } }),
+  ...makeStaticRules(false, "scrollbar-width", ["auto", "thin", "none"]),
+  ...makeStaticRules(false, "scrollbar-gutter", ["auto", "stable", "both-edges"], { valueMap: { "both-edges": "stable both-edges" } }),
   [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
