@@ -77,9 +77,9 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `font-sans` `font-mono` `font-[Inter]` | `font:sans` `font:mono` `font:[Inter]` |
+| `font-sans` `font-mono` `font-[Inter]` | `font-family:sans` `font-family:mono` `font-family:[Inter]` |
 | `text-sm` `text-lg` `text-[15px]` | `text:sm` `text:lg` `text:[15px]`(font-size + line-height) |
-| `font-bold` `font-medium` `font-[550]` | `font:bold` `font:medium` `font:[550]`(weight) |
+| `font-bold` `font-medium` `font-[550]` | `font-weight:bold` `font-weight:5x` `font-weight:[550]` |
 | `italic` / `not-italic` | `italic` / `not-italic` |
 | `antialiased` / `subpixel-antialiased` | 同名关键字 |
 | `tracking-wide` / `tracking-[.1em]` | `tracking:wide` / `tracking:[.1em]` |

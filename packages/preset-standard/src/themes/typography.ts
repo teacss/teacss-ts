@@ -1,8 +1,6 @@
-import type { Theme } from "../types";
-
 /**
  * Typography theme scales (#15). Hyphenated group keys so the emitted CSS
- * variables read naturally (`--font-weight-bold`, `--line-height-tight`, …).
+ * variables read naturally (`--font-weight-5x`, `--font-size-3x`, …).
  * Source: teasim typography theme.
  */
 
@@ -13,11 +11,15 @@ export const fontFamily = {
 } satisfies Record<string, string>;
 
 export const fontWeight = {
-  thin: "200",
-  light: "300",
-  regular: "400",
-  medium: "500",
-  bold: "700",
+  "1x": "100",
+  "2x": "200",
+  "3x": "300",
+  "4x": "400",
+  "5x": "500",
+  "6x": "600",
+  "7x": "700",
+  "8x": "800",
+  "9x": "900",
 } satisfies Record<string, string>;
 
 export const fontSize = {
