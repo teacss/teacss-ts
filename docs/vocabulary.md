@@ -373,8 +373,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `grid-cols:3` / `grid-rows:2` | `grid-template-columns/rows: repeat(N,minmax(0,1fr))` | 模板,复数属性 |
-| `grid-cols:none` / `subgrid` / `stretch` / `[…]` | `grid-template-columns: none` / `subgrid` / `minmax(0, 1fr)` / 任意值 | |
+| `grid-cols:` / `grid-template-columns:` | `grid-template-columns: <值>` | 短写与全称等价;`<num>` → `repeat(N,minmax(0,1fr))`、`none`、`subgrid`、`stretch` → `minmax(0, 1fr)`、`[…]` 任意 track-list、`$var`、全局 |
+| `grid-rows:` / `grid-template-rows:` | `grid-template-rows: <值>` | 同上(row 轴) |
 | `grid-col:2` / `grid-row:auto` | `grid-column` / `grid-row` | 行级定位,单数属性 |
 | `grid-col-span:2` / `grid-col-span:full` | `grid-column: span 2/span 2` / `1/-1` | |
 | `grid-col-start:2` / `grid-row-end:3` | `grid-column-start` / `grid-row-end` | |
