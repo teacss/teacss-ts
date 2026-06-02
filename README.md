@@ -134,6 +134,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `font-family`
 - [x] `font-stretch`
 - [x] `font-variant-numeric`
+- [ ] `font-feature-settings`(`font-feature`)
 - [ ] `text-align`(`text`)
 - [ ] `text-transform`
 - [ ] `text-wrap`
@@ -160,7 +161,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `content-visibility`
 - [ ] `content`
 - [ ] `tab-size`(`tab`)
-- [ ] `font-feature-settings`(`font-feature`)
 
 ### backgrounds.ts
 - [ ] `background-position`(`bg-position`)
