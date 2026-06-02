@@ -7,6 +7,13 @@ describe("aspect-ratio", () => {
   assertRule("aspect:16/9", ".aspect\\:16\\/9{aspect-ratio:16/9;}");
   assertRule("aspect:auto", ".aspect\\:auto{aspect-ratio:auto;}");
   assertRule("aspect:[4/3]", ".aspect\\:\\[4\\/3\\]{aspect-ratio:4/3;}");
+  // full `aspect-ratio:` name (alongside the `aspect:` shorthand)
+  assertRule("aspect-ratio:16/9", ".aspect-ratio\\:16\\/9{aspect-ratio:16/9;}");
+  assertRule("aspect-ratio:square", ".aspect-ratio\\:square{aspect-ratio:1/1;}");
+  // single-number ratio, both (auto + ratio), css-var
+  assertRule("aspect:1.5", ".aspect\\:1\\.5{aspect-ratio:1.5;}");
+  assertRule("aspect:[auto_16/9]", ".aspect\\:\\[auto_16\\/9\\]{aspect-ratio:auto 16/9;}");
+  assertRule("aspect:$x", ".aspect\\:\\$x{aspect-ratio:var(--x);}");
 });
 
 describe("columns", () => {

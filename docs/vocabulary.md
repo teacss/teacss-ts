@@ -269,15 +269,15 @@
 | `visibility:visible` / `hidden` / `collapse` | `visibility: <值>` | `vis:` 是简写;+ 全局关键字 |
 | `z-index:auto` / `7` / `-5` / `100` | `z-index: <值>` | `z:` 是简写;裸整数(含负数)、`[…]` / `$x` / 全局关键字 |
 
-### `aspect:` → `aspect-ratio`
+### `aspect-ratio:` / `aspect:` → `aspect-ratio`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `aspect:square` | `aspect-ratio: 1/1` | |
+| `aspect:square` | `aspect-ratio: 1/1` | `aspect-ratio:` 是全名写法 |
 | `aspect:video` | `aspect-ratio: 16/9` | |
-| `aspect:16/9` | `aspect-ratio: 16/9` | 直接分数 |
-| `aspect:[4/3]` | `aspect-ratio: 4/3` | 任意值 |
-| `aspect:auto` | `aspect-ratio: auto` | |
+| `aspect:16/9` / `1.5` | `aspect-ratio: 16/9` / `1.5` | 直接分数 / 单数值 |
+| `aspect:[auto_16/9]` | `aspect-ratio: auto 16/9` | 任意值(auto + ratio 组合) |
+| `aspect:auto` / `$x` | `aspect-ratio: auto` / `var(--x)` | |
 
 ### inset 定位边
 
