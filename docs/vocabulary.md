@@ -353,7 +353,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `flex:1` / `auto` / `initial` / `none` | `flex: 1 1 0%` / `1 1 auto` / `0 1 auto` / `none` | |
-| `flex:2` / `flex:[4]` / `flex:$x` | `flex: 2` / `4` / `var(--x)` | 数值/任意值/变量 |
+| `flex:2` / `flex:[4]` / `flex:[2_2_0%]` / `flex:$x` | `flex: 2` / `4` / `2 2 0%` / `var(--x)` | 数值/任意值(三值简写)/变量;+ 全局关键字 |
 | `flex:row` / `row-reverse` / `column` / `column-reverse` | `flex-direction: <值>` | |
 | `flex:wrap` / `nowrap` / `wrap-reverse` | `flex-wrap: <值>` | |
 | `basis:2` / `1x` / `1c` / `auto` / `full` / `px` | `flex-basis: <值>` | spacing scale / 命名 / container / 关键字 |

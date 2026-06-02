@@ -31,7 +31,7 @@ export const flexbox: Rule<Theme>[] = [
   ...makeStaticRules(false, "flex", constants.flexDirectionValues, { property: "flex-direction" }),
   ...makeStaticRules(false, "flex", constants.flexWrapValues, { property: "flex-wrap" }),
   // flex:<number> / flex:[…] / flex:$x
-  [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
+  [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
   // ── flex-basis ───────────────────────────────────────────────────────────
   [/^basis:(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? h.bracket.cssvar.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["basis:$container", "basis:<num>", "basis:auto", "basis:full"] }],

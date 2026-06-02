@@ -8,6 +8,11 @@ describe("flex shorthand", () => {
   assertRule("flex:none", ".flex\\:none{flex:none;}");
   assertRule("flex:2", ".flex\\:2{flex:2;}");
   assertRule("flex:[4]", ".flex\\:\\[4\\]{flex:4;}");
+  // full three-value shorthand via arbitrary, css-var, global keyword
+  assertRule("flex:[2_2_0%]", ".flex\\:\\[2_2_0\\%\\]{flex:2 2 0%;}");
+  assertRule("flex:$x", ".flex\\:\\$x{flex:var(--x);}");
+  assertRule("flex:inherit", ".flex\\:inherit{flex:inherit;}");
+  assertRule("flex:foo", "");
 });
 
 describe("flex-direction / flex-wrap", () => {
