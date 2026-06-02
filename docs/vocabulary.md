@@ -379,7 +379,7 @@
 | `grid-column-span:2` / `grid-column-span:full` | `grid-column: span 2/span 2` / `1/-1` | `span:full` → `1/-1` |
 | `grid-column-start:2` / `grid-column-end:3` / `grid-row-end:3` | `grid-column-start` / `grid-column-end` / `grid-row-*` | |
 | `grid-auto-flow:` / `grid-flow:` | `grid-auto-flow: <值>` | 短写与全称等价;`row` / `column` / `dense` / `row-dense` → `row dense` / `column-dense` → `column dense` / 全局 |
-| `grid-auto-columns:min` / `grid-auto-rows:max` | `grid-auto-columns/rows: <值>` | `min` → `min-content` |
+| `grid-auto-columns:` / `grid-auto-rows:` | `grid-auto-columns/rows: <值>` | `auto` / `min` → `min-content` / `max` → `max-content` / `fr` → `minmax(0,1fr)` / `[…]`(length·minmax·fit-content)/ `$var` / 全局 |
 | `grid-area:[a]` | `grid-area: a` | |
 
 ### 对齐
