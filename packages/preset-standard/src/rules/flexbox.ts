@@ -14,7 +14,7 @@ import type { Theme } from "../types";
 // grid axis token → CSS property fragment.
 // Line placement (`grid-column`/`grid-row`) is singular; template/auto
 // (`grid-template-columns`/`grid-auto-columns`) is plural.
-const lineAxis = (axis: string) => (axis === "col" ? "column" : "row"); // grid-col → grid-column
+const lineAxis = (axis: string) => (axis === "row" ? "row" : "column"); // grid-col / grid-column → grid-column
 const trackAxis = (axis: string) => (axis === "cols" ? "columns" : "rows"); // grid-cols → ...columns
 
 // grid-template-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.
@@ -90,7 +90,7 @@ export const flexbox: Rule<Theme>[] = [
 
   // ── grid-column / grid-row ───────────────────────────────────────────────
   [
-    /^grid-(col|row)-span:(.+)$/,
+    /^grid-(col|column|row)-span:(.+)$/,
     ([, c, s]) => {
       if (s === "full") return { [`grid-${lineAxis(c)}`]: "1/-1" };
       const v = h.bracket.number(s);
@@ -98,8 +98,8 @@ export const flexbox: Rule<Theme>[] = [
     },
     { autocomplete: ["(grid-col|grid-row)-span:<num>", "(grid-col|grid-row)-span:full"] },
   ],
-  [/^grid-(col|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${lineAxis(c)}-${d}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-col|grid-row)-(start|end):<num>"] }],
-  [/^grid-(col|row):(.+)$/, ([, c, v]) => ({ [`grid-${lineAxis(c)}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-col|grid-row):<num>", "(grid-col|grid-row):auto"] }],
+  [/^grid-(col|column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${lineAxis(c)}-${d}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-col|grid-row)-(start|end):<num>"] }],
+  [/^grid-(col|column|row):(.+)$/, ([, c, v]) => ({ [`grid-${lineAxis(c)}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-col|grid-row):<num>", "(grid-col|grid-row):auto"] }],
 
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
   ...makeStaticRules("grid-flow", constants.gridAutoFlowValues, { property: "grid-auto-flow", valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
