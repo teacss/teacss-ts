@@ -220,14 +220,36 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
 });
 
-describe("grid-column / grid-row", () => {
+describe("grid-column (grid-col / grid-column)", () => {
+  // grid-col: short prefix — line, span, start/end
   assertRule("grid-col:2", ".grid-col\\:2{grid-column:2;}");
+  assertRule("grid-col:-2", ".grid-col\\:-2{grid-column:-2;}");
   assertRule("grid-col:auto", ".grid-col\\:auto{grid-column:auto;}");
+  assertRule("grid-col:$x", ".grid-col\\:\\$x{grid-column:var(--x);}");
+  assertRule("grid-col:inherit", ".grid-col\\:inherit{grid-column:inherit;}");
   assertRule("grid-col-span:2", ".grid-col-span\\:2{grid-column:span 2/span 2;}");
   assertRule("grid-col-span:full", ".grid-col-span\\:full{grid-column:1/-1;}");
   assertRule("grid-col-start:2", ".grid-col-start\\:2{grid-column-start:2;}");
-  assertRule("grid-row-end:3", ".grid-row-end\\:3{grid-row-end:3;}");
+  assertRule("grid-col-start:auto", ".grid-col-start\\:auto{grid-column-start:auto;}");
+  assertRule("grid-col-end:3", ".grid-col-end\\:3{grid-column-end:3;}");
+  assertRule("grid-col-end:-1", ".grid-col-end\\:-1{grid-column-end:-1;}");
+  // grid-column: full property-name prefix
+  assertRule("grid-column:2", ".grid-column\\:2{grid-column:2;}");
+  assertRule("grid-column:auto", ".grid-column\\:auto{grid-column:auto;}");
+  assertRule("grid-column:inherit", ".grid-column\\:inherit{grid-column:inherit;}");
+  assertRule("grid-column-span:2", ".grid-column-span\\:2{grid-column:span 2/span 2;}");
+  assertRule("grid-column-span:full", ".grid-column-span\\:full{grid-column:1/-1;}");
+  assertRule("grid-column-start:2", ".grid-column-start\\:2{grid-column-start:2;}");
+  assertRule("grid-column-end:3", ".grid-column-end\\:3{grid-column-end:3;}");
+});
+
+describe("grid-row (grid-row)", () => {
+  assertRule("grid-row:2", ".grid-row\\:2{grid-row:2;}");
   assertRule("grid-row:auto", ".grid-row\\:auto{grid-row:auto;}");
+  assertRule("grid-row-span:2", ".grid-row-span\\:2{grid-row:span 2/span 2;}");
+  assertRule("grid-row-span:full", ".grid-row-span\\:full{grid-row:1/-1;}");
+  assertRule("grid-row-start:2", ".grid-row-start\\:2{grid-row-start:2;}");
+  assertRule("grid-row-end:3", ".grid-row-end\\:3{grid-row-end:3;}");
 });
 
 describe("grid-auto-flow / grid-auto-cols/rows", () => {

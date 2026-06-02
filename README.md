@@ -104,7 +104,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `row-gap`(`gap-y`)
 - [x] `grid-template-columns`(`grid-cols`)
 - [x] `grid-template-rows`(`grid-rows`)
-- [ ] `grid-column`(span/start/end)
+- [x] `grid-column`(span/start/end)
 - [ ] `grid-row`(span/start/end)
 - [ ] `grid-auto-flow`(`grid-flow`)
 - [ ] `grid-auto-columns`(`grid-auto-cols`)
