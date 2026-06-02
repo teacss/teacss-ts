@@ -244,12 +244,20 @@ describe("grid-column (grid-col / grid-column)", () => {
 });
 
 describe("grid-row (grid-row)", () => {
+  // line — integer (incl. negative), auto, css-var, global
   assertRule("grid-row:2", ".grid-row\\:2{grid-row:2;}");
+  assertRule("grid-row:-2", ".grid-row\\:-2{grid-row:-2;}");
   assertRule("grid-row:auto", ".grid-row\\:auto{grid-row:auto;}");
+  assertRule("grid-row:$x", ".grid-row\\:\\$x{grid-row:var(--x);}");
+  assertRule("grid-row:inherit", ".grid-row\\:inherit{grid-row:inherit;}");
+  // span
   assertRule("grid-row-span:2", ".grid-row-span\\:2{grid-row:span 2/span 2;}");
   assertRule("grid-row-span:full", ".grid-row-span\\:full{grid-row:1/-1;}");
+  // start / end
   assertRule("grid-row-start:2", ".grid-row-start\\:2{grid-row-start:2;}");
+  assertRule("grid-row-start:auto", ".grid-row-start\\:auto{grid-row-start:auto;}");
   assertRule("grid-row-end:3", ".grid-row-end\\:3{grid-row-end:3;}");
+  assertRule("grid-row-end:-1", ".grid-row-end\\:-1{grid-row-end:-1;}");
 });
 
 describe("grid-auto-flow / grid-auto-cols/rows", () => {
