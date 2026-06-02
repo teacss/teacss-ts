@@ -149,8 +149,40 @@ describe("gap", () => {
   assertRule("gap:2", ".gap\\:2{gap:calc(var(--spacing) * 2);}");
   assertRule("gap:1x", ".gap\\:1x{gap:var(--spacing-1x);}");
   assertRule("gap:[2]", ".gap\\:\\[2\\]{gap:2;}");
+  assertRule("gap:[10px]", ".gap\\:\\[10px\\]{gap:10px;}");
+  assertRule("gap:normal", ".gap\\:normal{gap:normal;}"); // W3C: normal is the initial value
+  assertRule("gap:$x", ".gap\\:\\$x{gap:var(--x);}");
+  assertRule("gap:inherit", ".gap\\:inherit{gap:inherit;}");
+  assertRule("gap:initial", ".gap\\:initial{gap:initial;}");
+  assertRule("gap:revert", ".gap\\:revert{gap:revert;}");
+  assertRule("gap:revert-layer", ".gap\\:revert-layer{gap:revert-layer;}");
+  assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
+});
+
+describe("column-gap (gap-x / column-gap)", () => {
   assertRule("gap-x:2", ".gap-x\\:2{column-gap:calc(var(--spacing) * 2);}");
+  assertRule("gap-x:1x", ".gap-x\\:1x{column-gap:var(--spacing-1x);}");
+  assertRule("gap-x:[10px]", ".gap-x\\:\\[10px\\]{column-gap:10px;}");
+  assertRule("gap-x:normal", ".gap-x\\:normal{column-gap:normal;}");
+  assertRule("gap-x:inherit", ".gap-x\\:inherit{column-gap:inherit;}");
+  // full property-name prefix
+  assertRule("column-gap:2", ".column-gap\\:2{column-gap:calc(var(--spacing) * 2);}");
+  assertRule("column-gap:normal", ".column-gap\\:normal{column-gap:normal;}");
+  assertRule("column-gap:$x", ".column-gap\\:\\$x{column-gap:var(--x);}");
+  assertRule("column-gap:unset", ".column-gap\\:unset{column-gap:unset;}");
+});
+
+describe("row-gap (gap-y / row-gap)", () => {
   assertRule("gap-y:4", ".gap-y\\:4{row-gap:calc(var(--spacing) * 4);}");
+  assertRule("gap-y:1x", ".gap-y\\:1x{row-gap:var(--spacing-1x);}");
+  assertRule("gap-y:[10px]", ".gap-y\\:\\[10px\\]{row-gap:10px;}");
+  assertRule("gap-y:normal", ".gap-y\\:normal{row-gap:normal;}");
+  assertRule("gap-y:inherit", ".gap-y\\:inherit{row-gap:inherit;}");
+  // full property-name prefix
+  assertRule("row-gap:4", ".row-gap\\:4{row-gap:calc(var(--spacing) * 4);}");
+  assertRule("row-gap:normal", ".row-gap\\:normal{row-gap:normal;}");
+  assertRule("row-gap:$x", ".row-gap\\:\\$x{row-gap:var(--x);}");
+  assertRule("row-gap:unset", ".row-gap\\:unset{row-gap:unset;}");
 });
 
 describe("grid templates", () => {

@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { flexboxAlignMap, flexboxPlaceMap, gapMap, gridDirectionMap, h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { flexboxAlignMap, flexboxPlaceMap, gridDirectionMap, h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -57,15 +57,16 @@ export const flexbox: Rule<Theme>[] = [
   ["order:none", { order: "0" }],
   [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.global.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
 
-  // ── gap ──────────────────────────────────────────────────────────────────
+  // ── gap (`gap:` / `gap-x:` ⇔ `column-gap:` / `gap-y:` ⇔ `row-gap:`) ─────────
   [
-    /^gap(?:-([xy]))?:(.+)$/,
-    (([, axis = "", size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = spacingScale(theme, size);
+    /^(gap|gap-x|gap-y|column-gap|row-gap):(.+)$/,
+    (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = size === "normal" ? "normal" : spacingScale(theme, size);
       if (v == null) return;
-      return [[`${gapMap[axis]}gap`, v]];
+      const prop = prefix === "gap-x" || prefix === "column-gap" ? "column-gap" : prefix === "gap-y" || prefix === "row-gap" ? "row-gap" : "gap";
+      return [[prop, v]];
     }) as never,
-    { autocomplete: ["gap:$spacing", "gap:<num>", "gap-(x|y):<num>"] },
+    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y|column-gap|row-gap):<num>"] },
   ],
 
   // ── grid templates ─────────────────────────────────────────────────────────
