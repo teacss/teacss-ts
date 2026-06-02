@@ -74,6 +74,8 @@ export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerK
 export const fontFamilyValues = ["sans", "serif", "mono"] as const;
 export const fontWeightValues = ["thin", "light", "regular", "medium", "bold"] as const;
 export const fontSizeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+// W3C <absolute-size> + <relative-size> keywords (pass through verbatim).
+export const fontSizeKeywords = ["xx-small", "x-small", "small", "medium", "large", "x-large", "xx-large", "xxx-large", "larger", "smaller"] as const;
 export const fontStyleValues = ["normal", "italic", "oblique"] as const;
 export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", ...globalKeywords] as const;
 export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions", ...globalKeywords] as const;

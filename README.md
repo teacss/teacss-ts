@@ -128,7 +128,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### typography.ts
 - [ ] `font`(style/family/weight/size shorthand)
-- [ ] `font-size`
+- [x] `font-size`
 - [ ] `font-weight`
 - [ ] `font-family`
 - [ ] `text-align`(`text`)
