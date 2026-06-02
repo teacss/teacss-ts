@@ -21,16 +21,16 @@ function translateValue(b: string): string | number | undefined {
 
 export const transforms: Rule<Theme>[] = [
   // backface-visibility
-  ...makeStaticRules(["backface"], { property: "backface-visibility", values: constants.backfaceVisibilityValues }),
+  ...makeStaticRules(false, "backface", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
 
   // perspective / perspective-origin
-  ...makeStaticRules(["perspective"], { property: "perspective", values: ["none"] }),
+  ...makeStaticRules(false, "perspective", ["none"]),
   [/^perspective:(.+)$/, ([, s]) => ({ perspective: h.bracket.cssvar.px.numberWithUnit(s) }), { autocomplete: "perspective:<num>" }],
-  ...makeStaticRules(["perspective-origin"], { property: "perspective-origin", values: constants.transformOriginValues, valueMap: placementMap }),
+  ...makeStaticRules(false, "perspective-origin", constants.transformOriginValues, { valueMap: placementMap }),
   [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar(s) })],
 
   // transform-origin (origin: shorthand)
-  ...makeStaticRules(["transform-origin", "origin"], { property: "transform-origin", values: constants.transformOriginValues, valueMap: placementMap }),
+  ...makeStaticRules("origin", "transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
   [/^origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar(s) })],
 
   // translate (individual property)
@@ -83,9 +83,9 @@ export const transforms: Rule<Theme>[] = [
   ],
 
   // transform-box / transform-style / transform shorthand
-  ...makeStaticRules(["transform"], { property: "transform-box", values: constants.transformBoxValues, valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
-  ...makeStaticRules(["transform"], { property: "transform-style", values: constants.transformStyleValues, valueMap: { "3d": "preserve-3d" } }),
-  ...makeStaticRules(["transform"], { property: "transform", values: ["none"] }),
+  ...makeStaticRules(false, "transform", constants.transformBoxValues, { property: "transform-box", valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
+  ...makeStaticRules(false, "transform", constants.transformStyleValues, { property: "transform-style", valueMap: { "3d": "preserve-3d" } }),
+  ...makeStaticRules(false, "transform", ["none"]),
   [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar(s) }), { autocomplete: "transform:[]" }],
 
   // zoom (Tailwind v4): number/percent/normal/reset.

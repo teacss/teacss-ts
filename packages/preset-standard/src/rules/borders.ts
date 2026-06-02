@@ -34,7 +34,7 @@ export const borders: Rule<Theme>[] = [
   // border-color (full + directional)
   [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors"] }],
   // border style
-  ...makeStaticRules(["border-style"], { property: "border-style", values: constants.borderStyleValues }),
+  ...makeStaticRules(false, "border-style", constants.borderStyleValues),
   [/^border-style:(.+)$/, ([, s]) => ({ "border-style": h.bracket.cssvar.global(s) })],
 
   // ── radius (rounded / rd) ──────────────────────────────────────────────────
@@ -60,7 +60,7 @@ export const borders: Rule<Theme>[] = [
   ],
 
   // ── outline ────────────────────────────────────────────────────────────────
-  ...makeStaticRules(["outline-style"], { property: "outline-style", values: constants.borderStyleValues }),
+  ...makeStaticRules(false, "outline-style", constants.borderStyleValues),
   // `outline-width:` + the `outline:` width shorthand.
   [/^(?:outline-width|outline):(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: ["outline-width:<num>", "outline:<num>"] }],
   [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],

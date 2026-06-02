@@ -70,6 +70,6 @@ export const filters: Rule<Theme>[] = [
   // base composite + reset keywords
   ["filter", { filter: filterCSS }],
   ["backdrop-filter", { "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }],
-  ...makeStaticRules(["filter"], { property: "filter", values: constants.filterValues }),
-  ...makeStaticRules(["backdrop-filter"], { property: "backdrop-filter", values: constants.filterValues }),
+  ...makeStaticRules(false, "filter", constants.filterValues),
+  ...makeStaticRules(false, "backdrop-filter", constants.filterValues),
 ];

@@ -34,6 +34,6 @@ export const svg: Rule<Theme>[] = [
   [/^stroke-array:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.number(s) }), { autocomplete: "stroke-array:<num>" }],
   [/^stroke-offset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": h.bracket.cssvar.px.numberWithUnit(s) }), { autocomplete: "stroke-offset:<num>" }],
 
-  ...makeStaticRules(["stroke-cap"], { property: "stroke-linecap", values: constants.strokeLinecapValues, valueMap: { auto: "butt" } }),
-  ...makeStaticRules(["stroke-join"], { property: "stroke-linejoin", values: constants.strokeLinejoinValues, valueMap: { auto: "miter", clip: "miter-clip" } }),
+  ...makeStaticRules(false, "stroke-cap", constants.strokeLinecapValues, { property: "stroke-linecap", valueMap: { auto: "butt" } }),
+  ...makeStaticRules(false, "stroke-join", constants.strokeLinejoinValues, { property: "stroke-linejoin", valueMap: { auto: "miter", clip: "miter-clip" } }),
 ];

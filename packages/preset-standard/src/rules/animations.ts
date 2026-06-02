@@ -21,7 +21,7 @@ export const animations: Rule<Theme>[] = [
   [/^animation-timing:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "animation-timing-function": theme.timing?.[d] ?? h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-timing:$timing" }],
   [/^animation-count:(.+)$/, ([, d]) => ({ "animation-iteration-count": h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-count:<num>" }],
 
-  ...makeStaticRules(["animation-direction"], { property: "animation-direction", values: ["normal", "reverse", "alternate", "alternate-reverse"] }),
-  ...makeStaticRules(["animation-fill"], { property: "animation-fill-mode", values: ["none", "forwards", "backwards", "both"] }),
-  ...makeStaticRules(["animation-play"], { property: "animation-play-state", values: ["paused", "running"] }),
+  ...makeStaticRules(false, "animation-direction", ["normal", "reverse", "alternate", "alternate-reverse"]),
+  ...makeStaticRules(false, "animation-fill", ["none", "forwards", "backwards", "both"], { property: "animation-fill-mode" }),
+  ...makeStaticRules(false, "animation-play", ["paused", "running"], { property: "animation-play-state" }),
 ];
