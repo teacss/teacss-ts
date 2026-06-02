@@ -81,12 +81,47 @@ describe("flex-basis (basis / flex-basis)", () => {
   assertRule("flex-basis:unset", ".flex-basis\\:unset{flex-basis:unset;}");
 });
 
-describe("flex-grow / flex-shrink", () => {
+describe("flex-grow (flex-grow / grow)", () => {
+  // grow: short prefix
+  assertRule("grow:0", ".grow\\:0{flex-grow:0;}");
+  assertRule("grow:1", ".grow\\:1{flex-grow:1;}");
   assertRule("grow:2", ".grow\\:2{flex-grow:2;}");
   assertRule("grow:[--var]", ".grow\\:\\[--var\\]{flex-grow:var(--var);}");
+  assertRule("grow:$x", ".grow\\:\\$x{flex-grow:var(--x);}");
   assertRule("grow:inherit", ".grow\\:inherit{flex-grow:inherit;}");
-  assertRule("shrink:none", ".shrink\\:none{flex-shrink:0;}");
+  assertRule("grow:initial", ".grow\\:initial{flex-grow:initial;}");
+  assertRule("grow:revert", ".grow\\:revert{flex-grow:revert;}");
+  assertRule("grow:revert-layer", ".grow\\:revert-layer{flex-grow:revert-layer;}");
+  assertRule("grow:unset", ".grow\\:unset{flex-grow:unset;}");
+  // flex-grow: full property-name prefix (alias of grow:)
+  assertRule("flex-grow:1", ".flex-grow\\:1{flex-grow:1;}");
+  assertRule("flex-grow:2", ".flex-grow\\:2{flex-grow:2;}");
+  assertRule("flex-grow:[--var]", ".flex-grow\\:\\[--var\\]{flex-grow:var(--var);}");
+  assertRule("flex-grow:$x", ".flex-grow\\:\\$x{flex-grow:var(--x);}");
+  assertRule("flex-grow:inherit", ".flex-grow\\:inherit{flex-grow:inherit;}");
+  assertRule("flex-grow:unset", ".flex-grow\\:unset{flex-grow:unset;}");
+});
+
+describe("flex-shrink (flex-shrink / shrink)", () => {
+  // shrink: short prefix
+  assertRule("shrink:0", ".shrink\\:0{flex-shrink:0;}");
+  assertRule("shrink:1", ".shrink\\:1{flex-shrink:1;}");
   assertRule("shrink:2", ".shrink\\:2{flex-shrink:2;}");
+  assertRule("shrink:none", ".shrink\\:none{flex-shrink:0;}"); // convenience for 0
+  assertRule("shrink:[--var]", ".shrink\\:\\[--var\\]{flex-shrink:var(--var);}");
+  assertRule("shrink:$x", ".shrink\\:\\$x{flex-shrink:var(--x);}");
+  assertRule("shrink:inherit", ".shrink\\:inherit{flex-shrink:inherit;}");
+  assertRule("shrink:initial", ".shrink\\:initial{flex-shrink:initial;}");
+  assertRule("shrink:revert", ".shrink\\:revert{flex-shrink:revert;}");
+  assertRule("shrink:revert-layer", ".shrink\\:revert-layer{flex-shrink:revert-layer;}");
+  assertRule("shrink:unset", ".shrink\\:unset{flex-shrink:unset;}");
+  // flex-shrink: full property-name prefix (alias of shrink:)
+  assertRule("flex-shrink:1", ".flex-shrink\\:1{flex-shrink:1;}");
+  assertRule("flex-shrink:none", ".flex-shrink\\:none{flex-shrink:0;}");
+  assertRule("flex-shrink:[--var]", ".flex-shrink\\:\\[--var\\]{flex-shrink:var(--var);}");
+  assertRule("flex-shrink:$x", ".flex-shrink\\:\\$x{flex-shrink:var(--x);}");
+  assertRule("flex-shrink:inherit", ".flex-shrink\\:inherit{flex-shrink:inherit;}");
+  assertRule("flex-shrink:unset", ".flex-shrink\\:unset{flex-shrink:unset;}");
 });
 
 describe("order", () => {
