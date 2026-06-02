@@ -11,10 +11,15 @@ describe("text-align (text-align / text)", () => {
   assertRule("text-align:end", ".text-align\\:end{text-align:end;}");
   assertRule("text-align:match-parent", ".text-align\\:match-parent{text-align:match-parent;}"); // W3C
   assertRule("text-align:justify-all", ".text-align\\:justify-all{text-align:justify-all;}"); // CSS Text L4
-  // abbrev `text:` shares the value set (text: is overloaded — color is the last fallback)
+  // abbrev `text:` — every value (text: is overloaded — color is the last fallback)
   assertRule("text:left", ".text\\:left{text-align:left;}");
+  assertRule("text:center", ".text\\:center{text-align:center;}");
+  assertRule("text:right", ".text\\:right{text-align:right;}");
   assertRule("text:justify", ".text\\:justify{text-align:justify;}");
+  assertRule("text:start", ".text\\:start{text-align:start;}");
+  assertRule("text:end", ".text\\:end{text-align:end;}");
   assertRule("text:match-parent", ".text\\:match-parent{text-align:match-parent;}");
+  assertRule("text:justify-all", ".text\\:justify-all{text-align:justify-all;}");
   // globals / arbitrary / css-var via the full prefix
   assertRule("text-align:$x", ".text-align\\:\\$x{text-align:var(--x);}");
   assertRule("text-align:inherit", ".text-align\\:inherit{text-align:inherit;}");
@@ -97,7 +102,6 @@ describe("W3C: global keywords + values", () => {
   assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
   assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
   // CSS Text L4 keyword values (via the `text:` prefix)
-  assertRule("text:justify-all", ".text\\:justify-all{text-align:justify-all;}");
   assertRule("text:full-width", ".text\\:full-width{text-transform:full-width;}");
   assertRule("text:stable", ".text\\:stable{text-wrap:stable;}");
 });
