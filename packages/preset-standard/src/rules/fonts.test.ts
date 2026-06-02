@@ -1,20 +1,18 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("font", () => {
-  // font-style / family / weight (theme vars)
-  assertRule("font:italic", ".font\\:italic{font-style:italic;}");
-  assertRule("font:sans", ".font\\:sans{font-family:var(--font-family-sans);}");
-  assertRule("font:mono", ".font\\:mono{font-family:var(--font-family-mono);}");
-  assertRule("font:medium", ".font\\:medium{font-weight:var(--font-weight-medium);}");
-  assertRule("font:bold", ".font\\:bold{font-weight:var(--font-weight-bold);}");
-  // font:<size> shorthand
-  assertRule("font:3x", ".font\\:3x{font-size:var(--font-size-3x);}");
-  assertRule("font:[20px]", ".font\\:\\[20px\\]{font-size:20px;}");
-  // explicit
+describe("font: shorthand removed (use the longhands)", () => {
+  assertRule("font:italic", "");
+  assertRule("font:sans", "");
+  assertRule("font:medium", "");
+  assertRule("font:bold", "");
+  assertRule("font:3x", "");
+  assertRule("font:[20px]", "");
+  // the longhands are the only way in
+  assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
+  assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
   assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
   assertRule("font-weight:600", ".font-weight\\:600{font-weight:600;}");
-  assertRule("font-family:[Inter]", ".font-family\\:\\[Inter\\]{font-family:Inter;}");
 });
 
 describe("font-size", () => {

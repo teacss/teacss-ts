@@ -4,7 +4,7 @@
 
 - 语法以 proposal-v0 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`transform:` / `font:` / `text:` / `decoration:` 等重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`transform:` / `text:` / `decoration:` 等重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ---
@@ -408,10 +408,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-style:` / `font:`(style) | `font-style: <值>` | `normal`/`italic`/`oblique`;`oblique <angle>` 走 `[oblique_14deg]`;`$var` / 全局 |
-| `font:sans` / `serif` / `mono` | `font-family: var(--font-family-sans)` 等 | 消费 `theme.font-family` |
-| `font:thin` / `light` / `regular` / `medium` / `bold` | `font-weight: var(--font-weight-bold)` 等 | 消费 `theme.font-weight` |
-| `font-size:` / `font:`(size) | `font-size: <值>` | 两前缀等价;主题 key(`3x`)/ 长度(`20px` / `[…]`)/ `$var` / W3C 关键字(`small`…`xxx-large`、`larger`/`smaller`)/ 全局 |
+| `font-style:` | `font-style: <值>` | `normal`/`italic`/`oblique`;`oblique <angle>` 走 `[oblique_14deg]`;`$var` / 全局 |
+| `font-size:` | `font-size: <值>` | 主题 key(`3x`)/ 长度(`20px` / `[…]`)/ `$var` / W3C 关键字(`small`…`xxx-large`、`larger`/`smaller`)/ 全局 |
 | `font-weight:` | `font-weight: <值>` | 主题 key(`thin`…`bold` → var)/ W3C 关键字(`normal`/`bold`/`bolder`/`lighter`)/ `<number>` / `[…]` / `$var` / 全局 |
 | `font-family:` | `font-family: <值>` | 主题 key(`sans`/`serif`/`mono` → var)/ W3C generic-family(`sans-serif`/`monospace`/`system-ui`/`ui-*`/`cursive`/`fantasy`/`emoji`/`math`/`fangsong`)/ 自定义名走 `[…]` / `$var` / 全局 |
 | `font-stretch:` | `font-stretch: <值>` | `normal` / `*-condensed`·`*-expanded` 关键字 / `<percentage>` 走 `[75%]` / `$var` / 全局 |

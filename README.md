@@ -123,7 +123,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `place-self`(`pls`)
 
 ### fonts.ts
-- [ ] `font`(style/family/weight/size shorthand)
 - [x] `font-style`
 - [x] `font-size`
 - [x] `font-weight`
