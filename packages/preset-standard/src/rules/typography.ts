@@ -22,7 +22,6 @@ const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 // Enum keyword sets for the remaining font-* properties; combinations / percentages go via arbitrary `[…]`.
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
 const fontNumericKeywordSet = new Set<string>(constants.fontNumericValues);
 const fontNumericValueMap: Record<string, string> = { "normal-nums": "normal", "ordinal-nums": "ordinal" };
 
@@ -33,8 +32,6 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("font", constants.fontWeightValues, { property: "font-weight", valueMap: Object.fromEntries(constants.fontWeightValues.map((i) => [i, `var(--font-weight-${i})`])) }),
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global.
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  // `font-synthesis:` — keyword (none | weight | style | small-caps | position), combinations via `[weight_style]`.
-  [/^font-synthesis:(.+)$/, ([, s]) => ({ "font-synthesis": fontSynthesisKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis:(none|weight|style|small-caps|position)"] }],
   // `font-variant-numeric:` — keyword (normal-nums→normal, ordinal-nums→ordinal, else as-is), combinations via `[…]`.
   [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": fontNumericKeywordSet.has(s) ? (fontNumericValueMap[s] ?? s) : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:(normal-nums|ordinal-nums|slashed-zero|lining-nums|oldstyle-nums|proportional-nums|tabular-nums|diagonal-fractions|stacked-fractions)"] }],
   // `font-size:` + the `font:<size>` shorthand — theme font-size key, W3C size keyword, else raw length.
