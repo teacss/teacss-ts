@@ -65,7 +65,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `columns`
 - [x] `break-before`
 - [x] `break-after`
-- [ ] `break-inside`
+- [x] `break-inside`
 - [ ] `box-decoration-break`(`box-decoration`)
 - [ ] `box-sizing`
 - [ ] `display`
