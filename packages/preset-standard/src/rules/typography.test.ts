@@ -38,14 +38,14 @@ describe("text-transform (text-transform / text)", () => {
   assertRule("text-transform:normalcase", ".text-transform\\:normalcase{text-transform:none;}");
   assertRule("text-transform:full-width", ".text-transform\\:full-width{text-transform:full-width;}");
   assertRule("text-transform:full-size-kana", ".text-transform\\:full-size-kana{text-transform:full-size-kana;}");
-  // abbrev `text:` — every value
-  assertRule("text:none", ".text\\:none{text-transform:none;}");
+  // abbrev `text:` — curated subset; `none`/`full-width`/`full-size-kana` are full-prefix-only (collision-prone)
   assertRule("text:uppercase", ".text\\:uppercase{text-transform:uppercase;}");
   assertRule("text:lowercase", ".text\\:lowercase{text-transform:lowercase;}");
   assertRule("text:capitalize", ".text\\:capitalize{text-transform:capitalize;}");
   assertRule("text:normalcase", ".text\\:normalcase{text-transform:none;}");
-  assertRule("text:full-width", ".text\\:full-width{text-transform:full-width;}");
-  assertRule("text:full-size-kana", ".text\\:full-size-kana{text-transform:full-size-kana;}");
+  // these are NOT on the `text:` abbrev — they fall through to the color overload, not text-transform
+  assertRule("text:none", ".text\\:none{color:none;}");
+  assertRule("text:full-width", ".text\\:full-width{color:full-width;}");
   // combination + globals / arbitrary / css-var via the full prefix
   assertRule("text-transform:[uppercase_full-width]", ".text-transform\\:\\[uppercase_full-width\\]{text-transform:uppercase full-width;}");
   assertRule("text-transform:$x", ".text-transform\\:\\$x{text-transform:var(--x);}");
