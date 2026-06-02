@@ -92,7 +92,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `end`
 
 ### flexbox.ts
-- [ ] `flex`
+- [x] `flex`
 - [ ] `flex-direction` / `flex-wrap`
 - [ ] `flex-basis`(`basis`)
 - [ ] `flex-grow`(`grow`)
