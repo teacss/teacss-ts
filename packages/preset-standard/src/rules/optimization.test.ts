@@ -66,25 +66,3 @@ describe("image-rendering", () => {
   // arbitrary / css-var fallback
   assertRule("image-rendering:$x", ".image-rendering\\:\\$x{image-rendering:var(--x);}");
 });
-
-describe("font-smoothing", () => {
-  // no standard property — emits the vendor-prefixed pair
-  assertRule("font-smoothing:antialiased", ".font-smoothing\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
-  assertRule("font-smoothing:subpixel-antialiased", ".font-smoothing\\:subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}");
-  // global keywords must NOT emit a bogus standard `font-smoothing` property
-  assertRule("font-smoothing:inherit", "");
-  assertRule("font-smoothing:initial", "");
-});
-
-describe("font-synthesis", () => {
-  // W3C: none | [ weight || style || small-caps || position ]
-  assertRule("font-synthesis:none", ".font-synthesis\\:none{font-synthesis:none;}");
-  assertRule("font-synthesis:weight", ".font-synthesis\\:weight{font-synthesis:weight;}");
-  assertRule("font-synthesis:style", ".font-synthesis\\:style{font-synthesis:style;}");
-  assertRule("font-synthesis:small-caps", ".font-synthesis\\:small-caps{font-synthesis:small-caps;}");
-  assertRule("font-synthesis:position", ".font-synthesis\\:position{font-synthesis:position;}");
-  assertRule("font-synthesis:[weight_style]", ".font-synthesis\\:\\[weight_style\\]{font-synthesis:weight style;}"); // combination via arbitrary
-  assertRule("font-synthesis:$x", ".font-synthesis\\:\\$x{font-synthesis:var(--x);}");
-  assertRule("font-synthesis:inherit", ".font-synthesis\\:inherit{font-synthesis:inherit;}");
-  assertRule("font-synthesis:unset", ".font-synthesis\\:unset{font-synthesis:unset;}");
-});

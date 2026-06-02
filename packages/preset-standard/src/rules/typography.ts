@@ -4,44 +4,16 @@ import { colorHandler, h, makeStaticRules, resolveThemeVariable, wordBreakMap } 
 import type { Theme } from "../types";
 
 /**
- * Typography utilities (teasim/Master CSS "Font" + "Text" + "List" groups), in
- * TeaCSS colon syntax. Consumes the typography theme scales (`font-weight`,
- * `font-size`, `line-height`, `letter-spacing`, `word-spacing`, `font-family`)
- * emitted as CSS variables by the theme preflight (#15).
+ * Typography utilities (teasim/Master CSS "Text" + "List" groups), in TeaCSS
+ * colon syntax. Consumes the typography theme scales (`line-height`,
+ * `letter-spacing`, `word-spacing`) emitted as CSS variables by the theme
+ * preflight (#15). The `font:` shorthand and all `font-*` longhands live in
+ * `fonts.ts`.
  *
- * `text:` and `font:` are overloaded: static enums (align/transform/weight/…)
- * win first via rulesStaticMap; the dynamic `text:` color fallback runs last.
+ * `text:` is overloaded: static enums (align/transform/…) win first via
+ * rulesStaticMap; the dynamic `text:` color fallback runs last.
  */
-// W3C font-size keywords (absolute-/relative-size) that pass through verbatim.
-const fontSizeKeywordSet = new Set<string>(constants.fontSizeKeywords);
-// W3C font-weight keywords that pass through verbatim.
-const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
-// W3C generic-family keywords that pass through verbatim.
-const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
-// font-style keywords (normal | italic | oblique); the `oblique <angle>` form goes via arbitrary `[…]`.
-const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
-// Enum keyword sets for the remaining font-* properties; combinations / percentages go via arbitrary `[…]`.
-const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
-
 export const typography: Rule<Theme>[] = [
-  // ── font ─────────────────────────────────────────────────────────────────
-  ...makeStaticRules("font", constants.fontStyleValues, { property: "font-style" }),
-  ...makeStaticRules("font", constants.fontFamilyValues, { property: "font-family", valueMap: Object.fromEntries(constants.fontFamilyValues.map((i) => [i, `var(--font-family-${i})`])) }),
-  ...makeStaticRules("font", constants.fontWeightValues, { property: "font-weight", valueMap: Object.fromEntries(constants.fontWeightValues.map((i) => [i, `var(--font-weight-${i})`])) }),
-  // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global.
-  [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  // `font-variant-numeric:` — enum + bare mode (`tabular-nums` etc. without a prefix); combinations via `[…]`.
-  ...makeStaticRules(["font-variant-numeric", false], constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
-  [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:[lining-nums_tabular-nums]"] }],
-  // `font-size:` + the `font:<size>` shorthand — theme font-size key, W3C size keyword, else raw length.
-  [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
-  // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global (mirrors font-size:).
-  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "font-weight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }), { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
-  // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global (custom names via `[…]`).
-  [/^font-family:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveThemeVariable(theme, "font-family", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }), { autocomplete: ["font-family:$font-family", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] }],
-  // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global.
-  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
-
   // ── text: align / transform / wrap / overflow / orientation ──────────────
   ...makeStaticRules("text", constants.textAlignValues, { property: "text-align" }),
   ...makeStaticRules("text", constants.textTransformValues, { property: "text-transform", valueMap: { normalcase: "none" } }),
@@ -85,6 +57,4 @@ export const typography: Rule<Theme>[] = [
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
   // overflow-wrap (`break`→`break-word`)
   ...makeStaticRules("wrap", constants.overflowWrapValues, { property: "overflow-wrap", valueMap: { break: "break-word" } }),
-  // `font-feature-settings:` / `font-feature:` — `normal`, or feature-tag list via arbitrary `["liga"_1]`; $var/global.
-  [/^(?:font-feature-settings|font-feature):(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["(font-feature-settings|font-feature):normal", "(font-feature-settings|font-feature):[]"] }],
 ];
