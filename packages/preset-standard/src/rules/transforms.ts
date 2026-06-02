@@ -1,4 +1,5 @@
 import type { CSSObject, Rule } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
@@ -16,7 +17,7 @@ function translateValue(b: string): string | number | undefined {
   if (b === "full") return "100%";
   const n = h.number(b);
   if (n != null) return `calc(var(--spacing) * ${n})`;
-  return h.bracket.cssvar.none.fraction.rem(b);
+  return h.bracket.cssvar.global.none.fraction.rem(b);
 }
 
 export const transforms: Rule<Theme>[] = [
@@ -25,13 +26,13 @@ export const transforms: Rule<Theme>[] = [
 
   // perspective / perspective-origin
   ...makeStaticRules(false, "perspective", ["none"]),
-  [/^perspective:(.+)$/, ([, s]) => ({ perspective: h.bracket.cssvar.px.numberWithUnit(s) }), { autocomplete: "perspective:<num>" }],
+  [/^perspective:(.+)$/, ([, s]) => ({ perspective: h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "perspective:<num>" }],
   ...makeStaticRules(false, "perspective-origin", constants.transformOriginValues, { valueMap: placementMap }),
-  [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar(s) })],
+  [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar.global(s) })],
 
   // transform-origin (origin: shorthand)
   ...makeStaticRules("origin", "transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
-  [/^origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar(s) })],
+  [/^origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) })],
 
   // translate (individual property)
   [
@@ -40,6 +41,8 @@ export const transforms: Rule<Theme>[] = [
       if (b === "none") return { translate: "none" };
       const v = translateValue(b);
       if (v == null) return;
+      // global keywords (and `none`) are single-valued — never doubled across axes.
+      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { translate: v };
       if (!axis) return { translate: `${v} ${v}` };
       const slots = { x: [v, "0"], y: ["0", v], z: ["0", "0", v] }[axis]!;
       return { translate: slots.join(" ") };
@@ -86,10 +89,10 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules(false, "transform", constants.transformBoxValues, { property: "transform-box", valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
   ...makeStaticRules(false, "transform", constants.transformStyleValues, { property: "transform-style", valueMap: { "3d": "preserve-3d" } }),
   ...makeStaticRules(false, "transform", ["none"]),
-  [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar(s) }), { autocomplete: "transform:[]" }],
+  [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
 
   // zoom (Tailwind v4): number/percent/normal/reset.
   ["zoom:normal", { zoom: "normal" }],
   ["zoom:reset", { zoom: "reset" }],
-  [/^zoom:(.+)$/, ([, v]) => ({ zoom: h.bracket.cssvar.percent(v) }), { autocomplete: "zoom:<percent>" }],
+  [/^zoom:(.+)$/, ([, v]) => ({ zoom: h.bracket.cssvar.global.percent(v) }), { autocomplete: "zoom:<percent>" }],
 ];

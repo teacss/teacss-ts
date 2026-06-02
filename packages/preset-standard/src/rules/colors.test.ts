@@ -29,3 +29,8 @@ describe("colors (#13)", () => {
   // invalid palette reference: `red` is a known family but step 13 is absent → no output
   assertRule("c:red-13", "");
 });
+
+describe("W3C: arbitrary color spaces (underscore → space)", () => {
+  assertRule("c:[oklch(0.7_0.1_200)]", ".c\\:\\[oklch\\(0\\.7_0\\.1_200\\)\\]{color:oklch(0.7 0.1 200);}");
+  assertRule("bg:[lab(50%_40_59.5)]", ".bg\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
+});

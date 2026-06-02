@@ -4,6 +4,7 @@
 
 - 语法以 proposal-v0 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`transform:` / `font:` / `text:` / `decoration:` 等重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ---
@@ -410,9 +411,9 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text:left` / `center` / `right` / `justify` / `start` / `end` | `text-align: <值>` | |
-| `text:uppercase` / `lowercase` / `capitalize` / `normalcase` | `text-transform: <值>` | `normalcase` → `none` |
-| `text:wrap` / `nowrap` / `balance` / `pretty` | `text-wrap: <值>` | |
+| `text:left` / `center` / `right` / `justify` / `start` / `end` / `justify-all` | `text-align: <值>` | `justify-all` 为 CSS Text L4 |
+| `text:uppercase` / `lowercase` / `capitalize` / `normalcase` / `full-width` / `full-size-kana` | `text-transform: <值>` | `normalcase` → `none`;`full-width`/`full-size-kana` 为 L4 |
+| `text:wrap` / `nowrap` / `balance` / `pretty` / `stable` | `text-wrap: <值>` | `stable` 为 L4 |
 | `text:ellipsis` / `clip` / `truncate` | `text-overflow: <值>` | `truncate` → `ellipsis` |
 | `text:mixed` / `upright` / `sideways` | `text-orientation: <值>` | |
 | `text:red-09` / `[#abc]` / `current` / `blue-09/50` | `color: <值>` | 颜色(动态兜底,复用 colorHandler);枚举优先于颜色 |
@@ -626,7 +627,7 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 |---|---|---|
 | `border-collapse:collapse` / `separate` | `border-collapse: <值>` | |
 | `table-layout:fixed` / `table:auto` | `table-layout: <值>` | `table:` 是简写 |
-| `caption-side:top` / `caption:bottom` | `caption-side: <值>` | `caption:` 是简写 |
+| `caption-side:top` / `caption:bottom` / `inline-start` / `inline-end` | `caption-side: <值>` | `caption:` 是简写;`inline-*` 为逻辑值 |
 | `cells-empty:show` / `hide` | `empty-cells: <值>` | 用 `cells-empty:`——`empty-` 前缀与 `:empty` 伪类冲突 |
 | `border-spacing:4` / `bsp:2` | `border-spacing: <值>` | spacing scale,x/y 同值 |
 | `bsp-x:4` / `bsp-y:2` | 单轴 | `--T-bsp-x`/`--T-bsp-y` 变量组合 |
@@ -644,7 +645,7 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 | `stroke-array:4` | `stroke-dasharray: 4` | |
 | `stroke-offset:2` | `stroke-dashoffset: 2px` | |
 | `stroke-cap:round` / `auto` / `square` | `stroke-linecap: <值>` | `auto` → `butt` |
-| `stroke-join:bevel` / `auto` / `clip` | `stroke-linejoin: <值>` | `auto` → `miter`、`clip` → `miter-clip` |
+| `stroke-join:bevel` / `auto` / `clip` / `miter-clip` | `stroke-linejoin: <值>` | `auto` → `miter`、`clip` → `miter-clip`(`miter-clip` 字面也可) |
 
 ## Variables
 

@@ -40,3 +40,9 @@ describe("duration theme scale", () => {
   assertRule("duration:none", ".duration\\:none{transition-duration:0s;}");
   assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
 });
+
+describe("W3C: global keywords", () => {
+  assertRule("duration:inherit", ".duration\\:inherit{transition-duration:inherit;}");
+  assertRule("delay:inherit", ".delay\\:inherit{transition-delay:inherit;}");
+  assertRule("transition-behavior:inherit", ".transition-behavior\\:inherit{transition-behavior:inherit;}");
+});

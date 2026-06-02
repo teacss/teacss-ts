@@ -23,8 +23,8 @@ export const backgrounds: Rule<Theme>[] = [
   ...makeStaticRules(false, "bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
 
   // Arbitrary-value / css-var fallbacks.
-  [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar(s) }), { autocomplete: "bg-position:[]" }],
-  [/^bg-image:(.+)$/, ([, s]) => ({ "background-image": h.bracket.cssvar(s) }), { autocomplete: "bg-image:[]" }],
+  [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global(s) }), { autocomplete: "bg-position:[]" }],
+  [/^bg-image:(.+)$/, ([, s]) => ({ "background-image": h.bracket.cssvar.global(s) }), { autocomplete: "bg-image:[]" }],
   [/^bg-size:(.+)$/, ([, s]) => ({ "background-size": h.bracket.cssvar.global(s) }), { autocomplete: "bg-size:[]" }],
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],
   [/^bg-clip:(.+)$/, ([, s]) => ({ "background-clip": h.bracket.cssvar.global(s) })],

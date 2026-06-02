@@ -82,3 +82,18 @@ describe("spacing / wrapping / misc", () => {
   assertRule("wrap:anywhere", ".wrap\\:anywhere{overflow-wrap:anywhere;}");
   assertRule("font-feature:[liga]", ".font-feature\\:\\[liga\\]{font-feature-settings:liga;}");
 });
+
+describe("W3C: global keywords + values", () => {
+  assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
+  assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
+  assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
+  assertRule("align:inherit", ".align\\:inherit{vertical-align:inherit;}");
+  assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
+  assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
+  assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
+  assertRule("font-stretch:inherit", ".font-stretch\\:inherit{font-stretch:inherit;}");
+  // CSS Text L4 keyword values (via the `text:` prefix)
+  assertRule("text:justify-all", ".text\\:justify-all{text-align:justify-all;}");
+  assertRule("text:full-width", ".text\\:full-width{text-transform:full-width;}");
+  assertRule("text:stable", ".text\\:stable{text-wrap:stable;}");
+});

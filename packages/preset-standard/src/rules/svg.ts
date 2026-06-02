@@ -30,9 +30,9 @@ export const svg: Rule<Theme>[] = [
     }) as never,
     { autocomplete: "stroke:$colors" },
   ],
-  [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],
-  [/^stroke-array:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.number(s) }), { autocomplete: "stroke-array:<num>" }],
-  [/^stroke-offset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": h.bracket.cssvar.px.numberWithUnit(s) }), { autocomplete: "stroke-offset:<num>" }],
+  [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.global.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],
+  [/^stroke-array:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.global.number(s) }), { autocomplete: "stroke-array:<num>" }],
+  [/^stroke-offset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "stroke-offset:<num>" }],
 
   ...makeStaticRules(false, "stroke-cap", constants.strokeLinecapValues, { property: "stroke-linecap", valueMap: { auto: "butt" } }),
   ...makeStaticRules(false, "stroke-join", constants.strokeLinejoinValues, { property: "stroke-linejoin", valueMap: { auto: "miter", clip: "miter-clip" } }),

@@ -34,18 +34,18 @@ export const flexbox: Rule<Theme>[] = [
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
   // ── flex-basis ───────────────────────────────────────────────────────────
-  [/^basis:(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? h.bracket.cssvar.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["basis:$container", "basis:<num>", "basis:auto", "basis:full"] }],
+  [/^basis:(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["basis:$container", "basis:<num>", "basis:auto", "basis:full"] }],
 
   // ── flex-grow / flex-shrink ──────────────────────────────────────────────
-  [/^grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.number(d) }), { autocomplete: ["grow:<num>"] }],
+  [/^grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["grow:<num>"] }],
   ["shrink:none", { "flex-shrink": "0" }],
-  [/^shrink:(.+)$/, ([, d]) => ({ "flex-shrink": h.bracket.cssvar.number(d) }), { autocomplete: ["shrink:<num>", "shrink:none"] }],
+  [/^shrink:(.+)$/, ([, d]) => ({ "flex-shrink": h.bracket.cssvar.global.number(d) }), { autocomplete: ["shrink:<num>", "shrink:none"] }],
 
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],
   ["order:last", { order: "calc(infinity)" }],
   ["order:none", { order: "0" }],
-  [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
+  [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.global.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
 
   // ── gap ──────────────────────────────────────────────────────────────────
   [
@@ -66,7 +66,7 @@ export const flexbox: Rule<Theme>[] = [
   ["grid-rows:subgrid", { "grid-template-rows": "subgrid" }],
   ["grid-rows:stretch", { "grid-template-rows": "minmax(0, 1fr)" }],
   [/^grid-(cols|rows):(\d+)$/, ([, c, d]) => ({ [`grid-template-${trackAxis(c)}`]: `repeat(${d},minmax(0,1fr))` }), { autocomplete: ["(grid-cols|grid-rows):<num>"] }],
-  [/^grid-(cols|rows):(.+)$/, ([, c, v]) => ({ [`grid-template-${trackAxis(c)}`]: h.bracket.cssvar(v) })],
+  [/^grid-(cols|rows):(.+)$/, ([, c, v]) => ({ [`grid-template-${trackAxis(c)}`]: h.bracket.cssvar.global(v) })],
 
   // ── grid-column / grid-row ───────────────────────────────────────────────
   [
@@ -78,15 +78,15 @@ export const flexbox: Rule<Theme>[] = [
     },
     { autocomplete: ["(grid-col|grid-row)-span:<num>", "(grid-col|grid-row)-span:full"] },
   ],
-  [/^grid-(col|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${lineAxis(c)}-${d}`]: h.bracket.cssvar.auto.number(v) }), { autocomplete: ["(grid-col|grid-row)-(start|end):<num>"] }],
-  [/^grid-(col|row):(.+)$/, ([, c, v]) => ({ [`grid-${lineAxis(c)}`]: h.bracket.cssvar.auto.number(v) }), { autocomplete: ["(grid-col|grid-row):<num>", "(grid-col|grid-row):auto"] }],
+  [/^grid-(col|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${lineAxis(c)}-${d}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-col|grid-row)-(start|end):<num>"] }],
+  [/^grid-(col|row):(.+)$/, ([, c, v]) => ({ [`grid-${lineAxis(c)}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-col|grid-row):<num>", "(grid-col|grid-row):auto"] }],
 
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
   ...makeStaticRules(false, "grid-flow", constants.gridAutoFlowValues, { property: "grid-auto-flow", valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
-  [/^grid-auto-(cols|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${trackAxis(c)}`]: gridDirectionMap[v] ?? h.bracket.cssvar.auto.rem(v) }), { autocomplete: ["(grid-auto-cols|grid-auto-rows):<num>"] }],
+  [/^grid-auto-(cols|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${trackAxis(c)}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-cols|grid-auto-rows):<num>"] }],
 
   // ── grid-area ────────────────────────────────────────────────────────────
-  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar(v) })],
+  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global(v) })],
 
   // ── justify / align / place ──────────────────────────────────────────────
   ...makeStaticRules(false, "justify", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),

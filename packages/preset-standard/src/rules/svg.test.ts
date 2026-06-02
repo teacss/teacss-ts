@@ -31,3 +31,9 @@ describe("stroke-linecap / linejoin", () => {
   assertRule("stroke-join:auto", ".stroke-join\\:auto{stroke-linejoin:miter;}");
   assertRule("stroke-join:clip", ".stroke-join\\:clip{stroke-linejoin:miter-clip;}");
 });
+
+describe("W3C: global keywords + miter-clip", () => {
+  assertRule("stroke-width:inherit", ".stroke-width\\:inherit{stroke-width:inherit;}");
+  assertRule("stroke-cap:inherit", ".stroke-cap\\:inherit{stroke-linecap:inherit;}");
+  assertRule("stroke-join:miter-clip", ".stroke-join\\:miter-clip{stroke-linejoin:miter-clip;}");
+});
