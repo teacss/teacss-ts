@@ -77,7 +77,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `overflow`
 - [x] `overflow-x`
 - [x] `overflow-y`
-- [ ] `position`
+- [x] `position`
 - [ ] `visibility`
 - [ ] `z-index`(`z`)
 - [ ] `aspect-ratio`(`aspect`)
