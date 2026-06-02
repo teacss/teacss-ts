@@ -300,7 +300,8 @@ describe("static rule helpers", () => {
   });
 
   it("also emits bare value classes when names include false", () => {
-    expect(makeStaticRules(["display", "d", false], ["flex", "none", "hidden", "inherit"], { valueMap: { hidden: "none" } })).toEqual([
+    // Global keywords are always skipped in bare mode; `bareExclude` skips `none` too.
+    expect(makeStaticRules(["display", "d", false], ["flex", "none", "hidden", "inherit"], { valueMap: { hidden: "none" }, bareExclude: ["none"] })).toEqual([
       ["display:flex", { display: "flex" }],
       ["display:none", { display: "none" }],
       ["display:hidden", { display: "none" }],
@@ -309,9 +310,17 @@ describe("static rule helpers", () => {
       ["d:none", { display: "none" }],
       ["d:hidden", { display: "none" }],
       ["d:inherit", { display: "inherit" }],
-      // bare classes follow; `none` and global keywords are skipped (ambiguous bare)
+      // bare classes follow; `inherit` (global) and `none` (bareExclude) are skipped
       ["flex", { display: "flex" }],
       ["hidden", { display: "none" }],
+    ]);
+  });
+
+  it("always skips global keywords in bare mode even without bareExclude", () => {
+    expect(makeStaticRules(["position", false], ["absolute", "inherit"])).toEqual([
+      ["position:absolute", { position: "absolute" }],
+      ["position:inherit", { position: "inherit" }],
+      ["absolute", { position: "absolute" }],
     ]);
   });
 });
