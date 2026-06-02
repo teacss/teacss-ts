@@ -14,9 +14,9 @@ function build(token: string, subject: string) {
 }
 
 describe("pseudo conditions — interactions", () => {
-  test("c:red@hover -> :hover", () => {
-    const { selector, unresolved } = build("c:red@hover", ".c\\:red");
-    expect(selector).toBe(".c\\:red:hover");
+  test("text:red@hover -> :hover", () => {
+    const { selector, unresolved } = build("text:red@hover", ".text\\:red");
+    expect(selector).toBe(".text\\:red:hover");
     expect(unresolved).toEqual([]);
   });
 
@@ -80,9 +80,9 @@ describe("pseudo-element (#02 core) integrates with named pseudo", () => {
     expect(selector).toBe(".content\\:x::after");
   });
 
-  test("c:red@::after@hover — order/normalization correct (pseudo-element rightmost)", () => {
-    const { selector } = build("c:red@::after@hover", ".c\\:red");
-    expect(selector).toBe(".c\\:red:hover::after");
+  test("text:red@::after@hover — order/normalization correct (pseudo-element rightmost)", () => {
+    const { selector } = build("text:red@::after@hover", ".text\\:red");
+    expect(selector).toBe(".text\\:red:hover::after");
   });
 });
 

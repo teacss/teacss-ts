@@ -1,6 +1,31 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
+describe("background-color (bg)", () => {
+  // palette: name-NN -> var(--color-name-NN)
+  assertRule("bg:red-06", ".bg\\:red-06{background-color:var(--color-red-06);}");
+  assertRule("bg:slate-12", ".bg\\:slate-12{background-color:var(--color-slate-12);}");
+  // bare color name / keyword / hex = raw CSS value
+  assertRule("bg:red", ".bg\\:red{background-color:red;}");
+  assertRule("bg:transparent", ".bg\\:transparent{background-color:transparent;}");
+  assertRule("bg:currentColor", ".bg\\:currentColor{background-color:currentColor;}");
+  // `current` is the shorthand alias for the CSS `currentColor` keyword
+  assertRule("bg:current", ".bg\\:current{background-color:currentColor;}");
+  assertRule("bg:current/50", ".bg\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
+  // css-var shorthand `$x` -> var(--x)
+  assertRule("bg:$x", ".bg\\:\\$x{background-color:var(--x);}");
+  assertRule("bg:$x,red", ".bg\\:\\$x\\,red{background-color:var(--x, red);}");
+  assertRule("bg:$x/50", ".bg\\:\\$x\\/50{background-color:color-mix(in oklab, var(--x) 50%, transparent);}");
+  // hex passes through; the `#` in the class name is escaped
+  assertRule("bg:#fff", ".bg\\:\\#fff{background-color:#fff;}");
+  // opacity after a palette color
+  assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
+  // invalid palette reference: `red` is a known family but step 13 is absent → no output
+  assertRule("bg:red-13", "");
+  // arbitrary color spaces (underscore → space)
+  assertRule("bg:[lab(50%_40_59.5)]", ".bg\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
+});
+
 describe("background-position", () => {
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");

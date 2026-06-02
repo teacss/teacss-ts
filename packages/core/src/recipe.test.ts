@@ -73,7 +73,7 @@ describe("single-part badge (string shorthand)", () => {
 
 describe("recipe generator emit (#20–#23)", () => {
   const baseRules = [
-    ["c:red", { color: "red" }],
+    ["text:red", { color: "red" }],
     [/^bg:(.+)$/, ([, c]: string[]) => ({ "background-color": c })],
     [/^p:(.+)$/, ([, v]: string[]) => ({ padding: v })],
   ] as any;
@@ -109,18 +109,18 @@ describe("recipe generator emit (#20–#23)", () => {
       rules: baseRules,
       recipes: [{ name: "button", part: { root: "p:4" } }],
     });
-    const res = await gen.generate("c:red", { preflights: false, minify: true });
+    const res = await gen.generate("text:red", { preflights: false, minify: true });
     // recipes layer present and separate from default
     expect(res.getLayer("recipes")).toContain("data-scope");
-    expect(res.getLayer("default")).toContain(".c\\:red");
+    expect(res.getLayer("default")).toContain(".text\\:red");
     // full css emits recipes before default (cascade: default wins)
-    expect(res.css.indexOf("data-scope")).toBeLessThan(res.css.indexOf(".c\\:red"));
+    expect(res.css.indexOf("data-scope")).toBeLessThan(res.css.indexOf(".text\\:red"));
   });
 
   test("override contract (#23): :where() is specificity 0 so a utility wins", async () => {
     const gen = await createGenerator({
       rules: baseRules,
-      recipes: [{ name: "button", part: { root: "c:red" } }],
+      recipes: [{ name: "button", part: { root: "text:red" } }],
     });
     const res = await gen.generate("", { preflights: false, minify: true });
     // recipe selector is wrapped in :where() (zero specificity)
