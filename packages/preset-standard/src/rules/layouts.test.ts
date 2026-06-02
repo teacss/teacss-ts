@@ -151,8 +151,16 @@ describe("float", () => {
 describe("clear", () => {
   assertRule("clear:both", ".clear\\:both{clear:both;}");
   assertRule("clear:left", ".clear\\:left{clear:left;}");
+  assertRule("clear:right", ".clear\\:right{clear:right;}");
+  assertRule("clear:none", ".clear\\:none{clear:none;}");
   assertRule("clear:start", ".clear\\:start{clear:inline-start;}");
   assertRule("clear:end", ".clear\\:end{clear:inline-end;}");
+  // literal logical values (pass through) + global keyword
+  assertRule("clear:inline-start", ".clear\\:inline-start{clear:inline-start;}");
+  assertRule("clear:inline-end", ".clear\\:inline-end{clear:inline-end;}");
+  assertRule("clear:inherit", ".clear\\:inherit{clear:inherit;}");
+  // invalid → no output
+  assertRule("clear:foo", "");
 });
 
 describe("isolation", () => {
