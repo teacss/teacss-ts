@@ -253,7 +253,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `columns:auto` / `1c`–`9c` / `<num>` | `columns: <值>` | `1c`–`9c` → `var(--container-Nc)`(消费 `theme.container`);任意值/`$x` |
-| `break-before:auto` / `avoid` / `all` / `avoid-page` / `page` / `left` / `right` / `column` | `break-before: <值>` | `break-after:` 同值集 |
+| `break-before:auto` / `avoid` / `always` / `all` / `avoid-page` / `page` / `left` / `right` / `recto` / `verso` / `avoid-column` / `column` / `avoid-region` / `region` | `break-before: <值>` | CSS Fragmentation L4 全集(generic/page/column/region)+ 全局关键字;`break-after:` 同值集 |
 | `break-inside:auto` / `avoid` / `avoid-page` / `avoid-column` | `break-inside: <值>` | |
 | `box-decoration-break:slice` / `clone` | `box-decoration-break: <值>` | `box-decoration:` 是简写 |
 | `box-sizing:border` / `content` | `box-sizing: border-box` / `content-box` | valueMap |
