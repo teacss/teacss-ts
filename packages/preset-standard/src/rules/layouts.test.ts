@@ -259,6 +259,13 @@ describe("inset edges", () => {
   assertRule("inset-y:auto", ".inset-y\\:auto{top:auto;bottom:auto;}");
   assertRule("start:4", ".start\\:4{inset-inline-start:calc(var(--spacing) * 4);}");
   assertRule("end:4", ".end\\:4{inset-inline-end:calc(var(--spacing) * 4);}");
-  assertRule("top:full", ".top\\:full{top:calc(var(--spacing) * 1);}");
+  // fractions / full resolve to percentages (positioned-layout convention)
+  assertRule("top:full", ".top\\:full{top:100%;}");
+  assertRule("top:1/2", ".top\\:1\\/2{top:50%;}");
+  assertRule("inset:full", ".inset\\:full{inset:100%;}");
+  // arbitrary / css-var / global keyword
   assertRule("top:[10px]", ".top\\:\\[10px\\]{top:10px;}");
+  assertRule("top:$x", ".top\\:\\$x{top:var(--x);}");
+  assertRule("top:inherit", ".top\\:inherit{top:inherit;}");
+  assertRule("top:foo", "");
 });
