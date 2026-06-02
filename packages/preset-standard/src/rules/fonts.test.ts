@@ -154,6 +154,12 @@ describe("font-variant-numeric", () => {
   assertRule("tabular-nums", ".tabular-nums{font-variant-numeric:tabular-nums;}");
   assertRule("diagonal-fractions", ".diagonal-fractions{font-variant-numeric:diagonal-fractions;}");
   assertRule("stacked-fractions", ".stacked-fractions{font-variant-numeric:stacked-fractions;}");
+  // `font-numeric:` abbreviation (alias of font-variant-numeric:)
+  assertRule("font-numeric:tabular-nums", ".font-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
+  assertRule("font-numeric:ordinal-nums", ".font-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
+  assertRule("font-numeric:slashed-zero", ".font-numeric\\:slashed-zero{font-variant-numeric:slashed-zero;}");
+  assertRule("font-numeric:[lining-nums_tabular-nums]", ".font-numeric\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}");
+  assertRule("font-numeric:inherit", ".font-numeric\\:inherit{font-variant-numeric:inherit;}");
 });
 
 describe("font-feature-settings (font-feature-settings / font-feature)", () => {
