@@ -102,18 +102,18 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `gap`
 - [x] `column-gap`(`gap-x`)
 - [x] `row-gap`(`gap-y`)
-- [x] `grid-template-columns`(`grid-cols`)
+- [x] `grid-template-columns`(`grid-columns`)
 - [x] `grid-template-rows`(`grid-rows`)
-- [x] `grid-column`(`grid-col`)
-- [x] `grid-column-span`(`grid-col-span`)
-- [x] `grid-column-start`(`grid-col-start`)
-- [x] `grid-column-end`(`grid-col-end`)
+- [x] `grid-column`
+- [x] `grid-column-span`
+- [x] `grid-column-start`
+- [x] `grid-column-end`
 - [x] `grid-row`
 - [x] `grid-row-span`
 - [x] `grid-row-start`
 - [x] `grid-row-end`
 - [ ] `grid-auto-flow`(`grid-flow`)
-- [ ] `grid-auto-columns`(`grid-auto-cols`)
+- [ ] `grid-auto-columns`
 - [ ] `grid-auto-rows`
 - [ ] `grid-area`
 - [x] `justify-content`(`juc`)
