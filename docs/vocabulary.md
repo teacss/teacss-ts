@@ -366,8 +366,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `gap:2` / `gap:1x` / `gap:[2]` | `gap: <值>` | spacing scale / 命名 / 任意值 |
-| `gap-x:2` / `gap-y:2` | `column-gap` / `row-gap` | |
+| `gap:2` / `1x` / `[2]` / `normal` / `$var` | `gap: <值>` | spacing scale / 命名 / 任意值 / `normal` / 变量 / 全局 |
+| `gap-x:` / `column-gap:` · `gap-y:` / `row-gap:` | `column-gap` / `row-gap` | 短写与全称等价;同 `gap` 的值集 |
 
 ### grid
 
