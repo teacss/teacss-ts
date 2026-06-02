@@ -402,7 +402,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font:italic` / `oblique` / `normal` | `font-style: <值>` | |
+| `font-style:` / `font:`(style) | `font-style: <值>` | `normal`/`italic`/`oblique`;`oblique <angle>` 走 `[oblique_14deg]`;`$var` / 全局 |
 | `font:sans` / `serif` / `mono` | `font-family: var(--font-family-sans)` 等 | 消费 `theme.font-family` |
 | `font:thin` / `light` / `regular` / `medium` / `bold` | `font-weight: var(--font-weight-bold)` 等 | 消费 `theme.font-weight` |
 | `font-size:` / `font:`(size) | `font-size: <值>` | 两前缀等价;主题 key(`3x`)/ 长度(`20px` / `[…]`)/ `$var` / W3C 关键字(`small`…`xxx-large`、`larger`/`smaller`)/ 全局 |
