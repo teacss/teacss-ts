@@ -261,7 +261,7 @@
 | `display:flex` / `grid` / `block` / … / `flow` / `ruby` / `ruby-*` / `hidden` | `display: <值>` | CSS Display L3 全量(含 ruby 系);`hidden`→`none`;双值用 `[inline_flow-root]`;+ 全局关键字 / 任意值兜底 |
 | `float:left` / `right` / `none` / `start` / `end` | `float: <值>` | `start`/`end` → `inline-start`/`inline-end`(字面 `inline-start`/`inline-end` 也可);+ 全局关键字 |
 | `clear:left` / `right` / `both` / `none` / `start` / `end` | `clear: <值>` | `start`/`end` → `inline-*`(字面 `inline-start`/`inline-end` 也可);+ 全局关键字 |
-| `isolation:auto` / `isolate` | `isolation: <值>` | |
+| `isolation:auto` / `isolate` | `isolation: <值>` | + 全局关键字 |
 | `object-fit:contain` / `cover` / `fill` / `none` / `scale-down` | `object-fit: <值>` | `object:` 是简写 |
 | `object-position:top-left` / … | `object-position: top left` / … | placement 关键字;任意值兜底 |
 | `overflow:auto` / `hidden` / `clip` / `visible` / `scroll` / `overlay` | `overflow: <值>` | `overflow-x:` / `overflow-y:` 同值集;任意值兜底 |

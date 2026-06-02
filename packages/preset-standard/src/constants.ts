@@ -28,7 +28,7 @@ export const displayValues = ["block", "inline", "inline-block", "inline-flex", 
 export const floatValues = ["left", "right", "start", "end", "inline-start", "inline-end", "none", ...globalKeywords] as const;
 // `start`/`end` are logical aliases; the literal `inline-start`/`inline-end` pass through.
 export const clearValues = ["left", "right", "both", "start", "end", "inline-start", "inline-end", "none", ...globalKeywords] as const;
-export const isolationValues = ["auto", "isolate"] as const;
+export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"] as const;
 export const objectPositionValues = [...placementKeywords] as const;
 export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay"] as const;
