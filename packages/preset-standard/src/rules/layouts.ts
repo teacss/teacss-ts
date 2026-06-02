@@ -4,8 +4,9 @@ import * as constants from "../constants";
 import { h, makeStaticRules, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-// Non-global display values, for the bare single-value class form (`flex`, `block`, …).
-const bareDisplayValues = constants.displayValues.filter((v) => !(globalKeywords as readonly string[]).includes(v));
+// Non-global display values for the bare single-value class form (`flex`, `block`, …).
+// `none` is excluded — the bare class for `display:none` is `hidden`.
+const bareDisplayValues = constants.displayValues.filter((v) => v !== "none" && !(globalKeywords as readonly string[]).includes(v));
 
 /**
  * Layout utilities (Master CSS "Layout" group): aspect-ratio, columns, break-*,
