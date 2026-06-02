@@ -166,6 +166,8 @@ describe("clear", () => {
 describe("isolation", () => {
   assertRule("isolation:isolate", ".isolation\\:isolate{isolation:isolate;}");
   assertRule("isolation:auto", ".isolation\\:auto{isolation:auto;}");
+  assertRule("isolation:inherit", ".isolation\\:inherit{isolation:inherit;}");
+  assertRule("isolation:foo", "");
 });
 
 describe("object-fit / object-position", () => {
