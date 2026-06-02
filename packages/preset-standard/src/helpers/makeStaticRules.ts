@@ -1,8 +1,8 @@
 import type { RuleMeta, StaticRule } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 
-/** Values whose bare (prefix-less) class would be ambiguous, so the `false` bare mode skips them. */
-const bareExcluded = new Set<string>([...globalKeywords, "none"]);
+/** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
+const bareGlobalKeywords = new Set<string>(globalKeywords);
 
 export type StaticRuleName = readonly string[];
 export type StaticRuleValue = string | number;
@@ -17,6 +17,8 @@ export interface StaticRuleOptions {
   property?: StaticRuleProperty;
   valueMap?: StaticRuleValueMap;
   meta?: RuleMeta;
+  /** Extra values to skip in `false` bare mode (global keywords are always skipped). E.g. `["none"]` for display. */
+  bareExclude?: readonly StaticRuleValue[];
 }
 
 /** A class prefix, or `false` to also emit each value as a bare class (`flex` → `display:flex`). */
@@ -98,9 +100,10 @@ function toResolver(valueMap?: StaticRuleValueMap): (v: string) => StaticRuleVal
  * @param names one prefix (`"cursor"`) or several (`["display", "d"]`); the first
  *   string prefix is primary and supplies the default CSS property. Include `false`
  *   (e.g. `["display", "d", false]`) to also emit each value as a bare, prefix-less
- *   class (`flex` → `display:flex`); global keywords and `none` are skipped.
+ *   class (`flex` → `display:flex`); global keywords are always skipped, plus any
+ *   `options.bareExclude` values.
  * @param values enum values
- * @param options `property` (defaults to the first prefix), `valueMap`, `meta`
+ * @param options `property` (defaults to the first prefix), `valueMap`, `meta`, `bareExclude`
  */
 export function makeStaticRules(names: StaticRuleNames, values: readonly StaticRuleValue[], options: StaticRuleOptions = {}): StaticRule[] {
   const { valueMap, meta } = options;
@@ -133,10 +136,12 @@ export function makeStaticRules(names: StaticRuleNames, values: readonly StaticR
     for (const v of ruleValues) push(v ? `${n}:${v}` : n, v);
   }
 
-  // Bare single-value rules: the value itself is the class.
+  // Bare single-value rules: the value itself is the class. Global keywords are
+  // always skipped; `options.bareExclude` skips further property-specific values.
   if (bare) {
+    const skip = new Set<string>([...bareGlobalKeywords, ...(options.bareExclude ?? []).map(String)]);
     for (const v of ruleValues) {
-      if (!v || bareExcluded.has(v)) continue;
+      if (!v || skip.has(v)) continue;
       push(v, v);
     }
   }
