@@ -17,6 +17,14 @@ import type { Theme } from "../types";
 const lineAxis = (axis: string) => (axis === "col" ? "column" : "row"); // grid-col → grid-column
 const trackAxis = (axis: string) => (axis === "cols" ? "columns" : "rows"); // grid-cols → ...columns
 
+// grid-template-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.
+function gridTemplateValue(v: string): string | number | undefined {
+  if (v === "none" || v === "subgrid") return v;
+  if (v === "stretch") return "minmax(0, 1fr)";
+  if (/^\d+$/.test(v)) return `repeat(${v},minmax(0,1fr))`;
+  return h.bracket.cssvar.global(v);
+}
+
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
 }
@@ -70,14 +78,15 @@ export const flexbox: Rule<Theme>[] = [
   ],
 
   // ── grid templates ─────────────────────────────────────────────────────────
-  ["grid-cols:none", { "grid-template-columns": "none" }],
-  ["grid-cols:subgrid", { "grid-template-columns": "subgrid" }],
-  ["grid-cols:stretch", { "grid-template-columns": "minmax(0, 1fr)" }],
-  ["grid-rows:none", { "grid-template-rows": "none" }],
-  ["grid-rows:subgrid", { "grid-template-rows": "subgrid" }],
-  ["grid-rows:stretch", { "grid-template-rows": "minmax(0, 1fr)" }],
-  [/^grid-(cols|rows):(\d+)$/, ([, c, d]) => ({ [`grid-template-${trackAxis(c)}`]: `repeat(${d},minmax(0,1fr))` }), { autocomplete: ["(grid-cols|grid-rows):<num>"] }],
-  [/^grid-(cols|rows):(.+)$/, ([, c, v]) => ({ [`grid-template-${trackAxis(c)}`]: h.bracket.cssvar.global(v) })],
+  [
+    /^(grid-cols|grid-rows|grid-template-columns|grid-template-rows):(.+)$/,
+    ([, prefix, v]) => {
+      const val = gridTemplateValue(v);
+      if (val == null) return;
+      return { [prefix.includes("col") ? "grid-template-columns" : "grid-template-rows"]: val };
+    },
+    { autocomplete: ["(grid-cols|grid-rows):<num>", "(grid-cols|grid-rows):(none|subgrid|stretch)", "(grid-template-columns|grid-template-rows):<num>"] },
+  ],
 
   // ── grid-column / grid-row ───────────────────────────────────────────────
   [

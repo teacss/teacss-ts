@@ -185,13 +185,39 @@ describe("row-gap (gap-y / row-gap)", () => {
   assertRule("row-gap:unset", ".row-gap\\:unset{row-gap:unset;}");
 });
 
-describe("grid templates", () => {
+describe("grid-template-columns (grid-cols)", () => {
+  // grid-cols: short prefix
   assertRule("grid-cols:3", ".grid-cols\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
-  assertRule("grid-rows:2", ".grid-rows\\:2{grid-template-rows:repeat(2,minmax(0,1fr));}");
   assertRule("grid-cols:none", ".grid-cols\\:none{grid-template-columns:none;}");
   assertRule("grid-cols:subgrid", ".grid-cols\\:subgrid{grid-template-columns:subgrid;}");
   assertRule("grid-cols:stretch", ".grid-cols\\:stretch{grid-template-columns:minmax(0, 1fr);}");
   assertRule("grid-cols:[--var]", ".grid-cols\\:\\[--var\\]{grid-template-columns:var(--var);}");
+  assertRule("grid-cols:$x", ".grid-cols\\:\\$x{grid-template-columns:var(--x);}");
+  assertRule("grid-cols:inherit", ".grid-cols\\:inherit{grid-template-columns:inherit;}");
+  assertRule("grid-cols:unset", ".grid-cols\\:unset{grid-template-columns:unset;}");
+  // grid-template-columns: full property-name prefix
+  assertRule("grid-template-columns:3", ".grid-template-columns\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
+  assertRule("grid-template-columns:none", ".grid-template-columns\\:none{grid-template-columns:none;}");
+  assertRule("grid-template-columns:subgrid", ".grid-template-columns\\:subgrid{grid-template-columns:subgrid;}");
+  assertRule("grid-template-columns:stretch", ".grid-template-columns\\:stretch{grid-template-columns:minmax(0, 1fr);}");
+  assertRule("grid-template-columns:[--var]", ".grid-template-columns\\:\\[--var\\]{grid-template-columns:var(--var);}");
+  assertRule("grid-template-columns:inherit", ".grid-template-columns\\:inherit{grid-template-columns:inherit;}");
+});
+
+describe("grid-template-rows (grid-rows)", () => {
+  // grid-rows: short prefix
+  assertRule("grid-rows:2", ".grid-rows\\:2{grid-template-rows:repeat(2,minmax(0,1fr));}");
+  assertRule("grid-rows:none", ".grid-rows\\:none{grid-template-rows:none;}");
+  assertRule("grid-rows:subgrid", ".grid-rows\\:subgrid{grid-template-rows:subgrid;}");
+  assertRule("grid-rows:stretch", ".grid-rows\\:stretch{grid-template-rows:minmax(0, 1fr);}");
+  assertRule("grid-rows:[--var]", ".grid-rows\\:\\[--var\\]{grid-template-rows:var(--var);}");
+  assertRule("grid-rows:inherit", ".grid-rows\\:inherit{grid-template-rows:inherit;}");
+  // grid-template-rows: full property-name prefix
+  assertRule("grid-template-rows:2", ".grid-template-rows\\:2{grid-template-rows:repeat(2,minmax(0,1fr));}");
+  assertRule("grid-template-rows:none", ".grid-template-rows\\:none{grid-template-rows:none;}");
+  assertRule("grid-template-rows:subgrid", ".grid-template-rows\\:subgrid{grid-template-rows:subgrid;}");
+  assertRule("grid-template-rows:$x", ".grid-template-rows\\:\\$x{grid-template-rows:var(--x);}");
+  assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
 });
 
 describe("grid-column / grid-row", () => {
