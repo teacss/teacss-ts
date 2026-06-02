@@ -46,10 +46,10 @@ export const flexbox: Rule<Theme>[] = [
   // ── flex-basis (`flex-basis:` / `basis:`) ──────────────────────────────────
   [/^(?:flex-basis|basis):(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? basisKeyword(d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["(flex-basis|basis):$container", "(flex-basis|basis):<num>", "(flex-basis|basis):(auto|full|content|min|max|fit|stretch)"] }],
 
-  // ── flex-grow / flex-shrink ──────────────────────────────────────────────
-  [/^grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["grow:<num>"] }],
-  ["shrink:none", { "flex-shrink": "0" }],
-  [/^shrink:(.+)$/, ([, d]) => ({ "flex-shrink": h.bracket.cssvar.global.number(d) }), { autocomplete: ["shrink:<num>", "shrink:none"] }],
+  // ── flex-grow (`flex-grow:` / `grow:`) ─────────────────────────────────────
+  [/^(?:flex-grow|grow):(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["(flex-grow|grow):<num>"] }],
+  // ── flex-shrink (`flex-shrink:` / `shrink:`); `none` is a convenience for 0 ─
+  [/^(?:flex-shrink|shrink):(.+)$/, ([, d]) => ({ "flex-shrink": d === "none" ? "0" : h.bracket.cssvar.global.number(d) }), { autocomplete: ["(flex-shrink|shrink):<num>", "(flex-shrink|shrink):none"] }],
 
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],

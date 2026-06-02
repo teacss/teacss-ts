@@ -96,8 +96,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `flex-direction`
 - [x] `flex-wrap`
 - [x] `flex-basis`(`basis`)
-- [ ] `flex-grow`(`grow`)
-- [ ] `flex-shrink`(`shrink`)
+- [x] `flex-grow`(`grow`)
+- [x] `flex-shrink`(`shrink`)
 - [ ] `order`
 - [ ] `gap`(+ `gap-x` / `gap-y`)
 - [ ] `grid-template-columns`(`grid-cols`)
