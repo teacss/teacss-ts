@@ -18,7 +18,7 @@ export const theme = {
   container,
   radius,
   spacing,
-  // Typography scales — hyphenated keys so vars read as `--font-weight-bold`, etc.
+  // Typography scales — hyphenated keys so vars read as `--font-weight-5x`, etc.
   "font-family": fontFamily,
   "font-weight": fontWeight,
   "font-size": fontSize,

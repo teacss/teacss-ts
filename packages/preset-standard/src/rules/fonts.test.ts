@@ -46,20 +46,22 @@ describe("font-size", () => {
 });
 
 describe("font-weight", () => {
-  // theme weight keys (resolve to vars, like font-size theme keys)
-  assertRule("font-weight:thin", ".font-weight\\:thin{font-weight:var(--font-weight-thin);}");
-  assertRule("font-weight:light", ".font-weight\\:light{font-weight:var(--font-weight-light);}");
-  assertRule("font-weight:regular", ".font-weight\\:regular{font-weight:var(--font-weight-regular);}");
-  assertRule("font-weight:medium", ".font-weight\\:medium{font-weight:var(--font-weight-medium);}");
-  assertRule("font-weight:bold", ".font-weight\\:bold{font-weight:var(--font-weight-bold);}");
-  // W3C keywords (non-theme) pass through verbatim
+  // theme weight scale 1x–9x (resolve to vars, like font-size)
+  assertRule("font-weight:1x", ".font-weight\\:1x{font-weight:var(--font-weight-1x);}");
+  assertRule("font-weight:5x", ".font-weight\\:5x{font-weight:var(--font-weight-5x);}");
+  assertRule("font-weight:9x", ".font-weight\\:9x{font-weight:var(--font-weight-9x);}");
+  // W3C keywords pass through verbatim — no longer shadowed by a theme `bold`/`normal` key
   assertRule("font-weight:normal", ".font-weight\\:normal{font-weight:normal;}");
+  assertRule("font-weight:bold", ".font-weight\\:bold{font-weight:bold;}");
   assertRule("font-weight:bolder", ".font-weight\\:bolder{font-weight:bolder;}");
   assertRule("font-weight:lighter", ".font-weight\\:lighter{font-weight:lighter;}");
   // <number> + arbitrary + css-var
   assertRule("font-weight:600", ".font-weight\\:600{font-weight:600;}");
   assertRule("font-weight:[350]", ".font-weight\\:\\[350\\]{font-weight:350;}");
   assertRule("font-weight:$x", ".font-weight\\:\\$x{font-weight:var(--x);}");
+  // old named theme keys removed (use 1x–9x or a number)
+  assertRule("font-weight:thin", "");
+  assertRule("font-weight:medium", "");
   // global keywords
   assertRule("font-weight:inherit", ".font-weight\\:inherit{font-weight:inherit;}");
   assertRule("font-weight:initial", ".font-weight\\:initial{font-weight:initial;}");

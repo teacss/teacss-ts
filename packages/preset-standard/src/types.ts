@@ -12,7 +12,7 @@ export interface Theme {
   container?: Record<string, string>;
   spacing?: Record<string, string>;
   radius?: Record<string, string>;
-  /** Typography scales (#15) — hyphenated keys so vars read as `--font-weight-bold`, etc. */
+  /** Typography scales (#15) — hyphenated keys so vars read as `--font-weight-5x`, etc. */
   "font-family"?: Record<string, string>;
   "font-weight"?: Record<string, string>;
   "font-size"?: Record<string, string>;
