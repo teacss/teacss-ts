@@ -115,3 +115,8 @@ describe("scrollbar", () => {
   assertRule("scrollbar-gutter:both-edges", ".scrollbar-gutter\\:both-edges{scrollbar-gutter:stable both-edges;}");
   assertRule("scrollbar-color:red-09", ".scrollbar-color\\:red-09{scrollbar-color:var(--color-red-09);}");
 });
+
+describe("W3C: scrollbar global keywords", () => {
+  assertRule("scrollbar-width:inherit", ".scrollbar-width\\:inherit{scrollbar-width:inherit;}");
+  assertRule("scrollbar-gutter:inherit", ".scrollbar-gutter\\:inherit{scrollbar-gutter:inherit;}");
+});

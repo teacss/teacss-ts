@@ -48,3 +48,10 @@ describe("mask", () => {
   assertRule("mask-composite:add", ".mask-composite\\:add{mask-composite:add;}");
   assertRule("mask-image:[url(x.png)]", ".mask-image\\:\\[url\\(x\\.png\\)\\]{mask-image:url(x.png);}");
 });
+
+describe("W3C: global keywords", () => {
+  assertRule("op:inherit", ".op\\:inherit{opacity:inherit;}");
+  assertRule("mix-blend:inherit", ".mix-blend\\:inherit{mix-blend-mode:inherit;}");
+  assertRule("mask-clip:inherit", ".mask-clip\\:inherit{mask-clip:inherit;}");
+  assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
+});

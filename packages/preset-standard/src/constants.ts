@@ -32,12 +32,12 @@ export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down", ...globalKeywords] as const;
 export const objectPositionValues = [...placementKeywords] as const;
 export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay", ...globalKeywords] as const;
-export const overflowWrapValues = ["normal", "break", "anywhere"] as const;
+export const overflowWrapValues = ["normal", "break", "anywhere", ...globalKeywords] as const;
 export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKeywords] as const;
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky", ...globalKeywords] as const;
 export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const visibilityValues = ["visible", "hidden", "collapse", ...globalKeywords] as const;
-export const contentVisibilityValues = ["visible", "hidden", "auto"] as const;
+export const contentVisibilityValues = ["visible", "hidden", "auto", ...globalKeywords] as const;
 export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox
@@ -54,16 +54,16 @@ export const gridTemplateRowsColumnsValues = ["none", "subgrid", "stretch", ...a
 export const gridColRowStartAndEnd = ["auto", "span-full", ...arabicnumKeywords] as const;
 export const gridColRowStartOrEnd = ["auto", ...arabicnumKeywords] as const;
 export const gridAutoRowsColumnsValues = ["auto", "min", "max", "fr", ...containerKeywords] as const;
-export const gridAutoFlowValues = ["row", "column", "dense", "row-dense", "column-dense"] as const;
-export const justifyContentValues = ["center", "center-safe", "start", "end", "end-safe", "normal", "between", "around", "evenly", "baseline", "stretch"] as const;
-export const justifyItemsValues = ["center", "center-safe", "start", "end", "end-safe", "normal", "stretch"] as const;
-export const justifySelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch"] as const;
-export const alignContentValues = ["center", "start", "end", "normal", "between", "around", "evenly", "baseline", "stretch"] as const;
-export const alignItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch"] as const;
-export const alignSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch"] as const;
-export const placeContentValues = ["center", "center-safe", "start", "end", "end-safe", "between", "around", "evenly", "baseline", "stretch"] as const;
-export const placeItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "stretch"] as const;
-export const placeSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch"] as const;
+export const gridAutoFlowValues = ["row", "column", "dense", "row-dense", "column-dense", ...globalKeywords] as const;
+export const justifyContentValues = ["center", "center-safe", "start", "end", "end-safe", "normal", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
+export const justifyItemsValues = ["center", "center-safe", "start", "end", "end-safe", "normal", "stretch", ...globalKeywords] as const;
+export const justifySelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch", ...globalKeywords] as const;
+export const alignContentValues = ["center", "start", "end", "normal", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
+export const alignItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch", ...globalKeywords] as const;
+export const alignSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch", ...globalKeywords] as const;
+export const placeContentValues = ["center", "center-safe", "start", "end", "end-safe", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
+export const placeItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "stretch", ...globalKeywords] as const;
+export const placeSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch", ...globalKeywords] as const;
 
 // spacing & sizing
 export const paddingValues = ["0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
@@ -75,14 +75,14 @@ export const fontFamilyValues = ["sans", "serif", "mono"] as const;
 export const fontWeightValues = ["thin", "light", "regular", "medium", "bold"] as const;
 export const fontSizeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const fontStyleValues = ["normal", "italic", "oblique"] as const;
-export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded"] as const;
-export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions"] as const;
-export const fontSynthesisValues = ["weight", "style", "small-caps", "none"] as const;
-export const textAlignValues = ["left", "center", "right", "justify", "start", "end"] as const;
-export const textWrapValues = ["wrap", "nowrap", "balance", "pretty"] as const;
+export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", ...globalKeywords] as const;
+export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions", ...globalKeywords] as const;
+export const fontSynthesisValues = ["weight", "style", "small-caps", "none", ...globalKeywords] as const;
+export const textAlignValues = ["left", "center", "right", "justify", "start", "end", "justify-all"] as const;
+export const textWrapValues = ["wrap", "nowrap", "balance", "pretty", "stable"] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
 export const textOrientationValues = ["mixed", "upright", "sideways"] as const;
-export const textTransformValues = ["uppercase", "lowercase", "capitalize", "normalcase"] as const;
+export const textTransformValues = ["uppercase", "lowercase", "capitalize", "normalcase", "full-width", "full-size-kana"] as const;
 export const textOverflowValues = ["clip", "ellipsis", "truncate"] as const;
 export const textIndentValues = ["px", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const decorationLineValues = ["underline", "overline", "strikeline", "none"] as const;
@@ -94,52 +94,52 @@ export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8
 export const leadingTrimValues = ["normal", "start", "end", "both"] as const;
 export const lineHeightValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "tight", "dense", "basic", "loose", "spacy", "roomy"] as const;
 export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
-export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero"] as const;
+export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero", ...globalKeywords] as const;
 export const listStyleImageValues = ["none", "url"] as const;
-export const listStylePositionValues = ["inside", "outside"] as const;
-export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom"] as const;
-export const writingModeValues = ["normal", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr"] as const;
-export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
-export const wordBreakValues = ["normal", "all", "keep"] as const;
+export const listStylePositionValues = ["inside", "outside", ...globalKeywords] as const;
+export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom", ...globalKeywords] as const;
+export const writingModeValues = ["normal", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", ...globalKeywords] as const;
+export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces", ...globalKeywords] as const;
+export const wordBreakValues = ["normal", "all", "keep", ...globalKeywords] as const;
 export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-export const hyphensValues = ["none", "manual", "auto"] as const;
+export const hyphensValues = ["none", "manual", "auto", ...globalKeywords] as const;
 export const contentValues = ["empty", "normal", "none"] as const;
 export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds
-export const backgroundPositionValues = [...placementKeywords] as const;
-export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
-export const backgroundAttachmentValues = ["fixed", "local", "scroll"] as const;
-export const backgroundClipValues = ["border", "padding", "content", "text"] as const;
-export const backgroundImageValues = ["none"] as const;
+export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
+export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", ...globalKeywords] as const;
+export const backgroundAttachmentValues = ["fixed", "local", "scroll", ...globalKeywords] as const;
+export const backgroundClipValues = ["border", "padding", "content", "text", ...globalKeywords] as const;
+export const backgroundImageValues = ["none", ...globalKeywords] as const;
 export const backgroundColorValues = ["transparent", "current", "black", "white"] as const;
-export const backgroundOriginValues = ["border", "padding", "content"] as const;
-export const backgroundRepeatValues = ["both", "x", "y", "space", "round", "none"] as const;
-export const backgroundSizeValues = ["auto", "cover", "contain", "full"] as const;
+export const backgroundOriginValues = ["border", "padding", "content", ...globalKeywords] as const;
+export const backgroundRepeatValues = ["both", "x", "y", "space", "round", "none", ...globalKeywords] as const;
+export const backgroundSizeValues = ["auto", "cover", "contain", "full", ...globalKeywords] as const;
 
 // borders and tables
-export const borderStyleValues = ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"] as const;
+export const borderStyleValues = ["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none", ...globalKeywords] as const;
 export const borderColorValues = ["transparent", "current", "black", "white"] as const;
-export const borderCollapseValues = ["collapse", "separate"] as const;
+export const borderCollapseValues = ["collapse", "separate", ...globalKeywords] as const;
 export const borderRadiusValues = ["none", "full", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
 export const radiusFactorValues = ["none", ...magnitudeKeywords, "full"] as const;
 export const borderWidthValues = ["px", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const borderSpacingValues = ["none"] as const;
-export const tableLayoutValues = ["auto", "fixed"] as const;
-export const captionSideValues = ["top", "bottom"] as const;
-export const emptyCellsValues = ["show", "hide"] as const;
+export const tableLayoutValues = ["auto", "fixed", ...globalKeywords] as const;
+export const captionSideValues = ["top", "bottom", "inline-start", "inline-end", ...globalKeywords] as const;
+export const emptyCellsValues = ["show", "hide", ...globalKeywords] as const;
 
 // effects
 export const boxShadowSizeValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
-export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
-export const maskClipValues = ["border", "padding", "content", "fill", "stroke", "none", "view"] as const;
-export const maskCompositeValues = ["add", "subtract", "intersect", "exclude"] as const;
+export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter", ...globalKeywords] as const;
+export const maskClipValues = ["border", "padding", "content", "fill", "stroke", "none", "view", ...globalKeywords] as const;
+export const maskCompositeValues = ["add", "subtract", "intersect", "exclude", ...globalKeywords] as const;
 export const maskImageValues = ["none"] as const;
-export const maskModeValues = ["alpha", "luminance", "match"] as const;
-export const maskOriginValues = ["border", "padding", "content", "fill", "stroke", "view"] as const;
-export const maskRepeatValues = ["both", "x", "y", "space", "round", "none"] as const;
-export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
-export const maskTypeValues = ["luminance", "alpha"] as const;
+export const maskModeValues = ["alpha", "luminance", "match", ...globalKeywords] as const;
+export const maskOriginValues = ["border", "padding", "content", "fill", "stroke", "view", ...globalKeywords] as const;
+export const maskRepeatValues = ["both", "x", "y", "space", "round", "none", ...globalKeywords] as const;
+export const maskSizeValues = ["auto", "cover", "contain", "full", ...globalKeywords] as const;
+export const maskTypeValues = ["luminance", "alpha", ...globalKeywords] as const;
 export const maskRadialShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-corner", "farthest-side"] as const;
 
 // filter
@@ -149,9 +149,9 @@ export const dropShadowValues = ["none", "1x", "2x", "3x", "4x", "5x"] as const;
 export const animateValues = ["none", "spin", "ping", "pulse", "bounce"] as const;
 
 // transforms
-export const backfaceVisibilityValues = ["visible", "hidden"] as const;
+export const backfaceVisibilityValues = ["visible", "hidden", ...globalKeywords] as const;
 export const perspectiveValues = ["dramatic", "near", "normal", "midrange", "distant", "none"] as const;
-export const transformOriginValues = [...placementKeywords] as const;
+export const transformOriginValues = [...placementKeywords, ...globalKeywords] as const;
 export const transformStyleValues = ["flat", "3d"] as const;
 export const transformValues = ["none", "gpu", "cpu"] as const;
 export const transformBoxValues = ["border", "content", "fill", "stroke", "view"] as const;
@@ -162,7 +162,7 @@ export const translateValues = ["full"] as const;
 // transitions
 export const transitionPropertyValues = ["none", "all", "colors", "opacity", "shadow", "transform", ...globalKeywords] as const;
 export const transitionDurationValues = ["initial"] as const;
-export const transitionBehaviorValues = ["normal", "discrete"] as const;
+export const transitionBehaviorValues = ["normal", "discrete", ...globalKeywords] as const;
 export const transitionTimingFunctionValues = ["linear", "ease-in", "ease-out", "ease-in-out", "initial"] as const;
 
 // interactivity
@@ -179,25 +179,7 @@ export const scrollSnapAlignValues = ["none", "start", "end", "center", ...globa
 export const scrollSnapStopValues = ["normal", "always", ...globalKeywords] as const;
 export const scrollSnapStrictnessValues = ["proximity", "mandatory"] as const;
 // Axis alone, plus axis-strictness combos (`x-mandatory` → `x mandatory`).
-export const scrollSnapTypeValues = [
-  "none",
-  "x",
-  "y",
-  "both",
-  "block",
-  "inline",
-  "x-mandatory",
-  "y-mandatory",
-  "both-mandatory",
-  "block-mandatory",
-  "inline-mandatory",
-  "x-proximity",
-  "y-proximity",
-  "both-proximity",
-  "block-proximity",
-  "inline-proximity",
-  ...globalKeywords,
-] as const;
+export const scrollSnapTypeValues = ["none", "x", "y", "both", "block", "inline", "x-mandatory", "y-mandatory", "both-mandatory", "block-mandatory", "inline-mandatory", "x-proximity", "y-proximity", "both-proximity", "block-proximity", "inline-proximity", ...globalKeywords] as const;
 export const touchActionValues = ["auto", "none", "pan-x", "pan-y", "pan-left", "pan-right", "pan-up", "pan-down", "pinch-zoom", "manipulation", ...globalKeywords] as const;
 export const userSelectValues = ["auto", "text", "none", "contain", "all", ...globalKeywords] as const;
 export const userDragValues = ["auto", "element", "none", ...globalKeywords] as const;
@@ -214,8 +196,8 @@ export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as co
 export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeArrayValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeOffsetValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
-export const strokeLinecapValues = ["butt", "round", "square", "auto"] as const;
-export const strokeLinejoinValues = ["miter", "round", "bevel", "clip", "arcs", "auto"] as const;
+export const strokeLinecapValues = ["butt", "round", "square", "auto", ...globalKeywords] as const;
+export const strokeLinejoinValues = ["miter", "round", "bevel", "clip", "arcs", "auto", "miter-clip", ...globalKeywords] as const;
 
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
