@@ -95,7 +95,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `flex`
 - [x] `flex-direction`
 - [x] `flex-wrap`
-- [ ] `flex-basis`(`basis`)
+- [x] `flex-basis`(`basis`)
 - [ ] `flex-grow`(`grow`)
 - [ ] `flex-shrink`(`shrink`)
 - [ ] `order`

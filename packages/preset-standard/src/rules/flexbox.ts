@@ -21,6 +21,13 @@ function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
 }
 
+// flex-basis intrinsic-sizing keywords (mirrors sizing): fit/min/max → `*-content`; content/stretch pass through.
+function basisKeyword(value: string): string | undefined {
+  if (value === "fit" || value === "min" || value === "max") return `${value}-content`;
+  if (value === "content" || value === "stretch") return value;
+  return undefined;
+}
+
 export const flexbox: Rule<Theme>[] = [
   // ── flex shorthand ───────────────────────────────────────────────────────
   ["flex:1", { flex: "1 1 0%" }],
@@ -36,8 +43,8 @@ export const flexbox: Rule<Theme>[] = [
   // flex:<number> / flex:[…] / flex:$x
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
-  // ── flex-basis ───────────────────────────────────────────────────────────
-  [/^basis:(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["basis:$container", "basis:<num>", "basis:auto", "basis:full"] }],
+  // ── flex-basis (`flex-basis:` / `basis:`) ──────────────────────────────────
+  [/^(?:flex-basis|basis):(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? basisKeyword(d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["(flex-basis|basis):$container", "(flex-basis|basis):<num>", "(flex-basis|basis):(auto|full|content|min|max|fit|stretch)"] }],
 
   // ── flex-grow / flex-shrink ──────────────────────────────────────────────
   [/^grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["grow:<num>"] }],
