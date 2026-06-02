@@ -112,7 +112,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `grid-row-span`
 - [x] `grid-row-start`
 - [x] `grid-row-end`
-- [ ] `grid-auto-flow`(`grid-flow`)
+- [x] `grid-auto-flow`(`grid-flow`)
 - [ ] `grid-auto-columns`
 - [ ] `grid-auto-rows`
 - [ ] `grid-area`

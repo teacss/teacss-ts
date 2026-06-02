@@ -260,9 +260,28 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row-end:-1", ".grid-row-end\\:-1{grid-row-end:-1;}");
 });
 
-describe("grid-auto-flow / grid-auto-columns/rows", () => {
+describe("grid-auto-flow (grid-auto-flow / grid-flow)", () => {
+  // grid-flow: short prefix — W3C `[row | column] || dense`
   assertRule("grid-flow:row", ".grid-flow\\:row{grid-auto-flow:row;}");
+  assertRule("grid-flow:column", ".grid-flow\\:column{grid-auto-flow:column;}");
+  assertRule("grid-flow:dense", ".grid-flow\\:dense{grid-auto-flow:dense;}");
   assertRule("grid-flow:row-dense", ".grid-flow\\:row-dense{grid-auto-flow:row dense;}");
+  assertRule("grid-flow:column-dense", ".grid-flow\\:column-dense{grid-auto-flow:column dense;}");
+  assertRule("grid-flow:inherit", ".grid-flow\\:inherit{grid-auto-flow:inherit;}");
+  assertRule("grid-flow:initial", ".grid-flow\\:initial{grid-auto-flow:initial;}");
+  assertRule("grid-flow:revert", ".grid-flow\\:revert{grid-auto-flow:revert;}");
+  assertRule("grid-flow:revert-layer", ".grid-flow\\:revert-layer{grid-auto-flow:revert-layer;}");
+  assertRule("grid-flow:unset", ".grid-flow\\:unset{grid-auto-flow:unset;}");
+  // grid-auto-flow: full property-name prefix
+  assertRule("grid-auto-flow:row", ".grid-auto-flow\\:row{grid-auto-flow:row;}");
+  assertRule("grid-auto-flow:column", ".grid-auto-flow\\:column{grid-auto-flow:column;}");
+  assertRule("grid-auto-flow:dense", ".grid-auto-flow\\:dense{grid-auto-flow:dense;}");
+  assertRule("grid-auto-flow:row-dense", ".grid-auto-flow\\:row-dense{grid-auto-flow:row dense;}");
+  assertRule("grid-auto-flow:column-dense", ".grid-auto-flow\\:column-dense{grid-auto-flow:column dense;}");
+  assertRule("grid-auto-flow:inherit", ".grid-auto-flow\\:inherit{grid-auto-flow:inherit;}");
+});
+
+describe("grid-auto-columns / grid-auto-rows", () => {
   assertRule("grid-auto-columns:min", ".grid-auto-columns\\:min{grid-auto-columns:min-content;}");
   assertRule("grid-auto-rows:max", ".grid-auto-rows\\:max{grid-auto-rows:max-content;}");
 });
