@@ -1,7 +1,11 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
+
+// Non-global display values, for the bare single-value class form (`flex`, `block`, …).
+const bareDisplayValues = constants.displayValues.filter((v) => !(globalKeywords as readonly string[]).includes(v));
 
 /**
  * Layout utilities (Master CSS "Layout" group): aspect-ratio, columns, break-*,
@@ -73,12 +77,15 @@ export const layouts: Rule<Theme>[] = [
   // bare `border-box` / `content-box` also set box-sizing directly.
   ["border-box", { "box-sizing": "border-box" }],
   ["content-box", { "box-sizing": "content-box" }],
-  ...makeStaticRules(false, "display", constants.displayValues, { valueMap: { hidden: "none" } }),
+  ...makeStaticRules("d", "display", constants.displayValues, { valueMap: { hidden: "none" } }),
+  // bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
+  ...bareDisplayValues.map((v): Rule<Theme> => [v, { display: v === "hidden" ? "none" : v }]),
   ...makeStaticRules(false, "float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules(false, "clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
-  ...makeStaticRules(false, "isolation", constants.isolationValues),
+  ...makeStaticRules("iso", "isolation", constants.isolationValues),
   ...makeStaticRules("object", "object-fit", constants.objectFitValues),
-  ...makeStaticRules(false, "object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
+  // `object:` is shared with object-fit; the value sets are disjoint (fit keywords vs placement).
+  ...makeStaticRules("object", "object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
   ...makeStaticRules(false, "overflow", constants.overflowValues),
   ...makeStaticRules(false, "overflow-x", constants.overflowValues),
   ...makeStaticRules(false, "overflow-y", constants.overflowValues),
@@ -92,10 +99,10 @@ export const layouts: Rule<Theme>[] = [
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
-  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: "display:[]" }],
+  [/^(?:display|d):(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]", "d:[]"] }],
   [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
   [/^overflow-x:(.+)$/, ([, v]) => ({ "overflow-x": h.bracket.cssvar(v) }), { autocomplete: "overflow-x:[]" }],
   [/^overflow-y:(.+)$/, ([, v]) => ({ "overflow-y": h.bracket.cssvar(v) }), { autocomplete: "overflow-y:[]" }],
-  [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: "object-position:[]" }],
+  [/^(?:object-position|object):(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: ["object-position:[]", "object:[]"] }],
   [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>", "z:<num>"] }],
 ];

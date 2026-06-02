@@ -139,6 +139,19 @@ describe("display", () => {
   assertRule("display:[grid]", ".display\\:\\[grid\\]{display:grid;}");
   // invalid → no output
   assertRule("display:foo", "");
+  // `d:` shorthand
+  assertRule("d:flex", ".d\\:flex{display:flex;}");
+  assertRule("d:grid", ".d\\:grid{display:grid;}");
+  assertRule("d:hidden", ".d\\:hidden{display:none;}");
+  assertRule("d:inherit", ".d\\:inherit{display:inherit;}");
+  // bare single-value mode (non-global values), `hidden`→none
+  assertRule("flex", ".flex{display:flex;}");
+  assertRule("block", ".block{display:block;}");
+  assertRule("grid", ".grid{display:grid;}");
+  assertRule("inline-block", ".inline-block{display:inline-block;}");
+  assertRule("contents", ".contents{display:contents;}");
+  assertRule("hidden", ".hidden{display:none;}");
+  assertRule("none", ".none{display:none;}");
 });
 
 describe("float", () => {
@@ -175,6 +188,9 @@ describe("isolation", () => {
   assertRule("isolation:auto", ".isolation\\:auto{isolation:auto;}");
   assertRule("isolation:inherit", ".isolation\\:inherit{isolation:inherit;}");
   assertRule("isolation:foo", "");
+  // `iso:` shorthand
+  assertRule("iso:isolate", ".iso\\:isolate{isolation:isolate;}");
+  assertRule("iso:auto", ".iso\\:auto{isolation:auto;}");
 });
 
 describe("object-fit / object-position", () => {
@@ -190,6 +206,12 @@ describe("object-fit / object-position", () => {
   assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
   // global keyword
   assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
+  // `object:` shorthand for object-position (value sets disjoint from object-fit)
+  assertRule("object:center", ".object\\:center{object-position:center;}");
+  assertRule("object:top-left", ".object\\:top-left{object-position:top left;}");
+  assertRule("object:[50%_50%]", ".object\\:\\[50\\%_50\\%\\]{object-position:50% 50%;}");
+  // object-fit values still go to object-fit via static (no regression)
+  assertRule("object:cover", ".object\\:cover{object-fit:cover;}");
 });
 
 describe("overflow", () => {
