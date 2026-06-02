@@ -70,7 +70,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `box-sizing`
 - [x] `display`
 - [x] `float`
-- [ ] `clear`
+- [x] `clear`
 - [ ] `isolation`
 - [ ] `object-fit`(`object`)
 - [ ] `object-position`
