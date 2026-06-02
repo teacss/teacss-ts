@@ -125,12 +125,24 @@ describe("flex-shrink (flex-shrink / shrink)", () => {
 });
 
 describe("order", () => {
+  // convenience keywords
   assertRule("order:first", ".order\\:first{order:calc(-infinity);}");
   assertRule("order:last", ".order\\:last{order:calc(infinity);}");
   assertRule("order:none", ".order\\:none{order:0;}");
+  // <integer> (W3C value): zero, positive, negative
+  assertRule("order:0", ".order\\:0{order:0;}");
+  assertRule("order:1", ".order\\:1{order:1;}");
   assertRule("order:2", ".order\\:2{order:2;}");
   assertRule("order:-2", ".order\\:-2{order:-2;}");
+  // arbitrary / css-var
+  assertRule("order:[3]", ".order\\:\\[3\\]{order:3;}");
+  assertRule("order:$x", ".order\\:\\$x{order:var(--x);}");
+  // global keywords
   assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
+  assertRule("order:initial", ".order\\:initial{order:initial;}");
+  assertRule("order:revert", ".order\\:revert{order:revert;}");
+  assertRule("order:revert-layer", ".order\\:revert-layer{order:revert-layer;}");
+  assertRule("order:unset", ".order\\:unset{order:unset;}");
 });
 
 describe("gap", () => {

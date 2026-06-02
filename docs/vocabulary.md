@@ -360,7 +360,7 @@
 | `flex-basis:` / `basis:` | `flex-basis: <值>` | 两前缀等价;spacing scale(`2`)/ 命名(`1x`)/ container(`1c`)/ `auto` / `full`(100%)/ `content` / `min`·`max`·`fit`(→ `*-content`)/ `stretch` / 任意值 / `$var` / 全局 |
 | `flex-grow:` / `grow:` | `flex-grow: <值>` | 两前缀等价;数值 / 任意值 `[…]` / `$var` / 全局 |
 | `flex-shrink:` / `shrink:` | `flex-shrink: <值>` | 两前缀等价;数值 / 任意值 / `$var` / 全局;`none` → `0`(便捷) |
-| `order:first` / `last` / `none` / `2` / `-2` | `order: <值>` | `first` → `calc(-infinity)`、`last` → `calc(infinity)` |
+| `order:first` / `last` / `none` / `<整数>` / `[…]` / `$var` | `order: <值>` | `<integer>`(含负数、`0`)/ 任意值 / 变量 / 全局;`first` → `calc(-infinity)`、`last` → `calc(infinity)`、`none` → `0` |
 
 ### gap
 
