@@ -392,7 +392,9 @@
 | `alc:` / `align-content:` | `align-content: <值>` | 短写与全称等价;`between` → `space-between` 等,`start`/`end` → `flex-start`/`flex-end`(align map);含 `baseline`(`justify-content` 不含) |
 | `ali:` / `align-items:` | `align-items: <值>` | 短写与全称等价;align map(`start`/`end` → `flex-start`/`flex-end`) |
 | `als:` / `align-self:` | `align-self: <值>` | 短写与全称等价;align map;额外含 `auto` |
-| `place-content:` / `place-items:` / `place-self:` | `place-*` | place map(grid 中 `start` → `start`) |
+| `plc:` / `place-content:` | `place-content: <值>` | 短写与全称等价;place map(`start`/`end` 保持);不含 `baseline`(单值对 `justify-content` 非法) |
+| `pli:` / `place-items:` | `place-items: <值>` | 短写与全称等价;place map;含 `baseline`(对 `align-items`/`justify-items` 均合法) |
+| `pls:` / `place-self:` | `place-self: <值>` | 短写与全称等价;place map;额外含 `auto` |
 
 ## Typography
 
