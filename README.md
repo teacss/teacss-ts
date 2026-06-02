@@ -110,9 +110,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `align-content`(`alc`)
 - [x] `align-items`(`ali`)
 - [x] `align-self`(`als`)
-- [ ] `place-content`
-- [ ] `place-items`
-- [ ] `place-self`
+- [ ] `place-content`(`plc`)
+- [ ] `place-items`(`pli`)
+- [ ] `place-self`(`pls`)
 
 ### typography.ts
 - [ ] `font`(style/family/weight/size shorthand)

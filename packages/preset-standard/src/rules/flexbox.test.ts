@@ -87,12 +87,6 @@ describe("grid-area", () => {
   assertRule("grid-area:[a]", ".grid-area\\:\\[a\\]{grid-area:a;}");
 });
 
-describe("justify / align / place", () => {
-  assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
-  assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
-  assertRule("place-self:start", ".place-self\\:start{place-self:start;}");
-});
-
 // juc = justify-content; uses the flexbox align map: start/end → flex-start/flex-end.
 describe("juc — justify-content (align map)", () => {
   assertRule("juc:center", ".juc\\:center{justify-content:center;}");
@@ -197,6 +191,53 @@ describe("align-* full-name aliases", () => {
 describe("align legacy prefixes removed", () => {
   assertRule("items:center", "");
   assertRule("self:end", "");
+});
+
+// plc/pli/pls = place-content/items/self; all use the place map: start/end stay start/end.
+describe("plc — place-content (place map)", () => {
+  assertRule("plc:center", ".plc\\:center{place-content:center;}");
+  assertRule("plc:center-safe", ".plc\\:center-safe{place-content:safe center;}");
+  assertRule("plc:start", ".plc\\:start{place-content:start;}");
+  assertRule("plc:end", ".plc\\:end{place-content:end;}");
+  assertRule("plc:end-safe", ".plc\\:end-safe{place-content:safe end;}");
+  assertRule("plc:between", ".plc\\:between{place-content:space-between;}");
+  assertRule("plc:around", ".plc\\:around{place-content:space-around;}");
+  assertRule("plc:evenly", ".plc\\:evenly{place-content:space-evenly;}");
+  assertRule("plc:stretch", ".plc\\:stretch{place-content:stretch;}");
+  // W3C: single `baseline` is invalid for place-content (justify-content rejects it).
+  assertRule("plc:baseline", "");
+  assertRule("plc:inherit", ".plc\\:inherit{place-content:inherit;}");
+});
+
+describe("pli — place-items (place map)", () => {
+  assertRule("pli:center", ".pli\\:center{place-items:center;}");
+  assertRule("pli:center-safe", ".pli\\:center-safe{place-items:safe center;}");
+  assertRule("pli:start", ".pli\\:start{place-items:start;}");
+  assertRule("pli:end", ".pli\\:end{place-items:end;}");
+  assertRule("pli:end-safe", ".pli\\:end-safe{place-items:safe end;}");
+  // place-items: single `baseline` is valid (both align-items and justify-items accept it).
+  assertRule("pli:baseline", ".pli\\:baseline{place-items:baseline;}");
+  assertRule("pli:stretch", ".pli\\:stretch{place-items:stretch;}");
+  assertRule("pli:inherit", ".pli\\:inherit{place-items:inherit;}");
+});
+
+describe("pls — place-self (place map)", () => {
+  assertRule("pls:auto", ".pls\\:auto{place-self:auto;}");
+  assertRule("pls:center", ".pls\\:center{place-self:center;}");
+  assertRule("pls:center-safe", ".pls\\:center-safe{place-self:safe center;}");
+  assertRule("pls:start", ".pls\\:start{place-self:start;}");
+  assertRule("pls:end", ".pls\\:end{place-self:end;}");
+  assertRule("pls:end-safe", ".pls\\:end-safe{place-self:safe end;}");
+  assertRule("pls:stretch", ".pls\\:stretch{place-self:stretch;}");
+  assertRule("pls:inherit", ".pls\\:inherit{place-self:inherit;}");
+});
+
+// Full property-name prefixes are kept as aliases of the short forms.
+describe("place-* full-name aliases", () => {
+  assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
+  assertRule("place-content:baseline", "");
+  assertRule("place-items:baseline", ".place-items\\:baseline{place-items:baseline;}");
+  assertRule("place-self:auto", ".place-self\\:auto{place-self:auto;}");
 });
 
 describe("W3C: global keywords", () => {

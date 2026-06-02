@@ -61,7 +61,7 @@ export const justifySelfValues = ["auto", "center", "center-safe", "start", "end
 export const alignContentValues = ["center", "start", "end", "normal", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
 export const alignItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch", ...globalKeywords] as const;
 export const alignSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "baseline", "baseline-last", "stretch", ...globalKeywords] as const;
-export const placeContentValues = ["center", "center-safe", "start", "end", "end-safe", "between", "around", "evenly", "baseline", "stretch", ...globalKeywords] as const;
+export const placeContentValues = ["center", "center-safe", "start", "end", "end-safe", "between", "around", "evenly", "stretch", ...globalKeywords] as const;
 export const placeItemsValues = ["center", "center-safe", "start", "end", "end-safe", "baseline", "stretch", ...globalKeywords] as const;
 export const placeSelfValues = ["auto", "center", "center-safe", "start", "end", "end-safe", "stretch", ...globalKeywords] as const;
 
