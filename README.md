@@ -136,7 +136,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 ### typography.ts
 - [x] `text-align`(`text`)
 - [x] `text-transform`
-- [ ] `text-wrap`
+- [x] `text-wrap`
 - [ ] `text-overflow`
 - [ ] `text-orientation`
 - [ ] `color`(`text:<color>`)
