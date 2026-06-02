@@ -74,7 +74,8 @@ export const layouts: Rule<Theme>[] = [
   ["border-box", { "box-sizing": "border-box" }],
   ["content-box", { "box-sizing": "content-box" }],
   // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
-  ...makeStaticRules(["display", "d", false], constants.displayValues, { valueMap: { hidden: "none" } }),
+  // `none` is excluded from the bare form — its prefix-less class is `hidden`.
+  ...makeStaticRules(["display", "d", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules(["isolation", "iso"], constants.isolationValues),
