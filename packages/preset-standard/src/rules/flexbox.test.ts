@@ -88,10 +88,6 @@ describe("grid-area", () => {
 });
 
 describe("justify / align / place", () => {
-  assertRule("align-content:between", ".align-content\\:between{align-content:space-between;}");
-  assertRule("items:center", ".items\\:center{align-items:center;}");
-  assertRule("items:start", ".items\\:start{align-items:flex-start;}");
-  assertRule("self:end", ".self\\:end{align-self:flex-end;}");
   assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
   assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
   assertRule("place-self:start", ".place-self\\:start{place-self:start;}");
@@ -148,12 +144,67 @@ describe("justify-* full-name aliases", () => {
   assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
 });
 
+// alc/ali/als = align-content/items/self; all use the flexbox align map: start/end → flex-start/flex-end.
+describe("alc — align-content (align map)", () => {
+  assertRule("alc:center", ".alc\\:center{align-content:center;}");
+  assertRule("alc:start", ".alc\\:start{align-content:flex-start;}");
+  assertRule("alc:end", ".alc\\:end{align-content:flex-end;}");
+  assertRule("alc:normal", ".alc\\:normal{align-content:normal;}");
+  assertRule("alc:between", ".alc\\:between{align-content:space-between;}");
+  assertRule("alc:around", ".alc\\:around{align-content:space-around;}");
+  assertRule("alc:evenly", ".alc\\:evenly{align-content:space-evenly;}");
+  assertRule("alc:baseline", ".alc\\:baseline{align-content:baseline;}");
+  assertRule("alc:stretch", ".alc\\:stretch{align-content:stretch;}");
+  assertRule("alc:inherit", ".alc\\:inherit{align-content:inherit;}");
+});
+
+describe("ali — align-items (align map)", () => {
+  assertRule("ali:center", ".ali\\:center{align-items:center;}");
+  assertRule("ali:center-safe", ".ali\\:center-safe{align-items:safe center;}");
+  assertRule("ali:start", ".ali\\:start{align-items:flex-start;}");
+  assertRule("ali:end", ".ali\\:end{align-items:flex-end;}");
+  assertRule("ali:end-safe", ".ali\\:end-safe{align-items:safe flex-end;}");
+  assertRule("ali:baseline", ".ali\\:baseline{align-items:baseline;}");
+  assertRule("ali:baseline-last", ".ali\\:baseline-last{align-items:last baseline;}");
+  assertRule("ali:stretch", ".ali\\:stretch{align-items:stretch;}");
+  assertRule("ali:inherit", ".ali\\:inherit{align-items:inherit;}");
+});
+
+describe("als — align-self (align map)", () => {
+  assertRule("als:auto", ".als\\:auto{align-self:auto;}");
+  assertRule("als:center", ".als\\:center{align-self:center;}");
+  assertRule("als:center-safe", ".als\\:center-safe{align-self:safe center;}");
+  assertRule("als:start", ".als\\:start{align-self:flex-start;}");
+  assertRule("als:end", ".als\\:end{align-self:flex-end;}");
+  assertRule("als:end-safe", ".als\\:end-safe{align-self:safe flex-end;}");
+  assertRule("als:baseline", ".als\\:baseline{align-self:baseline;}");
+  assertRule("als:baseline-last", ".als\\:baseline-last{align-self:last baseline;}");
+  assertRule("als:stretch", ".als\\:stretch{align-self:stretch;}");
+  assertRule("als:inherit", ".als\\:inherit{align-self:inherit;}");
+});
+
+// Full property-name prefixes are kept as aliases of the short forms.
+describe("align-* full-name aliases", () => {
+  assertRule("align-content:between", ".align-content\\:between{align-content:space-between;}");
+  assertRule("align-content:baseline", ".align-content\\:baseline{align-content:baseline;}");
+  assertRule("align-items:start", ".align-items\\:start{align-items:flex-start;}");
+  assertRule("align-items:baseline-last", ".align-items\\:baseline-last{align-items:last baseline;}");
+  assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
+  assertRule("align-self:center-safe", ".align-self\\:center-safe{align-self:safe center;}");
+});
+
+// Legacy tailwind-style `items:` / `self:` are removed in favour of ali: / als:.
+describe("align legacy prefixes removed", () => {
+  assertRule("items:center", "");
+  assertRule("self:end", "");
+});
+
 describe("W3C: global keywords", () => {
   assertRule("grow:inherit", ".grow\\:inherit{flex-grow:inherit;}");
   assertRule("basis:inherit", ".basis\\:inherit{flex-basis:inherit;}");
   assertRule("order:inherit", ".order\\:inherit{order:inherit;}");
   assertRule("grid-area:inherit", ".grid-area\\:inherit{grid-area:inherit;}");
   assertRule("juc:inherit", ".juc\\:inherit{justify-content:inherit;}");
-  assertRule("items:inherit", ".items\\:inherit{align-items:inherit;}");
+  assertRule("ali:inherit", ".ali\\:inherit{align-items:inherit;}");
   assertRule("place-content:inherit", ".place-content\\:inherit{place-content:inherit;}");
 });
