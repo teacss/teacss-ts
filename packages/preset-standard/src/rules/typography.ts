@@ -18,9 +18,8 @@ export const typography: Rule<Theme>[] = [
   // text-align: `text-align:` (full) + `text:` (abbrev). The full prefix also takes globals/arbitrary.
   ...makeStaticRules(["text-align", "text"], constants.textAlignValues),
   [/^text-align:(.+)$/, ([, s]) => ({ "text-align": h.bracket.cssvar.global(s) }), { autocomplete: "text-align:[]" }],
-  // text-transform: full prefix takes every value; the `text:` abbrev omits none/full-width/full-size-kana (collision-prone).
-  ...makeStaticRules("text-transform", constants.textTransformValues, { valueMap: { normalcase: "none" } }),
-  ...makeStaticRules("text", ["uppercase", "lowercase", "capitalize", "normalcase"], { property: "text-transform", valueMap: { normalcase: "none" } }),
+  // text-transform: `text-transform:` (full) + `text:` (abbrev; `normalcase`→`none`). Full prefix also takes globals/arbitrary.
+  ...makeStaticRules(["text-transform", "text"], constants.textTransformValues, { valueMap: { normalcase: "none" } }),
   [/^text-transform:(.+)$/, ([, s]) => ({ "text-transform": h.bracket.cssvar.global(s) }), { autocomplete: "text-transform:[]" }],
   // text-wrap: `text-wrap:` (full) + `text:` (abbrev). Full prefix also takes globals/arbitrary.
   ...makeStaticRules(["text-wrap", "text"], constants.textWrapValues),
