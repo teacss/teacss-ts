@@ -1,18 +1,20 @@
 import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
-import { boxMap, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
+import { boxMap, colorHandler, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
 import type { Theme } from "../types";
 
 /**
  * Background utilities (teasim/Master CSS "Background" group), non-gradient part.
- * `bg:` color lives in colors.ts; gradients (from/via/to, linear/radial/conic)
- * are a separate follow-up.
+ * `bg:<color>` → background-color (shared color grammar via {@link colorHandler});
+ * gradients (from/via/to, linear/radial/conic) are a separate follow-up.
  *
  * Background-position uses the explicit `bg-position:` prefix (not bare `bg:`) to
  * avoid clashing with `bg:<color>` — `bg:center` would otherwise be parsed as a
  * color.
  */
 export const backgrounds: Rule<Theme>[] = [
+  // background-color (palette / arbitrary / $x / current / /NN opacity).
+  [/^bg:([^-].*)$/, colorHandler("background-color"), { autocomplete: "bg:$colors" }],
   ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
   ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
   ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),

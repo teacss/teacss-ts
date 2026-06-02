@@ -30,10 +30,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 按 `packages/preset-standard/src/rules/` 结构分组,每个属性词条算一条。详见 [docs/vocabulary.md](docs/vocabulary.md)。勾选 = 已逐条检查并确认通过。
 
-### colors.ts
-- [ ] `color`(`c`)
-- [ ] `background-color`(`bg`)
-
 ### spacings.ts
 - [x] `padding`(`p*`)
 - [x] `margin`(`m*`)
@@ -126,7 +122,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `place-items`(`pli`)
 - [x] `place-self`(`pls`)
 
-### typography.ts
+### fonts.ts
 - [ ] `font`(style/family/weight/size shorthand)
 - [x] `font-style`
 - [x] `font-size`
@@ -135,6 +131,10 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `font-stretch`
 - [x] `font-variant-numeric`
 - [x] `font-feature-settings`(`font-feature`)
+- [x] `font-smoothing`
+- [x] `font-synthesis`
+
+### typography.ts
 - [ ] `text-align`(`text`)
 - [ ] `text-transform`
 - [ ] `text-wrap`
@@ -163,6 +163,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `tab-size`(`tab`)
 
 ### backgrounds.ts
+- [ ] `background-color`(`bg`)
 - [ ] `background-position`(`bg-position`)
 - [ ] `background-origin`(`bg-origin`)
 - [ ] `background-clip`(`bg-clip`)
@@ -275,8 +276,6 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `contain`
 - [x] `text-rendering`
 - [x] `image-rendering`
-- [x] `font-smoothing`
-- [x] `font-synthesis`
 
 ### scroll.ts
 - [ ] `scroll-behavior`(`scroll`)

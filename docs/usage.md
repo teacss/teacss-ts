@@ -22,7 +22,7 @@ A practical guide to the implemented syntax. Authoritative spec lives in
 - **Scale** (rule-driven): `p:4` → `padding: calc(var(--spacing) * 4)`. Negatives
   go in the value: `m:-4` (there is no `-m:4`).
 - **Palette colors** need a shade `01`–`12`: `bg:red-06` → `var(--color-red-06)`.
-  A bare name is a raw CSS value: `c:red`, `c:transparent`, `c:#fff`.
+  A bare name is a raw CSS value: `text:red`, `text:transparent`, `text:#fff`.
 - **Opacity** after a color: `bg:red-06/50` → `color-mix(in srgb, … 50%, transparent)`.
 - **Theme variables** with `$`: value side references (`m:$gap` → `var(--gap)`),
   property side defines (`$size:2.5rem` → `--size:2.5rem`).
@@ -36,15 +36,15 @@ always AND. The rightmost element is the one styled.
 
 | Example | Result |
 | --- | --- |
-| `c:red-06@hover` | `…:hover` |
-| `c:red-06@!disabled` | `…:not(:disabled)` (NOT prefix) |
-| `c:red-06@group-hover` | `.group:hover …` |
-| `c:red-06@data-[state=open]` | `…[data-state="open"]` |
-| `c:red-06@>li` | `… > li` |
-| `c:red-06@::after` | `…::after` |
-| `c:red-06@md` | `@media (min-width: …)` |
-| `c:red-06@container-sm` | `@container (min-width: …)` |
-| `c:red-06@dark` | `.dark …` (or `@media (prefers-color-scheme: dark)`) |
+| `text:red-06@hover` | `…:hover` |
+| `text:red-06@!disabled` | `…:not(:disabled)` (NOT prefix) |
+| `text:red-06@group-hover` | `.group:hover …` |
+| `text:red-06@data-[state=open]` | `…[data-state="open"]` |
+| `text:red-06@>li` | `… > li` |
+| `text:red-06@::after` | `…::after` |
+| `text:red-06@md` | `@media (min-width: …)` |
+| `text:red-06@container-sm` | `@container (min-width: …)` |
+| `text:red-06@dark` | `.dark …` (or `@media (prefers-color-scheme: dark)`) |
 | `flex@supports(display:grid)` | `@supports (display:grid)` |
 
 Write order doesn't matter — the engine normalizes selector-first.
@@ -55,7 +55,7 @@ Local DRY; expands to atomic tokens and emits no CSS itself. A `@cond` after `}`
 distributes to each declaration:
 
 ```
-{bg:red-06;c:white;p:4}@hover  →  bg:red-06@hover c:white@hover p:4@hover
+{bg:red-06;text:white;p:4}@hover  →  bg:red-06@hover text:white@hover p:4@hover
 ```
 
 ## Theme & modes
@@ -82,11 +82,11 @@ Named, compile to a same-named class (merged styles), in the `shortcuts` layer:
 ```ts
 shortcuts: {
   btn: "inline-flex items-center p:4 r:md",
-  "btn-green": "c:white bg:green-06",
+  "btn-green": "text:white bg:green-06",
 }
 ```
 
-Dynamic form: `[/^btn-(.*)$/, ([, c]) => `bg:${c}-04 c:${c}-12 p:2`]`.
+Dynamic form: `[/^btn-(.*)$/, ([, c]) => `bg:${c}-04 text:${c}-12 p:2`]`.
 
 ## Recipes (v1)
 
@@ -99,7 +99,7 @@ recipes: [
     part: { root: "inline-flex p:4 r:md", icon: "size:4", label: "" },
     variant: {
       size: { sm: { root: "h:8" }, md: { root: "h:10" } },
-      tone: { primary: "bg:blue-06 c:white", neutral: { root: "bg:slate-03" } },
+      tone: { primary: "bg:blue-06 text:white", neutral: { root: "bg:slate-03" } },
     },
     compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
   }),

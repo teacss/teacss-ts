@@ -32,25 +32,25 @@ describe("v0 — utilities & values", () => {
 });
 
 describe("v0 — @ condition axis", () => {
-  test("pseudo: c:red-06@hover", async () => {
-    expect(await css("c:red-06@hover")).toBe(".c\\:red-06\\@hover:hover{color:var(--color-red-06);}");
+  test("pseudo: text:red-06@hover", async () => {
+    expect(await css("text:red-06@hover")).toBe(".text\\:red-06\\@hover:hover{color:var(--color-red-06);}");
   });
   test("breakpoint at-rule: p:4@md", async () => {
     expect(await css("p:4@md")).toBe("@media (min-width: 48rem){.p\\:4\\@md{padding:calc(var(--spacing) * 4);}}");
   });
-  test("relational: c:red-06@group-hover", async () => {
-    expect(await css("c:red-06@group-hover")).toBe(".group:hover .c\\:red-06\\@group-hover{color:var(--color-red-06);}");
+  test("relational: text:red-06@group-hover", async () => {
+    expect(await css("text:red-06@group-hover")).toBe(".group:hover .text\\:red-06\\@group-hover{color:var(--color-red-06);}");
   });
-  test("NOT: c:red-06@!disabled", async () => {
-    expect(await css("c:red-06@!disabled")).toBe(".c\\:red-06\\@\\!disabled:not(:disabled){color:var(--color-red-06);}");
+  test("NOT: text:red-06@!disabled", async () => {
+    expect(await css("text:red-06@!disabled")).toBe(".text\\:red-06\\@\\!disabled:not(:disabled){color:var(--color-red-06);}");
   });
 });
 
 describe("v0 — grouping (#24)", () => {
-  test("{p:4;c:red-06}@hover distributes @hover to each", async () => {
-    const out = await css("{p:4;c:red-06}@hover");
+  test("{p:4;text:red-06}@hover distributes @hover to each", async () => {
+    const out = await css("{p:4;text:red-06}@hover");
     expect(out).toContain(".p\\:4\\@hover:hover{padding:calc(var(--spacing) * 4);}");
-    expect(out).toContain(".c\\:red-06\\@hover:hover{color:var(--color-red-06);}");
+    expect(out).toContain(".text\\:red-06\\@hover:hover{color:var(--color-red-06);}");
   });
 });
 
@@ -63,7 +63,7 @@ describe("v1 — shortcuts (#18)", () => {
 });
 
 describe("v1 — recipes (#20–#23)", () => {
-  const badge = [{ name: "badge", part: "p:4", variant: { tone: { red: "c:red-11" } } }];
+  const badge = [{ name: "badge", part: "p:4", variant: { tone: { red: "text:red-11" } } }];
 
   test("full-emit: base + variant blocks with :where selectors (no source tokens)", async () => {
     const out = await css("", badge);
@@ -81,11 +81,11 @@ describe("v1 — layer cascade (#17/#23)", () => {
   test("recipes (-5) emit before default (0); utility can override a recipe default", async () => {
     const gen = await createGenerator({
       presets: [presetStandard()],
-      recipes: [{ name: "badge", part: "c:red-11" }],
+      recipes: [{ name: "badge", part: "text:red-11" }],
     });
-    const out = (await gen.generate("c:red-06", { preflights: false, minify: true })).css;
+    const out = (await gen.generate("text:red-06", { preflights: false, minify: true })).css;
     // recipe block appears before the default-layer utility
-    expect(out.indexOf("data-scope")).toBeLessThan(out.indexOf(".c\\:red-06"));
+    expect(out.indexOf("data-scope")).toBeLessThan(out.indexOf(".text\\:red-06"));
   });
 });
 

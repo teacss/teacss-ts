@@ -10,9 +10,9 @@ function build(token: string, subject: string, options = {}) {
 }
 
 describe("#06 relations", () => {
-  test("c:red@group-hover -> .group:hover .…", () => {
-    const { selector } = build("c:red@group-hover", ".c\\:red");
-    expect(selector).toBe(".group:hover .c\\:red");
+  test("text:red@group-hover -> .group:hover .…", () => {
+    const { selector } = build("text:red@group-hover", ".text\\:red");
+    expect(selector).toBe(".group:hover .text\\:red");
   });
 
   test("named group: @group-hover/card -> .group\\/card:hover .…", () => {

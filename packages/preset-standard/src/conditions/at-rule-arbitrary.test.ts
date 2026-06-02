@@ -83,11 +83,11 @@ describe("#10 arbitrary at-rules", () => {
 
 describe("#09 arbitrary selector @[…]", () => {
   test("implicit leading & : @[>li.active] -> subject>li.active", () => {
-    expect(build("c:red@[>li.active]", ".c\\:red").selector).toBe(".c\\:red>li.active");
+    expect(build("text:red@[>li.active]", ".text\\:red").selector).toBe(".text\\:red>li.active");
   });
 
   test("explicit & ancestor: @[.parent_&] -> .parent subject (_ -> space)", () => {
-    expect(build("c:red@[.parent_&]", ".c\\:red").selector).toBe(".parent .c\\:red");
+    expect(build("text:red@[.parent_&]", ".text\\:red").selector).toBe(".parent .text\\:red");
   });
 
   test("selector with spaces via _ : @[.a_>_&] -> .a > subject", () => {
