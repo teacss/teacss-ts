@@ -28,8 +28,8 @@ export const flexbox: Rule<Theme>[] = [
   ["flex:initial", { flex: "0 1 auto" }],
   ["flex:none", { flex: "none" }],
   // flex-direction / flex-wrap (compound keywords)
-  ...makeStaticRules(["flex"], { property: "flex-direction", values: constants.flexDirectionValues }),
-  ...makeStaticRules(["flex"], { property: "flex-wrap", values: constants.flexWrapValues }),
+  ...makeStaticRules(false, "flex", constants.flexDirectionValues, { property: "flex-direction" }),
+  ...makeStaticRules(false, "flex", constants.flexWrapValues, { property: "flex-wrap" }),
   // flex:<number> / flex:[…] / flex:$x
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
@@ -82,20 +82,20 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-(col|row):(.+)$/, ([, c, v]) => ({ [`grid-${lineAxis(c)}`]: h.bracket.cssvar.auto.number(v) }), { autocomplete: ["(grid-col|grid-row):<num>", "(grid-col|grid-row):auto"] }],
 
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeStaticRules(["grid-flow"], { property: "grid-auto-flow", values: constants.gridAutoFlowValues, valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
+  ...makeStaticRules(false, "grid-flow", constants.gridAutoFlowValues, { property: "grid-auto-flow", valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
   [/^grid-auto-(cols|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${trackAxis(c)}`]: gridDirectionMap[v] ?? h.bracket.cssvar.auto.rem(v) }), { autocomplete: ["(grid-auto-cols|grid-auto-rows):<num>"] }],
 
   // ── grid-area ────────────────────────────────────────────────────────────
   [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar(v) })],
 
   // ── justify / align / place ──────────────────────────────────────────────
-  ...makeStaticRules(["justify"], { property: "justify-content", values: constants.justifyContentValues, valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["justify-items"], { property: "justify-items", values: constants.justifyItemsValues, valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["justify-self"], { property: "justify-self", values: constants.justifySelfValues, valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["align-content"], { property: "align-content", values: constants.alignContentValues, valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["items"], { property: "align-items", values: constants.alignItemsValues, valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["self"], { property: "align-self", values: constants.alignSelfValues, valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["place-content"], { property: "place-content", values: constants.placeContentValues, valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["place-items"], { property: "place-items", values: constants.placeItemsValues, valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["place-self"], { property: "place-self", values: constants.placeSelfValues, valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "justify", constants.justifyContentValues, { property: "justify-content", valueMap: flexboxAlignMap }),
+  ...makeStaticRules(false, "justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules(false, "items", constants.alignItemsValues, { property: "align-items", valueMap: flexboxAlignMap }),
+  ...makeStaticRules(false, "self", constants.alignSelfValues, { property: "align-self", valueMap: flexboxAlignMap }),
+  ...makeStaticRules(false, "place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(false, "place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
 ];
