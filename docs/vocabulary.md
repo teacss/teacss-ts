@@ -423,7 +423,7 @@
 | `text-align:` / `text:`(align) | `text-align: <值>` | 短写与全称等价;`left`/`center`/`right`/`justify`/`start`/`end`/`match-parent`(W3C)/`justify-all`(CSS Text L4);全称前缀另收 `[…]` / `$var` / 全局(`text:` 重载,`text:<color>` 走颜色兜底) |
 | `text-transform:` / `text:`(transform) | `text-transform: <值>` | 短写与全称等价;`none`/`uppercase`/`lowercase`/`capitalize`/`normalcase`(→`none`)/`full-width`/`full-size-kana`;组合走 `[…]`;全称前缀另收 `$var`/全局 |
 | `text-wrap:` / `text:`(wrap) | `text-wrap: <值>` | 短写与全称等价;`wrap`/`nowrap`/`balance`/`pretty`/`stable`(`stable` 为 L4);全称前缀另收 `[…]`/`$var`/全局 |
-| `text:ellipsis` / `clip` / `truncate` | `text-overflow: <值>` | `truncate` → `ellipsis` |
+| `text-overflow:` / `text:`(overflow) | `text-overflow: <值>` | 短写与全称等价;`clip`/`ellipsis`/`truncate`(→`ellipsis`);`<string>`/两值走 `[…]` 或 `$var`;全称另收全局 |
 | `text:mixed` / `upright` / `sideways` | `text-orientation: <值>` | |
 | `text:red-09` / `[#abc]` / `current` / `blue-09/50` | `color: <值>` | 颜色(动态兜底,复用 colorHandler);枚举优先于颜色 |
 | `text-truncate` | `overflow:hidden; text-overflow:ellipsis; white-space:nowrap` | 固定组 |
