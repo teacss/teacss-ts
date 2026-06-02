@@ -51,9 +51,9 @@
 | `grid-flow-row-dense` | `grid-flow:row-dense` |
 | `auto-cols-fr` / `auto-rows-min` | `auto-cols:fr` / `auto-rows:min` |
 | `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
-| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `juc:center` `juc:between` `jui:start` `jus:end` |
-| `items-center` `content-center` `self-start` | `ali:center` `alc:center` `als:start` |
-| `place-content-center` `place-items-center` `place-self-center` | `plc:center` `pli:center` `pls:center` |
+| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-c:center` `justify-c:between` `justify-i:start` `justify-s:end` |
+| `items-center` `content-center` `self-start` | `align-i:center` `align-c:center` `align-s:start` |
+| `place-content-center` `place-items-center` `place-self-center` | `place-c:center` `place-i:center` `place-s:center` |
 
 ## Spacing
 

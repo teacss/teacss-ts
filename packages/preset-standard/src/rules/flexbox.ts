@@ -5,7 +5,7 @@ import type { Theme } from "../types";
 
 /**
  * Flexbox & Grid utilities (teasim/Master CSS "Flex" + "Grid" groups), in TeaCSS
- * colon syntax: `flex-direction:row`, `juc:center`, `gap:4`, `grid-columns:3`, etc.
+ * colon syntax: `flex-direction:row`, `justify-c:center`, `gap:4`, `grid-columns:3`, etc.
  *
  * Mirrors teasim's flexbox.ts semantics; teasim's bare-value `flex`→var(--ts-*)
  * convention is not ported (core value semantics only, as with sizing).
@@ -103,13 +103,13 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
 
   // ── justify / align / place ──────────────────────────────────────────────
-  ...makeStaticRules(["justify-content", "juc"], constants.justifyContentValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["justify-items", "jui"], constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["justify-self", "jus"], constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["align-content", "alc"], constants.alignContentValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["align-items", "ali"], constants.alignItemsValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["align-self", "als"], constants.alignSelfValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["place-content", "plc"], constants.placeContentValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["place-items", "pli"], constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["place-self", "pls"], constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(["justify-content", "justify-c"], constants.justifyContentValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules(["justify-items", "justify-i"], constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(["justify-self", "justify-s"], constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(["align-content", "align-c"], constants.alignContentValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules(["align-items", "align-i"], constants.alignItemsValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules(["align-self", "align-s"], constants.alignSelfValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules(["place-content", "place-c"], constants.placeContentValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(["place-items", "place-i"], constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules(["place-self", "place-s"], constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
 ];
