@@ -73,6 +73,8 @@ export const sizingValues = ["auto", "full", ...containerKeywords, ...multiplerK
 // typography
 export const fontFamilyValues = ["sans", "serif", "mono"] as const;
 export const fontWeightValues = ["thin", "light", "regular", "medium", "bold"] as const;
+// W3C font-weight keywords (pass through verbatim); `bold` is also a theme key (resolves to its var first).
+export const fontWeightKeywords = ["normal", "bold", "bolder", "lighter"] as const;
 export const fontSizeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 // W3C <absolute-size> + <relative-size> keywords (pass through verbatim).
 export const fontSizeKeywords = ["xx-small", "x-small", "small", "medium", "large", "x-large", "xx-large", "xxx-large", "larger", "smaller"] as const;
