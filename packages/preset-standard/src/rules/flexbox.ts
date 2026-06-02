@@ -100,7 +100,7 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 
   // ── grid-area ────────────────────────────────────────────────────────────
-  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global(v) })],
+  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
 
   // ── justify / align / place ──────────────────────────────────────────────
   ...makeStaticRules(["justify-content", "juc"], constants.justifyContentValues, { valueMap: flexboxAlignMap }),
