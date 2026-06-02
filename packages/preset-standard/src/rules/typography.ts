@@ -14,32 +14,32 @@ import type { Theme } from "../types";
  */
 export const typography: Rule<Theme>[] = [
   // ── font ─────────────────────────────────────────────────────────────────
-  ...makeStaticRules(false, "font", constants.fontStyleValues, { property: "font-style" }),
-  ...makeStaticRules(false, "font", constants.fontFamilyValues, { property: "font-family", valueMap: Object.fromEntries(constants.fontFamilyValues.map((i) => [i, `var(--font-family-${i})`])) }),
-  ...makeStaticRules(false, "font", constants.fontWeightValues, { property: "font-weight", valueMap: Object.fromEntries(constants.fontWeightValues.map((i) => [i, `var(--font-weight-${i})`])) }),
-  ...makeStaticRules(false, "font-stretch", constants.fontStretchValues),
-  ...makeStaticRules(false, "font-synthesis", constants.fontSynthesisValues),
-  ...makeStaticRules(false, "font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
+  ...makeStaticRules("font", constants.fontStyleValues, { property: "font-style" }),
+  ...makeStaticRules("font", constants.fontFamilyValues, { property: "font-family", valueMap: Object.fromEntries(constants.fontFamilyValues.map((i) => [i, `var(--font-family-${i})`])) }),
+  ...makeStaticRules("font", constants.fontWeightValues, { property: "font-weight", valueMap: Object.fromEntries(constants.fontWeightValues.map((i) => [i, `var(--font-weight-${i})`])) }),
+  ...makeStaticRules("font-stretch", constants.fontStretchValues),
+  ...makeStaticRules("font-synthesis", constants.fontSynthesisValues),
+  ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
   // `font-size:` + the `font:<size>` shorthand — theme font-size key, else raw length.
   [/^(?:font-size|font):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? h.bracket.cssvar.global.rem(s) }), { autocomplete: ["font-size:$font-size", "font:$font-size"] }],
   [/^font-weight:(.+)$/, ([, s]) => ({ "font-weight": h.bracket.global.number.cssvar(s) })],
   [/^font-family:(.+)$/, ([, s]) => ({ "font-family": h.bracket.cssvar.global(s) })],
 
   // ── text: align / transform / wrap / overflow / orientation ──────────────
-  ...makeStaticRules(false, "text", constants.textAlignValues, { property: "text-align" }),
-  ...makeStaticRules(false, "text", constants.textTransformValues, { property: "text-transform", valueMap: { normalcase: "none" } }),
-  ...makeStaticRules(false, "text", constants.textWrapValues, { property: "text-wrap" }),
-  ...makeStaticRules(false, "text", constants.textOrientationValues, { property: "text-orientation" }),
-  ...makeStaticRules(false, "text", constants.textOverflowValues, { property: "text-overflow", valueMap: { truncate: "ellipsis" } }),
+  ...makeStaticRules("text", constants.textAlignValues, { property: "text-align" }),
+  ...makeStaticRules("text", constants.textTransformValues, { property: "text-transform", valueMap: { normalcase: "none" } }),
+  ...makeStaticRules("text", constants.textWrapValues, { property: "text-wrap" }),
+  ...makeStaticRules("text", constants.textOrientationValues, { property: "text-orientation" }),
+  ...makeStaticRules("text", constants.textOverflowValues, { property: "text-overflow", valueMap: { truncate: "ellipsis" } }),
   ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
   // text:<color> — dynamic color fallback (palette / arbitrary / $x / current / /NN).
   [/^text:(.+)$/, colorHandler("color"), { autocomplete: "text:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
   // ── text decoration ───────────────────────────────────────────────────────
-  ...makeStaticRules(false, "decoration", constants.decorationLineValues, { property: "text-decoration-line", valueMap: { strikeline: "line-through" } }),
-  ...makeStaticRules(false, "decoration", constants.decorationStyleValues, { property: "text-decoration-style" }),
-  ...makeStaticRules(false, "decoration", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
+  ...makeStaticRules("decoration", constants.decorationLineValues, { property: "text-decoration-line", valueMap: { strikeline: "line-through" } }),
+  ...makeStaticRules("decoration", constants.decorationStyleValues, { property: "text-decoration-style" }),
+  ...makeStaticRules("decoration", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   [/^decoration:(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "decoration:$colors" }],
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": h.bracket.cssvar.global.px(b) }), { autocomplete: "decoration-thickness:<num>" }],
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
@@ -50,24 +50,24 @@ export const typography: Rule<Theme>[] = [
   [/^line-clamp:(\d+)$/, ([, v]) => ({ "-webkit-line-clamp": v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
 
   // ── list ────────────────────────────────────────────────────────────────
-  ...makeStaticRules(false, "list", constants.listStylePositionValues, { property: "list-style-position" }),
-  ...makeStaticRules(false, "list-type", constants.listStyleTypeValues, { property: "list-style-type", valueMap: { zero: "decimal-leading-zero" } }),
+  ...makeStaticRules("list", constants.listStylePositionValues, { property: "list-style-position" }),
+  ...makeStaticRules("list-type", constants.listStyleTypeValues, { property: "list-style-type", valueMap: { zero: "decimal-leading-zero" } }),
   [/^list-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) })],
   [/^list-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) })],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   [/^tracking:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": resolveThemeVariable(theme, "letter-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "tracking:$letter-spacing" }],
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": resolveThemeVariable(theme, "word-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "word-spacing:$word-spacing" }],
-  ...makeStaticRules(false, "word-break", constants.wordBreakValues, { valueMap: wordBreakMap }),
-  ...makeStaticRules(false, "white-space", constants.whiteSpaceValues),
-  ...makeStaticRules("align", "vertical-align", constants.verticalAlignValues),
-  ...makeStaticRules(false, "writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
-  ...makeStaticRules(false, "hyphens", constants.hyphensValues),
-  ...makeStaticRules(false, "content-visibility", constants.contentVisibilityValues),
+  ...makeStaticRules("word-break", constants.wordBreakValues, { valueMap: wordBreakMap }),
+  ...makeStaticRules("white-space", constants.whiteSpaceValues),
+  ...makeStaticRules(["vertical-align", "align"], constants.verticalAlignValues),
+  ...makeStaticRules("writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
+  ...makeStaticRules("hyphens", constants.hyphensValues),
+  ...makeStaticRules("content-visibility", constants.contentVisibilityValues),
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar(v) })],
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
   // overflow-wrap (`break`→`break-word`)
-  ...makeStaticRules(false, "wrap", constants.overflowWrapValues, { property: "overflow-wrap", valueMap: { break: "break-word" } }),
+  ...makeStaticRules("wrap", constants.overflowWrapValues, { property: "overflow-wrap", valueMap: { break: "break-word" } }),
   // font-feature-settings
   [/^font-feature:(.+)$/, ([, s]) => ({ "font-feature-settings": h.bracket.cssvar.global(s) }), { autocomplete: "font-feature:[]" }],
 ];
