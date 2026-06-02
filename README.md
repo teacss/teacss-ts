@@ -93,16 +93,20 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### flexbox.ts
 - [x] `flex`
-- [ ] `flex-direction` / `flex-wrap`
+- [x] `flex-direction`
+- [x] `flex-wrap`
 - [ ] `flex-basis`(`basis`)
 - [ ] `flex-grow`(`grow`)
 - [ ] `flex-shrink`(`shrink`)
 - [ ] `order`
 - [ ] `gap`(+ `gap-x` / `gap-y`)
-- [ ] `grid-template-columns` / `-rows`(`grid-cols` / `grid-rows`)
-- [ ] `grid-column` / `grid-row`(span/start/end)
+- [ ] `grid-template-columns`(`grid-cols`)
+- [ ] `grid-template-rows`(`grid-rows`)
+- [ ] `grid-column`(span/start/end)
+- [ ] `grid-row`(span/start/end)
 - [ ] `grid-auto-flow`(`grid-flow`)
-- [ ] `grid-auto-columns` / `-rows`
+- [ ] `grid-auto-columns`(`grid-auto-cols`)
+- [ ] `grid-auto-rows`
 - [ ] `grid-area`
 - [x] `justify-content`(`juc`)
 - [x] `justify-items`(`jui`)
@@ -181,7 +185,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] mask 渐变图像(`mask-linear/radial/conic-from/to` + 边缘遮罩 `mask-t/r/b/l/x/y`)
 
 ### filters.ts
-- [ ] `filter` / `backdrop-filter`(复合)
+- [ ] `filter`(复合)
+- [ ] `backdrop-filter`(复合)
 - [ ] `blur`
 - [ ] `brightness`
 - [ ] `contrast`
@@ -199,7 +204,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `scale`
 - [ ] `skew`(`skew-x` / `skew-y`)
 - [ ] `backface-visibility`(`backface`)
-- [ ] `perspective` / `perspective-origin`
+- [ ] `perspective`
+- [ ] `perspective-origin`
 - [ ] `transform-origin`(`origin`)
 - [ ] `transform-box`
 - [ ] `transform-style`
