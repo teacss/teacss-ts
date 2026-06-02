@@ -41,7 +41,7 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
 
 export const layouts: Rule<Theme>[] = [
   // aspect-ratio: square → 1/1, video → 16/9, otherwise fraction (`16/9`) or raw.
-  [/^aspect:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect:square", "aspect:video", "aspect:<num>/<num>"] }],
+  [/^(?:aspect-ratio|aspect):(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect:square", "aspect:video", "aspect:<num>/<num>", "aspect-ratio:<num>/<num>"] }],
 
   // columns: container keys (`3c` → var(--container-3c)), `auto`, a column count
   // (number), or arbitrary / css-var.

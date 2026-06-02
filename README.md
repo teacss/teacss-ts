@@ -80,7 +80,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `position`
 - [x] `visibility`(`vis`)
 - [x] `z-index`(`z`)
-- [ ] `aspect-ratio`(`aspect`)
+- [x] `aspect-ratio`(`aspect`)
 - [ ] inset 定位边(`top` / `right` / `bottom` / `left` / `inset` / `inset-x` / `inset-y` / `start` / `end`)
 
 ### flexbox.ts
