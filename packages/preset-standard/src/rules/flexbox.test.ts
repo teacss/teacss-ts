@@ -185,16 +185,18 @@ describe("row-gap (gap-y / row-gap)", () => {
   assertRule("row-gap:unset", ".row-gap\\:unset{row-gap:unset;}");
 });
 
-describe("grid-template-columns (grid-cols)", () => {
-  // grid-cols: short prefix
-  assertRule("grid-cols:3", ".grid-cols\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
-  assertRule("grid-cols:none", ".grid-cols\\:none{grid-template-columns:none;}");
-  assertRule("grid-cols:subgrid", ".grid-cols\\:subgrid{grid-template-columns:subgrid;}");
-  assertRule("grid-cols:stretch", ".grid-cols\\:stretch{grid-template-columns:minmax(0, 1fr);}");
-  assertRule("grid-cols:[--var]", ".grid-cols\\:\\[--var\\]{grid-template-columns:var(--var);}");
-  assertRule("grid-cols:$x", ".grid-cols\\:\\$x{grid-template-columns:var(--x);}");
-  assertRule("grid-cols:inherit", ".grid-cols\\:inherit{grid-template-columns:inherit;}");
-  assertRule("grid-cols:unset", ".grid-cols\\:unset{grid-template-columns:unset;}");
+describe("grid-template-columns (grid-columns / grid-template-columns)", () => {
+  // grid-columns: short prefix
+  assertRule("grid-columns:3", ".grid-columns\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
+  assertRule("grid-columns:none", ".grid-columns\\:none{grid-template-columns:none;}");
+  assertRule("grid-columns:subgrid", ".grid-columns\\:subgrid{grid-template-columns:subgrid;}");
+  assertRule("grid-columns:stretch", ".grid-columns\\:stretch{grid-template-columns:minmax(0, 1fr);}");
+  assertRule("grid-columns:[--var]", ".grid-columns\\:\\[--var\\]{grid-template-columns:var(--var);}");
+  assertRule("grid-columns:$x", ".grid-columns\\:\\$x{grid-template-columns:var(--x);}");
+  assertRule("grid-columns:inherit", ".grid-columns\\:inherit{grid-template-columns:inherit;}");
+  assertRule("grid-columns:unset", ".grid-columns\\:unset{grid-template-columns:unset;}");
+  // old `grid-cols:` abbreviation removed (column is no longer shortened to col)
+  assertRule("grid-cols:3", "");
   // grid-template-columns: full property-name prefix
   assertRule("grid-template-columns:3", ".grid-template-columns\\:3{grid-template-columns:repeat(3,minmax(0,1fr));}");
   assertRule("grid-template-columns:none", ".grid-template-columns\\:none{grid-template-columns:none;}");
@@ -220,27 +222,25 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
 });
 
-describe("grid-column (grid-col / grid-column)", () => {
-  // grid-col: short prefix — line, span, start/end
-  assertRule("grid-col:2", ".grid-col\\:2{grid-column:2;}");
-  assertRule("grid-col:-2", ".grid-col\\:-2{grid-column:-2;}");
-  assertRule("grid-col:auto", ".grid-col\\:auto{grid-column:auto;}");
-  assertRule("grid-col:$x", ".grid-col\\:\\$x{grid-column:var(--x);}");
-  assertRule("grid-col:inherit", ".grid-col\\:inherit{grid-column:inherit;}");
-  assertRule("grid-col-span:2", ".grid-col-span\\:2{grid-column:span 2/span 2;}");
-  assertRule("grid-col-span:full", ".grid-col-span\\:full{grid-column:1/-1;}");
-  assertRule("grid-col-start:2", ".grid-col-start\\:2{grid-column-start:2;}");
-  assertRule("grid-col-start:auto", ".grid-col-start\\:auto{grid-column-start:auto;}");
-  assertRule("grid-col-end:3", ".grid-col-end\\:3{grid-column-end:3;}");
-  assertRule("grid-col-end:-1", ".grid-col-end\\:-1{grid-column-end:-1;}");
-  // grid-column: full property-name prefix
+describe("grid-column", () => {
+  // line — integer (incl. negative), auto, css-var, global
   assertRule("grid-column:2", ".grid-column\\:2{grid-column:2;}");
+  assertRule("grid-column:-2", ".grid-column\\:-2{grid-column:-2;}");
   assertRule("grid-column:auto", ".grid-column\\:auto{grid-column:auto;}");
+  assertRule("grid-column:$x", ".grid-column\\:\\$x{grid-column:var(--x);}");
   assertRule("grid-column:inherit", ".grid-column\\:inherit{grid-column:inherit;}");
+  // span
   assertRule("grid-column-span:2", ".grid-column-span\\:2{grid-column:span 2/span 2;}");
   assertRule("grid-column-span:full", ".grid-column-span\\:full{grid-column:1/-1;}");
+  // start / end
   assertRule("grid-column-start:2", ".grid-column-start\\:2{grid-column-start:2;}");
+  assertRule("grid-column-start:auto", ".grid-column-start\\:auto{grid-column-start:auto;}");
   assertRule("grid-column-end:3", ".grid-column-end\\:3{grid-column-end:3;}");
+  assertRule("grid-column-end:-1", ".grid-column-end\\:-1{grid-column-end:-1;}");
+  // old `grid-col` abbreviation removed (column is no longer shortened to col)
+  assertRule("grid-col:2", "");
+  assertRule("grid-col-span:2", "");
+  assertRule("grid-col-start:2", "");
 });
 
 describe("grid-row (grid-row)", () => {
@@ -260,10 +260,10 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row-end:-1", ".grid-row-end\\:-1{grid-row-end:-1;}");
 });
 
-describe("grid-auto-flow / grid-auto-cols/rows", () => {
+describe("grid-auto-flow / grid-auto-columns/rows", () => {
   assertRule("grid-flow:row", ".grid-flow\\:row{grid-auto-flow:row;}");
   assertRule("grid-flow:row-dense", ".grid-flow\\:row-dense{grid-auto-flow:row dense;}");
-  assertRule("grid-auto-cols:min", ".grid-auto-cols\\:min{grid-auto-columns:min-content;}");
+  assertRule("grid-auto-columns:min", ".grid-auto-columns\\:min{grid-auto-columns:min-content;}");
   assertRule("grid-auto-rows:max", ".grid-auto-rows\\:max{grid-auto-rows:max-content;}");
 });
 
