@@ -104,8 +104,14 @@ describe("text-orientation (text-orientation / text)", () => {
   assertRule("text-orientation:unset", ".text-orientation\\:unset{text-orientation:unset;}");
 });
 
-describe("color (text:<color>)", () => {
-  // color is set via the overloaded `text:` prefix (color is the last fallback after the text-* enums)
+describe("text-color (text-color / text)", () => {
+  // color via the full `text-color:` prefix + the overloaded `text:` abbrev (color is the last fallback after the text-* enums)
+  assertRule("text-color:red", ".text-color\\:red{color:red;}");
+  assertRule("text-color:red-09", ".text-color\\:red-09{color:var(--color-red-09);}");
+  assertRule("text-color:current", ".text-color\\:current{color:currentColor;}");
+  assertRule("text-color:[#abc]", ".text-color\\:\\[\\#abc\\]{color:#abc;}");
+  assertRule("text-color:$x", ".text-color\\:\\$x{color:var(--x);}");
+  assertRule("text-color:blue-09/50", ".text-color\\:blue-09\\/50{color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
   assertRule("text:red", ".text\\:red{color:red;}");
   assertRule("text:red-09", ".text\\:red-09{color:var(--color-red-09);}");
   assertRule("text:current", ".text\\:current{color:currentColor;}");

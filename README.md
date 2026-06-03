@@ -139,7 +139,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-wrap`
 - [x] `text-overflow`
 - [x] `text-orientation`
-- [x] `color`(`text:<color>`)
+- [x] `text-color`(`text`)
 - [x] `text-indent`
 - [x] `text-decoration-line`(`decoration-line` / `decoration`)
 - [x] `text-decoration-style`(`decoration-style` / `decoration`)
