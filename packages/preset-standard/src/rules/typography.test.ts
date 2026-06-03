@@ -209,8 +209,20 @@ describe("text-decoration-thickness (decoration / decoration-thickness / text-de
   assertRule("text-decoration-thickness:inherit", ".text-decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
 });
 
-describe("text-underline-offset (underline-offset)", () => {
+describe("text-underline-offset (text-underline-offset / underline-offset)", () => {
+  // auto | <length>(bare→px) | <percentage> | [...] | $var | globals — both prefixes
+  assertRule("underline-offset:auto", ".underline-offset\\:auto{text-underline-offset:auto;}");
   assertRule("underline-offset:2", ".underline-offset\\:2{text-underline-offset:2px;}");
+  assertRule("underline-offset:50%", ".underline-offset\\:50\\%{text-underline-offset:50%;}");
+  assertRule("underline-offset:[3px]", ".underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
+  assertRule("underline-offset:$x", ".underline-offset\\:\\$x{text-underline-offset:var(--x);}");
+  assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
+  assertRule("text-underline-offset:auto", ".text-underline-offset\\:auto{text-underline-offset:auto;}");
+  assertRule("text-underline-offset:2", ".text-underline-offset\\:2{text-underline-offset:2px;}");
+  assertRule("text-underline-offset:50%", ".text-underline-offset\\:50\\%{text-underline-offset:50%;}");
+  assertRule("text-underline-offset:[3px]", ".text-underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
+  assertRule("text-underline-offset:$x", ".text-underline-offset\\:\\$x{text-underline-offset:var(--x);}");
+  assertRule("text-underline-offset:inherit", ".text-underline-offset\\:inherit{text-underline-offset:inherit;}");
 });
 
 describe("line / leading", () => {
