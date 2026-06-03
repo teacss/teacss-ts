@@ -16,9 +16,10 @@ const isGlobalKeyword = (v: string) => (globalKeywords as readonly string[]).inc
  * colors (palette / named / hex / `current`) → {@link colorHandler} →
  * background-color. `background-color` also takes the `bg-color:` full name.
  *
- * Ambiguous values are not resolved on `bg:`: global keywords (`bg:inherit`) emit
- * nothing, and position `[…]`/`$var` use the explicit `bg-position:` prefix.
- * Gradients are a separate follow-up.
+ * `bg:` dispatches ONLY format-unambiguous values. Values whose type can't be told
+ * from their format — global keywords (`bg:inherit`), css vars (`bg:$x`), and
+ * arbitrary brackets (`bg:[…]`) — emit nothing; they must use the explicit
+ * `bg-color:` / `bg-position:` prefix. Gradients are a separate follow-up.
  */
 export const backgrounds: Rule<Theme>[] = [
   // background-color: `bg-color:` (full) + `bg:` (abbrev). `bg` replaces `background` across this group — no spelled-out `background-*` prefixes.
@@ -29,9 +30,12 @@ export const backgrounds: Rule<Theme>[] = [
     /^bg:([^-].*)$/,
     (m: RegExpMatchArray, ctx: RuleContext<Theme>) => {
       const v = m[1];
-      if (isGlobalKeyword(v)) return undefined; // ambiguous color/position → use bg-color:/bg-position:
-      if (v.match(numberWithUnitRE)?.[2]) return { "background-position": v }; // <length-percentage> is unambiguously a position
-      return bgColor(m, ctx); // color fallback
+      // `bg:` only dispatches values whose type is unambiguous from their format.
+      // Ambiguous formats — globals, css vars (`$x`), arbitrary `[…]` — are NOT resolved
+      // here; they must use the explicit `bg-color:` / `bg-position:`.
+      if (isGlobalKeyword(v) || v[0] === "$" || v[0] === "[") return undefined;
+      if (v.match(numberWithUnitRE)?.[2]) return { "background-position": v }; // <length-percentage> → position
+      return bgColor(m, ctx); // palette / named / hex / current → background-color
     },
     { autocomplete: "bg:$colors" },
   ],

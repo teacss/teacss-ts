@@ -475,7 +475,7 @@
 | `bg-blend:multiply` … | `background-blend-mode: <值>` | |
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size: <值>` | `full` → `100%` |
 
-`bg:` 是重载前缀,按值的格式分派:位置关键字(`bg:center` 等)与 `<length-percentage>`(`bg:50%`/`bg:10px`,带单位)→ `background-position`;颜色(调色板/命名/hex/`current`)→ `background-color`(类比 `text:`)。歧义的值不处理:`bg:` **不处理全局关键字**(`bg:inherit` 无输出),全局与位置的 `[…]` 用显式 `bg-color:`/`bg-position:`。`bg:<color>` 背景色见 [Colors](#colors)。
+`bg:` 是重载前缀,**只分派格式明确的值**:位置关键字(`bg:center`)与带单位的 `<length-percentage>`(`bg:50%`/`bg:10px`)→ `background-position`;调色板/命名/hex/`current` 颜色 → `background-color`(类比 `text:`)。**格式无法判定类型的值一律不处理** —— 全局关键字(`bg:inherit`)、css 变量(`bg:$x`)、任意值(`bg:[…]`)都无输出,必须写显式的 `bg-color:` / `bg-position:`。这是重载前缀的通用原则,详见 [proposal-v0](proposals/proposal-v0.md)。`bg:<color>` 背景色见 [Colors](#colors)。
 
 ### 背景渐变
 
