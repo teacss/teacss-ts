@@ -21,11 +21,14 @@ export const typography: Rule<Theme>[] = [
   ["line-clamp:none", { "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" }],
   [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
 
-  // ── list ────────────────────────────────────────────────────────────────
-  ...makeStaticRules("list", constants.listStylePositionValues, { property: "list-style-position" }),
-  ...makeStaticRules("list-type", constants.listStyleTypeValues, { property: "list-style-type", valueMap: { zero: "decimal-leading-zero" } }),
-  [/^list-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) })],
-  [/^list-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) })],
+  // ── list-style-position: `list-style-position:` (full) + `list:` (abbrev). W3C `inside | outside` + globals.
+  ...makeStaticRules(["list-style-position", "list"], constants.listStylePositionValues),
+  [/^(?:list-style-position|list):(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
+  // ── list-style-type: `list-style-type:` (full) + `list-type:` (abbrev). W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`; `[…]`/`$var`/none/global via fallback.
+  ...makeStaticRules(["list-style-type", "list-type"], constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
+  [/^(?:list-style-type|list-type):(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
+  // ── list-style-image: `list-style-image:` (full) + `list-image:` (abbrev). W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
+  [/^(?:list-style-image|list-image):(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   [/^tracking:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": resolveThemeVariable(theme, "letter-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "tracking:$letter-spacing" }],

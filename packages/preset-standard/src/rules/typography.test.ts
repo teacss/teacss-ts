@@ -33,11 +33,56 @@ describe("line-clamp", () => {
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
 
-describe("list", () => {
+describe("list-style-position (list-style-position / list)", () => {
+  // W3C `inside | outside` × both prefixes + arbitrary/$var/global
+  assertRule("list-style-position:inside", ".list-style-position\\:inside{list-style-position:inside;}");
+  assertRule("list-style-position:outside", ".list-style-position\\:outside{list-style-position:outside;}");
   assertRule("list:inside", ".list\\:inside{list-style-position:inside;}");
-  assertRule("list-type:disc", ".list-type\\:disc{list-style-type:disc;}");
+  assertRule("list:outside", ".list\\:outside{list-style-position:outside;}");
+  assertRule("list-style-position:[inside]", ".list-style-position\\:\\[inside\\]{list-style-position:inside;}");
+  assertRule("list:$x", ".list\\:\\$x{list-style-position:var(--x);}");
+  assertRule("list-style-position:inherit", ".list-style-position\\:inherit{list-style-position:inherit;}");
+  assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
+});
+
+describe("list-style-type (list-style-type / list-type)", () => {
+  // every counter-style keyword × full prefix
+  assertRule("list-style-type:none", ".list-style-type\\:none{list-style-type:none;}");
+  assertRule("list-style-type:disc", ".list-style-type\\:disc{list-style-type:disc;}");
+  assertRule("list-style-type:circle", ".list-style-type\\:circle{list-style-type:circle;}");
+  assertRule("list-style-type:square", ".list-style-type\\:square{list-style-type:square;}");
+  assertRule("list-style-type:decimal", ".list-style-type\\:decimal{list-style-type:decimal;}");
+  assertRule("list-style-type:decimal-leading-zero", ".list-style-type\\:decimal-leading-zero{list-style-type:decimal-leading-zero;}");
+  assertRule("list-style-type:lower-roman", ".list-style-type\\:lower-roman{list-style-type:lower-roman;}");
+  assertRule("list-style-type:upper-roman", ".list-style-type\\:upper-roman{list-style-type:upper-roman;}");
+  assertRule("list-style-type:lower-greek", ".list-style-type\\:lower-greek{list-style-type:lower-greek;}");
+  assertRule("list-style-type:upper-greek", ".list-style-type\\:upper-greek{list-style-type:upper-greek;}");
+  assertRule("list-style-type:lower-latin", ".list-style-type\\:lower-latin{list-style-type:lower-latin;}");
+  assertRule("list-style-type:upper-latin", ".list-style-type\\:upper-latin{list-style-type:upper-latin;}");
+  assertRule("list-style-type:lower-alpha", ".list-style-type\\:lower-alpha{list-style-type:lower-alpha;}");
+  assertRule("list-style-type:upper-alpha", ".list-style-type\\:upper-alpha{list-style-type:upper-alpha;}");
+  assertRule("list-style-type:armenian", ".list-style-type\\:armenian{list-style-type:armenian;}");
+  assertRule("list-style-type:georgian", ".list-style-type\\:georgian{list-style-type:georgian;}");
+  // `zero` alias → decimal-leading-zero (both prefixes)
+  assertRule("list-style-type:zero", ".list-style-type\\:zero{list-style-type:decimal-leading-zero;}");
   assertRule("list-type:zero", ".list-type\\:zero{list-style-type:decimal-leading-zero;}");
+  // abbrev parity (sample) + arbitrary/$var/global
+  assertRule("list-type:disc", ".list-type\\:disc{list-style-type:disc;}");
+  assertRule("list-type:none", ".list-type\\:none{list-style-type:none;}");
+  assertRule("list-style-type:[katakana]", ".list-style-type\\:\\[katakana\\]{list-style-type:katakana;}");
+  assertRule("list-type:$x", ".list-type\\:\\$x{list-style-type:var(--x);}");
+  assertRule("list-style-type:inherit", ".list-style-type\\:inherit{list-style-type:inherit;}");
+  assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
+});
+
+describe("list-style-image (list-style-image / list-image)", () => {
+  // W3C `<image> | none` × both prefixes + $var/global
+  assertRule("list-style-image:none", ".list-style-image\\:none{list-style-image:none;}");
+  assertRule("list-image:none", ".list-image\\:none{list-style-image:none;}");
+  assertRule("list-style-image:[url(x.png)]", ".list-style-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
   assertRule("list-image:[url(x.png)]", ".list-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
+  assertRule("list-image:$x", ".list-image\\:\\$x{list-style-image:var(--x);}");
+  assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
 });
 
 describe("spacing / wrapping / misc", () => {
