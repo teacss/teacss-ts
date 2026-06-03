@@ -150,9 +150,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 ### typography.ts
 - [x] `line-height`(`line-h`)
 - [x] `line-clamp`
-- [ ] `list-style-position`(`list`)
-- [ ] `list-style-type`(`list-type`)
-- [ ] `list-style-image`(`list-image`)
+- [x] `list-style-position`(`list`)
+- [x] `list-style-type`(`list-type`)
+- [x] `list-style-image`(`list-image`)
 - [ ] `letter-spacing`(`tracking`)
 - [ ] `word-spacing`
 - [ ] `word-break`
