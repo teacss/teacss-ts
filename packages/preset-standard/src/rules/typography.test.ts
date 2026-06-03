@@ -200,13 +200,16 @@ describe("hyphens (full name only — no abbrev)", () => {
   assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
 });
 
-describe("content-visibility (full name only — no abbrev)", () => {
-  // W3C `visible | auto | hidden` + arbitrary/$var/global
+describe("content-visibility (content-visibility / content-vis)", () => {
+  // W3C `visible | auto | hidden` × both prefixes + arbitrary/$var/global
   assertRule("content-visibility:visible", ".content-visibility\\:visible{content-visibility:visible;}");
   assertRule("content-visibility:auto", ".content-visibility\\:auto{content-visibility:auto;}");
   assertRule("content-visibility:hidden", ".content-visibility\\:hidden{content-visibility:hidden;}");
+  assertRule("content-vis:visible", ".content-vis\\:visible{content-visibility:visible;}");
+  assertRule("content-vis:auto", ".content-vis\\:auto{content-visibility:auto;}");
+  assertRule("content-vis:hidden", ".content-vis\\:hidden{content-visibility:hidden;}");
   assertRule("content-visibility:[auto]", ".content-visibility\\:\\[auto\\]{content-visibility:auto;}");
-  assertRule("content-visibility:$x", ".content-visibility\\:\\$x{content-visibility:var(--x);}");
+  assertRule("content-vis:$x", ".content-vis\\:\\$x{content-visibility:var(--x);}");
   assertRule("content-visibility:inherit", ".content-visibility\\:inherit{content-visibility:inherit;}");
 });
 
