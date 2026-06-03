@@ -174,6 +174,7 @@ describe("vertical-align (vertical-align / align)", () => {
   assertRule("align:[middle]", ".align\\:\\[middle\\]{vertical-align:middle;}");
   assertRule("align:$x", ".align\\:\\$x{vertical-align:var(--x);}");
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
+  assertRule("align:inherit", ".align\\:inherit{vertical-align:inherit;}");
 });
 
 describe("writing-mode (full name only — no abbrev)", () => {
@@ -253,12 +254,4 @@ describe("overflow-wrap (full name only — no abbrev)", () => {
   assertRule("overflow-wrap:inherit", ".overflow-wrap\\:inherit{overflow-wrap:inherit;}");
   // abbrev removed
   assertRule("wrap:normal", "");
-});
-
-describe("W3C: global keywords + values", () => {
-  assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
-  assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
-  assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
-  assertRule("align:inherit", ".align\\:inherit{vertical-align:inherit;}");
-  assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
 });
