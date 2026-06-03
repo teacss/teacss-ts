@@ -14,7 +14,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 全称 `text-color:`、缩写 `text:` |
-| `background-color:blue-09` / `bg:blue-09` | `background-color: var(--color-blue-09)` | `background-color` 全称 `background-color:`、缩写 `bg:`(整套颜色语法) |
+| `background-color:blue-09` / `bg-color:blue-09` / `bg:blue-09` | `background-color: var(--color-blue-09)` | 全称 `background-color:`、缩写 `bg-color:`/`bg:`(整套颜色语法);`bg:` 重载,位置关键字优先、颜色兜底,`bg:inherit` 仍是背景色 |
 | `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
 | `text:current` | `color: currentColor` | `current` 简写 |
 | `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
@@ -466,7 +466,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `background-position:` / `bg-position:` | `background-position: <值>` | 关键字/组合(`top-left`→`top left`)、`<length-percentage>`(裸值)、`[…]`、`$var`、全局 |
+| `background-position:` / `bg-position:` / `bg:`(关键字) | `background-position: <值>` | 关键字/组合(`top-left`→`top left`);`bg:center` 走重载(关键字优先于颜色);`<length-percentage>`(裸值)/`[…]`/`$var`/全局走 `bg-position:` |
 | `bg-origin:border` / `content` | `background-origin: *-box` | |
 | `bg-clip:border` / `text` | `background-clip: *-box` / `text` | |
 | `bg-repeat:x` / `y` / `both` / `none` / `space` / `round` | `background-repeat: <值>` | `x` → `repeat-x`、`none` → `no-repeat`、`both` → `repeat` |
@@ -475,7 +475,7 @@
 | `bg-blend:multiply` … | `background-blend-mode: <值>` | |
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size: <值>` | `full` → `100%` |
 
-`background-position` 用显式 `bg-position:` 前缀(不占 `bg:`),避免与 `bg:<color>` 冲突。`bg:<color>` 背景色见 [Colors](#colors)。
+`bg:` 是重载前缀:位置关键字(`bg:center` 等)静态优先 → `background-position`,其余走颜色兜底 → `background-color`(类比 `text:`)。位置的 `<length-percentage>`/`[…]`/全局用显式 `bg-position:`。`bg:<color>` 背景色见 [Colors](#colors)。
 
 ### 背景渐变
 
