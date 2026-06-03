@@ -43,7 +43,12 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("decoration", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   [/^text-decoration-color:(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "text-decoration-color:$colors" }],
   [/^decoration:(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "decoration:$colors" }],
-  [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": h.bracket.cssvar.global.px(b) }), { autocomplete: "decoration-thickness:<num>" }],
+  // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); auto/from-font also via `decoration:`.
+  [
+    /^(?:text-decoration-thickness|decoration-thickness):(.+)$/,
+    ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }),
+    { autocomplete: ["(text-decoration-thickness|decoration-thickness):<num>", "(text-decoration-thickness|decoration-thickness):(auto|from-font)"] },
+  ],
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
 
   // ── line / leading ────────────────────────────────────────────────────────

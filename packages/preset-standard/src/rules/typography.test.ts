@@ -148,10 +148,27 @@ describe("text-decoration (decoration / text-decoration-{line,style,color})", ()
   assertRule("decoration:[#abc]", ".decoration\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
   assertRule("text-decoration-color:red-09", ".text-decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
   assertRule("text-decoration-color:current", ".text-decoration-color\\:current{text-decoration-color:currentColor;}");
-  // thickness shares `decoration:` (tracked under text-decoration-thickness)
-  assertRule("decoration:from-font", ".decoration\\:from-font{text-decoration-thickness:from-font;}");
-  assertRule("decoration-thickness:2", ".decoration-thickness\\:2{text-decoration-thickness:2px;}");
   assertRule("underline-offset:2", ".underline-offset\\:2{text-underline-offset:2px;}");
+});
+
+describe("text-decoration-thickness (decoration / decoration-thickness / text-decoration-thickness)", () => {
+  // keywords: auto / from-font — via `decoration:` (family abbrev), `decoration-thickness:`, full prefix
+  assertRule("decoration:auto", ".decoration\\:auto{text-decoration-thickness:auto;}");
+  assertRule("decoration:from-font", ".decoration\\:from-font{text-decoration-thickness:from-font;}");
+  assertRule("decoration-thickness:auto", ".decoration-thickness\\:auto{text-decoration-thickness:auto;}");
+  assertRule("decoration-thickness:from-font", ".decoration-thickness\\:from-font{text-decoration-thickness:from-font;}");
+  assertRule("text-decoration-thickness:auto", ".text-decoration-thickness\\:auto{text-decoration-thickness:auto;}");
+  assertRule("text-decoration-thickness:from-font", ".text-decoration-thickness\\:from-font{text-decoration-thickness:from-font;}");
+  // <length> (bare → px) / <percentage> / arbitrary — both prefixes
+  assertRule("decoration-thickness:2", ".decoration-thickness\\:2{text-decoration-thickness:2px;}");
+  assertRule("decoration-thickness:50%", ".decoration-thickness\\:50\\%{text-decoration-thickness:50%;}");
+  assertRule("decoration-thickness:[3px]", ".decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
+  assertRule("text-decoration-thickness:2", ".text-decoration-thickness\\:2{text-decoration-thickness:2px;}");
+  assertRule("text-decoration-thickness:50%", ".text-decoration-thickness\\:50\\%{text-decoration-thickness:50%;}");
+  assertRule("text-decoration-thickness:[3px]", ".text-decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
+  // $var / globals
+  assertRule("text-decoration-thickness:$x", ".text-decoration-thickness\\:\\$x{text-decoration-thickness:var(--x);}");
+  assertRule("text-decoration-thickness:inherit", ".text-decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
 });
 
 describe("line / leading", () => {
