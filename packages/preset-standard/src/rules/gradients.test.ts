@@ -13,7 +13,11 @@ describe("bg-linear (angle / direction / interpolation)", () => {
   // bare (CSS default direction) + integer angle + arbitrary <angle> — value after `:`
   assertRule("bg-linear", `.bg-linear{--T-gradient-position:in oklab;${img}}`);
   assertRule("bg-linear:45", `.bg-linear\\:45{--T-gradient-position:45deg in oklab;${img}}`);
-  assertRule("bg-linear:[30deg]", `.bg-linear\\:\\[30deg\\]{--T-gradient-position:30deg in oklab;${img}}`);
+  // angle with an explicit unit (deg/grad/rad/turn) is used as-is
+  assertRule("bg-linear:30deg", `.bg-linear\\:30deg{--T-gradient-position:30deg in oklab;${img}}`);
+  assertRule("bg-linear:0.5turn", `.bg-linear\\:0\\.5turn{--T-gradient-position:0.5turn in oklab;${img}}`);
+  assertRule("bg-linear:1.5rad", `.bg-linear\\:1\\.5rad{--T-gradient-position:1.5rad in oklab;${img}}`);
+  assertRule("bg-linear:100grad", `.bg-linear\\:100grad{--T-gradient-position:100grad in oklab;${img}}`);
   assertRule("bg-linear:[0.5turn]", `.bg-linear\\:\\[0\\.5turn\\]{--T-gradient-position:0.5turn in oklab;${img}}`);
   // all 8 directions: `to-<side-or-corner>` → `to <side-or-corner>`
   assertRule("bg-linear:to-top", `.bg-linear\\:to-top{--T-gradient-position:to top in oklab;${img}}`);

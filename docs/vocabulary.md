@@ -483,7 +483,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-linear` / `bg-linear:45` / `bg-linear:[0.5turn]` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;整数=`deg`;`[…]`=任意 `<angle>`(deg/turn/rad…) |
+| `bg-linear` / `bg-linear:45` / `bg-linear:0.5turn` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;纯数字→`deg`;带单位 `30deg`/`0.5turn`/`1.5rad`/`100grad` 原样;`[…]` 任意 |
 | `bg-linear:to-{top,bottom,left,right,top-left,…,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | `to-<方位>` → `to …`(8 个方向) |
 | `bg-radial` / `bg-radial:circle` / `:closest-side` / `:at-top-left` | `--T-gradient-position: <值> in oklab` + `background-image: radial-gradient(...)` | radial 用形状/尺寸关键字(`circle`/`ellipse`/`closest-side`/`farthest-corner`…透传)与 `at-<方位>`→`at …`;`[…]` 任意;`/<插值>` |
 | `bg-linear:oklch` / `bg-linear:longer` / `bg-linear:45/oklch` | `… in oklch` | 插值关键字裸写即可(非位置的裸值自动归入插值);与位置同写时用 `/<插值>`;`longer`→`in oklch longer hue`、`[…]` 自定义 |
