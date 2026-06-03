@@ -33,12 +33,24 @@ function resolveModifier(modifier?: string): string {
   return `in ${modifier}`;
 }
 
-/** linear/conic position value: `45`→`45deg`, `[…]`→arbitrary `<angle>`, placement→`to <side-or-corner>`, empty→default. */
+const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
+
+/** A linear/conic position = `<angle>` (digits), arbitrary `[…]`, or `to-<side-or-corner>`. Anything else is an interpolation keyword. */
+function isLinearPosition(pos: string): boolean {
+  return pos[0] === "[" || /^\d+$/.test(pos) || pos.startsWith("to-");
+}
+/** A radial position = shape/size keyword, `at-<position>`, or arbitrary `[…]`. Anything else is an interpolation keyword. */
+function isRadialPosition(pos: string): boolean {
+  return pos[0] === "[" || pos.startsWith("at-") || RADIAL_SHAPE_SIZE.has(pos);
+}
+
+/** linear/conic position value: `45`→`45deg`, `[…]`→arbitrary `<angle>`, `to-<side>`→`to <side-or-corner>`, empty→default. */
 function resolveGradientPosition(pos?: string): string {
   if (!pos) return "";
   if (pos[0] === "[") return h.bracket(pos) ?? "";
   if (/^\d+$/.test(pos)) return `${pos}deg`;
-  return `to ${placementMap[pos] ?? pos.replace(/-/g, " ")}`;
+  if (pos.startsWith("to-")) return `to ${placementMap[pos.slice(3)] ?? pos.slice(3).replace(/-/g, " ")}`;
+  return "";
 }
 
 /** radial position value: shape/size keyword (`circle`/`ellipse`/`closest-side`…) passthrough, `at-<pos>`→`at <position>`, `[…]`→arbitrary, empty→default. */
@@ -67,16 +79,24 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 }
 
 export const gradients: Rule<Theme>[] = [
-  // `bg-(linear|radial|conic)` is the key; value after `:` is the angle/direction (+ optional `/<interpolation>`).
-  //   bg-linear (bare/default) · bg-linear:45 (deg) · bg-linear:[0.5turn] (arbitrary <angle>) ·
-  //   bg-linear:top-right (→ to top right) · bg-linear:45/oklch · bg-linear:/longer
+  // `bg-(linear|radial|conic)` is the key; value after `:` is the angle/direction, optionally with `/<interpolation>`.
+  //   bg-linear (bare/default) · bg-linear:45 (deg) · bg-linear:[0.5turn] (arbitrary <angle>) · bg-linear:to-top-right
+  //   bg-radial:circle · bg-radial:at-center · bg-linear:45/oklch
+  //   A bare value that is NOT a position is an interpolation keyword — no leading `/` needed: bg-linear:longer · bg-linear:oklch
   [
     /^bg-(linear|radial|conic)(?::(\d+|\[.+?\]|[a-z][a-z-]*)?(?:\/(.+))?)?$/,
-    (([, type, pos, mod]: string[]) => ({
-      "--T-gradient-position": [type === "radial" ? resolveRadialPosition(pos) : resolveGradientPosition(pos), resolveModifier(mod)].filter(Boolean).join(" "),
-      "background-image": `${type}-gradient(var(--T-gradient-stops))`,
-    })) as never,
-    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-(linear|radial|conic):(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
+    (([, type, pos, mod]: string[]) => {
+      const isRadial = type === "radial";
+      const isPos = isRadial ? isRadialPosition : isLinearPosition;
+      // bare value that isn't a position (e.g. `oklch`, `longer`) IS the interpolation modifier
+      if (mod == null && pos != null && !isPos(pos)) {
+        mod = pos;
+        pos = undefined as never;
+      }
+      const position = isRadial ? resolveRadialPosition(pos) : resolveGradientPosition(pos);
+      return { "--T-gradient-position": [position, resolveModifier(mod)].filter(Boolean).join(" "), "background-image": `${type}-gradient(var(--T-gradient-stops))` };
+    }) as never,
+    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-linear:to-(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)", "bg-radial:(circle|ellipse|closest-side|farthest-corner|at-center)"] },
   ],
   // color stops: bg-from-/via-/to-<color>
   [/^bg-(from|via|to):(.+)$/, gradientColor as never, { autocomplete: ["bg-(from|via|to):$colors"] }],

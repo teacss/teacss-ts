@@ -15,19 +15,20 @@ describe("bg-linear (angle / direction / interpolation)", () => {
   assertRule("bg-linear:45", `.bg-linear\\:45{--T-gradient-position:45deg in oklab;${img}}`);
   assertRule("bg-linear:[30deg]", `.bg-linear\\:\\[30deg\\]{--T-gradient-position:30deg in oklab;${img}}`);
   assertRule("bg-linear:[0.5turn]", `.bg-linear\\:\\[0\\.5turn\\]{--T-gradient-position:0.5turn in oklab;${img}}`);
-  // all 8 directions (placement keyword → `to <side-or-corner>`)
-  assertRule("bg-linear:top", `.bg-linear\\:top{--T-gradient-position:to top in oklab;${img}}`);
-  assertRule("bg-linear:bottom", `.bg-linear\\:bottom{--T-gradient-position:to bottom in oklab;${img}}`);
-  assertRule("bg-linear:left", `.bg-linear\\:left{--T-gradient-position:to left in oklab;${img}}`);
-  assertRule("bg-linear:right", `.bg-linear\\:right{--T-gradient-position:to right in oklab;${img}}`);
-  assertRule("bg-linear:top-right", `.bg-linear\\:top-right{--T-gradient-position:to top right in oklab;${img}}`);
-  assertRule("bg-linear:top-left", `.bg-linear\\:top-left{--T-gradient-position:to top left in oklab;${img}}`);
-  assertRule("bg-linear:bottom-right", `.bg-linear\\:bottom-right{--T-gradient-position:to bottom right in oklab;${img}}`);
-  assertRule("bg-linear:bottom-left", `.bg-linear\\:bottom-left{--T-gradient-position:to bottom left in oklab;${img}}`);
-  // interpolation modifier: color space / hue method / arbitrary (underscore → space) — `/<interp>`
+  // all 8 directions: `to-<side-or-corner>` → `to <side-or-corner>`
+  assertRule("bg-linear:to-top", `.bg-linear\\:to-top{--T-gradient-position:to top in oklab;${img}}`);
+  assertRule("bg-linear:to-bottom", `.bg-linear\\:to-bottom{--T-gradient-position:to bottom in oklab;${img}}`);
+  assertRule("bg-linear:to-left", `.bg-linear\\:to-left{--T-gradient-position:to left in oklab;${img}}`);
+  assertRule("bg-linear:to-right", `.bg-linear\\:to-right{--T-gradient-position:to right in oklab;${img}}`);
+  assertRule("bg-linear:to-top-right", `.bg-linear\\:to-top-right{--T-gradient-position:to top right in oklab;${img}}`);
+  assertRule("bg-linear:to-top-left", `.bg-linear\\:to-top-left{--T-gradient-position:to top left in oklab;${img}}`);
+  assertRule("bg-linear:to-bottom-right", `.bg-linear\\:to-bottom-right{--T-gradient-position:to bottom right in oklab;${img}}`);
+  assertRule("bg-linear:to-bottom-left", `.bg-linear\\:to-bottom-left{--T-gradient-position:to bottom left in oklab;${img}}`);
+  // interpolation: a bare interpolation keyword needs no `/`; `/<interp>` still works after a position
+  assertRule("bg-linear:oklch", `.bg-linear\\:oklch{--T-gradient-position:in oklch;${img}}`);
+  assertRule("bg-linear:longer", `.bg-linear\\:longer{--T-gradient-position:in oklch longer hue;${img}}`);
   assertRule("bg-linear:45/oklch", `.bg-linear\\:45\\/oklch{--T-gradient-position:45deg in oklch;${img}}`);
-  assertRule("bg-linear:/longer", `.bg-linear\\:\\/longer{--T-gradient-position:in oklch longer hue;${img}}`);
-  assertRule("bg-linear:right/[in_hsl]", `.bg-linear\\:right\\/\\[in_hsl\\]{--T-gradient-position:to right in hsl;${img}}`);
+  assertRule("bg-linear:to-right/[in_hsl]", `.bg-linear\\:to-right\\/\\[in_hsl\\]{--T-gradient-position:to right in hsl;${img}}`);
 });
 
 describe("bg-radial (shape / size / position / interpolation)", () => {
@@ -42,7 +43,7 @@ describe("bg-radial (shape / size / position / interpolation)", () => {
   assertRule("bg-radial:at-top-left", `.bg-radial\\:at-top-left{--T-gradient-position:at top left in oklab;${img}}`);
   assertRule("bg-radial:[circle_at_top]", `.bg-radial\\:\\[circle_at_top\\]{--T-gradient-position:circle at top in oklab;${img}}`);
   assertRule("bg-radial:circle/oklch", `.bg-radial\\:circle\\/oklch{--T-gradient-position:circle in oklch;${img}}`);
-  assertRule("bg-radial:/longer", `.bg-radial\\:\\/longer{--T-gradient-position:in oklch longer hue;${img}}`);
+  assertRule("bg-radial:longer", `.bg-radial\\:longer{--T-gradient-position:in oklch longer hue;${img}}`);
 });
 
 describe("gradient color stops", () => {
