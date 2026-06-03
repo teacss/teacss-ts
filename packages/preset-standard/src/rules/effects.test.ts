@@ -75,10 +75,19 @@ describe("text-shadow", () => {
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
 });
 
-describe("ring (with offset composition)", () => {
-  const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
+// box-shadow ring composition: an offset gap then the ring. `OFFSET` is the fixed offset-shadow layer.
+const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
+
+describe("ring (box-shadow composition)", () => {
+  // bare → 1px; `ring:<width>` (bare number → px, arbitrary, $var). Width goes into calc(<w> + offset).
   assertRule("ring", `.ring{box-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
   assertRule("ring:2", `.ring\\:2{box-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+  assertRule("ring:0", `.ring\\:0{box-shadow:${OFFSET}, 0 0 0 calc(0px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+  assertRule("ring:[3px]", `.ring\\:\\[3px\\]{box-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+  assertRule("ring:$x", `.ring\\:\\$x{box-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
+});
+
+describe("inset-ring / ring-color / ring-offset / ring-offset-color", () => {
   assertRule("inset-ring", `.inset-ring{box-shadow:${OFFSET}, inset 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
   assertRule("inset-ring:2", `.inset-ring\\:2{box-shadow:${OFFSET}, inset 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);}`);
   assertRule("ring-color:blue-09", ".ring-color\\:blue-09{--T-ring-color:var(--color-blue-09);}");
