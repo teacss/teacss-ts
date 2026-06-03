@@ -6,12 +6,20 @@ const BASE = "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mas
 const LINEAR_SETUP = "--T-mask-linear:linear-gradient(var(--T-mask-linear-stops, var(--T-mask-linear-position)));";
 const RADIAL_SETUP = "--T-mask-radial:radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)));";
 const CONIC_SETUP = "--T-mask-conic:conic-gradient(var(--T-mask-conic-stops, var(--T-mask-conic-position)));";
+// from/to stops chain — 2 stops, with the conditional `via-stops` fallback (3-stop chain wins when `via` is set).
 const LINEAR_STOPS =
-  "--T-mask-linear-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
+  "--T-mask-linear-stops:var(--T-mask-linear-via-stops, var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position));--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
 const RADIAL_STOPS =
-  "--T-mask-radial-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
+  "--T-mask-radial-stops:var(--T-mask-radial-via-stops, var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position));--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
 const CONIC_STOPS =
-  "--T-mask-conic-stops:from var(--T-mask-conic-position), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
+  "--T-mask-conic-stops:var(--T-mask-conic-via-stops, from var(--T-mask-conic-position), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position));--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
+// via stops chain — 3 stops (TeaCSS extension); `via` sets `--T-mask-<g>-via-stops` and points `--T-mask-<g>-stops` at it.
+const LINEAR_VIA =
+  "--T-mask-linear-via-stops:var(--T-mask-linear-position), var(--T-mask-linear-from-color) var(--T-mask-linear-from-position), var(--T-mask-linear-via-color) var(--T-mask-linear-via-position), var(--T-mask-linear-to-color) var(--T-mask-linear-to-position);--T-mask-linear-stops:var(--T-mask-linear-via-stops);--T-mask-linear:linear-gradient(var(--T-mask-linear-stops));";
+const RADIAL_VIA =
+  "--T-mask-radial-via-stops:var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position), var(--T-mask-radial-from-color) var(--T-mask-radial-from-position), var(--T-mask-radial-via-color) var(--T-mask-radial-via-position), var(--T-mask-radial-to-color) var(--T-mask-radial-to-position);--T-mask-radial-stops:var(--T-mask-radial-via-stops);--T-mask-radial:radial-gradient(var(--T-mask-radial-stops));";
+const CONIC_VIA =
+  "--T-mask-conic-via-stops:from var(--T-mask-conic-position), var(--T-mask-conic-from-color) var(--T-mask-conic-from-position), var(--T-mask-conic-via-color) var(--T-mask-conic-via-position), var(--T-mask-conic-to-color) var(--T-mask-conic-to-position);--T-mask-conic-stops:var(--T-mask-conic-via-stops);--T-mask-conic:conic-gradient(var(--T-mask-conic-stops));";
 const EDGE = "--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);";
 const TOP = "--T-mask-top:linear-gradient(to top, var(--T-mask-top-from-color) var(--T-mask-top-from-position), var(--T-mask-top-to-color) var(--T-mask-top-to-position));";
 const RIGHT = "--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));";
@@ -54,6 +62,16 @@ describe("mask-linear-to (color / position stop)", () => {
   assertRule("mask-linear-to:80%", `.mask-linear-to\\:80\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-to-position:80%;}`);
 });
 
+describe("mask-linear-via (middle stop — TeaCSS extension)", () => {
+  // switches to the 3-stop chain; same color/position grammar as from/to
+  assertRule("mask-linear-via:red-09", `.mask-linear-via\\:red-09{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:var(--color-red-09);}`);
+  assertRule("mask-linear-via:transparent", `.mask-linear-via\\:transparent{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:transparent;}`);
+  assertRule("mask-linear-via:[#abc]", `.mask-linear-via\\:\\[\\#abc\\]{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:#abc;}`);
+  assertRule("mask-linear-via:current/50", `.mask-linear-via\\:current\\/50{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:color-mix(in oklab, currentColor 50%, transparent);}`);
+  assertRule("mask-linear-via:$x", `.mask-linear-via\\:\\$x{${BASE}${LINEAR_VIA}--T-mask-linear-via-color:var(--x);}`);
+  assertRule("mask-linear-via:50%", `.mask-linear-via\\:50\\%{${BASE}${LINEAR_VIA}--T-mask-linear-via-position:50%;}`);
+});
+
 describe("mask-radial (size) + mask-radial-at (position)", () => {
   // mask-radial:<size> — bare default + length/%
   assertRule("mask-radial", `.mask-radial{${BASE}${RADIAL_SETUP}--T-mask-radial-size:;}`);
@@ -80,6 +98,13 @@ describe("mask-radial-to (color / position stop)", () => {
   assertRule("mask-radial-to:50%", `.mask-radial-to\\:50\\%{${BASE}${RADIAL_STOPS}--T-mask-radial-to-position:50%;}`);
 });
 
+describe("mask-radial-via (middle stop — TeaCSS extension)", () => {
+  assertRule("mask-radial-via:red-09", `.mask-radial-via\\:red-09{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:var(--color-red-09);}`);
+  assertRule("mask-radial-via:transparent", `.mask-radial-via\\:transparent{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:transparent;}`);
+  assertRule("mask-radial-via:$x", `.mask-radial-via\\:\\$x{${BASE}${RADIAL_VIA}--T-mask-radial-via-color:var(--x);}`);
+  assertRule("mask-radial-via:40%", `.mask-radial-via\\:40\\%{${BASE}${RADIAL_VIA}--T-mask-radial-via-position:40%;}`);
+});
+
 describe("mask-conic (angle)", () => {
   assertRule("mask-conic", `.mask-conic{${BASE}${CONIC_SETUP}--T-mask-conic-position:;}`);
   assertRule("mask-conic:90", `.mask-conic\\:90{${BASE}${CONIC_SETUP}--T-mask-conic-position:calc(1deg * 90);}`);
@@ -101,6 +126,13 @@ describe("mask-conic-to (color / position stop)", () => {
   assertRule("mask-conic-to:transparent", `.mask-conic-to\\:transparent{${BASE}${CONIC_STOPS}--T-mask-conic-to-color:transparent;}`);
   assertRule("mask-conic-to:red-09", `.mask-conic-to\\:red-09{${BASE}${CONIC_STOPS}--T-mask-conic-to-color:var(--color-red-09);}`);
   assertRule("mask-conic-to:75%", `.mask-conic-to\\:75\\%{${BASE}${CONIC_STOPS}--T-mask-conic-to-position:75%;}`);
+});
+
+describe("mask-conic-via (middle stop — TeaCSS extension)", () => {
+  assertRule("mask-conic-via:red-09", `.mask-conic-via\\:red-09{${BASE}${CONIC_VIA}--T-mask-conic-via-color:var(--color-red-09);}`);
+  assertRule("mask-conic-via:current", `.mask-conic-via\\:current{${BASE}${CONIC_VIA}--T-mask-conic-via-color:currentColor;}`);
+  assertRule("mask-conic-via:$x", `.mask-conic-via\\:\\$x{${BASE}${CONIC_VIA}--T-mask-conic-via-color:var(--x);}`);
+  assertRule("mask-conic-via:60%", `.mask-conic-via\\:60\\%{${BASE}${CONIC_VIA}--T-mask-conic-via-position:60%;}`);
 });
 
 describe("mask edge masks (mask-t/r/b/l — from & to, color & position)", () => {
@@ -126,4 +158,7 @@ describe("mask edge masks (mask-x/y — both axes)", () => {
   // y → top + bottom
   assertRule("mask-y-to:30%", `.mask-y-to\\:30\\%{${BASE}${EDGE}${TOP}--T-mask-top-to-position:30%;${BOTTOM}--T-mask-bottom-to-position:30%;}`);
   assertRule("mask-y-from:10%", `.mask-y-from\\:10\\%{${BASE}${EDGE}${TOP}--T-mask-top-from-position:10%;${BOTTOM}--T-mask-bottom-from-position:10%;}`);
+  // `via` is linear/radial/conic only — edge masks reject it (no output)
+  assertRule("mask-x-via:red", "");
+  assertRule("mask-t-via:50%", "");
 });
