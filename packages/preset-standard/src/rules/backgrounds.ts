@@ -13,8 +13,8 @@ import type { Theme } from "../types";
  * color.
  */
 export const backgrounds: Rule<Theme>[] = [
-  // background-color (palette / arbitrary / $x / current / /NN opacity).
-  [/^bg:([^-].*)$/, colorHandler("background-color"), { autocomplete: "bg:$colors" }],
+  // background-color: `background-color:` (full) + `bg:` (abbrev). Palette / arbitrary / $x / current / /NN opacity / globals.
+  [/^(?:background-color|bg):([^-].*)$/, colorHandler("background-color"), { autocomplete: "background-color:$colors" }],
   ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
   ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
   ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),

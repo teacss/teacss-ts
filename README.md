@@ -166,7 +166,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `tab-size`(`tab`)
 
 ### backgrounds.ts
-- [ ] `background-color`(`bg`)
+- [x] `background-color`(`bg`)
 - [ ] `background-position`(`bg-position`)
 - [ ] `background-origin`(`bg-origin`)
 - [ ] `background-clip`(`bg-clip`)
