@@ -440,7 +440,7 @@
 | `text-underline-offset:` / `underline-offset:` | `text-underline-offset: <值>` | `auto`/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `line-height:` / `line-h:` | `line-height: <值>` | 主题 key → var、`none`→`1`、`normal`→`normal`、裸数字保持无单位(`<number>`)、`<length>`/`<percentage>`/`[…]`/`$var`/全局透传 |
 | `line-clamp:3` / `none` / `[5]` / `$x` | `-webkit-line-clamp` 固定组 | W3C `none`/`<integer>`;整数(或 `[n]`/`$var`)设 `-webkit-box` 截断组,`none` 复位 |
-| `list-style-position:` / `list:` | `list-style-position: <值>` | W3C `inside`/`outside`;`[…]`/`$var`/全局 |
+| `list-style-position:` / `list-style:` | `list-style-position: <值>` | W3C `inside`/`outside`;`[…]`/`$var`/全局 |
 | `list-style-type:` / `list-type:` | `list-style-type: <值>` | W3C `<counter-style>`(disc/circle/square/decimal/decimal-leading-zero/lower-roman/upper-roman/lower-greek/upper-greek/lower-latin/upper-latin/lower-alpha/upper-alpha/armenian/georgian)/`none`/`<string>`;`zero`→`decimal-leading-zero`;`[…]`/`$var`/全局 |
 | `list-style-image:` / `list-image:` | `list-style-image: <值>` | W3C `<image>`/`none`;`[url(…)]`/`$var`/全局 |
 
