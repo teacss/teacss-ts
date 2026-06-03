@@ -427,7 +427,7 @@
 | `text-orientation:` / `text:`(orient) | `text-orientation: <值>` | 短写与全称等价;`mixed`/`upright`/`sideways`/`sideways-right`/`use-glyph-orientation`;全称前缀另收 `[…]`/`$var`/全局 |
 | `text:red-09` / `[#abc]` / `current` / `blue-09/50` | `color: <值>` | 颜色(动态兜底,复用 colorHandler);枚举优先于颜色 |
 | `text-truncate` | `overflow:hidden; text-overflow:ellipsis; white-space:nowrap` | 固定组 |
-| `text-indent:4` | `text-indent: …` | spacing scale / 任意值 |
+| `text-indent:` | `text-indent: <值>` | `<length-percentage>`(数值→rem scale / `50%` / 分数 / `[2em]`)/ `hanging`·`each-line` 走 `[2em_hanging]` / `$var` / 全局 |
 
 ### decoration / line / list
 
