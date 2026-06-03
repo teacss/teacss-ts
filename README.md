@@ -202,7 +202,11 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `box-shadow`(`shadow`)
 - [x] `inset-shadow`
 - [x] `text-shadow`
-- [ ] `ring`(`ring` / `ring-color` / `inset-ring` / `ring-offset` / `ring-offset-color`)
+- [ ] `ring`
+- [ ] `ring-color`
+- [ ] `inset-ring`
+- [ ] `ring-offset`
+- [ ] `ring-offset-color`
 - [x] `mask-clip`
 - [x] `mask-origin`
 - [x] `mask-repeat`
