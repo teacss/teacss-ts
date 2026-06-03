@@ -483,8 +483,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-linear-45` / `bg-conic-90` | `--T-gradient-position: 45deg in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | 角度 |
-| `bg-linear-to-top-right` | `--T-gradient-position: to top right in oklab` + image | 方向 |
+| `bg-linear` / `bg-linear-45` / `bg-linear-[0.5turn]` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | 裸值=默认方向;整数=`deg`;`[…]`=任意 `<angle>`(deg/turn/rad…) |
+| `bg-linear-to-{top,bottom,left,right,top-left,top-right,bottom-left,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | 8 个方向 |
 | `bg-radial` | `radial-gradient(...)` | |
 | `bg-linear-45/oklch` | `… in oklch` | 插值修饰(`/oklch`、`/longer` → `in oklch longer hue`、`/[…]` 自定义) |
 | `bg-from:red-09` / `bg-to:[#abc]` / `bg-from:current` | `--T-gradient-from/to` 色标 + stops 链 | 颜色全语法 |
