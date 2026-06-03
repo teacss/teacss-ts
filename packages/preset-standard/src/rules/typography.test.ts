@@ -34,18 +34,18 @@ describe("line-clamp", () => {
 });
 
 describe("list-style-position (list-style-position / list-style)", () => {
-  // W3C `inside | outside` × both prefixes + arbitrary/$var/global
+  // W3C `inside | outside`; full prefix + shared `list-style:` abbrev (static keyword dispatch)
   assertRule("list-style-position:inside", ".list-style-position\\:inside{list-style-position:inside;}");
   assertRule("list-style-position:outside", ".list-style-position\\:outside{list-style-position:outside;}");
   assertRule("list-style:inside", ".list-style\\:inside{list-style-position:inside;}");
   assertRule("list-style:outside", ".list-style\\:outside{list-style-position:outside;}");
+  // full prefix takes arbitrary/$var/global
   assertRule("list-style-position:[inside]", ".list-style-position\\:\\[inside\\]{list-style-position:inside;}");
-  assertRule("list-style:$x", ".list-style\\:\\$x{list-style-position:var(--x);}");
+  assertRule("list-style-position:$x", ".list-style-position\\:\\$x{list-style-position:var(--x);}");
   assertRule("list-style-position:inherit", ".list-style-position\\:inherit{list-style-position:inherit;}");
-  assertRule("list-style:inherit", ".list-style\\:inherit{list-style-position:inherit;}");
 });
 
-describe("list-style-type (list-style-type / list-type)", () => {
+describe("list-style-type (list-style-type / list-style)", () => {
   // every counter-style keyword × full prefix
   assertRule("list-style-type:none", ".list-style-type\\:none{list-style-type:none;}");
   assertRule("list-style-type:disc", ".list-style-type\\:disc{list-style-type:disc;}");
@@ -63,26 +63,30 @@ describe("list-style-type (list-style-type / list-type)", () => {
   assertRule("list-style-type:upper-alpha", ".list-style-type\\:upper-alpha{list-style-type:upper-alpha;}");
   assertRule("list-style-type:armenian", ".list-style-type\\:armenian{list-style-type:armenian;}");
   assertRule("list-style-type:georgian", ".list-style-type\\:georgian{list-style-type:georgian;}");
-  // `zero` alias → decimal-leading-zero (both prefixes)
+  // shared `list-style:` abbrev dispatches counter-styles / none / zero-alias to list-style-type
+  assertRule("list-style:disc", ".list-style\\:disc{list-style-type:disc;}");
+  assertRule("list-style:none", ".list-style\\:none{list-style-type:none;}");
+  assertRule("list-style:zero", ".list-style\\:zero{list-style-type:decimal-leading-zero;}");
   assertRule("list-style-type:zero", ".list-style-type\\:zero{list-style-type:decimal-leading-zero;}");
-  assertRule("list-type:zero", ".list-type\\:zero{list-style-type:decimal-leading-zero;}");
-  // abbrev parity (sample) + arbitrary/$var/global
-  assertRule("list-type:disc", ".list-type\\:disc{list-style-type:disc;}");
-  assertRule("list-type:none", ".list-type\\:none{list-style-type:none;}");
+  // full prefix takes arbitrary/$var/global
   assertRule("list-style-type:[katakana]", ".list-style-type\\:\\[katakana\\]{list-style-type:katakana;}");
-  assertRule("list-type:$x", ".list-type\\:\\$x{list-style-type:var(--x);}");
+  assertRule("list-style-type:$x", ".list-style-type\\:\\$x{list-style-type:var(--x);}");
   assertRule("list-style-type:inherit", ".list-style-type\\:inherit{list-style-type:inherit;}");
-  assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
 });
 
-describe("list-style-image (list-style-image / list-image)", () => {
-  // W3C `<image> | none` × both prefixes + $var/global
+describe("list-style-image (list-style-image)", () => {
+  // W3C `<image> | none`; full prefix + $var/global (the shared abbrev reaches it via the shorthand tail)
   assertRule("list-style-image:none", ".list-style-image\\:none{list-style-image:none;}");
-  assertRule("list-image:none", ".list-image\\:none{list-style-image:none;}");
   assertRule("list-style-image:[url(x.png)]", ".list-style-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
-  assertRule("list-image:[url(x.png)]", ".list-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
-  assertRule("list-image:$x", ".list-image\\:\\$x{list-style-image:var(--x);}");
+  assertRule("list-style-image:$x", ".list-style-image\\:\\$x{list-style-image:var(--x);}");
   assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
+});
+
+describe("list-style shorthand tail (list-style:)", () => {
+  // non-keyword `list-style:` values fall through to the CSS `list-style` shorthand
+  assertRule("list-style:[square]", ".list-style\\:\\[square\\]{list-style:square;}");
+  assertRule("list-style:$x", ".list-style\\:\\$x{list-style:var(--x);}");
+  assertRule("list-style:inherit", ".list-style\\:inherit{list-style:inherit;}");
 });
 
 describe("spacing / wrapping / misc", () => {
@@ -112,6 +116,4 @@ describe("W3C: global keywords + values", () => {
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
   assertRule("align:inherit", ".align\\:inherit{vertical-align:inherit;}");
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
-  assertRule("list-style:inherit", ".list-style\\:inherit{list-style-position:inherit;}");
-  assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
 });
