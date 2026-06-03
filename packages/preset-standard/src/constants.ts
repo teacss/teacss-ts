@@ -116,7 +116,7 @@ export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word",
 export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 // W3C `none | manual | auto`. Globals handled by the dynamic fallback.
 export const hyphensValues = ["none", "manual", "auto"] as const;
-// CSS `content` keywords: W3C `normal | none | open-quote | close-quote | no-open-quote | no-close-quote`. Strings/images/counters/attr (`[…]`), `$var` and globals go through the dynamic rule.
+// CSS `content` keywords: W3C `normal | none | open-quote | close-quote | no-open-quote | no-close-quote`. `empty`→`""`, strings/images/counters/attr (`[…]`), `$var` and globals go through the dynamic rule.
 export const contentValues = ["normal", "none", "open-quote", "close-quote", "no-open-quote", "no-close-quote"] as const;
 export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
