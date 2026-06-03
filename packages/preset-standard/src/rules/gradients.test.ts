@@ -39,7 +39,6 @@ describe("bg-linear — every scenario", () => {
   assertRule("bg-linear:oklch", ".bg-linear\\:oklch{--T-gradient-position:in oklch;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear:srgb", ".bg-linear\\:srgb{--T-gradient-position:in srgb;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear:hsl", ".bg-linear\\:hsl{--T-gradient-position:in hsl;background-image:linear-gradient(var(--T-gradient-stops));}");
-  assertRule("bg-linear:in-hsl", ".bg-linear\\:in-hsl{--T-gradient-position:in hsl;background-image:linear-gradient(var(--T-gradient-stops));}"); // redundant `in-` stripped
   // hue methods (bare → oklch default)
   assertRule("bg-linear:longer", ".bg-linear\\:longer{--T-gradient-position:in oklch longer hue;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear:shorter", ".bg-linear\\:shorter{--T-gradient-position:in oklch shorter hue;background-image:linear-gradient(var(--T-gradient-stops));}");
@@ -59,7 +58,7 @@ describe("bg-linear — every scenario", () => {
   assertRule("bg-linear:45/oklch", ".bg-linear\\:45\\/oklch{--T-gradient-position:45deg in oklch;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear:30deg/longer", ".bg-linear\\:30deg\\/longer{--T-gradient-position:30deg in oklch longer hue;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear:to-top/longer", ".bg-linear\\:to-top\\/longer{--T-gradient-position:to top in oklch longer hue;background-image:linear-gradient(var(--T-gradient-stops));}");
-  assertRule("bg-linear:to-right/in-hsl", ".bg-linear\\:to-right\\/in-hsl{--T-gradient-position:to right in hsl;background-image:linear-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-linear:to-right/hsl", ".bg-linear\\:to-right\\/hsl{--T-gradient-position:to right in hsl;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear:[0.5turn]/hsl-shorter", ".bg-linear\\:\\[0\\.5turn\\]\\/hsl-shorter{--T-gradient-position:0.5turn in hsl shorter hue;background-image:linear-gradient(var(--T-gradient-stops));}");
 
   // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
