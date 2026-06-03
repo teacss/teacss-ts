@@ -167,9 +167,3 @@ describe("background-size (bg-size)", () => {
   assertRule("bg-size:$x", ".bg-size\\:\\$x{background-size:var(--x);}");
   assertRule("bg-size:inherit", ".bg-size\\:inherit{background-size:inherit;}");
 });
-
-describe("W3C: global keywords", () => {
-  assertRule("bg-clip:inherit", ".bg-clip\\:inherit{background-clip:inherit;}");
-  assertRule("bg-size:inherit", ".bg-size\\:inherit{background-size:inherit;}");
-  assertRule("bg-repeat:inherit", ".bg-repeat\\:inherit{background-repeat:inherit;}");
-});
