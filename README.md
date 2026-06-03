@@ -169,7 +169,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 ### backgrounds.ts
 - [x] `background-color`(`bg-color` / `bg`)
 - [x] `background-position`(`bg-position` / `bg`)
-- [ ] `background-origin`(`bg-origin`)
+- [x] `background-origin`(`bg-origin`)
 - [ ] `background-clip`(`bg-clip`)
 - [ ] `background-repeat`(`bg-repeat`)
 - [ ] `background-image`(`bg-image`)

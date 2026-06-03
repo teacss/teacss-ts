@@ -127,7 +127,8 @@ export const backgroundAttachmentValues = ["fixed", "local", "scroll", ...global
 export const backgroundClipValues = ["border", "padding", "content", "text", ...globalKeywords] as const;
 export const backgroundImageValues = ["none", ...globalKeywords] as const;
 export const backgroundColorValues = ["transparent", "current", "black", "white"] as const;
-export const backgroundOriginValues = ["border", "padding", "content", ...globalKeywords] as const;
+// W3C `border-box | padding-box | content-box`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
+export const backgroundOriginValues = ["border-box", "padding-box", "content-box", "border", "padding", "content"] as const;
 export const backgroundRepeatValues = ["both", "x", "y", "space", "round", "none", ...globalKeywords] as const;
 export const backgroundSizeValues = ["auto", "cover", "contain", "full", ...globalKeywords] as const;
 
