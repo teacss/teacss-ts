@@ -15,6 +15,7 @@ import { maskGradients } from "./mask-gradients";
 import { masks } from "./masks";
 import { optimization } from "./optimization";
 import { scroll } from "./scroll";
+import { shadows } from "./shadow";
 import { sizing } from "./sizing";
 import { spacings } from "./spacings";
 import { svg } from "./svg";
@@ -43,6 +44,7 @@ export const rules: Rule<Theme>[] = [
   masks,
   optimization,
   scroll,
+  shadows,
   sizing,
   svg,
   tables,
