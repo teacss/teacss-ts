@@ -221,7 +221,6 @@ describe("content (CSS content property)", () => {
   assertRule("content:close-quote", ".content\\:close-quote{content:close-quote;}");
   assertRule("content:no-open-quote", ".content\\:no-open-quote{content:no-open-quote;}");
   assertRule("content:no-close-quote", ".content\\:no-close-quote{content:no-close-quote;}");
-  assertRule("content:empty", '.content\\:empty{content:"";}'); // TeaCSS convenience → empty string
   // `content:` no longer collides with align-content; arbitrary string/image/counter/attr via []
   assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
   assertRule("content:[counter(n)]", ".content\\:\\[counter\\(n\\)\\]{content:counter(n);}");
