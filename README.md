@@ -152,7 +152,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `line-clamp`
 - [x] `list-style-position`(`list-style`)
 - [x] `list-style-type`(`list-style`)
-- [x] `list-style-image`(`list-style`)
+- [x] `list-style-image`(`list-image`)
 - [ ] `letter-spacing`(`tracking`)
 - [ ] `word-spacing`
 - [ ] `word-break`

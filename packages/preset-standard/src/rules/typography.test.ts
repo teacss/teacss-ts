@@ -74,11 +74,13 @@ describe("list-style-type (list-style-type / list-style)", () => {
   assertRule("list-style-type:inherit", ".list-style-type\\:inherit{list-style-type:inherit;}");
 });
 
-describe("list-style-image (list-style-image)", () => {
-  // W3C `<image> | none`; full prefix + $var/global (the shared abbrev reaches it via the shorthand tail)
+describe("list-style-image (list-style-image / list-image)", () => {
+  // W3C `<image> | none` × both prefixes + $var/global (NOT part of the shared `list-style:` overload)
   assertRule("list-style-image:none", ".list-style-image\\:none{list-style-image:none;}");
+  assertRule("list-image:none", ".list-image\\:none{list-style-image:none;}");
   assertRule("list-style-image:[url(x.png)]", ".list-style-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
-  assertRule("list-style-image:$x", ".list-style-image\\:\\$x{list-style-image:var(--x);}");
+  assertRule("list-image:[url(x.png)]", ".list-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
+  assertRule("list-image:$x", ".list-image\\:\\$x{list-style-image:var(--x);}");
   assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
 });
 

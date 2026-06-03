@@ -443,7 +443,7 @@
 | `list-style:`(共享缩写) | 按值分派 / `list-style` 简写 | 重载前缀(类比 `decoration:`):`inside`/`outside`→position;counter-style/`none`/`zero`→type;`[…]`/`$var`/全局 → `list-style` 简写属性 |
 | `list-style-position:` / `list-style:`(inside·outside) | `list-style-position: <值>` | W3C `inside`/`outside`;全称另收 `[…]`/`$var`/全局 |
 | `list-style-type:` / `list-style:`(counter-style) | `list-style-type: <值>` | W3C `<counter-style>`(disc/circle/square/decimal/decimal-leading-zero/lower-roman/upper-roman/lower-greek/upper-greek/lower-latin/upper-latin/lower-alpha/upper-alpha/armenian/georgian)/`none`/`<string>`;`zero`→`decimal-leading-zero`;全称另收 `[…]`/`$var`/全局 |
-| `list-style-image:` | `list-style-image: <值>` | W3C `<image>`/`none`;`[url(…)]`/`$var`/全局(共享缩写经 `list-style` 简写抵达) |
+| `list-style-image:` / `list-image:` | `list-style-image: <值>` | W3C `<image>`/`none`;`[url(…)]`/`$var`/全局(不参与 `list-style:` 重载) |
 
 ### 间距 / 换行 / 其它
 
