@@ -52,8 +52,10 @@ export const typography: Rule<Theme>[] = [
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^(?:text-underline-offset|underline-offset):(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "(text-underline-offset|underline-offset):<num>" }],
 
-  // ── line / leading ────────────────────────────────────────────────────────
-  [/^leading:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": s === "none" ? "1" : (resolveThemeVariable(theme, "line-height", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "leading:$line-height" }],
+  // ── line-height ─────────────────────────────────────────────────────────
+  // `line-height:` (full) + `line-h:` (abbrev). W3C: `normal | <number> | <length-percentage>` + globals.
+  // theme key → var; `none` → `1`; `normal` → `normal`; bare number stays unitless; length/%/[…]/$var/global passthrough.
+  [/^(?:line-height|line-h):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": s === "none" ? "1" : s === "normal" ? "normal" : (resolveThemeVariable(theme, "line-height", s) ?? h.bracket.cssvar.global.number.rem(s)) }), { autocomplete: "(line-height|line-h):$line-height" }],
   ["line-clamp:none", { "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" }],
   [/^line-clamp:(\d+)$/, ([, v]) => ({ "-webkit-line-clamp": v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
 

@@ -438,7 +438,7 @@
 | `text-decoration-color:` / `decoration-color:` / `decoration:`(color) | `text-decoration-color: <值>` | 整套颜色语法(复用 colorHandler);`decoration:` 上枚举优先于颜色 |
 | `text-decoration-thickness:` / `decoration-thickness:` / `decoration:` | `text-decoration-thickness: <值>` | `auto`/`from-font`(也可走 `decoration:`)/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `text-underline-offset:` / `underline-offset:` | `text-underline-offset: <值>` | `auto`/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
-| `leading:tight` / `none` / `1x` / `[1.4]` | `line-height: <值>` | 主题 key → var、`none` → `1`、否则 raw |
+| `line-height:` / `line-h:` | `line-height: <值>` | 主题 key → var、`none`→`1`、`normal`→`normal`、裸数字保持无单位(`<number>`)、`<length>`/`<percentage>`/`[…]`/`$var`/全局透传 |
 | `line-clamp:3` / `none` | `-webkit-line-clamp` 固定组 | |
 | `list:inside` / `outside` | `list-style-position: <值>` | |
 | `list-type:disc` / `zero` / … | `list-style-type: <值>` | `zero` → `decimal-leading-zero` |
