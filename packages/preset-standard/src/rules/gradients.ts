@@ -34,21 +34,24 @@ function resolveModifier(modifier?: string): string {
 }
 
 const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
+/** `<number>` (→ deg) or `<number><deg|grad|rad|turn>` (as-is). */
+const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
 
-/** A linear/conic position = `<angle>` (digits), arbitrary `[…]`, or `to-<side-or-corner>`. Anything else is an interpolation keyword. */
+/** A linear/conic position = `<angle>` (number, optional unit), arbitrary `[…]`, or `to-<side-or-corner>`. Anything else is an interpolation keyword. */
 function isLinearPosition(pos: string): boolean {
-  return pos[0] === "[" || /^\d+$/.test(pos) || pos.startsWith("to-");
+  return pos[0] === "[" || ANGLE_RE.test(pos) || pos.startsWith("to-");
 }
 /** A radial position = shape/size keyword, `at-<position>`, or arbitrary `[…]`. Anything else is an interpolation keyword. */
 function isRadialPosition(pos: string): boolean {
   return pos[0] === "[" || pos.startsWith("at-") || RADIAL_SHAPE_SIZE.has(pos);
 }
 
-/** linear/conic position value: `45`→`45deg`, `[…]`→arbitrary `<angle>`, `to-<side>`→`to <side-or-corner>`, empty→default. */
+/** linear/conic position value: `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary `<angle>`, `to-<side>`→`to <side-or-corner>`, empty→default. */
 function resolveGradientPosition(pos?: string): string {
   if (!pos) return "";
   if (pos[0] === "[") return h.bracket(pos) ?? "";
-  if (/^\d+$/.test(pos)) return `${pos}deg`;
+  const angle = pos.match(ANGLE_RE);
+  if (angle) return angle[2] ? pos : `${pos}deg`;
   if (pos.startsWith("to-")) return `to ${placementMap[pos.slice(3)] ?? pos.slice(3).replace(/-/g, " ")}`;
   return "";
 }
@@ -84,7 +87,7 @@ export const gradients: Rule<Theme>[] = [
   //   bg-radial:circle · bg-radial:at-center · bg-linear:45/oklch
   //   A bare value that is NOT a position is an interpolation keyword — no leading `/` needed: bg-linear:longer · bg-linear:oklch
   [
-    /^bg-(linear|radial|conic)(?::(\d+|\[.+?\]|[a-z][a-z-]*)?(?:\/(.+))?)?$/,
+    /^bg-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z-]*)?(?:\/(.+))?)?$/,
     (([, type, pos, mod]: string[]) => {
       const isRadial = type === "radial";
       const isPos = isRadial ? isRadialPosition : isLinearPosition;
