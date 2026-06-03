@@ -1,5 +1,5 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, placementMap, resolveColor } from "../helpers";
+import { defineProperty, h, placementMap, resolveColor, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -92,13 +92,16 @@ function resolveConicPosition(pos?: string): string {
 }
 
 function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
-  // `bg-from-50%` → a position, not a color.
+  // bare percentage (`bg-from:50%`) → a stop position, not a color.
   const asPos = h.bracket.cssvar.percent(raw);
   if (raw.endsWith("%") || (asPos != null && /^\d/.test(raw) && raw.includes("%"))) {
     return [{ [`--T-gradient-${pos}-position`]: asPos }, ...gradientProps];
   }
-  const color = resolveColor(raw, theme);
-  if (!color) return;
+  // color, with optional `/NN` opacity → color-mix (same grammar as colorHandler).
+  const [colorPart, opacity] = splitOpacity(raw);
+  const resolved = resolveColor(colorPart, theme);
+  if (!resolved) return;
+  const color = opacity != null && /^\d{1,3}$/.test(opacity) ? `color-mix(in oklab, ${resolved} ${Math.min(100, Number(opacity))}%, transparent)` : resolved;
   const css: Record<string, string> = { [`--T-gradient-${pos}`]: color };
   if (pos === "from" || pos === "to") css["--T-gradient-stops"] = STOPS;
   else if (pos === "via") {

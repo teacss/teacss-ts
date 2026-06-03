@@ -146,13 +146,31 @@ describe("bg-radial — every scenario", () => {
   assertRule("bg-radial:/longer", "");
 });
 
-describe("gradient color stops", () => {
+describe("bg-from — every scenario", () => {
+  // ── color stop: full color grammar (sets --T-gradient-from + the stops chain) ──
+  // palette name-NN → var
   assertRule("bg-from:red-09", `.bg-from\\:red-09{--T-gradient-from:var(--color-red-09);--T-gradient-stops:${STOPS};}`);
-  assertRule("bg-to:[#abc]", `.bg-to\\:\\[\\#abc\\]{--T-gradient-to:#abc;--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:slate-12", `.bg-from\\:slate-12{--T-gradient-from:var(--color-slate-12);--T-gradient-stops:${STOPS};}`);
+  // named / keyword / hex / current / css-var
+  assertRule("bg-from:red", `.bg-from\\:red{--T-gradient-from:red;--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:transparent", `.bg-from\\:transparent{--T-gradient-from:transparent;--T-gradient-stops:${STOPS};}`);
   assertRule("bg-from:current", `.bg-from\\:current{--T-gradient-from:currentColor;--T-gradient-stops:${STOPS};}`);
-  assertRule("bg-via:blue-09", `.bg-via\\:blue-09{--T-gradient-via:var(--color-blue-09);--T-gradient-via-stops:${VIA_STOPS};--T-gradient-stops:var(--T-gradient-via-stops);}`);
+  assertRule("bg-from:[#abc]", `.bg-from\\:\\[\\#abc\\]{--T-gradient-from:#abc;--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:$x", `.bg-from\\:\\$x{--T-gradient-from:var(--x);--T-gradient-stops:${STOPS};}`);
+  // `/NN` opacity → color-mix
+  assertRule("bg-from:red-09/50", `.bg-from\\:red-09\\/50{--T-gradient-from:color-mix(in oklab, var(--color-red-09) 50%, transparent);--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:current/50", `.bg-from\\:current\\/50{--T-gradient-from:color-mix(in oklab, currentColor 50%, transparent);--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:[#abc]/30", `.bg-from\\:\\[\\#abc\\]\\/30{--T-gradient-from:color-mix(in oklab, #abc 30%, transparent);--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:$x/50", `.bg-from\\:\\$x\\/50{--T-gradient-from:color-mix(in oklab, var(--x) 50%, transparent);--T-gradient-stops:${STOPS};}`);
+  // invalid palette reference → no output
+  assertRule("bg-from:red-13", "");
+
+  // ── stop position: bare `%` (shortcut) or the explicit `bg-from-position:` prefix ──
+  assertRule("bg-from:50%", ".bg-from\\:50\\%{--T-gradient-from-position:50%;}");
+  assertRule("bg-from-position:20%", ".bg-from-position\\:20\\%{--T-gradient-from-position:20%;}");
 });
 
-describe("gradient stop position", () => {
-  assertRule("bg-from-position:20%", ".bg-from-position\\:20\\%{--T-gradient-from-position:20%;}");
+describe("bg-via / bg-to (shared color-stop grammar)", () => {
+  assertRule("bg-to:[#abc]", `.bg-to\\:\\[\\#abc\\]{--T-gradient-to:#abc;--T-gradient-stops:${STOPS};}`);
+  assertRule("bg-via:blue-09", `.bg-via\\:blue-09{--T-gradient-via:var(--color-blue-09);--T-gradient-via-stops:${VIA_STOPS};--T-gradient-stops:var(--T-gradient-via-stops);}`);
 });
