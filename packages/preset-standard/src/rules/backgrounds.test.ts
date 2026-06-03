@@ -109,9 +109,13 @@ describe("background-repeat (bg-repeat)", () => {
   assertRule("bg-repeat:inherit", ".bg-repeat\\:inherit{background-repeat:inherit;}");
 });
 
-describe("background-image", () => {
+describe("background-image (bg-image)", () => {
+  // W3C `none | <image>`; images (url / gradient / image-set) are arbitrary `[…]`; `$var`/globals via fallback
   assertRule("bg-image:none", ".bg-image\\:none{background-image:none;}");
   assertRule("bg-image:[url(x.png)]", ".bg-image\\:\\[url\\(x\\.png\\)\\]{background-image:url(x.png);}");
+  assertRule("bg-image:[linear-gradient(red,blue)]", ".bg-image\\:\\[linear-gradient\\(red\\,blue\\)\\]{background-image:linear-gradient(red,blue);}");
+  assertRule("bg-image:$x", ".bg-image\\:\\$x{background-image:var(--x);}");
+  assertRule("bg-image:inherit", ".bg-image\\:inherit{background-image:inherit;}");
 });
 
 describe("background-attachment / blend-mode", () => {
