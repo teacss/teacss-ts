@@ -25,18 +25,21 @@ describe("background-color (bg-color / bg)", () => {
   // `current` is the shorthand alias for the CSS `currentColor` keyword
   assertRule("bg:current", ".bg\\:current{background-color:currentColor;}");
   assertRule("bg:current/50", ".bg\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
-  // css-var shorthand `$x` -> var(--x)
-  assertRule("bg:$x", ".bg\\:\\$x{background-color:var(--x);}");
-  assertRule("bg:$x,red", ".bg\\:\\$x\\,red{background-color:var(--x, red);}");
-  assertRule("bg:$x/50", ".bg\\:\\$x\\/50{background-color:color-mix(in oklab, var(--x) 50%, transparent);}");
   // hex passes through; the `#` in the class name is escaped
   assertRule("bg:#fff", ".bg\\:\\#fff{background-color:#fff;}");
   // opacity after a palette color
   assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
   // invalid palette reference: `red` is a known family but step 13 is absent → no output
   assertRule("bg:red-13", "");
-  // arbitrary color spaces (underscore → space)
-  assertRule("bg:[lab(50%_40_59.5)]", ".bg\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
+  // ── `bg:` dispatches only format-unambiguous values; css-var (`$x`) and arbitrary (`[…]`)
+  //    are ambiguous (color vs position) → no output. Use the explicit bg-color:/bg-position:.
+  assertRule("bg:$x", "");
+  assertRule("bg:$x/50", "");
+  assertRule("bg:[lab(50%_40_59.5)]", "");
+  assertRule("bg-color:$x", ".bg-color\\:\\$x{background-color:var(--x);}");
+  assertRule("bg-color:$x,red", ".bg-color\\:\\$x\\,red{background-color:var(--x, red);}");
+  assertRule("bg-color:$x/50", ".bg-color\\:\\$x\\/50{background-color:color-mix(in oklab, var(--x) 50%, transparent);}");
+  assertRule("bg-color:[lab(50%_40_59.5)]", ".bg-color\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
 });
 
 describe("background-position (bg-position / bg)", () => {
