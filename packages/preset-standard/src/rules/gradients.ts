@@ -92,12 +92,13 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 }
 
 export const gradients: Rule<Theme>[] = [
-  // `bg-(linear|radial|conic)` is the key; value after `:` is the angle/direction, optionally with `/<interpolation>`.
+  // `bg-(linear|radial|conic)` is the key; value after `:` is `<position>` optionally followed by `/<interpolation>`.
   //   bg-linear (bare/default) · bg-linear:45 (deg) · bg-linear:[0.5turn] (arbitrary <angle>) · bg-linear:to-top-right
   //   bg-radial:circle · bg-radial:at-center · bg-linear:45/oklch
-  //   A bare value that is NOT a position is an interpolation keyword — no leading `/` needed: bg-linear:longer · bg-linear:oklch
+  //   `/` is strictly a position→interpolation separator. Interpolation-only is written bare (the value is then an
+  //   interpolation keyword by format): bg-linear:oklch · bg-linear:longer · bg-linear:srgb-linear. There is no leading-`/` form.
   [
-    /^bg-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z-]*)?(?:\/(.+))?)?$/,
+    /^bg-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?)?$/,
     (([, type, pos, mod]: string[]) => {
       const isRadial = type === "radial";
       const isPos = isRadial ? isRadialPosition : isLinearPosition;
