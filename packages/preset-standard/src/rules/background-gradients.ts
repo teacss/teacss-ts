@@ -59,17 +59,13 @@ const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest
 /** `<number>` (→ deg) or `<number><deg|grad|rad|turn>` (as-is). */
 const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
 
-/** A linear position = `<angle>` (number, optional unit) or arbitrary `[…]`. Anything else is an interpolation keyword. (`to <side-or-corner>` uses `bg-linear-to:`.) */
-function isLinearPosition(pos: string): boolean {
+/** An angle geometry (linear & conic) = `<angle>` (number, optional unit) or arbitrary `[…]`. Anything else is an interpolation keyword. (Direction uses `bg-linear-to:`; position uses `bg-(radial|conic)-at:`.) */
+function isAnglePosition(pos: string): boolean {
   return pos[0] === "[" || ANGLE_RE.test(pos);
 }
-/** A radial position = shape/size keyword or arbitrary `[…]`. Anything else is an interpolation keyword. (`at <position>` uses `bg-radial-at:`.) */
+/** A radial geometry = shape/size keyword or arbitrary `[…]`. Anything else is an interpolation keyword. (`at <position>` uses `bg-radial-at:`.) */
 function isRadialPosition(pos: string): boolean {
   return pos[0] === "[" || RADIAL_SHAPE_SIZE.has(pos);
-}
-/** A conic position = `<angle>` (number, optional unit) or arbitrary `[…]`. Anything else is an interpolation keyword. (`at <position>` uses `bg-conic-at:`.) */
-function isConicPosition(pos: string): boolean {
-  return pos[0] === "[" || ANGLE_RE.test(pos);
 }
 
 /** `bg-linear-to:<side>` / `bg-(radial|conic)-at:<pos>` → `<kw> <placement>` (placement keyword → spaced, arbitrary `[…]`, `$var`). */
@@ -77,28 +73,19 @@ function resolveDirective(kw: string, val: string): string {
   return `${kw} ${h.bracket.cssvar(val) ?? placementMap[val] ?? val.replace(/-/g, " ")}`;
 }
 
-/** linear position value: `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary `<angle>`, empty→default. (`to <side>` uses `bg-linear-to:`.) */
-function resolveGradientPosition(pos?: string): string {
-  if (!pos) return "";
+/** angle geometry value (linear & conic): `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary (verbatim). `from` prefixes the conic `from <angle>`. */
+function resolveAngle(pos: string, from: boolean): string {
   if (pos[0] === "[") return h.bracket(pos) ?? "";
   const angle = pos.match(ANGLE_RE);
-  if (angle) return angle[2] ? pos : `${pos}deg`;
-  return "";
-}
-
-/** conic position value: `45`→`from 45deg`, `0.5turn`→`from 0.5turn`, `[…]`→arbitrary, empty→default. */
-function resolveConicPosition(pos?: string): string {
-  if (!pos) return "";
-  if (pos[0] === "[") return h.bracket(pos) ?? "";
-  const angle = pos.match(ANGLE_RE);
-  if (angle) return `from ${angle[2] ? pos : `${pos}deg`}`;
-  return "";
+  if (!angle) return "";
+  const deg = angle[2] ? pos : `${pos}deg`;
+  return from ? `from ${deg}` : deg;
 }
 
 function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   // bare percentage (`bg-from:50%`) → a stop position, not a color.
   const asPos = h.bracket.cssvar.percent(raw);
-  if (raw.endsWith("%") || (asPos != null && /^\d/.test(raw) && raw.includes("%"))) {
+  if (asPos != null && raw.endsWith("%")) {
     return [{ [`--T-gradient-${pos}-position`]: asPos }, ...gradientProps];
   }
   // color, with optional `/NN` opacity → color-mix (same grammar as colorHandler).
@@ -150,7 +137,7 @@ export const gradients: Rule<Theme>[] = [
     (([, type, pos, mod]: string[]) => {
       const css: Record<string, string> = {};
       if (pos != null) {
-        const isPos = type === "radial" ? isRadialPosition : type === "conic" ? isConicPosition : isLinearPosition;
+        const isPos = type === "radial" ? isRadialPosition : isAnglePosition;
         if (!isPos(pos)) {
           // bare value that isn't a geometry token (e.g. `oklch`, `longer`) IS the interpolation
           css["--T-gradient-interp"] = resolveModifier(pos);
@@ -159,7 +146,7 @@ export const gradients: Rule<Theme>[] = [
           else if (RADIAL_SHAPE.has(pos)) css["--T-gradient-shape"] = pos;
           else css["--T-gradient-size"] = pos; // size keyword
         } else {
-          css["--T-gradient-position"] = type === "conic" ? resolveConicPosition(pos) : resolveGradientPosition(pos);
+          css["--T-gradient-position"] = resolveAngle(pos, type === "conic");
         }
       }
       if (mod != null) css["--T-gradient-interp"] = resolveModifier(mod);
