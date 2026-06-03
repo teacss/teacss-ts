@@ -155,18 +155,17 @@ describe("spacing / wrapping / misc", () => {
   assertRule("font-feature:[liga]", ".font-feature\\:\\[liga\\]{font-feature-settings:liga;}");
 });
 
-describe("overflow-wrap (overflow-wrap / wrap)", () => {
-  // W3C `normal | break-word | anywhere`; `break`→break-word abbrev; both prefixes + arbitrary/$var/global
+describe("overflow-wrap (full name only — no abbrev)", () => {
+  // W3C `normal | break-word | anywhere`; `break`→break-word value abbrev; arbitrary/$var/global
   assertRule("overflow-wrap:normal", ".overflow-wrap\\:normal{overflow-wrap:normal;}");
   assertRule("overflow-wrap:break-word", ".overflow-wrap\\:break-word{overflow-wrap:break-word;}");
+  assertRule("overflow-wrap:break", ".overflow-wrap\\:break{overflow-wrap:break-word;}"); // `break` value abbrev → break-word
   assertRule("overflow-wrap:anywhere", ".overflow-wrap\\:anywhere{overflow-wrap:anywhere;}");
-  assertRule("wrap:normal", ".wrap\\:normal{overflow-wrap:normal;}");
-  assertRule("wrap:break-word", ".wrap\\:break-word{overflow-wrap:break-word;}");
-  assertRule("wrap:break", ".wrap\\:break{overflow-wrap:break-word;}"); // `break` abbrev → break-word
-  assertRule("wrap:anywhere", ".wrap\\:anywhere{overflow-wrap:anywhere;}");
   assertRule("overflow-wrap:[anywhere]", ".overflow-wrap\\:\\[anywhere\\]{overflow-wrap:anywhere;}");
-  assertRule("wrap:$x", ".wrap\\:\\$x{overflow-wrap:var(--x);}");
+  assertRule("overflow-wrap:$x", ".overflow-wrap\\:\\$x{overflow-wrap:var(--x);}");
   assertRule("overflow-wrap:inherit", ".overflow-wrap\\:inherit{overflow-wrap:inherit;}");
+  // abbrev removed
+  assertRule("wrap:normal", "");
 });
 
 describe("W3C: global keywords + values", () => {
