@@ -466,7 +466,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-position:` / `bg:`(关键字) | `background-position: <值>` | 全称 `bg-position:`;关键字/组合(`top-left`→`top left`);`bg:center` 走重载(关键字优先于颜色);`<length-percentage>`(裸值)/`[…]`/`$var`/全局走 `bg-position:` |
+| `bg-position:` / `bg:`(关键字·`<length-percentage>`) | `background-position: <值>` | 全称 `bg-position:`;关键字/组合(`top-left`→`top left`);`bg:` 重载按格式分派:关键字与带单位的 `<length-percentage>`(`bg:50%`)→ 位置;`[…]`/`$var`/全局走 `bg-position:` |
 | `bg-origin:` | `background-origin: <值>` | W3C `border-box`/`padding-box`/`content-box`;`border`/`padding`/`content` 缩写(boxMap);`[…]`/`$var`/全局走兜底 |
 | `bg-clip:border` / `text` | `background-clip: *-box` / `text` | |
 | `bg-repeat:x` / `y` / `both` / `none` / `space` / `round` | `background-repeat: <值>` | `x` → `repeat-x`、`none` → `no-repeat`、`both` → `repeat` |
@@ -475,7 +475,7 @@
 | `bg-blend:multiply` … | `background-blend-mode: <值>` | |
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size: <值>` | `full` → `100%` |
 
-`bg:` 是重载前缀:位置关键字(`bg:center` 等)静态优先 → `background-position`,其余走颜色兜底 → `background-color`(类比 `text:`)。因为重载有歧义,`bg:` **不处理全局关键字**(`bg:inherit` 无输出);全局、位置的 `<length-percentage>`/`[…]` 都用显式 `bg-color:`/`bg-position:`。`bg:<color>` 背景色见 [Colors](#colors)。
+`bg:` 是重载前缀,按值的格式分派:位置关键字(`bg:center` 等)与 `<length-percentage>`(`bg:50%`/`bg:10px`,带单位)→ `background-position`;颜色(调色板/命名/hex/`current`)→ `background-color`(类比 `text:`)。歧义的值不处理:`bg:` **不处理全局关键字**(`bg:inherit` 无输出),全局与位置的 `[…]` 用显式 `bg-color:`/`bg-position:`。`bg:<color>` 背景色见 [Colors](#colors)。
 
 ### 背景渐变
 
