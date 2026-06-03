@@ -243,3 +243,15 @@ describe("bg-via-position — every scenario", () => {
   assertRule("bg-via-position:[calc(50%-1rem)]", ".bg-via-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-gradient-via-position:calc(50% - 1rem);}");
   assertRule("bg-via-position:$x", ".bg-via-position\\:\\$x{--T-gradient-via-position:var(--x);}");
 });
+
+describe("bg-to-position — every scenario", () => {
+  // explicit stop position; W3C `<length-percentage>`
+  assertRule("bg-to-position:80%", ".bg-to-position\\:80\\%{--T-gradient-to-position:80%;}");
+  assertRule("bg-to-position:0%", ".bg-to-position\\:0\\%{--T-gradient-to-position:0%;}");
+  assertRule("bg-to-position:100%", ".bg-to-position\\:100\\%{--T-gradient-to-position:100%;}");
+  assertRule("bg-to-position:90", ".bg-to-position\\:90{--T-gradient-to-position:90%;}");
+  assertRule("bg-to-position:-10%", ".bg-to-position\\:-10\\%{--T-gradient-to-position:-10%;}");
+  assertRule("bg-to-position:[10px]", ".bg-to-position\\:\\[10px\\]{--T-gradient-to-position:10px;}");
+  assertRule("bg-to-position:[calc(50%-1rem)]", ".bg-to-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-gradient-to-position:calc(50% - 1rem);}");
+  assertRule("bg-to-position:$x", ".bg-to-position\\:\\$x{--T-gradient-to-position:var(--x);}");
+});
