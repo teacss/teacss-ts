@@ -13,13 +13,13 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量 |
+| `color:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color:` 全称,`text:<color>` 为缩写 |
 | `bg:blue-09` | `background-color: var(--color-blue-09)` | `bg:` → `background-color` |
-| `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
-| `text:current` | `color: currentColor` | `current` 简写 |
-| `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
-| `text:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
-| `text:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
+| `color:#fff` / `bg:rgb(...)` / `color:transparent` | 原值 | 裸值透传 |
+| `color:current` | `color: currentColor` | `current` 简写 |
+| `color:[var(--x)]` / `color:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
+| `color:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
+| `color:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
 
 所有颜色规则(`c` `bg` `accent` `caret` `text` `decoration` `fill` `stroke` `border-color` …)共用此语法。
 
@@ -46,7 +46,7 @@
 | `accent:$x` | `accent-color: var(--x)` | css-var(`$x,fallback` → `var(--x, fallback)`) |
 | `accent:blue-09/50` | `accent-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)` | `/NN` 透明度 |
 
-复用 `colorHandler`,继承整套颜色语法(同 `text:`/`bg:`)。
+复用 `colorHandler`,继承整套颜色语法(同 `color:`/`text:`/`bg:`)。
 
 ### `caret-color:` / `caret:` → `caret-color`
 
@@ -425,7 +425,7 @@
 | `text-wrap:` / `text:`(wrap) | `text-wrap: <值>` | 短写与全称等价;`wrap`/`nowrap`/`balance`/`pretty`/`stable`(`stable` 为 L4);全称前缀另收 `[…]`/`$var`/全局 |
 | `text-overflow:` / `text:`(overflow) | `text-overflow: <值>` | 短写与全称等价;`clip`/`ellipsis`/`truncate`(→`ellipsis`);`<string>`/两值走 `[…]` 或 `$var`;全称另收全局 |
 | `text-orientation:` / `text:`(orient) | `text-orientation: <值>` | 短写与全称等价;`mixed`/`upright`/`sideways`/`sideways-right`/`use-glyph-orientation`;全称前缀另收 `[…]`/`$var`/全局 |
-| `text:red-09` / `[#abc]` / `current` / `blue-09/50` | `color: <值>` | 颜色(动态兜底,复用 colorHandler);枚举优先于颜色 |
+| `color:` / `text:`(color) | `color: <值>` | 全称 `color:` 与缩写 `text:<color>` 等价;整套颜色语法(复用 colorHandler);`text:` 上枚举优先于颜色 |
 | `text-truncate` | `overflow:hidden; text-overflow:ellipsis; white-space:nowrap` | 固定组 |
 | `text-indent:` | `text-indent: <值>` | `<length-percentage>`(数值→rem scale / `50%` / 分数 / `[2em]`)/ `hanging`·`each-line` 走 `[2em_hanging]` / `$var` / 全局 |
 

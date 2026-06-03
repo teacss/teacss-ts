@@ -31,7 +31,9 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules(["text-overflow", "text"], constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
-  // text:<color> — dynamic color fallback (palette / arbitrary / $x / current / /NN).
+  // color: `color:` (full) + `text:<color>` (abbrev). Shared color grammar (palette / arbitrary / $x / current / /NN).
+  [/^color:([^-].*)$/, colorHandler("color"), { autocomplete: "color:$colors" }],
+  // text:<color> — dynamic color fallback, runs last (after the static `text:` enums).
   [/^text:(.+)$/, colorHandler("color"), { autocomplete: "text:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
