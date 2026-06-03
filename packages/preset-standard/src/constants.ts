@@ -153,14 +153,21 @@ export const emptyCellsValues = ["show", "hide", ...globalKeywords] as const;
 // effects
 export const boxShadowSizeValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
 export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter", ...globalKeywords] as const;
-export const maskClipValues = ["border", "padding", "content", "fill", "stroke", "none", "view", ...globalKeywords] as const;
-export const maskCompositeValues = ["add", "subtract", "intersect", "exclude", ...globalKeywords] as const;
+// W3C `<geometry-box> | no-clip`; `border`/`padding`/`content`/`fill`/`stroke`/`view` are abbrevs (boxMap), `none`→`no-clip`. Globals via the dynamic fallback.
+export const maskClipValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "no-clip", "border", "padding", "content", "fill", "stroke", "view", "none"] as const;
+// W3C `add | subtract | intersect | exclude`. Globals via the dynamic fallback.
+export const maskCompositeValues = ["add", "subtract", "intersect", "exclude"] as const;
 export const maskImageValues = ["none"] as const;
-export const maskModeValues = ["alpha", "luminance", "match", ...globalKeywords] as const;
-export const maskOriginValues = ["border", "padding", "content", "fill", "stroke", "view", ...globalKeywords] as const;
-export const maskRepeatValues = ["both", "x", "y", "space", "round", "none", ...globalKeywords] as const;
-export const maskSizeValues = ["auto", "cover", "contain", "full", ...globalKeywords] as const;
-export const maskTypeValues = ["luminance", "alpha", ...globalKeywords] as const;
+// W3C `alpha | luminance | match-source`; `match`→`match-source`. Globals via the dynamic fallback.
+export const maskModeValues = ["alpha", "luminance", "match-source", "match"] as const;
+// W3C `<coord-box>`; `border`/`padding`/`content`/`fill`/`stroke`/`view` are abbrevs (boxMap). Globals via the dynamic fallback.
+export const maskOriginValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "border", "padding", "content", "fill", "stroke", "view"] as const;
+// W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`; `both`/`x`/`y`/`none` are abbrevs (repeatMap). Globals via the dynamic fallback.
+export const maskRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round", "both", "x", "y", "none"] as const;
+// W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`; `full`→`100%`. <length-percentage>/globals via the dynamic fallback.
+export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
+// W3C `luminance | alpha`. Globals via the dynamic fallback.
+export const maskTypeValues = ["luminance", "alpha"] as const;
 export const maskRadialShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-corner", "farthest-side"] as const;
 
 // filter
