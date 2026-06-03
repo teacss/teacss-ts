@@ -60,9 +60,9 @@ export const typography: Rule<Theme>[] = [
   // content-visibility: `content-visibility:` (full) + `content-vis:` (abbrev). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules(["content-visibility", "content-vis"], constants.contentVisibilityValues),
   [/^(?:content-visibility|content-vis):(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-visibility:[]" }],
-  // content: W3C keywords (normal/none/quote keywords) static; `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
+  // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
   ...makeStaticRules("content", constants.contentValues),
-  [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.cssvar.global(v) }), { autocomplete: "content:[]" }],
+  [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
   // overflow-wrap: `overflow-wrap:` (full name only). W3C `normal | break-word | anywhere`; `break`→`break-word` value abbrev; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("overflow-wrap", constants.overflowWrapValues, { valueMap: { break: "break-word" } }),

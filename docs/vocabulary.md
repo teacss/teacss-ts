@@ -458,7 +458,7 @@
 | `writing-mode:` | `writing-mode: <值>` | 仅全称;W3C `horizontal-tb`/`vertical-rl`/`vertical-lr`/`sideways-rl`/`sideways-lr`;`normal`→`horizontal-tb` 别名;`[…]`/`$var`/全局走兜底 |
 | `hyphens:` | `hyphens: <值>` | 仅全称;W3C `none`/`manual`/`auto`;`[…]`/`$var`/全局走兜底 |
 | `content-visibility:` / `content-vis:` | `content-visibility: <值>` | W3C `visible`/`auto`/`hidden`;`[…]`/`$var`/全局走兜底 |
-| `content:` | `content: <值>` | W3C `normal`/`none`/`open-quote`/`close-quote`/`no-open-quote`/`no-close-quote`;字符串/图像/计数器/`attr()` 用 `[…]`;`$var`/全局走兜底 |
+| `content:` | `content: <值>` | W3C `normal`/`none`/`open-quote`/`close-quote`/`no-open-quote`/`no-close-quote`;`empty`→`""`;字符串/图像/计数器/`attr()` 用 `[…]`;`$var`/全局走兜底 |
 | `tab:4` | `tab-size: 4` | |
 
 ## Backgrounds
