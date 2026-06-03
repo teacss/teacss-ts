@@ -24,7 +24,9 @@ export const typography: Rule<Theme>[] = [
   // text-wrap: `text-wrap:` (full) + `text:` (abbrev). Full prefix also takes globals/arbitrary.
   ...makeStaticRules(["text-wrap", "text"], constants.textWrapValues),
   [/^text-wrap:(.+)$/, ([, s]) => ({ "text-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "text-wrap:[]" }],
-  ...makeStaticRules("text", constants.textOrientationValues, { property: "text-orientation" }),
+  // text-orientation: `text-orientation:` (full) + `text:` (abbrev). Full prefix also takes globals/arbitrary.
+  ...makeStaticRules(["text-orientation", "text"], constants.textOrientationValues),
+  [/^text-orientation:(.+)$/, ([, s]) => ({ "text-orientation": h.bracket.cssvar.global(s) }), { autocomplete: "text-orientation:[]" }],
   // text-overflow: `text-overflow:` (full) + `text:` (abbrev; `truncate`→`ellipsis`). Full prefix also takes string/globals/arbitrary.
   ...makeStaticRules(["text-overflow", "text"], constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
