@@ -4,7 +4,7 @@ import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Table utilities (teasim/Master CSS "Table" group): border-collapse,
+ * Table utilities: border-collapse,
  * border-spacing (bsp, spacing scale + x/y axes), table-layout, caption-side,
  * empty-cells.
  */

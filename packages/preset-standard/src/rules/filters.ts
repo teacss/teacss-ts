@@ -4,7 +4,7 @@ import { defineProperty, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Filter utilities (teasim/Master CSS "Filter" group): blur/brightness/contrast/
+ * Filter utilities: blur/brightness/contrast/
  * grayscale/hue-rotate/invert/saturate/sepia/drop-shadow and their backdrop-*
  * counterparts. Each sub-filter writes a `--T-<name>` var and the composite
  * `filter` / `backdrop-filter` re-reads all of them, so multiple filters stack.

@@ -5,7 +5,7 @@ import { h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Transform utilities (teasim/Master CSS "Transform" group). Uses the modern
+ * Transform utilities. Uses the modern
  * individual transform properties (`translate` / `rotate` / `scale`) where
  * possible; `skew` goes through the `transform` property. Plus perspective,
  * perspective-origin, transform-origin, transform-box, transform-style,

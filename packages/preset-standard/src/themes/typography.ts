@@ -1,7 +1,6 @@
 /**
  * Typography theme scales (#15). Hyphenated group keys so the emitted CSS
  * variables read naturally (`--font-weight-5x`, `--font-size-3x`, …).
- * Source: teasim typography theme.
  */
 
 export const fontFamily = {

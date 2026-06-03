@@ -4,11 +4,10 @@ import { flexboxAlignMap, flexboxPlaceMap, gridDirectionMap, h, makeStaticRules,
 import type { Theme } from "../types";
 
 /**
- * Flexbox & Grid utilities (teasim/Master CSS "Flex" + "Grid" groups), in TeaCSS
- * colon syntax: `flex-direction:row`, `justify-c:center`, `gap:4`, `grid-columns:3`, etc.
+ * Flexbox & Grid utilities, in TeaCSS colon syntax:
+ * `flex-direction:row`, `justify-c:center`, `gap:4`, `grid-columns:3`, etc.
  *
- * Mirrors teasim's flexbox.ts semantics; teasim's bare-value `flex`→var(--ts-*)
- * convention is not ported (core value semantics only, as with sizing).
+ * Core value semantics only (as with sizing) — no bare-value `flex`→CSS-var convention.
  */
 
 // grid-template-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.

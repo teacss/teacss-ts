@@ -4,12 +4,12 @@ import { colorHandler, cornerMap, directionMap, h, makeStaticRules, notLastChild
 import type { Theme } from "../types";
 
 /**
- * Border utilities (teasim/Master CSS "Border" group): border width/color/style,
- * radius (rounded), outline-*, and divide-*. TeaCSS colon syntax.
+ * Border utilities: border width/color/style, radius (rounded), outline-*, and
+ * divide-*. TeaCSS colon syntax.
  *
  * Colors reuse the shared colorHandler; widths walk the spacing scale; radius
- * consumes theme.radius. teasim's per-direction opacity CSS-var machinery is not
- * ported (use the color `/NN` form instead).
+ * consumes theme.radius. No per-direction opacity CSS-var machinery (use the
+ * color `/NN` form instead).
  */
 
 const dirPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";

@@ -3,8 +3,7 @@ import type { Theme } from "../types";
 /**
  * Shadow scales (#15). Each entry is a list of shadow layers composed into one
  * `box-shadow` / `text-shadow`. Self-contained literal `rgb(… / α)` values (no
- * alpha-palette dependency) — translucent neutral/black, matching teasim's
- * Radix-derived shadow ramps in intent.
+ * alpha-palette dependency) — translucent neutral/black ramps.
  */
 
 export const boxShadow = {
