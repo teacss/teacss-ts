@@ -206,7 +206,22 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `mask-image`
 
 ### mask-gradients.ts
-- [ ] mask 渐变图像(`mask-linear/radial/conic-from/to` + 边缘遮罩 `mask-t/r/b/l/x/y`)
+- [ ] `mask-linear`
+- [ ] `mask-linear-from`
+- [ ] `mask-linear-to`
+- [ ] `mask-radial`
+- [ ] `mask-radial-at`
+- [ ] `mask-radial-from`
+- [ ] `mask-radial-to`
+- [ ] `mask-conic`
+- [ ] `mask-conic-from`
+- [ ] `mask-conic-to`
+- [ ] `mask-t`
+- [ ] `mask-r`
+- [ ] `mask-b`
+- [ ] `mask-l`
+- [ ] `mask-x`
+- [ ] `mask-y`
 
 ### filters.ts
 - [ ] `filter`(复合)
