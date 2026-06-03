@@ -38,7 +38,8 @@ export const typography: Rule<Theme>[] = [
   [/^list-style:(.+)$/, ([, s]) => ({ "list-style": h.bracket.cssvar(s) }), { autocomplete: "list-style:[]" }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
-  [/^tracking:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": resolveThemeVariable(theme, "letter-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "tracking:$letter-spacing" }],
+  // letter-spacing: `letter-spacing:` (full name only — no abbrev). W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
+  [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": resolveThemeVariable(theme, "letter-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "letter-spacing:$letter-spacing" }],
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": resolveThemeVariable(theme, "word-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "word-spacing:$word-spacing" }],
   ...makeStaticRules("word-break", constants.wordBreakValues, { valueMap: wordBreakMap }),
   ...makeStaticRules("white-space", constants.whiteSpaceValues),

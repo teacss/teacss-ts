@@ -95,9 +95,24 @@ describe("list-style shorthand tail (list-style:)", () => {
   assertRule("list-style:revert", "");
 });
 
+describe("letter-spacing (full name only — no abbrev)", () => {
+  // theme key → var (normal/widest/packed/1x …); W3C `normal | <length>` + globals; bare number → spacing-scale length
+  assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:var(--letter-spacing-normal);}");
+  assertRule("letter-spacing:widest", ".letter-spacing\\:widest{letter-spacing:var(--letter-spacing-widest);}");
+  assertRule("letter-spacing:packed", ".letter-spacing\\:packed{letter-spacing:var(--letter-spacing-packed);}");
+  assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
+  assertRule("letter-spacing:0.1em", ".letter-spacing\\:0\\.1em{letter-spacing:0.1em;}");
+  assertRule("letter-spacing:2px", ".letter-spacing\\:2px{letter-spacing:2px;}");
+  assertRule("letter-spacing:-0.05em", ".letter-spacing\\:-0\\.05em{letter-spacing:-0.05em;}");
+  assertRule("letter-spacing:1", ".letter-spacing\\:1{letter-spacing:calc(var(--spacing) * 1);}");
+  assertRule("letter-spacing:[0.1em]", ".letter-spacing\\:\\[0\\.1em\\]{letter-spacing:0.1em;}");
+  assertRule("letter-spacing:$x", ".letter-spacing\\:\\$x{letter-spacing:var(--x);}");
+  assertRule("letter-spacing:inherit", ".letter-spacing\\:inherit{letter-spacing:inherit;}");
+  // abbrev removed
+  assertRule("tracking:normal", "");
+});
+
 describe("spacing / wrapping / misc", () => {
-  assertRule("tracking:normal", ".tracking\\:normal{letter-spacing:var(--letter-spacing-normal);}");
-  assertRule("tracking:widest", ".tracking\\:widest{letter-spacing:var(--letter-spacing-widest);}");
   assertRule("word-spacing:1x", ".word-spacing\\:1x{word-spacing:var(--word-spacing-1x);}");
   assertRule("word-break:all", ".word-break\\:all{word-break:break-all;}");
   assertRule("white-space:nowrap", ".white-space\\:nowrap{white-space:nowrap;}");

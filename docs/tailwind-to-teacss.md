@@ -82,7 +82,7 @@
 | `font-bold` `font-medium` `font-[550]` | `font-weight:bold` `font-weight:5x` `font-weight:[550]` |
 | `italic` / `not-italic` | `italic` / `not-italic` |
 | `antialiased` / `subpixel-antialiased` | 同名关键字 |
-| `tracking-wide` / `tracking-[.1em]` | `tracking:wide` / `tracking:[.1em]` |
+| `tracking-wide` / `tracking-[.1em]` | `letter-spacing:spaced` / `letter-spacing:[.1em]` |
 | `leading-tight` / `leading-[1.4]` | `line-h:tight` / `line-h:[1.4]` |
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
