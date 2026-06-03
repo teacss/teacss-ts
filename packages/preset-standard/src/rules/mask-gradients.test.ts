@@ -24,6 +24,10 @@ describe("mask-linear (angle)", () => {
   assertRule("mask-linear:0", `.mask-linear\\:0{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * 0);}`);
   assertRule("mask-linear:45", `.mask-linear\\:45{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * 45);}`);
   assertRule("mask-linear:0.5", `.mask-linear\\:0\\.5{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * 0.5);}`);
+  // angle with an explicit unit (deg/grad/rad/turn) → as-is
+  assertRule("mask-linear:30deg", `.mask-linear\\:30deg{${BASE}${LINEAR_SETUP}--T-mask-linear-position:30deg;}`);
+  assertRule("mask-linear:0.5turn", `.mask-linear\\:0\\.5turn{${BASE}${LINEAR_SETUP}--T-mask-linear-position:0.5turn;}`);
+  assertRule("mask-linear:1.5rad", `.mask-linear\\:1\\.5rad{${BASE}${LINEAR_SETUP}--T-mask-linear-position:1.5rad;}`);
   assertRule("mask-linear:[30deg]", `.mask-linear\\:\\[30deg\\]{${BASE}${LINEAR_SETUP}--T-mask-linear-position:30deg;}`);
   assertRule("mask-linear:[0.5turn]", `.mask-linear\\:\\[0\\.5turn\\]{${BASE}${LINEAR_SETUP}--T-mask-linear-position:0.5turn;}`);
 });
@@ -80,6 +84,8 @@ describe("mask-conic (angle)", () => {
   assertRule("mask-conic", `.mask-conic{${BASE}${CONIC_SETUP}--T-mask-conic-position:;}`);
   assertRule("mask-conic:90", `.mask-conic\\:90{${BASE}${CONIC_SETUP}--T-mask-conic-position:calc(1deg * 90);}`);
   assertRule("mask-conic:0.25", `.mask-conic\\:0\\.25{${BASE}${CONIC_SETUP}--T-mask-conic-position:calc(1deg * 0.25);}`);
+  assertRule("mask-conic:90grad", `.mask-conic\\:90grad{${BASE}${CONIC_SETUP}--T-mask-conic-position:90grad;}`);
+  assertRule("mask-conic:0.25turn", `.mask-conic\\:0\\.25turn{${BASE}${CONIC_SETUP}--T-mask-conic-position:0.25turn;}`);
   assertRule("mask-conic:[0.25turn]", `.mask-conic\\:\\[0\\.25turn\\]{${BASE}${CONIC_SETUP}--T-mask-conic-position:0.25turn;}`);
 });
 

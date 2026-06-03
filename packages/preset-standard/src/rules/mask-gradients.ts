@@ -58,7 +58,9 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
         css["--T-mask-radial-size"] = h.bracket.cssvar.rem(val) ?? "";
       } else {
         css[`--T-mask-${gradient}`] = `${gradient}-gradient(var(--T-mask-${gradient}-stops, var(--T-mask-${gradient}-position)))`;
-        css[`--T-mask-${gradient}-position`] = numberResolver(val) != null ? `calc(1deg * ${h.bracket.cssvar.number(val)})` : (h.bracket.cssvar.fraction(val) ?? "");
+        // bare number → calc(1deg * n); angle with explicit unit (30deg/0.5turn) → as-is; else fraction/arbitrary.
+        css[`--T-mask-${gradient}-position`] =
+          numberResolver(val) != null ? `calc(1deg * ${h.bracket.cssvar.number(val)})` : /^[\d.]+(deg|grad|rad|turn)$/.test(val) ? val : (h.bracket.cssvar.fraction(val) ?? "");
       }
     } else {
       const prefix: Record<string, string> = { linear: "", radial: "var(--T-mask-radial-shape) var(--T-mask-radial-size) at ", conic: "from " };
