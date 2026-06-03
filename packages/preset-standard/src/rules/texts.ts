@@ -31,8 +31,8 @@ export const texts: Rule<Theme>[] = [
   ...makeStaticRules(["text-overflow", "text"], constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
-  // text:<color> — dynamic color fallback (palette / arbitrary / $x / current / /NN).
-  [/^text:(.+)$/, colorHandler("color"), { autocomplete: "text:$colors" }],
+  // color: `text-color:` (full name) + `text:` (abbrev). Dynamic color (palette / arbitrary / $x / current / /NN). On `text:` the static text-* enums win first; color is the last fallback.
+  [/^(?:text-color|text):(.+)$/, colorHandler("color"), { autocomplete: "text-color:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
   // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev) + `decoration:` (overloaded family abbrev) ──

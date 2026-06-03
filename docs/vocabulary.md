@@ -13,7 +13,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 走 `text:<color>` |
+| `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 全称 `text-color:`、缩写 `text:` |
 | `bg:blue-09` | `background-color: var(--color-blue-09)` | `bg:` → `background-color` |
 | `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
 | `text:current` | `color: currentColor` | `current` 简写 |
@@ -425,7 +425,7 @@
 | `text-wrap:` / `text:`(wrap) | `text-wrap: <值>` | 短写与全称等价;`wrap`/`nowrap`/`balance`/`pretty`/`stable`(`stable` 为 L4);全称前缀另收 `[…]`/`$var`/全局 |
 | `text-overflow:` / `text:`(overflow) | `text-overflow: <值>` | 短写与全称等价;`clip`/`ellipsis`/`truncate`(→`ellipsis`);`<string>`/两值走 `[…]` 或 `$var`;全称另收全局 |
 | `text-orientation:` / `text:`(orient) | `text-orientation: <值>` | 短写与全称等价;`mixed`/`upright`/`sideways`/`sideways-right`/`use-glyph-orientation`;全称前缀另收 `[…]`/`$var`/全局 |
-| `text:red-09` / `[#abc]` / `current` / `blue-09/50` | `color: <值>` | `color` 走 `text:<color>`(动态兜底,复用 colorHandler);`text:` 上枚举优先于颜色 |
+| `text-color:` / `text:`(color) | `color: <值>` | 全称 `text-color:` + 缩写 `text:`(动态兜底,复用 colorHandler);`text:` 上枚举优先于颜色;`red-09`/`[#abc]`/`current`/`blue-09/50` |
 | `text-truncate` | `overflow:hidden; text-overflow:ellipsis; white-space:nowrap` | 固定组 |
 | `text-indent:` | `text-indent: <值>` | `<length-percentage>`(数值→rem scale / `50%` / 分数 / `[2em]`)/ `hanging`·`each-line` 走 `[2em_hanging]` / `$var` / 全局 |
 
