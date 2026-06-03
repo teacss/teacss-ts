@@ -14,10 +14,10 @@ import type { Theme } from "../types";
  * `bg:inherit` stays background-color. Gradients are a separate follow-up.
  */
 export const backgrounds: Rule<Theme>[] = [
-  // background-color: `background-color:` (full) + `bg-color:` / `bg:` (abbrevs). Palette / arbitrary / $x / current / /NN opacity / globals.
+  // background-color: `bg-color:` (full) + `bg:` (abbrev). `bg` replaces `background` across this group — no spelled-out `background-*` prefixes.
   // `bg:` is overloaded: the static `bg:` position keywords below win first; color is the dynamic fallback.
-  [/^(?:background-color|bg-color|bg):([^-].*)$/, colorHandler("background-color"), { autocomplete: "background-color:$colors" }],
-  ...makeStaticRules(["background-position", "bg-position"], constants.backgroundPositionValues, { valueMap: placementMap }),
+  [/^(?:bg-color|bg):([^-].*)$/, colorHandler("background-color"), { autocomplete: "bg-color:$colors" }],
+  ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
   // `bg:` position keywords (no globals — `bg:inherit` stays background-color; use `bg-position:` for global/length/arbitrary).
   ...makeStaticRules("bg", constants.placementKeywords, { property: "background-position", valueMap: placementMap }),
   ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
@@ -29,8 +29,8 @@ export const backgrounds: Rule<Theme>[] = [
   ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
 
   // Arbitrary-value / css-var fallbacks.
-  // background-position: `background-position:` (full) + `bg-position:` (abbrev). Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
-  [/^(?:background-position|bg-position):(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "background-position:[]" }],
+  // background-position: `bg-position:` (full) + `bg:` (keyword overload). Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
+  [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-position:[]" }],
   [/^bg-image:(.+)$/, ([, s]) => ({ "background-image": h.bracket.cssvar.global(s) }), { autocomplete: "bg-image:[]" }],
   [/^bg-size:(.+)$/, ([, s]) => ({ "background-size": h.bracket.cssvar.global(s) }), { autocomplete: "bg-size:[]" }],
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],

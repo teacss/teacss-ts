@@ -1,23 +1,18 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("background-color (background-color / bg-color / bg)", () => {
-  // full `background-color:` + `bg-color:` abbrev — parity with the `bg:` abbrev across the color grammar
-  assertRule("background-color:red-06", ".background-color\\:red-06{background-color:var(--color-red-06);}");
+describe("background-color (bg-color / bg)", () => {
+  // `bg-color:` full form + `bg:` abbrev — `bg` replaces `background` (no spelled-out background-color:)
   assertRule("bg-color:red-06", ".bg-color\\:red-06{background-color:var(--color-red-06);}");
   assertRule("bg-color:current", ".bg-color\\:current{background-color:currentColor;}");
   assertRule("bg-color:[#abc]", ".bg-color\\:\\[\\#abc\\]{background-color:#abc;}");
+  assertRule("bg-color:red-06/50", ".bg-color\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
   assertRule("bg-color:inherit", ".bg-color\\:inherit{background-color:inherit;}");
+  assertRule("bg-color:red-13", ""); // invalid palette step → no output
   // `bg:inherit` stays background-color (globals not in the `bg:` position keyword set)
   assertRule("bg:inherit", ".bg\\:inherit{background-color:inherit;}");
-  assertRule("background-color:red", ".background-color\\:red{background-color:red;}");
-  assertRule("background-color:current", ".background-color\\:current{background-color:currentColor;}");
-  assertRule("background-color:transparent", ".background-color\\:transparent{background-color:transparent;}");
-  assertRule("background-color:[#abc]", ".background-color\\:\\[\\#abc\\]{background-color:#abc;}");
-  assertRule("background-color:$x", ".background-color\\:\\$x{background-color:var(--x);}");
-  assertRule("background-color:red-06/50", ".background-color\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
-  assertRule("background-color:inherit", ".background-color\\:inherit{background-color:inherit;}");
-  assertRule("background-color:red-13", ""); // invalid palette step → no output
+  // spelled-out `background-color:` is not a prefix in this group
+  assertRule("background-color:red-06", "");
   // palette: name-NN -> var(--color-name-NN)
   assertRule("bg:red-06", ".bg\\:red-06{background-color:var(--color-red-06);}");
   assertRule("bg:slate-12", ".bg\\:slate-12{background-color:var(--color-slate-12);}");
@@ -42,21 +37,21 @@ describe("background-color (background-color / bg-color / bg)", () => {
   assertRule("bg:[lab(50%_40_59.5)]", ".bg\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
 });
 
-describe("background-position (background-position / bg-position / bg)", () => {
-  // keywords + combos (placementMap) on all three prefixes; `bg:` is overloaded (keyword → position, color → background-color)
+describe("background-position (bg-position / bg)", () => {
+  // keywords + combos (placementMap); `bg:` is overloaded (keyword → position, color → background-color)
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");
-  assertRule("background-position:center", ".background-position\\:center{background-position:center;}");
-  assertRule("background-position:top-left", ".background-position\\:top-left{background-position:top left;}");
   assertRule("bg:center", ".bg\\:center{background-position:center;}");
   assertRule("bg:top", ".bg\\:top{background-position:top;}");
   assertRule("bg:top-left", ".bg\\:top-left{background-position:top left;}");
-  // <length-percentage> + arbitrary/$var/global
-  assertRule("background-position:50%", ".background-position\\:50\\%{background-position:50%;}");
-  assertRule("background-position:10px", ".background-position\\:10px{background-position:10px;}");
+  // <length-percentage> + arbitrary/$var/global via bg-position:
+  assertRule("bg-position:50%", ".bg-position\\:50\\%{background-position:50%;}");
+  assertRule("bg-position:10px", ".bg-position\\:10px{background-position:10px;}");
   assertRule("bg-position:[10px_20px]", ".bg-position\\:\\[10px_20px\\]{background-position:10px 20px;}");
-  assertRule("background-position:$x", ".background-position\\:\\$x{background-position:var(--x);}");
-  assertRule("background-position:inherit", ".background-position\\:inherit{background-position:inherit;}");
+  assertRule("bg-position:$x", ".bg-position\\:\\$x{background-position:var(--x);}");
+  assertRule("bg-position:inherit", ".bg-position\\:inherit{background-position:inherit;}");
+  // spelled-out `background-position:` is not a prefix in this group
+  assertRule("background-position:center", "");
 });
 
 describe("background-origin / clip", () => {
