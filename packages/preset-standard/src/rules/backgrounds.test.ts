@@ -74,8 +74,17 @@ describe("background-origin (bg-origin)", () => {
 });
 
 describe("background-clip (bg-clip)", () => {
-  assertRule("bg-clip:border", ".bg-clip\\:border{background-clip:border-box;}");
+  // W3C literal `border-box | padding-box | content-box | text` + `border`/`padding`/`content` abbrevs (boxMap)
+  assertRule("bg-clip:border-box", ".bg-clip\\:border-box{background-clip:border-box;}");
+  assertRule("bg-clip:padding-box", ".bg-clip\\:padding-box{background-clip:padding-box;}");
+  assertRule("bg-clip:content-box", ".bg-clip\\:content-box{background-clip:content-box;}");
   assertRule("bg-clip:text", ".bg-clip\\:text{background-clip:text;}");
+  assertRule("bg-clip:border", ".bg-clip\\:border{background-clip:border-box;}");
+  assertRule("bg-clip:padding", ".bg-clip\\:padding{background-clip:padding-box;}");
+  assertRule("bg-clip:content", ".bg-clip\\:content{background-clip:content-box;}");
+  assertRule("bg-clip:[text]", ".bg-clip\\:\\[text\\]{background-clip:text;}");
+  assertRule("bg-clip:$x", ".bg-clip\\:\\$x{background-clip:var(--x);}");
+  assertRule("bg-clip:inherit", ".bg-clip\\:inherit{background-clip:inherit;}");
 });
 
 describe("background-repeat", () => {
