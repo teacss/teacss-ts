@@ -32,7 +32,10 @@ describe("bg-linear (angle / direction / interpolation)", () => {
   assertRule("bg-linear:oklch", `.bg-linear\\:oklch{--T-gradient-position:in oklch;${img}}`);
   assertRule("bg-linear:longer", `.bg-linear\\:longer{--T-gradient-position:in oklch longer hue;${img}}`);
   assertRule("bg-linear:45/oklch", `.bg-linear\\:45\\/oklch{--T-gradient-position:45deg in oklch;${img}}`);
-  assertRule("bg-linear:to-right/[in_hsl]", `.bg-linear\\:to-right\\/\\[in_hsl\\]{--T-gradient-position:to right in hsl;${img}}`);
+  // interpolation method written with dashes (no brackets); `in` is implied/optional
+  assertRule("bg-linear:to-right/in-hsl", `.bg-linear\\:to-right\\/in-hsl{--T-gradient-position:to right in hsl;${img}}`);
+  assertRule("bg-linear:/hsl-shorter", `.bg-linear\\:\\/hsl-shorter{--T-gradient-position:in hsl shorter hue;${img}}`);
+  assertRule("bg-linear:/srgb-linear", `.bg-linear\\:\\/srgb-linear{--T-gradient-position:in srgb-linear;${img}}`); // hyphenated space kept
 });
 
 describe("bg-radial (shape / size / position / interpolation)", () => {
