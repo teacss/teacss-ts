@@ -56,9 +56,20 @@ describe("background-position (bg-position / bg)", () => {
   assertRule("background-position:center", "");
 });
 
-describe("background-origin / clip", () => {
+describe("background-origin (bg-origin)", () => {
+  // W3C literal `border-box | padding-box | content-box` + `border`/`padding`/`content` abbrevs (boxMap)
+  assertRule("bg-origin:border-box", ".bg-origin\\:border-box{background-origin:border-box;}");
+  assertRule("bg-origin:padding-box", ".bg-origin\\:padding-box{background-origin:padding-box;}");
+  assertRule("bg-origin:content-box", ".bg-origin\\:content-box{background-origin:content-box;}");
   assertRule("bg-origin:border", ".bg-origin\\:border{background-origin:border-box;}");
+  assertRule("bg-origin:padding", ".bg-origin\\:padding{background-origin:padding-box;}");
   assertRule("bg-origin:content", ".bg-origin\\:content{background-origin:content-box;}");
+  assertRule("bg-origin:[content-box]", ".bg-origin\\:\\[content-box\\]{background-origin:content-box;}");
+  assertRule("bg-origin:$x", ".bg-origin\\:\\$x{background-origin:var(--x);}");
+  assertRule("bg-origin:inherit", ".bg-origin\\:inherit{background-origin:inherit;}");
+});
+
+describe("background-clip (bg-clip)", () => {
   assertRule("bg-clip:border", ".bg-clip\\:border{background-clip:border-box;}");
   assertRule("bg-clip:text", ".bg-clip\\:text{background-clip:text;}");
 });
