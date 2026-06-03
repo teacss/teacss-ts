@@ -543,16 +543,16 @@
 |---|---|---|
 | `op:50` / `opacity:50` / `op:0.5` / `op:[0.3]` | `opacity: <值>` | W3C `<number>`/`<percentage>`;裸整数=0–100 百分比刻度(`50`→`50%`)、裸小数=数字(`0.5`→`0.5`)、`%`/`[…]`/`$var`/全局透传 |
 | `mix-blend-mode:` / `mix-blend:` | `mix-blend-mode: <值>` | W3C `<blend-mode>`(16 种)+ `plus-darker`/`plus-lighter`;`[…]`/`$var`/全局走兜底 |
-| `shadow:2x` / `none` / `[…]` / `red-09` / `red-09/50` | `box-shadow: <值>` 或 `--T-shadow-color` | 主题 scale(`px`/`1x`–`6x`)层叠、`none`、`[…]`/`$var`/全局;颜色值→`--T-shadow-color`(整套颜色语法+`/NN` 透明度) |
-| `inset-shadow:1x` / `none` / `[…]` | `box-shadow: inset …` | inset 主题 scale(`none`/`px`/`1x`–`3x`,自动加 `inset`)、`[…]`/`$var`/全局 |
-| `text-shadow:2x` / `none` / `[…]` | `text-shadow: <值>` | 主题 scale(`none`/`1x`–`5x`,多层逗号连接)、`[…]`/`$var`/全局 |
-| `ring` / `ring:2` / `:[3px]` / `:$x` | `box-shadow: offset-shadow, 0 0 0 calc(<宽> + offset) var(--T-ring-color, currentColor)` | 裸=1px;`ring:<宽>`(裸数字→px、`[…]`、`$var`);含 offset 间隙合成 |
+| `shadow:2x` / `none` / `[…]` / `red-09` / `red-09/50` | `--T-shadow: <值>` + 组合 `box-shadow`(或 `--T-shadow-color`) | 主题 scale(`px`/`1x`–`6x`)层叠、`none`、`[…]`/`$var` 写入 `--T-shadow`;全局关键字直接给 `box-shadow`;颜色值→`--T-shadow-color`(整套颜色语法+`/NN` 透明度) |
+| `inset-shadow:1x` / `none` / `[…]` | `--T-inset-shadow: inset …` + 组合 `box-shadow` | inset 主题 scale(`none`/`px`/`1x`–`3x`,自带 `inset`)、`[…]`/`$var` 写入 `--T-inset-shadow`;全局→`box-shadow` |
+| `text-shadow:2x` / `none` / `[…]` | `text-shadow: <值>` | 独立属性(不组合);主题 scale(`none`/`1x`–`5x`,多层逗号连接)、`[…]`/`$var`/全局 |
+| `ring` / `ring:2` / `:[3px]` / `:$x` | `--T-ring-shadow: offset, 0 0 0 calc(<宽> + offset) var(--T-ring-color, currentColor)` + 组合 `box-shadow` | 裸=1px;`ring:<宽>`(裸数字→px、`[…]`、`$var`);含 offset 间隙 |
 | `ring-color:blue-09` | `--T-ring-color: …` | 颜色 |
-| `inset-ring` / `inset-ring:2` | inset 版 ring | |
+| `inset-ring` / `inset-ring:2` | `--T-inset-ring-shadow` + 组合 `box-shadow` | inset 版 ring |
 | `ring-offset:2` | `--T-ring-offset-width: 2px` | 环与元素间隙 |
 | `ring-offset-color:red-09` | `--T-ring-offset-color: …` | 间隙填充色 |
 
-shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 组合 + `--T-ring-*` 变量(`@property` 默认 offset 0)。
+`box-shadow` 由 `var(--T-inset-shadow, …), var(--T-inset-ring-shadow, …), var(--T-ring-shadow, …), var(--T-shadow, …)` **拼接**——`shadow`/`inset-shadow`/`ring`/`inset-ring` 各写各的层变量,因此**可同时叠加而非互相覆盖**。shadow scale 用自包含字面 rgba(不依赖透明色板);`--T-ring-*` offset `@property` 默认 0。
 
 ### mask 静态属性
 
