@@ -152,11 +152,21 @@ describe("spacing / wrapping / misc", () => {
   assertRule("tab:4", ".tab\\:4{tab-size:4;}");
   // CSS content property (arbitrary value) — `content:` no longer collides with align-content
   assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
-  // overflow-wrap + font-feature-settings
-  assertRule("wrap:normal", ".wrap\\:normal{overflow-wrap:normal;}");
-  assertRule("wrap:break", ".wrap\\:break{overflow-wrap:break-word;}");
-  assertRule("wrap:anywhere", ".wrap\\:anywhere{overflow-wrap:anywhere;}");
   assertRule("font-feature:[liga]", ".font-feature\\:\\[liga\\]{font-feature-settings:liga;}");
+});
+
+describe("overflow-wrap (overflow-wrap / wrap)", () => {
+  // W3C `normal | break-word | anywhere`; `break`→break-word abbrev; both prefixes + arbitrary/$var/global
+  assertRule("overflow-wrap:normal", ".overflow-wrap\\:normal{overflow-wrap:normal;}");
+  assertRule("overflow-wrap:break-word", ".overflow-wrap\\:break-word{overflow-wrap:break-word;}");
+  assertRule("overflow-wrap:anywhere", ".overflow-wrap\\:anywhere{overflow-wrap:anywhere;}");
+  assertRule("wrap:normal", ".wrap\\:normal{overflow-wrap:normal;}");
+  assertRule("wrap:break-word", ".wrap\\:break-word{overflow-wrap:break-word;}");
+  assertRule("wrap:break", ".wrap\\:break{overflow-wrap:break-word;}"); // `break` abbrev → break-word
+  assertRule("wrap:anywhere", ".wrap\\:anywhere{overflow-wrap:anywhere;}");
+  assertRule("overflow-wrap:[anywhere]", ".overflow-wrap\\:\\[anywhere\\]{overflow-wrap:anywhere;}");
+  assertRule("wrap:$x", ".wrap\\:\\$x{overflow-wrap:var(--x);}");
+  assertRule("overflow-wrap:inherit", ".overflow-wrap\\:inherit{overflow-wrap:inherit;}");
 });
 
 describe("W3C: global keywords + values", () => {

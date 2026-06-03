@@ -32,7 +32,8 @@ export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down", ...globalKeywords] as const;
 export const objectPositionValues = [...placementKeywords] as const;
 export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay", ...globalKeywords] as const;
-export const overflowWrapValues = ["normal", "break", "anywhere", ...globalKeywords] as const;
+// W3C `normal | break-word | anywhere`; `break` is an abbrev for `break-word` (see valueMap). Globals handled by the dynamic fallback.
+export const overflowWrapValues = ["normal", "break-word", "anywhere", "break"] as const;
 export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKeywords] as const;
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky", ...globalKeywords] as const;
 export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
