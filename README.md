@@ -147,7 +147,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-decoration-thickness`(`decoration-thickness` / `decoration:auto`)
 - [x] `text-underline-offset`(`underline-offset`)
 - [x] `line-height`(`line-h`)
-- [ ] `line-clamp`
+- [x] `line-clamp`
 - [ ] `list-style-position`(`list`)
 - [ ] `list-style-type`(`list-type`)
 - [ ] `list-style-image`(`list-image`)

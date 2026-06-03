@@ -439,7 +439,7 @@
 | `text-decoration-thickness:` / `decoration-thickness:` / `decoration:` | `text-decoration-thickness: <值>` | `auto`/`from-font`(也可走 `decoration:`)/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `text-underline-offset:` / `underline-offset:` | `text-underline-offset: <值>` | `auto`/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `line-height:` / `line-h:` | `line-height: <值>` | 主题 key → var、`none`→`1`、`normal`→`normal`、裸数字保持无单位(`<number>`)、`<length>`/`<percentage>`/`[…]`/`$var`/全局透传 |
-| `line-clamp:3` / `none` | `-webkit-line-clamp` 固定组 | |
+| `line-clamp:3` / `none` / `[5]` / `$x` | `-webkit-line-clamp` 固定组 | W3C `none`/`<integer>`;整数(或 `[n]`/`$var`)设 `-webkit-box` 截断组,`none` 复位 |
 | `list:inside` / `outside` | `list-style-position: <值>` | |
 | `list-type:disc` / `zero` / … | `list-style-type: <值>` | `zero` → `decimal-leading-zero` |
 | `list-image:[url(x.png)]` | `list-style-image: url(x.png)` | |
