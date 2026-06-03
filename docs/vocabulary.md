@@ -486,6 +486,7 @@
 | `bg-linear` / `bg-linear:45` / `bg-linear:0.5turn` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;纯数字→`deg`;带单位 `30deg`/`0.5turn`/`1.5rad`/`100grad` 原样;`[…]` 任意 |
 | `bg-linear:to-{top,bottom,left,right,top-left,…,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | `to-<方位>` → `to …`(8 个方向) |
 | `bg-radial` / `bg-radial:circle` / `:closest-side` / `:at-top-left` | `--T-gradient-position: <值> in oklab` + `background-image: radial-gradient(...)` | radial 用形状/尺寸关键字(`circle`/`ellipse`/`closest-side`/`farthest-corner`…透传)与 `at-<方位>`→`at …`;`[…]` 任意;`/<插值>` |
+| `bg-conic` / `bg-conic:90` / `:0.5turn` / `:at-center` | `--T-gradient-position: from <角度> ╱ at <位置> in oklab` + `background-image: conic-gradient(...)` | conic 角度→`from <角度>`(裸数字补 `deg`);`at-<方位>`→`at …`;`[…]` 逐字(自己写 `from`/`at`);`/<插值>` |
 | `bg-linear:oklch` / `:longer` / `:45/oklch` / `:to-right/hsl` | `… in oklch` | `/` 仅作「位置/插值」分隔符;**插值单独写时裸写**(非位置的裸值自动归插值,无 leading-`/` 形式);`in` 始终自动补(只写色彩空间,如 `hsl`→`in hsl`);连字符 `oklch-longer`→`in oklch longer hue`;带连字符/数字的色彩空间 `srgb-linear`/`display-p3`/`rec2020` 原样;`[…]` 自定义 |
 | `bg-from:red-09` / `bg-to:[#abc]` / `bg-from:current` | `--T-gradient-from/to` 色标 + stops 链 | 颜色全语法 |
 | `bg-via:blue-09` | `--T-gradient-via` + via-stops 链 | |
