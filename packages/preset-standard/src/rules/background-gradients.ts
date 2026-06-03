@@ -3,9 +3,13 @@ import { defineProperty, h, placementMap, resolveColor, splitOpacity } from "../
 import type { Theme } from "../types";
 
 /**
- * Background gradient engine (teasim "Background gradients"): `bg-linear/radial/
- * conic` set up the gradient (angle/direction as a `:`-value) with a
- * `--T-gradient-stops` chain; `bg-from/via/to` set the color stops and positions.
+ * Background gradient engine (teasim "Background gradients"). The gradient first-part is
+ * composed from independent component vars so utilities stack instead of overwriting:
+ *   bg-linear/radial/conic — geometry: angle / shape / size / interpolation
+ *                            (→ --T-gradient-position / -shape / -size / -interp)
+ *   bg-linear-to:          — linear direction          (→ --T-gradient-position: to <side>)
+ *   bg-(radial|conic)-at:  — radial/conic position      (→ --T-gradient-at: at <position>)
+ *   bg-from/via/to         — color stops + positions, assembled into the --T-gradient-stops chain
  * Mirrors teasim's `--ts-gradient-*` var system with the `--T-` prefix.
  */
 
