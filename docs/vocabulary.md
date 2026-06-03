@@ -551,10 +551,15 @@
 | `inset-ring` / `inset-ring:2` | inset 版 ring | |
 | `ring-offset:2` | `--T-ring-offset-width: 2px` | 环与元素间隙 |
 | `ring-offset-color:red-09` | `--T-ring-offset-color: …` | 间隙填充色 |
-| `mask-clip:` / `mask-origin:` / `mask-repeat:` / `mask-type:` / `mask-mode:` / `mask-size:` / `mask-position:` / `mask-composite:` / `mask-image:` | 各 mask 属性 | 字面 W3C 关键字 + 缩写 map(`border`→`*-box`、`x`→`repeat-x`、`match`→`match-source`、`full`→`100%`、`none`→`no-clip`);`size`/`position` 收 `<length-percentage>`;各属性 `[…]`/`$var`/全局走兜底;`mask-image:none`/`[…]` |
-| `mask-image:[…]` | `mask-image: …` | 任意值 |
 
 shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 组合 + `--T-ring-*` 变量(`@property` 默认 offset 0)。
+
+### mask 静态属性
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-clip:` / `mask-origin:` / `mask-repeat:` / `mask-type:` / `mask-mode:` / `mask-size:` / `mask-position:` / `mask-composite:` / `mask-image:` | 各 mask 属性 | 字面 W3C 关键字 + 缩写 map(`border`→`*-box`、`x`→`repeat-x`、`match`→`match-source`、`full`→`100%`、`none`→`no-clip`);`size`/`position` 收 `<length-percentage>`;各属性 `[…]`/`$var`/全局走兜底;`mask-image:none`/`[…]` |
+| `mask-image:[…]` | `mask-image: …` | 任意值 |
 
 ### mask 渐变图像
 

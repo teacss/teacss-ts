@@ -12,6 +12,7 @@ import { fonts } from "./fonts";
 import { interactivity } from "./interactivity";
 import { layouts } from "./layouts";
 import { maskGradients } from "./mask-gradients";
+import { masks } from "./masks";
 import { optimization } from "./optimization";
 import { scroll } from "./scroll";
 import { sizing } from "./sizing";
@@ -39,6 +40,7 @@ export const rules: Rule<Theme>[] = [
   interactivity,
   layouts,
   maskGradients,
+  masks,
   optimization,
   scroll,
   sizing,

@@ -210,6 +210,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `inset-ring`
 - [ ] `ring-offset`
 - [ ] `ring-offset-color`
+
+### masks.ts
 - [x] `mask-clip`
 - [x] `mask-origin`
 - [x] `mask-repeat`
