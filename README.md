@@ -177,7 +177,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `background-blend-mode`(`bg-blend`)
 - [x] `background-size`(`bg-size`)
 
-### gradients.ts
+### background-gradients.ts
 - [x] `bg-linear`
 - [x] `bg-radial`
 - [x] `bg-conic`
