@@ -112,8 +112,22 @@ describe("letter-spacing (full name only — no abbrev)", () => {
   assertRule("tracking:normal", "");
 });
 
-describe("spacing / wrapping / misc", () => {
+describe("word-spacing (full name only — no abbrev)", () => {
+  // W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length
+  assertRule("word-spacing:normal", ".word-spacing\\:normal{word-spacing:normal;}");
   assertRule("word-spacing:1x", ".word-spacing\\:1x{word-spacing:var(--word-spacing-1x);}");
+  assertRule("word-spacing:9x", ".word-spacing\\:9x{word-spacing:var(--word-spacing-9x);}");
+  assertRule("word-spacing:0.1em", ".word-spacing\\:0\\.1em{word-spacing:0.1em;}");
+  assertRule("word-spacing:2px", ".word-spacing\\:2px{word-spacing:2px;}");
+  assertRule("word-spacing:-0.05em", ".word-spacing\\:-0\\.05em{word-spacing:-0.05em;}");
+  assertRule("word-spacing:50%", ".word-spacing\\:50\\%{word-spacing:50%;}");
+  assertRule("word-spacing:1", ".word-spacing\\:1{word-spacing:calc(var(--spacing) * 1);}");
+  assertRule("word-spacing:[0.1em]", ".word-spacing\\:\\[0\\.1em\\]{word-spacing:0.1em;}");
+  assertRule("word-spacing:$x", ".word-spacing\\:\\$x{word-spacing:var(--x);}");
+  assertRule("word-spacing:inherit", ".word-spacing\\:inherit{word-spacing:inherit;}");
+});
+
+describe("spacing / wrapping / misc", () => {
   assertRule("word-break:all", ".word-break\\:all{word-break:break-all;}");
   assertRule("white-space:nowrap", ".white-space\\:nowrap{white-space:nowrap;}");
   assertRule("align:middle", ".align\\:middle{vertical-align:middle;}");

@@ -450,7 +450,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `letter-spacing:normal` / `widest` / `1x` | `letter-spacing: <值>` | 仅全称(无缩写);主题 key → var、裸数字→间距刻度长度、`<length>`/`[…]`/`$var`/全局透传 |
-| `word-spacing:1x` | `word-spacing: …` | 主题 key |
+| `word-spacing:normal` / `1x` | `word-spacing: <值>` | 仅全称;W3C `normal`/`<length>`/`<percentage>`;主题 key → var、裸数字→间距刻度长度、`[…]`/`$var`/全局透传 |
 | `word-break:normal` / `all` / `keep` | `word-break: <值>` | `all` → `break-all`(map) |
 | `wrap:normal` / `break` / `anywhere` | `overflow-wrap: <值>` | `break` → `break-word` |
 | `white-space:` | `white-space` | |
