@@ -208,7 +208,6 @@ export const gridDirectionMap: Record<string, string> = {
 };
 
 export const wordBreakMap: Record<string, string> = {
-  normal: "normal",
   all: "break-all",
   keep: "keep-all",
 };

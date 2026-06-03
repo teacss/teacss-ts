@@ -106,7 +106,8 @@ export const listStylePositionValues = ["inside", "outside"] as const;
 export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom", ...globalKeywords] as const;
 export const writingModeValues = ["normal", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", ...globalKeywords] as const;
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces", ...globalKeywords] as const;
-export const wordBreakValues = ["normal", "all", "keep", ...globalKeywords] as const;
+// W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`/`keep` are abbrevs (see wordBreakMap). Globals handled by the dynamic fallback.
+export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "all", "keep"] as const;
 export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const hyphensValues = ["none", "manual", "auto", ...globalKeywords] as const;
 export const contentValues = ["empty", "normal", "none"] as const;
