@@ -1,10 +1,21 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("opacity", () => {
+describe("opacity (opacity / op)", () => {
+  // W3C `<number> | <percentage>`. Integer → 0–100 percentage scale; decimal → number; both prefixes.
   assertRule("op:50", ".op\\:50{opacity:50%;}");
   assertRule("opacity:50", ".opacity\\:50{opacity:50%;}");
+  assertRule("op:0", ".op\\:0{opacity:0%;}");
+  assertRule("op:100", ".op\\:100{opacity:100%;}");
+  // decimal → number (not `0.5%`)
+  assertRule("op:0.5", ".op\\:0\\.5{opacity:0.5;}");
+  assertRule("op:.5", ".op\\:\\.5{opacity:.5;}");
+  assertRule("op:0.05", ".op\\:0\\.05{opacity:0.05;}");
+  // explicit percentage / arbitrary / $var / global
+  assertRule("op:50%", ".op\\:50\\%{opacity:50%;}");
   assertRule("op:[0.5]", ".op\\:\\[0\\.5\\]{opacity:0.5;}");
+  assertRule("opacity:$x", ".opacity\\:\\$x{opacity:var(--x);}");
+  assertRule("opacity:inherit", ".opacity\\:inherit{opacity:inherit;}");
 });
 
 describe("mix-blend-mode", () => {

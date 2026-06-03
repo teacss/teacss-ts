@@ -197,7 +197,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `divide`(`divide-x` / `divide-y` / `divide-color` / `divide-style`)
 
 ### effects.ts
-- [ ] `opacity`(`op`)
+- [x] `opacity`(`op`)
 - [ ] `mix-blend-mode`(`mix-blend`)
 - [ ] `box-shadow`(`shadow` / `inset-shadow`)
 - [ ] `text-shadow`
