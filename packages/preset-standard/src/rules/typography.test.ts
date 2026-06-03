@@ -155,8 +155,28 @@ describe("white-space (full name only — no abbrev)", () => {
   assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
 });
 
-describe("spacing / wrapping / misc", () => {
+describe("vertical-align (vertical-align / align)", () => {
+  // every W3C keyword × full prefix
+  assertRule("vertical-align:baseline", ".vertical-align\\:baseline{vertical-align:baseline;}");
+  assertRule("vertical-align:sub", ".vertical-align\\:sub{vertical-align:sub;}");
+  assertRule("vertical-align:super", ".vertical-align\\:super{vertical-align:super;}");
+  assertRule("vertical-align:text-top", ".vertical-align\\:text-top{vertical-align:text-top;}");
+  assertRule("vertical-align:text-bottom", ".vertical-align\\:text-bottom{vertical-align:text-bottom;}");
+  assertRule("vertical-align:middle", ".vertical-align\\:middle{vertical-align:middle;}");
+  assertRule("vertical-align:top", ".vertical-align\\:top{vertical-align:top;}");
+  assertRule("vertical-align:bottom", ".vertical-align\\:bottom{vertical-align:bottom;}");
+  // abbrev parity + <length>/<percentage>/arbitrary/$var/global
   assertRule("align:middle", ".align\\:middle{vertical-align:middle;}");
+  assertRule("align:baseline", ".align\\:baseline{vertical-align:baseline;}");
+  assertRule("vertical-align:10px", ".vertical-align\\:10px{vertical-align:10px;}");
+  assertRule("vertical-align:-0.2em", ".vertical-align\\:-0\\.2em{vertical-align:-0.2em;}");
+  assertRule("vertical-align:50%", ".vertical-align\\:50\\%{vertical-align:50%;}");
+  assertRule("align:[middle]", ".align\\:\\[middle\\]{vertical-align:middle;}");
+  assertRule("align:$x", ".align\\:\\$x{vertical-align:var(--x);}");
+  assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
+});
+
+describe("spacing / wrapping / misc", () => {
   assertRule("writing-mode:vertical-rl", ".writing-mode\\:vertical-rl{writing-mode:vertical-rl;}");
   assertRule("hyphens:auto", ".hyphens\\:auto{hyphens:auto;}");
   assertRule("content-visibility:auto", ".content-visibility\\:auto{content-visibility:auto;}");
