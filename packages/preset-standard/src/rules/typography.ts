@@ -34,8 +34,8 @@ export const typography: Rule<Theme>[] = [
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — full + `list-image:` abbrev. W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
   [/^(?:list-style-image|list-image):(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
-  // list-style shorthand tail — non-keyword `list-style:` values (`[…]`/`$var`/global) → `list-style` shorthand.
-  [/^list-style:(.+)$/, ([, s]) => ({ "list-style": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style:[]" }],
+  // list-style shorthand tail — non-keyword `list-style:` values (`[…]`/`$var`) → `list-style` shorthand. Globals are NOT handled here: use the full `list-style-*:` names for `inherit`/etc.
+  [/^list-style:(.+)$/, ([, s]) => ({ "list-style": h.bracket.cssvar(s) }), { autocomplete: "list-style:[]" }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   [/^tracking:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": resolveThemeVariable(theme, "letter-spacing", s) ?? h.bracket.cssvar.spacing.global.rem(s) }), { autocomplete: "tracking:$letter-spacing" }],

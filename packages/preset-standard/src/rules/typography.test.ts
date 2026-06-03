@@ -88,7 +88,11 @@ describe("list-style shorthand tail (list-style:)", () => {
   // non-keyword `list-style:` values fall through to the CSS `list-style` shorthand
   assertRule("list-style:[square]", ".list-style\\:\\[square\\]{list-style:square;}");
   assertRule("list-style:$x", ".list-style\\:\\$x{list-style:var(--x);}");
-  assertRule("list-style:inherit", ".list-style\\:inherit{list-style:inherit;}");
+  // globals are NOT handled by the shared abbrev — use the full `list-style-*:` names instead
+  assertRule("list-style:inherit", "");
+  assertRule("list-style:initial", "");
+  assertRule("list-style:unset", "");
+  assertRule("list-style:revert", "");
 });
 
 describe("spacing / wrapping / misc", () => {
