@@ -14,7 +14,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 全称 `text-color:`、缩写 `text:` |
-| `bg:blue-09` | `background-color: var(--color-blue-09)` | `bg:` → `background-color` |
+| `background-color:blue-09` / `bg:blue-09` | `background-color: var(--color-blue-09)` | `background-color` 全称 `background-color:`、缩写 `bg:`(整套颜色语法) |
 | `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
 | `text:current` | `color: currentColor` | `current` 简写 |
 | `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
