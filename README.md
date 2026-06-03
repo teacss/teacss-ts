@@ -173,7 +173,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `background-clip`(`bg-clip`)
 - [x] `background-repeat`(`bg-repeat`)
 - [x] `background-image`(`bg-image`)
-- [ ] `background-attachment`(`bg-attach`)
+- [x] `background-attachment`(`bg-attach`)
 - [ ] `background-blend-mode`(`bg-blend`)
 - [ ] `background-size`(`bg-size`)
 

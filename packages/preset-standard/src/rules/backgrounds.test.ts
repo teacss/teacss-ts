@@ -118,9 +118,17 @@ describe("background-image (bg-image)", () => {
   assertRule("bg-image:inherit", ".bg-image\\:inherit{background-image:inherit;}");
 });
 
-describe("background-attachment / blend-mode", () => {
+describe("background-attachment (bg-attach)", () => {
+  // W3C `scroll | fixed | local` + arbitrary/$var/global
+  assertRule("bg-attach:scroll", ".bg-attach\\:scroll{background-attachment:scroll;}");
   assertRule("bg-attach:fixed", ".bg-attach\\:fixed{background-attachment:fixed;}");
   assertRule("bg-attach:local", ".bg-attach\\:local{background-attachment:local;}");
+  assertRule("bg-attach:[fixed]", ".bg-attach\\:\\[fixed\\]{background-attachment:fixed;}");
+  assertRule("bg-attach:$x", ".bg-attach\\:\\$x{background-attachment:var(--x);}");
+  assertRule("bg-attach:inherit", ".bg-attach\\:inherit{background-attachment:inherit;}");
+});
+
+describe("background-blend-mode (bg-blend)", () => {
   assertRule("bg-blend:multiply", ".bg-blend\\:multiply{background-blend-mode:multiply;}");
   assertRule("bg-blend:screen", ".bg-blend\\:screen{background-blend-mode:screen;}");
 });
