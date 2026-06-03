@@ -179,7 +179,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### gradients.ts
 - [x] `bg-linear`(`bg-linear:45` / `:[0.5turn]` / `:top-right` / `:45/oklch`)
-- [ ] `bg-radial`
+- [x] `bg-radial`(`:circle` / `:closest-side` / `:at-top-left` / `:[…]`)
 - [ ] `bg-conic`
 - [ ] `bg-from`(色标)
 - [ ] `bg-via`(色标)

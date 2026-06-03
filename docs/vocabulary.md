@@ -485,7 +485,7 @@
 |---|---|---|
 | `bg-linear` / `bg-linear:45` / `bg-linear:[0.5turn]` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;整数=`deg`;`[…]`=任意 `<angle>`(deg/turn/rad…) |
 | `bg-linear:{top,bottom,left,right,top-left,top-right,bottom-left,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | 方位关键字 → `to …`(8 个方向) |
-| `bg-radial` | `radial-gradient(...)` | |
+| `bg-radial` / `bg-radial:circle` / `:closest-side` / `:at-top-left` | `--T-gradient-position: <值> in oklab` + `background-image: radial-gradient(...)` | radial 用形状/尺寸关键字(`circle`/`ellipse`/`closest-side`/`farthest-corner`…透传)与 `at-<方位>`→`at …`;`[…]` 任意;`/<插值>` |
 | `bg-linear:45/oklch` / `bg-linear:/longer` | `… in oklch` | 值后 `/<插值>`(`/oklch`、`/longer` → `in oklch longer hue`、`/[…]` 自定义) |
 | `bg-from:red-09` / `bg-to:[#abc]` / `bg-from:current` | `--T-gradient-from/to` 色标 + stops 链 | 颜色全语法 |
 | `bg-via:blue-09` | `--T-gradient-via` + via-stops 链 | |
