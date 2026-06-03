@@ -25,12 +25,22 @@ const gradientProps: CSSValueInput[] = [
 const STOPS = "var(--T-gradient-via-stops, var(--T-gradient-position), var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-to) var(--T-gradient-to-position))";
 const VIA_STOPS = "var(--T-gradient-position), var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-via) var(--T-gradient-via-position), var(--T-gradient-to) var(--T-gradient-to-position)";
 
-/** `/oklch` etc → interpolation method; default `in oklab`. */
+/**
+ * `/<interpolation>` → `<color-interpolation-method>`; `in` is always prepended (an
+ * optional redundant `in-` prefix is stripped). Default `in oklab`.
+ *   oklch → in oklch · hsl → in hsl · longer → in oklch longer hue
+ *   oklch-longer → in oklch longer hue · hsl-shorter → in hsl shorter hue
+ *   srgb-linear / display-p3 → in srgb-linear / in display-p3 (hyphen kept — not a hue method)
+ *   [in_oklch_longer_hue] → arbitrary (underscore → space)
+ */
 function resolveModifier(modifier?: string): string {
   if (!modifier) return "in oklab";
   if (modifier.startsWith("[") && modifier.endsWith("]")) return modifier.slice(1, -1).replace(/_/g, " ");
-  if (["longer", "shorter", "increasing", "decreasing"].includes(modifier)) return `in oklch ${modifier} hue`;
-  return `in ${modifier}`;
+  const spec = modifier.replace(/^in-/, "");
+  if (["longer", "shorter", "increasing", "decreasing"].includes(spec)) return `in oklch ${spec} hue`;
+  const hue = spec.match(/^(.+)-(longer|shorter|increasing|decreasing)$/);
+  if (hue) return `in ${hue[1]} ${hue[2]} hue`;
+  return `in ${spec}`;
 }
 
 const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
