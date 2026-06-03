@@ -152,12 +152,20 @@ describe("background-blend-mode (bg-blend)", () => {
   assertRule("bg-blend:inherit", ".bg-blend\\:inherit{background-blend-mode:inherit;}");
 });
 
-describe("background-size", () => {
+describe("background-size (bg-size)", () => {
+  // W3C `cover | contain | [ <length-percentage> | auto ]{1,2}`; `full`→100%
   assertRule("bg-size:cover", ".bg-size\\:cover{background-size:cover;}");
   assertRule("bg-size:contain", ".bg-size\\:contain{background-size:contain;}");
   assertRule("bg-size:auto", ".bg-size\\:auto{background-size:auto;}");
   assertRule("bg-size:full", ".bg-size\\:full{background-size:100%;}");
+  // single <length-percentage> (bare) + two-value combos
+  assertRule("bg-size:50%", ".bg-size\\:50\\%{background-size:50%;}");
+  assertRule("bg-size:100px", ".bg-size\\:100px{background-size:100px;}");
   assertRule("bg-size:[200px]", ".bg-size\\:\\[200px\\]{background-size:200px;}");
+  assertRule("bg-size:[50%_auto]", ".bg-size\\:\\[50\\%_auto\\]{background-size:50% auto;}");
+  // $var / global
+  assertRule("bg-size:$x", ".bg-size\\:\\$x{background-size:var(--x);}");
+  assertRule("bg-size:inherit", ".bg-size\\:inherit{background-size:inherit;}");
 });
 
 describe("W3C: global keywords", () => {
