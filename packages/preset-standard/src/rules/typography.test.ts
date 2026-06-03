@@ -111,6 +111,19 @@ describe("text color", () => {
   assertRule("text:blue-09/50", ".text\\:blue-09\\/50{color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
 });
 
+describe("text-indent", () => {
+  // W3C <length-percentage> && hanging? && each-line?
+  assertRule("text-indent:2", ".text-indent\\:2{text-indent:0.5rem;}"); // bare number → rem scale
+  assertRule("text-indent:50%", ".text-indent\\:50\\%{text-indent:50%;}");
+  assertRule("text-indent:1/2", ".text-indent\\:1\\/2{text-indent:50%;}"); // fraction → %
+  assertRule("text-indent:[2em]", ".text-indent\\:\\[2em\\]{text-indent:2em;}");
+  assertRule("text-indent:[2em_hanging]", ".text-indent\\:\\[2em_hanging\\]{text-indent:2em hanging;}");
+  assertRule("text-indent:[2em_each-line]", ".text-indent\\:\\[2em_each-line\\]{text-indent:2em each-line;}");
+  assertRule("text-indent:$x", ".text-indent\\:\\$x{text-indent:var(--x);}");
+  assertRule("text-indent:inherit", ".text-indent\\:inherit{text-indent:inherit;}");
+  assertRule("text-indent:unset", ".text-indent\\:unset{text-indent:unset;}");
+});
+
 describe("text decoration", () => {
   assertRule("decoration:underline", ".decoration\\:underline{text-decoration-line:underline;}");
   assertRule("decoration:strikeline", ".decoration\\:strikeline{text-decoration-line:line-through;}");
