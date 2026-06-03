@@ -199,7 +199,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 ### effects.ts
 - [x] `opacity`(`op`)
 - [x] `mix-blend-mode`(`mix-blend`)
-- [ ] `box-shadow`(`shadow`)
+- [x] `box-shadow`(`shadow`)
 - [ ] `inset-shadow`
 - [ ] `text-shadow`
 - [ ] `ring`(`ring` / `ring-color` / `inset-ring` / `ring-offset` / `ring-offset-color`)

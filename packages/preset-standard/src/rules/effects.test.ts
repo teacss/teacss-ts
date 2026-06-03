@@ -33,10 +33,24 @@ describe("mix-blend-mode (mix-blend-mode / mix-blend)", () => {
   assertRule("mix-blend-mode:inherit", ".mix-blend-mode\\:inherit{mix-blend-mode:inherit;}");
 });
 
-describe("box-shadow", () => {
+describe("box-shadow (shadow)", () => {
+  // `none` + themed scale (px / 1x…6x) → box-shadow (multi-layer joined with `,`)
   assertRule("shadow:none", ".shadow\\:none{box-shadow:0 0 #0000;}");
+  assertRule("shadow:px", ".shadow\\:px{box-shadow:0 0 0 1px rgb(0 0 0 / 0.06);}");
+  assertRule("shadow:1x", ".shadow\\:1x{box-shadow:0 1.5px 2px 0 rgb(0 0 0 / 0.06),0 1.5px 2px 0 rgb(0 0 0 / 0.06);}");
   assertRule("shadow:2x", ".shadow\\:2x{box-shadow:0 0 0 0.5px rgb(0 0 0 / 0.04),0 1px 1px 0 rgb(0 0 0 / 0.06),0 2px 1px -1px rgb(0 0 0 / 0.04),0 1px 3px 0 rgb(0 0 0 / 0.04);}");
+  assertRule("shadow:6x", ".shadow\\:6x{box-shadow:0 12px 60px rgb(0 0 0 / 0.12),0 16px 64px rgb(0 0 0 / 0.06),0 16px 36px -20px rgb(0 0 0 / 0.28);}");
+  // arbitrary shadow / $var / global
   assertRule("shadow:[0_1px_2px_red]", ".shadow\\:\\[0_1px_2px_red\\]{box-shadow:0 1px 2px red;}");
+  assertRule("shadow:$x", ".shadow\\:\\$x{box-shadow:var(--x);}");
+  assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
+  // a color value → the shadow color (--T-shadow-color), with palette/current/opacity
+  assertRule("shadow:red-09", ".shadow\\:red-09{--T-shadow-color:var(--color-red-09);}");
+  assertRule("shadow:current", ".shadow\\:current{--T-shadow-color:currentColor;}");
+  assertRule("shadow:red-09/50", ".shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+});
+
+describe("inset-shadow", () => {
   assertRule("inset-shadow:1x", ".inset-shadow\\:1x{box-shadow:inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06);}");
 });
 
