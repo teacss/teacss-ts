@@ -178,13 +178,13 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `background-size`(`bg-size`)
 
 ### gradients.ts
-- [x] `bg-linear`(`:45` / `:[0.5turn]` / `:to-top-right` / `:oklch` / `:45/oklch`)
-- [x] `bg-radial`(`:circle` / `:closest-side` / `:at-top-left` / `:[…]`)
+- [x] `bg-linear`
+- [x] `bg-radial`
 - [ ] `bg-conic`
-- [ ] `bg-from`(色标)
-- [ ] `bg-via`(色标)
-- [ ] `bg-to`(色标)
-- [ ] `bg-from-position` / `bg-via-position` / `bg-to-position`(显式色标位置)
+- [ ] `bg-from`
+- [ ] `bg-via`
+- [ ] `bg-to`
+- [ ] `bg-from-position` / `bg-via-position` / `bg-to-position`
 
 ### borders.ts
 - [ ] `border-width`(`border` / `b`)
