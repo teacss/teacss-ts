@@ -104,7 +104,8 @@ export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", 
 // globals omitted on purpose: `list-style:` is a shared overloaded abbrev, so globals route through the dynamic `list-style:` shorthand tail (and each full `list-style-*:` prefix's `.global`) to avoid a duplicate static key.
 export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero"] as const;
 export const listStylePositionValues = ["inside", "outside"] as const;
-export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom", ...globalKeywords] as const;
+// W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.
+export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom"] as const;
 export const writingModeValues = ["normal", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", ...globalKeywords] as const;
 // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`. Globals handled by the dynamic fallback.
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;

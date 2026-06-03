@@ -48,7 +48,9 @@ export const typography: Rule<Theme>[] = [
   // white-space: `white-space:` (full name only). W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("white-space", constants.whiteSpaceValues),
   [/^white-space:(.+)$/, ([, s]) => ({ "white-space": h.bracket.cssvar.global(s) }), { autocomplete: "white-space:[]" }],
+  // vertical-align: `vertical-align:` (full) + `align:` (abbrev). W3C keywords + `<length>`/`<percentage>` (bare→rem); `[…]`/`$var`/globals via fallback.
   ...makeStaticRules(["vertical-align", "align"], constants.verticalAlignValues),
+  [/^(?:vertical-align|align):(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
   ...makeStaticRules("writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
   ...makeStaticRules("hyphens", constants.hyphensValues),
   ...makeStaticRules("content-visibility", constants.contentVisibilityValues),

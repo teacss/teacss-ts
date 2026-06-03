@@ -454,7 +454,7 @@
 | `word-break:normal` / `break-all` / `keep-all` / `break-word` / `auto-phrase` / `all` / `keep` | `word-break: <值>` | W3C 全量(`break-word` 为旧版);`all`→`break-all`、`keep`→`keep-all`;`[…]`/`$var`/全局走兜底 |
 | `overflow-wrap:` | `overflow-wrap: <值>` | 仅全称(无缩写);W3C `normal`/`break-word`/`anywhere`;`break`→`break-word` 值缩写;`[…]`/`$var`/全局走兜底 |
 | `white-space:` | `white-space: <值>` | 仅全称;W3C `normal`/`pre`/`nowrap`/`pre-wrap`/`pre-line`/`break-spaces`;`[…]`/`$var`/全局走兜底 |
-| `align:middle` / `vertical-align:` | `vertical-align: <值>` | |
+| `vertical-align:` / `align:` | `vertical-align: <值>` | W3C `baseline`/`sub`/`super`/`text-top`/`text-bottom`/`middle`/`top`/`bottom` + `<length>`/`<percentage>`(裸数字→rem);`[…]`/`$var`/全局走兜底 |
 | `writing-mode:vertical-rl` … | `writing-mode: <值>` | `normal` → `horizontal-tb` |
 | `hyphens:auto` … | `hyphens` | |
 | `content-visibility:auto` … | `content-visibility` | |
