@@ -200,8 +200,17 @@ describe("hyphens (full name only — no abbrev)", () => {
   assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
 });
 
-describe("spacing / wrapping / misc", () => {
+describe("content-visibility (full name only — no abbrev)", () => {
+  // W3C `visible | auto | hidden` + arbitrary/$var/global
+  assertRule("content-visibility:visible", ".content-visibility\\:visible{content-visibility:visible;}");
   assertRule("content-visibility:auto", ".content-visibility\\:auto{content-visibility:auto;}");
+  assertRule("content-visibility:hidden", ".content-visibility\\:hidden{content-visibility:hidden;}");
+  assertRule("content-visibility:[auto]", ".content-visibility\\:\\[auto\\]{content-visibility:auto;}");
+  assertRule("content-visibility:$x", ".content-visibility\\:\\$x{content-visibility:var(--x);}");
+  assertRule("content-visibility:inherit", ".content-visibility\\:inherit{content-visibility:inherit;}");
+});
+
+describe("spacing / wrapping / misc", () => {
   assertRule("text-indent:4", ".text-indent\\:4{text-indent:1rem;}");
   assertRule("tab:4", ".tab\\:4{tab-size:4;}");
   // CSS content property (arbitrary value) — `content:` no longer collides with align-content
