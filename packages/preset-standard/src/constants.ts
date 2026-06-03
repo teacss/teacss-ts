@@ -122,7 +122,8 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds
 export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
-export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", ...globalKeywords] as const;
+// W3C `<blend-mode>` (16 modes). Globals via the dynamic fallback.
+export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.
 export const backgroundAttachmentValues = ["fixed", "local", "scroll"] as const;
 // W3C `border-box | padding-box | content-box | text`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
