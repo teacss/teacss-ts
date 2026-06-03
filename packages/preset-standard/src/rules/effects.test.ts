@@ -40,18 +40,20 @@ const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color,
 describe("box-shadow (shadow) — composed --T-shadow layer", () => {
   // `none` + themed scale (px / 1x…6x) → --T-shadow (multi-layer joined with `,`) + the composed box-shadow
   assertRule("shadow:none", `.shadow\\:none{--T-shadow:0 0 rgb(0 0 0 / 0);${BOX}}`);
-  assertRule("shadow:px", `.shadow\\:px{--T-shadow:0 0 0 1px rgb(0 0 0 / 0.06);${BOX}}`);
-  assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:0 1.5px 2px 0 rgb(0 0 0 / 0.06),0 1.5px 2px 0 rgb(0 0 0 / 0.06);${BOX}}`);
-  assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:0 0 0 0.5px rgb(0 0 0 / 0.04),0 1px 1px 0 rgb(0 0 0 / 0.06),0 2px 1px -1px rgb(0 0 0 / 0.04),0 1px 3px 0 rgb(0 0 0 / 0.04);${BOX}}`);
-  assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:0 12px 60px rgb(0 0 0 / 0.12),0 16px 64px rgb(0 0 0 / 0.06),0 16px 36px -20px rgb(0 0 0 / 0.28);${BOX}}`);
+  assertRule("shadow:px", `.shadow\\:px{--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));${BOX}}`);
+  assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));${BOX}}`);
+  assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));${BOX}}`);
+  assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));${BOX}}`);
   // arbitrary shadow / $var land in the layer var; a CSS-wide keyword applies to box-shadow directly
   assertRule("shadow:[0_1px_2px_red]", `.shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
   assertRule("shadow:$x", `.shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
   assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
-  // a color value → the shadow color (--T-shadow-color), with palette/current/opacity
+  // a color value → the shadow color (--T-shadow-color), which the scale layers reference (alpha via /NN)
   assertRule("shadow:red-09", ".shadow\\:red-09{--T-shadow-color:var(--color-red-09);}");
   assertRule("shadow:current", ".shadow\\:current{--T-shadow-color:currentColor;}");
   assertRule("shadow:red-09/50", ".shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  // a scale + a color → the scale layers are recolored via --T-shadow-color
+  assertRule(["shadow:2x", "shadow:red-09/50"], `.shadow\\:2x{--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));${BOX}}.shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}`);
 });
 
 describe("inset-shadow — composed --T-inset-shadow layer", () => {
@@ -96,7 +98,7 @@ describe("inset-ring / ring-color / ring-offset / ring-offset-color", () => {
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
   // shadow + inset-shadow + ring each write a distinct var; all compose into one box-shadow
-  assertRule(["shadow:2x", "ring:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:0 0 0 0.5px rgb(0 0 0 / 0.04),0 1px 1px 0 rgb(0 0 0 / 0.06),0 2px 1px -1px rgb(0 0 0 / 0.04),0 1px 3px 0 rgb(0 0 0 / 0.04);${BOX}}.inset-shadow\\:1x{--T-inset-shadow:inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06);${BOX}}.ring\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule(["shadow:2x", "ring:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));${BOX}}.inset-shadow\\:1x{--T-inset-shadow:inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06);${BOX}}.ring\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
 describe("W3C: global keywords", () => {
