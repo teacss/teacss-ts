@@ -18,10 +18,18 @@ describe("bg-conic — every scenario", () => {
   assertRule("bg-conic:1.5rad", ".bg-conic\\:1\\.5rad{--T-gradient-position:from 1.5rad;background-image:conic-gradient(var(--T-gradient-stops));}");
   assertRule("bg-conic:100grad", ".bg-conic\\:100grad{--T-gradient-position:from 100grad;background-image:conic-gradient(var(--T-gradient-stops));}");
 
-  // ── position: dedicated `bg-conic-at:<position>` → --T-gradient-at (its own var) ──
+  // ── position: dedicated `bg-conic-at:<position>` → --T-gradient-at (its own var); all 9 placements + arbitrary + $var ──
   assertRule("bg-conic-at:center", ".bg-conic-at\\:center{--T-gradient-at:at center;background-image:conic-gradient(var(--T-gradient-stops));}");
   assertRule("bg-conic-at:top", ".bg-conic-at\\:top{--T-gradient-at:at top;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:bottom", ".bg-conic-at\\:bottom{--T-gradient-at:at bottom;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:left", ".bg-conic-at\\:left{--T-gradient-at:at left;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:right", ".bg-conic-at\\:right{--T-gradient-at:at right;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:top-left", ".bg-conic-at\\:top-left{--T-gradient-at:at top left;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:top-right", ".bg-conic-at\\:top-right{--T-gradient-at:at top right;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:bottom-left", ".bg-conic-at\\:bottom-left{--T-gradient-at:at bottom left;background-image:conic-gradient(var(--T-gradient-stops));}");
   assertRule("bg-conic-at:bottom-right", ".bg-conic-at\\:bottom-right{--T-gradient-at:at bottom right;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:[10px_20px]", ".bg-conic-at\\:\\[10px_20px\\]{--T-gradient-at:at 10px 20px;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic-at:$x", ".bg-conic-at\\:\\$x{--T-gradient-at:at var(--x);background-image:conic-gradient(var(--T-gradient-stops));}");
 
   // ── arbitrary geometry (verbatim — write `from`/`at` yourself) → --T-gradient-position ──
   assertRule("bg-conic:[from_45deg]", ".bg-conic\\:\\[from_45deg\\]{--T-gradient-position:from 45deg;background-image:conic-gradient(var(--T-gradient-stops));}");
@@ -69,6 +77,8 @@ describe("bg-linear — every scenario", () => {
   assertRule("bg-linear-to:top-left", ".bg-linear-to\\:top-left{--T-gradient-position:to top left;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear-to:bottom-right", ".bg-linear-to\\:bottom-right{--T-gradient-position:to bottom right;background-image:linear-gradient(var(--T-gradient-stops));}");
   assertRule("bg-linear-to:bottom-left", ".bg-linear-to\\:bottom-left{--T-gradient-position:to bottom left;background-image:linear-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-linear-to:[10deg]", ".bg-linear-to\\:\\[10deg\\]{--T-gradient-position:to 10deg;background-image:linear-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-linear-to:$x", ".bg-linear-to\\:\\$x{--T-gradient-position:to var(--x);background-image:linear-gradient(var(--T-gradient-stops));}");
 
   // ── interpolation only (bare; `in` auto-prepended) → --T-gradient-interp ──
   assertRule("bg-linear:oklch", ".bg-linear\\:oklch{--T-gradient-interp:in oklch;background-image:linear-gradient(var(--T-gradient-stops));}");
@@ -125,6 +135,8 @@ describe("bg-radial — every scenario", () => {
   assertRule("bg-radial-at:top-right", ".bg-radial-at\\:top-right{--T-gradient-at:at top right;background-image:radial-gradient(var(--T-gradient-stops));}");
   assertRule("bg-radial-at:bottom-left", ".bg-radial-at\\:bottom-left{--T-gradient-at:at bottom left;background-image:radial-gradient(var(--T-gradient-stops));}");
   assertRule("bg-radial-at:bottom-right", ".bg-radial-at\\:bottom-right{--T-gradient-at:at bottom right;background-image:radial-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-radial-at:[10px_20px]", ".bg-radial-at\\:\\[10px_20px\\]{--T-gradient-at:at 10px 20px;background-image:radial-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-radial-at:$x", ".bg-radial-at\\:\\$x{--T-gradient-at:at var(--x);background-image:radial-gradient(var(--T-gradient-stops));}");
 
   // ── arbitrary: full geometry (shape/size/position combined) lands verbatim in --T-gradient-size ──
   assertRule("bg-radial:[circle_at_top]", ".bg-radial\\:\\[circle_at_top\\]{--T-gradient-size:circle at top;background-image:radial-gradient(var(--T-gradient-stops));}");
