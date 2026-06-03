@@ -159,7 +159,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `overflow-wrap`
 - [x] `white-space`
 - [x] `vertical-align`(`align`)
-- [ ] `writing-mode`
+- [x] `writing-mode`
 - [ ] `hyphens`
 - [ ] `content-visibility`
 - [ ] `content`
