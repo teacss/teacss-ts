@@ -570,6 +570,8 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 
 未命中色标时由 `@property` 初值(from=black / via=transparent / to=transparent,via-position=50%)兜底。`via` 未写时走 2 段链(`via-stops` 未设 → fallback);写了 `via` 才切 3 段。
 
+**可动画**:linear/conic 的角度 `--T-mask-<g>-position` 注册为 `<angle>`、色标颜色为 `<color>`、色标位置为 `<length-percentage>`,都是带类型的 `@property`,因此可 `transition`/`@keyframes` 平滑补间(如旋转锥形遮罩、渐显)或由 JS `setProperty` 驱动。几何中的 shape/size/center(keyword/length 混合)为通用语法,只能离散切换。
+
 ## Filters
 
 每个子滤镜写一个 `--T-<name>` 变量,复合 `filter` / `backdrop-filter` 重读全部变量 → 多滤镜可叠加。

@@ -84,7 +84,12 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
       props.push(defineProperty("--T-mask-radial-shape", { initialValue: "ellipse" }), defineProperty("--T-mask-radial-size", { initialValue: "farthest-corner" }));
     }
     if (gradient === "conic") props.push(defineProperty("--T-mask-conic-at", { initialValue: "center" }));
-    props.push(defineProperty(`--T-mask-${gradient}-position`, { initialValue: gradient === "radial" ? "center" : "0deg" }), defineProperty(`--T-mask-${gradient}-via-stops`));
+    // linear/conic `-position` is a pure angle → typed `<angle>` so it interpolates (transition/@keyframes a rotating
+    // mask). radial `-position` is the center (keyword/length mix), so it stays untyped.
+    props.push(
+      gradient === "radial" ? defineProperty("--T-mask-radial-position", { initialValue: "center" }) : defineProperty(`--T-mask-${gradient}-position`, { syntax: "<angle>", initialValue: "0deg" }),
+      defineProperty(`--T-mask-${gradient}-via-stops`),
+    );
     props.push(
       ...["from", "via", "to"].flatMap((p) => [
         defineProperty(`--T-mask-${gradient}-${p}-position`, { syntax: "<length-percentage>", initialValue: p === "from" ? "0%" : p === "via" ? "50%" : "100%" }),

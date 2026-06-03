@@ -1,5 +1,5 @@
-import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { describe, expect, it } from "bun:test";
+import { assertRule, tester } from "../testers";
 
 // Boilerplate var chains (fixed per gradient/edge — the value-under-test stays inline below).
 const BASE = "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;";
@@ -173,4 +173,19 @@ describe("mask edge masks (mask-x/y — both axes)", () => {
   // `via` is linear/radial/conic only — edge masks reject it (no output)
   assertRule("mask-x-via:red", "");
   assertRule("mask-t-via:50%", "");
+});
+
+describe("mask angle is a typed <angle> @property (interpolable)", () => {
+  // linear/conic `-position` is a pure angle → registered `<angle>` so a mask's rotation can transition/animate.
+  it("linear/conic -position registered as <angle>", async () => {
+    const linear = (await tester.properties("mask-linear:45")) ?? "";
+    const conic = (await tester.properties("mask-conic:90")) ?? "";
+    expect(linear).toContain('@property --T-mask-linear-position{syntax:"<angle>"');
+    expect(conic).toContain('@property --T-mask-conic-position{syntax:"<angle>"');
+  });
+  // radial `-position` is the center (keyword/length), so it stays universal (`*`), not <angle>.
+  it("radial -position stays universal (it is the center, not an angle)", async () => {
+    const radial = (await tester.properties("mask-radial-from:black")) ?? "";
+    expect(radial).toContain('@property --T-mask-radial-position{syntax:"*"');
+  });
 });
