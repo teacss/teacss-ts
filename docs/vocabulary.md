@@ -456,7 +456,7 @@
 | `white-space:` | `white-space: <值>` | 仅全称;W3C `normal`/`pre`/`nowrap`/`pre-wrap`/`pre-line`/`break-spaces`;`[…]`/`$var`/全局走兜底 |
 | `vertical-align:` / `align:` | `vertical-align: <值>` | W3C `baseline`/`sub`/`super`/`text-top`/`text-bottom`/`middle`/`top`/`bottom` + `<length>`/`<percentage>`(裸数字→rem);`[…]`/`$var`/全局走兜底 |
 | `writing-mode:` | `writing-mode: <值>` | 仅全称;W3C `horizontal-tb`/`vertical-rl`/`vertical-lr`/`sideways-rl`/`sideways-lr`;`normal`→`horizontal-tb` 别名;`[…]`/`$var`/全局走兜底 |
-| `hyphens:auto` … | `hyphens` | |
+| `hyphens:` | `hyphens: <值>` | 仅全称;W3C `none`/`manual`/`auto`;`[…]`/`$var`/全局走兜底 |
 | `content-visibility:auto` … | `content-visibility` | |
 | `content:[…]` | `content: …` | CSS content 属性,任意值/`none`/`empty`/`$x` |
 | `tab:4` | `tab-size: 4` | |

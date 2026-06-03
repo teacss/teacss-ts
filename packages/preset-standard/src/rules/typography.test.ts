@@ -190,8 +190,17 @@ describe("writing-mode (full name only — no abbrev)", () => {
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
 });
 
-describe("spacing / wrapping / misc", () => {
+describe("hyphens (full name only — no abbrev)", () => {
+  // W3C `none | manual | auto` + arbitrary/$var/global
+  assertRule("hyphens:none", ".hyphens\\:none{hyphens:none;}");
+  assertRule("hyphens:manual", ".hyphens\\:manual{hyphens:manual;}");
   assertRule("hyphens:auto", ".hyphens\\:auto{hyphens:auto;}");
+  assertRule("hyphens:[manual]", ".hyphens\\:\\[manual\\]{hyphens:manual;}");
+  assertRule("hyphens:$x", ".hyphens\\:\\$x{hyphens:var(--x);}");
+  assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
+});
+
+describe("spacing / wrapping / misc", () => {
   assertRule("content-visibility:auto", ".content-visibility\\:auto{content-visibility:auto;}");
   assertRule("text-indent:4", ".text-indent\\:4{text-indent:1rem;}");
   assertRule("tab:4", ".tab\\:4{tab-size:4;}");
