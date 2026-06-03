@@ -470,7 +470,7 @@
 | `bg-origin:` | `background-origin: <值>` | W3C `border-box`/`padding-box`/`content-box`;`border`/`padding`/`content` 缩写(boxMap);`[…]`/`$var`/全局走兜底 |
 | `bg-clip:` | `background-clip: <值>` | W3C `border-box`/`padding-box`/`content-box`/`text`;`border`/`padding`/`content` 缩写(boxMap);`[…]`/`$var`/全局走兜底 |
 | `bg-repeat:` | `background-repeat: <值>` | W3C `repeat`/`repeat-x`/`repeat-y`/`no-repeat`/`space`/`round`;缩写 `both`→`repeat`、`x`→`repeat-x`、`y`→`repeat-y`、`none`→`no-repeat`;`[…]`(双值)/`$var`/全局走兜底 |
-| `bg-image:none` / `[url(x.png)]` | `background-image: <值>` | |
+| `bg-image:none` / `[url(x.png)]` | `background-image: <值>` | W3C `none`/`<image>`;图像(url/渐变/image-set)用任意值 `[…]`;`$var`/全局走兜底 |
 | `bg-attach:fixed` / `local` / `scroll` | `background-attachment: <值>` | |
 | `bg-blend:multiply` … | `background-blend-mode: <值>` | |
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size: <值>` | `full` → `100%` |

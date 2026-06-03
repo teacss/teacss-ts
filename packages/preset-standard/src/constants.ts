@@ -126,7 +126,8 @@ export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overl
 export const backgroundAttachmentValues = ["fixed", "local", "scroll", ...globalKeywords] as const;
 // W3C `border-box | padding-box | content-box | text`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
 export const backgroundClipValues = ["border-box", "padding-box", "content-box", "text", "border", "padding", "content"] as const;
-export const backgroundImageValues = ["none", ...globalKeywords] as const;
+// W3C `none | <image>`; images (url / gradient / image-set …) go through the dynamic rule as arbitrary `[…]`. Globals via the dynamic fallback.
+export const backgroundImageValues = ["none"] as const;
 export const backgroundColorValues = ["transparent", "current", "black", "white"] as const;
 // W3C `border-box | padding-box | content-box`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
 export const backgroundOriginValues = ["border-box", "padding-box", "content-box", "border", "padding", "content"] as const;
