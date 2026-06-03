@@ -87,8 +87,21 @@ describe("text-overflow (text-overflow / text)", () => {
   assertRule("text-overflow:unset", ".text-overflow\\:unset{text-overflow:unset;}");
 });
 
-describe("text-orientation", () => {
+describe("text-orientation (text-orientation / text)", () => {
+  // full prefix — W3C: mixed | upright | sideways | sideways-right | use-glyph-orientation
+  assertRule("text-orientation:mixed", ".text-orientation\\:mixed{text-orientation:mixed;}");
+  assertRule("text-orientation:upright", ".text-orientation\\:upright{text-orientation:upright;}");
+  assertRule("text-orientation:sideways", ".text-orientation\\:sideways{text-orientation:sideways;}");
+  assertRule("text-orientation:sideways-right", ".text-orientation\\:sideways-right{text-orientation:sideways-right;}");
+  assertRule("text-orientation:use-glyph-orientation", ".text-orientation\\:use-glyph-orientation{text-orientation:use-glyph-orientation;}");
+  // abbrev `text:`
   assertRule("text:mixed", ".text\\:mixed{text-orientation:mixed;}");
+  assertRule("text:upright", ".text\\:upright{text-orientation:upright;}");
+  assertRule("text:sideways", ".text\\:sideways{text-orientation:sideways;}");
+  // globals / arbitrary / css-var via the full prefix
+  assertRule("text-orientation:$x", ".text-orientation\\:\\$x{text-orientation:var(--x);}");
+  assertRule("text-orientation:inherit", ".text-orientation\\:inherit{text-orientation:inherit;}");
+  assertRule("text-orientation:unset", ".text-orientation\\:unset{text-orientation:unset;}");
 });
 
 describe("text color", () => {
