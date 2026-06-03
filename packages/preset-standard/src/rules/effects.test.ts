@@ -64,8 +64,15 @@ describe("inset-shadow", () => {
 });
 
 describe("text-shadow", () => {
+  // `none` + themed scale (1x…5x) → text-shadow (multi-layer joined with `,`)
   assertRule("text-shadow:none", ".text-shadow\\:none{text-shadow:0 0 #0000;}");
+  assertRule("text-shadow:1x", ".text-shadow\\:1x{text-shadow:0 1px 0 rgb(0 0 0 / 0.15);}");
   assertRule("text-shadow:2x", ".text-shadow\\:2x{text-shadow:0 1px 1px rgb(0 0 0 / 0.2);}");
+  assertRule("text-shadow:5x", ".text-shadow\\:5x{text-shadow:0 1px 2px rgb(0 0 0 / 0.1),0 3px 2px rgb(0 0 0 / 0.1),0 4px 8px rgb(0 0 0 / 0.1);}");
+  // arbitrary / $var / global
+  assertRule("text-shadow:[0_1px_2px_red]", ".text-shadow\\:\\[0_1px_2px_red\\]{text-shadow:0 1px 2px red;}");
+  assertRule("text-shadow:$x", ".text-shadow\\:\\$x{text-shadow:var(--x);}");
+  assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
 });
 
 describe("ring (with offset composition)", () => {
