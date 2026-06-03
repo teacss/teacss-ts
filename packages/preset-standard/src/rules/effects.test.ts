@@ -37,43 +37,41 @@ describe("mix-blend-mode (mix-blend-mode / mix-blend)", () => {
 const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
 const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
 
-describe("box-shadow (shadow) — composed --T-shadow layer", () => {
-  // `none` + themed scale (px / 1x…6x) → --T-shadow (multi-layer joined with `,`) + the composed box-shadow
-  assertRule("shadow:none", `.shadow\\:none{--T-shadow:0 0 rgb(0 0 0 / 0);${BOX}}`);
-  assertRule("shadow:px", `.shadow\\:px{--T-shadow:0 0 0 1px var(--T-shadow-color, rgb(0 0 0 / 0.06));${BOX}}`);
-  assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 1.5px 2px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06));${BOX}}`);
-  assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));${BOX}}`);
-  assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:0 12px 60px var(--T-shadow-color, rgb(0 0 0 / 0.12)),0 16px 64px var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 16px 36px -20px var(--T-shadow-color, rgb(0 0 0 / 0.28));${BOX}}`);
+describe("box-shadow (shadow) — themed key → var(--shadow-<key>), composed", () => {
+  // themed scale → --T-shadow references the emitted theme var (--shadow-none / px / 1x…6x) + the composed box-shadow
+  assertRule("shadow:none", `.shadow\\:none{--T-shadow:var(--shadow-none);${BOX}}`);
+  assertRule("shadow:px", `.shadow\\:px{--T-shadow:var(--shadow-px);${BOX}}`);
+  assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:var(--shadow-1x);${BOX}}`);
+  assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}`);
+  assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:var(--shadow-6x);${BOX}}`);
   // arbitrary shadow / $var land in the layer var; a CSS-wide keyword applies to box-shadow directly
   assertRule("shadow:[0_1px_2px_red]", `.shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
   assertRule("shadow:$x", `.shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
   assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
-  // a color value → the shadow color (--T-shadow-color), which the scale layers reference (alpha via /NN)
+  // a color value → the shadow color (--T-shadow-color), which the theme-var layers reference (alpha via /NN)
   assertRule("shadow:red-09", ".shadow\\:red-09{--T-shadow-color:var(--color-red-09);}");
   assertRule("shadow:current", ".shadow\\:current{--T-shadow-color:currentColor;}");
   assertRule("shadow:red-09/50", ".shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
-  // a scale + a color → the scale layers are recolored via --T-shadow-color
-  assertRule(["shadow:2x", "shadow:red-09/50"], `.shadow\\:2x{--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));${BOX}}.shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}`);
+  // a scale + a color → the (theme-var) scale layers are recolored via --T-shadow-color
+  assertRule(["shadow:2x", "shadow:red-09/50"], `.shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}`);
 });
 
-describe("inset-shadow — composed --T-inset-shadow layer", () => {
-  // themed insetShadow scale (none / px / 1x…3x) → --T-inset-shadow + the composed box-shadow
-  assertRule("inset-shadow:none", `.inset-shadow\\:none{--T-inset-shadow:inset 0 0 rgb(0 0 0 / 0);${BOX}}`);
-  assertRule("inset-shadow:px", `.inset-shadow\\:px{--T-inset-shadow:inset 0 0 0 1px rgb(0 0 0 / 0.06);${BOX}}`);
-  assertRule("inset-shadow:1x", `.inset-shadow\\:1x{--T-inset-shadow:inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06);${BOX}}`);
-  assertRule("inset-shadow:2x", `.inset-shadow\\:2x{--T-inset-shadow:inset 0 1px 1px 0 rgb(0 0 0 / 0.06),inset 0 2px 1px -1px rgb(0 0 0 / 0.04);${BOX}}`);
-  assertRule("inset-shadow:3x", `.inset-shadow\\:3x{--T-inset-shadow:inset 0 2px 3px -2px rgb(0 0 0 / 0.06),inset 0 3px 12px -4px rgb(0 0 0 / 0.08);${BOX}}`);
+describe("inset-shadow — themed key → var(--inset-shadow-<key>), composed", () => {
+  assertRule("inset-shadow:none", `.inset-shadow\\:none{--T-inset-shadow:var(--inset-shadow-none);${BOX}}`);
+  assertRule("inset-shadow:px", `.inset-shadow\\:px{--T-inset-shadow:var(--inset-shadow-px);${BOX}}`);
+  assertRule("inset-shadow:1x", `.inset-shadow\\:1x{--T-inset-shadow:var(--inset-shadow-1x);${BOX}}`);
+  assertRule("inset-shadow:2x", `.inset-shadow\\:2x{--T-inset-shadow:var(--inset-shadow-2x);${BOX}}`);
+  assertRule("inset-shadow:3x", `.inset-shadow\\:3x{--T-inset-shadow:var(--inset-shadow-3x);${BOX}}`);
   assertRule("inset-shadow:[inset_0_2px_4px_red]", `.inset-shadow\\:\\[inset_0_2px_4px_red\\]{--T-inset-shadow:inset 0 2px 4px red;${BOX}}`);
   assertRule("inset-shadow:$x", `.inset-shadow\\:\\$x{--T-inset-shadow:var(--x);${BOX}}`);
   assertRule("inset-shadow:inherit", ".inset-shadow\\:inherit{box-shadow:inherit;}");
 });
 
-describe("text-shadow (own property, not composed)", () => {
-  // `none` + themed scale (1x…5x) → text-shadow (multi-layer joined with `,`)
-  assertRule("text-shadow:none", ".text-shadow\\:none{text-shadow:0 0 rgb(0 0 0 / 0);}");
-  assertRule("text-shadow:1x", ".text-shadow\\:1x{text-shadow:0 1px 0 rgb(0 0 0 / 0.15);}");
-  assertRule("text-shadow:2x", ".text-shadow\\:2x{text-shadow:0 1px 1px rgb(0 0 0 / 0.2);}");
-  assertRule("text-shadow:5x", ".text-shadow\\:5x{text-shadow:0 1px 2px rgb(0 0 0 / 0.1),0 3px 2px rgb(0 0 0 / 0.1),0 4px 8px rgb(0 0 0 / 0.1);}");
+describe("text-shadow (own property, not composed) — themed key → var(--text-shadow-<key>)", () => {
+  assertRule("text-shadow:none", ".text-shadow\\:none{text-shadow:var(--text-shadow-none);}");
+  assertRule("text-shadow:1x", ".text-shadow\\:1x{text-shadow:var(--text-shadow-1x);}");
+  assertRule("text-shadow:2x", ".text-shadow\\:2x{text-shadow:var(--text-shadow-2x);}");
+  assertRule("text-shadow:5x", ".text-shadow\\:5x{text-shadow:var(--text-shadow-5x);}");
   assertRule("text-shadow:[0_1px_2px_red]", ".text-shadow\\:\\[0_1px_2px_red\\]{text-shadow:0 1px 2px red;}");
   assertRule("text-shadow:$x", ".text-shadow\\:\\$x{text-shadow:var(--x);}");
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
@@ -98,7 +96,7 @@ describe("inset-ring / ring-color / ring-offset / ring-offset-color", () => {
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
   // shadow + inset-shadow + ring each write a distinct var; all compose into one box-shadow
-  assertRule(["shadow:2x", "ring:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:0 0 0 0.5px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 1px 0 var(--T-shadow-color, rgb(0 0 0 / 0.06)),0 2px 1px -1px var(--T-shadow-color, rgb(0 0 0 / 0.04)),0 1px 3px 0 var(--T-shadow-color, rgb(0 0 0 / 0.04));${BOX}}.inset-shadow\\:1x{--T-inset-shadow:inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06);${BOX}}.ring\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule(["shadow:2x", "ring:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.inset-shadow\\:1x{--T-inset-shadow:var(--inset-shadow-1x);${BOX}}.ring\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
 describe("W3C: global keywords", () => {

@@ -39,12 +39,13 @@ function ring(): Rule<Theme>[] {
  *
  * box-shadow / inset-shadow / ring / inset-ring each write an independent layer var
  * (--T-shadow / --T-inset-shadow / --T-ring-shadow / --T-inset-ring-shadow) composed into
- * one box-shadow, so they stack. Scales come from theme.boxShadow/insetShadow/textShadow.
+ * one box-shadow, so they stack. A themed key references its emitted theme var
+ * (`shadow:1x` → var(--shadow-1x)); scales come from theme.shadow / inset-shadow / text-shadow.
  */
-function shadowRule(scaleKey: "boxShadow" | "insetShadow" | "textShadow", prop: string, layerVar: string | null, withColor: boolean) {
+function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, withColor: boolean) {
   return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | undefined => {
-    const layers = (theme[scaleKey] as Record<string, string[]> | undefined)?.[d];
-    if (layers) return layerVar ? { [layerVar]: layers.join(","), "box-shadow": BOX_SHADOW } : { [prop]: layers.join(",") };
+    const themed = (theme[scaleKey] as Record<string, string[]> | undefined)?.[d] ? `var(--${scaleKey}-${d})` : undefined;
+    if (themed != null) return layerVar ? { [layerVar]: themed, "box-shadow": BOX_SHADOW } : { [prop]: themed };
     // a CSS-wide keyword applies to the property itself, not through a layer var (var() can't carry `inherit` etc.)
     if (GLOBAL_RE.test(d)) return { [prop]: d };
     const arb = h.bracket.cssvar(d);
@@ -64,11 +65,11 @@ export const effects: Rule<Theme>[] = [
   [/^(?:mix-blend-mode|mix-blend):(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mix-blend-mode:[]" }],
 
   // ── box-shadow / inset-shadow (independent layer vars, composed) ───────────
-  [/^shadow:(.+)$/, shadowRule("boxShadow", "box-shadow", "--T-shadow", true), { autocomplete: ["shadow:$boxShadow", "shadow:$colors", "shadow:none"] }],
-  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", false), { autocomplete: ["inset-shadow:$insetShadow"] }],
+  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", true), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
+  [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", false), { autocomplete: ["inset-shadow:$inset-shadow"] }],
 
   // ── text-shadow (own property, not composed) ───────────────────────────────
-  [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, false), { autocomplete: ["text-shadow:$textShadow"] }],
+  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, false), { autocomplete: ["text-shadow:$text-shadow"] }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
   // The ring sits outside an optional offset gap; box-shadow composes the offset

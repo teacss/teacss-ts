@@ -19,10 +19,10 @@ export interface Theme {
   "line-height"?: Record<string, string>;
   "letter-spacing"?: Record<string, string>;
   "word-spacing"?: Record<string, string>;
-  /** Shadow scales (#15): each entry is a list of shadow layers. */
-  boxShadow?: Record<string, string[]>;
-  insetShadow?: Record<string, string[]>;
-  textShadow?: Record<string, string[]>;
+  /** Shadow scales (#15): each entry is a list of shadow layers, emitted as `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` vars. */
+  shadow?: Record<string, string[]>;
+  "inset-shadow"?: Record<string, string[]>;
+  "text-shadow"?: Record<string, string[]>;
   /** Filter scales (#15). */
   blur?: Record<string, string>;
   dropShadow?: Record<string, string[]>;

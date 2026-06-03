@@ -18,15 +18,17 @@ function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, 
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
   const base: NonNullable<Theme["preflightBase"]> = {};
 
-  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "font-family", "font-weight", "font-size", "line-height", "letter-spacing", "word-spacing"] as const) {
+  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "font-family", "font-weight", "font-size", "line-height", "letter-spacing", "word-spacing", "shadow", "inset-shadow", "text-shadow"] as const) {
     const values = theme[themeKey];
     if (!values) continue;
 
     for (const [name, value] of Object.entries(values)) {
       if (value == null) continue;
+      // shadow scales are layer lists → join into one value; scalar scales pass through.
+      const v = Array.isArray(value) ? value.join(",") : value;
       // `DEFAULT` is the un-suffixed base, compiled to the bare `--<group>`
       // variable (e.g. `--spacing`), not `--<group>-DEFAULT`.
-      base[name === "DEFAULT" ? `--${themeKey}` : `--${themeKey}-${name}`] = value;
+      base[name === "DEFAULT" ? `--${themeKey}` : `--${themeKey}-${name}`] = v;
     }
   }
 

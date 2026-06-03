@@ -31,6 +31,18 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--breakpoint-sm:640px;--container-content:72rem;--radius-md:6px;--spacing-sm:4px;}");
   });
 
+  it("emits shadow scales as joined --shadow-* / --inset-shadow-* / --text-shadow-* variables", async () => {
+    const css = await getPreflightCSS(
+      { preflight: true },
+      {
+        shadow: { "1x": ["0 1px 2px rgb(0 0 0 / 0.1)", "0 2px 4px rgb(0 0 0 / 0.1)"] },
+        "inset-shadow": { "1x": ["inset 0 1px 2px rgb(0 0 0 / 0.1)"] },
+        "text-shadow": { "1x": ["0 1px 0 rgb(0 0 0 / 0.15)"] },
+      },
+    );
+    expect(css).toBe(":where(:root){--shadow-1x:0 1px 2px rgb(0 0 0 / 0.1),0 2px 4px rgb(0 0 0 / 0.1);--inset-shadow-1x:inset 0 1px 2px rgb(0 0 0 / 0.1);--text-shadow-1x:0 1px 0 rgb(0 0 0 / 0.15);}");
+  });
+
   it("compiles a DEFAULT theme key to the bare --<group> variable", async () => {
     // `p:4` emits calc(var(--spacing) * 4); the base must exist un-suffixed, not
     // as --spacing-DEFAULT, so numeric spacing tokens resolve.
