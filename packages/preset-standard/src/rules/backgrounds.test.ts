@@ -9,8 +9,10 @@ describe("background-color (bg-color / bg)", () => {
   assertRule("bg-color:red-06/50", ".bg-color\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
   assertRule("bg-color:inherit", ".bg-color\\:inherit{background-color:inherit;}");
   assertRule("bg-color:red-13", ""); // invalid palette step → no output
-  // `bg:inherit` stays background-color (globals not in the `bg:` position keyword set)
-  assertRule("bg:inherit", ".bg\\:inherit{background-color:inherit;}");
+  // `bg:` is overloaded so it does NOT resolve globals (ambiguous color vs position) — use bg-color:/bg-position:
+  assertRule("bg:inherit", "");
+  assertRule("bg:initial", "");
+  assertRule("bg:unset", "");
   // spelled-out `background-color:` is not a prefix in this group
   assertRule("background-color:red-06", "");
   // palette: name-NN -> var(--color-name-NN)
