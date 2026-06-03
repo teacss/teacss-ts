@@ -4,8 +4,41 @@ import { assertRule } from "../testers";
 const STOPS = "var(--T-gradient-via-stops, var(--T-gradient-position), var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-to) var(--T-gradient-to-position))";
 const VIA_STOPS = "var(--T-gradient-position), var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-via) var(--T-gradient-via-position), var(--T-gradient-to) var(--T-gradient-to-position)";
 
-describe("gradient direction / angle", () => {
-  assertRule("bg-conic:90", ".bg-conic\\:90{--T-gradient-position:90deg in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+describe("bg-conic — every scenario", () => {
+  // ── bare (default; default interpolation in oklab) ──
+  assertRule("bg-conic", ".bg-conic{--T-gradient-position:in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+
+  // ── angle: `from <angle>` (bare number → deg) ──
+  assertRule("bg-conic:0", ".bg-conic\\:0{--T-gradient-position:from 0deg in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:90", ".bg-conic\\:90{--T-gradient-position:from 90deg in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:45deg", ".bg-conic\\:45deg{--T-gradient-position:from 45deg in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:0.5turn", ".bg-conic\\:0\\.5turn{--T-gradient-position:from 0.5turn in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:1.5rad", ".bg-conic\\:1\\.5rad{--T-gradient-position:from 1.5rad in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:100grad", ".bg-conic\\:100grad{--T-gradient-position:from 100grad in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+
+  // ── position: `at-<placement>` → `at <position>` ──
+  assertRule("bg-conic:at-center", ".bg-conic\\:at-center{--T-gradient-position:at center in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:at-top", ".bg-conic\\:at-top{--T-gradient-position:at top in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:at-bottom-right", ".bg-conic\\:at-bottom-right{--T-gradient-position:at bottom right in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+
+  // ── arbitrary first-part (verbatim — write `from`/`at` yourself) ──
+  assertRule("bg-conic:[from_45deg]", ".bg-conic\\:\\[from_45deg\\]{--T-gradient-position:from 45deg in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:[from_45deg_at_center]", ".bg-conic\\:\\[from_45deg_at_center\\]{--T-gradient-position:from 45deg at center in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
+
+  // ── interpolation only (bare; `in` auto-prepended) ──
+  assertRule("bg-conic:oklch", ".bg-conic\\:oklch{--T-gradient-position:in oklch;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:longer", ".bg-conic\\:longer{--T-gradient-position:in oklch longer hue;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:hsl-shorter", ".bg-conic\\:hsl-shorter{--T-gradient-position:in hsl shorter hue;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:srgb-linear", ".bg-conic\\:srgb-linear{--T-gradient-position:in srgb-linear;background-image:conic-gradient(var(--T-gradient-stops));}");
+
+  // ── position + interpolation (`/` separator) ──
+  assertRule("bg-conic:90/oklch", ".bg-conic\\:90\\/oklch{--T-gradient-position:from 90deg in oklch;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:at-center/hsl", ".bg-conic\\:at-center\\/hsl{--T-gradient-position:at center in hsl;background-image:conic-gradient(var(--T-gradient-stops));}");
+  assertRule("bg-conic:[from_45deg_at_center]/longer", ".bg-conic\\:\\[from_45deg_at_center\\]\\/longer{--T-gradient-position:from 45deg at center in oklch longer hue;background-image:conic-gradient(var(--T-gradient-stops));}");
+
+  // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
+  assertRule("bg-conic:/oklch", "");
+  assertRule("bg-conic:/longer", "");
 });
 
 describe("bg-linear — every scenario", () => {
