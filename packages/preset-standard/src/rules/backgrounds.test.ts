@@ -46,6 +46,10 @@ describe("background-position (bg-position / bg)", () => {
   assertRule("bg:center", ".bg\\:center{background-position:center;}");
   assertRule("bg:top", ".bg\\:top{background-position:top;}");
   assertRule("bg:top-left", ".bg\\:top-left{background-position:top left;}");
+  // <length-percentage> on `bg:` is unambiguously a position (distinguishable from colors by format)
+  assertRule("bg:50%", ".bg\\:50\\%{background-position:50%;}");
+  assertRule("bg:10px", ".bg\\:10px{background-position:10px;}");
+  assertRule("bg:2rem", ".bg\\:2rem{background-position:2rem;}");
   // <length-percentage> + arbitrary/$var/global via bg-position:
   assertRule("bg-position:50%", ".bg-position\\:50\\%{background-position:50%;}");
   assertRule("bg-position:10px", ".bg-position\\:10px{background-position:10px;}");
