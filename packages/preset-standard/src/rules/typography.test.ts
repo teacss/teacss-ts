@@ -142,8 +142,20 @@ describe("word-break (full keywords + all/keep abbrevs)", () => {
   assertRule("word-break:inherit", ".word-break\\:inherit{word-break:inherit;}");
 });
 
-describe("spacing / wrapping / misc", () => {
+describe("white-space (full name only — no abbrev)", () => {
+  // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces` + arbitrary/$var/global
+  assertRule("white-space:normal", ".white-space\\:normal{white-space:normal;}");
+  assertRule("white-space:pre", ".white-space\\:pre{white-space:pre;}");
   assertRule("white-space:nowrap", ".white-space\\:nowrap{white-space:nowrap;}");
+  assertRule("white-space:pre-wrap", ".white-space\\:pre-wrap{white-space:pre-wrap;}");
+  assertRule("white-space:pre-line", ".white-space\\:pre-line{white-space:pre-line;}");
+  assertRule("white-space:break-spaces", ".white-space\\:break-spaces{white-space:break-spaces;}");
+  assertRule("white-space:[pre]", ".white-space\\:\\[pre\\]{white-space:pre;}");
+  assertRule("white-space:$x", ".white-space\\:\\$x{white-space:var(--x);}");
+  assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
+});
+
+describe("spacing / wrapping / misc", () => {
   assertRule("align:middle", ".align\\:middle{vertical-align:middle;}");
   assertRule("writing-mode:vertical-rl", ".writing-mode\\:vertical-rl{writing-mode:vertical-rl;}");
   assertRule("hyphens:auto", ".hyphens\\:auto{hyphens:auto;}");
