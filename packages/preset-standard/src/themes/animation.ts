@@ -1,5 +1,3 @@
-import type { Theme } from "../types";
-
 /**
  * Animation/transition theme scales (#15). Consumed by `duration:`/`timing:`
  * (transition) and `animation-duration:`/`animation-timing:`. Numeric durations

@@ -1,5 +1,3 @@
-import type { Theme } from "../types";
-
 /** Filter scales (#15). `blur` lengths and `drop-shadow` layer lists. */
 export const blur = {
   "1x": "0.25rem",
