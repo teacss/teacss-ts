@@ -49,7 +49,8 @@ export const typography: Rule<Theme>[] = [
     ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }),
     { autocomplete: ["(text-decoration-thickness|decoration-thickness):<num>", "(text-decoration-thickness|decoration-thickness):(auto|from-font)"] },
   ],
-  [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
+  // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
+  [/^(?:text-underline-offset|underline-offset):(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "(text-underline-offset|underline-offset):<num>" }],
 
   // ── line / leading ────────────────────────────────────────────────────────
   [/^leading:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "line-height": s === "none" ? "1" : (resolveThemeVariable(theme, "line-height", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "leading:$line-height" }],
