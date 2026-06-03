@@ -33,12 +33,20 @@ function resolveModifier(modifier?: string): string {
   return `in ${modifier}`;
 }
 
-/** gradient position value: `45`→`45deg`, `[…]`→arbitrary `<angle>`, placement→`to <side-or-corner>`, empty→default. */
+/** linear/conic position value: `45`→`45deg`, `[…]`→arbitrary `<angle>`, placement→`to <side-or-corner>`, empty→default. */
 function resolveGradientPosition(pos?: string): string {
   if (!pos) return "";
   if (pos[0] === "[") return h.bracket(pos) ?? "";
   if (/^\d+$/.test(pos)) return `${pos}deg`;
   return `to ${placementMap[pos] ?? pos.replace(/-/g, " ")}`;
+}
+
+/** radial position value: shape/size keyword (`circle`/`ellipse`/`closest-side`…) passthrough, `at-<pos>`→`at <position>`, `[…]`→arbitrary, empty→default. */
+function resolveRadialPosition(pos?: string): string {
+  if (!pos) return "";
+  if (pos[0] === "[") return h.bracket(pos) ?? "";
+  if (pos.startsWith("at-")) return `at ${placementMap[pos.slice(3)] ?? pos.slice(3).replace(/-/g, " ")}`;
+  return pos; // shape (circle/ellipse) or size (closest-side / farthest-corner / …)
 }
 
 function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
@@ -65,7 +73,7 @@ export const gradients: Rule<Theme>[] = [
   [
     /^bg-(linear|radial|conic)(?::(\d+|\[.+?\]|[a-z][a-z-]*)?(?:\/(.+))?)?$/,
     (([, type, pos, mod]: string[]) => ({
-      "--T-gradient-position": [resolveGradientPosition(pos), resolveModifier(mod)].filter(Boolean).join(" "),
+      "--T-gradient-position": [type === "radial" ? resolveRadialPosition(pos) : resolveGradientPosition(pos), resolveModifier(mod)].filter(Boolean).join(" "),
       "background-image": `${type}-gradient(var(--T-gradient-stops))`,
     })) as never,
     { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-(linear|radial|conic):(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },

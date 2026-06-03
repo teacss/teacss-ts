@@ -30,6 +30,21 @@ describe("bg-linear (angle / direction / interpolation)", () => {
   assertRule("bg-linear:right/[in_hsl]", `.bg-linear\\:right\\/\\[in_hsl\\]{--T-gradient-position:to right in hsl;${img}}`);
 });
 
+describe("bg-radial (shape / size / position / interpolation)", () => {
+  const img = "background-image:radial-gradient(var(--T-gradient-stops));";
+  // bare default + shape + size (passthrough) + `at-<position>` (→ at …) + arbitrary + interpolation
+  assertRule("bg-radial", `.bg-radial{--T-gradient-position:in oklab;${img}}`);
+  assertRule("bg-radial:circle", `.bg-radial\\:circle{--T-gradient-position:circle in oklab;${img}}`);
+  assertRule("bg-radial:ellipse", `.bg-radial\\:ellipse{--T-gradient-position:ellipse in oklab;${img}}`);
+  assertRule("bg-radial:closest-side", `.bg-radial\\:closest-side{--T-gradient-position:closest-side in oklab;${img}}`);
+  assertRule("bg-radial:farthest-corner", `.bg-radial\\:farthest-corner{--T-gradient-position:farthest-corner in oklab;${img}}`);
+  assertRule("bg-radial:at-center", `.bg-radial\\:at-center{--T-gradient-position:at center in oklab;${img}}`);
+  assertRule("bg-radial:at-top-left", `.bg-radial\\:at-top-left{--T-gradient-position:at top left in oklab;${img}}`);
+  assertRule("bg-radial:[circle_at_top]", `.bg-radial\\:\\[circle_at_top\\]{--T-gradient-position:circle at top in oklab;${img}}`);
+  assertRule("bg-radial:circle/oklch", `.bg-radial\\:circle\\/oklch{--T-gradient-position:circle in oklch;${img}}`);
+  assertRule("bg-radial:/longer", `.bg-radial\\:\\/longer{--T-gradient-position:in oklch longer hue;${img}}`);
+});
+
 describe("gradient color stops", () => {
   assertRule("bg-from:red-09", `.bg-from\\:red-09{--T-gradient-from:var(--color-red-09);--T-gradient-stops:${STOPS};}`);
   assertRule("bg-to:[#abc]", `.bg-to\\:\\[\\#abc\\]{--T-gradient-to:#abc;--T-gradient-stops:${STOPS};}`);
