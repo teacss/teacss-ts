@@ -106,7 +106,8 @@ export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal
 export const listStylePositionValues = ["inside", "outside"] as const;
 // W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.
 export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom"] as const;
-export const writingModeValues = ["normal", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", ...globalKeywords] as const;
+// W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal` is a convenience alias for `horizontal-tb` (see valueMap). Globals handled by the dynamic fallback.
+export const writingModeValues = ["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", "normal"] as const;
 // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`. Globals handled by the dynamic fallback.
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
 // W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`/`keep` are abbrevs (see wordBreakMap). Globals handled by the dynamic fallback.
