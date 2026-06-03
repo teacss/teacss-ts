@@ -55,9 +55,9 @@ const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest
 /** `<number>` (→ deg) or `<number><deg|grad|rad|turn>` (as-is). */
 const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
 
-/** A linear position = `<angle>` (number, optional unit), arbitrary `[…]`, or `to-<side-or-corner>`. Anything else is an interpolation keyword. */
+/** A linear position = `<angle>` (number, optional unit) or arbitrary `[…]`. Anything else is an interpolation keyword. (`to <side-or-corner>` uses `bg-linear-to:`.) */
 function isLinearPosition(pos: string): boolean {
-  return pos[0] === "[" || ANGLE_RE.test(pos) || pos.startsWith("to-");
+  return pos[0] === "[" || ANGLE_RE.test(pos);
 }
 /** A radial position = shape/size keyword or arbitrary `[…]`. Anything else is an interpolation keyword. (`at <position>` uses `bg-radial-at:`.) */
 function isRadialPosition(pos: string): boolean {
@@ -68,18 +68,17 @@ function isConicPosition(pos: string): boolean {
   return pos[0] === "[" || ANGLE_RE.test(pos);
 }
 
-/** `bg-(radial|conic)-at:<pos>` → `at <position>` (placement keyword → spaced, arbitrary `[…]`, `$var`). */
-function resolveAt(pos: string): string {
-  return `at ${h.bracket.cssvar(pos) ?? placementMap[pos] ?? pos.replace(/-/g, " ")}`;
+/** `bg-linear-to:<side>` / `bg-(radial|conic)-at:<pos>` → `<kw> <placement>` (placement keyword → spaced, arbitrary `[…]`, `$var`). */
+function resolveDirective(kw: string, val: string): string {
+  return `${kw} ${h.bracket.cssvar(val) ?? placementMap[val] ?? val.replace(/-/g, " ")}`;
 }
 
-/** linear position value: `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary `<angle>`, `to-<side>`→`to <side-or-corner>`, empty→default. */
+/** linear position value: `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary `<angle>`, empty→default. (`to <side>` uses `bg-linear-to:`.) */
 function resolveGradientPosition(pos?: string): string {
   if (!pos) return "";
   if (pos[0] === "[") return h.bracket(pos) ?? "";
   const angle = pos.match(ANGLE_RE);
   if (angle) return angle[2] ? pos : `${pos}deg`;
-  if (pos.startsWith("to-")) return `to ${placementMap[pos.slice(3)] ?? pos.slice(3).replace(/-/g, " ")}`;
   return "";
 }
 
@@ -113,11 +112,22 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 }
 
 export const gradients: Rule<Theme>[] = [
+  // `bg-linear-to:<side-or-corner>` → `--T-gradient-position: to <side>` (its own var; pure direction value). Optional `/<interpolation>`.
+  [
+    /^bg-linear-to:([^/]+)(?:\/(.+))?$/,
+    (([, side, mod]: string[]) => {
+      const css: Record<string, string> = { "--T-gradient-position": resolveDirective("to", side) };
+      if (mod != null) css["--T-gradient-interp"] = resolveModifier(mod);
+      css["background-image"] = "linear-gradient(var(--T-gradient-stops))";
+      return css;
+    }) as never,
+    { autocomplete: ["bg-linear-to:(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
+  ],
   // `bg-(radial|conic)-at:<position>` → `--T-gradient-at: at <position>` (its own var, composes with shape/size/angle). Optional `/<interpolation>`.
   [
     /^bg-(radial|conic)-at:([^/]+)(?:\/(.+))?$/,
     (([, type, pos, mod]: string[]) => {
-      const css: Record<string, string> = { "--T-gradient-at": resolveAt(pos) };
+      const css: Record<string, string> = { "--T-gradient-at": resolveDirective("at", pos) };
       if (mod != null) css["--T-gradient-interp"] = resolveModifier(mod);
       css["background-image"] = `${type}-gradient(var(--T-gradient-stops))`;
       return css;
@@ -127,7 +137,7 @@ export const gradients: Rule<Theme>[] = [
   // `bg-(linear|radial|conic)` is the key; value after `:` is the geometry, optionally `/<interpolation>`. Each part lands in its
   // own component var so utilities STACK instead of overwriting: angle/direction → `--T-gradient-position`, radial shape →
   // `--T-gradient-shape`, radial size → `--T-gradient-size`, interpolation → `--T-gradient-interp` (`-at:` sets `--T-gradient-at`).
-  //   linear: bg-linear:45 (deg) · bg-linear:[0.5turn] · bg-linear:to-top-right
+  //   linear: bg-linear:45 (deg) · bg-linear:[0.5turn] + bg-linear-to:top-right (direction)
   //   radial: bg-radial:circle (shape) · bg-radial:closest-side (size) + bg-radial-at:center (position)   conic: bg-conic:90 (→ from 90deg) + bg-conic-at:center
   //   `/` is strictly a geometry→interpolation separator. Interpolation-only is written bare (the value is then an
   //   interpolation keyword by format): bg-linear:oklch · bg-linear:longer · bg-linear:srgb-linear. There is no leading-`/` form.
@@ -152,7 +162,7 @@ export const gradients: Rule<Theme>[] = [
       css["background-image"] = `${type}-gradient(var(--T-gradient-stops))`;
       return css;
     }) as never,
-    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-linear:to-(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)", "bg-radial:(circle|ellipse|closest-side|farthest-corner)"] },
+    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-radial:(circle|ellipse|closest-side|farthest-corner)"] },
   ],
   // color stops: bg-from-/via-/to-<color>
   [/^bg-(from|via|to):(.+)$/, gradientColor as never, { autocomplete: ["bg-(from|via|to):$colors"] }],
