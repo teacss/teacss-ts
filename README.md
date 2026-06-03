@@ -179,8 +179,11 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### background-gradients.ts
 - [x] `bg-linear`
+- [x] `bg-linear-to`
 - [x] `bg-radial`
+- [x] `bg-radial-at`
 - [x] `bg-conic`
+- [x] `bg-conic-at`
 - [x] `bg-from`
 - [x] `bg-via`
 - [x] `bg-to`
