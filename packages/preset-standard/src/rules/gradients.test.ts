@@ -231,3 +231,15 @@ describe("bg-from-position — every scenario", () => {
   // css-var
   assertRule("bg-from-position:$x", ".bg-from-position\\:\\$x{--T-gradient-from-position:var(--x);}");
 });
+
+describe("bg-via-position — every scenario", () => {
+  // explicit stop position; W3C `<length-percentage>`
+  assertRule("bg-via-position:50%", ".bg-via-position\\:50\\%{--T-gradient-via-position:50%;}");
+  assertRule("bg-via-position:0%", ".bg-via-position\\:0\\%{--T-gradient-via-position:0%;}");
+  assertRule("bg-via-position:100%", ".bg-via-position\\:100\\%{--T-gradient-via-position:100%;}");
+  assertRule("bg-via-position:30", ".bg-via-position\\:30{--T-gradient-via-position:30%;}");
+  assertRule("bg-via-position:-10%", ".bg-via-position\\:-10\\%{--T-gradient-via-position:-10%;}");
+  assertRule("bg-via-position:[10px]", ".bg-via-position\\:\\[10px\\]{--T-gradient-via-position:10px;}");
+  assertRule("bg-via-position:[calc(50%-1rem)]", ".bg-via-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-gradient-via-position:calc(50% - 1rem);}");
+  assertRule("bg-via-position:$x", ".bg-via-position\\:\\$x{--T-gradient-via-position:var(--x);}");
+});
