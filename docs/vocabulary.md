@@ -472,7 +472,7 @@
 | `bg-repeat:` | `background-repeat: <值>` | W3C `repeat`/`repeat-x`/`repeat-y`/`no-repeat`/`space`/`round`;缩写 `both`→`repeat`、`x`→`repeat-x`、`y`→`repeat-y`、`none`→`no-repeat`;`[…]`(双值)/`$var`/全局走兜底 |
 | `bg-image:none` / `[url(x.png)]` | `background-image: <值>` | W3C `none`/`<image>`;图像(url/渐变/image-set)用任意值 `[…]`;`$var`/全局走兜底 |
 | `bg-attach:fixed` / `local` / `scroll` | `background-attachment: <值>` | W3C `scroll`/`fixed`/`local`;`[…]`/`$var`/全局走兜底 |
-| `bg-blend:multiply` … | `background-blend-mode: <值>` | |
+| `bg-blend:multiply` … | `background-blend-mode: <值>` | W3C `<blend-mode>` 全 16 种(normal/multiply/screen/overlay/darken/lighten/color-dodge/color-burn/hard-light/soft-light/difference/exclusion/hue/saturation/color/luminosity);`[…]`/`$var`/全局走兜底 |
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size: <值>` | `full` → `100%` |
 
 `bg:` 是重载前缀,**只分派格式明确的值**:位置关键字(`bg:center`)与带单位的 `<length-percentage>`(`bg:50%`/`bg:10px`)→ `background-position`;调色板/命名/hex/`current` 颜色 → `background-color`(类比 `text:`)。**格式无法判定类型的值一律不处理** —— 全局关键字(`bg:inherit`)、css 变量(`bg:$x`)、任意值(`bg:[…]`)都无输出,必须写显式的 `bg-color:` / `bg-position:`。这是重载前缀的通用原则,详见 [proposal-v0](proposals/proposal-v0.md)。`bg:<color>` 背景色见 [Colors](#colors)。

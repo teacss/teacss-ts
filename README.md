@@ -174,7 +174,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `background-repeat`(`bg-repeat`)
 - [x] `background-image`(`bg-image`)
 - [x] `background-attachment`(`bg-attach`)
-- [ ] `background-blend-mode`(`bg-blend`)
+- [x] `background-blend-mode`(`bg-blend`)
 - [ ] `background-size`(`bg-size`)
 
 ### gradients.ts
