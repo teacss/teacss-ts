@@ -1,12 +1,12 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, positionMap, resolveColor } from "../helpers";
+import { defineProperty, h, placementMap, resolveColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
  * Background gradient engine (teasim "Background gradients"): `bg-linear/radial/
- * conic` set up the gradient with a `--T-gradient-stops` chain; `bg-from/via/to`
- * set the color stops and positions. Mirrors teasim's `--ts-gradient-*` var
- * system with the `--T-` prefix.
+ * conic` set up the gradient (angle/direction as a `:`-value) with a
+ * `--T-gradient-stops` chain; `bg-from/via/to` set the color stops and positions.
+ * Mirrors teasim's `--ts-gradient-*` var system with the `--T-` prefix.
  */
 
 // Shared @property declarations (emitted with every gradient rule).
@@ -33,6 +33,14 @@ function resolveModifier(modifier?: string): string {
   return `in ${modifier}`;
 }
 
+/** gradient position value: `45`→`45deg`, `[…]`→arbitrary `<angle>`, placement→`to <side-or-corner>`, empty→default. */
+function resolveGradientPosition(pos?: string): string {
+  if (!pos) return "";
+  if (pos[0] === "[") return h.bracket(pos) ?? "";
+  if (/^\d+$/.test(pos)) return `${pos}deg`;
+  return `to ${placementMap[pos] ?? pos.replace(/-/g, " ")}`;
+}
+
 function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   // `bg-from-50%` → a position, not a color.
   const asPos = h.bracket.cssvar.percent(raw);
@@ -51,23 +59,16 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 }
 
 export const gradients: Rule<Theme>[] = [
-  // angle: bg-linear-45 (deg) / bg-conic-90 / arbitrary bg-linear-[0.5turn]
+  // `bg-(linear|radial|conic)` is the key; value after `:` is the angle/direction (+ optional `/<interpolation>`).
+  //   bg-linear (bare/default) · bg-linear:45 (deg) · bg-linear:[0.5turn] (arbitrary <angle>) ·
+  //   bg-linear:top-right (→ to top right) · bg-linear:45/oklch · bg-linear:/longer
   [
-    /^bg-(linear|radial|conic)-(\d+|\[.+?\])(?:\/(.+))?$/,
-    (([, type, deg, mod]: string[]) => {
-      const angle = deg[0] === "[" ? h.bracket(deg) : `${deg}deg`;
-      return { "--T-gradient-position": `${angle} ${resolveModifier(mod)}`.trim(), "background-image": `${type}-gradient(var(--T-gradient-stops))` };
-    }) as never,
-    { autocomplete: ["bg-(linear|radial|conic)-<num>"] },
-  ],
-  // direction: bg-linear-to-top-right (+ optional /modifier)
-  [
-    /^bg-(linear|radial|conic)(?:-to-(top|top-right|top-left|bottom|bottom-right|bottom-left|left|right))?(?:\/(.+))?$/,
-    (([, kind, dir, mod]: string[]) => {
-      const dirPart = dir ? `to ${positionMap[dir] ?? dir.replace("-", " ")} ` : "";
-      return { "--T-gradient-position": (dirPart + resolveModifier(mod)).trim(), "background-image": `${kind}-gradient(var(--T-gradient-stops))` };
-    }) as never,
-    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic)-to-(top|bottom|left|right)"] },
+    /^bg-(linear|radial|conic)(?::(\d+|\[.+?\]|[a-z][a-z-]*)?(?:\/(.+))?)?$/,
+    (([, type, pos, mod]: string[]) => ({
+      "--T-gradient-position": [resolveGradientPosition(pos), resolveModifier(mod)].filter(Boolean).join(" "),
+      "background-image": `${type}-gradient(var(--T-gradient-stops))`,
+    })) as never,
+    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-(linear|radial|conic):(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
   ],
   // color stops: bg-from-/via-/to-<color>
   [/^bg-(from|via|to):(.+)$/, gradientColor as never, { autocomplete: ["bg-(from|via|to):$colors"] }],

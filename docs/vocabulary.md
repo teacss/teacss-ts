@@ -483,15 +483,15 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-linear` / `bg-linear-45` / `bg-linear-[0.5turn]` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | 裸值=默认方向;整数=`deg`;`[…]`=任意 `<angle>`(deg/turn/rad…) |
-| `bg-linear-to-{top,bottom,left,right,top-left,top-right,bottom-left,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | 8 个方向 |
+| `bg-linear` / `bg-linear:45` / `bg-linear:[0.5turn]` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;整数=`deg`;`[…]`=任意 `<angle>`(deg/turn/rad…) |
+| `bg-linear:{top,bottom,left,right,top-left,top-right,bottom-left,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | 方位关键字 → `to …`(8 个方向) |
 | `bg-radial` | `radial-gradient(...)` | |
-| `bg-linear-45/oklch` | `… in oklch` | 插值修饰(`/oklch`、`/longer` → `in oklch longer hue`、`/[…]` 自定义) |
+| `bg-linear:45/oklch` / `bg-linear:/longer` | `… in oklch` | 值后 `/<插值>`(`/oklch`、`/longer` → `in oklch longer hue`、`/[…]` 自定义) |
 | `bg-from:red-09` / `bg-to:[#abc]` / `bg-from:current` | `--T-gradient-from/to` 色标 + stops 链 | 颜色全语法 |
 | `bg-via:blue-09` | `--T-gradient-via` + via-stops 链 | |
 | `bg-from-position:20%` | `--T-gradient-from-position: 20%` | 色标位置 |
 
-用法:`bg-linear-45 bg-from:red-09 bg-to:blue-09` → `linear-gradient(45deg in oklab, var(--color-red-09) 0%, var(--color-blue-09) 100%)`。默认插值 `in oklab`。
+用法:`bg-linear:45 bg-from:red-09 bg-to:blue-09` → `linear-gradient(45deg in oklab, var(--color-red-09) 0%, var(--color-blue-09) 100%)`。默认插值 `in oklab`。
 
 ## Borders
 
