@@ -466,7 +466,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-position:center` / `top-left` / `[10px_20px]` | `background-position: <值>` | placement → 空格;任意值 |
+| `background-position:` / `bg-position:` | `background-position: <值>` | 关键字/组合(`top-left`→`top left`)、`<length-percentage>`(裸值)、`[…]`、`$var`、全局 |
 | `bg-origin:border` / `content` | `background-origin: *-box` | |
 | `bg-clip:border` / `text` | `background-clip: *-box` / `text` | |
 | `bg-repeat:x` / `y` / `both` / `none` / `space` / `round` | `background-repeat: <值>` | `x` → `repeat-x`、`none` → `no-repeat`、`both` → `repeat` |

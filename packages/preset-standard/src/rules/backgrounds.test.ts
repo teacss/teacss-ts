@@ -36,10 +36,18 @@ describe("background-color (background-color / bg)", () => {
   assertRule("bg:[lab(50%_40_59.5)]", ".bg\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
 });
 
-describe("background-position", () => {
+describe("background-position (background-position / bg-position)", () => {
+  // keywords + combos (placementMap) on both prefixes
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");
+  assertRule("background-position:center", ".background-position\\:center{background-position:center;}");
+  assertRule("background-position:top-left", ".background-position\\:top-left{background-position:top left;}");
+  // <length-percentage> + arbitrary/$var/global
+  assertRule("background-position:50%", ".background-position\\:50\\%{background-position:50%;}");
+  assertRule("background-position:10px", ".background-position\\:10px{background-position:10px;}");
   assertRule("bg-position:[10px_20px]", ".bg-position\\:\\[10px_20px\\]{background-position:10px 20px;}");
+  assertRule("background-position:$x", ".background-position\\:\\$x{background-position:var(--x);}");
+  assertRule("background-position:inherit", ".background-position\\:inherit{background-position:inherit;}");
 });
 
 describe("background-origin / clip", () => {
