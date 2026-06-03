@@ -225,11 +225,31 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("text-underline-offset:inherit", ".text-underline-offset\\:inherit{text-underline-offset:inherit;}");
 });
 
-describe("line / leading", () => {
-  assertRule("leading:tight", ".leading\\:tight{line-height:var(--line-height-tight);}");
-  assertRule("leading:none", ".leading\\:none{line-height:1;}");
-  assertRule("leading:1x", ".leading\\:1x{line-height:var(--line-height-1x);}");
-  assertRule("leading:[1.4]", ".leading\\:\\[1\\.4\\]{line-height:1.4;}");
+describe("line-height (line-height / line-h)", () => {
+  // theme key → var; none → 1; normal → normal; bare number unitless; length/%/[…]/$var/global — both prefixes
+  assertRule("line-height:tight", ".line-height\\:tight{line-height:var(--line-height-tight);}");
+  assertRule("line-height:none", ".line-height\\:none{line-height:1;}");
+  assertRule("line-height:normal", ".line-height\\:normal{line-height:normal;}");
+  assertRule("line-height:1x", ".line-height\\:1x{line-height:var(--line-height-1x);}");
+  assertRule("line-height:1.5", ".line-height\\:1\\.5{line-height:1.5;}");
+  assertRule("line-height:24px", ".line-height\\:24px{line-height:24px;}");
+  assertRule("line-height:50%", ".line-height\\:50\\%{line-height:50%;}");
+  assertRule("line-height:[1.4]", ".line-height\\:\\[1\\.4\\]{line-height:1.4;}");
+  assertRule("line-height:$x", ".line-height\\:\\$x{line-height:var(--x);}");
+  assertRule("line-height:inherit", ".line-height\\:inherit{line-height:inherit;}");
+  assertRule("line-h:tight", ".line-h\\:tight{line-height:var(--line-height-tight);}");
+  assertRule("line-h:none", ".line-h\\:none{line-height:1;}");
+  assertRule("line-h:normal", ".line-h\\:normal{line-height:normal;}");
+  assertRule("line-h:1x", ".line-h\\:1x{line-height:var(--line-height-1x);}");
+  assertRule("line-h:1.5", ".line-h\\:1\\.5{line-height:1.5;}");
+  assertRule("line-h:24px", ".line-h\\:24px{line-height:24px;}");
+  assertRule("line-h:50%", ".line-h\\:50\\%{line-height:50%;}");
+  assertRule("line-h:[1.4]", ".line-h\\:\\[1\\.4\\]{line-height:1.4;}");
+  assertRule("line-h:$x", ".line-h\\:\\$x{line-height:var(--x);}");
+  assertRule("line-h:inherit", ".line-h\\:inherit{line-height:inherit;}");
+});
+
+describe("line-clamp", () => {
   assertRule("line-clamp:3", ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:none", ".line-clamp\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
 });

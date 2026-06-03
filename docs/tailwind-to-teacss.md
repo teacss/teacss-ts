@@ -83,7 +83,7 @@
 | `italic` / `not-italic` | `italic` / `not-italic` |
 | `antialiased` / `subpixel-antialiased` | 同名关键字 |
 | `tracking-wide` / `tracking-[.1em]` | `tracking:wide` / `tracking:[.1em]` |
-| `leading-tight` / `leading-6` | `leading:tight` / `leading:6` |
+| `leading-tight` / `leading-[1.4]` | `line-h:tight` / `line-h:[1.4]` |
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
 | `text-red-500` `text-[#333]` | `c:red-06` `c:[#333]` |
