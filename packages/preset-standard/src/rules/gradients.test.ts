@@ -8,34 +8,66 @@ describe("gradient direction / angle", () => {
   assertRule("bg-conic:90", ".bg-conic\\:90{--T-gradient-position:90deg in oklab;background-image:conic-gradient(var(--T-gradient-stops));}");
 });
 
-describe("bg-linear (angle / direction / interpolation)", () => {
+describe("bg-linear — every scenario", () => {
   const img = "background-image:linear-gradient(var(--T-gradient-stops));";
-  // bare (CSS default direction) + integer angle + arbitrary <angle> — value after `:`
-  assertRule("bg-linear", `.bg-linear{--T-gradient-position:in oklab;${img}}`);
-  assertRule("bg-linear:45", `.bg-linear\\:45{--T-gradient-position:45deg in oklab;${img}}`);
-  // angle with an explicit unit (deg/grad/rad/turn) is used as-is
-  assertRule("bg-linear:30deg", `.bg-linear\\:30deg{--T-gradient-position:30deg in oklab;${img}}`);
-  assertRule("bg-linear:0.5turn", `.bg-linear\\:0\\.5turn{--T-gradient-position:0.5turn in oklab;${img}}`);
-  assertRule("bg-linear:1.5rad", `.bg-linear\\:1\\.5rad{--T-gradient-position:1.5rad in oklab;${img}}`);
-  assertRule("bg-linear:100grad", `.bg-linear\\:100grad{--T-gradient-position:100grad in oklab;${img}}`);
-  assertRule("bg-linear:[0.5turn]", `.bg-linear\\:\\[0\\.5turn\\]{--T-gradient-position:0.5turn in oklab;${img}}`);
-  // all 8 directions: `to-<side-or-corner>` → `to <side-or-corner>`
-  assertRule("bg-linear:to-top", `.bg-linear\\:to-top{--T-gradient-position:to top in oklab;${img}}`);
-  assertRule("bg-linear:to-bottom", `.bg-linear\\:to-bottom{--T-gradient-position:to bottom in oklab;${img}}`);
-  assertRule("bg-linear:to-left", `.bg-linear\\:to-left{--T-gradient-position:to left in oklab;${img}}`);
-  assertRule("bg-linear:to-right", `.bg-linear\\:to-right{--T-gradient-position:to right in oklab;${img}}`);
-  assertRule("bg-linear:to-top-right", `.bg-linear\\:to-top-right{--T-gradient-position:to top right in oklab;${img}}`);
-  assertRule("bg-linear:to-top-left", `.bg-linear\\:to-top-left{--T-gradient-position:to top left in oklab;${img}}`);
-  assertRule("bg-linear:to-bottom-right", `.bg-linear\\:to-bottom-right{--T-gradient-position:to bottom right in oklab;${img}}`);
-  assertRule("bg-linear:to-bottom-left", `.bg-linear\\:to-bottom-left{--T-gradient-position:to bottom left in oklab;${img}}`);
-  // interpolation: a bare interpolation keyword needs no `/`; `/<interp>` still works after a position
-  assertRule("bg-linear:oklch", `.bg-linear\\:oklch{--T-gradient-position:in oklch;${img}}`);
-  assertRule("bg-linear:longer", `.bg-linear\\:longer{--T-gradient-position:in oklch longer hue;${img}}`);
-  assertRule("bg-linear:45/oklch", `.bg-linear\\:45\\/oklch{--T-gradient-position:45deg in oklch;${img}}`);
-  // interpolation method written with dashes (no brackets); `in` is implied/optional
-  assertRule("bg-linear:to-right/in-hsl", `.bg-linear\\:to-right\\/in-hsl{--T-gradient-position:to right in hsl;${img}}`);
-  assertRule("bg-linear:/hsl-shorter", `.bg-linear\\:\\/hsl-shorter{--T-gradient-position:in hsl shorter hue;${img}}`);
-  assertRule("bg-linear:/srgb-linear", `.bg-linear\\:\\/srgb-linear{--T-gradient-position:in srgb-linear;${img}}`); // hyphenated space kept
+  const pos = (v: string) => `--T-gradient-position:${v};${img}`;
+
+  // ── bare (default direction; default interpolation in oklab) ──
+  assertRule("bg-linear", `.bg-linear{${pos("in oklab")}}`);
+
+  // ── angle: bare number → deg ──
+  assertRule("bg-linear:0", `.bg-linear\\:0{${pos("0deg in oklab")}}`);
+  assertRule("bg-linear:45", `.bg-linear\\:45{${pos("45deg in oklab")}}`);
+  assertRule("bg-linear:45.5", `.bg-linear\\:45\\.5{${pos("45.5deg in oklab")}}`);
+  // ── angle: explicit unit (deg/grad/rad/turn) → as-is ──
+  assertRule("bg-linear:30deg", `.bg-linear\\:30deg{${pos("30deg in oklab")}}`);
+  assertRule("bg-linear:0.5turn", `.bg-linear\\:0\\.5turn{${pos("0.5turn in oklab")}}`);
+  assertRule("bg-linear:1.5rad", `.bg-linear\\:1\\.5rad{${pos("1.5rad in oklab")}}`);
+  assertRule("bg-linear:100grad", `.bg-linear\\:100grad{${pos("100grad in oklab")}}`);
+  // ── angle: arbitrary ──
+  assertRule("bg-linear:[0.5turn]", `.bg-linear\\:\\[0\\.5turn\\]{${pos("0.5turn in oklab")}}`);
+  assertRule("bg-linear:[30deg]", `.bg-linear\\:\\[30deg\\]{${pos("30deg in oklab")}}`);
+
+  // ── direction: all 8 `to-<side-or-corner>` ──
+  assertRule("bg-linear:to-top", `.bg-linear\\:to-top{${pos("to top in oklab")}}`);
+  assertRule("bg-linear:to-bottom", `.bg-linear\\:to-bottom{${pos("to bottom in oklab")}}`);
+  assertRule("bg-linear:to-left", `.bg-linear\\:to-left{${pos("to left in oklab")}}`);
+  assertRule("bg-linear:to-right", `.bg-linear\\:to-right{${pos("to right in oklab")}}`);
+  assertRule("bg-linear:to-top-right", `.bg-linear\\:to-top-right{${pos("to top right in oklab")}}`);
+  assertRule("bg-linear:to-top-left", `.bg-linear\\:to-top-left{${pos("to top left in oklab")}}`);
+  assertRule("bg-linear:to-bottom-right", `.bg-linear\\:to-bottom-right{${pos("to bottom right in oklab")}}`);
+  assertRule("bg-linear:to-bottom-left", `.bg-linear\\:to-bottom-left{${pos("to bottom left in oklab")}}`);
+
+  // ── interpolation only (bare; `in` auto-prepended) ──
+  assertRule("bg-linear:oklch", `.bg-linear\\:oklch{${pos("in oklch")}}`);
+  assertRule("bg-linear:srgb", `.bg-linear\\:srgb{${pos("in srgb")}}`);
+  assertRule("bg-linear:hsl", `.bg-linear\\:hsl{${pos("in hsl")}}`);
+  assertRule("bg-linear:in-hsl", `.bg-linear\\:in-hsl{${pos("in hsl")}}`); // redundant `in-` stripped
+  // hue methods (bare → oklch default)
+  assertRule("bg-linear:longer", `.bg-linear\\:longer{${pos("in oklch longer hue")}}`);
+  assertRule("bg-linear:shorter", `.bg-linear\\:shorter{${pos("in oklch shorter hue")}}`);
+  assertRule("bg-linear:increasing", `.bg-linear\\:increasing{${pos("in oklch increasing hue")}}`);
+  assertRule("bg-linear:decreasing", `.bg-linear\\:decreasing{${pos("in oklch decreasing hue")}}`);
+  // <space>-<hue-method> dash form
+  assertRule("bg-linear:oklch-longer", `.bg-linear\\:oklch-longer{${pos("in oklch longer hue")}}`);
+  assertRule("bg-linear:hsl-shorter", `.bg-linear\\:hsl-shorter{${pos("in hsl shorter hue")}}`);
+  // hyphenated / digit-bearing color spaces kept literal
+  assertRule("bg-linear:srgb-linear", `.bg-linear\\:srgb-linear{${pos("in srgb-linear")}}`);
+  assertRule("bg-linear:display-p3", `.bg-linear\\:display-p3{${pos("in display-p3")}}`);
+  assertRule("bg-linear:rec2020", `.bg-linear\\:rec2020{${pos("in rec2020")}}`);
+  // arbitrary interpolation goes after `/` (a bare `[…]` is an arbitrary angle/position)
+  assertRule("bg-linear:to-top/[in_oklch_longer_hue]", `.bg-linear\\:to-top\\/\\[in_oklch_longer_hue\\]{${pos("to top in oklch longer hue")}}`);
+
+  // ── position + interpolation (`/` separator) ──
+  assertRule("bg-linear:45/oklch", `.bg-linear\\:45\\/oklch{${pos("45deg in oklch")}}`);
+  assertRule("bg-linear:30deg/longer", `.bg-linear\\:30deg\\/longer{${pos("30deg in oklch longer hue")}}`);
+  assertRule("bg-linear:to-top/longer", `.bg-linear\\:to-top\\/longer{${pos("to top in oklch longer hue")}}`);
+  assertRule("bg-linear:to-right/in-hsl", `.bg-linear\\:to-right\\/in-hsl{${pos("to right in hsl")}}`);
+  assertRule("bg-linear:[0.5turn]/hsl-shorter", `.bg-linear\\:\\[0\\.5turn\\]\\/hsl-shorter{${pos("0.5turn in hsl shorter hue")}}`);
+
+  // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
+  assertRule("bg-linear:/oklch", "");
+  assertRule("bg-linear:/longer", "");
 });
 
 describe("bg-radial (shape / size / position / interpolation)", () => {
