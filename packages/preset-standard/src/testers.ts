@@ -6,7 +6,7 @@ export const tester = await createTester(presetStandard, {
   generate: { minify: true },
 });
 
-export function assertRule(input: string, expected: string) {
+export function assertRule(input: string | string[], expected: string) {
   it(`${input}`, async () => {
     await tester.assertRule(input, expected);
   });
