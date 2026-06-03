@@ -156,7 +156,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `letter-spacing`
 - [x] `word-spacing`
 - [x] `word-break`
-- [ ] `overflow-wrap`(`wrap`)
+- [x] `overflow-wrap`(`wrap`)
 - [ ] `white-space`
 - [ ] `vertical-align`(`align`)
 - [ ] `writing-mode`
