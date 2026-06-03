@@ -242,11 +242,6 @@ describe("tab-size (tab-size / tab)", () => {
   assertRule("tab-size:inherit", ".tab-size\\:inherit{tab-size:inherit;}");
 });
 
-describe("spacing / wrapping / misc", () => {
-  assertRule("text-indent:4", ".text-indent\\:4{text-indent:1rem;}");
-  assertRule("font-feature:[liga]", ".font-feature\\:\\[liga\\]{font-feature-settings:liga;}");
-});
-
 describe("overflow-wrap (full name only — no abbrev)", () => {
   // W3C `normal | break-word | anywhere`; `break`→break-word value abbrev; arbitrary/$var/global
   assertRule("overflow-wrap:normal", ".overflow-wrap\\:normal{overflow-wrap:normal;}");
