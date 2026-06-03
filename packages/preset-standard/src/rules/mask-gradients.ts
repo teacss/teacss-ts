@@ -94,6 +94,7 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
 export const maskGradients: Rule<Theme>[] = [
   // `mask-<key>` is the key; the stop value (color or position) is after `:`.
   //   color stops: mask-linear-from:<color> · mask-conic-to:<color> · mask-t-from:50% (edges)
+  //   via (3-stop middle, TeaCSS extension): mask-(linear|radial|conic)-via:<color> — not on edge masks
   //   radial position: mask-radial-at:<position> (placement keyword → spaced)
   //   gradient setup (bare/default + value): mask-linear · mask-linear:45 · mask-radial:closest-side · mask-conic:90
   [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$colors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
