@@ -230,3 +230,23 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("text-underline-offset:$x", ".text-underline-offset\\:\\$x{text-underline-offset:var(--x);}");
   assertRule("text-underline-offset:inherit", ".text-underline-offset\\:inherit{text-underline-offset:inherit;}");
 });
+
+describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
+  // shorthand `text-stroke:` → -webkit-text-stroke (bare→px width, [w_color] for both, $var/global)
+  assertRule("text-stroke:2", ".text-stroke\\:2{-webkit-text-stroke:2px;}");
+  assertRule("text-stroke:2px", ".text-stroke\\:2px{-webkit-text-stroke:2px;}");
+  assertRule("text-stroke:[2px_red]", ".text-stroke\\:\\[2px_red\\]{-webkit-text-stroke:2px red;}");
+  assertRule("text-stroke:$x", ".text-stroke\\:\\$x{-webkit-text-stroke:var(--x);}");
+  assertRule("text-stroke:inherit", ".text-stroke\\:inherit{-webkit-text-stroke:inherit;}");
+  assertRule("text-stroke:red", ""); // not a width → no shorthand output (use text-stroke-color)
+  // width longhand
+  assertRule("text-stroke-width:2", ".text-stroke-width\\:2{-webkit-text-stroke-width:2px;}");
+  assertRule("text-stroke-width:[thin]", ".text-stroke-width\\:\\[thin\\]{-webkit-text-stroke-width:thin;}");
+  assertRule("text-stroke-width:$x", ".text-stroke-width\\:\\$x{-webkit-text-stroke-width:var(--x);}");
+  assertRule("text-stroke-width:inherit", ".text-stroke-width\\:inherit{-webkit-text-stroke-width:inherit;}");
+  // color longhand (full color grammar via colorHandler)
+  assertRule("text-stroke-color:red-09", ".text-stroke-color\\:red-09{-webkit-text-stroke-color:var(--color-red-09);}");
+  assertRule("text-stroke-color:current", ".text-stroke-color\\:current{-webkit-text-stroke-color:currentColor;}");
+  assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
+  assertRule("text-stroke-color:inherit", ".text-stroke-color\\:inherit{-webkit-text-stroke-color:inherit;}");
+});

@@ -146,6 +146,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-decoration-color`(`decoration-color` / `decoration`)
 - [x] `text-decoration-thickness`(`decoration-thickness` / `decoration:auto`)
 - [x] `text-underline-offset`(`underline-offset`)
+- [x] `text-stroke`(`text-stroke` / `text-stroke-width` / `text-stroke-color`)
 
 ### typography.ts
 - [x] `line-height`(`line-h`)

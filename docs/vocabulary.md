@@ -438,6 +438,7 @@
 | `text-decoration-color:` / `decoration-color:` / `decoration:`(color) | `text-decoration-color: <值>` | 整套颜色语法(复用 colorHandler);`decoration:` 上枚举优先于颜色 |
 | `text-decoration-thickness:` / `decoration-thickness:` / `decoration:` | `text-decoration-thickness: <值>` | `auto`/`from-font`(也可走 `decoration:`)/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `text-underline-offset:` / `underline-offset:` | `text-underline-offset: <值>` | `auto`/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
+| `text-stroke:` / `text-stroke-width:` / `text-stroke-color:` | `-webkit-text-stroke{,-width,-color}: <值>` | 非标准 `-webkit-text-stroke`;简写裸数字→`px`(宽度)、`[2px_red]` 同时设宽+色;`text-stroke-width:` 裸值→`px`;`text-stroke-color:` 整套颜色语法 |
 | `line-height:` / `line-h:` | `line-height: <值>` | 主题 key → var、`none`→`1`、`normal`→`normal`、裸数字保持无单位(`<number>`)、`<length>`/`<percentage>`/`[…]`/`$var`/全局透传 |
 | `line-clamp:3` / `none` / `[5]` / `$x` | `-webkit-line-clamp` 固定组 | W3C `none`/`<integer>`;整数(或 `[n]`/`$var`)设 `-webkit-box` 截断组,`none` 复位 |
 | `list-style:`(共享缩写) | 按值分派 / `list-style` 简写 | 重载前缀(类比 `decoration:`):`inside`/`outside`→position;counter-style/`none`/`zero`→type;`[…]`/`$var` → `list-style` 简写属性。**全局关键字不在缩写处理,需用全称 `list-style-*:`** |
