@@ -130,7 +130,8 @@ export const backgroundImageValues = ["none", ...globalKeywords] as const;
 export const backgroundColorValues = ["transparent", "current", "black", "white"] as const;
 // W3C `border-box | padding-box | content-box`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
 export const backgroundOriginValues = ["border-box", "padding-box", "content-box", "border", "padding", "content"] as const;
-export const backgroundRepeatValues = ["both", "x", "y", "space", "round", "none", ...globalKeywords] as const;
+// W3C `repeat | repeat-x | repeat-y | space | round | no-repeat`; `both`/`x`/`y`/`none` are abbrevs (repeatMap). Globals via the dynamic fallback.
+export const backgroundRepeatValues = ["repeat", "repeat-x", "repeat-y", "no-repeat", "space", "round", "both", "x", "y", "none"] as const;
 export const backgroundSizeValues = ["auto", "cover", "contain", "full", ...globalKeywords] as const;
 
 // borders and tables

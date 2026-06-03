@@ -90,12 +90,23 @@ describe("background-clip (bg-clip)", () => {
   assertRule("bg-clip:inherit", ".bg-clip\\:inherit{background-clip:inherit;}");
 });
 
-describe("background-repeat", () => {
+describe("background-repeat (bg-repeat)", () => {
+  // W3C literal `repeat | repeat-x | repeat-y | space | round | no-repeat`
+  assertRule("bg-repeat:repeat", ".bg-repeat\\:repeat{background-repeat:repeat;}");
+  assertRule("bg-repeat:repeat-x", ".bg-repeat\\:repeat-x{background-repeat:repeat-x;}");
+  assertRule("bg-repeat:repeat-y", ".bg-repeat\\:repeat-y{background-repeat:repeat-y;}");
+  assertRule("bg-repeat:no-repeat", ".bg-repeat\\:no-repeat{background-repeat:no-repeat;}");
+  assertRule("bg-repeat:space", ".bg-repeat\\:space{background-repeat:space;}");
+  assertRule("bg-repeat:round", ".bg-repeat\\:round{background-repeat:round;}");
+  // abbrevs (repeatMap): both→repeat, x→repeat-x, y→repeat-y, none→no-repeat
+  assertRule("bg-repeat:both", ".bg-repeat\\:both{background-repeat:repeat;}");
   assertRule("bg-repeat:x", ".bg-repeat\\:x{background-repeat:repeat-x;}");
   assertRule("bg-repeat:y", ".bg-repeat\\:y{background-repeat:repeat-y;}");
-  assertRule("bg-repeat:both", ".bg-repeat\\:both{background-repeat:repeat;}");
   assertRule("bg-repeat:none", ".bg-repeat\\:none{background-repeat:no-repeat;}");
-  assertRule("bg-repeat:space", ".bg-repeat\\:space{background-repeat:space;}");
+  // two-value combos / $var / global
+  assertRule("bg-repeat:[repeat_space]", ".bg-repeat\\:\\[repeat_space\\]{background-repeat:repeat space;}");
+  assertRule("bg-repeat:$x", ".bg-repeat\\:\\$x{background-repeat:var(--x);}");
+  assertRule("bg-repeat:inherit", ".bg-repeat\\:inherit{background-repeat:inherit;}");
 });
 
 describe("background-image", () => {
