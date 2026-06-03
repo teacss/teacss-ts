@@ -127,12 +127,29 @@ describe("text-indent", () => {
   assertRule("text-indent:unset", ".text-indent\\:unset{text-indent:unset;}");
 });
 
-describe("text decoration", () => {
+describe("text-decoration (decoration / text-decoration-{line,style,color})", () => {
+  // text-decoration-line — `decoration:` abbrev + full prefix; `strikeline`→`line-through`
   assertRule("decoration:underline", ".decoration\\:underline{text-decoration-line:underline;}");
+  assertRule("decoration:overline", ".decoration\\:overline{text-decoration-line:overline;}");
   assertRule("decoration:strikeline", ".decoration\\:strikeline{text-decoration-line:line-through;}");
+  assertRule("decoration:blink", ".decoration\\:blink{text-decoration-line:blink;}"); // W3C (deprecated)
+  assertRule("decoration:none", ".decoration\\:none{text-decoration-line:none;}");
+  assertRule("text-decoration-line:underline", ".text-decoration-line\\:underline{text-decoration-line:underline;}");
+  assertRule("text-decoration-line:inherit", ".text-decoration-line\\:inherit{text-decoration-line:inherit;}");
+  // text-decoration-style
+  assertRule("decoration:solid", ".decoration\\:solid{text-decoration-style:solid;}");
+  assertRule("decoration:double", ".decoration\\:double{text-decoration-style:double;}");
+  assertRule("decoration:dotted", ".decoration\\:dotted{text-decoration-style:dotted;}");
+  assertRule("decoration:dashed", ".decoration\\:dashed{text-decoration-style:dashed;}");
   assertRule("decoration:wavy", ".decoration\\:wavy{text-decoration-style:wavy;}");
-  assertRule("decoration:from-font", ".decoration\\:from-font{text-decoration-thickness:from-font;}");
+  assertRule("text-decoration-style:wavy", ".text-decoration-style\\:wavy{text-decoration-style:wavy;}");
+  // text-decoration-color — full color grammar (decoration: overload + full prefix)
   assertRule("decoration:red-09", ".decoration\\:red-09{text-decoration-color:var(--color-red-09);}");
+  assertRule("decoration:[#abc]", ".decoration\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
+  assertRule("text-decoration-color:red-09", ".text-decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
+  assertRule("text-decoration-color:current", ".text-decoration-color\\:current{text-decoration-color:currentColor;}");
+  // thickness shares `decoration:` (tracked under text-decoration-thickness)
+  assertRule("decoration:from-font", ".decoration\\:from-font{text-decoration-thickness:from-font;}");
   assertRule("decoration-thickness:2", ".decoration-thickness\\:2{text-decoration-thickness:2px;}");
   assertRule("underline-offset:2", ".underline-offset\\:2{text-underline-offset:2px;}");
 });

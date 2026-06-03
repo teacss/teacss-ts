@@ -433,10 +433,10 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration:underline` / `overline` / `strikeline` / `none` | `text-decoration-line: <值>` | `strikeline` → `line-through` |
-| `decoration:solid` / `dashed` / `wavy` … | `text-decoration-style: <值>` | |
+| `text-decoration-line:` / `decoration:` | `text-decoration-line: <值>` | `underline`/`overline`/`strikeline`(→`line-through`)/`blink`(W3C 弃用)/`none`;全称另收 `[…]`/`$var`/全局 |
+| `text-decoration-style:` / `decoration:` | `text-decoration-style: <值>` | `solid`/`double`/`dotted`/`dashed`/`wavy` |
 | `decoration:auto` / `from-font` | `text-decoration-thickness: <值>` | |
-| `decoration:red-09` | `text-decoration-color: …` | 颜色 |
+| `text-decoration-color:` / `decoration:`(color) | `text-decoration-color: <值>` | 整套颜色语法(复用 colorHandler);`decoration:` 上枚举优先于颜色 |
 | `decoration-thickness:2` / `underline-offset:2` | `text-decoration-thickness` / `text-underline-offset` | |
 | `leading:tight` / `none` / `1x` / `[1.4]` | `line-height: <值>` | 主题 key → var、`none` → `1`、否则 raw |
 | `line-clamp:3` / `none` | `-webkit-line-clamp` 固定组 | |

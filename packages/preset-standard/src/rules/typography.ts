@@ -35,10 +35,13 @@ export const typography: Rule<Theme>[] = [
   [/^text:(.+)$/, colorHandler("color"), { autocomplete: "text:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
-  // ── text decoration ───────────────────────────────────────────────────────
-  ...makeStaticRules("decoration", constants.decorationLineValues, { property: "text-decoration-line", valueMap: { strikeline: "line-through" } }),
-  ...makeStaticRules("decoration", constants.decorationStyleValues, { property: "text-decoration-style" }),
+  // ── text decoration: `text-decoration-{line,style,color}:` (full) + `decoration:` (overloaded abbrev) ──
+  ...makeStaticRules(["text-decoration-line", "decoration"], constants.decorationLineValues, { valueMap: { strikeline: "line-through" } }),
+  [/^text-decoration-line:(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-line:[]" }],
+  ...makeStaticRules(["text-decoration-style", "decoration"], constants.decorationStyleValues),
+  [/^text-decoration-style:(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-style:[]" }],
   ...makeStaticRules("decoration", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
+  [/^text-decoration-color:(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "text-decoration-color:$colors" }],
   [/^decoration:(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "decoration:$colors" }],
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": h.bracket.cssvar.global.px(b) }), { autocomplete: "decoration-thickness:<num>" }],
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
