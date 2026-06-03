@@ -141,7 +141,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-orientation`
 - [x] `color`(`text:<color>`)
 - [x] `text-indent`
-- [x] `text-decoration`(`decoration` / `text-decoration-{line,style,color}:`)
+- [x] `text-decoration`(`decoration` / `decoration-{line,style,color}` / `text-decoration-{line,style,color}`)
 - [x] `text-decoration-thickness`(`decoration-thickness` / `decoration:auto`)
 - [ ] `text-underline-offset`(`underline-offset`)
 - [ ] `line-height`(`leading`)
