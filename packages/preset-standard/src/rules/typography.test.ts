@@ -229,9 +229,21 @@ describe("content (CSS content property)", () => {
   assertRule("content:inherit", ".content\\:inherit{content:inherit;}");
 });
 
+describe("tab-size (tab-size / tab)", () => {
+  // W3C `<number> | <length>`; bare number → unitless integer, length passthrough; both prefixes + [...]/$var/global
+  assertRule("tab-size:4", ".tab-size\\:4{tab-size:4;}");
+  assertRule("tab-size:0", ".tab-size\\:0{tab-size:0;}");
+  assertRule("tab-size:4px", ".tab-size\\:4px{tab-size:4px;}");
+  assertRule("tab-size:2em", ".tab-size\\:2em{tab-size:2em;}");
+  assertRule("tab:4", ".tab\\:4{tab-size:4;}");
+  assertRule("tab:4px", ".tab\\:4px{tab-size:4px;}");
+  assertRule("tab:[4]", ".tab\\:\\[4\\]{tab-size:4;}");
+  assertRule("tab:$x", ".tab\\:\\$x{tab-size:var(--x);}");
+  assertRule("tab-size:inherit", ".tab-size\\:inherit{tab-size:inherit;}");
+});
+
 describe("spacing / wrapping / misc", () => {
   assertRule("text-indent:4", ".text-indent\\:4{text-indent:1rem;}");
-  assertRule("tab:4", ".tab\\:4{tab-size:4;}");
   assertRule("font-feature:[liga]", ".font-feature\\:\\[liga\\]{font-feature-settings:liga;}");
 });
 

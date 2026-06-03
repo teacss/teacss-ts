@@ -163,7 +163,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `hyphens`
 - [x] `content-visibility`(`content-vis`)
 - [x] `content`
-- [ ] `tab-size`(`tab`)
+- [x] `tab-size`(`tab`)
 
 ### backgrounds.ts
 - [ ] `background-color`(`bg`)
