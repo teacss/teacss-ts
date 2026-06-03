@@ -200,7 +200,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `opacity`(`op`)
 - [x] `mix-blend-mode`(`mix-blend`)
 - [x] `box-shadow`(`shadow`)
-- [ ] `inset-shadow`
+- [x] `inset-shadow`
 - [ ] `text-shadow`
 - [ ] `ring`(`ring` / `ring-color` / `inset-ring` / `ring-offset` / `ring-offset-color`)
 - [x] `mask-clip`

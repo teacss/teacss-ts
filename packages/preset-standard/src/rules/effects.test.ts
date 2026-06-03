@@ -51,7 +51,16 @@ describe("box-shadow (shadow)", () => {
 });
 
 describe("inset-shadow", () => {
+  // themed insetShadow scale (none / px / 1x…3x) → inset box-shadow (multi-layer joined with `,`)
+  assertRule("inset-shadow:none", ".inset-shadow\\:none{box-shadow:inset 0 0 rgb(0 0 0 / 0);}");
+  assertRule("inset-shadow:px", ".inset-shadow\\:px{box-shadow:inset 0 0 0 1px rgb(0 0 0 / 0.06);}");
   assertRule("inset-shadow:1x", ".inset-shadow\\:1x{box-shadow:inset 0 1.5px 2px 0 rgb(0 0 0 / 0.06);}");
+  assertRule("inset-shadow:2x", ".inset-shadow\\:2x{box-shadow:inset 0 1px 1px 0 rgb(0 0 0 / 0.06),inset 0 2px 1px -1px rgb(0 0 0 / 0.04);}");
+  assertRule("inset-shadow:3x", ".inset-shadow\\:3x{box-shadow:inset 0 2px 3px -2px rgb(0 0 0 / 0.06),inset 0 3px 12px -4px rgb(0 0 0 / 0.08);}");
+  // arbitrary / $var / global
+  assertRule("inset-shadow:[inset_0_2px_4px_red]", ".inset-shadow\\:\\[inset_0_2px_4px_red\\]{box-shadow:inset 0 2px 4px red;}");
+  assertRule("inset-shadow:$x", ".inset-shadow\\:\\$x{box-shadow:var(--x);}");
+  assertRule("inset-shadow:inherit", ".inset-shadow\\:inherit{box-shadow:inherit;}");
 });
 
 describe("text-shadow", () => {
