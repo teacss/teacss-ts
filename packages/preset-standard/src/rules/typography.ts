@@ -52,7 +52,7 @@ export const typography: Rule<Theme>[] = [
   ...makeStaticRules("content-visibility", constants.contentVisibilityValues),
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar(v) })],
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
-  // overflow-wrap: `overflow-wrap:` (full) + `wrap:` (abbrev; `break`→`break-word`). W3C `normal | break-word | anywhere`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules(["overflow-wrap", "wrap"], constants.overflowWrapValues, { valueMap: { break: "break-word" } }),
-  [/^(?:overflow-wrap|wrap):(.+)$/, ([, s]) => ({ "overflow-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "overflow-wrap:[]" }],
+  // overflow-wrap: `overflow-wrap:` (full name only). W3C `normal | break-word | anywhere`; `break`→`break-word` value abbrev; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("overflow-wrap", constants.overflowWrapValues, { valueMap: { break: "break-word" } }),
+  [/^overflow-wrap:(.+)$/, ([, s]) => ({ "overflow-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "overflow-wrap:[]" }],
 ];
