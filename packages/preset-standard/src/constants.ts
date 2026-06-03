@@ -152,7 +152,8 @@ export const emptyCellsValues = ["show", "hide", ...globalKeywords] as const;
 
 // effects
 export const boxShadowSizeValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x"] as const;
-export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter", ...globalKeywords] as const;
+// W3C `<blend-mode>` (16) + `plus-darker` | `plus-lighter`. Globals via the dynamic fallback.
+export const mixBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
 // W3C `<geometry-box> | no-clip`; `border`/`padding`/`content`/`fill`/`stroke`/`view` are abbrevs (boxMap), `none`→`no-clip`. Globals via the dynamic fallback.
 export const maskClipValues = ["border-box", "padding-box", "content-box", "fill-box", "stroke-box", "view-box", "no-clip", "border", "padding", "content", "fill", "stroke", "view", "none"] as const;
 // W3C `add | subtract | intersect | exclude`. Globals via the dynamic fallback.
