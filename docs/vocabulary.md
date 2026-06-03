@@ -492,7 +492,7 @@
 | `bg-via:blue-09` / `:[#abc]` / `:$x` / `:blue-09/50` | `--T-gradient-via` 色标 + 切到 3 段 via-stops 链 | 同 `bg-from` 颜色语法;额外把 `--T-gradient-stops` 指向 `--T-gradient-via-stops`;裸 `%`→色标位置 |
 | `bg-to:blue-09` / `:[#abc]` / `:$x` / `:blue-09/50` | `--T-gradient-to` 色标 + stops 链 | 同 `bg-from` 颜色语法(终点色标);裸 `%`→色标位置 |
 | `bg-via:blue-09` | `--T-gradient-via` + via-stops 链 | |
-| `bg-from-position:20%` / `:[10px]` / `:$x` | `--T-gradient-from-position: <值>` | 色标位置的兜底:百分比可直接用 `bg-from:20%` 捷径;非百分比(长度/`$var`/任意值)格式上与颜色无法区分,须用此显式前缀 |
+| `bg-from-position:20%` / `:20` / `:[10px]` / `:$x` | `--T-gradient-from-position: <值>` | 色标位置兜底;W3C `<length-percentage>`(裸数字→`%`、`[长度/calc]`、`$var`、负值);百分比可直接用 `bg-from:20%` 捷径,非百分比须用此显式前缀 |
 
 用法:`bg-linear:45 bg-from:red-09 bg-to:blue-09` → `linear-gradient(45deg in oklab, var(--color-red-09) 0%, var(--color-blue-09) 100%)`。默认插值 `in oklab`。
 
