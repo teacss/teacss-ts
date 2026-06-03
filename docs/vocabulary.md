@@ -562,7 +562,7 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `mask-linear` / `mask-linear:45` / `mask-conic:90` / `mask-radial:50%` / `mask-radial:at-center` | `--T-mask-<g>` 渐变 + 角度/尺寸/位置 | 值在 `:` 后(类比 `bg-linear:`);radial 的 `at-<方位>`→位置、否则尺寸 |
+| `mask-linear` / `mask-linear:45` / `mask-conic:90` / `mask-radial:50%` / `mask-radial-at:center` | `--T-mask-<g>` 渐变 + 角度/尺寸/位置 | 值在 `:` 后(类比 `bg-linear:`);radial 尺寸用 `mask-radial:`,位置用显式 `mask-radial-at:`(值更纯) |
 | `mask-linear-from:black` / `mask-conic-from:red-09` / `mask-linear-to:transparent` / `:red-09/50` | `--T-mask-<g>-stops` 链 + `--T-mask-<g>-from/to-color` | 整套颜色语法(命名/调色板/hex/`current`/`$var`);`/NN` 透明度→`color-mix` |
 | `mask-radial-from:0%` | radial stops 位置 | 裸数字→间距位置、`%`→位置;否则颜色 |
 | `mask-t-from:50%` / `mask-b-to:red-09` / `mask-x-from:20%` | 各方向 linear-gradient | 边缘遮罩(`mask-t/r/b/l/x/y`),值在 `:` 后 |

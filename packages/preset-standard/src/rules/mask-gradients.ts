@@ -53,14 +53,9 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
     // mask-linear/radial/conic
     if (direction == null) {
       if (gradient === "radial") {
+        // `mask-radial:<size>` → ending-shape size (length). The `at <position>` uses the explicit `mask-radial-at:` prefix.
         css["--T-mask-radial"] = "radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)))";
-        // `mask-radial:at-<position>` → position (placement keyword → spaced); otherwise a `<size>` (length).
-        if (val.startsWith("at-")) {
-          const at = val.slice(3);
-          css["--T-mask-radial-position"] = h.bracket.cssvar(at) ?? placementMap[at] ?? at.replace(/-/g, " ");
-        } else {
-          css["--T-mask-radial-size"] = h.bracket.cssvar.rem(val) ?? "";
-        }
+        css["--T-mask-radial-size"] = h.bracket.cssvar.rem(val) ?? "";
       } else {
         css[`--T-mask-${gradient}`] = `${gradient}-gradient(var(--T-mask-${gradient}-stops, var(--T-mask-${gradient}-position)))`;
         css[`--T-mask-${gradient}-position`] = numberResolver(val) != null ? `calc(1deg * ${h.bracket.cssvar.number(val)})` : (h.bracket.cssvar.fraction(val) ?? "");
@@ -89,7 +84,9 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
 export const maskGradients: Rule<Theme>[] = [
   // `mask-<key>` is the key; the stop value (color or position) is after `:`.
   //   color stops: mask-linear-from:<color> · mask-conic-to:<color> · mask-t-from:50% (edges)
-  //   gradient setup (bare/default + value): mask-linear · mask-linear:45 · mask-radial:closest-side · mask-radial:at-center · mask-conic:90
+  //   radial position: mask-radial-at:<position> (placement keyword → spaced)
+  //   gradient setup (bare/default + value): mask-linear · mask-linear:45 · mask-radial:closest-side · mask-conic:90
   [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$colors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
-  [/^mask-(linear|radial|conic)(?::(.+))?$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], undefined as unknown as string, m[2] ?? ""], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)", "mask-(linear|radial|conic):<num>", "mask-radial:at-(center|top|bottom|left|right)"] }],
+  [/^mask-radial-at:(.+)$/, ([, s]) => ({ "--T-mask-radial-position": h.bracket.cssvar(s) ?? placementMap[s] ?? s.replace(/-/g, " ") }), { autocomplete: "mask-radial-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)" }],
+  [/^mask-(linear|radial|conic)(?::(.+))?$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], undefined as unknown as string, m[2] ?? ""], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)", "mask-(linear|radial|conic):<num>"] }],
 ];
