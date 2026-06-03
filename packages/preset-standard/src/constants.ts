@@ -124,7 +124,8 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
 export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", ...globalKeywords] as const;
 export const backgroundAttachmentValues = ["fixed", "local", "scroll", ...globalKeywords] as const;
-export const backgroundClipValues = ["border", "padding", "content", "text", ...globalKeywords] as const;
+// W3C `border-box | padding-box | content-box | text`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.
+export const backgroundClipValues = ["border-box", "padding-box", "content-box", "text", "border", "padding", "content"] as const;
 export const backgroundImageValues = ["none", ...globalKeywords] as const;
 export const backgroundColorValues = ["transparent", "current", "black", "white"] as const;
 // W3C `border-box | padding-box | content-box`; `border`/`padding`/`content` are abbrevs (boxMap). Globals via the dynamic fallback.

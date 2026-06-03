@@ -468,7 +468,7 @@
 |---|---|---|
 | `bg-position:` / `bg:`(关键字·`<length-percentage>`) | `background-position: <值>` | 全称 `bg-position:`;关键字/组合(`top-left`→`top left`);`bg:` 重载按格式分派:关键字与带单位的 `<length-percentage>`(`bg:50%`)→ 位置;`[…]`/`$var`/全局走 `bg-position:` |
 | `bg-origin:` | `background-origin: <值>` | W3C `border-box`/`padding-box`/`content-box`;`border`/`padding`/`content` 缩写(boxMap);`[…]`/`$var`/全局走兜底 |
-| `bg-clip:border` / `text` | `background-clip: *-box` / `text` | |
+| `bg-clip:` | `background-clip: <值>` | W3C `border-box`/`padding-box`/`content-box`/`text`;`border`/`padding`/`content` 缩写(boxMap);`[…]`/`$var`/全局走兜底 |
 | `bg-repeat:x` / `y` / `both` / `none` / `space` / `round` | `background-repeat: <值>` | `x` → `repeat-x`、`none` → `no-repeat`、`both` → `repeat` |
 | `bg-image:none` / `[url(x.png)]` | `background-image: <值>` | |
 | `bg-attach:fixed` / `local` / `scroll` | `background-attachment: <值>` | |
