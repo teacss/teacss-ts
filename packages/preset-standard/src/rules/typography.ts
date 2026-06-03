@@ -57,9 +57,9 @@ export const typography: Rule<Theme>[] = [
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
   [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],
-  // content-visibility: `content-visibility:` (full name only). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("content-visibility", constants.contentVisibilityValues),
-  [/^content-visibility:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-visibility:[]" }],
+  // content-visibility: `content-visibility:` (full) + `content-vis:` (abbrev). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules(["content-visibility", "content-vis"], constants.contentVisibilityValues),
+  [/^(?:content-visibility|content-vis):(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-visibility:[]" }],
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar(v) })],
   [/^tab:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number(s) }), { autocomplete: "tab:<num>" }],
   // overflow-wrap: `overflow-wrap:` (full name only). W3C `normal | break-word | anywhere`; `break`→`break-word` value abbrev; `[…]`/`$var`/globals via fallback.
