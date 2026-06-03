@@ -160,7 +160,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `white-space`
 - [x] `vertical-align`(`align`)
 - [x] `writing-mode`
-- [ ] `hyphens`
+- [x] `hyphens`
 - [ ] `content-visibility`
 - [ ] `content`
 - [ ] `tab-size`(`tab`)

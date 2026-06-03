@@ -113,7 +113,8 @@ export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wra
 // W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`/`keep` are abbrevs (see wordBreakMap). Globals handled by the dynamic fallback.
 export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "all", "keep"] as const;
 export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-export const hyphensValues = ["none", "manual", "auto", ...globalKeywords] as const;
+// W3C `none | manual | auto`. Globals handled by the dynamic fallback.
+export const hyphensValues = ["none", "manual", "auto"] as const;
 export const contentValues = ["empty", "normal", "none"] as const;
 export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
