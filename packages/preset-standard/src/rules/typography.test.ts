@@ -213,11 +213,25 @@ describe("content-visibility (content-visibility / content-vis)", () => {
   assertRule("content-visibility:inherit", ".content-visibility\\:inherit{content-visibility:inherit;}");
 });
 
+describe("content (CSS content property)", () => {
+  // W3C keywords static; empty→"", strings/images/counters/attr via [], $var, globals
+  assertRule("content:normal", ".content\\:normal{content:normal;}");
+  assertRule("content:none", ".content\\:none{content:none;}");
+  assertRule("content:open-quote", ".content\\:open-quote{content:open-quote;}");
+  assertRule("content:close-quote", ".content\\:close-quote{content:close-quote;}");
+  assertRule("content:no-open-quote", ".content\\:no-open-quote{content:no-open-quote;}");
+  assertRule("content:no-close-quote", ".content\\:no-close-quote{content:no-close-quote;}");
+  assertRule("content:empty", '.content\\:empty{content:"";}'); // TeaCSS convenience → empty string
+  // `content:` no longer collides with align-content; arbitrary string/image/counter/attr via []
+  assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
+  assertRule("content:[counter(n)]", ".content\\:\\[counter\\(n\\)\\]{content:counter(n);}");
+  assertRule("content:$x", ".content\\:\\$x{content:var(--x);}");
+  assertRule("content:inherit", ".content\\:inherit{content:inherit;}");
+});
+
 describe("spacing / wrapping / misc", () => {
   assertRule("text-indent:4", ".text-indent\\:4{text-indent:1rem;}");
   assertRule("tab:4", ".tab\\:4{tab-size:4;}");
-  // CSS content property (arbitrary value) — `content:` no longer collides with align-content
-  assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
   assertRule("font-feature:[liga]", ".font-feature\\:\\[liga\\]{font-feature-settings:liga;}");
 });
 
