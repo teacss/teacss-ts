@@ -114,7 +114,7 @@
 | `bg-no-repeat` `bg-repeat-x` | `bg-repeat:no-repeat` `bg-repeat:repeat-x` |
 | `bg-cover` `bg-contain` `bg-[length:200px]` | `bg-size:cover` `bg-size:contain` `bg-size:[200px]` |
 | `bg-[url(/x.png)]` | `bg:[url(/x.png)]` |
-| `bg-linear-to-r` / `bg-linear-45` / `bg-radial` / `bg-conic` | `bg-linear:right` / `bg-linear:45` / `bg-radial` / `bg-conic` |
+| `bg-linear-to-r` / `bg-linear-45` / `bg-radial` / `bg-conic` | `bg-linear:to-right` / `bg-linear:45` / `bg-radial` / `bg-conic` |
 | `from-blue-500` `via-50%` `to-red-500` | `from:blue-06` `via:50%` `to:red-06`(rule 协调渐变变量) |
 
 ## Borders

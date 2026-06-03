@@ -178,7 +178,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `background-size`(`bg-size`)
 
 ### gradients.ts
-- [x] `bg-linear`(`bg-linear:45` / `:[0.5turn]` / `:top-right` / `:45/oklch`)
+- [x] `bg-linear`(`:45` / `:[0.5turn]` / `:to-top-right` / `:oklch` / `:45/oklch`)
 - [x] `bg-radial`(`:circle` / `:closest-side` / `:at-top-left` / `:[…]`)
 - [ ] `bg-conic`
 - [ ] `bg-from`(色标)
