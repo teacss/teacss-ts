@@ -5,17 +5,21 @@ import type { Theme } from "../types";
 
 /**
  * Background utilities (teasim/Master CSS "Background" group), non-gradient part.
- * `bg:<color>` → background-color (shared color grammar via {@link colorHandler});
- * gradients (from/via/to, linear/radial/conic) are a separate follow-up.
+ * `bg:` is overloaded (like `text:`): the static `bg:` position keywords
+ * (`bg:center`, `bg:top-left`, …) win first → background-position; everything
+ * else falls through to {@link colorHandler} → background-color. `background-color`
+ * also takes the `bg-color:` abbrev and full name.
  *
- * Background-position uses the explicit `bg-position:` prefix (not bare `bg:`) to
- * avoid clashing with `bg:<color>` — `bg:center` would otherwise be parsed as a
- * color.
+ * Position globals/lengths/arbitrary use the explicit `bg-position:` prefix, so
+ * `bg:inherit` stays background-color. Gradients are a separate follow-up.
  */
 export const backgrounds: Rule<Theme>[] = [
-  // background-color: `background-color:` (full) + `bg:` (abbrev). Palette / arbitrary / $x / current / /NN opacity / globals.
-  [/^(?:background-color|bg):([^-].*)$/, colorHandler("background-color"), { autocomplete: "background-color:$colors" }],
+  // background-color: `background-color:` (full) + `bg-color:` / `bg:` (abbrevs). Palette / arbitrary / $x / current / /NN opacity / globals.
+  // `bg:` is overloaded: the static `bg:` position keywords below win first; color is the dynamic fallback.
+  [/^(?:background-color|bg-color|bg):([^-].*)$/, colorHandler("background-color"), { autocomplete: "background-color:$colors" }],
   ...makeStaticRules(["background-position", "bg-position"], constants.backgroundPositionValues, { valueMap: placementMap }),
+  // `bg:` position keywords (no globals — `bg:inherit` stays background-color; use `bg-position:` for global/length/arbitrary).
+  ...makeStaticRules("bg", constants.placementKeywords, { property: "background-position", valueMap: placementMap }),
   ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
   ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),
   ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip", valueMap: boxMap }),

@@ -1,9 +1,15 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("background-color (background-color / bg)", () => {
-  // full `background-color:` prefix — parity with the `bg:` abbrev across the color grammar
+describe("background-color (background-color / bg-color / bg)", () => {
+  // full `background-color:` + `bg-color:` abbrev — parity with the `bg:` abbrev across the color grammar
   assertRule("background-color:red-06", ".background-color\\:red-06{background-color:var(--color-red-06);}");
+  assertRule("bg-color:red-06", ".bg-color\\:red-06{background-color:var(--color-red-06);}");
+  assertRule("bg-color:current", ".bg-color\\:current{background-color:currentColor;}");
+  assertRule("bg-color:[#abc]", ".bg-color\\:\\[\\#abc\\]{background-color:#abc;}");
+  assertRule("bg-color:inherit", ".bg-color\\:inherit{background-color:inherit;}");
+  // `bg:inherit` stays background-color (globals not in the `bg:` position keyword set)
+  assertRule("bg:inherit", ".bg\\:inherit{background-color:inherit;}");
   assertRule("background-color:red", ".background-color\\:red{background-color:red;}");
   assertRule("background-color:current", ".background-color\\:current{background-color:currentColor;}");
   assertRule("background-color:transparent", ".background-color\\:transparent{background-color:transparent;}");
@@ -36,12 +42,15 @@ describe("background-color (background-color / bg)", () => {
   assertRule("bg:[lab(50%_40_59.5)]", ".bg\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
 });
 
-describe("background-position (background-position / bg-position)", () => {
-  // keywords + combos (placementMap) on both prefixes
+describe("background-position (background-position / bg-position / bg)", () => {
+  // keywords + combos (placementMap) on all three prefixes; `bg:` is overloaded (keyword → position, color → background-color)
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");
   assertRule("background-position:center", ".background-position\\:center{background-position:center;}");
   assertRule("background-position:top-left", ".background-position\\:top-left{background-position:top left;}");
+  assertRule("bg:center", ".bg\\:center{background-position:center;}");
+  assertRule("bg:top", ".bg\\:top{background-position:top;}");
+  assertRule("bg:top-left", ".bg\\:top-left{background-position:top left;}");
   // <length-percentage> + arbitrary/$var/global
   assertRule("background-position:50%", ".background-position\\:50\\%{background-position:50%;}");
   assertRule("background-position:10px", ".background-position\\:10px{background-position:10px;}");
