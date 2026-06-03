@@ -202,8 +202,15 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `box-shadow`(`shadow` / `inset-shadow`)
 - [ ] `text-shadow`
 - [ ] `ring`(`ring` / `ring-color` / `inset-ring` / `ring-offset` / `ring-offset-color`)
-- [ ] `mask-*`(`mask-clip` / `-origin` / `-repeat` / `-type` / `-mode` / `-size` / `-position` / `-composite`)
-- [ ] `mask-image`
+- [x] `mask-clip`
+- [x] `mask-origin`
+- [x] `mask-repeat`
+- [x] `mask-type`
+- [x] `mask-mode`
+- [x] `mask-size`
+- [x] `mask-position`
+- [x] `mask-composite`
+- [x] `mask-image`
 
 ### mask-gradients.ts
 - [x] `mask-linear`
