@@ -8,9 +8,14 @@ import type { Theme } from "../types";
 const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
 const GLOBAL_RE = /^(inherit|initial|unset|revert|revert-layer)$/;
 
+// Color vars registered as @property with `inherits: false` (defineProperty's default) and NO
+// initial-value (universal syntax), so they stay guaranteed-invalid until set — the layers' inline
+// fallbacks still apply — but a parent's shadow/ring color no longer bleeds into descendants.
+const SHADOW_COLOR_PROP = defineProperty("--T-shadow-color");
+
 // ring composition: an optional offset gap (ring-offset) then the ring itself.
 const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
-const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
+const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-color"), defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
 
 /** ring / inset-ring / ring-color / ring-offset / ring-offset-color rules — each ring writes a layer var into the composed box-shadow. */
 function ring(): Rule<Theme>[] {
@@ -43,15 +48,20 @@ function ring(): Rule<Theme>[] {
  * (`shadow:1x` → var(--shadow-1x)); scales come from theme.shadow / inset-shadow / text-shadow.
  */
 function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, withColor: boolean) {
-  return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | undefined => {
+  return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | (CSSObject | CSSValueInput)[] | undefined => {
     const themed = (theme[scaleKey] as Record<string, string[]> | undefined)?.[d] ? `var(--${scaleKey}-${d})` : undefined;
-    if (themed != null) return layerVar ? { [layerVar]: themed, "box-shadow": BOX_SHADOW } : { [prop]: themed };
+    let css: CSSObject | undefined;
+    if (themed != null) css = layerVar ? { [layerVar]: themed, "box-shadow": BOX_SHADOW } : { [prop]: themed };
     // a CSS-wide keyword applies to the property itself, not through a layer var (var() can't carry `inherit` etc.)
-    if (GLOBAL_RE.test(d)) return { [prop]: d };
-    const arb = h.bracket.cssvar(d);
-    if (arb != null) return layerVar ? { [layerVar]: arb, "box-shadow": BOX_SHADOW } : { [prop]: arb };
-    if (withColor) return colorHandler("--T-shadow-color")(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
-    return undefined;
+    else if (GLOBAL_RE.test(d)) css = { [prop]: d };
+    else {
+      const arb = h.bracket.cssvar(d);
+      if (arb != null) css = layerVar ? { [layerVar]: arb, "box-shadow": BOX_SHADOW } : { [prop]: arb };
+      else if (withColor) css = colorHandler("--T-shadow-color")(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
+    }
+    if (css == null) return undefined;
+    // `shadow:` references --T-shadow-color in its layers — register it (inherits: false) so it doesn't bleed to children.
+    return withColor ? [css, SHADOW_COLOR_PROP] : css;
   };
 }
 

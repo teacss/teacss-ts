@@ -1,5 +1,5 @@
-import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { describe, expect, it } from "bun:test";
+import { assertRule, tester } from "../testers";
 
 describe("opacity (opacity / op)", () => {
   // W3C `<number> | <percentage>`. Integer → 0–100 percentage scale; decimal → number; both prefixes.
@@ -97,6 +97,17 @@ describe("inset-ring / ring-color / ring-offset / ring-offset-color", () => {
 describe("box-shadow composition — layers stack, no overwrite", () => {
   // shadow + inset-shadow + ring each write a distinct var; all compose into one box-shadow
   assertRule(["shadow:2x", "ring:2", "inset-shadow:1x"], `.shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.inset-shadow\\:1x{--T-inset-shadow:var(--inset-shadow-1x);${BOX}}.ring\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+});
+
+describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {
+  // --T-shadow-color / --T-ring-color are registered (universal, no initial) so a parent's
+  // color doesn't inherit into a child's shadow/ring; the layers' inline fallbacks still apply.
+  it("registers --T-shadow-color and --T-ring-color with inherits:false", async () => {
+    const shadow = (await tester.properties("shadow:2x")) ?? "";
+    const ring = (await tester.properties("ring:2")) ?? "";
+    expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
+    expect(ring).toContain('@property --T-ring-color{syntax:"*";inherits:false;}');
+  });
 });
 
 describe("W3C: global keywords", () => {

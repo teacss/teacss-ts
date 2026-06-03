@@ -552,7 +552,7 @@
 | `ring-offset:2` | `--T-ring-offset-width: 2px` | 环与元素间隙 |
 | `ring-offset-color:red-09` | `--T-ring-offset-color: …` | 间隙填充色 |
 
-`box-shadow` 由 `var(--T-inset-shadow, …), var(--T-inset-ring-shadow, …), var(--T-ring-shadow, …), var(--T-shadow, …)` **拼接**——`shadow`/`inset-shadow`/`ring`/`inset-ring` 各写各的层变量,因此**可同时叠加而非互相覆盖**。主题 scale 作为 `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` 变量发到 `:root`,工具引用它们(可全局覆盖,类比 `@theme`);`--T-ring-*` offset `@property` 默认 0。
+`box-shadow` 由 `var(--T-inset-shadow, …), var(--T-inset-ring-shadow, …), var(--T-ring-shadow, …), var(--T-shadow, …)` **拼接**——`shadow`/`inset-shadow`/`ring`/`inset-ring` 各写各的层变量,因此**可同时叠加而非互相覆盖**。主题 scale 作为 `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` 变量发到 `:root`,工具引用它们(可全局覆盖,类比 `@theme`);`--T-ring-*` offset `@property` 默认 0。`--T-shadow-color` / `--T-ring-color` 注册为 `@property{inherits:false}`(通用语法、无 initial,保留层内 fallback),故父级的 `shadow:red` 不会渗入子元素的阴影。
 
 ### mask 静态属性
 
