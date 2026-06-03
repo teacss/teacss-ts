@@ -167,15 +167,15 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `tab-size`(`tab`)
 
 ### backgrounds.ts
-- [x] `background-color`(`bg-color` / `bg`)
-- [x] `background-position`(`bg-position` / `bg`)
-- [x] `background-origin`(`bg-origin`)
-- [x] `background-clip`(`bg-clip`)
-- [x] `background-repeat`(`bg-repeat`)
-- [x] `background-image`(`bg-image`)
-- [x] `background-attachment`(`bg-attach`)
-- [x] `background-blend-mode`(`bg-blend`)
-- [x] `background-size`(`bg-size`)
+- [x] `bg-color`(`bg`)
+- [x] `bg-position`(`bg`)
+- [x] `bg-origin`
+- [x] `bg-clip`
+- [x] `bg-repeat`
+- [x] `bg-image`
+- [x] `bg-attach`
+- [x] `bg-blend`
+- [x] `bg-size`
 
 ### background-gradients.ts
 - [x] `bg-linear`
