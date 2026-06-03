@@ -542,7 +542,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `op:50` / `opacity:50` / `op:0.5` / `op:[0.3]` | `opacity: <值>` | W3C `<number>`/`<percentage>`;裸整数=0–100 百分比刻度(`50`→`50%`)、裸小数=数字(`0.5`→`0.5`)、`%`/`[…]`/`$var`/全局透传 |
-| `mix-blend:multiply` … | `mix-blend-mode: <值>` | |
+| `mix-blend-mode:` / `mix-blend:` | `mix-blend-mode: <值>` | W3C `<blend-mode>`(16 种)+ `plus-darker`/`plus-lighter`;`[…]`/`$var`/全局走兜底 |
 | `shadow:2x` / `none` / `[…]` | `box-shadow: <值>` | 主题 scale 层叠 / `none` / 任意值 |
 | `inset-shadow:1x` | `box-shadow: …` | inset 主题 scale |
 | `text-shadow:2x` / `none` | `text-shadow: <值>` | 主题 scale |
