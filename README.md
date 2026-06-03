@@ -133,7 +133,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `font-smoothing`
 - [x] `font-synthesis`
 
-### typography.ts
+### texts.ts
 - [x] `text-align`(`text`)
 - [x] `text-transform`
 - [x] `text-wrap`
@@ -146,6 +146,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-decoration-color`(`decoration-color` / `decoration`)
 - [x] `text-decoration-thickness`(`decoration-thickness` / `decoration:auto`)
 - [x] `text-underline-offset`(`underline-offset`)
+
+### typography.ts
 - [x] `line-height`(`line-h`)
 - [x] `line-clamp`
 - [ ] `list-style-position`(`list`)

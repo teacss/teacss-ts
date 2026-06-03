@@ -18,6 +18,7 @@ import { sizing } from "./sizing";
 import { spacings } from "./spacings";
 import { svg } from "./svg";
 import { tables } from "./tables";
+import { texts } from "./texts";
 import { transforms } from "./transforms";
 import { transitions } from "./transitions";
 import { typography } from "./typography";
@@ -43,6 +44,7 @@ export const rules: Rule<Theme>[] = [
   sizing,
   svg,
   tables,
+  texts,
   transforms,
   transitions,
   typography,
