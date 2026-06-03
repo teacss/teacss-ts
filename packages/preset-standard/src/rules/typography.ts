@@ -21,18 +21,19 @@ export const typography: Rule<Theme>[] = [
   ["line-clamp:none", { "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" }],
   [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
 
-  // ── list-style: the three longhands share the overloaded `list-style:` abbrev (like `decoration:`):
+  // ── list-style: `list-style-position` & `list-style-type` share the overloaded `list-style:` abbrev (like `decoration:`):
   //   static keywords dispatch by value — `inside`/`outside` → list-style-position; counter-styles/`none` → list-style-type;
   //   each longhand keeps its full `list-style-*:` prefix (for `[…]`/`$var`/global/none);
   //   the `list-style:` dynamic tail emits the CSS `list-style` shorthand for `[…]`/`$var`/global.
+  //   `list-style-image` is NOT part of the overload — it uses its own `list-image:` abbrev.
   // list-style-position — full + shared abbrev. W3C `inside | outside`.
   ...makeStaticRules(["list-style-position", "list-style"], constants.listStylePositionValues),
   [/^list-style-position:(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
   // list-style-type — full + shared abbrev. W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
   ...makeStaticRules(["list-style-type", "list-style"], constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
-  // list-style-image — full prefix only (reached via shared abbrev through the shorthand tail). W3C `<image> | none`.
-  [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
+  // list-style-image — full + `list-image:` abbrev. W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
+  [/^(?:list-style-image|list-image):(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
   // list-style shorthand tail — non-keyword `list-style:` values (`[…]`/`$var`/global) → `list-style` shorthand.
   [/^list-style:(.+)$/, ([, s]) => ({ "list-style": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style:[]" }],
 
