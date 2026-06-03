@@ -38,7 +38,8 @@ export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKey
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky", ...globalKeywords] as const;
 export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
 export const visibilityValues = ["visible", "hidden", "collapse", ...globalKeywords] as const;
-export const contentVisibilityValues = ["visible", "hidden", "auto", ...globalKeywords] as const;
+// W3C `visible | auto | hidden`. Globals handled by the dynamic fallback.
+export const contentVisibilityValues = ["visible", "hidden", "auto"] as const;
 export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox
