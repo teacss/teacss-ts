@@ -4,11 +4,11 @@ import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Transition utilities (teasim/Master CSS "Transition" group): transition
- * (shorthand keywords), transition-behavior, duration, delay, timing-function.
+ * Transition utilities: transition (shorthand keywords), transition-behavior,
+ * duration, delay, timing-function.
  *
- * teasim's theme.property/duration/timing scales are not ported; values resolve
- * via the value handler (time / bracket / cssvar) plus a property keyword map.
+ * No property/duration/timing theme scales; values resolve via the value handler
+ * (time / bracket / cssvar) plus a property keyword map.
  */
 
 // `transition:colors` etc → the property list it animates.

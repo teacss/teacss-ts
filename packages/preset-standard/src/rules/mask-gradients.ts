@@ -3,10 +3,9 @@ import { defineProperty, h, linearMap, numberResolver, placementMap, resolveColo
 import type { Theme } from "../types";
 
 /**
- * Mask gradient image engine (teasim "Effect" mask gradients): edge masks
- * (`mask-t/r/b/l/x/y-from/to`) and `mask-linear/radial/conic-from/to`. Composes
- * `--T-mask-{linear,radial,conic}` into `mask-image`, mirroring teasim's
- * `--ts-mask-*` var system with the `--T-` prefix.
+ * Mask gradient image engine: edge masks (`mask-t/r/b/l/x/y-from/to`) and
+ * `mask-linear/radial/conic-from/to`. Composes `--T-mask-{linear,radial,conic}`
+ * into `mask-image` via the `--T-mask-*` var system.
  */
 
 const MASK_INITIAL = "linear-gradient(#fff, #fff)";

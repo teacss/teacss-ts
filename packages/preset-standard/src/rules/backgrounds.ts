@@ -9,7 +9,7 @@ const bgColor = colorHandler("background-color");
 const isGlobalKeyword = (v: string) => (globalKeywords as readonly string[]).includes(v);
 
 /**
- * Background utilities (teasim/Master CSS "Background" group), non-gradient part.
+ * Background utilities, non-gradient part.
  * `bg:` is overloaded (like `text:`) and dispatches by value format: the static
  * `bg:` position keywords (`bg:center`, `bg:top-left`, …) and `<length-percentage>`
  * values (`bg:50%`, `bg:10px` — anything with a unit) → background-position;

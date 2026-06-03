@@ -133,7 +133,7 @@ describe("font-stretch", () => {
 });
 
 describe("font-variant-numeric", () => {
-  // teasim `-nums` naming: normal-nums→normal, ordinal-nums→ordinal, rest as-is
+  // `-nums` naming: normal-nums→normal, ordinal-nums→ordinal, rest as-is
   assertRule("font-variant-numeric:normal-nums", ".font-variant-numeric\\:normal-nums{font-variant-numeric:normal;}");
   assertRule("font-variant-numeric:ordinal-nums", ".font-variant-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
   assertRule("font-variant-numeric:slashed-zero", ".font-variant-numeric\\:slashed-zero{font-variant-numeric:slashed-zero;}");

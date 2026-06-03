@@ -4,13 +4,12 @@ import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Animation utilities (teasim/Master CSS "Animation" group), explicit sub-property
- * form (clearer than teasim's overloaded `animate-*`): animation shorthand/name,
- * duration, delay, timing-function, direction, fill-mode, iteration-count,
- * play-state.
+ * Animation utilities, explicit sub-property form (one property per utility, not an
+ * overloaded `animate-*`): animation shorthand/name, duration, delay, timing-function,
+ * direction, fill-mode, iteration-count, play-state.
  *
- * teasim's theme.animation keyframes/durations scales are not ported (keyframes
- * are user-defined); `animation:<name>` sets the name, arbitrary values supported.
+ * No keyframes/durations theme scales (keyframes are user-defined); `animation:<name>`
+ * sets the name, arbitrary values supported.
  */
 export const animations: Rule<Theme>[] = [
   ["animation:none", { animation: "none" }],

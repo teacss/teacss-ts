@@ -4,7 +4,7 @@ import { colorHandler, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * SVG utilities (teasim/Master CSS "SVG" group): fill, stroke (color or width),
+ * SVG utilities: fill, stroke (color or width),
  * stroke-width, stroke-array (dasharray), stroke-offset (dashoffset), stroke-cap
  * (linecap), stroke-join (linejoin).
  *

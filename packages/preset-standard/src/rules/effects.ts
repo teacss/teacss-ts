@@ -35,7 +35,7 @@ function ring(): Rule<Theme>[] {
 }
 
 /**
- * Effects utilities (teasim/Master CSS "Effect" group): opacity, mix-blend-mode,
+ * Effects utilities: opacity, mix-blend-mode,
  * box-shadow / text-shadow (themed scale + arbitrary + color), ring / inset-ring,
  * and mask-* static properties.
  *

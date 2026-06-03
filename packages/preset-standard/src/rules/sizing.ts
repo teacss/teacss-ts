@@ -3,10 +3,10 @@ import { h, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Sizing utilities (Master CSS / teasim "Sizing" group): `w:` `h:` plus the
+ * Sizing utilities: `w:` `h:` plus the
  * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps and `size:` (sets both axes).
  *
- * Value resolution (mirrors teasim's getSizeValue):
+ * Value resolution:
  * 1. container key `1c`–`9c` → `var(--container-Nc)`
  * 2. spacing named key `1x`–`9x` → `var(--spacing-Nx)`
  * 3. keywords: `fit`/`max`/`min` → `*-content`, `screen` → `100vw`/`100vh`, `stretch`
