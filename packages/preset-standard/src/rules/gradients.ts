@@ -28,7 +28,7 @@ const VIA_STOPS = "var(--T-gradient-position), var(--T-gradient-from) var(--T-gr
 /** `/oklch` etc → interpolation method; default `in oklab`. */
 function resolveModifier(modifier?: string): string {
   if (!modifier) return "in oklab";
-  if (modifier.startsWith("[") && modifier.endsWith("]")) return modifier.slice(1, -1);
+  if (modifier.startsWith("[") && modifier.endsWith("]")) return modifier.slice(1, -1).replace(/_/g, " ");
   if (["longer", "shorter", "increasing", "decreasing"].includes(modifier)) return `in oklch ${modifier} hue`;
   return `in ${modifier}`;
 }
@@ -51,8 +51,15 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 }
 
 export const gradients: Rule<Theme>[] = [
-  // angle: bg-linear-45 (deg) / bg-conic-90
-  [/^bg-(linear|radial|conic)-(\d+)(?:\/(.+))?$/, (([, type, deg, mod]: string[]) => ({ "--T-gradient-position": `${deg}deg ${resolveModifier(mod)}`.trim(), "background-image": `${type}-gradient(var(--T-gradient-stops))` })) as never, { autocomplete: ["bg-(linear|radial|conic)-<num>"] }],
+  // angle: bg-linear-45 (deg) / bg-conic-90 / arbitrary bg-linear-[0.5turn]
+  [
+    /^bg-(linear|radial|conic)-(\d+|\[.+?\])(?:\/(.+))?$/,
+    (([, type, deg, mod]: string[]) => {
+      const angle = deg[0] === "[" ? h.bracket(deg) : `${deg}deg`;
+      return { "--T-gradient-position": `${angle} ${resolveModifier(mod)}`.trim(), "background-image": `${type}-gradient(var(--T-gradient-stops))` };
+    }) as never,
+    { autocomplete: ["bg-(linear|radial|conic)-<num>"] },
+  ],
   // direction: bg-linear-to-top-right (+ optional /modifier)
   [
     /^bg-(linear|radial|conic)(?:-to-(top|top-right|top-left|bottom|bottom-right|bottom-left|left|right))?(?:\/(.+))?$/,
