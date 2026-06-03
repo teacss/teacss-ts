@@ -33,16 +33,16 @@ describe("line-clamp", () => {
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
 
-describe("list-style-position (list-style-position / list)", () => {
+describe("list-style-position (list-style-position / list-style)", () => {
   // W3C `inside | outside` × both prefixes + arbitrary/$var/global
   assertRule("list-style-position:inside", ".list-style-position\\:inside{list-style-position:inside;}");
   assertRule("list-style-position:outside", ".list-style-position\\:outside{list-style-position:outside;}");
-  assertRule("list:inside", ".list\\:inside{list-style-position:inside;}");
-  assertRule("list:outside", ".list\\:outside{list-style-position:outside;}");
+  assertRule("list-style:inside", ".list-style\\:inside{list-style-position:inside;}");
+  assertRule("list-style:outside", ".list-style\\:outside{list-style-position:outside;}");
   assertRule("list-style-position:[inside]", ".list-style-position\\:\\[inside\\]{list-style-position:inside;}");
-  assertRule("list:$x", ".list\\:\\$x{list-style-position:var(--x);}");
+  assertRule("list-style:$x", ".list-style\\:\\$x{list-style-position:var(--x);}");
   assertRule("list-style-position:inherit", ".list-style-position\\:inherit{list-style-position:inherit;}");
-  assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
+  assertRule("list-style:inherit", ".list-style\\:inherit{list-style-position:inherit;}");
 });
 
 describe("list-style-type (list-style-type / list-type)", () => {
@@ -112,6 +112,6 @@ describe("W3C: global keywords + values", () => {
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
   assertRule("align:inherit", ".align\\:inherit{vertical-align:inherit;}");
   assertRule("writing-mode:inherit", ".writing-mode\\:inherit{writing-mode:inherit;}");
-  assertRule("list:inherit", ".list\\:inherit{list-style-position:inherit;}");
+  assertRule("list-style:inherit", ".list-style\\:inherit{list-style-position:inherit;}");
   assertRule("list-type:inherit", ".list-type\\:inherit{list-style-type:inherit;}");
 });
