@@ -127,8 +127,22 @@ describe("word-spacing (full name only — no abbrev)", () => {
   assertRule("word-spacing:inherit", ".word-spacing\\:inherit{word-spacing:inherit;}");
 });
 
-describe("spacing / wrapping / misc", () => {
+describe("word-break (full keywords + all/keep abbrevs)", () => {
+  // W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`→break-all, `keep`→keep-all
+  assertRule("word-break:normal", ".word-break\\:normal{word-break:normal;}");
+  assertRule("word-break:break-all", ".word-break\\:break-all{word-break:break-all;}");
   assertRule("word-break:all", ".word-break\\:all{word-break:break-all;}");
+  assertRule("word-break:keep-all", ".word-break\\:keep-all{word-break:keep-all;}");
+  assertRule("word-break:keep", ".word-break\\:keep{word-break:keep-all;}");
+  assertRule("word-break:break-word", ".word-break\\:break-word{word-break:break-word;}"); // W3C legacy
+  assertRule("word-break:auto-phrase", ".word-break\\:auto-phrase{word-break:auto-phrase;}");
+  // arbitrary / $var / globals via dynamic fallback
+  assertRule("word-break:[break-all]", ".word-break\\:\\[break-all\\]{word-break:break-all;}");
+  assertRule("word-break:$x", ".word-break\\:\\$x{word-break:var(--x);}");
+  assertRule("word-break:inherit", ".word-break\\:inherit{word-break:inherit;}");
+});
+
+describe("spacing / wrapping / misc", () => {
   assertRule("white-space:nowrap", ".white-space\\:nowrap{white-space:nowrap;}");
   assertRule("align:middle", ".align\\:middle{vertical-align:middle;}");
   assertRule("writing-mode:vertical-rl", ".writing-mode\\:vertical-rl{writing-mode:vertical-rl;}");
