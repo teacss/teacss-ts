@@ -489,6 +489,7 @@
 | `bg-conic` / `bg-conic:90` / `:0.5turn` / `:at-center` | `--T-gradient-position: from <角度> ╱ at <位置> in oklab` + `background-image: conic-gradient(...)` | conic 角度→`from <角度>`(裸数字补 `deg`);`at-<方位>`→`at …`;`[…]` 逐字(自己写 `from`/`at`);`/<插值>` |
 | `bg-linear:oklch` / `:longer` / `:45/oklch` / `:to-right/hsl` | `… in oklch` | `/` 仅作「位置/插值」分隔符;**插值单独写时裸写**(非位置的裸值自动归插值,无 leading-`/` 形式);`in` 始终自动补(只写色彩空间,如 `hsl`→`in hsl`);连字符 `oklch-longer`→`in oklch longer hue`;带连字符/数字的色彩空间 `srgb-linear`/`display-p3`/`rec2020` 原样;`[…]` 自定义 |
 | `bg-from:red-09` / `:current` / `:[#abc]` / `:$x` / `:red-09/50` | `--T-gradient-from` 色标 + stops 链 | 整套颜色语法(调色板/命名/hex/`current`/`$var`);`/NN` 透明度→`color-mix`;裸 `%`(`bg-from:50%`)→色标位置;无效色阶无输出 |
+| `bg-via:blue-09` / `:[#abc]` / `:$x` / `:blue-09/50` | `--T-gradient-via` 色标 + 切到 3 段 via-stops 链 | 同 `bg-from` 颜色语法;额外把 `--T-gradient-stops` 指向 `--T-gradient-via-stops`;裸 `%`→色标位置 |
 | `bg-via:blue-09` | `--T-gradient-via` + via-stops 链 | |
 | `bg-from-position:20%` / `:[10px]` / `:$x` | `--T-gradient-from-position: <值>` | 色标位置的兜底:百分比可直接用 `bg-from:20%` 捷径;非百分比(长度/`$var`/任意值)格式上与颜色无法区分,须用此显式前缀 |
 
