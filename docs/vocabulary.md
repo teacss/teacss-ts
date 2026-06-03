@@ -545,7 +545,7 @@
 | `mix-blend-mode:` / `mix-blend:` | `mix-blend-mode: <值>` | W3C `<blend-mode>`(16 种)+ `plus-darker`/`plus-lighter`;`[…]`/`$var`/全局走兜底 |
 | `shadow:2x` / `none` / `[…]` / `red-09` / `red-09/50` | `box-shadow: <值>` 或 `--T-shadow-color` | 主题 scale(`px`/`1x`–`6x`)层叠、`none`、`[…]`/`$var`/全局;颜色值→`--T-shadow-color`(整套颜色语法+`/NN` 透明度) |
 | `inset-shadow:1x` / `none` / `[…]` | `box-shadow: inset …` | inset 主题 scale(`none`/`px`/`1x`–`3x`,自动加 `inset`)、`[…]`/`$var`/全局 |
-| `text-shadow:2x` / `none` | `text-shadow: <值>` | 主题 scale |
+| `text-shadow:2x` / `none` / `[…]` | `text-shadow: <值>` | 主题 scale(`none`/`1x`–`5x`,多层逗号连接)、`[…]`/`$var`/全局 |
 | `ring` / `ring:2` | `box-shadow: offset-shadow, 0 0 0 calc(Npx + offset) var(--T-ring-color, currentColor)` | 含 offset 间隙合成 |
 | `ring-color:blue-09` | `--T-ring-color: …` | 颜色 |
 | `inset-ring` / `inset-ring:2` | inset 版 ring | |
