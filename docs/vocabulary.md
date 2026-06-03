@@ -440,7 +440,7 @@
 | `text-underline-offset:` / `underline-offset:` | `text-underline-offset: <值>` | `auto`/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `line-height:` / `line-h:` | `line-height: <值>` | 主题 key → var、`none`→`1`、`normal`→`normal`、裸数字保持无单位(`<number>`)、`<length>`/`<percentage>`/`[…]`/`$var`/全局透传 |
 | `line-clamp:3` / `none` / `[5]` / `$x` | `-webkit-line-clamp` 固定组 | W3C `none`/`<integer>`;整数(或 `[n]`/`$var`)设 `-webkit-box` 截断组,`none` 复位 |
-| `list-style:`(共享缩写) | 按值分派 / `list-style` 简写 | 重载前缀(类比 `decoration:`):`inside`/`outside`→position;counter-style/`none`/`zero`→type;`[…]`/`$var`/全局 → `list-style` 简写属性 |
+| `list-style:`(共享缩写) | 按值分派 / `list-style` 简写 | 重载前缀(类比 `decoration:`):`inside`/`outside`→position;counter-style/`none`/`zero`→type;`[…]`/`$var` → `list-style` 简写属性。**全局关键字不在缩写处理,需用全称 `list-style-*:`** |
 | `list-style-position:` / `list-style:`(inside·outside) | `list-style-position: <值>` | W3C `inside`/`outside`;全称另收 `[…]`/`$var`/全局 |
 | `list-style-type:` / `list-style:`(counter-style) | `list-style-type: <值>` | W3C `<counter-style>`(disc/circle/square/decimal/decimal-leading-zero/lower-roman/upper-roman/lower-greek/upper-greek/lower-latin/upper-latin/lower-alpha/upper-alpha/armenian/georgian)/`none`/`<string>`;`zero`→`decimal-leading-zero`;全称另收 `[…]`/`$var`/全局 |
 | `list-style-image:` / `list-image:` | `list-style-image: <值>` | W3C `<image>`/`none`;`[url(…)]`/`$var`/全局(不参与 `list-style:` 重载) |
