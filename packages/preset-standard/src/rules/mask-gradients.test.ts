@@ -50,15 +50,16 @@ describe("mask-linear-to (color / position stop)", () => {
   assertRule("mask-linear-to:80%", `.mask-linear-to\\:80\\%{${BASE}${LINEAR_STOPS}--T-mask-linear-to-position:80%;}`);
 });
 
-describe("mask-radial (size / at-position)", () => {
-  // bare default + size (length/%) + `at-<position>` (placement / arbitrary / $var)
+describe("mask-radial (size) + mask-radial-at (position)", () => {
+  // mask-radial:<size> — bare default + length/%
   assertRule("mask-radial", `.mask-radial{${BASE}${RADIAL_SETUP}--T-mask-radial-size:;}`);
   assertRule("mask-radial:50%", `.mask-radial\\:50\\%{${BASE}${RADIAL_SETUP}--T-mask-radial-size:50%;}`);
   assertRule("mask-radial:[100px]", `.mask-radial\\:\\[100px\\]{${BASE}${RADIAL_SETUP}--T-mask-radial-size:100px;}`);
-  assertRule("mask-radial:at-center", `.mask-radial\\:at-center{${BASE}${RADIAL_SETUP}--T-mask-radial-position:center;}`);
-  assertRule("mask-radial:at-top-left", `.mask-radial\\:at-top-left{${BASE}${RADIAL_SETUP}--T-mask-radial-position:top left;}`);
-  assertRule("mask-radial:at-[10px_20px]", `.mask-radial\\:at-\\[10px_20px\\]{${BASE}${RADIAL_SETUP}--T-mask-radial-position:10px 20px;}`);
-  assertRule("mask-radial:at-$x", `.mask-radial\\:at-\\$x{${BASE}${RADIAL_SETUP}--T-mask-radial-position:var(--x);}`);
+  // mask-radial-at:<position> — pure position value (placement keyword → spaced / arbitrary / $var)
+  assertRule("mask-radial-at:center", ".mask-radial-at\\:center{--T-mask-radial-position:center;}");
+  assertRule("mask-radial-at:top-left", ".mask-radial-at\\:top-left{--T-mask-radial-position:top left;}");
+  assertRule("mask-radial-at:[10px_20px]", ".mask-radial-at\\:\\[10px_20px\\]{--T-mask-radial-position:10px 20px;}");
+  assertRule("mask-radial-at:$x", ".mask-radial-at\\:\\$x{--T-mask-radial-position:var(--x);}");
 });
 
 describe("mask-radial-from (color / position stop)", () => {
