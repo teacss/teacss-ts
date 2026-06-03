@@ -184,7 +184,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `bg-from`
 - [x] `bg-via`
 - [x] `bg-to`
-- [ ] `bg-from-position`
+- [x] `bg-from-position`
 - [ ] `bg-via-position`
 - [ ] `bg-to-position`
 

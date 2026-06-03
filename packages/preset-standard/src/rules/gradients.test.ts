@@ -215,3 +215,19 @@ describe("bg-to — every scenario", () => {
   assertRule("bg-to-position:80%", ".bg-to-position\\:80\\%{--T-gradient-to-position:80%;}");
   assertRule("bg-to-position:[10px]", ".bg-to-position\\:\\[10px\\]{--T-gradient-to-position:10px;}");
 });
+
+describe("bg-from-position — every scenario", () => {
+  // explicit stop position; W3C `<length-percentage>`
+  // percentage (bare number → %)
+  assertRule("bg-from-position:20%", ".bg-from-position\\:20\\%{--T-gradient-from-position:20%;}");
+  assertRule("bg-from-position:0%", ".bg-from-position\\:0\\%{--T-gradient-from-position:0%;}");
+  assertRule("bg-from-position:100%", ".bg-from-position\\:100\\%{--T-gradient-from-position:100%;}");
+  assertRule("bg-from-position:20", ".bg-from-position\\:20{--T-gradient-from-position:20%;}");
+  assertRule("bg-from-position:-10%", ".bg-from-position\\:-10\\%{--T-gradient-from-position:-10%;}");
+  // length / calc (arbitrary)
+  assertRule("bg-from-position:[10px]", ".bg-from-position\\:\\[10px\\]{--T-gradient-from-position:10px;}");
+  assertRule("bg-from-position:[2rem]", ".bg-from-position\\:\\[2rem\\]{--T-gradient-from-position:2rem;}");
+  assertRule("bg-from-position:[calc(50%-1rem)]", ".bg-from-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-gradient-from-position:calc(50% - 1rem);}");
+  // css-var
+  assertRule("bg-from-position:$x", ".bg-from-position\\:\\$x{--T-gradient-from-position:var(--x);}");
+});
