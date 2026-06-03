@@ -14,7 +14,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 全称 `text-color:`、缩写 `text:` |
-| `bg-color:blue-09` / `bg:blue-09` | `background-color: var(--color-blue-09)` | 全称 `bg-color:`、缩写 `bg:`(整套颜色语法);本组 `bg` 替代 `background`,无 `background-*` 拼写前缀;`bg:` 重载,位置关键字优先、颜色兜底,`bg:inherit` 仍是背景色 |
+| `bg-color:blue-09` / `bg:blue-09` | `background-color: var(--color-blue-09)` | 全称 `bg-color:`、缩写 `bg:`(整套颜色语法);本组 `bg` 替代 `background`,无 `background-*` 拼写前缀;`bg:` 重载,位置关键字优先、颜色兜底;**`bg:` 不处理全局(`bg:inherit` 无输出,歧义),全局用 `bg-color:`/`bg-position:`** |
 | `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
 | `text:current` | `color: currentColor` | `current` 简写 |
 | `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
@@ -475,7 +475,7 @@
 | `bg-blend:multiply` … | `background-blend-mode: <值>` | |
 | `bg-size:cover` / `contain` / `auto` / `full` / `[200px]` | `background-size: <值>` | `full` → `100%` |
 
-`bg:` 是重载前缀:位置关键字(`bg:center` 等)静态优先 → `background-position`,其余走颜色兜底 → `background-color`(类比 `text:`)。位置的 `<length-percentage>`/`[…]`/全局用显式 `bg-position:`。`bg:<color>` 背景色见 [Colors](#colors)。
+`bg:` 是重载前缀:位置关键字(`bg:center` 等)静态优先 → `background-position`,其余走颜色兜底 → `background-color`(类比 `text:`)。因为重载有歧义,`bg:` **不处理全局关键字**(`bg:inherit` 无输出);全局、位置的 `<length-percentage>`/`[…]` 都用显式 `bg-color:`/`bg-position:`。`bg:<color>` 背景色见 [Colors](#colors)。
 
 ### 背景渐变
 

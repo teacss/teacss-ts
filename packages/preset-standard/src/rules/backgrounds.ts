@@ -1,7 +1,11 @@
-import type { Rule } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { boxMap, colorHandler, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
 import type { Theme } from "../types";
+
+const bgColor = colorHandler("background-color");
+const isGlobalKeyword = (v: string) => (globalKeywords as readonly string[]).includes(v);
 
 /**
  * Background utilities (teasim/Master CSS "Background" group), non-gradient part.
@@ -10,13 +14,16 @@ import type { Theme } from "../types";
  * else falls through to {@link colorHandler} → background-color. `background-color`
  * also takes the `bg-color:` abbrev and full name.
  *
- * Position globals/lengths/arbitrary use the explicit `bg-position:` prefix, so
- * `bg:inherit` stays background-color. Gradients are a separate follow-up.
+ * Because that overload is ambiguous, `bg:` does NOT resolve global keywords —
+ * `bg:inherit` emits nothing; use `bg-color:`/`bg-position:` for globals (and for
+ * position lengths/arbitrary). Gradients are a separate follow-up.
  */
 export const backgrounds: Rule<Theme>[] = [
   // background-color: `bg-color:` (full) + `bg:` (abbrev). `bg` replaces `background` across this group — no spelled-out `background-*` prefixes.
-  // `bg:` is overloaded: the static `bg:` position keywords below win first; color is the dynamic fallback.
-  [/^(?:bg-color|bg):([^-].*)$/, colorHandler("background-color"), { autocomplete: "bg-color:$colors" }],
+  // `bg:` is overloaded (the static `bg:` position keywords below win first; color is the dynamic fallback), so it must NOT
+  // resolve globals — `bg:inherit` is ambiguous (color vs position) and emits nothing; use `bg-color:`/`bg-position:` for globals.
+  [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$colors" }],
+  [/^bg:([^-].*)$/, (m: RegExpMatchArray, ctx: RuleContext<Theme>) => (isGlobalKeyword(m[1]) ? undefined : bgColor(m, ctx)), { autocomplete: "bg:$colors" }],
   ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
   // `bg:` position keywords (no globals — `bg:inherit` stays background-color; use `bg-position:` for global/length/arbitrary).
   ...makeStaticRules("bg", constants.placementKeywords, { property: "background-position", valueMap: placementMap }),
