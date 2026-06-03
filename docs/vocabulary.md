@@ -479,15 +479,15 @@
 
 ### 背景渐变
 
-`--T-gradient-*` 变量族 + `@property` 声明;`bg-linear/radial/conic` 建立渐变,`bg-from/via/to` 设色标。
+`--T-gradient-*` 变量族 + `@property` 声明;`bg-linear/radial/conic` 建立渐变,`bg-from/via/to` 设色标。渐变首段由**独立分量变量**拼装(`--T-gradient-position` 角度/方向、`--T-gradient-shape` 形状、`--T-gradient-size` 尺寸、`--T-gradient-at` 位置、`--T-gradient-interp` 插值,默认 `in oklab`),各工具只写自己那格,因此**可叠加而非互相覆盖**(如 `bg-radial:circle bg-radial:closest-side bg-radial-at:center` 三者共存)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-linear` / `bg-linear:45` / `bg-linear:0.5turn` | `--T-gradient-position: [<角度>] in oklab` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;纯数字→`deg`;带单位 `30deg`/`0.5turn`/`1.5rad`/`100grad` 原样;`[…]` 任意 |
-| `bg-linear:to-{top,bottom,left,right,top-left,…,bottom-right}` | `--T-gradient-position: to <side-or-corner> in oklab` + image | `to-<方位>` → `to …`(8 个方向) |
-| `bg-radial` / `bg-radial:circle` / `:closest-side` / `bg-radial-at:center` | `--T-gradient-position: <值> in oklab` + `background-image: radial-gradient(...)` | radial 用形状/尺寸关键字(`circle`/`ellipse`/`closest-side`/`farthest-corner`…透传);位置用显式 `bg-radial-at:<位置>`(值更纯);`[…]` 任意;`/<插值>` |
-| `bg-conic` / `bg-conic:90` / `:0.5turn` / `bg-conic-at:center` | `--T-gradient-position: from <角度> ╱ at <位置> in oklab` + `background-image: conic-gradient(...)` | conic 角度→`from <角度>`(裸数字补 `deg`);位置用显式 `bg-conic-at:<位置>`;`[…]` 逐字(自己写 `from`/`at`);`/<插值>` |
-| `bg-linear:oklch` / `:longer` / `:45/oklch` / `:to-right/hsl` | `… in oklch` | `/` 仅作「位置/插值」分隔符;**插值单独写时裸写**(非位置的裸值自动归插值,无 leading-`/` 形式);`in` 始终自动补(只写色彩空间,如 `hsl`→`in hsl`);连字符 `oklch-longer`→`in oklch longer hue`;带连字符/数字的色彩空间 `srgb-linear`/`display-p3`/`rec2020` 原样;`[…]` 自定义 |
+| `bg-linear` / `bg-linear:45` / `bg-linear:0.5turn` | `--T-gradient-position: <角度>` + `background-image: linear-gradient(var(--T-gradient-stops))` | `bg-linear` 为 key,值在 `:` 后;裸值=默认方向;纯数字→`deg`;带单位 `30deg`/`0.5turn`/`1.5rad`/`100grad` 原样;`[…]` 任意 |
+| `bg-linear:to-{top,bottom,left,right,top-left,…,bottom-right}` | `--T-gradient-position: to <side-or-corner>` + image | `to-<方位>` → `to …`(8 个方向) |
+| `bg-radial` / `bg-radial:circle` / `:closest-side` / `bg-radial-at:center` | `--T-gradient-shape`/`--T-gradient-size`/`--T-gradient-at` + `background-image: radial-gradient(...)` | 形状(`circle`/`ellipse`)→`--T-gradient-shape`;尺寸(`closest-side`/`farthest-corner`…)→`--T-gradient-size`;位置用显式 `bg-radial-at:<位置>`→`--T-gradient-at`(值更纯,三者可同时用);`[…]` 任意(整段落 size 槽);`/<插值>` |
+| `bg-conic` / `bg-conic:90` / `:0.5turn` / `bg-conic-at:center` | `--T-gradient-position: from <角度>` + `--T-gradient-at: at <位置>` + `background-image: conic-gradient(...)` | conic 角度→`from <角度>`(裸数字补 `deg`)落 `--T-gradient-position`;位置用显式 `bg-conic-at:<位置>`→`--T-gradient-at`(可同时用);`[…]` 逐字(自己写 `from`/`at`);`/<插值>` |
+| `bg-linear:oklch` / `:longer` / `:45/oklch` / `:to-right/hsl` | `--T-gradient-interp: in oklch`(独立变量,不动几何) | `/` 仅作「几何/插值」分隔符;**插值单独写时裸写**(非几何裸值自动归插值,无 leading-`/` 形式);插值落 `--T-gradient-interp`,与角度/形状互不覆盖;`in` 始终自动补(只写色彩空间,如 `hsl`→`in hsl`);连字符 `oklch-longer`→`in oklch longer hue`;带连字符/数字的色彩空间 `srgb-linear`/`display-p3`/`rec2020` 原样;`[…]` 自定义 |
 | `bg-from:red-09` / `:current` / `:[#abc]` / `:$x` / `:red-09/50` | `--T-gradient-from` 色标 + stops 链 | 整套颜色语法(调色板/命名/hex/`current`/`$var`);`/NN` 透明度→`color-mix`;裸 `%`(`bg-from:50%`)→色标位置;无效色阶无输出 |
 | `bg-via:blue-09` / `:[#abc]` / `:$x` / `:blue-09/50` | `--T-gradient-via` 色标 + 切到 3 段 via-stops 链 | 同 `bg-from` 颜色语法;额外把 `--T-gradient-stops` 指向 `--T-gradient-via-stops`;裸 `%`→色标位置 |
 | `bg-to:blue-09` / `:[#abc]` / `:$x` / `:blue-09/50` | `--T-gradient-to` 色标 + stops 链 | 同 `bg-from` 颜色语法(终点色标);裸 `%`→色标位置 |

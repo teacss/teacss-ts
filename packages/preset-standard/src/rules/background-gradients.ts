@@ -9,9 +9,13 @@ import type { Theme } from "../types";
  * Mirrors teasim's `--ts-gradient-*` var system with the `--T-` prefix.
  */
 
-// Shared @property declarations (emitted with every gradient rule).
+// Shared @property declarations (emitted with the color-stop rules).
 const gradientProps: CSSValueInput[] = [
   defineProperty("--T-gradient-position"),
+  defineProperty("--T-gradient-shape"),
+  defineProperty("--T-gradient-size"),
+  defineProperty("--T-gradient-at"),
+  defineProperty("--T-gradient-interp"),
   defineProperty("--T-gradient-from", { syntax: "<color>", initialValue: "#0000" }),
   defineProperty("--T-gradient-via", { syntax: "<color>", initialValue: "#0000" }),
   defineProperty("--T-gradient-to", { syntax: "<color>", initialValue: "#0000" }),
@@ -22,8 +26,13 @@ const gradientProps: CSSValueInput[] = [
   defineProperty("--T-gradient-to-position", { syntax: "<length-percentage>", initialValue: "100%" }),
 ];
 
-const STOPS = "var(--T-gradient-via-stops, var(--T-gradient-position), var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-to) var(--T-gradient-to-position))";
-const VIA_STOPS = "var(--T-gradient-position), var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-via) var(--T-gradient-via-position), var(--T-gradient-to) var(--T-gradient-to-position)";
+// The gradient first-part, composed from independent component vars so utilities stack
+// instead of overwriting: linear → position(angle/dir); radial → shape+size; conic →
+// position(from <angle>); `-at:` → at; interpolation is always its own var (default `in oklab`).
+const FIRST =
+  "var(--T-gradient-position,) var(--T-gradient-shape,) var(--T-gradient-size,) var(--T-gradient-at,) var(--T-gradient-interp, in oklab)";
+const STOPS = `var(--T-gradient-via-stops, ${FIRST}, var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-to) var(--T-gradient-to-position))`;
+const VIA_STOPS = `${FIRST}, var(--T-gradient-from) var(--T-gradient-from-position), var(--T-gradient-via) var(--T-gradient-via-position), var(--T-gradient-to) var(--T-gradient-to-position)`;
 
 /**
  * `/<interpolation>` → `<color-interpolation-method>`; `in` is always prepended. Default `in oklab`.
@@ -41,6 +50,7 @@ function resolveModifier(modifier?: string): string {
   return `in ${modifier}`;
 }
 
+const RADIAL_SHAPE = new Set(["circle", "ellipse"]);
 const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
 /** `<number>` (→ deg) or `<number><deg|grad|rad|turn>` (as-is). */
 const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
@@ -73,14 +83,7 @@ function resolveGradientPosition(pos?: string): string {
   return "";
 }
 
-/** radial position value: shape/size keyword (`circle`/`ellipse`/`closest-side`…) passthrough, `at-<pos>`→`at <position>`, `[…]`→arbitrary, empty→default. */
-function resolveRadialPosition(pos?: string): string {
-  if (!pos) return "";
-  if (pos[0] === "[") return h.bracket(pos) ?? "";
-  return pos; // shape (circle/ellipse) or size (closest-side / farthest-corner / …)
-}
-
-/** conic position value: `45`→`from 45deg`, `0.5turn`→`from 0.5turn`, `at-<pos>`→`at <position>`, `[…]`→arbitrary, empty→default. */
+/** conic position value: `45`→`from 45deg`, `0.5turn`→`from 0.5turn`, `[…]`→arbitrary, empty→default. */
 function resolveConicPosition(pos?: string): string {
   if (!pos) return "";
   if (pos[0] === "[") return h.bracket(pos) ?? "";
@@ -110,33 +113,46 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
 }
 
 export const gradients: Rule<Theme>[] = [
-  // `bg-(radial|conic)-at:<position>` → `at <position>` (placement keyword → spaced; the value after `:` is a pure position). Optional `/<interpolation>`.
+  // `bg-(radial|conic)-at:<position>` → `--T-gradient-at: at <position>` (its own var, composes with shape/size/angle). Optional `/<interpolation>`.
   [
     /^bg-(radial|conic)-at:([^/]+)(?:\/(.+))?$/,
-    (([, type, pos, mod]: string[]) => ({
-      "--T-gradient-position": [resolveAt(pos), resolveModifier(mod)].filter(Boolean).join(" "),
-      "background-image": `${type}-gradient(var(--T-gradient-stops))`,
-    })) as never,
+    (([, type, pos, mod]: string[]) => {
+      const css: Record<string, string> = { "--T-gradient-at": resolveAt(pos) };
+      if (mod != null) css["--T-gradient-interp"] = resolveModifier(mod);
+      css["background-image"] = `${type}-gradient(var(--T-gradient-stops))`;
+      return css;
+    }) as never,
     { autocomplete: ["bg-(radial|conic)-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
   ],
-  // `bg-(linear|radial|conic)` is the key; value after `:` is `<position>` optionally followed by `/<interpolation>`.
+  // `bg-(linear|radial|conic)` is the key; value after `:` is the geometry, optionally `/<interpolation>`. Each part lands in its
+  // own component var so utilities STACK instead of overwriting: angle/direction → `--T-gradient-position`, radial shape →
+  // `--T-gradient-shape`, radial size → `--T-gradient-size`, interpolation → `--T-gradient-interp` (`-at:` sets `--T-gradient-at`).
   //   linear: bg-linear:45 (deg) · bg-linear:[0.5turn] · bg-linear:to-top-right
-  //   radial: bg-radial:circle (size) + bg-radial-at:center (position)   conic: bg-conic:90 (→ from 90deg) + bg-conic-at:center
-  //   `/` is strictly a position→interpolation separator. Interpolation-only is written bare (the value is then an
+  //   radial: bg-radial:circle (shape) · bg-radial:closest-side (size) + bg-radial-at:center (position)   conic: bg-conic:90 (→ from 90deg) + bg-conic-at:center
+  //   `/` is strictly a geometry→interpolation separator. Interpolation-only is written bare (the value is then an
   //   interpolation keyword by format): bg-linear:oklch · bg-linear:longer · bg-linear:srgb-linear. There is no leading-`/` form.
   [
     /^bg-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?)?$/,
     (([, type, pos, mod]: string[]) => {
-      const isPos = type === "radial" ? isRadialPosition : type === "conic" ? isConicPosition : isLinearPosition;
-      // bare value that isn't a position (e.g. `oklch`, `longer`) IS the interpolation modifier
-      if (mod == null && pos != null && !isPos(pos)) {
-        mod = pos;
-        pos = undefined as never;
+      const css: Record<string, string> = {};
+      if (pos != null) {
+        const isPos = type === "radial" ? isRadialPosition : type === "conic" ? isConicPosition : isLinearPosition;
+        if (!isPos(pos)) {
+          // bare value that isn't a geometry token (e.g. `oklch`, `longer`) IS the interpolation
+          css["--T-gradient-interp"] = resolveModifier(pos);
+        } else if (type === "radial") {
+          if (pos[0] === "[") css["--T-gradient-size"] = h.bracket(pos) ?? "";
+          else if (RADIAL_SHAPE.has(pos)) css["--T-gradient-shape"] = pos;
+          else css["--T-gradient-size"] = pos; // size keyword
+        } else {
+          css["--T-gradient-position"] = type === "conic" ? resolveConicPosition(pos) : resolveGradientPosition(pos);
+        }
       }
-      const resolve = type === "radial" ? resolveRadialPosition : type === "conic" ? resolveConicPosition : resolveGradientPosition;
-      return { "--T-gradient-position": [resolve(pos), resolveModifier(mod)].filter(Boolean).join(" "), "background-image": `${type}-gradient(var(--T-gradient-stops))` };
+      if (mod != null) css["--T-gradient-interp"] = resolveModifier(mod);
+      css["background-image"] = `${type}-gradient(var(--T-gradient-stops))`;
+      return css;
     }) as never,
-    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-linear:to-(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)", "bg-radial:(circle|ellipse|closest-side|farthest-corner|at-center)"] },
+    { autocomplete: ["bg-(linear|radial|conic)", "bg-(linear|radial|conic):<num>", "bg-linear:to-(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)", "bg-radial:(circle|ellipse|closest-side|farthest-corner)"] },
   ],
   // color stops: bg-from-/via-/to-<color>
   [/^bg-(from|via|to):(.+)$/, gradientColor as never, { autocomplete: ["bg-(from|via|to):$colors"] }],
