@@ -221,13 +221,16 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `mask-linear`
 - [x] `mask-linear-from`
 - [x] `mask-linear-to`
+- [x] `mask-linear-via`(TeaCSS 扩展,上游无)
 - [x] `mask-radial`
 - [x] `mask-radial-at`
 - [x] `mask-radial-from`
 - [x] `mask-radial-to`
+- [x] `mask-radial-via`(TeaCSS 扩展,上游无)
 - [x] `mask-conic`
 - [x] `mask-conic-from`
 - [x] `mask-conic-to`
+- [x] `mask-conic-via`(TeaCSS 扩展,上游无)
 - [x] `mask-t`
 - [x] `mask-r`
 - [x] `mask-b`

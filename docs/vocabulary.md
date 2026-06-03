@@ -563,11 +563,12 @@ shadow scale 用自包含字面 rgba(不依赖透明色板);ring 用 box-shadow 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `mask-linear` / `mask-linear:45` / `:30deg` / `:0.5turn` / `mask-conic:90` / `mask-radial:50%` / `mask-radial-at:center` | `--T-mask-<g>` 渐变 + 角度/尺寸/位置 | 值在 `:` 后(类比 `bg-linear:`);裸数字→`calc(1deg * n)`、带单位 `30deg`/`0.5turn` 原样;radial 尺寸用 `mask-radial:`,位置用显式 `mask-radial-at:`(值更纯) |
-| `mask-linear-from:black` / `mask-conic-from:red-09` / `mask-linear-to:transparent` / `:red-09/50` | `--T-mask-<g>-stops` 链 + `--T-mask-<g>-from/to-color` | 整套颜色语法(命名/调色板/hex/`current`/`$var`);`/NN` 透明度→`color-mix` |
+| `mask-linear-from:black` / `mask-conic-from:red-09` / `mask-linear-to:transparent` / `:red-09/50` | `--T-mask-<g>-stops` 链 + `--T-mask-<g>-from/to-color` | 整套颜色语法(命名/调色板/hex/`current`/`$var`);`/NN` 透明度→`color-mix`;from/to 链含 `var(--T-mask-<g>-via-stops, …)` 条件兜底 |
+| `mask-linear-via:red-09` / `mask-radial-via:transparent` / `mask-conic-via:current/50` / `:50%` | `--T-mask-<g>-via-stops`(3 段)+ `--T-mask-<g>-stops` 指向它 + `--T-mask-<g>-via-color/position` | **TeaCSS 扩展(上游 mask 仅 from/to)**:中间色标,仿 `bg-via` 的条件切换;仅 linear/radial/conic,边缘遮罩(mask-t/r/b/l/x/y)不支持(无输出) |
 | `mask-radial-from:0%` | radial stops 位置 | 裸数字→间距位置、`%`→位置;否则颜色 |
 | `mask-t-from:50%` / `mask-b-to:red-09` / `mask-x-from:20%` | 各方向 linear-gradient | 边缘遮罩(`mask-t/r/b/l/x/y`),值在 `:` 后 |
 
-未命中色标时由 `@property` 初值(from=black / to=transparent)兜底。
+未命中色标时由 `@property` 初值(from=black / via=transparent / to=transparent,via-position=50%)兜底。`via` 未写时走 2 段链(`via-stops` 未设 → fallback);写了 `via` 才切 3 段。
 
 ## Filters
 
