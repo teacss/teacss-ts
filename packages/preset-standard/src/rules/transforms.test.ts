@@ -146,11 +146,32 @@ describe("transform-box / style / shorthand", () => {
 });
 
 describe("zoom", () => {
+  // keyword values (static).
   assertRule("zoom:normal", ".zoom\\:normal{zoom:normal;}");
   assertRule("zoom:reset", ".zoom\\:reset{zoom:reset;}");
+  // bare number → `<n>%` (incl. 0, decimals, negatives — emitted verbatim).
+  assertRule("zoom:0", ".zoom\\:0{zoom:0%;}");
+  assertRule("zoom:50", ".zoom\\:50{zoom:50%;}");
+  assertRule("zoom:100", ".zoom\\:100{zoom:100%;}");
   assertRule("zoom:150", ".zoom\\:150{zoom:150%;}");
+  assertRule("zoom:1.5", ".zoom\\:1\\.5{zoom:1.5%;}");
+  assertRule("zoom:-50", ".zoom\\:-50{zoom:-50%;}");
+  // arbitrary `[…]`: a bare ratio keeps no `%` (multiplier form); explicit `%` passes through. Plus `$var`.
   assertRule("zoom:[2]", ".zoom\\:\\[2\\]{zoom:2;}");
+  assertRule("zoom:[1.5]", ".zoom\\:\\[1\\.5\\]{zoom:1.5;}");
+  assertRule("zoom:[150%]", ".zoom\\:\\[150\\%\\]{zoom:150%;}");
+  assertRule("zoom:$x", ".zoom\\:\\$x{zoom:var(--x);}");
+  // every CSS-wide global keyword.
   assertRule("zoom:inherit", ".zoom\\:inherit{zoom:inherit;}");
+  assertRule("zoom:initial", ".zoom\\:initial{zoom:initial;}");
+  assertRule("zoom:revert", ".zoom\\:revert{zoom:revert;}");
+  assertRule("zoom:revert-layer", ".zoom\\:revert-layer{zoom:revert-layer;}");
+  assertRule("zoom:unset", ".zoom\\:unset{zoom:unset;}");
+  // junk / near-miss / bare / dash forms emit nothing.
+  assertRule("zoom:foo", "");
+  assertRule("zoom:normalx", "");
+  assertRule("zoom", "");
+  assertRule("zoom-50", "");
 });
 
 describe("W3C: translate global keywords (no doubling)", () => {

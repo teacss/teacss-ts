@@ -42,9 +42,4 @@ describe("logical sizing (inline-size / block-size)", () => {
   assertRule("bs:1c", "");
 });
 
-describe("zoom", () => {
-  assertRule("zoom:50", ".zoom\\:50{zoom:50%;}");
-  assertRule("zoom:normal", ".zoom\\:normal{zoom:normal;}");
-  assertRule("zoom:reset", ".zoom\\:reset{zoom:reset;}");
-  assertRule("zoom:[1.5]", ".zoom\\:\\[1\\.5\\]{zoom:1.5;}");
-});
+// `zoom` has its own exhaustive block in transforms.test.ts.
