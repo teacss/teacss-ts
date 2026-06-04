@@ -13,8 +13,10 @@ import type { Theme } from "../types";
  * color `/NN` form instead).
  */
 
-const dirPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
-const reqDirPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)"; // required direction (no all-sides empty match)
+// Border directions (longer logical pairs first so the regex alternation prefers them).
+const BORDER_DIRS = ["bs", "be", "is", "ie", "x", "y", "r", "l", "t", "b", "s", "e"] as const;
+const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
+const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerPattern = "(?:bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|ss|se|es|ee|x|y|r|l|t|b|s|e)?";
 
 // `border:` is the overloaded shorthand — only definite values dispatch; `$x`/`[…]`/globals are
@@ -43,8 +45,9 @@ function borderShorthand(dir: string, v: string, ctx: RuleContext<Theme>): CSSEn
 
 export const borders: Rule<Theme>[] = [
   // ── border width / style / color (full + directional) ────────────────────────
-  // bare `border` → 1px all sides; `border-x` etc → directional 1px. (No `b` abbrev — too ambiguous.)
-  [new RegExp(`^border(?:-(${dirPattern}))?$`), (([, d = ""]: string[]) => borderWidth(d, "1px")) as never, { autocomplete: ["border", "border-(x|y|t|r|b|l)"] }],
+  // bare `border` → 1px all sides; `border-t`/`border-x` etc → directional 1px. Emitted as static
+  // rules (one per direction) — faster than a regex and enumerable for autocomplete. (No `b` abbrev.)
+  ...["", ...BORDER_DIRS].flatMap((d) => makeStaticRules(`border${d ? `-${d}` : ""}`, [""], { valueMap: { "": Object.fromEntries(borderWidth(d, "1px")) } })),
   // explicit escapes (full + directional) — `border-width:`/`border-t-width:` etc. Accept spacing /
   // px / arbitrary / $var / global; these are the disambiguation for the overloaded `border:` below.
   [
