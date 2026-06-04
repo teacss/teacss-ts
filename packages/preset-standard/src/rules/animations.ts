@@ -24,12 +24,23 @@ function resolveAnimation(a: Theme["animation"], name: string) {
 const THEME_NAME_RE = /^[a-z][a-z0-9-]*$/i;
 
 export const animations: Rule<Theme>[] = [
-  // animate:<name> — single named theme animation → shorthand + extra props + on-demand @keyframes.
+  // animate:<name> — named theme animation(s) → shorthand + extra props + on-demand @keyframes.
+  // `animate:[a,b,…]` merges multiple theme animations into one comma list (each expanded from the
+  // theme), emitting every @keyframes on-demand. Theme-names only — non-theme values use `animation:`.
   [
     /^animate:(.+)$/,
-    ([, name], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
-      if (name === "none") return { animation: "none" };
-      const r = resolveAnimation(theme.animation, name);
+    ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
+      if (v === "none") return { animation: "none" };
+      const a = theme.animation;
+      // bracket list → every item must be a bare theme keyframe name; otherwise nothing (use `animation:`).
+      if (v[0] === "[" && v.endsWith("]")) {
+        const names = v.slice(1, -1).split(",").map((s) => s.trim());
+        if (names.length === 0 || !names.every((n) => THEME_NAME_RE.test(n) && a?.keyframes?.[n] != null)) return;
+        const resolved = names.map((n) => resolveAnimation(a, n)!);
+        const extra = Object.assign({}, ...resolved.map((r) => r.extra ?? {}));
+        return [{ animation: resolved.map((r) => r.shorthand).join(","), ...extra }, ...resolved.map((r) => r.keyframes)];
+      }
+      const r = resolveAnimation(a, v);
       if (!r) return;
       // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
       return [{ animation: r.shorthand, ...r.extra }, r.keyframes];
@@ -48,26 +59,9 @@ export const animations: Rule<Theme>[] = [
     { autocomplete: "keyframes:$animation.keyframes" },
   ],
 
+  // animation:<value> — raw shorthand escape hatch (verbatim; you supply timing & @keyframes yourself).
   ["animation:none", { animation: "none" }],
-  // animation:<value> — raw shorthand escape hatch. Special case: `animation:[a,b,…]` where every
-  // comma item is a bare theme keyframe name expands each via the theme (duration/timing/count) and
-  // emits each @keyframes on-demand, merged into one comma list. Any other value (raw shorthand,
-  // cubic-bezier commas, $var, …) passes through verbatim.
-  [
-    /^animation:(.+)$/,
-    ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject => {
-      if (v[0] === "[" && v.endsWith("]")) {
-        const names = v.slice(1, -1).split(",").map((s) => s.trim());
-        const a = theme.animation;
-        if (names.length > 0 && names.every((n) => THEME_NAME_RE.test(n) && a?.keyframes?.[n] != null)) {
-          const resolved = names.map((n) => resolveAnimation(a, n)!);
-          const extra = Object.assign({}, ...resolved.map((r) => r.extra ?? {}));
-          return [{ animation: resolved.map((r) => r.shorthand).join(","), ...extra }, ...resolved.map((r) => r.keyframes)];
-        }
-      }
-      return { animation: h.bracket.cssvar(v) ?? v };
-    },
-  ],
+  [/^animation:(.+)$/, ([, v]) => ({ animation: h.bracket.cssvar(v) ?? v })],
   [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar(v) ?? v })],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-duration:<time>" }],
