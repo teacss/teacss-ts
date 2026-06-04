@@ -146,7 +146,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `text-decoration-color`(`decoration-color` / `decoration`)
 - [x] `text-decoration-thickness`(`decoration-thickness` / `decoration:auto`)
 - [x] `text-underline-offset`(`underline-offset`)
-- [x] `text-stroke`(`text-stroke` / `text-stroke-width` / `text-stroke-color`)
+- [x] `text-stroke`
+- [x] `text-stroke-width`
+- [x] `text-stroke-color`
 
 ### typography.ts
 - [x] `line-height`(`line-h`)
@@ -196,8 +198,14 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `border-color`
 - [x] `border-style`
 - [x] `border-radius`(`rounded` / `rd`)
-- [x] `outline-width`(`outline`) / `-offset` / `-color` / `-style`
-- [x] `divide`(`divide-x` / `divide-y` / `divide-color` / `divide-style`)
+- [x] `outline-width`(`outline`)
+- [x] `outline-offset`
+- [x] `outline-color`
+- [x] `outline-style`
+- [x] `divide-x`
+- [x] `divide-y`
+- [x] `divide-color`
+- [x] `divide-style`
 
 ### effects.ts
 - [x] `opacity`(`op`)
