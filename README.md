@@ -341,16 +341,16 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `image-rendering`
 
 ### scroll.ts
-- [ ] `scroll-behavior`(`scroll`)
-- [ ] `overscroll-behavior`(+ `-x` / `-y`)
-- [ ] `scroll-snap-type`(`scroll-snap`)
-- [ ] `scroll-snap-align`(`snap-align`)
-- [ ] `scroll-snap-stop`(`snap-stop`)
-- [ ] `scroll-margin`(`scroll-m*`)
-- [ ] `scroll-padding`(`scroll-p*`)
-- [ ] `scrollbar-width`
-- [ ] `scrollbar-color`
-- [ ] `scrollbar-gutter`
+- [x] `scroll-behavior`(`scroll`)
+- [x] `overscroll-behavior`(+ `-x` / `-y`)
+- [x] `scroll-snap-type`(`scroll-snap`)
+- [x] `scroll-snap-align`(`snap-align`)
+- [x] `scroll-snap-stop`(`snap-stop`)
+- [x] `scroll-margin`(`scroll-m*`)
+- [x] `scroll-padding`(`scroll-p*`)
+- [x] `scrollbar-width`
+- [x] `scrollbar-color`
+- [x] `scrollbar-gutter`
 
 ### variable.ts
 - [x] `$name:value`(自定义属性定义 / 值侧引用)

@@ -184,8 +184,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scroll-behavior:auto` / `smooth` / `instant` | `scroll-behavior: <值>` | `scroll:` 是简写;+ 全局关键字 |
-| `scroll-behavior:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底 |
+| `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
+| `scroll-behavior:$x` / `[…]` | `scroll-behavior: var(--x)` | 任意值/变量兜底 |
 
 ### `overscroll-behavior:` / `overscroll:` (+ `-x` / `-y`)
 
@@ -194,7 +194,7 @@
 | `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: <值>` | `overscroll:` 是简写 |
 | `overscroll-x:none` / `overscroll-behavior-x:none` | `overscroll-behavior-x: none` | x 轴 |
 | `overscroll-y:auto` / `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
-| `overscroll-behavior:$x` | `overscroll-behavior: var(--x)` | 任意值/变量兜底 |
+| `overscroll-behavior:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 简写与 x/y 轴均有 `[…]`/`$var` 兜底 |
 
 ### `scroll-snap-type:` / `scroll-snap:` → `scroll-snap-type`
 
@@ -210,12 +210,13 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `scroll-snap-align:none` / `start` / `end` / `center` | `scroll-snap-align: <值>` | `snap-align:` 是简写;+ 全局关键字 |
+| `scroll-snap-align:[start_end]` / `$x` | `scroll-snap-align: start end` | 任意值兜底(双值 block inline) |
 
 ### `scroll-snap-stop:` / `snap-stop:` → `scroll-snap-stop`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scroll-snap-stop:normal` / `always` | `scroll-snap-stop: <值>` | `snap-stop:` 是简写;+ 全局关键字 |
+| `scroll-snap-stop:normal` / `always` | `scroll-snap-stop: <值>` | `snap-stop:` 是简写;+ 全局关键字;`$x`/`[…]` 兜底 |
 
 ### `scroll-m*:` → `scroll-margin*` · `scroll-p*:` → `scroll-padding*`
 
@@ -234,9 +235,9 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width: <值>` | |
-| `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter: <值>` | `both-edges` → `stable both-edges` |
-| `scrollbar-color:red-09` | `scrollbar-color: var(--color-red-09)` | 颜色,复用 colorHandler |
+| `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width: <值>` | + 全局关键字;`$x`/`[…]` 兜底 |
+| `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter: <值>` | `both-edges` → `stable both-edges`;`$x`/`[…]` 兜底 |
+| `scrollbar-color:red-09` / `auto` / `[red_blue]` | `scrollbar-color: <thumb> <track>` | 颜色,复用 colorHandler;`auto` / 双色任意值 / `$var` |
 
 ## Accessibility
 
