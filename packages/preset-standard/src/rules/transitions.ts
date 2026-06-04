@@ -1,6 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules } from "../helpers";
+import { h, makeStaticRules, resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -49,8 +49,7 @@ export const transitions: Rule<Theme>[] = [
   [
     /^(?:transition-timing-function|timing):(.+)$/,
     ([, d], { theme }: RuleContext<Theme>) => {
-      // themed easing → reference the `--timing-<key>` var emitted by the preflight.
-      const v = theme.timing?.[d] != null ? `var(--timing-${d})` : (h.bracket.cssvar.global(d) ?? ((constants.easingKeywords as readonly string[]).includes(d) ? d : undefined));
+      const v = resolveTimingFunction(d, theme);
       if (v != null) return { "transition-timing-function": v };
     },
     { autocomplete: "timing:$timing" },

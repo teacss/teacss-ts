@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, linearMap, numberResolver, placementMap, resolveColor, splitOpacity } from "../helpers";
+import { applyOpacity, defineProperty, h, linearMap, numberResolver, placementMap, resolveColor, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -28,7 +28,7 @@ function applyMaskStop(css: CSSObject, posKey: string, colorKey: string, val: st
   const [colorPart, opacity] = splitOpacity(val);
   const resolved = resolveColor(colorPart, theme);
   if (resolved != null && !val.endsWith("%")) {
-    css[colorKey] = opacity != null && /^\d{1,3}$/.test(opacity) ? `color-mix(in oklab, ${resolved} ${Math.min(100, Number(opacity))}%, transparent)` : resolved;
+    css[colorKey] = applyOpacity(resolved, opacity);
   } else {
     css[posKey] = h.bracket.cssvar.fraction.rem(val) ?? "";
   }

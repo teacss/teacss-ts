@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { colorHandler, defineProperty, h } from "../helpers";
+import { applyOpacity, colorHandler, defineProperty, h } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -66,7 +66,7 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
     if (op && colorVar && colorProp && scale?.[op[1]]) {
       const themedOp = `var(--${scaleKey}-${op[1]})`;
       const base = layerVar ? { [layerVar]: themedOp, "box-shadow": BOX_SHADOW } : { [prop]: themedOp };
-      return [{ ...base, [colorVar]: `color-mix(in oklab, #000 ${Math.min(100, Number(op[2]))}%, transparent)` }, colorProp];
+      return [{ ...base, [colorVar]: applyOpacity("#000", op[2]) }, colorProp];
     }
     const themed = scale?.[d] ? `var(--${scaleKey}-${d})` : undefined;
     let css: CSSObject | undefined;

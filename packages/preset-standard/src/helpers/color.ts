@@ -13,6 +13,12 @@ export { cssNamedColors };
  * `color-mix(in oklab, …)`.
  */
 
+/** Apply an optional `/NN` opacity (number 0–100) to a color via `color-mix(in oklab, …)`; otherwise return the color unchanged. */
+export function applyOpacity(color: string, opacity?: string): string {
+  if (opacity != null && /^\d{1,3}$/.test(opacity)) return `color-mix(in oklab, ${color} ${Math.min(100, Number(opacity))}%, transparent)`;
+  return color;
+}
+
 /** Split a color value on a depth-0 `/` into [color, opacity?]. */
 export function splitOpacity(value: string): [color: string, opacity?: string] {
   let depth = 0;
@@ -87,12 +93,6 @@ export function colorHandler(property: string) {
     const resolved = resolveColor(colorPart, theme);
     // Invalid palette reference (e.g. `red-20`) — emit no declaration.
     if (resolved == null) return undefined;
-
-    // Opacity only applies when `/NN` is a number 0–100.
-    if (opacity != null && /^\d{1,3}$/.test(opacity)) {
-      const pct = Math.min(100, Number(opacity));
-      return { [property]: `color-mix(in oklab, ${resolved} ${pct}%, transparent)` };
-    }
-    return { [property]: resolved };
+    return { [property]: applyOpacity(resolved, opacity) };
   };
 }

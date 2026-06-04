@@ -1,5 +1,5 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, placementMap, resolveColor, splitOpacity } from "../helpers";
+import { applyOpacity, defineProperty, h, placementMap, resolveColor, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -90,8 +90,7 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
   const [colorPart, opacity] = splitOpacity(raw);
   const resolved = resolveColor(colorPart, theme);
   if (!resolved) return;
-  const color = opacity != null && /^\d{1,3}$/.test(opacity) ? `color-mix(in oklab, ${resolved} ${Math.min(100, Number(opacity))}%, transparent)` : resolved;
-  const css: Record<string, string> = { [`--T-bg-gradient-${pos}`]: color };
+  const css: Record<string, string> = { [`--T-bg-gradient-${pos}`]: applyOpacity(resolved, opacity) };
   if (pos === "from" || pos === "to") css["--T-bg-gradient-stops"] = STOPS;
   else if (pos === "via") {
     css["--T-bg-gradient-via-stops"] = VIA_STOPS;
