@@ -20,12 +20,13 @@ import type { Theme } from "../types";
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
 
-// `scrollbar:`-dispatch — is the value a *definite* color format (not a bare ident)?
-// hex / color-function / `current` / a resolved palette `name-NN`. Bare idents (`auto`,
-// `red`, `stable`) are ambiguous and deliberately excluded.
+// `scrollbar:`-dispatch — is the value a *definite* color? hex / color-function / `current` /
+// a resolved palette `name-NN` / a CSS <named-color>. Non-color idents (`stable`, `foobar`) and
+// width keywords are deliberately excluded so they don't leak into scrollbar-color.
 function isDefiniteColor(v: string, theme: Theme): boolean {
   const [colorPart] = splitOpacity(v);
   if (colorPart[0] === "#" || colorPart.includes("(") || colorPart === "current") return true;
+  if (constants.cssNamedColors.has(colorPart.toLowerCase())) return true;
   const resolved = resolveColor(colorPart, theme);
   return typeof resolved === "string" && resolved.startsWith("var(--color-");
 }
