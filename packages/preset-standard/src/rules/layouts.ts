@@ -1,7 +1,12 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveSpacingValue, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
+
+// `object:` is overloaded (object-fit vs object-position) — its dynamic fallback only takes
+// format-unambiguous values; globals / `$var` / `[…]` → nothing; use `object-fit:` / `object-position:`.
+const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
 
 /**
  * Layout utilities (Master CSS "Layout" group): aspect-ratio, columns, break-*,
@@ -99,6 +104,10 @@ export const layouts: Rule<Theme>[] = [
   [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
   [/^overflow-x:(.+)$/, ([, v]) => ({ "overflow-x": h.bracket.cssvar(v) }), { autocomplete: "overflow-x:[]" }],
   [/^overflow-y:(.+)$/, ([, v]) => ({ "overflow-y": h.bracket.cssvar(v) }), { autocomplete: "overflow-y:[]" }],
-  [/^(?:object-position|object):(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: ["object-position:[]", "object:[]"] }],
+  // object-fit / object-position full prefixes take everything (the disambiguation escape for `object:`).
+  [/^object-fit:(.+)$/, ([, v]) => ({ "object-fit": h.bracket.cssvar.global(v) }), { autocomplete: "object-fit:[]" }],
+  [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: "object-position:[]" }],
+  // `object:` abbrev (overloaded fit/position) → only unambiguous values; ambiguous → nothing.
+  [/^object:(.+)$/, (([, v]: string[]) => (isAmbiguous(v) ? undefined : { "object-position": h.bracket.cssvar.global(v) })) as never, { autocomplete: "object:[]" }],
   [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>", "z:<num>"] }],
 ];

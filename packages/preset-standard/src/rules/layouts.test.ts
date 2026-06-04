@@ -206,12 +206,17 @@ describe("object-fit / object-position", () => {
   assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
   // global keyword
   assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
-  // `object:` shorthand for object-position (value sets disjoint from object-fit)
+  // object-fit full prefix takes everything (escape for `object:`'s rejected values)
+  assertRule("object-fit:$x", ".object-fit\\:\\$x{object-fit:var(--x);}");
+  assertRule("object-fit:[cover]", ".object-fit\\:\\[cover\\]{object-fit:cover;}");
+  // `object:` abbrev dispatches only unambiguous keywords (placement → object-position, fit → object-fit)
   assertRule("object:center", ".object\\:center{object-position:center;}");
   assertRule("object:top-left", ".object\\:top-left{object-position:top left;}");
-  assertRule("object:[50%_50%]", ".object\\:\\[50\\%_50\\%\\]{object-position:50% 50%;}");
-  // object-fit values still go to object-fit via static (no regression)
   assertRule("object:cover", ".object\\:cover{object-fit:cover;}");
+  // ambiguous (fit vs position) → nothing; use object-fit: / object-position:
+  assertRule("object:[50%_50%]", "");
+  assertRule("object:$x", "");
+  assertRule("object:inherit", "");
 });
 
 describe("overflow", () => {
