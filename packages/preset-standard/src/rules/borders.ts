@@ -21,10 +21,10 @@ function borderWidth(dir: string, value: string | number): CSSEntries {
 
 export const borders: Rule<Theme>[] = [
   // ── border width ───────────────────────────────────────────────────────────
-  // bare `border:` / `b:` → 1px all sides; `border-x` etc → directional 1px.
-  [new RegExp(`^(?:border|b)(?:-(${dirPattern}))?$`), (([, d = ""]: string[]) => borderWidth(d, "1px")) as never, { autocomplete: ["border", "border-(x|y|t|r|b|l)"] }],
+  // bare `border` → 1px all sides; `border-x` etc → directional 1px. (No `b` abbrev — too ambiguous.)
+  [new RegExp(`^border(?:-(${dirPattern}))?$`), (([, d = ""]: string[]) => borderWidth(d, "1px")) as never, { autocomplete: ["border", "border-(x|y|t|r|b|l)"] }],
   [
-    new RegExp(`^(?:border|b)(?:-(${dirPattern}))?:(.+)$`),
+    new RegExp(`^border(?:-(${dirPattern}))?:(.+)$`),
     (([, d = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
       if (width != null) return borderWidth(d, width);

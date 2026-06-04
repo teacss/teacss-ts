@@ -507,7 +507,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border` / `b` | `border-width: 1px` | 裸 = 四边 1px |
+| `border` | `border-width: 1px` | 裸 = 四边 1px;无 `b` 简写(太易混淆) |
 | `border-x` / `border-t` … | `border-inline-width` / `border-top-width`: 1px | 方向 1px |
 | `border:2` / `border-t:2` / `border:[3px]` | `border*-width: <值>` | spacing scale / 任意值 |
 | `border-color:red-09` / `border-t-color:blue-09` / `[#abc]` | `border*-color: <值>` | 颜色全语法;`border:` 只解析宽度 |
