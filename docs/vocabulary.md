@@ -547,9 +547,10 @@
 | `inset-shadow:1x` / `:1x/20` / `none` / `[…]` / `red-09` | `--T-inset-shadow: var(--inset-shadow-1x)` + 组合 `box-shadow`(或 `--T-inset-shadow-color`) | 主题 key→`var(--inset-shadow-<key>)`(`none`/`px`/`1x`–`3x`,自带 `inset`);`<key>/<NN>` 透明度修饰;颜色→**独立的** `--T-inset-shadow-color`(与 `--T-shadow-color` 分开,故 `shadow:red` 不影响 inset);`[…]`/`$var` 写入 `--T-inset-shadow`;全局→`box-shadow` |
 | `text-shadow:2x` / `:2x/30` / `none` / `[…]` / `red-09` | `text-shadow: var(--text-shadow-2x)`(或 `--T-text-shadow-color`) | 独立属性(不组合);主题 key→`var(--text-shadow-<key>)`(`none`/`1x`–`5x`);`<key>/<NN>` 透明度修饰;颜色→独立的 `--T-text-shadow-color`;`[…]`/`$var`/全局 |
 | `ring` / `ring:2` / `:[3px]` / `:$x` | `--T-ring-shadow: offset, 0 0 0 calc(<宽> + offset) var(--T-ring-color, currentColor)` + 组合 `box-shadow` | 裸=1px;`ring:<宽>`(裸数字→px、`[…]`、`$var`);含 offset 间隙 |
-| `ring-color:blue-09` | `--T-ring-color: …` | 颜色 |
-| `inset-ring` / `inset-ring:2` | `--T-inset-ring-shadow` + 组合 `box-shadow` | inset 版 ring |
-| `ring-offset:2` | `--T-ring-offset-width: 2px` | 环与元素间隙 |
+| `ring-color:blue-09` | `--T-ring-color: …` | 整套颜色语法 |
+| `inset-ring` / `inset-ring:2` | `--T-inset-ring-shadow: inset 0 0 0 <宽> var(--T-inset-ring-color, currentColor)` + 组合 `box-shadow` | 纯 inset、无 offset(对齐标准);裸=1px;`<宽>`(裸数字→px、`[…]`、`$var`) |
+| `inset-ring-color:red-09` | `--T-inset-ring-color: …` | inset 环的颜色,**独立于** `--T-ring-color` |
+| `ring-offset:2` | `--T-ring-offset-width: 2px` | 外环与元素间隙(仅外环) |
 | `ring-offset-color:red-09` | `--T-ring-offset-color: …` | 间隙填充色 |
 
 `box-shadow` 由 `var(--T-inset-shadow, …), var(--T-inset-ring-shadow, …), var(--T-ring-shadow, …), var(--T-shadow, …)` **拼接**——`shadow`/`inset-shadow`/`ring`/`inset-ring` 各写各的层变量,因此**可同时叠加而非互相覆盖**。主题 scale 作为 `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` 变量发到 `:root`,工具引用它们(可全局覆盖,类比 `@theme`),且各 scale 的层颜色包成对应的色变量;`--T-ring-*` offset `@property` 默认 0。`--T-shadow-color` / `--T-inset-shadow-color` / `--T-text-shadow-color` / `--T-ring-color` **各自独立**,且注册为 `@property{inherits:false}`(通用语法、无 initial,保留层内 fallback),故 `shadow:red` / `inset-shadow:blue` / `text-shadow:green` 互不干扰、也不渗入子元素。

@@ -210,6 +210,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `ring`
 - [x] `ring-color`
 - [x] `inset-ring`
+- [x] `inset-ring-color`
 - [x] `ring-offset`
 - [x] `ring-offset-color`
 
