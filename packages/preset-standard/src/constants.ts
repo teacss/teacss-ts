@@ -198,7 +198,9 @@ export const translateValues = ["full"] as const;
 export const transitionPropertyValues = ["none", "all", "colors", "opacity", "shadow", "transform", ...globalKeywords] as const;
 export const transitionDurationValues = ["initial"] as const;
 export const transitionBehaviorValues = ["normal", "discrete", ...globalKeywords] as const;
-export const transitionTimingFunctionValues = ["linear", "ease-in", "ease-out", "ease-in-out", "initial"] as const;
+// Bare easing keywords accepted by `timing:` / `animation-timing:` (besides theme curves,
+// brackets, cssvars, and globals). Functions like `steps()` / `cubic-bezier()` use `[…]`.
+export const easingKeywords = ["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"] as const;
 
 // interactivity
 // biome-ignore format: display-array-line-length: display array has many values

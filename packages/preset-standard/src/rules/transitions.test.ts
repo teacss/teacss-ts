@@ -126,11 +126,12 @@ describe("transition-timing-function", () => {
   assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", ".timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
   assertRule("timing:[steps(4,end)]", ".timing\\:\\[steps\\(4\\,end\\)\\]{transition-timing-function:steps(4,end);}");
   assertRule("timing:$x", ".timing\\:\\$x{transition-timing-function:var(--x);}");
-  // global keywords also fall through verbatim.
+  // global keywords handled explicitly.
   assertRule("timing:inherit", ".timing\\:inherit{transition-timing-function:inherit;}");
   assertRule("timing:initial", ".timing\\:initial{transition-timing-function:initial;}");
-  // NOTE: the trailing `?? d` is permissive — any bare token passes through as-is.
-  assertRule("timing:foo", ".timing\\:foo{transition-timing-function:foo;}");
+  // a bare token that is not a theme curve / whitelisted keyword / global is rejected.
+  assertRule("timing:foo", "");
+  assertRule("timing:bogus", "");
   // bare prefix (no value) emits nothing.
   assertRule("timing", "");
 });

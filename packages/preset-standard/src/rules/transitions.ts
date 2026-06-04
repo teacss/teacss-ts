@@ -44,6 +44,14 @@ export const transitions: Rule<Theme>[] = [
   [/^(?:transition-duration|duration):(.+)$/, ([, d]) => ({ "transition-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "duration:<time>" }],
   [/^(?:transition-delay|delay):(.+)$/, ([, d]) => ({ "transition-delay": h.bracket.cssvar.global.time(d) }), { autocomplete: "delay:<time>" }],
 
-  // timing-function (theme easing curves → keyword → arbitrary) — full name + `timing:` abbrev
-  [/^(?:transition-timing-function|timing):(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-timing-function": theme.timing?.[d] ?? h.bracket.cssvar(d) ?? d }), { autocomplete: "timing:$timing" }],
+  // timing-function — theme easing curves → bracket/cssvar/global → whitelisted CSS keyword.
+  // A bare token that is none of these is rejected (no blind pass-through). Full name + `timing:` abbrev.
+  [
+    /^(?:transition-timing-function|timing):(.+)$/,
+    ([, d], { theme }: RuleContext<Theme>) => {
+      const v = theme.timing?.[d] ?? h.bracket.cssvar.global(d) ?? ((constants.easingKeywords as readonly string[]).includes(d) ? d : undefined);
+      if (v != null) return { "transition-timing-function": v };
+    },
+    { autocomplete: "timing:$timing" },
+  ],
 ];

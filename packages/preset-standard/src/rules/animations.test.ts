@@ -14,6 +14,7 @@ describe("animation timing properties", () => {
   assertRule("animation-delay:100", ".animation-delay\\:100{animation-delay:100ms;}");
   assertRule("animation-timing:linear", ".animation-timing\\:linear{animation-timing-function:linear;}");
   assertRule("animation-timing:[ease-in-out]", ".animation-timing\\:\\[ease-in-out\\]{animation-timing-function:ease-in-out;}");
+  assertRule("animation-timing:foo", ""); // non-whitelisted bare token rejected (no blind pass-through)
   assertRule("animation-count:3", ".animation-count\\:3{animation-iteration-count:3;}");
   assertRule("animation-count:infinite", ".animation-count\\:infinite{animation-iteration-count:infinite;}");
   // full CSS property-name prefixes (alongside the abbrevs)
