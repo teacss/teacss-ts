@@ -22,7 +22,8 @@ export const animations: Rule<Theme>[] = [
   [
     /^(?:animation-timing-function|animation-timing):(.+)$/,
     ([, d], { theme }: RuleContext<Theme>) => {
-      const v = theme.timing?.[d] ?? h.bracket.cssvar.global(d) ?? ((constants.easingKeywords as readonly string[]).includes(d) ? d : undefined);
+      // themed easing → reference the `--timing-<key>` var emitted by the preflight.
+      const v = theme.timing?.[d] != null ? `var(--timing-${d})` : (h.bracket.cssvar.global(d) ?? ((constants.easingKeywords as readonly string[]).includes(d) ? d : undefined));
       if (v != null) return { "animation-timing-function": v };
     },
     { autocomplete: "animation-timing:$timing" },

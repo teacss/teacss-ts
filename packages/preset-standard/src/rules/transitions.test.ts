@@ -110,12 +110,13 @@ describe("transition-delay", () => {
 });
 
 describe("transition-timing-function", () => {
-  // theme easing curves (named → tuned cubic-bezier); full name + `timing:` abbrev resolve identically.
-  assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1);}");
-  assertRule("timing:ease-out", ".timing\\:ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1);}");
-  assertRule("timing:ease-in-out", ".timing\\:ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);}");
-  assertRule("timing:tooltip", ".timing\\:tooltip{transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1);}");
-  assertRule("transition-timing-function:ease-in", ".transition-timing-function\\:ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1);}");
+  // theme easing curves reference the `--timing-<key>` var (emitted by the preflight);
+  // full name + `timing:` abbrev resolve identically.
+  assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:var(--timing-ease-in);}");
+  assertRule("timing:ease-out", ".timing\\:ease-out{transition-timing-function:var(--timing-ease-out);}");
+  assertRule("timing:ease-in-out", ".timing\\:ease-in-out{transition-timing-function:var(--timing-ease-in-out);}");
+  assertRule("timing:tooltip", ".timing\\:tooltip{transition-timing-function:var(--timing-tooltip);}");
+  assertRule("transition-timing-function:ease-in", ".transition-timing-function\\:ease-in{transition-timing-function:var(--timing-ease-in);}");
   // plain CSS keywords fall through verbatim (no theme key, not bracket/cssvar).
   assertRule("timing:linear", ".timing\\:linear{transition-timing-function:linear;}");
   assertRule("timing:ease", ".timing\\:ease{transition-timing-function:ease;}");

@@ -60,6 +60,12 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));--drop-shadow-2x:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15));}");
   });
 
+  it("emits the timing scale as --timing-<key> vars", async () => {
+    // `timing:ease-in` references var(--timing-ease-in); the preflight must define it.
+    const css = await getPreflightCSS({ preflight: true }, { timing: { "ease-in": "cubic-bezier(0.4, 0, 1, 1)", tooltip: "cubic-bezier(0.16, 1, 0.3, 1)" } });
+    expect(css).toBe(":where(:root){--timing-ease-in:cubic-bezier(0.4, 0, 1, 1);--timing-tooltip:cubic-bezier(0.16, 1, 0.3, 1);}");
+  });
+
   it("compiles a DEFAULT theme key to the bare --<group> variable", async () => {
     // `p:4` emits calc(var(--spacing) * 4); the base must exist un-suffixed, not
     // as --spacing-DEFAULT, so numeric spacing tokens resolve.
