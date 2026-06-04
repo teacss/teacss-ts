@@ -667,9 +667,11 @@
 |---|---|---|
 | `fill:none` / `red-09` / `current` / `[#abc]` / `$x` / `red-09/50` / `[url(#g)]` / `[url(#g)_red]` / `context-fill` / `context-stroke` | `fill: <paint>` | W3C `<paint>` 全集:`none` + 整套颜色语法(调色板/命名/hex/`current`/`$var`/`/NN`)+ `url` 及颜色兜底 + SVG2 `context-fill`/`context-stroke` + 全局。非数值 ident 直接透传(宽松,非严格枚举) |
 | `stroke:none` | `stroke: none` | |
-| `stroke:2` / `stroke:1/2` | `stroke-width: 2` / `50%` | 数值/分数 → 宽度 |
-| `stroke:blue-09` / `[#abc]` / `current` | `stroke: <值>` | 非数值 → 描边色 |
-| `stroke-width:2` | `stroke-width: 2` | |
+| `stroke:2` / `stroke:1/2` | `stroke-width: 2` / `50%` | 裸数值/分数 → 宽度 |
+| `stroke:blue-09` / `current` / `context-stroke` | `stroke: <paint>` | 明确颜色/paint 关键字 → 描边色 |
+| `stroke:$x` / `[…]` / 全局 | —(空) | **重载(宽度 vs 描边色)歧义** → 空,用 `stroke-width:` / `stroke-color:` |
+| `stroke-color:red-09` / `$x` / `[#abc]` / `[url(#g)]` | `stroke: <paint>` | 描边色显式逃生口(整套颜色语法 + url) |
+| `stroke-width:2` / `[2px]` / `$x` | `stroke-width: <值>` | 描边宽度显式(数值/长度/`$var`/全局) |
 | `stroke-array:4` | `stroke-dasharray: 4` | |
 | `stroke-offset:2` | `stroke-dashoffset: 2px` | |
 | `stroke-cap:round` / `auto` / `square` | `stroke-linecap: <值>` | `auto` → `butt` |
