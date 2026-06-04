@@ -214,16 +214,33 @@ describe("outline-width / -offset / -color / -style escapes", () => {
   assertRule("outline-style:hidden", "");
 });
 
-describe("divide (x / y / color / style — child borders)", () => {
-  // bare divide-x / divide-y → 1px between children; `:<width>` (bare→px, arbitrary, $var)
+describe("divide-x / divide-y: overloaded shorthand (width / style / color on axis edges)", () => {
+  // bare → 1px between children
   assertRule("divide-x", ":where(.divide-x>:not(:last-child)){border-left-width:1px;border-right-width:1px;}");
   assertRule("divide-y", ":where(.divide-y>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
+  // definite width (bare number → px) on the axis edges
   assertRule("divide-x:2", ":where(.divide-x\\:2>:not(:last-child)){border-left-width:2px;border-right-width:2px;}");
   assertRule("divide-y:1", ":where(.divide-y\\:1>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
   assertRule("divide-y:0", ":where(.divide-y\\:0>:not(:last-child)){border-top-width:0px;border-bottom-width:0px;}");
-  assertRule("divide-x:[3px]", ":where(.divide-x\\:\\[3px\\]>:not(:last-child)){border-left-width:3px;border-right-width:3px;}");
-  assertRule("divide-x:$x", ":where(.divide-x\\:\\$x>:not(:last-child)){border-left-width:var(--x);border-right-width:var(--x);}");
-  // divide-color: full color grammar; divide-style: enums
+  // definite style → axis-edge border-style
+  assertRule("divide-x:solid", ":where(.divide-x\\:solid>:not(:last-child)){border-left-style:solid;border-right-style:solid;}");
+  assertRule("divide-y:dashed", ":where(.divide-y\\:dashed>:not(:last-child)){border-top-style:dashed;border-bottom-style:dashed;}");
+  // definite color → axis-edge border-color
+  assertRule("divide-x:red", ":where(.divide-x\\:red>:not(:last-child)){border-left-color:red;border-right-color:red;}");
+  assertRule("divide-y:red-09", ":where(.divide-y\\:red-09>:not(:last-child)){border-top-color:var(--color-red-09);border-bottom-color:var(--color-red-09);}");
+  // ambiguous → nothing (use the escapes)
+  assertRule("divide-x:$x", "");
+  assertRule("divide-x:[3px]", "");
+  assertRule("divide-x:inherit", "");
+});
+
+describe("divide escapes: axis width + all-edges color / style", () => {
+  // axis width escape — accepts arbitrary / $var / global
+  assertRule("divide-x-width:2", ":where(.divide-x-width\\:2>:not(:last-child)){border-left-width:2px;border-right-width:2px;}");
+  assertRule("divide-x-width:[3px]", ":where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){border-left-width:3px;border-right-width:3px;}");
+  assertRule("divide-x-width:$x", ":where(.divide-x-width\\:\\$x>:not(:last-child)){border-left-width:var(--x);border-right-width:var(--x);}");
+  assertRule("divide-y-width:1", ":where(.divide-y-width\\:1>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
+  // divide-color / divide-style — all edges
   assertRule("divide-color:red-09", ":where(.divide-color\\:red-09>:not(:last-child)){border-color:var(--color-red-09);}");
   assertRule("divide-color:current", ":where(.divide-color\\:current>:not(:last-child)){border-color:currentColor;}");
   assertRule("divide-color:$x", ":where(.divide-color\\:\\$x>:not(:last-child)){border-color:var(--x);}");

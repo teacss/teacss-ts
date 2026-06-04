@@ -549,9 +549,13 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `divide-x` / `divide-y` | 子元素内边 `border-width: 1px` | 裸 = 1px(子元素之间) |
-| `divide-x:2` / `divide-y:1` | `> :not(:last-child)` 上的 `border-left/right-width`(x)或 `border-top/bottom-width`(y) | 裸数字→px、`[…]`、`$var` |
-| `divide-color:red-09` | 子元素 `border-color: …` | 整套颜色语法 |
-| `divide-style:dashed` | 子元素 `border-style: dashed` | |
+| `divide-x:2` / `divide-y:1` | `> :not(:last-child)` 轴边 `border-*-width` | `divide-x:`/`divide-y:` 重载:数字 → 轴宽度 |
+| `divide-x:solid` / `divide-y:dashed` | 轴边 `border-*-style` | 重载:线型 → 轴边 border-style |
+| `divide-x:red` / `divide-y:red-09` | 轴边 `border-*-color` | 重载:明确颜色 → 轴边 border-color |
+| `divide-x:$x` / `[3px]` / `inherit` | (空) | 歧义不分派,用 `divide-x-width:` / `divide-color:` / `divide-style:` |
+| `divide-x-width:2` / `[3px]` / `$x` | 轴边 `border-*-width` | 轴宽度兜底(任意值/`$var`/全局) |
+| `divide-color:red-09` | 子元素 `border-color: …`(全边) | 整套颜色语法 |
+| `divide-style:dashed` | 子元素 `border-style: dashed`(全边) | 风格枚举 |
 
 ## Effects
 
