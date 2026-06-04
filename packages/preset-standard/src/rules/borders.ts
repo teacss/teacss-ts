@@ -96,13 +96,31 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: ["rounded:$radius", "rounded:full", "rounded:none"] },
   ],
 
-  // ── outline ────────────────────────────────────────────────────────────────
-  ...makeStaticRules("outline-style", constants.borderStyleValues),
-  [/^outline-style:(.+)$/, ([, s]) => ({ "outline-style": h.bracket.cssvar.global(s) }), { autocomplete: "outline-style:[]" }],
-  // `outline-width:` + the `outline:` width shorthand.
-  [/^(?:outline-width|outline):(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: ["outline-width:<num>", "outline:<num>"] }],
+  // ── outline (overloaded shorthand, mirrors border) ──────────────────────────
+  // outline-style enum (incl. globals) → static; regex only for arbitrary `[…]` / `$var`.
+  ...makeStaticRules("outline-style", constants.outlineStyleValues),
+  [/^outline-style:(.+)$/, ([, s]) => ({ "outline-style": h.bracket.cssvar(s) }), { autocomplete: "outline-style:[]" }],
+  // outline-width: keyword widths static; regex for px / arbitrary / $var / global.
+  ...makeStaticRules("outline-width", constants.outlineWidthKeywords),
+  [/^outline-width:(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: ["outline-width:<num>", "outline-width:(thin|medium|thick)"] }],
   [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],
   [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
+  // `outline:` overloaded shorthand — definite values only: width (number/thin|medium|thick) →
+  // outline-width, line style → outline-style, definite color → outline-color. `auto`/`invert`/$var/
+  // [..]/globals are ambiguous → nothing; use the explicit `outline-width|style|color:`.
+  [
+    /^outline:(.+)$/,
+    ((m: RegExpMatchArray, ctx: RuleContext<Theme>): Record<string, string> | undefined => {
+      const v = m[1];
+      if (isAmbiguous(v)) return undefined;
+      const width = (constants.outlineWidthKeywords as readonly string[]).includes(v) ? v : h.px(v);
+      if (width != null) return { "outline-width": String(width) };
+      if (v !== "auto" && (constants.outlineStyleValues as readonly string[]).includes(v)) return { "outline-style": v };
+      if (isDefiniteColor(v, ctx.theme)) return colorHandler("outline-color")(["", v] as unknown as RegExpMatchArray, ctx) as Record<string, string>;
+      return undefined;
+    }) as never,
+    { autocomplete: ["outline:<num>", "outline:(solid|dashed|dotted|double)", "outline:$colors"] },
+  ],
 
   // ── divide (child borders, x/y with reverse) ───────────────────────────────
   [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$colors" }],

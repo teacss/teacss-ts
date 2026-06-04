@@ -165,25 +165,53 @@ describe("border-radius (rounded)", () => {
   assertRule("rounded:inherit", ".rounded\\:inherit{border-radius:inherit;}");
 });
 
-describe("outline (width / offset / color / style)", () => {
-  // outline-width: full + `outline:` width shorthand; bare → px, arbitrary, $var, global
+describe("outline: overloaded shorthand (width / style / color, definite only)", () => {
+  // definite width: bare number → px, keyword widths
   assertRule("outline:2", ".outline\\:2{outline-width:2px;}");
+  assertRule("outline:thin", ".outline\\:thin{outline-width:thin;}");
+  assertRule("outline:medium", ".outline\\:medium{outline-width:medium;}");
+  assertRule("outline:thick", ".outline\\:thick{outline-width:thick;}");
+  // definite style keyword → outline-style
+  assertRule("outline:solid", ".outline\\:solid{outline-style:solid;}");
+  assertRule("outline:dashed", ".outline\\:dashed{outline-style:dashed;}");
+  assertRule("outline:none", ".outline\\:none{outline-style:none;}");
+  // definite color → outline-color
+  assertRule("outline:red", ".outline\\:red{outline-color:red;}");
+  assertRule("outline:red-09", ".outline\\:red-09{outline-color:var(--color-red-09);}");
+  assertRule("outline:#abc", ".outline\\:\\#abc{outline-color:#abc;}");
+  // ambiguous → nothing (use the explicit prefixes)
+  assertRule("outline:auto", ""); // outline-style:auto vs outline-color:auto
+  assertRule("outline:invert", ""); // outline-color keyword, not a definite color format
+  assertRule("outline:$x", "");
+  assertRule("outline:[2px]", "");
+  assertRule("outline:inherit", "");
+});
+
+describe("outline-width / -offset / -color / -style escapes", () => {
+  // outline-width: keyword widths (static) + px / arbitrary / $var / global
   assertRule("outline-width:2", ".outline-width\\:2{outline-width:2px;}");
-  assertRule("outline:$x", ".outline\\:\\$x{outline-width:var(--x);}");
+  assertRule("outline-width:thin", ".outline-width\\:thin{outline-width:thin;}");
   assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;}");
+  assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);}");
+  assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;}");
   // outline-offset
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
   assertRule("outline-offset:[2px]", ".outline-offset\\:\\[2px\\]{outline-offset:2px;}");
-  // outline-color: full color grammar
+  // outline-color: full color grammar + auto / invert via the explicit prefix
   assertRule("outline-color:red-09", ".outline-color\\:red-09{outline-color:var(--color-red-09);}");
   assertRule("outline-color:current", ".outline-color\\:current{outline-color:currentColor;}");
   assertRule("outline-color:$x", ".outline-color\\:\\$x{outline-color:var(--x);}");
-  // outline-style: enums + arbitrary / $var / global
+  assertRule("outline-color:auto", ".outline-color\\:auto{outline-color:auto;}");
+  assertRule("outline-color:invert", ".outline-color\\:invert{outline-color:invert;}");
+  // outline-style: W3C enums (incl. auto, no hidden) + arbitrary / $var / global
   assertRule("outline-style:solid", ".outline-style\\:solid{outline-style:solid;}");
   assertRule("outline-style:dashed", ".outline-style\\:dashed{outline-style:dashed;}");
+  assertRule("outline-style:auto", ".outline-style\\:auto{outline-style:auto;}");
   assertRule("outline-style:[dashed]", ".outline-style\\:\\[dashed\\]{outline-style:dashed;}");
   assertRule("outline-style:$x", ".outline-style\\:\\$x{outline-style:var(--x);}");
   assertRule("outline-style:inherit", ".outline-style\\:inherit{outline-style:inherit;}");
+  // `hidden` is not a valid outline-style → nothing
+  assertRule("outline-style:hidden", "");
 });
 
 describe("divide (x / y / color / style — child borders)", () => {
