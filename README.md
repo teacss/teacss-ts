@@ -347,7 +347,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `overscroll-behavior`(`overscroll`)
 - [x] `overscroll-behavior-x`(`overscroll-x`)
 - [x] `overscroll-behavior-y`(`overscroll-y`)
-- [x] `scroll-snap-type`(`scroll-snap`)
+- [x] `scroll-snap-type`(`snap-type`)
 - [x] `scroll-snap-align`(`snap-align`)
 - [x] `scroll-snap-stop`(`snap-stop`)
 - [x] `scroll-margin`(`scroll-m*`)

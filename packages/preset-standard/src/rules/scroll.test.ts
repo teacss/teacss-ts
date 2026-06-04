@@ -46,18 +46,22 @@ describe("overscroll-behavior", () => {
   assertRule("overscroll-x:inherit", ".overscroll-x\\:inherit{overscroll-behavior-x:inherit;}");
 });
 
-describe("scroll-snap-type", () => {
+describe("scroll-snap-type (snap-type)", () => {
   assertRule("scroll-snap-type:none", ".scroll-snap-type\\:none{scroll-snap-type:none;}");
   assertRule("scroll-snap-type:x", ".scroll-snap-type\\:x{scroll-snap-type:x;}");
   assertRule("scroll-snap-type:both", ".scroll-snap-type\\:both{scroll-snap-type:both;}");
-  // shorthand
-  assertRule("scroll-snap:y", ".scroll-snap\\:y{scroll-snap-type:y;}");
+  // shorthand `snap-type:` (consistent with snap-align / snap-stop)
+  assertRule("snap-type:y", ".snap-type\\:y{scroll-snap-type:y;}");
   // axis-strictness combos (hyphen -> space)
-  assertRule("scroll-snap:x-mandatory", ".scroll-snap\\:x-mandatory{scroll-snap-type:x mandatory;}");
-  assertRule("scroll-snap:both-proximity", ".scroll-snap\\:both-proximity{scroll-snap-type:both proximity;}");
-  assertRule("scroll-snap:inline-mandatory", ".scroll-snap\\:inline-mandatory{scroll-snap-type:inline mandatory;}");
-  // fallback
+  assertRule("snap-type:x-mandatory", ".snap-type\\:x-mandatory{scroll-snap-type:x mandatory;}");
+  assertRule("snap-type:both-proximity", ".snap-type\\:both-proximity{scroll-snap-type:both proximity;}");
+  assertRule("snap-type:inline-mandatory", ".snap-type\\:inline-mandatory{scroll-snap-type:inline mandatory;}");
+  // fallback — both prefixes
   assertRule("scroll-snap-type:$x", ".scroll-snap-type\\:\\$x{scroll-snap-type:var(--x);}");
+  assertRule("snap-type:$x", ".snap-type\\:\\$x{scroll-snap-type:var(--x);}");
+  assertRule("snap-type:[x_mandatory]", ".snap-type\\:\\[x_mandatory\\]{scroll-snap-type:x mandatory;}");
+  // old `scroll-snap:` abbrev is gone
+  assertRule("scroll-snap:y", "");
 });
 
 describe("scroll-snap-align", () => {

@@ -196,14 +196,14 @@
 | `overscroll-y:auto` / `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
 | `overscroll-behavior:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 简写与 x/y 轴均有 `[…]`/`$var` 兜底 |
 
-### `scroll-snap-type:` / `scroll-snap:` → `scroll-snap-type`
+### `scroll-snap-type:` / `snap-type:` → `scroll-snap-type`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scroll-snap:none` / `x` / `y` / `both` / `block` / `inline` | `scroll-snap-type: <值>` | `scroll-snap:` 是简写 |
-| `scroll-snap:x-mandatory` | `scroll-snap-type: x mandatory` | 轴-严格度,连字号 → 空格(valueMap) |
-| `scroll-snap:both-proximity` | `scroll-snap-type: both proximity` | 同上 |
-| `scroll-snap-type:$x` | `scroll-snap-type: var(--x)` | 任意值/变量兜底 |
+| `snap-type:none` / `x` / `y` / `both` / `block` / `inline` | `scroll-snap-type: <值>` | `snap-type:` 是简写(与 `snap-align` / `snap-stop` 一致) |
+| `snap-type:x-mandatory` | `scroll-snap-type: x mandatory` | 轴-严格度,连字号 → 空格(valueMap) |
+| `snap-type:both-proximity` | `scroll-snap-type: both proximity` | 同上 |
+| `scroll-snap-type:$x` / `snap-type:$x` | `scroll-snap-type: var(--x)` | 任意值/变量兜底,两种前缀 |
 
 ### `scroll-snap-align:` / `snap-align:` → `scroll-snap-align`
 
