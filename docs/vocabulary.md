@@ -629,7 +629,7 @@
 | `rotate-x:90` / `rotate-y` / `rotate-z` | `--T-rotate-<axis>: rotateX(90deg)` + `transform: <链>` | 走共享 transform 链(可与彼此及 skew 叠加);轴向全局 → `transform: <kw>` |
 | `scale:50` / `scale-x:75` / `scale-y` / `scale-z` | `--T-scale-<axis>` + `scale: var(--T-scale-x,1) var(--T-scale-y,1) var(--T-scale-z,1)` | 各轴独立变量(可叠加,互不覆盖);裸数 → `%`、未设轴回退 1;`$var` |
 | `scale:none` / `[1.5]` / `inherit` | `scale: none` / 任意值 / 全局 | 全局单值,不跨轴翻倍 |
-| `skew-x:6` / `skew-y:12` | `--T-skew-<axis>: skewX(6deg)` + `transform: <链>` | 与 rotate 轴共用 transform 链(可叠加) |
+| `skew:6` / `skew-x:6` / `skew-y:12` | `--T-skew-<axis>: skewX(6deg)` + `transform: <链>` | 无轴 `skew:` 同时设 x+y;与 rotate 轴共用 transform 链(可叠加) |
 | `backface-visibility:hidden` / `backface-vis:visible` / `[…]` / `$x` | `backface-visibility: <值>` | 全名 + `backface-vis` 缩写;`visible`/`hidden`/全局,任意值/`$var` 走兜底 |
 | `perspective:none` / `[800px]` | `perspective: <值>` | |
 | `perspective-origin:center` … | `perspective-origin: <值>` | placement |

@@ -174,9 +174,13 @@ describe("scale", () => {
 });
 
 describe("skew", () => {
-  // skew composes through the same transform chain as the rotate axes.
+  // axis-less `skew:` sets both axes (skewX + skewY); `skew-x`/`-y` set one. All via the transform chain.
+  assertRule("skew:6", `.skew\\:6{--T-skew-x:skewX(6deg);--T-skew-y:skewY(6deg);transform:${TF};}`);
+  assertRule("skew:[0.5turn]", `.skew\\:\\[0\\.5turn\\]{--T-skew-x:skewX(0.5turn);--T-skew-y:skewY(0.5turn);transform:${TF};}`);
+  assertRule("skew:$x", `.skew\\:\\$x{--T-skew-x:skewX(var(--x));--T-skew-y:skewY(var(--x));transform:${TF};}`);
   assertRule("skew-x:6", `.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`);
   assertRule("skew-y:12", `.skew-y\\:12{--T-skew-y:skewY(12deg);transform:${TF};}`);
+  assertRule("skew-x:-6", `.skew-x\\:-6{--T-skew-x:skewX(-6deg);transform:${TF};}`);
   assertRule("skew-x:[0.5turn]", `.skew-x\\:\\[0\\.5turn\\]{--T-skew-x:skewX(0.5turn);transform:${TF};}`);
   // rotate axis + skew compose (shared chain) instead of overwriting.
   assertRule(

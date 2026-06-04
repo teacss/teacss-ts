@@ -103,13 +103,16 @@ export const transforms: Rule<Theme>[] = [
   ],
 
   // skew (transform property) — composes through the shared transform chain with rotate.
+  // axis-less `skew:` sets both x and y (each its own skewX()/skewY()); `skew-x`/`-y` set one.
   [
-    /^skew-([xy]):(.+)$/,
+    /^skew(?:-([xy]))?:(.+)$/,
     (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | undefined => {
       const v = h.bracket.cssvar.degree(b);
       if (v == null) return;
-      return [{ [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${v})`, transform: TRANSFORM_CSS }, ...transformProps];
+      const vars = axis ? { [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${v})` } : { "--T-skew-x": `skewX(${v})`, "--T-skew-y": `skewY(${v})` };
+      return [{ ...vars, transform: TRANSFORM_CSS }, ...transformProps];
     }) as never,
+    { autocomplete: ["skew:<degree>", "skew-(x|y):<degree>"] },
   ],
 
   // transform-box / transform-style / transform shorthand
