@@ -26,22 +26,27 @@ const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-o
 const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-color"), defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
 const INSET_RING_PROPS: CSSValueInput[] = [defineProperty("--T-inset-ring-color")];
 
-/** ring / inset-ring (+ their color/offset rules) — each writes a layer var into the composed box-shadow. */
+/** ring / inset-ring (+ their length/color/offset rules) — each writes a layer var into the composed box-shadow. */
 function ring(): Rule<Theme>[] {
   // outer ring: offset gap + the ring (width = w + offset), uses --T-ring-color.
   const outer = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-ring-shadow": `${RING_OFFSET_SHADOW}, 0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...RING_PROPS];
   // inset ring: purely inset, no offset, own --T-inset-ring-color.
   const inset = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-inset-ring-shadow": `inset 0 0 0 ${w} var(--T-inset-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...INSET_RING_PROPS];
-  const width = (fn: (w: string) => (CSSValueInput | CSSObject)[]) =>
+  // `ring:`/`inset-ring:` are the shorthand — they only take an UNAMBIGUOUS width (a bare number).
+  // `$var` and `[…]` are ambiguous (width or color), so they return empty and must use the explicit
+  // `ring-length:` / `ring-color:` (resp. inset-) prefixes. (Matches the bg: dispatch principle.)
+  const width = (fn: (w: string) => (CSSValueInput | CSSObject)[], parse: (d: string) => string | number | undefined) =>
     (([, d]: string[]) => {
-      const w = h.bracket.cssvar.px(d);
+      const w = parse(d);
       return w != null ? fn(String(w)) : undefined;
     }) as never;
   return [
     ["ring", outer("1px") as never],
-    [/^ring:(.+)$/, width(outer), { autocomplete: ["ring:<num>"] }],
+    [/^ring:(.+)$/, width(outer, (d) => h.px(d)), { autocomplete: ["ring:<num>"] }],
+    [/^ring-length:(.+)$/, width(outer, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["ring-length:<num>"] }],
     ["inset-ring", inset("1px") as never],
-    [/^inset-ring:(.+)$/, width(inset)],
+    [/^inset-ring:(.+)$/, width(inset, (d) => h.px(d))],
+    [/^inset-ring-length:(.+)$/, width(inset, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["inset-ring-length:<num>"] }],
     [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
     [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
     [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
