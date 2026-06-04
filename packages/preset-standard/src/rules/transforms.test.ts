@@ -200,11 +200,22 @@ describe("transform-box", () => {
   assertRule("transform:fill", "");
 });
 
-describe("transform-style / shorthand", () => {
+describe("transform-style", () => {
+  // reached via the `transform:` prefix; only two keywords, `3d` → `preserve-3d`.
   assertRule("transform:flat", ".transform\\:flat{transform-style:flat;}");
   assertRule("transform:3d", ".transform\\:3d{transform-style:preserve-3d;}");
+  // the canonical `preserve-3d` value, a `transform-style:` prefix, and junk emit nothing.
+  assertRule("transform:preserve-3d", "");
+  assertRule("transform:preserve", "");
+  assertRule("transform-style:flat", "");
+  assertRule("transform-style:3d", "");
+  assertRule("transform-style:preserve-3d", "");
+});
+
+describe("transform (shorthand)", () => {
   assertRule("transform:none", ".transform\\:none{transform:none;}");
   assertRule("transform:[rotate(5deg)]", ".transform\\:\\[rotate\\(5deg\\)\\]{transform:rotate(5deg);}");
+  assertRule("transform:$x", ".transform\\:\\$x{transform:var(--x);}");
 });
 
 describe("zoom", () => {
