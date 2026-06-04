@@ -34,7 +34,7 @@ export const scroll: Rule<Theme>[] = [
   ...makeStaticRules(["overscroll-behavior", "overscroll"], constants.overscrollBehaviorValues),
   ...makeStaticRules(["overscroll-behavior-x", "overscroll-x"], constants.overscrollBehaviorValues),
   ...makeStaticRules(["overscroll-behavior-y", "overscroll-y"], constants.overscrollBehaviorValues),
-  ...makeStaticRules(["scroll-snap-type", "scroll-snap"], constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
+  ...makeStaticRules(["scroll-snap-type", "snap-type"], constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
   ...makeStaticRules(["scroll-snap-align", "snap-align"], constants.scrollSnapAlignValues),
   ...makeStaticRules(["scroll-snap-stop", "snap-stop"], constants.scrollSnapStopValues),
 
@@ -52,7 +52,7 @@ export const scroll: Rule<Theme>[] = [
   [/^overscroll-behavior:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior:[]" }],
   [/^(?:overscroll-behavior-x|overscroll-x):(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-x:[]" }],
   [/^(?:overscroll-behavior-y|overscroll-y):(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-y:[]" }],
-  [/^scroll-snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-type:[]" }],
+  [/^(?:scroll-snap-type|snap-type):(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-type:[]" }],
   [/^(?:scroll-snap-align|snap-align):(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-align:[]" }],
   [/^(?:scroll-snap-stop|snap-stop):(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-stop:[]" }],
   [/^scrollbar-width:(.+)$/, ([, v]) => ({ "scrollbar-width": h.bracket.cssvar(v) }), { autocomplete: "scrollbar-width:[]" }],
