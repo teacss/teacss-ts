@@ -197,7 +197,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `border-width`(`border`)
 - [x] `border-color`(`border`)
 - [x] `border-style`(`border`)
-- [x] `border-radius`(`rounded` / `rd`)
+- [x] `border-radius`(`rounded`)
 - [x] `outline-width`(`outline`)
 - [x] `outline-offset`
 - [x] `outline-color`
