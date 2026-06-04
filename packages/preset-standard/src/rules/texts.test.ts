@@ -112,12 +112,15 @@ describe("text-color (text-color / text)", () => {
   assertRule("text-color:[#abc]", ".text-color\\:\\[\\#abc\\]{color:#abc;}");
   assertRule("text-color:$x", ".text-color\\:\\$x{color:var(--x);}");
   assertRule("text-color:blue-09/50", ".text-color\\:blue-09\\/50{color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  // `text:` (overloaded with text-align etc.) takes only format-unambiguous colors
   assertRule("text:red", ".text\\:red{color:red;}");
   assertRule("text:red-09", ".text\\:red-09{color:var(--color-red-09);}");
   assertRule("text:current", ".text\\:current{color:currentColor;}");
-  assertRule("text:[#abc]", ".text\\:\\[\\#abc\\]{color:#abc;}");
-  assertRule("text:$x", ".text\\:\\$x{color:var(--x);}");
   assertRule("text:blue-09/50", ".text\\:blue-09\\/50{color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  // ambiguous (align vs color) → nothing; use the explicit text-color: / text-align:
+  assertRule("text:[#abc]", "");
+  assertRule("text:$x", "");
+  assertRule("text:inherit", "");
 });
 
 describe("text-indent", () => {
@@ -191,8 +194,11 @@ describe("text-decoration-color (text-decoration-color / decoration-color / deco
   assertRule("decoration-color:red-09", ".decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
   assertRule("decoration-color:current", ".decoration-color\\:current{text-decoration-color:currentColor;}");
   assertRule("decoration-color:[#abc]", ".decoration-color\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
+  // overloaded `decoration:` takes only format-unambiguous colors; ambiguous → nothing (use decoration-color:)
   assertRule("decoration:red-09", ".decoration\\:red-09{text-decoration-color:var(--color-red-09);}");
-  assertRule("decoration:[#abc]", ".decoration\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
+  assertRule("decoration:[#abc]", "");
+  assertRule("decoration:$x", "");
+  assertRule("decoration:inherit", "");
 });
 
 describe("text-decoration-thickness (decoration / decoration-thickness / text-decoration-thickness)", () => {
