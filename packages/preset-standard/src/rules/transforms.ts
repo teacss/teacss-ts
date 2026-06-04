@@ -27,6 +27,10 @@ function translateValue(b: string): string | number | undefined {
 const TRANSLATE_CSS = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
 const translateProps = ["--T-translate-x", "--T-translate-y", "--T-translate-z"].map((v) => defineProperty(v));
 
+// scale is composed the same way as translate, but the identity (unset) value is `1`.
+const SCALE_CSS = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
+const scaleProps = ["--T-scale-x", "--T-scale-y", "--T-scale-z"].map((v) => defineProperty(v));
+
 export const transforms: Rule<Theme>[] = [
   // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules(["backface-visibility", "backface-vis"], constants.backfaceVisibilityValues),
@@ -72,18 +76,18 @@ export const transforms: Rule<Theme>[] = [
     { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] },
   ],
 
-  // scale (individual property)
+  // scale (individual property) — composed from per-axis vars so axes stack.
   [
     /^scale(?:-([xyz]))?:(.+)$/,
-    (([, axis, b]: string[]): CSSObject | undefined => {
+    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | CSSObject | undefined => {
+      // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
       if (b === "none") return { scale: "none" };
       const v = h.bracket.cssvar.global.none.fraction.percent(b);
       if (v == null) return;
-      // global keywords are single-valued — never doubled across axes.
       if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { scale: v };
-      if (!axis) return { scale: v };
-      const slots = { x: [v, "1"], y: ["1", v], z: ["1", "1", v] }[axis]!;
-      return { scale: slots.join(" ") };
+      // axis-less `scale:` sets both x and y; otherwise just the named axis. Unset axes fall back to 1.
+      const vars = axis ? { [`--T-scale-${axis}`]: v } : { "--T-scale-x": v, "--T-scale-y": v };
+      return [{ ...vars, scale: SCALE_CSS }, ...scaleProps];
     }) as never,
     { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] },
   ],

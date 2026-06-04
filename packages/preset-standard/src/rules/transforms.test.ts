@@ -3,6 +3,8 @@ import { assertRule } from "../testers";
 
 // translate composes per-axis vars; unset axes fall back to 0.
 const TR = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
+// scale composes per-axis vars too; unset axes fall back to the identity `1`.
+const SC = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
 
 describe("perspective", () => {
   // `none` keyword (static enum); bare `perspective` (no value) emits nothing.
@@ -136,16 +138,28 @@ describe("rotate", () => {
 });
 
 describe("scale", () => {
-  assertRule("scale:50", ".scale\\:50{scale:50%;}");
-  assertRule("scale-x:75", ".scale-x\\:75{scale:75% 1;}");
-  assertRule("scale-y:75", ".scale-y\\:75{scale:1 75%;}");
-  assertRule("scale-z:75", ".scale-z\\:75{scale:1 1 75%;}");
+  // composed from per-axis vars (Tailwind-style) so axes stack; unset axes → 1.
+  // bare number → percent (`50` = 50%); axis-less `scale:` sets both x and y.
+  assertRule("scale:50", `.scale\\:50{--T-scale-x:50%;--T-scale-y:50%;scale:${SC};}`);
+  assertRule("scale-x:75", `.scale-x\\:75{--T-scale-x:75%;scale:${SC};}`);
+  assertRule("scale-y:75", `.scale-y\\:75{--T-scale-y:75%;scale:${SC};}`);
+  assertRule("scale-z:75", `.scale-z\\:75{--T-scale-z:75%;scale:${SC};}`);
+  // negative; bracket keeps the raw multiplier (no `%`); cssvar.
+  assertRule("scale-x:-1", `.scale-x\\:-1{--T-scale-x:-1%;scale:${SC};}`);
+  assertRule("scale:[1.5]", `.scale\\:\\[1\\.5\\]{--T-scale-x:1.5;--T-scale-y:1.5;scale:${SC};}`);
+  assertRule("scale-x:[1.25]", `.scale-x\\:\\[1\\.25\\]{--T-scale-x:1.25;scale:${SC};}`);
+  assertRule("scale:$x", `.scale\\:\\$x{--T-scale-x:var(--x);--T-scale-y:var(--x);scale:${SC};}`);
+  // the whole point: x and y compose instead of overwriting each other.
+  assertRule(
+    ["scale-x:50", "scale-y:75"],
+    `.scale-x\\:50{--T-scale-x:50%;scale:${SC};}.scale-y\\:75{--T-scale-y:75%;scale:${SC};}`,
+  );
+  // `none` and global keywords are single-valued (not composed); axis is ignored for globals.
   assertRule("scale:none", ".scale\\:none{scale:none;}");
-  assertRule("scale:[1.5]", ".scale\\:\\[1\\.5\\]{scale:1.5;}");
-  assertRule("scale:$x", ".scale\\:\\$x{scale:var(--x);}");
-  // global keyword — single-valued, never doubled across axes
   assertRule("scale:inherit", ".scale\\:inherit{scale:inherit;}");
   assertRule("scale-x:inherit", ".scale-x\\:inherit{scale:inherit;}");
+  // unknown bare value → nothing.
+  assertRule("scale:foo", "");
 });
 
 describe("skew", () => {

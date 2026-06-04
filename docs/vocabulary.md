@@ -627,7 +627,7 @@
 | `translate:none` / `[10px]` | `translate: none` / 任意值 | |
 | `rotate:45` / `rotate-x:90` / `rotate-y` / `rotate-z` | `rotate: 45deg` / `rotate: x 90deg` | degree;`$var` |
 | `rotate:none` / `[0.5turn]` / `inherit` | `rotate: none` / 任意值 / 全局 | 全局单值,不带轴前缀 |
-| `scale:50` / `scale-x:75` / `scale-y` / `scale-z` | `scale: 50%` / `scale: 75% 1` | 轴补 1;`$var` |
+| `scale:50` / `scale-x:75` / `scale-y` / `scale-z` | `--T-scale-<axis>` + `scale: var(--T-scale-x,1) var(--T-scale-y,1) var(--T-scale-z,1)` | 各轴独立变量(可叠加,互不覆盖);裸数 → `%`、未设轴回退 1;`$var` |
 | `scale:none` / `[1.5]` / `inherit` | `scale: none` / 任意值 / 全局 | 全局单值,不跨轴翻倍 |
 | `skew-x:6` / `skew-y:12` | `transform: skewX(6deg)` / `skewY(12deg)` | |
 | `backface-visibility:hidden` / `backface-vis:visible` / `[…]` / `$x` | `backface-visibility: <值>` | 全名 + `backface-vis` 缩写;`visible`/`hidden`/全局,任意值/`$var` 走兜底 |
