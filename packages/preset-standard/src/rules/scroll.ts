@@ -53,20 +53,20 @@ export const scroll: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
   [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
   // `scrollbar:` overloaded abbrev — dispatches *definite* values only (v0 principle):
-  //   width-exclusive keyword (`thin`/`none`) → scrollbar-width; a definite color FORMAT
-  //   (hex / fn / palette / `current`[/NN]) → scrollbar-color (thumb). Ambiguous values
-  //   (`auto`, bare idents like `red`/`stable`, `$x`/`[…]`/globals) → nothing; use the
-  //   explicit `scrollbar-width:` / `scrollbar-color:` prefix.
+  //   a scrollbar-width keyword (`auto`/`thin`/`none`) → scrollbar-width; a definite color
+  //   FORMAT (hex / fn / palette / `current`[/NN]) → scrollbar-color (thumb). Ambiguous values
+  //   (bare idents like `red`/`stable`, `$x`/`[…]`/globals) → nothing; use the explicit
+  //   `scrollbar-width:` / `scrollbar-color:` prefix (incl. `scrollbar-color:auto`).
   [
     /^scrollbar:(.+)$/,
     ((m: RegExpMatchArray, ctx: RuleContext<Theme>): CSSObject | undefined => {
       const v = m[1];
       if (v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v)) return undefined;
-      if (v === "thin" || v === "none") return { "scrollbar-width": v };
+      if (v === "auto" || v === "thin" || v === "none") return { "scrollbar-width": v };
       if (isDefiniteColor(v, ctx.theme)) return colorHandler("scrollbar-color")(m, ctx) as CSSObject;
       return undefined;
     }) as never,
-    { autocomplete: ["scrollbar:thin", "scrollbar:none", "scrollbar:$colors"] },
+    { autocomplete: ["scrollbar:auto", "scrollbar:thin", "scrollbar:none", "scrollbar:$colors"] },
   ],
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.

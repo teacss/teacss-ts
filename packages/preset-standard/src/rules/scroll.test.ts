@@ -178,7 +178,8 @@ describe("scrollbar", () => {
 });
 
 describe("scrollbar: (overloaded abbrev — definite keyword/format only)", () => {
-  // width-exclusive keywords → scrollbar-width
+  // scrollbar-width keywords → scrollbar-width
+  assertRule("scrollbar:auto", ".scrollbar\\:auto{scrollbar-width:auto;}");
   assertRule("scrollbar:thin", ".scrollbar\\:thin{scrollbar-width:thin;}");
   assertRule("scrollbar:none", ".scrollbar\\:none{scrollbar-width:none;}");
   // definite color FORMAT → scrollbar-color (hex / palette / function / current / opacity)
@@ -187,8 +188,7 @@ describe("scrollbar: (overloaded abbrev — definite keyword/format only)", () =
   assertRule("scrollbar:rgb(0,0,0)", ".scrollbar\\:rgb\\(0\\,0\\,0\\){scrollbar-color:rgb(0,0,0);}");
   assertRule("scrollbar:current", ".scrollbar\\:current{scrollbar-color:currentColor;}");
   assertRule("scrollbar:red-09/50", ".scrollbar\\:red-09\\/50{scrollbar-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
-  // ambiguous → nothing (use scrollbar-width: / scrollbar-color:)
-  assertRule("scrollbar:auto", ""); // shared by width & color
+  // ambiguous → nothing (use scrollbar-width: / scrollbar-color:); `scrollbar-color:auto` for the color
   assertRule("scrollbar:red", ""); // bare named color — ambiguous ident
   assertRule("scrollbar:stable", ""); // gutter keyword — not dispatched here
   assertRule("scrollbar:$x", "");
