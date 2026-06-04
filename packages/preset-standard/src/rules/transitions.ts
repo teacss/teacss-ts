@@ -16,12 +16,12 @@ import type { Theme } from "../types";
 const PROPERTY_MAP: Record<string, string> = {
   none: "none",
   all: "all",
-  colors: "color, background-color, border-color, text-decoration-color, fill, stroke",
+  colors: "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke",
   opacity: "opacity",
   shadow: "box-shadow",
   transform: "transform, translate, scale, rotate",
 };
-const DEFAULT_TRANSITION = "color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter";
+const DEFAULT_TRANSITION = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter";
 
 export const transitions: Rule<Theme>[] = [
   // bare `transition` → animate the common property set.

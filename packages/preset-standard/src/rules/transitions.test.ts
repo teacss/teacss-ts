@@ -1,13 +1,29 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-const COMMON = "color, background-color, border-color, text-decoration-color, fill, stroke";
+// `colors` list (includes outline-color); the bare-transition default extends it.
+const COMMON = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke";
+const DEFAULT = `${COMMON}, opacity, box-shadow, transform, translate, scale, rotate, filter, backdrop-filter`;
+// every `transition:` shorthand emits the same ease/150ms timing+duration.
+const T = (prop: string) => `transition-property:${prop};transition-timing-function:ease;transition-duration:150ms;`;
 
 describe("transition", () => {
-  assertRule("transition:colors", `.transition\\:colors{transition-property:${COMMON};transition-timing-function:ease;transition-duration:150ms;}`);
-  assertRule("transition:opacity", ".transition\\:opacity{transition-property:opacity;transition-timing-function:ease;transition-duration:150ms;}");
-  assertRule("transition:none", ".transition\\:none{transition-property:none;transition-timing-function:ease;transition-duration:150ms;}");
-  assertRule("transition:[width]", ".transition\\:\\[width\\]{transition-property:width;transition-timing-function:ease;transition-duration:150ms;}");
+  // bare `transition` → the common animated-property set.
+  assertRule("transition", `.transition{${T(DEFAULT)}}`);
+  // keyword shortcuts → their property list.
+  assertRule("transition:all", `.transition\\:all{${T("all")}}`);
+  assertRule("transition:colors", `.transition\\:colors{${T(COMMON)}}`);
+  assertRule("transition:opacity", `.transition\\:opacity{${T("opacity")}}`);
+  assertRule("transition:shadow", `.transition\\:shadow{${T("box-shadow")}}`);
+  assertRule("transition:transform", `.transition\\:transform{${T("transform, translate, scale, rotate")}}`);
+  assertRule("transition:none", `.transition\\:none{${T("none")}}`);
+  // arbitrary list / single / `$var` / global keyword.
+  assertRule("transition:[width]", `.transition\\:\\[width\\]{${T("width")}}`);
+  assertRule("transition:[opacity,transform]", `.transition\\:\\[opacity\\,transform\\]{${T("opacity,transform")}}`);
+  assertRule("transition:$x", `.transition\\:\\$x{${T("var(--x)")}}`);
+  assertRule("transition:inherit", `.transition\\:inherit{${T("inherit")}}`);
+  // an unknown bare keyword is rejected.
+  assertRule("transition:foo", "");
 });
 
 describe("transition-behavior", () => {
@@ -32,7 +48,7 @@ describe("transition-property", () => {
   // keyword shortcuts → their animated property list (full name only — no `property:` abbrev).
   assertRule("transition-property:none", ".transition-property\\:none{transition-property:none;}");
   assertRule("transition-property:all", ".transition-property\\:all{transition-property:all;}");
-  assertRule("transition-property:colors", ".transition-property\\:colors{transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;}");
+  assertRule("transition-property:colors", ".transition-property\\:colors{transition-property:color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;}");
   assertRule("transition-property:opacity", ".transition-property\\:opacity{transition-property:opacity;}");
   assertRule("transition-property:shadow", ".transition-property\\:shadow{transition-property:box-shadow;}");
   assertRule("transition-property:transform", ".transition-property\\:transform{transition-property:transform, translate, scale, rotate;}");
