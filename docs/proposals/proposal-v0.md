@@ -194,7 +194,7 @@ rules: [
 - "明确"只看值的**词法格式**,不解析括号 / 变量内部内容。
 - **全称前缀**(`bg-color:` / `bg-position:` / `text-align:` / `text-color:` / …)处理全部值,**包含**歧义格式;它们是消歧的唯一出口。
 - 该原则适用于所有重载前缀,目的是避免"猜错属性"而产生非预期 CSS:与其默认猜一个,不如不输出、强制写清楚。
-- 同理 `ring:` / `inset-ring:`(概念上跨"宽度 / 颜色"两类):缩写只收**明确的裸数字宽度**;`$var`/`[…]`(无法判定宽或色)→ 无输出,改用全称 `ring-length:`/`ring-color:`(resp. `inset-ring-length:`/`inset-ring-color:`)。而 `ring-offset:`(只表宽度、不跨类)无歧义,正常收 `$var`/`[…]`。
+- 同理 `ring:` / `inset-ring:`(概念上跨"宽度 / 颜色"两类):缩写只收**明确的裸数字宽度**;`$var`/`[…]`(无法判定宽或色)→ 无输出,改用全称 `ring-width:`/`ring-color:`(resp. `inset-ring-width:`/`inset-ring-color:`)。而 `ring-offset:`(只表宽度、不跨类)无歧义,正常收 `$var`/`[…]`。
 - `shadow:`(阴影值 vs 颜色)、`object:`(fit vs position)、`list-style:`(position vs type)、`stroke:`(SVG 宽度 vs 描边色)同此原则:缩写只分发明确值,歧义走全称(`box-shadow:`/`shadow-color:`、`object-fit:`/`object-position:`、`list-style-*:`、`stroke-width:`/`stroke-color:`)。
 - `border:` 及方向式 `border-<dir>:`(宽度 vs 颜色 vs 风格)同此原则:数字/spacing → `border*-width`,风格关键字(`solid`/`dashed`/…)→ `border*-style`,明确颜色 → `border*-color`;`$var`/`[…]`/全局歧义 → 不分派,用全称 `border(-<dir>)-width:`/`-color:`/`-style:`。方向式与 `border:` 完全镜像(`border-t:2`→宽度、`border-t:red`→颜色、`border-t:solid`→风格)。
 - `divide-x:`/`divide-y:`(子元素分隔边框,宽度 vs 颜色 vs 线型)同 `border-<dir>:`:数字 → 轴边 `border-*-width`,线型 → 轴边 `border-*-style`,明确颜色 → 轴边 `border-*-color`(x=左右、y=上下);歧义 → 不分派,用 `divide-x-width:`(轴宽度兜底)/ `divide-color:` / `divide-style:`(后两者作用于全边)。

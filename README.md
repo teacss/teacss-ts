@@ -218,10 +218,10 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `inset-shadow`
 - [x] `text-shadow`
 - [x] `ring`
-- [x] `ring-length`
+- [x] `ring-width`
 - [x] `ring-color`
 - [x] `inset-ring`
-- [x] `inset-ring-length`
+- [x] `inset-ring-width`
 - [x] `inset-ring-color`
 - [x] `ring-offset`
 - [x] `ring-offset-color`
