@@ -1,5 +1,5 @@
-import { parseAutocomplete } from "@teacss/autocomplete";
 import { describe, expect, it } from "bun:test";
+import { parseAutocomplete } from "@teacss/autocomplete";
 
 describe("autocomplete-parse", () => {
   it("works", () => {

@@ -45,7 +45,11 @@ export const flexbox: Rule<Theme>[] = [
   [/^flex:(.+)$/, ([, d]) => ({ flex: h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex:1", "flex:auto", "flex:none", "flex:<num>"] }],
 
   // ── flex-basis (`flex-basis:` / `basis:`) ──────────────────────────────────
-  [/^(?:flex-basis|basis):(.+)$/, ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? basisKeyword(d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }), { autocomplete: ["(flex-basis|basis):$container", "(flex-basis|basis):<num>", "(flex-basis|basis):(auto|full|content|min|max|fit|stretch)"] }],
+  [
+    /^(?:flex-basis|basis):(.+)$/,
+    ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? basisKeyword(d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }),
+    { autocomplete: ["(flex-basis|basis):$container", "(flex-basis|basis):<num>", "(flex-basis|basis):(auto|full|content|min|max|fit|stretch)"] },
+  ],
 
   // ── flex-grow (`flex-grow:` / `grow:`) ─────────────────────────────────────
   [/^(?:flex-grow|grow):(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["(flex-grow|grow):<num>"] }],

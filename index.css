@@ -1,1 +1,2 @@
-@teacss
+/* biome-ignore lint/suspicious/noUnknownAtRules: @teacss is TeaCSS's own directive, processed by the postcss plugin */
+@teacss;

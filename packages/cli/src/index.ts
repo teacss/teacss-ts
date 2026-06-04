@@ -258,9 +258,7 @@ async function generateSingle(options: ResolvedCliOptions, outFile: string, file
           minify: true,
           id: file.id,
         })
-      ).matched
-        // biome-ignore lint/suspicious/useIterableCallbackReturn: ignore
-        .forEach((i) => tokens.add(i));
+      ).matched.forEach((i) => tokens.add(i));
     }
 
     if (file.rewrite && file.transformedCode) {

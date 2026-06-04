@@ -1,5 +1,5 @@
-import { createGenerator, definePreset } from "@teacss/core";
 import { describe, expect, it } from "bun:test";
+import { createGenerator, definePreset } from "@teacss/core";
 
 describe("definePreset", () => {
   it("functional", async () => {

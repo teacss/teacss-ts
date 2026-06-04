@@ -162,20 +162,14 @@ describe("bg-radial — every scenario", () => {
 
 describe("composability — independent component vars stack (no overwrite)", () => {
   // angle and interpolation are independent utilities, both apply
-  assertRule(
-    ["bg-linear:45", "bg-linear:oklch"],
-    ".bg-linear\\:45{--T-bg-gradient-position:45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));}.bg-linear\\:oklch{--T-bg-gradient-interp:in oklch;background-image:linear-gradient(var(--T-bg-gradient-stops));}",
-  );
+  assertRule(["bg-linear:45", "bg-linear:oklch"], ".bg-linear\\:45{--T-bg-gradient-position:45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));}.bg-linear\\:oklch{--T-bg-gradient-interp:in oklch;background-image:linear-gradient(var(--T-bg-gradient-stops));}");
   // radial shape + size + position compose without arbitrary values
   assertRule(
     ["bg-radial:circle", "bg-radial:closest-side", "bg-radial-at:center"],
     ".bg-radial-at\\:center{--T-bg-gradient-at:at center;background-image:radial-gradient(var(--T-bg-gradient-stops));}.bg-radial\\:circle{--T-bg-gradient-shape:circle;background-image:radial-gradient(var(--T-bg-gradient-stops));}.bg-radial\\:closest-side{--T-bg-gradient-size:closest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));}",
   );
   // conic angle + position compose
-  assertRule(
-    ["bg-conic:90", "bg-conic-at:center"],
-    ".bg-conic-at\\:center{--T-bg-gradient-at:at center;background-image:conic-gradient(var(--T-bg-gradient-stops));}.bg-conic\\:90{--T-bg-gradient-position:from 90deg;background-image:conic-gradient(var(--T-bg-gradient-stops));}",
-  );
+  assertRule(["bg-conic:90", "bg-conic-at:center"], ".bg-conic-at\\:center{--T-bg-gradient-at:at center;background-image:conic-gradient(var(--T-bg-gradient-stops));}.bg-conic\\:90{--T-bg-gradient-position:from 90deg;background-image:conic-gradient(var(--T-bg-gradient-stops));}");
 });
 
 describe("bg-from — every scenario", () => {

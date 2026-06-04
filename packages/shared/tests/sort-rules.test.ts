@@ -1,6 +1,6 @@
+import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { describe, expect, it } from "bun:test";
 import { sortRules } from "../src/sort-rules";
 
 describe("sort rules", async () => {

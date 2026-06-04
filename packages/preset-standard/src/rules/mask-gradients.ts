@@ -58,18 +58,12 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
       } else {
         css[`--T-mask-${gradient}`] = `${gradient}-gradient(var(--T-mask-${gradient}-stops, var(--T-mask-${gradient}-position)))`;
         // bare number → calc(1deg * n); angle with explicit unit (30deg/0.5turn) → as-is; else fraction/arbitrary.
-        css[`--T-mask-${gradient}-position`] =
-          numberResolver(val) != null ? `calc(1deg * ${h.bracket.cssvar.number(val)})` : /^[\d.]+(deg|grad|rad|turn)$/.test(val) ? val : (h.bracket.cssvar.fraction(val) ?? "");
+        css[`--T-mask-${gradient}-position`] = numberResolver(val) != null ? `calc(1deg * ${h.bracket.cssvar.number(val)})` : /^[\d.]+(deg|grad|rad|turn)$/.test(val) ? val : (h.bracket.cssvar.fraction(val) ?? "");
       }
     } else {
       // color/position stop: from | to | via. `via` switches in a 3-stop chain through the
       // `--T-mask-<g>-via-stops` conditional fallback (same mechanism as bg-via).
-      const base =
-        gradient === "radial"
-          ? "var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position)"
-          : gradient === "conic"
-            ? "from var(--T-mask-conic-position) at var(--T-mask-conic-at)"
-            : "var(--T-mask-linear-position)";
+      const base = gradient === "radial" ? "var(--T-mask-radial-shape) var(--T-mask-radial-size) at var(--T-mask-radial-position)" : gradient === "conic" ? "from var(--T-mask-conic-position) at var(--T-mask-conic-at)" : "var(--T-mask-linear-position)";
       const stop = (p: string) => `var(--T-mask-${gradient}-${p}-color) var(--T-mask-${gradient}-${p}-position)`;
       if (direction === "via") {
         css[`--T-mask-${gradient}-via-stops`] = `${base}, ${stop("from")}, ${stop("via")}, ${stop("to")}`;
@@ -86,10 +80,7 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
     if (gradient === "conic") props.push(defineProperty("--T-mask-conic-at", { initialValue: "center" }));
     // linear/conic `-position` is a pure angle → typed `<angle>` so it interpolates (transition/@keyframes a rotating
     // mask). radial `-position` is the center (keyword/length mix), so it stays untyped.
-    props.push(
-      gradient === "radial" ? defineProperty("--T-mask-radial-position", { initialValue: "center" }) : defineProperty(`--T-mask-${gradient}-position`, { syntax: "<angle>", initialValue: "0deg" }),
-      defineProperty(`--T-mask-${gradient}-via-stops`),
-    );
+    props.push(gradient === "radial" ? defineProperty("--T-mask-radial-position", { initialValue: "center" }) : defineProperty(`--T-mask-${gradient}-position`, { syntax: "<angle>", initialValue: "0deg" }), defineProperty(`--T-mask-${gradient}-via-stops`));
     props.push(
       ...["from", "via", "to"].flatMap((p) => [
         defineProperty(`--T-mask-${gradient}-${p}-position`, { syntax: "<length-percentage>", initialValue: p === "from" ? "0%" : p === "via" ? "50%" : "100%" }),

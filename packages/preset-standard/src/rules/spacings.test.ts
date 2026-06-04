@@ -111,7 +111,7 @@ describe("space rules", () => {
   assertProperties("space-x:reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-y:reverse", ":where(.space-y\\:reverse>:not(:last-child)){--T-space-y-reverse:1;}");
   // trailing `!` → !important on every emitted declaration
-  assertRule("space-x:4!", ':where(.space-x\\:4\\!>:not(:last-child)){--T-space-x-reverse:0 !important;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse)) !important;margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse))) !important;}');
+  assertRule("space-x:4!", ":where(.space-x\\:4\\!>:not(:last-child)){--T-space-x-reverse:0 !important;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse)) !important;margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse))) !important;}");
   assertRule("space-x:reverse!", ":where(.space-x\\:reverse\\!>:not(:last-child)){--T-space-x-reverse:1 !important;}");
   // arbitrary value: brackets stripped, `_` → space
   assertRule("space-x:[calc(1rem_+_2px)]", ":where(.space-x\\:\\[calc\\(1rem_\\+_2px\\)\\]>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(1rem + 2px) * var(--T-space-x-reverse));margin-inline-end: calc(calc(1rem + 2px) * calc(1 - var(--T-space-x-reverse)));}");
