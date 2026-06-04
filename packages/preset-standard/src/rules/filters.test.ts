@@ -34,6 +34,12 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("blur:2x", `.blur\\:2x{--T-blur:blur(var(--blur-2x));filter:${F};}`);
   assertRule("blur:[2px]", `.blur\\:\\[2px\\]{--T-blur:blur(2px);filter:${F};}`);
   assertRule("blur:$x", `.blur\\:\\$x{--T-blur:blur(var(--x));filter:${F};}`);
+  // bare length (no brackets): non-theme value falls through to the px helper.
+  assertRule("blur:2px", `.blur\\:2px{--T-blur:blur(2px);filter:${F};}`); // unit kept as-is
+  assertRule("blur:2", `.blur\\:2{--T-blur:blur(2px);filter:${F};}`); // unitless → px
+  assertRule("blur:0", `.blur\\:0{--T-blur:blur(0px);filter:${F};}`);
+  assertRule("blur:1.5rem", `.blur\\:1\\.5rem{--T-blur:blur(1.5rem);filter:${F};}`); // other units pass through
+  assertRule("blur", ""); // bare `blur` has no theme DEFAULT → emits nothing
   // brightness / contrast / saturate: percent (may exceed 100%)
   assertRule("brightness:50", `.brightness\\:50{--T-brightness:brightness(50%);filter:${F};}`);
   assertRule("contrast:125", `.contrast\\:125{--T-contrast:contrast(125%);filter:${F};}`);
@@ -54,6 +60,9 @@ describe("filter sub-filters (colon syntax)", () => {
 describe("backdrop sub-filters (colon syntax)", () => {
   // backdrop-blur shares the `--blur-*` scale (theme.blur), so it references the same var.
   assertRule("backdrop-blur:3x", `.backdrop-blur\\:3x{--T-backdrop-blur:blur(var(--blur-3x));-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  // bare length on the backdrop side falls through to the px helper too.
+  assertRule("backdrop-blur:2px", `.backdrop-blur\\:2px{--T-backdrop-blur:blur(2px);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-blur:4", `.backdrop-blur\\:4{--T-backdrop-blur:blur(4px);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-grayscale", `.backdrop-grayscale{--T-backdrop-grayscale:grayscale(100%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-brightness:75", `.backdrop-brightness\\:75{--T-backdrop-brightness:brightness(75%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-hue-rotate:45", `.backdrop-hue-rotate\\:45{--T-backdrop-hue-rotate:hue-rotate(45deg);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
