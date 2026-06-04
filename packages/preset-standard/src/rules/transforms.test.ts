@@ -5,6 +5,8 @@ import { assertRule } from "../testers";
 const TR = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
 // scale composes per-axis vars too; unset axes fall back to the identity `1`.
 const SC = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
+// rotate-x/-y/-z and skew-x/-y share one composable transform chain (empty fallbacks drop unset slots).
+const TF = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,)";
 
 describe("perspective", () => {
   // `none` keyword (static enum); bare `perspective` (no value) emits nothing.
@@ -124,17 +126,26 @@ describe("translate", () => {
 });
 
 describe("rotate", () => {
+  // plain `rotate:<angle>` is a 2D rotation on the `rotate` property (none / arbitrary / cssvar / globals too).
   assertRule("rotate:45", ".rotate\\:45{rotate:45deg;}");
   assertRule("rotate:-45", ".rotate\\:-45{rotate:-45deg;}");
-  assertRule("rotate-x:90", ".rotate-x\\:90{rotate:x 90deg;}");
-  assertRule("rotate-y:90", ".rotate-y\\:90{rotate:y 90deg;}");
-  assertRule("rotate-z:90", ".rotate-z\\:90{rotate:z 90deg;}");
   assertRule("rotate:none", ".rotate\\:none{rotate:none;}");
   assertRule("rotate:[0.5turn]", ".rotate\\:\\[0\\.5turn\\]{rotate:0.5turn;}");
   assertRule("rotate:$x", ".rotate\\:\\$x{rotate:var(--x);}");
-  // global keyword — single-valued, no axis prefix even with rotate-x:
   assertRule("rotate:inherit", ".rotate\\:inherit{rotate:inherit;}");
-  assertRule("rotate-x:inherit", ".rotate-x\\:inherit{rotate:inherit;}");
+  // axis rotations compose through the shared `transform` chain (the `rotate` property can't hold multiple axes).
+  assertRule("rotate-x:90", `.rotate-x\\:90{--T-rotate-x:rotateX(90deg);transform:${TF};}`);
+  assertRule("rotate-y:90", `.rotate-y\\:90{--T-rotate-y:rotateY(90deg);transform:${TF};}`);
+  assertRule("rotate-z:90", `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}`);
+  assertRule("rotate-x:[0.5turn]", `.rotate-x\\:\\[0\\.5turn\\]{--T-rotate-x:rotateX(0.5turn);transform:${TF};}`);
+  assertRule("rotate-x:$x", `.rotate-x\\:\\$x{--T-rotate-x:rotateX(var(--x));transform:${TF};}`);
+  // a global keyword on an axis rotation applies to the composed `transform` property.
+  assertRule("rotate-x:inherit", ".rotate-x\\:inherit{transform:inherit;}");
+  // the fix: rotate-x and rotate-y compose instead of overwriting each other.
+  assertRule(
+    ["rotate-x:45", "rotate-y:30"],
+    `.rotate-x\\:45{--T-rotate-x:rotateX(45deg);transform:${TF};}.rotate-y\\:30{--T-rotate-y:rotateY(30deg);transform:${TF};}`,
+  );
 });
 
 describe("scale", () => {
@@ -163,9 +174,15 @@ describe("scale", () => {
 });
 
 describe("skew", () => {
-  assertRule("skew-x:6", ".skew-x\\:6{transform:skewX(6deg);}");
-  assertRule("skew-y:12", ".skew-y\\:12{transform:skewY(12deg);}");
-  assertRule("skew-x:[0.5turn]", ".skew-x\\:\\[0\\.5turn\\]{transform:skewX(0.5turn);}");
+  // skew composes through the same transform chain as the rotate axes.
+  assertRule("skew-x:6", `.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`);
+  assertRule("skew-y:12", `.skew-y\\:12{--T-skew-y:skewY(12deg);transform:${TF};}`);
+  assertRule("skew-x:[0.5turn]", `.skew-x\\:\\[0\\.5turn\\]{--T-skew-x:skewX(0.5turn);transform:${TF};}`);
+  // rotate axis + skew compose (shared chain) instead of overwriting.
+  assertRule(
+    ["rotate-z:90", "skew-x:6"],
+    `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`,
+  );
 });
 
 describe("transform-box / style / shorthand", () => {

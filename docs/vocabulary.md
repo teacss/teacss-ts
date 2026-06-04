@@ -619,17 +619,17 @@
 
 ## Transforms
 
-用 CSS 现代独立变换属性(`translate`/`rotate`/`scale`);skew 走 `transform`,多变换原生叠加。
+`translate` / `scale` / 平面 `rotate` 用 CSS 现代独立变换属性(各属性原生叠加)。`rotate-x/-y/-z` 与 `skew-x/-y` 无法在单个 `rotate` 属性里多轴组合,故共用一条可叠加的 `transform` 链(各轴写各自的 `rotateX()/skewX()` 等函数)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `translate:4` / `translate-x:4` / `translate-y:full` / `translate-z:2` | `--T-translate-<axis>` + `translate: var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translate-z,0)` | 各轴独立变量(可叠加,`-x`/`-y`/`-z` 互不覆盖);数值 → spacing scale、`full` → 100%、未设轴回退 0 |
 | `translate:none` / `[10px]` | `translate: none` / 任意值 | |
-| `rotate:45` / `rotate-x:90` / `rotate-y` / `rotate-z` | `rotate: 45deg` / `rotate: x 90deg` | degree;`$var` |
-| `rotate:none` / `[0.5turn]` / `inherit` | `rotate: none` / 任意值 / 全局 | 全局单值,不带轴前缀 |
+| `rotate:45` / `rotate:[0.5turn]` / `rotate:$x` | `rotate: 45deg`(`rotate` 属性,2D) | degree;`none`/全局也走 `rotate` 属性 |
+| `rotate-x:90` / `rotate-y` / `rotate-z` | `--T-rotate-<axis>: rotateX(90deg)` + `transform: <链>` | 走共享 transform 链(可与彼此及 skew 叠加);轴向全局 → `transform: <kw>` |
 | `scale:50` / `scale-x:75` / `scale-y` / `scale-z` | `--T-scale-<axis>` + `scale: var(--T-scale-x,1) var(--T-scale-y,1) var(--T-scale-z,1)` | 各轴独立变量(可叠加,互不覆盖);裸数 → `%`、未设轴回退 1;`$var` |
 | `scale:none` / `[1.5]` / `inherit` | `scale: none` / 任意值 / 全局 | 全局单值,不跨轴翻倍 |
-| `skew-x:6` / `skew-y:12` | `transform: skewX(6deg)` / `skewY(12deg)` | |
+| `skew-x:6` / `skew-y:12` | `--T-skew-<axis>: skewX(6deg)` + `transform: <链>` | 与 rotate 轴共用 transform 链(可叠加) |
 | `backface-visibility:hidden` / `backface-vis:visible` / `[…]` / `$x` | `backface-visibility: <值>` | 全名 + `backface-vis` 缩写;`visible`/`hidden`/全局,任意值/`$var` 走兜底 |
 | `perspective:none` / `[800px]` | `perspective: <值>` | |
 | `perspective-origin:center` … | `perspective-origin: <值>` | placement |

@@ -31,6 +31,14 @@ const translateProps = ["--T-translate-x", "--T-translate-y", "--T-translate-z"]
 const SCALE_CSS = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
 const scaleProps = ["--T-scale-x", "--T-scale-y", "--T-scale-z"].map((v) => defineProperty(v));
 
+// The CSS `rotate` property can hold only ONE axis rotation, so axis rotations
+// (`rotate-x/-y/-z`) and skews (`skew-x/-y`) compose through the `transform`
+// property instead — each writes its own function into a shared chain so they
+// stack (empty fallback drops unset slots, like the filter chain). Plain
+// `rotate:<angle>` stays on the `rotate` property.
+const TRANSFORM_CSS = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,)";
+const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-skew-x", "--T-skew-y"].map((v) => defineProperty(v));
+
 export const transforms: Rule<Theme>[] = [
   // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules(["backface-visibility", "backface-vis"], constants.backfaceVisibilityValues),
@@ -62,16 +70,18 @@ export const transforms: Rule<Theme>[] = [
     { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] },
   ],
 
-  // rotate (individual property; axis → `x deg` form)
+  // rotate: plain `rotate:<angle>` uses the `rotate` property (2D); `rotate-x/-y/-z`
+  // compose through the shared `transform` chain so they stack with each other and skew.
   [
     /^rotate(?:-([xyz]))?:(.+)$/,
-    (([, axis, b]: string[]): CSSObject | undefined => {
-      if (b === "none") return { rotate: "none" };
+    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | CSSObject | undefined => {
+      if (!axis && b === "none") return { rotate: "none" };
       const v = h.bracket.cssvar.global.degree(b);
       if (v == null) return;
-      // global keywords are single-valued — never carry an axis prefix.
-      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { rotate: v };
-      return { rotate: axis ? `${axis} ${v}` : v };
+      // global keywords can't sit inside a function/var() — apply to the composed property directly.
+      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return axis ? { transform: v } : { rotate: v };
+      if (!axis) return { rotate: v };
+      return [{ [`--T-rotate-${axis}`]: `rotate${axis.toUpperCase()}(${v})`, transform: TRANSFORM_CSS }, ...transformProps];
     }) as never,
     { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] },
   ],
@@ -92,13 +102,13 @@ export const transforms: Rule<Theme>[] = [
     { autocomplete: ["scale:<num>", "scale-(x|y|z):<num>"] },
   ],
 
-  // skew (transform property)
+  // skew (transform property) — composes through the shared transform chain with rotate.
   [
     /^skew-([xy]):(.+)$/,
-    (([, axis, b]: string[]): CSSObject | undefined => {
+    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | undefined => {
       const v = h.bracket.cssvar.degree(b);
       if (v == null) return;
-      return { transform: `skew${axis.toUpperCase()}(${v})` };
+      return [{ [`--T-skew-${axis}`]: `skew${axis.toUpperCase()}(${v})`, transform: TRANSFORM_CSS }, ...transformProps];
     }) as never,
   ],
 
