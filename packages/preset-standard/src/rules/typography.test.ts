@@ -93,11 +93,13 @@ describe("list-style: abbrev only dispatches unambiguous keywords (overloaded po
 });
 
 describe("letter-spacing (full name only — no abbrev)", () => {
-  // theme key → var (normal/widest/packed/1x …); W3C `normal | <length>` + globals; bare number → spacing-scale length
-  assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:var(--letter-spacing-normal);}");
-  assertRule("letter-spacing:widest", ".letter-spacing\\:widest{letter-spacing:var(--letter-spacing-widest);}");
-  assertRule("letter-spacing:packed", ".letter-spacing\\:packed{letter-spacing:var(--letter-spacing-packed);}");
+  // `normal` → CSS keyword; theme key (`1x`…) → var; W3C `normal | <length>` + globals; bare number → spacing-scale length
+  assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
+  assertRule("letter-spacing:9x", ".letter-spacing\\:9x{letter-spacing:var(--letter-spacing-9x);}");
+  // the named scale (packed/widest/…) was removed → no longer matches.
+  assertRule("letter-spacing:widest", "");
+  assertRule("letter-spacing:packed", "");
   assertRule("letter-spacing:0.1em", ".letter-spacing\\:0\\.1em{letter-spacing:0.1em;}");
   assertRule("letter-spacing:2px", ".letter-spacing\\:2px{letter-spacing:2px;}");
   assertRule("letter-spacing:-0.05em", ".letter-spacing\\:-0\\.05em{letter-spacing:-0.05em;}");

@@ -56,13 +56,6 @@ export const letterSpacing = {
   "7x": "-0.0075em",
   "8x": "-0.01em",
   "9x": "-0.025em",
-  packed: "-0.06em",
-  snugly: "-0.05em",
-  narrow: "-0.025em",
-  normal: "0em",
-  spaced: "0.025em",
-  looser: "0.05em",
-  widest: "0.1em",
 } satisfies Record<string, string>;
 
 export const wordSpacing = {

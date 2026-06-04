@@ -455,7 +455,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `letter-spacing:normal` / `widest` / `1x` | `letter-spacing: <值>` | 仅全称(无缩写);主题 key → var、裸数字→间距刻度长度、`<length>`/`[…]`/`$var`/全局透传 |
+| `letter-spacing:normal` / `1x` | `letter-spacing: <值>` | 仅全称(无缩写);`normal` → CSS 关键字、主题 key(`1x`…)→ var、裸数字→间距刻度长度、`<length>`/`[…]`/`$var`/全局透传 |
 | `word-spacing:normal` / `1x` | `word-spacing: <值>` | 仅全称;W3C `normal`/`<length>`/`<percentage>`;主题 key → var、裸数字→间距刻度长度、`[…]`/`$var`/全局透传 |
 | `word-break:normal` / `break-all` / `keep-all` / `break-word` / `auto-phrase` / `all` / `keep` | `word-break: <值>` | W3C 全量(`break-word` 为旧版);`all`→`break-all`、`keep`→`keep-all`;`[…]`/`$var`/全局走兜底 |
 | `overflow-wrap:` | `overflow-wrap: <值>` | 仅全称(无缩写);W3C `normal`/`break-word`/`anywhere`;`break`→`break-word` 值缩写;`[…]`/`$var`/全局走兜底 |
