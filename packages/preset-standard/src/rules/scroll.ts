@@ -1,7 +1,7 @@
-import type { Rule } from "@teacss/core";
+import type { CSSObject, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, directionSize, h, makeStaticRules } from "../helpers";
+import { colorHandler, directionSize, h, makeStaticRules, resolveColor, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -19,6 +19,16 @@ import type { Theme } from "../types";
  */
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
+
+// `scrollbar:`-dispatch — is the value a *definite* color format (not a bare ident)?
+// hex / color-function / `current` / a resolved palette `name-NN`. Bare idents (`auto`,
+// `red`, `stable`) are ambiguous and deliberately excluded.
+function isDefiniteColor(v: string, theme: Theme): boolean {
+  const [colorPart] = splitOpacity(v);
+  if (colorPart[0] === "#" || colorPart.includes("(") || colorPart === "current") return true;
+  const resolved = resolveColor(colorPart, theme);
+  return typeof resolved === "string" && resolved.startsWith("var(--color-");
+}
 
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
@@ -42,6 +52,22 @@ export const scroll: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
   [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
+  // `scrollbar:` overloaded abbrev — dispatches *definite* values only (v0 principle):
+  //   width-exclusive keyword (`thin`/`none`) → scrollbar-width; a definite color FORMAT
+  //   (hex / fn / palette / `current`[/NN]) → scrollbar-color (thumb). Ambiguous values
+  //   (`auto`, bare idents like `red`/`stable`, `$x`/`[…]`/globals) → nothing; use the
+  //   explicit `scrollbar-width:` / `scrollbar-color:` prefix.
+  [
+    /^scrollbar:(.+)$/,
+    ((m: RegExpMatchArray, ctx: RuleContext<Theme>): CSSObject | undefined => {
+      const v = m[1];
+      if (v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v)) return undefined;
+      if (v === "thin" || v === "none") return { "scrollbar-width": v };
+      if (isDefiniteColor(v, ctx.theme)) return colorHandler("scrollbar-color")(m, ctx) as CSSObject;
+      return undefined;
+    }) as never,
+    { autocomplete: ["scrollbar:thin", "scrollbar:none", "scrollbar:$colors"] },
+  ],
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "scroll-m:<num>"] }],

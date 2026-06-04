@@ -352,8 +352,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `scroll-snap-stop`(`snap-stop`)
 - [x] `scroll-margin`(`scroll-m*`)
 - [x] `scroll-padding`(`scroll-p*`)
-- [x] `scrollbar-width`
-- [x] `scrollbar-color`
+- [x] `scrollbar-width`(`scrollbar`:keyword)
+- [x] `scrollbar-color`(`scrollbar`:color)
 - [x] `scrollbar-gutter`
 
 ### variable.ts
