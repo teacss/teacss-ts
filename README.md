@@ -281,7 +281,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `backface-visibility`(`backface`)
 - [x] `perspective`
 - [x] `perspective-origin`
-- [x] `transform-origin`(`origin`)
+- [x] `transform-origin`
 - [x] `transform-box`
 - [x] `transform-style`
 - [x] `transform`

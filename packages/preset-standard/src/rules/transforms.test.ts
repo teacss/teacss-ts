@@ -6,8 +6,11 @@ describe("backface / perspective / origin", () => {
   assertRule("perspective:none", ".perspective\\:none{perspective:none;}");
   assertRule("perspective:[800px]", ".perspective\\:\\[800px\\]{perspective:800px;}");
   assertRule("perspective-origin:center", ".perspective-origin\\:center{perspective-origin:center;}");
-  assertRule("origin:center", ".origin\\:center{transform-origin:center;}");
-  assertRule("origin:top-left", ".origin\\:top-left{transform-origin:top left;}");
+  assertRule("transform-origin:center", ".transform-origin\\:center{transform-origin:center;}");
+  assertRule("transform-origin:top-left", ".transform-origin\\:top-left{transform-origin:top left;}");
+  assertRule("transform-origin:[10px_20px]", ".transform-origin\\:\\[10px_20px\\]{transform-origin:10px 20px;}");
+  // `origin:` abbrev removed
+  assertRule("origin:center", "");
 });
 
 describe("translate", () => {
