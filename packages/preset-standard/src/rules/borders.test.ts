@@ -1,10 +1,12 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("border-width (border / b)", () => {
-  // bare → 1px all sides; directional (physical + logical); `b` abbrev
+describe("border-width (border)", () => {
+  // bare → 1px all sides; directional (physical + logical)
   assertRule("border", ".border{border-width:1px;}");
-  assertRule("b", ".b{border-width:1px;}");
+  // `b` / `b-*` is NOT a border abbrev (too ambiguous) → nothing
+  assertRule("b", "");
+  assertRule("b-y:2", "");
   assertRule("border-x", ".border-x{border-inline-width:1px;}");
   assertRule("border-y", ".border-y{border-block-width:1px;}");
   assertRule("border-t", ".border-t{border-top-width:1px;}");
@@ -13,11 +15,11 @@ describe("border-width (border / b)", () => {
   assertRule("border-l", ".border-l{border-left-width:1px;}");
   assertRule("border-s", ".border-s{border-inline-start-width:1px;}");
   assertRule("border-e", ".border-e{border-inline-end-width:1px;}");
-  // value: spacing scale / bare number → px / arbitrary / $var / global; on `border` and directional + `b`
+  // value: spacing scale / bare number → px / arbitrary / $var / global; on `border` and directional
   assertRule("border:2", ".border\\:2{border-width:2px;}");
   assertRule("border:1x", ".border\\:1x{border-width:var(--spacing-1x);}");
   assertRule("border-t:2", ".border-t\\:2{border-top-width:2px;}");
-  assertRule("b-y:2", ".b-y\\:2{border-block-width:2px;}");
+  assertRule("border-y:2", ".border-y\\:2{border-block-width:2px;}");
   assertRule("border-s:2", ".border-s\\:2{border-inline-start-width:2px;}");
   assertRule("border:[3px]", ".border\\:\\[3px\\]{border-width:3px;}");
   assertRule("border:$x", ".border\\:\\$x{border-width:var(--x);}");

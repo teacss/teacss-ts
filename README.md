@@ -194,7 +194,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `bg-to-position`
 
 ### borders.ts
-- [x] `border-width`(`border` / `b`)
+- [x] `border-width`(`border`)
 - [x] `border-color`
 - [x] `border-style`
 - [x] `border-radius`(`rounded` / `rd`)
