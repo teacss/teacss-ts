@@ -25,52 +25,48 @@ function borderWidth(dir: string, value: string | number): CSSEntries {
   return directionMap[dir].map((i) => [`border${i}-width`, value]);
 }
 
-function borderStyle(dir: string, value: string): CSSEntries {
+function borderStyle(dir: string, value: string | number): CSSEntries {
   return directionMap[dir].map((i) => [`border${i}-style`, value]);
 }
 
+// `border:` / `border-<dir>:` overloaded shorthand — only definite values dispatch:
+// number/spacing → border-width, style keyword → border-style, definite color → border-color.
+// Ambiguous (`$x`/`[…]`/globals) → nothing; use the explicit `border-<dir>-width|color|style:`.
+function borderShorthand(dir: string, v: string, ctx: RuleContext<Theme>): CSSEntries | Record<string, string> | undefined {
+  if (isAmbiguous(v)) return undefined;
+  const width = resolveThemeVariable(ctx.theme, "spacing", v) ?? h.px(v);
+  if (width != null) return borderWidth(dir, width); // number / spacing → width
+  if ((constants.borderStyleValues as readonly string[]).includes(v)) return borderStyle(dir, v); // style keyword
+  if (isDefiniteColor(v, ctx.theme)) return colorHandlerForDirs(dir, v, ctx); // definite color
+  return undefined;
+}
+
 export const borders: Rule<Theme>[] = [
-  // ── border width / shorthand ─────────────────────────────────────────────────
+  // ── border width / style / color (full + directional) ────────────────────────
   // bare `border` → 1px all sides; `border-x` etc → directional 1px. (No `b` abbrev — too ambiguous.)
   [new RegExp(`^border(?:-(${dirPattern}))?$`), (([, d = ""]: string[]) => borderWidth(d, "1px")) as never, { autocomplete: ["border", "border-(x|y|t|r|b|l)"] }],
-  // `border-width:` — explicit width escape/fallback (spacing scale / px / arbitrary / $var / global).
+  // explicit escapes (full + directional) — `border-width:`/`border-t-width:` etc. Accept spacing /
+  // px / arbitrary / $var / global; these are the disambiguation for the overloaded `border:` below.
   [
-    /^border-width:(.+)$/,
-    (([, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
-      if (width != null) return borderWidth("", width);
-    }) as never,
-    { autocomplete: ["border-width:<num>", "border-width:$x"] },
-  ],
-  // `border:` — overloaded shorthand dispatching definite values: number/spacing → width,
-  // style keyword → border-style, definite color → border-color. Ambiguous → nothing (see isAmbiguous).
-  [
-    /^border:(.+)$/,
-    ((m: RegExpMatchArray, ctx: RuleContext<Theme>): CSSEntries | Record<string, string> | undefined => {
-      const v = m[1];
-      if (isAmbiguous(v)) return undefined;
-      const width = resolveThemeVariable(ctx.theme, "spacing", v) ?? h.px(v);
-      if (width != null) return borderWidth("", width); // number / spacing → border-width
-      if ((constants.borderStyleValues as readonly string[]).includes(v)) return borderStyle("", v); // style keyword
-      if (isDefiniteColor(v, ctx.theme)) return colorHandlerForDirs("", v, ctx); // definite color → border-color
-      return undefined;
-    }) as never,
-    { autocomplete: ["border:<num>", "border:(solid|dashed|dotted|double)", "border:$colors"] },
-  ],
-  // directional width: `border-t:2` etc → border-{dir}-width (not overloaded — width only).
-  [
-    new RegExp(`^border-(${reqDirPattern}):(.+)$`),
-    (([, d, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    new RegExp(`^border(?:-(${dirPattern}))?-width:(.+)$`),
+    (([, d = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
       if (width != null) return borderWidth(d, width);
     }) as never,
-    { autocomplete: ["border-(x|y|t|r|b|l):<num>"] },
+    { autocomplete: ["border-width:<num>", "border-(x|y|t|r|b|l)-width:<num>"] },
   ],
-  // border-color (full + directional)
-  [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors"] }],
-  // border style
-  ...makeStaticRules("border-style", constants.borderStyleValues),
-  [/^border-style:(.+)$/, ([, s]) => ({ "border-style": h.bracket.cssvar.global(s) })],
+  [
+    new RegExp(`^border(?:-(${dirPattern}))?-style:(.+)$`),
+    (([, d = "", s]: string[]): CSSEntries | undefined => {
+      const val = (constants.borderStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar.global(s);
+      if (val != null) return borderStyle(d, val);
+    }) as never,
+    { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
+  ],
+  [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|t|r|b|l)-color:$colors"] }],
+  // overloaded shorthand (full + directional): definite width/style/color; ambiguous → escapes above.
+  [/^border:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => borderShorthand("", m[1], ctx)) as never, { autocomplete: ["border:<num>", "border:(solid|dashed|dotted|double)", "border:$colors"] }],
+  [new RegExp(`^border-(${reqDirPattern}):(.+)$`), (([, d, v]: string[], ctx: RuleContext<Theme>) => borderShorthand(d, v, ctx)) as never, { autocomplete: ["border-(x|y|t|r|b|l):<num>", "border-(x|y|t|r|b|l):(solid|dashed)", "border-(x|y|t|r|b|l):$colors"] }],
 
   // ── radius (rounded / rd) ──────────────────────────────────────────────────
   [

@@ -45,12 +45,29 @@ describe("border-width: explicit width escape (full + directional)", () => {
   assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;}");
   assertRule("border-width:$x", ".border-width\\:\\$x{border-width:var(--x);}");
   assertRule("border-width:inherit", ".border-width\\:inherit{border-width:inherit;}");
-  // directional width (not overloaded — width incl. $var/[…]/global)
+  // directional explicit escapes — border-{dir}-width: (accept $var/[…]/global)
+  assertRule("border-t-width:2", ".border-t-width\\:2{border-top-width:2px;}");
+  assertRule("border-t-width:$x", ".border-t-width\\:\\$x{border-top-width:var(--x);}");
+  assertRule("border-x-width:[2px]", ".border-x-width\\:\\[2px\\]{border-inline-width:2px;}");
+  assertRule("border-s-width:1x", ".border-s-width\\:1x{border-inline-start-width:var(--spacing-1x);}");
+});
+
+describe("border-<dir>: overloaded directional shorthand (mirrors border:)", () => {
+  // definite width
   assertRule("border-t:2", ".border-t\\:2{border-top-width:2px;}");
   assertRule("border-y:2", ".border-y\\:2{border-block-width:2px;}");
   assertRule("border-s:2", ".border-s\\:2{border-inline-start-width:2px;}");
-  assertRule("border-t:$x", ".border-t\\:\\$x{border-top-width:var(--x);}");
-  assertRule("border-x:[2px]", ".border-x\\:\\[2px\\]{border-inline-width:2px;}");
+  // definite style → border-{dir}-style
+  assertRule("border-t:solid", ".border-t\\:solid{border-top-style:solid;}");
+  assertRule("border-x:dashed", ".border-x\\:dashed{border-inline-style:dashed;}");
+  // definite color → border-{dir}-color
+  assertRule("border-t:red", ".border-t\\:red{border-top-color:red;}");
+  assertRule("border-b:red-09", ".border-b\\:red-09{border-bottom-color:var(--color-red-09);}");
+  assertRule("border-l:#abc", ".border-l\\:\\#abc{border-left-color:#abc;}");
+  // ambiguous → nothing (use border-{dir}-width|color|style:)
+  assertRule("border-t:$x", "");
+  assertRule("border-x:[2px]", "");
+  assertRule("border-t:inherit", "");
 });
 
 describe("border-color (full + directional, full color grammar)", () => {
@@ -74,6 +91,9 @@ describe("border-style", () => {
   assertRule("border-style:[dotted]", ".border-style\\:\\[dotted\\]{border-style:dotted;}");
   assertRule("border-style:$x", ".border-style\\:\\$x{border-style:var(--x);}");
   assertRule("border-style:inherit", ".border-style\\:inherit{border-style:inherit;}");
+  // directional explicit escape — border-{dir}-style:
+  assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
+  assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-inline-style:var(--x);}");
 });
 
 describe("border-radius (rounded / rd)", () => {
