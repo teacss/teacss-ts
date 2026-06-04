@@ -76,21 +76,25 @@ export const borders: Rule<Theme>[] = [
     }) as never,
     { autocomplete: "divide-style:(solid|dashed|dotted|double)" },
   ],
+  // bare `divide-x` / `divide-y` → 1px between children; `divide-(x|y):<width>` for an explicit width.
+  [/^divide-([xy])$/, (([, axis]: string[], { symbols }: RuleContext<Theme>) => divideAxis(axis, "1px", symbols.selector)) as never, { autocomplete: ["divide-(x|y)"] }],
   [
     /^divide-([xy]):(.+)$/,
     (([, axis, s]: string[], { symbols }: RuleContext<Theme>) => {
       let v = h.bracket.cssvar.px(s);
       if (v === "0") v = "0px";
       if (v == null) return;
-      const sides = axis === "x" ? ["-left", "-right"] : ["-top", "-bottom"];
-      return {
-        [symbols.selector]: notLastChildSelector,
-        ...Object.fromEntries(sides.map((side) => [`border${side}-width`, v])),
-      };
+      return divideAxis(axis, v, symbols.selector);
     }) as never,
     { autocomplete: ["divide-(x|y):<num>"] },
   ],
 ];
+
+/** `divide-x`/`divide-y`: set the inner edges' border-width on all but the last child. */
+function divideAxis(axis: string, v: string | number, selector: PropertyKey) {
+  const sides = axis === "x" ? ["-left", "-right"] : ["-top", "-bottom"];
+  return { [selector]: notLastChildSelector, ...Object.fromEntries(sides.map((side) => [`border${side}-width`, v])) };
+}
 
 // Apply a color to one-or-more border-direction color properties.
 function colorHandlerForDirs(dir: string, value: string, ctx: RuleContext<Theme>) {
