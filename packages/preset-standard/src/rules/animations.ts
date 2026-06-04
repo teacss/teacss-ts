@@ -12,21 +12,27 @@ import type { Theme } from "../types";
  * are the raw escape hatches (any custom-ident). Duration/delay use the time handler;
  * timing-function shares the `--timing-*` theme easings with transitions.
  */
+/** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
+function resolveAnimation(a: Theme["animation"], name: string) {
+  const body = a?.keyframes?.[name];
+  if (body == null) return undefined;
+  // `<name> <duration> <timing> <count>`. Duration defaults to `1s` (so it actually runs); timing/count omitted if unset.
+  const shorthand = [name, a?.durations?.[name] ?? "1s", a?.timingFns?.[name], a?.counts?.[name]].filter(Boolean).join(" ");
+  return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: a?.properties?.[name] as Record<string, string> | undefined };
+}
+
+const THEME_NAME_RE = /^[a-z][a-z0-9-]*$/i;
+
 export const animations: Rule<Theme>[] = [
-  // animate:<name> — named theme animation → shorthand + on-demand @keyframes.
+  // animate:<name> — single named theme animation → shorthand + extra props + on-demand @keyframes.
   [
     /^animate:(.+)$/,
     ([, name], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
       if (name === "none") return { animation: "none" };
-      const a = theme.animation;
-      const body = a?.keyframes?.[name];
-      if (body == null) return;
-      // assemble `<name> <duration> <timing> <count>`. Duration defaults to `1s` when the
-      // theme doesn't set one (so every animation actually runs); timing/count are omitted if unset.
-      const shorthand = [name, a?.durations?.[name] ?? "1s", a?.timingFns?.[name], a?.counts?.[name]].filter(Boolean).join(" ");
-      const extra = (a?.properties?.[name] as Record<string, string> | undefined) ?? {};
+      const r = resolveAnimation(theme.animation, name);
+      if (!r) return;
       // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
-      return [{ animation: shorthand, ...extra }, `@keyframes ${name}${body}`];
+      return [{ animation: r.shorthand, ...r.extra }, r.keyframes];
     },
     { autocomplete: "animate:$animation.keyframes" },
   ],
@@ -43,7 +49,25 @@ export const animations: Rule<Theme>[] = [
   ],
 
   ["animation:none", { animation: "none" }],
-  [/^animation:(.+)$/, ([, v]) => ({ animation: h.bracket.cssvar(v) ?? v })],
+  // animation:<value> — raw shorthand escape hatch. Special case: `animation:[a,b,…]` where every
+  // comma item is a bare theme keyframe name expands each via the theme (duration/timing/count) and
+  // emits each @keyframes on-demand, merged into one comma list. Any other value (raw shorthand,
+  // cubic-bezier commas, $var, …) passes through verbatim.
+  [
+    /^animation:(.+)$/,
+    ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject => {
+      if (v[0] === "[" && v.endsWith("]")) {
+        const names = v.slice(1, -1).split(",").map((s) => s.trim());
+        const a = theme.animation;
+        if (names.length > 0 && names.every((n) => THEME_NAME_RE.test(n) && a?.keyframes?.[n] != null)) {
+          const resolved = names.map((n) => resolveAnimation(a, n)!);
+          const extra = Object.assign({}, ...resolved.map((r) => r.extra ?? {}));
+          return [{ animation: resolved.map((r) => r.shorthand).join(","), ...extra }, ...resolved.map((r) => r.keyframes)];
+        }
+      }
+      return { animation: h.bracket.cssvar(v) ?? v };
+    },
+  ],
   [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar(v) ?? v })],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-duration:<time>" }],

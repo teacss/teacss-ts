@@ -32,6 +32,16 @@ describe("animation (shorthand) / animation-name", () => {
   assertRule("animation:spin", ".animation\\:spin{animation:spin;}");
   assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");
   assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
+  // `animation:[name1,name2]` — all-bare-theme-names → expand each from the theme + merge into a
+  // comma list + emit each @keyframes on-demand (extra per-name declarations merged in).
+  assertRule(
+    "animation:[spin,pulse]",
+    "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}",
+  );
+  // items with a unit/underscore are a raw shorthand list → emitted verbatim (no expansion, no keyframes).
+  assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
+  // any non-theme name in the list falls back to raw verbatim (cubic-bezier commas stay intact).
+  assertRule("animation:[myCustom,spin]", ".animation\\:\\[myCustom\\,spin\\]{animation:myCustom,spin;}");
   // animation-name: any custom-ident passes through (names are open-ended); list / `$var`.
   assertRule("animation-name:spin", ".animation-name\\:spin{animation-name:spin;}");
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
