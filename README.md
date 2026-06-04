@@ -288,12 +288,12 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `zoom`
 
 ### transitions.ts
-- [ ] `transition`
-- [ ] `transition-property`(`property`)
-- [ ] `transition-behavior`
-- [ ] `transition-duration`(`duration`)
-- [ ] `transition-delay`(`delay`)
-- [ ] `transition-timing-function`(`timing`)
+- [x] `transition`
+- [x] `transition-property`(`property`)
+- [x] `transition-behavior`
+- [x] `transition-duration`(`duration`)
+- [x] `transition-delay`(`delay`)
+- [x] `transition-timing-function`(`timing`)
 
 ### animations.ts
 - [ ] `animation`
