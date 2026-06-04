@@ -1,17 +1,30 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("scroll-behavior", () => {
+describe("scroll-behavior (scroll)", () => {
+  // W3C keywords: auto | smooth
   assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
   assertRule("scroll-behavior:smooth", ".scroll-behavior\\:smooth{scroll-behavior:smooth;}");
-  assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
-  // `instant` is a JS scrollIntoView value, NOT a CSS scroll-behavior keyword → nothing
-  assertRule("scroll-behavior:instant", "");
-  // shorthand
+  // `scroll:` shorthand
+  assertRule("scroll:auto", ".scroll\\:auto{scroll-behavior:auto;}");
   assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
-  // fallback
+  // arbitrary / $var fallback — both prefixes
   assertRule("scroll-behavior:[smooth]", ".scroll-behavior\\:\\[smooth\\]{scroll-behavior:smooth;}");
   assertRule("scroll-behavior:$x", ".scroll-behavior\\:\\$x{scroll-behavior:var(--x);}");
+  assertRule("scroll:[auto]", ".scroll\\:\\[auto\\]{scroll-behavior:auto;}");
+  assertRule("scroll:$x", ".scroll\\:\\$x{scroll-behavior:var(--x);}");
+  // CSS-wide global keywords
+  assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
+  assertRule("scroll-behavior:initial", ".scroll-behavior\\:initial{scroll-behavior:initial;}");
+  assertRule("scroll-behavior:revert", ".scroll-behavior\\:revert{scroll-behavior:revert;}");
+  assertRule("scroll-behavior:revert-layer", ".scroll-behavior\\:revert-layer{scroll-behavior:revert-layer;}");
+  assertRule("scroll-behavior:unset", ".scroll-behavior\\:unset{scroll-behavior:unset;}");
+  assertRule("scroll:inherit", ".scroll\\:inherit{scroll-behavior:inherit;}");
+  // `instant` is a JS scrollIntoView value, NOT a CSS scroll-behavior keyword → nothing
+  assertRule("scroll-behavior:instant", "");
+  assertRule("scroll:instant", "");
+  // invalid keyword → nothing
+  assertRule("scroll-behavior:foo", "");
 });
 
 describe("overscroll-behavior", () => {
