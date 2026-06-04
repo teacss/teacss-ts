@@ -213,9 +213,28 @@ describe("transform-style", () => {
 });
 
 describe("transform (shorthand)", () => {
+  // the `transform:` namespace carries only the shorthand now — transform-box / transform-style
+  // moved to their own prefixes, and rotate-x/skew compose via the transform chain, not `transform:`.
   assertRule("transform:none", ".transform\\:none{transform:none;}");
+  assertRule("transform", ""); // bare → nothing
+  // arbitrary `[…]`: single fn, multi-fn (underscores → spaces), and a var.
   assertRule("transform:[rotate(5deg)]", ".transform\\:\\[rotate\\(5deg\\)\\]{transform:rotate(5deg);}");
+  assertRule("transform:[scale(2)]", ".transform\\:\\[scale\\(2\\)\\]{transform:scale(2);}");
+  assertRule("transform:[translateX(10px)_rotate(5deg)]", ".transform\\:\\[translateX\\(10px\\)_rotate\\(5deg\\)\\]{transform:translateX(10px) rotate(5deg);}");
+  assertRule("transform:[var(--x)]", ".transform\\:\\[var\\(--x\\)\\]{transform:var(--x);}");
   assertRule("transform:$x", ".transform\\:\\$x{transform:var(--x);}");
+  // every CSS-wide global keyword.
+  assertRule("transform:inherit", ".transform\\:inherit{transform:inherit;}");
+  assertRule("transform:initial", ".transform\\:initial{transform:initial;}");
+  assertRule("transform:revert", ".transform\\:revert{transform:revert;}");
+  assertRule("transform:revert-layer", ".transform\\:revert-layer{transform:revert-layer;}");
+  assertRule("transform:unset", ".transform\\:unset{transform:unset;}");
+  // a bare function (must be bracketed) and junk emit nothing; the moved utilities no longer match here.
+  assertRule("transform:rotate(5deg)", "");
+  assertRule("transform:foo", "");
+  assertRule("transform:border", "");
+  assertRule("transform:flat", "");
+  assertRule("transform:3d", "");
 });
 
 describe("zoom", () => {
@@ -250,7 +269,6 @@ describe("zoom", () => {
 describe("W3C: translate global keywords (no doubling)", () => {
   assertRule("translate:inherit", ".translate\\:inherit{translate:inherit;}");
   assertRule("translate:[inherit]", ".translate\\:\\[inherit\\]{translate:inherit;}");
-  assertRule("transform:inherit", ".transform\\:inherit{transform:inherit;}");
 });
 
 describe("backface-visibility (backface-visibility / backface-vis)", () => {

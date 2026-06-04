@@ -636,7 +636,7 @@
 | `transform-origin:center` / `top-left` / `[…]` | `transform-origin: <值>` | 仅全名(无 `origin:` 简写);placement / 任意值 |
 | `transform-box:border` / `content` / `fill` / `stroke` / `view` | `transform-box: <值>-box` | 全名前缀 `transform-box:` + 短值,经 valueMap → 规范 `*-box`(`border`→`border-box` 等);无全局/任意值 |
 | `transform-style:flat` / `3d` | `transform-style: <值>` | 全名前缀 `transform-style:`;`3d` → `preserve-3d` |
-| `transform:none` / `[…]` | `transform: <值>` | shorthand |
+| `transform:none` / `[…]` / `$x` / 全局 | `transform: <值>` | 简写:`none`/任意值(下划线→空格)/`$var`/全局;裸函数须加括号 |
 | `zoom:50` / `normal` / `reset` / `[1.5]` | `zoom: <值>` | 数值 → `%` |
 
 ## Transitions
