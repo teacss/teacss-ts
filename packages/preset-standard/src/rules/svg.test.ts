@@ -21,17 +21,32 @@ describe("fill (<paint>: none / color / url / global)", () => {
   assertRule("fill:inherit", ".fill\\:inherit{fill:inherit;}");
 });
 
-describe("stroke (color / width overload)", () => {
+describe("stroke (overloaded: width vs paint) — only unambiguous values", () => {
+  // none + bare number/fraction → stroke-width; color / paint keyword → stroke (paint)
   assertRule("stroke:none", ".stroke\\:none{stroke:none;}");
   assertRule("stroke:2", ".stroke\\:2{stroke-width:2;}");
   assertRule("stroke:1/2", ".stroke\\:1\\/2{stroke-width:50%;}");
   assertRule("stroke:blue-09", ".stroke\\:blue-09{stroke:var(--color-blue-09);}");
-  assertRule("stroke:[#abc]", ".stroke\\:\\[\\#abc\\]{stroke:#abc;}");
   assertRule("stroke:current", ".stroke\\:current{stroke:currentColor;}");
+  assertRule("stroke:context-stroke", ".stroke\\:context-stroke{stroke:context-stroke;}");
+  // ambiguous (width or paint) → nothing; use stroke-width: / stroke-color:
+  assertRule("stroke:$x", "");
+  assertRule("stroke:[#abc]", "");
+  assertRule("stroke:[2px]", "");
+  assertRule("stroke:inherit", "");
 });
 
-describe("stroke width / dash", () => {
+describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () => {
   assertRule("stroke-width:2", ".stroke-width\\:2{stroke-width:2;}");
+  assertRule("stroke-width:[2px]", ".stroke-width\\:\\[2px\\]{stroke-width:2px;}");
+  assertRule("stroke-width:$x", ".stroke-width\\:\\$x{stroke-width:var(--x);}");
+  assertRule("stroke-color:red-09", ".stroke-color\\:red-09{stroke:var(--color-red-09);}");
+  assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke:var(--x);}");
+  assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke:#abc;}");
+  assertRule("stroke-color:[url(#g)]", ".stroke-color\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
+});
+
+describe("stroke dash", () => {
   assertRule("stroke-array:4", ".stroke-array\\:4{stroke-dasharray:4;}");
   assertRule("stroke-offset:2", ".stroke-offset\\:2{stroke-dashoffset:2px;}");
 });

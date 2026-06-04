@@ -306,7 +306,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### svg.ts
 - [x] `fill`
-- [ ] `stroke`(color / width)
+- [x] `stroke`(color / width)
 - [ ] `stroke-dasharray`(`stroke-array`)
 - [ ] `stroke-dashoffset`(`stroke-offset`)
 - [ ] `stroke-linecap`(`stroke-cap`)
