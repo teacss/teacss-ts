@@ -625,10 +625,10 @@
 |---|---|---|
 | `translate:4` / `translate-x:4` / `translate-y:full` / `translate-z:2` | `translate: <值>` | 数值 → spacing scale、`full` → 100%、轴定位补 0 |
 | `translate:none` / `[10px]` | `translate: none` / 任意值 | |
-| `rotate:45` / `rotate-x:90` | `rotate: 45deg` / `rotate: x 90deg` | |
-| `rotate:none` / `[0.5turn]` | `rotate: none` / 任意值 | |
-| `scale:50` / `scale-x:75` | `scale: 50%` / `scale: 75% 1` | 轴补 1 |
-| `scale:none` / `[1.5]` | `scale: none` / 任意值 | |
+| `rotate:45` / `rotate-x:90` / `rotate-y` / `rotate-z` | `rotate: 45deg` / `rotate: x 90deg` | degree;`$var` |
+| `rotate:none` / `[0.5turn]` / `inherit` | `rotate: none` / 任意值 / 全局 | 全局单值,不带轴前缀 |
+| `scale:50` / `scale-x:75` / `scale-y` / `scale-z` | `scale: 50%` / `scale: 75% 1` | 轴补 1;`$var` |
+| `scale:none` / `[1.5]` / `inherit` | `scale: none` / 任意值 / 全局 | 全局单值,不跨轴翻倍 |
 | `skew-x:6` / `skew-y:12` | `transform: skewX(6deg)` / `skewY(12deg)` | |
 | `backface:hidden` / `visible` | `backface-visibility: <值>` | |
 | `perspective:none` / `[800px]` | `perspective: <值>` | |

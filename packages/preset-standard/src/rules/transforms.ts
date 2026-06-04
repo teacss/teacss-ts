@@ -55,10 +55,13 @@ export const transforms: Rule<Theme>[] = [
     /^rotate(?:-([xyz]))?:(.+)$/,
     (([, axis, b]: string[]): CSSObject | undefined => {
       if (b === "none") return { rotate: "none" };
-      const v = h.bracket.cssvar.degree(b);
+      const v = h.bracket.cssvar.global.degree(b);
       if (v == null) return;
+      // global keywords are single-valued — never carry an axis prefix.
+      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { rotate: v };
       return { rotate: axis ? `${axis} ${v}` : v };
     }) as never,
+    { autocomplete: ["rotate:<degree>", "rotate-(x|y|z):<degree>"] },
   ],
 
   // scale (individual property)
@@ -66,8 +69,10 @@ export const transforms: Rule<Theme>[] = [
     /^scale(?:-([xyz]))?:(.+)$/,
     (([, axis, b]: string[]): CSSObject | undefined => {
       if (b === "none") return { scale: "none" };
-      const v = h.bracket.cssvar.none.fraction.percent(b);
+      const v = h.bracket.cssvar.global.none.fraction.percent(b);
       if (v == null) return;
+      // global keywords are single-valued — never doubled across axes.
+      if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { scale: v };
       if (!axis) return { scale: v };
       const slots = { x: [v, "1"], y: ["1", v], z: ["1", "1", v] }[axis]!;
       return { scale: slots.join(" ") };
