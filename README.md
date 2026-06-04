@@ -200,8 +200,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `border-radius`(`rounded`)
 - [x] `outline-width`(`outline`)
 - [x] `outline-offset`
-- [x] `outline-color`
-- [x] `outline-style`
+- [x] `outline-color`(`outline`)
+- [x] `outline-style`(`outline`)
 - [x] `divide-x`
 - [x] `divide-y`
 - [x] `divide-color`

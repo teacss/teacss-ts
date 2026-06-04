@@ -535,10 +535,14 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `outline:2` / `outline-width:2` | `outline-width: 2px` | 裸数字→px、`[…]`/`$var`/全局 |
-| `outline-offset:2` | `outline-offset: 2px` | |
-| `outline-color:red-09` | `outline-color: …` | 整套颜色语法 |
-| `outline-style:dashed` / `[…]` / `$var` | `outline-style: <值>` | 枚举 + 任意值/`$var`/全局 |
+| `outline:2` / `thin` / `medium` / `thick` | `outline-width: <值>` | `outline:` 重载:数字/关键字宽度 → 宽度 |
+| `outline:solid` / `dashed` / `none` … | `outline-style: <值>` | `outline:` 重载:线型关键字 → outline-style |
+| `outline:red` / `red-09` / `#abc` | `outline-color: <色>` | `outline:` 重载:明确颜色 → outline-color |
+| `outline:auto` / `invert` / `$x` / `[…]` / `inherit` | (空) | 歧义(宽/色/型)不分派,用 `outline-width:` / `outline-color:` / `outline-style:`(`auto` 用 `outline-style:`/`outline-color:`) |
+| `outline-width:2` / `thin` / `[3px]` / `$x` / `inherit` | `outline-width: <值>` | 宽度兜底:关键字 + 裸数字→px + 任意值/`$var`/全局 |
+| `outline-offset:2` / `[2px]` | `outline-offset: 2px` | |
+| `outline-color:red-09` / `auto` / `invert` | `outline-color: <值>` | 整套颜色语法 + `auto`/`invert` |
+| `outline-style:solid` / `auto` / `[…]` / `$var` | `outline-style: <值>` | W3C 枚举(含 `auto`,无 `hidden`)+ 任意值/`$var`/全局 |
 
 ### divide(子元素分隔边框)
 
