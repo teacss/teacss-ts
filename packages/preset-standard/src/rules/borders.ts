@@ -74,9 +74,9 @@ export const borders: Rule<Theme>[] = [
   [/^border:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => borderShorthand("", m[1], ctx)) as never, { autocomplete: ["border:<num>", "border:(solid|dashed|dotted|double)", "border:$colors"] }],
   [new RegExp(`^border-(${reqDirPattern}):(.+)$`), (([, d, v]: string[], ctx: RuleContext<Theme>) => borderShorthand(d, v, ctx)) as never, { autocomplete: ["border-(x|y|t|r|b|l):<num>", "border-(x|y|t|r|b|l):(solid|dashed)", "border-(x|y|t|r|b|l):$colors"] }],
 
-  // ── radius (rounded / rd) ──────────────────────────────────────────────────
+  // ── radius (rounded) — no `rd` abbrev ───────────────────────────────────────
   [
-    new RegExp(`^(?:rounded|rd)(?:-(${cornerPattern}))?$`),
+    new RegExp(`^rounded(?:-(${cornerPattern}))?$`),
     (([, c = ""]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const v = resolveThemeVariable(theme, "radius", "DEFAULT") ?? "0.25rem";
       return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
@@ -84,7 +84,7 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: ["rounded", "rounded-(t|r|b|l|tl|tr|bl|br)"] },
   ],
   [
-    new RegExp(`^(?:rounded|rd)(?:-(${cornerPattern}))?:(.+)$`),
+    new RegExp(`^rounded(?:-(${cornerPattern}))?:(.+)$`),
     (([, c = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       let v: string | number | undefined;
       if (s === "full") v = "calc(infinity * 1px)";

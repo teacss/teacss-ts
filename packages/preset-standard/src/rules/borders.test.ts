@@ -147,10 +147,11 @@ describe("border-style", () => {
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-inline-style:var(--x);}");
 });
 
-describe("border-radius (rounded / rd)", () => {
+describe("border-radius (rounded)", () => {
   // bare default + radius scale (1x–9x) + full/none + corners (physical + logical) + arbitrary/$var/fraction/global
   assertRule("rounded", ".rounded{border-radius:0.25rem;}");
-  assertRule("rd", ".rd{border-radius:0.25rem;}");
+  // `rd` abbrev removed
+  assertRule("rd", "");
   assertRule("rounded:3x", ".rounded\\:3x{border-radius:var(--radius-3x);}");
   assertRule("rounded:full", ".rounded\\:full{border-radius:calc(infinity * 1px);}");
   assertRule("rounded:none", ".rounded\\:none{border-radius:0px;}");

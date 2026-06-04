@@ -521,11 +521,11 @@
 
 方向后缀同 spacing(`x/y/t/r/b/l/s/e/bs/be/is/ie`)。
 
-### radius — `rounded:` / `rd:`
+### radius — `rounded:`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `rounded` / `rd` | `border-radius` | 默认 radius |
+| `rounded` | `border-radius` | 默认 radius;无 `rd` 简写 |
 | `rounded:3x` | `border-radius: var(--radius-3x)` | 消费 `theme.radius` |
 | `rounded:full` / `none` | `calc(infinity * 1px)` / `0px` | |
 | `rounded-t:2x` / `rounded-tl:1x` | 角后缀 | `t` → 上两角、`tl` → 左上角 |
