@@ -61,6 +61,7 @@ export const borders: Rule<Theme>[] = [
 
   // ── outline ────────────────────────────────────────────────────────────────
   ...makeStaticRules("outline-style", constants.borderStyleValues),
+  [/^outline-style:(.+)$/, ([, s]) => ({ "outline-style": h.bracket.cssvar.global(s) }), { autocomplete: "outline-style:[]" }],
   // `outline-width:` + the `outline:` width shorthand.
   [/^(?:outline-width|outline):(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: ["outline-width:<num>", "outline:<num>"] }],
   [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],

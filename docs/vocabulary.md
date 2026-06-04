@@ -524,17 +524,18 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `outline:2` / `outline-width:2` | `outline-width: 2px` | |
+| `outline:2` / `outline-width:2` | `outline-width: 2px` | 裸数字→px、`[…]`/`$var`/全局 |
 | `outline-offset:2` | `outline-offset: 2px` | |
-| `outline-color:red-09` | `outline-color: …` | 颜色 |
-| `outline-style:dashed` … | `outline-style: <值>` | |
+| `outline-color:red-09` | `outline-color: …` | 整套颜色语法 |
+| `outline-style:dashed` / `[…]` / `$var` | `outline-style: <值>` | 枚举 + 任意值/`$var`/全局 |
 
 ### divide(子元素分隔边框)
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `divide-x:2` / `divide-y:1` | `> :not(:last-child)` 上的 `border-left/right-width`(x)或 `border-top/bottom-width`(y) | |
-| `divide-color:red-09` | 子元素 `border-color: …` | 颜色 |
+| `divide-x` / `divide-y` | 子元素内边 `border-width: 1px` | 裸 = 1px(子元素之间) |
+| `divide-x:2` / `divide-y:1` | `> :not(:last-child)` 上的 `border-left/right-width`(x)或 `border-top/bottom-width`(y) | 裸数字→px、`[…]`、`$var` |
+| `divide-color:red-09` | 子元素 `border-color: …` | 整套颜色语法 |
 | `divide-style:dashed` | 子元素 `border-style: dashed` | |
 
 ## Effects

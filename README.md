@@ -192,12 +192,12 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `bg-to-position`
 
 ### borders.ts
-- [ ] `border-width`(`border` / `b`)
-- [ ] `border-color`
-- [ ] `border-style`
-- [ ] `border-radius`(`rounded` / `rd`)
-- [ ] `outline-width`(`outline`) / `-offset` / `-color` / `-style`
-- [ ] `divide`(`divide-x` / `divide-y` / `divide-color` / `divide-style`)
+- [x] `border-width`(`border` / `b`)
+- [x] `border-color`
+- [x] `border-style`
+- [x] `border-radius`(`rounded` / `rd`)
+- [x] `outline-width`(`outline`) / `-offset` / `-color` / `-style`
+- [x] `divide`(`divide-x` / `divide-y` / `divide-color` / `divide-style`)
 
 ### effects.ts
 - [x] `opacity`(`op`)
