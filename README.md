@@ -344,7 +344,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### scroll.ts
 - [x] `scroll-behavior`(`scroll`)
-- [x] `overscroll-behavior`(+ `-x` / `-y`)
+- [x] `overscroll-behavior`(`overscroll`)
+- [x] `overscroll-behavior-x`(`overscroll-x`)
+- [x] `overscroll-behavior-y`(`overscroll-y`)
 - [x] `scroll-snap-type`(`scroll-snap`)
 - [x] `scroll-snap-align`(`snap-align`)
 - [x] `scroll-snap-stop`(`snap-stop`)
