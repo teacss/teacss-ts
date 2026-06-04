@@ -182,15 +182,20 @@ describe("scrollbar: (overloaded abbrev — definite keyword/format only)", () =
   assertRule("scrollbar:auto", ".scrollbar\\:auto{scrollbar-width:auto;}");
   assertRule("scrollbar:thin", ".scrollbar\\:thin{scrollbar-width:thin;}");
   assertRule("scrollbar:none", ".scrollbar\\:none{scrollbar-width:none;}");
-  // definite color FORMAT → scrollbar-color (hex / palette / function / current / opacity)
+  // definite color → scrollbar-color (hex / palette / function / current / named / opacity)
   assertRule("scrollbar:#abc", ".scrollbar\\:\\#abc{scrollbar-color:#abc;}");
   assertRule("scrollbar:red-09", ".scrollbar\\:red-09{scrollbar-color:var(--color-red-09);}");
   assertRule("scrollbar:rgb(0,0,0)", ".scrollbar\\:rgb\\(0\\,0\\,0\\){scrollbar-color:rgb(0,0,0);}");
   assertRule("scrollbar:current", ".scrollbar\\:current{scrollbar-color:currentColor;}");
   assertRule("scrollbar:red-09/50", ".scrollbar\\:red-09\\/50{scrollbar-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
-  // ambiguous → nothing (use scrollbar-width: / scrollbar-color:); `scrollbar-color:auto` for the color
-  assertRule("scrollbar:red", ""); // bare named color — ambiguous ident
-  assertRule("scrollbar:stable", ""); // gutter keyword — not dispatched here
+  // CSS named colors → scrollbar-color
+  assertRule("scrollbar:red", ".scrollbar\\:red{scrollbar-color:red;}");
+  assertRule("scrollbar:rebeccapurple", ".scrollbar\\:rebeccapurple{scrollbar-color:rebeccapurple;}");
+  assertRule("scrollbar:transparent", ".scrollbar\\:transparent{scrollbar-color:transparent;}");
+  assertRule("scrollbar:red/50", ".scrollbar\\:red\\/50{scrollbar-color:color-mix(in oklab, red 50%, transparent);}");
+  // non-color idents / ambiguous → nothing (use scrollbar-width: / scrollbar-color:)
+  assertRule("scrollbar:stable", ""); // gutter keyword — not a color, not dispatched here
+  assertRule("scrollbar:foobar", ""); // unknown ident — not a named color
   assertRule("scrollbar:$x", "");
   assertRule("scrollbar:[#abc]", "");
   assertRule("scrollbar:inherit", "");

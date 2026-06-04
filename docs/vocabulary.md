@@ -240,8 +240,8 @@
 | `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter: <值>` | `both-edges` → `stable both-edges`;`$x`/`[…]` 兜底 |
 | `scrollbar-color:red-09` / `auto` / `[red_blue]` | `scrollbar-color: <thumb> <track>` | 颜色,复用 colorHandler;`auto` / 双色任意值 / `$var` |
 | `scrollbar:auto` / `thin` / `none` | `scrollbar-width: <值>` | `scrollbar:` 重载缩写——宽度关键字 |
-| `scrollbar:#abc` / `red-09` / `rgb(…)` / `current` | `scrollbar-color: <色>` | 明确颜色格式(hex/调色板/函数/current)→ thumb 色 |
-| `scrollbar:red` / `stable` / `$x` / `[…]` / 全局 | (空) | 歧义值不分派,用 `scrollbar-width:` / `scrollbar-color:` 显式前缀(颜色 `auto` 用 `scrollbar-color:auto`) |
+| `scrollbar:#abc` / `red-09` / `rgb(…)` / `current` / `red` / `transparent` | `scrollbar-color: <色>` | 明确颜色(hex/调色板/函数/current/CSS 命名色)→ thumb 色 |
+| `scrollbar:stable` / `foobar` / `$x` / `[…]` / 全局 | (空) | 非颜色 ident / 歧义值不分派,用 `scrollbar-width:` / `scrollbar-color:` 显式前缀(颜色 `auto` 用 `scrollbar-color:auto`) |
 
 ## Accessibility
 
