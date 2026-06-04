@@ -6,7 +6,8 @@ import type { Theme } from "../types";
 
 /**
  * SVG utilities: fill, stroke (paint or width), stroke-width, stroke-array (dasharray),
- * stroke-offset (dashoffset), stroke-cap (linecap), stroke-join (linejoin).
+ * stroke-offset (dashoffset), stroke-cap (linecap), stroke-join (linejoin),
+ * fill-opacity / stroke-opacity, fill-rule / clip-rule, paint-order, stroke-miterlimit.
  *
  * `fill:`/`stroke:` paint reuse colorHandler. `stroke:` is overloaded (width vs paint): it
  * dispatches only unambiguous values (bare number/fraction → width; color/paint keyword →
@@ -45,4 +46,17 @@ export const svg: Rule<Theme>[] = [
   [/^stroke-linecap:(.+)$/, ([, s]) => ({ "stroke-linecap": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linecap:[]" }],
   ...makeStaticRules("stroke-linejoin", constants.strokeLinejoinValues),
   [/^stroke-linejoin:(.+)$/, ([, s]) => ({ "stroke-linejoin": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linejoin:[]" }],
+  [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": h.bracket.cssvar.global.number(s) }), { autocomplete: "stroke-miterlimit:<num>" }],
+
+  // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
+  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: "fill-opacity:<percent>" }],
+  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: "stroke-opacity:<percent>" }],
+
+  // fill-rule / clip-rule — `nonzero | evenodd`; paint-order — `normal | [fill || stroke || markers]` (combos via `[…]`).
+  ...makeStaticRules("fill-rule", constants.fillRuleValues),
+  [/^fill-rule:(.+)$/, ([, s]) => ({ "fill-rule": h.bracket.cssvar.global(s) }), { autocomplete: "fill-rule:[]" }],
+  ...makeStaticRules("clip-rule", constants.fillRuleValues),
+  [/^clip-rule:(.+)$/, ([, s]) => ({ "clip-rule": h.bracket.cssvar.global(s) }), { autocomplete: "clip-rule:[]" }],
+  ...makeStaticRules("paint-order", constants.paintOrderValues),
+  [/^paint-order:(.+)$/, ([, s]) => ({ "paint-order": h.bracket.cssvar.global(s) }), { autocomplete: "paint-order:[]" }],
 ];

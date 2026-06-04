@@ -97,3 +97,33 @@ describe("W3C: global keywords", () => {
   assertRule("stroke-linecap:inherit", ".stroke-linecap\\:inherit{stroke-linecap:inherit;}");
   assertRule("stroke-linejoin:inherit", ".stroke-linejoin\\:inherit{stroke-linejoin:inherit;}");
 });
+
+describe("fill-opacity / stroke-opacity", () => {
+  // `<alpha-value>`: bare decimal stays as-is; other numbers → `%` (same as `opacity:`).
+  assertRule("fill-opacity:0.5", ".fill-opacity\\:0\\.5{fill-opacity:0.5;}");
+  assertRule("fill-opacity:50", ".fill-opacity\\:50{fill-opacity:50%;}");
+  assertRule("fill-opacity:[var(--o)]", ".fill-opacity\\:\\[var\\(--o\\)\\]{fill-opacity:var(--o);}");
+  assertRule("fill-opacity:$x", ".fill-opacity\\:\\$x{fill-opacity:var(--x);}");
+  assertRule("stroke-opacity:0.25", ".stroke-opacity\\:0\\.25{stroke-opacity:0.25;}");
+  assertRule("stroke-opacity:75", ".stroke-opacity\\:75{stroke-opacity:75%;}");
+});
+
+describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
+  // fill-rule / clip-rule — `nonzero | evenodd` + globals; junk rejected.
+  assertRule("fill-rule:nonzero", ".fill-rule\\:nonzero{fill-rule:nonzero;}");
+  assertRule("fill-rule:evenodd", ".fill-rule\\:evenodd{fill-rule:evenodd;}");
+  assertRule("fill-rule:inherit", ".fill-rule\\:inherit{fill-rule:inherit;}");
+  assertRule("fill-rule:foo", "");
+  assertRule("clip-rule:evenodd", ".clip-rule\\:evenodd{clip-rule:evenodd;}");
+  assertRule("clip-rule:nonzero", ".clip-rule\\:nonzero{clip-rule:nonzero;}");
+  // paint-order — single keywords static; combos via `[…]` (underscores → spaces).
+  assertRule("paint-order:normal", ".paint-order\\:normal{paint-order:normal;}");
+  assertRule("paint-order:stroke", ".paint-order\\:stroke{paint-order:stroke;}");
+  assertRule("paint-order:fill", ".paint-order\\:fill{paint-order:fill;}");
+  assertRule("paint-order:markers", ".paint-order\\:markers{paint-order:markers;}");
+  assertRule("paint-order:[stroke_fill]", ".paint-order\\:\\[stroke_fill\\]{paint-order:stroke fill;}");
+  // stroke-miterlimit — `<number>`.
+  assertRule("stroke-miterlimit:4", ".stroke-miterlimit\\:4{stroke-miterlimit:4;}");
+  assertRule("stroke-miterlimit:[2.5]", ".stroke-miterlimit\\:\\[2\\.5\\]{stroke-miterlimit:2.5;}");
+  assertRule("stroke-miterlimit:inherit", ".stroke-miterlimit\\:inherit{stroke-miterlimit:inherit;}");
+});

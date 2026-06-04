@@ -282,6 +282,8 @@
 | `static` / `fixed` / `absolute` / `relative` / `sticky`（裸类名） | `position: <值>` | 无需 `position:` 前缀,直接作为值 |
 | `visibility:visible` / `hidden` / `collapse` | `visibility: <值>` | `vis:` 是简写;+ 全局关键字 |
 | `z-index:auto` / `7` / `-5` / `100` | `z-index: <值>` | `z:` 是简写;裸整数(含负数)、`[…]` / `$x` / 全局关键字 |
+| `container-type:normal` / `size` / `inline-size` | `container-type: <值>` | 容器查询**定义**端(查询端是 `@container-*` 条件);枚举 + `[…]`/`$var`/全局 |
+| `container-name:none` / `sidebar` / `[a_b]` / `$x` | `container-name: <值>` | `none` + custom-ident(原样透传)+ `[…]`/`$var`/全局 |
 
 ### `aspect-ratio:` / `aspect:` → `aspect-ratio`
 
@@ -585,6 +587,7 @@
 |---|---|---|
 | `mask-clip:` / `mask-origin:` / `mask-repeat:` / `mask-type:` / `mask-mode:` / `mask-size:` / `mask-position:` / `mask-composite:` / `mask-image:` | 各 mask 属性 | 字面 W3C 关键字 + 缩写 map(`border`→`*-box`、`x`→`repeat-x`、`match`→`match-source`、`full`→`100%`、`none`→`no-clip`);`size`/`position` 收 `<length-percentage>`;各属性 `[…]`/`$var`/全局走兜底;`mask-image:none`/`[…]` |
 | `mask-image:[…]` | `mask-image: …` | 任意值 |
+| `clip-path:none` / `[circle(50%)]` / `$x` | `clip-path: <值>` | `none` + 形状/几何盒/`url()` 走 `[…]`、`$var`、全局;非法裸值 → 空 |
 
 ### mask 渐变图像
 
@@ -699,6 +702,10 @@
 | `stroke-dashoffset:2` / `[2px]` | `stroke-dashoffset: <值>` | 标准名;长度/数值/`[…]`/`$var`/全局 |
 | `stroke-linecap:butt` / `round` / `square` / `[…]` / `$x` | `stroke-linecap: <值>` | 标准名 + 标准枚举(`butt`/`round`/`square`)+ `[…]`/`$var`/全局 |
 | `stroke-linejoin:miter` / `round` / `bevel` / `arcs` / `miter-clip` / `[…]` / `$x` | `stroke-linejoin: <值>` | 标准名 + 标准枚举 + `[…]`/`$var`/全局 |
+| `stroke-miterlimit:4` / `[2.5]` | `stroke-miterlimit: <number>` | 数值 + `[…]`/`$var`/全局 |
+| `fill-opacity:0.5` / `50` / `$x` / `stroke-opacity:…` | `fill-opacity` / `stroke-opacity: <alpha>` | `<alpha-value>`:裸小数原样、其余数值 → `%`(同 `opacity:`) |
+| `fill-rule:nonzero` / `evenodd` / `clip-rule:…` | `fill-rule` / `clip-rule: <值>` | `nonzero \| evenodd` + 全局;非法 → 空 |
+| `paint-order:normal` / `fill` / `stroke` / `markers` / `[stroke_fill]` | `paint-order: <值>` | 单关键字枚举;组合走 `[…]`(下划线→空格)|
 
 ## Variables
 

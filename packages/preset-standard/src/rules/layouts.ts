@@ -12,7 +12,8 @@ const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywor
  * Layout utilities: aspect-ratio, columns, break-*,
  * box-decoration-break, box-sizing, display, float, clear, isolation, object-fit
  * / object-position, overflow (+ -x/-y), position, the inset edge rules
- * (top/right/bottom/left/inset[-x/-y]), visibility, z-index.
+ * (top/right/bottom/left/inset[-x/-y]), visibility, z-index,
+ * container-type / container-name (container-query definition).
  *
  * `overscroll-behavior` lives in the Scroll group; `aspect-ratio` keywords reuse
  * the `square`/`video`/fraction handlers. Edge rules walk the spacing scale via
@@ -110,4 +111,10 @@ export const layouts: Rule<Theme>[] = [
   // `object:` abbrev (overloaded fit/position) → only unambiguous values; ambiguous → nothing.
   [/^object:(.+)$/, (([, v]: string[]) => (isAmbiguous(v) ? undefined : { "object-position": h.bracket.cssvar.global(v) })) as never, { autocomplete: "object:[]" }],
   [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>", "z:<num>"] }],
+
+  // container-query DEFINITION (querying is the `@container-*` condition). container-type:
+  // `normal | size | inline-size`; container-name: `none | <custom-ident>+` (raw ident passthrough).
+  ...makeStaticRules("container-type", constants.containerTypeValues),
+  [/^container-type:(.+)$/, ([, v]) => ({ "container-type": h.bracket.cssvar.global(v) }), { autocomplete: "container-type:[]" }],
+  [/^container-name:(.+)$/, ([, v]) => ({ "container-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["container-name:none", "container-name:[]"] }],
 ];

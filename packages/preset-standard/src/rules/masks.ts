@@ -5,11 +5,13 @@ import type { Theme } from "../types";
 
 /**
  * Mask static (non-gradient) properties: clip / origin / repeat / type / mode /
- * composite / size / position / image. Keywords & abbrevs are static rules; `[…]` /
- * `$var` / globals (and lengths where valid) go through the dynamic fallbacks.
- * The mask gradient image engine lives in mask-gradients.ts.
+ * composite / size / position / image, plus `clip-path`. Keywords & abbrevs are static
+ * rules; `[…]` / `$var` / globals (and lengths where valid) go through the dynamic
+ * fallbacks. The mask gradient image engine lives in mask-gradients.ts.
  */
 export const masks: Rule<Theme>[] = [
+  // clip-path: `none | <basic-shape> | <geometry-box> | url(…)`. `none`/`$var`/globals direct; shapes via `[…]`.
+  [/^clip-path:(.+)$/, ([, s]) => ({ "clip-path": h.bracket.cssvar.none.global(s) }), { autocomplete: ["clip-path:none", "clip-path:[]"] }],
   ...makeStaticRules("mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
   [/^mask-clip:(.+)$/, ([, s]) => ({ "mask-clip": h.bracket.cssvar.global(s) }), { autocomplete: "mask-clip:[]" }],
   ...makeStaticRules("mask-origin", constants.maskOriginValues, { valueMap: boxMap }),

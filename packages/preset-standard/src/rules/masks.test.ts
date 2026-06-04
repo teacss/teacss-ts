@@ -1,6 +1,16 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
+describe("clip-path", () => {
+  // `none` + shapes via `[…]` (underscores → spaces) + `$var` + globals; junk rejected.
+  assertRule("clip-path:none", ".clip-path\\:none{clip-path:none;}");
+  assertRule("clip-path:[circle(50%)]", ".clip-path\\:\\[circle\\(50\\%\\)\\]{clip-path:circle(50%);}");
+  assertRule("clip-path:[inset(10px)]", ".clip-path\\:\\[inset\\(10px\\)\\]{clip-path:inset(10px);}");
+  assertRule("clip-path:$x", ".clip-path\\:\\$x{clip-path:var(--x);}");
+  assertRule("clip-path:inherit", ".clip-path\\:inherit{clip-path:inherit;}");
+  assertRule("clip-path:foo", "");
+});
+
 describe("mask-clip", () => {
   // W3C literal `*-box` / `no-clip` + boxMap abbrevs (`border`→border-box, …, `none`→no-clip)
   assertRule("mask-clip:border-box", ".mask-clip\\:border-box{mask-clip:border-box;}");

@@ -281,6 +281,21 @@ describe("z-index", () => {
   assertRule("z-index:foo", "");
 });
 
+describe("container-type / container-name (container-query definition)", () => {
+  // container-type — `normal | size | inline-size` + globals; junk rejected.
+  assertRule("container-type:normal", ".container-type\\:normal{container-type:normal;}");
+  assertRule("container-type:size", ".container-type\\:size{container-type:size;}");
+  assertRule("container-type:inline-size", ".container-type\\:inline-size{container-type:inline-size;}");
+  assertRule("container-type:inherit", ".container-type\\:inherit{container-type:inherit;}");
+  assertRule("container-type:foo", "");
+  // container-name — `none` + a custom-ident (raw passthrough) + `[…]` / `$var` / globals.
+  assertRule("container-name:none", ".container-name\\:none{container-name:none;}");
+  assertRule("container-name:sidebar", ".container-name\\:sidebar{container-name:sidebar;}");
+  assertRule("container-name:[a_b]", ".container-name\\:\\[a_b\\]{container-name:a b;}");
+  assertRule("container-name:$x", ".container-name\\:\\$x{container-name:var(--x);}");
+  assertRule("container-name:inherit", ".container-name\\:inherit{container-name:inherit;}");
+});
+
 describe("inset edges", () => {
   // spacing scale (mirrors m:/p:)
   assertRule("top:4", ".top\\:4{top:calc(var(--spacing) * 4);}");

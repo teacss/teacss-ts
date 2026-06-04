@@ -76,6 +76,8 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `position`
 - [x] `visibility`(`vis`)
 - [x] `z-index`(`z`)
+- [x] `container-type`
+- [x] `container-name`
 - [x] `aspect-ratio`(`aspect`)
 - [x] `inset`
 - [x] `inset-x`
@@ -227,6 +229,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `ring-offset-color`
 
 ### masks.ts
+- [x] `clip-path`
 - [x] `mask-clip`
 - [x] `mask-origin`
 - [x] `mask-repeat`
@@ -323,6 +326,12 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `stroke-dashoffset`
 - [x] `stroke-linecap`
 - [x] `stroke-linejoin`
+- [x] `stroke-miterlimit`
+- [x] `fill-opacity`
+- [x] `stroke-opacity`
+- [x] `fill-rule`
+- [x] `clip-rule`
+- [x] `paint-order`
 
 ### interactivity.ts
 - [x] `appearance`

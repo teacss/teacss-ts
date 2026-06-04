@@ -236,6 +236,12 @@ export const strokeOffsetValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] 
 // W3C standard values only (no non-standard `auto`/`clip` aliases).
 export const strokeLinecapValues = ["butt", "round", "square", ...globalKeywords] as const;
 export const strokeLinejoinValues = ["miter", "round", "bevel", "arcs", "miter-clip", ...globalKeywords] as const;
+// fill-rule / clip-rule share the same value set; paint-order combos beyond these use `[…]`.
+export const fillRuleValues = ["nonzero", "evenodd", ...globalKeywords] as const;
+export const paintOrderValues = ["normal", "fill", "stroke", "markers", ...globalKeywords] as const;
+
+// containment / container queries (definition side; `@container-*` handles querying)
+export const containerTypeValues = ["normal", "size", "inline-size", ...globalKeywords] as const;
 
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
