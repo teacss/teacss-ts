@@ -2,13 +2,25 @@ import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
 describe("border-collapse", () => {
+  // W3C keywords: collapse | separate
   assertRule("border-collapse:collapse", ".border-collapse\\:collapse{border-collapse:collapse;}");
   assertRule("border-collapse:separate", ".border-collapse\\:separate{border-collapse:separate;}");
+  // bare keyword shorthands
+  assertRule("border-collapse", ".border-collapse{border-collapse:collapse;}");
+  assertRule("border-separate", ".border-separate{border-collapse:separate;}");
   // arbitrary / $var fallback
   assertRule("border-collapse:[collapse]", ".border-collapse\\:\\[collapse\\]{border-collapse:collapse;}");
+  assertRule("border-collapse:[separate]", ".border-collapse\\:\\[separate\\]{border-collapse:separate;}");
   assertRule("border-collapse:$x", ".border-collapse\\:\\$x{border-collapse:var(--x);}");
+  // CSS-wide global keywords
+  assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
+  assertRule("border-collapse:initial", ".border-collapse\\:initial{border-collapse:initial;}");
+  assertRule("border-collapse:revert", ".border-collapse\\:revert{border-collapse:revert;}");
+  assertRule("border-collapse:revert-layer", ".border-collapse\\:revert-layer{border-collapse:revert-layer;}");
+  assertRule("border-collapse:unset", ".border-collapse\\:unset{border-collapse:unset;}");
   // invalid keyword → nothing
   assertRule("border-collapse:foo", "");
+  assertRule("border-collapse:separated", "");
 });
 
 describe("table-layout (full name only — no `table:` abbrev)", () => {
@@ -67,7 +79,6 @@ describe("border-spacing (bsp, x/y axes)", () => {
 });
 
 describe("W3C: global keywords", () => {
-  assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
   assertRule("table-layout:inherit", ".table-layout\\:inherit{table-layout:inherit;}");
   assertRule("caption-side:initial", ".caption-side\\:initial{caption-side:initial;}");
   assertRule("cells-empty:revert", ".cells-empty\\:revert{empty-cells:revert;}");

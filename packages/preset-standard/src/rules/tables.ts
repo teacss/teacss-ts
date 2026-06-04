@@ -14,6 +14,9 @@ function bspValue(theme: Theme, s: string): string | number | undefined {
 
 export const tables: Rule<Theme>[] = [
   // Enum properties: keyword/global statics + a dynamic fallback for arbitrary `[…]` / `$var`.
+  // Bare keyword shorthands: `border-collapse` → collapse, `border-separate` → separate.
+  ["border-collapse", { "border-collapse": "collapse" }],
+  ["border-separate", { "border-collapse": "separate" }],
   ...makeStaticRules("border-collapse", constants.borderCollapseValues),
   [/^border-collapse:(.+)$/, ([, s]) => ({ "border-collapse": h.bracket.cssvar.global(s) }), { autocomplete: "border-collapse:[]" }],
   // Full name only — no `table:` abbrev (it isn't a CSS property and reads as a `table` shorthand).
