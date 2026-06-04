@@ -60,11 +60,38 @@ describe("perspective-origin", () => {
 });
 
 describe("transform-origin", () => {
+  // placement keywords: single-edge pass through; corners expand to two values.
+  assertRule("transform-origin:top", ".transform-origin\\:top{transform-origin:top;}");
+  assertRule("transform-origin:bottom", ".transform-origin\\:bottom{transform-origin:bottom;}");
+  assertRule("transform-origin:left", ".transform-origin\\:left{transform-origin:left;}");
+  assertRule("transform-origin:right", ".transform-origin\\:right{transform-origin:right;}");
   assertRule("transform-origin:center", ".transform-origin\\:center{transform-origin:center;}");
   assertRule("transform-origin:top-left", ".transform-origin\\:top-left{transform-origin:top left;}");
+  assertRule("transform-origin:top-right", ".transform-origin\\:top-right{transform-origin:top right;}");
+  assertRule("transform-origin:bottom-left", ".transform-origin\\:bottom-left{transform-origin:bottom left;}");
+  assertRule("transform-origin:bottom-right", ".transform-origin\\:bottom-right{transform-origin:bottom right;}");
+  // every CSS-wide global keyword.
+  assertRule("transform-origin:inherit", ".transform-origin\\:inherit{transform-origin:inherit;}");
+  assertRule("transform-origin:initial", ".transform-origin\\:initial{transform-origin:initial;}");
+  assertRule("transform-origin:revert", ".transform-origin\\:revert{transform-origin:revert;}");
+  assertRule("transform-origin:revert-layer", ".transform-origin\\:revert-layer{transform-origin:revert-layer;}");
+  assertRule("transform-origin:unset", ".transform-origin\\:unset{transform-origin:unset;}");
+  // arbitrary `[…]` (underscores → spaces): two-value lengths, keyword pairs, percentages,
+  // and the three-value form (x y z-offset); plus `$var`.
   assertRule("transform-origin:[10px_20px]", ".transform-origin\\:\\[10px_20px\\]{transform-origin:10px 20px;}");
-  // `origin:` abbrev removed
+  assertRule("transform-origin:[left_center]", ".transform-origin\\:\\[left_center\\]{transform-origin:left center;}");
+  assertRule("transform-origin:[50%_50%]", ".transform-origin\\:\\[50\\%_50\\%\\]{transform-origin:50% 50%;}");
+  assertRule("transform-origin:[center_top_8px]", ".transform-origin\\:\\[center_top_8px\\]{transform-origin:center top 8px;}");
+  assertRule("transform-origin:$x", ".transform-origin\\:\\$x{transform-origin:var(--x);}");
+  // bare length / percentage is NOT a keyword → must be bracketed; junk + bare emit nothing.
+  assertRule("transform-origin:50%", "");
+  assertRule("transform-origin:10px", "");
+  assertRule("transform-origin:foo", "");
+  assertRule("transform-origin", "");
+  // `origin:` abbrev and dash forms are not supported.
   assertRule("origin:center", "");
+  assertRule("origin-top", "");
+  assertRule("transform-origin-top", "");
 });
 
 describe("translate", () => {
