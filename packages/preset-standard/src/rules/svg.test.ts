@@ -46,18 +46,32 @@ describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () =>
   assertRule("stroke-color:[url(#g)]", ".stroke-color\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
 });
 
-describe("stroke dash", () => {
+describe("stroke-dasharray / stroke-dashoffset (full name + abbrev)", () => {
+  // stroke-dasharray: number / list / none / $var; full `stroke-dasharray:` + abbrev `stroke-array:`
+  assertRule("stroke-dasharray:4", ".stroke-dasharray\\:4{stroke-dasharray:4;}");
   assertRule("stroke-array:4", ".stroke-array\\:4{stroke-dasharray:4;}");
+  assertRule("stroke-dasharray:none", ".stroke-dasharray\\:none{stroke-dasharray:none;}");
+  assertRule("stroke-array:[4_2]", ".stroke-array\\:\\[4_2\\]{stroke-dasharray:4 2;}");
+  assertRule("stroke-array:$x", ".stroke-array\\:\\$x{stroke-dasharray:var(--x);}");
+  // stroke-dashoffset: length / number / arbitrary
+  assertRule("stroke-dashoffset:2", ".stroke-dashoffset\\:2{stroke-dashoffset:2px;}");
   assertRule("stroke-offset:2", ".stroke-offset\\:2{stroke-dashoffset:2px;}");
+  assertRule("stroke-offset:[2px]", ".stroke-offset\\:\\[2px\\]{stroke-dashoffset:2px;}");
 });
 
-describe("stroke-linecap / linejoin", () => {
+describe("stroke-linecap / stroke-linejoin (full name + abbrev)", () => {
+  // enums (full + abbrev), abbrev valueMap (auto→butt/miter, clip→miter-clip), + arbitrary/$var
+  assertRule("stroke-linecap:round", ".stroke-linecap\\:round{stroke-linecap:round;}");
   assertRule("stroke-cap:round", ".stroke-cap\\:round{stroke-linecap:round;}");
   assertRule("stroke-cap:auto", ".stroke-cap\\:auto{stroke-linecap:butt;}");
   assertRule("stroke-cap:square", ".stroke-cap\\:square{stroke-linecap:square;}");
+  assertRule("stroke-cap:[round]", ".stroke-cap\\:\\[round\\]{stroke-linecap:round;}");
+  assertRule("stroke-cap:$x", ".stroke-cap\\:\\$x{stroke-linecap:var(--x);}");
+  assertRule("stroke-linejoin:bevel", ".stroke-linejoin\\:bevel{stroke-linejoin:bevel;}");
   assertRule("stroke-join:bevel", ".stroke-join\\:bevel{stroke-linejoin:bevel;}");
   assertRule("stroke-join:auto", ".stroke-join\\:auto{stroke-linejoin:miter;}");
   assertRule("stroke-join:clip", ".stroke-join\\:clip{stroke-linejoin:miter-clip;}");
+  assertRule("stroke-join:$x", ".stroke-join\\:\\$x{stroke-linejoin:var(--x);}");
 });
 
 describe("W3C: global keywords + miter-clip", () => {
