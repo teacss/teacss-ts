@@ -655,6 +655,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `border-collapse:collapse` / `separate` | `border-collapse: <值>` | 另支持 `[…]` / `$var` 兜底 |
+| `border-collapse` / `border-separate` | `border-collapse: collapse` / `separate` | 裸关键字简写 |
 | `table-layout:auto` / `fixed` | `table-layout: <值>` | 仅全名,无 `table:` 简写(会被误读为 `table` 属性);另支持 `[…]` / `$var` |
 | `caption-side:top` / `bottom` / `inline-start` / `inline-end` | `caption-side: <值>` | 仅全名,无 `caption:` 简写(会被误读为 `caption` 属性);`inline-*` 为逻辑值;另支持 `[…]` / `$var` |
 | `cells-empty:show` / `hide` | `empty-cells: <值>` | 前缀用 `cells-empty:`——`empty` 词被 `:empty` 伪类变体吃掉,全名无法做前缀;另支持 `[…]` / `$var` |

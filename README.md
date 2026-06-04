@@ -306,7 +306,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `animation-play-state`(`animation-play`)
 
 ### tables.ts
-- [x] `border-collapse`
+- [x] `border-collapse`(bare `border-collapse` / `border-separate`)
 - [x] `table-layout`
 - [x] `caption-side`
 - [x] `empty-cells`(prefix `cells-empty`)
