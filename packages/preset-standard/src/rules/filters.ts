@@ -35,19 +35,19 @@ function toFilter(name: string, resolve: (s: string, theme: Theme) => string | u
 }
 
 export const filters: Rule<Theme>[] = [
-  [/^(?:(backdrop-)|filter-)?blur(?:-(.+))?$/, toFilter("blur", (s, theme) => theme.blur?.[s] ?? h.bracket.cssvar.px(s)) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
-  [/^(?:(backdrop-)|filter-)?brightness-(.+)$/, toFilter("brightness", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["brightness-<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?contrast-(.+)$/, toFilter("contrast", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["contrast-<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?grayscale(?:-(.+))?$/, toFilter("grayscale", percentWithDefault) as never, { autocomplete: ["grayscale", "grayscale-<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?hue-rotate-(.+)$/, toFilter("hue-rotate", (s) => h.bracket.cssvar.degree(s)) as never],
-  [/^(?:(backdrop-)|filter-)?invert(?:-(.+))?$/, toFilter("invert", percentWithDefault) as never, { autocomplete: ["invert", "invert-<percent>"] }],
-  [/^(backdrop-)opacity-(.+)$/, toFilter("opacity", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["backdrop-opacity-<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?saturate-(.+)$/, toFilter("saturate", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["saturate-<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?sepia(?:-(.+))?$/, toFilter("sepia", percentWithDefault) as never, { autocomplete: ["sepia", "sepia-<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?blur(?::(.+))?$/, toFilter("blur", (s, theme) => theme.blur?.[s] ?? h.bracket.cssvar.px(s)) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
+  [/^(?:(backdrop-)|filter-)?brightness:(.+)$/, toFilter("brightness", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["brightness:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?contrast:(.+)$/, toFilter("contrast", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["contrast:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?grayscale(?::(.+))?$/, toFilter("grayscale", percentWithDefault) as never, { autocomplete: ["grayscale", "grayscale:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?hue-rotate:(.+)$/, toFilter("hue-rotate", (s) => h.bracket.cssvar.degree(s)) as never, { autocomplete: ["hue-rotate:<degree>"] }],
+  [/^(?:(backdrop-)|filter-)?invert(?::(.+))?$/, toFilter("invert", percentWithDefault) as never, { autocomplete: ["invert", "invert:<percent>"] }],
+  [/^(backdrop-)opacity:(.+)$/, toFilter("opacity", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["backdrop-opacity:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?saturate:(.+)$/, toFilter("saturate", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["saturate:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?sepia(?::(.+))?$/, toFilter("sepia", percentWithDefault) as never, { autocomplete: ["sepia", "sepia:<percent>"] }],
 
   // drop-shadow (filter only): theme scale (joined drop-shadow() layers) or arbitrary.
   [
-    /^(?:filter-)?drop-shadow(?:-(.+))?$/,
+    /^(?:filter-)?drop-shadow(?::(.+))?$/,
     (([, s]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined => {
       const scale = theme.dropShadow?.[s || "DEFAULT"];
       let value: string | undefined;
