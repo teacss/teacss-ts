@@ -13,11 +13,17 @@ function bspValue(theme: Theme, s: string): string | number | undefined {
 }
 
 export const tables: Rule<Theme>[] = [
+  // Enum properties: keyword/global statics + a dynamic fallback for arbitrary `[…]` / `$var`.
   ...makeStaticRules("border-collapse", constants.borderCollapseValues),
+  [/^border-collapse:(.+)$/, ([, s]) => ({ "border-collapse": h.bracket.cssvar.global(s) }), { autocomplete: "border-collapse:[]" }],
   ...makeStaticRules(["table-layout", "table"], constants.tableLayoutValues),
+  [/^(?:table-layout|table):(.+)$/, ([, s]) => ({ "table-layout": h.bracket.cssvar.global(s) }), { autocomplete: "table-layout:[]" }],
   ...makeStaticRules(["caption-side", "caption"], constants.captionSideValues),
-  // `cells-empty:` (not `empty-cells:`) — `empty-` collides with the `:empty` pseudo variant.
+  [/^(?:caption-side|caption):(.+)$/, ([, s]) => ({ "caption-side": h.bracket.cssvar.global(s) }), { autocomplete: "caption-side:[]" }],
+  // `cells-empty:` (not `empty-cells:`) — the `empty` token is consumed by the `:empty` pseudo variant,
+  // so the full CSS name can't be a prefix; `cells-empty:` is the canonical prefix for `empty-cells`.
   ...makeStaticRules("cells-empty", constants.emptyCellsValues, { property: "empty-cells" }),
+  [/^cells-empty:(.+)$/, ([, s]) => ({ "empty-cells": h.bracket.cssvar.global(s) }), { autocomplete: "cells-empty:[]" }],
 
   // border-spacing / bsp (spacing scale, x/y axes)
   [

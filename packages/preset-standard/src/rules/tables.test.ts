@@ -4,34 +4,68 @@ import { assertRule } from "../testers";
 describe("border-collapse", () => {
   assertRule("border-collapse:collapse", ".border-collapse\\:collapse{border-collapse:collapse;}");
   assertRule("border-collapse:separate", ".border-collapse\\:separate{border-collapse:separate;}");
+  // arbitrary / $var fallback
+  assertRule("border-collapse:[collapse]", ".border-collapse\\:\\[collapse\\]{border-collapse:collapse;}");
+  assertRule("border-collapse:$x", ".border-collapse\\:\\$x{border-collapse:var(--x);}");
+  // invalid keyword → nothing
+  assertRule("border-collapse:foo", "");
 });
 
-describe("table-layout", () => {
+describe("table-layout (table)", () => {
+  assertRule("table-layout:auto", ".table-layout\\:auto{table-layout:auto;}");
   assertRule("table-layout:fixed", ".table-layout\\:fixed{table-layout:fixed;}");
   assertRule("table:auto", ".table\\:auto{table-layout:auto;}");
+  assertRule("table:fixed", ".table\\:fixed{table-layout:fixed;}");
+  // arbitrary / $var fallback (both prefixes)
+  assertRule("table-layout:[fixed]", ".table-layout\\:\\[fixed\\]{table-layout:fixed;}");
+  assertRule("table:$x", ".table\\:\\$x{table-layout:var(--x);}");
+  assertRule("table:foo", "");
 });
 
-describe("caption-side", () => {
+describe("caption-side (caption)", () => {
   assertRule("caption-side:top", ".caption-side\\:top{caption-side:top;}");
+  assertRule("caption-side:bottom", ".caption-side\\:bottom{caption-side:bottom;}");
   assertRule("caption:bottom", ".caption\\:bottom{caption-side:bottom;}");
+  // logical values
+  assertRule("caption:inline-start", ".caption\\:inline-start{caption-side:inline-start;}");
+  assertRule("caption-side:inline-end", ".caption-side\\:inline-end{caption-side:inline-end;}");
+  // arbitrary / $var fallback
+  assertRule("caption-side:[top]", ".caption-side\\:\\[top\\]{caption-side:top;}");
+  assertRule("caption:$x", ".caption\\:\\$x{caption-side:var(--x);}");
+  assertRule("caption:foo", "");
 });
 
 describe("empty-cells (cells-empty:)", () => {
-  // `cells-empty:` rather than `empty-cells:` (the `empty-` prefix collides with the :empty pseudo)
+  // `cells-empty:` rather than `empty-cells:` — the `empty` token is consumed by the `:empty` pseudo
+  // variant, so the full CSS name can't be a prefix.
   assertRule("cells-empty:show", ".cells-empty\\:show{empty-cells:show;}");
   assertRule("cells-empty:hide", ".cells-empty\\:hide{empty-cells:hide;}");
+  // arbitrary / $var fallback
+  assertRule("cells-empty:[show]", ".cells-empty\\:\\[show\\]{empty-cells:show;}");
+  assertRule("cells-empty:$x", ".cells-empty\\:\\$x{empty-cells:var(--x);}");
+  assertRule("cells-empty:foo", "");
+  // the full name is NOT a prefix (collides with the :empty variant)
+  assertRule("empty-cells:show", "");
 });
 
-describe("border-spacing (bsp)", () => {
+describe("border-spacing (bsp, x/y axes)", () => {
+  // uniform — spacing scale
   assertRule("border-spacing:4", ".border-spacing\\:4{--T-bsp-x:calc(var(--spacing) * 4);--T-bsp-y:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("bsp:2", ".bsp\\:2{--T-bsp-x:calc(var(--spacing) * 2);--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  // per-axis — full name and abbrev
+  assertRule("border-spacing-x:4", ".border-spacing-x\\:4{--T-bsp-x:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("border-spacing-y:2", ".border-spacing-y\\:2{--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("bsp-x:4", ".bsp-x\\:4{--T-bsp-x:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("bsp-y:2", ".bsp-y\\:2{--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  // arbitrary length / $var
   assertRule("bsp:[3px]", ".bsp\\:\\[3px\\]{--T-bsp-x:3px;--T-bsp-y:3px;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("bsp:$x", ".bsp\\:\\$x{--T-bsp-x:var(--x);--T-bsp-y:var(--x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
 });
 
-describe("W3C: global keywords + logical caption-side", () => {
+describe("W3C: global keywords", () => {
   assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
   assertRule("table:inherit", ".table\\:inherit{table-layout:inherit;}");
-  assertRule("caption:inline-start", ".caption\\:inline-start{caption-side:inline-start;}");
+  assertRule("caption:initial", ".caption\\:initial{caption-side:initial;}");
+  assertRule("cells-empty:revert", ".cells-empty\\:revert{empty-cells:revert;}");
+  assertRule("border-spacing:inherit", ".border-spacing\\:inherit{--T-bsp-x:inherit;--T-bsp-y:inherit;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
 });
