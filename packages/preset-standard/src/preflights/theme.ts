@@ -15,9 +15,9 @@ function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, 
   return out;
 }
 
-// shadow scales whose layers get their trailing color wired to a color var (so `shadow:<color>` /
-// `inset-shadow:<color>` can recolor them); text-shadow has no color utility, so it stays literal.
-const SHADOW_COLOR_VARS: Partial<Record<string, string>> = { shadow: "--T-shadow-color", "inset-shadow": "--T-inset-shadow-color" };
+// shadow scales whose layers get their trailing color wired to a color var, so `shadow:<color>` /
+// `inset-shadow:<color>` / `text-shadow:<color>` can recolor them.
+const SHADOW_COLOR_VARS: Partial<Record<string, string>> = { shadow: "--T-shadow-color", "inset-shadow": "--T-inset-shadow-color", "text-shadow": "--T-text-shadow-color" };
 
 /** Wrap a box-shadow layer's trailing color in `var(<colorVar>, <color>)` so `shadow:<color>` can recolor it. */
 function wrapShadowColor(layer: string, colorVar: string): string {
