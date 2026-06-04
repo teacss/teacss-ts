@@ -194,7 +194,8 @@
 | `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: <值>` | `overscroll:` 是简写 |
 | `overscroll-x:none` / `overscroll-behavior-x:none` | `overscroll-behavior-x: none` | x 轴 |
 | `overscroll-y:auto` / `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
-| `overscroll-behavior:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 简写与 x/y 轴均有 `[…]`/`$var` 兜底 |
+| `overscroll-behavior:$x` / `overscroll:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 全名、`overscroll:` 简写、x/y 轴均有 `[…]`/`$var` 兜底 |
+| `overscroll-behavior:[contain_auto]` | `overscroll-behavior: contain auto` | 双值简写(x y)走任意值 |
 
 ### `scroll-snap-type:` / `snap-type:` → `scroll-snap-type`
 
