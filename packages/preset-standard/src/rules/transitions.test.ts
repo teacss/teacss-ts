@@ -55,14 +55,38 @@ describe("transition-property", () => {
   assertRule("property:all", "");
 });
 
-describe("duration / delay (full name + abbrev)", () => {
+describe("transition-duration", () => {
+  // theme scale (named ms keys) + the time handler; full name and `duration:` abbrev resolve identically.
+  assertRule("duration:75", ".duration\\:75{transition-duration:75ms;}");
   assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
+  assertRule("duration:1000", ".duration\\:1000{transition-duration:1000ms;}");
+  assertRule("transition-duration:150", ".transition-duration\\:150{transition-duration:150ms;}");
+  // `none` → 0s (theme key); bare `0` → 0s; bare number → ms (negatives emitted verbatim).
+  assertRule("duration:none", ".duration\\:none{transition-duration:0s;}");
+  assertRule("duration:0", ".duration\\:0{transition-duration:0s;}");
+  assertRule("duration:-100", ".duration\\:-100{transition-duration:-100ms;}");
+  // arbitrary value (unit kept) and `$var`.
   assertRule("duration:[2s]", ".duration\\:\\[2s\\]{transition-duration:2s;}");
+  assertRule("duration:[150ms]", ".duration\\:\\[150ms\\]{transition-duration:150ms;}");
+  assertRule("duration:.5s", ".duration\\:\\.5s{transition-duration:0.5s;}");
+  assertRule("duration:$x", ".duration\\:\\$x{transition-duration:var(--x);}");
+  assertRule("transition-duration:[2s]", ".transition-duration\\:\\[2s\\]{transition-duration:2s;}");
+  // every CSS-wide global keyword.
+  assertRule("duration:inherit", ".duration\\:inherit{transition-duration:inherit;}");
+  assertRule("duration:initial", ".duration\\:initial{transition-duration:initial;}");
+  assertRule("duration:revert", ".duration\\:revert{transition-duration:revert;}");
+  assertRule("duration:revert-layer", ".duration\\:revert-layer{transition-duration:revert-layer;}");
+  assertRule("duration:unset", ".duration\\:unset{transition-duration:unset;}");
+  // junk / bare emit nothing.
+  assertRule("duration:foo", "");
+  assertRule("duration", "");
+});
+
+describe("transition-delay (full name + abbrev)", () => {
   assertRule("delay:100", ".delay\\:100{transition-delay:100ms;}");
   assertRule("delay:[0.5s]", ".delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
-  // full names
-  assertRule("transition-duration:150", ".transition-duration\\:150{transition-duration:150ms;}");
   assertRule("transition-delay:[0.5s]", ".transition-delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
+  assertRule("delay:inherit", ".delay\\:inherit{transition-delay:inherit;}");
 });
 
 describe("timing-function (full name + timing: abbrev)", () => {
@@ -77,12 +101,3 @@ describe("timing-function (full name + timing: abbrev)", () => {
   assertRule("transition-timing-function:ease-in", ".transition-timing-function\\:ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1);}");
 });
 
-describe("duration theme scale", () => {
-  assertRule("duration:none", ".duration\\:none{transition-duration:0s;}");
-  assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
-});
-
-describe("W3C: global keywords", () => {
-  assertRule("duration:inherit", ".duration\\:inherit{transition-duration:inherit;}");
-  assertRule("delay:inherit", ".delay\\:inherit{transition-delay:inherit;}");
-});
