@@ -186,18 +186,18 @@ describe("skew", () => {
 });
 
 describe("transform-box", () => {
-  // reached via the `transform:` prefix with short value keywords → canonical `*-box`.
-  assertRule("transform:border", ".transform\\:border{transform-box:border-box;}");
-  assertRule("transform:content", ".transform\\:content{transform-box:content-box;}");
-  assertRule("transform:fill", ".transform\\:fill{transform-box:fill-box;}");
-  assertRule("transform:stroke", ".transform\\:stroke{transform-box:stroke-box;}");
-  assertRule("transform:view", ".transform\\:view{transform-box:view-box;}");
-  // only the short keywords map: the canonical `*-box`, a `transform-box:` prefix, and junk emit nothing.
-  assertRule("transform:border-box", "");
-  assertRule("transform:fill-box", "");
+  // full-name `transform-box:` prefix with short value keywords → canonical `*-box`.
+  assertRule("transform-box:border", ".transform-box\\:border{transform-box:border-box;}");
+  assertRule("transform-box:content", ".transform-box\\:content{transform-box:content-box;}");
+  assertRule("transform-box:fill", ".transform-box\\:fill{transform-box:fill-box;}");
+  assertRule("transform-box:stroke", ".transform-box\\:stroke{transform-box:stroke-box;}");
+  assertRule("transform-box:view", ".transform-box\\:view{transform-box:view-box;}");
+  // only the short keywords map: the canonical `*-box` value and junk emit nothing.
   assertRule("transform-box:border-box", "");
-  assertRule("transform-box:border", "");
-  assertRule("transform:boxx", "");
+  assertRule("transform-box:foo", "");
+  // the old `transform:` overload no longer matches transform-box.
+  assertRule("transform:border", "");
+  assertRule("transform:fill", "");
 });
 
 describe("transform-style / shorthand", () => {
