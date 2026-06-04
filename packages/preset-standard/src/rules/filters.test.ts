@@ -96,6 +96,17 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("hue-rotate:[90deg]", `.hue-rotate\\:\\[90deg\\]{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
   assertRule("hue-rotate:$x", `.hue-rotate\\:\\$x{--T-hue-rotate:hue-rotate(var(--x));filter:${F};}`);
 
+  // `<sub-filter>:none` → `<name>(0)` for every toFilter sub-filter (the helper's
+  // `none → 0` fallback). drop-shadow handles `none` differently (clears the var).
+  assertRule("blur:none", `.blur\\:none{--T-blur:blur(0);filter:${F};}`);
+  assertRule("brightness:none", `.brightness\\:none{--T-brightness:brightness(0);filter:${F};}`);
+  assertRule("contrast:none", `.contrast\\:none{--T-contrast:contrast(0);filter:${F};}`);
+  assertRule("grayscale:none", `.grayscale\\:none{--T-grayscale:grayscale(0);filter:${F};}`);
+  assertRule("hue-rotate:none", `.hue-rotate\\:none{--T-hue-rotate:hue-rotate(0);filter:${F};}`);
+  assertRule("invert:none", `.invert\\:none{--T-invert:invert(0);filter:${F};}`);
+  assertRule("saturate:none", `.saturate\\:none{--T-saturate:saturate(0);filter:${F};}`);
+  assertRule("sepia:none", `.sepia\\:none{--T-sepia:sepia(0);filter:${F};}`);
+
   // colon-required sub-filters emit nothing in their bare form (no default value).
   assertRule("brightness", "");
   assertRule("contrast", "");
@@ -105,8 +116,11 @@ describe("filter sub-filters (colon syntax)", () => {
   // explicit `filter-` namespace works across every sub-filter.
   assertRule("filter-blur:[2px]", `.filter-blur\\:\\[2px\\]{--T-blur:blur(2px);filter:${F};}`);
   assertRule("filter-brightness:50", `.filter-brightness\\:50{--T-brightness:brightness(50%);filter:${F};}`);
+  assertRule("filter-contrast:125", `.filter-contrast\\:125{--T-contrast:contrast(125%);filter:${F};}`);
   assertRule("filter-grayscale", `.filter-grayscale{--T-grayscale:grayscale(100%);filter:${F};}`);
   assertRule("filter-invert:25", `.filter-invert\\:25{--T-invert:invert(25%);filter:${F};}`);
+  assertRule("filter-saturate:150", `.filter-saturate\\:150{--T-saturate:saturate(150%);filter:${F};}`);
+  assertRule("filter-sepia", `.filter-sepia{--T-sepia:sepia(100%);filter:${F};}`);
   assertRule("filter-hue-rotate:90", `.filter-hue-rotate\\:90{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
 });
 
@@ -116,9 +130,18 @@ describe("backdrop sub-filters (colon syntax)", () => {
   // bare length on the backdrop side falls through to the px helper too.
   assertRule("backdrop-blur:2px", `.backdrop-blur\\:2px{--T-backdrop-blur:blur(2px);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-blur:4", `.backdrop-blur\\:4{--T-backdrop-blur:blur(4px);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
-  assertRule("backdrop-grayscale", `.backdrop-grayscale{--T-backdrop-grayscale:grayscale(100%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-brightness:75", `.backdrop-brightness\\:75{--T-backdrop-brightness:brightness(75%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-contrast:80", `.backdrop-contrast\\:80{--T-backdrop-contrast:contrast(80%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-saturate:120", `.backdrop-saturate\\:120{--T-backdrop-saturate:saturate(120%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-hue-rotate:45", `.backdrop-hue-rotate\\:45{--T-backdrop-hue-rotate:hue-rotate(45deg);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  // grayscale / invert / sepia keep the bare → 100% default on the backdrop side.
+  assertRule("backdrop-grayscale", `.backdrop-grayscale{--T-backdrop-grayscale:grayscale(100%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-invert", `.backdrop-invert{--T-backdrop-invert:invert(100%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-invert:30", `.backdrop-invert\\:30{--T-backdrop-invert:invert(30%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-sepia", `.backdrop-sepia{--T-backdrop-sepia:sepia(100%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  assertRule("backdrop-sepia:40", `.backdrop-sepia\\:40{--T-backdrop-sepia:sepia(40%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  // `:none` → `<name>(0)` on the backdrop side too.
+  assertRule("backdrop-blur:none", `.backdrop-blur\\:none{--T-backdrop-blur:blur(0);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   // backdrop-opacity (backdrop only — no plain `opacity:` filter)
   assertRule("backdrop-opacity:50", `.backdrop-opacity\\:50{--T-backdrop-opacity:opacity(50%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
 });
@@ -144,6 +167,15 @@ describe("arbitrary composite", () => {
   assertRule("filter:[blur(2px)]", ".filter\\:\\[blur\\(2px\\)\\]{filter:blur(2px);}");
   assertRule("filter:$x", ".filter\\:\\$x{filter:var(--x);}");
   assertRule("backdrop-filter:[blur(4px)]", ".backdrop-filter\\:\\[blur\\(4px\\)\\]{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);}");
+  assertRule("backdrop-filter:$x", ".backdrop-filter\\:\\$x{-webkit-backdrop-filter:var(--x);backdrop-filter:var(--x);}");
+});
+
+describe("namespace boundaries", () => {
+  // drop-shadow is filter-only — there is no backdrop-drop-shadow.
+  assertRule("backdrop-drop-shadow:2x", "");
+  assertRule("backdrop-drop-shadow", "");
+  // opacity is backdrop-only — `filter-opacity` is not a filter (plain `opacity:` is the opacity utility).
+  assertRule("filter-opacity:50", "");
 });
 
 describe("old dash syntax removed", () => {
