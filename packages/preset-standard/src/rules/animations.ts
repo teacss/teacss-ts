@@ -21,8 +21,9 @@ export const animations: Rule<Theme>[] = [
       const a = theme.animation;
       const body = a?.keyframes?.[name];
       if (body == null) return;
-      // assemble `<name> <duration> <timing> <count>`, omitting parts the theme doesn't set.
-      const shorthand = [name, a?.durations?.[name], a?.timingFns?.[name], a?.counts?.[name]].filter(Boolean).join(" ");
+      // assemble `<name> <duration> <timing> <count>`. Duration defaults to `1s` when the
+      // theme doesn't set one (so every animation actually runs); timing/count are omitted if unset.
+      const shorthand = [name, a?.durations?.[name] ?? "1s", a?.timingFns?.[name], a?.counts?.[name]].filter(Boolean).join(" ");
       const extra = (a?.properties?.[name] as Record<string, string> | undefined) ?? {};
       // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
       return [{ animation: shorthand, ...extra }, `@keyframes ${name}${body}`];

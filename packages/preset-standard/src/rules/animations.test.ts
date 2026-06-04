@@ -9,8 +9,10 @@ describe("animate (named theme animations, on-demand @keyframes)", () => {
   // a name with per-name extra declarations applies them alongside the shorthand.
   assertRule(
     "animate:bounce-alt",
-    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animate\\:bounce-alt{animation:bounce-alt infinite;transform-origin:center bottom;}",
+    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animate\\:bounce-alt{animation:bounce-alt 1s infinite;transform-origin:center bottom;}",
   );
+  // a name with no theme duration defaults to `1s` (so the animation actually runs).
+  assertRule("animate:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animate\\:flash{animation:flash 1s;}");
   // `none` → `animation: none` (no keyframes); an unknown name emits nothing.
   assertRule("animate:none", ".animate\\:none{animation:none;}");
   assertRule("animate:bogus", "");
