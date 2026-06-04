@@ -58,12 +58,13 @@ export const borders: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|t|r|b|l)-width:<num>"] },
   ],
-  // all-sides border-style enum → static rules (fast path); the regex below covers directional + arbitrary/$var.
-  ...makeStaticRules("border-style", constants.borderStyleValues),
+  // border-style: every enum keyword (incl. globals) × every direction → static rules (O(1) fast path).
+  // The regex only handles arbitrary `[…]` / `$var` (the values that can't be enumerated).
+  ...["", ...BORDER_DIRS].flatMap((d) => makeStaticRules(`border${d ? `-${d}` : ""}-style`, constants.borderStyleValues, { property: `border${directionMap[d][0]}-style` })),
   [
     new RegExp(`^border(?:-(${dirPattern}))?-style:(.+)$`),
     (([, d = "", s]: string[]): CSSEntries | undefined => {
-      const val = (constants.borderStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar.global(s);
+      const val = h.bracket.cssvar(s);
       if (val != null) return borderStyle(d, val);
     }) as never,
     { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
