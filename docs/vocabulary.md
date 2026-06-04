@@ -544,7 +544,7 @@
 | `op:50` / `opacity:50` / `op:0.5` / `op:[0.3]` | `opacity: <值>` | W3C `<number>`/`<percentage>`;裸整数=0–100 百分比刻度(`50`→`50%`)、裸小数=数字(`0.5`→`0.5`)、`%`/`[…]`/`$var`/全局透传 |
 | `mix-blend-mode:` / `mix-blend:` | `mix-blend-mode: <值>` | W3C `<blend-mode>`(16 种)+ `plus-darker`/`plus-lighter`;`[…]`/`$var`/全局走兜底 |
 | `shadow:2x` / `:1x/20` / `none` / `[…]` / `red-09` / `red-09/50` | `--T-shadow: var(--shadow-2x)` + 组合 `box-shadow`(或 `--T-shadow-color`) | 主题 key(`none`/`px`/`1x`–`6x`)→引用 `:root` 里发出的 `var(--shadow-<key>)`(可全局覆盖);**`<key>/<NN>` 透明度修饰**(`shadow:1x/20` = 1x 尺寸 + 默认黑阴影压到 20%);`[…]`/`$var` 写入 `--T-shadow`;全局关键字直接给 `box-shadow`;颜色值→`--T-shadow-color`(整套颜色语法+`/NN` 透明度)。scale 各层颜色为 `var(--T-shadow-color, rgb(0 0 0 / α))`,故 `shadow:2x shadow:red-09/50` 会按色重新着色(α 由 `/NN` 定,每层默认 α 为底色) |
-| `inset-shadow:1x` / `none` / `[…]` | `--T-inset-shadow: var(--inset-shadow-1x)` + 组合 `box-shadow` | 主题 key→`var(--inset-shadow-<key>)`(`none`/`px`/`1x`–`3x`,自带 `inset`);`[…]`/`$var` 写入 `--T-inset-shadow`;全局→`box-shadow` |
+| `inset-shadow:1x` / `:1x/20` / `none` / `[…]` / `red-09` | `--T-inset-shadow: var(--inset-shadow-1x)` + 组合 `box-shadow`(或 `--T-inset-shadow-color`) | 主题 key→`var(--inset-shadow-<key>)`(`none`/`px`/`1x`–`3x`,自带 `inset`);`<key>/<NN>` 透明度修饰;颜色→**独立的** `--T-inset-shadow-color`(与 `--T-shadow-color` 分开,故 `shadow:red` 不影响 inset);`[…]`/`$var` 写入 `--T-inset-shadow`;全局→`box-shadow` |
 | `text-shadow:2x` / `none` / `[…]` | `text-shadow: var(--text-shadow-2x)` | 独立属性(不组合);主题 key→`var(--text-shadow-<key>)`(`none`/`1x`–`5x`);`[…]`/`$var`/全局 |
 | `ring` / `ring:2` / `:[3px]` / `:$x` | `--T-ring-shadow: offset, 0 0 0 calc(<宽> + offset) var(--T-ring-color, currentColor)` + 组合 `box-shadow` | 裸=1px;`ring:<宽>`(裸数字→px、`[…]`、`$var`);含 offset 间隙 |
 | `ring-color:blue-09` | `--T-ring-color: …` | 颜色 |
@@ -552,7 +552,7 @@
 | `ring-offset:2` | `--T-ring-offset-width: 2px` | 环与元素间隙 |
 | `ring-offset-color:red-09` | `--T-ring-offset-color: …` | 间隙填充色 |
 
-`box-shadow` 由 `var(--T-inset-shadow, …), var(--T-inset-ring-shadow, …), var(--T-ring-shadow, …), var(--T-shadow, …)` **拼接**——`shadow`/`inset-shadow`/`ring`/`inset-ring` 各写各的层变量,因此**可同时叠加而非互相覆盖**。主题 scale 作为 `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` 变量发到 `:root`,工具引用它们(可全局覆盖,类比 `@theme`);`--T-ring-*` offset `@property` 默认 0。`--T-shadow-color` / `--T-ring-color` 注册为 `@property{inherits:false}`(通用语法、无 initial,保留层内 fallback),故父级的 `shadow:red` 不会渗入子元素的阴影。
+`box-shadow` 由 `var(--T-inset-shadow, …), var(--T-inset-ring-shadow, …), var(--T-ring-shadow, …), var(--T-shadow, …)` **拼接**——`shadow`/`inset-shadow`/`ring`/`inset-ring` 各写各的层变量,因此**可同时叠加而非互相覆盖**。主题 scale 作为 `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` 变量发到 `:root`,工具引用它们(可全局覆盖,类比 `@theme`);`--T-ring-*` offset `@property` 默认 0。`--T-shadow-color` / `--T-inset-shadow-color` / `--T-ring-color` 各自独立,且注册为 `@property{inherits:false}`(通用语法、无 initial,保留层内 fallback),故父级的 `shadow:red` 不会渗入子元素、也不会染到 inset 阴影。
 
 ### mask 静态属性
 

@@ -15,9 +15,13 @@ function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, 
   return out;
 }
 
-/** Wrap a box-shadow layer's trailing color in `var(--T-shadow-color, <color>)` so `shadow:<color>` can recolor it. */
-function wrapShadowColor(layer: string): string {
-  return layer.replace(/(?:[\w-]+\([^()]*\)|#[\da-fA-F]{3,8}|[a-zA-Z][\w-]*)$/, (color) => `var(--T-shadow-color, ${color})`);
+// shadow scales whose layers get their trailing color wired to a color var (so `shadow:<color>` /
+// `inset-shadow:<color>` can recolor them); text-shadow has no color utility, so it stays literal.
+const SHADOW_COLOR_VARS: Partial<Record<string, string>> = { shadow: "--T-shadow-color", "inset-shadow": "--T-inset-shadow-color" };
+
+/** Wrap a box-shadow layer's trailing color in `var(<colorVar>, <color>)` so `shadow:<color>` can recolor it. */
+function wrapShadowColor(layer: string, colorVar: string): string {
+  return layer.replace(/(?:[\w-]+\([^()]*\)|#[\da-fA-F]{3,8}|[a-zA-Z][\w-]*)$/, (color) => `var(${colorVar}, ${color})`);
 }
 
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
@@ -30,8 +34,9 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
     for (const [name, value] of Object.entries(values)) {
       if (value == null) continue;
       // shadow scales are layer lists → join into one value; scalar scales pass through.
-      // the `shadow` scale's layers get their color wired to --T-shadow-color (only box-shadow has a color utility).
-      const v = Array.isArray(value) ? (themeKey === "shadow" ? value.map(wrapShadowColor) : value).join(",") : value;
+      // shadow / inset-shadow layers get their color wired to the matching color var.
+      const colorVar = SHADOW_COLOR_VARS[themeKey];
+      const v = Array.isArray(value) ? (colorVar ? value.map((l) => wrapShadowColor(l, colorVar)) : value).join(",") : value;
       // `DEFAULT` is the un-suffixed base, compiled to the bare `--<group>`
       // variable (e.g. `--spacing`), not `--<group>-DEFAULT`.
       base[name === "DEFAULT" ? `--${themeKey}` : `--${themeKey}-${name}`] = v;

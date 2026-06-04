@@ -16,10 +16,10 @@ import type { Theme } from "../types";
 const BOX_SHADOW = "var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000)";
 const GLOBAL_RE = /^(inherit|initial|unset|revert|revert-layer)$/;
 
-// Color vars registered as @property with `inherits: false` (defineProperty's default) and NO
-// initial-value (universal syntax), so they stay guaranteed-invalid until set — the layers' inline
-// fallbacks still apply — but a parent's shadow/ring color no longer bleeds into descendants.
-const SHADOW_COLOR_PROP = defineProperty("--T-shadow-color");
+// Color vars (--T-shadow-color / --T-inset-shadow-color / --T-ring-color) are registered as
+// @property with `inherits: false` (defineProperty's default) and NO initial-value (universal
+// syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
+// but a parent's shadow/ring color no longer bleeds into descendants.
 
 // ring composition: an optional offset gap (ring-offset) then the ring itself.
 const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
@@ -44,13 +44,14 @@ function ring(): Rule<Theme>[] {
   ];
 }
 
-function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, withColor: boolean) {
+function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, colorVar: string | null) {
+  const colorProp = colorVar ? defineProperty(colorVar) : null;
   return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | (CSSObject | CSSValueInput)[] | undefined => {
     const scale = theme[scaleKey] as Record<string, string[]> | undefined;
     // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN% (Tailwind-style).
-    const op = withColor ? d.match(/^(.+)\/(\d{1,3})$/) : null;
-    if (op && scale?.[op[1]]) {
-      return [{ [layerVar as string]: `var(--${scaleKey}-${op[1]})`, "box-shadow": BOX_SHADOW, "--T-shadow-color": `color-mix(in oklab, #000 ${Math.min(100, Number(op[2]))}%, transparent)` }, SHADOW_COLOR_PROP];
+    const op = colorVar ? d.match(/^(.+)\/(\d{1,3})$/) : null;
+    if (op && colorVar && colorProp && scale?.[op[1]]) {
+      return [{ [layerVar as string]: `var(--${scaleKey}-${op[1]})`, "box-shadow": BOX_SHADOW, [colorVar]: `color-mix(in oklab, #000 ${Math.min(100, Number(op[2]))}%, transparent)` }, colorProp];
     }
     const themed = scale?.[d] ? `var(--${scaleKey}-${d})` : undefined;
     let css: CSSObject | undefined;
@@ -60,21 +61,21 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
     else {
       const arb = h.bracket.cssvar(d);
       if (arb != null) css = layerVar ? { [layerVar]: arb, "box-shadow": BOX_SHADOW } : { [prop]: arb };
-      else if (withColor) css = colorHandler("--T-shadow-color")(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
+      else if (colorVar) css = colorHandler(colorVar)(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
     }
     if (css == null) return undefined;
-    // `shadow:` references --T-shadow-color in its layers — register it (inherits: false) so it doesn't bleed to children.
-    return withColor ? [css, SHADOW_COLOR_PROP] : css;
+    // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
+    return colorProp ? [css, colorProp] : css;
   };
 }
 
 export const shadows: Rule<Theme>[] = [
   // ── box-shadow / inset-shadow (independent layer vars, composed) ───────────
-  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", true), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
-  [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", false), { autocomplete: ["inset-shadow:$inset-shadow"] }],
+  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
+  [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:$colors"] }],
 
   // ── text-shadow (own property, not composed) ───────────────────────────────
-  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, false), { autocomplete: ["text-shadow:$text-shadow"] }],
+  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, null), { autocomplete: ["text-shadow:$text-shadow"] }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
   // The ring sits outside an optional offset gap; box-shadow composes the offset
