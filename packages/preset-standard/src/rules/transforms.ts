@@ -30,9 +30,9 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules("perspective-origin", constants.transformOriginValues, { valueMap: placementMap }),
   [/^perspective-origin:(.+)$/, ([, s]) => ({ "perspective-origin": h.bracket.cssvar.global(s) })],
 
-  // transform-origin (origin: shorthand)
-  ...makeStaticRules(["transform-origin", "origin"], constants.transformOriginValues, { valueMap: placementMap }),
-  [/^origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) })],
+  // transform-origin (full name only — no `origin:` abbrev)
+  ...makeStaticRules("transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
+  [/^transform-origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) }), { autocomplete: "transform-origin:[]" }],
 
   // translate (individual property)
   [

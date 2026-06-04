@@ -633,7 +633,7 @@
 | `backface:hidden` / `visible` | `backface-visibility: <值>` | |
 | `perspective:none` / `[800px]` | `perspective: <值>` | |
 | `perspective-origin:center` … | `perspective-origin: <值>` | placement |
-| `origin:center` / `top-left` / `[…]` | `transform-origin: <值>` | placement / 任意值 |
+| `transform-origin:center` / `top-left` / `[…]` | `transform-origin: <值>` | 仅全名(无 `origin:` 简写);placement / 任意值 |
 | `transform:border` | `transform-box: border-box` | |
 | `transform:flat` / `3d` | `transform-style: <值>` | `3d` → `preserve-3d` |
 | `transform:none` / `[…]` | `transform: <值>` | shorthand |
