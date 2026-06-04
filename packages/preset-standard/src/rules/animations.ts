@@ -1,19 +1,35 @@
-import type { Rule, RuleContext } from "@teacss/core";
+import type { CSSObject, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Animation utilities, explicit sub-property form (one property per utility, not an
- * overloaded `animate-*`): animation shorthand/name, duration, delay, timing-function,
- * direction, fill-mode, iteration-count, play-state.
- *
- * Keyframes are user-defined (no built-in animation names); `animation:<name>` /
- * `animation-name:` take any custom-ident. Duration/delay use the time handler;
+ * Animation utilities. `animate:<name>` is the named-animation helper — it resolves
+ * a `theme.animation` keyframes entry into the full `animation` shorthand (duration /
+ * timing / count from the theme) plus any per-name extra declarations, and emits the
+ * matching `@keyframes` ON DEMAND (only for names actually used). `animation:` / `animation-name:`
+ * are the raw escape hatches (any custom-ident). Duration/delay use the time handler;
  * timing-function shares the `--timing-*` theme easings with transitions.
  */
 export const animations: Rule<Theme>[] = [
+  // animate:<name> — named theme animation → shorthand + on-demand @keyframes.
+  [
+    /^animate:(.+)$/,
+    ([, name], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
+      if (name === "none") return { animation: "none" };
+      const a = theme.animation;
+      const body = a?.keyframes?.[name];
+      if (body == null) return;
+      // assemble `<name> <duration> <timing> <count>`, omitting parts the theme doesn't set.
+      const shorthand = [name, a?.durations?.[name], a?.timingFns?.[name], a?.counts?.[name]].filter(Boolean).join(" ");
+      const extra = (a?.properties?.[name] as Record<string, string> | undefined) ?? {};
+      // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
+      return [{ animation: shorthand, ...extra }, `@keyframes ${name}${body}`];
+    },
+    { autocomplete: "animate:$animation.keyframes" },
+  ],
+
   ["animation:none", { animation: "none" }],
   [/^animation:(.+)$/, ([, v]) => ({ animation: h.bracket.cssvar(v) ?? v })],
   [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar(v) ?? v })],

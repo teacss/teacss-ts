@@ -1,6 +1,21 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
+describe("animate (named theme animations, on-demand @keyframes)", () => {
+  // resolves theme keyframes → full shorthand (duration/timing/count) + sibling @keyframes (emitted only when used).
+  assertRule("animate:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate\\:spin{animation:spin 1s infinite;}");
+  // a name whose theme entry carries a timing-function folds it into the shorthand.
+  assertRule("animate:ping", "@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animate\\:ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite;}");
+  // a name with per-name extra declarations applies them alongside the shorthand.
+  assertRule(
+    "animate:bounce-alt",
+    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animate\\:bounce-alt{animation:bounce-alt infinite;transform-origin:center bottom;}",
+  );
+  // `none` → `animation: none` (no keyframes); an unknown name emits nothing.
+  assertRule("animate:none", ".animate\\:none{animation:none;}");
+  assertRule("animate:bogus", "");
+});
+
 describe("animation (shorthand) / animation-name", () => {
   // shorthand: `none` keyword, a bare keyframes name, arbitrary shorthand, `$var`.
   assertRule("animation:none", ".animation\\:none{animation:none;}");
