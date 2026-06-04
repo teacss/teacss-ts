@@ -44,6 +44,12 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--shadow-1x:0 1px 2px var(--T-shadow-color, rgb(0 0 0 / 0.1)),0 2px 4px var(--T-shadow-color, rgb(0 0 0 / 0.1));--inset-shadow-1x:inset 0 1px 2px var(--T-inset-shadow-color, rgb(0 0 0 / 0.1));--text-shadow-1x:0 1px 0 var(--T-text-shadow-color, rgb(0 0 0 / 0.15));}");
   });
 
+  it("emits the blur scale as --blur-<key> vars", async () => {
+    // `blur:2x` references var(--blur-2x); the preflight must define it.
+    const css = await getPreflightCSS({ preflight: true }, { blur: { "1x": "0.25rem", "2x": "0.5rem" } });
+    expect(css).toBe(":where(:root){--blur-1x:0.25rem;--blur-2x:0.5rem;}");
+  });
+
   it("compiles a DEFAULT theme key to the bare --<group> variable", async () => {
     // `p:4` emits calc(var(--spacing) * 4); the base must exist un-suffixed, not
     // as --spacing-DEFAULT, so numeric spacing tokens resolve.

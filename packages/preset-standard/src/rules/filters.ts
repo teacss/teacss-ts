@@ -35,7 +35,7 @@ function toFilter(name: string, resolve: (s: string, theme: Theme) => string | u
 }
 
 export const filters: Rule<Theme>[] = [
-  [/^(?:(backdrop-)|filter-)?blur(?::(.+))?$/, toFilter("blur", (s, theme) => theme.blur?.[s] ?? h.bracket.cssvar.px(s)) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
+  [/^(?:(backdrop-)|filter-)?blur(?::(.+))?$/, toFilter("blur", (s, theme) => (s && theme.blur?.[s] != null ? `var(--blur-${s})` : h.bracket.cssvar.px(s))) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
   [/^(?:(backdrop-)|filter-)?brightness:(.+)$/, toFilter("brightness", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["brightness:<percent>"] }],
   [/^(?:(backdrop-)|filter-)?contrast:(.+)$/, toFilter("contrast", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["contrast:<percent>"] }],
   [/^(?:(backdrop-)|filter-)?grayscale(?::(.+))?$/, toFilter("grayscale", percentWithDefault) as never, { autocomplete: ["grayscale", "grayscale:<percent>"] }],

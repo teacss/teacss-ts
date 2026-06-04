@@ -609,7 +609,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `filter` / `backdrop-filter` | 复合滤镜 | 重读所有子变量;`filter:none`/全局 |
-| `blur:2x` / `blur:[2px]` / `blur:$x` | `--T-blur: blur(0.5rem)` + 复合 | 消费 `theme.blur`;**冒号语法**(非 `blur-2x`) |
+| `blur:2x` / `blur:[2px]` / `blur:$x` | `--T-blur: blur(var(--blur-2x))` + 复合 | theme 键引用 `--blur-<key>` 变量(由 preflight 发出);任意值内联;**冒号语法**(非 `blur-2x`) |
 | `brightness:50` / `contrast:125` / `saturate:150` | `--T-*: brightness(50%)` 等 + 复合 | percent(可超 100%) |
 | `grayscale` / `grayscale:50` / `invert` / `sepia` | percent(默认 100%,≤100)+ 复合 | 裸 = 100% |
 | `hue-rotate:90` | `--T-hue-rotate: hue-rotate(90deg)` | degree |

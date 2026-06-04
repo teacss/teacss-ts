@@ -6,16 +6,32 @@ const F = "var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-graysc
 const B = "var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,)";
 
 describe("filter base + none / globals", () => {
+  // Base composite: re-reads every sub-filter var so multiple filters stack.
+  // `backdrop-filter` also emits the `-webkit-` prefix; plain `filter` does not.
   assertRule("filter", `.filter{filter:${F};}`);
   assertRule("backdrop-filter", `.backdrop-filter{-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+
+  // filter — reset keyword + every CSS-wide global keyword.
   assertRule("filter:none", ".filter\\:none{filter:none;}");
   assertRule("filter:inherit", ".filter\\:inherit{filter:inherit;}");
+  assertRule("filter:initial", ".filter\\:initial{filter:initial;}");
+  assertRule("filter:revert", ".filter\\:revert{filter:revert;}");
+  assertRule("filter:revert-layer", ".filter\\:revert-layer{filter:revert-layer;}");
+  assertRule("filter:unset", ".filter\\:unset{filter:unset;}");
+
+  // backdrop-filter — same set. Unlike the base composite, the keyword forms
+  // emit no `-webkit-` prefix (they are plain static `backdrop-filter:<kw>`).
   assertRule("backdrop-filter:none", ".backdrop-filter\\:none{backdrop-filter:none;}");
+  assertRule("backdrop-filter:inherit", ".backdrop-filter\\:inherit{backdrop-filter:inherit;}");
+  assertRule("backdrop-filter:initial", ".backdrop-filter\\:initial{backdrop-filter:initial;}");
+  assertRule("backdrop-filter:revert", ".backdrop-filter\\:revert{backdrop-filter:revert;}");
+  assertRule("backdrop-filter:revert-layer", ".backdrop-filter\\:revert-layer{backdrop-filter:revert-layer;}");
+  assertRule("backdrop-filter:unset", ".backdrop-filter\\:unset{backdrop-filter:unset;}");
 });
 
 describe("filter sub-filters (colon syntax)", () => {
-  // blur: theme scale + arbitrary px
-  assertRule("blur:2x", `.blur\\:2x{--T-blur:blur(0.5rem);filter:${F};}`);
+  // blur: theme scale references the `--blur-<key>` var (emitted by the preflight); arbitrary px inlines.
+  assertRule("blur:2x", `.blur\\:2x{--T-blur:blur(var(--blur-2x));filter:${F};}`);
   assertRule("blur:[2px]", `.blur\\:\\[2px\\]{--T-blur:blur(2px);filter:${F};}`);
   assertRule("blur:$x", `.blur\\:\\$x{--T-blur:blur(var(--x));filter:${F};}`);
   // brightness / contrast / saturate: percent (may exceed 100%)
@@ -36,7 +52,8 @@ describe("filter sub-filters (colon syntax)", () => {
 });
 
 describe("backdrop sub-filters (colon syntax)", () => {
-  assertRule("backdrop-blur:3x", `.backdrop-blur\\:3x{--T-backdrop-blur:blur(0.75rem);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
+  // backdrop-blur shares the `--blur-*` scale (theme.blur), so it references the same var.
+  assertRule("backdrop-blur:3x", `.backdrop-blur\\:3x{--T-backdrop-blur:blur(var(--blur-3x));-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-grayscale", `.backdrop-grayscale{--T-backdrop-grayscale:grayscale(100%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-brightness:75", `.backdrop-brightness\\:75{--T-backdrop-brightness:brightness(75%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-hue-rotate:45", `.backdrop-hue-rotate\\:45{--T-backdrop-hue-rotate:hue-rotate(45deg);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
