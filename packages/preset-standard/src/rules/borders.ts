@@ -55,6 +55,8 @@ export const borders: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|t|r|b|l)-width:<num>"] },
   ],
+  // all-sides border-style enum → static rules (fast path); the regex below covers directional + arbitrary/$var.
+  ...makeStaticRules("border-style", constants.borderStyleValues),
   [
     new RegExp(`^border(?:-(${dirPattern}))?-style:(.+)$`),
     (([, d = "", s]: string[]): CSSEntries | undefined => {
