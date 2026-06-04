@@ -9,8 +9,9 @@ import type { Theme } from "../types";
  * overloaded `animate-*`): animation shorthand/name, duration, delay, timing-function,
  * direction, fill-mode, iteration-count, play-state.
  *
- * No keyframes/durations theme scales (keyframes are user-defined); `animation:<name>`
- * sets the name, arbitrary values supported.
+ * Keyframes are user-defined (no built-in animation names); `animation:<name>` /
+ * `animation-name:` take any custom-ident. Duration/delay use the time handler;
+ * timing-function shares the `--timing-*` theme easings with transitions.
  */
 export const animations: Rule<Theme>[] = [
   ["animation:none", { animation: "none" }],
@@ -28,7 +29,15 @@ export const animations: Rule<Theme>[] = [
     },
     { autocomplete: "animation-timing:$timing" },
   ],
-  [/^(?:animation-iteration-count|animation-count):(.+)$/, ([, d]) => ({ "animation-iteration-count": h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-count:<num>" }],
+  // iteration-count: `<number> | infinite` (+ bracket / cssvar / global). No blind pass-through.
+  [
+    /^(?:animation-iteration-count|animation-count):(.+)$/,
+    ([, d]) => {
+      const v = h.bracket.cssvar.global(d) ?? (d === "infinite" || h.number(d) != null ? d : undefined);
+      if (v != null) return { "animation-iteration-count": v };
+    },
+    { autocomplete: "animation-count:<num>" },
+  ],
 
   ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
   // full name + abbrev (primary name supplies the property)

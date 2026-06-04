@@ -663,7 +663,7 @@
 | `animation-duration:1s` / `[2000ms]` | `animation-duration: <值>` | time handler(无 theme 档)|
 | `animation-delay:100` | `animation-delay: 100ms` | |
 | `animation-timing-function:linear` / `animation-timing:ease-in` / `[ease-in-out]` | `animation-timing-function: <值>` | 全名 + `animation-timing:` 简写;theme 缓动引用 `--timing-<key>` 变量 / 任意值 / `$var` / 全局 / 白名单关键字;其余裸值拒绝 |
-| `animation-iteration-count:infinite` / `animation-count:3` / `infinite` | `animation-iteration-count: <值>` | 全名 + `animation-count:` 简写 |
+| `animation-iteration-count:infinite` / `animation-count:3` | `animation-iteration-count: <值>` | 全名 + `animation-count:` 简写;`<number>` / `infinite` / 任意值 / `$var` / 全局;其余裸值拒绝 |
 | `animation-direction:normal` / `reverse` / `alternate` / `alternate-reverse` | `animation-direction: <值>` | + 全局 |
 | `animation-fill-mode:both` / `animation-fill:none` / `forwards` / `backwards` / `both` | `animation-fill-mode: <值>` | 全名 + `animation-fill:` 简写 |
 | `animation-play-state:paused` / `animation-play:paused` / `running` | `animation-play-state: <值>` | 全名 + `animation-play:` 简写 |
