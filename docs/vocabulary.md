@@ -513,10 +513,11 @@
 | `border:solid` / `dashed` / `dotted` / `double` / `none` … | `border-style: <值>` | `border:` 重载:风格关键字 → border-style |
 | `border:red` / `red-09` / `#abc` / `current` / `transparent` | `border-color: <色>` | `border:` 重载:明确颜色 → border-color |
 | `border:$x` / `[3px]` / `inherit` | (空) | 歧义(宽/色/风格)不分派,用 `border-width:` / `border-color:` / `border-style:` |
-| `border-width:2` / `1x` / `[3px]` / `$x` / `inherit` | `border-width: <值>` | 宽度显式兜底(spacing / 任意值 / `$var` / 全局) |
-| `border-t:2` / `border-x:[2px]` / `border-t:$x` | `border*-width: <值>` | 方向宽度(非重载,宽度专用,收 `$var`/`[…]`/全局) |
+| `border-t:2` / `border-x:dashed` / `border-b:red-09` | `border-top-width` / `border-inline-style` / `border-bottom-color` | 方向式 `border-<dir>:` 同样重载(宽/风格/色),镜像 `border:` |
+| `border-t:$x` / `[2px]` / `inherit` | (空) | 方向重载歧义不分派,用 `border-<dir>-width\|color\|style:` |
+| `border-width:2` / `border-t-width:$x` / `[3px]` / `1x` | `border*-width: <值>` | 宽度显式兜底(全名 + 方向;spacing / 任意值 / `$var` / 全局) |
 | `border-color:red-09` / `border-t-color:blue-09` / `[#abc]` | `border*-color: <值>` | 颜色全语法(全名 + 方向) |
-| `border-style:solid` / `dashed` … | `border-style: <值>` | 全名 + `[…]`/`$var`/全局 |
+| `border-style:solid` / `border-t-style:dashed` / `[…]` / `$x` | `border*-style: <值>` | 风格全名 + 方向 + `[…]`/`$var`/全局 |
 
 方向后缀同 spacing(`x/y/t/r/b/l/s/e/bs/be/is/ie`)。
 
