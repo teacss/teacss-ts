@@ -84,11 +84,10 @@ describe("list-style-image (list-style-image / list-image)", () => {
   assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
 });
 
-describe("list-style shorthand tail (list-style:)", () => {
-  // non-keyword `list-style:` values fall through to the CSS `list-style` shorthand
-  assertRule("list-style:[square]", ".list-style\\:\\[square\\]{list-style:square;}");
-  assertRule("list-style:$x", ".list-style\\:\\$x{list-style:var(--x);}");
-  // globals are NOT handled by the shared abbrev — use the full `list-style-*:` names instead
+describe("list-style: abbrev only dispatches unambiguous keywords (overloaded position/type)", () => {
+  // ambiguous (position? type? image?) → nothing; use the full list-style-position: / -type: / -image: prefixes
+  assertRule("list-style:[square]", "");
+  assertRule("list-style:$x", "");
   assertRule("list-style:inherit", "");
   assertRule("list-style:initial", "");
   assertRule("list-style:unset", "");

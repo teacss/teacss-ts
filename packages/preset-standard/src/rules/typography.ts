@@ -34,8 +34,9 @@ export const typography: Rule<Theme>[] = [
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — full + `list-image:` abbrev. W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
   [/^(?:list-style-image|list-image):(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
-  // list-style shorthand tail — non-keyword `list-style:` values (`[…]`/`$var`) → `list-style` shorthand. Globals are NOT handled here: use the full `list-style-*:` names for `inherit`/etc.
-  [/^list-style:(.+)$/, ([, s]) => ({ "list-style": h.bracket.cssvar(s) }), { autocomplete: "list-style:[]" }],
+  // `list-style:` is the overloaded abbrev (position/type) — it dispatches ONLY the static keywords above.
+  // `[…]`/`$var`/globals are ambiguous (position? type? image?) → emit nothing; use the full
+  // `list-style-position:` / `list-style-type:` / `list-style-image:` (resp. `list-image:`) prefixes.
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:` (full name only — no abbrev). W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
