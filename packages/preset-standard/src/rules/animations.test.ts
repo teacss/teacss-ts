@@ -18,6 +18,14 @@ describe("animate (named theme animations, on-demand @keyframes)", () => {
   assertRule("animate:bogus", "");
 });
 
+describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {
+  // emits ONLY the @keyframes block (no animation shorthand) — pairs with a custom `animation:[…]`.
+  assertRule("keyframes:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}");
+  assertRule("keyframes:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}");
+  // unknown name emits nothing.
+  assertRule("keyframes:bogus", "");
+});
+
 describe("animation (shorthand) / animation-name", () => {
   // shorthand: `none` keyword, a bare keyframes name, arbitrary shorthand, `$var`.
   assertRule("animation:none", ".animation\\:none{animation:none;}");

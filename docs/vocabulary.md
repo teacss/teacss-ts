@@ -659,6 +659,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `animate:spin` / `pulse` / `bounce` / `ping` … / `none` | `animation: <name> <dur> <timing> <count>` + 按需 `@keyframes <name>{…}` | 命名动画:从 `theme.animation`(keyframes/durations/timingFns/counts/properties)组装简写,**只在用到时**发出对应 `@keyframes`(自动去重);duration 缺省 → `1s`;未知名 → 空 |
+| `keyframes:spin` / `pulse` … | 仅 `@keyframes <name>{…}`(无选择器规则) | 按需独立发出 theme keyframes(不带简写);配合自定义 `animation:[…]` 用;未知名 → 空 |
 | `animation:none` / `spin` / `[…]` | `animation: <值>` | 原始简写转义(任意 custom-ident / 任意值) |
 | `animation-name:spin` | `animation-name: spin` | |
 | `animation-duration:1s` / `[2000ms]` | `animation-duration: <值>` | time handler(无 theme 档)|

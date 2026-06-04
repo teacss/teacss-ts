@@ -30,6 +30,17 @@ export const animations: Rule<Theme>[] = [
     },
     { autocomplete: "animate:$animation.keyframes" },
   ],
+  // keyframes:<name> — emit ONLY the `@keyframes <name>{…}` block (no animation shorthand),
+  // on-demand from the theme. Pairs with a custom `animation:[…]` shorthand when you want to
+  // control the timing yourself but still have the named keyframes generated.
+  [
+    /^keyframes:(.+)$/,
+    ([, name], { theme }: RuleContext<Theme>): string | undefined => {
+      const body = theme.animation?.keyframes?.[name];
+      return body != null ? `@keyframes ${name}${body}` : undefined;
+    },
+    { autocomplete: "keyframes:$animation.keyframes" },
+  ],
 
   ["animation:none", { animation: "none" }],
   [/^animation:(.+)$/, ([, v]) => ({ animation: h.bracket.cssvar(v) ?? v })],
