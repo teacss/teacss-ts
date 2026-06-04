@@ -122,7 +122,8 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: ["outline:<num>", "outline:(solid|dashed|dotted|double)", "outline:$colors"] },
   ],
 
-  // ── divide (child borders, x/y with reverse) ───────────────────────────────
+  // ── divide (child borders, x/y) — `divide-x:`/`divide-y:` overloaded like border-<dir>: ───────
+  // all-edges escapes: divide-color: / divide-style: (apply to every edge of the non-last children).
   [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$colors" }],
   [
     /^divide-style:(.+)$/,
@@ -132,24 +133,52 @@ export const borders: Rule<Theme>[] = [
     }) as never,
     { autocomplete: "divide-style:(solid|dashed|dotted|double)" },
   ],
-  // bare `divide-x` / `divide-y` → 1px between children; `divide-(x|y):<width>` for an explicit width.
-  [/^divide-([xy])$/, (([, axis]: string[], { symbols }: RuleContext<Theme>) => divideAxis(axis, "1px", symbols.selector)) as never, { autocomplete: ["divide-(x|y)"] }],
+  // axis width escape — `divide-x-width:`/`divide-y-width:` (px / arbitrary / $var / global).
   [
-    /^divide-([xy]):(.+)$/,
+    /^divide-([xy])-width:(.+)$/,
     (([, axis, s]: string[], { symbols }: RuleContext<Theme>) => {
-      let v = h.bracket.cssvar.px(s);
+      let v = h.bracket.cssvar.global.px(s);
       if (v === "0") v = "0px";
       if (v == null) return;
-      return divideAxis(axis, v, symbols.selector);
+      return divideWidth(axis, v, symbols.selector);
     }) as never,
-    { autocomplete: ["divide-(x|y):<num>"] },
+    { autocomplete: ["divide-(x|y)-width:<num>"] },
   ],
+  // bare `divide-x` / `divide-y` → 1px between children.
+  [/^divide-([xy])$/, (([, axis]: string[], { symbols }: RuleContext<Theme>) => divideWidth(axis, "1px", symbols.selector)) as never, { autocomplete: ["divide-(x|y)"] }],
+  // overloaded `divide-x:`/`divide-y:` — definite width / style / color on the axis edges (mirrors border-<dir>:).
+  // Ambiguous ($x/[…]/globals) → nothing; use divide-(x|y)-width: / divide-color: / divide-style:.
+  [/^divide-([xy]):(.+)$/, (([, axis, v]: string[], ctx: RuleContext<Theme>) => divideShorthand(axis, v, ctx)) as never, { autocomplete: ["divide-(x|y):<num>", "divide-(x|y):(solid|dashed)", "divide-(x|y):$colors"] }],
 ];
 
-/** `divide-x`/`divide-y`: set the inner edges' border-width on all but the last child. */
-function divideAxis(axis: string, v: string | number, selector: PropertyKey) {
-  const sides = axis === "x" ? ["-left", "-right"] : ["-top", "-bottom"];
-  return { [selector]: notLastChildSelector, ...Object.fromEntries(sides.map((side) => [`border${side}-width`, v])) };
+/** Axis edges for a divide axis: x → left/right, y → top/bottom. */
+const divideSides = (axis: string): string[] => (axis === "x" ? ["-left", "-right"] : ["-top", "-bottom"]);
+
+/** divide width: set the inner axis edges' border-width on all but the last child. */
+function divideWidth(axis: string, v: string | number, selector: PropertyKey) {
+  return { [selector]: notLastChildSelector, ...Object.fromEntries(divideSides(axis).map((side) => [`border${side}-width`, v])) };
+}
+
+/** `divide-x:`/`divide-y:` overloaded dispatch — definite width / style / color on the axis edges. */
+function divideShorthand(axis: string, v: string, ctx: RuleContext<Theme>) {
+  if (isAmbiguous(v)) return undefined;
+  let w = h.px(v);
+  if (w != null) {
+    if (w === "0") w = "0px";
+    return divideWidth(axis, w, ctx.symbols.selector);
+  }
+  if ((constants.borderStyleValues as readonly string[]).includes(v)) {
+    return { [ctx.symbols.selector]: notLastChildSelector, ...Object.fromEntries(divideSides(axis).map((side) => [`border${side}-style`, v])) };
+  }
+  if (isDefiniteColor(v, ctx.theme)) {
+    const out: Record<string, string> = {};
+    for (const side of divideSides(axis)) {
+      const r = colorHandler(`border${side}-color`)(["", v] as unknown as RegExpMatchArray, ctx) as Record<string, string> | undefined;
+      if (r) Object.assign(out, r);
+    }
+    return Object.keys(out).length ? { [ctx.symbols.selector]: notLastChildSelector, ...out } : undefined;
+  }
+  return undefined;
 }
 
 // Apply a color to one-or-more border-direction color properties.
