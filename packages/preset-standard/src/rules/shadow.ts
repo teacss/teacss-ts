@@ -51,7 +51,9 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
     // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN% (Tailwind-style).
     const op = colorVar ? d.match(/^(.+)\/(\d{1,3})$/) : null;
     if (op && colorVar && colorProp && scale?.[op[1]]) {
-      return [{ [layerVar as string]: `var(--${scaleKey}-${op[1]})`, "box-shadow": BOX_SHADOW, [colorVar]: `color-mix(in oklab, #000 ${Math.min(100, Number(op[2]))}%, transparent)` }, colorProp];
+      const themedOp = `var(--${scaleKey}-${op[1]})`;
+      const base = layerVar ? { [layerVar]: themedOp, "box-shadow": BOX_SHADOW } : { [prop]: themedOp };
+      return [{ ...base, [colorVar]: `color-mix(in oklab, #000 ${Math.min(100, Number(op[2]))}%, transparent)` }, colorProp];
     }
     const themed = scale?.[d] ? `var(--${scaleKey}-${d})` : undefined;
     let css: CSSObject | undefined;
@@ -74,8 +76,8 @@ export const shadows: Rule<Theme>[] = [
   [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
   [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:$colors"] }],
 
-  // ── text-shadow (own property, not composed) ───────────────────────────────
-  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, null), { autocomplete: ["text-shadow:$text-shadow"] }],
+  // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
+  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:$colors"] }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
   // The ring sits outside an optional offset gap; box-shadow composes the offset

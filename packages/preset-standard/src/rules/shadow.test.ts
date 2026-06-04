@@ -50,6 +50,10 @@ describe("text-shadow (own property, not composed) — themed key → var(--text
   assertRule("text-shadow:[0_1px_2px_red]", ".text-shadow\\:\\[0_1px_2px_red\\]{text-shadow:0 1px 2px red;}");
   assertRule("text-shadow:$x", ".text-shadow\\:\\$x{text-shadow:var(--x);}");
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
+  // color → its own --T-text-shadow-color; `/NN` opacity modifier (themed size + dimmed default)
+  assertRule("text-shadow:red-09", ".text-shadow\\:red-09{--T-text-shadow-color:var(--color-red-09);}");
+  assertRule("text-shadow:red-09/50", ".text-shadow\\:red-09\\/50{--T-text-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("text-shadow:2x/30", ".text-shadow\\:2x\\/30{text-shadow:var(--text-shadow-2x);--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);}");
 });
 
 describe("ring (composed --T-ring-shadow layer)", () => {
@@ -77,12 +81,14 @@ describe("box-shadow composition — layers stack, no overwrite", () => {
 describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {
   // --T-shadow-color / --T-ring-color are registered (universal, no initial) so a parent's
   // color doesn't inherit into a child's shadow/ring; the layers' inline fallbacks still apply.
-  it("registers --T-shadow-color / --T-inset-shadow-color / --T-ring-color with inherits:false", async () => {
+  it("registers --T-shadow-color / --T-inset-shadow-color / --T-text-shadow-color / --T-ring-color with inherits:false", async () => {
     const shadow = (await tester.properties("shadow:2x")) ?? "";
     const inset = (await tester.properties("inset-shadow:2x")) ?? "";
+    const text = (await tester.properties("text-shadow:2x")) ?? "";
     const ring = (await tester.properties("ring:2")) ?? "";
     expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
     expect(inset).toContain('@property --T-inset-shadow-color{syntax:"*";inherits:false;}');
+    expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');
     expect(ring).toContain('@property --T-ring-color{syntax:"*";inherits:false;}');
   });
 });
