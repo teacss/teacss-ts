@@ -19,8 +19,9 @@ export const tables: Rule<Theme>[] = [
   // Full name only — no `table:` abbrev (it isn't a CSS property and reads as a `table` shorthand).
   ...makeStaticRules("table-layout", constants.tableLayoutValues),
   [/^table-layout:(.+)$/, ([, s]) => ({ "table-layout": h.bracket.cssvar.global(s) }), { autocomplete: "table-layout:[]" }],
-  ...makeStaticRules(["caption-side", "caption"], constants.captionSideValues),
-  [/^(?:caption-side|caption):(.+)$/, ([, s]) => ({ "caption-side": h.bracket.cssvar.global(s) }), { autocomplete: "caption-side:[]" }],
+  // Full name only — no `caption:` abbrev (reads as a `caption` shorthand, not a CSS property).
+  ...makeStaticRules("caption-side", constants.captionSideValues),
+  [/^caption-side:(.+)$/, ([, s]) => ({ "caption-side": h.bracket.cssvar.global(s) }), { autocomplete: "caption-side:[]" }],
   // `cells-empty:` (not `empty-cells:`) — the `empty` token is consumed by the `:empty` pseudo variant,
   // so the full CSS name can't be a prefix; `cells-empty:` is the canonical prefix for `empty-cells`.
   ...makeStaticRules("cells-empty", constants.emptyCellsValues, { property: "empty-cells" }),

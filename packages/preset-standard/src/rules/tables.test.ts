@@ -24,17 +24,19 @@ describe("table-layout (full name only — no `table:` abbrev)", () => {
   assertRule("table:$x", "");
 });
 
-describe("caption-side (caption)", () => {
+describe("caption-side (full name only — no `caption:` abbrev)", () => {
   assertRule("caption-side:top", ".caption-side\\:top{caption-side:top;}");
   assertRule("caption-side:bottom", ".caption-side\\:bottom{caption-side:bottom;}");
-  assertRule("caption:bottom", ".caption\\:bottom{caption-side:bottom;}");
   // logical values
-  assertRule("caption:inline-start", ".caption\\:inline-start{caption-side:inline-start;}");
+  assertRule("caption-side:inline-start", ".caption-side\\:inline-start{caption-side:inline-start;}");
   assertRule("caption-side:inline-end", ".caption-side\\:inline-end{caption-side:inline-end;}");
   // arbitrary / $var fallback
   assertRule("caption-side:[top]", ".caption-side\\:\\[top\\]{caption-side:top;}");
-  assertRule("caption:$x", ".caption\\:\\$x{caption-side:var(--x);}");
-  assertRule("caption:foo", "");
+  assertRule("caption-side:$x", ".caption-side\\:\\$x{caption-side:var(--x);}");
+  assertRule("caption-side:foo", "");
+  // `caption:` is intentionally NOT a prefix (would read as a `caption` shorthand, not a CSS property)
+  assertRule("caption:bottom", "");
+  assertRule("caption:$x", "");
 });
 
 describe("empty-cells (cells-empty:)", () => {
@@ -67,7 +69,7 @@ describe("border-spacing (bsp, x/y axes)", () => {
 describe("W3C: global keywords", () => {
   assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
   assertRule("table-layout:inherit", ".table-layout\\:inherit{table-layout:inherit;}");
-  assertRule("caption:initial", ".caption\\:initial{caption-side:initial;}");
+  assertRule("caption-side:initial", ".caption-side\\:initial{caption-side:initial;}");
   assertRule("cells-empty:revert", ".cells-empty\\:revert{empty-cells:revert;}");
   assertRule("border-spacing:inherit", ".border-spacing\\:inherit{--T-bsp-x:inherit;--T-bsp-y:inherit;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
 });
