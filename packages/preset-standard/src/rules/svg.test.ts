@@ -11,8 +11,13 @@ describe("fill (<paint>: none / color / url / global)", () => {
   assertRule("fill:[#abc]", ".fill\\:\\[\\#abc\\]{fill:#abc;}");
   assertRule("fill:$x", ".fill\\:\\$x{fill:var(--x);}");
   assertRule("fill:red-09/50", ".fill\\:red-09\\/50{fill:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
-  // arbitrary paint (url) + global keyword
+  // arbitrary paint: url, and url with a color fallback (`<url> [none | <color>]?`)
   assertRule("fill:[url(#g)]", ".fill\\:\\[url\\(\\#g\\)\\]{fill:url(#g);}");
+  assertRule("fill:[url(#g)_red]", ".fill\\:\\[url\\(\\#g\\)_red\\]{fill:url(#g) red;}");
+  // SVG2 context paint keywords (passed through verbatim)
+  assertRule("fill:context-fill", ".fill\\:context-fill{fill:context-fill;}");
+  assertRule("fill:context-stroke", ".fill\\:context-stroke{fill:context-stroke;}");
+  // global keyword
   assertRule("fill:inherit", ".fill\\:inherit{fill:inherit;}");
 });
 
