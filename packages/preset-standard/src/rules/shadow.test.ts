@@ -65,12 +65,31 @@ describe("ring (composed --T-ring-shadow layer)", () => {
   assertRule("ring:$x", `.ring\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
-describe("inset-ring / ring-color / ring-offset / ring-offset-color", () => {
+describe("inset-ring (composed --T-inset-ring-shadow layer)", () => {
   assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   assertRule("inset-ring:2", `.inset-ring\\:2{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring:[3px]", `.inset-ring\\:\\[3px\\]{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring:$x", `.inset-ring\\:\\$x{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+});
+
+describe("ring-color — full color grammar (--T-ring-color)", () => {
   assertRule("ring-color:blue-09", ".ring-color\\:blue-09{--T-ring-color:var(--color-blue-09);}");
+  assertRule("ring-color:red", ".ring-color\\:red{--T-ring-color:red;}");
+  assertRule("ring-color:current", ".ring-color\\:current{--T-ring-color:currentColor;}");
+  assertRule("ring-color:[#abc]", ".ring-color\\:\\[\\#abc\\]{--T-ring-color:#abc;}");
+  assertRule("ring-color:$x", ".ring-color\\:\\$x{--T-ring-color:var(--x);}");
+  assertRule("ring-color:red-09/50", ".ring-color\\:red-09\\/50{--T-ring-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+});
+
+describe("ring-offset (width) / ring-offset-color", () => {
+  // ring-offset: bare number → px, arbitrary, $var
   assertRule("ring-offset:2", ".ring-offset\\:2{--T-ring-offset-width:2px;}");
+  assertRule("ring-offset:[3px]", ".ring-offset\\:\\[3px\\]{--T-ring-offset-width:3px;}");
+  assertRule("ring-offset:$x", ".ring-offset\\:\\$x{--T-ring-offset-width:var(--x);}");
+  // ring-offset-color: full color grammar
   assertRule("ring-offset-color:red-09", ".ring-offset-color\\:red-09{--T-ring-offset-color:var(--color-red-09);}");
+  assertRule("ring-offset-color:current", ".ring-offset-color\\:current{--T-ring-offset-color:currentColor;}");
+  assertRule("ring-offset-color:$x", ".ring-offset-color\\:\\$x{--T-ring-offset-color:var(--x);}");
 });
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
