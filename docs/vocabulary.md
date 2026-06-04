@@ -672,10 +672,10 @@
 | `stroke:$x` / `[…]` / 全局 | —(空) | **重载(宽度 vs 描边色)歧义** → 空,用 `stroke-width:` / `stroke-color:` |
 | `stroke-color:red-09` / `$x` / `[#abc]` / `[url(#g)]` | `stroke: <paint>` | 描边色显式逃生口(整套颜色语法 + url) |
 | `stroke-width:2` / `[2px]` / `$x` | `stroke-width: <值>` | 描边宽度显式(数值/长度/`$var`/全局) |
-| `stroke-dasharray:4` / `stroke-array:4` / `:none` / `[4_2]` / `$x` | `stroke-dasharray: <值>` | 标准全名 + `stroke-array` 简写;数值/列表/`none`/`[…]`/`$var`/全局 |
-| `stroke-dashoffset:2` / `stroke-offset:2` / `[2px]` | `stroke-dashoffset: <值>` | 标准全名 + `stroke-offset` 简写;长度/数值/`[…]`/`$var`/全局 |
-| `stroke-linecap:round` / `stroke-cap:auto` / `square` / `[…]` / `$x` | `stroke-linecap: <值>` | 标准全名 + `stroke-cap` 简写;`auto`→`butt`;枚举 + `[…]`/`$var`/全局 |
-| `stroke-linejoin:bevel` / `stroke-join:auto` / `clip` / `[…]` / `$x` | `stroke-linejoin: <值>` | 标准全名 + `stroke-join` 简写;`auto`→`miter`、`clip`→`miter-clip`;枚举 + `[…]`/`$var`/全局 |
+| `stroke-dasharray:4` / `:none` / `[4_2]` / `$x` | `stroke-dasharray: <值>` | 标准名;数值/列表/`none`/`[…]`/`$var`/全局 |
+| `stroke-dashoffset:2` / `[2px]` | `stroke-dashoffset: <值>` | 标准名;长度/数值/`[…]`/`$var`/全局 |
+| `stroke-linecap:butt` / `round` / `square` / `[…]` / `$x` | `stroke-linecap: <值>` | 标准名 + 标准枚举(`butt`/`round`/`square`)+ `[…]`/`$var`/全局 |
+| `stroke-linejoin:miter` / `round` / `bevel` / `arcs` / `miter-clip` / `[…]` / `$x` | `stroke-linejoin: <值>` | 标准名 + 标准枚举 + `[…]`/`$var`/全局 |
 
 ## Variables
 

@@ -227,8 +227,9 @@ export const fontSmoothingValues = ["antialiased", "subpixel-antialiased"] as co
 export const strokeWidthValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeArrayValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 export const strokeOffsetValues = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
-export const strokeLinecapValues = ["butt", "round", "square", "auto", ...globalKeywords] as const;
-export const strokeLinejoinValues = ["miter", "round", "bevel", "clip", "arcs", "auto", "miter-clip", ...globalKeywords] as const;
+// W3C standard values only (no non-standard `auto`/`clip` aliases).
+export const strokeLinecapValues = ["butt", "round", "square", ...globalKeywords] as const;
+export const strokeLinejoinValues = ["miter", "round", "bevel", "arcs", "miter-clip", ...globalKeywords] as const;
 
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
