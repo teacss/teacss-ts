@@ -11,8 +11,21 @@ describe("transition", () => {
 });
 
 describe("transition-behavior", () => {
+  // two keywords: `normal`, and `discrete` → canonical `allow-discrete` (valueMap).
   assertRule("transition-behavior:normal", ".transition-behavior\\:normal{transition-behavior:normal;}");
   assertRule("transition-behavior:discrete", ".transition-behavior\\:discrete{transition-behavior:allow-discrete;}");
+  // every CSS-wide global keyword.
+  assertRule("transition-behavior:inherit", ".transition-behavior\\:inherit{transition-behavior:inherit;}");
+  assertRule("transition-behavior:initial", ".transition-behavior\\:initial{transition-behavior:initial;}");
+  assertRule("transition-behavior:revert", ".transition-behavior\\:revert{transition-behavior:revert;}");
+  assertRule("transition-behavior:revert-layer", ".transition-behavior\\:revert-layer{transition-behavior:revert-layer;}");
+  assertRule("transition-behavior:unset", ".transition-behavior\\:unset{transition-behavior:unset;}");
+  // only the short keywords map: the canonical `allow-discrete`, arbitrary/`$var`, junk, and bare emit nothing.
+  assertRule("transition-behavior:allow-discrete", "");
+  assertRule("transition-behavior:[allow-discrete]", "");
+  assertRule("transition-behavior:$x", "");
+  assertRule("transition-behavior:foo", "");
+  assertRule("transition-behavior", "");
 });
 
 describe("transition-property", () => {
@@ -53,5 +66,4 @@ describe("duration theme scale", () => {
 describe("W3C: global keywords", () => {
   assertRule("duration:inherit", ".duration\\:inherit{transition-duration:inherit;}");
   assertRule("delay:inherit", ".delay\\:inherit{transition-delay:inherit;}");
-  assertRule("transition-behavior:inherit", ".transition-behavior\\:inherit{transition-behavior:inherit;}");
 });
