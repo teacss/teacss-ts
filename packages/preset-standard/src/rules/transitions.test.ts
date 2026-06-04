@@ -83,11 +83,30 @@ describe("transition-duration", () => {
   assertRule("duration", "");
 });
 
-describe("transition-delay (full name + abbrev)", () => {
+describe("transition-delay", () => {
+  // time handler (no theme scale); full name and `delay:` abbrev resolve identically.
   assertRule("delay:100", ".delay\\:100{transition-delay:100ms;}");
+  assertRule("delay:150", ".delay\\:150{transition-delay:150ms;}");
+  assertRule("transition-delay:100", ".transition-delay\\:100{transition-delay:100ms;}");
+  // bare `0` → 0s; bare number → ms (negatives emitted verbatim).
+  assertRule("delay:0", ".delay\\:0{transition-delay:0s;}");
+  assertRule("delay:-100", ".delay\\:-100{transition-delay:-100ms;}");
+  // arbitrary value (unit kept) and `$var`.
   assertRule("delay:[0.5s]", ".delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
+  assertRule("delay:[2s]", ".delay\\:\\[2s\\]{transition-delay:2s;}");
+  assertRule("delay:.5s", ".delay\\:\\.5s{transition-delay:0.5s;}");
+  assertRule("delay:$x", ".delay\\:\\$x{transition-delay:var(--x);}");
   assertRule("transition-delay:[0.5s]", ".transition-delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
+  // every CSS-wide global keyword.
   assertRule("delay:inherit", ".delay\\:inherit{transition-delay:inherit;}");
+  assertRule("delay:initial", ".delay\\:initial{transition-delay:initial;}");
+  assertRule("delay:revert", ".delay\\:revert{transition-delay:revert;}");
+  assertRule("delay:revert-layer", ".delay\\:revert-layer{transition-delay:revert-layer;}");
+  assertRule("delay:unset", ".delay\\:unset{transition-delay:unset;}");
+  // no theme scale (`none` is not a value — use `delay:0`); junk / bare emit nothing.
+  assertRule("delay:none", "");
+  assertRule("delay:foo", "");
+  assertRule("delay", "");
 });
 
 describe("timing-function (full name + timing: abbrev)", () => {
