@@ -29,11 +29,30 @@ describe("transition-behavior", () => {
 });
 
 describe("transition-property", () => {
-  assertRule("property:transform", ".property\\:transform{transition-property:transform, translate, scale, rotate;}");
-  assertRule("property:[width,height]", ".property\\:\\[width\\,height\\]{transition-property:width,height;}");
-  // full name
+  // keyword shortcuts → their animated property list (full name only — no `property:` abbrev).
+  assertRule("transition-property:none", ".transition-property\\:none{transition-property:none;}");
+  assertRule("transition-property:all", ".transition-property\\:all{transition-property:all;}");
   assertRule("transition-property:colors", ".transition-property\\:colors{transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;}");
+  assertRule("transition-property:opacity", ".transition-property\\:opacity{transition-property:opacity;}");
+  assertRule("transition-property:shadow", ".transition-property\\:shadow{transition-property:box-shadow;}");
+  assertRule("transition-property:transform", ".transition-property\\:transform{transition-property:transform, translate, scale, rotate;}");
+  // arbitrary list / single / `$var`.
+  assertRule("transition-property:[width,height]", ".transition-property\\:\\[width\\,height\\]{transition-property:width,height;}");
   assertRule("transition-property:[width]", ".transition-property\\:\\[width\\]{transition-property:width;}");
+  assertRule("transition-property:$x", ".transition-property\\:\\$x{transition-property:var(--x);}");
+  // every CSS-wide global keyword.
+  assertRule("transition-property:inherit", ".transition-property\\:inherit{transition-property:inherit;}");
+  assertRule("transition-property:initial", ".transition-property\\:initial{transition-property:initial;}");
+  assertRule("transition-property:revert", ".transition-property\\:revert{transition-property:revert;}");
+  assertRule("transition-property:revert-layer", ".transition-property\\:revert-layer{transition-property:revert-layer;}");
+  assertRule("transition-property:unset", ".transition-property\\:unset{transition-property:unset;}");
+  // a bare non-keyword property name must be bracketed; junk + bare emit nothing.
+  assertRule("transition-property:width", "");
+  assertRule("transition-property:foo", "");
+  assertRule("transition-property", "");
+  // the `property:` abbrev is removed.
+  assertRule("property:transform", "");
+  assertRule("property:all", "");
 });
 
 describe("duration / delay (full name + abbrev)", () => {

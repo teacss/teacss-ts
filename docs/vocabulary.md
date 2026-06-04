@@ -647,7 +647,7 @@
 | `transition:colors` / `opacity` / `shadow` / `transform` / `none` | `transition-property: <列表>` + 默认 timing/duration | 关键字映射(`colors` → 色相关属性列表等) |
 | `transition:[width]` | `transition-property: width` | 任意 property |
 | `transition-behavior:normal` / `discrete` | `transition-behavior: <值>` | `discrete` → `allow-discrete` |
-| `transition-property:transform` / `property:transform` / `[width,height]` | `transition-property: <值>` | 全名 + `property:` 简写;关键字 / 任意值 / 全局 |
+| `transition-property:transform` / `none` / `all` / `colors` / `opacity` / `shadow` / `[width,height]` | `transition-property: <值>` | 仅全名(无 `property:` 简写);关键字映射 / 任意值 / `$var` / 全局;裸非关键字须加括号 |
 | `transition-duration:150` / `duration:150` / `none` / `[2s]` | `transition-duration: <值>` | 全名 + `duration:` 简写;`theme.duration`(`none` → `0s`),否则 time(`150` → `150ms`)/ 全局 |
 | `transition-delay:100` / `delay:100` / `[0.5s]` | `transition-delay: <值>` | 全名 + `delay:` 简写 |
 | `transition-timing-function:ease-in` / `timing:ease-in` / `tooltip` / `linear` / `[cubic-bezier(...)]` | `transition-timing-function: <值>` | 全名 + `timing:` 简写;`theme.timing` 缓动曲线 → 关键字 → 任意值 |

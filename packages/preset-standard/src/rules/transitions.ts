@@ -36,8 +36,8 @@ export const transitions: Rule<Theme>[] = [
   ],
   // transition-behavior
   ...makeStaticRules("transition-behavior", constants.transitionBehaviorValues, { valueMap: { discrete: "allow-discrete" } }),
-  // transition-property (full name + `property:` abbrev)
-  [/^(?:transition-property|property):(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],
+  // transition-property (full name only — no `property:` abbrev)
+  [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],
 
   // duration / delay (theme scale → time handler) — full name + abbrev
   [/^(?:transition-duration|duration):(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "transition-duration": theme.duration?.[d] ?? h.bracket.cssvar.global.time(d) }), { autocomplete: "duration:$duration" }],
