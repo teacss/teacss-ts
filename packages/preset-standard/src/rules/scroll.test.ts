@@ -4,11 +4,13 @@ import { assertRule } from "../testers";
 describe("scroll-behavior", () => {
   assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
   assertRule("scroll-behavior:smooth", ".scroll-behavior\\:smooth{scroll-behavior:smooth;}");
-  assertRule("scroll-behavior:instant", ".scroll-behavior\\:instant{scroll-behavior:instant;}");
   assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
+  // `instant` is a JS scrollIntoView value, NOT a CSS scroll-behavior keyword → nothing
+  assertRule("scroll-behavior:instant", "");
   // shorthand
   assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
   // fallback
+  assertRule("scroll-behavior:[smooth]", ".scroll-behavior\\:\\[smooth\\]{scroll-behavior:smooth;}");
   assertRule("scroll-behavior:$x", ".scroll-behavior\\:\\$x{scroll-behavior:var(--x);}");
 });
 
@@ -23,8 +25,12 @@ describe("overscroll-behavior", () => {
   assertRule("overscroll-y:auto", ".overscroll-y\\:auto{overscroll-behavior-y:auto;}");
   assertRule("overscroll-behavior-x:contain", ".overscroll-behavior-x\\:contain{overscroll-behavior-x:contain;}");
   assertRule("overscroll-behavior-y:none", ".overscroll-behavior-y\\:none{overscroll-behavior-y:none;}");
-  // fallback
+  // fallback (shorthand + axes)
   assertRule("overscroll-behavior:$x", ".overscroll-behavior\\:\\$x{overscroll-behavior:var(--x);}");
+  assertRule("overscroll-x:$x", ".overscroll-x\\:\\$x{overscroll-behavior-x:var(--x);}");
+  assertRule("overscroll-behavior-y:[contain]", ".overscroll-behavior-y\\:\\[contain\\]{overscroll-behavior-y:contain;}");
+  // axis globals
+  assertRule("overscroll-x:inherit", ".overscroll-x\\:inherit{overscroll-behavior-x:inherit;}");
 });
 
 describe("scroll-snap-type", () => {
@@ -49,6 +55,10 @@ describe("scroll-snap-align", () => {
   assertRule("scroll-snap-align:inherit", ".scroll-snap-align\\:inherit{scroll-snap-align:inherit;}");
   // shorthand
   assertRule("snap-align:center", ".snap-align\\:center{scroll-snap-align:center;}");
+  // fallback — incl. two-value (block inline) via arbitrary
+  assertRule("scroll-snap-align:$x", ".scroll-snap-align\\:\\$x{scroll-snap-align:var(--x);}");
+  assertRule("scroll-snap-align:[start_end]", ".scroll-snap-align\\:\\[start_end\\]{scroll-snap-align:start end;}");
+  assertRule("snap-align:$x", ".snap-align\\:\\$x{scroll-snap-align:var(--x);}");
 });
 
 describe("scroll-snap-stop", () => {
@@ -57,6 +67,9 @@ describe("scroll-snap-stop", () => {
   assertRule("scroll-snap-stop:inherit", ".scroll-snap-stop\\:inherit{scroll-snap-stop:inherit;}");
   // shorthand
   assertRule("snap-stop:always", ".snap-stop\\:always{scroll-snap-stop:always;}");
+  // fallback
+  assertRule("scroll-snap-stop:$x", ".scroll-snap-stop\\:\\$x{scroll-snap-stop:var(--x);}");
+  assertRule("snap-stop:[always]", ".snap-stop\\:\\[always\\]{scroll-snap-stop:always;}");
 });
 
 describe("scroll-margin", () => {
@@ -114,9 +127,18 @@ describe("scrollbar", () => {
   assertRule("scrollbar-gutter:stable", ".scrollbar-gutter\\:stable{scrollbar-gutter:stable;}");
   assertRule("scrollbar-gutter:both-edges", ".scrollbar-gutter\\:both-edges{scrollbar-gutter:stable both-edges;}");
   assertRule("scrollbar-color:red-09", ".scrollbar-color\\:red-09{scrollbar-color:var(--color-red-09);}");
+  // scrollbar-color: auto + two-color (thumb track) via arbitrary, + $var
+  assertRule("scrollbar-color:auto", ".scrollbar-color\\:auto{scrollbar-color:auto;}");
+  assertRule("scrollbar-color:[red_blue]", ".scrollbar-color\\:\\[red_blue\\]{scrollbar-color:red blue;}");
+  assertRule("scrollbar-color:$x", ".scrollbar-color\\:\\$x{scrollbar-color:var(--x);}");
+  // scrollbar-width / scrollbar-gutter fallbacks
+  assertRule("scrollbar-width:$x", ".scrollbar-width\\:\\$x{scrollbar-width:var(--x);}");
+  assertRule("scrollbar-gutter:[stable]", ".scrollbar-gutter\\:\\[stable\\]{scrollbar-gutter:stable;}");
 });
 
 describe("W3C: scrollbar global keywords", () => {
   assertRule("scrollbar-width:inherit", ".scrollbar-width\\:inherit{scrollbar-width:inherit;}");
   assertRule("scrollbar-gutter:inherit", ".scrollbar-gutter\\:inherit{scrollbar-gutter:inherit;}");
+  assertRule("scroll-snap-type:inherit", ".scroll-snap-type\\:inherit{scroll-snap-type:inherit;}");
+  assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");
 });
