@@ -3,7 +3,6 @@ import { assertRule } from "../testers";
 
 describe("line-height (line-height / line-h)", () => {
   // theme key → var; none → 1; normal → normal; bare number unitless; length/%/[…]/$var/global — both prefixes
-  assertRule("line-height:tight", ".line-height\\:tight{line-height:var(--line-height-tight);}");
   assertRule("line-height:none", ".line-height\\:none{line-height:1;}");
   assertRule("line-height:normal", ".line-height\\:normal{line-height:normal;}");
   assertRule("line-height:1x", ".line-height\\:1x{line-height:var(--line-height-1x);}");
@@ -13,7 +12,6 @@ describe("line-height (line-height / line-h)", () => {
   assertRule("line-height:[1.4]", ".line-height\\:\\[1\\.4\\]{line-height:1.4;}");
   assertRule("line-height:$x", ".line-height\\:\\$x{line-height:var(--x);}");
   assertRule("line-height:inherit", ".line-height\\:inherit{line-height:inherit;}");
-  assertRule("line-h:tight", ".line-h\\:tight{line-height:var(--line-height-tight);}");
   assertRule("line-h:none", ".line-h\\:none{line-height:1;}");
   assertRule("line-h:normal", ".line-h\\:normal{line-height:normal;}");
   assertRule("line-h:1x", ".line-h\\:1x{line-height:var(--line-height-1x);}");

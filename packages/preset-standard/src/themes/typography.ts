@@ -44,12 +44,6 @@ export const lineHeight = {
   "7x": "2.25rem",
   "8x": "2.5rem",
   "9x": "3.75rem",
-  tight: "1.25",
-  dense: "1.375",
-  basic: "1.5",
-  loose: "1.625",
-  spacy: "1.75",
-  roomy: "2",
 } satisfies Record<string, string>;
 
 export const letterSpacing = {
