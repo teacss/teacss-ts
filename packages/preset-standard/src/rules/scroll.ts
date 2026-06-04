@@ -1,7 +1,7 @@
 import type { CSSObject, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, directionSize, h, makeStaticRules, resolveColor, splitOpacity } from "../helpers";
+import { colorHandler, directionSize, h, isDefiniteColor, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -19,17 +19,6 @@ import type { Theme } from "../types";
  */
 
 const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
-
-// `scrollbar:`-dispatch — is the value a *definite* color? hex / color-function / `current` /
-// a resolved palette `name-NN` / a CSS <named-color>. Non-color idents (`stable`, `foobar`) and
-// width keywords are deliberately excluded so they don't leak into scrollbar-color.
-function isDefiniteColor(v: string, theme: Theme): boolean {
-  const [colorPart] = splitOpacity(v);
-  if (colorPart[0] === "#" || colorPart.includes("(") || colorPart === "current") return true;
-  if (constants.cssNamedColors.has(colorPart.toLowerCase())) return true;
-  const resolved = resolveColor(colorPart, theme);
-  return typeof resolved === "string" && resolved.startsWith("var(--color-");
-}
 
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
