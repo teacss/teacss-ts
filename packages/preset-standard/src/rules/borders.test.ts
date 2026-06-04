@@ -1,7 +1,7 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("border-width (border)", () => {
+describe("border bare width (1px) — full + directional", () => {
   // bare → 1px all sides; directional (physical + logical)
   assertRule("border", ".border{border-width:1px;}");
   // `b` / `b-*` is NOT a border abbrev (too ambiguous) → nothing
@@ -15,17 +15,42 @@ describe("border-width (border)", () => {
   assertRule("border-l", ".border-l{border-left-width:1px;}");
   assertRule("border-s", ".border-s{border-inline-start-width:1px;}");
   assertRule("border-e", ".border-e{border-inline-end-width:1px;}");
-  // value: spacing scale / bare number → px / arbitrary / $var / global; on `border` and directional
+});
+
+describe("border: overloaded shorthand (width / style / color, definite only)", () => {
+  // definite width: bare number → px, spacing scale
   assertRule("border:2", ".border\\:2{border-width:2px;}");
   assertRule("border:1x", ".border\\:1x{border-width:var(--spacing-1x);}");
+  // definite style keyword → border-style
+  assertRule("border:solid", ".border\\:solid{border-style:solid;}");
+  assertRule("border:dashed", ".border\\:dashed{border-style:dashed;}");
+  assertRule("border:dotted", ".border\\:dotted{border-style:dotted;}");
+  assertRule("border:double", ".border\\:double{border-style:double;}");
+  assertRule("border:none", ".border\\:none{border-style:none;}");
+  // definite color → border-color
+  assertRule("border:red", ".border\\:red{border-color:red;}");
+  assertRule("border:red-09", ".border\\:red-09{border-color:var(--color-red-09);}");
+  assertRule("border:#abc", ".border\\:\\#abc{border-color:#abc;}");
+  assertRule("border:current", ".border\\:current{border-color:currentColor;}");
+  assertRule("border:transparent", ".border\\:transparent{border-color:transparent;}");
+  // ambiguous (width vs color vs style) → nothing; use the explicit prefixes
+  assertRule("border:[3px]", "");
+  assertRule("border:$x", "");
+  assertRule("border:inherit", "");
+});
+
+describe("border-width: explicit width escape (full + directional)", () => {
+  assertRule("border-width:2", ".border-width\\:2{border-width:2px;}");
+  assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);}");
+  assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;}");
+  assertRule("border-width:$x", ".border-width\\:\\$x{border-width:var(--x);}");
+  assertRule("border-width:inherit", ".border-width\\:inherit{border-width:inherit;}");
+  // directional width (not overloaded — width incl. $var/[…]/global)
   assertRule("border-t:2", ".border-t\\:2{border-top-width:2px;}");
   assertRule("border-y:2", ".border-y\\:2{border-block-width:2px;}");
   assertRule("border-s:2", ".border-s\\:2{border-inline-start-width:2px;}");
-  assertRule("border:[3px]", ".border\\:\\[3px\\]{border-width:3px;}");
-  assertRule("border:$x", ".border\\:\\$x{border-width:var(--x);}");
-  assertRule("border:inherit", ".border\\:inherit{border-width:inherit;}");
-  // `border:` is the width abbrev (not overloaded) — a color isn't a width → nothing; use border-color:
-  assertRule("border:red", "");
+  assertRule("border-t:$x", ".border-t\\:\\$x{border-top-width:var(--x);}");
+  assertRule("border-x:[2px]", ".border-x\\:\\[2px\\]{border-inline-width:2px;}");
 });
 
 describe("border-color (full + directional, full color grammar)", () => {

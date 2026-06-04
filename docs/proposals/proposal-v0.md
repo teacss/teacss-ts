@@ -196,6 +196,7 @@ rules: [
 - 该原则适用于所有重载前缀,目的是避免"猜错属性"而产生非预期 CSS:与其默认猜一个,不如不输出、强制写清楚。
 - 同理 `ring:` / `inset-ring:`(概念上跨"宽度 / 颜色"两类):缩写只收**明确的裸数字宽度**;`$var`/`[…]`(无法判定宽或色)→ 无输出,改用全称 `ring-length:`/`ring-color:`(resp. `inset-ring-length:`/`inset-ring-color:`)。而 `ring-offset:`(只表宽度、不跨类)无歧义,正常收 `$var`/`[…]`。
 - `shadow:`(阴影值 vs 颜色)、`object:`(fit vs position)、`list-style:`(position vs type)、`stroke:`(SVG 宽度 vs 描边色)同此原则:缩写只分发明确值,歧义走全称(`box-shadow:`/`shadow-color:`、`object-fit:`/`object-position:`、`list-style-*:`、`stroke-width:`/`stroke-color:`)。
+- `border:`(宽度 vs 颜色 vs 风格)同此原则:数字/spacing → `border-width`,风格关键字(`solid`/`dashed`/…)→ `border-style`,明确颜色 → `border-color`;`$var`/`[…]`/全局歧义 → 不分派,用全称 `border-width:`/`border-color:`/`border-style:`(方向式 `border-t:` 等只表宽度、不重载,正常收 `$var`/`[…]`/全局)。
 - `scrollbar:`(滚动条宽度 vs thumb 颜色)同此原则:宽度关键字 `auto`/`thin`/`none` → `scrollbar-width`,明确颜色(hex / 调色板 `name-NN` / 颜色函数 / `current` / CSS 命名色 `red`/`transparent`,可带 `/NN`)→ `scrollbar-color`;非颜色 ident(`gutter` 关键字 `stable`、未知词 `foobar`)、`$var`/`[…]`/全局一律不分派,改用全称 `scrollbar-width:`/`scrollbar-color:`(颜色的 `auto` 用 `scrollbar-color:auto`)。
 
 ## 层级与覆盖
