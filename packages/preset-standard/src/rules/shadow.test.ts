@@ -15,16 +15,26 @@ describe("box-shadow (shadow) — themed key → var(--shadow-<key>), composed",
   // `shadow:<key>/<NN>` — opacity modifier (Tailwind-style): themed size + the default (black) shadow dimmed to NN%
   assertRule("shadow:1x/20", `.shadow\\:1x\\/20{--T-shadow:var(--shadow-1x);${BOX}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
   assertRule("shadow:2x/50", `.shadow\\:2x\\/50{--T-shadow:var(--shadow-2x);${BOX}--T-shadow-color:color-mix(in oklab, #000 50%, transparent);}`);
-  // arbitrary shadow / $var land in the layer var; a CSS-wide keyword applies to box-shadow directly
-  assertRule("shadow:[0_1px_2px_red]", `.shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
-  assertRule("shadow:$x", `.shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
-  assertRule("shadow:inherit", ".shadow\\:inherit{box-shadow:inherit;}");
   // a color value → the shadow color (--T-shadow-color), which the theme-var layers reference (alpha via /NN)
   assertRule("shadow:red-09", ".shadow\\:red-09{--T-shadow-color:var(--color-red-09);}");
   assertRule("shadow:current", ".shadow\\:current{--T-shadow-color:currentColor;}");
   assertRule("shadow:red-09/50", ".shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  // `shadow:` is overloaded (shadow value vs color) → ambiguous `$var`/`[…]`/globals emit nothing; use box-shadow: / shadow-color:
+  assertRule("shadow:[0_1px_2px_red]", "");
+  assertRule("shadow:$x", "");
+  assertRule("shadow:inherit", "");
   // a scale + a color → the (theme-var) scale layers are recolored via --T-shadow-color
   assertRule(["shadow:2x", "shadow:red-09/50"], `.shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.shadow\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}`);
+});
+
+describe("box-shadow: (value escape) / shadow-color: (color escape)", () => {
+  // box-shadow: (full name) takes any box-shadow value, incl. the ambiguous forms shadow: rejects
+  assertRule("box-shadow:[0_1px_2px_red]", `.box-shadow\\:\\[0_1px_2px_red\\]{--T-shadow:0 1px 2px red;${BOX}}`);
+  assertRule("box-shadow:$x", `.box-shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
+  assertRule("box-shadow:inherit", ".box-shadow\\:inherit{box-shadow:inherit;}");
+  // shadow-color: explicit color (full grammar, incl $var/[…])
+  assertRule("shadow-color:$x", ".shadow-color\\:\\$x{--T-shadow-color:var(--x);}");
+  assertRule("shadow-color:red-09/50", ".shadow-color\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
 });
 
 describe("inset-shadow — themed key → var(--inset-shadow-<key>), composed", () => {

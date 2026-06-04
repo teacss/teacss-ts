@@ -54,9 +54,12 @@ function ring(): Rule<Theme>[] {
   ];
 }
 
-function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, colorVar: string | null) {
+function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, colorVar: string | null, guard = false) {
   const colorProp = colorVar ? defineProperty(colorVar) : null;
   return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | (CSSObject | CSSValueInput)[] | undefined => {
+    // `shadow:` is overloaded (shadow value vs color) — the abbrev only dispatches unambiguous values.
+    // `$var` / `[…]` / globals are ambiguous → nothing; use `box-shadow:` (value) / `shadow-color:` (color).
+    if (guard && (d[0] === "$" || d[0] === "[" || GLOBAL_RE.test(d))) return undefined;
     const scale = theme[scaleKey] as Record<string, string[]> | undefined;
     // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN% (Tailwind-style).
     const op = colorVar ? d.match(/^(.+)\/(\d{1,3})$/) : null;
@@ -83,7 +86,11 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
 
 export const shadows: Rule<Theme>[] = [
   // ── box-shadow / inset-shadow (independent layer vars, composed) ───────────
-  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
+  // `shadow:` abbrev — only unambiguous values; `box-shadow:` (full name) is the value escape, `shadow-color:` the color escape.
+  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color", true), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
+  [/^box-shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["box-shadow:$shadow", "box-shadow:[]"] }],
+  [/^shadow-color:(.+)$/, colorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
+  // inset-shadow / text-shadow are full names (no abbrev) — they take their value facet directly; color via -color:.
   [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:$colors"] }],
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
