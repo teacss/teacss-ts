@@ -1,9 +1,36 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("perspective / origin", () => {
+describe("perspective", () => {
+  // `none` keyword (static enum); bare `perspective` (no value) emits nothing.
   assertRule("perspective:none", ".perspective\\:none{perspective:none;}");
+  assertRule("perspective", "");
+  // bare number → px (incl. 0, decimals, negatives — engine emits them verbatim).
+  assertRule("perspective:0", ".perspective\\:0{perspective:0px;}");
+  assertRule("perspective:800", ".perspective\\:800{perspective:800px;}");
+  assertRule("perspective:1.5", ".perspective\\:1\\.5{perspective:1.5px;}");
+  assertRule("perspective:-100", ".perspective\\:-100{perspective:-100px;}");
+  // value already carrying a unit passes through (px / rem / %, etc.).
+  assertRule("perspective:800px", ".perspective\\:800px{perspective:800px;}");
+  assertRule("perspective:2rem", ".perspective\\:2rem{perspective:2rem;}");
+  assertRule("perspective:50%", ".perspective\\:50\\%{perspective:50%;}");
+  // arbitrary `[…]` (underscores → spaces, calc allowed) and `$var`.
   assertRule("perspective:[800px]", ".perspective\\:\\[800px\\]{perspective:800px;}");
+  assertRule("perspective:[50vmin]", ".perspective\\:\\[50vmin\\]{perspective:50vmin;}");
+  assertRule("perspective:[calc(100px_+_1rem)]", ".perspective\\:\\[calc\\(100px_\\+_1rem\\)\\]{perspective:calc(100px + 1rem);}");
+  assertRule("perspective:$x", ".perspective\\:\\$x{perspective:var(--x);}");
+  // every CSS-wide global keyword.
+  assertRule("perspective:inherit", ".perspective\\:inherit{perspective:inherit;}");
+  assertRule("perspective:initial", ".perspective\\:initial{perspective:initial;}");
+  assertRule("perspective:revert", ".perspective\\:revert{perspective:revert;}");
+  assertRule("perspective:revert-layer", ".perspective\\:revert-layer{perspective:revert-layer;}");
+  assertRule("perspective:unset", ".perspective\\:unset{perspective:unset;}");
+  // unparseable values → nothing (bare calc must be bracketed; non-dimension words rejected).
+  assertRule("perspective:calc(100px+1rem)", "");
+  assertRule("perspective:foo", "");
+});
+
+describe("perspective-origin / transform-origin", () => {
   assertRule("perspective-origin:center", ".perspective-origin\\:center{perspective-origin:center;}");
   assertRule("transform-origin:center", ".transform-origin\\:center{transform-origin:center;}");
   assertRule("transform-origin:top-left", ".transform-origin\\:top-left{transform-origin:top left;}");
