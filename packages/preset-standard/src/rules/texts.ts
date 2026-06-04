@@ -1,7 +1,14 @@
-import type { Rule } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { colorHandler, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
+
+// An overloaded abbrev (`text:`, `decoration:`) only dispatches format-unambiguous values.
+// Globals / `$var` / `[…]` carry no type → emit nothing; use the explicit full prefix.
+const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
+const textColor = colorHandler("color");
+const decorationColor = colorHandler("text-decoration-color");
 
 /**
  * Text utilities — every `text-*` longhand plus the overloaded `text:` prefix,
@@ -31,8 +38,11 @@ export const texts: Rule<Theme>[] = [
   ...makeStaticRules(["text-overflow", "text"], constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
-  // color: `text-color:` (full name) + `text:` (abbrev). Dynamic color (palette / arbitrary / $x / current / /NN). On `text:` the static text-* enums win first; color is the last fallback.
-  [/^(?:text-color|text):(.+)$/, colorHandler("color"), { autocomplete: "text-color:$colors" }],
+  // color: `text-color:` (full name — every value) + `text:` (abbrev — overloaded with text-align etc.). On `text:` the
+  // static text-* enums win first; color is the last fallback, and it ONLY takes format-unambiguous colors —
+  // `text:$x`/`text:[…]`/`text:inherit` are ambiguous (align vs color) → nothing; use `text-color:` / `text-align:`.
+  [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
+  [/^text:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => (isAmbiguous(m[1]) ? undefined : textColor(m, ctx))) as never, { autocomplete: "text:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
   // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev) + `decoration:` (overloaded family abbrev) ──
@@ -40,8 +50,10 @@ export const texts: Rule<Theme>[] = [
   [/^(?:text-decoration-line|decoration-line):(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-line:[]" }],
   ...makeStaticRules(["text-decoration-style", "decoration-style", "decoration"], constants.decorationStyleValues),
   [/^(?:text-decoration-style|decoration-style):(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-style:[]" }],
-  [/^(?:text-decoration-color|decoration-color):(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "text-decoration-color:$colors" }],
-  [/^decoration:(.+)$/, colorHandler("text-decoration-color"), { autocomplete: "decoration:$colors" }],
+  [/^(?:text-decoration-color|decoration-color):(.+)$/, decorationColor, { autocomplete: "text-decoration-color:$colors" }],
+  // `decoration:` is the overloaded family abbrev (line/style/color/thickness); its color fallback only takes
+  // format-unambiguous colors — `decoration:$x`/`[…]`/globals → nothing; use `decoration-color:` etc.
+  [/^decoration:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => (isAmbiguous(m[1]) ? undefined : decorationColor(m, ctx))) as never, { autocomplete: "decoration:$colors" }],
   // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); auto/from-font also via `decoration:` family.
   ...makeStaticRules("decoration", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   [
