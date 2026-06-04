@@ -658,7 +658,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `animate:spin` / `pulse` … / `none` | `animation: <name> <dur> <timing> <count>` + 按需 `@keyframes <name>{…}` | 命名动画:从 `theme.animation`(keyframes/durations/timingFns/counts/properties)组装简写,**只在用到时**发出 `@keyframes`(自动去重);duration 缺省 → `1s`;未知名 → 空 |
+| `animate:spin` / `pulse` … | `animation: <name> <dur> <timing> <count>` + 按需 `@keyframes <name>{…}` | 命名动画(仅 theme 名):从 `theme.animation`(keyframes/durations/timingFns/counts/properties)组装简写,**只在用到时**发出 `@keyframes`(自动去重);duration 缺省 → `1s`;`none`/未知名 → 空(用 `animation:none`) |
 | `animate:[spin,pulse]` | `animation: spin …,pulse …` + 各自 `@keyframes` | 多动画合并:`[…]` 内逗号项**全是裸 theme 关键帧名**时按 theme 展开每条并合并、按需发 keyframes;有单位/下划线/非 theme 名 → 空(改用 `animation:`) |
 | `keyframes:spin` / `pulse` … | 仅 `@keyframes <name>{…}`(无选择器规则) | 按需独立发出 theme keyframes(不带简写);配合自定义 `animation:[…]` 用;未知名 → 空 |
 | `animation:none` / `spin` / `[…]` | `animation: <值>` | **纯**原始简写转义(任意 custom-ident / 任意值,原样输出;不展开 theme、不发 keyframes) |

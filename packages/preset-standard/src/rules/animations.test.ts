@@ -21,8 +21,8 @@ describe("animate (named theme animations, on-demand @keyframes)", () => {
   // an item that isn't a bare theme name (underscore/unit, or unknown) → nothing (use `animation:` for raw).
   assertRule("animate:[spin_1s,pulse]", "");
   assertRule("animate:[spin,unknownX]", "");
-  // `none` → `animation: none` (no keyframes); an unknown name emits nothing.
-  assertRule("animate:none", ".animate\\:none{animation:none;}");
+  // `animate:` is theme-names only — `none` (use `animation:none`) and unknown names emit nothing.
+  assertRule("animate:none", "");
   assertRule("animate:bogus", "");
 });
 
