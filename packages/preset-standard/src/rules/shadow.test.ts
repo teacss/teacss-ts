@@ -65,11 +65,15 @@ describe("ring (composed --T-ring-shadow layer)", () => {
   assertRule("ring:$x", `.ring\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
-describe("inset-ring (composed --T-inset-ring-shadow layer)", () => {
-  assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring:2", `.inset-ring\\:2{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring:[3px]", `.inset-ring\\:\\[3px\\]{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring:$x", `.inset-ring\\:\\$x{--T-inset-ring-shadow:${OFFSET}, inset 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+describe("inset-ring (inset-only, no offset, own --T-inset-ring-color)", () => {
+  assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring:2", `.inset-ring\\:2{--T-inset-ring-shadow:inset 0 0 0 2px var(--T-inset-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring:[3px]", `.inset-ring\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring:$x", `.inset-ring\\:\\$x{--T-inset-ring-shadow:inset 0 0 0 var(--x) var(--T-inset-ring-color, currentColor);${BOX}}`);
+  // inset-ring-color → its own var, independent of ring-color
+  assertRule("inset-ring-color:red-09", ".inset-ring-color\\:red-09{--T-inset-ring-color:var(--color-red-09);}");
+  assertRule("inset-ring-color:current", ".inset-ring-color\\:current{--T-inset-ring-color:currentColor;}");
+  assertRule("inset-ring-color:$x", ".inset-ring-color\\:\\$x{--T-inset-ring-color:var(--x);}");
 });
 
 describe("ring-color — full color grammar (--T-ring-color)", () => {
@@ -105,9 +109,11 @@ describe("shadow/ring color vars are @property inherits:false (no bleed to child
     const inset = (await tester.properties("inset-shadow:2x")) ?? "";
     const text = (await tester.properties("text-shadow:2x")) ?? "";
     const ring = (await tester.properties("ring:2")) ?? "";
+    const insetRing = (await tester.properties("inset-ring")) ?? "";
     expect(shadow).toContain('@property --T-shadow-color{syntax:"*";inherits:false;}');
     expect(inset).toContain('@property --T-inset-shadow-color{syntax:"*";inherits:false;}');
     expect(text).toContain('@property --T-text-shadow-color{syntax:"*";inherits:false;}');
     expect(ring).toContain('@property --T-ring-color{syntax:"*";inherits:false;}');
+    expect(insetRing).toContain('@property --T-inset-ring-color{syntax:"*";inherits:false;}');
   });
 });

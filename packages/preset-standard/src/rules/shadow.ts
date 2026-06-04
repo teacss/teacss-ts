@@ -21,24 +21,29 @@ const GLOBAL_RE = /^(inherit|initial|unset|revert|revert-layer)$/;
 // syntax), so they stay guaranteed-invalid until set — the layers' inline fallbacks still apply —
 // but a parent's shadow/ring color no longer bleeds into descendants.
 
-// ring composition: an optional offset gap (ring-offset) then the ring itself.
+// outer ring: an optional offset gap (ring-offset) then the ring; width extends past the gap.
 const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
 const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-color"), defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
+const INSET_RING_PROPS: CSSValueInput[] = [defineProperty("--T-inset-ring-color")];
 
-/** ring / inset-ring / ring-color / ring-offset / ring-offset-color rules — each ring writes a layer var into the composed box-shadow. */
+/** ring / inset-ring (+ their color/offset rules) — each writes a layer var into the composed box-shadow. */
 function ring(): Rule<Theme>[] {
-  const set = (layerVar: string, inset: string, w: string): (CSSValueInput | CSSObject)[] => [{ [layerVar]: `${RING_OFFSET_SHADOW}, ${inset}0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...RING_PROPS];
-  const width = (layerVar: string, inset: string) =>
+  // outer ring: offset gap + the ring (width = w + offset), uses --T-ring-color.
+  const outer = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-ring-shadow": `${RING_OFFSET_SHADOW}, 0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...RING_PROPS];
+  // inset ring: purely inset, no offset, own --T-inset-ring-color.
+  const inset = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-inset-ring-shadow": `inset 0 0 0 ${w} var(--T-inset-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...INSET_RING_PROPS];
+  const width = (fn: (w: string) => (CSSValueInput | CSSObject)[]) =>
     (([, d]: string[]) => {
       const w = h.bracket.cssvar.px(d);
-      return w != null ? set(layerVar, inset, String(w)) : undefined;
+      return w != null ? fn(String(w)) : undefined;
     }) as never;
   return [
-    ["ring", set("--T-ring-shadow", "", "1px") as never],
-    [/^ring:(.+)$/, width("--T-ring-shadow", ""), { autocomplete: ["ring:<num>"] }],
-    ["inset-ring", set("--T-inset-ring-shadow", "inset ", "1px") as never],
-    [/^inset-ring:(.+)$/, width("--T-inset-ring-shadow", "inset ")],
+    ["ring", outer("1px") as never],
+    [/^ring:(.+)$/, width(outer), { autocomplete: ["ring:<num>"] }],
+    ["inset-ring", inset("1px") as never],
+    [/^inset-ring:(.+)$/, width(inset)],
     [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
+    [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
     [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
     [/^ring-offset-color:(.+)$/, colorHandler("--T-ring-offset-color"), { autocomplete: "ring-offset-color:$colors" }],
   ];
