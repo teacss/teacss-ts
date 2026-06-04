@@ -296,15 +296,15 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `transition-timing-function`(`timing`)
 
 ### animations.ts
-- [ ] `animation`
-- [ ] `animation-name`
-- [ ] `animation-duration`
-- [ ] `animation-delay`
-- [ ] `animation-timing`
-- [ ] `animation-iteration-count`(`animation-count`)
-- [ ] `animation-direction`
-- [ ] `animation-fill-mode`(`animation-fill`)
-- [ ] `animation-play-state`(`animation-play`)
+- [x] `animation`
+- [x] `animation-name`
+- [x] `animation-duration`
+- [x] `animation-delay`
+- [x] `animation-timing-function`(`animation-timing`)
+- [x] `animation-iteration-count`(`animation-count`)
+- [x] `animation-direction`
+- [x] `animation-fill-mode`(`animation-fill`)
+- [x] `animation-play-state`(`animation-play`)
 
 ### tables.ts
 - [x] `border-collapse`(bare `border-collapse` / `border-separate`)

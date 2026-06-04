@@ -18,10 +18,11 @@ export const animations: Rule<Theme>[] = [
 
   [/^animation-duration:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "animation-duration": theme.duration?.[d] ?? h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-duration:$duration" }],
   [/^animation-delay:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "animation-delay": theme.duration?.[d] ?? h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-delay:$duration" }],
-  [/^animation-timing:(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "animation-timing-function": theme.timing?.[d] ?? h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-timing:$timing" }],
-  [/^animation-count:(.+)$/, ([, d]) => ({ "animation-iteration-count": h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-count:<num>" }],
+  [/^(?:animation-timing-function|animation-timing):(.+)$/, ([, d], { theme }: RuleContext<Theme>) => ({ "animation-timing-function": theme.timing?.[d] ?? h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-timing:$timing" }],
+  [/^(?:animation-iteration-count|animation-count):(.+)$/, ([, d]) => ({ "animation-iteration-count": h.bracket.cssvar(d) ?? d }), { autocomplete: "animation-count:<num>" }],
 
   ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
-  ...makeStaticRules("animation-fill", ["none", "forwards", "backwards", "both", ...globalKeywords], { property: "animation-fill-mode" }),
-  ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
+  // full name + abbrev (primary name supplies the property)
+  ...makeStaticRules(["animation-fill-mode", "animation-fill"], ["none", "forwards", "backwards", "both", ...globalKeywords]),
+  ...makeStaticRules(["animation-play-state", "animation-play"], ["paused", "running", ...globalKeywords]),
 ];
