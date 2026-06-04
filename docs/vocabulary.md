@@ -665,7 +665,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `fill:none` / `red-09` / `current` / `[#abc]` / `$x` / `red-09/50` / `[url(#g)]` | `fill: <paint>` | `none` + 整套颜色语法(调色板/命名/hex/`current`/`$var`/`/NN`)+ 任意 paint(`url`)+ 全局 |
+| `fill:none` / `red-09` / `current` / `[#abc]` / `$x` / `red-09/50` / `[url(#g)]` / `[url(#g)_red]` / `context-fill` / `context-stroke` | `fill: <paint>` | W3C `<paint>` 全集:`none` + 整套颜色语法(调色板/命名/hex/`current`/`$var`/`/NN`)+ `url` 及颜色兜底 + SVG2 `context-fill`/`context-stroke` + 全局。非数值 ident 直接透传(宽松,非严格枚举) |
 | `stroke:none` | `stroke: none` | |
 | `stroke:2` / `stroke:1/2` | `stroke-width: 2` / `50%` | 数值/分数 → 宽度 |
 | `stroke:blue-09` / `[#abc]` / `current` | `stroke: <值>` | 非数值 → 描边色 |
