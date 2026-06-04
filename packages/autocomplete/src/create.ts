@@ -40,10 +40,8 @@ export function createAutocomplete(generator: TeacssGenerator, options: Autocomp
 
     const keys = a2z.flatMap((i) => [i, ...a2zd.map((j) => `${i}${j}`)]);
 
-    // biome-ignore lint/suspicious/useIterableCallbackReturn: ignore
     await Promise.all(keys.map((key) => suggest(key).then((i) => i.forEach((j) => matched.add(j)))));
 
-    // biome-ignore lint/suspicious/useIterableCallbackReturn: ignore
     await Promise.all([...matched].filter((i) => /^\w+$/.test(i) && i.length > 3).map((i) => suggest(`${i}-`).then((i) => i.forEach((j) => matched.add(j)))));
 
     return matched;

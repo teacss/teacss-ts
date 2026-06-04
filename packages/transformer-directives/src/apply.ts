@@ -87,7 +87,6 @@ export async function parseApply({ code, generator, applyVariable }: Transformer
           selectorListAst?.children?.forEach((selectorAst) => {
             classSelectors.appendList((selectorAst as Selector)?.children?.filter((i) => i.type === "ClassSelector" && i.name === "\\-"));
           });
-          // biome-ignore lint/suspicious/useIterableCallbackReturn:ignore
           classSelectors.forEach((i) => Object.assign(i, clone(child)));
 
           Object.assign(child, selectorListAst);

@@ -1,16 +1,20 @@
-import { mergeDeep } from '@teacss/core'
-import { expect, it } from "bun:test"
+import { expect, it } from "bun:test";
+import { mergeDeep } from "@teacss/core";
 
-it('mergeDeep', () => {
-  expect(mergeDeep<any>({
-    foo: true,
-    bar: 1,
-    arr: [1],
-  }, {
-    bar: {},
-    arr: [2],
-  } as any))
-    .toMatchInlineSnapshot(`
+it("mergeDeep", () => {
+  expect(
+    mergeDeep<any>(
+      {
+        foo: true,
+        bar: 1,
+        arr: [1],
+      },
+      {
+        bar: {},
+        arr: [2],
+      } as any,
+    ),
+  ).toMatchInlineSnapshot(`
       {
         "arr": [
           2,
@@ -18,21 +22,22 @@ it('mergeDeep', () => {
         "bar": {},
         "foo": true,
       }
-    `)
+    `);
 
-  expect(mergeDeep<any>(
-    {
-      foo: true,
-      bar: 1,
-      arr: [1],
-    },
-    {
-      bar: {},
-      arr: [2],
-    } as any,
-    true,
-  ))
-    .toMatchInlineSnapshot(`
+  expect(
+    mergeDeep<any>(
+      {
+        foo: true,
+        bar: 1,
+        arr: [1],
+      },
+      {
+        bar: {},
+        arr: [2],
+      } as any,
+      true,
+    ),
+  ).toMatchInlineSnapshot(`
       {
         "arr": [
           1,
@@ -41,5 +46,5 @@ it('mergeDeep', () => {
         "bar": {},
         "foo": true,
       }
-    `)
-})
+    `);
+});

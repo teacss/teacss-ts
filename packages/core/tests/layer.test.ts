@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, DEFAULT_LAYERS, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_PREFLIGHTS, LAYER_SHORTCUTS } from "../src";
+import { createGenerator, DEFAULT_LAYERS, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_SHORTCUTS } from "../src";
 
 describe("layers (#17)", () => {
   it("DEFAULT_LAYERS matches the proposal order", () => {

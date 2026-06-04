@@ -59,12 +59,10 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   }
 
   function invalidate() {
-    // biome-ignore lint/suspicious/useIterableCallbackReturn: ignore
     invalidations.forEach((cb) => cb());
   }
 
   function dispatchReload() {
-    // biome-ignore lint/suspicious/useIterableCallbackReturn: ignore
     reloadListeners.forEach((cb) => cb());
   }
 

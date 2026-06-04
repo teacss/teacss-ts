@@ -1,5 +1,5 @@
-import { cartesian, searchUsageBoundary } from "@teacss/autocomplete";
 import { describe, expect, it } from "bun:test";
+import { cartesian, searchUsageBoundary } from "@teacss/autocomplete";
 
 describe("searchUsageBoundary", () => {
   it("works", () => {
