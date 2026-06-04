@@ -4,7 +4,7 @@ TeaCSS is a Bun-workspace atomic-CSS engine (a UnoCSS-style superset) split acro
 
 ## Gotchas (read first)
 
-- **Syntax uses a colon, not a dash.** `presetStandard` generates `p:4`, `pt:2`, `m:2` — **not** Tailwind's `p-4`. Rule matchers look like `/^p(...)?:([^-].*)$/`. Don't assume Tailwind class names when writing rules, tests, or examples.
+- **Syntax uses a colon, not a dash.** `presetStandard` generates `p:4`, `pt:2`, `m:2` — **not** dash-style `p-4`. Rule matchers look like `/^p(...)?:([^-].*)$/`. Don't assume dash-style class names when writing rules, tests, or examples.
 - **Tests run on `bun:test`, not vitest.** Import from `"bun:test"`. Use `expect().toEqual()` (the chai-style `.eql` does not exist). `toMatchSnapshot` / `toMatchInlineSnapshot` are supported.
 - Anything ported from UnoCSS (configs, class names, helpers) must be adapted to TeaCSS's syntax and CLI behavior before it will pass.
 

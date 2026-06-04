@@ -9,7 +9,7 @@ import type { Theme } from "../types";
 const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
 
 /**
- * Layout utilities (Master CSS "Layout" group): aspect-ratio, columns, break-*,
+ * Layout utilities: aspect-ratio, columns, break-*,
  * box-decoration-break, box-sizing, display, float, clear, isolation, object-fit
  * / object-position, overflow (+ -x/-y), position, the inset edge rules
  * (top/right/bottom/left/inset[-x/-y]), visibility, z-index.

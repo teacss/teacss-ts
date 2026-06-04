@@ -1,7 +1,7 @@
 # 11 · 容器查询 `@container-*`
 
 - **优先级**:P1 · **范围**:preset-standard(`theme.containers`)· **依赖**:02,08(软依赖 #15 theme schema)· **规模**:M · **风险**:M
-- **来源**:proposal-v0 §结构规则 3(容器查询)、§条件词汇(与 Tailwind 差异)
+- **来源**:proposal-v0 §结构规则 3(容器查询)、§条件词汇
 - **主题依赖**:容器尺度取自 `theme.containers`,与 `theme.breakpoints` 独立。preset 内置默认值,端到端正确性依赖 #15。
 
 ## 目标

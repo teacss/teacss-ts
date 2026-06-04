@@ -26,9 +26,9 @@ This workspace uses Nx release with a fixed version strategy, so the releasable 
 
 For the first tagged release, run `bun run release -- patch --first-release`.
 
-## Rules coverage / 规则审查进度
+## Rules coverage
 
-按 `packages/preset-standard/src/rules/` 结构分组,每个属性词条算一条。详见 [docs/vocabulary.md](docs/vocabulary.md)。勾选 = 已逐条检查并确认通过。
+Grouped by the structure of `packages/preset-standard/src/rules/`; each property entry counts as one item. See [docs/vocabulary.md](docs/vocabulary.md) for details. A checkmark means the entry has been reviewed and confirmed.
 
 ### spacings.ts
 - [x] `padding`(`p*`)
@@ -260,8 +260,8 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `mask-y`
 
 ### filters.ts
-- [x] `filter`(复合)
-- [x] `backdrop-filter`(复合)
+- [x] `filter` (compound)
+- [x] `backdrop-filter` (compound)
 - [x] `blur`
 - [x] `brightness`
 - [x] `contrast`
@@ -358,7 +358,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `scrollbar-gutter`
 
 ### variable.ts
-- [x] `$name:value`(自定义属性定义 / 值侧引用)
+- [x] `$name:value` (custom property definition / value-side reference)
 
 ## License
 

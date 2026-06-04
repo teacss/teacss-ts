@@ -96,7 +96,7 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules("transform", ["none"]),
   [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
 
-  // zoom (Tailwind v4): number/percent/normal/reset.
+  // zoom: number/percent/normal/reset.
   ["zoom:normal", { zoom: "normal" }],
   ["zoom:reset", { zoom: "reset" }],
   [/^zoom:(.+)$/, ([, v]) => ({ zoom: h.bracket.cssvar.global.percent(v) }), { autocomplete: "zoom:<percent>" }],

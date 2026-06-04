@@ -61,7 +61,7 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
     // `$var` / `[…]` / globals are ambiguous → nothing; use `box-shadow:` (value) / `shadow-color:` (color).
     if (guard && (d[0] === "$" || d[0] === "[" || GLOBAL_RE.test(d))) return undefined;
     const scale = theme[scaleKey] as Record<string, string[]> | undefined;
-    // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN% (Tailwind-style).
+    // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN%.
     const op = colorVar ? d.match(/^(.+)\/(\d{1,3})$/) : null;
     if (op && colorVar && colorProp && scale?.[op[1]]) {
       const themedOp = `var(--${scaleKey}-${op[1]})`;

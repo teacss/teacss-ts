@@ -7,8 +7,6 @@ const PseudoPlaceholder = "__pseudo_placeholder__";
 
 /**
  * Note: the order of following pseudo classes will affect the order of generated css.
- *
- * Reference: https://github.com/tailwindlabs/tailwindcss/blob/main/src/corePlugins.js#L83
  */
 export const PseudoClasses: Record<string, string> = Object.fromEntries(
   [

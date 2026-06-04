@@ -12,7 +12,7 @@ describe("box-shadow (shadow) — themed key → var(--shadow-<key>), composed",
   assertRule("shadow:1x", `.shadow\\:1x{--T-shadow:var(--shadow-1x);${BOX}}`);
   assertRule("shadow:2x", `.shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}`);
   assertRule("shadow:6x", `.shadow\\:6x{--T-shadow:var(--shadow-6x);${BOX}}`);
-  // `shadow:<key>/<NN>` — opacity modifier (Tailwind-style): themed size + the default (black) shadow dimmed to NN%
+  // `shadow:<key>/<NN>` — opacity modifier: themed size + the default (black) shadow dimmed to NN%
   assertRule("shadow:1x/20", `.shadow\\:1x\\/20{--T-shadow:var(--shadow-1x);${BOX}--T-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
   assertRule("shadow:2x/50", `.shadow\\:2x\\/50{--T-shadow:var(--shadow-2x);${BOX}--T-shadow-color:color-mix(in oklab, #000 50%, transparent);}`);
   // a color value → the shadow color (--T-shadow-color), which the theme-var layers reference (alpha via /NN)

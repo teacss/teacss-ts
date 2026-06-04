@@ -13,7 +13,7 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 
-/** ARIA states that Tailwind exposes as booleans → `[aria-x="true"]`. */
+/** ARIA states exposed as booleans → `[aria-x="true"]`. */
 const ARIA_BOOLEANS = new Set(["busy", "checked", "disabled", "expanded", "grabbed", "hidden", "pressed", "readonly", "required", "selected"]);
 
 /** Turn `k=v` / `k` inside an arbitrary bracket into an attribute selector body. */

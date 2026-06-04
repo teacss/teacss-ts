@@ -5,7 +5,7 @@
 
 ## 目标
 
-把 `@` 后的具名伪类、`@::` 伪元素接到真实 CSS,沿用 Tailwind 变体名。
+把 `@` 后的具名伪类、`@::` 伪元素接到真实 CSS,沿用通用的具名伪类变体名。
 
 - 交互:`@hover @focus @focus-visible @active @visited @target`
 - 结构:`@first @last @only @odd @even @first-of-type @empty @nth-[2n+1]`

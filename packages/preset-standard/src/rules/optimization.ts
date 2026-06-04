@@ -4,7 +4,7 @@ import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Optimization utilities (Master CSS "Optimization" group): hints that tune how
+ * Optimization utilities: hints that tune how
  * the engine renders rather than what it renders — `will-change`, `contain`,
  * `text-rendering`, `image-rendering`. (`font-smoothing` / `font-synthesis` are
  * font-rendering controls and live in `fonts.ts`.)
