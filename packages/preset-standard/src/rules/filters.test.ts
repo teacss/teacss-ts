@@ -40,21 +40,68 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("blur:0", `.blur\\:0{--T-blur:blur(0px);filter:${F};}`);
   assertRule("blur:1.5rem", `.blur\\:1\\.5rem{--T-blur:blur(1.5rem);filter:${F};}`); // other units pass through
   assertRule("blur", ""); // bare `blur` has no theme DEFAULT → emits nothing
-  // brightness / contrast / saturate: percent (may exceed 100%)
+  // brightness / contrast / saturate — percent helper. Bare number → `<n>%`
+  // (may exceed 100%); brackets keep the literal (a unitless ratio or explicit
+  // unit); `$var` → var(). These three share identical value handling.
+  assertRule("brightness:0", `.brightness\\:0{--T-brightness:brightness(0%);filter:${F};}`);
   assertRule("brightness:50", `.brightness\\:50{--T-brightness:brightness(50%);filter:${F};}`);
+  assertRule("brightness:100", `.brightness\\:100{--T-brightness:brightness(100%);filter:${F};}`);
+  assertRule("brightness:200", `.brightness\\:200{--T-brightness:brightness(200%);filter:${F};}`); // >100% allowed here
+  assertRule("brightness:[1.5]", `.brightness\\:\\[1\\.5\\]{--T-brightness:brightness(1.5);filter:${F};}`); // bracket ratio, no `%`
+  assertRule("brightness:[120%]", `.brightness\\:\\[120\\%\\]{--T-brightness:brightness(120%);filter:${F};}`);
+  assertRule("brightness:$x", `.brightness\\:\\$x{--T-brightness:brightness(var(--x));filter:${F};}`);
   assertRule("contrast:125", `.contrast\\:125{--T-contrast:contrast(125%);filter:${F};}`);
+  assertRule("contrast:[2]", `.contrast\\:\\[2\\]{--T-contrast:contrast(2);filter:${F};}`);
+  assertRule("contrast:$x", `.contrast\\:\\$x{--T-contrast:contrast(var(--x));filter:${F};}`);
   assertRule("saturate:150", `.saturate\\:150{--T-saturate:saturate(150%);filter:${F};}`);
-  // grayscale / invert / sepia: bare → 100%, valued percent (clamped ≤100)
+  assertRule("saturate:[0.5]", `.saturate\\:\\[0\\.5\\]{--T-saturate:saturate(0.5);filter:${F};}`);
+  assertRule("saturate:$x", `.saturate\\:\\$x{--T-saturate:saturate(var(--x));filter:${F};}`);
+
+  // grayscale / invert / sepia — percentWithDefault. Bare (no value) → 100%;
+  // bare number is a percent clamped ≤100 (over-100 → rejected); brackets and
+  // `$var` bypass the clamp (raw ratio / var). Same handling for all three.
   assertRule("grayscale", `.grayscale{--T-grayscale:grayscale(100%);filter:${F};}`);
+  assertRule("grayscale:0", `.grayscale\\:0{--T-grayscale:grayscale(0%);filter:${F};}`);
   assertRule("grayscale:50", `.grayscale\\:50{--T-grayscale:grayscale(50%);filter:${F};}`);
-  assertRule("grayscale:150", ""); // >100% invalid for grayscale → nothing
+  assertRule("grayscale:100", `.grayscale\\:100{--T-grayscale:grayscale(100%);filter:${F};}`); // boundary inclusive
+  assertRule("grayscale:101", ""); // >100% → nothing
+  assertRule("grayscale:150", ""); // >100% → nothing
+  assertRule("grayscale:[0.5]", `.grayscale\\:\\[0\\.5\\]{--T-grayscale:grayscale(0.5);filter:${F};}`); // bracket bypasses clamp
+  assertRule("grayscale:$x", `.grayscale\\:\\$x{--T-grayscale:grayscale(var(--x));filter:${F};}`);
   assertRule("invert", `.invert{--T-invert:invert(100%);filter:${F};}`);
+  assertRule("invert:0", `.invert\\:0{--T-invert:invert(0%);filter:${F};}`);
   assertRule("invert:25", `.invert\\:25{--T-invert:invert(25%);filter:${F};}`);
+  assertRule("invert:100", `.invert\\:100{--T-invert:invert(100%);filter:${F};}`);
+  assertRule("invert:150", ""); // >100% → nothing
+  assertRule("invert:[0.3]", `.invert\\:\\[0\\.3\\]{--T-invert:invert(0.3);filter:${F};}`);
+  assertRule("invert:$x", `.invert\\:\\$x{--T-invert:invert(var(--x));filter:${F};}`);
   assertRule("sepia", `.sepia{--T-sepia:sepia(100%);filter:${F};}`);
-  // hue-rotate: degree
+  assertRule("sepia:50", `.sepia\\:50{--T-sepia:sepia(50%);filter:${F};}`);
+  assertRule("sepia:150", ""); // >100% → nothing
+  assertRule("sepia:[0.8]", `.sepia\\:\\[0\\.8\\]{--T-sepia:sepia(0.8);filter:${F};}`);
+  assertRule("sepia:$x", `.sepia\\:\\$x{--T-sepia:sepia(var(--x));filter:${F};}`);
+
+  // hue-rotate — degree helper. Bare number → `<n>deg` (negatives allowed);
+  // `0` stays unitless; bracket/`$var` keep their literal/var.
   assertRule("hue-rotate:90", `.hue-rotate\\:90{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
-  // explicit `filter-` namespace
+  assertRule("hue-rotate:0", `.hue-rotate\\:0{--T-hue-rotate:hue-rotate(0);filter:${F};}`); // zero is unitless
+  assertRule("hue-rotate:-45", `.hue-rotate\\:-45{--T-hue-rotate:hue-rotate(-45deg);filter:${F};}`);
+  assertRule("hue-rotate:[0.5turn]", `.hue-rotate\\:\\[0\\.5turn\\]{--T-hue-rotate:hue-rotate(0.5turn);filter:${F};}`);
+  assertRule("hue-rotate:[90deg]", `.hue-rotate\\:\\[90deg\\]{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
+  assertRule("hue-rotate:$x", `.hue-rotate\\:\\$x{--T-hue-rotate:hue-rotate(var(--x));filter:${F};}`);
+
+  // colon-required sub-filters emit nothing in their bare form (no default value).
+  assertRule("brightness", "");
+  assertRule("contrast", "");
+  assertRule("saturate", "");
+  assertRule("hue-rotate", "");
+
+  // explicit `filter-` namespace works across every sub-filter.
   assertRule("filter-blur:[2px]", `.filter-blur\\:\\[2px\\]{--T-blur:blur(2px);filter:${F};}`);
+  assertRule("filter-brightness:50", `.filter-brightness\\:50{--T-brightness:brightness(50%);filter:${F};}`);
+  assertRule("filter-grayscale", `.filter-grayscale{--T-grayscale:grayscale(100%);filter:${F};}`);
+  assertRule("filter-invert:25", `.filter-invert\\:25{--T-invert:invert(25%);filter:${F};}`);
+  assertRule("filter-hue-rotate:90", `.filter-hue-rotate\\:90{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
 });
 
 describe("backdrop sub-filters (colon syntax)", () => {
