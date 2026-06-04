@@ -61,9 +61,10 @@ describe("transition-duration", () => {
   assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
   assertRule("duration:1000", ".duration\\:1000{transition-duration:1000ms;}");
   assertRule("transition-duration:150", ".transition-duration\\:150{transition-duration:150ms;}");
-  // `none` → 0s (theme key); bare `0` → 0s; bare number → ms (negatives emitted verbatim).
-  assertRule("duration:none", ".duration\\:none{transition-duration:0s;}");
+  // bare `0` → 0s; bare number → ms (negatives emitted verbatim). No theme scale,
+  // so `none` is not a value (use `duration:0` for a zero duration).
   assertRule("duration:0", ".duration\\:0{transition-duration:0s;}");
+  assertRule("duration:none", "");
   assertRule("duration:-100", ".duration\\:-100{transition-duration:-100ms;}");
   // arbitrary value (unit kept) and `$var`.
   assertRule("duration:[2s]", ".duration\\:\\[2s\\]{transition-duration:2s;}");

@@ -26,8 +26,7 @@ export interface Theme {
   /** Filter scales (#15). */
   blur?: Record<string, string>;
   dropShadow?: Record<string, string[]>;
-  /** Animation/transition scales (#15). */
-  duration?: Record<string, string>;
+  /** Animation/transition timing scale (#15). Durations/delays use the time handler, no theme scale. */
   timing?: Record<string, string>;
   /**
    * Non-default mode color overrides (#16). `theme.colors` is the default mode;
