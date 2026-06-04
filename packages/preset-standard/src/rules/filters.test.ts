@@ -124,9 +124,18 @@ describe("backdrop sub-filters (colon syntax)", () => {
 });
 
 describe("drop-shadow (colon syntax)", () => {
-  assertRule("drop-shadow", `.drop-shadow{--T-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));filter:${F};}`);
-  assertRule("drop-shadow:2x", `.drop-shadow\\:2x{--T-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15));filter:${F};}`);
+  // themed keys reference the `--drop-shadow[-<key>]` var (emitted by the preflight,
+  // each layer wrapped in drop-shadow() and space-joined). bare → the DEFAULT var.
+  assertRule("drop-shadow", `.drop-shadow{--T-drop-shadow:var(--drop-shadow);filter:${F};}`);
+  assertRule("drop-shadow:1x", `.drop-shadow\\:1x{--T-drop-shadow:var(--drop-shadow-1x);filter:${F};}`);
+  assertRule("drop-shadow:2x", `.drop-shadow\\:2x{--T-drop-shadow:var(--drop-shadow-2x);filter:${F};}`);
+  assertRule("drop-shadow:5x", `.drop-shadow\\:5x{--T-drop-shadow:var(--drop-shadow-5x);filter:${F};}`);
+  // arbitrary / cssvar inline (wrapped in drop-shadow()); `none` clears the var.
   assertRule("drop-shadow:[0_2px_red]", `.drop-shadow\\:\\[0_2px_red\\]{--T-drop-shadow:drop-shadow(0 2px red);filter:${F};}`);
+  assertRule("drop-shadow:$x", `.drop-shadow\\:\\$x{--T-drop-shadow:drop-shadow(var(--x));filter:${F};}`);
+  assertRule("drop-shadow:none", `.drop-shadow\\:none{--T-drop-shadow:;filter:${F};}`);
+  // explicit `filter-` namespace resolves the same themed var.
+  assertRule("filter-drop-shadow:2x", `.filter-drop-shadow\\:2x{--T-drop-shadow:var(--drop-shadow-2x);filter:${F};}`);
 });
 
 describe("arbitrary composite", () => {

@@ -50,6 +50,16 @@ describe("preflightTheme", () => {
     expect(css).toBe(":where(:root){--blur-1x:0.25rem;--blur-2x:0.5rem;}");
   });
 
+  it("emits the dropShadow scale as --drop-shadow[-<key>] with each layer wrapped + space-joined", async () => {
+    // drop-shadow composes into the filter chain, so layers are wrapped in
+    // drop-shadow() and space-joined (not comma-joined like box-shadow).
+    const css = await getPreflightCSS(
+      { preflight: true },
+      { dropShadow: { DEFAULT: ["0 1px 2px rgb(0 0 0 / 0.1)", "0 1px 1px rgb(0 0 0 / 0.06)"], "2x": ["0 1px 2px rgb(0 0 0 / 0.15)"] } },
+    );
+    expect(css).toBe(":where(:root){--drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));--drop-shadow-2x:drop-shadow(0 1px 2px rgb(0 0 0 / 0.15));}");
+  });
+
   it("compiles a DEFAULT theme key to the bare --<group> variable", async () => {
     // `p:4` emits calc(var(--spacing) * 4); the base must exist un-suffixed, not
     // as --spacing-DEFAULT, so numeric spacing tokens resolve.

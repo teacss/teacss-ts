@@ -43,6 +43,17 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
     }
   }
 
+  // drop-shadow scale → `--drop-shadow[-<key>]`. Unlike box-shadow (a comma-joined
+  // layer list), each drop-shadow layer is wrapped in `drop-shadow()` and space-joined,
+  // since the value is composed into the `filter` chain. (Theme key is camelCase
+  // `dropShadow`; the emitted var follows the `drop-shadow` utility name.)
+  if (theme.dropShadow) {
+    for (const [name, layers] of Object.entries(theme.dropShadow)) {
+      if (layers == null) continue;
+      base[name === "DEFAULT" ? "--drop-shadow" : `--drop-shadow-${name}`] = layers.map((l) => `drop-shadow(${l})`).join(" ");
+    }
+  }
+
   // Named color palette → `--color-<name>-<NN>` (#13), i.e. the default mode (#16).
   if (theme.colors) Object.assign(base, paletteToEntries(theme.colors));
 
