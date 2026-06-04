@@ -653,13 +653,13 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border-collapse:collapse` / `separate` | `border-collapse: <值>` | |
-| `table-layout:fixed` / `table:auto` | `table-layout: <值>` | `table:` 是简写 |
-| `caption-side:top` / `caption:bottom` / `inline-start` / `inline-end` | `caption-side: <值>` | `caption:` 是简写;`inline-*` 为逻辑值 |
-| `cells-empty:show` / `hide` | `empty-cells: <值>` | 用 `cells-empty:`——`empty-` 前缀与 `:empty` 伪类冲突 |
-| `border-spacing:4` / `bsp:2` | `border-spacing: <值>` | spacing scale,x/y 同值 |
-| `bsp-x:4` / `bsp-y:2` | 单轴 | `--T-bsp-x`/`--T-bsp-y` 变量组合 |
-| `bsp:[3px]` | `border-spacing: 3px 3px` | 任意值 |
+| `border-collapse:collapse` / `separate` | `border-collapse: <值>` | 另支持 `[…]` / `$var` 兜底 |
+| `table-layout:fixed` / `table:auto` | `table-layout: <值>` | `table:` 是简写;另支持 `[…]` / `$var` |
+| `caption-side:top` / `caption:bottom` / `inline-start` / `inline-end` | `caption-side: <值>` | `caption:` 是简写;`inline-*` 为逻辑值;另支持 `[…]` / `$var` |
+| `cells-empty:show` / `hide` | `empty-cells: <值>` | 前缀用 `cells-empty:`——`empty` 词被 `:empty` 伪类变体吃掉,全名无法做前缀;另支持 `[…]` / `$var` |
+| `border-spacing:4` / `bsp:2` | `border-spacing: <值> <值>` | spacing scale,x/y 同值 |
+| `border-spacing-x:4` / `bsp-x:4` / `border-spacing-y:2` / `bsp-y:2` | 单轴 | `--T-bsp-x`/`--T-bsp-y` 变量组合,可叠加 |
+| `bsp:[3px]` / `bsp:$x` | `border-spacing: 3px 3px` | 任意值 / 自定义属性 |
 
 ## SVG
 

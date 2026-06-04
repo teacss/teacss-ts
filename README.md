@@ -306,11 +306,11 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `animation-play-state`(`animation-play`)
 
 ### tables.ts
-- [ ] `border-collapse`
-- [ ] `table-layout`(`table`)
-- [ ] `caption-side`(`caption`)
-- [ ] `empty-cells`(`cells-empty`)
-- [ ] `border-spacing`(`bsp` + `bsp-x` / `bsp-y`)
+- [x] `border-collapse`
+- [x] `table-layout`(`table`)
+- [x] `caption-side`(`caption`)
+- [x] `empty-cells`(prefix `cells-empty`)
+- [x] `border-spacing`(`bsp` + `border-spacing-x` / `bsp-x` / `border-spacing-y` / `bsp-y`)
 
 ### svg.ts
 - [x] `fill`
