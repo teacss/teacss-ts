@@ -30,8 +30,36 @@ describe("perspective", () => {
   assertRule("perspective:foo", "");
 });
 
-describe("perspective-origin / transform-origin", () => {
+describe("perspective-origin", () => {
+  // placement keywords: single-edge pass through; corners expand to two values.
+  assertRule("perspective-origin:top", ".perspective-origin\\:top{perspective-origin:top;}");
+  assertRule("perspective-origin:bottom", ".perspective-origin\\:bottom{perspective-origin:bottom;}");
+  assertRule("perspective-origin:left", ".perspective-origin\\:left{perspective-origin:left;}");
+  assertRule("perspective-origin:right", ".perspective-origin\\:right{perspective-origin:right;}");
   assertRule("perspective-origin:center", ".perspective-origin\\:center{perspective-origin:center;}");
+  assertRule("perspective-origin:top-left", ".perspective-origin\\:top-left{perspective-origin:top left;}");
+  assertRule("perspective-origin:top-right", ".perspective-origin\\:top-right{perspective-origin:top right;}");
+  assertRule("perspective-origin:bottom-left", ".perspective-origin\\:bottom-left{perspective-origin:bottom left;}");
+  assertRule("perspective-origin:bottom-right", ".perspective-origin\\:bottom-right{perspective-origin:bottom right;}");
+  // every CSS-wide global keyword.
+  assertRule("perspective-origin:inherit", ".perspective-origin\\:inherit{perspective-origin:inherit;}");
+  assertRule("perspective-origin:initial", ".perspective-origin\\:initial{perspective-origin:initial;}");
+  assertRule("perspective-origin:revert", ".perspective-origin\\:revert{perspective-origin:revert;}");
+  assertRule("perspective-origin:revert-layer", ".perspective-origin\\:revert-layer{perspective-origin:revert-layer;}");
+  assertRule("perspective-origin:unset", ".perspective-origin\\:unset{perspective-origin:unset;}");
+  // arbitrary `[…]` (underscores → spaces): lengths, keyword pairs, percentages; plus `$var`.
+  assertRule("perspective-origin:[10px_20px]", ".perspective-origin\\:\\[10px_20px\\]{perspective-origin:10px 20px;}");
+  assertRule("perspective-origin:[left_center]", ".perspective-origin\\:\\[left_center\\]{perspective-origin:left center;}");
+  assertRule("perspective-origin:[50%_50%]", ".perspective-origin\\:\\[50\\%_50\\%\\]{perspective-origin:50% 50%;}");
+  assertRule("perspective-origin:$x", ".perspective-origin\\:\\$x{perspective-origin:var(--x);}");
+  // bare length / percentage is NOT a keyword → must be bracketed; junk + bare emit nothing.
+  assertRule("perspective-origin:50%", "");
+  assertRule("perspective-origin:10px", "");
+  assertRule("perspective-origin:foo", "");
+  assertRule("perspective-origin", "");
+});
+
+describe("transform-origin", () => {
   assertRule("transform-origin:center", ".transform-origin\\:center{transform-origin:center;}");
   assertRule("transform-origin:top-left", ".transform-origin\\:top-left{transform-origin:top left;}");
   assertRule("transform-origin:[10px_20px]", ".transform-origin\\:\\[10px_20px\\]{transform-origin:10px 20px;}");
