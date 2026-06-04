@@ -46,7 +46,13 @@ function ring(): Rule<Theme>[] {
 
 function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, withColor: boolean) {
   return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | (CSSObject | CSSValueInput)[] | undefined => {
-    const themed = (theme[scaleKey] as Record<string, string[]> | undefined)?.[d] ? `var(--${scaleKey}-${d})` : undefined;
+    const scale = theme[scaleKey] as Record<string, string[]> | undefined;
+    // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN% (Tailwind-style).
+    const op = withColor ? d.match(/^(.+)\/(\d{1,3})$/) : null;
+    if (op && scale?.[op[1]]) {
+      return [{ [layerVar as string]: `var(--${scaleKey}-${op[1]})`, "box-shadow": BOX_SHADOW, "--T-shadow-color": `color-mix(in oklab, #000 ${Math.min(100, Number(op[2]))}%, transparent)` }, SHADOW_COLOR_PROP];
+    }
+    const themed = scale?.[d] ? `var(--${scaleKey}-${d})` : undefined;
     let css: CSSObject | undefined;
     if (themed != null) css = layerVar ? { [layerVar]: themed, "box-shadow": BOX_SHADOW } : { [prop]: themed };
     // a CSS-wide keyword applies to the property itself, not through a layer var (var() can't carry `inherit` etc.)
