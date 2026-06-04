@@ -36,13 +36,13 @@ export const svg: Rule<Theme>[] = [
   // stroke-color: the explicit paint escape (full grammar incl $var/[…]/url) → the `stroke` property.
   [/^stroke-color:(.+)$/, colorHandler("stroke"), { autocomplete: "stroke-color:$colors" }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.global.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],
-  // stroke-dasharray / stroke-dashoffset — standard full name + abbrev (stroke-array / stroke-offset).
-  [/^(?:stroke-dasharray|stroke-array):(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.global.none.number(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],
-  [/^(?:stroke-dashoffset|stroke-offset):(.+)$/, ([, s]) => ({ "stroke-dashoffset": h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "stroke-dashoffset:<num>" }],
+  // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
+  [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.global.none.number(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],
+  [/^stroke-dashoffset:(.+)$/, ([, s]) => ({ "stroke-dashoffset": h.bracket.cssvar.global.px.numberWithUnit(s) }), { autocomplete: "stroke-dashoffset:<num>" }],
 
-  // stroke-linecap / stroke-linejoin — standard full name + abbrev (stroke-cap / stroke-join); enums static, arbitrary/$var/global via the dynamic fallback.
-  ...makeStaticRules(["stroke-linecap", "stroke-cap"], constants.strokeLinecapValues, { property: "stroke-linecap", valueMap: { auto: "butt" } }),
-  [/^(?:stroke-linecap|stroke-cap):(.+)$/, ([, s]) => ({ "stroke-linecap": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linecap:[]" }],
-  ...makeStaticRules(["stroke-linejoin", "stroke-join"], constants.strokeLinejoinValues, { property: "stroke-linejoin", valueMap: { auto: "miter", clip: "miter-clip" } }),
-  [/^(?:stroke-linejoin|stroke-join):(.+)$/, ([, s]) => ({ "stroke-linejoin": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linejoin:[]" }],
+  // stroke-linecap / stroke-linejoin — standard names; enums static, arbitrary/$var/global via the dynamic fallback.
+  ...makeStaticRules("stroke-linecap", constants.strokeLinecapValues),
+  [/^stroke-linecap:(.+)$/, ([, s]) => ({ "stroke-linecap": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linecap:[]" }],
+  ...makeStaticRules("stroke-linejoin", constants.strokeLinejoinValues),
+  [/^stroke-linejoin:(.+)$/, ([, s]) => ({ "stroke-linejoin": h.bracket.cssvar.global(s) }), { autocomplete: "stroke-linejoin:[]" }],
 ];

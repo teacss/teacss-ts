@@ -46,36 +46,41 @@ describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () =>
   assertRule("stroke-color:[url(#g)]", ".stroke-color\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
 });
 
-describe("stroke-dasharray / stroke-dashoffset (full name + abbrev)", () => {
-  // stroke-dasharray: number / list / none / $var; full `stroke-dasharray:` + abbrev `stroke-array:`
+describe("stroke-dasharray / stroke-dashoffset (standard names)", () => {
+  // stroke-dasharray: number / list / none / arbitrary / $var
   assertRule("stroke-dasharray:4", ".stroke-dasharray\\:4{stroke-dasharray:4;}");
-  assertRule("stroke-array:4", ".stroke-array\\:4{stroke-dasharray:4;}");
   assertRule("stroke-dasharray:none", ".stroke-dasharray\\:none{stroke-dasharray:none;}");
-  assertRule("stroke-array:[4_2]", ".stroke-array\\:\\[4_2\\]{stroke-dasharray:4 2;}");
-  assertRule("stroke-array:$x", ".stroke-array\\:\\$x{stroke-dasharray:var(--x);}");
+  assertRule("stroke-dasharray:[4_2]", ".stroke-dasharray\\:\\[4_2\\]{stroke-dasharray:4 2;}");
+  assertRule("stroke-dasharray:$x", ".stroke-dasharray\\:\\$x{stroke-dasharray:var(--x);}");
   // stroke-dashoffset: length / number / arbitrary
   assertRule("stroke-dashoffset:2", ".stroke-dashoffset\\:2{stroke-dashoffset:2px;}");
-  assertRule("stroke-offset:2", ".stroke-offset\\:2{stroke-dashoffset:2px;}");
-  assertRule("stroke-offset:[2px]", ".stroke-offset\\:\\[2px\\]{stroke-dashoffset:2px;}");
+  assertRule("stroke-dashoffset:[2px]", ".stroke-dashoffset\\:\\[2px\\]{stroke-dashoffset:2px;}");
+  // non-standard abbrevs removed
+  assertRule("stroke-array:4", "");
+  assertRule("stroke-offset:2", "");
 });
 
-describe("stroke-linecap / stroke-linejoin (full name + abbrev)", () => {
-  // enums (full + abbrev), abbrev valueMap (auto→butt/miter, clip→miter-clip), + arbitrary/$var
+describe("stroke-linecap / stroke-linejoin (standard names + values)", () => {
+  // W3C enums + arbitrary / $var / global
+  assertRule("stroke-linecap:butt", ".stroke-linecap\\:butt{stroke-linecap:butt;}");
   assertRule("stroke-linecap:round", ".stroke-linecap\\:round{stroke-linecap:round;}");
-  assertRule("stroke-cap:round", ".stroke-cap\\:round{stroke-linecap:round;}");
-  assertRule("stroke-cap:auto", ".stroke-cap\\:auto{stroke-linecap:butt;}");
-  assertRule("stroke-cap:square", ".stroke-cap\\:square{stroke-linecap:square;}");
-  assertRule("stroke-cap:[round]", ".stroke-cap\\:\\[round\\]{stroke-linecap:round;}");
-  assertRule("stroke-cap:$x", ".stroke-cap\\:\\$x{stroke-linecap:var(--x);}");
+  assertRule("stroke-linecap:square", ".stroke-linecap\\:square{stroke-linecap:square;}");
+  assertRule("stroke-linecap:[round]", ".stroke-linecap\\:\\[round\\]{stroke-linecap:round;}");
+  assertRule("stroke-linecap:$x", ".stroke-linecap\\:\\$x{stroke-linecap:var(--x);}");
+  assertRule("stroke-linejoin:miter", ".stroke-linejoin\\:miter{stroke-linejoin:miter;}");
   assertRule("stroke-linejoin:bevel", ".stroke-linejoin\\:bevel{stroke-linejoin:bevel;}");
-  assertRule("stroke-join:bevel", ".stroke-join\\:bevel{stroke-linejoin:bevel;}");
-  assertRule("stroke-join:auto", ".stroke-join\\:auto{stroke-linejoin:miter;}");
-  assertRule("stroke-join:clip", ".stroke-join\\:clip{stroke-linejoin:miter-clip;}");
-  assertRule("stroke-join:$x", ".stroke-join\\:\\$x{stroke-linejoin:var(--x);}");
+  assertRule("stroke-linejoin:miter-clip", ".stroke-linejoin\\:miter-clip{stroke-linejoin:miter-clip;}");
+  assertRule("stroke-linejoin:arcs", ".stroke-linejoin\\:arcs{stroke-linejoin:arcs;}");
+  assertRule("stroke-linejoin:$x", ".stroke-linejoin\\:\\$x{stroke-linejoin:var(--x);}");
+  // non-standard abbrevs / value aliases removed
+  assertRule("stroke-cap:round", "");
+  assertRule("stroke-join:bevel", "");
+  assertRule("stroke-linecap:auto", "");
+  assertRule("stroke-linejoin:clip", "");
 });
 
-describe("W3C: global keywords + miter-clip", () => {
+describe("W3C: global keywords", () => {
   assertRule("stroke-width:inherit", ".stroke-width\\:inherit{stroke-width:inherit;}");
-  assertRule("stroke-cap:inherit", ".stroke-cap\\:inherit{stroke-linecap:inherit;}");
-  assertRule("stroke-join:miter-clip", ".stroke-join\\:miter-clip{stroke-linejoin:miter-clip;}");
+  assertRule("stroke-linecap:inherit", ".stroke-linecap\\:inherit{stroke-linecap:inherit;}");
+  assertRule("stroke-linejoin:inherit", ".stroke-linejoin\\:inherit{stroke-linejoin:inherit;}");
 });
