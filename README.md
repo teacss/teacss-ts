@@ -208,10 +208,10 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `inset-shadow`
 - [x] `text-shadow`
 - [x] `ring`
-- [ ] `ring-color`
-- [ ] `inset-ring`
-- [ ] `ring-offset`
-- [ ] `ring-offset-color`
+- [x] `ring-color`
+- [x] `inset-ring`
+- [x] `ring-offset`
+- [x] `ring-offset-color`
 
 ### masks.ts
 - [x] `mask-clip`
