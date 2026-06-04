@@ -56,20 +56,31 @@ describe("text-shadow (own property, not composed) — themed key → var(--text
   assertRule("text-shadow:2x/30", ".text-shadow\\:2x\\/30{text-shadow:var(--text-shadow-2x);--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);}");
 });
 
-describe("ring (composed --T-ring-shadow layer)", () => {
-  // bare → 1px; `ring:<width>` (bare number → px, arbitrary, $var). Width goes into calc(<w> + offset).
+describe("ring (shorthand: only a bare-number width is unambiguous)", () => {
+  // bare → 1px; `ring:<n>` → n px. The shorthand takes ONLY a bare number.
   assertRule("ring", `.ring{--T-ring-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   assertRule("ring:2", `.ring\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   assertRule("ring:0", `.ring\\:0{--T-ring-shadow:${OFFSET}, 0 0 0 calc(0px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring:[3px]", `.ring\\:\\[3px\\]{--T-ring-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  assertRule("ring:$x", `.ring\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  // `$var` / `[…]` are ambiguous (width or color) → empty; use the explicit ring-length: / ring-color:.
+  assertRule("ring:$x", "");
+  assertRule("ring:[3px]", "");
+  assertRule("ring:[#abc]", "");
+});
+
+describe("ring-length (explicit ring width — handles [], $var)", () => {
+  assertRule("ring-length:2", `.ring-length\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule("ring-length:[3px]", `.ring-length\\:\\[3px\\]{--T-ring-shadow:${OFFSET}, 0 0 0 calc(3px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule("ring-length:$x", `.ring-length\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
 });
 
 describe("inset-ring (inset-only, no offset, own --T-inset-ring-color)", () => {
   assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
   assertRule("inset-ring:2", `.inset-ring\\:2{--T-inset-ring-shadow:inset 0 0 0 2px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring:[3px]", `.inset-ring\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  assertRule("inset-ring:$x", `.inset-ring\\:\\$x{--T-inset-ring-shadow:inset 0 0 0 var(--x) var(--T-inset-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring:$x", ""); // ambiguous → use inset-ring-length: / inset-ring-color:
+  assertRule("inset-ring:[3px]", "");
+  // inset-ring-length: explicit width
+  assertRule("inset-ring-length:[3px]", `.inset-ring-length\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
+  assertRule("inset-ring-length:$x", `.inset-ring-length\\:\\$x{--T-inset-ring-shadow:inset 0 0 0 var(--x) var(--T-inset-ring-color, currentColor);${BOX}}`);
   // inset-ring-color → its own var, independent of ring-color
   assertRule("inset-ring-color:red-09", ".inset-ring-color\\:red-09{--T-inset-ring-color:var(--color-red-09);}");
   assertRule("inset-ring-color:current", ".inset-ring-color\\:current{--T-inset-ring-color:currentColor;}");
