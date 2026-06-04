@@ -608,14 +608,14 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `filter` / `backdrop-filter` | 复合滤镜 | 重读所有子变量 |
-| `blur-2x` / `blur-[2px]` | `--T-blur: blur(0.5rem)` + 复合 | 消费 `theme.blur` |
-| `brightness-50` / `contrast-125` / `saturate-150` | `--T-*: brightness(50%)` 等 + 复合 | percent |
-| `grayscale` / `grayscale-50` / `invert` / `sepia` | percent(默认 100%)+ 复合 | |
-| `hue-rotate-90` | `--T-hue-rotate: hue-rotate(90deg)` | degree |
-| `backdrop-blur-3x` / `backdrop-grayscale` / `backdrop-opacity-50` … | backdrop 版 | 发 `-webkit-` + 标准 |
-| `drop-shadow` / `drop-shadow-2x` / `[…]` / `none` | `--T-drop-shadow: drop-shadow(...)` | 消费 `theme.dropShadow`(层叠)/ 任意值 |
-| `filter:[…]` / `backdrop-filter:[…]` | 复合任意值 | |
+| `filter` / `backdrop-filter` | 复合滤镜 | 重读所有子变量;`filter:none`/全局 |
+| `blur:2x` / `blur:[2px]` / `blur:$x` | `--T-blur: blur(0.5rem)` + 复合 | 消费 `theme.blur`;**冒号语法**(非 `blur-2x`) |
+| `brightness:50` / `contrast:125` / `saturate:150` | `--T-*: brightness(50%)` 等 + 复合 | percent(可超 100%) |
+| `grayscale` / `grayscale:50` / `invert` / `sepia` | percent(默认 100%,≤100)+ 复合 | 裸 = 100% |
+| `hue-rotate:90` | `--T-hue-rotate: hue-rotate(90deg)` | degree |
+| `backdrop-blur:3x` / `backdrop-grayscale` / `backdrop-opacity:50` … | backdrop 版 | 发 `-webkit-` + 标准 |
+| `drop-shadow` / `drop-shadow:2x` / `[…]` / `none` | `--T-drop-shadow: drop-shadow(...)` | 消费 `theme.dropShadow`(层叠)/ 任意值 |
+| `filter:[…]` / `filter:$x` / `backdrop-filter:[…]` | 复合任意值 | |
 
 ## Transforms
 

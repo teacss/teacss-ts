@@ -260,18 +260,18 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `mask-y`
 
 ### filters.ts
-- [ ] `filter`(复合)
-- [ ] `backdrop-filter`(复合)
-- [ ] `blur`
-- [ ] `brightness`
-- [ ] `contrast`
-- [ ] `grayscale`
-- [ ] `hue-rotate`
-- [ ] `invert`
-- [ ] `saturate`
-- [ ] `sepia`
-- [ ] `drop-shadow`
-- [ ] `backdrop-opacity`
+- [x] `filter`(复合)
+- [x] `backdrop-filter`(复合)
+- [x] `blur`
+- [x] `brightness`
+- [x] `contrast`
+- [x] `grayscale`
+- [x] `hue-rotate`
+- [x] `invert`
+- [x] `saturate`
+- [x] `sepia`
+- [x] `drop-shadow`
+- [x] `backdrop-opacity`
 
 ### transforms.ts
 - [ ] `translate`
