@@ -310,7 +310,9 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `table-layout`
 - [x] `caption-side`
 - [x] `empty-cells`(prefix `cells-empty`)
-- [x] `border-spacing`(`bsp` + `border-spacing-x` / `bsp-x` / `border-spacing-y` / `bsp-y`)
+- [x] `border-spacing`(`bsp`)
+- [x] `border-spacing-x`(`bsp-x`)
+- [x] `border-spacing-y`(`bsp-y`)
 
 ### svg.ts
 - [x] `fill`
