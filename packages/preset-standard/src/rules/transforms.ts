@@ -1,7 +1,7 @@
-import type { CSSObject, Rule } from "@teacss/core";
+import type { CSSObject, CSSValueInput, Rule } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { h, makeStaticRules, placementMap } from "../helpers";
+import { defineProperty, h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -20,6 +20,13 @@ function translateValue(b: string): string | number | undefined {
   return h.bracket.cssvar.global.none.fraction.rem(b);
 }
 
+// translate is composed from per-axis vars (like Tailwind's `--tw-translate-*`) so
+// `translate-x` / `-y` / `-z` stack instead of overwriting each other. The vars are
+// @property-registered (inherits: false) so a parent's axis never bleeds into a child;
+// unset axes fall back to `0` via the inline fallback.
+const TRANSLATE_CSS = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
+const translateProps = ["--T-translate-x", "--T-translate-y", "--T-translate-z"].map((v) => defineProperty(v));
+
 export const transforms: Rule<Theme>[] = [
   // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules(["backface-visibility", "backface-vis"], constants.backfaceVisibilityValues),
@@ -35,18 +42,18 @@ export const transforms: Rule<Theme>[] = [
   ...makeStaticRules("transform-origin", constants.transformOriginValues, { valueMap: placementMap }),
   [/^transform-origin:(.+)$/, ([, s]) => ({ "transform-origin": h.bracket.cssvar.global(s) }), { autocomplete: "transform-origin:[]" }],
 
-  // translate (individual property)
+  // translate (individual property) — composed from per-axis vars so axes stack.
   [
     /^translate(?:-([xyz]))?:(.+)$/,
-    (([, axis, b]: string[]): CSSObject | undefined => {
+    (([, axis, b]: string[]): (CSSObject | CSSValueInput)[] | CSSObject | undefined => {
+      // `none` and global keywords are single-valued — set the property directly (var() can't carry them).
       if (b === "none") return { translate: "none" };
       const v = translateValue(b);
       if (v == null) return;
-      // global keywords (and `none`) are single-valued — never doubled across axes.
       if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { translate: v };
-      if (!axis) return { translate: `${v} ${v}` };
-      const slots = { x: [v, "0"], y: ["0", v], z: ["0", "0", v] }[axis]!;
-      return { translate: slots.join(" ") };
+      // axis-less `translate:` sets both x and y; otherwise just the named axis. Unset axes fall back to 0.
+      const vars = axis ? { [`--T-translate-${axis}`]: v } : { "--T-translate-x": v, "--T-translate-y": v };
+      return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
     }) as never,
     { autocomplete: ["translate:<num>", "translate-(x|y|z):<num>"] },
   ],

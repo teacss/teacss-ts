@@ -1,6 +1,9 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
+// translate composes per-axis vars; unset axes fall back to 0.
+const TR = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
+
 describe("perspective", () => {
   // `none` keyword (static enum); bare `perspective` (no value) emits nothing.
   assertRule("perspective:none", ".perspective\\:none{perspective:none;}");
@@ -95,13 +98,27 @@ describe("transform-origin", () => {
 });
 
 describe("translate", () => {
-  assertRule("translate:4", ".translate\\:4{translate:calc(var(--spacing) * 4) calc(var(--spacing) * 4);}");
-  assertRule("translate-x:4", ".translate-x\\:4{translate:calc(var(--spacing) * 4) 0;}");
-  assertRule("translate-y:full", ".translate-y\\:full{translate:0 100%;}");
-  assertRule("translate-z:2", ".translate-z\\:2{translate:0 0 calc(var(--spacing) * 2);}");
-  assertRule("translate-x:1/2", ".translate-x\\:1\\/2{translate:50% 0;}");
+  // composed from per-axis vars (Tailwind-style) so axes stack; unset axes → 0.
+  // axis-less `translate:` sets both x and y; spacing numbers go through the scale.
+  assertRule("translate:4", `.translate\\:4{--T-translate-x:calc(var(--spacing) * 4);--T-translate-y:calc(var(--spacing) * 4);translate:${TR};}`);
+  assertRule("translate-x:4", `.translate-x\\:4{--T-translate-x:calc(var(--spacing) * 4);translate:${TR};}`);
+  assertRule("translate-y:8", `.translate-y\\:8{--T-translate-y:calc(var(--spacing) * 8);translate:${TR};}`);
+  assertRule("translate-z:2", `.translate-z\\:2{--T-translate-z:calc(var(--spacing) * 2);translate:${TR};}`);
+  // negative spacing, `full` → 100%, fraction → %, arbitrary, cssvar (per axis).
+  assertRule("translate-x:-4", `.translate-x\\:-4{--T-translate-x:calc(var(--spacing) * -4);translate:${TR};}`);
+  assertRule("translate-y:full", `.translate-y\\:full{--T-translate-y:100%;translate:${TR};}`);
+  assertRule("translate-x:1/2", `.translate-x\\:1\\/2{--T-translate-x:50%;translate:${TR};}`);
+  assertRule("translate-x:[10px]", `.translate-x\\:\\[10px\\]{--T-translate-x:10px;translate:${TR};}`);
+  assertRule("translate-x:$x", `.translate-x\\:\\$x{--T-translate-x:var(--x);translate:${TR};}`);
+  assertRule("translate:[10px]", `.translate\\:\\[10px\\]{--T-translate-x:10px;--T-translate-y:10px;translate:${TR};}`);
+  // the whole point: x and y compose instead of overwriting each other.
+  assertRule(
+    ["translate-x:4", "translate-y:8"],
+    `.translate-x\\:4{--T-translate-x:calc(var(--spacing) * 4);translate:${TR};}.translate-y\\:8{--T-translate-y:calc(var(--spacing) * 8);translate:${TR};}`,
+  );
+  // `none` is single-valued (not composed); unknown bare value → nothing.
   assertRule("translate:none", ".translate\\:none{translate:none;}");
-  assertRule("translate:[10px]", ".translate\\:\\[10px\\]{translate:10px 10px;}");
+  assertRule("translate:foo", "");
 });
 
 describe("rotate", () => {

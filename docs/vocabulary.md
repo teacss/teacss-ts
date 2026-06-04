@@ -623,7 +623,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `translate:4` / `translate-x:4` / `translate-y:full` / `translate-z:2` | `translate: <值>` | 数值 → spacing scale、`full` → 100%、轴定位补 0 |
+| `translate:4` / `translate-x:4` / `translate-y:full` / `translate-z:2` | `--T-translate-<axis>` + `translate: var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translate-z,0)` | 各轴独立变量(可叠加,`-x`/`-y`/`-z` 互不覆盖);数值 → spacing scale、`full` → 100%、未设轴回退 0 |
 | `translate:none` / `[10px]` | `translate: none` / 任意值 | |
 | `rotate:45` / `rotate-x:90` / `rotate-y` / `rotate-z` | `rotate: 45deg` / `rotate: x 90deg` | degree;`$var` |
 | `rotate:none` / `[0.5turn]` / `inherit` | `rotate: none` / 任意值 / 全局 | 全局单值,不带轴前缀 |
