@@ -569,10 +569,10 @@
 | `inset-shadow:1x` / `:1x/20` / `none` / `[…]` / `red-09` | `--T-inset-shadow: var(--inset-shadow-1x)` + 组合 `box-shadow`(或 `--T-inset-shadow-color`) | 主题 key→`var(--inset-shadow-<key>)`(`none`/`px`/`1x`–`3x`,自带 `inset`);`<key>/<NN>` 透明度修饰;颜色→**独立的** `--T-inset-shadow-color`(与 `--T-shadow-color` 分开,故 `shadow:red` 不影响 inset);`[…]`/`$var` 写入 `--T-inset-shadow`;全局→`box-shadow` |
 | `text-shadow:2x` / `:2x/30` / `none` / `[…]` / `red-09` | `text-shadow: var(--text-shadow-2x)`(或 `--T-text-shadow-color`) | 独立属性(不组合);主题 key→`var(--text-shadow-<key>)`(`none`/`1x`–`5x`);`<key>/<NN>` 透明度修饰;颜色→独立的 `--T-text-shadow-color`;`[…]`/`$var`/全局 |
 | `ring` / `ring:2` | `--T-ring-shadow: offset, 0 0 0 calc(<宽> + offset) var(--T-ring-color, currentColor)` + 组合 `box-shadow` | 裸=1px;**`ring:` 缩写只收明确的裸数字宽度**;`$var`/`[…]`(宽色歧义)→空,走显式前缀;含 offset 间隙 |
-| `ring-length:[3px]` / `:$x` / `:2` | 同 `ring` | 显式环宽兜底(收 `[…]`/`$var`/数字)——`ring:` 拒收的歧义值在此明确指定为宽度 |
+| `ring-width:[3px]` / `:$x` / `:2` | 同 `ring` | 显式环宽兜底(收 `[…]`/`$var`/数字)——`ring:` 拒收的歧义值在此明确指定为宽度;与 `ring-color` 成对(类比 `border-width`/`-color`) |
 | `ring-color:blue-09` | `--T-ring-color: …` | 整套颜色语法 |
 | `inset-ring` / `inset-ring:2` | `--T-inset-ring-shadow: inset 0 0 0 <宽> var(--T-inset-ring-color, currentColor)` + 组合 `box-shadow` | 纯 inset、无 offset(对齐标准);裸=1px;`inset-ring:` 同样只收裸数字,`$var`/`[…]`→空 |
-| `inset-ring-length:[3px]` / `:$x` | 同 `inset-ring` | 显式 inset 环宽兜底 |
+| `inset-ring-width:[3px]` / `:$x` | 同 `inset-ring` | 显式 inset 环宽兜底 |
 | `inset-ring-color:red-09` | `--T-inset-ring-color: …` | inset 环的颜色,**独立于** `--T-ring-color` |
 | `ring-offset:2` | `--T-ring-offset-width: 2px` | 外环与元素间隙(仅外环) |
 | `ring-offset-color:red-09` | `--T-ring-offset-color: …` | 间隙填充色 |

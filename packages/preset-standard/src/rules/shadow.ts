@@ -34,7 +34,7 @@ function ring(): Rule<Theme>[] {
   const inset = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-inset-ring-shadow": `inset 0 0 0 ${w} var(--T-inset-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...INSET_RING_PROPS];
   // `ring:`/`inset-ring:` are the shorthand — they only take an UNAMBIGUOUS width (a bare number).
   // `$var` and `[…]` are ambiguous (width or color), so they return empty and must use the explicit
-  // `ring-length:` / `ring-color:` (resp. inset-) prefixes. (Matches the bg: dispatch principle.)
+  // `ring-width:` / `ring-color:` (resp. inset-) prefixes. (Matches the bg: dispatch principle.)
   const width = (fn: (w: string) => (CSSValueInput | CSSObject)[], parse: (d: string) => string | number | undefined) =>
     (([, d]: string[]) => {
       const w = parse(d);
@@ -43,10 +43,10 @@ function ring(): Rule<Theme>[] {
   return [
     ["ring", outer("1px") as never],
     [/^ring:(.+)$/, width(outer, (d) => h.px(d)), { autocomplete: ["ring:<num>"] }],
-    [/^ring-length:(.+)$/, width(outer, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["ring-length:<num>"] }],
+    [/^ring-width:(.+)$/, width(outer, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["ring-width:<num>"] }],
     ["inset-ring", inset("1px") as never],
     [/^inset-ring:(.+)$/, width(inset, (d) => h.px(d))],
-    [/^inset-ring-length:(.+)$/, width(inset, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["inset-ring-length:<num>"] }],
+    [/^inset-ring-width:(.+)$/, width(inset, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["inset-ring-width:<num>"] }],
     [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
     [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
     [/^ring-offset:(.+)$/, (([, d]: string[]) => ({ "--T-ring-offset-width": h.bracket.cssvar.px(d) })) as never, { autocomplete: "ring-offset:<num>" }],
