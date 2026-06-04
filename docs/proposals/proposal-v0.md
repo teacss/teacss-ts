@@ -196,6 +196,7 @@ rules: [
 - 该原则适用于所有重载前缀,目的是避免"猜错属性"而产生非预期 CSS:与其默认猜一个,不如不输出、强制写清楚。
 - 同理 `ring:` / `inset-ring:`(概念上跨"宽度 / 颜色"两类):缩写只收**明确的裸数字宽度**;`$var`/`[…]`(无法判定宽或色)→ 无输出,改用全称 `ring-length:`/`ring-color:`(resp. `inset-ring-length:`/`inset-ring-color:`)。而 `ring-offset:`(只表宽度、不跨类)无歧义,正常收 `$var`/`[…]`。
 - `shadow:`(阴影值 vs 颜色)、`object:`(fit vs position)、`list-style:`(position vs type)、`stroke:`(SVG 宽度 vs 描边色)同此原则:缩写只分发明确值,歧义走全称(`box-shadow:`/`shadow-color:`、`object-fit:`/`object-position:`、`list-style-*:`、`stroke-width:`/`stroke-color:`)。
+- `scrollbar:`(滚动条宽度 vs thumb 颜色)同此原则:宽度专属关键字 `thin`/`none` → `scrollbar-width`,明确颜色**格式**(hex / 调色板 `name-NN` / 颜色函数 / `current`,可带 `/NN`)→ `scrollbar-color`;`auto`(宽与色共有)、裸命名色 `red`、`gutter` 关键字 `stable`、`$var`/`[…]`/全局一律不分派,改用全称 `scrollbar-width:`/`scrollbar-color:`。
 
 ## 层级与覆盖
 
