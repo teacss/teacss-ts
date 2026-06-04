@@ -274,18 +274,18 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [x] `backdrop-opacity`
 
 ### transforms.ts
-- [ ] `translate`
-- [ ] `rotate`
-- [ ] `scale`
-- [ ] `skew`(`skew-x` / `skew-y`)
-- [ ] `backface-visibility`(`backface`)
-- [ ] `perspective`
-- [ ] `perspective-origin`
-- [ ] `transform-origin`(`origin`)
-- [ ] `transform-box`
-- [ ] `transform-style`
-- [ ] `transform`
-- [ ] `zoom`
+- [x] `translate`
+- [x] `rotate`
+- [x] `scale`
+- [x] `skew`(`skew-x` / `skew-y`)
+- [x] `backface-visibility`(`backface`)
+- [x] `perspective`
+- [x] `perspective-origin`
+- [x] `transform-origin`(`origin`)
+- [x] `transform-box`
+- [x] `transform-style`
+- [x] `transform`
+- [x] `zoom`
 
 ### transitions.ts
 - [ ] `transition`
