@@ -614,7 +614,7 @@
 | `grayscale` / `grayscale:50` / `invert` / `sepia` | percent(默认 100%,≤100)+ 复合 | 裸 = 100% |
 | `hue-rotate:90` | `--T-hue-rotate: hue-rotate(90deg)` | degree |
 | `backdrop-blur:3x` / `backdrop-grayscale` / `backdrop-opacity:50` … | backdrop 版 | 发 `-webkit-` + 标准 |
-| `drop-shadow` / `drop-shadow:2x` / `[…]` / `none` | `--T-drop-shadow: var(--drop-shadow-2x)` | theme 键引用 `--drop-shadow[-<key>]` 变量(preflight 把各层包 `drop-shadow()` 空格连接);任意值内联;`none` 清空 |
+| `drop-shadow:2x` / `[…]` / `$x` / `none` | `--T-drop-shadow: var(--drop-shadow-2x)` | theme 键引用 `--drop-shadow-<key>` 变量(preflight 把各层包 `drop-shadow()` 空格连接);任意值内联;`none` 清空;**裸 `drop-shadow` 不输出**(同 box-shadow,无 DEFAULT) |
 | `filter:[…]` / `filter:$x` / `backdrop-filter:[…]` | 复合任意值 | |
 
 ## Transforms

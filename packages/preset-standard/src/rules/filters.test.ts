@@ -124,9 +124,11 @@ describe("backdrop sub-filters (colon syntax)", () => {
 });
 
 describe("drop-shadow (colon syntax)", () => {
-  // themed keys reference the `--drop-shadow[-<key>]` var (emitted by the preflight,
-  // each layer wrapped in drop-shadow() and space-joined). bare → the DEFAULT var.
-  assertRule("drop-shadow", `.drop-shadow{--T-drop-shadow:var(--drop-shadow);filter:${F};}`);
+  // bare `drop-shadow` emits nothing — like box-shadow, there is no DEFAULT.
+  assertRule("drop-shadow", "");
+  assertRule("filter-drop-shadow", "");
+  // themed keys reference the `--drop-shadow-<key>` var (emitted by the preflight,
+  // each layer wrapped in drop-shadow() and space-joined).
   assertRule("drop-shadow:1x", `.drop-shadow\\:1x{--T-drop-shadow:var(--drop-shadow-1x);filter:${F};}`);
   assertRule("drop-shadow:2x", `.drop-shadow\\:2x{--T-drop-shadow:var(--drop-shadow-2x);filter:${F};}`);
   assertRule("drop-shadow:5x", `.drop-shadow\\:5x{--T-drop-shadow:var(--drop-shadow-5x);filter:${F};}`);

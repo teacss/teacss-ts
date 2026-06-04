@@ -9,7 +9,6 @@ export const blur = {
 } satisfies Record<string, string>;
 
 export const dropShadow = {
-  DEFAULT: ["0 1px 2px rgb(0 0 0 / 0.1)", "0 1px 1px rgb(0 0 0 / 0.06)"],
   "1x": ["0 1px 1px rgb(0 0 0 / 0.05)"],
   "2x": ["0 1px 2px rgb(0 0 0 / 0.15)"],
   "3x": ["0 3px 3px rgb(0 0 0 / 0.12)"],

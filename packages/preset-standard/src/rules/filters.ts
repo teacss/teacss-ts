@@ -49,10 +49,11 @@ export const filters: Rule<Theme>[] = [
   [
     /^(?:filter-)?drop-shadow(?::(.+))?$/,
     (([, s]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined => {
-      const key = s || "DEFAULT";
+      // bare `drop-shadow` (no value) emits nothing — like box-shadow, there is no DEFAULT.
+      if (!s) return;
       let value: string | undefined;
-      // themed key → reference the `--drop-shadow[-<key>]` var emitted by the preflight.
-      if (theme.dropShadow?.[key] != null) value = `var(${key === "DEFAULT" ? "--drop-shadow" : `--drop-shadow-${key}`})`;
+      // themed key → reference the `--drop-shadow-<key>` var emitted by the preflight.
+      if (theme.dropShadow?.[s] != null) value = `var(--drop-shadow-${s})`;
       else if (s === "none") value = "";
       else {
         const arb = h.bracket.cssvar(s);
