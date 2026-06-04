@@ -81,11 +81,17 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("sepia:[0.8]", `.sepia\\:\\[0\\.8\\]{--T-sepia:sepia(0.8);filter:${F};}`);
   assertRule("sepia:$x", `.sepia\\:\\$x{--T-sepia:sepia(var(--x));filter:${F};}`);
 
-  // hue-rotate — degree helper. Bare number → `<n>deg` (negatives allowed);
-  // `0` stays unitless; bracket/`$var` keep their literal/var.
+  // hue-rotate — degree helper. Bare unitless number → `<n>deg` (negatives and
+  // fractions allowed); `0` stays unitless; a bare value already carrying any
+  // angle unit (deg/turn/rad/grad) passes through verbatim; bracket/`$var` too.
   assertRule("hue-rotate:90", `.hue-rotate\\:90{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
   assertRule("hue-rotate:0", `.hue-rotate\\:0{--T-hue-rotate:hue-rotate(0);filter:${F};}`); // zero is unitless
   assertRule("hue-rotate:-45", `.hue-rotate\\:-45{--T-hue-rotate:hue-rotate(-45deg);filter:${F};}`);
+  assertRule("hue-rotate:0.5", `.hue-rotate\\:0\\.5{--T-hue-rotate:hue-rotate(0.5deg);filter:${F};}`); // fraction → deg
+  assertRule("hue-rotate:90deg", `.hue-rotate\\:90deg{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`); // bare with unit
+  assertRule("hue-rotate:0.5turn", `.hue-rotate\\:0\\.5turn{--T-hue-rotate:hue-rotate(0.5turn);filter:${F};}`);
+  assertRule("hue-rotate:1.5rad", `.hue-rotate\\:1\\.5rad{--T-hue-rotate:hue-rotate(1.5rad);filter:${F};}`);
+  assertRule("hue-rotate:100grad", `.hue-rotate\\:100grad{--T-hue-rotate:hue-rotate(100grad);filter:${F};}`);
   assertRule("hue-rotate:[0.5turn]", `.hue-rotate\\:\\[0\\.5turn\\]{--T-hue-rotate:hue-rotate(0.5turn);filter:${F};}`);
   assertRule("hue-rotate:[90deg]", `.hue-rotate\\:\\[90deg\\]{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
   assertRule("hue-rotate:$x", `.hue-rotate\\:\\$x{--T-hue-rotate:hue-rotate(var(--x));filter:${F};}`);
