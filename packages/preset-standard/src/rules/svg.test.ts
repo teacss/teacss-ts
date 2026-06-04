@@ -1,11 +1,19 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("fill", () => {
+describe("fill (<paint>: none / color / url / global)", () => {
+  // `none` + full color grammar (palette / named / current / hex / $var / /NN opacity)
   assertRule("fill:none", ".fill\\:none{fill:none;}");
   assertRule("fill:red-09", ".fill\\:red-09{fill:var(--color-red-09);}");
-  assertRule("fill:[#abc]", ".fill\\:\\[\\#abc\\]{fill:#abc;}");
+  assertRule("fill:red", ".fill\\:red{fill:red;}");
+  assertRule("fill:transparent", ".fill\\:transparent{fill:transparent;}");
   assertRule("fill:current", ".fill\\:current{fill:currentColor;}");
+  assertRule("fill:[#abc]", ".fill\\:\\[\\#abc\\]{fill:#abc;}");
+  assertRule("fill:$x", ".fill\\:\\$x{fill:var(--x);}");
+  assertRule("fill:red-09/50", ".fill\\:red-09\\/50{fill:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  // arbitrary paint (url) + global keyword
+  assertRule("fill:[url(#g)]", ".fill\\:\\[url\\(\\#g\\)\\]{fill:url(#g);}");
+  assertRule("fill:inherit", ".fill\\:inherit{fill:inherit;}");
 });
 
 describe("stroke (color / width overload)", () => {

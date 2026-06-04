@@ -665,7 +665,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `fill:none` / `red-09` / `[#abc]` / `current` | `fill: <值>` | 颜色全语法 + none |
+| `fill:none` / `red-09` / `current` / `[#abc]` / `$x` / `red-09/50` / `[url(#g)]` | `fill: <paint>` | `none` + 整套颜色语法(调色板/命名/hex/`current`/`$var`/`/NN`)+ 任意 paint(`url`)+ 全局 |
 | `stroke:none` | `stroke: none` | |
 | `stroke:2` / `stroke:1/2` | `stroke-width: 2` / `50%` | 数值/分数 → 宽度 |
 | `stroke:blue-09` / `[#abc]` / `current` | `stroke: <值>` | 非数值 → 描边色 |

@@ -305,7 +305,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 - [ ] `border-spacing`(`bsp` + `bsp-x` / `bsp-y`)
 
 ### svg.ts
-- [ ] `fill`
+- [x] `fill`
 - [ ] `stroke`(color / width)
 - [ ] `stroke-dasharray`(`stroke-array`)
 - [ ] `stroke-dashoffset`(`stroke-offset`)
