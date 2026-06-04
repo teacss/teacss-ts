@@ -205,6 +205,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### shadow.ts
 - [x] `box-shadow`(`shadow`)
+- [x] `shadow-color`
 - [x] `inset-shadow`
 - [x] `text-shadow`
 - [x] `ring`
