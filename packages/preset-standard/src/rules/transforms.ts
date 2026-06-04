@@ -114,7 +114,7 @@ export const transforms: Rule<Theme>[] = [
 
   // transform-box / transform-style / transform shorthand
   ...makeStaticRules("transform-box", constants.transformBoxValues, { valueMap: { border: "border-box", content: "content-box", fill: "fill-box", stroke: "stroke-box", view: "view-box" } }),
-  ...makeStaticRules("transform", constants.transformStyleValues, { property: "transform-style", valueMap: { "3d": "preserve-3d" } }),
+  ...makeStaticRules("transform-style", constants.transformStyleValues, { valueMap: { "3d": "preserve-3d" } }),
   ...makeStaticRules("transform", ["none"]),
   [/^transform:(.+)$/, ([, s]) => ({ transform: h.bracket.cssvar.global(s) }), { autocomplete: "transform:[]" }],
 
