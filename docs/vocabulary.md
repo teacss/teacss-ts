@@ -185,7 +185,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
-| `scroll-behavior:$x` / `[…]` | `scroll-behavior: var(--x)` | 任意值/变量兜底 |
+| `scroll-behavior:$x` / `[…]` / `scroll:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底,全名与 `scroll:` 简写均可 |
 
 ### `overscroll-behavior:` / `overscroll:` (+ `-x` / `-y`)
 
