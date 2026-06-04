@@ -21,8 +21,9 @@ function translateValue(b: string): string | number | undefined {
 }
 
 export const transforms: Rule<Theme>[] = [
-  // backface-visibility
-  ...makeStaticRules("backface", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
+  // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules(["backface-visibility", "backface-vis"], constants.backfaceVisibilityValues),
+  [/^(?:backface-visibility|backface-vis):(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-visibility:[]" }],
 
   // perspective / perspective-origin
   ...makeStaticRules("perspective", ["none"]),

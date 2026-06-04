@@ -1,8 +1,7 @@
 import { describe } from "bun:test";
 import { assertRule } from "../testers";
 
-describe("backface / perspective / origin", () => {
-  assertRule("backface:hidden", ".backface\\:hidden{backface-visibility:hidden;}");
+describe("perspective / origin", () => {
   assertRule("perspective:none", ".perspective\\:none{perspective:none;}");
   assertRule("perspective:[800px]", ".perspective\\:\\[800px\\]{perspective:800px;}");
   assertRule("perspective-origin:center", ".perspective-origin\\:center{perspective-origin:center;}");
@@ -76,5 +75,32 @@ describe("W3C: translate global keywords (no doubling)", () => {
   assertRule("translate:inherit", ".translate\\:inherit{translate:inherit;}");
   assertRule("translate:[inherit]", ".translate\\:\\[inherit\\]{translate:inherit;}");
   assertRule("transform:inherit", ".transform\\:inherit{transform:inherit;}");
-  assertRule("backface:inherit", ".backface\\:inherit{backface-visibility:inherit;}");
+});
+
+describe("backface-visibility (backface-visibility / backface-vis)", () => {
+  // W3C values: `visible | hidden`. Full name + `backface-vis` abbrev resolve identically.
+  assertRule("backface-visibility:visible", ".backface-visibility\\:visible{backface-visibility:visible;}");
+  assertRule("backface-visibility:hidden", ".backface-visibility\\:hidden{backface-visibility:hidden;}");
+  assertRule("backface-vis:visible", ".backface-vis\\:visible{backface-visibility:visible;}");
+  assertRule("backface-vis:hidden", ".backface-vis\\:hidden{backface-visibility:hidden;}");
+  // every CSS-wide global keyword, on both the full name and the abbrev.
+  assertRule("backface-visibility:inherit", ".backface-visibility\\:inherit{backface-visibility:inherit;}");
+  assertRule("backface-visibility:initial", ".backface-visibility\\:initial{backface-visibility:initial;}");
+  assertRule("backface-visibility:revert", ".backface-visibility\\:revert{backface-visibility:revert;}");
+  assertRule("backface-visibility:revert-layer", ".backface-visibility\\:revert-layer{backface-visibility:revert-layer;}");
+  assertRule("backface-visibility:unset", ".backface-visibility\\:unset{backface-visibility:unset;}");
+  assertRule("backface-vis:inherit", ".backface-vis\\:inherit{backface-visibility:inherit;}");
+  assertRule("backface-vis:unset", ".backface-vis\\:unset{backface-visibility:unset;}");
+  // arbitrary `[…]` / `$var` escape hatch (via the fallback rule).
+  assertRule("backface-vis:$x", ".backface-vis\\:\\$x{backface-visibility:var(--x);}");
+  assertRule("backface-visibility:[hidden]", ".backface-visibility\\:\\[hidden\\]{backface-visibility:hidden;}");
+  assertRule("backface-vis:[visible]", ".backface-vis\\:\\[visible\\]{backface-visibility:visible;}");
+  // unknown bare value → nothing.
+  assertRule("backface-visibility:foo", "");
+  assertRule("backface-vis:foo", "");
+  // the old ad-hoc `backface` prefix is gone (use `backface-vis`).
+  assertRule("backface:hidden", "");
+  assertRule("backface:visible", "");
+  assertRule("backface", "");
+  assertRule("backface-vis", "");
 });

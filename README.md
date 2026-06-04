@@ -278,7 +278,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `rotate`
 - [x] `scale`
 - [x] `skew`(`skew-x` / `skew-y`)
-- [x] `backface-visibility`(`backface`)
+- [x] `backface-visibility`(`backface-vis`)
 - [x] `perspective`
 - [x] `perspective-origin`
 - [x] `transform-origin`

@@ -630,7 +630,7 @@
 | `scale:50` / `scale-x:75` / `scale-y` / `scale-z` | `scale: 50%` / `scale: 75% 1` | 轴补 1;`$var` |
 | `scale:none` / `[1.5]` / `inherit` | `scale: none` / 任意值 / 全局 | 全局单值,不跨轴翻倍 |
 | `skew-x:6` / `skew-y:12` | `transform: skewX(6deg)` / `skewY(12deg)` | |
-| `backface:hidden` / `visible` | `backface-visibility: <值>` | |
+| `backface-visibility:hidden` / `backface-vis:visible` / `[…]` / `$x` | `backface-visibility: <值>` | 全名 + `backface-vis` 缩写;`visible`/`hidden`/全局,任意值/`$var` 走兜底 |
 | `perspective:none` / `[800px]` | `perspective: <值>` | |
 | `perspective-origin:center` … | `perspective-origin: <值>` | placement |
 | `transform-origin:center` / `top-left` / `[…]` | `transform-origin: <值>` | 仅全名(无 `origin:` 简写);placement / 任意值 |

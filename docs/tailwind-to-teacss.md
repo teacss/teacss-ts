@@ -181,7 +181,7 @@
 | `transform-gpu` `transform-none` | `transform:gpu` `transform:none` |
 | `origin-center` `origin-top-left` | `origin:center` `origin:top-left` |
 | `perspective-near` `perspective-[800px]` | `perspective:near` `perspective:[800px]` |
-| `backface-hidden` `transform-3d` | `backface:hidden` `transform-style:3d` |
+| `backface-hidden` `transform-3d` | `backface-vis:hidden` `transform-style:3d` |
 
 ## Interactivity
 
