@@ -11,15 +11,17 @@ describe("border-collapse", () => {
   assertRule("border-collapse:foo", "");
 });
 
-describe("table-layout (table)", () => {
+describe("table-layout (full name only — no `table:` abbrev)", () => {
   assertRule("table-layout:auto", ".table-layout\\:auto{table-layout:auto;}");
   assertRule("table-layout:fixed", ".table-layout\\:fixed{table-layout:fixed;}");
-  assertRule("table:auto", ".table\\:auto{table-layout:auto;}");
-  assertRule("table:fixed", ".table\\:fixed{table-layout:fixed;}");
-  // arbitrary / $var fallback (both prefixes)
+  // arbitrary / $var fallback
   assertRule("table-layout:[fixed]", ".table-layout\\:\\[fixed\\]{table-layout:fixed;}");
-  assertRule("table:$x", ".table\\:\\$x{table-layout:var(--x);}");
-  assertRule("table:foo", "");
+  assertRule("table-layout:$x", ".table-layout\\:\\$x{table-layout:var(--x);}");
+  assertRule("table-layout:foo", "");
+  // `table:` is intentionally NOT a prefix (would read as a `table` shorthand, not a CSS property)
+  assertRule("table:auto", "");
+  assertRule("table:fixed", "");
+  assertRule("table:$x", "");
 });
 
 describe("caption-side (caption)", () => {
@@ -64,7 +66,7 @@ describe("border-spacing (bsp, x/y axes)", () => {
 
 describe("W3C: global keywords", () => {
   assertRule("border-collapse:inherit", ".border-collapse\\:inherit{border-collapse:inherit;}");
-  assertRule("table:inherit", ".table\\:inherit{table-layout:inherit;}");
+  assertRule("table-layout:inherit", ".table-layout\\:inherit{table-layout:inherit;}");
   assertRule("caption:initial", ".caption\\:initial{caption-side:initial;}");
   assertRule("cells-empty:revert", ".cells-empty\\:revert{empty-cells:revert;}");
   assertRule("border-spacing:inherit", ".border-spacing\\:inherit{--T-bsp-x:inherit;--T-bsp-y:inherit;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");

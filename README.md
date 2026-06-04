@@ -307,7 +307,7 @@ For the first tagged release, run `bun run release -- patch --first-release`.
 
 ### tables.ts
 - [x] `border-collapse`
-- [x] `table-layout`(`table`)
+- [x] `table-layout`
 - [x] `caption-side`(`caption`)
 - [x] `empty-cells`(prefix `cells-empty`)
 - [x] `border-spacing`(`bsp` + `border-spacing-x` / `bsp-x` / `border-spacing-y` / `bsp-y`)
