@@ -1,4 +1,4 @@
-import { timing } from "./animation";
+import { animation } from "./animation";
 import { breakpoint } from "./breakpoint";
 import { colors } from "./colors";
 import { container } from "./container";
@@ -7,6 +7,7 @@ import { modes } from "./modes";
 import { radius } from "./radius";
 import { boxShadow, insetShadow, textShadow } from "./shadow";
 import { spacing } from "./spacing";
+import { timing } from "./transition";
 import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacing } from "./typography";
 
 export const theme = {
@@ -18,6 +19,7 @@ export const theme = {
   container,
   radius,
   spacing,
+  animation,
   // Typography scales — hyphenated keys so vars read as `--font-weight-5x`, etc.
   "font-family": fontFamily,
   "font-weight": fontWeight,

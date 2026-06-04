@@ -3,6 +3,15 @@ import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } 
 /** A named color palette: each color name → a step scale (`01`–`12`). */
 export type ColorPalette = Record<string, Record<string, string>>;
 
+export interface ThemeAnimation {
+  keyframes?: Record<string, string>;
+  durations?: Record<string, string>;
+  timingFns?: Record<string, string>;
+  properties?: Record<string, object>;
+  counts?: Record<string, string | number>;
+  category?: Record<string, string>;
+}
+
 export interface Theme {
   aria?: Record<string, string>;
   data?: Record<string, string>;
@@ -12,6 +21,7 @@ export interface Theme {
   container?: Record<string, string>;
   spacing?: Record<string, string>;
   radius?: Record<string, string>;
+  animation?: ThemeAnimation;
   /** Typography scales (#15) — hyphenated keys so vars read as `--font-weight-5x`, etc. */
   "font-family"?: Record<string, string>;
   "font-weight"?: Record<string, string>;
