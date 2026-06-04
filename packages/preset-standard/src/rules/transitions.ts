@@ -7,8 +7,9 @@ import type { Theme } from "../types";
  * Transition utilities: transition (shorthand keywords), transition-behavior,
  * duration, delay, timing-function.
  *
- * No property/duration/timing theme scales; values resolve via the value handler
- * (time / bracket / cssvar) plus a property keyword map.
+ * Duration/delay have no theme scale (time handler only). `timing` keeps a theme
+ * scale of named easing curves; anything else (CSS keyword, bracket, cssvar) falls
+ * through as-is. `transition:<kw>` maps to a property list.
  */
 
 // `transition:colors` etc → the property list it animates.

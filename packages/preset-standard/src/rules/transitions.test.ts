@@ -109,15 +109,29 @@ describe("transition-delay", () => {
   assertRule("delay", "");
 });
 
-describe("timing-function (full name + timing: abbrev)", () => {
-  // theme.timing easing curves
+describe("transition-timing-function", () => {
+  // theme easing curves (named → tuned cubic-bezier); full name + `timing:` abbrev resolve identically.
   assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1);}");
+  assertRule("timing:ease-out", ".timing\\:ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1);}");
+  assertRule("timing:ease-in-out", ".timing\\:ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);}");
   assertRule("timing:tooltip", ".timing\\:tooltip{transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1);}");
-  // CSS keyword fall-through
-  assertRule("timing:linear", ".timing\\:linear{transition-timing-function:linear;}");
-  assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", ".timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
-  // full name
-  assertRule("transition-timing-function:linear", ".transition-timing-function\\:linear{transition-timing-function:linear;}");
   assertRule("transition-timing-function:ease-in", ".transition-timing-function\\:ease-in{transition-timing-function:cubic-bezier(0.4, 0, 1, 1);}");
+  // plain CSS keywords fall through verbatim (no theme key, not bracket/cssvar).
+  assertRule("timing:linear", ".timing\\:linear{transition-timing-function:linear;}");
+  assertRule("timing:ease", ".timing\\:ease{transition-timing-function:ease;}");
+  assertRule("timing:step-start", ".timing\\:step-start{transition-timing-function:step-start;}");
+  assertRule("timing:step-end", ".timing\\:step-end{transition-timing-function:step-end;}");
+  assertRule("transition-timing-function:linear", ".transition-timing-function\\:linear{transition-timing-function:linear;}");
+  // arbitrary `[…]` (cubic-bezier / steps) and `$var`.
+  assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", ".timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
+  assertRule("timing:[steps(4,end)]", ".timing\\:\\[steps\\(4\\,end\\)\\]{transition-timing-function:steps(4,end);}");
+  assertRule("timing:$x", ".timing\\:\\$x{transition-timing-function:var(--x);}");
+  // global keywords also fall through verbatim.
+  assertRule("timing:inherit", ".timing\\:inherit{transition-timing-function:inherit;}");
+  assertRule("timing:initial", ".timing\\:initial{transition-timing-function:initial;}");
+  // NOTE: the trailing `?? d` is permissive — any bare token passes through as-is.
+  assertRule("timing:foo", ".timing\\:foo{transition-timing-function:foo;}");
+  // bare prefix (no value) emits nothing.
+  assertRule("timing", "");
 });
 
