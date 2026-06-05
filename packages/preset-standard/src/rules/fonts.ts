@@ -23,9 +23,9 @@ const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
 export const fonts: Rule<Theme>[] = [
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global.
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
-  // `font-variant-numeric:` / `font-numeric:` / `fvn:` — enum + bare mode (`tabular-nums` etc. without a prefix); combinations via `[…]`.
-  ...makeStaticRules(["font-variant-numeric", "font-numeric", "fvn", false], constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
-  [/^(?:font-variant-numeric|font-numeric|fvn):(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["(font-variant-numeric|font-numeric):[lining-nums_tabular-nums]"] }],
+  // `font-numeric:` / `fvn:` (no long `font-variant-numeric:` prefix) — enum; combinations via `[…]`.
+  ...makeStaticRules(["font-numeric", "fvn"], constants.fontNumericValues, { property: "font-variant-numeric", valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
+  [/^(?:font-numeric|fvn):(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["(font-numeric|fvn):[lining-nums_tabular-nums]"] }],
   // `font-size:` (full) + `fsz:` (abbrev) — theme font-size key, W3C size keyword, else raw length.
   [/^(?:font-size|fsz):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` (full) + `fwt:` (abbrev) — theme weight key, W3C keyword, else number/arbitrary/var/global.
@@ -42,8 +42,8 @@ export const fonts: Rule<Theme>[] = [
   ],
   // `font-style:` (full) + `fsy:` (abbrev) — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global.
   [/^(?:font-style|fsy):(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
-  // `font-feature-settings:` / `font-feature:` / `ffs:` — `normal`, or feature-tag list via arbitrary `["liga"_1]`; $var/global.
-  [/^(?:font-feature-settings|font-feature|ffs):(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["(font-feature-settings|font-feature):normal", "(font-feature-settings|font-feature):[]"] }],
+  // `font-feature:` / `ffs:` (no long `font-feature-settings:` prefix) — `normal`, or feature-tag list via arbitrary `["liga"_1]`; $var/global.
+  [/^(?:font-feature|ffs):(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["(font-feature|ffs):normal", "(font-feature|ffs):[]"] }],
 
   // ── font-rendering controls ────────────────────────────────────────────────
   // font-smoothing (`font-smoothing:` / `fsm:`): no standard property — emit the vendor-prefixed pair.
