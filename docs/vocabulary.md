@@ -396,7 +396,6 @@
 |---|---|---|
 | `grid-columns:` / `grid-template-columns:` | `grid-template-columns: <值>` | 短写与全称等价;`<num>` → `repeat(N,minmax(0,1fr))`、`none`、`subgrid`、`stretch` → `minmax(0, 1fr)`、`[…]` 任意 track-list、`$var`、全局 |
 | `grid-rows:` / `grid-template-rows:` | `grid-template-rows: <值>` | 同上(row 轴) |
-| `grid-template:none` / `[auto_1fr_/_repeat(2,1fr)]` / `$x` | `grid-template: <值>` | 简写(rows/columns/areas):`none` + 整段模板走 `[…]`(下划线→空格)/ `$var` / 全局 |
 | `grid-column:` · `grid-row:` | `grid-column` / `grid-row` | 行级定位(不缩写 column);`<整数>`(含负)/ `auto` / `[…]` / `$var` / 全局 |
 | `grid-column-span:2` / `grid-column-span:full` | `grid-column: span 2/span 2` / `1/-1` | `span:full` → `1/-1` |
 | `grid-column-start:2` / `grid-column-end:3` / `grid-row-end:3` | `grid-column-start` / `grid-column-end` / `grid-row-*` | |

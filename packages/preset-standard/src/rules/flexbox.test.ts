@@ -220,15 +220,9 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-template-rows:subgrid", ".grid-template-rows\\:subgrid{grid-template-rows:subgrid;}");
   assertRule("grid-template-rows:$x", ".grid-template-rows\\:\\$x{grid-template-rows:var(--x);}");
   assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
-});
-
-describe("grid-template (shorthand)", () => {
-  // `none` + the full rows/columns/areas template via `[…]` (underscores → spaces) / `$var` / globals.
-  assertRule("grid-template:none", ".grid-template\\:none{grid-template:none;}");
-  assertRule("grid-template:[auto_1fr_/_repeat(2,1fr)]", ".grid-template\\:\\[auto_1fr_\\/_repeat\\(2\\,1fr\\)\\]{grid-template:auto 1fr / repeat(2,1fr);}");
-  assertRule("grid-template:$x", ".grid-template\\:\\$x{grid-template:var(--x);}");
-  assertRule("grid-template:inherit", ".grid-template\\:inherit{grid-template:inherit;}");
-  assertRule("grid-template:foo", "");
+  // no `grid-template:` shorthand utility (shorthands are intentionally not provided).
+  assertRule("grid-template:none", "");
+  assertRule("grid-template:[auto_1fr]", "");
 });
 
 describe("grid-column", () => {

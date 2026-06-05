@@ -173,7 +173,7 @@ rules: [
 
 ## 简写属性策略(不做 CSS 简写 / 不支持任意值简写)
 
-**决策**:CSS 的**简写属性**——`font`、`grid`(及 `grid-template-areas`)、`background`、`mask`、`text` 相关简写(如 `text-decoration` 简写)等——**不提供对应工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]`、`text:[…]` 之类的「整段简写值」入口)。
+**决策**:CSS 的**简写属性**——`font`、`grid`(含 `grid-template`、`grid-template-areas`)、`background`、`mask`、`text` 相关简写(如 `text-decoration` 简写)等——**不提供对应工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]`、`grid-template:[…]`、`text:[…]` 之类的「整段简写值」入口)。**一律不做,无例外。** 提供的是各自的 longhand(`grid-template-columns:`/`grid-template-rows:` 等)。
 
 **理由**:
 
