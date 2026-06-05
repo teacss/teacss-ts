@@ -63,8 +63,8 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `break-after`
 - [x] `break-inside`
 - [x] `box-decoration-break`(`box-decoration`)
-- [x] `box-sizing`
-- [x] `display`(`d`)
+- [x] `box-sizing`(bare `border-box` / `content-box`)
+- [x] `display`(`d`, bare `flex` / `block` / `grid` …)
 - [x] `float`
 - [x] `clear`
 - [x] `isolation`(`iso`)
@@ -96,8 +96,8 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 
 ### flexbox.ts
 - [x] `flex`
-- [x] `flex-direction`
-- [x] `flex-wrap`
+- [x] `flex-direction`(bare `flex-row` / `flex-column` / `flex-*-reverse`)
+- [x] `flex-wrap`(bare `flex-wrap` / `flex-nowrap` / `flex-wrap-reverse`)
 - [x] `flex-basis`(`basis`)
 - [x] `flex-grow`(`grow`)
 - [x] `flex-shrink`(`shrink`)
@@ -135,7 +135,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `font-weight`
 - [x] `font-family`
 - [x] `font-stretch`
-- [x] `font-variant-numeric`(`font-numeric`)
+- [x] `font-variant-numeric`(`font-numeric`, bare `tabular-nums` / `slashed-zero` …)
 - [x] `font-feature-settings`(`font-feature`)
 - [x] `font-smoothing`
 - [x] `font-synthesis`
