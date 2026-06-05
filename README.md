@@ -136,7 +136,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `font-size`(`fsz`)
 - [x] `font-weight`(`fwt`)
 - [x] `font-family`(`ffm`)
-- [x] `font-stretch`
+- [x] `font-stretch`(`fsr`)
 - [x] `font-numeric`(`fvn`)
 - [x] `font-feature`(`ffs`)
 - [x] `font-smoothing`(`fsm`)

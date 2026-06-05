@@ -127,7 +127,10 @@ describe("font-style (font-style / fsy)", () => {
   assertRule("font-style:unset", ".font-style\\:unset{font-style:unset;}");
 });
 
-describe("font-stretch", () => {
+describe("font-stretch (font-stretch / fsr)", () => {
+  // `fsr:` abbrev
+  assertRule("fsr:condensed", ".fsr\\:condensed{font-stretch:condensed;}");
+  assertRule("fsr:[75%]", ".fsr\\:\\[75\\%\\]{font-stretch:75%;}");
   // W3C: normal | <percentage> | *-condensed | *-expanded
   assertRule("font-stretch:normal", ".font-stretch\\:normal{font-stretch:normal;}");
   assertRule("font-stretch:ultra-condensed", ".font-stretch\\:ultra-condensed{font-stretch:ultra-condensed;}");

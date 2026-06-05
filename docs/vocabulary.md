@@ -427,7 +427,7 @@
 | `font-size:` / `fsz:` | `font-size: <值>` | 全名 + `fsz:` 简写;主题 key(`3x`)/ 长度(`20px` / `[…]`)/ `$var` / W3C 关键字(`small`…`xxx-large`、`larger`/`smaller`)/ 全局 |
 | `font-weight:` / `fwt:` | `font-weight: <值>` | 全名 + `fwt:` 简写;主题 scale `1x`–`9x`(→ var,100–900)/ W3C 关键字(`normal`/`bold`/`bolder`/`lighter`)/ `<number>` / `[…]` / `$var` / 全局 |
 | `font-family:` / `ffm:` | `font-family: <值>` | 全名 + `ffm:` 简写;主题 key(`sans`/`classic`/`mono` → var;`classic` 即 serif 栈)/ W3C generic-family(`serif`/`sans-serif`/`monospace`/`system-ui`/`ui-*`/`cursive`/`fantasy`/`emoji`/`math`/`fangsong`)/ 自定义名走 `[…]` / `$var` / 全局 |
-| `font-stretch:` | `font-stretch: <值>` | `normal` / `*-condensed`·`*-expanded` 关键字 / `<percentage>` 走 `[75%]` / `$var` / 全局 |
+| `font-stretch:` / `fsr:` | `font-stretch: <值>` | 全名 + `fsr:` 简写;`normal` / `*-condensed`·`*-expanded` 关键字 / `<percentage>` 走 `[75%]` / `$var` / 全局 |
 | `font-numeric:` / `fvn:` | `font-variant-numeric: <值>` | 仅 `font-numeric:`/`fvn:` 两种写法(无长前缀、无裸值);`normal-nums`→`normal`、`ordinal-nums`→`ordinal`,其余 `*-nums`/`*-fractions`/`slashed-zero` 原样;组合走 `[…]`;`$var` / 全局 |
 | `font-feature:` / `ffs:` | `font-feature-settings: <值>` | 仅 `font-feature:`/`ffs:` 两种写法(无长前缀);`normal` / feature-tag 列表走 `$var`(带引号的标签无法内联)/ 全局 |
 

@@ -21,8 +21,8 @@ const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
 const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
 
 export const fonts: Rule<Theme>[] = [
-  // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global.
-  [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
+  // `font-stretch:` (full) + `fsr:` (abbrev) — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global.
+  [/^(?:font-stretch|fsr):(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
   // `font-numeric:` / `fvn:` (no long `font-variant-numeric:` prefix) — enum; combinations via `[…]`.
   ...makeStaticRules(["font-numeric", "fvn"], constants.fontNumericValues, { property: "font-variant-numeric", valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
   [/^(?:font-numeric|fvn):(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["(font-numeric|fvn):[lining-nums_tabular-nums]"] }],
