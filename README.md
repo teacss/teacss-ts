@@ -62,7 +62,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `break-before`
 - [x] `break-after`
 - [x] `break-inside`
-- [x] `box-decoration-break`(`box-decoration`)
+- [x] `box-decoration-break`(`box`)
 - [x] `box-sizing`(bare `border-box` / `content-box`)
 - [x] `display`(`d`, bare `flex` / `block` / `grid` …)
 - [x] `float`

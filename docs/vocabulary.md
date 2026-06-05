@@ -270,7 +270,7 @@
 | `columns:auto` / `1c`–`9c` / `<num>` | `columns: <值>` | `1c`–`9c` → `var(--container-Nc)`(消费 `theme.container`);任意值/`$x` |
 | `break-before:auto` / `avoid` / `always` / `all` / `avoid-page` / `page` / `left` / `right` / `recto` / `verso` / `avoid-column` / `column` / `avoid-region` / `region` | `break-before: <值>` | CSS Fragmentation L4 全集(generic/page/column/region)+ 全局关键字;`break-after:` 同值集 |
 | `break-inside:auto` / `avoid` / `avoid-page` / `avoid-column` / `avoid-region` | `break-inside: <值>` | CSS Fragmentation L4 全集 + 全局关键字 |
-| `box-decoration-break:slice` / `clone` | `box-decoration-break: <值>` | `box-decoration:` 是简写;+ 全局关键字 |
+| `box-decoration-break:slice` / `box:slice` / `clone` | `box-decoration-break: <值>` | `box:` 是简写;+ 全局关键字 |
 | `box-sizing:border` / `content` | `box-sizing: border-box` / `content-box` | 别名(valueMap);字面 `border-box`/`content-box` 也可;+ 全局关键字 |
 | `border-box` / `content-box`（裸类名） | `box-sizing: border-box` / `content-box` | 无需 `box-sizing:` 前缀,直接作为值 |
 | `display:flex` / `grid` / `block` / … / `flow` / `ruby` / `ruby-*` / `hidden` | `display: <值>` | CSS Display L3 全量(含 ruby 系);`d:` 是简写;`hidden`→`none`;双值用 `[inline_flow-root]`;+ 全局关键字 / 任意值兜底 |
