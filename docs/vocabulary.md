@@ -388,7 +388,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `gap:2` / `1x` / `[2]` / `normal` / `$var` | `gap: <值>` | spacing scale / 命名 / 任意值 / `normal` / 变量 / 全局 |
-| `gap-x:` / `column-gap:` · `gap-y:` / `row-gap:` | `column-gap` / `row-gap` | 短写与全称等价;同 `gap` 的值集 |
+| `gap-x:` · `gap-y:` | `column-gap` / `row-gap` | 仅 `gap-x`/`gap-y`(已去掉 `column-gap:`/`row-gap:` 全名,把 `column`/`row` 前缀留给 grid);同 `gap` 的值集 |
 
 ### grid
 

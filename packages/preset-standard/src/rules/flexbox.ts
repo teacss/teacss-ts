@@ -62,16 +62,17 @@ export const flexbox: Rule<Theme>[] = [
   ["order:none", { order: "0" }],
   [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.global.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
 
-  // ── gap (`gap:` / `gap-x:` ⇔ `column-gap:` / `gap-y:` ⇔ `row-gap:`) ─────────
+  // ── gap (`gap:` / `gap-x:` → column-gap / `gap-y:` → row-gap). No `column-gap:`/`row-gap:`
+  // full-name forms — the `column`/`row` prefixes are reserved for grid utilities.
   [
-    /^(gap|gap-x|gap-y|column-gap|row-gap):(.+)$/,
+    /^(gap|gap-x|gap-y):(.+)$/,
     (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const v = size === "normal" ? "normal" : spacingScale(theme, size);
       if (v == null) return;
-      const prop = prefix === "gap-x" || prefix === "column-gap" ? "column-gap" : prefix === "gap-y" || prefix === "row-gap" ? "row-gap" : "gap";
+      const prop = prefix === "gap-x" ? "column-gap" : prefix === "gap-y" ? "row-gap" : "gap";
       return [[prop, v]];
     }) as never,
-    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y|column-gap|row-gap):<num>"] },
+    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y):<num>"] },
   ],
 
   // ── grid templates ─────────────────────────────────────────────────────────

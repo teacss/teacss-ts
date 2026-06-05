@@ -105,8 +105,8 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `flex-shrink`(`shrink`)
 - [x] `order`
 - [x] `gap`
-- [x] `column-gap`(`gap-x`)
-- [x] `row-gap`(`gap-y`)
+- [x] `column-gap`(`gap-x` only)
+- [x] `row-gap`(`gap-y` only)
 - [x] `grid-template-columns`(`grid-columns`)
 - [x] `grid-template-rows`(`grid-rows`)
 - [x] `grid-column`

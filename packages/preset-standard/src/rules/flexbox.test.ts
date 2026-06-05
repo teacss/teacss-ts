@@ -159,30 +159,30 @@ describe("gap", () => {
   assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
 });
 
-describe("column-gap (gap-x / column-gap)", () => {
+describe("column-gap (gap-x only)", () => {
   assertRule("gap-x:2", ".gap-x\\:2{column-gap:calc(var(--spacing) * 2);}");
   assertRule("gap-x:1x", ".gap-x\\:1x{column-gap:var(--spacing-1x);}");
   assertRule("gap-x:[10px]", ".gap-x\\:\\[10px\\]{column-gap:10px;}");
   assertRule("gap-x:normal", ".gap-x\\:normal{column-gap:normal;}");
+  assertRule("gap-x:$x", ".gap-x\\:\\$x{column-gap:var(--x);}");
   assertRule("gap-x:inherit", ".gap-x\\:inherit{column-gap:inherit;}");
-  // full property-name prefix
-  assertRule("column-gap:2", ".column-gap\\:2{column-gap:calc(var(--spacing) * 2);}");
-  assertRule("column-gap:normal", ".column-gap\\:normal{column-gap:normal;}");
-  assertRule("column-gap:$x", ".column-gap\\:\\$x{column-gap:var(--x);}");
-  assertRule("column-gap:unset", ".column-gap\\:unset{column-gap:unset;}");
+  assertRule("gap-x:unset", ".gap-x\\:unset{column-gap:unset;}");
+  // the `column-gap:` full-name form was removed (the `column` prefix is reserved for grid).
+  assertRule("column-gap:2", "");
+  assertRule("column-gap:normal", "");
 });
 
-describe("row-gap (gap-y / row-gap)", () => {
+describe("row-gap (gap-y only)", () => {
   assertRule("gap-y:4", ".gap-y\\:4{row-gap:calc(var(--spacing) * 4);}");
   assertRule("gap-y:1x", ".gap-y\\:1x{row-gap:var(--spacing-1x);}");
   assertRule("gap-y:[10px]", ".gap-y\\:\\[10px\\]{row-gap:10px;}");
   assertRule("gap-y:normal", ".gap-y\\:normal{row-gap:normal;}");
+  assertRule("gap-y:$x", ".gap-y\\:\\$x{row-gap:var(--x);}");
   assertRule("gap-y:inherit", ".gap-y\\:inherit{row-gap:inherit;}");
-  // full property-name prefix
-  assertRule("row-gap:4", ".row-gap\\:4{row-gap:calc(var(--spacing) * 4);}");
-  assertRule("row-gap:normal", ".row-gap\\:normal{row-gap:normal;}");
-  assertRule("row-gap:$x", ".row-gap\\:\\$x{row-gap:var(--x);}");
-  assertRule("row-gap:unset", ".row-gap\\:unset{row-gap:unset;}");
+  assertRule("gap-y:unset", ".gap-y\\:unset{row-gap:unset;}");
+  // the `row-gap:` full-name form was removed (the `row` prefix is reserved for grid).
+  assertRule("row-gap:4", "");
+  assertRule("row-gap:normal", "");
 });
 
 describe("grid-template-columns (grid-columns / grid-template-columns)", () => {
