@@ -164,12 +164,12 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 
 ### typography.ts
 - [x] `line-height`(`line-h`)
-- [x] `line-clamp`
+- [x] `line-clamp`(`line-c`)
 - [x] `list-style-position`(`list-style`)
 - [x] `list-style-type`(`list-style`)
 - [x] `list-style-image`(`list-image`)
-- [x] `letter-spacing`
-- [x] `word-spacing`
+- [x] `letter-spacing`(`lsp`)
+- [x] `word-spacing`(`wsp`)
 - [x] `word-break`
 - [x] `overflow-wrap`
 - [x] `white-space`

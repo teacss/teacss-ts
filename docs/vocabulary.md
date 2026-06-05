@@ -455,7 +455,7 @@
 | `text-underline-offset:` / `underline-offset:` | `text-underline-offset: <值>` | `auto`/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
 | `text-stroke:` / `text-stroke-width:` / `text-stroke-color:` | `-webkit-text-stroke{,-width,-color}: <值>` | 非标准 `-webkit-text-stroke`;简写裸数字→`px`(宽度)、`[2px_red]` 同时设宽+色;`text-stroke-width:` 裸值→`px`;`text-stroke-color:` 整套颜色语法 |
 | `line-height:` / `line-h:` | `line-height: <值>` | 主题 key → var、`none`→`1`、`normal`→`normal`、裸数字保持无单位(`<number>`)、`<length>`/`<percentage>`/`[…]`/`$var`/全局透传 |
-| `line-clamp:3` / `none` / `[5]` / `$x` | `-webkit-line-clamp` 固定组 | W3C `none`/`<integer>`;整数(或 `[n]`/`$var`)设 `-webkit-box` 截断组,`none` 复位 |
+| `line-clamp:3` / `line-c:3` / `none` / `[5]` / `$x` | `-webkit-line-clamp` 固定组 | 全名 + `line-c:` 简写;W3C `none`/`<integer>`;整数(或 `[n]`/`$var`)设 `-webkit-box` 截断组,`none` 复位 |
 | `list-style:`(共享缩写) | 按值分派 / `list-style` 简写 | 重载前缀(类比 `decoration:`):`inside`/`outside`→position;counter-style/`none`/`zero`→type;`[…]`/`$var` → `list-style` 简写属性。**全局关键字不在缩写处理,需用全称 `list-style-*:`** |
 | `list-style-position:` / `list-style:`(inside·outside) | `list-style-position: <值>` | W3C `inside`/`outside`;全称另收 `[…]`/`$var`/全局 |
 | `list-style-type:` / `list-style:`(counter-style) | `list-style-type: <值>` | W3C `<counter-style>`(disc/circle/square/decimal/decimal-leading-zero/lower-roman/upper-roman/lower-greek/upper-greek/lower-latin/upper-latin/lower-alpha/upper-alpha/armenian/georgian)/`none`/`<string>`;`zero`→`decimal-leading-zero`;全称另收 `[…]`/`$var`/全局 |
@@ -465,8 +465,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `letter-spacing:normal` / `1x` | `letter-spacing: <值>` | 仅全称(无缩写);`normal` → CSS 关键字、主题 key(`1x`…)→ var、裸数字→间距刻度长度、`<length>`/`[…]`/`$var`/全局透传 |
-| `word-spacing:normal` / `1x` | `word-spacing: <值>` | 仅全称;W3C `normal`/`<length>`/`<percentage>`;主题 key → var、裸数字→间距刻度长度、`[…]`/`$var`/全局透传 |
+| `letter-spacing:normal` / `lsp:1x` | `letter-spacing: <值>` | 全名 + `lsp:` 简写;`normal` → CSS 关键字、主题 key(`1x`…)→ var、裸数字→间距刻度长度、`<length>`/`[…]`/`$var`/全局透传 |
+| `word-spacing:normal` / `wsp:1x` | `word-spacing: <值>` | 全名 + `wsp:` 简写;W3C `normal`/`<length>`/`<percentage>`;主题 key → var、裸数字→间距刻度长度、`[…]`/`$var`/全局透传 |
 | `word-break:normal` / `break-all` / `keep-all` / `break-word` / `auto-phrase` / `all` / `keep` | `word-break: <值>` | W3C 全量(`break-word` 为旧版);`all`→`break-all`、`keep`→`keep-all`;`[…]`/`$var`/全局走兜底 |
 | `overflow-wrap:` | `overflow-wrap: <值>` | 仅全称(无缩写);W3C `normal`/`break-word`/`anywhere`;`break`→`break-word` 值缩写;`[…]`/`$var`/全局走兜底 |
 | `white-space:` | `white-space: <值>` | 仅全称;W3C `normal`/`pre`/`nowrap`/`pre-wrap`/`pre-line`/`break-spaces`;`[…]`/`$var`/全局走兜底 |

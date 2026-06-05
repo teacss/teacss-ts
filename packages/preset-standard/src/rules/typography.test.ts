@@ -23,10 +23,13 @@ describe("line-height (line-height / line-h)", () => {
   assertRule("line-h:inherit", ".line-h\\:inherit{line-height:inherit;}");
 });
 
-describe("line-clamp", () => {
+describe("line-clamp (line-clamp / line-c)", () => {
   // W3C `none | <integer>` (+ `[n]`/`$var` escape hatches); integer sets the -webkit-box clamp group, none resets it
   assertRule("line-clamp:3", ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:none", ".line-clamp\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
+  // `line-c:` abbrev
+  assertRule("line-c:3", ".line-c\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
+  assertRule("line-c:none", ".line-c\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
@@ -92,7 +95,7 @@ describe("list-style: abbrev only dispatches unambiguous keywords (overloaded po
   assertRule("list-style:revert", "");
 });
 
-describe("letter-spacing (full name only — no abbrev)", () => {
+describe("letter-spacing (letter-spacing / lsp)", () => {
   // `normal` → CSS keyword; theme key (`1x`…) → var; W3C `normal | <length>` + globals; bare number → spacing-scale length
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
@@ -107,14 +110,21 @@ describe("letter-spacing (full name only — no abbrev)", () => {
   assertRule("letter-spacing:[0.1em]", ".letter-spacing\\:\\[0\\.1em\\]{letter-spacing:0.1em;}");
   assertRule("letter-spacing:$x", ".letter-spacing\\:\\$x{letter-spacing:var(--x);}");
   assertRule("letter-spacing:inherit", ".letter-spacing\\:inherit{letter-spacing:inherit;}");
-  // abbrev removed
+  // `lsp:` abbrev
+  assertRule("lsp:normal", ".lsp\\:normal{letter-spacing:normal;}");
+  assertRule("lsp:1x", ".lsp\\:1x{letter-spacing:var(--letter-spacing-1x);}");
+  assertRule("lsp:[2px]", ".lsp\\:\\[2px\\]{letter-spacing:2px;}");
+  // `tracking:` is not an abbrev.
   assertRule("tracking:normal", "");
 });
 
-describe("word-spacing (full name only — no abbrev)", () => {
+describe("word-spacing (word-spacing / wsp)", () => {
   // W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length
   assertRule("word-spacing:normal", ".word-spacing\\:normal{word-spacing:normal;}");
   assertRule("word-spacing:1x", ".word-spacing\\:1x{word-spacing:var(--word-spacing-1x);}");
+  // `wsp:` abbrev
+  assertRule("wsp:normal", ".wsp\\:normal{word-spacing:normal;}");
+  assertRule("wsp:[2px]", ".wsp\\:\\[2px\\]{word-spacing:2px;}");
   assertRule("word-spacing:9x", ".word-spacing\\:9x{word-spacing:var(--word-spacing-9x);}");
   assertRule("word-spacing:0.1em", ".word-spacing\\:0\\.1em{word-spacing:0.1em;}");
   assertRule("word-spacing:2px", ".word-spacing\\:2px{word-spacing:2px;}");
