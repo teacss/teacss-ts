@@ -137,10 +137,10 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `font-weight`(`fwt`)
 - [x] `font-family`(`ffm`)
 - [x] `font-stretch`
-- [x] `font-variant-numeric`(`font-numeric`, bare `tabular-nums` / `slashed-zero` …)
-- [x] `font-feature-settings`(`font-feature`)
-- [x] `font-smoothing`
-- [x] `font-synthesis`
+- [x] `font-variant-numeric`(`font-numeric` / `fvn`, bare `tabular-nums` / `slashed-zero` …)
+- [x] `font-feature-settings`(`font-feature` / `ffs`)
+- [x] `font-smoothing`(`fsm`)
+- [x] `font-synthesis`(`fsn`)
 
 ### texts.ts
 - [x] `text-align`(`text`)

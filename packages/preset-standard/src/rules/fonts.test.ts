@@ -144,7 +144,10 @@ describe("font-stretch", () => {
   assertRule("font-stretch:unset", ".font-stretch\\:unset{font-stretch:unset;}");
 });
 
-describe("font-variant-numeric", () => {
+describe("font-variant-numeric (font-variant-numeric / font-numeric / fvn)", () => {
+  // `fvn:` abbrev
+  assertRule("fvn:tabular-nums", ".fvn\\:tabular-nums{font-variant-numeric:tabular-nums;}");
+  assertRule("fvn:[lining-nums_tabular-nums]", ".fvn\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}");
   // `-nums` naming: normal-nums→normal, ordinal-nums→ordinal, rest as-is
   assertRule("font-variant-numeric:normal-nums", ".font-variant-numeric\\:normal-nums{font-variant-numeric:normal;}");
   assertRule("font-variant-numeric:ordinal-nums", ".font-variant-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
@@ -177,8 +180,9 @@ describe("font-variant-numeric", () => {
   assertRule("font-numeric:inherit", ".font-numeric\\:inherit{font-variant-numeric:inherit;}");
 });
 
-describe("font-feature-settings (font-feature-settings / font-feature)", () => {
-  // W3C: normal | <feature-tag-value>#. `normal` keyword, both prefixes
+describe("font-feature-settings (font-feature-settings / font-feature / ffs)", () => {
+  // W3C: normal | <feature-tag-value>#. `normal` keyword, all prefixes
+  assertRule("ffs:normal", ".ffs\\:normal{font-feature-settings:normal;}");
   assertRule("font-feature:normal", ".font-feature\\:normal{font-feature-settings:normal;}");
   assertRule("font-feature-settings:normal", ".font-feature-settings\\:normal{font-feature-settings:normal;}");
   // feature-tag list via css-var (quoted tags can't be written inline in `[…]`)
@@ -193,7 +197,9 @@ describe("font-feature-settings (font-feature-settings / font-feature)", () => {
   assertRule("font-feature-settings:unset", ".font-feature-settings\\:unset{font-feature-settings:unset;}");
 });
 
-describe("font-smoothing", () => {
+describe("font-smoothing (font-smoothing / fsm)", () => {
+  // `fsm:` abbrev
+  assertRule("fsm:antialiased", ".fsm\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
   // no standard property — emits the vendor-prefixed pair
   assertRule("font-smoothing:antialiased", ".font-smoothing\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
   assertRule("font-smoothing:subpixel-antialiased", ".font-smoothing\\:subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}");
@@ -202,7 +208,10 @@ describe("font-smoothing", () => {
   assertRule("font-smoothing:initial", "");
 });
 
-describe("font-synthesis", () => {
+describe("font-synthesis (font-synthesis / fsn)", () => {
+  // `fsn:` abbrev
+  assertRule("fsn:none", ".fsn\\:none{font-synthesis:none;}");
+  assertRule("fsn:[weight_style]", ".fsn\\:\\[weight_style\\]{font-synthesis:weight style;}");
   // W3C: none | [ weight || style || small-caps || position ]
   assertRule("font-synthesis:none", ".font-synthesis\\:none{font-synthesis:none;}");
   assertRule("font-synthesis:weight", ".font-synthesis\\:weight{font-synthesis:weight;}");

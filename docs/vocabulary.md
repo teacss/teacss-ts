@@ -167,18 +167,18 @@
 | `image-rendering:high-quality` | `image-rendering: high-quality` | + 全局关键字 |
 | `image-rendering:$x` | `image-rendering: var(--x)` | 任意值/变量兜底 |
 
-### `font-smoothing:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
+### `font-smoothing:` / `fsm:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-smoothing:antialiased` | `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` | 无标准属性,发射厂商前缀对 |
+| `font-smoothing:antialiased` / `fsm:antialiased` | `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` | 全名 + `fsm:` 简写;无标准属性,发射厂商前缀对 |
 | `font-smoothing:subpixel-antialiased` | `-webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto` | 固定双声明,无兜底 |
 
-### `font-synthesis:` → `font-synthesis`
+### `font-synthesis:` / `fsn:` → `font-synthesis`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-synthesis:` | `font-synthesis: <值>` | `none` / `weight`·`style`·`small-caps`·`position` / 组合走 `[weight_style]` / `$var` / 全局 |
+| `font-synthesis:` / `fsn:` | `font-synthesis: <值>` | 全名 + `fsn:` 简写;`none` / `weight`·`style`·`small-caps`·`position` / 组合走 `[weight_style]` / `$var` / 全局 |
 
 ## Scroll
 
@@ -428,8 +428,8 @@
 | `font-weight:` / `fwt:` | `font-weight: <值>` | 全名 + `fwt:` 简写;主题 scale `1x`–`9x`(→ var,100–900)/ W3C 关键字(`normal`/`bold`/`bolder`/`lighter`)/ `<number>` / `[…]` / `$var` / 全局 |
 | `font-family:` / `ffm:` | `font-family: <值>` | 全名 + `ffm:` 简写;主题 key(`sans`/`classic`/`mono` → var;`classic` 即 serif 栈)/ W3C generic-family(`serif`/`sans-serif`/`monospace`/`system-ui`/`ui-*`/`cursive`/`fantasy`/`emoji`/`math`/`fangsong`)/ 自定义名走 `[…]` / `$var` / 全局 |
 | `font-stretch:` | `font-stretch: <值>` | `normal` / `*-condensed`·`*-expanded` 关键字 / `<percentage>` 走 `[75%]` / `$var` / 全局 |
-| `font-variant-numeric:` / `font-numeric:` / 裸值(`tabular-nums` 等) | `font-variant-numeric: <值>` | `normal-nums`→`normal`、`ordinal-nums`→`ordinal`,其余 `*-nums`/`*-fractions`/`slashed-zero` 原样;裸值可直接当类名(全局除外);组合走 `[…]`;`$var` / 全局 |
-| `font-feature-settings:` / `font-feature:` | `font-feature-settings: <值>` | 两前缀等价;`normal` / feature-tag 列表走 `$var`(带引号的标签无法内联)/ 全局 |
+| `font-variant-numeric:` / `font-numeric:` / `fvn:` / 裸值(`tabular-nums` 等) | `font-variant-numeric: <值>` | 全名 + `font-numeric:`/`fvn:` 简写;`normal-nums`→`normal`、`ordinal-nums`→`ordinal`,其余 `*-nums`/`*-fractions`/`slashed-zero` 原样;裸值可直接当类名(全局除外);组合走 `[…]`;`$var` / 全局 |
+| `font-feature-settings:` / `font-feature:` / `ffs:` | `font-feature-settings: <值>` | 三前缀等价;`normal` / feature-tag 列表走 `$var`(带引号的标签无法内联)/ 全局 |
 
 ### text
 
