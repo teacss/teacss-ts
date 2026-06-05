@@ -142,10 +142,10 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 
 ### texts.ts
 - [x] `text-align`(`text`)
-- [x] `text-transform`
-- [x] `text-wrap`
-- [x] `text-overflow`
-- [x] `text-orientation`
+- [x] `text-transform`(`text`)
+- [x] `text-wrap`(`text`)
+- [x] `text-overflow`(`text`)
+- [x] `text-orientation`(`text`)
 - [x] `text-color`(`text`)
 - [x] `text-indent`
 - [x] `text-decoration-line`(`decoration-line` / `decoration`)
