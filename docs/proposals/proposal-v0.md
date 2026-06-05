@@ -171,6 +171,23 @@ rules: [
 - 后定义的 rule 优先级更高;相同 CSS body 的 token 自动合并;动态规则组内按字母序排。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在 rule / preset 里定义**,不属于本文语法。
 
+## 简写属性策略(不做 CSS 简写 / 不支持任意值简写)
+
+**决策**:CSS 的**简写属性**——`font`、`grid`(及 `grid-template-areas`)、`background`、`mask`、`text` 相关简写(如 `text-decoration` 简写)等——**不提供对应工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]`、`text:[…]` 之类的「整段简写值」入口)。
+
+**理由**:
+
+- TeaCSS 走 **longhand 路线**:每个子属性各有自己的原子类(`font-size:` / `font-weight:` / `font-family:` / `line-height:`、`grid-template-columns:` / `grid-auto-flow:` 等)。简写要表达的组合,用**多个 longhand 类**叠加即可,语义更清晰。
+- longhand 拆分天然**可组合**:响应式 / 状态 / 条件(`@md`、`@hover`)能分别作用在各 longhand 上;一个整段简写值无法这样拆。
+- 简写值里塞多个子值还要靠 `_`→空格 的任意值拼接,**可读性差、易错**,与原子类的初衷相悖。
+
+**例外/出路**:
+
+- 确需一次性写多值的子属性,用**该 longhand 的任意值**(`grid-template-columns:[repeat(3,1fr)]`、`background-position:[…]`),而非顶层简写。
+- 极少数真要写完整简写串的场景,在自定义 CSS / `@apply` 里写,不进原子类词汇。
+
+**已实现的「带轴/带向」复合不属此列**(它们是 longhand 的可叠加分量,非 CSS 简写属性):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎、`animate:[a,b]`(命名动画合并)等 —— 这些是 TeaCSS 自有的可叠加机制,不是把 CSS 简写串塞进 `[…]`。
+
 ## 重载前缀与歧义分派
 
 部分缩写前缀是**重载**的:同一个前缀按值分派到不同 CSS 属性。例如 `text:`(对齐枚举 / 颜色)、`decoration:`(line / style / color / thickness)、`bg:`(位置 / 背景色)。
