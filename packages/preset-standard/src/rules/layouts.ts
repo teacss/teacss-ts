@@ -117,4 +117,15 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("container-type", constants.containerTypeValues),
   [/^container-type:(.+)$/, ([, v]) => ({ "container-type": h.bracket.cssvar.global(v) }), { autocomplete: "container-type:[]" }],
   [/^container-name:(.+)$/, ([, v]) => ({ "container-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["container-name:none", "container-name:[]"] }],
+
+  // overflow-anchor: `auto | none`; overflow-clip-margin: `<visual-box> || <length>` (bare→px, box ident passthrough).
+  ...makeStaticRules("overflow-anchor", constants.overflowAnchorValues),
+  [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
+  [/^overflow-clip-margin:(.+)$/, ([, v]) => ({ "overflow-clip-margin": h.bracket.cssvar.global.px(v) ?? v }), { autocomplete: "overflow-clip-margin:<num>" }],
+
+  // anchor positioning: anchor-name `none | <dashed-ident>`; position-anchor `auto | <ident>`;
+  // position-area `none | <position-area keywords>` (combos via `[…]`). Idents pass through.
+  [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["anchor-name:none", "anchor-name:[]"] }],
+  [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["position-anchor:auto", "position-anchor:[]"] }],
+  [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["position-area:none", "position-area:[]"] }],
 ];

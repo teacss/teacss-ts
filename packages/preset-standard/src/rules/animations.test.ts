@@ -127,3 +127,20 @@ describe("animation-play-state (animation-play)", () => {
   assertRule("animation-play:inherit", ".animation-play\\:inherit{animation-play-state:inherit;}");
   assertRule("animation-play:foo", "");
 });
+
+describe("scroll-driven animation props", () => {
+  // animation-composition — enum.
+  assertRule("animation-composition:replace", ".animation-composition\\:replace{animation-composition:replace;}");
+  assertRule("animation-composition:accumulate", ".animation-composition\\:accumulate{animation-composition:accumulate;}");
+  assertRule("animation-composition:foo", "");
+  // animation-timeline — auto/none + dashed-ident (passthrough) + functions via [].
+  assertRule("animation-timeline:auto", ".animation-timeline\\:auto{animation-timeline:auto;}");
+  assertRule("animation-timeline:none", ".animation-timeline\\:none{animation-timeline:none;}");
+  assertRule("animation-timeline:--t", ".animation-timeline\\:--t{animation-timeline:--t;}");
+  assertRule("animation-timeline:[scroll()]", ".animation-timeline\\:\\[scroll\\(\\)\\]{animation-timeline:scroll();}");
+  // animation-range (+ start / end) — normal + ranges/lengths via [].
+  assertRule("animation-range:normal", ".animation-range\\:normal{animation-range:normal;}");
+  assertRule("animation-range:[entry_exit]", ".animation-range\\:\\[entry_exit\\]{animation-range:entry exit;}");
+  assertRule("animation-range-start:[cover]", ".animation-range-start\\:\\[cover\\]{animation-range-start:cover;}");
+  assertRule("animation-range-end:[100%]", ".animation-range-end\\:\\[100\\%\\]{animation-range-end:100%;}");
+});

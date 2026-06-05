@@ -250,6 +250,13 @@ export const borderImageRepeatValues = ["stretch", "repeat", "round", "space", .
 export const textEmphasisStyleValues = ["none", "filled", "open", "dot", "circle", "double-circle", "triangle", "sesame", ...globalKeywords] as const;
 export const textEmphasisPositionValues = ["over", "under", ...globalKeywords] as const;
 
+// cutting-edge: scroll-driven animations, anchor positioning, misc
+export const animationCompositionValues = ["replace", "add", "accumulate", ...globalKeywords] as const;
+export const timelineAxisValues = ["block", "inline", "x", "y", ...globalKeywords] as const; // scroll-timeline-axis / view-timeline-axis
+export const overflowAnchorValues = ["auto", "none", ...globalKeywords] as const;
+export const caretShapeValues = ["auto", "bar", "block", "underscore", ...globalKeywords] as const;
+export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as const;
+
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
 // `edge` is an alias for the standard `crisp-edges` (see accessibility.ts valueMap).

@@ -207,3 +207,22 @@ describe("W3C: scrollbar global keywords", () => {
   assertRule("scroll-snap-type:inherit", ".scroll-snap-type\\:inherit{scroll-snap-type:inherit;}");
   assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");
 });
+
+describe("scroll-timeline / view-timeline (definition side)", () => {
+  // *-timeline-name — none + dashed-ident passthrough.
+  assertRule("scroll-timeline-name:none", ".scroll-timeline-name\\:none{scroll-timeline-name:none;}");
+  assertRule("scroll-timeline-name:--t", ".scroll-timeline-name\\:--t{scroll-timeline-name:--t;}");
+  assertRule("view-timeline-name:--v", ".view-timeline-name\\:--v{view-timeline-name:--v;}");
+  // *-timeline-axis — block|inline|x|y enum; junk rejected.
+  assertRule("scroll-timeline-axis:block", ".scroll-timeline-axis\\:block{scroll-timeline-axis:block;}");
+  assertRule("view-timeline-axis:inline", ".view-timeline-axis\\:inline{view-timeline-axis:inline;}");
+  assertRule("scroll-timeline-axis:foo", "");
+  // view-timeline-inset — auto + length pairs via [].
+  assertRule("view-timeline-inset:auto", ".view-timeline-inset\\:auto{view-timeline-inset:auto;}");
+  assertRule("view-timeline-inset:[10px_20px]", ".view-timeline-inset\\:\\[10px_20px\\]{view-timeline-inset:10px 20px;}");
+  // shorthands — dashed-ident passthrough.
+  assertRule("scroll-timeline:--t", ".scroll-timeline\\:--t{scroll-timeline:--t;}");
+  assertRule("view-timeline:--v", ".view-timeline\\:--v{view-timeline:--v;}");
+  // existing scroll-behavior abbrev not shadowed.
+  assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
+});

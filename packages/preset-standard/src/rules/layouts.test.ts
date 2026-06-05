@@ -317,3 +317,22 @@ describe("inset edges", () => {
   assertRule("top:inherit", ".top\\:inherit{top:inherit;}");
   assertRule("top:foo", "");
 });
+
+describe("overflow-anchor / overflow-clip-margin", () => {
+  assertRule("overflow-anchor:auto", ".overflow-anchor\\:auto{overflow-anchor:auto;}");
+  assertRule("overflow-anchor:none", ".overflow-anchor\\:none{overflow-anchor:none;}");
+  assertRule("overflow-anchor:foo", "");
+  // overflow-clip-margin — bare → px; box ident passthrough; `[…]`.
+  assertRule("overflow-clip-margin:5", ".overflow-clip-margin\\:5{overflow-clip-margin:5px;}");
+  assertRule("overflow-clip-margin:content-box", ".overflow-clip-margin\\:content-box{overflow-clip-margin:content-box;}");
+  assertRule("overflow-clip-margin:[10px]", ".overflow-clip-margin\\:\\[10px\\]{overflow-clip-margin:10px;}");
+});
+
+describe("anchor positioning (anchor-name / position-anchor / position-area)", () => {
+  assertRule("anchor-name:none", ".anchor-name\\:none{anchor-name:none;}");
+  assertRule("anchor-name:--btn", ".anchor-name\\:--btn{anchor-name:--btn;}");
+  assertRule("position-anchor:auto", ".position-anchor\\:auto{position-anchor:auto;}");
+  assertRule("position-anchor:--btn", ".position-anchor\\:--btn{position-anchor:--btn;}");
+  assertRule("position-area:none", ".position-area\\:none{position-area:none;}");
+  assertRule("position-area:[top_left]", ".position-area\\:\\[top_left\\]{position-area:top left;}");
+});

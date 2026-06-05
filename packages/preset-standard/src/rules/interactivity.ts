@@ -38,4 +38,10 @@ export const interactivity: Rule<Theme>[] = [
   // caret-color (full + `caret:` shorthand). Same color grammar as accent-color;
   // the CSS keyword `auto` passes through as a raw value.
   [/^(?:caret-color|caret):([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["(caret-color|caret):$colors", "(caret-color|caret):auto"] }],
+  // caret-shape: `auto | bar | block | underscore`.
+  ...makeStaticRules("caret-shape", constants.caretShapeValues),
+  [/^caret-shape:(.+)$/, ([, v]) => ({ "caret-shape": h.bracket.cssvar.global(v) }), { autocomplete: "caret-shape:[]" }],
+  // print-color-adjust: `economy | exact`.
+  ...makeStaticRules("print-color-adjust", constants.printColorAdjustValues),
+  [/^print-color-adjust:(.+)$/, ([, v]) => ({ "print-color-adjust": h.bracket.cssvar.global(v) }), { autocomplete: "print-color-adjust:[]" }],
 ];

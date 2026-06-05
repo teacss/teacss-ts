@@ -59,6 +59,8 @@
 | `caret:[#abc]` | `caret-color: #abc` | 任意值 |
 | `caret:$x` | `caret-color: var(--x)` | css-var |
 | `caret:blue-09/50` | `caret-color: color-mix(in oklab, …)` | `/NN` 透明度 |
+| `caret-shape:bar` / `block` / `underscore` / `auto` | `caret-shape: <值>` | 枚举 + 兜底 |
+| `print-color-adjust:economy` / `exact` | `print-color-adjust: <值>` | 枚举 + 兜底 |
 
 与 `accent-color` 完全平行,复用 `colorHandler`。
 
@@ -238,6 +240,7 @@
 |---|---|---|
 | `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width: <值>` | + 全局关键字;`$x`/`[…]` 兜底 |
 | `scrollbar-gutter:auto` / `stable` / `both-edges` | `scrollbar-gutter: <值>` | `both-edges` → `stable both-edges`;`$x`/`[…]` 兜底 |
+| `scroll-timeline-name:--t` / `-axis:block` / `scroll-timeline:--t`(view- 同款 + `view-timeline-inset:`) | `scroll/view-timeline*: <值>` | 滚动驱动动画定义端;name `none`+dashed-ident 透传;axis `block`/`inline`/`x`/`y`;inset auto+长度 |
 | `scrollbar-color:red-09` / `auto` / `[red_blue]` | `scrollbar-color: <thumb> <track>` | 颜色,复用 colorHandler;`auto` / 双色任意值 / `$var` |
 | `scrollbar:auto` / `thin` / `none` | `scrollbar-width: <值>` | `scrollbar:` 重载缩写——宽度关键字 |
 | `scrollbar:#abc` / `red-09` / `rgb(…)` / `current` / `red` / `transparent` | `scrollbar-color: <色>` | 明确颜色(hex/调色板/函数/current/CSS 命名色)→ thumb 色 |
@@ -284,6 +287,9 @@
 | `z-index:auto` / `7` / `-5` / `100` | `z-index: <值>` | `z:` 是简写;裸整数(含负数)、`[…]` / `$x` / 全局关键字 |
 | `container-type:normal` / `size` / `inline-size` | `container-type: <值>` | 容器查询**定义**端(查询端是 `@container-*` 条件);枚举 + `[…]`/`$var`/全局 |
 | `container-name:none` / `sidebar` / `[a_b]` / `$x` | `container-name: <值>` | `none` + custom-ident(原样透传)+ `[…]`/`$var`/全局 |
+| `overflow-anchor:auto` / `none` | `overflow-anchor: <值>` | 枚举 + 兜底 |
+| `overflow-clip-margin:5` / `content-box` / `[10px]` | `overflow-clip-margin: <值>` | 裸数→px、box ident 透传、`[…]` |
+| `anchor-name:--btn` / `position-anchor:--btn` / `position-area:[top_left]` | 锚点定位 | name `none`+dashed-ident;position-anchor `auto`+ident;position-area `none`+关键字(组合走 `[…]`)|
 
 ### `aspect-ratio:` / `aspect:` → `aspect-ratio`
 
@@ -678,6 +684,9 @@
 | `animation-direction:normal` / `reverse` / `alternate` / `alternate-reverse` | `animation-direction: <值>` | + 全局 |
 | `animation-fill-mode:both` / `animation-fill:none` / `forwards` / `backwards` / `both` | `animation-fill-mode: <值>` | 全名 + `animation-fill:` 简写 |
 | `animation-play-state:paused` / `animation-play:paused` / `running` | `animation-play-state: <值>` | 全名 + `animation-play:` 简写 |
+| `animation-composition:replace` / `add` / `accumulate` | `animation-composition: <值>` | 枚举 + 兜底(滚动驱动动画)|
+| `animation-timeline:auto` / `none` / `--t` / `[scroll()]` | `animation-timeline: <值>` | auto/none/dashed-ident 透传;`scroll()`/`view()` 走 `[…]` |
+| `animation-range:[entry_exit]` / `-start:` / `-end:` | `animation-range*: <值>` | `normal`/范围名/长度;组合走 `[…]` |
 
 ## Tables
 

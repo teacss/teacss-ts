@@ -286,3 +286,15 @@ describe("user-drag", () => {
   // css-var fallback
   assertRule("user-drag:$x", ".user-drag\\:\\$x{user-drag:var(--x);}");
 });
+
+describe("caret-shape / print-color-adjust", () => {
+  assertRule("caret-shape:bar", ".caret-shape\\:bar{caret-shape:bar;}");
+  assertRule("caret-shape:block", ".caret-shape\\:block{caret-shape:block;}");
+  assertRule("caret-shape:underscore", ".caret-shape\\:underscore{caret-shape:underscore;}");
+  assertRule("caret-shape:foo", "");
+  assertRule("print-color-adjust:exact", ".print-color-adjust\\:exact{print-color-adjust:exact;}");
+  assertRule("print-color-adjust:economy", ".print-color-adjust\\:economy{print-color-adjust:economy;}");
+  assertRule("print-color-adjust:foo", "");
+  // caret-color shorthand not shadowed by caret-shape.
+  assertRule("caret:red-06", ".caret\\:red-06{caret-color:var(--color-red-06);}");
+});

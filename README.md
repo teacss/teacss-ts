@@ -78,6 +78,11 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `z-index`(`z`)
 - [x] `container-type`
 - [x] `container-name`
+- [x] `overflow-anchor`
+- [x] `overflow-clip-margin`
+- [x] `anchor-name`
+- [x] `position-anchor`
+- [x] `position-area`
 - [x] `aspect-ratio`(`aspect`)
 - [x] `inset`
 - [x] `inset-x`
@@ -323,6 +328,11 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `animation-direction`
 - [x] `animation-fill-mode`(`animation-fill`)
 - [x] `animation-play-state`(`animation-play`)
+- [x] `animation-composition`
+- [x] `animation-timeline`
+- [x] `animation-range`
+- [x] `animation-range-start`
+- [x] `animation-range-end`
 
 ### tables.ts
 - [x] `border-collapse`(bare `border-collapse` / `border-separate`)
@@ -360,6 +370,8 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `touch-action`
 - [x] `user-select`
 - [x] `user-drag`
+- [x] `caret-shape`
+- [x] `print-color-adjust`
 
 ### optimization.ts
 - [x] `will-change`
@@ -380,6 +392,13 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `scrollbar-width`(`scrollbar`)
 - [x] `scrollbar-color`(`scrollbar`)
 - [x] `scrollbar-gutter`
+- [x] `scroll-timeline-name`
+- [x] `scroll-timeline-axis`
+- [x] `scroll-timeline`
+- [x] `view-timeline-name`
+- [x] `view-timeline-axis`
+- [x] `view-timeline-inset`
+- [x] `view-timeline`
 
 ### variable.ts
 - [x] `$name:value` (custom property definition / value-side reference)

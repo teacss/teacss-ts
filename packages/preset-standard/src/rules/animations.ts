@@ -1,5 +1,6 @@
 import type { CSSObject, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
+import * as constants from "../constants";
 import { h, makeStaticRules, resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
@@ -87,4 +88,15 @@ export const animations: Rule<Theme>[] = [
   // full name + abbrev (primary name supplies the property)
   ...makeStaticRules(["animation-fill-mode", "animation-fill"], ["none", "forwards", "backwards", "both", ...globalKeywords]),
   ...makeStaticRules(["animation-play-state", "animation-play"], ["paused", "running", ...globalKeywords]),
+
+  // ── scroll-driven animations ─────────────────────────────────────────────────
+  // animation-composition: `replace | add | accumulate`.
+  ...makeStaticRules("animation-composition", constants.animationCompositionValues),
+  [/^animation-composition:(.+)$/, ([, s]) => ({ "animation-composition": h.bracket.cssvar.global(s) }), { autocomplete: "animation-composition:[]" }],
+  // animation-timeline: `auto | none | <dashed-ident> | scroll()/view()` (functions via `[…]`); idents pass through.
+  [/^animation-timeline:(.+)$/, ([, s]) => ({ "animation-timeline": h.bracket.cssvar.global(s) ?? s }), { autocomplete: ["animation-timeline:auto", "animation-timeline:[]"] }],
+  // animation-range (+ -start / -end): `normal | <length-percentage> | <range-name> <length-percentage>?` (combos via `[…]`).
+  [/^animation-range:(.+)$/, ([, s]) => ({ "animation-range": h.bracket.cssvar.global(s) ?? s }), { autocomplete: "animation-range:[]" }],
+  [/^animation-range-start:(.+)$/, ([, s]) => ({ "animation-range-start": h.bracket.cssvar.global(s) ?? s }), { autocomplete: "animation-range-start:[]" }],
+  [/^animation-range-end:(.+)$/, ([, s]) => ({ "animation-range-end": h.bracket.cssvar.global(s) ?? s }), { autocomplete: "animation-range-end:[]" }],
 ];
