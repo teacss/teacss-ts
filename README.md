@@ -75,7 +75,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `overflow`
 - [x] `overflow-x`
 - [x] `overflow-y`
-- [x] `position`
+- [x] `position`(bare `static` / `relative` / `absolute` / `fixed` / `sticky`)
 - [x] `visibility`(`vis`)
 - [x] `z-index`(`z`)
 - [x] `container-type`
