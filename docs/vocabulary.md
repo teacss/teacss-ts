@@ -397,8 +397,8 @@
 | `grid-column:` · `grid-row:` | `grid-column` / `grid-row` | 行级定位(不缩写 column);`<整数>`(含负)/ `auto` / `[…]` / `$var` / 全局 |
 | `grid-column-span:2` / `grid-column-span:full` | `grid-column: span 2/span 2` / `1/-1` | `span:full` → `1/-1` |
 | `grid-column-start:2` / `grid-column-end:3` / `grid-row-end:3` | `grid-column-start` / `grid-column-end` / `grid-row-*` | |
-| `grid-auto-flow:` / `grid-flow:` | `grid-auto-flow: <值>` | 短写与全称等价;`row` / `column` / `dense` / `row-dense` → `row dense` / `column-dense` → `column dense` / 全局 |
-| `grid-auto-columns:` / `grid-auto-rows:` | `grid-auto-columns/rows: <值>` | `auto` / `min` → `min-content` / `max` → `max-content` / `fr` → `minmax(0,1fr)` / `[…]`(length·minmax·fit-content)/ `$var` / 全局 |
+| `grid-auto-flow:` / `auto-flow:` | `grid-auto-flow: <值>` | 短写与全称等价;`row` / `column` / `dense` / `row-dense` → `row dense` / `column-dense` → `column dense` / 全局 |
+| `grid-auto-columns:` / `auto-columns:` / `grid-auto-rows:` / `auto-rows:` | `grid-auto-columns/rows: <值>` | 全名 + `auto-columns`/`auto-rows` 简写;`auto` / `min` → `min-content` / `max` → `max-content` / `fr` → `minmax(0,1fr)` / `[…]`(length·minmax·fit-content)/ `$var` / 全局 |
 | `grid-area:auto` / `[a]` / `[1/1/3/3]` / `$var` | `grid-area: <值>` | `auto` / 命名区域或行式简写走任意值 `[…]` / 变量 / 全局 |
 
 ### 对齐

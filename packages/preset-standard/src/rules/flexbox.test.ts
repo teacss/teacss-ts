@@ -260,18 +260,18 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row-end:-1", ".grid-row-end\\:-1{grid-row-end:-1;}");
 });
 
-describe("grid-auto-flow (grid-auto-flow / grid-flow)", () => {
-  // grid-flow: short prefix — W3C `[row | column] || dense`
-  assertRule("grid-flow:row", ".grid-flow\\:row{grid-auto-flow:row;}");
-  assertRule("grid-flow:column", ".grid-flow\\:column{grid-auto-flow:column;}");
-  assertRule("grid-flow:dense", ".grid-flow\\:dense{grid-auto-flow:dense;}");
-  assertRule("grid-flow:row-dense", ".grid-flow\\:row-dense{grid-auto-flow:row dense;}");
-  assertRule("grid-flow:column-dense", ".grid-flow\\:column-dense{grid-auto-flow:column dense;}");
-  assertRule("grid-flow:inherit", ".grid-flow\\:inherit{grid-auto-flow:inherit;}");
-  assertRule("grid-flow:initial", ".grid-flow\\:initial{grid-auto-flow:initial;}");
-  assertRule("grid-flow:revert", ".grid-flow\\:revert{grid-auto-flow:revert;}");
-  assertRule("grid-flow:revert-layer", ".grid-flow\\:revert-layer{grid-auto-flow:revert-layer;}");
-  assertRule("grid-flow:unset", ".grid-flow\\:unset{grid-auto-flow:unset;}");
+describe("grid-auto-flow (grid-auto-flow / auto-flow)", () => {
+  // auto-flow: short prefix — W3C `[row | column] || dense`
+  assertRule("auto-flow:row", ".auto-flow\\:row{grid-auto-flow:row;}");
+  assertRule("auto-flow:column", ".auto-flow\\:column{grid-auto-flow:column;}");
+  assertRule("auto-flow:dense", ".auto-flow\\:dense{grid-auto-flow:dense;}");
+  assertRule("auto-flow:row-dense", ".auto-flow\\:row-dense{grid-auto-flow:row dense;}");
+  assertRule("auto-flow:column-dense", ".auto-flow\\:column-dense{grid-auto-flow:column dense;}");
+  assertRule("auto-flow:inherit", ".auto-flow\\:inherit{grid-auto-flow:inherit;}");
+  assertRule("auto-flow:initial", ".auto-flow\\:initial{grid-auto-flow:initial;}");
+  assertRule("auto-flow:revert", ".auto-flow\\:revert{grid-auto-flow:revert;}");
+  assertRule("auto-flow:revert-layer", ".auto-flow\\:revert-layer{grid-auto-flow:revert-layer;}");
+  assertRule("auto-flow:unset", ".auto-flow\\:unset{grid-auto-flow:unset;}");
   // grid-auto-flow: full property-name prefix
   assertRule("grid-auto-flow:row", ".grid-auto-flow\\:row{grid-auto-flow:row;}");
   assertRule("grid-auto-flow:column", ".grid-auto-flow\\:column{grid-auto-flow:column;}");
@@ -291,6 +291,9 @@ describe("grid-auto-columns", () => {
   assertRule("grid-auto-columns:$x", ".grid-auto-columns\\:\\$x{grid-auto-columns:var(--x);}");
   assertRule("grid-auto-columns:inherit", ".grid-auto-columns\\:inherit{grid-auto-columns:inherit;}");
   assertRule("grid-auto-columns:unset", ".grid-auto-columns\\:unset{grid-auto-columns:unset;}");
+  // `auto-columns:` abbrev
+  assertRule("auto-columns:min", ".auto-columns\\:min{grid-auto-columns:min-content;}");
+  assertRule("auto-columns:[200px]", ".auto-columns\\:\\[200px\\]{grid-auto-columns:200px;}");
 });
 
 describe("grid-auto-rows", () => {
@@ -303,6 +306,9 @@ describe("grid-auto-rows", () => {
   assertRule("grid-auto-rows:$x", ".grid-auto-rows\\:\\$x{grid-auto-rows:var(--x);}");
   assertRule("grid-auto-rows:inherit", ".grid-auto-rows\\:inherit{grid-auto-rows:inherit;}");
   assertRule("grid-auto-rows:unset", ".grid-auto-rows\\:unset{grid-auto-rows:unset;}");
+  // `auto-rows:` abbrev
+  assertRule("auto-rows:max", ".auto-rows\\:max{grid-auto-rows:max-content;}");
+  assertRule("auto-rows:[1fr]", ".auto-rows\\:\\[1fr\\]{grid-auto-rows:1fr;}");
 });
 
 describe("grid-area", () => {

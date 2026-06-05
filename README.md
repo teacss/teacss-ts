@@ -115,9 +115,9 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `grid-row-span`
 - [x] `grid-row-start`
 - [x] `grid-row-end`
-- [x] `grid-auto-flow`(`grid-flow`)
-- [x] `grid-auto-columns`
-- [x] `grid-auto-rows`
+- [x] `grid-auto-flow`(`auto-flow`)
+- [x] `grid-auto-columns`(`auto-columns`)
+- [x] `grid-auto-rows`(`auto-rows`)
 - [x] `grid-area`
 - [x] `justify-content`(`justify-c`)
 - [x] `justify-items`(`justify-i`)
