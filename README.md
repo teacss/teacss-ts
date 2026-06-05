@@ -109,6 +109,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `gap-y`
 - [x] `grid-template-columns`(`grid-columns`)
 - [x] `grid-template-rows`(`grid-rows`)
+- [x] `grid-template`
 - [x] `grid-column`
 - [x] `grid-column-span`
 - [x] `grid-column-start`

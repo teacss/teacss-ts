@@ -222,6 +222,15 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
 });
 
+describe("grid-template (shorthand)", () => {
+  // `none` + the full rows/columns/areas template via `[…]` (underscores → spaces) / `$var` / globals.
+  assertRule("grid-template:none", ".grid-template\\:none{grid-template:none;}");
+  assertRule("grid-template:[auto_1fr_/_repeat(2,1fr)]", ".grid-template\\:\\[auto_1fr_\\/_repeat\\(2\\,1fr\\)\\]{grid-template:auto 1fr / repeat(2,1fr);}");
+  assertRule("grid-template:$x", ".grid-template\\:\\$x{grid-template:var(--x);}");
+  assertRule("grid-template:inherit", ".grid-template\\:inherit{grid-template:inherit;}");
+  assertRule("grid-template:foo", "");
+});
+
 describe("grid-column", () => {
   // line — integer (incl. negative), auto, css-var, global
   assertRule("grid-column:2", ".grid-column\\:2{grid-column:2;}");

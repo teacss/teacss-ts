@@ -85,6 +85,9 @@ export const flexbox: Rule<Theme>[] = [
     },
     { autocomplete: ["(grid-columns|grid-rows):<num>", "(grid-columns|grid-rows):(none|subgrid|stretch)", "(grid-template-columns|grid-template-rows):<num>"] },
   ],
+  // grid-template shorthand (rows / columns / areas): `none` + the full template via `[…]`
+  // (`grid-template:[auto_1fr_/_repeat(2,1fr)]`) / `$var` / globals.
+  [/^grid-template:(.+)$/, ([, v]) => ({ "grid-template": h.bracket.cssvar.none.global(v) }), { autocomplete: ["grid-template:none", "grid-template:[]"] }],
 
   // ── grid-column / grid-row ───────────────────────────────────────────────
   [
