@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { applyOpacity, defineProperty, h, linearMap, numberResolver, placementMap, resolveColor, splitOpacity } from "../helpers";
+import { defineProperty, h, linearMap, numberResolver, placementMap, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -25,13 +25,10 @@ function applyMaskStop(css: CSSObject, posKey: string, colorKey: string, val: st
     css[posKey] = `calc(var(--spacing) * ${h.bracket.cssvar.fraction.number(val)})`;
     return;
   }
-  const [colorPart, opacity] = splitOpacity(val);
-  const resolved = resolveColor(colorPart, theme);
-  if (resolved != null && !val.endsWith("%")) {
-    css[colorKey] = applyOpacity(resolved, opacity);
-  } else {
-    css[posKey] = h.bracket.cssvar.fraction.rem(val) ?? "";
-  }
+  // `%` is always a position; otherwise resolve a color stop, falling back to a position.
+  const color = val.endsWith("%") ? undefined : resolveStopColor(val, theme);
+  if (color != null) css[colorKey] = color;
+  else css[posKey] = h.bracket.cssvar.fraction.rem(val) ?? "";
 }
 
 function handleMaskImage([, gradient = "", direction, val = ""]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {

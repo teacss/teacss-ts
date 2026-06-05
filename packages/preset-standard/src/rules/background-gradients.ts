@@ -1,5 +1,5 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { applyOpacity, defineProperty, h, placementMap, resolveColor, splitOpacity } from "../helpers";
+import { defineProperty, h, placementMap, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -86,11 +86,10 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
   if (asPos != null && raw.endsWith("%")) {
     return [{ [`--T-bg-gradient-${pos}-position`]: asPos }, ...gradientProps];
   }
-  // color, with optional `/NN` opacity → color-mix (same grammar as colorHandler).
-  const [colorPart, opacity] = splitOpacity(raw);
-  const resolved = resolveColor(colorPart, theme);
-  if (!resolved) return;
-  const css: Record<string, string> = { [`--T-bg-gradient-${pos}`]: applyOpacity(resolved, opacity) };
+  // color stop (with optional `/NN` opacity → color-mix). Non-color → caller already handled position above.
+  const color = resolveStopColor(raw, theme);
+  if (!color) return;
+  const css: Record<string, string> = { [`--T-bg-gradient-${pos}`]: color };
   if (pos === "from" || pos === "to") css["--T-bg-gradient-stops"] = STOPS;
   else if (pos === "via") {
     css["--T-bg-gradient-via-stops"] = VIA_STOPS;

@@ -13,6 +13,17 @@ export { cssNamedColors };
  * `color-mix(in oklab, …)`.
  */
 
+/**
+ * Resolve a gradient/mask stop's color portion (`<color>[/NN]`) → a CSS color with any opacity
+ * applied, or `undefined` if it doesn't resolve to a color (so the caller treats it as a position).
+ * Shared by the background-gradient and mask-gradient stop parsers.
+ */
+export function resolveStopColor(val: string, theme: Theme): string | undefined {
+  const [colorPart, opacity] = splitOpacity(val);
+  const resolved = resolveColor(colorPart, theme);
+  return resolved != null ? applyOpacity(resolved, opacity) : undefined;
+}
+
 /** Apply an optional `/NN` opacity (number 0–100) to a color via `color-mix(in oklab, …)`; otherwise return the color unchanged. */
 export function applyOpacity(color: string, opacity?: string): string {
   if (opacity != null && /^\d{1,3}$/.test(opacity)) return `color-mix(in oklab, ${color} ${Math.min(100, Number(opacity))}%, transparent)`;
