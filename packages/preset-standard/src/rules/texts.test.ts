@@ -256,3 +256,28 @@ describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
   assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
   assertRule("text-stroke-color:inherit", ".text-stroke-color\\:inherit{-webkit-text-stroke-color:inherit;}");
 });
+
+describe("text-align-last", () => {
+  assertRule("text-align-last:auto", ".text-align-last\\:auto{text-align-last:auto;}");
+  assertRule("text-align-last:justify", ".text-align-last\\:justify{text-align-last:justify;}");
+  assertRule("text-align-last:center", ".text-align-last\\:center{text-align-last:center;}");
+  assertRule("text-align-last:[center]", ".text-align-last\\:\\[center\\]{text-align-last:center;}");
+  assertRule("text-align-last:inherit", ".text-align-last\\:inherit{text-align-last:inherit;}");
+  assertRule("text-align-last:foo", "");
+});
+
+describe("text-emphasis (style / color / position + shorthand)", () => {
+  // style: keywords static; combos / strings via `[…]`.
+  assertRule("text-emphasis-style:filled", ".text-emphasis-style\\:filled{text-emphasis-style:filled;}");
+  assertRule("text-emphasis-style:sesame", ".text-emphasis-style\\:sesame{text-emphasis-style:sesame;}");
+  assertRule("text-emphasis-style:[filled_dot]", ".text-emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
+  assertRule("text-emphasis-style:foo", "");
+  // color reuses the palette/color grammar.
+  assertRule("text-emphasis-color:red-06", ".text-emphasis-color\\:red-06{text-emphasis-color:var(--color-red-06);}");
+  // position: over | under; combos via `[…]`.
+  assertRule("text-emphasis-position:over", ".text-emphasis-position\\:over{text-emphasis-position:over;}");
+  assertRule("text-emphasis-position:[over_right]", ".text-emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
+  // shorthand: none + combos.
+  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none;}");
+  assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+});

@@ -151,6 +151,11 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `text-stroke`
 - [x] `text-stroke-width`
 - [x] `text-stroke-color`
+- [x] `text-align-last`
+- [x] `text-emphasis-style`
+- [x] `text-emphasis-color`
+- [x] `text-emphasis-position`
+- [x] `text-emphasis`
 
 ### typography.ts
 - [x] `line-height`(`line-h`)
@@ -166,6 +171,10 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `vertical-align`(`align`)
 - [x] `writing-mode`
 - [x] `hyphens`
+- [x] `direction`
+- [x] `counter-reset`
+- [x] `counter-increment`
+- [x] `counter-set`
 - [x] `content-visibility`(`content-vis`)
 - [x] `content`
 - [x] `tab-size`(`tab`)
@@ -209,6 +218,12 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `divide-x-width` / `divide-y-width`
 - [x] `divide-color`
 - [x] `divide-style`
+- [x] `border-image-source`
+- [x] `border-image-slice`
+- [x] `border-image-width`
+- [x] `border-image-outset`
+- [x] `border-image-repeat`
+- [x] `border-image`
 
 ### effects.ts
 - [x] `opacity`(`op`)

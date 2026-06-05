@@ -243,6 +243,13 @@ export const paintOrderValues = ["normal", "fill", "stroke", "markers", ...globa
 // containment / container queries (definition side; `@container-*` handles querying)
 export const containerTypeValues = ["normal", "size", "inline-size", ...globalKeywords] as const;
 
+// P2 additions
+export const directionValues = ["ltr", "rtl", ...globalKeywords] as const;
+export const textAlignLastValues = ["auto", "start", "end", "left", "right", "center", "justify", ...globalKeywords] as const;
+export const borderImageRepeatValues = ["stretch", "repeat", "round", "space", ...globalKeywords] as const;
+export const textEmphasisStyleValues = ["none", "filled", "open", "dot", "circle", "double-circle", "triangle", "sesame", ...globalKeywords] as const;
+export const textEmphasisPositionValues = ["over", "under", ...globalKeywords] as const;
+
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
 // `edge` is an alias for the standard `crisp-edges` (see accessibility.ts valueMap).

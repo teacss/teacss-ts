@@ -247,3 +247,16 @@ describe("divide escapes: axis width + all-edges color / style", () => {
   assertRule("divide-style:dashed", ":where(.divide-style\\:dashed>:not(:last-child)){border-style:dashed;}");
   assertRule("divide-style:dotted", ":where(.divide-style\\:dotted>:not(:last-child)){border-style:dotted;}");
 });
+
+describe("border-image (source / slice / width / outset / repeat + shorthand)", () => {
+  assertRule("border-image-source:none", ".border-image-source\\:none{border-image-source:none;}");
+  assertRule("border-image-source:[url(b.png)]", ".border-image-source\\:\\[url\\(b\\.png\\)\\]{border-image-source:url(b.png);}");
+  assertRule("border-image-slice:30", ".border-image-slice\\:30{border-image-slice:30;}");
+  assertRule("border-image-slice:[30%_fill]", ".border-image-slice\\:\\[30\\%_fill\\]{border-image-slice:30% fill;}");
+  assertRule("border-image-width:3", ".border-image-width\\:3{border-image-width:3;}");
+  assertRule("border-image-outset:[2]", ".border-image-outset\\:\\[2\\]{border-image-outset:2;}");
+  assertRule("border-image-repeat:round", ".border-image-repeat\\:round{border-image-repeat:round;}");
+  assertRule("border-image-repeat:stretch", ".border-image-repeat\\:stretch{border-image-repeat:stretch;}");
+  assertRule("border-image-repeat:foo", "");
+  assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
+});

@@ -254,3 +254,21 @@ describe("overflow-wrap (full name only — no abbrev)", () => {
   // abbrev removed
   assertRule("wrap:normal", "");
 });
+
+describe("direction", () => {
+  assertRule("direction:ltr", ".direction\\:ltr{direction:ltr;}");
+  assertRule("direction:rtl", ".direction\\:rtl{direction:rtl;}");
+  assertRule("direction:inherit", ".direction\\:inherit{direction:inherit;}");
+  assertRule("direction:foo", "");
+});
+
+describe("counter-reset / counter-increment / counter-set", () => {
+  // `none` + name/value pairs via `[…]` (underscores → spaces) + bare name passthrough + `$var`/globals.
+  assertRule("counter-reset:none", ".counter-reset\\:none{counter-reset:none;}");
+  assertRule("counter-reset:[section_1]", ".counter-reset\\:\\[section_1\\]{counter-reset:section 1;}");
+  assertRule("counter-reset:section", ".counter-reset\\:section{counter-reset:section;}");
+  assertRule("counter-reset:$x", ".counter-reset\\:\\$x{counter-reset:var(--x);}");
+  assertRule("counter-reset:inherit", ".counter-reset\\:inherit{counter-reset:inherit;}");
+  assertRule("counter-increment:[c_2]", ".counter-increment\\:\\[c_2\\]{counter-increment:c 2;}");
+  assertRule("counter-set:[c_0]", ".counter-set\\:\\[c_0\\]{counter-set:c 0;}");
+});

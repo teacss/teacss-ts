@@ -149,6 +149,16 @@ export const borders: Rule<Theme>[] = [
   // overloaded `divide-x:`/`divide-y:` — definite width / style / color on the axis edges (mirrors border-<dir>:).
   // Ambiguous ($x/[…]/globals) → nothing; use divide-(x|y)-width: / divide-color: / divide-style:.
   [/^divide-([xy]):(.+)$/, (([, axis, v]: string[], ctx: RuleContext<Theme>) => divideShorthand(axis, v, ctx)) as never, { autocomplete: ["divide-(x|y):<num>", "divide-(x|y):(solid|dashed)", "divide-(x|y):$colors"] }],
+
+  // ── border-image (source / slice / width / outset / repeat + shorthand) ──────
+  // Mostly arbitrary-value territory: `[…]` (underscores → spaces) carries the multi-value forms.
+  [/^border-image-source:(.+)$/, ([, s]) => ({ "border-image-source": h.bracket.cssvar.none.global(s) }), { autocomplete: ["border-image-source:none", "border-image-source:[]"] }],
+  [/^border-image-slice:(.+)$/, ([, s]) => ({ "border-image-slice": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-slice:<num>" }],
+  [/^border-image-width:(.+)$/, ([, s]) => ({ "border-image-width": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-width:<num>" }],
+  [/^border-image-outset:(.+)$/, ([, s]) => ({ "border-image-outset": h.bracket.cssvar.global.number(s) }), { autocomplete: "border-image-outset:<num>" }],
+  ...makeStaticRules("border-image-repeat", constants.borderImageRepeatValues),
+  [/^border-image-repeat:(.+)$/, ([, s]) => ({ "border-image-repeat": h.bracket.cssvar.global(s) }), { autocomplete: "border-image-repeat:[]" }],
+  [/^border-image:(.+)$/, ([, s]) => ({ "border-image": h.bracket.cssvar.global(s) }), { autocomplete: "border-image:[]" }],
 ];
 
 /** Axis edges for a divide axis: x → left/right, y → top/bottom. */

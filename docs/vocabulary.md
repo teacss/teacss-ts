@@ -428,6 +428,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-align:` / `text:`(align) | `text-align: <值>` | 短写与全称等价;`left`/`center`/`right`/`justify`/`start`/`end`/`match-parent`(W3C)/`justify-all`(CSS Text L4);全称前缀另收 `[…]` / `$var` / 全局(`text:` 重载,`text:<color>` 走颜色兜底) |
+| `text-align-last:auto` / `justify` / `center` … | `text-align-last: <值>` | W3C `auto`/`start`/`end`/`left`/`right`/`center`/`justify`;`[…]`/`$var`/全局走兜底 |
 | `text-transform:` / `text:`(transform) | `text-transform: <值>` | 短写与全称等价;`none`/`uppercase`/`lowercase`/`capitalize`/`normalcase`(→`none`)/`full-width`/`full-size-kana`;组合走 `[…]`;全称前缀另收 `$var`/全局 |
 | `text-wrap:` / `text:`(wrap) | `text-wrap: <值>` | 短写与全称等价;`wrap`/`nowrap`/`balance`/`pretty`/`stable`(`stable` 为 L4);全称前缀另收 `[…]`/`$var`/全局 |
 | `text-overflow:` / `text:`(overflow) | `text-overflow: <值>` | 短写与全称等价;`clip`/`ellipsis`/`truncate`(→`ellipsis`);`<string>`/两值走 `[…]` 或 `$var`;全称另收全局 |
@@ -441,6 +442,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-decoration-line:` / `decoration-line:` / `decoration:` | `text-decoration-line: <值>` | `underline`/`overline`/`strikeline`(→`line-through`)/`blink`(W3C 弃用)/`none`;全称与 `decoration-line:` 另收 `[…]`/`$var`/全局 |
+| `text-emphasis-style:filled` / `sesame` / `[filled_dot]` / `-color:` / `-position:over` / `text-emphasis:none` | `text-emphasis-*: <值>` | style 枚举 + 组合走 `[…]`;color 复用颜色语法;position `over`/`under`;shorthand `none`/组合 |
 | `text-decoration-style:` / `decoration-style:` / `decoration:` | `text-decoration-style: <值>` | `solid`/`double`/`dotted`/`dashed`/`wavy` |
 | `text-decoration-color:` / `decoration-color:` / `decoration:`(color) | `text-decoration-color: <值>` | 整套颜色语法(复用 colorHandler);`decoration:` 上枚举优先于颜色 |
 | `text-decoration-thickness:` / `decoration-thickness:` / `decoration:` | `text-decoration-thickness: <值>` | `auto`/`from-font`(也可走 `decoration:`)/`<length>`(裸值→`px`)/`<percentage>`/`[…]`/`$var`/全局 |
@@ -465,6 +467,8 @@
 | `vertical-align:` / `align:` | `vertical-align: <值>` | W3C `baseline`/`sub`/`super`/`text-top`/`text-bottom`/`middle`/`top`/`bottom` + `<length>`/`<percentage>`(裸数字→rem);`[…]`/`$var`/全局走兜底 |
 | `writing-mode:` | `writing-mode: <值>` | 仅全称;W3C `horizontal-tb`/`vertical-rl`/`vertical-lr`/`sideways-rl`/`sideways-lr`;`normal`→`horizontal-tb` 别名;`[…]`/`$var`/全局走兜底 |
 | `hyphens:` | `hyphens: <值>` | 仅全称;W3C `none`/`manual`/`auto`;`[…]`/`$var`/全局走兜底 |
+| `direction:ltr` / `rtl` | `direction: <值>` | W3C `ltr`/`rtl`;`[…]`/`$var`/全局走兜底 |
+| `counter-reset:none` / `[section_1]` / `counter-increment:` / `counter-set:` | `counter-*: <值>` | `none` + name/value 对走 `[…]`(下划线→空格)+ 裸 ident 透传 + `$var`/全局 |
 | `content-visibility:` / `content-vis:` | `content-visibility: <值>` | W3C `visible`/`auto`/`hidden`;`[…]`/`$var`/全局走兜底 |
 | `content:` | `content: <值>` | W3C `normal`/`none`/`open-quote`/`close-quote`/`no-open-quote`/`no-close-quote`;`empty`→`""`;字符串/图像/计数器/`attr()` 用 `[…]`;`$var`/全局走兜底 |
 | `tab-size:` / `tab:` | `tab-size: <值>` | W3C `<number>`(裸数字保持无单位)/`<length>`(透传);`[…]`/`$var`/全局走兜底 |
@@ -516,6 +520,7 @@
 | `border:red` / `red-09` / `#abc` / `current` / `transparent` | `border-color: <色>` | `border:` 重载:明确颜色 → border-color |
 | `border:$x` / `[3px]` / `inherit` | (空) | 歧义(宽/色/风格)不分派,用 `border-width:` / `border-color:` / `border-style:` |
 | `border-t:2` / `border-x:dashed` / `border-b:red-09` | `border-top-width` / `border-inline-style` / `border-bottom-color` | 方向式 `border-<dir>:` 同样重载(宽/风格/色),镜像 `border:` |
+| `border-image-source:none` / `border-image-slice:30` / `-width:` / `-outset:` / `-repeat:round` / `border-image:[…]` | `border-image-*: <值>` | source `none`+`[…]`;slice/width/outset 数值+`[…]`;repeat `stretch`/`repeat`/`round`/`space`;shorthand 走 `[…]` |
 | `border-t:$x` / `[2px]` / `inherit` | (空) | 方向重载歧义不分派,用 `border-<dir>-width\|color\|style:` |
 | `border-width:2` / `border-t-width:$x` / `[3px]` / `1x` | `border*-width: <值>` | 宽度显式兜底(全名 + 方向;spacing / 任意值 / `$var` / 全局) |
 | `border-color:red-09` / `border-t-color:blue-09` / `[#abc]` | `border*-color: <值>` | 颜色全语法(全名 + 方向) |

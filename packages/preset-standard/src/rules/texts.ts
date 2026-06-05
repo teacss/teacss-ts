@@ -25,6 +25,9 @@ export const texts: Rule<Theme>[] = [
   // text-align: `text-align:` (full) + `text:` (abbrev). The full prefix also takes globals/arbitrary.
   ...makeStaticRules(["text-align", "text"], constants.textAlignValues),
   [/^text-align:(.+)$/, ([, s]) => ({ "text-align": h.bracket.cssvar.global(s) }), { autocomplete: "text-align:[]" }],
+  // text-align-last: W3C `auto | start | end | left | right | center | justify`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("text-align-last", constants.textAlignLastValues),
+  [/^text-align-last:(.+)$/, ([, s]) => ({ "text-align-last": h.bracket.cssvar.global(s) }), { autocomplete: "text-align-last:[]" }],
   // text-transform: `text-transform:` (full) + `text:` (abbrev; `normalcase`→`none`). Full prefix also takes globals/arbitrary.
   ...makeStaticRules(["text-transform", "text"], constants.textTransformValues, { valueMap: { normalcase: "none" } }),
   [/^text-transform:(.+)$/, ([, s]) => ({ "text-transform": h.bracket.cssvar.global(s) }), { autocomplete: "text-transform:[]" }],
@@ -70,4 +73,15 @@ export const texts: Rule<Theme>[] = [
   [/^text-stroke-color:(.+)$/, colorHandler("-webkit-text-stroke-color"), { autocomplete: "text-stroke-color:$colors" }],
   // shorthand: `text-stroke:` → `-webkit-text-stroke` (bare number → px width; `[2px_red]` for width+color; `$var`/globals).
   [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],
+
+  // ── text-emphasis (style / color / position + shorthand) ─────────────────────
+  // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
+  ...makeStaticRules("text-emphasis-style", constants.textEmphasisStyleValues),
+  [/^text-emphasis-style:(.+)$/, ([, s]) => ({ "text-emphasis-style": h.bracket.cssvar.global(s) }), { autocomplete: "text-emphasis-style:[]" }],
+  [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
+  // position: `over | under` (combos like `over right` via `[…]`).
+  ...makeStaticRules("text-emphasis-position", constants.textEmphasisPositionValues),
+  [/^text-emphasis-position:(.+)$/, ([, s]) => ({ "text-emphasis-position": h.bracket.cssvar.global(s) }), { autocomplete: "text-emphasis-position:[]" }],
+  // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.
+  [/^text-emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["text-emphasis:none", "text-emphasis:[]"] }],
 ];
