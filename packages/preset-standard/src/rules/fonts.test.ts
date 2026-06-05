@@ -15,7 +15,10 @@ describe("font: shorthand removed (use the longhands)", () => {
   assertRule("font-weight:600", ".font-weight\\:600{font-weight:600;}");
 });
 
-describe("font-size", () => {
+describe("font-size (font-size / fsz)", () => {
+  // `fsz:` abbrev
+  assertRule("fsz:3x", ".fsz\\:3x{font-size:var(--font-size-3x);}");
+  assertRule("fsz:[14px]", ".fsz\\:\\[14px\\]{font-size:14px;}");
   // theme scale + css-var
   assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
   assertRule("font-size:$x", ".font-size\\:\\$x{font-size:var(--x);}");
@@ -45,7 +48,10 @@ describe("font-size", () => {
   assertRule("font-size:unset", ".font-size\\:unset{font-size:unset;}");
 });
 
-describe("font-weight", () => {
+describe("font-weight (font-weight / fwt)", () => {
+  // `fwt:` abbrev
+  assertRule("fwt:6x", ".fwt\\:6x{font-weight:var(--font-weight-6x);}");
+  assertRule("fwt:bold", ".fwt\\:bold{font-weight:bold;}");
   // theme weight scale 1x–9x (resolve to vars, like font-size)
   assertRule("font-weight:1x", ".font-weight\\:1x{font-weight:var(--font-weight-1x);}");
   assertRule("font-weight:5x", ".font-weight\\:5x{font-weight:var(--font-weight-5x);}");
@@ -70,7 +76,10 @@ describe("font-weight", () => {
   assertRule("font-weight:unset", ".font-weight\\:unset{font-weight:unset;}");
 });
 
-describe("font-family", () => {
+describe("font-family (font-family / ffm)", () => {
+  // `ffm:` abbrev
+  assertRule("ffm:sans", ".ffm\\:sans{font-family:var(--font-family-sans);}");
+  assertRule("ffm:serif", ".ffm\\:serif{font-family:serif;}");
   // theme family keys (resolve to vars); `classic` is the serif stack (renamed to free up W3C `serif`)
   assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
   assertRule("font-family:classic", ".font-family\\:classic{font-family:var(--font-family-classic);}");
@@ -100,7 +109,10 @@ describe("font-family", () => {
   assertRule("font-family:unset", ".font-family\\:unset{font-family:unset;}");
 });
 
-describe("font-style", () => {
+describe("font-style (font-style / fsy)", () => {
+  // `fsy:` abbrev
+  assertRule("fsy:italic", ".fsy\\:italic{font-style:italic;}");
+  assertRule("fsy:normal", ".fsy\\:normal{font-style:normal;}");
   // W3C: normal | italic | oblique <angle>?
   assertRule("font-style:normal", ".font-style\\:normal{font-style:normal;}");
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");

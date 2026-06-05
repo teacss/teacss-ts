@@ -132,10 +132,10 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `place-self`(`place-s`)
 
 ### fonts.ts
-- [x] `font-style`
-- [x] `font-size`
-- [x] `font-weight`
-- [x] `font-family`
+- [x] `font-style`(`fsy`)
+- [x] `font-size`(`fsz`)
+- [x] `font-weight`(`fwt`)
+- [x] `font-family`(`ffm`)
 - [x] `font-stretch`
 - [x] `font-variant-numeric`(`font-numeric`, bare `tabular-nums` / `slashed-zero` …)
 - [x] `font-feature-settings`(`font-feature`)

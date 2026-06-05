@@ -26,22 +26,22 @@ export const fonts: Rule<Theme>[] = [
   // `font-variant-numeric:` / `font-numeric:` — enum + bare mode (`tabular-nums` etc. without a prefix); combinations via `[…]`.
   ...makeStaticRules(["font-variant-numeric", "font-numeric", false], constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
   [/^(?:font-variant-numeric|font-numeric):(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["(font-variant-numeric|font-numeric):[lining-nums_tabular-nums]"] }],
-  // `font-size:` — theme font-size key, W3C size keyword, else raw length.
-  [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
-  // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global (mirrors font-size:).
+  // `font-size:` (full) + `fsz:` (abbrev) — theme font-size key, W3C size keyword, else raw length.
+  [/^(?:font-size|fsz):(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
+  // `font-weight:` (full) + `fwt:` (abbrev) — theme weight key, W3C keyword, else number/arbitrary/var/global.
   [
-    /^font-weight:(.+)$/,
+    /^(?:font-weight|fwt):(.+)$/,
     ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "font-weight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }),
     { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] },
   ],
-  // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global (custom names via `[…]`).
+  // `font-family:` (full) + `ffm:` (abbrev) — theme family key, W3C generic-family keyword, else arbitrary/var/global.
   [
-    /^font-family:(.+)$/,
+    /^(?:font-family|ffm):(.+)$/,
     ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveThemeVariable(theme, "font-family", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }),
     { autocomplete: ["font-family:$font-family", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] },
   ],
-  // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global.
-  [/^font-style:(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
+  // `font-style:` (full) + `fsy:` (abbrev) — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global.
+  [/^(?:font-style|fsy):(.+)$/, ([, s]) => ({ "font-style": fontStyleKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-style:(normal|italic|oblique)", "font-style:[oblique_<angle>]"] }],
   // `font-feature-settings:` / `font-feature:` — `normal`, or feature-tag list via arbitrary `["liga"_1]`; $var/global.
   [/^(?:font-feature-settings|font-feature):(.+)$/, ([, s]) => ({ "font-feature-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["(font-feature-settings|font-feature):normal", "(font-feature-settings|font-feature):[]"] }],
 
