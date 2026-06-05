@@ -10,7 +10,7 @@
     "paths": {
       "*": ["./../*"],
       "@teacss/autocomplete": ["./packages/autocomplete/src/index.ts"],
-      "teacss": ["./packages/cli/src/index.ts"],
+      "@teacss/cli": ["./packages/cli/src/index.ts"],
       "@teacss/config": ["./packages/config/src/index.ts"],
       "@teacss/core": ["./packages/core/src/index.ts"],
       "@teacss/language-server": ["./packages/language-server/src/index.ts"],

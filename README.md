@@ -4,7 +4,7 @@ TeaCSS is a Bun workspace for the core language, CLI, presets, transformers, and
 
 ## Structure
 
-- `packages/*`: workspace packages, including publishable packages such as `@teacss/core`, `teacss` (the CLI), `@teacss/postcss`, and shared helpers used across the repo.
+- `packages/*`: workspace packages, including publishable packages such as `@teacss/core`, `@teacss/cli`, `@teacss/postcss`, and shared helpers used across the repo.
 - `stories`: Storybook stories for workspace packages.
 - `examples`: small example entrypoints and experiments.
 
