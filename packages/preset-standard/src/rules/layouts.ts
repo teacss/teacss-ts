@@ -12,7 +12,7 @@ const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywor
  * Layout utilities: aspect-ratio, columns, column-span, break-*,
  * box-decoration-break, box-sizing, display, float, clear, isolation, object-fit
  * / object-position, overflow (+ -x/-y), position, the inset edge rules
- * (top/right/bottom/left/inset[-x/-y]), visibility, z-index,
+ * (top/right/bottom/left/inset[-x/-y]), visibility, z-index, direction,
  * container-type / container-name (container-query definition).
  *
  * `overscroll-behavior` lives in the Scroll group; `aspect-ratio` keywords reuse
@@ -74,6 +74,9 @@ export const layouts: Rule<Theme>[] = [
   // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("column-span", constants.columnSpanValues),
   [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],
+  // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("direction", constants.directionValues),
+  [/^direction:(.+)$/, ([, v]) => ({ direction: h.bracket.cssvar.global(v) }), { autocomplete: "direction:[]" }],
   ...makeStaticRules("break-before", constants.breakBeforeValues),
   ...makeStaticRules("break-after", constants.breakAfterValues),
   ...makeStaticRules("break-inside", constants.breakInsideValues),

@@ -46,6 +46,13 @@ describe("column-span", () => {
   assertRule("column-span:foo", "");
 });
 
+describe("direction", () => {
+  assertRule("direction:ltr", ".direction\\:ltr{direction:ltr;}");
+  assertRule("direction:rtl", ".direction\\:rtl{direction:rtl;}");
+  assertRule("direction:inherit", ".direction\\:inherit{direction:inherit;}");
+  assertRule("direction:foo", "");
+});
+
 describe("break-before (CSS Fragmentation L4 full value set)", () => {
   // generic
   assertRule("break-before:auto", ".break-before\\:auto{break-before:auto;}");

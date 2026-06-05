@@ -269,6 +269,7 @@
 |---|---|---|
 | `columns:auto` / `1c`–`9c` / `<num>` | `columns: <值>` | `1c`–`9c` → `var(--container-Nc)`(消费 `theme.container`);任意值/`$x` |
 | `column-span:none` / `all` | `column-span: <值>` | W3C `none`/`all`(多列布局);`[…]`/`$var`/全局走兜底 |
+| `direction:ltr` / `rtl` | `direction: <值>` | W3C `ltr`/`rtl`;`[…]`/`$var`/全局走兜底 |
 | `break-before:auto` / `avoid` / `always` / `all` / `avoid-page` / `page` / `left` / `right` / `recto` / `verso` / `avoid-column` / `column` / `avoid-region` / `region` | `break-before: <值>` | CSS Fragmentation L4 全集(generic/page/column/region)+ 全局关键字;`break-after:` 同值集 |
 | `break-inside:auto` / `avoid` / `avoid-page` / `avoid-column` / `avoid-region` | `break-inside: <值>` | CSS Fragmentation L4 全集 + 全局关键字 |
 | `box-decoration-break:slice` / `box:slice` / `clone` | `box-decoration-break: <值>` | `box:` 是简写;+ 全局关键字 |
@@ -474,7 +475,6 @@
 | `vertical-align:` / `align:` | `vertical-align: <值>` | W3C `baseline`/`sub`/`super`/`text-top`/`text-bottom`/`middle`/`top`/`bottom` + `<length>`/`<percentage>`(裸数字→rem);`[…]`/`$var`/全局走兜底 |
 | `writing-mode:` | `writing-mode: <值>` | 仅全称;W3C `horizontal-tb`/`vertical-rl`/`vertical-lr`/`sideways-rl`/`sideways-lr`;`normal`→`horizontal-tb` 别名;`[…]`/`$var`/全局走兜底 |
 | `hyphens:` | `hyphens: <值>` | 仅全称;W3C `none`/`manual`/`auto`;`[…]`/`$var`/全局走兜底 |
-| `direction:ltr` / `rtl` | `direction: <值>` | W3C `ltr`/`rtl`;`[…]`/`$var`/全局走兜底 |
 | `counter-reset:none` / `[section_1]` / `counter-increment:` / `counter-set:` | `counter-*: <值>` | `none` + name/value 对走 `[…]`(下划线→空格)+ 裸 ident 透传 + `$var`/全局 |
 | `content-visibility:` / `content-vis:` | `content-visibility: <值>` | W3C `visible`/`auto`/`hidden`;`[…]`/`$var`/全局走兜底 |
 | `content:` | `content: <值>` | W3C `normal`/`none`/`open-quote`/`close-quote`/`no-open-quote`/`no-close-quote`;`empty`→`""`;字符串/图像/计数器/`attr()` 用 `[…]`;`$var`/全局走兜底 |

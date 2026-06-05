@@ -265,12 +265,6 @@ describe("overflow-wrap (full name only — no abbrev)", () => {
   assertRule("wrap:normal", "");
 });
 
-describe("direction", () => {
-  assertRule("direction:ltr", ".direction\\:ltr{direction:ltr;}");
-  assertRule("direction:rtl", ".direction\\:rtl{direction:rtl;}");
-  assertRule("direction:inherit", ".direction\\:inherit{direction:inherit;}");
-  assertRule("direction:foo", "");
-});
 
 describe("counter-reset / counter-increment / counter-set", () => {
   // `none` + name/value pairs via `[…]` (underscores → spaces) + bare name passthrough + `$var`/globals.

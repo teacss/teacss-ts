@@ -60,6 +60,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 ### layouts.ts
 - [x] `columns`
 - [x] `column-span`
+- [x] `direction`
 - [x] `break-before`
 - [x] `break-after`
 - [x] `break-inside`
@@ -177,7 +178,6 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 - [x] `vertical-align`(`align`)
 - [x] `writing-mode`
 - [x] `hyphens`
-- [x] `direction`
 - [x] `counter-reset`
 - [x] `counter-increment`
 - [x] `counter-set`

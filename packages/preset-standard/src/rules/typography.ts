@@ -58,9 +58,6 @@ export const typography: Rule<Theme>[] = [
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
   [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],
-  // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("direction", constants.directionValues),
-  [/^direction:(.+)$/, ([, s]) => ({ direction: h.bracket.cssvar.global(s) }), { autocomplete: "direction:[]" }],
   // counter-reset / counter-increment / counter-set: `none | [<name> <int>?]+`. name+int pairs via `[…]`
   // (`counter-reset:[section_1]` → `section 1`); a bare name passes through; `none`/`$var`/globals direct.
   [/^counter-reset:(.+)$/, ([, s]) => ({ "counter-reset": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-reset:none", "counter-reset:[]"] }],
