@@ -268,6 +268,7 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `columns:auto` / `1c`–`9c` / `<num>` | `columns: <值>` | `1c`–`9c` → `var(--container-Nc)`(消费 `theme.container`);任意值/`$x` |
+| `column-span:none` / `all` | `column-span: <值>` | W3C `none`/`all`(多列布局);`[…]`/`$var`/全局走兜底 |
 | `break-before:auto` / `avoid` / `always` / `all` / `avoid-page` / `page` / `left` / `right` / `recto` / `verso` / `avoid-column` / `column` / `avoid-region` / `region` | `break-before: <值>` | CSS Fragmentation L4 全集(generic/page/column/region)+ 全局关键字;`break-after:` 同值集 |
 | `break-inside:auto` / `avoid` / `avoid-page` / `avoid-column` / `avoid-region` | `break-inside: <值>` | CSS Fragmentation L4 全集 + 全局关键字 |
 | `box-decoration-break:slice` / `box:slice` / `clone` | `box-decoration-break: <值>` | `box:` 是简写;+ 全局关键字 |

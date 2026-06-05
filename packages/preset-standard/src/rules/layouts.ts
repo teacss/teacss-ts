@@ -9,7 +9,7 @@ import type { Theme } from "../types";
 const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
 
 /**
- * Layout utilities: aspect-ratio, columns, break-*,
+ * Layout utilities: aspect-ratio, columns, column-span, break-*,
  * box-decoration-break, box-sizing, display, float, clear, isolation, object-fit
  * / object-position, overflow (+ -x/-y), position, the inset edge rules
  * (top/right/bottom/left/inset[-x/-y]), visibility, z-index,
@@ -71,6 +71,9 @@ export const layouts: Rule<Theme>[] = [
     },
     { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
+  // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("column-span", constants.columnSpanValues),
+  [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],
   ...makeStaticRules("break-before", constants.breakBeforeValues),
   ...makeStaticRules("break-after", constants.breakAfterValues),
   ...makeStaticRules("break-inside", constants.breakInsideValues),

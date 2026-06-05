@@ -59,6 +59,7 @@ Grouped by the structure of `packages/preset-standard/src/rules/`; each property
 
 ### layouts.ts
 - [x] `columns`
+- [x] `column-span`
 - [x] `break-before`
 - [x] `break-after`
 - [x] `break-inside`

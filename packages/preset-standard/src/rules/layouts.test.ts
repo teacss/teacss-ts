@@ -36,6 +36,16 @@ describe("columns", () => {
   assertRule("columns:foo", "");
 });
 
+describe("column-span", () => {
+  // W3C `none | all` + globals; `[…]`/`$var` fallback; junk rejected.
+  assertRule("column-span:none", ".column-span\\:none{column-span:none;}");
+  assertRule("column-span:all", ".column-span\\:all{column-span:all;}");
+  assertRule("column-span:inherit", ".column-span\\:inherit{column-span:inherit;}");
+  assertRule("column-span:[all]", ".column-span\\:\\[all\\]{column-span:all;}");
+  assertRule("column-span:$x", ".column-span\\:\\$x{column-span:var(--x);}");
+  assertRule("column-span:foo", "");
+});
+
 describe("break-before (CSS Fragmentation L4 full value set)", () => {
   // generic
   assertRule("break-before:auto", ".break-before\\:auto{break-before:auto;}");
