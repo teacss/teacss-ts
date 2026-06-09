@@ -6,6 +6,7 @@
 - Read `skills/llms.md` for the compact TeaCSS contract.
 - Read `docs/usage.md` for the implemented syntax guide.
 - Read `docs/vocabulary.md` before changing `@teacss/preset-standard` utility rules.
+- Read `docs/vocabulary-coverage.md` before updating standard preset coverage tracking.
 - Read `docs/proposals/index.md` before changing syntax direction or proposal documents.
 - Read `docs/specs/index.md` before changing behavior covered by specs.
 - Read `skills/teacss/SKILL.md` before changing package-facing behavior, syntax documentation, CLI documentation, or agent-facing usage.
@@ -78,6 +79,7 @@ Do not push output-specific assumptions deep into parsing unless the task clearl
 - `README.md`: short workspace entry point for humans and AI agents.
 - `docs/usage.md`: practical implemented syntax guide.
 - `docs/vocabulary.md`: detailed `presetStandard` vocabulary reference.
+- `docs/vocabulary-coverage.md`: standard preset coverage tracking.
 - `docs/proposals/`: language proposals, direction, tradeoffs, and decisions before or during implementation.
 - `docs/specs/`: executable SDD specs with requirements, behavior contracts, verification, and acceptance criteria.
 - `docs/knowledge/`: project background, architecture notes, reusable project knowledge, and design rationale.
