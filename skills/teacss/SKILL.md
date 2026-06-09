@@ -1,0 +1,73 @@
+---
+name: teacss
+description: Work on TeaCSS syntax, packages, docs, specs, CLI behavior, and agent-facing instructions.
+---
+
+# TeaCSS Skill
+
+Use this skill when modifying TeaCSS repository documentation, syntax behavior, package boundaries, preset vocabulary, CLI behavior, or agent-facing usage.
+
+## Core Rules
+
+- Read `README.md` and `AGENTS.md` before changing the repository.
+- Read `skills/llms.md` for the compact TeaCSS contract.
+- Read `docs/usage.md` for implemented syntax.
+- Read `docs/vocabulary.md` before changing `@teacss/preset-standard` rules.
+- Read `docs/specs/index.md` before changing locked behavior.
+- Read `docs/proposals/index.md` before changing language direction.
+- Keep `README.md` as a short entry point; move long references to focused docs.
+- Update docs and tests together when public behavior changes.
+
+## Language Rules
+
+- Use colon syntax: `p:4`, `bg:red-06`, `m:-2`.
+- A token shape is `(property:value | keyword)[!](@cond)*`.
+- Put negative values on the value side, such as `m:-4`.
+- Use `!` after the value for important output, such as `bg:red-06!`.
+- Use `@!disabled` for condition negation.
+- Treat multiple `@cond` segments as AND conditions.
+- Treat grouping `{decl;decl}@cond` as local expansion that emits no CSS by itself.
+- Preserve `()` and `[]` literal-region parsing rules.
+
+## Package Boundaries
+
+- `@teacss/core` owns mechanism: parsing, condition resolution, generator, layers, config, shortcuts, and recipes.
+- `@teacss/preset-standard` owns vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior.
+- `@teacss/cli` owns source scanning, CSS output, watch mode, and command-line UX.
+- `@teacss/postcss` owns PostCSS plugin integration and placeholder injection.
+- Keep package-local changes local unless a cross-package change is required.
+
+## Workflow
+
+1. Identify the affected package, syntax area, or documentation layer.
+2. Inspect the nearest source, tests, README, docs, and skill references.
+3. Make the smallest correct change.
+4. Update docs that describe the changed public behavior.
+5. Run targeted verification when possible.
+6. Summarize changed files, behavior impact, and verification limits.
+
+## Verification
+
+Use these commands when relevant:
+
+```bash
+bun test
+bun run test:rules
+bun run build
+bun run typecheck
+```
+
+For documentation-only changes, inspect affected links, file paths, command names, and package names.
+
+## Navigation
+
+- `README.md`: workspace entry point.
+- `AGENTS.md`: repository rules for AI agents.
+- `docs/usage.md`: practical implemented syntax guide.
+- `docs/vocabulary.md`: standard preset vocabulary reference.
+- `docs/vocabulary-coverage.md`: standard preset coverage tracking.
+- `docs/proposals/`: proposals and tradeoffs.
+- `docs/specs/`: executable behavior contracts.
+- `docs/knowledge/`: reusable project knowledge.
+- `docs/memory/`: durable project decisions.
+- `skills/llms.md`: compact TeaCSS contract.
