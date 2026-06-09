@@ -55,13 +55,13 @@ async function initializeConfig(options: CliOptions) {
   const configSources = (await ctx.updateRoot(cwd)).sources.map(normalize);
 
   if (!configSources.length) {
-    const defaultPresets: Record<string, Promise<any>> = {
-      standard: import("@teacss/preset-standard"),
+    const defaultPresets = {
+      standard: async () => (await import("@teacss/preset-standard")).presetStandard(),
     };
 
     if (preset && preset in defaultPresets) {
       await ctx.generator.setConfig({
-        presets: [await defaultPresets[preset]],
+        presets: [await defaultPresets[preset]()],
         transformers: [(await import("@teacss/transformer-directives").then((m) => m.default))()],
       });
     }
