@@ -1,0 +1,72 @@
+# TeaCSS LLM Contract
+
+TeaCSS is a colon-syntax atomic CSS toolkit with a unified `@` condition axis.
+
+## Current Status
+
+TeaCSS is pre-1.0 and under active development. Syntax, package APIs, CLI behavior, and preset vocabulary may change before a stable release.
+
+Document and generate only behavior that is implemented, covered by the current docs, or explicitly marked as proposal or pending work.
+
+## Core Syntax Contract
+
+A TeaCSS token has this shape:
+
+```txt
+(property:value | keyword)[!](@cond)*
+```
+
+Examples:
+
+```txt
+p:4
+bg:red-06
+m:-2
+bg:red-06@hover
+p:4@md
+{p:4;c:red-06}@hover
+```
+
+Generation rules:
+
+- Use colon syntax, not dash syntax: `p:4`, not `p-4`.
+- Put negative values on the value side: `m:-4`, not `-m:4`.
+- Use `!` after the value for important output: `bg:red-06!`.
+- Use `@!disabled` for condition negation.
+- Treat multiple `@cond` segments as AND conditions.
+- Treat `{…}` grouping as local expansion only; it does not emit CSS itself.
+- Preserve `()` and `[]` literal-region parsing rules.
+
+## Package Boundary Contract
+
+| Package | Role |
+| --- | --- |
+| `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, shortcuts, and recipes. |
+| `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
+| `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
+| `@teacss/postcss` | PostCSS integration and placeholder injection. |
+
+Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior.
+
+## Documentation Contract
+
+- Read `AGENTS.md` before modifying the repository.
+- Read `docs/usage.md` for implemented syntax.
+- Read `docs/vocabulary.md` before changing `@teacss/preset-standard` rules.
+- Read `docs/proposals/index.md` before changing language direction.
+- Read `docs/specs/index.md` before changing locked behavior.
+- Read `skills/teacss/SKILL.md` before changing agent-facing instructions.
+- When syntax, package APIs, CLI behavior, config shape, or agent-facing usage changes, update nearby tests and relevant docs.
+
+## Verification Contract
+
+Use the repository commands when relevant:
+
+```bash
+bun test
+bun run test:rules
+bun run build
+bun run typecheck
+```
+
+For documentation-only changes, inspect affected links, file paths, command names, and package names.
