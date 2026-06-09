@@ -71,9 +71,9 @@ export interface CliOptions extends CliGenericOptions {
   splitCss?: boolean | "multi" | "single";
 
   /**
-   * Switch wind3 or wind4 preset as default. If you have configured teacss.config, this option will be ignored.
+   * Built-in preset to use when no teacss.config file is found.
    */
-  preset?: "wind3" | "wind4";
+  preset?: "standard";
 }
 
 export interface ResolvedCliOptions extends Omit<MarkRequired<CliOptions, "patterns" | "cwd">, "config"> {
