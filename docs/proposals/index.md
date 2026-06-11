@@ -17,3 +17,4 @@ This folder stores language and package direction before or during implementatio
 - [TeaCSS v1 Proposal](v01-shortcuts-recipes.md): shortcuts and recipes on top of the v0 atomic language.
 - [v02 · Documentation Restructure](v02-docs-restructure.md) — Implemented: align the `docs/` tree and agent entry files with the billgo-skills documentation standard (classification, versioned naming, indexes, single-source `AGENTS.md`).
 - [v03 · Rules Storybook Gallery](v03-rules-storybook-gallery.md) — Implemented: render every preset-standard rule category as a browsable Storybook gallery under the existing `storySort` taxonomy, grounded in `docs/knowledge/vocabulary.md`.
+- [v04 · Vocabulary Reference Docs (addon-docs)](v04-vocabulary-reference-docs.md) — Draft: add a Tailwind-style class → emitted-CSS reference layer in Storybook via `@storybook/addon-docs`, one table per rule category beside its v03 demo.
