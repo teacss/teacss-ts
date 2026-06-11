@@ -57,6 +57,7 @@ Critical path: **`v00.02` `@` condition axis** is the spine; **`v01.20` Recipe f
 | [v00.28](v00.28-standard-vocabulary-expansion.md) | Standard preset vocabulary expansion (gap) | P2 | preset | 01,12 | L | L |
 | [v00.29](v00.29-token-syntax.md) | Token syntax contract (consolidated) | — | core/preset | 01,02,03,24 | M | L |
 | [v03.1](v03.1-rules-storybook-gallery.md) | Rules Storybook gallery (hand-authored, per category) | P2 | stories | — | M | L |
+| [v03.2](v03.2-gallery-flatten-sidebar.md) | Flatten gallery sidebar nesting to one leaf per category | P3 | stories | v03.1 | S | L |
 
 > `v00.27` / `v00.28` are implementation gaps found in the 2026-05 review (not language defects; see each file).
 
