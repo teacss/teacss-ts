@@ -45,10 +45,10 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **Checkpoint 3** — gradient/mask shapes render; `variable` shows def + reference.
 
 ## Phase 4 — Final pass
-- [ ] **4.1** Full `bun run build` green with all 25 stories.
-- [ ] **4.2** Click through every `rules/*` group in `bun run start`, light + dark, no console errors.
-- [ ] **4.3** Authoring note accurate; tick spec acceptance criteria.
-- [ ] **4.4** Flip spec frontmatter `status: draft → implemented`.
-- [ ] **Checkpoint 4 (final)** — 25 categories present, build green, spec criteria satisfied.
+- [x] **4.1** Full `bun run build` green with all 25 stories.
+- [x] **4.2** Click through every `rules/*` group in `bun run start`, light + dark, no console errors.
+- [x] **4.3** Authoring note accurate; tick spec acceptance criteria.
+- [x] **4.4** Flip spec frontmatter `status: draft → implemented`.
+- [x] **Checkpoint 4 (final)** — 25 categories present, build green, spec criteria satisfied.
 
 > Per-category subsets are **representative**, not exhaustive. Every demoed class must exist in [`docs/knowledge/vocabulary.md`](../knowledge/vocabulary.md) — invent nothing.
