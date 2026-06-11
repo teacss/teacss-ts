@@ -15,18 +15,18 @@ Per category-slice done = `categories.ts` entry + `gen:vocab` non-empty table + 
 - [x] **Checkpoint 1** — `rules/spacings` shows demo + exhaustive table; CSS matches preset output; lock MDX/generator pattern.
 
 ## Phase 2 — Simple + visual categories
-- [ ] **2.1 sizing**
-- [ ] **2.2 layouts**
-- [ ] **2.3 flexbox**
-- [ ] **2.4 typography**
-- [ ] **2.5 texts**
-- [ ] **2.6 fonts**
-- [ ] **2.7 backgrounds**
-- [ ] **2.8 borders**
-- [ ] **2.9 effects**
-- [ ] **2.10 shadow**
-- [ ] **2.11 filters**
-- [ ] **Checkpoint 2** — all render full tables beside demos; `gen:vocab` deterministic (no-op diff on unchanged preset).
+- [x] **2.1 sizing**
+- [x] **2.2 layouts**
+- [x] **2.3 flexbox**
+- [x] **2.4 typography**
+- [x] **2.5 texts**
+- [x] **2.6 fonts**
+- [x] **2.7 backgrounds**
+- [x] **2.8 borders**
+- [x] **2.9 effects**
+- [x] **2.10 shadow**
+- [x] **2.11 filters**
+- [x] **Checkpoint 2** — all render full tables beside demos; `gen:vocab` deterministic (no-op diff on unchanged preset).
 
 ## Phase 3 — Motion + complex families
 - [ ] **3.1 transforms**
