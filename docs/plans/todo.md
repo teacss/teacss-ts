@@ -5,10 +5,10 @@ Spec: [`v04.1`](../specs/v04.1-vocabulary-reference-docs.md) · Plan: [`plan.md`
 Per category-slice done = `categories.ts` entry + `gen:vocab` non-empty table + `<category>.mdx` page renders full table beside the v03 demo + `tsc` clean + no console errors.
 
 ## Phase 0 — Foundation
-- [ ] **0.1 Enable addon-docs** — install `@storybook/addon-docs`; add to `.storybook/main.ts`; ensure `.mdx` in the stories glob.
-- [ ] **0.2 Generator** — `scripts/gen-vocab.mjs`: `categories.ts` × theme value sets → tokens → `presetStandard` → `stories/_vocab/tables.generated.json`; skip+log empty-CSS tokens.
-- [ ] **0.3 Harness** — `stories/_vocab/categories.ts` skeleton, `gen:vocab` package script, `Introduction.mdx` stub.
-- [ ] **Checkpoint 0 (risk gate)** — `bun run gen:vocab` writes JSON; `bun run docs:build` green under bun with addon-docs + stub MDX; `storybook-static` complete (index.html + iframe.html).
+- [x] **0.1 Enable addon-docs** — install `@storybook/addon-docs`; add to `.storybook/main.ts`; ensure `.mdx` in the stories glob.
+- [x] **0.2 Generator** — `scripts/gen-vocab.mjs`: `categories.ts` × theme value sets → tokens → `presetStandard` → `stories/_vocab/tables.generated.json`; skip+log empty-CSS tokens.
+- [x] **0.3 Harness** — `stories/_vocab/categories.ts` skeleton, `gen:vocab` package script, `Introduction.mdx` stub.
+- [x] **Checkpoint 0 (risk gate)** — `bun run gen:vocab` writes JSON; `bun run docs:build` green under bun with addon-docs + stub MDX; `storybook-static` complete (index.html + iframe.html).
 
 ## Phase 1 — Pilot
 - [ ] **1.1 spacings (end-to-end)** — mapping entry (every prefix × spacing keys, +negatives/`auto`) + `spacings.mdx` table.
