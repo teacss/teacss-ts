@@ -11,8 +11,8 @@ Per category-slice done = `categories.ts` entry + `gen:vocab` non-empty table + 
 - [x] **Checkpoint 0 (risk gate)** — `bun run gen:vocab` writes JSON; `bun run docs:build` green under bun with addon-docs + stub MDX; `storybook-static` complete (index.html + iframe.html).
 
 ## Phase 1 — Pilot
-- [ ] **1.1 spacings (end-to-end)** — mapping entry (every prefix × spacing keys, +negatives/`auto`) + `spacings.mdx` table.
-- [ ] **Checkpoint 1** — `rules/spacings` shows demo + exhaustive table; CSS matches preset output; lock MDX/generator pattern.
+- [x] **1.1 spacings (end-to-end)** — mapping entry (every prefix × spacing keys, +negatives/`auto`) + `spacings.mdx` table.
+- [x] **Checkpoint 1** — `rules/spacings` shows demo + exhaustive table; CSS matches preset output; lock MDX/generator pattern.
 
 ## Phase 2 — Simple + visual categories
 - [ ] **2.1 sizing**

@@ -14,6 +14,19 @@ export type VocabGroup = {
   bare?: boolean;
 };
 
+// Theme value sets, imported from source so enumeration follows the theme.
+import { spacing } from "../../packages/preset-standard/src/themes/spacing";
+
+// 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
+const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
+const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "ps", "pe", "pbs", "pbe", "pis", "pie"];
+const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
+
 export const categories: Record<string, VocabGroup[]> = {
-  // Category mappings are added per-category in Phases 1–4 (see docs/plans/todo.md).
+  spacings: [
+    { prefixes: paddingPrefixes, values: spacingValues },
+    { prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
+    { prefixes: ["space-x", "space-y"], values: spacingValues },
+  ],
+  // Remaining category mappings are added per-category in Phases 2–4 (see docs/plans/todo.md).
 };
