@@ -41,9 +41,9 @@ Per story-slice done = story `render`s demo + `VocabTable` + single leaf + `tsc`
 - [x] **Checkpoint 3** — all 25 render demo + table on one leaf; `tsc` clean; `docs:build` green.
 
 ## Phase 4 — Final pass
-- [ ] **4.1** Verify zero `--docs` entries; every category a single leaf; `mask-gradients` full ~7900-row table renders.
-- [ ] **4.2** `gen:vocab` deterministic; `docs:build` green + complete under bun; no `.mdx`, no addon-docs.
-- [ ] **4.3** Flip spec `status: draft → implemented`; note v04.1 page model superseded.
-- [ ] **Checkpoint 4 (final)** — 25 single-leaf pages (demo + table), zero docs entries, build green.
+- [x] **4.1** Verify zero `--docs` entries; every category a single leaf; `mask-gradients` full ~7900-row table renders.
+- [x] **4.2** `gen:vocab` deterministic; `docs:build` green + complete under bun; no `.mdx`, no addon-docs.
+- [x] **4.3** Flip spec `status: draft → implemented`; note v04.1 page model superseded.
+- [x] **Checkpoint 4 (final)** — 25 single-leaf pages (demo + table), zero docs entries, build green.
 
 > Reuse the v04 generator/data and `VocabTable` unchanged — this is presentation only. Do not touch `categories.ts`, `tables.generated.json`, or the generator.
