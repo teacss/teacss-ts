@@ -1,49 +1,51 @@
-# Todo · Inline Vocabulary Table
+# Todo · Property-Level Page Split
 
-Spec: [`v05.1`](../specs/v05.1-inline-vocab-table.md) · Plan: [`plan.md`](plan.md). Check off as `/build` lands each slice.
+Spec: [`v06.1`](../specs/v06.1-property-page-split.md) · Plan: [`plan.md`](plan.md). Check off as `/build` lands each slice.
 
-Per story-slice done = story `render`s demo + `VocabTable` + single leaf + `tsc` clean + renders error-free.
+Per story-slice done = `Demo` + per-property `propStory` exports matching the data keys + single demo + per-property pages + `tsc` clean + renders error-free.
 
-## Phase 1 — Remove addon-docs + MDX
-- [x] **1.1 Drop addon-docs** — uninstall `@storybook/addon-docs`; remove from `.storybook/main.ts` `addons`; remove `"../stories/**/*.mdx"` from the glob.
-- [x] **1.2 Delete MDX** — remove all 26 `.mdx` files (25 category pages + `Introduction.mdx`).
-- [x] **Checkpoint 1 (risk gate)** — `bun run docs:build` green under bun, complete `storybook-static`; zero `type:"docs"` in `index.json`; each category a single leaf (demos only).
+## Phase 1 — Foundation (data + helpers, build stays green)
+- [ ] **1.1 VocabGroup + categories.ts** — add `property` to `VocabGroup`; relabel every group with its CSS property; split multi-property groups (sizing → per-property).
+- [ ] **1.2 Generator nested output** — `gen-vocab.mjs` emits `{ category: { property: rows[] } }`; merge groups sharing a property; deterministic.
+- [ ] **1.3 vocabRender flattens** — read nested data, flatten so existing pages render demo + full table unchanged.
+- [ ] **1.4 Helpers** — add `demoStory(Demo)` and `propStory(category, property)`.
+- [ ] **Checkpoint 1 (risk gate)** — nested data, all properties non-empty + deterministic; `tsc` clean; `docs:build` green; existing 25 pages unchanged.
 
 ## Phase 2 — Pilot
-- [x] **2.1 spacings inline** — story `render`s `<SpacingsDemo />` + `<VocabTable rows={tables.spacings} />`; keep `name`.
-- [x] **Checkpoint 2** — `rules/spacings` one leaf with demo + full table; `tsc` clean; lock pattern.
+- [ ] **2.1 sizing per-property** — `Demo` + one `propStory("sizing", …)` per property export.
+- [ ] **Checkpoint 2** — `rules/sizing` = `demo` + `width`/`min-width`/`max-width`/`height`/…; each property page table-only; `tsc` clean; lock pattern.
 
-## Phase 3 — Convert remaining 24 stories
-- [x] **3.1 sizing**
-- [x] **3.2 layouts**
-- [x] **3.3 flexbox**
-- [x] **3.4 typography**
-- [x] **3.5 texts**
-- [x] **3.6 fonts**
-- [x] **3.7 backgrounds**
-- [x] **3.8 borders**
-- [x] **3.9 effects**
-- [x] **3.10 shadow**
-- [x] **3.11 filters**
-- [x] **3.12 transforms**
-- [x] **3.13 transitions**
-- [x] **3.14 animations**
-- [x] **3.15 background-gradients**
-- [x] **3.16 mask-gradients**
-- [x] **3.17 masks**
-- [x] **3.18 interactivity**
-- [x] **3.19 scroll**
-- [x] **3.20 svg**
-- [x] **3.21 tables**
-- [x] **3.22 optimization**
-- [x] **3.23 variable**
-- [x] **3.24 accessibility** (`screen-readers.stories.tsx` / `ScreenReadersDemo`)
-- [x] **Checkpoint 3** — all 25 render demo + table on one leaf; `tsc` clean; `docs:build` green.
+## Phase 3 — Convert remaining 24 story files
+- [ ] **3.1 spacings**
+- [ ] **3.2 layouts**
+- [ ] **3.3 flexbox**
+- [ ] **3.4 typography**
+- [ ] **3.5 texts**
+- [ ] **3.6 fonts**
+- [ ] **3.7 backgrounds**
+- [ ] **3.8 borders**
+- [ ] **3.9 effects**
+- [ ] **3.10 shadow**
+- [ ] **3.11 filters**
+- [ ] **3.12 transforms**
+- [ ] **3.13 transitions**
+- [ ] **3.14 animations**
+- [ ] **3.15 background-gradients**
+- [ ] **3.16 mask-gradients**
+- [ ] **3.17 masks**
+- [ ] **3.18 interactivity**
+- [ ] **3.19 scroll**
+- [ ] **3.20 svg**
+- [ ] **3.21 tables**
+- [ ] **3.22 optimization**
+- [ ] **3.23 variable**
+- [ ] **3.24 accessibility** (`screen-readers.stories.tsx` / `ScreenReadersDemo`)
+- [ ] **Checkpoint 3** — every category a group of `demo` + per-property pages; ~120–150 stories; `tsc` clean; `docs:build` green.
 
-## Phase 4 — Final pass
-- [x] **4.1** Verify zero `--docs` entries; every category a single leaf; `mask-gradients` full ~7900-row table renders.
-- [x] **4.2** `gen:vocab` deterministic; `docs:build` green + complete under bun; no `.mdx`, no addon-docs.
-- [x] **4.3** Flip spec `status: draft → implemented`; note v04.1 page model superseded.
-- [x] **Checkpoint 4 (final)** — 25 single-leaf pages (demo + table), zero docs entries, build green.
+## Phase 4 — Cleanup + final
+- [ ] **4.1** Remove unused `vocabRender` + flat-data leftovers.
+- [ ] **4.2** Final verify: nav shape, property page table-only, `background-color` renders full, `gen:vocab` deterministic, build green + complete under bun.
+- [ ] **4.3** Flip spec `status: draft → implemented`.
+- [ ] **Checkpoint 4 (final)** — all categories split into demo + per-property pages; build green; deterministic; no dead helpers.
 
-> Reuse the v04 generator/data and `VocabTable` unchanged — this is presentation only. Do not touch `categories.ts`, `tables.generated.json`, or the generator.
+> Reuse the v04 generator/value-sets and `VocabTable` unchanged. Per-property exports must be static (CSF indexer) and match the generated property keys.

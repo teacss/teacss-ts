@@ -20,6 +20,7 @@ This folder stores executable SDD-style behavior contracts for TeaCSS. Each spec
 - `v03.*` — derived from [v03 · Rules Storybook Gallery](../proposals/v03-rules-storybook-gallery.md).
 - `v04.*` — derived from [v04 · Vocabulary Reference Docs](../proposals/v04-vocabulary-reference-docs.md).
 - `v05.*` — derived from [v05 · Inline Vocabulary Table](../proposals/v05-inline-vocab-table.md).
+- `v06.*` — derived from [v06 · Property-Level Page Split](../proposals/v06-property-page-split.md).
 
 ## Priority & dependencies
 
@@ -62,6 +63,7 @@ Critical path: **`v00.02` `@` condition axis** is the spine; **`v01.20` Recipe f
 | [v03.2](v03.2-gallery-flatten-sidebar.md) | Flatten gallery sidebar nesting to one leaf per category | P3 | stories | v03.1 | S | L |
 | [v04.1](v04.1-vocabulary-reference-docs.md) | Vocabulary reference docs — generated class→CSS tables via addon-docs | P3 | stories | v03.1 | L | M |
 | [v05.1](v05.1-inline-vocab-table.md) | Inline vocab table on the demo page; drop addon-docs/MDX (supersedes v04.1 page model) | P3 | stories | v04.1 | S | L |
+| [v06.1](v06.1-property-page-split.md) | Split each category into a demo page + one table page per CSS property (teasim-style) | P3 | stories | v05.1 | M | M |
 
 > `v00.27` / `v00.28` are implementation gaps found in the 2026-05 review (not language defects; see each file).
 

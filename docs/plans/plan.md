@@ -1,68 +1,74 @@
-# Plan · Inline Vocabulary Table
+# Plan · Property-Level Page Split
 
-Source spec: [`docs/specs/v05.1-inline-vocab-table.md`](../specs/v05.1-inline-vocab-table.md) · Proposal: [`v05`](../proposals/v05-inline-vocab-table.md).
+Source spec: [`docs/specs/v06.1-property-page-split.md`](../specs/v06.1-property-page-split.md) · Proposal: [`v06`](../proposals/v06-property-page-split.md).
 
-Move the v04 class→CSS table onto each category's existing story page (via the shared `VocabTable`), remove `@storybook/addon-docs` and all MDX, and restore one clickable leaf per category. Keep v04's generator/data untouched. Transient breakdown for `/build`; tasks in [`todo.md`](todo.md).
+Split each `rules/<category>` into a lead **demo** story + **one table page per CSS property** (teasim-style), reusing the v04 generator. Transient breakdown for `/build`; tasks in [`todo.md`](todo.md).
 
 ## Approach
 
-The addon-docs/MDX removal is global, so it lands first — that alone returns the gallery to single-leaf nav (v03 state) and is build-verified under bun. Then one story (`spacings`) is converted to render demo + table to prove the inline pattern, after which the remaining 24 are thin, identical edits. The generator and `tables.generated.json` are reused as-is — no data work.
+The data shape changes from `{category: rows[]}` to `{category: {property: rows[]}}`, which would break every story file at once. To stay build-green throughout: in the foundation phase, make `vocabRender` **flatten** the nested data so existing single-leaf pages keep rendering demo + full table unchanged. Then migrate story files to the per-property exports one category at a time (pilot first), and only remove `vocabRender` after all are migrated.
 
 ## Dependency graph
 
 ```
-Phase 1 (global removal — hard dep)
-  ├─ uninstall @storybook/addon-docs; drop from .storybook/main.ts; remove .mdx from glob
-  └─ delete all 26 .mdx (25 category pages + Introduction.mdx)
-        │  stories must no longer rely on MDX; build must stay green
+Phase 1 (foundation — hard dep, build stays green)
+  ├─ VocabGroup gains `property`; categories.ts groups relabeled + split per property
+  ├─ gen-vocab emits nested { category: { property: rows[] } }
+  ├─ vocabRender flattens nested data (existing pages unchanged)
+  └─ add demoStory / propStory helpers
+        │  per-property exports need nested data + helpers
         ▼
-Phase 2 (pilot)  spacings story renders <Demo /> + <VocabTable rows={tables.spacings} />
+Phase 2 (pilot)  sizing.stories.tsx -> Demo + per-property exports
         ▼
-Phase 3 (scale)  remaining 24 stories — same render edit
+Phase 3 (scale)  remaining 24 story files -> Demo + per-property exports
         ▼
-Phase 4 (final)  verify single-leaf nav, mask-gradients full render, build under bun
+Phase 4 (cleanup)  remove now-unused vocabRender; final nav/build verify
 ```
 
-- **Phase 1 is a hard dependency**: removing addon-docs/MDX is prerequisite to the inline approach and must keep the build green on its own.
-- After the pilot, the 24 story edits are **independent** and identical in shape.
-- `gen:vocab` / `tables.generated.json` / `VocabTable` / `categories.ts` / `docs:build` wiring are untouched throughout.
+- **Phase 1 is the hard dependency**; it changes data + helpers while keeping the build green (existing pages flatten).
+- After the pilot, the 24 story rewrites are independent.
+- `VocabTable`, demo components, value sets, `docs:build` wiring are untouched.
 
 ## Phases & checkpoints
 
-### Phase 1 — Remove addon-docs + MDX
-- Uninstall `@storybook/addon-docs`; remove it from `.storybook/main.ts` `addons`; remove `"../stories/**/*.mdx"` from the stories glob.
-- Delete all 26 `.mdx` files.
+### Phase 1 — Foundation (data + helpers, build green)
+- `VocabGroup` gains `property: string`. Relabel **every** `categories.ts` group with its CSS property; split multi-property groups (e.g. `sizing`'s single group → `width`/`min-width`/`max-width`/`height`/… per prefix). Groups sharing a property merge downstream.
+- `gen-vocab.mjs` emits `tables.generated.json` as `{ category: { property: rows[] } }` (deterministic; every property non-empty).
+- Update `vocabRender` to read nested data and flatten (`Object.values(tables[cat]).flat()`), so existing story files render demo + full table exactly as before.
+- Add `demoStory(Demo)` and `propStory(category, property)` factories.
 
-**Checkpoint 1 (risk gate):** `bun run docs:build` green under bun, complete `storybook-static`; `index.json` has **zero `type: "docs"` entries**; each `rules/<category>` is a single leaf (demos only, no tables yet). Confirms removal didn't break the build.
+**Checkpoint 1 (risk gate):** `gen:vocab` produces nested data, all properties non-empty, deterministic; `bunx tsc` clean; `docs:build` green under bun; existing 25 pages still render demo + full table (behavior unchanged). Proves the data/helper change is non-breaking.
 
-### Phase 2 — Pilot: spacings inline table
-- Convert `stories/spacings/spacings.stories.tsx` so its story `render`s `<SpacingsDemo />` + `<VocabTable rows={tables.spacings} />`; keep `name: "spacings"`.
+### Phase 2 — Pilot: sizing per-property
+- Rewrite `stories/sizing/sizing.stories.tsx`: `export const Demo = demoStory(SizingDemo)` + one `propStory("sizing", "<property>")` export per property.
 
-**Checkpoint 2:** `rules/spacings` is one leaf showing demo + the full table; `tsc` clean; renders without console errors. Lock the story-render pattern.
+**Checkpoint 2:** `rules/sizing` is a group with `demo` + `width`, `min-width`, `max-width`, `height`, …; each property page shows only its table; demo page shows the demo. `tsc` clean; build green. Lock the per-category story pattern + the property-export list shape.
 
-### Phase 3 — Convert remaining 24 stories
-All other categories: `sizing, layouts, flexbox, typography, texts, fonts, backgrounds, borders, effects, shadow, filters, transforms, transitions, animations, background-gradients, mask-gradients, masks, interactivity, scroll, svg, tables, optimization, variable, accessibility`.
-- Each story `render`s its `<…Demo />` + `<VocabTable rows={tables[category]} />` (bracket access for hyphenated keys; `accessibility` uses `screen-readers.stories.tsx` / `ScreenReadersDemo`).
+### Phase 3 — Convert remaining 24 story files
+All other categories: rewrite each `<category>.stories.tsx` to `Demo` + per-property `propStory` exports (property keys taken from that category's `tables.generated.json` entry). `accessibility` uses `screen-readers.stories.tsx` / `ScreenReadersDemo`.
 
-**Checkpoint 3:** all 25 categories render demo + table on one leaf; `tsc` clean; `docs:build` green.
+**Checkpoint 3:** every category is a group of `demo` + per-property pages; `index.json` reflects the split (~120–150 stories); `tsc` clean; `docs:build` green.
 
-### Phase 4 — Final pass
-- Verify single-leaf nav for all (no `--docs` anywhere), `mask-gradients` renders its full ~7900-row table, `gen:vocab` still deterministic, `docs:build` green and complete under bun.
-- Mark v04.1's page-model requirements superseded; flip spec `status: draft → implemented`.
+### Phase 4 — Cleanup + final
+- Remove `vocabRender` (now unused) and any flat-data leftovers.
+- Final verify: nav shape, a property page renders only its table, a large color property (`background-color`) renders in full, `gen:vocab` deterministic, build green + complete under bun.
+- Flip spec `status: draft → implemented`.
 
-**Checkpoint 4 (final):** 25 single-leaf pages (demo + table), zero docs entries, no `.mdx`, addon-docs absent, build green.
+**Checkpoint 4 (final):** all categories split into demo + per-property pages, build green, deterministic, no dead helpers.
 
 ## Per-task contract (per story, Phases 2–3)
 
-- Edit `stories/<category>/<category>.stories.tsx`: import `VocabTable` + `tables.generated.json`; story `render: () => (<><Demo /><VocabTable rows={tables[cat]} /></>)`; keep `name`.
-- **Verify:** `bunx tsc --noEmit` clean; `docs:start` shows the category as one leaf with demo + full table, no console errors.
+- Rewrite `stories/<category>/<category>.stories.tsx`: `meta` literal (unchanged) + `export const Demo = demoStory(<Demo>)` + one `propStory("<category>", "<property>")` export per property key in `tables[category]`.
+- Export names are valid PascalCase identifiers; the `name`/page comes from the property string.
+- **Verify:** `bunx tsc --noEmit` clean; in `docs:start`, `rules/<category>` shows `demo` + the property pages, each property page table-only.
 
 ## Risks
 
-- **Build after addon-docs removal** (Phase 1 gate): confirm rsbuild/storybook still builds with the addon gone and `.mdx` out of the glob.
-- **Stale MDX references**: ensure no remaining import points at deleted `.mdx` or `@storybook/addon-docs`.
-- **Large table on canvas**: `mask-gradients` (~7900 rows) renders in full (no pagination, per decision) — confirm the page doesn't break.
+- **Property keys vs exports drift**: each story file's `propStory` exports must match the category's property keys in the generated data — a mismatch yields an empty/missing page. Verify counts per category.
+- **Group splitting completeness** (Phase 1): splitting multi-property groups (sizing) must cover every prefix; a dropped prefix loses a page. Cross-check against the old flat table's classes.
+- **CSF static exports**: per-property stories must be static named exports (no dynamic loops) for the indexer.
+- **Build green during transition**: Phase 1's flattening `vocabRender` must preserve current behavior until each category is migrated.
 
 ## Out of scope (from spec)
 
-The generator, `categories.ts`, `tables.generated.json`, table content; rule behavior/CSS; story titles/`storySort`/`name`; reintroducing MDX or an intro page.
+Generator value sets / table content; rule behavior/CSS; `VocabTable`; reintroducing addon-docs/MDX; sub-splitting large color properties further.
