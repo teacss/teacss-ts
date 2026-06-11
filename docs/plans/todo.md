@@ -5,9 +5,9 @@ Spec: [`v05.1`](../specs/v05.1-inline-vocab-table.md) · Plan: [`plan.md`](plan.
 Per story-slice done = story `render`s demo + `VocabTable` + single leaf + `tsc` clean + renders error-free.
 
 ## Phase 1 — Remove addon-docs + MDX
-- [ ] **1.1 Drop addon-docs** — uninstall `@storybook/addon-docs`; remove from `.storybook/main.ts` `addons`; remove `"../stories/**/*.mdx"` from the glob.
-- [ ] **1.2 Delete MDX** — remove all 26 `.mdx` files (25 category pages + `Introduction.mdx`).
-- [ ] **Checkpoint 1 (risk gate)** — `bun run docs:build` green under bun, complete `storybook-static`; zero `type:"docs"` in `index.json`; each category a single leaf (demos only).
+- [x] **1.1 Drop addon-docs** — uninstall `@storybook/addon-docs`; remove from `.storybook/main.ts` `addons`; remove `"../stories/**/*.mdx"` from the glob.
+- [x] **1.2 Delete MDX** — remove all 26 `.mdx` files (25 category pages + `Introduction.mdx`).
+- [x] **Checkpoint 1 (risk gate)** — `bun run docs:build` green under bun, complete `storybook-static`; zero `type:"docs"` in `index.json`; each category a single leaf (demos only).
 
 ## Phase 2 — Pilot
 - [ ] **2.1 spacings inline** — story `render`s `<SpacingsDemo />` + `<VocabTable rows={tables.spacings} />`; keep `name`.
