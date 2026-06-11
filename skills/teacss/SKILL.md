@@ -11,8 +11,8 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 
 - Read `README.md` and `AGENTS.md` before changing the repository.
 - Read `skills/llms.md` for the compact TeaCSS contract.
-- Read `docs/usage.md` for implemented syntax.
-- Read `docs/vocabulary.md` before changing `@teacss/preset-standard` rules.
+- Read `docs/knowledge/usage.md` for implemented syntax.
+- Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` rules.
 - Read `docs/specs/index.md` before changing locked behavior.
 - Read `docs/proposals/index.md` before changing language direction.
 - Keep `README.md` as a short entry point; move long references to focused docs.
@@ -63,9 +63,9 @@ For documentation-only changes, inspect affected links, file paths, command name
 
 - `README.md`: workspace entry point.
 - `AGENTS.md`: repository rules for AI agents.
-- `docs/usage.md`: practical implemented syntax guide.
-- `docs/vocabulary.md`: standard preset vocabulary reference.
-- `docs/vocabulary-coverage.md`: standard preset coverage tracking.
+- `docs/knowledge/usage.md`: practical implemented syntax guide.
+- `docs/knowledge/vocabulary.md`: standard preset vocabulary reference.
+- `docs/knowledge/vocabulary-coverage.md`: standard preset coverage tracking.
 - `docs/proposals/`: proposals and tradeoffs.
 - `docs/specs/`: executable behavior contracts.
 - `docs/knowledge/`: reusable project knowledge.

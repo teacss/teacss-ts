@@ -1,6 +1,6 @@
 ---
 name: catelog
-description: "Install shared npm/Bun packages for this TeaCSS workspace and document them. Use when the user asks Codex to install, add, catalog, or document a shared package/dependency: install it from the directory containing the relevant package.json, then create or update docs/catalogs/<package>.md with concise usage notes for the package."
+description: "Install shared npm/Bun packages for this TeaCSS workspace and document them. Use when the user asks Codex to install, add, catalog, or document a shared package/dependency: install it from the directory containing the relevant package.json, then create or update docs/knowledge/catalogs/<package>.md with concise usage notes for the package."
 ---
 
 # Catelog
@@ -13,7 +13,7 @@ description: "Install shared npm/Bun packages for this TeaCSS workspace and docu
 2. Install the package from that directory.
    - Prefer the repo package manager, normally `bun add <package>`.
    - For root shared catalog dependencies, update the root `package.json` catalog consistently with existing entries when needed.
-3. Create or update `docs/catalogs/<package>.md`.
+3. Create or update `docs/knowledge/catalogs/<package>.md`.
    - Use the npm package name as the subject.
    - For scoped packages, use a filesystem-safe filename such as `scope-name.md`.
 4. Keep the catalog document concise and practical.

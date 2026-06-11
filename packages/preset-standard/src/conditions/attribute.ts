@@ -2,7 +2,7 @@
  * Attribute conditions for the `@` condition axis (feature #06, attributes).
  *
  * `aria-*` and `data-*` compile to attribute selectors on the subject (`suffix`),
- * per proposal-v0 §条件词汇:
+ * per v00 §条件词汇:
  *   data-active          -> [data-active]           (boolean presence)
  *   data-[size=large]    -> [data-size="large"]     (arbitrary key=value)
  *   aria-checked         -> [aria-checked="true"]    (known aria booleans)

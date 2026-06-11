@@ -1,0 +1,27 @@
+# Maintaining This Repository
+
+Operational detail kept out of `AGENTS.md`. How to edit the docs and verify a change before submitting.
+
+## Documentation conventions
+
+- `docs/**` is classified by kind: `knowledge/` (background, rationale, reference), `memory/` (durable rules), `proposals/` (direction before implementation), `specs/` (executable behavior contracts), `operations/` (this folder). Put new material in the matching folder.
+- Filenames are ASCII lowercase kebab-case. Chinese is fine inside file content; not in filenames.
+- **Proposals**: `v<NN>-<slug>.md`, where `<NN>` is the proposal's stable, zero-padded identity (never renumbered). Status lives in the file body and `docs/proposals/index.md`, not the filename.
+- **Specs**: `v<NN>.<seq>-<slug>.md`, tracing back to the source proposal `<NN>`. Specs must trace to a proposal.
+- Every indexed subdirectory has an `index.md`; prefer `index.md` over `README.md` for indexes under `docs/**`.
+- When adding, removing, moving, or renaming a doc, update that folder's `index.md` in the same change, and fix any internal links broken by the move.
+- Document only real behavior, approved proposals, or clearly marked pending decisions. Do not invent aliases, utilities, CLI flags, package exports, or config fields the repository does not support.
+
+## Verify before submitting
+
+Run the narrowest useful set for what you touched:
+
+- **Behavior changes:** `bun test`, then `bun run test:rules` for preset-standard rules; `bun run build` and `bun run typecheck` when types or build wiring change.
+- **Rule/preset changes:** add or update targeted tests near the code; compute real expected output (hashes, matched positions, generated CSS) rather than guessing.
+- **Docs-only changes:** confirm every relative `.md` link resolves (resolve `./` against the file's own directory), and that each indexed folder's `index.md` lists exactly its files.
+
+If you cannot run verification, say so explicitly.
+
+## Single source of agent rules
+
+`AGENTS.md` is the single source of agent operating rules, shared across AI tools. Tool-specific entry files such as `CLAUDE.md` stay thin pointers to `AGENTS.md` plus tool-specific settings only; never put rules in them. When adding or changing agent rules, edit `AGENTS.md`.

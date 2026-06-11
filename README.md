@@ -18,9 +18,9 @@ p:4@md           responsive condition
 For humans:
 
 - Read this README for the workspace role, package map, commands, and development workflow.
-- Read [docs/usage.md](./docs/usage.md) for the practical implemented syntax guide.
-- Read [docs/vocabulary.md](./docs/vocabulary.md) for the `presetStandard` utility vocabulary.
-- Read [docs/vocabulary-coverage.md](./docs/vocabulary-coverage.md) for standard preset coverage tracking.
+- Read [docs/knowledge/usage.md](./docs/knowledge/usage.md) for the practical implemented syntax guide.
+- Read [docs/knowledge/vocabulary.md](./docs/knowledge/vocabulary.md) for the `presetStandard` utility vocabulary.
+- Read [docs/knowledge/vocabulary-coverage.md](./docs/knowledge/vocabulary-coverage.md) for standard preset coverage tracking.
 - Read [docs/proposals/index.md](./docs/proposals/index.md) for language direction and design decisions.
 - Read [docs/knowledge/index.md](./docs/knowledge/index.md) for reusable project knowledge.
 
@@ -101,9 +101,9 @@ bun run release -- patch --first-release
 | --- | --- |
 | `README.md` | Short workspace entry point for humans and AI agents. |
 | `AGENTS.md` | Actionable AI operating rules for this repository. |
-| `docs/usage.md` | Practical implemented syntax guide. |
-| `docs/vocabulary.md` | Detailed standard preset vocabulary reference. |
-| `docs/vocabulary-coverage.md` | Standard preset coverage tracking. |
+| `docs/knowledge/usage.md` | Practical implemented syntax guide. |
+| `docs/knowledge/vocabulary.md` | Detailed standard preset vocabulary reference. |
+| `docs/knowledge/vocabulary-coverage.md` | Standard preset coverage tracking. |
 | `docs/proposals/` | Language proposals, direction, and tradeoffs. |
 | `docs/specs/` | Executable behavior contracts and acceptance criteria. |
 | `docs/knowledge/` | Background, architecture notes, design rationale, and reusable project knowledge. |

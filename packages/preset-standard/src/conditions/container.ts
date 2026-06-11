@@ -3,7 +3,7 @@
  *
  * The `container-` prefix distinguishes container queries from viewport
  * breakpoints (#08, bare `@sm`). Values come from `theme.container`. Each produces
- * an `@container` at-rule `parent`, per proposal-v0 §结构规则 3:
+ * an `@container` at-rule `parent`, per v00 §结构规则 3:
  *   container-sm          -> @container (min-width: <value>)
  *   container-max-sm      -> @container (max-width: <value>)
  *   container-min-[475px] -> @container (min-width: 475px)

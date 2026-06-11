@@ -3,7 +3,7 @@
  *
  * `@[…]` writes an arbitrary selector fragment relative to the subject. `&` (the
  * classed element) is implicit at the front; it is written explicitly only when it
- * is not at the start (e.g. an ancestor). Per proposal-v0 §结构规则 3 / §符号职责,
+ * is not at the start (e.g. an ancestor). Per v00 §结构规则 3 / §符号职责,
  * the bracket interior follows the #03 literal-region rules (`_`→space, `\_`→`_`).
  *
  *   @[>li.active]  -> & >li.active  -> <subject>>li.active

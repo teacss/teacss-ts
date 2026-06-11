@@ -3,7 +3,7 @@
  *
  * Mobile-first viewport breakpoints. A bare `@sm` is the viewport (container
  * queries use the `@container-*` prefix, #11). Values come from `theme.breakpoint`.
- * Each produces an at-rule `parent`, per proposal-v0 §结构规则 3:
+ * Each produces an at-rule `parent`, per v00 §结构规则 3:
  *   sm … 2xl         -> @media (min-width: <value>)
  *   max-sm … max-2xl -> @media (max-width: <value>)
  *   min-[600px]      -> @media (min-width: 600px)

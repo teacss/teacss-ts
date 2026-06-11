@@ -13,5 +13,6 @@ This folder stores language and package direction before or during implementatio
 
 ## Index
 
-- [TeaCSS v0 Proposal](proposal-v0.md): atomic utility language, token shape, values, `@` condition axis, grouping, and base syntax decisions.
-- [TeaCSS v1 Proposal](proposal-v1.md): shortcuts and recipes on top of the v0 atomic language.
+- [TeaCSS v0 Proposal](v00-atomic-language.md): atomic utility language, token shape, values, `@` condition axis, grouping, and base syntax decisions.
+- [TeaCSS v1 Proposal](v01-shortcuts-recipes.md): shortcuts and recipes on top of the v0 atomic language.
+- [v02 · Documentation Restructure](v02-docs-restructure.md) — Implemented: align the `docs/` tree and agent entry files with the billgo-skills documentation standard (classification, versioned naming, indexes, single-source `AGENTS.md`).

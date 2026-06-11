@@ -2,7 +2,7 @@
  * Media-feature & direction conditions for the `@` condition axis (feature #06).
  *
  * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
- * attribute (`prefix`), per proposal-v0 §条件词汇:
+ * attribute (`prefix`), per v00 §条件词汇:
  *   dark / light       -> @media (prefers-color-scheme: …)   [or .dark / .light when class-triggered]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)

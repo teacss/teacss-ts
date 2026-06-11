@@ -49,7 +49,7 @@ export default defineConfig({
 
 `@teacss/postcss` owns PostCSS integration and CSS placeholder behavior. Token parsing, condition resolution, rule matching, and CSS generation belong to `@teacss/core` and configured presets.
 
-Keep this README aligned with root `README.md`, `docs/usage.md`, `skills/llms.md`, and `skills/teacss/SKILL.md` when PostCSS-facing behavior changes.
+Keep this README aligned with root `README.md`, `docs/knowledge/usage.md`, `skills/llms.md`, and `skills/teacss/SKILL.md` when PostCSS-facing behavior changes.
 
 ## License
 

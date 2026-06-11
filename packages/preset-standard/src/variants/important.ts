@@ -3,7 +3,7 @@ import { parseClassToken } from "@teacss/core";
 import type { Theme } from "../types";
 
 /**
- * The `!important` suffix (proposal-v0 §结构规则 2 / §符号职责).
+ * The `!important` suffix (v00 §结构规则 2 / §符号职责).
  *
  * A depth-0 `!` immediately after the value marks the whole declaration
  * `!important` (`bg:red-06!`, `bg:red-06!@hover`). The core `parseClassToken`

@@ -3,7 +3,7 @@
  *
  * Cross-element relations where an ancestor / sibling state drives the styled
  * element: `group-*`, `peer-*`, and the marker-less `in-*`. These produce a
- * `prefix` (ancestor/sibling selector placed before the subject), per proposal-v0
+ * `prefix` (ancestor/sibling selector placed before the subject), per v00
  * §条件词汇. Pseudo-state names reuse the #05 pseudo vocabulary.
  */
 

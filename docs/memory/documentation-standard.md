@@ -1,13 +1,17 @@
 # Documentation Standard
 
 - Keep `README.md` as the short workspace entry point.
-- Put implemented syntax guidance in `docs/usage.md`.
-- Put standard preset utility details in `docs/vocabulary.md`.
-- Put standard preset coverage tracking in `docs/vocabulary-coverage.md`.
+- Put implemented syntax guidance in `docs/knowledge/usage.md`.
+- Put standard preset utility details in `docs/knowledge/vocabulary.md`.
+- Put standard preset coverage tracking in `docs/knowledge/vocabulary-coverage.md`.
 - Put language direction and tradeoffs in `docs/proposals/`.
 - Put executable behavior contracts and acceptance criteria in `docs/specs/`.
 - Put reusable project knowledge in `docs/knowledge/`.
 - Put durable, concise rules in `docs/memory/`.
+- Put detailed operational material (doc-editing conventions, verification workflow) in `docs/operations/`.
+- Put dependency primers in `docs/knowledge/catalogs/`.
 - Put agent-facing instructions in `skills/llms.md` and `skills/teacss/SKILL.md`.
-- Use lowercase kebab-case filenames under `docs/**`.
-- Prefer `index.md` for folder indexes under `docs/**`.
+- `AGENTS.md` is the single source of agent rules; `CLAUDE.md` stays a thin pointer to it.
+- Use lowercase kebab-case (ASCII) filenames under `docs/**`; Chinese is fine in content, not in filenames.
+- Prefer `index.md` for folder indexes under `docs/**`; update the matching `index.md` when adding or removing a file.
+- Name proposals `v<NN>-<slug>.md` and specs `v<NN>.<seq>-<slug>.md` (spec traces to its source proposal); keep status/priority in content, not the filename.
