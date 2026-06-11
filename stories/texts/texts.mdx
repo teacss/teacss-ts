@@ -1,0 +1,16 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./texts.stories";
+import { VocabTable } from "../_vocab/VocabTable";
+import tables from "../_vocab/tables.generated.json";
+
+<Meta of={Stories} name="Docs" />
+
+# Texts
+
+<Canvas of={Stories.Texts} />
+
+## Reference
+
+Every class and the exact CSS it emits (generated from `presetStandard`).
+
+<VocabTable rows={tables.texts} />

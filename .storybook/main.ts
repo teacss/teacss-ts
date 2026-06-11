@@ -1,9 +1,9 @@
 import type { StorybookConfig } from "storybook-react-rsbuild";
 
 const config: StorybookConfig = {
-  stories: ["../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  stories: ["../stories/**/*.mdx", "../stories/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
 
-  addons: ["@storybook/addon-themes"],
+  addons: ["@storybook/addon-themes", "@storybook/addon-docs"],
 
   docs: {
     defaultName: "@teasim/styles",

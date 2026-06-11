@@ -18,6 +18,7 @@ This folder stores executable SDD-style behavior contracts for TeaCSS. Each spec
 - `v00.*` — derived from [v00 · Atomic language](../proposals/v00-atomic-language.md).
 - `v01.*` — derived from [v01 · Shortcuts / Recipes](../proposals/v01-shortcuts-recipes.md).
 - `v03.*` — derived from [v03 · Rules Storybook Gallery](../proposals/v03-rules-storybook-gallery.md).
+- `v04.*` — derived from [v04 · Vocabulary Reference Docs](../proposals/v04-vocabulary-reference-docs.md).
 
 ## Priority & dependencies
 
@@ -58,6 +59,7 @@ Critical path: **`v00.02` `@` condition axis** is the spine; **`v01.20` Recipe f
 | [v00.29](v00.29-token-syntax.md) | Token syntax contract (consolidated) | — | core/preset | 01,02,03,24 | M | L |
 | [v03.1](v03.1-rules-storybook-gallery.md) | Rules Storybook gallery (hand-authored, per category) | P2 | stories | — | M | L |
 | [v03.2](v03.2-gallery-flatten-sidebar.md) | Flatten gallery sidebar nesting to one leaf per category | P3 | stories | v03.1 | S | L |
+| [v04.1](v04.1-vocabulary-reference-docs.md) | Vocabulary reference docs — generated class→CSS tables via addon-docs | P3 | stories | v03.1 | L | M |
 
 > `v00.27` / `v00.28` are implementation gaps found in the 2026-05 review (not language defects; see each file).
 

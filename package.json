@@ -13,6 +13,7 @@
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
     "release": "NX_DAEMON=false bunx nx release -y",
     "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
+    "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "docs:build": "node scripts/build-docs.mjs",
     "test": "bun test",
     "test:rules": "bun test packages/preset-standard"
@@ -50,6 +51,7 @@
     "@rsbuild/core": "^2.0.11",
     "@rsbuild/plugin-react": "^2.0.1",
     "@rsbuild/plugin-svgr": "^2.0.3",
+    "@storybook/addon-docs": "^10.4.3",
     "@storybook/addon-links": "^10.4.3",
     "@storybook/addon-themes": "^10.4.3",
     "@storybook/cli": "^10.4.3",

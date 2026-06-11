@@ -1,0 +1,18 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as SpacingsStories from "./spacings.stories";
+import { VocabTable } from "../_vocab/VocabTable";
+import tables from "../_vocab/tables.generated.json";
+
+<Meta of={SpacingsStories} name="Docs" />
+
+# Spacings
+
+padding, margin, and `space-between` utilities.
+
+<Canvas of={SpacingsStories.Spacings} />
+
+## Reference
+
+Every class and the exact CSS it emits (generated from `presetStandard`).
+
+<VocabTable rows={tables.spacings} />
