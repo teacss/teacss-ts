@@ -18,8 +18,8 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **1.4 flexbox** — `flex`, `flex-row`/`flex-column`, `justify-c`, `align-i`, `gap`, `grid-columns`, `order`.
 - [x] **1.5 typography** — `line-h`, `line-c`, `list-style`, `lsp`, `white-space`, `align`, `hyphens`.
 - [x] **1.6 texts** — `text:center`, `text:uppercase`, `text:white`, `decoration`, `text-indent`, text-wrap.
-- [ ] **1.7 fonts** — `fsz`, `fwt`, `ffm`, `fsy`, `fsr`.
-- [ ] **Checkpoint 1** — all 7 render; scaffold scales; lock shared helper.
+- [x] **1.7 fonts** — `fsz`, `fwt`, `ffm`, `fsy`, `fsr`.
+- [x] **Checkpoint 1** — all 7 render; scaffold scales; lock shared helper.
 
 ## Phase 2 — Visual categories
 - [ ] **2.1 backgrounds** — `bg:red-06`, `bg:center`, `bg-repeat`, `bg-size`, `bg-clip`, `bg-image`.
