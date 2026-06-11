@@ -12,6 +12,12 @@
       "runtimeExecutable": "bunx",
       "runtimeArgs": ["storybook", "dev", "-p", "6007", "--no-version-updates", "--no-open", "--quiet"],
       "port": 6007
+    },
+    {
+      "name": "docs-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "6008", "-d", "storybook-static"],
+      "port": 6008
     }
   ]
 }
