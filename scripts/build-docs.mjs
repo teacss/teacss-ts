@@ -30,9 +30,14 @@ const DONE = "build completed successfully";
 // 1. Build workspace packages (needed for @teacss/* dist on a fresh clone).
 if (spawnSync("bun", ["run", "build"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
-// 2. Build the Storybook gallery.
+// 2. Build the Storybook gallery — under the Bun runtime (`bunx --bun`).
+// The build loads @teacss/postcss, whose dist files import sibling workspace
+// packages (@teacss/core, @teacss/shared, …) by bare specifier. Node can only
+// resolve those via node_modules symlinks, which a fresh install (Cloudflare)
+// doesn't reliably create — failing with "Cannot find package '@teacss/core'".
+// Bun resolves workspace packages natively from the workspace, no symlinks needed.
 rmSync("storybook-static", { recursive: true, force: true });
-const child = spawn("storybook", ["build", "--disable-telemetry"], {
+const child = spawn("bunx", ["--bun", "storybook", "build", "--disable-telemetry"], {
   shell: true,
   detached: true, // own process group, so we can kill the whole tree (incl. esbuild services)
   env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: "1", NODE_NO_WARNINGS: "1" },
