@@ -48,10 +48,10 @@ Per category-slice done = `categories.ts` entry + `gen:vocab` non-empty table + 
 - [x] **Checkpoint 4** — all 25 categories have a Docs page + table.
 
 ## Phase 5 — Final pass
-- [ ] **5.1** Wire `gen:vocab` into `docs:build` (regenerate before storybook build).
-- [ ] **5.2** Complete `Introduction.mdx` (syntax + how to read tables).
-- [ ] **5.3** Full bun verify; tick spec acceptance criteria.
-- [ ] **5.4** Flip spec frontmatter `status: draft → implemented`.
-- [ ] **Checkpoint 5 (final)** — `docs:build` green under bun, complete `storybook-static`, all Docs pages render, `gen:vocab` deterministic.
+- [x] **5.1** Wire `gen:vocab` into `docs:build` (regenerate before storybook build).
+- [x] **5.2** Complete `Introduction.mdx` (syntax + how to read tables).
+- [x] **5.3** Full bun verify; tick spec acceptance criteria.
+- [x] **5.4** Flip spec frontmatter `status: draft → implemented`.
+- [x] **Checkpoint 5 (final)** — `docs:build` green under bun, complete `storybook-static`, all Docs pages render, `gen:vocab` deterministic.
 
 > Single source of truth: the emitted-CSS column is **generated** from `presetStandard` — never hand-typed. `categories.ts` (prefix→value-set mapping) is the only authored input.

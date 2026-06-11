@@ -30,6 +30,10 @@ const DONE = "build completed successfully";
 // 1. Build workspace packages (needed for @teacss/* dist on a fresh clone).
 if (spawnSync("bun", ["run", "build"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
+// 1b. Regenerate the vocabulary reference tables from the preset, so the Docs
+// pages always reflect current output.
+if (spawnSync("bun", ["run", "gen:vocab"], { stdio: "inherit" }).status !== 0) process.exit(1);
+
 // 2. Build the Storybook gallery — under the Bun runtime (`bunx --bun`).
 // The build loads @teacss/postcss, whose dist files import sibling workspace
 // packages (@teacss/core, @teacss/shared, …) by bare specifier. Node can only
