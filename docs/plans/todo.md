@@ -12,8 +12,8 @@ Per story-slice done = `Demo` + per-property `propStory` exports matching the da
 - [x] **Checkpoint 1 (risk gate)** — nested data, all properties non-empty + deterministic; `tsc` clean; `docs:build` green; existing 25 pages unchanged.
 
 ## Phase 2 — Pilot
-- [ ] **2.1 sizing per-property** — `Demo` + one `propStory("sizing", …)` per property export.
-- [ ] **Checkpoint 2** — `rules/sizing` = `demo` + `width`/`min-width`/`max-width`/`height`/…; each property page table-only; `tsc` clean; lock pattern.
+- [x] **2.1 sizing per-property** — `Demo` + one `propStory("sizing", …)` per property export.
+- [x] **Checkpoint 2** — `rules/sizing` = `demo` + `width`/`min-width`/`max-width`/`height`/…; each property page table-only; `tsc` clean; lock pattern.
 
 ## Phase 3 — Convert remaining 24 story files
 - [ ] **3.1 spacings**
