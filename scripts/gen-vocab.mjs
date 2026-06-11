@@ -32,9 +32,12 @@ const out = {};
 const dropped = [];
 
 for (const [category, groups] of Object.entries(categories)) {
-  const rows = [];
+  // Per category: one page (array) per `property`. Groups sharing a property
+  // merge; a `seen` set dedupes tokens across the whole category.
+  const pages = {};
   const seen = new Set();
   for (const group of groups) {
+    const rows = (pages[group.property] ??= []);
     const prefixes = group.bare ? [""] : group.prefixes;
     for (const prefix of prefixes) {
       for (const value of group.values) {
@@ -51,11 +54,12 @@ for (const [category, groups] of Object.entries(categories)) {
       }
     }
   }
-  out[category] = rows;
+  out[category] = pages;
 }
 
 writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
 
-const total = Object.values(out).reduce((n, r) => n + r.length, 0);
-console.log(`gen:vocab — ${Object.keys(out).length} categories, ${total} rows -> ${OUT}`);
+const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
+const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
+console.log(`gen:vocab — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}`);
 if (dropped.length) console.log(`  dropped ${dropped.length} empty-CSS tokens: ${dropped.slice(0, 20).join(", ")}${dropped.length > 20 ? " …" : ""}`);

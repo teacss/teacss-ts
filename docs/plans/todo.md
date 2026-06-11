@@ -5,11 +5,11 @@ Spec: [`v06.1`](../specs/v06.1-property-page-split.md) · Plan: [`plan.md`](plan
 Per story-slice done = `Demo` + per-property `propStory` exports matching the data keys + single demo + per-property pages + `tsc` clean + renders error-free.
 
 ## Phase 1 — Foundation (data + helpers, build stays green)
-- [ ] **1.1 VocabGroup + categories.ts** — add `property` to `VocabGroup`; relabel every group with its CSS property; split multi-property groups (sizing → per-property).
-- [ ] **1.2 Generator nested output** — `gen-vocab.mjs` emits `{ category: { property: rows[] } }`; merge groups sharing a property; deterministic.
-- [ ] **1.3 vocabRender flattens** — read nested data, flatten so existing pages render demo + full table unchanged.
-- [ ] **1.4 Helpers** — add `demoStory(Demo)` and `propStory(category, property)`.
-- [ ] **Checkpoint 1 (risk gate)** — nested data, all properties non-empty + deterministic; `tsc` clean; `docs:build` green; existing 25 pages unchanged.
+- [x] **1.1 VocabGroup + categories.ts** — add `property` to `VocabGroup`; relabel every group with its CSS property; split multi-property groups (sizing → per-property).
+- [x] **1.2 Generator nested output** — `gen-vocab.mjs` emits `{ category: { property: rows[] } }`; merge groups sharing a property; deterministic.
+- [x] **1.3 vocabRender flattens** — read nested data, flatten so existing pages render demo + full table unchanged.
+- [x] **1.4 Helpers** — add `demoStory(Demo)` and `propStory(category, property)`.
+- [x] **Checkpoint 1 (risk gate)** — nested data, all properties non-empty + deterministic; `tsc` clean; `docs:build` green; existing 25 pages unchanged.
 
 ## Phase 2 — Pilot
 - [ ] **2.1 sizing per-property** — `Demo` + one `propStory("sizing", …)` per property export.
