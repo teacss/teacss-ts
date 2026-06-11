@@ -23,8 +23,12 @@ stories/
    - Use inline `style` only for incidental framing (a box outline, a sample swatch); never to fake the effect being demonstrated.
    - Show a **representative subset** of the category, not every entry.
 2. **Story file** `stories/<category>/<category>.stories.tsx`:
-   - `Meta` with `title: "rules/<category>/<name>"`, `component`, `parameters: { layout: "padded" }`.
-   - Export at least `export const Basic: Story = {}`.
+   - `Meta` with `title: "rules/<category>"` (no third segment), `component`, `parameters: { layout: "padded" }`.
+   - Export **one** story whose display `name` exactly equals the category segment, so Storybook hoists it to a single clickable leaf (`rules/<category>`) instead of nesting `category > Story`:
+     ```tsx
+     export const Spacings: Story = { name: "spacings" };
+     ```
+   - The `name` must match the title's last segment **exactly** (case-sensitive, including hyphens, e.g. `name: "mask-gradients"`); the export identifier itself is free. PascalCase alone does **not** trigger hoisting.
 3. **storySort**: ensure `<category>` is listed in the `rules` order array in `.storybook/preview.tsx`.
 
 ## Rules

@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { OptimizationDemo } from "./OptimizationDemo";
 
 const meta = {
-  title: "rules/optimization/optimization",
+  title: "rules/optimization",
   component: OptimizationDemo,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof OptimizationDemo>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Basic: Story = {};
+export const Optimization: Story = { name: "optimization" };

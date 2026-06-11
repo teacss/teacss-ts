@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { ShadowDemo } from "./ShadowDemo";
 
 const meta = {
-  title: "rules/shadow/shadow",
+  title: "rules/shadow",
   component: ShadowDemo,
   parameters: { layout: "padded" },
 } satisfies Meta<typeof ShadowDemo>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Basic: Story = {};
+export const Shadow: Story = { name: "shadow" };
