@@ -26,7 +26,7 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **2.2 borders** — `border`, `rounded`, `border-color`, `outline`, `divide-x`.
 - [x] **2.3 effects** — `op` (opacity), `mix-blend`.
 - [x] **2.4 shadow** — `shadow`, `ring`, `inset-shadow`, `text-shadow`.
-- [ ] **2.5 filters** — `blur`, `brightness`, `contrast`, `grayscale`, `drop-shadow`, `backdrop-filter`.
+- [x] **2.5 filters** — `blur`, `brightness`, `contrast`, `grayscale`, `drop-shadow`, `backdrop-filter`.
 - [ ] **2.6 transforms** — `translate`, `rotate`, `scale`, `skew`, `perspective`, `transform-origin`.
 - [ ] **2.7 transitions** — `transition`, `duration`, `delay`, `timing`, `property`.
 - [ ] **2.8 animations** — `animation`, `animation-name`, `animation-duration`, `animation-direction`.
