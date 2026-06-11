@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { VocabTable } from "../_vocab/VocabTable";
-import tables from "../_vocab/tables.generated.json";
+import { vocabRender } from "../_vocab/vocabRender";
 import { BackgroundGradientsDemo } from "./BackgroundGradientsDemo";
 
 const meta = {
@@ -11,12 +10,4 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const BackgroundGradients: Story = {
-  name: "background-gradients",
-  render: () => (
-    <>
-      <BackgroundGradientsDemo />
-      <VocabTable rows={tables["background-gradients"]} />
-    </>
-  ),
-};
+export const BackgroundGradients: Story = { name: "background-gradients", render: vocabRender("background-gradients", BackgroundGradientsDemo) };

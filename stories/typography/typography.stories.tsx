@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { VocabTable } from "../_vocab/VocabTable";
-import tables from "../_vocab/tables.generated.json";
+import { vocabRender } from "../_vocab/vocabRender";
 import { TypographyDemo } from "./TypographyDemo";
 
 const meta = {
@@ -11,12 +10,4 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Typography: Story = {
-  name: "typography",
-  render: () => (
-    <>
-      <TypographyDemo />
-      <VocabTable rows={tables["typography"]} />
-    </>
-  ),
-};
+export const Typography: Story = { name: "typography", render: vocabRender("typography", TypographyDemo) };
