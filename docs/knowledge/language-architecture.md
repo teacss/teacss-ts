@@ -77,8 +77,8 @@ Higher numbers emit later in normal source order. Utilities in `default` should 
 
 When changing syntax or behavior, update nearby tests and the relevant docs:
 
-- `docs/usage.md` for practical implemented syntax.
-- `docs/vocabulary.md` for standard preset utilities.
+- `docs/knowledge/usage.md` for practical implemented syntax.
+- `docs/knowledge/vocabulary.md` for standard preset utilities.
 - `docs/proposals/` for language direction and tradeoffs.
 - `docs/specs/` for executable behavior contracts.
 - `skills/llms.md` and `skills/teacss/SKILL.md` for agent-facing constraints.

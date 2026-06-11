@@ -286,7 +286,7 @@ export type ShortcutValue = ExpansionValue;
  *
  * Unlike shortcuts (flat `name → tokens`), a recipe is a structured definition of
  * `part` / `variant` / `compoundVariants` that is fully emitted from config, without
- * relying on source scanning. See `proposal-v1.md`.
+ * relying on source scanning. See `v01-shortcuts-recipes.md`.
  */
 
 /** Utility tokens for a single part: a whitespace-separated token string or expansion values. */
@@ -527,7 +527,7 @@ export interface ConfigBase<Theme extends object = object> {
    * Config-driven structured component styles (recipes).
    *
    * Each definition is fully emitted to the `recipes` layer; it does not rely on
-   * source scanning. See `proposal-v1.md`.
+   * source scanning. See `v01-shortcuts-recipes.md`.
    */
   recipes?: RecipeDefinition[];
 

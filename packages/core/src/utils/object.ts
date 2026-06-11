@@ -42,7 +42,7 @@ export function isObject(item: any): item is Record<string, any> {
 
 /**
  * Marker key on a patch object that forces a full replacement of the
- * corresponding original value instead of a deep merge (proposal-v0 §Theme:
+ * corresponding original value instead of a deep merge (v00 §Theme:
  * "replace an entire category with an explicit reset `{ $reset: true, … }`").
  * The marker is stripped from output.
  */

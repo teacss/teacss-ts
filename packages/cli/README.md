@@ -84,7 +84,7 @@ The public command is:
 teacss [...patterns]
 ```
 
-The CLI is pre-1.0. Keep this README, root `README.md`, `docs/usage.md`, `skills/llms.md`, and `skills/teacss/SKILL.md` aligned when CLI behavior changes.
+The CLI is pre-1.0. Keep this README, root `README.md`, `docs/knowledge/usage.md`, `skills/llms.md`, and `skills/teacss/SKILL.md` aligned when CLI behavior changes.
 
 ## Development
 

@@ -4,13 +4,19 @@
 
 - On project start or re-orientation, read `README.md`, then `docs/knowledge/index.md` and `docs/memory/index.md` when they exist.
 - Read `skills/llms.md` for the compact TeaCSS contract.
-- Read `docs/usage.md` for the implemented syntax guide.
-- Read `docs/vocabulary.md` before changing `@teacss/preset-standard` utility rules.
-- Read `docs/vocabulary-coverage.md` before updating standard preset coverage tracking.
+- Read `docs/knowledge/usage.md` for the implemented syntax guide.
+- Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` utility rules.
+- Read `docs/knowledge/vocabulary-coverage.md` before updating standard preset coverage tracking.
 - Read `docs/proposals/index.md` before changing syntax direction or proposal documents.
 - Read `docs/specs/index.md` before changing behavior covered by specs.
 - Read `skills/teacss/SKILL.md` before changing package-facing behavior, syntax documentation, CLI documentation, or agent-facing usage.
 - If syntax, package API, CLI behavior, config shape, docs entry points, or agent-facing usage changes, inspect whether `README.md`, `docs/**`, `skills/**`, or package-level READMEs should change too.
+
+## Gotchas (read first)
+
+- **Syntax uses a colon, not a dash.** `presetStandard` generates `p:4`, `pt:2`, `m:2` — **not** dash-style `p-4`. Rule matchers look like `/^p(...)?:([^-].*)$/`. Don't assume dash-style class names when writing rules, tests, or examples.
+- **Tests run on `bun:test`, not vitest.** Import from `"bun:test"`. Use `expect().toEqual()` (the chai-style `.eql` does not exist). `toMatchSnapshot` / `toMatchInlineSnapshot` are supported.
+- Anything ported from another atomic-CSS engine (configs, class names, helpers) must be adapted to TeaCSS's colon syntax and CLI behavior before it will pass.
 
 ## Repository Role
 
@@ -44,7 +50,7 @@ Prefer explicit rules over clever shortcuts.
 - `packages/transformer-directives`: source transformer support.
 - `stories`: Storybook stories for workspace packages.
 - `examples`: small example entry points and experiments.
-- `docs`: project documentation, proposals, specs, knowledge, memory, usage, and vocabulary references.
+- `docs`: project documentation — knowledge (incl. usage, vocabulary, catalogs), memory, proposals, specs, and operations.
 - `skills`: agent-facing TeaCSS instructions and compact contracts.
 - root config: Bun workspace, Nx release config, Biome config, TypeScript config.
 
@@ -77,17 +83,19 @@ Do not push output-specific assumptions deep into parsing unless the task clearl
 ## Documentation Map
 
 - `README.md`: short workspace entry point for humans and AI agents.
-- `docs/usage.md`: practical implemented syntax guide.
-- `docs/vocabulary.md`: detailed `presetStandard` vocabulary reference.
-- `docs/vocabulary-coverage.md`: standard preset coverage tracking.
+- `docs/knowledge/usage.md`: practical implemented syntax guide.
+- `docs/knowledge/vocabulary.md`: detailed `presetStandard` vocabulary reference.
+- `docs/knowledge/vocabulary-coverage.md`: standard preset coverage tracking.
 - `docs/proposals/`: language proposals, direction, tradeoffs, and decisions before or during implementation.
 - `docs/specs/`: executable SDD specs with requirements, behavior contracts, verification, and acceptance criteria.
 - `docs/knowledge/`: project background, architecture notes, reusable project knowledge, and design rationale.
 - `docs/memory/`: durable notes explicitly requested by the user or distilled from `docs/knowledge/`.
+- `docs/knowledge/catalogs/`: primers for the shared third-party dependencies in the workspace `catalog`.
+- `docs/operations/`: detailed operational material (doc-editing conventions, verification workflow) kept out of this file.
 - `skills/`: publishable agent-facing instructions and compact usage references.
 - `skills/teacss/`: package-specific skill for TeaCSS.
 
-Use lowercase kebab-case filenames under `docs/**`. Under `docs/**`, prefer `index.md` for indexes instead of `README.md`.
+Naming and indexing conventions for `docs/**` (kebab-case, `index.md`, versioned proposal/spec names) live in [`docs/operations/maintaining.md`](docs/operations/maintaining.md).
 
 ## Skills Documentation
 
@@ -121,7 +129,7 @@ Use the repository commands when relevant:
 - `bun run start`
 - `bun run release`
 
-For behavior changes, prefer targeted tests first and update nearby tests when needed. For documentation-only changes, at least inspect the affected links and command names. If you cannot run verification, say so explicitly.
+For behavior changes, prefer targeted tests first and update nearby tests when needed. For documentation-only changes, at least inspect the affected links and command names. If you cannot run verification, say so explicitly. See [`docs/operations/maintaining.md`](docs/operations/maintaining.md) for the detailed verification workflow.
 
 ## Release
 

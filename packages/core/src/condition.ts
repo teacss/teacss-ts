@@ -5,7 +5,7 @@
  * element)": pseudo-classes, pseudo-elements, target combinators, relations, media,
  * and arbitrary selectors are all the same axis. A token may carry many `@cond`
  * segments; they are always AND (there is no OR), and the rightmost element is the
- * one styled. See `proposal-v0.md` §Structure Rules 3 / §Symbol Responsibilities.
+ * one styled. See `v00-atomic-language.md` §Structure Rules 3 / §Symbol Responsibilities.
  *
  * This module is the **core parsing primitive**, consistent with `parseClassToken`
  * (#01): it classifies each condition by first-character dispatch, resolves the
@@ -58,7 +58,7 @@ const COMBINATORS: Record<string, string> = {
  * Classify a single condition segment (without its leading `@`).
  *
  * Pure and total. A leading `!` sets `negate` and is stripped before dispatch.
- * First-character dispatch follows proposal-v0 §Structure Rules 3:
+ * First-character dispatch follows v00 §Structure Rules 3:
  *   `::` → pseudo-element · `.`/`#` → self · `> _ + ~` → target · `[` → arbitrary · else → named.
  */
 export function parseCondition(raw: string): ParsedCondition {
@@ -147,7 +147,7 @@ export interface ResolveConditionsResult {
  * Anything left over is returned in `unresolved` (it stays unresolved until a
  * feature registers a hook for it).
  *
- * Enforces "at most one pseudo-element per token" (proposal-v0 §Structure Rules 3).
+ * Enforces "at most one pseudo-element per token" (v00 §Structure Rules 3).
  */
 export function resolveConditions(conditions: ParsedCondition[], resolvers: ConditionResolver[] = []): ResolveConditionsResult {
   const ctx: ConditionResolveContext = { conditions };

@@ -7,7 +7,7 @@
  * `ConditionKind` ("pseudo-element") already resolved by core, so this file only owns
  * the *named* (letter-first) pseudo-class vocabulary.
  *
- * Variant names follow proposal-v0 §条件词汇. Negation (`@!x`) is
+ * Variant names follow v00 §条件词汇. Negation (`@!x`) is
  * applied generically by `withNot` (#07), so this resolver ignores `cond.negate`.
  */
 

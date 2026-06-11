@@ -1,7 +1,7 @@
 import type { Theme } from "../types";
 
 /**
- * Named color palette (proposal-v0 §值 2): named colors, each a 12-step scale
+ * Named color palette (v00 §值 2): named colors, each a 12-step scale
  * `01`–`12` (two-digit, zero-padded). Compiled to namespaced CSS variables
  * `--color-<name>-<NN>` by the theme preflight (#15), referenced via `bg:red-06`
  * (#13). The default (light) ramp; `dark` overrides live in `modes.ts` (#16).

@@ -13,7 +13,7 @@ export function variants(options: PresetStandardOptions): Variant<Theme>[] {
   };
 
   // Note: there is no property-side negative variant (`-m:4`). Negatives are
-  // written in the value (`m:-4`), per proposal-v0 §值 4.
+  // written in the value (`m:-4`), per v00 §值 4.
   return [
     // The `!important` suffix runs first (order -10) to strip the `!` and append
     // ` !important`, keeping any @cond for the at-condition variant below.

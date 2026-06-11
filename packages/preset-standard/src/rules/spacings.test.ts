@@ -19,7 +19,7 @@ describe("padding spacing rules", () => {
   assertRule("p:1rem", ".p\\:1rem{padding:1rem;}");
   assertRule("p:[--my-var]", ".p\\:\\[--my-var\\]{padding:var(--my-var);}");
   assertRule("p:$my-var", ".p\\:\\$my-var{padding:var(--my-var);}");
-  // negatives are written in the value (proposal-v0 §值 4): `p:-4`, not `-p:4`
+  // negatives are written in the value (v00 §值 4): `p:-4`, not `-p:4`
   assertRule("p:-4", ".p\\:-4{padding:calc(var(--spacing) * -4);}");
   assertRule("px:-1x", ".px\\:-1x{padding-inline:calc(var(--spacing-1x) * -1);}");
   // logical block/inline directions

@@ -3,7 +3,7 @@ import { h } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Property-side theme-variable definition (#14, proposal-v0 §值 5).
+ * Property-side theme-variable definition (#14, v00 §值 5).
  *
  * `$` distinguishes reference vs definition by position:
  * - **value side** = verbatim reference (`m:$gap` → `margin:var(--gap)`), already

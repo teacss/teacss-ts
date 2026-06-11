@@ -2,7 +2,7 @@
  * Arbitrary at-rule conditions for the `@` condition axis (feature #10).
  *
  * `@media(...)` / `@supports(...)` pass the parenthesized query through verbatim,
- * so it reads like CSS (proposal-v0 §结构规则 3). Produces an at-rule `parent`:
+ * so it reads like CSS (v00 §结构规则 3). Produces an at-rule `parent`:
  *   media(min-width:600px) -> @media (min-width:600px)
  *   supports(display:grid) -> @supports (display:grid)
  *
