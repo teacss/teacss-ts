@@ -2,9 +2,9 @@
 	"configurations": [
 		{
 			"type": "node-terminal",
-			"name": "start",
+			"name": "docs:start",
 			"request": "launch",
-			"command": "bun run start",
+			"command": "bun run docs:start",
 			"cwd": "${workspaceFolder}"
 		}
 	]

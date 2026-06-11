@@ -12,7 +12,8 @@
     "build": "bun run --workspaces build",
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
     "release": "NX_DAEMON=false bunx nx release -y",
-    "start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
+    "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
+    "docs:build": "bunx rimraf storybook-static && storybook build",
     "test": "bun test",
     "test:rules": "bun test packages/preset-standard"
   },
