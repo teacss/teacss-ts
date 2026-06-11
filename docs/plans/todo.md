@@ -38,14 +38,14 @@ Per category-slice done = `categories.ts` entry + `gen:vocab` non-empty table + 
 - [x] **Checkpoint 3** — gradient/mask families enumerate stop/direction utilities with correct CSS.
 
 ## Phase 4 — Remainder
-- [ ] **4.1 interactivity**
-- [ ] **4.2 scroll**
-- [ ] **4.3 svg**
-- [ ] **4.4 tables**
-- [ ] **4.5 optimization**
-- [ ] **4.6 variable**
-- [ ] **4.7 accessibility**
-- [ ] **Checkpoint 4** — all 25 categories have a Docs page + table.
+- [x] **4.1 interactivity**
+- [x] **4.2 scroll**
+- [x] **4.3 svg**
+- [x] **4.4 tables**
+- [x] **4.5 optimization**
+- [x] **4.6 variable**
+- [x] **4.7 accessibility**
+- [x] **Checkpoint 4** — all 25 categories have a Docs page + table.
 
 ## Phase 5 — Final pass
 - [ ] **5.1** Wire `gen:vocab` into `docs:build` (regenerate before storybook build).

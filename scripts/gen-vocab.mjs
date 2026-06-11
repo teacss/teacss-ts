@@ -43,7 +43,10 @@ for (const [category, groups] of Object.entries(categories)) {
         seen.add(cls);
         const { css } = await gen.generate(cls);
         const decls = declsOf(css);
-        if (decls) rows.push({ class: cls, css: decls });
+        // A real utility's declarations are short; a multi-KB result means the
+        // token pulled in a preflight/palette dump (e.g. bare global keywords),
+        // not a utility — drop it.
+        if (decls && decls.length <= 1000) rows.push({ class: cls, css: decls });
         else dropped.push(cls);
       }
     }

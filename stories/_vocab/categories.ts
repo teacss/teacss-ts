@@ -248,5 +248,72 @@ export const categories: Record<string, VocabGroup[]> = {
     { prefixes: ["mask-image"], values: c.maskImageValues },
   ],
 
-  // Remaining categories (Phase 4) are added in later steps.
+  interactivity: [
+    { prefixes: ["appearance"], values: c.appearanceValues },
+    { prefixes: ["color-scheme", "scheme"], values: c.colorSchemeValues },
+    { prefixes: ["cursor"], values: c.cursorValues },
+    { prefixes: ["field-sizing"], values: c.fieldSizingValues },
+    { prefixes: ["pointer-events"], values: c.pointerEventsValues },
+    { prefixes: ["resize"], values: c.resizeValues },
+    { prefixes: ["touch-action"], values: c.touchActionValues },
+    { prefixes: ["user-select"], values: c.userSelectValues },
+    { prefixes: ["user-drag"], values: c.userDragValues },
+    { prefixes: ["caret-shape"], values: c.caretShapeValues },
+    { prefixes: ["print-color-adjust"], values: c.printColorAdjustValues },
+    { prefixes: ["accent-color", "accent"], values: colorValues },
+    { prefixes: ["caret-color", "caret"], values: colorValues },
+  ],
+
+  scroll: [
+    { prefixes: ["scroll-behavior", "scroll"], values: c.scrollBehaviorValues },
+    { prefixes: ["overscroll-behavior", "overscroll", "overscroll-behavior-x", "overscroll-x", "overscroll-behavior-y", "overscroll-y"], values: c.overscrollBehaviorValues },
+    { prefixes: ["scroll-snap-type", "snap-type"], values: c.scrollSnapTypeValues },
+    { prefixes: ["scroll-snap-align", "snap-align"], values: c.scrollSnapAlignValues },
+    { prefixes: ["scroll-snap-stop", "snap-stop"], values: c.scrollSnapStopValues },
+    { prefixes: ["scroll-timeline-axis", "view-timeline-axis"], values: c.timelineAxisValues },
+    { prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
+    { prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"], values: spacingValues },
+    { prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"], values: spacingValues },
+  ],
+
+  svg: [
+    { prefixes: ["fill"], values: colorValues },
+    { prefixes: ["stroke-color", "stroke"], values: colorValues },
+    { prefixes: ["stroke-width", "stroke"], values: c.strokeWidthValues },
+    { prefixes: ["stroke-dasharray"], values: c.strokeArrayValues },
+    { prefixes: ["stroke-dashoffset"], values: c.strokeOffsetValues },
+    { prefixes: ["stroke-linecap"], values: c.strokeLinecapValues },
+    { prefixes: ["stroke-linejoin"], values: c.strokeLinejoinValues },
+    { prefixes: ["fill-rule"], values: c.fillRuleValues },
+    { prefixes: ["clip-rule"], values: c.fillRuleValues },
+    { prefixes: ["paint-order"], values: c.paintOrderValues },
+    { prefixes: ["fill-opacity", "stroke-opacity"], values: percentRamp },
+  ],
+
+  tables: [
+    { prefixes: ["border-collapse"], values: c.borderCollapseValues },
+    { bare: true, prefixes: [], values: ["border-collapse", "border-separate"] },
+    { prefixes: ["table-layout"], values: c.tableLayoutValues },
+    { prefixes: ["caption-side"], values: c.captionSideValues },
+    { prefixes: ["cells-empty"], values: c.emptyCellsValues },
+    { prefixes: ["border-spacing", "bsp", "border-spacing-x", "bsp-x", "border-spacing-y", "bsp-y"], values: spacingValues },
+  ],
+
+  optimization: [
+    { prefixes: ["will-change"], values: c.willChangeValues },
+    { prefixes: ["contain"], values: c.containValues },
+    { prefixes: ["text-rendering"], values: c.textRenderingValues },
+    { prefixes: ["image-rendering"], values: c.imageRenderingValues },
+  ],
+
+  accessibility: [
+    { prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
+    { prefixes: ["screen-reader", "sr"], values: c.screenReadersValues },
+  ],
+
+  // `$name:value` defines a custom property; a value-side `$name` references it.
+  // No enumerable value set — a few representative examples (all still generated).
+  variable: [
+    { bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
+  ],
 };

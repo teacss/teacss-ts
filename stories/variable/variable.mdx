@@ -1,0 +1,18 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./variable.stories";
+import { VocabTable } from "../_vocab/VocabTable";
+import tables from "../_vocab/tables.generated.json";
+
+<Meta of={Stories} name="Docs" />
+
+# Variables
+
+`$name:value` defines a CSS custom property; a value-side `$name` references it.
+
+<Canvas of={Stories.Variable} />
+
+## Reference
+
+Representative examples (generated from `presetStandard`).
+
+<VocabTable rows={tables["variable"]} />
