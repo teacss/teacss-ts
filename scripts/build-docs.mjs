@@ -20,7 +20,11 @@
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, rmSync } from "node:fs";
 
-const ARTIFACT = "storybook-static/index.html";
+// A complete build needs BOTH the manager (index.html) and the preview
+// (iframe.html) — iframe.html is written last, so requiring it guarantees we
+// never ship a truncated deploy where stories render blank.
+const REQUIRED = ["storybook-static/index.html", "storybook-static/iframe.html"];
+const complete = () => REQUIRED.every((f) => existsSync(f));
 const DONE = "build completed successfully";
 
 // 1. Build workspace packages (needed for @teacss/* dist on a fresh clone).
@@ -30,6 +34,7 @@ if (spawnSync("bun", ["run", "build"], { stdio: "inherit" }).status !== 0) proce
 rmSync("storybook-static", { recursive: true, force: true });
 const child = spawn("storybook", ["build", "--disable-telemetry"], {
   shell: true,
+  detached: true, // own process group, so we can kill the whole tree (incl. esbuild services)
   env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: "1", NODE_NO_WARNINGS: "1" },
 });
 
@@ -38,8 +43,9 @@ function finish(code) {
   if (done) return;
   done = true;
   clearTimeout(fallback);
+  // Kill the whole process group (storybook + its lingering esbuild services).
   try {
-    child.kill("SIGKILL");
+    process.kill(-child.pid, "SIGKILL");
   } catch {}
   process.exit(code);
 }
@@ -49,15 +55,15 @@ function finish(code) {
 function watch(stream, sink) {
   stream.on("data", (buf) => {
     sink.write(buf);
-    if (buf.toString().includes(DONE)) setTimeout(() => finish(0), 1000);
+    if (buf.toString().includes(DONE)) setTimeout(() => finish(complete() ? 0 : 1), 1000);
   });
 }
 watch(child.stdout, process.stdout);
 watch(child.stderr, process.stderr);
 
 // If the build exits on its own, trust the artifact for the status.
-child.on("exit", (code) => finish(existsSync(ARTIFACT) ? 0 : code ?? 1));
+child.on("exit", (code) => finish(complete() ? 0 : code ?? 1));
 child.on("error", () => finish(1));
 
 // Absolute safety net: never hang forever if the success line never appears.
-const fallback = setTimeout(() => finish(existsSync(ARTIFACT) ? 0 : 1), 10 * 60 * 1000);
+const fallback = setTimeout(() => finish(complete() ? 0 : 1), 10 * 60 * 1000);
