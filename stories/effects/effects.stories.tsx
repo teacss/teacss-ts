@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { vocabRender } from "../_vocab/vocabRender";
+import { demoRender, propRender } from "../_vocab/vocabRender";
 import { EffectsDemo } from "./EffectsDemo";
 
 const meta = {
@@ -10,4 +10,7 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Effects: Story = { name: "effects", render: vocabRender("effects", EffectsDemo) };
+
+export const Demo: Story = { name: "demo", render: demoRender(EffectsDemo) };
+export const Opacity: Story = { name: "opacity", render: propRender("effects", "opacity") };
+export const MixBlendMode: Story = { name: "mix-blend-mode", render: propRender("effects", "mix-blend-mode") };

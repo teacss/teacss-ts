@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { vocabRender } from "../_vocab/vocabRender";
+import { demoRender, propRender } from "../_vocab/vocabRender";
 import { VariableDemo } from "./VariableDemo";
 
 const meta = {
@@ -10,4 +10,6 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Variable: Story = { name: "variable", render: vocabRender("variable", VariableDemo) };
+
+export const Demo: Story = { name: "demo", render: demoRender(VariableDemo) };
+export const Variable: Story = { name: "variable", render: propRender("variable", "variable") };
