@@ -43,9 +43,9 @@ Per story-slice done = `Demo` + per-property `propStory` exports matching the da
 - [x] **Checkpoint 3** — every category a group of `demo` + per-property pages; ~120–150 stories; `tsc` clean; `docs:build` green.
 
 ## Phase 4 — Cleanup + final
-- [ ] **4.1** Remove unused `vocabRender` + flat-data leftovers.
-- [ ] **4.2** Final verify: nav shape, property page table-only, `background-color` renders full, `gen:vocab` deterministic, build green + complete under bun.
-- [ ] **4.3** Flip spec `status: draft → implemented`.
-- [ ] **Checkpoint 4 (final)** — all categories split into demo + per-property pages; build green; deterministic; no dead helpers.
+- [x] **4.1** Remove unused `vocabRender` + flat-data leftovers.
+- [x] **4.2** Final verify: nav shape, property page table-only, `background-color` renders full, `gen:vocab` deterministic, build green + complete under bun.
+- [x] **4.3** Flip spec `status: draft → implemented`.
+- [x] **Checkpoint 4 (final)** — all categories split into demo + per-property pages; build green; deterministic; no dead helpers.
 
 > Reuse the v04 generator/value-sets and `VocabTable` unchanged. Per-property exports must be static (CSF indexer) and match the generated property keys.
