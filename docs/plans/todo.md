@@ -16,31 +16,31 @@ Per story-slice done = `Demo` + per-property `propStory` exports matching the da
 - [x] **Checkpoint 2** — `rules/sizing` = `demo` + `width`/`min-width`/`max-width`/`height`/…; each property page table-only; `tsc` clean; lock pattern.
 
 ## Phase 3 — Convert remaining 24 story files
-- [ ] **3.1 spacings**
-- [ ] **3.2 layouts**
-- [ ] **3.3 flexbox**
-- [ ] **3.4 typography**
-- [ ] **3.5 texts**
-- [ ] **3.6 fonts**
-- [ ] **3.7 backgrounds**
-- [ ] **3.8 borders**
-- [ ] **3.9 effects**
-- [ ] **3.10 shadow**
-- [ ] **3.11 filters**
-- [ ] **3.12 transforms**
-- [ ] **3.13 transitions**
-- [ ] **3.14 animations**
-- [ ] **3.15 background-gradients**
-- [ ] **3.16 mask-gradients**
-- [ ] **3.17 masks**
-- [ ] **3.18 interactivity**
-- [ ] **3.19 scroll**
-- [ ] **3.20 svg**
-- [ ] **3.21 tables**
-- [ ] **3.22 optimization**
-- [ ] **3.23 variable**
-- [ ] **3.24 accessibility** (`screen-readers.stories.tsx` / `ScreenReadersDemo`)
-- [ ] **Checkpoint 3** — every category a group of `demo` + per-property pages; ~120–150 stories; `tsc` clean; `docs:build` green.
+- [x] **3.1 spacings**
+- [x] **3.2 layouts**
+- [x] **3.3 flexbox**
+- [x] **3.4 typography**
+- [x] **3.5 texts**
+- [x] **3.6 fonts**
+- [x] **3.7 backgrounds**
+- [x] **3.8 borders**
+- [x] **3.9 effects**
+- [x] **3.10 shadow**
+- [x] **3.11 filters**
+- [x] **3.12 transforms**
+- [x] **3.13 transitions**
+- [x] **3.14 animations**
+- [x] **3.15 background-gradients**
+- [x] **3.16 mask-gradients**
+- [x] **3.17 masks**
+- [x] **3.18 interactivity**
+- [x] **3.19 scroll**
+- [x] **3.20 svg**
+- [x] **3.21 tables**
+- [x] **3.22 optimization**
+- [x] **3.23 variable**
+- [x] **3.24 accessibility** (`screen-readers.stories.tsx` / `ScreenReadersDemo`)
+- [x] **Checkpoint 3** — every category a group of `demo` + per-property pages; ~120–150 stories; `tsc` clean; `docs:build` green.
 
 ## Phase 4 — Cleanup + final
 - [ ] **4.1** Remove unused `vocabRender` + flat-data leftovers.

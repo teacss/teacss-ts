@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { vocabRender } from "../_vocab/vocabRender";
+import { demoRender, propRender } from "../_vocab/vocabRender";
 import { OptimizationDemo } from "./OptimizationDemo";
 
 const meta = {
@@ -10,4 +10,9 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Optimization: Story = { name: "optimization", render: vocabRender("optimization", OptimizationDemo) };
+
+export const Demo: Story = { name: "demo", render: demoRender(OptimizationDemo) };
+export const WillChange: Story = { name: "will-change", render: propRender("optimization", "will-change") };
+export const Contain: Story = { name: "contain", render: propRender("optimization", "contain") };
+export const TextRendering: Story = { name: "text-rendering", render: propRender("optimization", "text-rendering") };
+export const ImageRendering: Story = { name: "image-rendering", render: propRender("optimization", "image-rendering") };

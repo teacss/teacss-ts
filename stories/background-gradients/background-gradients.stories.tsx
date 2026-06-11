@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { vocabRender } from "../_vocab/vocabRender";
+import { demoRender, propRender } from "../_vocab/vocabRender";
 import { BackgroundGradientsDemo } from "./BackgroundGradientsDemo";
 
 const meta = {
@@ -10,4 +10,7 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const BackgroundGradients: Story = { name: "background-gradients", render: vocabRender("background-gradients", BackgroundGradientsDemo) };
+
+export const Demo: Story = { name: "demo", render: demoRender(BackgroundGradientsDemo) };
+export const Gradient: Story = { name: "gradient", render: propRender("background-gradients", "gradient") };
+export const GradientStops: Story = { name: "gradient-stops", render: propRender("background-gradients", "gradient-stops") };
