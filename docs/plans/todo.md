@@ -37,7 +37,7 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **3.2 mask-gradients** — `mask-linear`, `mask-radial`, `mask-conic`, `mask-t`/`r`/`b`/`l`, `mask-x`/`y`.
 - [x] **3.3 masks** — `clip-path`, `mask-clip`, `mask-image`, `mask-size`, `mask-position`.
 - [x] **3.4 interactivity** — `cursor`, `appearance`, `accent`, `caret`, `user-select`, `pointer-events`, `resize`.
-- [ ] **3.5 scroll** — `scroll`, `overscroll`, `snap-type`, `snap-align`, `scroll-m`, `scrollbar`.
+- [x] **3.5 scroll** — `scroll`, `overscroll`, `snap-type`, `snap-align`, `scroll-m`, `scrollbar`.
 - [ ] **3.6 svg** — `fill`, `stroke`, `stroke-width`, `stroke-dasharray`, `fill-rule`.
 - [ ] **3.7 tables** — `border-collapse`, `table-layout`, `caption-side`, `bsp`.
 - [ ] **3.8 optimization** — `will-change`, `contain`, `text-rendering`, `image-rendering`.
