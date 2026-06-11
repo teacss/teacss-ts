@@ -5,11 +5,11 @@ Spec: [`v03.1`](../specs/v03.1-rules-storybook-gallery.md) · Plan: [`plan.md`](
 Per-slice done = component + thin story + `storySort` entry + `bun run build` green + renders error-free (light/dark) + class labels match.
 
 ## Phase 0 — Foundation
-- [ ] **0.1 Shared scaffold** — `stories/_shared/` `DemoCanvas` + `DemoSection` (inline-style frame + class-string label). *Verify:* importable, type-checks.
-- [ ] **0.2 Authoring note** — short "how to add a category story" doc (alongside `stories/` or `docs/operations/`). *Verify:* steps match the actual pattern.
-- [ ] **0.3 storySort skeleton** — extend `.storybook/preview.tsx` `rules` order with all 25 category keys. *Verify:* boots; no sort warnings.
-- [ ] **0.4 Align accessibility** — re-fit existing `accessibility` demo onto the shared scaffold. *Verify:* `rules/accessibility` renders unchanged in light + dark.
-- [ ] **Checkpoint 0** — build green; pattern locked.
+- [x] **0.1 Shared scaffold** — `stories/_shared/` `DemoCanvas` + `DemoSection` (inline-style frame + class-string label). *Verify:* importable, type-checks.
+- [x] **0.2 Authoring note** — short "how to add a category story" doc (alongside `stories/` or `docs/operations/`). *Verify:* steps match the actual pattern.
+- [x] **0.3 storySort skeleton** — extend `.storybook/preview.tsx` `rules` order with all 25 category keys. *Verify:* boots; no sort warnings.
+- [x] **0.4 Align accessibility** — re-fit existing `accessibility` demo onto the shared scaffold. *Verify:* `rules/accessibility` renders unchanged in light + dark.
+- [x] **Checkpoint 0** — build green; pattern locked.
 
 ## Phase 1 — Simple categories (pattern validation)
 - [ ] **1.1 spacings** — `p:4`, `px:6`, `m:2`, `m:-4`, `space-y:4`.
