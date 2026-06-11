@@ -11,4 +11,4 @@ Detailed operational material kept out of `AGENTS.md` so it stays concise: how t
 ## Index
 
 - [Maintaining](maintaining.md): documentation-editing conventions and the verification workflow before submitting.
-- [Authoring a Rules Gallery Story](storybook-gallery.md): how to add a Storybook demo when a new rule category lands.
+- [Authoring a Rules Gallery Page](storybook-gallery.md): how to add a category's demo + generated per-property reference pages to the Storybook gallery.
