@@ -46,7 +46,7 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 
 ## Phase 4 — Final pass
 - [x] **4.1** Full `bun run build` green with all 25 stories.
-- [x] **4.2** Click through every `rules/*` group in `bun run start`, light + dark, no console errors.
+- [x] **4.2** Click through every `rules/*` group in `bun run docs:start`, light + dark, no console errors.
 - [x] **4.3** Authoring note accurate; tick spec acceptance criteria.
 - [x] **4.4** Flip spec frontmatter `status: draft → implemented`.
 - [x] **Checkpoint 4 (final)** — 25 categories present, build green, spec criteria satisfied.

@@ -42,4 +42,4 @@ stories/
 ## Verify
 
 - `bun run build` compiles the new story.
-- `bun run start` (Storybook on `:3000`): the new `rules/<category>` group renders without console errors and the class visibly takes effect, in both light and dark.
+- `bun run docs:start` (Storybook on `:3000`): the new `rules/<category>` group renders without console errors and the class visibly takes effect, in both light and dark. (`bun run docs:build` produces the static gallery in `storybook-static/`.)

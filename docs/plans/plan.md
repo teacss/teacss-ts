@@ -37,7 +37,7 @@ Establish the shared demo scaffold and align the one existing story (`accessibil
 - `.storybook/preview.tsx` `storySort` `rules` order extended to list **all 25** category keys.
 - Re-fit the existing `accessibility` demo onto the shared scaffold (no behavior change).
 
-**Checkpoint 0:** `bun run build` green; `bun run start` boots; `rules/accessibility` renders via the new scaffold in light + dark. Pattern locked before scaling.
+**Checkpoint 0:** `bun run build` green; `bun run docs:start` boots; `rules/accessibility` renders via the new scaffold in light + dark. Pattern locked before scaling.
 
 ### Phase 1 — Pattern-validating simple categories (7)
 `spacings`, `sizing`, `layouts`, `flexbox`, `typography`, `texts`, `fonts`.
@@ -55,7 +55,7 @@ Establish the shared demo scaffold and align the one existing story (`accessibil
 **Checkpoint 3:** gradient/mask families render their representative shapes; `variable` shows a `$name:value` definition + reference; all error-free.
 
 ### Phase 4 — Final pass
-Full `bun run build`, click through every `rules/*` group in `bun run start` (light + dark), confirm authoring note is accurate, update spec acceptance checkboxes, flip spec `status: draft → implemented`.
+Full `bun run build`, click through every `rules/*` group in `bun run docs:start` (light + dark), confirm authoring note is accurate, update spec acceptance checkboxes, flip spec `status: draft → implemented`.
 
 **Checkpoint 4 (final):** all 25 categories present and rendering; build green; acceptance criteria in the spec satisfied.
 
@@ -67,7 +67,7 @@ Full `bun run build`, click through every `rules/*` group in `bun run start` (li
 - Use only classes that exist in the preset (cross-check `docs/knowledge/vocabulary.md`); invent nothing.
 - Ensure the category appears in `storySort`.
 
-**Per-task verification:** `bun run build` compiles the new story; `bun run start` renders it without console errors in light + dark; the applied class visibly takes effect and matches its label.
+**Per-task verification:** `bun run build` compiles the new story; `bun run docs:start` renders it without console errors in light + dark; the applied class visibly takes effect and matches its label.
 
 ## Risks
 

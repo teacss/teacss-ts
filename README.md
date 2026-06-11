@@ -74,7 +74,8 @@ Use package-level READMEs for user-facing API details:
 
 | Command | Description |
 | --- | --- |
-| `bun run start` | Starts Storybook on port `3000`. |
+| `bun run docs:start` | Starts the Storybook docs gallery on port `3000`. |
+| `bun run docs:build` | Builds the static Storybook gallery into `storybook-static/`. |
 | `bun run build` | Builds all workspace packages. |
 | `bun test` | Runs the workspace test suite. |
 | `bun run test:rules` | Runs the `packages/preset-standard` rule tests. |
