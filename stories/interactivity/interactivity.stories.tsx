@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { VocabTable } from "../_vocab/VocabTable";
+import tables from "../_vocab/tables.generated.json";
 import { InteractivityDemo } from "./InteractivityDemo";
 
 const meta = {
@@ -9,4 +11,12 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Interactivity: Story = { name: "interactivity" };
+export const Interactivity: Story = {
+  name: "interactivity",
+  render: () => (
+    <>
+      <InteractivityDemo />
+      <VocabTable rows={tables["interactivity"]} />
+    </>
+  ),
+};
