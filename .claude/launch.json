@@ -6,6 +6,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["run", "start"],
       "port": 3000
+    },
+    {
+      "name": "storybook-verify",
+      "runtimeExecutable": "bunx",
+      "runtimeArgs": ["storybook", "dev", "-p", "6007", "--no-version-updates", "--no-open", "--quiet"],
+      "port": 6007
     }
   ]
 }
