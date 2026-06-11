@@ -1,9 +1,9 @@
 // Renders a category's generated class -> emitted-CSS reference table.
-// Shared by every rules/<category> MDX docs page.
+// Mounted on each rules/<category> story page below the demo.
 
 import type { CSSProperties } from "react";
 
-export type VocabRow = { class: string; css: string; note?: string };
+export type VocabRow = { class: string; css: string };
 
 const cell: CSSProperties = { padding: "6px 10px", borderBottom: "1px solid #e4e4e7", verticalAlign: "top", textAlign: "left" };
 const code: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 13, whiteSpace: "pre-wrap" };

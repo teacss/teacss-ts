@@ -1,6 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { VocabTable } from "../_vocab/VocabTable";
-import tables from "../_vocab/tables.generated.json";
+import { vocabRender } from "../_vocab/vocabRender";
 import { FlexboxDemo } from "./FlexboxDemo";
 
 const meta = {
@@ -11,12 +10,4 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Flexbox: Story = {
-  name: "flexbox",
-  render: () => (
-    <>
-      <FlexboxDemo />
-      <VocabTable rows={tables["flexbox"]} />
-    </>
-  ),
-};
+export const Flexbox: Story = { name: "flexbox", render: vocabRender("flexbox", FlexboxDemo) };
