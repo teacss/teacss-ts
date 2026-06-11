@@ -10,8 +10,8 @@ Per story-slice done = story `render`s demo + `VocabTable` + single leaf + `tsc`
 - [x] **Checkpoint 1 (risk gate)** — `bun run docs:build` green under bun, complete `storybook-static`; zero `type:"docs"` in `index.json`; each category a single leaf (demos only).
 
 ## Phase 2 — Pilot
-- [ ] **2.1 spacings inline** — story `render`s `<SpacingsDemo />` + `<VocabTable rows={tables.spacings} />`; keep `name`.
-- [ ] **Checkpoint 2** — `rules/spacings` one leaf with demo + full table; `tsc` clean; lock pattern.
+- [x] **2.1 spacings inline** — story `render`s `<SpacingsDemo />` + `<VocabTable rows={tables.spacings} />`; keep `name`.
+- [x] **Checkpoint 2** — `rules/spacings` one leaf with demo + full table; `tsc` clean; lock pattern.
 
 ## Phase 3 — Convert remaining 24 stories
 - [ ] **3.1 sizing**
