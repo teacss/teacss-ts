@@ -29,13 +29,13 @@ Per category-slice done = `categories.ts` entry + `gen:vocab` non-empty table + 
 - [x] **Checkpoint 2** — all render full tables beside demos; `gen:vocab` deterministic (no-op diff on unchanged preset).
 
 ## Phase 3 — Motion + complex families
-- [ ] **3.1 transforms**
-- [ ] **3.2 transitions**
-- [ ] **3.3 animations**
-- [ ] **3.4 background-gradients**
-- [ ] **3.5 mask-gradients**
-- [ ] **3.6 masks**
-- [ ] **Checkpoint 3** — gradient/mask families enumerate stop/direction utilities with correct CSS.
+- [x] **3.1 transforms**
+- [x] **3.2 transitions**
+- [x] **3.3 animations**
+- [x] **3.4 background-gradients**
+- [x] **3.5 mask-gradients**
+- [x] **3.6 masks**
+- [x] **Checkpoint 3** — gradient/mask families enumerate stop/direction utilities with correct CSS.
 
 ## Phase 4 — Remainder
 - [ ] **4.1 interactivity**

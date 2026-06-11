@@ -1,0 +1,16 @@
+import { Meta, Canvas } from "@storybook/addon-docs/blocks";
+import * as Stories from "./mask-gradients.stories";
+import { VocabTable } from "../_vocab/VocabTable";
+import tables from "../_vocab/tables.generated.json";
+
+<Meta of={Stories} name="Docs" />
+
+# Mask Gradients
+
+<Canvas of={Stories.MaskGradients} />
+
+## Reference
+
+Every class and the exact CSS it emits (generated from `presetStandard`).
+
+<VocabTable rows={tables["mask-gradients"]} />

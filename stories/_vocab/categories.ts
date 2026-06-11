@@ -7,6 +7,7 @@
 // code; tokens that yield no CSS are dropped by the generator.
 
 import * as c from "../../packages/preset-standard/src/constants";
+import { animation } from "../../packages/preset-standard/src/themes/animation";
 import { colors } from "../../packages/preset-standard/src/themes/colors";
 import { spacing } from "../../packages/preset-standard/src/themes/spacing";
 
@@ -190,5 +191,62 @@ export const categories: Record<string, VocabGroup[]> = {
     { prefixes: ["filter", "backdrop-filter"], values: c.filterValues },
   ],
 
-  // Remaining categories (Phase 3–4) are added in later steps.
+  transforms: [
+    { prefixes: ["rotate"], values: c.rotateValues },
+    { prefixes: ["scale"], values: c.scaleValues },
+    { prefixes: ["translate"], values: c.translateValues },
+    { prefixes: ["transform"], values: c.transformValues },
+    { prefixes: ["transform-box"], values: c.transformBoxValues },
+    { prefixes: ["transform-style"], values: c.transformStyleValues },
+    { prefixes: ["transform-origin"], values: c.transformOriginValues },
+    { prefixes: ["perspective"], values: c.perspectiveValues },
+    { prefixes: ["perspective-origin"], values: c.transformOriginValues },
+    { prefixes: ["backface-visibility", "backface-vis"], values: c.backfaceVisibilityValues },
+  ],
+
+  transitions: [
+    { bare: true, prefixes: [], values: ["transition"] },
+    { prefixes: ["transition-property", "property"], values: c.transitionPropertyValues },
+    { prefixes: ["transition-behavior"], values: c.transitionBehaviorValues },
+    { prefixes: ["transition-timing-function", "timing"], values: c.easingKeywords },
+    { prefixes: ["transition-duration", "duration"], values: ["75", "100", "150", "200", "300", "500", "700", "1000"] },
+    { prefixes: ["transition-delay", "delay"], values: ["75", "100", "150", "200", "300", "500", "700", "1000"] },
+  ],
+
+  animations: [
+    { prefixes: ["animate"], values: [...c.animateValues, ...Object.keys(animation)] },
+    { prefixes: ["animation-timing-function", "animation-timing"], values: c.easingKeywords },
+    { prefixes: ["animation-direction"], values: ["normal", "reverse", "alternate", "alternate-reverse"] },
+    { prefixes: ["animation-fill-mode", "animation-fill"], values: ["none", "forwards", "backwards", "both"] },
+    { prefixes: ["animation-play-state", "animation-play"], values: ["paused", "running"] },
+    { prefixes: ["animation-iteration-count", "animation-count"], values: ["infinite", "1", "2", "3"] },
+    { prefixes: ["animation-composition"], values: c.animationCompositionValues },
+  ],
+
+  "background-gradients": [
+    { bare: true, prefixes: [], values: ["bg-linear", "bg-radial", "bg-conic"] },
+    { prefixes: ["bg-from", "bg-via", "bg-to"], values: colorValues },
+  ],
+
+  "mask-gradients": [
+    { bare: true, prefixes: [], values: ["mask-linear", "mask-radial", "mask-conic"] },
+    {
+      prefixes: ["mask-linear-from", "mask-linear-to", "mask-linear-via", "mask-radial-from", "mask-radial-to", "mask-radial-via", "mask-conic-from", "mask-conic-to", "mask-conic-via", "mask-x-from", "mask-x-to", "mask-y-from", "mask-y-to", "mask-t-from", "mask-t-to", "mask-b-from", "mask-b-to", "mask-l-from", "mask-l-to", "mask-r-from", "mask-r-to"],
+      values: colorValues,
+    },
+  ],
+
+  masks: [
+    { prefixes: ["mask-clip"], values: c.maskClipValues },
+    { prefixes: ["mask-origin"], values: c.maskOriginValues },
+    { prefixes: ["mask-repeat"], values: c.maskRepeatValues },
+    { prefixes: ["mask-type"], values: c.maskTypeValues },
+    { prefixes: ["mask-mode"], values: c.maskModeValues },
+    { prefixes: ["mask-composite"], values: c.maskCompositeValues },
+    { prefixes: ["mask-size"], values: c.maskSizeValues },
+    { prefixes: ["mask-position"], values: c.backgroundPositionValues },
+    { prefixes: ["mask-image"], values: c.maskImageValues },
+  ],
+
+  // Remaining categories (Phase 4) are added in later steps.
 };
