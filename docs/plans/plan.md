@@ -1,85 +1,68 @@
-# Plan · Vocabulary Reference Docs (addon-docs)
+# Plan · Inline Vocabulary Table
 
-Source spec: [`docs/specs/v04.1-vocabulary-reference-docs.md`](../specs/v04.1-vocabulary-reference-docs.md) · Proposal: [`v04`](../proposals/v04-vocabulary-reference-docs.md).
+Source spec: [`docs/specs/v05.1-inline-vocab-table.md`](../specs/v05.1-inline-vocab-table.md) · Proposal: [`v05`](../proposals/v05-inline-vocab-table.md).
 
-Add an `@storybook/addon-docs` reference layer: one MDX Docs page per rule category, each rendering an **exhaustive, generated** class→emitted-CSS table beside its v03 demo. Single source of truth = the preset (CSS generated via `presetStandard`). English. One page per category. Transient breakdown consumed by `/build`; task list in [`todo.md`](todo.md).
+Move the v04 class→CSS table onto each category's existing story page (via the shared `VocabTable`), remove `@storybook/addon-docs` and all MDX, and restore one clickable leaf per category. Keep v04's generator/data untouched. Transient breakdown for `/build`; tasks in [`todo.md`](todo.md).
 
 ## Approach
 
-The generator + addon-docs wiring is shared infrastructure that every category page depends on, so it lands first and is **build-verified under bun before scaling** (addon-docs adds MDX compilation to the `docs:build` chain that took #401–#406 to stabilize — this is the headline risk). Then one category (`spacings`) goes end-to-end to prove the whole pipeline. After that, each remaining category is a thin vertical slice: a `categories.ts` mapping entry + a `<category>.mdx` page that renders its generated table.
+The addon-docs/MDX removal is global, so it lands first — that alone returns the gallery to single-leaf nav (v03 state) and is build-verified under bun. Then one story (`spacings`) is converted to render demo + table to prove the inline pattern, after which the remaining 24 are thin, identical edits. The generator and `tables.generated.json` are reused as-is — no data work.
 
 ## Dependency graph
 
 ```
-Phase 0 (foundation — hard dep for everything)
-  ├─ enable @storybook/addon-docs + .mdx glob in .storybook/main.ts
-  ├─ generator: scripts/gen-vocab.mjs + stories/_vocab/categories.ts (skeleton) + gen:vocab script
-  ├─ tables.generated.json (committed, deterministic)
-  └─ Introduction.mdx (stub)
-        │  every category Docs page needs addon-docs + the generator output
+Phase 1 (global removal — hard dep)
+  ├─ uninstall @storybook/addon-docs; drop from .storybook/main.ts; remove .mdx from glob
+  └─ delete all 26 .mdx (25 category pages + Introduction.mdx)
+        │  stories must no longer rely on MDX; build must stay green
         ▼
-Phase 1 (pilot)  spacings end-to-end — proves MDX renders + table generated + sits beside demo
+Phase 2 (pilot)  spacings story renders <Demo /> + <VocabTable rows={tables.spacings} />
         ▼
-Phase 2–4 (scale)  remaining 24 categories — each = categories.ts entry + <category>.mdx
+Phase 3 (scale)  remaining 24 stories — same render edit
         ▼
-Phase 5 (final)  wire gen:vocab into docs:build, finish Introduction.mdx, full bun verify
+Phase 4 (final)  verify single-leaf nav, mask-gradients full render, build under bun
 ```
 
-- **Phase 0 is a hard dependency**; nothing renders until addon-docs + generator exist.
-- After the pilot, the 24 category slices are **independent** of each other.
-- Phase grouping mirrors v03's category batches for familiar checkpoints.
+- **Phase 1 is a hard dependency**: removing addon-docs/MDX is prerequisite to the inline approach and must keep the build green on its own.
+- After the pilot, the 24 story edits are **independent** and identical in shape.
+- `gen:vocab` / `tables.generated.json` / `VocabTable` / `categories.ts` / `docs:build` wiring are untouched throughout.
 
 ## Phases & checkpoints
 
-### Phase 0 — Foundation
-- Install/enable `@storybook/addon-docs`; ensure `.mdx` is in the stories glob.
-- `scripts/gen-vocab.mjs`: reads `stories/_vocab/categories.ts` × theme/palette value sets, expands tokens, runs each through a `presetStandard` generator, writes `stories/_vocab/tables.generated.json` (`{ [cat]: [{class, css, note?}] }`). Skip tokens that yield no CSS, logging them.
-- `categories.ts` skeleton (empty/one entry), `gen:vocab` package script, `Introduction.mdx` stub.
+### Phase 1 — Remove addon-docs + MDX
+- Uninstall `@storybook/addon-docs`; remove it from `.storybook/main.ts` `addons`; remove `"../stories/**/*.mdx"` from the stories glob.
+- Delete all 26 `.mdx` files.
 
-**Checkpoint 0 (the risk gate):** `bun run gen:vocab` produces JSON; `bun run docs:build` **stays green under bun** with addon-docs enabled and a stub MDX page, producing a complete `storybook-static` (index.html + iframe.html). If addon-docs breaks the build, resolve before scaling.
+**Checkpoint 1 (risk gate):** `bun run docs:build` green under bun, complete `storybook-static`; `index.json` has **zero `type: "docs"` entries**; each `rules/<category>` is a single leaf (demos only, no tables yet). Confirms removal didn't break the build.
 
-### Phase 1 — Pilot: spacings
-- Add `spacings` mapping to `categories.ts` (every prefix × every spacing-scale key, incl. negatives/`auto` where valid).
-- `stories/spacings/spacings.mdx`: `<Meta title="rules/spacings">` + render `tables.spacings` as a class·CSS table.
+### Phase 2 — Pilot: spacings inline table
+- Convert `stories/spacings/spacings.stories.tsx` so its story `render`s `<SpacingsDemo />` + `<VocabTable rows={tables.spacings} />`; keep `name: "spacings"`.
 
-**Checkpoint 1:** in `docs:start`, `rules/spacings` shows both the demo and an exhaustive table; every row has real generated CSS; numbers match `presetStandard` output. Pipeline proven; lock the MDX page pattern + generator shape here.
+**Checkpoint 2:** `rules/spacings` is one leaf showing demo + the full table; `tsc` clean; renders without console errors. Lock the story-render pattern.
 
-### Phase 2 — Simple + visual categories
-`sizing`, `layouts`, `flexbox`, `typography`, `texts`, `fonts`, `backgrounds`, `borders`, `effects`, `shadow`, `filters`.
+### Phase 3 — Convert remaining 24 stories
+All other categories: `sizing, layouts, flexbox, typography, texts, fonts, backgrounds, borders, effects, shadow, filters, transforms, transitions, animations, background-gradients, mask-gradients, masks, interactivity, scroll, svg, tables, optimization, variable, accessibility`.
+- Each story `render`s its `<…Demo />` + `<VocabTable rows={tables[category]} />` (bracket access for hyphenated keys; `accessibility` uses `screen-readers.stories.tsx` / `ScreenReadersDemo`).
 
-**Checkpoint 2:** all render full tables beside demos; regen is deterministic (no-op diff on unchanged preset).
+**Checkpoint 3:** all 25 categories render demo + table on one leaf; `tsc` clean; `docs:build` green.
 
-### Phase 3 — Motion + complex families
-`transforms`, `transitions`, `animations`, `background-gradients`, `mask-gradients`, `masks`.
+### Phase 4 — Final pass
+- Verify single-leaf nav for all (no `--docs` anywhere), `mask-gradients` renders its full ~7900-row table, `gen:vocab` still deterministic, `docs:build` green and complete under bun.
+- Mark v04.1's page-model requirements superseded; flip spec `status: draft → implemented`.
 
-**Checkpoint 3:** gradient/mask families enumerate their stop/direction utilities with correct CSS.
+**Checkpoint 4 (final):** 25 single-leaf pages (demo + table), zero docs entries, no `.mdx`, addon-docs absent, build green.
 
-### Phase 4 — Remainder
-`interactivity`, `scroll`, `svg`, `tables`, `optimization`, `variable`, `accessibility`.
+## Per-task contract (per story, Phases 2–3)
 
-**Checkpoint 4:** all 25 categories have a Docs page + table.
-
-### Phase 5 — Final pass
-- Wire `gen:vocab` into `docs:build` (regenerate before the storybook build) so deploys are always current.
-- Complete `Introduction.mdx` (colon syntax, `@cond`, `!important`, how to read tables).
-- Full verify under bun; tick spec acceptance; flip spec `status: draft → implemented`.
-
-**Checkpoint 5 (final):** `docs:build` green under bun with complete `storybook-static`; every `rules/<category>` Docs page + table renders error-free; `gen:vocab` deterministic.
-
-## Per-task contract (per category slice, Phases 1–4)
-
-- Add the category's prefix→value-set entry to `stories/_vocab/categories.ts` (reference theme value sets by import; enumerate every value).
-- Run `bun run gen:vocab`; confirm the category's table is non-empty with all-non-empty `css`.
-- Add `stories/<category>/<category>.mdx` (`<Meta title="rules/<category>">` + table from `tables.generated.json`).
-- **Verify:** `bunx tsc --noEmit` clean; `docs:start` renders the Docs page with the full table beside the demo; no console errors.
+- Edit `stories/<category>/<category>.stories.tsx`: import `VocabTable` + `tables.generated.json`; story `render: () => (<><Demo /><VocabTable rows={tables[cat]} /></>)`; keep `name`.
+- **Verify:** `bunx tsc --noEmit` clean; `docs:start` shows the category as one leaf with demo + full table, no console errors.
 
 ## Risks
 
-- **addon-docs × bun/rsbuild build** (headline): MDX compilation could reintroduce the build-exit/resolution issues of #401–#406. Gate at Checkpoint 0; keep the build running under `scripts/build-docs.mjs` (bun).
-- **Token mapping completeness**: a missing prefix/value-set silently drops entries. `gen:vocab` must log dropped tokens; spot-check counts against `docs/knowledge/vocabulary.md`.
-- **Generated-file churn**: `tables.generated.json` must be deterministic (stable key order) so commits stay clean.
-- **Invented tokens**: every generated row comes from the preset; a token with no CSS is excluded, not faked.
+- **Build after addon-docs removal** (Phase 1 gate): confirm rsbuild/storybook still builds with the addon gone and `.mdx` out of the glob.
+- **Stale MDX references**: ensure no remaining import points at deleted `.mdx` or `@storybook/addon-docs`.
+- **Large table on canvas**: `mask-gradients` (~7900 rows) renders in full (no pagination, per decision) — confirm the page doesn't break.
 
 ## Out of scope (from spec)
 
-Rule/syntax/CSS changes; hand-typed CSS values; ArgTypes/controls tables; `shortcuts`/`recipes`/`bases` pages; replacing `vocabulary.md`; auto-deriving the token mapping from rule definitions.
+The generator, `categories.ts`, `tables.generated.json`, table content; rule behavior/CSS; story titles/`storySort`/`name`; reintroducing MDX or an intro page.

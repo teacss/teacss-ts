@@ -51,7 +51,6 @@
     "@rsbuild/core": "^2.0.11",
     "@rsbuild/plugin-react": "^2.0.1",
     "@rsbuild/plugin-svgr": "^2.0.3",
-    "@storybook/addon-docs": "^10.4.3",
     "@storybook/addon-links": "^10.4.3",
     "@storybook/addon-themes": "^10.4.3",
     "@storybook/cli": "^10.4.3",

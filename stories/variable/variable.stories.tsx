@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { VocabTable } from "../_vocab/VocabTable";
+import tables from "../_vocab/tables.generated.json";
 import { VariableDemo } from "./VariableDemo";
 
 const meta = {
@@ -9,4 +11,12 @@ const meta = {
 
 export default meta;
 type Story = StoryObj<typeof meta>;
-export const Variable: Story = { name: "variable" };
+export const Variable: Story = {
+  name: "variable",
+  render: () => (
+    <>
+      <VariableDemo />
+      <VocabTable rows={tables["variable"]} />
+    </>
+  ),
+};
