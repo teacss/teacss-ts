@@ -65,6 +65,7 @@
     "storybook": "^10.4.3",
     "storybook-react-rsbuild": "^3.3.4",
     "tsdown": "^0.22.2",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "unrun": "^0.3.0"
   }
 }
