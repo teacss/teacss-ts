@@ -15,7 +15,7 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **1.1 spacings** — `p:4`, `px:6`, `m:2`, `m:-4`, `space-y:4`.
 - [x] **1.2 sizing** — `w:40`, `h:24`, `min-w`, `max-w`, `size:10`, `aspect`.
 - [x] **1.3 layouts** — `d:flex`/`block`/`grid`, `relative`/`absolute`, `z`, `overflow`, `float`, `inset`, `object`.
-- [ ] **1.4 flexbox** — `flex`, `flex-row`/`flex-column`, `justify-c`, `align-i`, `gap`, `grid-columns`, `order`.
+- [x] **1.4 flexbox** — `flex`, `flex-row`/`flex-column`, `justify-c`, `align-i`, `gap`, `grid-columns`, `order`.
 - [ ] **1.5 typography** — `line-h`, `line-c`, `list-style`, `lsp`, `white-space`, `align`, `hyphens`.
 - [ ] **1.6 texts** — `text:center`, `text:uppercase`, `text:white`, `decoration`, `text-indent`, text-wrap.
 - [ ] **1.7 fonts** — `fsz`, `fwt`, `ffm`, `fsy`, `fsr`.
