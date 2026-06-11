@@ -22,7 +22,7 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **Checkpoint 1** — all 7 render; scaffold scales; lock shared helper.
 
 ## Phase 2 — Visual categories
-- [ ] **2.1 backgrounds** — `bg:red-06`, `bg:center`, `bg-repeat`, `bg-size`, `bg-clip`, `bg-image`.
+- [x] **2.1 backgrounds** — `bg:red-06`, `bg:center`, `bg-repeat`, `bg-size`, `bg-clip`, `bg-image`.
 - [ ] **2.2 borders** — `border`, `rounded`, `border-color`, `outline`, `divide-x`.
 - [ ] **2.3 effects** — `op` (opacity), `mix-blend`.
 - [ ] **2.4 shadow** — `shadow`, `ring`, `inset-shadow`, `text-shadow`.
