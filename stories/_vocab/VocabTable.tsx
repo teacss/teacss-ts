@@ -5,23 +5,28 @@ import type { CSSProperties } from "react";
 
 export type VocabRow = { class: string; css: string };
 
-const cell: CSSProperties = { padding: "6px 10px", borderBottom: "1px solid #e4e4e7", verticalAlign: "top", textAlign: "left" };
+// Theme-aware via currentColor: the table sits inside the story canvas, which
+// sets foreground/background per light/dark theme. Borders/muted text derive
+// from currentColor so they adapt instead of being hardcoded light values.
+const border = "color-mix(in oklab, currentColor 15%, transparent)";
+const muted = "color-mix(in oklab, currentColor 60%, transparent)";
+const cell: CSSProperties = { padding: "6px 10px", borderBottom: `1px solid ${border}`, verticalAlign: "top", textAlign: "left" };
 const code: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace", fontSize: 13, whiteSpace: "pre-wrap" };
 
 export function VocabTable({ rows }: { rows: VocabRow[] }) {
   return (
-    <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14 }}>
+    <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 14, color: "var(--color-foreground)" }}>
       <thead>
         <tr>
-          <th style={{ ...cell, color: "#71717a", fontWeight: 600 }}>Class</th>
-          <th style={{ ...cell, color: "#71717a", fontWeight: 600 }}>Emitted CSS</th>
+          <th style={{ ...cell, color: muted, fontWeight: 600 }}>Class</th>
+          <th style={{ ...cell, color: muted, fontWeight: 600 }}>Emitted CSS</th>
         </tr>
       </thead>
       <tbody>
         {rows.map((r) => (
           <tr key={r.class}>
             <td style={cell}>
-              <code style={{ ...code, color: "#7c3aed" }}>{r.class}</code>
+              <code style={{ ...code, color: "color-mix(in oklab, currentColor 50%, #7c3aed)" }}>{r.class}</code>
             </td>
             <td style={cell}>
               <code style={code}>{r.css}</code>
