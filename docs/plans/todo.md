@@ -33,7 +33,7 @@ Per-slice done = component + thin story + `storySort` entry + `bun run build` gr
 - [x] **Checkpoint 2** — all render; motion categories visibly move; light/dark intact.
 
 ## Phase 3 — Complex families + remainder
-- [ ] **3.1 background-gradients** — `bg-linear`, `bg-radial`, `bg-conic`, `bg-from`/`bg-via`/`bg-to`.
+- [x] **3.1 background-gradients** — `bg-linear`, `bg-radial`, `bg-conic`, `bg-from`/`bg-via`/`bg-to`.
 - [ ] **3.2 mask-gradients** — `mask-linear`, `mask-radial`, `mask-conic`, `mask-t`/`r`/`b`/`l`, `mask-x`/`y`.
 - [ ] **3.3 masks** — `clip-path`, `mask-clip`, `mask-image`, `mask-size`, `mask-position`.
 - [ ] **3.4 interactivity** — `cursor`, `appearance`, `accent`, `caret`, `user-select`, `pointer-events`, `resize`.
