@@ -5,7 +5,6 @@ import { ScrollDemo } from "./ScrollDemo";
 const meta = {
   title: "rules/scroll",
   component: ScrollDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof ScrollDemo>;
 
 export default meta;

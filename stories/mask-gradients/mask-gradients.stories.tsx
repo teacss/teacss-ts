@@ -5,7 +5,6 @@ import { MaskGradientsDemo } from "./MaskGradientsDemo";
 const meta = {
   title: "rules/mask-gradients",
   component: MaskGradientsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof MaskGradientsDemo>;
 
 export default meta;

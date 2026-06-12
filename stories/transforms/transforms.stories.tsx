@@ -5,7 +5,6 @@ import { TransformsDemo } from "./TransformsDemo";
 const meta = {
   title: "rules/transforms",
   component: TransformsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof TransformsDemo>;
 
 export default meta;

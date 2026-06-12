@@ -5,7 +5,6 @@ import { TablesDemo } from "./TablesDemo";
 const meta = {
   title: "rules/tables",
   component: TablesDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof TablesDemo>;
 
 export default meta;

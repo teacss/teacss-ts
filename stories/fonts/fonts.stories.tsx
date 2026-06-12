@@ -5,7 +5,6 @@ import { FontsDemo } from "./FontsDemo";
 const meta = {
   title: "rules/fonts",
   component: FontsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof FontsDemo>;
 
 export default meta;

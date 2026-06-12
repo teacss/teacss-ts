@@ -1,5 +1,5 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
 import tables from "./tables.generated.json";
 
 // Guards the per-property gallery against silent drift: every property page must
@@ -9,12 +9,15 @@ import tables from "./tables.generated.json";
 
 const data = tables as Record<string, Record<string, { class: string; css: string }[]>>;
 
-const storyFile = (category: string) =>
-  category === "accessibility" ? "stories/accessibility/screen-readers.stories.tsx" : `stories/${category}/${category}.stories.tsx`;
+const storyFile = (category: string) => (category === "accessibility" ? "stories/accessibility/screen-readers.stories.tsx" : `stories/${category}/${category}.stories.tsx`);
 
 describe("vocab gallery data ↔ stories", () => {
   test("no empty property pages", () => {
-    const empty = Object.entries(data).flatMap(([c, pages]) => Object.entries(pages).filter(([, rows]) => rows.length === 0).map(([p]) => `${c}/${p}`));
+    const empty = Object.entries(data).flatMap(([c, pages]) =>
+      Object.entries(pages)
+        .filter(([, rows]) => rows.length === 0)
+        .map(([p]) => `${c}/${p}`),
+    );
     expect(empty).toEqual([]);
   });
 

@@ -5,7 +5,6 @@ import { SizingDemo } from "./SizingDemo";
 const meta = {
   title: "rules/sizing",
   component: SizingDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof SizingDemo>;
 
 export default meta;

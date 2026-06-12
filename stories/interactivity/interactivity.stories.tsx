@@ -5,7 +5,6 @@ import { InteractivityDemo } from "./InteractivityDemo";
 const meta = {
   title: "rules/interactivity",
   component: InteractivityDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof InteractivityDemo>;
 
 export default meta;

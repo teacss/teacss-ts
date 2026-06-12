@@ -5,7 +5,6 @@ import { FiltersDemo } from "./FiltersDemo";
 const meta = {
   title: "rules/filters",
   component: FiltersDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof FiltersDemo>;
 
 export default meta;

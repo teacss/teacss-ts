@@ -5,7 +5,6 @@ import { TextsDemo } from "./TextsDemo";
 const meta = {
   title: "rules/texts",
   component: TextsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof TextsDemo>;
 
 export default meta;

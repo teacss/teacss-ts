@@ -5,7 +5,6 @@ import { FlexboxDemo } from "./FlexboxDemo";
 const meta = {
   title: "rules/flexbox",
   component: FlexboxDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof FlexboxDemo>;
 
 export default meta;
