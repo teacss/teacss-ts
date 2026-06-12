@@ -5,7 +5,6 @@ import { EffectsDemo } from "./EffectsDemo";
 const meta = {
   title: "rules/effects",
   component: EffectsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof EffectsDemo>;
 
 export default meta;

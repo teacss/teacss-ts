@@ -5,7 +5,6 @@ import { VariableDemo } from "./VariableDemo";
 const meta = {
   title: "rules/variable",
   component: VariableDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof VariableDemo>;
 
 export default meta;

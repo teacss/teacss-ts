@@ -5,7 +5,6 @@ import { TransitionsDemo } from "./TransitionsDemo";
 const meta = {
   title: "rules/transitions",
   component: TransitionsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof TransitionsDemo>;
 
 export default meta;

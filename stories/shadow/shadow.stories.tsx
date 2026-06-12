@@ -5,7 +5,6 @@ import { ShadowDemo } from "./ShadowDemo";
 const meta = {
   title: "rules/shadow",
   component: ShadowDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof ShadowDemo>;
 
 export default meta;

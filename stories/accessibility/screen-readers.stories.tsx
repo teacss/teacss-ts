@@ -5,7 +5,6 @@ import { ScreenReadersDemo } from "./ScreenReadersDemo";
 const meta = {
   title: "rules/accessibility",
   component: ScreenReadersDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof ScreenReadersDemo>;
 
 export default meta;

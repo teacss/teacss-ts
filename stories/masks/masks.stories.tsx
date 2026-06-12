@@ -5,7 +5,6 @@ import { MasksDemo } from "./MasksDemo";
 const meta = {
   title: "rules/masks",
   component: MasksDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof MasksDemo>;
 
 export default meta;

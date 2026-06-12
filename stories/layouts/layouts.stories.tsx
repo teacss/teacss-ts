@@ -5,7 +5,6 @@ import { LayoutsDemo } from "./LayoutsDemo";
 const meta = {
   title: "rules/layouts",
   component: LayoutsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof LayoutsDemo>;
 
 export default meta;

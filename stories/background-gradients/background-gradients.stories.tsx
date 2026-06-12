@@ -5,7 +5,6 @@ import { BackgroundGradientsDemo } from "./BackgroundGradientsDemo";
 const meta = {
   title: "rules/background-gradients",
   component: BackgroundGradientsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof BackgroundGradientsDemo>;
 
 export default meta;

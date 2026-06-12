@@ -5,7 +5,6 @@ import { BordersDemo } from "./BordersDemo";
 const meta = {
   title: "rules/borders",
   component: BordersDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof BordersDemo>;
 
 export default meta;

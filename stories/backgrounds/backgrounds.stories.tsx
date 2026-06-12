@@ -5,7 +5,6 @@ import { BackgroundsDemo } from "./BackgroundsDemo";
 const meta = {
   title: "rules/backgrounds",
   component: BackgroundsDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof BackgroundsDemo>;
 
 export default meta;

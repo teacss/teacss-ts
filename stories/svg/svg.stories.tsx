@@ -5,7 +5,6 @@ import { SvgDemo } from "./SvgDemo";
 const meta = {
   title: "rules/svg",
   component: SvgDemo,
-  parameters: { layout: "padded" },
 } satisfies Meta<typeof SvgDemo>;
 
 export default meta;
