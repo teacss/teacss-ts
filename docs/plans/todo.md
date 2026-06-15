@@ -41,7 +41,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Verify: `bun run build` then `bun test packages/cli` exercises (not skips); bare `bun test packages/cli` skips cleanly; `tsc` clean.
   - Files: `packages/cli/src/cli.test.ts`. Deps: none (build-or-skip).
 
-- [ ] **3.2 vscode** — `packages/vscode/src/server.test.ts`
+- [x] **3.2 vscode** — `packages/vscode/src/server.test.ts`
   - Acceptance: if `packages/vscode/dist/server.mjs` exists, spawn it `--stdio` (Buffer-framed LSP harness): `initialize` returns `hoverProvider`/`completionProvider`/`colorProvider`/`semanticTokensProvider` with the expected legend; `didOpen` a fixture under a temp dir with `teacss.config.mjs` + `semanticTokens/full` emits ≥1 token. Missing bundle → `it.skip` with a build hint. Kill child in `finally`.
   - Verify: `bun run build` then `bun test packages/vscode` exercises; bare run skips; `tsc` clean.
   - Files: `packages/vscode/src/server.test.ts`. Deps: none (build-or-skip). Scope: **M** (LSP harness).
