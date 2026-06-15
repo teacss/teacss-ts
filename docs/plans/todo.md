@@ -25,9 +25,8 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
   - Acceptance: a non-`currentColor` SVG resolves in **bg mode** (`background-image`/`background`); a `scale`/`prefix` option is honored (e.g. custom `prefix`). Offline (inline collection).
   - Verify: `bun test packages/preset-icons` green; `tsc` clean.
 
-- [ ] **2.2 framework-config discovery e2e** — `packages/language-server/tests/*.test.ts`
-  - Acceptance: a fixture project with **only** a `vite.config.mjs` importing `@teacss/vite` and calling `teacss({ … })` (placed where `@teacss/vite` resolves) is discovered by `ContextManager`, and the embedded config is extracted (e.g. a custom theme color is present). Fix the discovery if this reveals a real break.
-  - Verify: `bun test packages/language-server` green; `tsc` clean.
+- [ ] **2.2 framework-config discovery e2e** — ⚠️ BLOCKED (needs decision)
+  - **Finding:** probed — with only a `vite.config` embedding `teacss({ theme… })`, the embedded config is NOT extracted (`unconfig` `sourcePluginFactory` doesn't pull the `teacss()` options out of the vite plugins array). Framework-config discovery is genuinely non-functional, not just untested. This is a feature fix (non-trivial), not a test addition → deferred for a decision: fix it, or drop framework-config discovery and standardize on `teacss.config`.
 
 ### Checkpoint B
 - [ ] `bun test` green; preset-icons bg-mode + framework discovery pass; `tsc` clean.
@@ -38,7 +37,7 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
   - Acceptance: unit-test `extension.ts` wiring by mocking the `vscode` module — `activate` registers the `teacss.reload`/`teacss.restart` commands, creates the status bar/output channel, and starts the client against the bundled `server.mjs` path. Keep the existing bundled-server protocol smoke as the integration check.
   - Verify: `bun test packages/vscode` green; `tsc` clean.
 
-- [ ] **3.2 Cloudflare Pages write-up** — docs only
+- [x] **3.2 Cloudflare Pages write-up** — docs only
   - Acceptance: record in `docs/operations/maintaining.md` that `docs:build` is green locally and the Cloudflare red-X is a dashboard build-config issue (not code); suggest committing the build command (wrangler/pages file or GH Action) so it's reviewable. No code fix.
   - Verify: link/section reads correctly.
 
