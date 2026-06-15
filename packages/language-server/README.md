@@ -38,22 +38,26 @@ Point your editor's LSP client at it for files in a workspace that has a
 ### Semantic token legend
 
 Each token is decomposed via the core parser (`parseClassToken`) following the
-token shape `(property:value | keyword)[!](@cond)*`. The semantic-token legend:
+token shape `(property:value | keyword)[!](@cond)*`, then categories are refined
+from the **resolved preset** (theme colors and breakpoints) — so meaning comes
+from the user's config, the way UnoCSS resolves utilities from the generator.
 
 | Type | Applies to |
 | --- | --- |
 | `property` | property side of `property:value` (e.g. `bg`, `text`, `p`) |
+| `class` | a bare keyword utility (e.g. `flex`, `truncate`) |
+| `keyword` | a named value (e.g. `center`, `bold`) or a `@cond` (see modifiers) |
+| `number` | a numeric value (e.g. `4`, `-2`, `16px`) |
+| `enumMember` | a value that resolves to a color (theme palette or literal) |
+| `string` | an arbitrary value (e.g. `[10px]`) |
 | `operator` | the `:` separator and the trailing `!` important flag |
-| `keyword` | a bare keyword token (e.g. `flex`, `truncate`) |
-| `number` | a numeric value (e.g. `4`, `-2`) |
-| `string` | a non-numeric or arbitrary value (e.g. `red-06`, `[10px]`) |
-| `decorator` | an `@cond` segment, including its leading `@` (e.g. `@hover`, `@md`) |
+| `type` | a selector/combinator or pseudo-element `@cond` (e.g. `@>li`, `@::before`) |
 
-Modifiers: the `important` modifier is applied to the `!` flag, and **every**
-TeaCSS token carries a `teacss` marker modifier. The marker lets a client color
-TeaCSS tokens via `*.teacss` rules without affecting the standard `property` /
-`keyword` / … colors of other languages. Colors otherwise come from the editor
-theme's mapping of these standard semantic-token types.
+Modifiers refine conditions and flags: `important` (the `!`), `pseudoClass`
+(`@hover`), `query` (breakpoint `@md`), `pseudoElement` (`@::before`), `selector`
+(`@>li`). In addition, **every** TeaCSS token carries a `teacss` marker modifier,
+so a client can color TeaCSS tokens via `*.teacss` rules without affecting the
+standard `property` / `keyword` / … colors of other languages.
 
 ## Settings
 
