@@ -101,13 +101,12 @@ export function registerCompletion(connection: Connection, documents: TextDocume
 
       if (!result?.suggestions.length) return null;
 
-      const isAttributify = ctx.generator.config.presets.some((p: any) => p.name === "@unocss/preset-attributify");
       const suggestions = result.suggestions.slice(0, settings.autocompleteMaxItems);
 
       const items: CompletionItem[] = [];
       for (let i = 0; i < suggestions.length; i++) {
         const [value, label] = suggestions[i];
-        const css = await getCSS(ctx.generator, isAttributify ? [value, `[${value}=""]`] : value);
+        const css = await getCSS(ctx.generator, value);
         const colorString = getColorString(css);
         const resolved = result.resolveReplacement(value);
 
