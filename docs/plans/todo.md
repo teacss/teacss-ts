@@ -4,7 +4,7 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
 
 ## Phase 1 — cheap coverage
 
-- [ ] **1.1 postcss filesystem scan** — `packages/postcss/src/postcss.test.ts`
+- [x] **1.1 postcss filesystem scan** — `packages/postcss/src/postcss.test.ts`
   - Acceptance: a fixture temp dir with a source file (e.g. `index.html` using `bg:red-06`) + a CSS with `@teacss;`; run `teacss({ cwd })` so the plugin scans the filesystem glob (not just `content.inline`) and injects that file's utilities.
   - Verify: `bun test packages/postcss` green; `tsc` clean.
 
