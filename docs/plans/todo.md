@@ -17,7 +17,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Files: `packages/directives/src/transform.test.ts`. Deps: none.
 
 ### Checkpoint A (after 1.1–1.2)
-- [ ] `bun test` green; new config + directives suites pass; `tsc` clean.
+- [x] `bun test` green; new config + directives suites pass; `tsc` clean.
 
 ## Phase 2 — Fixture/API slices
 
@@ -32,7 +32,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Files: `packages/postcss/src/postcss.test.ts`. Deps: none. Scope: **M** (fixture wiring).
 
 ### Checkpoint B (after 2.1–2.2)
-- [ ] `bun test` green; preset-icons (offline) + postcss (placeholder + append) pass; `tsc` clean.
+- [x] `bun test` green; preset-icons (offline) + postcss (placeholder + append) pass; `tsc` clean.
 
 ## Phase 3 — Built-artifact smokes (build-or-skip)
 
@@ -47,7 +47,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Files: `packages/vscode/src/server.test.ts`. Deps: none (build-or-skip). Scope: **M** (LSP harness).
 
 ### Checkpoint C (after 3.1–3.2)
-- [ ] After `bun run build`: cli + vscode smokes pass. Without build: they skip, suite still green. `tsc` clean.
+- [x] After `bun run build`: cli + vscode smokes pass. Without build: they skip, suite still green. `tsc` clean.
 
 ## Phase 4 — Gate + docs
 
@@ -62,7 +62,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Files: `AGENTS.md`, `docs/operations/maintaining.md`. Deps: 4.1. Scope: **S**.
 
 ### Checkpoint D — Complete
-- [ ] `node scripts/check-tests.mjs` exits 0; flip any package testless → exit 1.
-- [ ] `bun run build` then `bun test` green, total pass count > 3783, 0 fail.
-- [ ] `bunx tsc -p tsconfig.json --noEmit` clean.
-- [ ] AGENTS.md + maintaining.md accurate. Ready for review → submit.
+- [x] `node scripts/check-tests.mjs` exits 0; flip any package testless → exit 1.
+- [x] `bun run build` then `bun test` green, total pass count > 3783, 0 fail.
+- [x] `bunx tsc -p tsconfig.json --noEmit` clean.
+- [x] AGENTS.md + maintaining.md accurate. Ready for review → submit.
