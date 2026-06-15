@@ -26,7 +26,7 @@ Plan: [`plan.md`](plan.md) · Spec: [`v09.1`](../specs/v09.1-language-service.md
 - [x] capabilities are adapter-only (no duplicated feature logic); server tests + smokes green.
 
 ## Phase 4 — wire + verify
-- [ ] **4.1 docs + final** — README package table, AGENTS package list; confirm build order; `bun run build` + `bun test` + `tsc` all green; bundled & standalone server smokes pass.
+- [x] **4.1 docs + final** — README package table, AGENTS package list; confirm build order; `bun run build` + `bun test` + `tsc` all green; bundled & standalone server smokes pass.
 
 ### Checkpoint D — Complete
-- [ ] `grep` finds no connection import in the service; gate intact; full green.
+- [x] `grep` finds no connection import in the service; gate intact; full green.
