@@ -142,12 +142,19 @@
       "editor.semanticTokenColorCustomizations": {
         "enabled": true,
         "rules": {
-          "property.teacss": "#2563eb",
-          "string.teacss": "#16a34a",
-          "number.teacss": "#c2410c",
-          "keyword.teacss": "#7c3aed",
-          "operator.teacss": "#9aa0a6",
-          "decorator.teacss": "#db2777"
+          "property.teacss": "#3b82f6",
+          "class.teacss": "#06b6d4",
+          "keyword.teacss": "#a855f7",
+          "number.teacss": "#f59e0b",
+          "enumMember.teacss": "#22c55e",
+          "string.teacss": "#84cc16",
+          "operator.teacss": "#94a3b8",
+          "type.teacss": "#ec4899",
+          "operator.important.teacss": "#ef4444",
+          "keyword.pseudoClass.teacss": "#ec4899",
+          "keyword.query.teacss": "#c084fc",
+          "type.pseudoElement.teacss": "#ec4899",
+          "type.selector.teacss": "#f472b6"
         }
       }
     }

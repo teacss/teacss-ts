@@ -6,7 +6,8 @@ import type { TextDocument } from "vscode-languageserver-textdocument";
 import { getMatchedPositionsFromDoc } from "../core/cache";
 import type { ContextManager } from "../core/context";
 import type { ServerSettings } from "../types";
-import { getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "../utils/tokenSegments";
+import type { TeacssGenerator } from "@teacss/core";
+import { type SegmentClassifier, getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "../utils/tokenSegments";
 
 /**
  * Master-CSS-style token syntax highlighting.
@@ -39,6 +40,49 @@ const typeIndex = new Map(tokenSegmentTypes.map((type, i) => [type, i]));
 const modifierBit = new Map(tokenModifiers.map((modifier, i) => [modifier, 1 << i]));
 const teacssBit = modifierBit.get(TEACSS_MODIFIER) ?? 0;
 
+const colorLiteralRE = /^#(?:[0-9a-f]{3,8})$/i;
+const colorFunctionRE = /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/i;
+const atRuleConditionRE = /^(?:media|supports|container)\b/;
+
+// One classifier per generator; rebuilt automatically when the config reloads
+// (a reload produces a fresh generator instance).
+const classifierCache = new WeakMap<TeacssGenerator, SegmentClassifier>();
+
+/**
+ * Build a preset-driven classifier from the resolved config — the same source of
+ * truth the generator uses — so color values and breakpoints are recognized from
+ * the user's theme rather than a hard-coded list.
+ */
+function getClassifier(generator: TeacssGenerator): SegmentClassifier {
+  const cached = classifierCache.get(generator);
+  if (cached) return cached;
+
+  const theme = (generator.config?.theme ?? {}) as Record<string, any>;
+  const colorFamilies = new Set(Object.keys(theme.colors ?? {}));
+  const breakpoints = new Set(Object.keys(theme.breakpoint ?? theme.breakpoints ?? {}));
+
+  const classifier: SegmentClassifier = {
+    isColorValue(value) {
+      let v = value.trim();
+      if (v.startsWith("[") && v.endsWith("]")) v = v.slice(1, -1);
+      if (!v) return false;
+      if (v === "current" || v === "transparent") return true;
+      if (colorLiteralRE.test(v) || colorFunctionRE.test(v)) return true;
+      // Theme palette value, e.g. `red-06`, `gray-08/50`.
+      const family = v.split("/")[0].split("-")[0];
+      return colorFamilies.has(family);
+    },
+    isBreakpoint(condition) {
+      if (atRuleConditionRE.test(condition)) return true;
+      const name = condition.replace(/^(?:max|min)-/, "").split(/[^a-z0-9]/i)[0];
+      return breakpoints.has(name);
+    },
+  };
+
+  classifierCache.set(generator, classifier);
+  return classifier;
+}
+
 export function registerSemanticTokens(connection: Connection, documents: TextDocuments<TextDocument>, getContextManager: () => ContextManager | undefined, getSettings: () => ServerSettings) {
   connection.languages.semanticTokens.on(async (params): Promise<SemanticTokens> => {
     const empty = { data: [] };
@@ -67,13 +111,14 @@ export function registerSemanticTokens(connection: Connection, documents: TextDo
     try {
       const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
       const builder = new SemanticTokensBuilder();
+      const classify = getClassifier(ctx.generator);
 
       for (const [start, end] of positions) {
         // Decompose the original source slice so segment offsets always align
         // with the document, even for attributify/arbitrary tokens.
         const tokenText = code.slice(start, end);
 
-        for (const segment of getTokenSegments(tokenText, start)) {
+        for (const segment of getTokenSegments(tokenText, start, classify)) {
           const pos = doc.positionAt(segment.start);
           // Every TeaCSS token carries the `teacss` marker modifier.
           let modifiers = teacssBit;

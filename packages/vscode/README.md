@@ -66,8 +66,12 @@ All settings live under the `teacss.*` namespace. Notable ones:
 
 ## Highlight colors
 
+Token categories are preset-aware: a value that resolves to a color, a breakpoint
+condition, a pseudo-class, etc. are recognized from your TeaCSS theme, then
+colored with a Master-CSS-inspired palette.
+
 Every TeaCSS token carries a `teacss` semantic-token modifier, and the extension
-ships a default palette scoped to `*.teacss` rules. Because those rules only match
+ships its palette scoped to `*.teacss` rules. Because those rules only match
 tokens with the `teacss` modifier, TeaCSS classes get distinct colors **in any
 theme** without changing how `property`/`keyword`/etc. are colored in other
 languages.
@@ -76,6 +80,9 @@ Override any color via `editor.semanticTokenColorCustomizations`, e.g.:
 
 ```jsonc
 "editor.semanticTokenColorCustomizations": {
-  "rules": { "decorator.teacss": "#ff00aa" }
+  "rules": {
+    "enumMember.teacss": "#22c55e",        // color values
+    "keyword.pseudoClass.teacss": "#ff00aa" // @hover, @focus, …
+  }
 }
 ```
