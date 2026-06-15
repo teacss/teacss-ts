@@ -40,8 +40,8 @@
       "properties": {
         "teacss.colorPreview": {
           "type": "boolean",
-          "default": true,
-          "description": "Show color swatches for color utilities."
+          "default": false,
+          "description": "Show color swatches before color utilities."
         },
         "teacss.colorPreviewRadius": {
           "type": "string",
@@ -134,7 +134,74 @@
     "semanticTokenModifiers": [
       {
         "id": "teacss",
-        "description": "Marks a token produced by TeaCSS, so color rules can target only TeaCSS tokens."
+        "description": "Marks a token produced by TeaCSS."
+      },
+      {
+        "id": "important",
+        "description": "The `!` important flag."
+      },
+      {
+        "id": "pseudoClass",
+        "description": "A pseudo-class condition (e.g. @hover)."
+      },
+      {
+        "id": "pseudoElement",
+        "description": "A pseudo-element condition (e.g. @::before)."
+      },
+      {
+        "id": "query",
+        "description": "A breakpoint / at-rule condition (e.g. @md)."
+      },
+      {
+        "id": "selector",
+        "description": "A selector / combinator condition (e.g. @>li)."
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "scopes": {
+          "property.teacss": [
+            "support.type.property-name.css"
+          ],
+          "class.teacss": [
+            "entity.other.attribute-name.class.css"
+          ],
+          "keyword.teacss": [
+            "support.constant.property-value.css"
+          ],
+          "keyword.pseudoClass.teacss": [
+            "entity.other.attribute-name.pseudo-class.css"
+          ],
+          "keyword.query.teacss": [
+            "keyword.control.at-rule"
+          ],
+          "number.teacss": [
+            "constant.numeric.css"
+          ],
+          "enumMember.teacss": [
+            "support.constant.property-value.css"
+          ],
+          "string.teacss": [
+            "string.quoted.css",
+            "string.quoted.html"
+          ],
+          "operator.teacss": [
+            "keyword.operator.css"
+          ],
+          "operator.important.teacss": [
+            "keyword.operator.important.css"
+          ],
+          "type.teacss": [
+            "entity.name.tag.css"
+          ],
+          "type.pseudoElement.teacss": [
+            "entity.other.attribute-name.pseudo-element.css"
+          ],
+          "type.selector.teacss": [
+            "keyword.operator.combinator",
+            "entity.name.tag.css"
+          ]
+        }
       }
     ],
     "configurationDefaults": {
@@ -142,19 +209,36 @@
       "editor.semanticTokenColorCustomizations": {
         "enabled": true,
         "rules": {
-          "property.teacss": "#3b82f6",
-          "class.teacss": "#06b6d4",
-          "keyword.teacss": "#a855f7",
-          "number.teacss": "#f59e0b",
-          "enumMember.teacss": "#22c55e",
-          "string.teacss": "#84cc16",
-          "operator.teacss": "#94a3b8",
-          "type.teacss": "#ec4899",
-          "operator.important.teacss": "#ef4444",
-          "keyword.pseudoClass.teacss": "#ec4899",
-          "keyword.query.teacss": "#c084fc",
-          "type.pseudoElement.teacss": "#ec4899",
-          "type.selector.teacss": "#f472b6"
+          "property.teacss": "#81acf3",
+          "class.teacss": "#a1a5ee",
+          "keyword.teacss": "#a1a5ee",
+          "number.teacss": "#a1a5ee",
+          "enumMember.teacss": "#a1a5ee",
+          "string.teacss": "#a1a5ee",
+          "operator.teacss": "#f388c0",
+          "operator.important.teacss": "#e89a00",
+          "keyword.pseudoClass.teacss": "#00bfb2",
+          "keyword.query.teacss": "#f388c0",
+          "type.teacss": "#00bfb2",
+          "type.pseudoElement.teacss": "#00bfb2",
+          "type.selector.teacss": "#00bfb2"
+        },
+        "[*Light*]": {
+          "rules": {
+            "property.teacss": "#175fe9",
+            "class.teacss": "#5a5bd5",
+            "keyword.teacss": "#5a5bd5",
+            "number.teacss": "#5a5bd5",
+            "enumMember.teacss": "#5a5bd5",
+            "string.teacss": "#5a5bd5",
+            "operator.teacss": "#ca1473",
+            "operator.important.teacss": "#c08000",
+            "keyword.pseudoClass.teacss": "#00776f",
+            "keyword.query.teacss": "#ca1473",
+            "type.teacss": "#00776f",
+            "type.pseudoElement.teacss": "#00776f",
+            "type.selector.teacss": "#00776f"
+          }
         }
       }
     }
