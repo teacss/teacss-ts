@@ -49,8 +49,11 @@ token shape `(property:value | keyword)[!](@cond)*`. The semantic-token legend:
 | `string` | a non-numeric or arbitrary value (e.g. `red-06`, `[10px]`) |
 | `decorator` | an `@cond` segment, including its leading `@` (e.g. `@hover`, `@md`) |
 
-The `important` token modifier is applied to the `!` flag. Colors come from your
-editor theme's mapping of these standard semantic-token types.
+Modifiers: the `important` modifier is applied to the `!` flag, and **every**
+TeaCSS token carries a `teacss` marker modifier. The marker lets a client color
+TeaCSS tokens via `*.teacss` rules without affecting the standard `property` /
+`keyword` / … colors of other languages. Colors otherwise come from the editor
+theme's mapping of these standard semantic-token types.
 
 ## Settings
 

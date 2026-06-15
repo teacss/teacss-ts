@@ -131,8 +131,25 @@
         }
       }
     },
+    "semanticTokenModifiers": [
+      {
+        "id": "teacss",
+        "description": "Marks a token produced by TeaCSS, so color rules can target only TeaCSS tokens."
+      }
+    ],
     "configurationDefaults": {
-      "editor.semanticHighlighting.enabled": true
+      "editor.semanticHighlighting.enabled": true,
+      "editor.semanticTokenColorCustomizations": {
+        "enabled": true,
+        "rules": {
+          "property.teacss": "#2563eb",
+          "string.teacss": "#16a34a",
+          "number.teacss": "#c2410c",
+          "keyword.teacss": "#7c3aed",
+          "operator.teacss": "#9aa0a6",
+          "decorator.teacss": "#db2777"
+        }
+      }
     }
   },
   "scripts": {
