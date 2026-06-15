@@ -22,7 +22,11 @@ export default defineConfig([
     entry: { server: "src/server.ts" },
     format: ["esm"],
     platform: "node",
-    deps: { neverBundle: ["vscode"] },
+    // `jiti` (the TS-config loader, pulled in via unconfig) lazy-requires its own
+    // `dist/babel.cjs` by a relative path that breaks once inlined. Keep it
+    // external and copy the real, dependency-free package into dist/node_modules
+    // (see scripts/copy-jiti.mjs) so the forked server resolves it normally.
+    deps: { neverBundle: ["vscode", "jiti"] },
     // The server entry is a side-effect-only import; the language-server package
     // declares `sideEffects: false`, so tree-shaking would drop it. Keep it off —
     // this is an application bundle, not a library.
