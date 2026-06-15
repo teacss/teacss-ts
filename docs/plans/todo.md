@@ -26,7 +26,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Verify: `bun test packages/preset-icons` green offline; `tsc` clean.
   - Files: `packages/preset-icons/src/preset-icons.test.ts`. Deps: none.
 
-- [ ] **2.2 postcss** — `packages/postcss/src/postcss.test.ts`
+- [x] **2.2 postcss** — `packages/postcss/src/postcss.test.ts`
   - Acceptance: build a generator/config with `content.inline` containing a class usage (e.g. `bg:red-06`); run `postcss([teacss({...})]).process("a{color:red}\n/* @teacss-placeholder */", { from: undefined })` and assert the generated utility CSS is injected at the placeholder. Second case: no placeholder → generated CSS appended after input.
   - Verify: `bun test packages/postcss` green; `tsc` clean.
   - Files: `packages/postcss/src/postcss.test.ts`. Deps: none. Scope: **M** (fixture wiring).
