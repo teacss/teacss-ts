@@ -1,9 +1,8 @@
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { pathToFileURL } from "node:url";
 import type { ServerSettings } from "@teacss/language-service";
-import { clearAllCache, clearDocumentCache, defaultSettings, getMatchedPositionsFromDoc, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService } from "@teacss/language-service";
-import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
+import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
 import type { Disposable } from "vscode-languageserver/node";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
@@ -244,32 +243,14 @@ async function handleGetMatchedPositions(params: { uri: string }) {
   const doc = documents.get(params.uri);
   if (!doc) return { positions: [] };
 
-  const id = uriToFsPath(params.uri);
-  if (!service.contextManager.isTarget(id)) return { positions: [] };
-
-  const code = doc.getText();
-  if (!code) return { positions: [] };
-
-  const ctx = await service.contextManager.resolveClosestContext(code, id);
-  if (!ctx) return { positions: [] };
-
-  const isTarget = ctx.filter(code, id) || code.includes(INCLUDE_COMMENT_IDE) || service.contextManager.configSources.includes(id) || isCssId(id);
-
-  if (!isTarget) return { positions: [] };
-
-  try {
-    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
-
-    return {
-      positions: positions.map(([start, end, className]) => ({
-        start: doc.positionAt(start),
-        end: doc.positionAt(end),
-        className,
-      })),
-    };
-  } catch {
-    return { positions: [] };
-  }
+  const matched = await service.getMatchedPositions(doc);
+  return {
+    positions: matched.map((m) => ({
+      start: doc.positionAt(m.start),
+      end: doc.positionAt(m.end),
+      className: m.text,
+    })),
+  };
 }
 
 // Custom requests under the `teacss/*` namespace.
@@ -287,11 +268,3 @@ documents.onDidClose((event) => {
 
 documents.listen(connection);
 connection.listen();
-
-function uriToFsPath(uri: string): string {
-  try {
-    return fileURLToPath(uri);
-  } catch {
-    return uri;
-  }
-}

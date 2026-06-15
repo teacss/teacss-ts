@@ -1,4 +1,3 @@
-import { fileURLToPath } from "node:url";
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
@@ -12,7 +11,7 @@ import { ContextManager } from "./core/context";
 import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
 import { getColorString, parseColorToRGBA } from "./utils/color";
 import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
-import { isVueWithPug, shouldProvideAutocomplete } from "./utils/position";
+import { isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "./utils/position";
 import { getTokenSegments, type SegmentClassifier, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
 
 /**
@@ -92,19 +91,6 @@ function encodeSemanticTokens(tokens: { line: number; char: number; length: numb
     prevChar = t.char;
   }
   return { data };
-}
-
-function uriToFsPath(uri: string): string {
-  try {
-    return fileURLToPath(uri);
-  } catch {
-    try {
-      const url = new URL(uri);
-      return decodeURIComponent(url.pathname.replace(/^\/([a-z]:)/i, "$1"));
-    } catch {
-      return uri;
-    }
-  }
 }
 
 export interface TeacssLanguageServiceOptions {

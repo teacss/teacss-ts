@@ -7,7 +7,7 @@ export type { MatchedPosition, ServerSettings, UnoContext } from "./settings";
 export { defaultSettings } from "./settings";
 export { getColorString, parseColorToRGBA } from "./utils/color";
 export { addRemToPxComment, getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
-export { getMatchedPositionsFromCode, isSubdir, isVueWithPug, shouldProvideAutocomplete } from "./utils/position";
+export { getMatchedPositionsFromCode, isSubdir, isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "./utils/position";
 export { resolveWorkspaceRoots } from "./utils/roots";
 export type { SegmentClassifier, TokenSegment, TokenSegmentModifier, TokenSegmentType } from "./utils/tokenSegments";
 export { getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";

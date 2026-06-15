@@ -1,6 +1,21 @@
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 export { getMatchedPositionsFromCode } from "@teacss/shared";
+
+/** Convert a document URI to a filesystem path, tolerating non-file URIs. */
+export function uriToFsPath(uri: string): string {
+  try {
+    return fileURLToPath(uri);
+  } catch {
+    try {
+      const url = new URL(uri);
+      return decodeURIComponent(url.pathname.replace(/^\/([a-z]:)/i, "$1"));
+    } catch {
+      return uri;
+    }
+  }
+}
 
 const styleTagsRe = /<style[^>]*>[\s\S]*?(?:<\/style>|<\/>)/g;
 const pugTemplateRe = /<template.*?lang=['"]pug['"][^>]*>/i;
