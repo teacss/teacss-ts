@@ -244,8 +244,8 @@
     }
   },
   "scripts": {
-    "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts && node scripts/copy-jiti.mjs",
     "dev": "tsdown --config tsdown.config.mts --watch",
+    "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts && node scripts/copy-jiti.mjs",
     "package": "bun run build && bunx @vscode/vsce package --no-dependencies --out teacss.vsix",
     "vscode:prepublish": "bun run build"
   },
