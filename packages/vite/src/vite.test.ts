@@ -1,7 +1,7 @@
+import { expect, it } from "bun:test";
 import { join } from "node:path";
 import process from "node:process";
 import { presetStandard } from "@teacss/preset-standard";
-import { expect, it } from "bun:test";
 import teacss from "./index";
 
 it("exposes the plugin pair with a global-mode api", () => {

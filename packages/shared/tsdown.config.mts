@@ -5,7 +5,10 @@ export default defineConfig({
     index: "src/index.ts",
   },
   deps: {
-    neverBundle: ["@teacss/core"],
+    // `jiti` (via unconfig) lazy-requires its own `dist/babel.cjs`, which breaks
+    // once inlined. Keep it external so it resolves from node_modules with its
+    // data files intact (declared as a dependency).
+    neverBundle: ["@teacss/core", "jiti"],
   },
   format: ["esm"],
   sourcemap: false,
