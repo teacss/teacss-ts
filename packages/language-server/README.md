@@ -61,11 +61,10 @@ standard `property` / `keyword` / … colors of other languages.
 
 ## Settings
 
-Configuration is read from the `teacss` namespace (the `unocss` namespace is
-accepted as a fallback for clients written against the UnoCSS protocol). Notable
-keys include `colorPreview`, `remToPxPreview`, `strictAnnotationMatch`,
-`syntaxHighlight` (toggles semantic-token highlighting), and the `autocomplete`
-group (`matchType`, `strict`, `maxItems`).
+Configuration is read from the `teacss` namespace. Notable keys include
+`colorPreview`, `remToPxPreview`, `strictAnnotationMatch`, `syntaxHighlight`
+(toggles semantic-token highlighting), and the `autocomplete` group (`matchType`,
+`strict`, `maxItems`).
 
 Custom requests are exposed under `teacss/*` (`teacss/reloadConfig`,
-`teacss/getMatchedCount`, `teacss/getMatchedPositions`), with `unocss/*` aliases.
+`teacss/getMatchedCount`, `teacss/getMatchedPositions`).
