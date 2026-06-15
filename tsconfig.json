@@ -9,6 +9,7 @@
     "ignoreDeprecations": "6.0",
     "paths": {
       "*": ["./../*"],
+      "@teacss/astro": ["./packages/astro/src/index.ts"],
       "@teacss/autocomplete": ["./packages/autocomplete/src/index.ts"],
       "@teacss/cli": ["./packages/cli/src/index.ts"],
       "@teacss/config": ["./packages/config/src/index.ts"],
@@ -20,7 +21,8 @@
       "@teacss/preset-standard": ["./packages/preset-standard/src/index.ts"],
       "@teacss/rule-helpers": ["./packages/rule-helpers/src/index.ts"],
       "@teacss/shared": ["./packages/shared/src/index.ts"],
-      "@teacss/directives": ["./packages/directives/src/index.ts"]
+      "@teacss/directives": ["./packages/directives/src/index.ts"],
+      "@teacss/vite": ["./packages/vite/src/index.ts"]
     },
     "types": ["bun-types"],
     "removeComments": true,

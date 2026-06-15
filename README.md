@@ -53,6 +53,8 @@ The design boundary is:
 | `@teacss/preset-standard` | Standard utility vocabulary, theme, palette, condition resolvers, and dark-mode behavior. |
 | `@teacss/cli` | `teacss` command for scanning source files and generating CSS. |
 | `@teacss/postcss` | PostCSS integration for TeaCSS. |
+| `@teacss/vite` | Vite plugin (global mode) for TeaCSS. |
+| `@teacss/astro` | Astro integration for TeaCSS. |
 | `@teacss/config` | Shared config loading support. |
 | `@teacss/directives` | Source transformer support for TeaCSS directives. |
 | `@teacss/language-server` | Language tooling foundation. |

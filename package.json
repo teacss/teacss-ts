@@ -27,6 +27,8 @@
     "@types/css-tree": "^2.3.11",
     "@jridgewell/remapping": "^2.3.5",
     "@colordx/core": "^5.4.3",
+    "astro": "^6.4.7",
+    "vite": "^8.0.0",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-textdocument": "^1.0.12",
     "vscode-languageserver-types": "^3.17.5",

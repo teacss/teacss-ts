@@ -1,0 +1,120 @@
+import process from "node:process";
+import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
+import { CSS_PLACEHOLDER, createContext } from "@teacss/shared";
+import type { Plugin, ViteDevServer } from "vite";
+import type { TeacssVitePluginConfig } from "./types";
+
+export * from "./types";
+
+export function defineConfig<Theme extends object>(config: TeacssVitePluginConfig<Theme>) {
+  return config;
+}
+
+/** The ids users may import to inject the generated stylesheet. */
+const ENTRY_IDS = new Set(["virtual:teacss.css", "teacss.css"]);
+
+/** A build-time marker the generated CSS replaces in `generateBundle`. */
+const BUILD_PLACEHOLDER = `/*! ${CSS_PLACEHOLDER} */`;
+
+export interface TeacssVitePluginAPI {
+  getContext: () => TeacssPluginContext<TeacssVitePluginConfig>;
+  getMode: () => "global";
+}
+
+export default function teacss<Theme extends object>(configOrPath?: TeacssVitePluginConfig<Theme> | string, defaults: UserConfigDefaults = {}): Plugin[] {
+  const ctx = createContext<TeacssVitePluginConfig>(configOrPath as any, {
+    envMode: process.env.NODE_ENV === "development" ? "dev" : "build",
+    ...defaults,
+  });
+
+  let resolvedEntry = "/__tea.css";
+  let isDev = false;
+  let server: ViteDevServer | undefined;
+
+  async function resolveEntryId() {
+    const { prefix } = await ctx.getVMPRegexes();
+    resolvedEntry = `/${prefix}.css`;
+    return resolvedEntry;
+  }
+
+  async function generate() {
+    await ctx.flushTasks();
+    const { css } = await ctx.generator.generate(ctx.tokens, { minify: false });
+    return css;
+  }
+
+  function invalidateEntry() {
+    if (!server) return;
+    const mod = server.moduleGraph.getModuleById(resolvedEntry);
+    if (!mod) return;
+    server.moduleGraph.invalidateModule(mod);
+    server.ws.send({ type: "update", updates: [{ type: "css-update", path: mod.url ?? resolvedEntry, acceptedPath: mod.url ?? resolvedEntry, timestamp: Date.now() }] });
+  }
+
+  const main: Plugin = {
+    name: "teacss",
+    enforce: "pre",
+
+    async configResolved(config) {
+      isDev = config.command === "serve";
+      await ctx.updateRoot(config.root);
+      await resolveEntryId();
+    },
+
+    configureServer(_server) {
+      server = _server;
+      // Regenerate the virtual stylesheet when the config reloads.
+      ctx.onInvalidate(invalidateEntry);
+    },
+
+    transformIndexHtml: {
+      order: "pre",
+      async handler(html, { filename }) {
+        await ctx.extract(html, filename);
+        invalidateEntry();
+      },
+    },
+
+    async resolveId(id) {
+      if (ENTRY_IDS.has(id) || ENTRY_IDS.has(id.replace(/^\//, ""))) return resolvedEntry;
+      return null;
+    },
+
+    async load(id) {
+      if (id !== resolvedEntry) return null;
+      // Dev serves the freshly generated CSS; build emits a marker that
+      // `generateBundle` rewrites once every module has been scanned.
+      return isDev ? await generate() : BUILD_PLACEHOLDER;
+    },
+
+    async transform(code, id) {
+      if (id === resolvedEntry) return null;
+      if (!ctx.filter(code, id)) return null;
+      const before = ctx.tokens.size;
+      await ctx.extract(code, id);
+      if (isDev && ctx.tokens.size > before) invalidateEntry();
+      return null;
+    },
+
+    // Build: replace the marker in any emitted CSS asset with the final CSS.
+    async generateBundle(_options, bundle) {
+      if (isDev) return;
+      const css = await generate();
+      for (const file of Object.values(bundle)) {
+        if (file.type === "asset" && typeof file.source === "string" && file.source.includes(BUILD_PLACEHOLDER)) {
+          file.source = file.source.replace(BUILD_PLACEHOLDER, css);
+        }
+      }
+    },
+  };
+
+  const api: Plugin = {
+    name: "teacss:api",
+    api: {
+      getContext: () => ctx,
+      getMode: () => "global",
+    } satisfies TeacssVitePluginAPI,
+  };
+
+  return [main, api];
+}
