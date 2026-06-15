@@ -19,14 +19,25 @@ import { getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "../u
  * generator actually produces.
  */
 
+/**
+ * Marker modifier carried by *every* TeaCSS token. It lets editors color TeaCSS
+ * tokens (via `*.teacss` rules) without touching the standard `property` /
+ * `keyword` / … colors of other languages, since those rules only match tokens
+ * that also have this modifier.
+ */
+export const TEACSS_MODIFIER = "teacss";
+
+const tokenModifiers = [...tokenSegmentModifiers, TEACSS_MODIFIER];
+
 /** Legend mapping the segment categories to stable semantic-token indices. */
 export const semanticTokensLegend: SemanticTokensLegend = {
   tokenTypes: [...tokenSegmentTypes],
-  tokenModifiers: [...tokenSegmentModifiers],
+  tokenModifiers,
 };
 
 const typeIndex = new Map(tokenSegmentTypes.map((type, i) => [type, i]));
-const modifierBit = new Map(tokenSegmentModifiers.map((modifier, i) => [modifier, 1 << i]));
+const modifierBit = new Map(tokenModifiers.map((modifier, i) => [modifier, 1 << i]));
+const teacssBit = modifierBit.get(TEACSS_MODIFIER) ?? 0;
 
 export function registerSemanticTokens(connection: Connection, documents: TextDocuments<TextDocument>, getContextManager: () => ContextManager | undefined, getSettings: () => ServerSettings) {
   connection.languages.semanticTokens.on(async (params): Promise<SemanticTokens> => {
@@ -64,7 +75,8 @@ export function registerSemanticTokens(connection: Connection, documents: TextDo
 
         for (const segment of getTokenSegments(tokenText, start)) {
           const pos = doc.positionAt(segment.start);
-          let modifiers = 0;
+          // Every TeaCSS token carries the `teacss` marker modifier.
+          let modifiers = teacssBit;
           for (const modifier of segment.modifiers) modifiers |= modifierBit.get(modifier) ?? 0;
           builder.push(pos.line, pos.character, segment.length, typeIndex.get(segment.type) ?? 0, modifiers);
         }

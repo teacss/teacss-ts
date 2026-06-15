@@ -63,10 +63,18 @@ All settings live under the `teacss.*` namespace. Notable ones:
   restarting the editor.
 - **TeaCSS: Restart Language Server** (`teacss.restart`).
 
-## Notes
+## Highlight colors
 
-Semantic-token colors come from your editor theme's mapping of the standard token
-types (`property`, `keyword`, `number`, `string`, `operator`, `decorator`), which
-mainstream themes (Dark+/Light+) already color. The extension enables semantic
-highlighting by default. To guarantee a specific palette regardless of theme, add
-a `semanticTokenColors` contribution or bundle a theme.
+Every TeaCSS token carries a `teacss` semantic-token modifier, and the extension
+ships a default palette scoped to `*.teacss` rules. Because those rules only match
+tokens with the `teacss` modifier, TeaCSS classes get distinct colors **in any
+theme** without changing how `property`/`keyword`/etc. are colored in other
+languages.
+
+Override any color via `editor.semanticTokenColorCustomizations`, e.g.:
+
+```jsonc
+"editor.semanticTokenColorCustomizations": {
+  "rules": { "decorator.teacss": "#ff00aa" }
+}
+```
