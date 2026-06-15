@@ -1,6 +1,6 @@
 import { it } from "bun:test";
-import { createTester } from "@teacss/rule-testers";
 import { presetStandard } from "./index";
+import { createTester } from "./tester";
 
 export const tester = await createTester(presetStandard, {
   generate: { minify: true },

@@ -45,7 +45,7 @@ Prefer explicit rules over clever shortcuts.
 - `packages/preset-standard`: standard utility vocabulary and rule tests.
 - `packages/cli`: CLI entry points, build flow, and tests.
 - `packages/postcss`: PostCSS integration.
-- `packages/config`, `packages/shared`, `packages/rule-helpers`, `packages/rule-testers`: shared infrastructure.
+- `packages/config`, `packages/shared`, `packages/rule-helpers`: shared infrastructure.
 - `packages/language-server`, `packages/autocomplete`: language tooling.
 - `packages/directives`: source transformer support.
 - `stories`: Storybook stories for workspace packages.

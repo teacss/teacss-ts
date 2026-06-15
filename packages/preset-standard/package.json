@@ -28,9 +28,6 @@
     "@teacss/rule-helpers": "workspace:*",
     "magic-string": "catalog:"
   },
-  "devDependencies": {
-    "@teacss/rule-testers": "workspace:*"
-  },
   "engines": {
     "node": ">=14"
   }
