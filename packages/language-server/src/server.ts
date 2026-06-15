@@ -115,7 +115,7 @@ async function updateConfigWatchers(): Promise<void> {
         }))
       : [
           {
-            globPattern: "**/{uno,unocss,vite,svelte,astro,nuxt,iles}.config.{js,mjs,cjs,ts,mts,cts}",
+            globPattern: "**/{teacss,vite,svelte,astro,iles}.config.{js,mjs,cjs,ts,mts,cts}",
             kind: WatchKind.Create | WatchKind.Change | WatchKind.Delete,
           },
         ],
@@ -178,8 +178,7 @@ connection.onInitialize((params) => {
 
 connection.onInitialized(async () => {
   try {
-    const config = (await connection.workspace.getConfiguration("teacss")) ?? (await connection.workspace.getConfiguration("unocss"));
-    mergeSettings(config);
+    mergeSettings(await connection.workspace.getConfiguration("teacss"));
   } catch {}
 
   if (contextManager) {
@@ -206,7 +205,7 @@ connection.onDidChangeWatchedFiles((_change) => {
 });
 
 connection.onDidChangeConfiguration(async (change) => {
-  const nextSettings = change.settings?.teacss ?? change.settings?.unocss;
+  const nextSettings = change.settings?.teacss;
   if (nextSettings) {
     mergeSettings(nextSettings);
     await applyConfiguredRoots();
@@ -274,14 +273,10 @@ async function handleGetMatchedPositions(params: { uri: string }) {
   }
 }
 
-// Custom requests are exposed under the `teacss/*` namespace, with `unocss/*`
-// kept as aliases for clients written against the UnoCSS protocol.
+// Custom requests under the `teacss/*` namespace.
 connection.onRequest("teacss/reloadConfig", handleReloadConfig);
-connection.onRequest("unocss/reloadConfig", handleReloadConfig);
 connection.onRequest("teacss/getMatchedCount", handleGetMatchedCount);
-connection.onRequest("unocss/getMatchedCount", handleGetMatchedCount);
 connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
-connection.onRequest("unocss/getMatchedPositions", handleGetMatchedPositions);
 
 documents.onDidChangeContent((change) => {
   clearDocumentCache(uriToFsPath(change.document.uri));
