@@ -1,7 +1,7 @@
 // LSP capability registrars — the thin adapter layer over @teacss/language-service.
-export { registerSemanticTokens, semanticTokensLegend, TEACSS_MODIFIER } from "./capabilities/semanticTokens";
+export { registerSemanticTokens } from "./capabilities/semanticTokens";
 export { registerColorProvider } from "./capabilities/colorProvider";
-export { registerCompletion, resetAutoCompleteCache } from "./capabilities/completion";
+export { registerCompletion } from "./capabilities/completion";
 export { registerHover } from "./capabilities/hover";
 export { registerReferences } from "./capabilities/references";
 
@@ -24,7 +24,10 @@ export {
   isVueWithPug,
   parseColorToRGBA,
   resolveWorkspaceRoots,
+  semanticTokensLegend,
   shouldProvideAutocomplete,
+  TEACSS_MODIFIER,
+  TeacssLanguageService,
   tokenSegmentModifiers,
   tokenSegmentTypes,
 } from "@teacss/language-service";
@@ -33,6 +36,7 @@ export type {
   MatchedPosition,
   SegmentClassifier,
   ServerSettings,
+  TeacssLanguageServiceOptions,
   TokenSegment,
   TokenSegmentModifier,
   TokenSegmentType,

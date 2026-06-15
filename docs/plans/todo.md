@@ -19,11 +19,11 @@ Plan: [`plan.md`](plan.md) · Spec: [`v09.1`](../specs/v09.1-language-service.md
 - [x] service class covers all features with tests; `tsc` clean.
 
 ## Phase 3 — thin server
-- [ ] **3.1 capability adapters** — rewrite `capabilities/{semanticTokens,completion,hover,colorProvider,references}.ts` to call the service and map to LSP shapes; `server.ts` constructs one `TeacssLanguageService`; custom `teacss/*` requests delegate.
+- [x] **3.1 capability adapters** — rewrite `capabilities/{semanticTokens,completion,hover,colorProvider,references}.ts` to call the service and map to LSP shapes; `server.ts` constructs one `TeacssLanguageService`; custom `teacss/*` requests delegate.
   - Verify: `bun test packages/language-server` green; bundled + standalone smokes pass; `tsc` clean.
 
 ### Checkpoint C
-- [ ] capabilities are adapter-only (no duplicated feature logic); server tests + smokes green.
+- [x] capabilities are adapter-only (no duplicated feature logic); server tests + smokes green.
 
 ## Phase 4 — wire + verify
 - [ ] **4.1 docs + final** — README package table, AGENTS package list; confirm build order; `bun run build` + `bun test` + `tsc` all green; bundled & standalone server smokes pass.

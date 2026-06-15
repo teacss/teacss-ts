@@ -1,69 +1,23 @@
-import { fileURLToPath } from "node:url";
-import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
+import type { TeacssLanguageService } from "@teacss/language-service";
 import type { ColorInformation, ColorPresentation, Connection, TextDocuments } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import { getMatchedPositionsFromDoc } from "@teacss/language-service";
-import type { ContextManager } from "@teacss/language-service";
-import type { ServerSettings } from "@teacss/language-service";
-import { getColorString, parseColorToRGBA } from "@teacss/language-service";
-import { getCSS } from "@teacss/language-service";
 
-export function registerColorProvider(connection: Connection, documents: TextDocuments<TextDocument>, getContextManager: () => ContextManager | undefined, getSettings: () => ServerSettings) {
+/** Thin LSP adapter: forwards document-color requests to the language service. */
+export function registerColorProvider(connection: Connection, documents: TextDocuments<TextDocument>, getService: () => TeacssLanguageService | undefined) {
   connection.onDocumentColor(async (params: any): Promise<ColorInformation[]> => {
-    const settings = getSettings();
-    if (!settings.colorPreview) return [];
-
-    const contextManager = getContextManager();
-    if (!contextManager) return [];
+    const service = getService();
+    if (!service) return [];
 
     const doc = documents.get(params.textDocument.uri);
     if (!doc) return [];
 
-    const id = fileURLToPath(params.textDocument.uri);
-    if (!contextManager.isTarget(id)) return [];
-
-    const code = doc.getText();
-    if (!code) return [];
-
-    const ctx = await contextManager.resolveClosestContext(code, id);
-    if (!ctx) return [];
-
-    const isTarget = ctx.filter(code, id) || code.includes(INCLUDE_COMMENT_IDE) || contextManager.configSources.includes(id) || isCssId(id);
-
-    if (!isTarget) return [];
-
-    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
-
-    const colors: ColorInformation[] = [];
-
-    for (const [start, end, className] of positions) {
-      try {
-        const css = await getCSS(ctx.generator, className);
-        const colorString = getColorString(css);
-        if (!colorString) continue;
-
-        const rgba = parseColorToRGBA(colorString);
-        if (!rgba) continue;
-
-        colors.push({
-          range: {
-            start: doc.positionAt(start),
-            end: doc.positionAt(end),
-          },
-          color: rgba,
-        });
-      } catch {}
-    }
-
-    return colors;
+    return service.getDocumentColors(doc);
   });
 
   connection.onColorPresentation((params: any): ColorPresentation[] => {
-    const { color } = params;
-    const r = Math.round(color.red * 255);
-    const g = Math.round(color.green * 255);
-    const b = Math.round(color.blue * 255);
+    const service = getService();
+    if (!service) return [];
 
-    return [{ label: `rgb(${r} ${g} ${b})` }];
+    return service.getColorPresentations(params.color);
   });
 }
