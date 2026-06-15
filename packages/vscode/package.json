@@ -4,7 +4,7 @@
   "description": "TeaCSS language support: completion, hover, color preview, references, and token syntax highlighting.",
   "version": "0.0.1",
   "private": true,
-  "publisher": "teacss",
+  "publisher": "yiqilaitech",
   "license": "MIT",
   "author": "Billgo <hi@billgo.me>",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",

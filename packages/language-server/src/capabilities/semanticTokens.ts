@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import type { TeacssGenerator } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
 import type { Connection, SemanticTokens, SemanticTokensLegend, TextDocuments } from "vscode-languageserver";
 import { SemanticTokensBuilder } from "vscode-languageserver";
@@ -6,8 +7,7 @@ import type { TextDocument } from "vscode-languageserver-textdocument";
 import { getMatchedPositionsFromDoc } from "../core/cache";
 import type { ContextManager } from "../core/context";
 import type { ServerSettings } from "../types";
-import type { TeacssGenerator } from "@teacss/core";
-import { type SegmentClassifier, getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "../utils/tokenSegments";
+import { getTokenSegments, type SegmentClassifier, tokenSegmentModifiers, tokenSegmentTypes } from "../utils/tokenSegments";
 
 /**
  * Master-CSS-style token syntax highlighting.
