@@ -56,7 +56,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Verify: `node scripts/check-tests.mjs` exits 0 now (all 12 covered); temporarily renaming one test → exit 1 naming that package; `bun test` runs gate then suite.
   - Files: `scripts/check-tests.mjs`, `package.json`. Deps: 1.1–3.2. Scope: **S** (2 files).
 
-- [ ] **4.2 docs** — `AGENTS.md` + `docs/operations/maintaining.md`
+- [x] **4.2 docs** — `AGENTS.md` + `docs/operations/maintaining.md`
   - Acceptance: AGENTS.md package list no longer claims cli has tests except as delivered here; maintaining.md records "every package has tests + the gate (`scripts/check-tests.mjs`)".
   - Verify: links/commands inspected; no stale "tests" claims.
   - Files: `AGENTS.md`, `docs/operations/maintaining.md`. Deps: 4.1. Scope: **S**.
