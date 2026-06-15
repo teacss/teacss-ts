@@ -26,6 +26,8 @@
     "@iconify/utils": "^3.0.2",
     "@types/css-tree": "^2.3.11",
     "@jridgewell/remapping": "^2.3.5",
+    "vscode-languageserver": "^9.0.1",
+    "vscode-languageserver-textdocument": "^1.0.12",
     "cac": "^7.0.0",
     "chokidar": "^5.0.0",
     "css-tree": "^3.2.1",
