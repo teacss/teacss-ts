@@ -1,7 +1,7 @@
+import { afterEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { afterEach, expect, it } from "vitest";
 import { ContextManager } from "../src/index";
 
 function noop() {}

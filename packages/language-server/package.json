@@ -43,8 +43,7 @@
     "@teacss/autocomplete": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
-    "@teacss/shared": "workspace:*",
-    "vitest": "catalog:"
+    "@teacss/shared": "workspace:*"
   },
   "inlinedDependencies": {
     "@jridgewell/sourcemap-codec": "1.5.5",
