@@ -34,13 +34,11 @@ export function registerColorProvider(connection: Connection, documents: TextDoc
 
     const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
-    const isAttributify = ctx.generator.config.presets.some((i: any) => i.name === "@unocss/preset-attributify");
-    const isWind4 = ctx.generator.config.presets.some((i: any) => i.name === "@unocss/preset-wind4");
     const colors: ColorInformation[] = [];
 
     for (const [start, end, className] of positions) {
       try {
-        const css = await getCSS(ctx.generator, isAttributify ? [className, `[${className}=""]`] : className, isWind4);
+        const css = await getCSS(ctx.generator, className);
         const colorString = getColorString(css);
         if (!colorString) continue;
 

@@ -36,11 +36,10 @@ export function registerHover(connection: Connection, documents: TextDocuments<T
 
     if (!matched) return null;
 
-    const isAttributify = ctx.generator.config.presets.some((i: any) => i.name === "@unocss/preset-attributify");
     const remToPxRatio = settings.remToPxPreview ? settings.remToPxRatio : -1;
 
     try {
-      const md = await getPrettiedMarkdown(ctx.generator, isAttributify ? [matched[2], `[${matched[2]}=""]`] : matched[2], remToPxRatio);
+      const md = await getPrettiedMarkdown(ctx.generator, matched[2], remToPxRatio);
 
       return {
         contents: {
