@@ -34,7 +34,7 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
 
 ## Phase 3 — harder / external
 
-- [ ] **3.1 vscode extension client coverage** — `packages/vscode/src/extension.test.ts`
+- [x] **3.1 vscode extension client coverage** — `packages/vscode/src/extension.test.ts`
   - Acceptance: unit-test `extension.ts` wiring by mocking the `vscode` module — `activate` registers the `teacss.reload`/`teacss.restart` commands, creates the status bar/output channel, and starts the client against the bundled `server.mjs` path. Keep the existing bundled-server protocol smoke as the integration check.
   - Verify: `bun test packages/vscode` green; `tsc` clean.
 
