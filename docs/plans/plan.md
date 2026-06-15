@@ -1,56 +1,37 @@
-# Plan · Full Package Test Coverage
+# Plan · Remaining Hardening (post-v08.1)
 
-Source spec: [`docs/specs/v08.1-full-test-coverage.md`](../specs/v08.1-full-test-coverage.md) · Proposal: [`v08`](../proposals/v08-full-test-coverage.md).
-
-Add a behavioral test to each of the 6 untested packages, then a gate that fails when any `packages/*` has no tests. Transient breakdown for `/build`; checklist in [`todo.md`](todo.md).
+Builds on [v08.1 full test coverage](../specs/v08.1-full-test-coverage.md). The real bugs are fixed (`@screen`, `icon()`, jiti standalone, cli `@iconify`, framework targetModules). What remains is **deeper coverage of paths the per-package gate doesn't reach**, one **integration verification**, and one **non-code finding**. Tasks in [`todo.md`](todo.md).
 
 ## Overview
 
-12 packages, 6 untested: `config`, `directives`, `postcss`, `preset-icons`, `cli`, `vscode`. Each gets one real behavioral test. A `scripts/check-tests.mjs` gate then makes "a package with no tests" a `bun test` failure.
+Each package has ≥1 test (the gate), but several real code paths are still unexercised. This plan closes them, ordered cheap→hard, each a vertical slice with its own commit.
+
+## Findings already established
+
+- **Cloudflare Pages red-X is NOT a code issue.** `bun run docs:build` passes locally (storybook builds clean, exit 0). The failure is in the Cloudflare dashboard build config (build command / env / node version) — not fixable from the repo. → documented, flagged for dashboard owner; no code task.
 
 ## Architecture decisions
 
-- **Each package's test is an independent vertical slice** — there is no cross-package code dependency, so tasks are orderable by *risk* and *keeping the suite green*, not by a build graph.
-- **Gate goes last.** `scripts/check-tests.mjs` fails while any package is still testless, so it lands only after all 6 tests exist — every prior task leaves `bun test` green.
-- **Built-artifact smokes build-or-skip.** `cli` and `vscode` tests target `dist/` / `bin/`; when the artifact is absent they `it.skip` (never hard-fail), so a bare `bun test` stays green and a post-`bun run build` run exercises them.
-- **No new dependencies.** `preset-icons` uses an inline custom collection; `postcss` drives generation via `content.inline` config; fixtures use temp dirs (like the existing `language-server` context tests).
-- **Tests live beside source** as `*.test.ts` (repo convention; `bun:test`).
-
-## Dependency graph
-
-```
-(independent test slices, any order)
-  config ─┐
-  directives ─┤
-  preset-icons ─┤
-  postcss ─┤ ──→  GATE (scripts/check-tests.mjs + root `test` script)  ──→  DOCS (AGENTS.md, maintaining.md)
-  cli ─┤            (requires all 6 tests to exist, else it fails)
-  vscode ─┘
-```
-
-Build-or-skip note: `cli`/`vscode` slices depend on `bun run build` only to *exercise* (not to *exist*); the gate counts them regardless.
+- These are independent test slices (plus one possible small fix in framework-config discovery) — order by cost and risk, keep `bun test` green per task.
+- `cli`/`vscode`/standalone-server style **build-or-skip** continues for any test that targets a built artifact.
+- No new runtime deps; offline fixtures (inline collections, temp dirs, `content.inline`).
 
 ## Phases
 
-- **Phase 1 — Pure unit slices** (no build needed, lowest risk): config, directives.
-- **Phase 2 — Fixture/API slices**: preset-icons (inline collection), postcss (`content.inline`).
-- **Phase 3 — Built-artifact smokes** (build-or-skip): cli, vscode.
-- **Phase 4 — Gate + docs**: `check-tests.mjs` + wire into `test`; fix AGENTS.md/maintaining.md.
-
-Risk ordering puts the API-friction slices (preset-icons, postcss) and artifact smokes (cli, vscode) before the gate, so any surprise surfaces before enforcement is switched on.
+- **Phase 1 — cheap coverage**: postcss filesystem scan, vite build-mode, astro inject-plugin hooks.
+- **Phase 2 — integration**: preset-icons bg-mode + options; framework-config discovery e2e (verify + fix if broken).
+- **Phase 3 — harder / external**: vscode `extension.ts` client coverage; Cloudflare write-up.
 
 ## Risks and mitigations
 
 | Risk | Impact | Mitigation |
-|------|--------|------------|
-| `postcss` generation needs project file scanning → nondeterministic test | Med | Drive via `config.content.inline` (no filesystem globs); assert injection at `/* @teacss-placeholder */` + append case |
-| `preset-icons` inline-collection API friction | Med | Confirm `collections` option shape against `core.ts` during the slice; assert `i-<set>-<name>` emits mask/background CSS offline |
-| `cli`/`vscode` smokes hard-fail when `dist/` absent | Med | `fs.existsSync` guard → `it.skip` with a clear message; document the `bun run build` precondition |
-| Gate landed before all tests → `bun test` red | Low | Gate is the last code task (Phase 4), after all 6 tests |
-| `vscode` server smoke flaky over stdio | Low | Reuse the proven Buffer-framed LSP harness from earlier verification; generous timeout; kill child in `finally` |
+| --- | --- | --- |
+| Framework-config e2e can't resolve `@teacss/vite` from a temp dir | Med | Put the fixture where `@teacss/vite` is symlinked (e.g. under `packages/astro`, which deps it) or add it as a devDep of the test's package |
+| `vscode/extension.ts` imports `vscode` (no host in tests) | Med | Unit-test pure logic by mocking the `vscode` module (a local stub), assert client wiring; keep the bundled-server smoke as the integration check |
+| vite build-mode test needs Rollup `generateBundle` semantics | Low | Call the hook directly with a fake bundle object containing the placeholder; assert replacement |
+| preset-icons node/CDN loaders need network or installed sets | Low | Cover offline behavior only (bg-mode via non-currentColor svg, `scale`/`prefix` options); leave network paths out (documented) |
 
 ## Open questions
 
-None blocking — the spec locked the gate mechanism (presence-only), the
-preset-icons approach (inline collection), and the vscode approach (bundled-server
-protocol smoke). Coverage-floor and `@vscode/test-electron` are explicitly deferred.
+- Is full framework-config discovery (config embedded in `vite.config`) a supported, documented feature, or best-effort? (Phase 2.2 will state what it verifies.)
+- Should the Cloudflare build be moved into a committed config (e.g. a `wrangler`/pages file or a GH Action) so it's reproducible/code-reviewable? (Out of scope here; raise with dashboard owner.)

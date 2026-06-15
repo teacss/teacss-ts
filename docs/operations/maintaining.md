@@ -23,6 +23,16 @@ Run the narrowest useful set for what you touched:
 
 If you cannot run verification, say so explicitly.
 
+## Docs site (Cloudflare Pages)
+
+The docs site is built by `bun run docs:build` (Storybook → `storybook-static/`),
+which is green locally. The deploy runs on **Cloudflare Pages**, configured in the
+Cloudflare dashboard (build command / env / Node version) — not in this repo. A
+red "Cloudflare Pages" check that isn't reproduced by a local `docs:build` is a
+dashboard/build-config issue, not a code regression. Consider committing the
+build command (a `wrangler`/Pages config or a GitHub Action) so the deploy is
+reviewable in-repo.
+
 ## Single source of agent rules
 
 `AGENTS.md` is the single source of agent operating rules, shared across AI tools. Tool-specific entry files such as `CLAUDE.md` stay thin pointers to `AGENTS.md` plus tool-specific settings only; never put rules in them. When adding or changing agent rules, edit `AGENTS.md`.
