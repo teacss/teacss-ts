@@ -1,51 +1,68 @@
-# Todo · Property-Level Page Split
+# Todo · Full Package Test Coverage
 
-Spec: [`v06.1`](../specs/v06.1-property-page-split.md) · Plan: [`plan.md`](plan.md). Check off as `/build` lands each slice.
+Spec: [`v08.1`](../specs/v08.1-full-test-coverage.md) · Plan: [`plan.md`](plan.md). Check off as `/build` lands each slice.
 
-Per story-slice done = `Demo` + per-property `propStory` exports matching the data keys + single demo + per-property pages + `tsc` clean + renders error-free.
+Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, asserts real output) + `bun test <pkg>` green + `tsc` clean. Per-slice scope is **S** (1 file) unless noted.
 
-## Phase 1 — Foundation (data + helpers, build stays green)
-- [x] **1.1 VocabGroup + categories.ts** — add `property` to `VocabGroup`; relabel every group with its CSS property; split multi-property groups (sizing → per-property).
-- [x] **1.2 Generator nested output** — `gen-vocab.mjs` emits `{ category: { property: rows[] } }`; merge groups sharing a property; deterministic.
-- [x] **1.3 vocabRender flattens** — read nested data, flatten so existing pages render demo + full table unchanged.
-- [x] **1.4 Helpers** — add `demoStory(Demo)` and `propStory(category, property)`.
-- [x] **Checkpoint 1 (risk gate)** — nested data, all properties non-empty + deterministic; `tsc` clean; `docs:build` green; existing 25 pages unchanged.
+## Phase 1 — Pure unit slices
 
-## Phase 2 — Pilot
-- [x] **2.1 sizing per-property** — `Demo` + one `propStory("sizing", …)` per property export.
-- [x] **Checkpoint 2** — `rules/sizing` = `demo` + `width`/`min-width`/`max-width`/`height`/…; each property page table-only; `tsc` clean; lock pattern.
+- [x] **1.1 config** — `packages/config/src/load-config.test.ts`
+  - Acceptance: writes a temp dir with `teacss.config.mjs` (`export default {}`); `loadConfig(dir)` returns a config merged with `defaults` and non-empty `sources`. Second case: `createRecoveryConfigLoader()` returns the last good config when a later load throws (broken config file).
+  - Verify: `bun test packages/config` green; `bunx tsc -p tsconfig.json --noEmit`.
+  - Files: `packages/config/src/load-config.test.ts`. Deps: none.
 
-## Phase 3 — Convert remaining 24 story files
-- [x] **3.1 spacings**
-- [x] **3.2 layouts**
-- [x] **3.3 flexbox**
-- [x] **3.4 typography**
-- [x] **3.5 texts**
-- [x] **3.6 fonts**
-- [x] **3.7 backgrounds**
-- [x] **3.8 borders**
-- [x] **3.9 effects**
-- [x] **3.10 shadow**
-- [x] **3.11 filters**
-- [x] **3.12 transforms**
-- [x] **3.13 transitions**
-- [x] **3.14 animations**
-- [x] **3.15 background-gradients**
-- [x] **3.16 mask-gradients**
-- [x] **3.17 masks**
-- [x] **3.18 interactivity**
-- [x] **3.19 scroll**
-- [x] **3.20 svg**
-- [x] **3.21 tables**
-- [x] **3.22 optimization**
-- [x] **3.23 variable**
-- [x] **3.24 accessibility** (`screen-readers.stories.tsx` / `ScreenReadersDemo`)
-- [x] **Checkpoint 3** — every category a group of `demo` + per-property pages; ~120–150 stories; `tsc` clean; `docs:build` green.
+- [x] **1.2 directives** — `packages/directives/src/transform.test.ts`
+  - Acceptance: `transformDirectives(new MagicString(".btn{ @apply p:4 bg:red-06; }"), gen, {}, "f.css")` yields `padding:`+`background-color:`; a `@screen md { … }` case emits `@media` with the `md` breakpoint width; a `theme()` or `icon()` function call resolves to a value. (`gen` = `createGenerator({ presets: [presetStandard()] })`.)
+  - Verify: `bun test packages/directives` green; `tsc` clean.
+  - Files: `packages/directives/src/transform.test.ts`. Deps: none.
 
-## Phase 4 — Cleanup + final
-- [x] **4.1** Remove unused `vocabRender` + flat-data leftovers.
-- [x] **4.2** Final verify: nav shape, property page table-only, `background-color` renders full, `gen:vocab` deterministic, build green + complete under bun.
-- [x] **4.3** Flip spec `status: draft → implemented`.
-- [x] **Checkpoint 4 (final)** — all categories split into demo + per-property pages; build green; deterministic; no dead helpers.
+### Checkpoint A (after 1.1–1.2)
+- [x] `bun test` green; new config + directives suites pass; `tsc` clean.
 
-> Reuse the v04 generator/value-sets and `VocabTable` unchanged. Per-property exports must be static (CSF indexer) and match the generated property keys.
+## Phase 2 — Fixture/API slices
+
+- [x] **2.1 preset-icons** — `packages/preset-icons/src/preset-icons.test.ts`
+  - Acceptance: `createGenerator({ presets: [presetIcons({ collections: { test: { tea: '<svg viewBox="0 0 24 24">…</svg>' } } })] })` then `generate("i-test-tea")` emits the icon utility CSS (a `mask`/`-webkit-mask` or `background-image` with the inlined SVG). Runs offline, no `@iconify-json` dep. Confirm the `collections` option shape against `core.ts` first.
+  - Verify: `bun test packages/preset-icons` green offline; `tsc` clean.
+  - Files: `packages/preset-icons/src/preset-icons.test.ts`. Deps: none.
+
+- [x] **2.2 postcss** — `packages/postcss/src/postcss.test.ts`
+  - Acceptance: build a generator/config with `content.inline` containing a class usage (e.g. `bg:red-06`); run `postcss([teacss({...})]).process("a{color:red}\n/* @teacss-placeholder */", { from: undefined })` and assert the generated utility CSS is injected at the placeholder. Second case: no placeholder → generated CSS appended after input.
+  - Verify: `bun test packages/postcss` green; `tsc` clean.
+  - Files: `packages/postcss/src/postcss.test.ts`. Deps: none. Scope: **M** (fixture wiring).
+
+### Checkpoint B (after 2.1–2.2)
+- [x] `bun test` green; preset-icons (offline) + postcss (placeholder + append) pass; `tsc` clean.
+
+## Phase 3 — Built-artifact smokes (build-or-skip)
+
+- [x] **3.1 cli** — `packages/cli/src/cli.test.ts`
+  - Acceptance: if `packages/cli/bin/teacss.mjs` exists, spawn `node bin/teacss.mjs --help` → exit 0 + usage text; and a generate run over a temp source file emits CSS. If the bin is missing, `it.skip` with a "run `bun run build` first" message.
+  - Verify: `bun run build` then `bun test packages/cli` exercises (not skips); bare `bun test packages/cli` skips cleanly; `tsc` clean.
+  - Files: `packages/cli/src/cli.test.ts`. Deps: none (build-or-skip).
+
+- [x] **3.2 vscode** — `packages/vscode/src/server.test.ts`
+  - Acceptance: if `packages/vscode/dist/server.mjs` exists, spawn it `--stdio` (Buffer-framed LSP harness): `initialize` returns `hoverProvider`/`completionProvider`/`colorProvider`/`semanticTokensProvider` with the expected legend; `didOpen` a fixture under a temp dir with `teacss.config.mjs` + `semanticTokens/full` emits ≥1 token. Missing bundle → `it.skip` with a build hint. Kill child in `finally`.
+  - Verify: `bun run build` then `bun test packages/vscode` exercises; bare run skips; `tsc` clean.
+  - Files: `packages/vscode/src/server.test.ts`. Deps: none (build-or-skip). Scope: **M** (LSP harness).
+
+### Checkpoint C (after 3.1–3.2)
+- [x] After `bun run build`: cli + vscode smokes pass. Without build: they skip, suite still green. `tsc` clean.
+
+## Phase 4 — Gate + docs
+
+- [x] **4.1 gate** — `scripts/check-tests.mjs` + root `package.json`
+  - Acceptance: scans every `packages/*` dir; exits 1 listing any package with no `*.test.ts` under `src/`/`tests/`; exits 0 when all have ≥1. Root `test` script becomes `node scripts/check-tests.mjs && bun test`.
+  - Verify: `node scripts/check-tests.mjs` exits 0 now (all 12 covered); temporarily renaming one test → exit 1 naming that package; `bun test` runs gate then suite.
+  - Files: `scripts/check-tests.mjs`, `package.json`. Deps: 1.1–3.2. Scope: **S** (2 files).
+
+- [x] **4.2 docs** — `AGENTS.md` + `docs/operations/maintaining.md`
+  - Acceptance: AGENTS.md package list no longer claims cli has tests except as delivered here; maintaining.md records "every package has tests + the gate (`scripts/check-tests.mjs`)".
+  - Verify: links/commands inspected; no stale "tests" claims.
+  - Files: `AGENTS.md`, `docs/operations/maintaining.md`. Deps: 4.1. Scope: **S**.
+
+### Checkpoint D — Complete
+- [x] `node scripts/check-tests.mjs` exits 0; flip any package testless → exit 1.
+- [x] `bun run build` then `bun test` green, total pass count > 3783, 0 fail.
+- [x] `bunx tsc -p tsconfig.json --noEmit` clean.
+- [x] AGENTS.md + maintaining.md accurate. Ready for review → submit.

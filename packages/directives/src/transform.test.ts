@@ -1,0 +1,39 @@
+import { createGenerator } from "@teacss/core";
+import { presetStandard } from "@teacss/preset-standard";
+import { expect, it } from "bun:test";
+import MagicString from "magic-string";
+import { transformDirectives } from "./transform";
+
+it("expands @apply into the utilities' declarations", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply p:4 bg:red-06; }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("padding:");
+  expect(out).toContain("background-color:");
+  expect(out).not.toContain("@apply");
+});
+
+it("rewrites @screen into a min-width media query from the theme breakpoints", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".a{ @screen md { color: red; } }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("@media (min-width: 1024px)"); // md = 1024px in preset-standard
+  expect(out).not.toContain("@screen");
+});
+
+it("resolves the theme() function from the config theme", async () => {
+  const generator = await createGenerator({ theme: { colors: { brand: "#abcdef" } } });
+  const code = new MagicString(".x{ color: theme('colors.brand'); }");
+
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("#abcdef");
+  expect(out).not.toContain("theme(");
+});

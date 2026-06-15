@@ -130,6 +130,8 @@ Use the repository commands when relevant:
 - `bun run docs:build` (static Storybook into `storybook-static/`)
 - `bun run release`
 
+Every package under `packages/*` must carry at least one `*.test.ts`: `bun test` first runs a gate (`scripts/check-tests.mjs`) that fails, naming the offenders, if any package has no tests.
+
 For behavior changes, prefer targeted tests first and update nearby tests when needed. For documentation-only changes, at least inspect the affected links and command names. If you cannot run verification, say so explicitly. See [`docs/operations/maintaining.md`](docs/operations/maintaining.md) for the detailed verification workflow.
 
 ## Release
