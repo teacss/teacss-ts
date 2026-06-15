@@ -28,7 +28,7 @@
     "noEmit": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "preserveSymlinks": true,
+    "preserveSymlinks": false,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "skipLibCheck": true

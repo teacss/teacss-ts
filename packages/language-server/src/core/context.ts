@@ -5,13 +5,12 @@ import type { TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacs
 import { createNanoEvents, notNull } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { createContext, isCssId } from "@teacss/shared";
-import { sourceObjectFields, sourcePluginFactory } from "unconfig/presets";
+import { sourcePluginFactory } from "unconfig/presets";
 import type { Connection } from "vscode-languageserver";
-import { resolveOptions as resolveNuxtOptions } from "../../../nuxt/src/options";
 import { isSubdir } from "../utils/position";
 
-const frameworkConfigRE = /^(?:vite|svelte|astro|iles|nuxt|unocss|uno)\.config/;
-const unoConfigRE = /\buno(?:css)?\.config\./;
+const frameworkConfigRE = /^(?:vite|svelte|astro|iles|teacss|tea|unocss|uno)\.config/;
+const teaConfigRE = /\b(?:tea(?:css)?|uno(?:css)?)\.config\./;
 const excludeFileRE = /[\\/](?:node_modules|dist|\.temp|\.cache)[\\/]/;
 
 type UnoContext = TeacssPluginContext<UserConfig<any>> | null | undefined;
@@ -25,7 +24,7 @@ export class ContextManager {
   private configExistsCache = new Map<string, string | false>();
   private loadingContexts = new Map<string, Promise<UnoContext>>();
   private discoveredConfigs = new Set<string>();
-  private readonly defaultUnocssConfig: UserConfigDefaults = {
+  private readonly defaultConfig: UserConfigDefaults = {
     presets: [presetStandard()],
   };
 
@@ -161,29 +160,21 @@ export class ContextManager {
 
     if (!this.discoveredConfigs.has(dir)) this.log(`🛠 Resolving config for ${dir}`);
 
-    // @ts-expect-error support global utils
-    globalThis.defineNuxtConfig = (config) => config;
-
     const context = createContext(
       dir,
-      this.defaultUnocssConfig,
+      this.defaultConfig,
       [
         sourcePluginFactory({
           files: ["vite.config", "svelte.config", "iles.config"],
-          targetModule: "unocss/vite",
+          targetModule: "@teacss/vite",
           parameters: [{ command: "serve", mode: "development" }],
         }),
         sourcePluginFactory({
           files: ["astro.config"],
-          targetModule: "unocss/astro",
-        }),
-        sourceObjectFields({
-          files: "nuxt.config",
-          fields: "unocss",
+          targetModule: "@teacss/astro",
         }),
       ],
       (result) => {
-        if (result.sources.some((s) => s.includes("nuxt.config"))) resolveNuxtOptions(result.config);
         result.config.details = true;
       },
     );
@@ -212,8 +203,8 @@ export class ContextManager {
 
     this.setupContextReload(context);
 
-    const uno = await context.uno;
-    this.logConfigInfo(sources, uno);
+    await context.ready;
+    this.logConfigInfo(sources, context.generator);
     const result = this.finishLoading(dir, context);
     this.events.emit("contextLoaded", context);
     return result;
@@ -251,9 +242,8 @@ export class ContextManager {
     this.log(`🛠 New configuration loaded from ${sourcesStr}`);
     this.log(`ℹ️ ${uno.config.presets.length} presets, ${uno.config.rulesSize} rules, ${uno.config.shortcuts.length} shortcuts, ${uno.config.variants.length} variants, ${uno.config.transformers?.length || 0} transformers loaded`);
 
-    if (!sources.some((i) => unoConfigRE.test(i))) {
-      this.log("💡 To have the best IDE experience, it's recommended to move UnoCSS configurations into a standalone `uno.config.ts` file at the root of your project.");
-      this.log("👉 Learn more at https://unocss.dev/guide/config-file");
+    if (!sources.some((i) => teaConfigRE.test(i))) {
+      this.log("💡 To have the best IDE experience, it's recommended to move TeaCSS configuration into a standalone `tea.config.ts` file at the root of your project.");
     }
   }
 
@@ -369,7 +359,7 @@ export class ContextManager {
   private async hasConfigFiles(dir: string): Promise<boolean> {
     try {
       const files = await readdir(dir);
-      return files.some((file) => unoConfigRE.test(file) || frameworkConfigRE.test(file));
+      return files.some((file) => teaConfigRE.test(file) || frameworkConfigRE.test(file));
     } catch {
       return false;
     }

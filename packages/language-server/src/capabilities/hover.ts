@@ -32,7 +32,7 @@ export function registerHover(connection: Connection, documents: TextDocuments<T
     const offset = doc.offsetAt(params.position);
     const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
-    const matched = positions.find(([start, end]: [number, number]) => offset >= start && offset <= end);
+    const matched = positions.find(([start, end]) => offset >= start && offset <= end);
 
     if (!matched) return null;
 

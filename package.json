@@ -26,8 +26,10 @@
     "@iconify/utils": "^3.0.2",
     "@types/css-tree": "^2.3.11",
     "@jridgewell/remapping": "^2.3.5",
+    "@colordx/core": "^5.4.3",
     "vscode-languageserver": "^9.0.1",
     "vscode-languageserver-textdocument": "^1.0.12",
+    "vscode-languageserver-types": "^3.17.5",
     "cac": "^7.0.0",
     "chokidar": "^5.0.0",
     "css-tree": "^3.2.1",
@@ -40,9 +42,11 @@
     "pathe": "^2.0.3",
     "perfect-debounce": "^2.1.0",
     "postcss": "^8.4.21",
+    "prettier": "^3.4.2",
     "tinyglobby": "^0.2.16",
     "unconfig": "^7.5.0",
-    "unplugin-utils": "^0.3.1"
+    "unplugin-utils": "^0.3.1",
+    "vitest": "^4.1.8"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",

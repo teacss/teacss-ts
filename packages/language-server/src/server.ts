@@ -9,6 +9,7 @@ import { registerColorProvider } from "./capabilities/colorProvider";
 import { registerCompletion, resetAutoCompleteCache } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
+import { registerSemanticTokens, semanticTokensLegend } from "./capabilities/semanticTokens";
 import { clearAllCache, clearDocumentCache, getMatchedPositionsFromDoc } from "./core/cache";
 import { ContextManager } from "./core/context";
 import type { ServerSettings } from "./types";
@@ -18,7 +19,7 @@ import { resolveWorkspaceRoots } from "./utils/roots";
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
 
-interface UnocssSettingsInput extends Partial<Omit<ServerSettings, "autocompleteMatchType" | "autocompleteStrict" | "autocompleteMaxItems">> {
+interface TeacssSettingsInput extends Partial<Omit<ServerSettings, "autocompleteMatchType" | "autocompleteStrict" | "autocompleteMaxItems">> {
   autocomplete?: {
     matchType?: ServerSettings["autocompleteMatchType"];
     strict?: boolean;
@@ -46,13 +47,13 @@ const workspaceContext: WorkspaceContextState = {
   folderPaths: [],
 };
 
-function mergeSettings(unocssSettings: UnocssSettingsInput = {}) {
+function mergeSettings(input: TeacssSettingsInput = {}) {
   settings = {
     ...defaultSettings,
-    ...unocssSettings,
-    autocompleteMatchType: unocssSettings?.autocomplete?.matchType ?? defaultSettings.autocompleteMatchType,
-    autocompleteStrict: unocssSettings?.autocomplete?.strict ?? defaultSettings.autocompleteStrict,
-    autocompleteMaxItems: unocssSettings?.autocomplete?.maxItems ?? defaultSettings.autocompleteMaxItems,
+    ...input,
+    autocompleteMatchType: input?.autocomplete?.matchType ?? defaultSettings.autocompleteMatchType,
+    autocompleteStrict: input?.autocomplete?.strict ?? defaultSettings.autocompleteStrict,
+    autocompleteMaxItems: input?.autocomplete?.maxItems ?? defaultSettings.autocompleteMaxItems,
   };
 }
 
@@ -123,11 +124,11 @@ async function updateConfigWatchers(): Promise<void> {
 
 // Don't crash the server.
 process.on("unhandledRejection", (reason) => {
-  connection.console.error(`[unocss] Unhandled rejection: ${String(reason)}`);
+  connection.console.error(`[teacss] Unhandled rejection: ${String(reason)}`);
 });
 // Same as above.
 process.on("uncaughtException", (err) => {
-  connection.console.error(`[unocss] Uncaught exception: ${err.message}`);
+  connection.console.error(`[teacss] Uncaught exception: ${err.message}`);
 });
 
 function getSettings() {
@@ -155,6 +156,7 @@ connection.onInitialize((params) => {
   registerHover(connection, documents, getContextManager, getSettings);
   registerColorProvider(connection, documents, getContextManager, getSettings);
   registerReferences(connection, documents, getContextManager, getSettings);
+  registerSemanticTokens(connection, documents, getContextManager, getSettings);
 
   return {
     capabilities: {
@@ -166,13 +168,18 @@ connection.onInitialize((params) => {
       hoverProvider: true,
       referencesProvider: true,
       colorProvider: true,
+      semanticTokensProvider: {
+        legend: semanticTokensLegend,
+        full: true,
+      },
     },
   };
 });
 
 connection.onInitialized(async () => {
   try {
-    mergeSettings(await connection.workspace.getConfiguration("unocss"));
+    const config = (await connection.workspace.getConfiguration("teacss")) ?? (await connection.workspace.getConfiguration("unocss"));
+    mergeSettings(config);
   } catch {}
 
   if (contextManager) {
@@ -180,7 +187,7 @@ connection.onInitialized(async () => {
     await applyConfiguredRoots();
   }
   serverInitialized = true;
-  connection.console.log("✅ UnoCSS Language Server initialized");
+  connection.console.log("✅ TeaCSS Language Server initialized");
   await updateConfigWatchers();
 });
 
@@ -190,7 +197,7 @@ connection.onDidChangeWatchedFiles((_change) => {
   clearTimeout(configReloadTimer);
   configReloadTimer = setTimeout(async () => {
     if (!contextManager) return;
-    connection.console.log("🔄 Config file changed, reloading UnoCSS...");
+    connection.console.log("🔄 Config file changed, reloading TeaCSS...");
     clearAllCache();
     await contextManager.reload();
     connection.console.log("🔵 Reloaded.");
@@ -199,16 +206,16 @@ connection.onDidChangeWatchedFiles((_change) => {
 });
 
 connection.onDidChangeConfiguration(async (change) => {
-  const unocssSettings = change.settings?.unocss;
-  if (unocssSettings) {
-    mergeSettings(unocssSettings);
+  const nextSettings = change.settings?.teacss ?? change.settings?.unocss;
+  if (nextSettings) {
+    mergeSettings(nextSettings);
     await applyConfiguredRoots();
     await updateConfigWatchers();
     resetAutoCompleteCache();
   }
 });
 
-connection.onRequest("unocss/reloadConfig", async () => {
+async function handleReloadConfig() {
   if (contextManager) {
     // Clear all document caches before reloading
     clearAllCache();
@@ -216,9 +223,9 @@ connection.onRequest("unocss/reloadConfig", async () => {
     return { success: true };
   }
   return { success: false };
-});
+}
 
-connection.onRequest("unocss/getMatchedCount", async (params: { uri: string }) => {
+async function handleGetMatchedCount(params: { uri: string }) {
   if (!contextManager) return { count: 0 };
 
   const doc = documents.get(params.uri);
@@ -229,11 +236,11 @@ connection.onRequest("unocss/getMatchedCount", async (params: { uri: string }) =
   const ctx = await contextManager.resolveClosestContext(code, id);
   if (!ctx) return { count: 0 };
 
-  const result = await ctx.uno.generate(code, { id, preflights: false, minify: true });
+  const result = await ctx.generator.generate(code, { id, preflights: false, minify: true });
   return { count: result.matched.size };
-});
+}
 
-connection.onRequest("unocss/getMatchedPositions", async (params: { uri: string }) => {
+async function handleGetMatchedPositions(params: { uri: string }) {
   if (!contextManager) return { positions: [] };
 
   const doc = documents.get(params.uri);
@@ -253,7 +260,7 @@ connection.onRequest("unocss/getMatchedPositions", async (params: { uri: string 
   if (!isTarget) return { positions: [] };
 
   try {
-    const positions = await getMatchedPositionsFromDoc(ctx.uno, code, id, settings.strictAnnotationMatch);
+    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
 
     return {
       positions: positions.map(([start, end, className]) => ({
@@ -265,7 +272,16 @@ connection.onRequest("unocss/getMatchedPositions", async (params: { uri: string 
   } catch {
     return { positions: [] };
   }
-});
+}
+
+// Custom requests are exposed under the `teacss/*` namespace, with `unocss/*`
+// kept as aliases for clients written against the UnoCSS protocol.
+connection.onRequest("teacss/reloadConfig", handleReloadConfig);
+connection.onRequest("unocss/reloadConfig", handleReloadConfig);
+connection.onRequest("teacss/getMatchedCount", handleGetMatchedCount);
+connection.onRequest("unocss/getMatchedCount", handleGetMatchedCount);
+connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
+connection.onRequest("unocss/getMatchedPositions", handleGetMatchedPositions);
 
 documents.onDidChangeContent((change) => {
   clearDocumentCache(uriToFsPath(change.document.uri));
