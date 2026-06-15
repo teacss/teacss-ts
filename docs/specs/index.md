@@ -65,6 +65,7 @@ Critical path: **`v00.02` `@` condition axis** is the spine; **`v01.20` Recipe f
 | [v05.1](v05.1-inline-vocab-table.md) | Inline vocab table on the demo page; drop addon-docs/MDX (supersedes v04.1 page model) | P3 | stories | v04.1 | S | L |
 | [v06.1](v06.1-property-page-split.md) | Split each category into a demo page + one table page per CSS property (teasim-style) | P3 | stories | v05.1 | M | M |
 | [v08.1](v08.1-full-test-coverage.md) | Tests for the 6 untested packages + a gate that fails on test-less packages | P1 | all | v08 | M | M |
+| [v09.1](v09.1-language-service.md) | Extract @teacss/language-service (framework-agnostic intelligence); language-server becomes a thin LSP adapter | P1 | language-service, language-server | v09 | L | M |
 
 > `v00.27` / `v00.28` are implementation gaps found in the 2026-05 review (not language defects; see each file).
 
