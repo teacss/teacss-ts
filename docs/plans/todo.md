@@ -6,7 +6,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
 
 ## Phase 1 — Pure unit slices
 
-- [ ] **1.1 config** — `packages/config/src/load-config.test.ts`
+- [x] **1.1 config** — `packages/config/src/load-config.test.ts`
   - Acceptance: writes a temp dir with `teacss.config.mjs` (`export default {}`); `loadConfig(dir)` returns a config merged with `defaults` and non-empty `sources`. Second case: `createRecoveryConfigLoader()` returns the last good config when a later load throws (broken config file).
   - Verify: `bun test packages/config` green; `bunx tsc -p tsconfig.json --noEmit`.
   - Files: `packages/config/src/load-config.test.ts`. Deps: none.
