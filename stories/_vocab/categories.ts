@@ -6,10 +6,10 @@
 // presetStandard, and writes the emitted CSS grouped by `property` — one
 // reference page per property. Groups sharing a `property` merge into one page.
 
-import * as c from "../../packages/preset-standard/src/constants";
-import { animation } from "../../packages/preset-standard/src/themes/animation";
-import { colors } from "../../packages/preset-standard/src/themes/colors";
-import { spacing } from "../../packages/preset-standard/src/themes/spacing";
+import * as c from "../../packages-presets/preset-standard/src/constants";
+import { animation } from "../../packages-presets/preset-standard/src/themes/animation";
+import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
+import { spacing } from "../../packages-presets/preset-standard/src/themes/spacing";
 
 export type VocabGroup = {
   /** Page name for this group — the CSS property (e.g. "width", "min-width"). */

@@ -17,7 +17,7 @@ Operational detail kept out of `AGENTS.md`. How to edit the docs and verify a ch
 Run the narrowest useful set for what you touched:
 
 - **Behavior changes:** `bun test`, then `bun run test:rules` for preset-standard rules; `bun run build` and `bun run typecheck` when types or build wiring change.
-- **Every package has tests:** `bun test` first runs `scripts/check-tests.mjs`, which fails if any `packages/*` package has no `*.test.ts`. A new package must ship with at least one behavioral test. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
+- **Every package has tests:** `bun test` first runs `scripts/check-tests.mjs`, which fails if any workspace package (`packages-engine/*`, `packages-presets/*`, `packages-integrations/*`) has no `*.test.ts`. A new package must ship with at least one behavioral test. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Rule/preset changes:** add or update targeted tests near the code; compute real expected output (hashes, matched positions, generated CSS) rather than guessing.
 - **Docs-only changes:** confirm every relative `.md` link resolves (resolve `./` against the file's own directory), and that each indexed folder's `index.md` lists exactly its files.
 

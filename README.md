@@ -47,31 +47,50 @@ The design boundary is:
 
 ## Workspace Packages
 
+Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism),
+`packages-presets/*` (vocabulary), and `packages-integrations/*` (tooling).
+
+**`packages-engine/`** — the mechanism and shared infrastructure:
+
 | Package | Role |
 | --- | --- |
 | `@teacss/core` | Framework-agnostic parser, generator, condition resolver pipeline, layers, shortcuts, recipes, and config primitives. |
+| `@teacss/shared` | Internal shared utilities used by other packages. |
+| `@teacss/rule-helpers` | Helpers for authoring preset rules. |
+| `@teacss/config` | Shared config loading support. |
+| `@teacss/autocomplete` | Suggestion engine. |
+
+**`packages-presets/`** — the vocabulary:
+
+| Package | Role |
+| --- | --- |
 | `@teacss/preset-standard` | Standard utility vocabulary, theme, palette, condition resolvers, and dark-mode behavior. |
+| `@teacss/preset-icons` | Pure-CSS icon utilities. |
+
+**`packages-integrations/`** — tooling and how TeaCSS plugs into build pipelines and editors:
+
+| Package | Role |
+| --- | --- |
 | `@teacss/cli` | `teacss` command for scanning source files and generating CSS. |
 | `@teacss/postcss` | PostCSS integration for TeaCSS. |
 | `@teacss/vite` | Vite plugin (global mode) for TeaCSS. |
 | `@teacss/astro` | Astro integration for TeaCSS. |
-| `@teacss/config` | Shared config loading support. |
 | `@teacss/directives` | Source transformer support for TeaCSS directives. |
 | `@teacss/language-service` | Transport-agnostic editor intelligence (semantic tokens, completion, hover, colors). |
 | `@teacss/language-server` | LSP adapter over `@teacss/language-service`. |
-| `@teacss/autocomplete` | Autocomplete support. |
-| `@teacss/rule-helpers`, `@teacss/shared` | Internal and shared helpers used by other packages. |
+| `teacss` (`packages-integrations/vscode`) | VS Code extension (bundles the language server). |
 
 ## Current Public Surface
 
-The root workspace is private. Publishable package metadata lives under `packages/*`.
+The root workspace is private. Publishable package metadata lives under the
+`packages-engine/*`, `packages-presets/*`, and `packages-integrations/*` groups.
 
 Use package-level READMEs for user-facing API details:
 
-- [`packages/core/README.md`](./packages/core/README.md)
-- [`packages/preset-standard/README.md`](./packages/preset-standard/README.md)
-- [`packages/cli/README.md`](./packages/cli/README.md)
-- [`packages/postcss/README.md`](./packages/postcss/README.md)
+- [`packages-engine/core/README.md`](./packages-engine/core/README.md)
+- [`packages-presets/preset-standard/README.md`](./packages-presets/preset-standard/README.md)
+- [`packages-integrations/cli/README.md`](./packages-integrations/cli/README.md)
+- [`packages-integrations/postcss/README.md`](./packages-integrations/postcss/README.md)
 
 ## Commands
 
@@ -81,7 +100,7 @@ Use package-level READMEs for user-facing API details:
 | `bun run docs:build` | Builds the static Storybook gallery into `storybook-static/`. |
 | `bun run build` | Builds all workspace packages. |
 | `bun test` | Runs the workspace test suite. |
-| `bun run test:rules` | Runs the `packages/preset-standard` rule tests. |
+| `bun run test:rules` | Runs the `packages-presets/preset-standard` rule tests. |
 | `bun run typecheck` | Runs TypeScript type checking from the workspace root. |
 | `bun run release` | Runs the standard Nx release flow for the workspace. |
 
