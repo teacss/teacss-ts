@@ -51,7 +51,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
 
 ## Phase 4 — Gate + docs
 
-- [ ] **4.1 gate** — `scripts/check-tests.mjs` + root `package.json`
+- [x] **4.1 gate** — `scripts/check-tests.mjs` + root `package.json`
   - Acceptance: scans every `packages/*` dir; exits 1 listing any package with no `*.test.ts` under `src/`/`tests/`; exits 0 when all have ≥1. Root `test` script becomes `node scripts/check-tests.mjs && bun test`.
   - Verify: `node scripts/check-tests.mjs` exits 0 now (all 12 covered); temporarily renaming one test → exit 1 naming that package; `bun test` runs gate then suite.
   - Files: `scripts/check-tests.mjs`, `package.json`. Deps: 1.1–3.2. Scope: **S** (2 files).

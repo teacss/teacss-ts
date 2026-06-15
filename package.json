@@ -15,7 +15,7 @@
     "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "docs:build": "node scripts/build-docs.mjs",
-    "test": "bun test",
+    "test": "node scripts/check-tests.mjs && bun test",
     "test:rules": "bun test packages/preset-standard"
   },
   "workspaces": [
