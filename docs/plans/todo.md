@@ -21,7 +21,7 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
 
 ## Phase 2 — integration coverage
 
-- [ ] **2.1 preset-icons bg-mode + options** — `packages/preset-icons/src/preset-icons.test.ts`
+- [x] **2.1 preset-icons bg-mode + options** — `packages/preset-icons/src/preset-icons.test.ts`
   - Acceptance: a non-`currentColor` SVG resolves in **bg mode** (`background-image`/`background`); a `scale`/`prefix` option is honored (e.g. custom `prefix`). Offline (inline collection).
   - Verify: `bun test packages/preset-icons` green; `tsc` clean.
 
