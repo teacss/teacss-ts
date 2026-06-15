@@ -3,17 +3,17 @@ import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
+import type { TextDocument } from "vscode-languageserver-textdocument";
 import type { ColorInformation, ColorPresentation, CompletionItem, CompletionList, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
 import { CompletionItemKind } from "vscode-languageserver-types";
-import type { TextDocument } from "vscode-languageserver-textdocument";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
-import { type MatchedPosition, type ServerSettings, defaultSettings, type UnoContext } from "./settings";
+import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoContext } from "./settings";
 import { getColorString, parseColorToRGBA } from "./utils/color";
 import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
 import { isVueWithPug, shouldProvideAutocomplete } from "./utils/position";
-import { type SegmentClassifier, getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
+import { getTokenSegments, type SegmentClassifier, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
 
 /**
  * Marker modifier carried by *every* TeaCSS token. It lets editors color TeaCSS
