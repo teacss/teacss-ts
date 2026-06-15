@@ -25,8 +25,8 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
   - Acceptance: a non-`currentColor` SVG resolves in **bg mode** (`background-image`/`background`); a `scale`/`prefix` option is honored (e.g. custom `prefix`). Offline (inline collection).
   - Verify: `bun test packages/preset-icons` green; `tsc` clean.
 
-- [ ] **2.2 framework-config discovery e2e** — ⚠️ BLOCKED (needs decision)
-  - **Finding:** probed — with only a `vite.config` embedding `teacss({ theme… })`, the embedded config is NOT extracted (`unconfig` `sourcePluginFactory` doesn't pull the `teacss()` options out of the vite plugins array). Framework-config discovery is genuinely non-functional, not just untested. This is a feature fix (non-trivial), not a test addition → deferred for a decision: fix it, or drop framework-config discovery and standardize on `teacss.config`.
+- [x] **2.2 framework-config discovery** — `packages/language-server/tests/framework-config.test.ts`
+  - **Resolved:** discovery is **not** broken — the earlier "broken" probe was a test-env artifact (this repo's root `teacss.config.ts` is found via unconfig's upward search, masking the fixture's `vite.config`). Isolated, `sourcePluginFactory` correctly extracts the embedded `teacss({ theme… })` options (rewriting the import to a capturing stub, so `@teacss/vite` need not even resolve). Added a committed-fixture regression test proving extraction works. No code change needed.
 
 ### Checkpoint B
 - [ ] `bun test` green; preset-icons bg-mode + framework discovery pass; `tsc` clean.
