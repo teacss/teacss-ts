@@ -1,6 +1,8 @@
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import type { ServerSettings } from "@teacss/language-service";
+import { clearAllCache, clearDocumentCache, defaultSettings, getMatchedPositionsFromDoc, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService } from "@teacss/language-service";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
 import type { Disposable } from "vscode-languageserver/node";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
@@ -10,9 +12,6 @@ import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens } from "./capabilities/semanticTokens";
-import { clearAllCache, clearDocumentCache, getMatchedPositionsFromDoc, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService } from "@teacss/language-service";
-import type { ServerSettings } from "@teacss/language-service";
-import { defaultSettings } from "@teacss/language-service";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
