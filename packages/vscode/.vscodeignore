@@ -1,0 +1,9 @@
+.vscode/**
+src/**
+node_modules/**
+scripts/**
+tsconfig.json
+tsdown.config.mts
+**/*.map
+**/*.ts
+*.vsix
