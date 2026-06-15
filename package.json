@@ -38,6 +38,7 @@
     "colorette": "^2.0.20",
     "consola": "^3.4.2",
     "fzf": "^0.5.2",
+    "jiti": "^2.6.1",
     "lru-cache": "^11.3.2",
     "magic-string": "^0.30.21",
     "ofetch": "^1.5.1",

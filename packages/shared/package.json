@@ -26,6 +26,7 @@
   "dependencies": {
     "@jridgewell/remapping": "catalog:",
     "chokidar": "catalog:",
+    "jiti": "catalog:",
     "pathe": "catalog:",
     "tinyglobby": "catalog:",
     "magic-string": "catalog:",
@@ -39,7 +40,6 @@
     "colorette": "2.0.20",
     "consola": "3.4.2",
     "defu": "6.1.7",
-    "jiti": "2.6.1",
     "quansync": "1.0.0",
     "unconfig": "7.5.0",
     "unconfig-core": "7.5.0"

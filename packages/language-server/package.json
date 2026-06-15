@@ -33,6 +33,7 @@
   },
   "dependencies": {
     "@colordx/core": "catalog:",
+    "jiti": "catalog:",
     "prettier": "catalog:",
     "unconfig": "catalog:",
     "vscode-languageserver": "catalog:",
