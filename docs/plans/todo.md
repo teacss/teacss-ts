@@ -36,7 +36,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
 
 ## Phase 3 — Built-artifact smokes (build-or-skip)
 
-- [ ] **3.1 cli** — `packages/cli/src/cli.test.ts`
+- [x] **3.1 cli** — `packages/cli/src/cli.test.ts`
   - Acceptance: if `packages/cli/bin/teacss.mjs` exists, spawn `node bin/teacss.mjs --help` → exit 0 + usage text; and a generate run over a temp source file emits CSS. If the bin is missing, `it.skip` with a "run `bun run build` first" message.
   - Verify: `bun run build` then `bun test packages/cli` exercises (not skips); bare `bun test packages/cli` skips cleanly; `tsc` clean.
   - Files: `packages/cli/src/cli.test.ts`. Deps: none (build-or-skip).
