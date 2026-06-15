@@ -11,7 +11,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
   - Verify: `bun test packages/config` green; `bunx tsc -p tsconfig.json --noEmit`.
   - Files: `packages/config/src/load-config.test.ts`. Deps: none.
 
-- [ ] **1.2 directives** — `packages/directives/src/transform.test.ts`
+- [x] **1.2 directives** — `packages/directives/src/transform.test.ts`
   - Acceptance: `transformDirectives(new MagicString(".btn{ @apply p:4 bg:red-06; }"), gen, {}, "f.css")` yields `padding:`+`background-color:`; a `@screen md { … }` case emits `@media` with the `md` breakpoint width; a `theme()` or `icon()` function call resolves to a value. (`gen` = `createGenerator({ presets: [presetStandard()] })`.)
   - Verify: `bun test packages/directives` green; `tsc` clean.
   - Files: `packages/directives/src/transform.test.ts`. Deps: none.

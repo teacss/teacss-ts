@@ -20,8 +20,10 @@ export function handleScreen({ code, generator }: TransformerDirectivesContext, 
   }
 
   const resolveBreakpoints = () => {
-    const key = "breakpoints";
-    const breakpoints = generator.config.theme[key as keyof typeof generator.config.theme] as Record<string, string> | undefined;
+    // The standard theme key is `breakpoint` (singular); accept `breakpoints` too
+    // for configs that use the plural form.
+    const theme = generator.config.theme as Record<string, Record<string, string> | undefined>;
+    const breakpoints = theme.breakpoint ?? theme.breakpoints;
 
     return breakpoints
       ? Object.entries(breakpoints)
