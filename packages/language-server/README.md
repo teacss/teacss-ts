@@ -22,7 +22,7 @@ teacss-language-server --stdio
 ```
 
 Point your editor's LSP client at it for files in a workspace that has a
-`tea.config.ts` (or `teacss.config.ts`). Framework config files
+`teacss.config.ts`. Framework config files
 (`vite`, `svelte`, `astro`, …) are also discovered.
 
 ## Capabilities

@@ -1,5 +1,6 @@
 .vscode/**
 src/**
+demo/**
 node_modules/**
 scripts/**
 tsconfig.json

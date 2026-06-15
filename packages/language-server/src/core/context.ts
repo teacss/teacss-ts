@@ -9,8 +9,8 @@ import { sourcePluginFactory } from "unconfig/presets";
 import type { Connection } from "vscode-languageserver";
 import { isSubdir } from "../utils/position";
 
-const frameworkConfigRE = /^(?:vite|svelte|astro|iles|teacss|tea|unocss|uno)\.config/;
-const teaConfigRE = /\b(?:tea(?:css)?|uno(?:css)?)\.config\./;
+const frameworkConfigRE = /^(?:vite|svelte|astro|iles|teacss)\.config/;
+const teaConfigRE = /\bteacss\.config\./;
 const excludeFileRE = /[\\/](?:node_modules|dist|\.temp|\.cache)[\\/]/;
 
 type UnoContext = TeacssPluginContext<UserConfig<any>> | null | undefined;
@@ -243,7 +243,7 @@ export class ContextManager {
     this.log(`ℹ️ ${uno.config.presets.length} presets, ${uno.config.rulesSize} rules, ${uno.config.shortcuts.length} shortcuts, ${uno.config.variants.length} variants, ${uno.config.transformers?.length || 0} transformers loaded`);
 
     if (!sources.some((i) => teaConfigRE.test(i))) {
-      this.log("💡 To have the best IDE experience, it's recommended to move TeaCSS configuration into a standalone `tea.config.ts` file at the root of your project.");
+      this.log("💡 To have the best IDE experience, it's recommended to move TeaCSS configuration into a standalone `teacss.config.ts` file at the root of your project.");
     }
   }
 
