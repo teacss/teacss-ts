@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { definePreset, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PROPERTIES } from "@teacss/core";
-import { assertCssEquals, createTester, normalizeCss } from "../src";
+import { assertCssEquals, createTester, normalizeCss } from "./tester";
 
 describe("rule tester", () => {
   it("can create a tester from a preset", async () => {
