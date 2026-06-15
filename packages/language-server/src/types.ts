@@ -11,6 +11,7 @@ export interface ServerSettings {
   remToPxPreview: boolean;
   remToPxRatio: number;
   selectionStyle: boolean;
+  syntaxHighlight: boolean;
   strictAnnotationMatch: boolean;
   autocompleteMatchType: "prefix" | "fuzzy";
   autocompleteStrict: boolean;
@@ -28,6 +29,7 @@ export const defaultSettings: ServerSettings = {
   remToPxPreview: true,
   remToPxRatio: 16,
   selectionStyle: true,
+  syntaxHighlight: true,
   strictAnnotationMatch: false,
   autocompleteMatchType: "prefix",
   autocompleteStrict: false,

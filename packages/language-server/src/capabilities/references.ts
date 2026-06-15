@@ -17,7 +17,7 @@ export function registerReferences(connection: Connection, documents: TextDocume
     const ctx = await contextManager.resolveClosestContext(code, id);
     if (!ctx?.filter(code, id)) return null;
 
-    const positions = await getMatchedPositionsFromDoc(ctx.uno, code, id);
+    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id);
     const offset = doc.offsetAt(params.position);
     const matched = positions.find((i) => i[0] <= offset && i[1] >= offset);
 
@@ -25,8 +25,10 @@ export function registerReferences(connection: Connection, documents: TextDocume
 
     const name = matched[2];
 
-    // @ts-expect-error backward compatibility
-    const cacheMap = (ctx.uno.cache || ctx.uno._cache || new Map()) as typeof ctx.uno.cache;
+    // The generator may expose a parse cache used here for alias resolution; its
+    // exact shape is internal, so treat entries loosely.
+    // @ts-expect-error optional generator cache
+    const cacheMap = (ctx.generator.cache || ctx.generator._cache || new Map()) as Map<string, any[] | undefined>;
     const target = cacheMap.get(name);
 
     if (!target) {

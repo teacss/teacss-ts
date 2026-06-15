@@ -20,7 +20,7 @@ afterEach(async () => {
 });
 
 async function createTempWorkspace() {
-  const tempDir = await mkdtemp(path.join(os.tmpdir(), "unocss-language-server-"));
+  const tempDir = await mkdtemp(path.join(os.tmpdir(), "teacss-language-server-"));
   tempDirs.push(tempDir);
   return tempDir;
 }
@@ -40,7 +40,7 @@ it("loads configured roots outside the default workspace root", async () => {
   const sourceCode = await writeSourceFile(sourceFile);
 
   await mkdir(workspaceRoot, { recursive: true });
-  await writeFile(path.join(configuredRoot, "uno.config.mjs"), "export default {}\n");
+  await writeFile(path.join(configuredRoot, "teacss.config.mjs"), "export default {}\n");
 
   const manager = new ContextManager(workspaceRoot, connection);
   await manager.ready;
@@ -64,7 +64,7 @@ it("discovers nested config within a configured root set after initialization", 
   const sourceCode = await writeSourceFile(sourceFile);
 
   await mkdir(workspaceRoot, { recursive: true });
-  await writeFile(path.join(configDir, "uno.config.mjs"), "export default {}\n");
+  await writeFile(path.join(configDir, "teacss.config.mjs"), "export default {}\n");
 
   const manager = new ContextManager(workspaceRoot, connection);
   await manager.ready;
@@ -84,7 +84,7 @@ it("discovers nested config inside a secondary workspace folder by default", asy
   const sourceCode = await writeSourceFile(sourceFile);
 
   await mkdir(workspaceA, { recursive: true });
-  await writeFile(path.join(configDir, "uno.config.mjs"), "export default {}\n");
+  await writeFile(path.join(configDir, "teacss.config.mjs"), "export default {}\n");
 
   const manager = new ContextManager(workspaceA, connection, [workspaceA, workspaceB]);
   await manager.ready;
