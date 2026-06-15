@@ -1,8 +1,8 @@
 import type { Connection, Location, ReferenceParams, TextDocuments } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import { getMatchedPositionsFromDoc } from "../core/cache";
-import type { ContextManager } from "../core/context";
-import type { ServerSettings } from "../types";
+import { getMatchedPositionsFromDoc } from "@teacss/language-service";
+import type { ContextManager } from "@teacss/language-service";
+import type { ServerSettings } from "@teacss/language-service";
 
 export function registerReferences(connection: Connection, documents: TextDocuments<TextDocument>, getContextManager: () => ContextManager | undefined, _getSettings: () => ServerSettings) {
   connection.onReferences(async (params: ReferenceParams): Promise<Location[] | null> => {

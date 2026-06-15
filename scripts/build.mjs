@@ -18,6 +18,7 @@ const LAYERS = [
   ["@teacss/rule-helpers", "@teacss/config", "@teacss/preset-icons", "@teacss/autocomplete"],
   ["@teacss/shared"],
   ["@teacss/preset-standard", "@teacss/directives", "@teacss/cli", "@teacss/postcss", "@teacss/vite"],
+  ["@teacss/language-service"],
   ["@teacss/language-server", "@teacss/astro"],
   ["teacss"],
 ];

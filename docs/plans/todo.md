@@ -3,12 +3,12 @@
 Plan: [`plan.md`](plan.md) · Spec: [`v09.1`](../specs/v09.1-language-service.md). Behavior-preserving; keep `bun test` green per commit.
 
 ## Phase 1 — extract the transport-agnostic core
-- [ ] **1.1 scaffold package** — `packages/language-service/{package.json,tsdown.config.mts,tsconfig.json}`; deps (core/shared/preset-standard/autocomplete/@colordx/prettier/jiti + vscode-languageserver-textdocument + -protocol); wire tsconfig paths, nx release, build layer, README/AGENTS.
-- [ ] **1.2 move utils + context** — move `color.ts`, `css.ts`, `tokenSegments.ts`, `utils/position.ts`, `utils/roots.ts`, `core/cache.ts`, `core/context.ts` (logger-abstracted), `types.ts`→`settings.ts` into the service; relocate `tokenSegments`/`context`/`roots` tests. language-server imports from `@teacss/language-service` and re-exports them.
+- [x] **1.1 scaffold package** — `packages/language-service/{package.json,tsdown.config.mts,tsconfig.json}`; deps (core/shared/preset-standard/autocomplete/@colordx/prettier/jiti + vscode-languageserver-textdocument + -protocol); wire tsconfig paths, nx release, build layer, README/AGENTS.
+- [x] **1.2 move utils + context** — move `color.ts`, `css.ts`, `tokenSegments.ts`, `utils/position.ts`, `utils/roots.ts`, `core/cache.ts`, `core/context.ts` (logger-abstracted), `types.ts`→`settings.ts` into the service; relocate `tokenSegments`/`context`/`roots` tests. language-server imports from `@teacss/language-service` and re-exports them.
   - Verify: `bun test` green (relocated + server tests); `tsc` clean; `bun run build`.
 
 ### Checkpoint A
-- [ ] service builds, no `vscode-languageserver` (connection) import in it; all tests green; server smokes pass.
+- [x] service builds, no `vscode-languageserver` (connection) import in it; all tests green; server smokes pass.
 
 ## Phase 2 — the service class
 - [ ] **2.1 TeacssLanguageService** — `service.ts` + `features/*`: `getSemanticTokens`, `getCompletions`(+`resolveCompletion`), `getHover`, `getDocumentColors`, `getMatchedPositions`, `getReferences`; export `semanticTokensLegend`. Logic extracted verbatim from the current capabilities; methods take `TextDocument`/`Position`, return plain data.

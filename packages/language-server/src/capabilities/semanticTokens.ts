@@ -4,10 +4,10 @@ import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
 import type { Connection, SemanticTokens, SemanticTokensLegend, TextDocuments } from "vscode-languageserver";
 import { SemanticTokensBuilder } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import { getMatchedPositionsFromDoc } from "../core/cache";
-import type { ContextManager } from "../core/context";
-import type { ServerSettings } from "../types";
-import { getTokenSegments, type SegmentClassifier, tokenSegmentModifiers, tokenSegmentTypes } from "../utils/tokenSegments";
+import { getMatchedPositionsFromDoc } from "@teacss/language-service";
+import type { ContextManager } from "@teacss/language-service";
+import type { ServerSettings } from "@teacss/language-service";
+import { getTokenSegments, type SegmentClassifier, tokenSegmentModifiers, tokenSegmentTypes } from "@teacss/language-service";
 
 /**
  * Master-CSS-style token syntax highlighting.

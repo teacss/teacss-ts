@@ -6,12 +6,7 @@ import { ContextManager } from "../src/index";
 
 function noop() {}
 
-const connection = {
-  console: {
-    log: noop,
-    warn: noop,
-  },
-} as any;
+const logger = { log: noop, warn: noop };
 
 const tempDirs: string[] = [];
 
@@ -42,7 +37,7 @@ it("loads configured roots outside the default workspace root", async () => {
   await mkdir(workspaceRoot, { recursive: true });
   await writeFile(path.join(configuredRoot, "teacss.config.mjs"), "export default {}\n");
 
-  const manager = new ContextManager(workspaceRoot, connection);
+  const manager = new ContextManager(workspaceRoot, logger);
   await manager.ready;
 
   await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeUndefined();
@@ -66,7 +61,7 @@ it("discovers nested config within a configured root set after initialization", 
   await mkdir(workspaceRoot, { recursive: true });
   await writeFile(path.join(configDir, "teacss.config.mjs"), "export default {}\n");
 
-  const manager = new ContextManager(workspaceRoot, connection);
+  const manager = new ContextManager(workspaceRoot, logger);
   await manager.ready;
 
   await manager.setRoots([configuredRoot]);
@@ -86,7 +81,7 @@ it("discovers nested config inside a secondary workspace folder by default", asy
   await mkdir(workspaceA, { recursive: true });
   await writeFile(path.join(configDir, "teacss.config.mjs"), "export default {}\n");
 
-  const manager = new ContextManager(workspaceA, connection, [workspaceA, workspaceB]);
+  const manager = new ContextManager(workspaceA, logger, [workspaceA, workspaceB]);
   await manager.ready;
 
   await expect(manager.resolveClosestContext(sourceCode, sourceFile)).resolves.toBeTruthy();

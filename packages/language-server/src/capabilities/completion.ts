@@ -6,11 +6,11 @@ import { isCssId } from "@teacss/shared";
 import type { CompletionItem, CompletionParams, Connection, TextDocuments } from "vscode-languageserver";
 import { CompletionItemKind } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import type { ContextManager } from "../core/context";
-import type { ServerSettings } from "../types";
-import { getColorString } from "../utils/color";
-import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "../utils/css";
-import { isVueWithPug, shouldProvideAutocomplete } from "../utils/position";
+import type { ContextManager } from "@teacss/language-service";
+import type { ServerSettings } from "@teacss/language-service";
+import { getColorString } from "@teacss/language-service";
+import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "@teacss/language-service";
+import { isVueWithPug, shouldProvideAutocomplete } from "@teacss/language-service";
 
 const autoCompletes = new Map<TeacssPluginContext, TeacssAutocomplete>();
 

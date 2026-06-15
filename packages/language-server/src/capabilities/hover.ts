@@ -2,10 +2,10 @@ import { fileURLToPath } from "node:url";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
 import type { Connection, Hover, HoverParams, TextDocuments } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import { getMatchedPositionsFromDoc } from "../core/cache";
-import type { ContextManager } from "../core/context";
-import type { ServerSettings } from "../types";
-import { getPrettiedMarkdown } from "../utils/css";
+import { getMatchedPositionsFromDoc } from "@teacss/language-service";
+import type { ContextManager } from "@teacss/language-service";
+import type { ServerSettings } from "@teacss/language-service";
+import { getPrettiedMarkdown } from "@teacss/language-service";
 
 export function registerHover(connection: Connection, documents: TextDocuments<TextDocument>, getContextManager: () => ContextManager | undefined, getSettings: () => ServerSettings) {
   connection.onHover(async (params: HoverParams): Promise<Hover | null> => {

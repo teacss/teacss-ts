@@ -1,10 +1,40 @@
-export { registerSemanticTokens, semanticTokensLegend } from "./capabilities/semanticTokens";
-export { clearDocumentCache, getMatchedPositionsFromDoc } from "./core/cache";
-export { ContextManager } from "./core/context";
-export type { MatchedPosition, ServerSettings, UnoContext } from "./types";
-export { defaultSettings } from "./types";
-export { getColorString, parseColorToRGBA } from "./utils/color";
-export { addRemToPxComment, getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
-export { getMatchedPositionsFromCode, isSubdir, isVueWithPug, shouldProvideAutocomplete } from "./utils/position";
-export type { TokenSegment, TokenSegmentModifier, TokenSegmentType } from "./utils/tokenSegments";
-export { getTokenSegments, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
+// LSP capability registrars — the thin adapter layer over @teacss/language-service.
+export { registerSemanticTokens, semanticTokensLegend, TEACSS_MODIFIER } from "./capabilities/semanticTokens";
+export { registerColorProvider } from "./capabilities/colorProvider";
+export { registerCompletion, resetAutoCompleteCache } from "./capabilities/completion";
+export { registerHover } from "./capabilities/hover";
+export { registerReferences } from "./capabilities/references";
+
+// Re-export the transport-agnostic core from @teacss/language-service for
+// back-compat with consumers that imported these from @teacss/language-server.
+export {
+  addRemToPxComment,
+  clearAllCache,
+  clearDocumentCache,
+  ContextManager,
+  defaultSettings,
+  getColorString,
+  getCSS,
+  getMatchedPositionsFromCode,
+  getMatchedPositionsFromDoc,
+  getPrettiedCSS,
+  getPrettiedMarkdown,
+  getTokenSegments,
+  isSubdir,
+  isVueWithPug,
+  parseColorToRGBA,
+  resolveWorkspaceRoots,
+  shouldProvideAutocomplete,
+  tokenSegmentModifiers,
+  tokenSegmentTypes,
+} from "@teacss/language-service";
+export type {
+  ContextLogger,
+  MatchedPosition,
+  SegmentClassifier,
+  ServerSettings,
+  TokenSegment,
+  TokenSegmentModifier,
+  TokenSegmentType,
+  UnoContext,
+} from "@teacss/language-service";

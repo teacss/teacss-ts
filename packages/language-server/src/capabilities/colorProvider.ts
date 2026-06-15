@@ -2,11 +2,11 @@ import { fileURLToPath } from "node:url";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
 import type { ColorInformation, ColorPresentation, Connection, TextDocuments } from "vscode-languageserver";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import { getMatchedPositionsFromDoc } from "../core/cache";
-import type { ContextManager } from "../core/context";
-import type { ServerSettings } from "../types";
-import { getColorString, parseColorToRGBA } from "../utils/color";
-import { getCSS } from "../utils/css";
+import { getMatchedPositionsFromDoc } from "@teacss/language-service";
+import type { ContextManager } from "@teacss/language-service";
+import type { ServerSettings } from "@teacss/language-service";
+import { getColorString, parseColorToRGBA } from "@teacss/language-service";
+import { getCSS } from "@teacss/language-service";
 
 export function registerColorProvider(connection: Connection, documents: TextDocuments<TextDocument>, getContextManager: () => ContextManager | undefined, getSettings: () => ServerSettings) {
   connection.onDocumentColor(async (params: any): Promise<ColorInformation[]> => {

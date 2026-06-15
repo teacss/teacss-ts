@@ -43,6 +43,7 @@
   "devDependencies": {
     "@teacss/autocomplete": "workspace:*",
     "@teacss/core": "workspace:*",
+    "@teacss/language-service": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
     "@teacss/shared": "workspace:*"
   },

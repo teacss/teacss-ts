@@ -10,11 +10,11 @@ import { registerCompletion, resetAutoCompleteCache } from "./capabilities/compl
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
 import { registerSemanticTokens, semanticTokensLegend } from "./capabilities/semanticTokens";
-import { clearAllCache, clearDocumentCache, getMatchedPositionsFromDoc } from "./core/cache";
-import { ContextManager } from "./core/context";
-import type { ServerSettings } from "./types";
-import { defaultSettings } from "./types";
-import { resolveWorkspaceRoots } from "./utils/roots";
+import { clearAllCache, clearDocumentCache, getMatchedPositionsFromDoc } from "@teacss/language-service";
+import { ContextManager } from "@teacss/language-service";
+import type { ServerSettings } from "@teacss/language-service";
+import { defaultSettings } from "@teacss/language-service";
+import { resolveWorkspaceRoots } from "@teacss/language-service";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
@@ -80,7 +80,11 @@ function updateWorkspaceContext(rootUri: string, workspaceFolders: { uri: string
 function createContextManager() {
   if (!workspaceContext.rootPath) return;
 
-  contextManager = new ContextManager(workspaceContext.rootPath, connection, workspaceContext.folderPaths.length ? workspaceContext.folderPaths : [workspaceContext.rootPath]);
+  const logger = {
+    log: (message: string) => connection.console.log(message),
+    warn: (message: string) => connection.console.warn(message),
+  };
+  contextManager = new ContextManager(workspaceContext.rootPath, logger, workspaceContext.folderPaths.length ? workspaceContext.folderPaths : [workspaceContext.rootPath]);
 
   contextManager.events.on("contextReload", (ctx) => {
     resetAutoCompleteCache(ctx);
