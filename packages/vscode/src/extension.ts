@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { type ExtensionContext, type OutputChannel, type StatusBarItem, StatusBarAlignment, commands, window, workspace } from "vscode";
+import { commands, type ExtensionContext, type OutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
 import { LanguageClient, type LanguageClientOptions, type ServerOptions, TransportKind } from "vscode-languageclient/node";
 
 /**
@@ -41,7 +41,7 @@ export async function activate(context: ExtensionContext): Promise<void> {
   await startClient(context);
 }
 
-async function startClient(context: ExtensionContext): Promise<void> {
+async function startClient(_context: ExtensionContext): Promise<void> {
   // The server is bundled next to this file as `dist/server.mjs`, so the packaged
   // extension is self-contained — nothing needs to be installed in the project.
   const serverModule = join(dirname(fileURLToPath(import.meta.url)), "server.mjs");
