@@ -1,10 +1,9 @@
+import { expect, it } from "bun:test";
 import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { pathToFileURL } from "node:url";
-import { expect, it } from "bun:test";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 // Bundled server; the smoke exercises the shipped artifact. Run `bun run build`.
 const server = join(dirname(fileURLToPath(import.meta.url)), "..", "dist", "server.mjs");
@@ -33,7 +32,10 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
       while (true) {
         const i = buf.indexOf("\r\n\r\n");
         if (i < 0) break;
-        const m = buf.slice(0, i).toString("ascii").match(/Content-Length: (\d+)/);
+        const m = buf
+          .slice(0, i)
+          .toString("ascii")
+          .match(/Content-Length: (\d+)/);
         if (!m) {
           buf = buf.slice(i + 4);
           continue;

@@ -45,3 +45,7 @@ uploads/
 .idea/
 *.swp
 webstorm.config.js
+
+
+# language-service test scratch workspaces
+packages/language-service/tests/.tmp/

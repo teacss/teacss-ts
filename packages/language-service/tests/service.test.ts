@@ -1,0 +1,98 @@
+import { afterEach, expect, it } from "bun:test";
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { TextDocument } from "vscode-languageserver-textdocument";
+import { defaultSettings, TeacssLanguageService } from "../src/index";
+
+function noop() {}
+const logger = { log: noop, warn: noop };
+
+const tempDirs: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(tempDirs.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
+});
+
+// Build the temp workspace *inside* the repo tree so the generated config can
+// resolve `@teacss/preset-standard` via the hoisted node_modules (paths under
+// node_modules are excluded from extraction, so the workspace can't live there).
+async function createWorkspace(settings = defaultSettings) {
+  const base = path.join(import.meta.dir, ".tmp");
+  await mkdir(base, { recursive: true });
+  const root = await mkdtemp(path.join(base, "svc-"));
+  tempDirs.push(root);
+
+  await writeFile(path.join(root, "teacss.config.ts"), 'import { defineConfig, presetStandard } from "@teacss/preset-standard";\nexport default defineConfig({ presets: [presetStandard()] });\n');
+
+  const service = new TeacssLanguageService({ rootPath: root, logger, getSettings: () => settings });
+  await service.ready;
+  return { root, service };
+}
+
+function makeDoc(root: string, code: string) {
+  const uri = `file://${path.join(root, "src", "App.tsx")}`;
+  return TextDocument.create(uri, "typescriptreact", 1, code);
+}
+
+it("matches TeaCSS tokens in a document", async () => {
+  const { root, service } = await createWorkspace();
+  const doc = makeDoc(root, '<div class="bg:red-06 p:4" />\n');
+
+  const positions = await service.getMatchedPositions(doc);
+  const texts = positions.map((p) => p.text);
+  expect(texts).toContain("bg:red-06");
+  expect(texts).toContain("p:4");
+});
+
+it("emits semantic tokens for confirmed tokens", async () => {
+  const { root, service } = await createWorkspace();
+  const doc = makeDoc(root, '<div class="bg:red-06" />\n');
+
+  const tokens = await service.getSemanticTokens(doc);
+  expect(tokens.data.length).toBeGreaterThan(0);
+  expect(tokens.data.length % 5).toBe(0);
+});
+
+it("returns no semantic tokens when syntax highlighting is disabled", async () => {
+  const { root, service } = await createWorkspace({ ...defaultSettings, syntaxHighlight: false });
+  const doc = makeDoc(root, '<div class="bg:red-06" />\n');
+
+  const tokens = await service.getSemanticTokens(doc);
+  expect(tokens.data).toEqual([]);
+});
+
+it("renders hover CSS for the token under the cursor", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '<div class="bg:red-06" />\n';
+  const doc = makeDoc(root, code);
+
+  const offset = code.indexOf("bg:red-06") + 2;
+  const hover = await service.getHover(doc, doc.positionAt(offset));
+  expect(hover).not.toBeNull();
+  expect(String((hover?.contents as any).value)).toContain("background");
+});
+
+it("provides document colors only when color preview is enabled", async () => {
+  const code = '<div class="bg:#3b82f6" />\n';
+
+  const off = await createWorkspace();
+  const offColors = await off.service.getDocumentColors(makeDoc(off.root, code));
+  expect(offColors).toEqual([]);
+
+  const on = await createWorkspace({ ...defaultSettings, colorPreview: true });
+  const onColors = await on.service.getDocumentColors(makeDoc(on.root, code));
+  expect(onColors.length).toBeGreaterThan(0);
+  expect(onColors[0].color).toHaveProperty("red");
+});
+
+it("suggests completions for a partial token", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '<div class="bg:red-0" />\n';
+  const doc = makeDoc(root, code);
+
+  const offset = code.indexOf("bg:red-0") + "bg:red-0".length;
+  const result = await service.getCompletions(doc, doc.positionAt(offset));
+  expect(result).not.toBeNull();
+  expect(Array.isArray(result?.items)).toBe(true);
+  expect(result?.items.length).toBeGreaterThan(0);
+});

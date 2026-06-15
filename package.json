@@ -1,5 +1,5 @@
 {
-  "name": "teacss",
+  "name": "@teacss/workspace",
   "version": "0.1.0-alpha.1",
   "license": "MIT",
   "private": true,

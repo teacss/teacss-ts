@@ -6,8 +6,15 @@ import { createNanoEvents, notNull } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { createContext, isCssId } from "@teacss/shared";
 import { sourcePluginFactory } from "unconfig/presets";
-import type { Connection } from "vscode-languageserver";
 import { isSubdir } from "../utils/position";
+
+/** Transport-agnostic logger so the context manager has no LSP dependency. */
+export interface ContextLogger {
+  log(message: string): void;
+  warn(message: string): void;
+}
+
+const noopLogger: ContextLogger = { log() {}, warn() {} };
 
 const frameworkConfigRE = /^(?:vite|svelte|astro|iles|teacss)\.config/;
 const teaConfigRE = /\bteacss\.config\./;
@@ -40,7 +47,7 @@ export class ContextManager {
 
   constructor(
     public cwd: string,
-    private connection: Connection,
+    private logger: ContextLogger = noopLogger,
     workspaceRoots: string[] = [cwd],
   ) {
     this.workspaceRoots = Array.from(new Set(workspaceRoots.length ? workspaceRoots : [cwd]));
@@ -48,11 +55,11 @@ export class ContextManager {
   }
 
   private log(message: string) {
-    this.connection.console.log(message);
+    this.logger.log(message);
   }
 
   private warn(message: string) {
-    this.connection.console.warn(message);
+    this.logger.warn(message);
   }
 
   isTarget(id: string) {

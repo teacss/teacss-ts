@@ -1,37 +1,45 @@
-# Plan · Remaining Hardening (post-v08.1)
+# Plan · Language Service Extraction (v09.1)
 
-Builds on [v08.1 full test coverage](../specs/v08.1-full-test-coverage.md). The real bugs are fixed (`@screen`, `icon()`, jiti standalone, cli `@iconify`, framework targetModules). What remains is **deeper coverage of paths the per-package gate doesn't reach**, one **integration verification**, and one **non-code finding**. Tasks in [`todo.md`](todo.md).
+Spec: [`v09.1`](../specs/v09.1-language-service.md). Behavior-preserving extraction of `@teacss/language-service` from `@teacss/language-server`. Tasks in [`todo.md`](todo.md).
 
 ## Overview
 
-Each package has ≥1 test (the gate), but several real code paths are still unexercised. This plan closes them, ordered cheap→hard, each a vertical slice with its own commit.
-
-## Findings already established
-
-- **Cloudflare Pages red-X is NOT a code issue.** `bun run docs:build` passes locally (storybook builds clean, exit 0). The failure is in the Cloudflare dashboard build config (build command / env / node version) — not fixable from the repo. → documented, flagged for dashboard owner; no code task.
+Move the transport-agnostic intelligence into a new package, expose it as a `TeacssLanguageService` class, and reduce the language server to a thin LSP adapter. The existing tests (context/roots/tokenSegments/server smokes) are the safety net — keep them green at every commit.
 
 ## Architecture decisions
 
-- These are independent test slices (plus one possible small fix in framework-config discovery) — order by cost and risk, keep `bun test` green per task.
-- `cli`/`vscode`/standalone-server style **build-or-skip** continues for any test that targets a built artifact.
-- No new runtime deps; offline fixtures (inline collections, temp dirs, `content.inline`).
+- **Class API** (`TeacssLanguageService`), holding the `ContextManager`; feature methods take `TextDocument`(+`Position`) and return plain data.
+- **No `vscode-languageserver` (connection) in the service** — only `-textdocument` (document) and `-protocol` (types).
+- **`ContextManager` logger-abstracted**: takes `{ log, warn }`; the server injects one backed by `connection.console`.
+- **Back-compat**: `@teacss/language-server`'s `index.ts` re-exports the moved symbols.
+- Each slice keeps `bun test` green (the moved tests move *with* the code).
+
+## Dependency / order
+
+```
+service scaffold + moved utils/context (tests move too)
+  → TeacssLanguageService class + feature methods (+ service tests)
+    → language-server capabilities rewritten as adapters over the service
+      → wiring (build/tsconfig/nx/docs) + full verify
+```
 
 ## Phases
 
-- **Phase 1 — cheap coverage**: postcss filesystem scan, vite build-mode, astro inject-plugin hooks.
-- **Phase 2 — integration**: preset-icons bg-mode + options; framework-config discovery e2e (verify + fix if broken).
-- **Phase 3 — harder / external**: vscode `extension.ts` client coverage; Cloudflare write-up.
+- **Phase 1 — extract the transport-agnostic core**: new package; move color/css/tokenSegments/position/roots/cache/context(+logger)/settings; relocate their tests; language-server imports + re-exports from the service. Green.
+- **Phase 2 — the service class**: `TeacssLanguageService` with `getSemanticTokens`/`getCompletions`(+resolve)/`getHover`/`getDocumentColors`/`getMatchedPositions`/`getReferences` + `semanticTokensLegend`, extracting logic out of the capabilities; add service feature tests.
+- **Phase 3 — thin server**: rewrite `capabilities/*.ts` as adapters; `server.ts` builds one service; custom requests delegate.
+- **Phase 4 — wire + verify**: build order, tsconfig paths, nx release, README/AGENTS; full green + smokes.
 
 ## Risks and mitigations
 
 | Risk | Impact | Mitigation |
 | --- | --- | --- |
-| Framework-config e2e can't resolve `@teacss/vite` from a temp dir | Med | Put the fixture where `@teacss/vite` is symlinked (e.g. under `packages/astro`, which deps it) or add it as a devDep of the test's package |
-| `vscode/extension.ts` imports `vscode` (no host in tests) | Med | Unit-test pure logic by mocking the `vscode` module (a local stub), assert client wiring; keep the bundled-server smoke as the integration check |
-| vite build-mode test needs Rollup `generateBundle` semantics | Low | Call the hook directly with a fake bundle object containing the placeholder; assert replacement |
-| preset-icons node/CDN loaders need network or installed sets | Low | Cover offline behavior only (bg-mode via non-currentColor svg, `scale`/`prefix` options); leave network paths out (documented) |
+| Behavior drift in a capability | High | Extract logic verbatim into a feature fn; server adapter only reshapes; rely on existing smokes + add service tests |
+| `ContextManager` logger coupling to `Connection` | Med | Inject `{ log, warn }`; server passes `connection.console`-backed logger |
+| Build-order/dts: server needs service dist | Med | service in an earlier build layer than language-server; server externalizes+depends on it |
+| jiti externalization must carry over | Med | service externalizes jiti + declares it (as shared/server already do); vscode keeps copying jiti |
+| Moved tests double-run or break gate | Low | move (not copy) tests; keep ≥1 test in language-server (server smokes) |
 
 ## Open questions
 
-- Is full framework-config discovery (config embedded in `vite.config`) a supported, documented feature, or best-effort? (Phase 2.2 will state what it verifies.)
-- Should the Cloudflare build be moved into a committed config (e.g. a `wrangler`/pages file or a GH Action) so it's reproducible/code-reviewable? (Out of scope here; raise with dashboard owner.)
+Resolved in the spec (class API, full ContextManager move, server re-exports, textdocument doc type). A web/Monaco consumer remains future work (out of scope).

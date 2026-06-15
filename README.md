@@ -57,7 +57,8 @@ The design boundary is:
 | `@teacss/astro` | Astro integration for TeaCSS. |
 | `@teacss/config` | Shared config loading support. |
 | `@teacss/directives` | Source transformer support for TeaCSS directives. |
-| `@teacss/language-server` | Language tooling foundation. |
+| `@teacss/language-service` | Transport-agnostic editor intelligence (semantic tokens, completion, hover, colors). |
+| `@teacss/language-server` | LSP adapter over `@teacss/language-service`. |
 | `@teacss/autocomplete` | Autocomplete support. |
 | `@teacss/rule-helpers`, `@teacss/shared` | Internal and shared helpers used by other packages. |
 

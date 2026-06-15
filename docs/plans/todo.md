@@ -1,47 +1,32 @@
-# Todo · Remaining Hardening (post-v08.1)
+# Todo · Language Service Extraction (v09.1)
 
-Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` clean + own commit).
+Plan: [`plan.md`](plan.md) · Spec: [`v09.1`](../specs/v09.1-language-service.md). Behavior-preserving; keep `bun test` green per commit.
 
-## Phase 1 — cheap coverage
-
-- [x] **1.1 postcss filesystem scan** — `packages/postcss/src/postcss.test.ts`
-  - Acceptance: a fixture temp dir with a source file (e.g. `index.html` using `bg:red-06`) + a CSS with `@teacss;`; run `teacss({ cwd })` so the plugin scans the filesystem glob (not just `content.inline`) and injects that file's utilities.
-  - Verify: `bun test packages/postcss` green; `tsc` clean.
-
-- [x] **1.2 vite build-mode** — `packages/vite/src/vite.test.ts`
-  - Acceptance: with `command: "build"`, `load(entry)` returns the build placeholder; calling `generateBundle` with a fake asset containing the placeholder replaces it with generated CSS (after a `transform` scanned a utility).
-  - Verify: `bun test packages/vite` green; `tsc` clean.
-
-- [x] **1.3 astro inject-plugin hooks** — `packages/astro/src/astro.test.ts`
-  - Acceptance: drive the `teacss:astro` plugin's `resolveId`/`load` (via the api context) — `load(INJECT_ID)` returns the injected import(s); `injectEntry: false` yields no injection.
-  - Verify: `bun test packages/astro` green; `tsc` clean.
+## Phase 1 — extract the transport-agnostic core
+- [x] **1.1 scaffold package** — `packages/language-service/{package.json,tsdown.config.mts,tsconfig.json}`; deps (core/shared/preset-standard/autocomplete/@colordx/prettier/jiti + vscode-languageserver-textdocument + -protocol); wire tsconfig paths, nx release, build layer, README/AGENTS.
+- [x] **1.2 move utils + context** — move `color.ts`, `css.ts`, `tokenSegments.ts`, `utils/position.ts`, `utils/roots.ts`, `core/cache.ts`, `core/context.ts` (logger-abstracted), `types.ts`→`settings.ts` into the service; relocate `tokenSegments`/`context`/`roots` tests. language-server imports from `@teacss/language-service` and re-exports them.
+  - Verify: `bun test` green (relocated + server tests); `tsc` clean; `bun run build`.
 
 ### Checkpoint A
-- [ ] `bun test` green; postcss/vite/astro new cases pass; `tsc` clean.
+- [x] service builds, no `vscode-languageserver` (connection) import in it; all tests green; server smokes pass.
 
-## Phase 2 — integration coverage
-
-- [x] **2.1 preset-icons bg-mode + options** — `packages/preset-icons/src/preset-icons.test.ts`
-  - Acceptance: a non-`currentColor` SVG resolves in **bg mode** (`background-image`/`background`); a `scale`/`prefix` option is honored (e.g. custom `prefix`). Offline (inline collection).
-  - Verify: `bun test packages/preset-icons` green; `tsc` clean.
-
-- [x] **2.2 framework-config discovery** — `packages/language-server/tests/framework-config.test.ts`
-  - **Resolved:** discovery is **not** broken — the earlier "broken" probe was a test-env artifact (this repo's root `teacss.config.ts` is found via unconfig's upward search, masking the fixture's `vite.config`). Isolated, `sourcePluginFactory` correctly extracts the embedded `teacss({ theme… })` options (rewriting the import to a capturing stub, so `@teacss/vite` need not even resolve). Added a committed-fixture regression test proving extraction works. No code change needed.
+## Phase 2 — the service class
+- [x] **2.1 TeacssLanguageService** — `service.ts` + `features/*`: `getSemanticTokens`, `getCompletions`(+`resolveCompletion`), `getHover`, `getDocumentColors`, `getMatchedPositions`, `getReferences`; export `semanticTokensLegend`. Logic extracted verbatim from the current capabilities; methods take `TextDocument`/`Position`, return plain data.
+- [x] **2.2 service tests** — behavioral tests over `TextDocument.create(...)`: tokens emitted, completion suggestions, hover CSS, colors, matched positions.
+  - Verify: `bun test packages/language-service` green; `tsc` clean.
 
 ### Checkpoint B
-- [ ] `bun test` green; preset-icons bg-mode + framework discovery pass; `tsc` clean.
+- [x] service class covers all features with tests; `tsc` clean.
 
-## Phase 3 — harder / external
+## Phase 3 — thin server
+- [x] **3.1 capability adapters** — rewrite `capabilities/{semanticTokens,completion,hover,colorProvider,references}.ts` to call the service and map to LSP shapes; `server.ts` constructs one `TeacssLanguageService`; custom `teacss/*` requests delegate.
+  - Verify: `bun test packages/language-server` green; bundled + standalone smokes pass; `tsc` clean.
 
-- [x] **3.1 vscode extension client coverage** — `packages/vscode/src/extension.test.ts`
-  - Acceptance: unit-test `extension.ts` wiring by mocking the `vscode` module — `activate` registers the `teacss.reload`/`teacss.restart` commands, creates the status bar/output channel, and starts the client against the bundled `server.mjs` path. Keep the existing bundled-server protocol smoke as the integration check.
-  - Verify: `bun test packages/vscode` green; `tsc` clean.
+### Checkpoint C
+- [x] capabilities are adapter-only (no duplicated feature logic); server tests + smokes green.
 
-- [x] **3.2 Cloudflare Pages write-up** — docs only
-  - Acceptance: record in `docs/operations/maintaining.md` that `docs:build` is green locally and the Cloudflare red-X is a dashboard build-config issue (not code); suggest committing the build command (wrangler/pages file or GH Action) so it's reviewable. No code fix.
-  - Verify: link/section reads correctly.
+## Phase 4 — wire + verify
+- [x] **4.1 docs + final** — README package table, AGENTS package list; confirm build order; `bun run build` + `bun test` + `tsc` all green; bundled & standalone server smokes pass.
 
-### Checkpoint C — Complete
-- [ ] `bun run build` then `bun test` green, 0 fail, gate intact.
-- [ ] `bunx tsc -p tsconfig.json --noEmit` clean.
-- [ ] All reachable paths above covered; Cloudflare finding documented.
+### Checkpoint D — Complete
+- [x] `grep` finds no connection import in the service; gate intact; full green.

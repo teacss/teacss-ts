@@ -1,20 +1,16 @@
 import path from "node:path";
 import process from "node:process";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
+import { pathToFileURL } from "node:url";
+import type { ServerSettings } from "@teacss/language-service";
+import { clearAllCache, clearDocumentCache, defaultSettings, resolveWorkspaceRoots, semanticTokensLegend, TeacssLanguageService, uriToFsPath } from "@teacss/language-service";
 import type { Disposable } from "vscode-languageserver/node";
 import { createConnection, DidChangeWatchedFilesNotification, ProposedFeatures, TextDocumentSyncKind, TextDocuments, WatchKind } from "vscode-languageserver/node";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { registerColorProvider } from "./capabilities/colorProvider";
-import { registerCompletion, resetAutoCompleteCache } from "./capabilities/completion";
+import { registerCompletion } from "./capabilities/completion";
 import { registerHover } from "./capabilities/hover";
 import { registerReferences } from "./capabilities/references";
-import { registerSemanticTokens, semanticTokensLegend } from "./capabilities/semanticTokens";
-import { clearAllCache, clearDocumentCache, getMatchedPositionsFromDoc } from "./core/cache";
-import { ContextManager } from "./core/context";
-import type { ServerSettings } from "./types";
-import { defaultSettings } from "./types";
-import { resolveWorkspaceRoots } from "./utils/roots";
+import { registerSemanticTokens } from "./capabilities/semanticTokens";
 
 const connection = createConnection(ProposedFeatures.all);
 const documents = new TextDocuments(TextDocument);
@@ -39,7 +35,7 @@ interface WorkspaceContextState {
 }
 
 let settings: ServerSettings = { ...defaultSettings };
-let contextManager: ContextManager;
+let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let serverInitialized = false;
 let watcherDisposable: Disposable | undefined;
@@ -66,9 +62,9 @@ function resolveConfiguredRoots(root: string | string[] | undefined): string[] {
 }
 
 async function applyConfiguredRoots() {
-  if (!contextManager) return;
+  if (!service) return;
 
-  await contextManager.setRoots(resolveConfiguredRoots(settings.root));
+  await service.contextManager.setRoots(resolveConfiguredRoots(settings.root));
 }
 
 function updateWorkspaceContext(rootUri: string, workspaceFolders: { uri: string }[] | null | undefined, initializationOptions: WorkspaceInitializationOptions | undefined) {
@@ -77,32 +73,34 @@ function updateWorkspaceContext(rootUri: string, workspaceFolders: { uri: string
   workspaceContext.folderPaths = initializationOptions?.workspaceFolderPaths || workspaceFolders?.map((folder) => uriToFsPath(folder.uri)) || [];
 }
 
-function createContextManager() {
+function createService() {
   if (!workspaceContext.rootPath) return;
 
-  contextManager = new ContextManager(workspaceContext.rootPath, connection, workspaceContext.folderPaths.length ? workspaceContext.folderPaths : [workspaceContext.rootPath]);
+  const logger = {
+    log: (message: string) => connection.console.log(message),
+    warn: (message: string) => connection.console.warn(message),
+  };
+  service = new TeacssLanguageService({
+    rootPath: workspaceContext.rootPath,
+    folderPaths: workspaceContext.folderPaths.length ? workspaceContext.folderPaths : [workspaceContext.rootPath],
+    logger,
+    getSettings,
+  });
 
-  contextManager.events.on("contextReload", (ctx) => {
-    resetAutoCompleteCache(ctx);
-  });
-  contextManager.events.on("contextUnload", (ctx) => {
-    resetAutoCompleteCache(ctx);
-  });
-  contextManager.events.on("unload", (ctx) => {
-    resetAutoCompleteCache(ctx);
-  });
-  contextManager.events.on("contextLoaded", () => {
+  // The service self-manages autocomplete-cache invalidation; the server only
+  // needs to refresh its config-file watchers when a context (re)loads.
+  service.events.on("contextLoaded", () => {
     void updateConfigWatchers();
   });
 }
 
 async function updateConfigWatchers(): Promise<void> {
-  if (!hasWatchedFilesCapability || !serverInitialized || !contextManager) return;
+  if (!hasWatchedFilesCapability || !serverInitialized || !service) return;
 
   watcherDisposable?.dispose();
   watcherDisposable = undefined;
 
-  const sourceFiles = contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList());
+  const sourceFiles = service.contextManager.contexts.flatMap((ctx) => ctx.getConfigFileList());
 
   watcherDisposable = await connection.client.register(DidChangeWatchedFilesNotification.type, {
     watchers: sourceFiles.length
@@ -135,8 +133,8 @@ function getSettings() {
   return settings;
 }
 
-function getContextManager() {
-  return contextManager;
+function getService() {
+  return service;
 }
 
 connection.onInitialize((params) => {
@@ -148,15 +146,15 @@ connection.onInitialize((params) => {
 
   if (rootUri) {
     updateWorkspaceContext(rootUri, workspaceFolders, initializationOptions);
-    createContextManager();
+    createService();
   }
 
-  // Register all LSP capabilities
-  registerCompletion(connection, documents, getContextManager, getSettings);
-  registerHover(connection, documents, getContextManager, getSettings);
-  registerColorProvider(connection, documents, getContextManager, getSettings);
-  registerReferences(connection, documents, getContextManager, getSettings);
-  registerSemanticTokens(connection, documents, getContextManager, getSettings);
+  // Register all LSP capabilities (thin adapters over the language service).
+  registerCompletion(connection, documents, getService);
+  registerHover(connection, documents, getService);
+  registerColorProvider(connection, documents, getService);
+  registerReferences(connection, documents, getService);
+  registerSemanticTokens(connection, documents, getService);
 
   return {
     capabilities: {
@@ -181,8 +179,8 @@ connection.onInitialized(async () => {
     mergeSettings(await connection.workspace.getConfiguration("teacss"));
   } catch {}
 
-  if (contextManager) {
-    await contextManager.ready;
+  if (service) {
+    await service.ready;
     await applyConfiguredRoots();
   }
   serverInitialized = true;
@@ -195,10 +193,10 @@ let configReloadTimer: ReturnType<typeof setTimeout> | undefined;
 connection.onDidChangeWatchedFiles((_change) => {
   clearTimeout(configReloadTimer);
   configReloadTimer = setTimeout(async () => {
-    if (!contextManager) return;
+    if (!service) return;
     connection.console.log("🔄 Config file changed, reloading TeaCSS...");
     clearAllCache();
-    await contextManager.reload();
+    await service.contextManager.reload();
     connection.console.log("🔵 Reloaded.");
     await updateConfigWatchers();
   }, 500);
@@ -210,29 +208,29 @@ connection.onDidChangeConfiguration(async (change) => {
     mergeSettings(nextSettings);
     await applyConfiguredRoots();
     await updateConfigWatchers();
-    resetAutoCompleteCache();
+    service?.resetAutoCompleteCache();
   }
 });
 
 async function handleReloadConfig() {
-  if (contextManager) {
+  if (service) {
     // Clear all document caches before reloading
     clearAllCache();
-    await contextManager.reload();
+    await service.contextManager.reload();
     return { success: true };
   }
   return { success: false };
 }
 
 async function handleGetMatchedCount(params: { uri: string }) {
-  if (!contextManager) return { count: 0 };
+  if (!service) return { count: 0 };
 
   const doc = documents.get(params.uri);
   if (!doc) return { count: 0 };
 
   const id = uriToFsPath(params.uri);
   const code = doc.getText();
-  const ctx = await contextManager.resolveClosestContext(code, id);
+  const ctx = await service.contextManager.resolveClosestContext(code, id);
   if (!ctx) return { count: 0 };
 
   const result = await ctx.generator.generate(code, { id, preflights: false, minify: true });
@@ -240,37 +238,19 @@ async function handleGetMatchedCount(params: { uri: string }) {
 }
 
 async function handleGetMatchedPositions(params: { uri: string }) {
-  if (!contextManager) return { positions: [] };
+  if (!service) return { positions: [] };
 
   const doc = documents.get(params.uri);
   if (!doc) return { positions: [] };
 
-  const id = uriToFsPath(params.uri);
-  if (!contextManager.isTarget(id)) return { positions: [] };
-
-  const code = doc.getText();
-  if (!code) return { positions: [] };
-
-  const ctx = await contextManager.resolveClosestContext(code, id);
-  if (!ctx) return { positions: [] };
-
-  const isTarget = ctx.filter(code, id) || code.includes(INCLUDE_COMMENT_IDE) || contextManager.configSources.includes(id) || isCssId(id);
-
-  if (!isTarget) return { positions: [] };
-
-  try {
-    const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
-
-    return {
-      positions: positions.map(([start, end, className]) => ({
-        start: doc.positionAt(start),
-        end: doc.positionAt(end),
-        className,
-      })),
-    };
-  } catch {
-    return { positions: [] };
-  }
+  const matched = await service.getMatchedPositions(doc);
+  return {
+    positions: matched.map((m) => ({
+      start: doc.positionAt(m.start),
+      end: doc.positionAt(m.end),
+      className: m.text,
+    })),
+  };
 }
 
 // Custom requests under the `teacss/*` namespace.
@@ -288,11 +268,3 @@ documents.onDidClose((event) => {
 
 documents.listen(connection);
 connection.listen();
-
-function uriToFsPath(uri: string): string {
-  try {
-    return fileURLToPath(uri);
-  } catch {
-    return uri;
-  }
-}

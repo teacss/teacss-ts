@@ -1,5 +1,5 @@
-import { presetStandard } from "@teacss/preset-standard";
 import { expect, it } from "bun:test";
+import { presetStandard } from "@teacss/preset-standard";
 import teacssAstro from "./index";
 
 it("returns an Astro integration that registers the Vite plugin", () => {
