@@ -1,3 +1,3 @@
-# @teacss/transformer-directives
+# @teacss/directives
 
 Directive transformer for TeaCSS.

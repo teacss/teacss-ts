@@ -47,7 +47,7 @@ Prefer explicit rules over clever shortcuts.
 - `packages/postcss`: PostCSS integration.
 - `packages/config`, `packages/shared`, `packages/rule-helpers`, `packages/rule-testers`: shared infrastructure.
 - `packages/language-server`, `packages/autocomplete`: language tooling.
-- `packages/transformer-directives`: source transformer support.
+- `packages/directives`: source transformer support.
 - `stories`: Storybook stories for workspace packages.
 - `examples`: small example entry points and experiments.
 - `docs`: project documentation — knowledge (incl. usage, vocabulary, catalogs), memory, proposals, specs, and operations.

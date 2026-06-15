@@ -54,7 +54,7 @@ The design boundary is:
 | `@teacss/cli` | `teacss` command for scanning source files and generating CSS. |
 | `@teacss/postcss` | PostCSS integration for TeaCSS. |
 | `@teacss/config` | Shared config loading support. |
-| `@teacss/transformer-directives` | Source transformer support for TeaCSS directives. |
+| `@teacss/directives` | Source transformer support for TeaCSS directives. |
 | `@teacss/language-server` | Language tooling foundation. |
 | `@teacss/autocomplete` | Autocomplete support. |
 | `@teacss/rule-helpers`, `@teacss/shared` | Internal and shared helpers used by other packages. |

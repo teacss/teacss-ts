@@ -62,7 +62,7 @@ async function initializeConfig(options: CliOptions) {
     if (preset && preset in defaultPresets) {
       await ctx.generator.setConfig({
         presets: [await defaultPresets[preset]()],
-        transformers: [(await import("@teacss/transformer-directives").then((m) => m.default))()],
+        transformers: [(await import("@teacss/directives").then((m) => m.default))()],
       });
     }
   }
