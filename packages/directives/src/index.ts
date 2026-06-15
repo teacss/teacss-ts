@@ -7,7 +7,7 @@ export * from "./types";
 
 export default function transformerDirectives(options: TransformerDirectivesOptions = {}): SourceCodeTransformer {
   return {
-    name: "@teacss/transformer-directives",
+    name: "@teacss/directives",
     enforce: options?.enforce,
     idFilter: (id) => cssIdRE.test(id),
     transform: (code, id, ctx) => {

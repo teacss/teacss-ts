@@ -168,8 +168,8 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
     .sort((a, b) => a[0] - b[0]);
 }
 
-// remove @teacss/transformer-directives transformer to get matched result from source code
-const ignoreTransformers = ["@teacss/transformer-directives", "@teacss/transformer-compile-class"];
+// remove @teacss/directives transformer to get matched result from source code
+const ignoreTransformers = ["@teacss/directives", "@teacss/transformer-compile-class"];
 
 export async function getMatchedPositionsFromCode(generator: TeacssGenerator, code: string, id = "", options: GetMatchedPositionsOptions = {}) {
   const s = new MagicString(code);
