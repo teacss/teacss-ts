@@ -25,3 +25,29 @@ it("returns an Astro integration that registers the Vite plugin", () => {
   expect(pluginNames).toContain("teacss:astro");
   expect(injected.some(([stage]) => stage === "page-ssr")).toBe(true);
 });
+
+it("serves the injected entry via the teacss:astro plugin", async () => {
+  const integration = teacssAstro({ presets: [presetStandard()] });
+  let viteConfig: any;
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
+
+  const plugins = viteConfig.vite.plugins.flat();
+  const inject = plugins.find((p: any) => p.name === "teacss:astro");
+  inject.configResolved({ root: process.cwd(), plugins }); // wires ctx from teacss:api
+
+  expect(await inject.resolveId.call({ resolve: () => {} }, "teacss-astro")).toBe("teacss-astro");
+  expect(inject.load("teacss-astro")).toContain('import "virtual:teacss.css"');
+});
+
+it("injects nothing when injectEntry is false", () => {
+  const integration = teacssAstro({ injectEntry: false, presets: [presetStandard()] } as any);
+  let viteConfig: any;
+  const injected: Array<[string, string]> = [];
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: (s: string, c: string) => injected.push([s, c]) } as any);
+
+  expect(injected.length).toBe(0);
+  const plugins = viteConfig.vite.plugins.flat();
+  const inject = plugins.find((p: any) => p.name === "teacss:astro");
+  inject.configResolved({ root: process.cwd(), plugins });
+  expect(inject.load("teacss-astro")).toBe("");
+});

@@ -12,7 +12,7 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
   - Acceptance: with `command: "build"`, `load(entry)` returns the build placeholder; calling `generateBundle` with a fake asset containing the placeholder replaces it with generated CSS (after a `transform` scanned a utility).
   - Verify: `bun test packages/vite` green; `tsc` clean.
 
-- [ ] **1.3 astro inject-plugin hooks** — `packages/astro/src/astro.test.ts`
+- [x] **1.3 astro inject-plugin hooks** — `packages/astro/src/astro.test.ts`
   - Acceptance: drive the `teacss:astro` plugin's `resolveId`/`load` (via the api context) — `load(INJECT_ID)` returns the injected import(s); `injectEntry: false` yields no injection.
   - Verify: `bun test packages/astro` green; `tsc` clean.
 
