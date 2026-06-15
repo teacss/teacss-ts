@@ -1,8 +1,11 @@
 import { createGenerator } from "@teacss/core";
+import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
 import { expect, it } from "bun:test";
 import MagicString from "magic-string";
 import { transformDirectives } from "./transform";
+
+const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 
 it("expands @apply into the utilities' declarations", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
@@ -65,6 +68,29 @@ it("throws on an unknown @screen breakpoint", async () => {
   const code = new MagicString(".a{ @screen nope { color: red; } }");
 
   await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow(/breakpoint nope not found/);
+});
+
+it("resolves the icon() function from a preset-icons collection", async () => {
+  const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
+  const code = new MagicString(".a{ background-image: icon('i-test-tea'); }");
+
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("data:image/svg+xml");
+  expect(out).not.toContain("icon(");
+});
+
+it("applies a color argument to icon()", async () => {
+  const generator = await createGenerator({ presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })] });
+  const code = new MagicString(".a{ background-image: icon('i-test-tea', 'red'); }");
+
+  await transformDirectives(code, generator as any, {}, "test.css");
+  const out = code.toString().toLowerCase();
+
+  expect(out).toContain("data:image/svg+xml");
+  expect(out).toContain("red"); // currentColor replaced with the color arg
+  expect(out).not.toContain("currentcolor");
 });
 
 it("resolves the theme() function from the config theme", async () => {
