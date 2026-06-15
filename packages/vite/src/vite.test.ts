@@ -28,3 +28,23 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   expect(css).toContain("padding");
   expect(css).toContain("background-color");
 });
+
+it("emits a build placeholder and replaces it in generateBundle", async () => {
+  const plugins = teacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+
+  await main.configResolved({ command: "build", root: process.cwd() });
+  const resolved = await main.resolveId("virtual:teacss.css");
+
+  // Build mode serves a placeholder, not the (incomplete) CSS.
+  const placeholder = await main.load(resolved);
+  expect(placeholder).toContain("teacss-placeholder");
+
+  // After scanning a utility, generateBundle rewrites the placeholder in CSS assets.
+  await main.transform('<div class="p:4"></div>', join(process.cwd(), "demo.html"));
+  const bundle: Record<string, any> = { "a.css": { type: "asset", source: `.x{}\n${placeholder}` } };
+  await main.generateBundle({}, bundle);
+
+  expect(bundle["a.css"].source).toContain("padding");
+  expect(bundle["a.css"].source).not.toContain("teacss-placeholder");
+});

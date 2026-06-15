@@ -8,7 +8,7 @@ Plan: [`plan.md`](plan.md). Check off as each slice lands (test green + `tsc` cl
   - Acceptance: a fixture temp dir with a source file (e.g. `index.html` using `bg:red-06`) + a CSS with `@teacss;`; run `teacss({ cwd })` so the plugin scans the filesystem glob (not just `content.inline`) and injects that file's utilities.
   - Verify: `bun test packages/postcss` green; `tsc` clean.
 
-- [ ] **1.2 vite build-mode** — `packages/vite/src/vite.test.ts`
+- [x] **1.2 vite build-mode** — `packages/vite/src/vite.test.ts`
   - Acceptance: with `command: "build"`, `load(entry)` returns the build placeholder; calling `generateBundle` with a fake asset containing the placeholder replaces it with generated CSS (after a `transform` scanned a utility).
   - Verify: `bun test packages/vite` green; `tsc` clean.
 
