@@ -9,7 +9,7 @@
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "scripts": {
-    "build": "bun run --workspaces build",
+    "build": "node scripts/build.mjs",
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
     "release": "NX_DAEMON=false bunx nx release -y",
     "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
