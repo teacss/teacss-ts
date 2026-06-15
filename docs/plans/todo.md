@@ -21,7 +21,7 @@ Each test slice done = a real behavioral `*.test.ts` (imports `bun:test`, assert
 
 ## Phase 2 — Fixture/API slices
 
-- [ ] **2.1 preset-icons** — `packages/preset-icons/src/preset-icons.test.ts`
+- [x] **2.1 preset-icons** — `packages/preset-icons/src/preset-icons.test.ts`
   - Acceptance: `createGenerator({ presets: [presetIcons({ collections: { test: { tea: '<svg viewBox="0 0 24 24">…</svg>' } } })] })` then `generate("i-test-tea")` emits the icon utility CSS (a `mask`/`-webkit-mask` or `background-image` with the inlined SVG). Runs offline, no `@iconify-json` dep. Confirm the `collections` option shape against `core.ts` first.
   - Verify: `bun test packages/preset-icons` green offline; `tsc` clean.
   - Files: `packages/preset-icons/src/preset-icons.test.ts`. Deps: none.
