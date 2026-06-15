@@ -24,7 +24,7 @@ export const defaultSettings: ServerSettings = {
   include: undefined,
   exclude: undefined,
   underline: true,
-  colorPreview: true,
+  colorPreview: false,
   colorPreviewRadius: "50%",
   remToPxPreview: true,
   remToPxRatio: 16,

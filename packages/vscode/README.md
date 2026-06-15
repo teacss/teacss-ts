@@ -66,23 +66,28 @@ All settings live under the `teacss.*` namespace. Notable ones:
 
 ## Highlight colors
 
-Token categories are preset-aware: a value that resolves to a color, a breakpoint
-condition, a pseudo-class, etc. are recognized from your TeaCSS theme, then
-colored with a Master-CSS-inspired palette.
+The extension ships the same palette as [css.master.co](https://css.master.co)
+(dark by default, with a light-theme variant applied automatically to any
+`*Light*` theme):
 
-Every TeaCSS token carries a `teacss` semantic-token modifier, and the extension
-ships its palette scoped to `*.teacss` rules. Because those rules only match
-tokens with the `teacss` modifier, TeaCSS classes get distinct colors **in any
-theme** without changing how `property`/`keyword`/etc. are colored in other
-languages.
+| Part | Dark | Light |
+| --- | --- | --- |
+| property (`bg`, `text`) | `#81acf3` | `#175fe9` |
+| value / number / utility | `#a1a5ee` | `#5a5bd5` |
+| `:` separator, breakpoint `@md` | `#f388c0` | `#ca1473` |
+| selector / pseudo `@hover`, `@::before` | `#00bfb2` | `#00776f` |
+| `!` important | `#e89a00` | `#c08000` |
+
+Categories are preset-aware (color values, breakpoints, pseudo-classes, etc. are
+recognized from your TeaCSS theme). Every TeaCSS token carries a `teacss`
+modifier, so the colors are applied via `*.teacss` rules — they never change other
+languages' colors. A `semanticTokenScopes` mapping is also provided as a
+theme-following fallback.
 
 Override any color via `editor.semanticTokenColorCustomizations`, e.g.:
 
 ```jsonc
 "editor.semanticTokenColorCustomizations": {
-  "rules": {
-    "enumMember.teacss": "#22c55e",        // color values
-    "keyword.pseudoClass.teacss": "#ff00aa" // @hover, @focus, …
-  }
+  "rules": { "keyword.pseudoClass.teacss": "#ff00aa" }
 }
 ```

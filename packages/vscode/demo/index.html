@@ -2,16 +2,53 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>TeaCSS demo</title>
+    <title>TeaCSS extension — full demo</title>
   </head>
+  <!--
+    What to look for (every class below is a real preset-standard utility, so it
+    is highlighted, hoverable, and completable):
+
+      • Token syntax highlighting — each part of a class is colored by category
+      • Hover a class                → shows the generated CSS
+      • Color values (bg:red-06 …)   → a color swatch appears before the class
+      • Type `bg:` inside class=""    → completion popup
+      • `flex` repeats below         → Find All References / highlight
+  -->
   <body>
-    <!-- Hover a class for its CSS, see swatches on colors, and watch each token's
-         parts (property / value / : / ! / @condition) get distinct colors. -->
-    <div class="flex p:4 m:-4 bg:red-06 text:blue-05">
-      <button class="bg:blue-05 text:white p:2 rounded:4 bg:blue-06@hover text:white!">
-        Click me
-      </button>
-      <span class="text:gray-07 text:sm font-weight:bold text:lg@md">Responsive label</span>
-    </div>
+    <!-- 1. Property : value — numbers (property=blue, :=gray, number=orange) -->
+    <div class="p:4 m:-4 px:8 py:2 gap:4 w:100 h:32 top:4 inset:0 z:10 opacity:50"></div>
+
+    <!-- 2. Colors — value=green, with a color swatch (theme palette + literals) -->
+    <div class="bg:red-06 text:blue-05 border:gray-07 bg:#3b82f6 bg:white text:black fill:current"></div>
+
+    <!-- 3. Named value keywords (value=purple) -->
+    <div class="text:center font-weight:bold position:relative display:block overflow:hidden"></div>
+
+    <!-- 4. Bare utility keywords (class=cyan) -->
+    <div class="flex block hidden relative grid inline-flex"></div>
+
+    <!-- 5. Sizes: units & named values -->
+    <div class="text:16px text:sm text:lg w:full h:screen rounded:4 shadow:md cursor:pointer"></div>
+
+    <!-- 6. Important (! = red operator) -->
+    <div class="bg:red-06! p:4! flex!"></div>
+
+    <!-- 7. Conditions -->
+    <!-- 7a. pseudo-class @hover/@focus/@active/@disabled (pink) -->
+    <div class="bg:blue-06@hover text:white@focus bg:red-05@active opacity:50@disabled"></div>
+    <!-- 7b. breakpoints @sm/@md/@lg/@xl (light purple), incl. @max-md (max-width) -->
+    <div class="text:lg@md p:8@lg flex@sm bg:red-06@xl text:sm@max-md"></div>
+    <!-- 7c. pseudo-element @::before / @::placeholder (pink type) -->
+    <input class="bg:red-06@::before text:white@::placeholder" />
+    <!-- 7d. selectors & combinators @>li @_svg @+span @~span @[&:hover] (pink type) -->
+    <ul class="m:0@>li p:2@_svg gap:2@+span text:blue-05@~span bg:red-06@[&:hover]"></ul>
+    <!-- 7e. negation @!disabled -->
+    <button type="button" class="flex@!disabled">Submit</button>
+
+    <!-- 8. Arbitrary value [...] (string = lime) -->
+    <div class="w:[calc(100%-1rem)]"></div>
+
+    <!-- 9. References — `flex` here should link to every other `flex` above -->
+    <footer class="flex p:4"></footer>
   </body>
 </html>
