@@ -11,12 +11,12 @@ Plan: [`plan.md`](plan.md) · Spec: [`v09.1`](../specs/v09.1-language-service.md
 - [x] service builds, no `vscode-languageserver` (connection) import in it; all tests green; server smokes pass.
 
 ## Phase 2 — the service class
-- [ ] **2.1 TeacssLanguageService** — `service.ts` + `features/*`: `getSemanticTokens`, `getCompletions`(+`resolveCompletion`), `getHover`, `getDocumentColors`, `getMatchedPositions`, `getReferences`; export `semanticTokensLegend`. Logic extracted verbatim from the current capabilities; methods take `TextDocument`/`Position`, return plain data.
-- [ ] **2.2 service tests** — behavioral tests over `TextDocument.create(...)`: tokens emitted, completion suggestions, hover CSS, colors, matched positions.
+- [x] **2.1 TeacssLanguageService** — `service.ts` + `features/*`: `getSemanticTokens`, `getCompletions`(+`resolveCompletion`), `getHover`, `getDocumentColors`, `getMatchedPositions`, `getReferences`; export `semanticTokensLegend`. Logic extracted verbatim from the current capabilities; methods take `TextDocument`/`Position`, return plain data.
+- [x] **2.2 service tests** — behavioral tests over `TextDocument.create(...)`: tokens emitted, completion suggestions, hover CSS, colors, matched positions.
   - Verify: `bun test packages/language-service` green; `tsc` clean.
 
 ### Checkpoint B
-- [ ] service class covers all features with tests; `tsc` clean.
+- [x] service class covers all features with tests; `tsc` clean.
 
 ## Phase 3 — thin server
 - [ ] **3.1 capability adapters** — rewrite `capabilities/{semanticTokens,completion,hover,colorProvider,references}.ts` to call the service and map to LSP shapes; `server.ts` constructs one `TeacssLanguageService`; custom `teacss/*` requests delegate.
