@@ -55,7 +55,8 @@ Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism),
 | Package | Role |
 | --- | --- |
 | `@teacss/core` | Framework-agnostic parser, generator, condition resolver pipeline, layers, shortcuts, recipes, and config primitives. |
-| `@teacss/shared` | Internal shared utilities used by other packages. |
+| `@teacss/shared` | Light value/string utilities (colors, brackets, theme()/icon() fns, match positions). |
+| `@teacss/runtime` | Build-pipeline runtime: context, content extraction, transformers, output layering. |
 | `@teacss/config` | Shared config loading support. |
 | `@teacss/autocomplete` | Suggestion engine. |
 

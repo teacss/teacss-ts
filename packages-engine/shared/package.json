@@ -25,24 +25,9 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "@jridgewell/remapping": "catalog:",
-    "chokidar": "catalog:",
-    "jiti": "catalog:",
-    "pathe": "catalog:",
-    "tinyglobby": "catalog:",
-    "magic-string": "catalog:",
-    "unplugin-utils": "catalog:"
+    "magic-string": "catalog:"
   },
   "engines": {
     "node": ">=14"
-  },
-  "inlinedDependencies": {
-    "@quansync/fs": "1.0.0",
-    "colorette": "2.0.20",
-    "consola": "3.4.2",
-    "defu": "6.1.7",
-    "quansync": "1.0.0",
-    "unconfig": "7.5.0",
-    "unconfig-core": "7.5.0"
   }
 }

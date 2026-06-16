@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
+    "@teacss/runtime": "workspace:*",
     "@teacss/shared": "workspace:*"
   },
   "devDependencies": {

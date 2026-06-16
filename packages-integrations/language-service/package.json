@@ -24,6 +24,7 @@
     "dev": "tsdown --watch"
   },
   "dependencies": {
+    "@teacss/runtime": "workspace:*",
     "@teacss/shared": "workspace:*",
     "@colordx/core": "catalog:",
     "jiti": "catalog:",

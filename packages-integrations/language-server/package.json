@@ -32,6 +32,7 @@
     "node": ">=14"
   },
   "dependencies": {
+    "@teacss/runtime": "workspace:*",
     "@teacss/shared": "workspace:*",
     "@colordx/core": "catalog:",
     "jiti": "catalog:",

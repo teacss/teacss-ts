@@ -1,6 +1,6 @@
 import type { TeacssPluginContext } from "@teacss/core";
 import { resolve } from "pathe";
-import { LAYER_MARK_ALL, VIRTUAL_ENTRY_ALIAS } from "./constants";
+import { LAYER_MARK_ALL, VIRTUAL_ENTRY_ALIAS } from "@teacss/shared";
 
 export async function resolveId(ctx: TeacssPluginContext, id: string, importer?: string) {
   const { RESOLVED_ID_WITH_QUERY_RE, prefix } = await ctx.getVMPRegexes();

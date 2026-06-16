@@ -4,7 +4,8 @@ import path from "node:path";
 import type { TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { createNanoEvents, notNull } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { createContext, isCssId } from "@teacss/shared";
+import { isCssId } from "@teacss/shared";
+import { createContext } from "@teacss/runtime";
 import { sourcePluginFactory } from "unconfig/presets";
 import { isSubdir } from "../utils/position";
 
