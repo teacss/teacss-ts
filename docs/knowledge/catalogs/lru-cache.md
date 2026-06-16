@@ -80,9 +80,9 @@ const cache = new LRUCache<string, unknown>({
 
 在当前仓库结构下，`lru-cache` 更适合首先放在这些层：
 
-- `packages/core`：缓存热点 token 的解析或匹配结果
-- `packages/autocomplete`：缓存相同输入下的候选结果
-- `packages/config`：缓存短时间内重复读取的配置解析结果
+- `packages-engine/core`：缓存热点 token 的解析或匹配结果
+- `packages-engine/autocomplete`：缓存相同输入下的候选结果
+- `packages-engine/config`：缓存短时间内重复读取的配置解析结果
 
 比较稳妥的边界通常是：
 

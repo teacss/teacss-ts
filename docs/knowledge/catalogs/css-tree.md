@@ -64,8 +64,8 @@ csstree.walk(ast, (node) => {
 
 在 TeaCSS 里，`css-tree` 更适合放在生成后处理、规则分析或语法校验层，而不是替代整个核心语义系统：
 
-- `packages/core`：对最终生成的 CSS 做校验或结构化处理
-- `packages/rule-helpers`：在需要理解选择器或值语法时做辅助分析
+- `packages-engine/core`：对最终生成的 CSS 做校验或结构化处理
+- `packages-presets/rule-helpers`：在需要理解选择器或值语法时做辅助分析
 - 调试工具：输出更精确的语法错误信息
 
 如果 TeaCSS 当前某段逻辑只是简单拼接固定格式 CSS，那么未必需要引入 AST；但一旦开始处理复杂选择器、值表达式或结构化优化，`css-tree` 会更合适。

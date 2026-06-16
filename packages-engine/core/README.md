@@ -3,8 +3,8 @@
 > The engine behind TeaCSS — a colon-syntax, `@`-condition atomic CSS generator.
 
 `@teacss/core` is the framework-agnostic core of TeaCSS: it parses class tokens,
-resolves variants and conditions, runs rules, and assembles layered CSS. It is a
-UnoCSS-style engine, redesigned around two ideas:
+resolves variants and conditions, runs rules, and assembles layered CSS. It is
+designed around two ideas:
 
 - **Colon syntax** — utilities read as declarations: `p:4`, `bg:red-06`, `m:-2`
   (not `p-4`).
@@ -168,14 +168,6 @@ for a full reference implementation built entirely on this engine's public API.
 
 TeaCSS is under active development (pre-1.0). The syntax and public API may still
 change between minor versions until 1.0.
-
-## Attribution
-
-This package builds on ideas and source material from the
-[UnoCSS](https://github.com/unocss/unocss) core, adapted and substantially
-modified for TeaCSS's colon syntax, `@` condition axis, and generation pipeline.
-Rights in any upstream-derived portions remain with their respective copyright
-holders, and their use is subject to the applicable upstream license.
 
 ## License
 

@@ -24,7 +24,7 @@ TeaCSS 的样式生成流程里，图标本质上是一种可转换资源：
 - 转换侧需要根据配置、前缀和集合来源去解析图标
 - 输出侧通常要生成可直接进入 CSS 的结果
 
-这和 `Iconify` 的能力边界是匹配的。仓库中 `packages/directives/src/icon.ts` 也已经按这个思路使用了 `@iconify/utils` 提供的加载器相关类型。
+这和 `Iconify` 的能力边界是匹配的。仓库中 `packages-integrations/directives/src/icon.ts` 也已经按这个思路使用了 `@iconify/utils` 提供的加载器相关类型。
 
 ## `@iconify/utils` 和 `@iconify/types` 分别做什么
 
@@ -51,11 +51,11 @@ TeaCSS 的样式生成流程里，图标本质上是一种可转换资源：
 
 在 TeaCSS 当前方向里，Iconify 更适合出现在以下层次：
 
-- `packages/directives`：处理 `icon()` 这类样式函数
+- `packages-integrations/directives`：处理 `icon()` 这类样式函数
 - 图标预设层：提供集合、前缀、尺寸和自定义选项
 - 构建期转换层：把图标解析成 CSS 可消费格式
 
-而 `packages/core` 更适合保持对图标具体实现的低耦合，避免把外部资源加载逻辑压进通用生成流程。
+而 `packages-engine/core` 更适合保持对图标具体实现的低耦合，避免把外部资源加载逻辑压进通用生成流程。
 
 ## 最小示例
 

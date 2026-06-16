@@ -65,11 +65,11 @@ await watcher.close();
 
 在这个仓库中，`chokidar` 更适合放在 CLI 或工具集成层：
 
-- `packages/cli`：实现 `watch` 命令
+- `packages-integrations/cli`：实现 `watch` 命令
 - 配置层：观察配置文件是否更新
 - 开发辅助层：监听源码目录并触发重新生成
 
-而 `packages/core` 通常不应该直接依赖文件监听，因为核心逻辑更适合只处理“给定输入，产出结果”。
+而 `packages-engine/core` 通常不应该直接依赖文件监听，因为核心逻辑更适合只处理“给定输入，产出结果”。
 
 ## 适合它的场景
 

@@ -65,11 +65,11 @@ const normalized = normalize("src\\styles\\index.css");
 
 在这个仓库中，`pathe` 更适合放在工具和入口层：
 
-- `packages/cli`：解析 entry、outDir 和配置路径
-- `packages/config`：处理配置文件定位
+- `packages-integrations/cli`：解析 entry、outDir 和配置路径
+- `packages-engine/config`：处理配置文件定位
 - 其他集成层：生成内部用的标准化路径
 
-`packages/core` 是否需要它，要看 core 是否真的需要接触文件系统路径；如果只是处理字符串和规则，尽量不要把路径工具带进去。
+`packages-engine/core` 是否需要它，要看 core 是否真的需要接触文件系统路径；如果只是处理字符串和规则，尽量不要把路径工具带进去。
 
 ## 适合它的场景
 

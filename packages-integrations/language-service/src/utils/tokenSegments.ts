@@ -7,17 +7,17 @@ import { parseClassToken } from "@teacss/core";
  * can color each part distinctly. The structural split follows the documented
  * token shape `(property:value | keyword)[!](@cond)*` (reusing the core parser
  * `parseClassToken`), and an optional preset-driven {@link SegmentClassifier}
- * refines the categories the way UnoCSS resolves meaning from the generator:
- * which values are colors, which conditions are breakpoints, etc.
+ * refines the categories from the resolved config: which values are colors,
+ * which conditions are breakpoints, etc.
  *
  * See `docs/proposals/v07-language-server.md` and
  * `docs/knowledge/language-architecture.md` (Token Shape).
  */
 
 /**
- * Highlight categories. Names align with Master CSS's standard semantic-token
- * types so themes can color them, while the extension also ships a scoped
- * palette. Order is the legend's type-index source of truth — append only.
+ * Highlight categories. Names use standard LSP semantic-token types so themes
+ * can color them, while the extension also ships a scoped palette. Order is the
+ * legend's type-index source of truth — append only.
  */
 export const tokenSegmentTypes = [
   /** Property side of `property:value` (e.g. `bg`, `text`, `p`). */
