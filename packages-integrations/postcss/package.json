@@ -27,7 +27,6 @@
   "dependencies": {
     "@teacss/core": "workspace:*",
     "@teacss/config": "workspace:*",
-    "@teacss/rule-helpers": "workspace:*",
     "@teacss/shared": "workspace:*",
     "css-tree": "catalog:",
     "postcss": "catalog:",

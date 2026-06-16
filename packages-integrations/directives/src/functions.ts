@@ -1,4 +1,4 @@
-import { transformThemeFn, transformThemeString } from "@teacss/rule-helpers";
+import { transformThemeFn, transformThemeString } from "@teacss/shared";
 import type { FunctionNode } from "css-tree";
 import { transformIconString } from "./icon";
 import type { TransformerDirectivesContext } from "./types";

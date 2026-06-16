@@ -1,6 +1,7 @@
 import type { VariantObject } from "@teacss/core";
 import type { PseudoVariantUtilities } from "../helpers";
-import { createPartClasses, createPseudoClassesAndElements, createPseudoClassFunctions, createTaggedPseudoClasses, getBracket, h, variantGetBracket } from "../helpers";
+import { getBracket } from "@teacss/shared";
+import { createPartClasses, createPseudoClassesAndElements, createPseudoClassFunctions, createTaggedPseudoClasses, h, variantGetBracket } from "../helpers";
 import type { PresetStandardOptions, Theme } from "../types";
 
 export function variantPseudoClassesAndElements(): VariantObject<Theme>[] {
