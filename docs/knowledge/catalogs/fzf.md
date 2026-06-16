@@ -68,9 +68,9 @@ const result = fzf.find("bg");
 
 在当前仓库结构下，`fzf` 更适合首先放在这些层：
 
-- `packages/autocomplete`：根据用户当前输入，对规则、变体、快捷方式做候选排序
-- `packages/cli`：如果后面有交互式命令，可以做候选搜索
-- `packages/config`：如果未来有配置字段提示，也可以复用
+- `packages-engine/autocomplete`：根据用户当前输入，对规则、变体、快捷方式做候选排序
+- `packages-integrations/cli`：如果后面有交互式命令，可以做候选搜索
+- `packages-engine/config`：如果未来有配置字段提示，也可以复用
 
 比较稳妥的边界通常是：
 

@@ -27,10 +27,7 @@
     "@teacss/core": "workspace:*",
     "@teacss/config": "workspace:*",
     "@jridgewell/remapping": "catalog:",
-    "chokidar": "catalog:",
     "magic-string": "catalog:",
-    "pathe": "catalog:",
-    "tinyglobby": "catalog:",
     "unplugin-utils": "catalog:"
   },
   "engines": {

@@ -54,7 +54,7 @@ const finalMap = remapping(maps, (_, ctx) => {
 
 在这个仓库里，`@jridgewell/remapping` 更适合放在共享的转换基础设施里，而不是分散到每个具体 transformer：
 
-- `packages/shared`：统一处理多轮源码变换后的 map 合并
+- `packages-engine/runtime`：统一处理多轮源码变换后的 map 合并
 - 具体 transformer：只负责做自己的文本修改和生成单步 map
 - CLI 或集成层：消费最终变换结果
 

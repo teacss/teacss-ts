@@ -10,6 +10,7 @@ const server = join(dirname(fileURLToPath(import.meta.url)), "..", "dist", "serv
 const ready = existsSync(server);
 const maybe = ready ? it : it.skip;
 
+if (!ready && process.env.CI) throw new Error("[server.test] dist/server.mjs missing in CI — `bun run build` must run before tests");
 if (!ready) console.warn("[server.test] dist/server.mjs missing — run `bun run build`; skipping vscode smoke");
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */

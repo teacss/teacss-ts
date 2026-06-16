@@ -74,9 +74,9 @@ console.log(`${bold(green("Done"))} ${dim("in")} ${cyan("128ms")}`);
 
 在这个仓库里，`colorette` 更适合放在输出层：
 
-- `packages/cli`：对最终打印给终端的文字做着色
-- `packages/config`：高亮配置文件路径、状态词和错误重点
-- `packages/core`：通常不建议直接依赖它
+- `packages-integrations/cli`：对最终打印给终端的文字做着色
+- `packages-engine/config`：高亮配置文件路径、状态词和错误重点
+- `packages-engine/core`：通常不建议直接依赖它
 
 这背后的原则很简单：
 

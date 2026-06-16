@@ -19,10 +19,10 @@ PostCSS 的价值不在于替代 TeaCSS 的核心生成逻辑，而是提供一�
 
 TeaCSS 的核心职责是从配置、内容和规则生成 CSS。PostCSS 插件层可以把这些能力接到用户熟悉的 CSS 工具链里：
 
-- `packages/core` 负责规则匹配和 CSS 生成
-- `packages/config` 负责加载 `teacss.config`
-- `packages/shared` 负责配置上下文、内容扫描和 transformer 复用
-- `packages/postcss` 负责把这些能力包装成 PostCSS 插件
+- `packages-engine/core` 负责规则匹配和 CSS 生成
+- `packages-engine/config` 负责加载 `teacss.config`
+- `packages-engine/runtime` 负责配置上下文和 transformer 复用
+- `packages-integrations/postcss` 负责把这些能力包装成 PostCSS 插件
 
 这样的边界能让 PostCSS 只处理“怎么接入 CSS 流程”，而不把输出细节或文件系统扫描逻辑重新实现一遍。
 
@@ -66,8 +66,8 @@ export default {
 
 ## 使用建议
 
-- 把 PostCSS 逻辑保持在 `packages/postcss`，不要推入核心生成层
-- 复用 `packages/shared` 中已有的 context、content extractor 和 transformer 能力
+- 把 PostCSS 逻辑保持在 `packages-integrations/postcss`，不要推入核心生成层
+- 复用 `packages-engine/runtime` 中已有的 context 和 transformer 能力
 - 让插件选项尽量贴近 TeaCSS 配置对象，减少额外概念
 - 对插入位置使用明确占位符，避免依赖隐式字符串拼接规则
 

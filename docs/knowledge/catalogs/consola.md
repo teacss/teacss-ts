@@ -73,9 +73,9 @@ configLogger.info("Resolved config file");
 
 在当前仓库结构下，`consola` 更适合首先放在工具层和 CLI 层：
 
-- `packages/cli`：输出命令执行状态、构建进度、配置加载信息
-- `packages/config`：输出配置发现、加载、回退和错误信息
-- `packages/core`：只在确实需要暴露警告或调试信息时使用
+- `packages-integrations/cli`：输出命令执行状态、构建进度、配置加载信息
+- `packages-engine/config`：输出配置发现、加载、回退和错误信息
+- `packages-engine/core`：只在确实需要暴露警告或调试信息时使用
 
 比较稳妥的边界通常是：
 

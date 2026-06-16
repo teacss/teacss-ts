@@ -11,6 +11,7 @@ const bin = join(here, "..", "bin", "teacss.mjs");
 const ready = existsSync(bin);
 const maybe = ready ? it : it.skip;
 
+if (!ready && process.env.CI) throw new Error("[cli.test] dist bin missing in CI — `bun run build` must run before tests");
 if (!ready) console.warn("[cli.test] dist bin missing — run `bun run build`; skipping cli smoke");
 
 const dirs: string[] = [];

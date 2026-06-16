@@ -25,7 +25,9 @@ Do not treat AI collaboration as a one-off chat. Treat it as a repository system
 │   ├── llms.md
 │   └── teacss/
 │       └── SKILL.md
-├── packages/
+├── packages-engine/      (core, runtime, config, autocomplete)
+├── packages-presets/     (preset-standard, preset-icons, rule-helpers)
+├── packages-integrations/ (cli, postcss, vite, astro, directives, language-server, language-service, vscode)
 └── tests or package-local test files
 ```
 

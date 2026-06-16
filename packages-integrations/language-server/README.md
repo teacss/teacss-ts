@@ -3,9 +3,9 @@
 Language server for TeaCSS. It gives editors two families of features over TeaCSS
 atomic classes:
 
-1. **Editor intelligence** (UnoCSS-style): completion, hover with emitted CSS,
+1. **Editor intelligence**: completion, hover with emitted CSS,
    color swatches, rem→px preview, references, and matched-token annotations.
-2. **Token syntax highlighting** (Master-CSS-style): each TeaCSS token is broken
+2. **Token syntax highlighting**: each TeaCSS token is broken
    into its grammatical parts — property, value, the `:` separator, the `!`
    important flag, and each `@condition` — and surfaced as LSP semantic tokens so
    an atomic class reads as structured code instead of one opaque identifier.
@@ -40,7 +40,7 @@ Point your editor's LSP client at it for files in a workspace that has a
 Each token is decomposed via the core parser (`parseClassToken`) following the
 token shape `(property:value | keyword)[!](@cond)*`, then categories are refined
 from the **resolved preset** (theme colors and breakpoints) — so meaning comes
-from the user's config, the way UnoCSS resolves utilities from the generator.
+from the user's config rather than a hard-coded list.
 
 | Type | Applies to |
 | --- | --- |

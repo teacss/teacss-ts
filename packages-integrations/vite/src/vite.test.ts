@@ -1,8 +1,11 @@
 import { expect, it } from "bun:test";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
-import process from "node:process";
 import { presetStandard } from "@teacss/preset-standard";
 import teacss from "./index";
+
+const root = mkdtempSync(join(tmpdir(), "teacss-vite-"));
 
 it("exposes the plugin pair with a global-mode api", () => {
   const plugins = teacss({ presets: [presetStandard()] });
@@ -17,12 +20,12 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   const plugins = teacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "serve", root: process.cwd() });
+  await main.configResolved({ command: "serve", root: root });
 
   const resolved = await main.resolveId("virtual:teacss.css");
   expect(resolved).toBe("/__tea.css");
 
-  await main.transform('<div class="p:4 bg:red-06"></div>', join(process.cwd(), "demo.html"));
+  await main.transform('<div class="p:4 bg:red-06"></div>', join(root, "demo.html"));
 
   const css = await main.load(resolved);
   expect(css).toContain("padding");
@@ -33,7 +36,7 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   const plugins = teacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
-  await main.configResolved({ command: "build", root: process.cwd() });
+  await main.configResolved({ command: "build", root: root });
   const resolved = await main.resolveId("virtual:teacss.css");
 
   // Build mode serves a placeholder, not the (incomplete) CSS.
@@ -41,7 +44,7 @@ it("emits a build placeholder and replaces it in generateBundle", async () => {
   expect(placeholder).toContain("teacss-placeholder");
 
   // After scanning a utility, generateBundle rewrites the placeholder in CSS assets.
-  await main.transform('<div class="p:4"></div>', join(process.cwd(), "demo.html"));
+  await main.transform('<div class="p:4"></div>', join(root, "demo.html"));
   const bundle: Record<string, any> = { "a.css": { type: "asset", source: `.x{}\n${placeholder}` } };
   await main.generateBundle({}, bundle);
 

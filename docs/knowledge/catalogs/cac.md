@@ -61,7 +61,7 @@ cli.parse();
 
 ## TeaCSS 里适合怎么用
 
-在当前仓库里，`cac` 最适合放在 [packages/cli/package.json](packages/cli/package.json) 对应的 CLI 层：
+在当前仓库里，`cac` 最适合放在 [packages-integrations/cli/package.json](packages-integrations/cli/package.json) 对应的 CLI 层：
 
 - 定义可用命令
 - 解析参数
@@ -71,8 +71,8 @@ cli.parse();
 比较稳妥的职责边界通常是：
 
 - `cac` 负责命令和参数入口
-- `packages/config` 负责读取配置
-- `packages/core` 负责真正的生成逻辑
+- `packages-engine/config` 负责读取配置
+- `packages-engine/core` 负责真正的生成逻辑
 
 这样能避免把参数解析细节扩散到核心逻辑里。
 

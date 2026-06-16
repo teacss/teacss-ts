@@ -30,11 +30,11 @@ TeaCSS 后续如果要支持例如 `teacss.config.ts`、项目级选项、CLI �
 
 在 TeaCSS 这个仓库里，`unconfig` 更适合放在工具层，而不是语法核心层。
 
-- `packages/core`：负责语言规则、解析和输出
-- `packages/cli`：负责命令行入口和用户配置加载
+- `packages-engine/core`：负责语言规则、解析和输出
+- `packages-integrations/cli`：负责命令行入口和用户配置加载
 - 配置加载逻辑：建议作为靠近 CLI 或集成层的能力存在
 
-如果未来 `packages/core` 也需要直接接收配置对象，比较稳妥的做法通常是：
+如果未来 `packages-engine/core` 也需要直接接收配置对象，比较稳妥的做法通常是：
 
 - CLI 或集成层用 `unconfig` 读取配置文件
 - 核心层只接收已经解析好的普通对象

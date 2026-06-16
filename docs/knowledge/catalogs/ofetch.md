@@ -18,7 +18,7 @@
 
 ## 为什么适合 TeaCSS
 
-TeaCSS 当前已经出现了远端资源获取场景，例如 `packages/preset-icons/src/cdn.ts` 里通过动态导入 `ofetch` 获取 `$fetch`。这类需求和 `ofetch` 的定位很契合：
+TeaCSS 当前已经出现了远端资源获取场景，例如 `packages-presets/preset-icons/src/cdn.ts` 里通过动态导入 `ofetch` 获取 `$fetch`。这类需求和 `ofetch` 的定位很契合：
 
 - 请求通常是工具链内部行为，不是复杂业务 API SDK
 - 更关注“快速获取结构化结果”而不是完整网络层抽象
@@ -82,7 +82,7 @@ const icons = await api("/icons");
 - 配置辅助层：读取远端配置或元信息
 - CLI 或工具层：做轻量网络请求
 
-而 `packages/core` 更适合保持纯输入到输出的本地转换能力，避免把网络 IO 推进核心路径。
+而 `packages-engine/core` 更适合保持纯输入到输出的本地转换能力，避免把网络 IO 推进核心路径。
 
 ## 最小示例
 

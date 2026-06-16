@@ -20,8 +20,8 @@ function translateValue(b: string): string | number | undefined {
   return h.bracket.cssvar.global.none.fraction.rem(b);
 }
 
-// translate is composed from per-axis vars (like Tailwind's `--tw-translate-*`) so
-// `translate-x` / `-y` / `-z` stack instead of overwriting each other. The vars are
+// translate is composed from per-axis vars so `translate-x` / `-y` / `-z` stack
+// instead of overwriting each other. The vars are
 // @property-registered (inherits: false) so a parent's axis never bleeds into a child;
 // unset axes fall back to `0` via the inline fallback.
 const TRANSLATE_CSS = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
