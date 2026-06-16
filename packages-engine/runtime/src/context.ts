@@ -4,7 +4,7 @@ import { createRecoveryConfigLoader } from "@teacss/config";
 import type { TeacssGenerator, TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { BetterMap, createGenerator } from "@teacss/core";
 import { createFilter } from "unplugin-utils";
-import { CSS_PLACEHOLDER, IGNORE_COMMENT, INCLUDE_COMMENT, SKIP_COMMENT_RE } from "@teacss/shared";
+import { CSS_PLACEHOLDER, IGNORE_COMMENT, INCLUDE_COMMENT, SKIP_COMMENT_RE } from "@teacss/core";
 import { defaultPipelineExclude, defaultPipelineInclude } from "./defaults";
 import { deprecationCheck } from "./deprecation";
 

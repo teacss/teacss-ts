@@ -1,6 +1,7 @@
 import type { TeacssGenerator } from "@teacss/core";
-import type { GetMatchedPositionsOptions } from "@teacss/shared";
-import { defaultIdeMatchExclude, defaultIdeMatchInclude, getMatchedPositionsFromCode } from "@teacss/shared";
+import type { GetMatchedPositionsOptions } from "../match-positions";
+import { getMatchedPositionsFromCode } from "../match-positions";
+import { defaultIdeMatchExclude, defaultIdeMatchInclude } from "../defaults-ide";
 
 const cache = new Map<string, ReturnType<typeof getMatchedPositionsFromCode>>();
 

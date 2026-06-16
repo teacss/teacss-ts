@@ -6,7 +6,7 @@ export default defineConfig({
   },
   format: ["esm"],
   platform: "node",
-  // `jiti` (via @teacss/shared → unconfig) lazy-loads its own data files; keep it
+  // `jiti` (via @teacss/config → unconfig) lazy-loads its own data files; keep it
   // external so consumers resolve it from node_modules.
   deps: { neverBundle: ["jiti"] },
   sourcemap: false,

@@ -1,4 +1,4 @@
-import { SKIP_COMMENT_RE } from "./constants";
+import { SKIP_COMMENT_RE } from "@teacss/core";
 
 /**
  * Default match includes in getMatchedPositions for IDE

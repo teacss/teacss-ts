@@ -1,6 +1,6 @@
 import type { Arrayable, VariantHandler, VariantHandlerContext, VariantObject } from "@teacss/core";
 import { escapeRegExp, toArray } from "@teacss/core";
-import { getBracket } from "@teacss/shared";
+import { getBracket } from "./utilities";
 
 export function variantMatcher<T extends object = object>(name: string, handler: Arrayable<(input: VariantHandlerContext) => Record<string, any>>, options: Omit<VariantObject<T>, "match"> = {}): VariantObject<T> {
   let re: RegExp;

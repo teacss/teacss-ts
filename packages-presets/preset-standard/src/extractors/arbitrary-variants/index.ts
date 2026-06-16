@@ -1,6 +1,6 @@
 import type { Extractor } from "@teacss/core";
 import { defaultSplitRE, expandGroups, isValidSelector } from "@teacss/core";
-import { restoreSkipCode, transformSkipCode } from "@teacss/shared";
+import { restoreSkipCode, transformSkipCode } from "@teacss/core";
 import { removeSourceMap } from "./source-map";
 
 export const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{1,64}?['"]\]\]?[\w:-]{0,64}/g;

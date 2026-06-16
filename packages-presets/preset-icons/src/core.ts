@@ -5,7 +5,7 @@ import { searchForIcon } from "@iconify/utils/lib/loader/modern";
 import { encodeSvgForCss } from "@iconify/utils/lib/svg/encode-svg-for-css";
 import type { CSSObject } from "@teacss/core";
 import { definePreset, warnOnce } from "@teacss/core";
-import { getEnvFlags } from "@teacss/shared";
+import { getEnvFlags } from "@teacss/core";
 import icons from "./collections";
 import type { IconsOptions } from "./types";
 

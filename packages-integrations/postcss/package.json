@@ -28,10 +28,10 @@
     "@teacss/core": "workspace:*",
     "@teacss/config": "workspace:*",
     "@teacss/runtime": "workspace:*",
-    "@teacss/shared": "workspace:*",
     "css-tree": "catalog:",
     "postcss": "catalog:",
-    "tinyglobby": "catalog:"
+    "tinyglobby": "catalog:",
+    "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {
     "@types/css-tree": "catalog:"

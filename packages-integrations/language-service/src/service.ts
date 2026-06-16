@@ -1,7 +1,7 @@
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
-import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/shared";
+import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
 import type { TextDocument } from "vscode-languageserver-textdocument";
 import type { ColorInformation, ColorPresentation, CompletionItem, CompletionList, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
 import { CompletionItemKind } from "vscode-languageserver-types";

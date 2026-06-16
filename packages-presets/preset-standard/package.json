@@ -26,7 +26,6 @@
   "dependencies": {
     "@teacss/core": "workspace:*",
     "@teacss/rule-helpers": "workspace:*",
-    "@teacss/shared": "workspace:*",
     "magic-string": "catalog:"
   },
   "engines": {

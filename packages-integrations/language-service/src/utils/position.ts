@@ -1,7 +1,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export { getMatchedPositionsFromCode } from "@teacss/shared";
+export { getMatchedPositionsFromCode } from "../match-positions";
 
 /** Convert a document URI to a filesystem path, tolerating non-file URIs. */
 export function uriToFsPath(uri: string): string {

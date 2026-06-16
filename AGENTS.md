@@ -43,14 +43,13 @@ Prefer explicit rules over clever shortcuts.
 
 Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism), `packages-presets/*` (vocabulary), `packages-integrations/*` (tooling).
 
-- `packages-engine/core`: core TeaCSS implementation and tests.
-- `packages-engine/shared`: light value/string utilities (colors, brackets, theme()/icon() fns, match positions).
+- `packages-engine/core`: core TeaCSS implementation and tests, plus low-level utilities (markers, hash, env, source/skip-code helpers).
 - `packages-engine/runtime`: build-pipeline runtime (context, content extraction, transformers, output layering).
 - `packages-engine/config`: shared config loading support.
 - `packages-engine/autocomplete`: suggestion engine.
 - `packages-presets/preset-standard`: standard utility vocabulary and rule tests.
 - `packages-presets/preset-icons`: pure-CSS icon utilities.
-- `packages-presets/rule-helpers`: helpers for authoring preset rules.
+- `packages-presets/rule-helpers`: helpers for authoring preset rules — value/color parsing, `theme()`/`icon()` resolution, pseudo/variant matchers.
 - `packages-integrations/cli`: CLI entry points, build flow, and tests.
 - `packages-integrations/postcss`: PostCSS integration.
 - `packages-integrations/vite`: Vite plugin (global mode).

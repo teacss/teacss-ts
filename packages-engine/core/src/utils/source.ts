@@ -1,4 +1,4 @@
-import { cssIdRE } from "@teacss/core";
+import { cssIdRE } from "./helpers";
 
 export function getPath(id: string) {
   return id.replace(/\?.*$/, "");

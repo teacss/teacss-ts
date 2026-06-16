@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { colorToString, hex2rgba, parseCssColor } from "@teacss/shared";
+import { colorToString, hex2rgba, parseCssColor } from "@teacss/rule-helpers";
 
 describe("color utils", () => {
   it("convert hex to rgb", () => {

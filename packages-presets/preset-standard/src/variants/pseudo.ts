@@ -1,6 +1,6 @@
 import type { VariantObject } from "@teacss/core";
 import type { PseudoVariantUtilities } from "../helpers";
-import { getBracket } from "@teacss/shared";
+import { getBracket } from "@teacss/rule-helpers";
 import { createPartClasses, createPseudoClassesAndElements, createPseudoClassFunctions, createTaggedPseudoClasses, h, variantGetBracket } from "../helpers";
 import type { PresetStandardOptions, Theme } from "../types";
 

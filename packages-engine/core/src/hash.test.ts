@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getHash } from "../src/hash";
+import { getHash } from "./hash";
 
 describe("getHash", () => {
   it("returns a sha256-derived hex string of the default length (8)", () => {

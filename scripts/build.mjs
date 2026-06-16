@@ -15,7 +15,7 @@ import { spawnSync } from "node:child_process";
 
 const LAYERS = [
   ["@teacss/core"],
-  ["@teacss/config", "@teacss/preset-icons", "@teacss/autocomplete", "@teacss/shared"],
+  ["@teacss/config", "@teacss/preset-icons", "@teacss/autocomplete"],
   ["@teacss/rule-helpers", "@teacss/runtime"],
   ["@teacss/preset-standard", "@teacss/directives", "@teacss/cli", "@teacss/postcss", "@teacss/vite"],
   ["@teacss/language-service"],
