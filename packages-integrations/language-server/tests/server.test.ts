@@ -10,6 +10,7 @@ const server = join(dirname(fileURLToPath(import.meta.url)), "..", "dist", "serv
 const ready = existsSync(server);
 const maybe = ready ? it : it.skip;
 
+if (!ready && process.env.CI) throw new Error("[server.test] dist/server.js missing in CI — `bun run build` must run before tests");
 if (!ready) console.warn("[server.test] dist/server.js missing — run `bun run build`; skipping standalone server smoke");
 
 function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[]): Promise<Map<number, any>> {
