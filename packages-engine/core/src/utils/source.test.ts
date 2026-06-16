@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { getPath, hash, isCssId, replaceAsync, restoreSkipCode, transformSkipCode } from "../src/utils";
+import { getPath, hash, isCssId, replaceAsync, restoreSkipCode, transformSkipCode } from "./source";
 
 describe("getPath", () => {
   it("strips the query string", () => {

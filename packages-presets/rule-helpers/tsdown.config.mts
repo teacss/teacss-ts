@@ -5,7 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
   },
   deps: {
-    neverBundle: ["@teacss/core", "@teacss/shared"],
+    neverBundle: ["@teacss/core"],
   },
   format: ["esm"],
   sourcemap: false,

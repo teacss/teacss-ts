@@ -25,13 +25,13 @@
   },
   "dependencies": {
     "@teacss/runtime": "workspace:*",
-    "@teacss/shared": "workspace:*",
     "@colordx/core": "catalog:",
     "jiti": "catalog:",
     "prettier": "catalog:",
     "unconfig": "catalog:",
     "vscode-languageserver-textdocument": "catalog:",
-    "vscode-languageserver-types": "catalog:"
+    "vscode-languageserver-types": "catalog:",
+    "magic-string": "catalog:"
   },
   "devDependencies": {
     "@teacss/autocomplete": "workspace:*",
@@ -43,7 +43,6 @@
   },
   "inlinedDependencies": {
     "fzf": "0.5.2",
-    "lru-cache": "11.5.1",
-    "magic-string": "0.30.21"
+    "lru-cache": "11.5.1"
   }
 }

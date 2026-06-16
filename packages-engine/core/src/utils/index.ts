@@ -8,3 +8,4 @@ export * from "./map";
 export * from "./object";
 export * from "./variant-group";
 export * from "./warn";
+export * from "./source";

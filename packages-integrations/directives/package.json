@@ -25,10 +25,10 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "@teacss/shared": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
     "@iconify/utils": "catalog:",
-    "css-tree": "catalog:"
+    "css-tree": "catalog:",
+    "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {
     "@iconify/types": "catalog:",

@@ -1,4 +1,4 @@
-import { calcMaxWidthBySize } from "@teacss/shared";
+import { calcMaxWidthBySize } from "@teacss/rule-helpers";
 import type { Atrule } from "css-tree";
 import type { TransformerDirectivesContext } from "./types";
 

@@ -36,7 +36,7 @@ if (spawnSync("bun", ["run", "gen:vocab"], { stdio: "inherit" }).status !== 0) p
 
 // 2. Build the Storybook gallery — under the Bun runtime (`bunx --bun`).
 // The build loads @teacss/postcss, whose dist files import sibling workspace
-// packages (@teacss/core, @teacss/shared, …) by bare specifier. Node can only
+// packages (@teacss/core, @teacss/runtime, …) by bare specifier. Node can only
 // resolve those via node_modules symlinks, which a fresh install (Cloudflare)
 // doesn't reliably create — failing with "Cannot find package '@teacss/core'".
 // Bun resolves workspace packages natively from the workspace, no symlinks needed.

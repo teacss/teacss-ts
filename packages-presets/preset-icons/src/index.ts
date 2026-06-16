@@ -1,7 +1,7 @@
 import type { UniversalIconLoader } from "@iconify/utils";
 import { loadIcon } from "@iconify/utils";
 import { definePreset } from "@teacss/core";
-import { getEnvFlags } from "@teacss/shared";
+import { getEnvFlags } from "@teacss/core";
 import { createCDNLoader } from "./cdn";
 import type { IconsAPI, IconsOptions } from "./core";
 import { combineLoaders, createPresetIcons } from "./core";

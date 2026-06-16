@@ -26,7 +26,6 @@
   "dependencies": {
     "@teacss/core": "workspace:*",
     "@teacss/config": "workspace:*",
-    "@teacss/shared": "workspace:*",
     "@jridgewell/remapping": "catalog:",
     "chokidar": "catalog:",
     "magic-string": "catalog:",

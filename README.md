@@ -54,8 +54,7 @@ Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism),
 
 | Package | Role |
 | --- | --- |
-| `@teacss/core` | Framework-agnostic parser, generator, condition resolver pipeline, layers, shortcuts, recipes, and config primitives. |
-| `@teacss/shared` | Light value/string utilities (colors, brackets, theme()/icon() fns, match positions). |
+| `@teacss/core` | Framework-agnostic parser, generator, condition resolver, layers, shortcuts, recipes, config primitives, plus low-level utilities (markers, hash, env, source helpers). |
 | `@teacss/runtime` | Build-pipeline runtime: context, content extraction, transformers, output layering. |
 | `@teacss/config` | Shared config loading support. |
 | `@teacss/autocomplete` | Suggestion engine. |
@@ -66,7 +65,7 @@ Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism),
 | --- | --- |
 | `@teacss/preset-standard` | Standard utility vocabulary, theme, palette, condition resolvers, and dark-mode behavior. |
 | `@teacss/preset-icons` | Pure-CSS icon utilities. |
-| `@teacss/rule-helpers` | Helpers for authoring preset rules. |
+| `@teacss/rule-helpers` | Helpers for authoring preset rules: value/color parsing (colors, brackets), `theme()`/`icon()` resolution, pseudo/variant matchers. |
 
 **`packages-integrations/`** — tooling and how TeaCSS plugs into build pipelines and editors:
 

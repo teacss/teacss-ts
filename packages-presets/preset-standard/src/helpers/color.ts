@@ -1,6 +1,6 @@
 import type { RuleContext } from "@teacss/core";
 import { isArbitrary } from "@teacss/core";
-import { cssNamedColors } from "@teacss/shared";
+import { cssNamedColors } from "@teacss/rule-helpers";
 import type { Theme } from "../types";
 import { h } from "./index";
 

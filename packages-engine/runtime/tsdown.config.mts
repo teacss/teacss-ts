@@ -7,7 +7,7 @@ export default defineConfig({
   deps: {
     // Keep workspace packages external so they resolve from node_modules with
     // their own data files intact (e.g. @teacss/config -> jiti's babel.cjs).
-    neverBundle: ["@teacss/core", "@teacss/config", "@teacss/shared"],
+    neverBundle: ["@teacss/core", "@teacss/config"],
   },
   format: ["esm"],
   sourcemap: false,

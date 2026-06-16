@@ -10,7 +10,6 @@
     "paths": {
       "*": ["./../*"],
       "@teacss/core": ["./packages-engine/core/src/index.ts"],
-      "@teacss/shared": ["./packages-engine/shared/src/index.ts"],
       "@teacss/runtime": ["./packages-engine/runtime/src/index.ts"],
       "@teacss/rule-helpers": ["./packages-presets/rule-helpers/src/index.ts"],
       "@teacss/config": ["./packages-engine/config/src/index.ts"],
