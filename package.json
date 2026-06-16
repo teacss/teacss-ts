@@ -16,10 +16,12 @@
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "docs:build": "node scripts/build-docs.mjs",
     "test": "node scripts/check-tests.mjs && bun test",
-    "test:rules": "bun test packages/preset-standard"
+    "test:rules": "bun test packages-presets/preset-standard"
   },
   "workspaces": [
-    "packages/*"
+    "packages-engine/*",
+    "packages-presets/*",
+    "packages-integrations/*"
   ],
   "catalog": {
     "@iconify/types": "^2.0.0",

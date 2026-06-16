@@ -2,7 +2,7 @@
 
 This file tracks reviewed `@teacss/preset-standard` utility coverage.
 
-Grouped by the structure of `packages/preset-standard/src/rules/`; each property entry counts as one item. See [vocabulary.md](./vocabulary.md) for details. A checkmark means the entry has been reviewed and confirmed.
+Grouped by the structure of `packages-presets/preset-standard/src/rules/`; each property entry counts as one item. See [vocabulary.md](./vocabulary.md) for details. A checkmark means the entry has been reviewed and confirmed.
 
 ## spacings.ts
 

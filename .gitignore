@@ -48,4 +48,4 @@ webstorm.config.js
 
 
 # language-service test scratch workspaces
-packages/language-service/tests/.tmp/
+packages-integrations/language-service/tests/.tmp/

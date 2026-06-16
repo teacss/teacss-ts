@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// Verification gate (v08.1): every package under packages/* must have at least
-// one `*.test.ts`. Fails (exit 1) listing any package without tests, so a green
+// Verification gate (v08.1): every workspace package must have at least one
+// `*.test.ts`. Fails (exit 1) listing any package without tests, so a green
 // `bun test` actually proves the whole workspace is exercised.
-import { readdirSync } from "node:fs";
+import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const PACKAGES = "packages";
+const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const IGNORE = new Set(["node_modules", "dist"]);
 
 function hasTest(dir) {
@@ -21,12 +21,17 @@ function hasTest(dir) {
   return false;
 }
 
-const packages = readdirSync(PACKAGES, { withFileTypes: true }).filter((e) => e.isDirectory());
-const missing = packages.filter((pkg) => !hasTest(join(PACKAGES, pkg.name))).map((pkg) => pkg.name);
+const packages = GROUPS.filter((group) => existsSync(group)).flatMap((group) =>
+  readdirSync(group, { withFileTypes: true })
+    .filter((e) => e.isDirectory())
+    .map((e) => ({ name: e.name, dir: join(group, e.name) })),
+);
+
+const missing = packages.filter((pkg) => !hasTest(pkg.dir)).map((pkg) => pkg.name);
 
 if (missing.length) {
   console.error(`✖ packages with no *.test.ts: ${missing.join(", ")}`);
-  console.error("  Every package under packages/* must carry at least one test (spec v08.1).");
+  console.error("  Every workspace package must carry at least one test (spec v08.1).");
   process.exit(1);
 }
 

@@ -41,15 +41,19 @@ Prefer explicit rules over clever shortcuts.
 
 ## Repository Shape
 
-- `packages/core`: core TeaCSS implementation and tests.
-- `packages/preset-standard`: standard utility vocabulary and rule tests.
-- `packages/cli`: CLI entry points, build flow, and tests.
-- `packages/postcss`: PostCSS integration.
-- `packages/vite`: Vite plugin (global mode).
-- `packages/astro`: Astro integration (wraps `@teacss/vite`).
-- `packages/config`, `packages/shared`, `packages/rule-helpers`: shared infrastructure.
-- `packages/language-service`: transport-agnostic editor intelligence (semantic tokens, completion, hover, colors); `packages/language-server`: LSP adapter over it; `packages/autocomplete`: suggestion engine.
-- `packages/directives`: source transformer support.
+Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism), `packages-presets/*` (vocabulary), `packages-integrations/*` (tooling).
+
+- `packages-engine/core`: core TeaCSS implementation and tests.
+- `packages-engine/shared`, `packages-engine/rule-helpers`, `packages-engine/config`: shared infrastructure.
+- `packages-engine/autocomplete`: suggestion engine.
+- `packages-presets/preset-standard`: standard utility vocabulary and rule tests.
+- `packages-presets/preset-icons`: pure-CSS icon utilities.
+- `packages-integrations/cli`: CLI entry points, build flow, and tests.
+- `packages-integrations/postcss`: PostCSS integration.
+- `packages-integrations/vite`: Vite plugin (global mode).
+- `packages-integrations/astro`: Astro integration (wraps `@teacss/vite`).
+- `packages-integrations/directives`: source transformer support.
+- `packages-integrations/language-service`: transport-agnostic editor intelligence; `packages-integrations/language-server`: LSP adapter over it; `packages-integrations/vscode`: VS Code extension.
 - `stories`: Storybook stories for workspace packages.
 - `examples`: small example entry points and experiments.
 - `docs`: project documentation — knowledge (incl. usage, vocabulary, catalogs), memory, proposals, specs, and operations.
@@ -132,7 +136,7 @@ Use the repository commands when relevant:
 - `bun run docs:build` (static Storybook into `storybook-static/`)
 - `bun run release`
 
-Every package under `packages/*` must carry at least one `*.test.ts`: `bun test` first runs a gate (`scripts/check-tests.mjs`) that fails, naming the offenders, if any package has no tests.
+Every workspace package (`packages-engine/*`, `packages-presets/*`, `packages-integrations/*`) must carry at least one `*.test.ts`: `bun test` first runs a gate (`scripts/check-tests.mjs`) that fails, naming the offenders, if any package has no tests.
 
 For behavior changes, prefer targeted tests first and update nearby tests when needed. For documentation-only changes, at least inspect the affected links and command names. If you cannot run verification, say so explicitly. See [`docs/operations/maintaining.md`](docs/operations/maintaining.md) for the detailed verification workflow.
 

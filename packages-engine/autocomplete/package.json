@@ -1,8 +1,8 @@
 {
-  "name": "@teacss/shared",
+  "name": "@teacss/autocomplete",
   "version": "0.1.0-alpha.0",
   "license": "MIT",
-  "description": "Shared internal utilities for TeaCSS.",
+  "description": "Autocomplete helpers for TeaCSS.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
@@ -21,27 +21,11 @@
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
     "test": "bun test",
-    "dev": "tsdown --watch"
+    "dev": "tsdown --config-loader unrun --watch"
   },
   "dependencies": {
-    "@jridgewell/remapping": "catalog:",
-    "chokidar": "catalog:",
-    "jiti": "catalog:",
-    "pathe": "catalog:",
-    "tinyglobby": "catalog:",
-    "magic-string": "catalog:",
-    "unplugin-utils": "catalog:"
-  },
-  "engines": {
-    "node": ">=14"
-  },
-  "inlinedDependencies": {
-    "@quansync/fs": "1.0.0",
-    "colorette": "2.0.20",
-    "consola": "3.4.2",
-    "defu": "6.1.7",
-    "quansync": "1.0.0",
-    "unconfig": "7.5.0",
-    "unconfig-core": "7.5.0"
+    "@teacss/core": "workspace:*",
+    "fzf": "catalog:",
+    "lru-cache": "catalog:"
   }
 }
