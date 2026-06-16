@@ -1,6 +1,7 @@
 import process from "node:process";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
-import { CSS_PLACEHOLDER, createContext } from "@teacss/shared";
+import { CSS_PLACEHOLDER } from "@teacss/shared";
+import { createContext } from "@teacss/runtime";
 import type { Plugin, ViteDevServer } from "vite";
 import type { TeacssVitePluginConfig } from "./types";
 

@@ -30,6 +30,7 @@
     "@teacss/core": "workspace:*",
     "@teacss/directives": "workspace:*",
     "@teacss/preset-standard": "workspace:*",
+    "@teacss/runtime": "workspace:*",
     "@teacss/shared": "workspace:*",
     "cac": "catalog:",
     "chokidar": "catalog:",

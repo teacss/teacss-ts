@@ -2,8 +2,8 @@ import type { EncodedSourceMap } from "@jridgewell/remapping";
 import remapping from "@jridgewell/remapping";
 import type { SourceCodeTransformerEnforce, TeacssPluginContext } from "@teacss/core";
 import MagicString from "magic-string";
-import { IGNORE_COMMENT, SKIP_COMMENT_RE } from "./constants";
-import { restoreSkipCode, transformSkipCode } from "./utils";
+import { IGNORE_COMMENT, SKIP_COMMENT_RE } from "@teacss/shared";
+import { restoreSkipCode, transformSkipCode } from "@teacss/shared";
 
 export async function applyTransformers(ctx: TeacssPluginContext, original: string, id: string, enforce: SourceCodeTransformerEnforce = "default") {
   if (original.includes(IGNORE_COMMENT)) return;
