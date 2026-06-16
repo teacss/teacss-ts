@@ -11,7 +11,7 @@
   "bin": {
     "teacss": "./bin/teacss.mjs"
   },
-  "types": "./dist/index.d.ts",
+  "types": "./dist/index.d.mts",
   "files": [
     "bin",
     "dist",
