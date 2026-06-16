@@ -1,6 +1,6 @@
 import type { TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
-import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn } from "@teacss/shared";
 import type { CssNode, List, ListItem } from "css-tree";
 import { parse, walk } from "css-tree";
 import type MagicString from "magic-string";

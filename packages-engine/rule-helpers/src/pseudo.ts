@@ -1,6 +1,6 @@
 import type { VariantObject } from "@teacss/core";
 import { escapeRegExp, escapeSelector } from "@teacss/core";
-import type { getBracket } from "./utilities";
+import type { getBracket } from "@teacss/shared";
 import type { variantGetBracket } from "./variants";
 
 const PseudoPlaceholder = "__pseudo_placeholder__";

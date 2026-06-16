@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "magic-string": "catalog:"
+    "@teacss/shared": "workspace:*"
   },
   "engines": {
     "node": ">=14"

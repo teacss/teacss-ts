@@ -6,7 +6,7 @@ import process from "node:process";
 import { createRecoveryConfigLoader } from "@teacss/config";
 import type { TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
-import { hasThemeFn } from "@teacss/rule-helpers";
+import { hasThemeFn } from "@teacss/shared";
 import { defaultFilesystemGlobs } from "@teacss/shared";
 import type { Result, Root } from "postcss";
 import postcss from "postcss";

@@ -1,5 +1,5 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { calcMaxWidthBySize } from "@teacss/rule-helpers";
+import { calcMaxWidthBySize } from "@teacss/shared";
 import type { Root } from "postcss";
 
 export async function parseScreen(root: Root, generator: TeacssGenerator, directiveName: string) {

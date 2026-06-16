@@ -1,5 +1,5 @@
 import { expect, it } from "bun:test";
-import { getStringComponent } from "@teacss/rule-helpers";
+import { getStringComponent } from "@teacss/shared";
 
 it("getComponents", () => {
   const fn1 = (s: string) => getStringComponent(s, "(", ")", ",");

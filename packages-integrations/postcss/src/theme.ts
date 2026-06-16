@@ -1,5 +1,5 @@
 import type { TeacssGenerator } from "@teacss/core";
-import { transformThemeFn } from "@teacss/rule-helpers";
+import { transformThemeFn } from "@teacss/shared";
 import type { Root } from "postcss";
 
 export async function parseTheme(root: Root, generator: TeacssGenerator) {

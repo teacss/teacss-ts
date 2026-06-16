@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "@teacss/rule-helpers": "workspace:*",
+    "@teacss/shared": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
     "@iconify/utils": "catalog:",
     "css-tree": "catalog:"
