@@ -1,6 +1,11 @@
 import { expect, it } from "bun:test";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import teacssAstro from "./index";
+
+const root = mkdtempSync(join(tmpdir(), "teacss-astro-"));
 
 it("returns an Astro integration that registers the Vite plugin", () => {
   const integration = teacssAstro({ presets: [presetStandard()] });
@@ -33,7 +38,7 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
 
   const plugins = viteConfig.vite.plugins.flat();
   const inject = plugins.find((p: any) => p.name === "teacss:astro");
-  inject.configResolved({ root: process.cwd(), plugins }); // wires ctx from teacss:api
+  inject.configResolved({ root: root, plugins }); // wires ctx from teacss:api
 
   expect(await inject.resolveId.call({ resolve: () => {} }, "teacss-astro")).toBe("teacss-astro");
   expect(inject.load("teacss-astro")).toContain('import "virtual:teacss.css"');
@@ -48,6 +53,6 @@ it("injects nothing when injectEntry is false", () => {
   expect(injected.length).toBe(0);
   const plugins = viteConfig.vite.plugins.flat();
   const inject = plugins.find((p: any) => p.name === "teacss:astro");
-  inject.configResolved({ root: process.cwd(), plugins });
+  inject.configResolved({ root: root, plugins });
   expect(inject.load("teacss-astro")).toBe("");
 });
