@@ -177,25 +177,24 @@ describe("scrollbar", () => {
   assertRule("scrollbar-gutter:[stable]", ".scrollbar-gutter\\:\\[stable\\]{scrollbar-gutter:stable;}");
 });
 
-describe("scrollbar: (overloaded abbrev — definite keyword/format only)", () => {
-  // scrollbar-width keywords → scrollbar-width
-  assertRule("scrollbar:auto", ".scrollbar\\:auto{scrollbar-width:auto;}");
-  assertRule("scrollbar:thin", ".scrollbar\\:thin{scrollbar-width:thin;}");
-  assertRule("scrollbar:none", ".scrollbar\\:none{scrollbar-width:none;}");
-  // definite color → scrollbar-color (hex / palette / function / current / named / opacity)
-  assertRule("scrollbar:#abc", ".scrollbar\\:\\#abc{scrollbar-color:#abc;}");
-  assertRule("scrollbar:red-09", ".scrollbar\\:red-09{scrollbar-color:var(--color-red-09);}");
-  assertRule("scrollbar:rgb(0,0,0)", ".scrollbar\\:rgb\\(0\\,0\\,0\\){scrollbar-color:rgb(0,0,0);}");
-  assertRule("scrollbar:current", ".scrollbar\\:current{scrollbar-color:currentColor;}");
-  assertRule("scrollbar:red-09/50", ".scrollbar\\:red-09\\/50{scrollbar-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
-  // CSS named colors → scrollbar-color
-  assertRule("scrollbar:red", ".scrollbar\\:red{scrollbar-color:red;}");
-  assertRule("scrollbar:rebeccapurple", ".scrollbar\\:rebeccapurple{scrollbar-color:rebeccapurple;}");
-  assertRule("scrollbar:transparent", ".scrollbar\\:transparent{scrollbar-color:transparent;}");
-  assertRule("scrollbar:red/50", ".scrollbar\\:red\\/50{scrollbar-color:color-mix(in oklab, red 50%, transparent);}");
-  // non-color idents / ambiguous → nothing (use scrollbar-width: / scrollbar-color:)
-  assertRule("scrollbar:stable", ""); // gutter keyword — not a color, not dispatched here
-  assertRule("scrollbar:foobar", ""); // unknown ident — not a named color
+describe("scrollbar: overload removed (v00.01) — every value now emits nothing", () => {
+  // former width-keyword dispatch → use scrollbar-width:
+  assertRule("scrollbar:auto", "");
+  assertRule("scrollbar:thin", "");
+  assertRule("scrollbar:none", "");
+  // former color dispatch (hex / palette / fn / current / named / opacity) → use scrollbar-color:
+  assertRule("scrollbar:#abc", "");
+  assertRule("scrollbar:red-09", "");
+  assertRule("scrollbar:rgb(0,0,0)", "");
+  assertRule("scrollbar:current", "");
+  assertRule("scrollbar:red-09/50", "");
+  assertRule("scrollbar:red", "");
+  assertRule("scrollbar:rebeccapurple", "");
+  assertRule("scrollbar:transparent", "");
+  assertRule("scrollbar:red/50", "");
+  // already-nothing forms stay nothing
+  assertRule("scrollbar:stable", "");
+  assertRule("scrollbar:foobar", "");
   assertRule("scrollbar:$x", "");
   assertRule("scrollbar:[#abc]", "");
   assertRule("scrollbar:inherit", "");
@@ -203,6 +202,10 @@ describe("scrollbar: (overloaded abbrev — definite keyword/format only)", () =
 
 describe("W3C: scrollbar global keywords", () => {
   assertRule("scrollbar-width:inherit", ".scrollbar-width\\:inherit{scrollbar-width:inherit;}");
+  assertRule("scrollbar-width:initial", ".scrollbar-width\\:initial{scrollbar-width:initial;}");
+  assertRule("scrollbar-width:revert", ".scrollbar-width\\:revert{scrollbar-width:revert;}");
+  assertRule("scrollbar-width:revert-layer", ".scrollbar-width\\:revert-layer{scrollbar-width:revert-layer;}");
+  assertRule("scrollbar-width:unset", ".scrollbar-width\\:unset{scrollbar-width:unset;}");
   assertRule("scrollbar-gutter:inherit", ".scrollbar-gutter\\:inherit{scrollbar-gutter:inherit;}");
   assertRule("scroll-snap-type:inherit", ".scroll-snap-type\\:inherit{scroll-snap-type:inherit;}");
   assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");

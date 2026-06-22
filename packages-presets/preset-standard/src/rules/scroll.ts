@@ -1,7 +1,7 @@
-import type { CSSObject, Rule, RuleContext } from "@teacss/core";
+import type { Rule } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, directionSize, h, isDefiniteColor, makeStaticRules } from "../helpers";
+import { colorHandler, directionSize, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -42,22 +42,7 @@ export const scroll: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
   [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
-  // `scrollbar:` overloaded abbrev — dispatches *definite* values only (v0 principle):
-  //   a scrollbar-width keyword (`auto`/`thin`/`none`) → scrollbar-width; a definite color
-  //   FORMAT (hex / fn / palette / `current`[/NN]) → scrollbar-color (thumb). Ambiguous values
-  //   (bare idents like `red`/`stable`, `$x`/`[…]`/globals) → nothing; use the explicit
-  //   `scrollbar-width:` / `scrollbar-color:` prefix (incl. `scrollbar-color:auto`).
-  [
-    /^scrollbar:(.+)$/,
-    ((m: RegExpMatchArray, ctx: RuleContext<Theme>): CSSObject | undefined => {
-      const v = m[1];
-      if (v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v)) return undefined;
-      if (v === "auto" || v === "thin" || v === "none") return { "scrollbar-width": v };
-      if (isDefiniteColor(v, ctx.theme)) return colorHandler("scrollbar-color")(m, ctx) as CSSObject;
-      return undefined;
-    }) as never,
-    { autocomplete: ["scrollbar:auto", "scrollbar:thin", "scrollbar:none", "scrollbar:$colors"] },
-  ],
+  // No `scrollbar:` overload (v00.01): set width via `scrollbar-width:`, thumb color via `scrollbar-color:`.
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "scroll-m:<num>"] }],

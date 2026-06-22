@@ -1694,7 +1694,8 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 |---|---|---|
 | `scrollbar-width:auto` / `thin` / `none` | `scrollbar-width: <值>` | 全部值集 + 全局关键字 |
 | `scrollbar-width:$x` / `[…]` | `scrollbar-width: var(--x)` | 任意值/变量兜底 |
-| `scrollbar:auto` / `thin` / `none` | `scrollbar-width: <值>` | `scrollbar:` 重载缩写——宽度关键字分派到此(明确颜色则分派 `scrollbar-color`,歧义值 `$x`/`[…]`/全局/裸 ident 不分派) |
+
+> 无 `scrollbar:` 缩写(v00.01:取消按值分派的重载前缀);宽度用 `scrollbar-width:`、thumb 颜色用 `scrollbar-color:`(后者走整套颜色语法,含 `auto`/双色 `[thumb_track]`)。
 
 ### `scroll-margin:` (`scroll-m*:`) → `scroll-margin*`
 

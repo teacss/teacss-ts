@@ -81,7 +81,7 @@ export function resolveColor(color: string, theme: Theme): string | undefined {
 
 /**
  * Is `value` a *definite* color (not a bare/ambiguous ident)? Used by overloaded prefixes that
- * dispatch color-vs-other by format (e.g. `scrollbar:`): hex / color-function / `current` / a CSS
+ * dispatch color-vs-other by format (e.g. `border:`): hex / color-function / `current` / a CSS
  * `<named-color>` / a resolved palette `name-NN` (optionally with a trailing `/NN` opacity). Non-color
  * idents (`stable`, `foobar`, …), `$x`, `[…]` and globals all return false.
  */
