@@ -17,4 +17,3 @@ This folder stores project knowledge the user wants future agents to study befor
 - [Vocabulary](vocabulary.md): detailed `presetStandard` utility vocabulary reference.
 - [Vocabulary Coverage](vocabulary-coverage.md): standard preset coverage tracking.
 - [Tailwind → TeaCSS](tailwind-to-teacss.md): family-by-family mapping from Tailwind v4 utilities to TeaCSS syntax.
-- [Catalogs](catalogs/index.md): primers for the shared third-party dependencies in the workspace `catalog`.
