@@ -53,8 +53,7 @@ Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior
 - Read `AGENTS.md` before modifying the repository.
 - Read `docs/knowledge/usage.md` for implemented syntax.
 - Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` rules.
-- Read `docs/proposals/index.md` before changing language direction.
-- Read `docs/specs/index.md` before changing locked behavior.
+- Read `docs/proposals/index.md` (and `docs/proposals/v00-teacss.md`, the implemented-feature record) before changing language direction or locked behavior.
 - Read `skills/teacss/SKILL.md` before changing agent-facing instructions.
 - When syntax, package APIs, CLI behavior, config shape, or agent-facing usage changes, update nearby tests and relevant docs.
 

@@ -79,6 +79,5 @@ When changing syntax or behavior, update nearby tests and the relevant docs:
 
 - `docs/knowledge/usage.md` for practical implemented syntax.
 - `docs/knowledge/vocabulary.md` for standard preset utilities.
-- `docs/proposals/` for language direction and tradeoffs.
-- `docs/specs/` for executable behavior contracts.
+- `docs/proposals/` for language direction, tradeoffs, and the implemented-feature record.
 - `skills/llms.md` and `skills/teacss/SKILL.md` for agent-facing constraints.

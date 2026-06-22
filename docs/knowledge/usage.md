@@ -2,7 +2,7 @@
 
 A practical guide to the implemented TeaCSS syntax.
 
-Authoritative language direction lives in [docs/proposals/v00-atomic-language.md](../proposals/v00-atomic-language.md) for the atomic language and [docs/proposals/v01-shortcuts-recipes.md](../proposals/v01-shortcuts-recipes.md) for shortcuts and recipes. Behavior contracts and acceptance criteria should live under [docs/specs/](../specs/) as they are added.
+Authoritative language direction lives in [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) — the consolidated record of the implemented atomic language, shortcuts, and recipes.
 
 > Syntax uses a colon, not a dash: `p:4`, `bg:red-06` — not `p-4`.
 

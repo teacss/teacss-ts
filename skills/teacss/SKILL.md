@@ -13,8 +13,7 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 - Read `skills/llms.md` for the compact TeaCSS contract.
 - Read `docs/knowledge/usage.md` for implemented syntax.
 - Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` rules.
-- Read `docs/specs/index.md` before changing locked behavior.
-- Read `docs/proposals/index.md` before changing language direction.
+- Read `docs/proposals/index.md` (and `docs/proposals/v00-teacss.md`, the implemented-feature record) before changing language direction or locked behavior.
 - Keep `README.md` as a short entry point; move long references to focused docs.
 - Update docs and tests together when public behavior changes.
 
@@ -66,8 +65,7 @@ For documentation-only changes, inspect affected links, file paths, command name
 - `docs/knowledge/usage.md`: practical implemented syntax guide.
 - `docs/knowledge/vocabulary.md`: standard preset vocabulary reference.
 - `docs/knowledge/vocabulary-coverage.md`: standard preset coverage tracking.
-- `docs/proposals/`: proposals and tradeoffs.
-- `docs/specs/`: executable behavior contracts.
+- `docs/proposals/`: proposals, tradeoffs, and the implemented-feature record.
 - `docs/knowledge/`: reusable project knowledge.
 - `docs/memory/`: durable project decisions.
 - `skills/llms.md`: compact TeaCSS contract.

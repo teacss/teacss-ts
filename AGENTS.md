@@ -7,8 +7,7 @@
 - Read `docs/knowledge/usage.md` for the implemented syntax guide.
 - Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` utility rules.
 - Read `docs/knowledge/vocabulary-coverage.md` before updating standard preset coverage tracking.
-- Read `docs/proposals/index.md` before changing syntax direction or proposal documents.
-- Read `docs/specs/index.md` before changing behavior covered by specs.
+- Read `docs/proposals/index.md` (and `docs/proposals/v00-teacss.md`, the implemented-feature record) before changing syntax, behavior, or proposal documents.
 - Read `skills/teacss/SKILL.md` before changing package-facing behavior, syntax documentation, CLI documentation, or agent-facing usage.
 - If syntax, package API, CLI behavior, config shape, docs entry points, or agent-facing usage changes, inspect whether `README.md`, `docs/**`, `skills/**`, or package-level READMEs should change too.
 
@@ -94,8 +93,8 @@ Do not push output-specific assumptions deep into parsing unless the task clearl
 - `docs/knowledge/usage.md`: practical implemented syntax guide.
 - `docs/knowledge/vocabulary.md`: detailed `presetStandard` vocabulary reference.
 - `docs/knowledge/vocabulary-coverage.md`: standard preset coverage tracking.
-- `docs/proposals/`: language proposals, direction, tradeoffs, and decisions before or during implementation.
-- `docs/specs/`: executable SDD specs with requirements, behavior contracts, verification, and acceptance criteria.
+- `docs/proposals/`: language proposals, direction, tradeoffs, and the consolidated implemented-feature record (`v00-teacss.md`).
+- `docs/specs/`: executable SDD specs (requirements, behavior contracts, verification, acceptance criteria) for future behavior.
 - `docs/knowledge/`: project background, architecture notes, reusable project knowledge, and design rationale.
 - `docs/memory/`: durable notes explicitly requested by the user or distilled from `docs/knowledge/`.
 - `docs/knowledge/catalogs/`: primers for the shared third-party dependencies in the workspace `catalog`.
