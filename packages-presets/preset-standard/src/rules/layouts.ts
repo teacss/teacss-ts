@@ -54,7 +54,7 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
 
 export const layouts: Rule<Theme>[] = [
   // aspect-ratio: square → 1/1, video → 16/9, otherwise fraction (`16/9`) or raw.
-  [/^(?:aspect-ratio|aspect):(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect:square", "aspect:video", "aspect:<num>/<num>", "aspect-ratio:<num>/<num>"] }],
+  [/^aspect-ratio:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect-ratio:square", "aspect-ratio:video", "aspect-ratio:<num>/<num>"] }],
 
   // columns: container keys (`3c` → var(--container-3c)), `auto`, a column count
   // (number), or arbitrary / css-var.
@@ -75,17 +75,17 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("break-before", constants.breakBeforeValues),
   ...makeStaticRules("break-after", constants.breakAfterValues),
   ...makeStaticRules("break-inside", constants.breakInsideValues),
-  ...makeStaticRules(["box-decoration-break", "box"], constants.boxDecorationValues),
+  ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
   ...makeStaticRules("box-sizing", constants.boxSizingValues, { valueMap: { border: "border-box", content: "content-box" } }),
   // bare `border-box` / `content-box` also set box-sizing directly.
   ["border-box", { "box-sizing": "border-box" }],
   ["content-box", { "box-sizing": "content-box" }],
   // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
   // `none` is excluded from the bare form — its prefix-less class is `hidden`.
-  ...makeStaticRules(["display", "d", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
+  ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
-  ...makeStaticRules(["isolation", "iso"], constants.isolationValues),
+  ...makeStaticRules("isolation", constants.isolationValues),
   ...makeStaticRules("object-fit", constants.objectFitValues),
   ...makeStaticRules("object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
   ...makeStaticRules("overflow", constants.overflowValues),
@@ -94,21 +94,21 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules("position", constants.positionValues),
   // bare `static` / `fixed` / `absolute` / `relative` / `sticky` also set position directly.
   ...(["static", "fixed", "absolute", "relative", "sticky"] as const).map((v): Rule<Theme> => [v, { position: v }]),
-  ...makeStaticRules(["visibility", "vis"], constants.visibilityValues),
-  ...makeStaticRules(["z-index", "z"], constants.zIndexValues),
+  ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
+  ...makeStaticRules("z", constants.zIndexValues, { property: "z-index" }),
 
   // inset edge rules (spacing scale, mirrors m:/p:)
   ...Object.entries(insetEdgeMap).map(([token, props]) => edgeRule(token, props)),
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
-  [/^(?:display|d):(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]", "d:[]"] }],
+  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
   [/^overflow:(.+)$/, ([, v]) => ({ overflow: h.bracket.cssvar(v) }), { autocomplete: "overflow:[]" }],
   [/^overflow-x:(.+)$/, ([, v]) => ({ "overflow-x": h.bracket.cssvar(v) }), { autocomplete: "overflow-x:[]" }],
   [/^overflow-y:(.+)$/, ([, v]) => ({ "overflow-y": h.bracket.cssvar(v) }), { autocomplete: "overflow-y:[]" }],
   // object-fit / object-position — each maps 1:1 to its property (no `object:` overload, v00.01).
   [/^object-fit:(.+)$/, ([, v]) => ({ "object-fit": h.bracket.cssvar.global(v) }), { autocomplete: "object-fit:[]" }],
   [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: "object-position:[]" }],
-  [/^(?:z-index|z):(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z-index:<num>", "z:<num>"] }],
+  [/^z:(.+)$/, ([, v]) => ({ "z-index": h.bracket.cssvar.global.number(v) }), { autocomplete: ["z:<num>"] }],
 
   // container-query DEFINITION (querying is the `@container-*` condition). container-type:
   // `normal | size | inline-size`; container-name: `none | <custom-ident>+` (raw ident passthrough).

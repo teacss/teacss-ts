@@ -72,12 +72,12 @@
 | `break-inside:auto` / `avoid` | `break-inside: <值>` | + `avoid-page` / `avoid-column` / `avoid-region` |
 | `break-inside:<global>` | `break-inside: <值>` | 全局关键字 |
 
-### `box-decoration-break:` / `box:` → `box-decoration-break`
+### `box-decoration:` → `box-decoration-break`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `box-decoration-break:slice` / `clone` | `box-decoration-break: <值>` | + 全局关键字 |
-| `box:slice` / `box:clone` | `box-decoration-break: <值>` | `box:` 是简写 |
+| `box-decoration:slice` / `clone` | `box-decoration: <值>` | + 全局关键字 |
+| `box-decoration:slice` / `box-decoration:clone` | `box-decoration: <值>` | `box-decoration:` 是简写 |
 
 ### `box-sizing:` → `box-sizing`
 
@@ -87,14 +87,14 @@
 | `box-sizing:border-box` / `content-box` | `box-sizing: <值>` | 字面值也接受;+ 全局关键字 |
 | `border-box` / `content-box`(裸类名) | `box-sizing: border-box` / `content-box` | 无需前缀,直接作值 |
 
-### `display:` / `d:` → `display`
+### `display:` → `display`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `display:flex` / `grid` / `block` / `flow-root` / `ruby` / `list-item` … | `display: <值>` | CSS Display L3 全量(含 table/ruby/flow 系) |
-| `display:hidden` / `d:hidden` | `display: none` | `hidden`→`none`(valueMap);`d:` 是简写 |
+| `display:hidden` / `display:hidden` | `display: none` | `hidden`→`none`(valueMap);`display:` 是简写 |
 | `flex` / `block` / `grid` / `hidden`(裸类名) | `display: <值>` | 单值裸模式;裸 `none` 被排除(用 `hidden`) |
-| `display:[inline_flow-root]` / `d:$x` | `display: inline flow-root` / `var(--x)` | 任意值(`_`→空格)/ css-var / 全局兜底 |
+| `display:[inline_flow-root]` / `display:$x` | `display: inline flow-root` / `var(--x)` | 任意值(`_`→空格)/ css-var / 全局兜底 |
 
 ### `float:` → `float`
 
@@ -110,12 +110,12 @@
 | `clear:left` / `right` / `both` / `none` | `clear: <值>` | + 全局关键字 |
 | `clear:start` / `end` | `clear: inline-start` / `inline-end` | 别名(valueMap);字面 `inline-*` 也接受 |
 
-### `isolation:` / `iso:` → `isolation`
+### `isolation:` → `isolation`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `isolation:auto` / `isolate` | `isolation: <值>` | + 全局关键字 |
-| `iso:isolate` | `isolation: isolate` | `iso:` 是简写 |
+| `isolation:isolate` | `isolation: isolate` | `isolation:` 是简写 |
 
 ### `object-fit:` → `object-fit`
 
@@ -141,20 +141,20 @@
 | `overflow-x:scroll` / `overflow-y:hidden` | `overflow-x` / `overflow-y` | 同值集,单轴 |
 | `overflow:[hidden_scroll]` / `$x` | `overflow: hidden scroll` / `var(--x)` | 任意值(双值 `_`→空格)/ css-var(三者均支持) |
 
-### `visibility:` / `vis:` → `visibility`
+### `vis:` → `visibility`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `visibility:visible` / `hidden` / `collapse` | `visibility: <值>` | + 全局关键字 |
-| `vis:hidden` | `visibility: hidden` | `vis:` 是简写 |
+| `vis:visible` / `hidden` / `collapse` | `vis: <值>` | + 全局关键字 |
+| `vis:hidden` | `vis: hidden` | `vis:` 是简写 |
 
-### `z-index:` / `z:` → `z-index`
+### `z:` → `z-index`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `z-index:auto` / `1` / `10` / `100` / `-1` | `z-index: <值>` | 预置枚举(makeStaticRules) |
-| `z:7` / `z:-5` | `z-index: 7` / `-5` | `z:` 简写;裸整数(含负数)走动态兜底 |
-| `z:[var(--top)]` / `z:$x` / 全局关键字 | `z-index: …` | 任意值 / css-var / 全局 |
+| `z:auto` / `1` / `10` / `100` / `-1` | `z: <值>` | 预置枚举(makeStaticRules) |
+| `z:7` / `z:-5` | `z: 7` / `-5` | `z:` 简写;裸整数(含负数)走动态兜底 |
+| `z:[var(--top)]` / `z:$x` / 全局关键字 | `z: …` | 任意值 / css-var / 全局 |
 
 ### inset 定位边 → `inset` / `top` / `right` / `bottom` / `left` / `inset-x` / `inset-y` / `start` / `end`
 
@@ -166,14 +166,14 @@
 | `top:1/2` / `inset:full` | `top: 50%` / `inset: 100%` | 分数与 `full` 按定位惯例解析为**百分比**(非 spacing 倍数) |
 | `top:-4` / `top:auto` / `top:[10px]` / `top:$x` | 负值 / `auto` / 任意值 / 变量 | 负数写在值侧;其余走 spacing 兜底链 |
 
-### `aspect-ratio:` / `aspect:` → `aspect-ratio`
+### `aspect-ratio:` → `aspect-ratio`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `aspect:square` / `video` | `aspect-ratio: 1/1` / `16/9` | 关键字别名 |
-| `aspect:16/9` / `1.5` | `aspect-ratio: 16/9` / `1.5` | 分数 / 单数值原样 |
-| `aspect:[auto_16/9]` | `aspect-ratio: auto 16/9` | 任意值(`auto` + ratio 组合) |
-| `aspect:auto` / `$x` | `aspect-ratio: auto` / `var(--x)` | 关键字 / css-var;`aspect-ratio:` 是全名 |
+| `aspect-ratio:square` / `video` | `aspect-ratio: 1/1` / `16/9` | 关键字别名 |
+| `aspect-ratio:16/9` / `1.5` | `aspect-ratio: 16/9` / `1.5` | 分数 / 单数值原样 |
+| `aspect-ratio:[auto_16/9]` | `aspect-ratio: auto 16/9` | 任意值(`auto` + ratio 组合) |
+| `aspect-ratio:auto` / `$x` | `aspect-ratio: auto` / `var(--x)` | 关键字 / css-var;`aspect-ratio:` 是全名 |
 
 ### `container-type:` → `container-type`
 

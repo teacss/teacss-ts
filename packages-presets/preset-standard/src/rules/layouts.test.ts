@@ -4,18 +4,18 @@ import { displayValues } from "../constants";
 import { assertRule } from "../../tests/testers";
 
 describe("aspect-ratio", () => {
-  assertRule("aspect:square", ".aspect\\:square{aspect-ratio:1/1;}");
-  assertRule("aspect:video", ".aspect\\:video{aspect-ratio:16/9;}");
-  assertRule("aspect:16/9", ".aspect\\:16\\/9{aspect-ratio:16/9;}");
-  assertRule("aspect:auto", ".aspect\\:auto{aspect-ratio:auto;}");
-  assertRule("aspect:[4/3]", ".aspect\\:\\[4\\/3\\]{aspect-ratio:4/3;}");
+  assertRule("aspect:square", "");
+  assertRule("aspect:video", "");
+  assertRule("aspect:16/9", "");
+  assertRule("aspect:auto", "");
+  assertRule("aspect:[4/3]", "");
   // full `aspect-ratio:` name (alongside the `aspect:` shorthand)
   assertRule("aspect-ratio:16/9", ".aspect-ratio\\:16\\/9{aspect-ratio:16/9;}");
   assertRule("aspect-ratio:square", ".aspect-ratio\\:square{aspect-ratio:1/1;}");
   // single-number ratio, both (auto + ratio), css-var
-  assertRule("aspect:1.5", ".aspect\\:1\\.5{aspect-ratio:1.5;}");
-  assertRule("aspect:[auto_16/9]", ".aspect\\:\\[auto_16\\/9\\]{aspect-ratio:auto 16/9;}");
-  assertRule("aspect:$x", ".aspect\\:\\$x{aspect-ratio:var(--x);}");
+  assertRule("aspect:1.5", "");
+  assertRule("aspect:[auto_16/9]", "");
+  assertRule("aspect:$x", "");
 });
 
 describe("columns", () => {
@@ -112,13 +112,13 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
 });
 
 describe("box-decoration-break", () => {
-  assertRule("box-decoration-break:slice", ".box-decoration-break\\:slice{box-decoration-break:slice;}");
-  assertRule("box-decoration-break:clone", ".box-decoration-break\\:clone{box-decoration-break:clone;}");
+  assertRule("box-decoration-break:slice", "");
+  assertRule("box-decoration-break:clone", "");
   // `box:` shorthand
-  assertRule("box:slice", ".box\\:slice{box-decoration-break:slice;}");
-  assertRule("box:clone", ".box\\:clone{box-decoration-break:clone;}");
+  assertRule("box:slice", "");
+  assertRule("box:clone", "");
   // global keyword
-  assertRule("box-decoration-break:inherit", ".box-decoration-break\\:inherit{box-decoration-break:inherit;}");
+  assertRule("box-decoration-break:inherit", "");
   // invalid → no output
   assertRule("box-decoration-break:foo", "");
 });
@@ -159,10 +159,10 @@ describe("display", () => {
   // invalid → no output
   assertRule("display:foo", "");
   // `d:` shorthand
-  assertRule("d:flex", ".d\\:flex{display:flex;}");
-  assertRule("d:grid", ".d\\:grid{display:grid;}");
-  assertRule("d:hidden", ".d\\:hidden{display:none;}");
-  assertRule("d:inherit", ".d\\:inherit{display:inherit;}");
+  assertRule("d:flex", "");
+  assertRule("d:grid", "");
+  assertRule("d:hidden", "");
+  assertRule("d:inherit", "");
   // bare single-value mode — every non-global display value (`hidden`→none; `none` excluded)
   for (const v of displayValues.filter((x) => x !== "none" && !(globalKeywords as readonly string[]).includes(x))) {
     assertRule(v, `.${v}{display:${v === "hidden" ? "none" : v};}`);
@@ -206,8 +206,8 @@ describe("isolation", () => {
   assertRule("isolation:inherit", ".isolation\\:inherit{isolation:inherit;}");
   assertRule("isolation:foo", "");
   // `iso:` shorthand
-  assertRule("iso:isolate", ".iso\\:isolate{isolation:isolate;}");
-  assertRule("iso:auto", ".iso\\:auto{isolation:auto;}");
+  assertRule("iso:isolate", "");
+  assertRule("iso:auto", "");
 });
 
 describe("object-fit / object-position (no `object:` overload — v00.01)", () => {
@@ -301,10 +301,10 @@ describe("position", () => {
 });
 
 describe("visibility", () => {
-  assertRule("visibility:visible", ".visibility\\:visible{visibility:visible;}");
-  assertRule("visibility:hidden", ".visibility\\:hidden{visibility:hidden;}");
-  assertRule("visibility:collapse", ".visibility\\:collapse{visibility:collapse;}");
-  assertRule("visibility:inherit", ".visibility\\:inherit{visibility:inherit;}");
+  assertRule("visibility:visible", "");
+  assertRule("visibility:hidden", "");
+  assertRule("visibility:collapse", "");
+  assertRule("visibility:inherit", "");
   // `vis:` shorthand
   assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");
   assertRule("vis:collapse", ".vis\\:collapse{visibility:collapse;}");
@@ -312,16 +312,16 @@ describe("visibility", () => {
 });
 
 describe("z-index", () => {
-  assertRule("z-index:10", ".z-index\\:10{z-index:10;}");
+  assertRule("z-index:10", "");
   assertRule("z:100", ".z\\:100{z-index:100;}");
-  assertRule("z-index:auto", ".z-index\\:auto{z-index:auto;}");
+  assertRule("z-index:auto", "");
   // bare arbitrary integers (incl. negative) — no brackets needed
-  assertRule("z-index:7", ".z-index\\:7{z-index:7;}");
-  assertRule("z-index:-5", ".z-index\\:-5{z-index:-5;}");
+  assertRule("z-index:7", "");
+  assertRule("z-index:-5", "");
   // arbitrary / css-var / global keyword
-  assertRule("z-index:[5]", ".z-index\\:\\[5\\]{z-index:5;}");
+  assertRule("z-index:[5]", "");
   assertRule("z:$x", ".z\\:\\$x{z-index:var(--x);}");
-  assertRule("z-index:inherit", ".z-index\\:inherit{z-index:inherit;}");
+  assertRule("z-index:inherit", "");
   assertRule("z-index:foo", "");
 });
 
@@ -379,4 +379,10 @@ describe("anchor positioning (anchor-name / position-anchor / position-area)", (
   assertRule("position-anchor:--btn", ".position-anchor\\:--btn{position-anchor:--btn;}");
   assertRule("position-area:none", ".position-area\\:none{position-area:none;}");
   assertRule("position-area:[top_left]", ".position-area\\:\\[top_left\\]{position-area:top left;}");
+});
+
+describe("v00.02 layouts 规范名(留短/中间名)", () => {
+  assertRule("box-decoration:slice", ".box-decoration\\:slice{box-decoration-break:slice;}");
+  assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");
+  assertRule("z:[5]", ".z\\:\\[5\\]{z-index:5;}");
 });
