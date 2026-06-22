@@ -30,13 +30,13 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
 }
 
 export const scroll: Rule<Theme>[] = [
-  ...makeStaticRules(["scroll-behavior", "scroll"], constants.scrollBehaviorValues),
-  ...makeStaticRules(["overscroll-behavior", "overscroll"], constants.overscrollBehaviorValues),
-  ...makeStaticRules(["overscroll-behavior-x", "overscroll-x"], constants.overscrollBehaviorValues),
-  ...makeStaticRules(["overscroll-behavior-y", "overscroll-y"], constants.overscrollBehaviorValues),
-  ...makeStaticRules(["scroll-snap-type", "snap-type"], constants.scrollSnapTypeValues, { valueMap: snapTypeMap }),
-  ...makeStaticRules(["scroll-snap-align", "snap-align"], constants.scrollSnapAlignValues),
-  ...makeStaticRules(["scroll-snap-stop", "snap-stop"], constants.scrollSnapStopValues),
+  ...makeStaticRules("scroll-behavior", constants.scrollBehaviorValues),
+  ...makeStaticRules("overscroll", constants.overscrollBehaviorValues, { property: "overscroll-behavior" }),
+  ...makeStaticRules("overscroll-x", constants.overscrollBehaviorValues, { property: "overscroll-behavior-x" }),
+  ...makeStaticRules("overscroll-y", constants.overscrollBehaviorValues, { property: "overscroll-behavior-y" }),
+  ...makeStaticRules("snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap, property: "scroll-snap-type" }),
+  ...makeStaticRules("snap-align", constants.scrollSnapAlignValues, { property: "scroll-snap-align" }),
+  ...makeStaticRules("snap-stop", constants.scrollSnapStopValues, { property: "scroll-snap-stop" }),
 
   // scrollbar: width / gutter / color (thumb).
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
@@ -49,13 +49,13 @@ export const scroll: Rule<Theme>[] = [
   [new RegExp(`^scroll-p(${directionPattern}):(.+)$`), directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
-  [/^(?:scroll-behavior|scroll):(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],
-  [/^(?:overscroll-behavior|overscroll):(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior:[]" }],
-  [/^(?:overscroll-behavior-x|overscroll-x):(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-x:[]" }],
-  [/^(?:overscroll-behavior-y|overscroll-y):(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-y:[]" }],
-  [/^(?:scroll-snap-type|snap-type):(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-type:[]" }],
-  [/^(?:scroll-snap-align|snap-align):(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-align:[]" }],
-  [/^(?:scroll-snap-stop|snap-stop):(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "scroll-snap-stop:[]" }],
+  [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],
+  [/^overscroll:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll:[]" }],
+  [/^overscroll-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-x:[]" }],
+  [/^overscroll-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-y:[]" }],
+  [/^snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "snap-type:[]" }],
+  [/^snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "snap-align:[]" }],
+  [/^snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "snap-stop:[]" }],
   [/^scrollbar-width:(.+)$/, ([, v]) => ({ "scrollbar-width": h.bracket.cssvar(v) }), { autocomplete: "scrollbar-width:[]" }],
   [/^scrollbar-gutter:(.+)$/, ([, v]) => ({ "scrollbar-gutter": h.bracket.cssvar(v) }), { autocomplete: "scrollbar-gutter:[]" }],
 

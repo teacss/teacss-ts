@@ -279,11 +279,11 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   scroll: [
-    { property: "scroll-behavior", prefixes: ["scroll-behavior", "scroll"], values: c.scrollBehaviorValues },
-    { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll", "overscroll-behavior-x", "overscroll-x", "overscroll-behavior-y", "overscroll-y"], values: c.overscrollBehaviorValues },
-    { property: "scroll-snap-type", prefixes: ["scroll-snap-type", "snap-type"], values: c.scrollSnapTypeValues },
-    { property: "scroll-snap-align", prefixes: ["scroll-snap-align", "snap-align"], values: c.scrollSnapAlignValues },
-    { property: "scroll-snap-stop", prefixes: ["scroll-snap-stop", "snap-stop"], values: c.scrollSnapStopValues },
+    { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
+    { property: "overscroll-behavior", prefixes: ["overscroll", "overscroll-x", "overscroll-y"], values: c.overscrollBehaviorValues },
+    { property: "scroll-snap-type", prefixes: ["snap-type"], values: c.scrollSnapTypeValues },
+    { property: "scroll-snap-align", prefixes: ["snap-align"], values: c.scrollSnapAlignValues },
+    { property: "scroll-snap-stop", prefixes: ["snap-stop"], values: c.scrollSnapStopValues },
     { property: "scroll-timeline-axis", prefixes: ["scroll-timeline-axis", "view-timeline-axis"], values: c.timelineAxisValues },
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
     { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"], values: spacingValues },

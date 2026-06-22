@@ -1668,45 +1668,45 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 
 ## Scroll
 
-### `scroll-behavior:` / `scroll:` → `scroll-behavior`
+### `scroll-behavior:` → `scroll-behavior`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
-| `scroll-behavior:$x` / `[…]` / `scroll:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底,全名与 `scroll:` 简写均可 |
+| `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll-behavior:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
+| `scroll-behavior:$x` / `[…]` / `scroll-behavior:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底,全名与 `scroll-behavior:` 简写均可 |
 
-### `overscroll-behavior:` / `overscroll:` (+ `-x` / `-y`) → `overscroll-behavior`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: <值>` | `overscroll:` 是简写;+ 全局关键字 |
-| `overscroll-x:none` / `overscroll-behavior-x:none` | `overscroll-behavior-x: none` | x 轴 |
-| `overscroll-y:auto` / `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
-| `overscroll-behavior:[contain_auto]` | `overscroll-behavior: contain auto` | 双值简写(x y)走任意值 |
-| `overscroll-behavior:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 全名、简写、x/y 轴均有 `[…]`/`$var` 兜底 |
-
-### `scroll-snap-type:` / `snap-type:` → `scroll-snap-type`
+### `overscroll:` (+ `-x` / `-y`) → `overscroll-behavior`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `snap-type:none` / `x` / `y` / `both` / `block` / `inline` | `scroll-snap-type: <值>` | `snap-type:` 是简写;+ 全局关键字 |
-| `snap-type:x-mandatory` | `scroll-snap-type: x mandatory` | 轴-严格度,连字符 → 空格(valueMap) |
-| `snap-type:both-proximity` | `scroll-snap-type: both proximity` | 同上(5 轴 × 2 严格度) |
-| `scroll-snap-type:$x` / `snap-type:[…]` | `scroll-snap-type: var(--x)` | 任意值/变量兜底,两种前缀 |
+| `overscroll:auto` / `contain` / `none` | `overscroll: <值>` | `overscroll:` 是简写;+ 全局关键字 |
+| `overscroll-x:none` / `overscroll-x:none` | `overscroll-x: none` | x 轴 |
+| `overscroll-y:auto` / `overscroll-y:auto` | `overscroll-y: auto` | y 轴 |
+| `overscroll:[contain_auto]` | `overscroll: contain auto` | 双值简写(x y)走任意值 |
+| `overscroll:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 全名、简写、x/y 轴均有 `[…]`/`$var` 兜底 |
 
-### `scroll-snap-align:` / `snap-align:` → `scroll-snap-align`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `scroll-snap-align:none` / `start` / `end` / `center` | `scroll-snap-align: <值>` | `snap-align:` 是简写;+ 全局关键字 |
-| `scroll-snap-align:[start_end]` / `$x` | `scroll-snap-align: start end` / `var(--x)` | 任意值兜底(双值 block inline) |
-
-### `scroll-snap-stop:` / `snap-stop:` → `scroll-snap-stop`
+### `snap-type:` → `scroll-snap-type`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scroll-snap-stop:normal` / `always` | `scroll-snap-stop: <值>` | `snap-stop:` 是简写;+ 全局关键字 |
-| `scroll-snap-stop:$x` / `[…]` | `scroll-snap-stop: var(--x)` | 任意值/变量兜底 |
+| `snap-type:none` / `x` / `y` / `both` / `block` / `inline` | `snap-type: <值>` | `snap-type:` 是简写;+ 全局关键字 |
+| `snap-type:x-mandatory` | `snap-type: x mandatory` | 轴-严格度,连字符 → 空格(valueMap) |
+| `snap-type:both-proximity` | `snap-type: both proximity` | 同上(5 轴 × 2 严格度) |
+| `snap-type:$x` / `snap-type:[…]` | `snap-type: var(--x)` | 任意值/变量兜底,两种前缀 |
+
+### `snap-align:` → `scroll-snap-align`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `snap-align:none` / `start` / `end` / `center` | `snap-align: <值>` | `snap-align:` 是简写;+ 全局关键字 |
+| `snap-align:[start_end]` / `$x` | `snap-align: start end` / `var(--x)` | 任意值兜底(双值 block inline) |
+
+### `snap-stop:` → `scroll-snap-stop`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `snap-stop:normal` / `always` | `snap-stop: <值>` | `snap-stop:` 是简写;+ 全局关键字 |
+| `snap-stop:$x` / `[…]` | `snap-stop: var(--x)` | 任意值/变量兜底 |
 
 ### `scroll-timeline-axis:` → `scroll-timeline-axis`
 
