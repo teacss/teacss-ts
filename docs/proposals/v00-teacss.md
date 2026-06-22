@@ -459,6 +459,14 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 - **连带收益**:删除「重载前缀与歧义分派」整节、「格式明确才分派」规则,并**作废**下文「工具 / DX 待办」里的"歧义未输出要有反馈"(没有歧义分派,也就没有静默不输出)。
 - **代价**:跨整套词汇的**破坏性变更**,需迁移说明(pre-1.0 允许);人手写更啰嗦(目标受众是模型,可接受);断掉 `bg:`/`text:` 的 Tailwind 肌肉记忆(模型无此包袱)。
 
+**语言方向决策:同一个属性只保留一个前缀,取消并存的缩写别名。**
+
+这是上一条的"对偶":重载去掉的是"一个前缀 → 多个属性",这条去掉的是"一个属性 → 多个前缀"。两条合起来让**前缀 ↔ 属性一一对应(双射)** —— 模型对任一属性只有一种写法,既不需要在多个同义前缀间选,也不需要知道它们等价。同样源自第一准则(可预测性优先)。
+
+- **规则**:当一个属性同时有全称和缩写时,**只保留全称、取消缩写**(clarity 优先)。例:`line-height:` 保留,`line-h:` 取消。
+- **波及面广**(完整清单见 vocabulary.md 里成对的 `全称: / 缩写:` 词条),代表性的有:`line-h`(line-height)、`line-c`(line-clamp)、`lsp`(letter-spacing)、`wsp`(word-spacing)、`tab`(tab-size)、`iso`(isolation)、`vis`(visibility)、`box`(box-decoration-break)、`scheme`(color-scheme)、`op`(opacity)、`mix-blend`(mix-blend-mode)、`bsp`(border-spacing)、`backface-vis`、`content-vis`、以及 fonts 一族 `fsy`/`fwt`/`ffm`/`fsr`/`fsz`/`fvn`/`fsm`/`fsn`。
+- **待定**:只有短前缀、没有全称的空间属性(`p`/`m`/`w`/`h`/`z`/`gap` 等)如何处理 —— 把它们视为该属性的**唯一规范名**(不算"缩写别名",保留),还是一并改成全称(`padding:`/`margin:`/`width:` …)?倾向前者(它们已是单一形态,不构成"同一属性多个写法"),但落地前需明确。
+
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
 - **A. 拆解 `@teacss/core` 的 god-object** —— `generator.ts`(~945 行)和 `types.ts`(~1126 行)沿管线接缝(parse → resolve → match → layer → emit)拆成内聚模块,公共导出面不变。
