@@ -1,86 +1,86 @@
-# TeaCSS Usage
+# TeaCSS 使用指南
 
-A practical guide to the implemented TeaCSS syntax.
+已实现 TeaCSS 语法的实用上手指南。
 
-Authoritative language direction lives in [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) — the consolidated record of the implemented atomic language, shortcuts, and recipes.
+权威的语言定义见 [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) —— 已实现的原子语言、shortcuts、recipes 的单一记录。本文是它的快速实用版。
 
-> Syntax uses a colon, not a dash: `p:4`, `bg:red-06` — not `p-4`.
+> 语法用冒号、不用连字符:写 `p:4`、`bg:red-06`,而不是 `p-4`。
 
-## Token shape
+## Token 形态
 
 ```txt
 (property:value | keyword)[!](@cond)*
 ```
 
-- `property:value` — split on the first depth-0 `:` (`p:4`, `bg:red-06`).
-- `keyword` — a bare token matched by a static rule (`flex`, `hidden`, `border-box`).
-- `!` directly after the value = `!important` (`bg:red-06!`).
-- `@cond` — zero or more trailing conditions.
-- `()` and `[]` are literal regions: operators inside them are taken verbatim.
+- `property:value` —— 按第一个 depth-0 的 `:` 切分(`p:4`、`bg:red-06`)。
+- `keyword` —— 由静态规则匹配的裸 token(`flex`、`hidden`、`border-box`)。
+- 值后紧跟 `!` = `!important`(`bg:red-06!`)。
+- `@cond` —— 零个或多个尾随条件。
+- `()` 和 `[]` 是原文区:内部的操作符按字面照搬。
 
-## Values
+## 值
 
-- **Scale** values are rule-driven: `p:4` can become `padding: calc(var(--spacing) * 4)`. Negatives go in the value: `m:-4`; there is no `-m:4`.
-- **Palette colors** need a shade `01`–`12`: `bg:red-06` → `var(--color-red-06)`. A bare name is a raw CSS value: `text:red`, `text:transparent`, `text:#fff`.
-- **Opacity** after a color uses `/NN`: `bg:red-06/50` → `color-mix(... 50%, transparent)`.
-- **Theme variables** use `$`: value side references (`m:$gap` → `var(--gap)`), property side defines (`$size:2.5rem` → `--size:2.5rem`).
-- **Arbitrary values** use `[]` with `_` for spaces: `m:[1rem_2rem]`, `border:[1px_solid_red]`. `\_` is a literal underscore.
+- **scale 值由规则驱动**:`p:4` 可生成 `padding: calc(var(--spacing) * 4)`。负值写在值里(`m:-4`),没有 `-m:4` 这种写法。
+- **调色板颜色要带色阶 `01`–`12`**:`bg:red-06` → `var(--color-red-06)`。不带色阶的裸名当作 CSS 原始值:`text:red`、`text:transparent`、`text:#fff`。
+- **透明度**接在颜色后,用 `/NN`:`bg:red-06/50` → `color-mix(… 50%, transparent)`。
+- **主题变量**用 `$`:值侧是引用(`m:$gap` → `var(--gap)`),属性侧是定义(`$size:2.5rem` → `--size:2.5rem`)。
+- **任意值**用 `[]`,空格写成 `_`:`m:[1rem_2rem]`、`border:[1px_solid_red]`;`\_` 表示字面下划线。
 
-## Conditions — the `@` axis
+## 条件 —— `@` 轴
 
-`@` unifies every selector or condition relative to the classed element. Stack many conditions; they always AND. The rightmost element is the one styled.
+`@` 把"相对被样式元素的每一种选择器或条件"统一起来。条件可以叠加,语义恒为 AND;**最右端的元素就是被样式化的那个**。
 
-| Example | Result |
+| 示例 | 生成 |
 | --- | --- |
 | `text:red-06@hover` | `…:hover` |
-| `text:red-06@!disabled` | `…:not(:disabled)` with a NOT prefix |
+| `text:red-06@!disabled` | `…:not(:disabled)`(NOT 前缀) |
 | `text:red-06@group-hover` | `.group:hover …` |
 | `text:red-06@data-[state=open]` | `…[data-state="open"]` |
 | `text:red-06@>li` | `… > li` |
 | `text:red-06@::after` | `…::after` |
 | `text:red-06@md` | `@media (min-width: …)` |
 | `text:red-06@container-sm` | `@container (min-width: …)` |
-| `text:red-06@dark` | `.dark …` or `@media (prefers-color-scheme: dark)` |
+| `text:red-06@dark` | `.dark …` 或 `@media (prefers-color-scheme: dark)` |
 | `flex@supports(display:grid)` | `@supports (display:grid)` |
 
-Write order should follow selector-first style: target or selector condition first, then state or relation, then media or environment. The engine normalizes selector-first output.
+书写顺序遵循 selector-first:先写目标/选择器条件,再写状态/关系,最后写媒体/环境。引擎会按 selector-first 规范化输出。
 
-## Grouping `{…}`
+## 分组 `{…}`
 
-Grouping is local DRY. It expands to atomic tokens and emits no CSS itself. A `@cond` after `}` distributes to each declaration.
+分组用于局部 DRY。它会展开成原子 token,本身不产生 CSS;`}` 之后的 `@cond` 分配给组内每条声明。
 
 ```txt
 {bg:red-06;text:white;p:4}@hover  →  bg:red-06@hover text:white@hover p:4@hover
 ```
 
-## Theme & modes
+## 主题与模式
 
-`teacss.config.ts` `theme` defines design tokens. User theme values are deep-merged with defaults. Use `{ $reset: true, … }` to replace a category instead of merging.
+`teacss.config.ts` 的 `theme` 定义设计 token。你写的主题值与默认值**深合并**;要替换整个类别(而不是合并),用 `{ $reset: true, … }`。
 
-`theme.colors` is the default mode. `theme.modes` declares overrides.
+`theme.colors` 是默认模式,`theme.modes` 声明各模式的覆盖。
 
 ```ts
 theme: {
   colors: { red: { "01": "…", /* … */ "12": "…" } },
   modes: { dark: { colors: { slate: { /* 01–12 */ } } } },
-  modeTrigger: "class", // ".dark …"; or "media" for prefers-color-scheme
+  modeTrigger: "class", // ".dark …";或用 "media" 走 prefers-color-scheme
 }
 ```
 
-Tokens compile to namespaced CSS variables in `:root`. Modes override them, so `bg:red-06` and `$var` references switch with the mode automatically.
+token 编译成 `:root` 下带命名空间的 CSS 变量。模式会覆盖这些变量,所以 `bg:red-06` 和 `$var` 引用都会随模式自动切换。
 
 ## Shortcuts
 
-Shortcuts are named token reuse. They compile to same-named classes in the `shortcuts` layer.
+Shortcuts 是命名的 token 复用,编译成同名 class,输出到 `shortcuts` 层。
 
 ```ts
 shortcuts: {
-  btn: "inline-flex items-center p:4 r:md",
+  btn: "inline-flex align-i:center p:4 r:md",
   "btn-green": "text:white bg:green-06",
 }
 ```
 
-Dynamic form:
+动态写法:
 
 ```ts
 shortcuts: [
@@ -90,7 +90,7 @@ shortcuts: [
 
 ## Recipes
 
-Recipes are structured, config-driven component styles. They are fully emitted and do not depend on source scanning.
+Recipes 是结构化、config-driven 的组件样式。它一律全量生成,不依赖源码扫描。
 
 ```ts
 recipes: [
@@ -106,7 +106,7 @@ recipes: [
 ]
 ```
 
-Each `(part, stage)` compiles to a `:where()` selector over `data-scope`, `data-part`, and `data-*`.
+每个 `(part, stage)` 编译成一个基于 `data-scope`、`data-part`、`data-*` 的 `:where()` 选择器:
 
 ```css
 :where([data-scope="button"][data-part="root"]) { … }                         /* base */
@@ -114,14 +114,14 @@ Each `(part, stage)` compiles to a `:where()` selector over `data-scope`, `data-
 :where([data-scope="button"][data-part="root"][data-size="sm"][data-tone="primary"]) { … } /* compound */
 ```
 
-**Override contract**: recipe selectors are `:where()` with specificity `0` in the `recipes` layer, so any utility, shortcut, or user `className` can override a recipe default.
+**覆盖契约**:recipe 选择器是特异性为 `0` 的 `:where()`,位于 `recipes` 层,因此任何 utility、shortcut 或用户的 `className` 都能盖过 recipe 的默认值。
 
-The DOM contract is to set `data-scope`, `data-part`, and relevant `data-*` attributes. A props-to-`data-*` runtime helper is outside the current language contract.
+DOM 契约是给元素设置 `data-scope`、`data-part` 和相关的 `data-*` 属性。把 props 转成 `data-*` 的运行时 helper 不在当前语言契约范围内。
 
-## Layers
+## 层级
 
 ```txt
 imports(-200) properties(-150) preflights(-100) shortcuts(-10) recipes(-5) dynamic(-1) default(0)
 ```
 
-Higher number means emitted later and therefore higher precedence in normal source order. Utilities in `default` override recipes. `!important` always wins. Set `outputToCssLayers: true` to wrap output in native `@layer` blocks.
+数字越大,输出越靠后,在正常源序里优先级越高。`default` 层的工具能覆盖 recipe;`!important` 永远最高。设 `outputToCssLayers: true` 可把输出包进原生 `@layer` 块。

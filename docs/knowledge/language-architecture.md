@@ -1,83 +1,79 @@
-# Language Architecture
+# 语言架构
 
-This note captures reusable TeaCSS architecture knowledge for future agents.
+这篇笔记记录 TeaCSS 可复用的架构知识,供后续协作参考。
 
-## Core Idea
+## 核心思想
 
-TeaCSS is a colon-syntax atomic CSS toolkit built around one unified `@` condition axis.
+TeaCSS 是一套围绕统一 `@` 条件轴的冒号语法原子 CSS 工具。最重要的设计边界是:
 
-The main design boundary is:
+> **核心拥有机制,preset 拥有词汇。**
 
-> Core owns the mechanism. Presets own the vocabulary.
+`@teacss/core` 负责理解 token 怎么解析、条件怎么变成选择器或 at-rule、规则怎么求值、CSS 怎么分层 —— 但它**不**硬编码标准工具词汇。
 
-`@teacss/core` should understand how tokens are parsed, how conditions become selectors or at-rules, how rules are evaluated, and how CSS is layered. It should not hard-code the standard utility vocabulary.
+`@teacss/preset-standard` 负责工具名、值的 scale、调色板规则、条件别名、主题默认值,以及一切与词汇相关的行为。
 
-`@teacss/preset-standard` should own utility names, value scales, palette rules, condition aliases, theme defaults, and vocabulary-specific behavior.
-
-## Token Shape
+## Token 形态
 
 ```txt
 (property:value | keyword)[!](@cond)*
 ```
 
-- `property:value` uses the first depth-0 `:` as the property/value separator.
-- `keyword` is a bare token matched by a static rule.
-- `!` directly after the value marks generated declarations as `!important`.
-- `@cond` segments attach selectors, relations, media queries, container queries, or arbitrary conditions.
-- `()` and `[]` are literal regions and should not be parsed as normal token syntax inside their boundaries.
+- `property:value`:以**第一个 depth-0 的 `:`** 作为属性/值分隔符。
+- `keyword`:由静态规则匹配的裸 token。
+- `!`:紧跟在值之后,把生成的声明标记为 `!important`。
+- `@cond` 段:挂接选择器、关系、媒体查询、容器查询或任意条件。
+- `()` 与 `[]` 是原文区,边界内部不按普通 token 语法解析。
 
-## Condition Axis
+## 条件轴
 
-The `@` axis unifies all conditions relative to the styled element.
+`@` 轴把"相对被样式元素的所有条件"统一成一种东西。常见形态:
 
-Common forms include:
+- `@hover`、`@focus`、`@disabled`:伪类或具名状态。
+- `@::before`、`@::after`:伪元素。
+- `@>li`、`@_svg`、`@+span`、`@~span`:目标选择器与组合符。
+- `@group-hover`、`@peer-checked`:关系条件。
+- `@md`、`@max-lg`:视口断点。
+- `@container-sm`:容器查询。
+- `@media(...)`、`@supports(...)`:显式 at-rule。
+- `@[…]`:任意选择器。
 
-- `@hover`, `@focus`, `@disabled`: pseudo-class or named state.
-- `@::before`, `@::after`: pseudo-element.
-- `@>li`, `@_svg`, `@+span`, `@~span`: target selectors and combinators.
-- `@group-hover`, `@peer-checked`: relation conditions.
-- `@md`, `@max-lg`: viewport breakpoints.
-- `@container-sm`: container queries.
-- `@media(...)`, `@supports(...)`: explicit at-rules.
-- `@[…]`: arbitrary selector.
+多个 `@` 段之间是 **AND**。除非有提案明确改变这条规则,否则不要引入 OR 语法。
 
-Multiple `@` segments are AND conditions. Do not add OR syntax unless a proposal explicitly changes this rule.
+## 管线
 
-## Pipeline
-
-A token flows through this conceptual pipeline:
+一个 token 会流经这条概念管线:
 
 ```txt
-source → extract → parse token → resolve conditions → match rules → assign layers → emit CSS
+源码 → 提取 → 解析 token → 解析条件 → 匹配规则 → 分配层级 → 生成 CSS
 ```
 
-Keep these responsibilities separate. Do not push preset vocabulary into parsing. Do not push output-specific assumptions into low-level parsing unless the feature truly requires it.
+各环节的职责要分开:不要把 preset 词汇塞进解析层;除非功能确实需要,也不要把输出相关的假设下推到底层解析。
 
-## Layers
+## 层级
 
-TeaCSS emits CSS in ordered layers:
+TeaCSS 按有序的层(layer)输出 CSS:
 
 ```txt
 imports(-200) properties(-150) preflights(-100) shortcuts(-10) recipes(-5) dynamic(-1) default(0)
 ```
 
-Higher numbers emit later in normal source order. Utilities in `default` should override recipe defaults. Recipe selectors use `:where()` to keep specificity at zero.
+数字越大,在正常源序里越靠后输出。`default` 层的工具应当能覆盖 recipe 的默认值;recipe 的选择器用 `:where()` 把特异性保持为 0。
 
-## Package Boundaries
+## 包边界
 
-| Package | Boundary |
+| 包 | 边界 |
 | --- | --- |
-| `@teacss/core` | Mechanism: parsing, condition resolution, generator, layers, config, shortcuts, recipes. |
-| `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme, condition aliases, default modes. |
-| `@teacss/cli` | Source scanning, CSS file output, watch mode, and command-line UX. |
-| `@teacss/postcss` | PostCSS plugin integration and CSS placeholder injection. |
-| Tooling packages | Editor, autocomplete, transformers, and shared helper behavior. |
+| `@teacss/core` | 机制:解析、条件求值、生成器、层级、配置、shortcuts、recipes。 |
+| `@teacss/preset-standard` | 词汇:工具、值、调色板、主题、条件别名、默认模式。 |
+| `@teacss/cli` | 源码扫描、CSS 文件输出、watch 模式与命令行体验。 |
+| `@teacss/postcss` | PostCSS 插件集成与 CSS 占位符注入。 |
+| 工具类包 | 编辑器、自动补全、转换器与共享 helper 的行为。 |
 
-## Documentation Rule
+## 文档规则
 
-When changing syntax or behavior, update nearby tests and the relevant docs:
+改动语法或行为时,顺手更新相邻测试和相关文档:
 
-- `docs/knowledge/usage.md` for practical implemented syntax.
-- `docs/knowledge/vocabulary.md` for standard preset utilities.
-- `docs/proposals/` for language direction, tradeoffs, and the implemented-feature record.
-- `skills/llms.md` and `skills/teacss/SKILL.md` for agent-facing constraints.
+- `docs/knowledge/usage.md` —— 已实现语法的实用指南。
+- `docs/knowledge/vocabulary.md` —— 标准 preset 的工具词汇。
+- `docs/proposals/` —— 语言方向、取舍与已实现功能记录。
+- `skills/llms.md` 与 `skills/teacss/SKILL.md` —— 面向 AI 的约束。

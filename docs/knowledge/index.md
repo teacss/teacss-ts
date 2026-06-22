@@ -1,19 +1,19 @@
-# Knowledge
+# 知识库(Knowledge)
 
-This folder stores project knowledge the user wants future agents to study before working.
+这里收录希望 AI 在动手前先读的项目知识:背景、架构、领域上下文与设计理由。
 
-## Rules
+## 约定
 
-- Add one focused Markdown file per knowledge topic.
-- Use lowercase kebab-case filenames, such as `language-architecture.md`.
-- Keep source material, project background, architecture notes, domain context, and design rationale here.
-- During project initialization, read this folder first and distill stable decisions, preferences, and reusable rules into `docs/memory/`.
-- Update this index when adding or removing knowledge files.
+- 每个主题一个聚焦的 Markdown 文件。
+- 文件名用小写 kebab-case(如 `language-architecture.md`)。
+- 源头材料、项目背景、架构笔记、领域上下文、设计理由都放这里。
+- 项目初始化时先读本目录,把稳定的决策、偏好与可复用规则提炼进 `docs/memory/`。
+- 增删文件时同步更新本索引。
 
-## Index
+## 索引
 
-- [Language Architecture](language-architecture.md): TeaCSS mechanism-vocabulary split, token pipeline, package boundaries, and syntax direction.
-- [Usage Guide](usage.md): practical implemented syntax guide.
-- [Vocabulary](vocabulary.md): detailed `presetStandard` utility vocabulary reference.
-- [Vocabulary Coverage](vocabulary-coverage.md): standard preset coverage tracking.
-- [Tailwind → TeaCSS](tailwind-to-teacss.md): family-by-family mapping from Tailwind v4 utilities to TeaCSS syntax.
+- [语言架构](language-architecture.md):TeaCSS 的机制/词汇分层、token 管线、包边界与语法方向。
+- [使用指南](usage.md):已实现语法的实用上手指南。
+- [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
+- [词汇覆盖](vocabulary-coverage.md):标准 preset 的覆盖跟踪。
+- [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。
