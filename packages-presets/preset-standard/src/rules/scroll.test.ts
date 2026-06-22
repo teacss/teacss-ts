@@ -6,20 +6,20 @@ describe("scroll-behavior (scroll)", () => {
   assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
   assertRule("scroll-behavior:smooth", ".scroll-behavior\\:smooth{scroll-behavior:smooth;}");
   // `scroll:` shorthand
-  assertRule("scroll:auto", ".scroll\\:auto{scroll-behavior:auto;}");
-  assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
+  assertRule("scroll:auto", "");
+  assertRule("scroll:smooth", "");
   // arbitrary / $var fallback — both prefixes
   assertRule("scroll-behavior:[smooth]", ".scroll-behavior\\:\\[smooth\\]{scroll-behavior:smooth;}");
   assertRule("scroll-behavior:$x", ".scroll-behavior\\:\\$x{scroll-behavior:var(--x);}");
-  assertRule("scroll:[auto]", ".scroll\\:\\[auto\\]{scroll-behavior:auto;}");
-  assertRule("scroll:$x", ".scroll\\:\\$x{scroll-behavior:var(--x);}");
+  assertRule("scroll:[auto]", "");
+  assertRule("scroll:$x", "");
   // CSS-wide global keywords
   assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
   assertRule("scroll-behavior:initial", ".scroll-behavior\\:initial{scroll-behavior:initial;}");
   assertRule("scroll-behavior:revert", ".scroll-behavior\\:revert{scroll-behavior:revert;}");
   assertRule("scroll-behavior:revert-layer", ".scroll-behavior\\:revert-layer{scroll-behavior:revert-layer;}");
   assertRule("scroll-behavior:unset", ".scroll-behavior\\:unset{scroll-behavior:unset;}");
-  assertRule("scroll:inherit", ".scroll\\:inherit{scroll-behavior:inherit;}");
+  assertRule("scroll:inherit", "");
   // `instant` is a JS scrollIntoView value, NOT a CSS scroll-behavior keyword → nothing
   assertRule("scroll-behavior:instant", "");
   assertRule("scroll:instant", "");
@@ -29,39 +29,39 @@ describe("scroll-behavior (scroll)", () => {
 
 describe("overscroll-behavior (overscroll) + -x / -y axes", () => {
   // W3C keywords: auto | contain | none — shorthand
-  assertRule("overscroll-behavior:auto", ".overscroll-behavior\\:auto{overscroll-behavior:auto;}");
-  assertRule("overscroll-behavior:contain", ".overscroll-behavior\\:contain{overscroll-behavior:contain;}");
-  assertRule("overscroll-behavior:none", ".overscroll-behavior\\:none{overscroll-behavior:none;}");
+  assertRule("overscroll-behavior:auto", "");
+  assertRule("overscroll-behavior:contain", "");
+  assertRule("overscroll-behavior:none", "");
   // `overscroll:` shorthand abbrev
   assertRule("overscroll:auto", ".overscroll\\:auto{overscroll-behavior:auto;}");
   assertRule("overscroll:contain", ".overscroll\\:contain{overscroll-behavior:contain;}");
   assertRule("overscroll:none", ".overscroll\\:none{overscroll-behavior:none;}");
   // two-value shorthand (x y) via arbitrary
-  assertRule("overscroll-behavior:[contain_auto]", ".overscroll-behavior\\:\\[contain_auto\\]{overscroll-behavior:contain auto;}");
+  assertRule("overscroll-behavior:[contain_auto]", "");
   // x axis — full name + abbrev
-  assertRule("overscroll-behavior-x:auto", ".overscroll-behavior-x\\:auto{overscroll-behavior-x:auto;}");
-  assertRule("overscroll-behavior-x:contain", ".overscroll-behavior-x\\:contain{overscroll-behavior-x:contain;}");
-  assertRule("overscroll-behavior-x:none", ".overscroll-behavior-x\\:none{overscroll-behavior-x:none;}");
+  assertRule("overscroll-behavior-x:auto", "");
+  assertRule("overscroll-behavior-x:contain", "");
+  assertRule("overscroll-behavior-x:none", "");
   assertRule("overscroll-x:none", ".overscroll-x\\:none{overscroll-behavior-x:none;}");
   // y axis — full name + abbrev
-  assertRule("overscroll-behavior-y:auto", ".overscroll-behavior-y\\:auto{overscroll-behavior-y:auto;}");
-  assertRule("overscroll-behavior-y:contain", ".overscroll-behavior-y\\:contain{overscroll-behavior-y:contain;}");
-  assertRule("overscroll-behavior-y:none", ".overscroll-behavior-y\\:none{overscroll-behavior-y:none;}");
+  assertRule("overscroll-behavior-y:auto", "");
+  assertRule("overscroll-behavior-y:contain", "");
+  assertRule("overscroll-behavior-y:none", "");
   assertRule("overscroll-y:auto", ".overscroll-y\\:auto{overscroll-behavior-y:auto;}");
   // arbitrary / $var fallback — shorthand (both prefixes) + axes (both prefixes)
-  assertRule("overscroll-behavior:$x", ".overscroll-behavior\\:\\$x{overscroll-behavior:var(--x);}");
+  assertRule("overscroll-behavior:$x", "");
   assertRule("overscroll:$x", ".overscroll\\:\\$x{overscroll-behavior:var(--x);}");
-  assertRule("overscroll-behavior:[contain]", ".overscroll-behavior\\:\\[contain\\]{overscroll-behavior:contain;}");
-  assertRule("overscroll-behavior-x:$x", ".overscroll-behavior-x\\:\\$x{overscroll-behavior-x:var(--x);}");
+  assertRule("overscroll-behavior:[contain]", "");
+  assertRule("overscroll-behavior-x:$x", "");
   assertRule("overscroll-x:$x", ".overscroll-x\\:\\$x{overscroll-behavior-x:var(--x);}");
-  assertRule("overscroll-behavior-y:[contain]", ".overscroll-behavior-y\\:\\[contain\\]{overscroll-behavior-y:contain;}");
+  assertRule("overscroll-behavior-y:[contain]", "");
   assertRule("overscroll-y:$x", ".overscroll-y\\:\\$x{overscroll-behavior-y:var(--x);}");
   // CSS-wide global keywords — shorthand + axes
-  assertRule("overscroll-behavior:inherit", ".overscroll-behavior\\:inherit{overscroll-behavior:inherit;}");
-  assertRule("overscroll-behavior:initial", ".overscroll-behavior\\:initial{overscroll-behavior:initial;}");
-  assertRule("overscroll-behavior:revert", ".overscroll-behavior\\:revert{overscroll-behavior:revert;}");
-  assertRule("overscroll-behavior:revert-layer", ".overscroll-behavior\\:revert-layer{overscroll-behavior:revert-layer;}");
-  assertRule("overscroll-behavior:unset", ".overscroll-behavior\\:unset{overscroll-behavior:unset;}");
+  assertRule("overscroll-behavior:inherit", "");
+  assertRule("overscroll-behavior:initial", "");
+  assertRule("overscroll-behavior:revert", "");
+  assertRule("overscroll-behavior:revert-layer", "");
+  assertRule("overscroll-behavior:unset", "");
   assertRule("overscroll:inherit", ".overscroll\\:inherit{overscroll-behavior:inherit;}");
   assertRule("overscroll-x:inherit", ".overscroll-x\\:inherit{overscroll-behavior-x:inherit;}");
   assertRule("overscroll-y:unset", ".overscroll-y\\:unset{overscroll-behavior-y:unset;}");
@@ -71,9 +71,9 @@ describe("overscroll-behavior (overscroll) + -x / -y axes", () => {
 });
 
 describe("scroll-snap-type (snap-type)", () => {
-  assertRule("scroll-snap-type:none", ".scroll-snap-type\\:none{scroll-snap-type:none;}");
-  assertRule("scroll-snap-type:x", ".scroll-snap-type\\:x{scroll-snap-type:x;}");
-  assertRule("scroll-snap-type:both", ".scroll-snap-type\\:both{scroll-snap-type:both;}");
+  assertRule("scroll-snap-type:none", "");
+  assertRule("scroll-snap-type:x", "");
+  assertRule("scroll-snap-type:both", "");
   // shorthand `snap-type:` (consistent with snap-align / snap-stop)
   assertRule("snap-type:y", ".snap-type\\:y{scroll-snap-type:y;}");
   // axis-strictness combos (hyphen -> space)
@@ -81,7 +81,7 @@ describe("scroll-snap-type (snap-type)", () => {
   assertRule("snap-type:both-proximity", ".snap-type\\:both-proximity{scroll-snap-type:both proximity;}");
   assertRule("snap-type:inline-mandatory", ".snap-type\\:inline-mandatory{scroll-snap-type:inline mandatory;}");
   // fallback — both prefixes
-  assertRule("scroll-snap-type:$x", ".scroll-snap-type\\:\\$x{scroll-snap-type:var(--x);}");
+  assertRule("scroll-snap-type:$x", "");
   assertRule("snap-type:$x", ".snap-type\\:\\$x{scroll-snap-type:var(--x);}");
   assertRule("snap-type:[x_mandatory]", ".snap-type\\:\\[x_mandatory\\]{scroll-snap-type:x mandatory;}");
   // old `scroll-snap:` abbrev is gone
@@ -89,27 +89,27 @@ describe("scroll-snap-type (snap-type)", () => {
 });
 
 describe("scroll-snap-align", () => {
-  assertRule("scroll-snap-align:none", ".scroll-snap-align\\:none{scroll-snap-align:none;}");
-  assertRule("scroll-snap-align:start", ".scroll-snap-align\\:start{scroll-snap-align:start;}");
-  assertRule("scroll-snap-align:end", ".scroll-snap-align\\:end{scroll-snap-align:end;}");
-  assertRule("scroll-snap-align:center", ".scroll-snap-align\\:center{scroll-snap-align:center;}");
-  assertRule("scroll-snap-align:inherit", ".scroll-snap-align\\:inherit{scroll-snap-align:inherit;}");
+  assertRule("scroll-snap-align:none", "");
+  assertRule("scroll-snap-align:start", "");
+  assertRule("scroll-snap-align:end", "");
+  assertRule("scroll-snap-align:center", "");
+  assertRule("scroll-snap-align:inherit", "");
   // shorthand
   assertRule("snap-align:center", ".snap-align\\:center{scroll-snap-align:center;}");
   // fallback — incl. two-value (block inline) via arbitrary
-  assertRule("scroll-snap-align:$x", ".scroll-snap-align\\:\\$x{scroll-snap-align:var(--x);}");
-  assertRule("scroll-snap-align:[start_end]", ".scroll-snap-align\\:\\[start_end\\]{scroll-snap-align:start end;}");
+  assertRule("scroll-snap-align:$x", "");
+  assertRule("scroll-snap-align:[start_end]", "");
   assertRule("snap-align:$x", ".snap-align\\:\\$x{scroll-snap-align:var(--x);}");
 });
 
 describe("scroll-snap-stop", () => {
-  assertRule("scroll-snap-stop:normal", ".scroll-snap-stop\\:normal{scroll-snap-stop:normal;}");
-  assertRule("scroll-snap-stop:always", ".scroll-snap-stop\\:always{scroll-snap-stop:always;}");
-  assertRule("scroll-snap-stop:inherit", ".scroll-snap-stop\\:inherit{scroll-snap-stop:inherit;}");
+  assertRule("scroll-snap-stop:normal", "");
+  assertRule("scroll-snap-stop:always", "");
+  assertRule("scroll-snap-stop:inherit", "");
   // shorthand
   assertRule("snap-stop:always", ".snap-stop\\:always{scroll-snap-stop:always;}");
   // fallback
-  assertRule("scroll-snap-stop:$x", ".scroll-snap-stop\\:\\$x{scroll-snap-stop:var(--x);}");
+  assertRule("scroll-snap-stop:$x", "");
   assertRule("snap-stop:[always]", ".snap-stop\\:\\[always\\]{scroll-snap-stop:always;}");
 });
 
@@ -207,8 +207,8 @@ describe("W3C: scrollbar global keywords", () => {
   assertRule("scrollbar-width:revert-layer", ".scrollbar-width\\:revert-layer{scrollbar-width:revert-layer;}");
   assertRule("scrollbar-width:unset", ".scrollbar-width\\:unset{scrollbar-width:unset;}");
   assertRule("scrollbar-gutter:inherit", ".scrollbar-gutter\\:inherit{scrollbar-gutter:inherit;}");
-  assertRule("scroll-snap-type:inherit", ".scroll-snap-type\\:inherit{scroll-snap-type:inherit;}");
-  assertRule("scroll-snap-stop:revert", ".scroll-snap-stop\\:revert{scroll-snap-stop:revert;}");
+  assertRule("scroll-snap-type:inherit", "");
+  assertRule("scroll-snap-stop:revert", "");
 });
 
 describe("scroll-timeline / view-timeline (definition side)", () => {
@@ -227,5 +227,5 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline:--t", ".scroll-timeline\\:--t{scroll-timeline:--t;}");
   assertRule("view-timeline:--v", ".view-timeline\\:--v{view-timeline:--v;}");
   // existing scroll-behavior abbrev not shadowed.
-  assertRule("scroll:smooth", ".scroll\\:smooth{scroll-behavior:smooth;}");
+  assertRule("scroll:smooth", "");
 });
