@@ -1,4 +1,0 @@
-interface:
-  display_name: "Catelog"
-  short_description: "Install shared packages and catalog docs."
-  default_prompt: "Use $catelog to install a shared package and document it in docs/catalogs."
