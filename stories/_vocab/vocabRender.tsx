@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
-import { VocabTable, type VocabRow } from "./VocabTable";
 import tables from "./tables.generated.json";
+import { type VocabRow, VocabTable } from "./VocabTable";
 
 // Generated data: { category: { property: rows[] } }.
 const data = tables as Record<string, Record<string, VocabRow[]>>;
