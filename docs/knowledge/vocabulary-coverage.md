@@ -1,8 +1,8 @@
-# Vocabulary Coverage
+# 词汇覆盖
 
-This file tracks reviewed `@teacss/preset-standard` utility coverage.
+跟踪 `@teacss/preset-standard` 已审阅的工具覆盖情况。
 
-Grouped by the structure of `packages-presets/preset-standard/src/rules/`; each property entry counts as one item. See [vocabulary.md](./vocabulary.md) for details. A checkmark means the entry has been reviewed and confirmed.
+按 `packages-presets/preset-standard/src/rules/` 的结构分组,每个属性条目算一项。明细见 [vocabulary.md](./vocabulary.md)。打勾表示该条目已审阅并确认。
 
 ## spacings.ts
 
