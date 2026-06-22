@@ -26,8 +26,8 @@ export function SizingDemo() {
         <div className="size:24" style={box}>size</div>
       </DemoSection>
 
-      <DemoSection label="aspect:[16/9]" note="Locks the width-to-height ratio.">
-        <div className="aspect:[16/9]" style={{ ...box, width: 220 }}>16 / 9</div>
+      <DemoSection label="aspect-ratio:16/9" note="Locks the width-to-height ratio.">
+        <div className="aspect-ratio:16/9" style={{ ...box, width: 220 }}>16 / 9</div>
         <div style={track} />
       </DemoSection>
     </DemoCanvas>

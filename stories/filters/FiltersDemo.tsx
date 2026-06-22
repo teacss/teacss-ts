@@ -21,13 +21,13 @@ export function FiltersDemo() {
         <div className="contrast:200" style={swatch}>contrast</div>
       </DemoSection>
 
-      <DemoSection label="drop-shadow:lg" note="Shadow that follows the alpha shape.">
-        <div className="drop-shadow:lg" style={swatch}>drop</div>
+      <DemoSection label="drop-shadow:2x" note="Shadow that follows the alpha shape.">
+        <div className="drop-shadow:2x" style={swatch}>drop</div>
       </DemoSection>
 
-      <DemoSection label="backdrop-filter:blur(4px)" note="Blurs whatever is behind the panel.">
+      <DemoSection label="backdrop-filter:[blur(4px)]" note="Blurs whatever is behind the panel.">
         <div style={{ position: "relative", width: 220, height: 80, background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px)" }}>
-          <div className="backdrop-filter:blur(4px)" style={{ position: "absolute", inset: 16, display: "grid", placeItems: "center", color: "#fff" }}>backdrop</div>
+          <div className="backdrop-filter:[blur(4px)]" style={{ position: "absolute", inset: 16, display: "grid", placeItems: "center", color: "#fff" }}>backdrop</div>
         </div>
       </DemoSection>
     </DemoCanvas>

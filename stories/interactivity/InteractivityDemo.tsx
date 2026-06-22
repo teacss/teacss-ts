@@ -9,16 +9,16 @@ export function InteractivityDemo() {
         <div className="cursor:pointer" style={{ ...frame, display: "inline-block" }}>hover me</div>
       </DemoSection>
 
-      <DemoSection label="accent:violet-06" note="Tints form controls.">
+      <DemoSection label="accent-color:violet-06" note="Tints form controls.">
         <div style={frame}>
           <label style={{ display: "flex", gap: 8, alignItems: "center" }}>
-            <input className="accent:violet-06" type="checkbox" defaultChecked /> accented checkbox
+            <input className="accent-color:violet-06" type="checkbox" defaultChecked /> accented checkbox
           </label>
         </div>
       </DemoSection>
 
-      <DemoSection label="caret:pink-06" note="Colors the text caret. Click into the field.">
-        <input className="caret:pink-06" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
+      <DemoSection label="caret-color:pink-06" note="Colors the text caret. Click into the field.">
+        <input className="caret-color:pink-06" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
       </DemoSection>
 
       <DemoSection label="user-select:none" note="Text cannot be selected.">

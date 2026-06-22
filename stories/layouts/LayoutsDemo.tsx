@@ -6,8 +6,8 @@ const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff", padding: 8
 export function LayoutsDemo() {
   return (
     <DemoCanvas title="Layouts" intro="display, position, overflow, float, and object-fit utilities.">
-      <DemoSection label="d:flex" note="Sets display: flex.">
-        <div className="d:flex" style={{ ...frame, gap: 8 }}>
+      <DemoSection label="display:flex" note="Sets display: flex.">
+        <div className="display:flex" style={{ ...frame, gap: 8 }}>
           <span style={box}>a</span>
           <span style={box}>b</span>
         </div>
