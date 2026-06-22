@@ -1280,11 +1280,11 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `animation:spin_2s_linear` / `animation:[…]` / `$x` | `animation: spin 2s linear` | 原始 shorthand 逃生口(逐字),自己提供时序与 keyframes;`none` 直出 |
 | `animation-name:foo` / `$x` | `animation-name: foo` | 原始 custom-ident |
 
-### `animation-timing-function:` / `animation-timing:` → `animation-timing-function`
+### `animation-timing:` → `animation-timing-function`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `animation-timing:ease-out` | `animation-timing-function: ease-out` | 白名单缓动关键字,同 transition `timing:` |
+| `animation-timing:ease-out` | `animation-timing-function: ease-out` | 白名单缓动关键字,同 `transition-timing:` |
 | `animation-timing:$timing-name` | `animation-timing-function: var(--timing-name)` | 共享主题 `--timing-*` 曲线 |
 | `animation-timing:[steps(3)]` | `animation-timing-function: steps(3)` | 函数式用 `[]`;非白名单裸 token 被拒 |
 
@@ -1294,25 +1294,25 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 |---|---|---|
 | `animation-direction:normal` / `reverse` / `alternate` / `alternate-reverse` | `animation-direction: <值>` | 静态枚举 + 全局关键字 |
 
-### `animation-fill-mode:` / `animation-fill:` → `animation-fill-mode`
+### `animation-fill:` → `animation-fill-mode`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `animation-fill:forwards` / `backwards` / `both` / `none` | `animation-fill-mode: <值>` | 静态枚举 + 全局;全称与 `animation-fill:` 缩写 |
+| `animation-fill:forwards` / `backwards` / `both` / `none` | `animation-fill-mode: <值>` | 静态枚举 + 全局(规范名 `animation-fill`,丢尾部 `-mode`) |
 
-### `animation-play-state:` / `animation-play:` → `animation-play-state`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `animation-play:paused` / `running` | `animation-play-state: <值>` | 静态枚举 + 全局;全称与 `animation-play:` 缩写 |
-
-### `animation-iteration-count:` / `animation-count:` → `animation-iteration-count`
+### `animation-play:` → `animation-play-state`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `animation-count:infinite` | `animation-iteration-count: infinite` | `infinite` 关键字 |
-| `animation-count:3` / `2.5` | `animation-iteration-count: 3` | `<number>`(含小数) |
-| `animation-count:[…]` / `$x` / 全局 | `animation-iteration-count: …` | bracket/css-var/全局;其余裸值被拒 |
+| `animation-play:paused` / `running` | `animation-play-state: <值>` | 静态枚举 + 全局(规范名 `animation-play`,丢尾部 `-state`) |
+
+### `animation-iteration:` → `animation-iteration-count`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `animation-iteration:infinite` | `animation-iteration-count: infinite` | `infinite` 关键字(规范名取中间名 `animation-iteration`) |
+| `animation-iteration:3` / `2.5` | `animation-iteration-count: 3` | `<number>`(含小数) |
+| `animation-iteration:[…]` / `$x` / 全局 | `animation-iteration-count: …` | bracket/css-var/全局;其余裸值被拒 |
 
 ### `animation-composition:` → `animation-composition`
 

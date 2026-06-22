@@ -228,11 +228,11 @@ export const categories: Record<string, VocabGroup[]> = {
 
   animations: [
     { property: "animation", prefixes: ["animate"], values: [...c.animateValues, ...Object.keys(animation)] },
-    { property: "animation-timing-function", prefixes: ["animation-timing-function", "animation-timing"], values: c.easingKeywords },
+    { property: "animation-timing-function", prefixes: ["animation-timing"], values: c.easingKeywords },
     { property: "animation-direction", prefixes: ["animation-direction"], values: ["normal", "reverse", "alternate", "alternate-reverse"] },
-    { property: "animation-fill-mode", prefixes: ["animation-fill-mode", "animation-fill"], values: ["none", "forwards", "backwards", "both"] },
-    { property: "animation-play-state", prefixes: ["animation-play-state", "animation-play"], values: ["paused", "running"] },
-    { property: "animation-iteration-count", prefixes: ["animation-iteration-count", "animation-count"], values: ["infinite", "1", "2", "3"] },
+    { property: "animation-fill-mode", prefixes: ["animation-fill"], values: ["none", "forwards", "backwards", "both"] },
+    { property: "animation-play-state", prefixes: ["animation-play"], values: ["paused", "running"] },
+    { property: "animation-iteration-count", prefixes: ["animation-iteration"], values: ["infinite", "1", "2", "3"] },
     { property: "animation-composition", prefixes: ["animation-composition"], values: c.animationCompositionValues },
   ],
 
