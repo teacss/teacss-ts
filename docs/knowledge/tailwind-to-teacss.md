@@ -133,10 +133,10 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `shadow` `shadow-md` `shadow-none` `shadow-[...]` | `shadow:DEFAULT` `shadow:md` `shadow:none` `shadow:[...]` |
-| `shadow-red-500/50` (彩色阴影) | `shadow:red-06/50` |
-| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring:1` `ring:2` `ring:red-06` `ring:inset`(rule 协调变量) |
-| `text-shadow-sm`(v4.1) | `text-shadow:sm` |
+| `shadow` `shadow-md` `shadow-none` `shadow-[...]` | `box-shadow:DEFAULT` `box-shadow:md` `box-shadow:none` `box-shadow:[...]` |
+| `shadow-red-500/50` (彩色阴影) | `shadow-color:red-06/50` |
+| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring` `ring-width:2` `ring-color:red-06` `inset-ring`(rule 协调变量) |
+| `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:sm` / `text-shadow-color:red-06` |
 | `opacity-50` `opacity-[.67]` | `opacity:50` `opacity:[.67]` |
 | `mix-blend-multiply` `bg-blend-overlay` | `mix-blend:multiply` `bg-blend:overlay` |
 | `mask-...`(v4.1) | `mask-*:...`(rule) |

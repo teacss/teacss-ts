@@ -5,12 +5,12 @@ const box = { width: 140, height: 56, borderRadius: 8, display: "grid", placeIte
 export function ShadowDemo() {
   return (
     <DemoCanvas title="Shadow & Ring" intro="box-shadow, ring, inset-shadow, and text-shadow utilities.">
-      <DemoSection label="shadow:lg" note="Drop shadow from the scale.">
-        <div className="shadow:lg" style={box}>shadow:lg</div>
+      <DemoSection label="box-shadow:lg" note="Drop shadow from the scale.">
+        <div className="box-shadow:lg" style={box}>box-shadow:lg</div>
       </DemoSection>
 
-      <DemoSection label="ring:2 ring-color:violet-06" note="A ring outside the box.">
-        <div className="ring:2 ring-color:violet-06" style={{ ...box, margin: 4 }}>ring</div>
+      <DemoSection label="ring-width:2 ring-color:violet-06" note="A ring outside the box.">
+        <div className="ring-width:2 ring-color:violet-06" style={{ ...box, margin: 4 }}>ring</div>
       </DemoSection>
 
       <DemoSection label="inset-shadow:sm" note="Shadow cast inward.">

@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { applyColor, applyOpacity, colorHandler, defineProperty, h } from "../helpers";
+import { applyOpacity, colorHandler, defineProperty, h } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -32,9 +32,9 @@ function ring(): Rule<Theme>[] {
   const outer = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-ring-shadow": `${RING_OFFSET_SHADOW}, 0 0 0 calc(${w} + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...RING_PROPS];
   // inset ring: purely inset, no offset, own --T-inset-ring-color.
   const inset = (w: string): (CSSValueInput | CSSObject)[] => [{ "--T-inset-ring-shadow": `inset 0 0 0 ${w} var(--T-inset-ring-color, currentColor)`, "box-shadow": BOX_SHADOW }, ...INSET_RING_PROPS];
-  // `ring:`/`inset-ring:` are the shorthand — they only take an UNAMBIGUOUS width (a bare number).
-  // `$var` and `[…]` are ambiguous (width or color), so they return empty and must use the explicit
-  // `ring-width:` / `ring-color:` (resp. inset-) prefixes. (Matches the bg: dispatch principle.)
+  // Bare `ring` / `inset-ring` → a 1px default ring (value-only keyword, kept). Width goes through the
+  // explicit `ring-width:` / `inset-ring-width:` prefixes — the `ring:`/`inset-ring:` colon form is removed
+  // (v00.01: one prefix per property), color through `ring-color:` / `inset-ring-color:`.
   const width = (fn: (w: string) => (CSSValueInput | CSSObject)[], parse: (d: string) => string | number | undefined) =>
     (([, d]: string[]) => {
       const w = parse(d);
@@ -42,10 +42,8 @@ function ring(): Rule<Theme>[] {
     }) as never;
   return [
     ["ring", outer("1px") as never],
-    [/^ring:(.+)$/, width(outer, (d) => h.px(d)), { autocomplete: ["ring:<num>"] }],
     [/^ring-width:(.+)$/, width(outer, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["ring-width:<num>"] }],
     ["inset-ring", inset("1px") as never],
-    [/^inset-ring:(.+)$/, width(inset, (d) => h.px(d))],
     [/^inset-ring-width:(.+)$/, width(inset, (d) => h.bracket.cssvar.px(d)), { autocomplete: ["inset-ring-width:<num>"] }],
     [/^ring-color:(.+)$/, colorHandler("--T-ring-color"), { autocomplete: "ring-color:$colors" }],
     [/^inset-ring-color:(.+)$/, colorHandler("--T-inset-ring-color"), { autocomplete: "inset-ring-color:$colors" }],
@@ -54,12 +52,12 @@ function ring(): Rule<Theme>[] {
   ];
 }
 
-function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, colorVar: string | null, guard = false) {
+// Value prefix (`box-shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
+// globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing (v00.01) —
+// use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
+function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, colorVar: string | null) {
   const colorProp = colorVar ? defineProperty(colorVar) : null;
   return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | (CSSObject | CSSValueInput)[] | undefined => {
-    // `shadow:` is overloaded (shadow value vs color) — the abbrev only dispatches unambiguous values.
-    // `$var` / `[…]` / globals are ambiguous → nothing; use `box-shadow:` (value) / `shadow-color:` (color).
-    if (guard && (d[0] === "$" || d[0] === "[" || GLOBAL_RE.test(d))) return undefined;
     const scale = theme[scaleKey] as Record<string, string[]> | undefined;
     // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN%.
     const op = colorVar ? d.match(/^(.+)\/(\d{1,3})$/) : null;
@@ -76,7 +74,7 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
     else {
       const arb = h.bracket.cssvar(d);
       if (arb != null) css = layerVar ? { [layerVar]: arb, "box-shadow": BOX_SHADOW } : { [prop]: arb };
-      else if (colorVar) css = applyColor(colorVar, d, theme) as CSSObject;
+      // a bare color no longer dispatches here (v00.01) — use the explicit *-color: prefix.
     }
     if (css == null) return undefined;
     // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.
@@ -86,15 +84,16 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
 
 export const shadows: Rule<Theme>[] = [
   // ── box-shadow / inset-shadow (independent layer vars, composed) ───────────
-  // `shadow:` abbrev — only unambiguous values; `box-shadow:` (full name) is the value escape, `shadow-color:` the color escape.
-  [/^shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color", true), { autocomplete: ["shadow:$shadow", "shadow:$colors", "shadow:none"] }],
+  // Value prefixes only (no `shadow:` abbrev, v00.01): `box-shadow:` / `inset-shadow:` take the shadow
+  // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
   [/^box-shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["box-shadow:$shadow", "box-shadow:[]"] }],
   [/^shadow-color:(.+)$/, colorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-  // inset-shadow / text-shadow are full names (no abbrev) — they take their value facet directly; color via -color:.
-  [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:$colors"] }],
+  [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
+  [/^inset-shadow-color:(.+)$/, colorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
-  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:$colors"] }],
+  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],
+  [/^text-shadow-color:(.+)$/, colorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────
   // The ring sits outside an optional offset gap; box-shadow composes the offset

@@ -5,7 +5,7 @@
 - 语法以 v00 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 每节列**代表性示例**(关键枚举、任意值 `[]`、`$var`、以及重载/scale/歧义等行为),不穷举所有值;完整逐值枚举见 Storybook 画廊。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`shadow:` 等仍待拆分的重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;各前缀的 `<prefix>:inherit` 走其对应属性(已无按值分派的重载前缀,v00.01)。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ## 目录
@@ -1006,45 +1006,58 @@
 
 ## Shadow
 
-### `shadow:` / `box-shadow:` → `box-shadow`
+### `box-shadow:` → `box-shadow`(无 `shadow:` 缩写,值前缀)
+
+`shadow:` 缩写已删除(v00.01,一前缀一属性):值走 `box-shadow:`,颜色走 `shadow-color:`。值前缀只收阴影值,不再当颜色。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `shadow:1x` | `--T-shadow: var(--shadow-1x); box-shadow: <composed>` | 主题 `theme.shadow` 键 → 引用其 `--shadow-*` 变量,写入独立层变量 `--T-shadow` |
-| `shadow:red-09` | `--T-shadow-color: var(--color-red-09)` | `shadow:` 重载:非主题键且为颜色时改写阴影色变量(共用颜色语法) |
-| `shadow:1x/50` | `--T-shadow: …; --T-shadow-color: …#000 50%…` | `<key>/NN`:主题尺寸 + 把默认黑色阴影调暗到 NN% |
-| `box-shadow:[0_2px_4px_#0003]` | `--T-shadow: 0 2px 4px #0003; box-shadow: <composed>` | 全称 `box-shadow:` 是任意值逃逸口;`shadow:` 对 `$`/`[]`/全局歧义不产出 |
-| `shadow:none` | `--T-shadow: none; box-shadow: <composed>` | 清除本层 |
+| `box-shadow:1x` | `--T-shadow: var(--shadow-1x); box-shadow: <composed>` | 主题 `theme.shadow` 键 → 引用其 `--shadow-*` 变量,写入独立层变量 `--T-shadow` |
+| `box-shadow:1x/50` | `--T-shadow: …; --T-shadow-color: …#000 50%…` | `<key>/NN`:主题尺寸 + 把默认黑色阴影调暗到 NN% |
+| `box-shadow:[0_2px_4px_#0003]` / `$x` | `--T-shadow: <值>; box-shadow: <composed>` | 任意值 / `$var` |
+| `box-shadow:none` | `--T-shadow: none; box-shadow: <composed>` | 清除本层 |
+| `box-shadow:red-09` | (空) | 裸颜色不再分派 → 用 `shadow-color:` |
 
 层变量组合:`box-shadow` 始终写成 `var(--T-inset-shadow,…), var(--T-inset-ring-shadow,…), var(--T-ring-shadow,…), var(--T-shadow,…)`,inset-shadow / ring / inset-ring 各写自己的层变量,因此可叠加而非互相覆盖;色变量以 `@property`(`inherits:false`)注册,父级阴影色不渗入子级。
 
-### `inset-shadow:` → `box-shadow`(inset 层)
+### `shadow-color:` → 阴影色(`--T-shadow-color`)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `shadow-color:red-09` / `current` / `$x` / `red-09/50` | `--T-shadow-color: <色>` | 主题阴影层引用此色变量;`/NN` 透明度 |
+
+### `inset-shadow:` → `box-shadow`(inset 层) / `inset-shadow-color:`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `inset-shadow:sm` | `--T-inset-shadow: var(--inset-shadow-sm); box-shadow: <composed>` | 主题 `theme['inset-shadow']` 键 → 写 `--T-inset-shadow` 层 |
-| `inset-shadow:red-09` | `--T-inset-shadow-color: var(--color-red-09)` | 颜色经由独立 `--T-inset-shadow-color`(共用颜色语法) |
-| `inset-shadow:[inset_0_2px_4px_#0003]` | `--T-inset-shadow: inset 0 2px 4px #0003; …` | 任意值(全称,无缩写歧义) |
+| `inset-shadow:1x/20` | `--T-inset-shadow: …; --T-inset-shadow-color: …#000 20%…` | `<key>/NN` 调暗 |
+| `inset-shadow:[inset_0_2px_4px_#0003]` / `$x` | `--T-inset-shadow: <值>; …` | 任意值 / `$var` |
 | `inset-shadow:none` | `--T-inset-shadow: none; …` | 清除本层 |
+| `inset-shadow:red-09` | (空) | 裸颜色不再分派 → 用 `inset-shadow-color:` |
+| `inset-shadow-color:red-09` / `current` / `$x` / `red-09/50` | `--T-inset-shadow-color: <色>` | 独立 inset 阴影色(v00.01 新增) |
 
-### `text-shadow:` → `text-shadow`
+### `text-shadow:` → `text-shadow` / `text-shadow-color:`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-shadow:sm` | `text-shadow: var(--text-shadow-sm)` | 主题 `theme['text-shadow']` 键;`text-shadow` 是独立属性,不进 box-shadow 组合链 |
-| `text-shadow:red-09` | `--T-text-shadow-color: var(--color-red-09)` | 颜色经由 `--T-text-shadow-color`(共用颜色语法) |
-| `text-shadow:[0_1px_2px_#0006]` | `text-shadow: 0 1px 2px #0006` | 任意值,直接写属性 |
+| `text-shadow:2x/30` | `text-shadow: …; --T-text-shadow-color: …#000 30%…` | `<key>/NN` 调暗 |
+| `text-shadow:[0_1px_2px_#0006]` / `$x` | `text-shadow: <值>` | 任意值,直接写属性 |
 | `text-shadow:inherit` | `text-shadow: inherit` | 全局关键字直接落在属性上 |
+| `text-shadow:red-09` | (空) | 裸颜色不再分派 → 用 `text-shadow-color:` |
+| `text-shadow-color:red-09` / `current` / `$x` / `red-09/50` | `--T-text-shadow-color: <色>` | 独立文字阴影色(v00.01 新增) |
 
-### `ring:` / `ring-width:` → `box-shadow`(ring 层)
+### `ring` / `ring-width:` → `box-shadow`(ring 层)
+
+裸 `ring` / `inset-ring`(1px 默认环)保留;宽度走 `ring-width:` / `inset-ring-width:`,`ring:` / `inset-ring:` 冒号形已删除(v00.01)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `ring` | `--T-ring-shadow: …0 0 0 calc(1px + var(--T-ring-offset-width,0px)) var(--T-ring-color,currentColor); box-shadow: <composed>` | 裸 `ring` 默认 1px 外环,坐落在可选 offset 间隙之外 |
-| `ring:2` | `--T-ring-shadow: …2px…; box-shadow: <composed>` | 缩写只接受无歧义的裸数字宽度(`h.px`) |
-| `ring-width:[3px]` / `ring-width:$w` | 同上,宽度为任意值/变量 | `$`/`[]` 对 `ring:` 歧义(宽度 vs 颜色)→ 须用全称 `ring-width:` |
+| `ring-width:2` / `[3px]` / `$w` | `--T-ring-shadow: …<宽度>…; box-shadow: <composed>` | 宽度:裸数字→px / 任意值 / 变量 |
 | `ring-offset:2` | `--T-ring-offset-width: 2px` | offset 间隙宽度(`@property` 默认 0) |
-| `inset-ring:2` | `--T-inset-ring-shadow: inset 0 0 0 2px var(--T-inset-ring-color,currentColor); …` | 纯 inset 环,无 offset,自带 `--T-inset-ring-color` |
+| `inset-ring` / `inset-ring-width:2` | `--T-inset-ring-shadow: inset 0 0 0 <宽度> var(--T-inset-ring-color,currentColor); …` | 纯 inset 环,无 offset,自带 `--T-inset-ring-color` |
 
 ring / inset-ring 各写一个层变量进同一条 box-shadow 组合链,与 box-shadow / inset-shadow 叠加。
 
