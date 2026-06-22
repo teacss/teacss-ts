@@ -17,8 +17,8 @@ describe("font: shorthand removed (use the longhands)", () => {
 
 describe("font-size (font-size / fsz)", () => {
   // `fsz:` abbrev
-  assertRule("fsz:3x", ".fsz\\:3x{font-size:var(--font-size-3x);}");
-  assertRule("fsz:[14px]", ".fsz\\:\\[14px\\]{font-size:14px;}");
+  assertRule("fsz:3x", "");
+  assertRule("fsz:[14px]", "");
   // theme scale + css-var
   assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
   assertRule("font-size:$x", ".font-size\\:\\$x{font-size:var(--x);}");
@@ -50,8 +50,8 @@ describe("font-size (font-size / fsz)", () => {
 
 describe("font-weight (font-weight / fwt)", () => {
   // `fwt:` abbrev
-  assertRule("fwt:6x", ".fwt\\:6x{font-weight:var(--font-weight-6x);}");
-  assertRule("fwt:bold", ".fwt\\:bold{font-weight:bold;}");
+  assertRule("fwt:6x", "");
+  assertRule("fwt:bold", "");
   // theme weight scale 1x–9x (resolve to vars, like font-size)
   assertRule("font-weight:1x", ".font-weight\\:1x{font-weight:var(--font-weight-1x);}");
   assertRule("font-weight:5x", ".font-weight\\:5x{font-weight:var(--font-weight-5x);}");
@@ -78,8 +78,8 @@ describe("font-weight (font-weight / fwt)", () => {
 
 describe("font-family (font-family / ffm)", () => {
   // `ffm:` abbrev
-  assertRule("ffm:sans", ".ffm\\:sans{font-family:var(--font-family-sans);}");
-  assertRule("ffm:serif", ".ffm\\:serif{font-family:serif;}");
+  assertRule("ffm:sans", "");
+  assertRule("ffm:serif", "");
   // theme family keys (resolve to vars); `classic` is the serif stack (renamed to free up W3C `serif`)
   assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
   assertRule("font-family:classic", ".font-family\\:classic{font-family:var(--font-family-classic);}");
@@ -111,8 +111,8 @@ describe("font-family (font-family / ffm)", () => {
 
 describe("font-style (font-style / fsy)", () => {
   // `fsy:` abbrev
-  assertRule("fsy:italic", ".fsy\\:italic{font-style:italic;}");
-  assertRule("fsy:normal", ".fsy\\:normal{font-style:normal;}");
+  assertRule("fsy:italic", "");
+  assertRule("fsy:normal", "");
   // W3C: normal | italic | oblique <angle>?
   assertRule("font-style:normal", ".font-style\\:normal{font-style:normal;}");
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
@@ -129,8 +129,8 @@ describe("font-style (font-style / fsy)", () => {
 
 describe("font-stretch (font-stretch / fsr)", () => {
   // `fsr:` abbrev
-  assertRule("fsr:condensed", ".fsr\\:condensed{font-stretch:condensed;}");
-  assertRule("fsr:[75%]", ".fsr\\:\\[75\\%\\]{font-stretch:75%;}");
+  assertRule("fsr:condensed", "");
+  assertRule("fsr:[75%]", "");
   // W3C: normal | <percentage> | *-condensed | *-expanded
   assertRule("font-stretch:normal", ".font-stretch\\:normal{font-stretch:normal;}");
   assertRule("font-stretch:ultra-condensed", ".font-stretch\\:ultra-condensed{font-stretch:ultra-condensed;}");
@@ -147,49 +147,47 @@ describe("font-stretch (font-stretch / fsr)", () => {
   assertRule("font-stretch:unset", ".font-stretch\\:unset{font-stretch:unset;}");
 });
 
-describe("font-variant-numeric (font-numeric / fvn — no long prefix, no bare values)", () => {
-  // `-nums` naming via `font-numeric:`: normal-nums→normal, ordinal-nums→ordinal, rest as-is
-  assertRule("font-numeric:normal-nums", ".font-numeric\\:normal-nums{font-variant-numeric:normal;}");
-  assertRule("font-numeric:ordinal-nums", ".font-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
-  assertRule("font-numeric:slashed-zero", ".font-numeric\\:slashed-zero{font-variant-numeric:slashed-zero;}");
-  assertRule("font-numeric:lining-nums", ".font-numeric\\:lining-nums{font-variant-numeric:lining-nums;}");
-  assertRule("font-numeric:oldstyle-nums", ".font-numeric\\:oldstyle-nums{font-variant-numeric:oldstyle-nums;}");
-  assertRule("font-numeric:proportional-nums", ".font-numeric\\:proportional-nums{font-variant-numeric:proportional-nums;}");
-  assertRule("font-numeric:tabular-nums", ".font-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
-  assertRule("font-numeric:diagonal-fractions", ".font-numeric\\:diagonal-fractions{font-variant-numeric:diagonal-fractions;}");
-  assertRule("font-numeric:stacked-fractions", ".font-numeric\\:stacked-fractions{font-variant-numeric:stacked-fractions;}");
-  assertRule("font-numeric:[lining-nums_tabular-nums]", ".font-numeric\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}"); // combination via arbitrary
-  assertRule("font-numeric:$x", ".font-numeric\\:\\$x{font-variant-numeric:var(--x);}");
-  assertRule("font-numeric:inherit", ".font-numeric\\:inherit{font-variant-numeric:inherit;}");
-  // `fvn:` abbrev — equivalent to `font-numeric:`
-  assertRule("fvn:tabular-nums", ".fvn\\:tabular-nums{font-variant-numeric:tabular-nums;}");
-  assertRule("fvn:normal-nums", ".fvn\\:normal-nums{font-variant-numeric:normal;}");
-  assertRule("fvn:[lining-nums_tabular-nums]", ".fvn\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}");
-  assertRule("fvn:unset", ".fvn\\:unset{font-variant-numeric:unset;}");
-  // the long `font-variant-numeric:` prefix is NOT provided
-  assertRule("font-variant-numeric:tabular-nums", "");
+describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, no bare values)", () => {
+  // `-nums` naming via `font-variant-numeric:`: normal-nums→normal, ordinal-nums→ordinal, rest as-is
+  assertRule("font-variant-numeric:normal-nums", ".font-variant-numeric\\:normal-nums{font-variant-numeric:normal;}");
+  assertRule("font-variant-numeric:ordinal-nums", ".font-variant-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
+  assertRule("font-variant-numeric:slashed-zero", ".font-variant-numeric\\:slashed-zero{font-variant-numeric:slashed-zero;}");
+  assertRule("font-variant-numeric:lining-nums", ".font-variant-numeric\\:lining-nums{font-variant-numeric:lining-nums;}");
+  assertRule("font-variant-numeric:oldstyle-nums", ".font-variant-numeric\\:oldstyle-nums{font-variant-numeric:oldstyle-nums;}");
+  assertRule("font-variant-numeric:proportional-nums", ".font-variant-numeric\\:proportional-nums{font-variant-numeric:proportional-nums;}");
+  assertRule("font-variant-numeric:tabular-nums", ".font-variant-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
+  assertRule("font-variant-numeric:diagonal-fractions", ".font-variant-numeric\\:diagonal-fractions{font-variant-numeric:diagonal-fractions;}");
+  assertRule("font-variant-numeric:stacked-fractions", ".font-variant-numeric\\:stacked-fractions{font-variant-numeric:stacked-fractions;}");
+  assertRule("font-variant-numeric:[lining-nums_tabular-nums]", ".font-variant-numeric\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}"); // combination via arbitrary
+  assertRule("font-variant-numeric:$x", ".font-variant-numeric\\:\\$x{font-variant-numeric:var(--x);}");
+  assertRule("font-variant-numeric:inherit", ".font-variant-numeric\\:inherit{font-variant-numeric:inherit;}");
+  // `fvn:` abbrev — equivalent to `font-variant-numeric:`
+  assertRule("fvn:tabular-nums", "");
+  assertRule("fvn:normal-nums", "");
+  assertRule("fvn:[lining-nums_tabular-nums]", "");
+  assertRule("fvn:unset", "");
+  // 删除的别名 → 不再产出(v00.02)
+  assertRule("font-numeric:tabular-nums", "");
   // bare values are NOT provided (prefix required)
   assertRule("tabular-nums", "");
   assertRule("slashed-zero", "");
 });
 
-describe("font-feature-settings (font-feature / ffs — no long prefix)", () => {
-  // W3C: normal | <feature-tag-value>#. `normal` keyword, both abbrev prefixes
-  assertRule("ffs:normal", ".ffs\\:normal{font-feature-settings:normal;}");
-  assertRule("font-feature:normal", ".font-feature\\:normal{font-feature-settings:normal;}");
+describe("font-feature-settings (规范化到真实 CSS 名,删 font-feature/ffs)", () => {
+  // W3C: normal | <feature-tag-value>#
+  assertRule("font-feature-settings:normal", ".font-feature-settings\\:normal{font-feature-settings:normal;}");
   // feature-tag list via css-var (quoted tags can't be written inline in `[…]`)
-  assertRule("font-feature:$x", ".font-feature\\:\\$x{font-feature-settings:var(--x);}");
-  assertRule("ffs:$x", ".ffs\\:\\$x{font-feature-settings:var(--x);}");
+  assertRule("font-feature-settings:$x", ".font-feature-settings\\:\\$x{font-feature-settings:var(--x);}");
   // global keywords
-  assertRule("font-feature:inherit", ".font-feature\\:inherit{font-feature-settings:inherit;}");
-  assertRule("ffs:unset", ".ffs\\:unset{font-feature-settings:unset;}");
-  // the long `font-feature-settings:` prefix is NOT provided
-  assertRule("font-feature-settings:normal", "");
+  assertRule("font-feature-settings:inherit", ".font-feature-settings\\:inherit{font-feature-settings:inherit;}");
+  // 删除的别名 → 不再产出(v00.02)
+  assertRule("font-feature:normal", "");
+  assertRule("ffs:normal", "");
 });
 
 describe("font-smoothing (font-smoothing / fsm)", () => {
   // `fsm:` abbrev
-  assertRule("fsm:antialiased", ".fsm\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
+  assertRule("fsm:antialiased", "");
   // no standard property — emits the vendor-prefixed pair
   assertRule("font-smoothing:antialiased", ".font-smoothing\\:antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;}");
   assertRule("font-smoothing:subpixel-antialiased", ".font-smoothing\\:subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}");
@@ -200,8 +198,8 @@ describe("font-smoothing (font-smoothing / fsm)", () => {
 
 describe("font-synthesis (font-synthesis / fsn)", () => {
   // `fsn:` abbrev
-  assertRule("fsn:none", ".fsn\\:none{font-synthesis:none;}");
-  assertRule("fsn:[weight_style]", ".fsn\\:\\[weight_style\\]{font-synthesis:weight style;}");
+  assertRule("fsn:none", "");
+  assertRule("fsn:[weight_style]", "");
   // W3C: none | [ weight || style || small-caps || position ]
   assertRule("font-synthesis:none", ".font-synthesis\\:none{font-synthesis:none;}");
   assertRule("font-synthesis:weight", ".font-synthesis\\:weight{font-synthesis:weight;}");
