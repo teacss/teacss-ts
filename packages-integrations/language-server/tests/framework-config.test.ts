@@ -1,6 +1,6 @@
+import { expect, it } from "bun:test";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { expect, it } from "bun:test";
 import { createConfigLoader } from "unconfig";
 import { sourcePluginFactory } from "unconfig/presets";
 

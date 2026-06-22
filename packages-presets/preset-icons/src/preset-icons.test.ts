@@ -1,5 +1,5 @@
-import { createGenerator } from "@teacss/core";
 import { expect, it } from "bun:test";
+import { createGenerator } from "@teacss/core";
 import presetIcons from "./index";
 
 const SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';

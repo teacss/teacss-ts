@@ -1,7 +1,7 @@
+import { expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
-import { expect, it } from "bun:test";
 import MagicString from "magic-string";
 import { transformDirectives } from "./transform";
 

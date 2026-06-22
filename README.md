@@ -130,7 +130,9 @@ bun run release -- patch --first-release
 | `docs/proposals/` | Language proposals, direction, and tradeoffs. |
 | `docs/specs/` | Executable behavior contracts and acceptance criteria. |
 | `docs/knowledge/` | Background, architecture notes, design rationale, and reusable project knowledge. |
+| `docs/knowledge/catalogs/` | Primers for the shared third-party dependencies in the workspace `catalog`. |
 | `docs/memory/` | Short durable project rules future agents should remember. |
+| `docs/guides/` | Operational material (doc-editing conventions, verification workflow) kept out of `AGENTS.md`. |
 | `skills/` | Agent-facing compact contracts and skill instructions. |
 
 ## Status
