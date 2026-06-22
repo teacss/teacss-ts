@@ -230,9 +230,9 @@ rules: [
 
 ## 简写属性策略:走 longhand,不做 CSS 简写
 
-**决策**:CSS 的**简写属性**(`font`、`grid`、`mask`、`text-decoration` 简写等)**既不提供工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]` 这类"整段简写值"入口)。提供的是各自的 longhand(`grid-template-columns:`、`grid-template-rows:` 等)。
+**决策**:CSS 的**简写属性**(`font`、`grid`、`background`、`mask`、`text-decoration`、`list-style` 简写等)**既不提供工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]` 这类"整段简写值"入口)。提供的是各自的 longhand(`grid-template-columns:`、`bg-color:`、`list-style-type:` 等)。
 
-> **例外(见 spec v00.01):** 前缀名本身是真实属性的 `border` / `outline` / `list-style` / `background`(`bg:`)**保留为 1:1 简写属性前缀**(配 `--T` 默认变量与并存的 longhand),因为它们高频、且这样仍前缀↔属性一一对应。`font`/`grid`/`mask`/`text-decoration` 仍走 longhand。
+> **例外(见 spec v00.01):** 只有 `border` / `outline` 保留为前缀,且**常用路径不发简写** —— 用 `--T` 默认变量 + longhand 组合,原始 `border:[…]` 简写仅作显式逃生口。其它简写(含 `background`/`bg:`、`list-style`)一律走 longhand:这些 CSS 简写会**重置兄弟 longhand**、又无组合收益,留着违反可预测性。
 
 **为什么**:longhand 拆开后天然**可组合** —— 响应式 / 状态 / 条件能分别作用在每个子属性上,语义更清晰;而一个整段简写值无法这样拆,再加上 `_`→空格 的拼接,可读性差、易出错。
 
