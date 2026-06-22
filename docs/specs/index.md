@@ -16,4 +16,4 @@ The record of what the current version **already implements** lives in [`docs/pr
 ## Index
 
 - [v00.01 · 取消按值分派的重载前缀](v00.01-remove-overloaded-prefixes.md) — Implemented:每个前缀一一对应一个属性,删除 `bg:`/`text:`/`border:`/`shadow:` 等按值分派的重载前缀,改用显式单属性前缀;按前缀族分批落地,穷举测试。
-- [v00.02 · 取消并存的缩写别名](v00.02-remove-duplicate-abbreviations.md) — Accepted(待实现):v00.01 的对偶 —— 一个属性只保留一个前缀。策略 = curated「最清晰好记者胜」:清晰短名(`vis`/`z`/`d`/`iso`/`grow`/`mix-blend`/`snap-*` …)留短,晦涩/过泛短名(`fwt`/`lsp`/`justify-c`/`scroll`/`box` …)留全称;颜色族统一 `-color`(`accent-color`/`caret-color`/`fill-color`/`stroke-color`);font 规范化到真实 CSS 名;decoration 丢 `text-`。空间短前缀(`p`/`m`/`w`/`h`)保留。
+- [v00.02 · 取消并存的缩写别名](v00.02-remove-duplicate-abbreviations.md) — Implemented:v00.01 的对偶 —— 一个属性只保留一个前缀。策略 = curated「最清晰好记者胜」:清晰短名(`vis`/`z`/`d`/`iso`/`grow`/`mix-blend`/`snap-*` …)留短,晦涩/过泛短名(`fwt`/`lsp`/`justify-c`/`scroll`/`box` …)留全称;颜色族统一 `-color`(`accent-color`/`caret-color`/`fill-color`/`stroke-color`);font 规范化到真实 CSS 名;decoration 丢 `text-`。空间短前缀(`p`/`m`/`w`/`h`)保留。14 族分批落地(#496–#509)。
