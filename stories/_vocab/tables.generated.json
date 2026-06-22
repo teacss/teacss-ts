@@ -27414,34 +27414,6 @@
     ],
     "backface-visibility": [
       {
-        "class": "backface-visibility:visible",
-        "css": "backface-visibility:visible;"
-      },
-      {
-        "class": "backface-visibility:hidden",
-        "css": "backface-visibility:hidden;"
-      },
-      {
-        "class": "backface-visibility:inherit",
-        "css": "backface-visibility:inherit;"
-      },
-      {
-        "class": "backface-visibility:initial",
-        "css": "backface-visibility:initial;"
-      },
-      {
-        "class": "backface-visibility:revert",
-        "css": "backface-visibility:revert;"
-      },
-      {
-        "class": "backface-visibility:revert-layer",
-        "css": "backface-visibility:revert-layer;"
-      },
-      {
-        "class": "backface-visibility:unset",
-        "css": "backface-visibility:unset;"
-      },
-      {
         "class": "backface-vis:visible",
         "css": "backface-visibility:visible;"
       },

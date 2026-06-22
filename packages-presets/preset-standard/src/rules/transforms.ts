@@ -41,8 +41,8 @@ const transformProps = ["--T-rotate-x", "--T-rotate-y", "--T-rotate-z", "--T-ske
 
 export const transforms: Rule<Theme>[] = [
   // backface-visibility: `backface-visibility:` (full) + `backface-vis:` (abbrev). W3C `visible | hidden`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules(["backface-visibility", "backface-vis"], constants.backfaceVisibilityValues),
-  [/^(?:backface-visibility|backface-vis):(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-visibility:[]" }],
+  ...makeStaticRules("backface-vis", constants.backfaceVisibilityValues, { property: "backface-visibility" }),
+  [/^backface-vis:(.+)$/, ([, s]) => ({ "backface-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "backface-vis:[]" }],
 
   // perspective / perspective-origin
   ...makeStaticRules("perspective", ["none"]),
