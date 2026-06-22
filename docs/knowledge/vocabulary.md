@@ -648,47 +648,47 @@
 
 > decoration 四个子属性各用 1:1 前缀,**无 `decoration:` 族重载**(v00.01):line 用 `decoration-line:`、style 用 `decoration-style:`、color 用 `decoration-color:`、thickness 用 `decoration-thickness:`(各自也有 `text-decoration-*:` 全称)。
 
-### `text-decoration-line:` / `decoration-line:` → `text-decoration-line`
+### `decoration-line:` → `text-decoration-line`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration-line:underline` / `overline` / `blink` / `none` | `text-decoration-line: <值>` | W3C 关键字 |
-| `decoration-line:strikeline` | `text-decoration-line: line-through` | `strikeline` 别名 |
-| `decoration-line:[…]` / `$x` / 全局 | `text-decoration-line: <值>` | 任意值/css-var/全局 |
+| `decoration-line:underline` / `overline` / `blink` / `none` | `decoration-line: <值>` | W3C 关键字 |
+| `decoration-line:strikeline` | `decoration-line: line-through` | `strikeline` 别名 |
+| `decoration-line:[…]` / `$x` / 全局 | `decoration-line: <值>` | 任意值/css-var/全局 |
 
-### `text-decoration-style:` / `decoration-style:` → `text-decoration-style`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `decoration-style:solid` / `double` / `dotted` / `dashed` / `wavy` | `text-decoration-style: <值>` | W3C 全量关键字 |
-| `decoration-style:[…]` / `$x` / 全局 | `text-decoration-style: <值>` | 任意值/css-var/全局 |
-
-### `text-decoration-color:` / `decoration-color:` → `text-decoration-color`
+### `decoration-style:` → `text-decoration-style`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration-color:red-05` | `text-decoration-color: var(--color-red-05)` | 调色板 |
-| `decoration-color:#fff` / `current` | `text-decoration-color: #fff` / `currentColor` | 裸值透传 / `current` 简写 |
-| `decoration-color:$x` | `text-decoration-color: var(--x)` | css-var |
+| `decoration-style:solid` / `double` / `dotted` / `dashed` / `wavy` | `decoration-style: <值>` | W3C 全量关键字 |
+| `decoration-style:[…]` / `$x` / 全局 | `decoration-style: <值>` | 任意值/css-var/全局 |
+
+### `decoration-color:` → `text-decoration-color`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `decoration-color:red-05` | `decoration-color: var(--color-red-05)` | 调色板 |
+| `decoration-color:#fff` / `current` | `decoration-color: #fff` / `currentColor` | 裸值透传 / `current` 简写 |
+| `decoration-color:$x` | `decoration-color: var(--x)` | css-var |
 
 共用颜色语法,详见 ## Colors。
 
-### `text-decoration-thickness:` / `decoration-thickness:` → `text-decoration-thickness`
+### `decoration-thickness:` → `text-decoration-thickness`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration-thickness:auto` / `from-font` | `text-decoration-thickness: <值>` | W3C 关键字 |
-| `decoration-thickness:2` | `text-decoration-thickness: 2px` | 裸数字 → px |
-| `decoration-thickness:[3px]` / `$x` / 全局 | `text-decoration-thickness: <值>` | 任意值/css-var/全局 |
+| `decoration-thickness:auto` / `from-font` | `decoration-thickness: <值>` | W3C 关键字 |
+| `decoration-thickness:2` | `decoration-thickness: 2px` | 裸数字 → px |
+| `decoration-thickness:[3px]` / `$x` / 全局 | `decoration-thickness: <值>` | 任意值/css-var/全局 |
 
-### `text-underline-offset:` / `underline-offset:` → `text-underline-offset`
+### `underline-offset:` → `text-underline-offset`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `underline-offset:4` | `text-underline-offset: 4px` | 裸数字 → px |
-| `underline-offset:auto` | `text-underline-offset: auto` | `auto` 关键字 |
-| `underline-offset:[0.2em]` / `50%` | `text-underline-offset: 0.2em` / `50%` | 任意值 / 百分比 |
-| `underline-offset:$x` / 全局 | `text-underline-offset: var(--x)` / `<全局>` | css-var / 全局 |
+| `underline-offset:4` | `underline-offset: 4px` | 裸数字 → px |
+| `underline-offset:auto` | `underline-offset: auto` | `auto` 关键字 |
+| `underline-offset:[0.2em]` / `50%` | `underline-offset: 0.2em` / `50%` | 任意值 / 百分比 |
+| `underline-offset:$x` / 全局 | `underline-offset: var(--x)` / `<全局>` | css-var / 全局 |
 
 ### `text-emphasis-style:` → `text-emphasis-style`
 
