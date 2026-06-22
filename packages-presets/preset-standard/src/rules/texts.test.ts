@@ -138,11 +138,11 @@ describe("text-indent", () => {
 
 describe("text-decoration-line (text-decoration-line / decoration-line)", () => {
   // every W3C value × all three prefixes; `strikeline`→`line-through`
-  assertRule("text-decoration-line:underline", ".text-decoration-line\\:underline{text-decoration-line:underline;}");
-  assertRule("text-decoration-line:overline", ".text-decoration-line\\:overline{text-decoration-line:overline;}");
-  assertRule("text-decoration-line:strikeline", ".text-decoration-line\\:strikeline{text-decoration-line:line-through;}");
-  assertRule("text-decoration-line:blink", ".text-decoration-line\\:blink{text-decoration-line:blink;}"); // W3C (deprecated)
-  assertRule("text-decoration-line:none", ".text-decoration-line\\:none{text-decoration-line:none;}");
+  assertRule("text-decoration-line:underline", "");
+  assertRule("text-decoration-line:overline", "");
+  assertRule("text-decoration-line:strikeline", "");
+  assertRule("text-decoration-line:blink", ""); // W3C (deprecated)
+  assertRule("text-decoration-line:none", "");
   assertRule("decoration-line:underline", ".decoration-line\\:underline{text-decoration-line:underline;}");
   assertRule("decoration-line:overline", ".decoration-line\\:overline{text-decoration-line:overline;}");
   assertRule("decoration-line:strikeline", ".decoration-line\\:strikeline{text-decoration-line:line-through;}");
@@ -154,20 +154,20 @@ describe("text-decoration-line (text-decoration-line / decoration-line)", () => 
   assertRule("decoration:blink", "");
   assertRule("decoration:none", "");
   // arbitrary / $var / global (full + abbrev dynamic fallback)
-  assertRule("text-decoration-line:[underline]", ".text-decoration-line\\:\\[underline\\]{text-decoration-line:underline;}");
-  assertRule("text-decoration-line:$x", ".text-decoration-line\\:\\$x{text-decoration-line:var(--x);}");
-  assertRule("text-decoration-line:inherit", ".text-decoration-line\\:inherit{text-decoration-line:inherit;}");
+  assertRule("text-decoration-line:[underline]", "");
+  assertRule("text-decoration-line:$x", "");
+  assertRule("text-decoration-line:inherit", "");
   assertRule("decoration-line:[underline]", ".decoration-line\\:\\[underline\\]{text-decoration-line:underline;}");
   assertRule("decoration-line:inherit", ".decoration-line\\:inherit{text-decoration-line:inherit;}");
 });
 
 describe("text-decoration-style (text-decoration-style / decoration-style)", () => {
   // every W3C value × all three prefixes
-  assertRule("text-decoration-style:solid", ".text-decoration-style\\:solid{text-decoration-style:solid;}");
-  assertRule("text-decoration-style:double", ".text-decoration-style\\:double{text-decoration-style:double;}");
-  assertRule("text-decoration-style:dotted", ".text-decoration-style\\:dotted{text-decoration-style:dotted;}");
-  assertRule("text-decoration-style:dashed", ".text-decoration-style\\:dashed{text-decoration-style:dashed;}");
-  assertRule("text-decoration-style:wavy", ".text-decoration-style\\:wavy{text-decoration-style:wavy;}");
+  assertRule("text-decoration-style:solid", "");
+  assertRule("text-decoration-style:double", "");
+  assertRule("text-decoration-style:dotted", "");
+  assertRule("text-decoration-style:dashed", "");
+  assertRule("text-decoration-style:wavy", "");
   assertRule("decoration-style:solid", ".decoration-style\\:solid{text-decoration-style:solid;}");
   assertRule("decoration-style:double", ".decoration-style\\:double{text-decoration-style:double;}");
   assertRule("decoration-style:dotted", ".decoration-style\\:dotted{text-decoration-style:dotted;}");
@@ -179,18 +179,18 @@ describe("text-decoration-style (text-decoration-style / decoration-style)", () 
   assertRule("decoration:dashed", "");
   assertRule("decoration:wavy", "");
   // arbitrary / $var / global
-  assertRule("text-decoration-style:[wavy]", ".text-decoration-style\\:\\[wavy\\]{text-decoration-style:wavy;}");
-  assertRule("text-decoration-style:$x", ".text-decoration-style\\:\\$x{text-decoration-style:var(--x);}");
-  assertRule("text-decoration-style:inherit", ".text-decoration-style\\:inherit{text-decoration-style:inherit;}");
+  assertRule("text-decoration-style:[wavy]", "");
+  assertRule("text-decoration-style:$x", "");
+  assertRule("text-decoration-style:inherit", "");
   assertRule("decoration-style:inherit", ".decoration-style\\:inherit{text-decoration-style:inherit;}");
 });
 
 describe("text-decoration-color (text-decoration-color / decoration-color)", () => {
   // full color grammar (colorHandler) × all three prefixes
-  assertRule("text-decoration-color:red-09", ".text-decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
-  assertRule("text-decoration-color:current", ".text-decoration-color\\:current{text-decoration-color:currentColor;}");
-  assertRule("text-decoration-color:[#abc]", ".text-decoration-color\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
-  assertRule("text-decoration-color:$x", ".text-decoration-color\\:\\$x{text-decoration-color:var(--x);}");
+  assertRule("text-decoration-color:red-09", "");
+  assertRule("text-decoration-color:current", "");
+  assertRule("text-decoration-color:[#abc]", "");
+  assertRule("text-decoration-color:$x", "");
   assertRule("decoration-color:red-09", ".decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
   assertRule("decoration-color:current", ".decoration-color\\:current{text-decoration-color:currentColor;}");
   assertRule("decoration-color:[#abc]", ".decoration-color\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
@@ -207,18 +207,18 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration:from-font", "");
   assertRule("decoration-thickness:auto", ".decoration-thickness\\:auto{text-decoration-thickness:auto;}");
   assertRule("decoration-thickness:from-font", ".decoration-thickness\\:from-font{text-decoration-thickness:from-font;}");
-  assertRule("text-decoration-thickness:auto", ".text-decoration-thickness\\:auto{text-decoration-thickness:auto;}");
-  assertRule("text-decoration-thickness:from-font", ".text-decoration-thickness\\:from-font{text-decoration-thickness:from-font;}");
+  assertRule("text-decoration-thickness:auto", "");
+  assertRule("text-decoration-thickness:from-font", "");
   // <length> (bare → px) / <percentage> / arbitrary — both prefixes
   assertRule("decoration-thickness:2", ".decoration-thickness\\:2{text-decoration-thickness:2px;}");
   assertRule("decoration-thickness:50%", ".decoration-thickness\\:50\\%{text-decoration-thickness:50%;}");
   assertRule("decoration-thickness:[3px]", ".decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
-  assertRule("text-decoration-thickness:2", ".text-decoration-thickness\\:2{text-decoration-thickness:2px;}");
-  assertRule("text-decoration-thickness:50%", ".text-decoration-thickness\\:50\\%{text-decoration-thickness:50%;}");
-  assertRule("text-decoration-thickness:[3px]", ".text-decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
+  assertRule("text-decoration-thickness:2", "");
+  assertRule("text-decoration-thickness:50%", "");
+  assertRule("text-decoration-thickness:[3px]", "");
   // $var / globals
-  assertRule("text-decoration-thickness:$x", ".text-decoration-thickness\\:\\$x{text-decoration-thickness:var(--x);}");
-  assertRule("text-decoration-thickness:inherit", ".text-decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
+  assertRule("text-decoration-thickness:$x", "");
+  assertRule("text-decoration-thickness:inherit", "");
 });
 
 describe("text-underline-offset (text-underline-offset / underline-offset)", () => {
@@ -229,12 +229,12 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("underline-offset:[3px]", ".underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
   assertRule("underline-offset:$x", ".underline-offset\\:\\$x{text-underline-offset:var(--x);}");
   assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
-  assertRule("text-underline-offset:auto", ".text-underline-offset\\:auto{text-underline-offset:auto;}");
-  assertRule("text-underline-offset:2", ".text-underline-offset\\:2{text-underline-offset:2px;}");
-  assertRule("text-underline-offset:50%", ".text-underline-offset\\:50\\%{text-underline-offset:50%;}");
-  assertRule("text-underline-offset:[3px]", ".text-underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
-  assertRule("text-underline-offset:$x", ".text-underline-offset\\:\\$x{text-underline-offset:var(--x);}");
-  assertRule("text-underline-offset:inherit", ".text-underline-offset\\:inherit{text-underline-offset:inherit;}");
+  assertRule("text-underline-offset:auto", "");
+  assertRule("text-underline-offset:2", "");
+  assertRule("text-underline-offset:50%", "");
+  assertRule("text-underline-offset:[3px]", "");
+  assertRule("text-underline-offset:$x", "");
+  assertRule("text-underline-offset:inherit", "");
 });
 
 describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {

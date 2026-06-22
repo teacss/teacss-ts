@@ -42,20 +42,20 @@ export const texts: Rule<Theme>[] = [
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
   // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev). No `decoration:` family overload (v00.01). ──
-  ...makeStaticRules(["text-decoration-line", "decoration-line"], constants.decorationLineValues, { valueMap: { strikeline: "line-through" } }),
-  [/^(?:text-decoration-line|decoration-line):(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-line:[]" }],
-  ...makeStaticRules(["text-decoration-style", "decoration-style"], constants.decorationStyleValues),
-  [/^(?:text-decoration-style|decoration-style):(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-style:[]" }],
-  [/^(?:text-decoration-color|decoration-color):(.+)$/, decorationColor, { autocomplete: "text-decoration-color:$colors" }],
+  ...makeStaticRules("decoration-line", constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line" }),
+  [/^decoration-line:(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "decoration-line:[]" }],
+  ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
+  [/^decoration-style:(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "decoration-style:[]" }],
+  [/^decoration-color:(.+)$/, decorationColor, { autocomplete: "decoration-color:$colors" }],
   // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); enum (auto/from-font) + bare→px.
   ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   [
-    /^(?:text-decoration-thickness|decoration-thickness):(.+)$/,
+    /^decoration-thickness:(.+)$/,
     ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }),
-    { autocomplete: ["(text-decoration-thickness|decoration-thickness):<num>", "(text-decoration-thickness|decoration-thickness):(auto|from-font)"] },
+    { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] },
   ],
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
-  [/^(?:text-underline-offset|underline-offset):(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "(text-underline-offset|underline-offset):<num>" }],
+  [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
 
   // ── text-stroke (non-standard `-webkit-text-stroke-*`) ───────────────────────
   // longhands: `text-stroke-width:` (bare→px) and `text-stroke-color:` (color grammar).
