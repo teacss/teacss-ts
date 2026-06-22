@@ -322,7 +322,7 @@ export const categories: Record<string, VocabGroup[]> = {
 
   accessibility: [
     { property: "forced-color-adjust", prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
-    { property: "screen-reader", prefixes: ["screen-reader", "sr"], values: c.screenReadersValues },
+    { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues },
   ],
 
   // `$name:value` defines a custom property; a value-side `$name` references it.

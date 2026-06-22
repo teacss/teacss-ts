@@ -1794,12 +1794,12 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 |---|---|---|
 | `forced-color-adjust:auto` / `none` / `preserve-parent-color` | `forced-color-adjust: <值>` | `preserve-parent-color` 为 L2 值(实验);+ 全局关键字 |
 
-### `screen-reader:` / `sr:` → 视觉隐藏工具
+### `sr:` → 视觉隐藏工具
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `screen-reader:only` / `sr:only` | `position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0` | 屏幕阅读器可读、视觉隐藏(固定声明组);`sr:` 是简写 |
-| `screen-reader:visible` / `sr:visible` | `position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip:auto; white-space:normal` | 取消隐藏 |
+| `sr:only` / `sr:only` | `position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border-width:0` | 屏幕阅读器可读、视觉隐藏(固定声明组);`sr:` 是简写 |
+| `sr:visible` / `sr:visible` | `position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip:auto; white-space:normal` | 取消隐藏 |
 
 ## Variables
 
