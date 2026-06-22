@@ -1,5 +1,18 @@
 import { describe, expect, it } from "bun:test";
-import { getBracket, getStringComponents } from "@teacss/rule-helpers";
+import { getBracket, getStringComponents, joinSeparators } from "@teacss/rule-helpers";
+
+describe("joinSeparators", () => {
+  it("joins separators into a regex alternation fragment", () => {
+    expect(joinSeparators(["-", ":"])).toBe("-|:");
+    expect(joinSeparators([":"])).toBe(":");
+    expect(joinSeparators([])).toBe("");
+  });
+
+  it("drops `-` when excludeDash is set", () => {
+    expect(joinSeparators(["-", ":"], true)).toBe(":");
+    expect(joinSeparators(["-"], true)).toBe("");
+  });
+});
 
 describe("getBracket", () => {
   const fn = (s: string) => getBracket(s, "(", ")");

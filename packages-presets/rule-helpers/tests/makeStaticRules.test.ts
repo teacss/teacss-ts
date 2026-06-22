@@ -1,0 +1,70 @@
+import { describe, expect, it } from "bun:test";
+import { hyphenToSpace, makeStaticRules, propsToValueMap } from "@teacss/rule-helpers";
+
+describe("propsToValueMap", () => {
+  it("builds a record by default with identity transform", () => {
+    expect(propsToValueMap(["a", "b"])).toEqual({ a: "a", b: "b" });
+  });
+
+  it("applies a transform and dedupes", () => {
+    expect(propsToValueMap(["a", "a", "b"], (k) => k.toUpperCase())).toEqual({ a: "A", b: "B" });
+  });
+
+  it("skips ignored keys and supports map output", () => {
+    expect(propsToValueMap(["a", "b"], undefined, { ignores: ["b"] })).toEqual({ a: "a" });
+    const map = propsToValueMap(["a"], undefined, { as: "map" }) as Map<string, unknown>;
+    expect(map instanceof Map).toBe(true);
+    expect(map.get("a")).toBe("a");
+  });
+});
+
+describe("hyphenToSpace", () => {
+  it("replaces hyphens with spaces", () => {
+    expect(hyphenToSpace(["space-between", "center"])).toEqual({ "space-between": "space between", center: "center" });
+  });
+});
+
+describe("makeStaticRules", () => {
+  it("builds prefixed rules from a single prefix", () => {
+    expect(makeStaticRules("cursor", ["pointer", "auto"])).toEqual([
+      ["cursor:pointer", { cursor: "pointer" }],
+      ["cursor:auto", { cursor: "auto" }],
+    ]);
+  });
+
+  it("emits a rule per prefix for multiple prefixes", () => {
+    const rules = makeStaticRules(["display", "d"], ["flex"]);
+    expect(rules.map((r) => r[0])).toEqual(["display:flex", "d:flex"]);
+    expect(rules[1][1]).toEqual({ display: "flex" }); // property defaults to the first prefix
+  });
+
+  it("emits bare classes for `false`, skipping global keywords and bareExclude", () => {
+    const rules = makeStaticRules(["display", false], ["flex", "none", "inherit"], { bareExclude: ["none"] });
+    const sels = rules.map((r) => r[0]);
+    expect(sels).toContain("display:flex");
+    expect(sels).toContain("flex"); // bare
+    expect(sels).not.toContain("none"); // bareExclude
+    expect(sels).not.toContain("inherit"); // global keyword always skipped (bare)
+    expect(sels).toContain("display:inherit"); // still emitted in prefixed form
+  });
+
+  it("maps values via a record and uses an object body as-is", () => {
+    expect(makeStaticRules("x", ["a"], { valueMap: { a: "A" } })).toEqual([["x:a", { x: "A" }]]);
+    expect(makeStaticRules("x", ["a"], { valueMap: { a: { color: "red" } } })).toEqual([["x:a", { color: "red" }]]);
+  });
+
+  it("passes meta through and honors a property override", () => {
+    const meta = { layer: "x" } as any;
+    expect(makeStaticRules("a", ["v"], { property: "prop", meta })).toEqual([["a:v", { prop: "v" }, meta]]);
+  });
+
+  it("returns [] for empty values or empty names without bare", () => {
+    expect(makeStaticRules("x", [])).toEqual([]);
+    expect(makeStaticRules([], ["v"])).toEqual([]);
+  });
+
+  it("throws when a scalar value has no property to attach to", () => {
+    expect(() => makeStaticRules(false, ["flex"])).toThrow();
+    expect(makeStaticRules(false, ["flex"], { property: "display" })).toEqual([["flex", { display: "flex" }]]);
+  });
+});
