@@ -708,69 +708,69 @@
 
 ## Fonts
 
-### `font-style:` / `fsy:` → `font-style`
+### `font-style:` → `font-style`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-style:normal` / `fsy:italic` / `oblique` | `font-style: <值>` | 全名 + `fsy:` 简写;W3C 关键字 `normal`/`italic`/`oblique` 直透 |
+| `font-style:normal` / `font-style:italic` / `oblique` | `font-style: <值>` | 全名 + `font-style:` 简写;W3C 关键字 `normal`/`italic`/`oblique` 直透 |
 | `font-style:[oblique_10deg]` | `font-style: oblique 10deg` | `oblique <angle>` 组合走任意值(下划线→空格) |
-| `fsy:$x` / `inherit` | `font-style: <值>` | 非关键字走 `$var` / 全局兜底 |
+| `font-style:$x` / `inherit` | `font-style: <值>` | 非关键字走 `$var` / 全局兜底 |
 
-### `font-weight:` / `fwt:` → `font-weight`
+### `font-weight:` → `font-weight`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `font-weight:1x` … `9x` | `font-weight: var(--font-weight-1x)` | 优先解析 `theme.font-weight` 主题 key |
-| `fwt:bold` / `normal` / `bolder` / `lighter` | `font-weight: <值>` | W3C 关键字直透 |
+| `font-weight:bold` / `normal` / `bolder` / `lighter` | `font-weight: <值>` | W3C 关键字直透 |
 | `font-weight:700` | `font-weight: 700` | 裸数字直透 |
-| `fwt:[450]` / `$x` / `inherit` | `font-weight: <值>` | 任意值 / `$var` / 全局兜底 |
+| `font-weight:[450]` / `$x` / `inherit` | `font-weight: <值>` | 任意值 / `$var` / 全局兜底 |
 
-### `font-family:` / `ffm:` → `font-family`
+### `font-family:` → `font-family`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `font-family:sans` / `classic` / `mono` | `font-family: var(--font-family-sans)` | 优先解析 `theme.font-family` 主题 key |
-| `ffm:serif` / `monospace` / `system-ui` / `ui-sans-serif` … | `font-family: <值>` | W3C 通用族关键字直透 |
+| `font-family:serif` / `monospace` / `system-ui` / `ui-sans-serif` … | `font-family: <值>` | W3C 通用族关键字直透 |
 | `font-family:[Inter,sans-serif]` / `$x` / `inherit` | `font-family: <值>` | 自定义字体族用任意值(下划线→空格);`$var` / 全局兜底 |
 
-### `font-stretch:` / `fsr:` → `font-stretch`
+### `font-stretch:` → `font-stretch`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-stretch:normal` / `condensed` / `expanded` / `semi-condensed` … | `font-stretch: <值>` | 全名 + `fsr:` 简写;W3C 关键字(`normal` 及 `*-condensed`/`*-expanded` 全系)直透 |
+| `font-stretch:normal` / `condensed` / `expanded` / `semi-condensed` … | `font-stretch: <值>` | 全名 + `font-stretch:` 简写;W3C 关键字(`normal` 及 `*-condensed`/`*-expanded` 全系)直透 |
 | `font-stretch:[75%]` | `font-stretch: 75%` | `<percentage>` 走任意值 `[…]` |
-| `fsr:$x` / `inherit` | `font-stretch: <值>` | 非关键字走 `$var` / 全局兜底 |
+| `font-stretch:$x` / `inherit` | `font-stretch: <值>` | 非关键字走 `$var` / 全局兜底 |
 
-### `font-size:` / `fsz:` → `font-size`
+### `font-size:` → `font-size`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `font-size:1x` … `9x` | `font-size: var(--font-size-1x)` | 优先解析 `theme.font-size` 主题 key |
-| `fsz:small` / `medium` / `large` / `larger` / `xx-large` … | `font-size: <值>` | W3C 绝对/相对尺寸关键字直透 |
+| `font-size:small` / `medium` / `large` / `larger` / `xx-large` … | `font-size: <值>` | W3C 绝对/相对尺寸关键字直透 |
 | `font-size:16` / `[1.25rem]` / `$x` / `inherit` | `font-size: <值>` | 裸数字→`rem`;任意值 / `$var` / 全局兜底 |
 
-### `font-numeric:` / `fvn:` → `font-variant-numeric`
+### `font-variant-numeric:` → `font-variant-numeric`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-numeric:tabular-nums` / `slashed-zero` / `oldstyle-nums` … | `font-variant-numeric: <值>` | 全名为 `font-numeric:`(无长 `font-variant-numeric:` 前缀)+ `fvn:` 简写;单值枚举 |
-| `fvn:normal-nums` / `ordinal-nums` | `font-variant-numeric: normal` / `ordinal` | 别名:`normal-nums`→`normal`、`ordinal-nums`→`ordinal`(避开与他属性同名 token) |
-| `font-numeric:[lining-nums_tabular-nums]` / `$x` / `inherit` | `font-variant-numeric: <值>` | 多值组合走任意值(下划线→空格);`$var` / 全局兜底 |
+| `font-variant-numeric:tabular-nums` / `slashed-zero` / `oldstyle-nums` … | `font-variant-numeric: <值>` | 全名为 `font-variant-numeric:`(无长 `font-variant-numeric:` 前缀)+ `font-variant-numeric:` 简写;单值枚举 |
+| `font-variant-numeric:normal-nums` / `ordinal-nums` | `font-variant-numeric: normal` / `ordinal` | 别名:`normal-nums`→`normal`、`ordinal-nums`→`ordinal`(避开与他属性同名 token) |
+| `font-variant-numeric:[lining-nums_tabular-nums]` / `$x` / `inherit` | `font-variant-numeric: <值>` | 多值组合走任意值(下划线→空格);`$var` / 全局兜底 |
 
-### `font-smoothing:` / `fsm:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
+### `font-smoothing:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-smoothing:antialiased` / `fsm:antialiased` | `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` | 全名 + `fsm:` 简写;无标准属性,发射厂商前缀对 |
+| `font-smoothing:antialiased` / `font-smoothing:antialiased` | `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale` | 全名 + `font-smoothing:` 简写;无标准属性,发射厂商前缀对 |
 | `font-smoothing:subpixel-antialiased` | `-webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto` | 固定双声明,无兜底 |
 
-### `font-synthesis:` / `fsn:` → `font-synthesis`
+### `font-synthesis:` → `font-synthesis`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-synthesis:none` / `weight` / `style` / `small-caps` / `position` | `font-synthesis: <值>` | 全名 + `fsn:` 简写;单值枚举直透 |
+| `font-synthesis:none` / `weight` / `style` / `small-caps` / `position` | `font-synthesis: <值>` | 全名 + `font-synthesis:` 简写;单值枚举直透 |
 | `font-synthesis:[weight_style]` | `font-synthesis: weight style` | 组合走任意值(下划线→空格) |
-| `fsn:$x` / `inherit` | `font-synthesis: <值>` | 非关键字走 `$var` / 全局兜底 |
+| `font-synthesis:$x` / `inherit` | `font-synthesis: <值>` | 非关键字走 `$var` / 全局兜底 |
 
 ## Backgrounds
 

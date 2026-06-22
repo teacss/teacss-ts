@@ -146,14 +146,14 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   fonts: [
-    { property: "font-style", prefixes: ["font-style", "fsy"], values: c.fontStyleValues },
-    { property: "font-weight", prefixes: ["font-weight", "fwt"], values: [...c.fontWeightValues, ...c.fontWeightKeywords] },
-    { property: "font-family", prefixes: ["font-family", "ffm"], values: [...c.fontFamilyValues, ...c.fontFamilyKeywords] },
-    { property: "font-stretch", prefixes: ["font-stretch", "fsr"], values: c.fontStretchValues },
-    { property: "font-size", prefixes: ["font-size", "fsz"], values: [...c.fontSizeValues, ...c.fontSizeKeywords] },
-    { property: "font-variant-numeric", prefixes: ["font-numeric", "fvn"], values: c.fontNumericValues },
-    { property: "font-smoothing", prefixes: ["font-smoothing", "fsm"], values: c.fontSmoothingValues },
-    { property: "font-synthesis", prefixes: ["font-synthesis", "fsn"], values: c.fontSynthesisValues },
+    { property: "font-style", prefixes: ["font-style"], values: c.fontStyleValues },
+    { property: "font-weight", prefixes: ["font-weight"], values: [...c.fontWeightValues, ...c.fontWeightKeywords] },
+    { property: "font-family", prefixes: ["font-family"], values: [...c.fontFamilyValues, ...c.fontFamilyKeywords] },
+    { property: "font-stretch", prefixes: ["font-stretch"], values: c.fontStretchValues },
+    { property: "font-size", prefixes: ["font-size"], values: [...c.fontSizeValues, ...c.fontSizeKeywords] },
+    { property: "font-variant-numeric", prefixes: ["font-variant-numeric"], values: c.fontNumericValues },
+    { property: "font-smoothing", prefixes: ["font-smoothing"], values: c.fontSmoothingValues },
+    { property: "font-synthesis", prefixes: ["font-synthesis"], values: c.fontSynthesisValues },
   ],
 
   backgrounds: [

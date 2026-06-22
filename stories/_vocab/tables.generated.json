@@ -10620,18 +10620,6 @@
       {
         "class": "font-style:oblique",
         "css": "font-style:oblique;"
-      },
-      {
-        "class": "fsy:normal",
-        "css": "font-style:normal;"
-      },
-      {
-        "class": "fsy:italic",
-        "css": "font-style:italic;"
-      },
-      {
-        "class": "fsy:oblique",
-        "css": "font-style:oblique;"
       }
     ],
     "font-weight": [
@@ -10685,58 +10673,6 @@
       },
       {
         "class": "font-weight:lighter",
-        "css": "font-weight:lighter;"
-      },
-      {
-        "class": "fwt:1x",
-        "css": "font-weight:var(--font-weight-1x);"
-      },
-      {
-        "class": "fwt:2x",
-        "css": "font-weight:var(--font-weight-2x);"
-      },
-      {
-        "class": "fwt:3x",
-        "css": "font-weight:var(--font-weight-3x);"
-      },
-      {
-        "class": "fwt:4x",
-        "css": "font-weight:var(--font-weight-4x);"
-      },
-      {
-        "class": "fwt:5x",
-        "css": "font-weight:var(--font-weight-5x);"
-      },
-      {
-        "class": "fwt:6x",
-        "css": "font-weight:var(--font-weight-6x);"
-      },
-      {
-        "class": "fwt:7x",
-        "css": "font-weight:var(--font-weight-7x);"
-      },
-      {
-        "class": "fwt:8x",
-        "css": "font-weight:var(--font-weight-8x);"
-      },
-      {
-        "class": "fwt:9x",
-        "css": "font-weight:var(--font-weight-9x);"
-      },
-      {
-        "class": "fwt:normal",
-        "css": "font-weight:normal;"
-      },
-      {
-        "class": "fwt:bold",
-        "css": "font-weight:bold;"
-      },
-      {
-        "class": "fwt:bolder",
-        "css": "font-weight:bolder;"
-      },
-      {
-        "class": "fwt:lighter",
         "css": "font-weight:lighter;"
       }
     ],
@@ -10804,70 +10740,6 @@
       {
         "class": "font-family:fangsong",
         "css": "font-family:fangsong;"
-      },
-      {
-        "class": "ffm:sans",
-        "css": "font-family:var(--font-family-sans);"
-      },
-      {
-        "class": "ffm:classic",
-        "css": "font-family:var(--font-family-classic);"
-      },
-      {
-        "class": "ffm:mono",
-        "css": "font-family:var(--font-family-mono);"
-      },
-      {
-        "class": "ffm:serif",
-        "css": "font-family:serif;"
-      },
-      {
-        "class": "ffm:sans-serif",
-        "css": "font-family:sans-serif;"
-      },
-      {
-        "class": "ffm:monospace",
-        "css": "font-family:monospace;"
-      },
-      {
-        "class": "ffm:cursive",
-        "css": "font-family:cursive;"
-      },
-      {
-        "class": "ffm:fantasy",
-        "css": "font-family:fantasy;"
-      },
-      {
-        "class": "ffm:system-ui",
-        "css": "font-family:system-ui;"
-      },
-      {
-        "class": "ffm:ui-serif",
-        "css": "font-family:ui-serif;"
-      },
-      {
-        "class": "ffm:ui-sans-serif",
-        "css": "font-family:ui-sans-serif;"
-      },
-      {
-        "class": "ffm:ui-monospace",
-        "css": "font-family:ui-monospace;"
-      },
-      {
-        "class": "ffm:ui-rounded",
-        "css": "font-family:ui-rounded;"
-      },
-      {
-        "class": "ffm:emoji",
-        "css": "font-family:emoji;"
-      },
-      {
-        "class": "ffm:math",
-        "css": "font-family:math;"
-      },
-      {
-        "class": "ffm:fangsong",
-        "css": "font-family:fangsong;"
       }
     ],
     "font-stretch": [
@@ -10925,62 +10797,6 @@
       },
       {
         "class": "font-stretch:unset",
-        "css": "font-stretch:unset;"
-      },
-      {
-        "class": "fsr:normal",
-        "css": "font-stretch:normal;"
-      },
-      {
-        "class": "fsr:ultra-condensed",
-        "css": "font-stretch:ultra-condensed;"
-      },
-      {
-        "class": "fsr:extra-condensed",
-        "css": "font-stretch:extra-condensed;"
-      },
-      {
-        "class": "fsr:condensed",
-        "css": "font-stretch:condensed;"
-      },
-      {
-        "class": "fsr:semi-condensed",
-        "css": "font-stretch:semi-condensed;"
-      },
-      {
-        "class": "fsr:semi-expanded",
-        "css": "font-stretch:semi-expanded;"
-      },
-      {
-        "class": "fsr:expanded",
-        "css": "font-stretch:expanded;"
-      },
-      {
-        "class": "fsr:extra-expanded",
-        "css": "font-stretch:extra-expanded;"
-      },
-      {
-        "class": "fsr:ultra-expanded",
-        "css": "font-stretch:ultra-expanded;"
-      },
-      {
-        "class": "fsr:inherit",
-        "css": "font-stretch:inherit;"
-      },
-      {
-        "class": "fsr:initial",
-        "css": "font-stretch:initial;"
-      },
-      {
-        "class": "fsr:revert",
-        "css": "font-stretch:revert;"
-      },
-      {
-        "class": "fsr:revert-layer",
-        "css": "font-stretch:revert-layer;"
-      },
-      {
-        "class": "fsr:unset",
         "css": "font-stretch:unset;"
       }
     ],
@@ -11060,195 +10876,63 @@
       {
         "class": "font-size:smaller",
         "css": "font-size:smaller;"
-      },
-      {
-        "class": "fsz:1x",
-        "css": "font-size:var(--font-size-1x);"
-      },
-      {
-        "class": "fsz:2x",
-        "css": "font-size:var(--font-size-2x);"
-      },
-      {
-        "class": "fsz:3x",
-        "css": "font-size:var(--font-size-3x);"
-      },
-      {
-        "class": "fsz:4x",
-        "css": "font-size:var(--font-size-4x);"
-      },
-      {
-        "class": "fsz:5x",
-        "css": "font-size:var(--font-size-5x);"
-      },
-      {
-        "class": "fsz:6x",
-        "css": "font-size:var(--font-size-6x);"
-      },
-      {
-        "class": "fsz:7x",
-        "css": "font-size:var(--font-size-7x);"
-      },
-      {
-        "class": "fsz:8x",
-        "css": "font-size:var(--font-size-8x);"
-      },
-      {
-        "class": "fsz:9x",
-        "css": "font-size:var(--font-size-9x);"
-      },
-      {
-        "class": "fsz:xx-small",
-        "css": "font-size:xx-small;"
-      },
-      {
-        "class": "fsz:x-small",
-        "css": "font-size:x-small;"
-      },
-      {
-        "class": "fsz:small",
-        "css": "font-size:small;"
-      },
-      {
-        "class": "fsz:medium",
-        "css": "font-size:medium;"
-      },
-      {
-        "class": "fsz:large",
-        "css": "font-size:large;"
-      },
-      {
-        "class": "fsz:x-large",
-        "css": "font-size:x-large;"
-      },
-      {
-        "class": "fsz:xx-large",
-        "css": "font-size:xx-large;"
-      },
-      {
-        "class": "fsz:xxx-large",
-        "css": "font-size:xxx-large;"
-      },
-      {
-        "class": "fsz:larger",
-        "css": "font-size:larger;"
-      },
-      {
-        "class": "fsz:smaller",
-        "css": "font-size:smaller;"
       }
     ],
     "font-variant-numeric": [
       {
-        "class": "font-numeric:normal-nums",
+        "class": "font-variant-numeric:normal-nums",
         "css": "font-variant-numeric:normal;"
       },
       {
-        "class": "font-numeric:ordinal-nums",
+        "class": "font-variant-numeric:ordinal-nums",
         "css": "font-variant-numeric:ordinal;"
       },
       {
-        "class": "font-numeric:slashed-zero",
+        "class": "font-variant-numeric:slashed-zero",
         "css": "font-variant-numeric:slashed-zero;"
       },
       {
-        "class": "font-numeric:lining-nums",
+        "class": "font-variant-numeric:lining-nums",
         "css": "font-variant-numeric:lining-nums;"
       },
       {
-        "class": "font-numeric:oldstyle-nums",
+        "class": "font-variant-numeric:oldstyle-nums",
         "css": "font-variant-numeric:oldstyle-nums;"
       },
       {
-        "class": "font-numeric:proportional-nums",
+        "class": "font-variant-numeric:proportional-nums",
         "css": "font-variant-numeric:proportional-nums;"
       },
       {
-        "class": "font-numeric:tabular-nums",
+        "class": "font-variant-numeric:tabular-nums",
         "css": "font-variant-numeric:tabular-nums;"
       },
       {
-        "class": "font-numeric:diagonal-fractions",
+        "class": "font-variant-numeric:diagonal-fractions",
         "css": "font-variant-numeric:diagonal-fractions;"
       },
       {
-        "class": "font-numeric:stacked-fractions",
+        "class": "font-variant-numeric:stacked-fractions",
         "css": "font-variant-numeric:stacked-fractions;"
       },
       {
-        "class": "font-numeric:inherit",
+        "class": "font-variant-numeric:inherit",
         "css": "font-variant-numeric:inherit;"
       },
       {
-        "class": "font-numeric:initial",
+        "class": "font-variant-numeric:initial",
         "css": "font-variant-numeric:initial;"
       },
       {
-        "class": "font-numeric:revert",
+        "class": "font-variant-numeric:revert",
         "css": "font-variant-numeric:revert;"
       },
       {
-        "class": "font-numeric:revert-layer",
+        "class": "font-variant-numeric:revert-layer",
         "css": "font-variant-numeric:revert-layer;"
       },
       {
-        "class": "font-numeric:unset",
-        "css": "font-variant-numeric:unset;"
-      },
-      {
-        "class": "fvn:normal-nums",
-        "css": "font-variant-numeric:normal;"
-      },
-      {
-        "class": "fvn:ordinal-nums",
-        "css": "font-variant-numeric:ordinal;"
-      },
-      {
-        "class": "fvn:slashed-zero",
-        "css": "font-variant-numeric:slashed-zero;"
-      },
-      {
-        "class": "fvn:lining-nums",
-        "css": "font-variant-numeric:lining-nums;"
-      },
-      {
-        "class": "fvn:oldstyle-nums",
-        "css": "font-variant-numeric:oldstyle-nums;"
-      },
-      {
-        "class": "fvn:proportional-nums",
-        "css": "font-variant-numeric:proportional-nums;"
-      },
-      {
-        "class": "fvn:tabular-nums",
-        "css": "font-variant-numeric:tabular-nums;"
-      },
-      {
-        "class": "fvn:diagonal-fractions",
-        "css": "font-variant-numeric:diagonal-fractions;"
-      },
-      {
-        "class": "fvn:stacked-fractions",
-        "css": "font-variant-numeric:stacked-fractions;"
-      },
-      {
-        "class": "fvn:inherit",
-        "css": "font-variant-numeric:inherit;"
-      },
-      {
-        "class": "fvn:initial",
-        "css": "font-variant-numeric:initial;"
-      },
-      {
-        "class": "fvn:revert",
-        "css": "font-variant-numeric:revert;"
-      },
-      {
-        "class": "fvn:revert-layer",
-        "css": "font-variant-numeric:revert-layer;"
-      },
-      {
-        "class": "fvn:unset",
+        "class": "font-variant-numeric:unset",
         "css": "font-variant-numeric:unset;"
       }
     ],
@@ -11259,14 +10943,6 @@
       },
       {
         "class": "font-smoothing:subpixel-antialiased",
-        "css": "-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;"
-      },
-      {
-        "class": "fsm:antialiased",
-        "css": "-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;"
-      },
-      {
-        "class": "fsm:subpixel-antialiased",
         "css": "-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;"
       }
     ],
@@ -11309,46 +10985,6 @@
       },
       {
         "class": "font-synthesis:unset",
-        "css": "font-synthesis:unset;"
-      },
-      {
-        "class": "fsn:weight",
-        "css": "font-synthesis:weight;"
-      },
-      {
-        "class": "fsn:style",
-        "css": "font-synthesis:style;"
-      },
-      {
-        "class": "fsn:small-caps",
-        "css": "font-synthesis:small-caps;"
-      },
-      {
-        "class": "fsn:position",
-        "css": "font-synthesis:position;"
-      },
-      {
-        "class": "fsn:none",
-        "css": "font-synthesis:none;"
-      },
-      {
-        "class": "fsn:inherit",
-        "css": "font-synthesis:inherit;"
-      },
-      {
-        "class": "fsn:initial",
-        "css": "font-synthesis:initial;"
-      },
-      {
-        "class": "fsn:revert",
-        "css": "font-synthesis:revert;"
-      },
-      {
-        "class": "fsn:revert-layer",
-        "css": "font-synthesis:revert-layer;"
-      },
-      {
-        "class": "fsn:unset",
         "css": "font-synthesis:unset;"
       }
     ]
