@@ -29,14 +29,13 @@ const strokePaint = (() => {
 
 export const svg: Rule<Theme>[] = [
   // fill
-  ["fill:none", { fill: "none" }],
-  [/^fill:(.+)$/, colorHandler("fill"), { autocomplete: "fill:$colors" }],
+  // fill-color (v00.02: renamed `fill:`→`fill-color:` for color-family consistency, pairs with fill-opacity).
+  ["fill-color:none", { fill: "none" }],
+  [/^fill-color:(.+)$/, colorHandler("fill"), { autocomplete: "fill-color:$colors" }],
 
-  // stroke — paint only (1:1 to the `stroke` property). Width → stroke-width:.
-  ["stroke:none", { stroke: "none" }],
-  [/^stroke:(.+)$/, strokePaint, { autocomplete: "stroke:$colors" }],
-  // stroke-color: explicit paint alias (now redundant with `stroke:`; removed in the abbreviation-dedup round).
-  [/^stroke-color:(.+)$/, colorHandler("stroke"), { autocomplete: "stroke-color:$colors" }],
+  // stroke-color — paint only (maps to `stroke`; v00.02 renamed `stroke:`→`stroke-color:`, pairs with stroke-opacity/stroke-width). Width → stroke-width:.
+  ["stroke-color:none", { stroke: "none" }],
+  [/^stroke-color:(.+)$/, strokePaint, { autocomplete: "stroke-color:$colors" }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.global.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],
   // stroke-dasharray / stroke-dashoffset — standard names; number/list/none, arbitrary/$var/global.
   [/^stroke-dasharray:(.+)$/, ([, s]) => ({ "stroke-dasharray": h.bracket.cssvar.global.none.number(s) }), { autocomplete: ["stroke-dasharray:<num>", "stroke-dasharray:none"] }],
