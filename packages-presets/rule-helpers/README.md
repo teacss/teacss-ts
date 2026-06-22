@@ -22,7 +22,6 @@ CSS 颜色值的解析、归一化与序列化。
 | --- | --- |
 | `CSSColorValue` | `{ type: string; components: (string \| number)[]; alpha: string \| number \| undefined }` —— 解析后的结构化颜色。`type` 如 `rgb`/`hsl`/`oklch`,`components` 为各分量,`alpha` 为透明度。 |
 | `RGBAColorValue` | `[r, g, b, a?]` 数字元组。 |
-| `ParsedColorValue` | 调色板词条的完整解析结果:`{ color?; opacity; name; no; cssColor; alpha }`(色名、档位 `no`、结构化 `cssColor` 等)。 |
 
 ### 常量
 
@@ -72,7 +71,6 @@ CSS 颜色值的解析、归一化与序列化。
 | `transformThemeFn` | `(code, theme, throwOnMissing=true) => string` | 把 `code` 中所有 `theme(path)` 替换成主题里对应的值;`throwOnMissing` 为 `true` 时缺失即抛错,否则保留原样。 |
 | `transformThemeString` | `(code, theme, throwOnMissing=true) => string \| undefined` | 解析单个 `theme()` 参数(如 `colors.red-06/50`,支持 `/alpha`),返回最终值;缺失时按 `throwOnMissing` 抛错或返回 `undefined`。 |
 | `calcMaxWidthBySize` | `(size: string) => string` | 由断点尺寸算出 `max-width`(对 `px` 减 `0.1px`,其余用 `calc(... - 0.1px)`),供 `@screen` 的 `lt`/`at` 区间使用。 |
-| `iconFnRE` | `RegExp` | 匹配 `icon(...)` 调用的全局正则。 |
 | `hasIconFn` | `(str: string) => boolean` | 快速判断字符串中是否包含 `icon()`。 |
 
 ---
