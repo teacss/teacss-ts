@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("fill (<paint>: none / color / url / global)", () => {
   // `none` + full color grammar (palette / named / current / hex / $var / /NN opacity)

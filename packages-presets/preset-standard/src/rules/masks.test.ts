@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("clip-path", () => {
   // `none` + shapes via `[…]` (underscores → spaces) + `$var` + globals; junk rejected.

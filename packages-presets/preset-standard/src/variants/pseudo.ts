@@ -4,19 +4,19 @@ import { getBracket } from "@teacss/rule-helpers";
 import { createPartClasses, createPseudoClassesAndElements, createPseudoClassFunctions, createTaggedPseudoClasses, h, variantGetBracket } from "../helpers";
 import type { PresetStandardOptions, Theme } from "../types";
 
+// Shared utils for every pseudo variant factory (the assembled handler + bracket helpers).
+const pseudoUtils: PseudoVariantUtilities<Theme> = { getBracket, h, variantGetBracket };
+
 export function variantPseudoClassesAndElements(): VariantObject<Theme>[] {
-  const utils: PseudoVariantUtilities<Theme> = { getBracket, h: h as unknown as PseudoVariantUtilities<Theme>["h"], variantGetBracket };
-  return createPseudoClassesAndElements<Theme>(utils);
+  return createPseudoClassesAndElements<Theme>(pseudoUtils);
 }
 
 export function variantPseudoClassFunctions(): VariantObject<Theme> {
-  const utils: PseudoVariantUtilities<Theme> = { getBracket, h: h as unknown as PseudoVariantUtilities<Theme>["h"], variantGetBracket };
-  return createPseudoClassFunctions<Theme>(utils);
+  return createPseudoClassFunctions<Theme>(pseudoUtils);
 }
 
 export function variantTaggedPseudoClasses(options: PresetStandardOptions = {}): VariantObject<Theme>[] {
-  const utils: PseudoVariantUtilities<Theme> = { getBracket, h: h as unknown as PseudoVariantUtilities<Theme>["h"], variantGetBracket };
-  return createTaggedPseudoClasses<Theme>(options, utils);
+  return createTaggedPseudoClasses<Theme>(options, pseudoUtils);
 }
 
 export const variantPartClasses: VariantObject<Theme> = createPartClasses<Theme>();

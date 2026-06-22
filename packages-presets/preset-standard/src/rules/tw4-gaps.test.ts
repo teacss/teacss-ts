@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("logical sizing (inline-size / block-size)", () => {
   // inline-size: value forms + axis-dependent screen (→ 100vw)

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertRule, tester } from "../testers";
+import { assertRule, tester } from "../../tests/testers";
 
 // Composed box-shadow: each utility writes its own layer var into this fixed chain.
 const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";

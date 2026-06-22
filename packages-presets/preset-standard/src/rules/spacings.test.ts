@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertProperties, assertRule, tester } from "../testers";
+import { assertProperties, assertRule, tester } from "../../tests/testers";
 
 describe("padding spacing rules", () => {
   assertRule("p:4", ".p\\:4{padding:calc(var(--spacing) * 4);}");

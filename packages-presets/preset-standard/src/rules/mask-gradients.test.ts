@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertRule, tester } from "../testers";
+import { assertRule, tester } from "../../tests/testers";
 
 // Boilerplate var chains (fixed per gradient/edge — the value-under-test stays inline below).
 const BASE = "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;";

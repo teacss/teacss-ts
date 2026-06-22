@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 /**
  * Integration: the `@` condition axis (#02–#11) wired into the live generator.

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("background-color (bg-color / bg)", () => {
   // `bg-color:` full form + `bg:` abbrev — `bg` replaces `background` (no spelled-out background-color:)

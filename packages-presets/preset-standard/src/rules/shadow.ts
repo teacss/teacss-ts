@@ -1,5 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { applyOpacity, colorHandler, defineProperty, h } from "../helpers";
+import { applyColor, applyOpacity, colorHandler, defineProperty, h } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -76,7 +76,7 @@ function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: s
     else {
       const arb = h.bracket.cssvar(d);
       if (arb != null) css = layerVar ? { [layerVar]: arb, "box-shadow": BOX_SHADOW } : { [prop]: arb };
-      else if (colorVar) css = colorHandler(colorVar)(["", d] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>) as CSSObject;
+      else if (colorVar) css = applyColor(colorVar, d, theme) as CSSObject;
     }
     if (css == null) return undefined;
     // shadow / inset-shadow reference their color var in the layers — register it (inherits: false) so it doesn't bleed to children.

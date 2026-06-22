@@ -107,3 +107,12 @@ export function colorHandler(property: string) {
     return { [property]: applyOpacity(resolved, opacity) };
   };
 }
+
+/**
+ * Resolve a bare `value` as a color and assign it to `property`. A thin wrapper
+ * over {@link colorHandler} for rules that already have a plain value (no regex
+ * match), keeping the synthetic-match cast in one place.
+ */
+export function applyColor(property: string, value: string, theme: Theme): Record<string, string> | undefined {
+  return colorHandler(property)(["", value] as unknown as RegExpMatchArray, { theme } as RuleContext<Theme>);
+}

@@ -1,7 +1,7 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, cornerMap, directionMap, h, isDefiniteColor, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
+import { applyColor, colorHandler, cornerMap, directionMap, h, isDefiniteColor, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -116,7 +116,7 @@ export const borders: Rule<Theme>[] = [
       const width = (constants.outlineWidthKeywords as readonly string[]).includes(v) ? v : h.px(v);
       if (width != null) return { "outline-width": String(width) };
       if (v !== "auto" && (constants.outlineStyleValues as readonly string[]).includes(v)) return { "outline-style": v };
-      if (isDefiniteColor(v, ctx.theme)) return colorHandler("outline-color")(["", v] as unknown as RegExpMatchArray, ctx) as Record<string, string>;
+      if (isDefiniteColor(v, ctx.theme)) return applyColor("outline-color", v, ctx.theme);
       return undefined;
     }) as never,
     { autocomplete: ["outline:<num>", "outline:(solid|dashed|dotted|double)", "outline:$colors"] },
@@ -183,7 +183,7 @@ function divideShorthand(axis: string, v: string, ctx: RuleContext<Theme>) {
   if (isDefiniteColor(v, ctx.theme)) {
     const out: Record<string, string> = {};
     for (const side of divideSides(axis)) {
-      const r = colorHandler(`border${side}-color`)(["", v] as unknown as RegExpMatchArray, ctx) as Record<string, string> | undefined;
+      const r = applyColor(`border${side}-color`, v, ctx.theme);
       if (r) Object.assign(out, r);
     }
     return Object.keys(out).length ? { [ctx.symbols.selector]: notLastChildSelector, ...out } : undefined;
@@ -197,14 +197,14 @@ function colorHandlerForDirs(dir: string, value: string, ctx: RuleContext<Theme>
   if (!dirs) return;
   const out: Record<string, string> = {};
   for (const i of dirs) {
-    const r = colorHandler(`border${i}-color`)(["", value] as unknown as RegExpMatchArray, ctx) as Record<string, string> | undefined;
+    const r = applyColor(`border${i}-color`, value, ctx.theme);
     if (r) Object.assign(out, r);
   }
   return Object.keys(out).length ? out : undefined;
 }
 
 function divideColor(value: string, ctx: RuleContext<Theme>) {
-  const r = colorHandler("border-color")(["", value] as unknown as RegExpMatchArray, ctx) as Record<string, string> | undefined;
+  const r = applyColor("border-color", value, ctx.theme);
   if (!r) return;
   return { [ctx.symbols.selector]: notLastChildSelector, ...r };
 }

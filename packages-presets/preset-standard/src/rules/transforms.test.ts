@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 // translate composes per-axis vars; unset axes fall back to 0.
 const TR = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";

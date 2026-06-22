@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("animate (named theme animations, on-demand @keyframes)", () => {
   // resolves theme keyframes → full shorthand (duration/timing/count) + sibling @keyframes (emitted only when used).

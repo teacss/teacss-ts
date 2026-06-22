@@ -1,0 +1,41 @@
+import { describe, expect, it } from "bun:test";
+import { resolveThemeVariable } from "./index";
+
+describe("resolveThemeVariable", () => {
+  it("resolves theme variable references with fast string and array keys", () => {
+    const theme = {
+      spacing: {
+        "1x": "0.25rem",
+        "inset-sm": "1rem",
+      },
+      preflightBase: {
+        "--ignored": 1,
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "spacing", "1x")).toEqual("var(--spacing-1x)");
+    expect(resolveThemeVariable(theme, "spacing", ["inset", "sm"])).toEqual("var(--spacing-inset-sm)");
+  });
+
+  it("passes through raw theme values when configured as passthrough keys", () => {
+    const theme = {
+      spacing: {
+        auto: "auto",
+        DEFAULT: ["0.5rem", "1rem"],
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "spacing", "auto")).toEqual("auto");
+    expect(resolveThemeVariable(theme, "spacing", "DEFAULT")).toEqual("0.5rem 1rem");
+  });
+
+  it("allows overriding the emitted css variable prefix", () => {
+    const theme = {
+      spacing: {
+        "1x": "0.25rem",
+      },
+    };
+
+    expect(resolveThemeVariable(theme, "spacing", "1x", "theme")).toEqual("var(--theme-1x)");
+  });
+});

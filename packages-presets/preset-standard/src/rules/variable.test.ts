@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("theme variables (#14)", () => {
   // value-side reference (already supported via the cssvar value handler)

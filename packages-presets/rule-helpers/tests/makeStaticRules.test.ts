@@ -53,6 +53,14 @@ describe("makeStaticRules", () => {
     expect(makeStaticRules("x", ["a"], { valueMap: { a: { color: "red" } } })).toEqual([["x:a", { color: "red" }]]);
   });
 
+  it("maps values via a resolver function", () => {
+    expect(makeStaticRules("display", ["hidden"], { valueMap: (value) => (value === "hidden" ? "none" : value) })).toEqual([["display:hidden", { display: "none" }]]);
+  });
+
+  it("emits a bare-name rule for an empty value with a fixed body", () => {
+    expect(makeStaticRules("clearfix", [""], { valueMap: { "": { clear: "both" } } })).toEqual([["clearfix", { clear: "both" }]]);
+  });
+
   it("passes meta through and honors a property override", () => {
     const meta = { layer: "x" } as any;
     expect(makeStaticRules("a", ["v"], { property: "prop", meta })).toEqual([["a:v", { prop: "v" }, meta]]);
