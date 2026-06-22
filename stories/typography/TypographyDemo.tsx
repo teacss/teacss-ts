@@ -17,8 +17,8 @@ export function TypographyDemo() {
         </p>
       </DemoSection>
 
-      <DemoSection label="list-style:disc" note="Shows list markers.">
-        <ul className="list-style:disc" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+      <DemoSection label="list-style-type:disc" note="Shows list markers.">
+        <ul className="list-style-type:disc" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
           <li>one</li>
           <li>two</li>
         </ul>

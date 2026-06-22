@@ -6768,14 +6768,6 @@
       {
         "class": "list-style-position:outside",
         "css": "list-style-position:outside;"
-      },
-      {
-        "class": "list-style:inside",
-        "css": "list-style-position:inside;"
-      },
-      {
-        "class": "list-style:outside",
-        "css": "list-style-position:outside;"
       }
     ],
     "list-style-type": [
@@ -6845,74 +6837,6 @@
       },
       {
         "class": "list-style-type:zero",
-        "css": "list-style-type:decimal-leading-zero;"
-      },
-      {
-        "class": "list-style:none",
-        "css": "list-style-type:none;"
-      },
-      {
-        "class": "list-style:disc",
-        "css": "list-style-type:disc;"
-      },
-      {
-        "class": "list-style:circle",
-        "css": "list-style-type:circle;"
-      },
-      {
-        "class": "list-style:square",
-        "css": "list-style-type:square;"
-      },
-      {
-        "class": "list-style:decimal",
-        "css": "list-style-type:decimal;"
-      },
-      {
-        "class": "list-style:decimal-leading-zero",
-        "css": "list-style-type:decimal-leading-zero;"
-      },
-      {
-        "class": "list-style:lower-roman",
-        "css": "list-style-type:lower-roman;"
-      },
-      {
-        "class": "list-style:upper-roman",
-        "css": "list-style-type:upper-roman;"
-      },
-      {
-        "class": "list-style:lower-greek",
-        "css": "list-style-type:lower-greek;"
-      },
-      {
-        "class": "list-style:lower-latin",
-        "css": "list-style-type:lower-latin;"
-      },
-      {
-        "class": "list-style:upper-latin",
-        "css": "list-style-type:upper-latin;"
-      },
-      {
-        "class": "list-style:armenian",
-        "css": "list-style-type:armenian;"
-      },
-      {
-        "class": "list-style:georgian",
-        "css": "list-style-type:georgian;"
-      },
-      {
-        "class": "list-style:lower-alpha",
-        "css": "list-style-type:lower-alpha;"
-      },
-      {
-        "class": "list-style:upper-alpha",
-        "css": "list-style-type:upper-alpha;"
-      },
-      {
-        "class": "list-style:upper-greek",
-        "css": "list-style-type:upper-greek;"
-      },
-      {
-        "class": "list-style:zero",
         "css": "list-style-type:decimal-leading-zero;"
       }
     ],

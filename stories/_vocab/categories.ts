@@ -112,8 +112,8 @@ export const categories: Record<string, VocabGroup[]> = {
   typography: [
     { property: "line-height", prefixes: ["line-height", "line-h"], values: c.lineHeightValues },
     { property: "line-clamp", prefixes: ["line-clamp", "line-c"], values: c.lineClampValues },
-    { property: "list-style-position", prefixes: ["list-style-position", "list-style"], values: c.listStylePositionValues },
-    { property: "list-style-type", prefixes: ["list-style-type", "list-style"], values: c.listStyleTypeValues },
+    { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
+    { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
     { property: "letter-spacing", prefixes: ["letter-spacing", "lsp"], values: c.letterSpacingValues },
     { property: "word-spacing", prefixes: ["word-spacing", "wsp"], values: c.wordSpacingValues },
     { property: "word-break", prefixes: ["word-break"], values: c.wordBreakValues },

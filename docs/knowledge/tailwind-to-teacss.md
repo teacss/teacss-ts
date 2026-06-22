@@ -100,7 +100,7 @@
 | `wrap-anywhere` `wrap-break-word`(v4.1) | 同名关键字 |
 | `hyphens-auto` | `hyphens:auto` |
 | `content-['x']` / `content-none` | `content:['x']` / `content:none` |
-| `list-disc` `list-inside` `list-image-[url(...)]` | `list-style:disc` `list-style:inside` `list-image:[url(...)]` |
+| `list-disc` `list-inside` `list-image-[url(...)]` | `list-style-type:disc` `list-style-position:inside` `list-image:[url(...)]` |
 
 ## Backgrounds
 
