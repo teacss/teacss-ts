@@ -1,0 +1,42 @@
+import { describe, expect, it } from "bun:test";
+import { getBracket, getStringComponents } from "@teacss/rule-helpers";
+
+describe("getBracket", () => {
+  const fn = (s: string) => getBracket(s, "(", ")");
+
+  it("returns [matched, after, before] for a balanced bracket", () => {
+    expect(fn("(a)")).toEqual(["(a)", "", ""]);
+    expect(fn("x(a)y")).toEqual(["(a)", "y", "x"]);
+  });
+
+  it("handles nested brackets", () => {
+    expect(fn("(a(b)c)")).toEqual(["(a(b)c)", "", ""]);
+    expect(fn("pre(a(b))post")).toEqual(["(a(b))", "post", "pre"]);
+  });
+
+  it("returns undefined for empty, unbalanced, or no-bracket input", () => {
+    expect(fn("")).toBeUndefined();
+    expect(fn("(a")).toBeUndefined();
+    expect(fn(")a")).toBeUndefined();
+    expect(fn("noparens")).toBeUndefined();
+  });
+});
+
+describe("getStringComponents", () => {
+  it("splits into multiple components", () => {
+    expect(getStringComponents("a b c", " ")).toEqual(["a", "b", "c"]);
+    expect(getStringComponents("a,b,c", ",")).toEqual(["a", "b", "c"]);
+  });
+
+  it("respects bracket nesting", () => {
+    expect(getStringComponents("a (b c) d", " ")).toEqual(["a", "(b c)", "d"]);
+  });
+
+  it("returns undefined past the component limit", () => {
+    expect(getStringComponents("a b", " ", 1)).toBeUndefined();
+  });
+
+  it("returns undefined for an empty string", () => {
+    expect(getStringComponents("", " ")).toBeUndefined();
+  });
+});
