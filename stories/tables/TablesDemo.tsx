@@ -18,8 +18,8 @@ export function TablesDemo() {
         <table className="border-collapse"><tbody><SampleRows /></tbody></table>
       </DemoSection>
 
-      <DemoSection label="border-separate bsp:2" note="Separated borders with spacing between cells.">
-        <table className="border-separate bsp:2"><tbody><SampleRows /></tbody></table>
+      <DemoSection label="border-separate border-spacing:2" note="Separated borders with spacing between cells.">
+        <table className="border-separate border-spacing:2"><tbody><SampleRows /></tbody></table>
       </DemoSection>
 
       <DemoSection label="caption-side:bottom" note="Moves the caption below the table.">

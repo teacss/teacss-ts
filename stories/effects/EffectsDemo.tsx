@@ -5,8 +5,8 @@ const box = { width: 120, height: 56, borderRadius: 6, display: "grid", placeIte
 export function EffectsDemo() {
   return (
     <DemoCanvas title="Effects" intro="opacity and blend-mode utilities.">
-      <DemoSection label="op:50" note="50% opacity.">
-        <div className="op:50" style={box}>op:50</div>
+      <DemoSection label="opacity:50" note="50% opacity.">
+        <div className="opacity:50" style={box}>opacity:50</div>
       </DemoSection>
 
       <DemoSection label="mix-blend:multiply" note="Blends overlapping elements with the backdrop.">

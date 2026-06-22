@@ -21,15 +21,15 @@ export function FlexboxDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="flex justify-c:between" note="Distributes free space between items.">
-        <div className="flex justify-c:between" style={frame}>
+      <DemoSection label="flex justify-content:between" note="Distributes free space between items.">
+        <div className="flex justify-content:between" style={frame}>
           <span style={box}>start</span>
           <span style={box}>end</span>
         </div>
       </DemoSection>
 
-      <DemoSection label="flex align-i:center" note="Centers items on the cross axis.">
-        <div className="flex align-i:center gap:2" style={{ ...frame, height: 64 }}>
+      <DemoSection label="flex align-items:center" note="Centers items on the cross axis.">
+        <div className="flex align-items:center gap:2" style={{ ...frame, height: 64 }}>
           <span style={{ ...box, alignSelf: "stretch" }}>tall</span>
           <span style={box}>centered</span>
         </div>
