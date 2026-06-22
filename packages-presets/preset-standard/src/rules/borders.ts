@@ -10,6 +10,13 @@ import type { Theme } from "../types";
 const OUTLINE_STYLE_VAR = "var(--T-outline-style, solid)";
 const OUTLINE_STYLE_PROP = defineProperty("--T-outline-style");
 
+// border default-style mechanism (mirrors outline): width-side utilities emit
+// `border-style: var(--T-border-style, solid)` so "width only" is visible; `border-style:` sets the
+// shared --T-border-style var (and the concrete style). A single per-element var — so `border-style:`
+// is the default for every width-only side (spec v00.01 §一).
+const BORDER_STYLE_VAR = "var(--T-border-style, solid)";
+const BORDER_STYLE_PROP = defineProperty("--T-border-style");
+
 /**
  * Border utilities: border width/color/style, radius (rounded), outline-*, and
  * divide-*. TeaCSS colon syntax.
@@ -25,60 +32,59 @@ const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerPattern = "(?:bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|ss|se|es|ee|x|y|r|l|t|b|s|e)?";
 
-// `border:` is the overloaded shorthand — only definite values dispatch; `$x`/`[…]`/globals are
-// ambiguous (width vs color vs style) → nothing; use the explicit `border-width:` / `border-color:` / `border-style:`.
+// `divide-x:`/`divide-y:` still dispatch by value (width / style / color); `$x`/`[…]`/globals are
+// ambiguous → nothing (use divide-(x|y)-width: / divide-color: / divide-style:).
 const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
 
-function borderWidth(dir: string, value: string | number): CSSEntries {
-  return directionMap[dir].map((i) => [`border${i}-width`, value]);
+// Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
+function borderWidthStyleVar(dir: string, value: string | number): CSSEntries {
+  return directionMap[dir].flatMap((i) => [
+    [`border${i}-width`, value],
+    [`border${i}-style`, BORDER_STYLE_VAR],
+  ]);
 }
 
-function borderStyle(dir: string, value: string | number): CSSEntries {
-  return directionMap[dir].map((i) => [`border${i}-style`, value]);
-}
-
-// `border:` / `border-<dir>:` overloaded shorthand — only definite values dispatch:
-// number/spacing → border-width, style keyword → border-style, definite color → border-color.
-// Ambiguous (`$x`/`[…]`/globals) → nothing; use the explicit `border-<dir>-width|color|style:`.
-function borderShorthand(dir: string, v: string, ctx: RuleContext<Theme>): CSSEntries | Record<string, string> | undefined {
-  if (isAmbiguous(v)) return undefined;
-  const width = resolveThemeVariable(ctx.theme, "spacing", v) ?? h.px(v);
-  if (width != null) return borderWidth(dir, width); // number / spacing → width
-  if ((constants.borderStyleValues as readonly string[]).includes(v)) return borderStyle(dir, v); // style keyword
-  if (isDefiniteColor(v, ctx.theme)) return colorHandlerForDirs(dir, v, ctx); // definite color
-  return undefined;
+// Style side: set the shared --T-border-style var + the concrete style on each segment of `dir`.
+function borderStyleVarSet(dir: string, value: string): CSSEntries {
+  return [["--T-border-style", value], ...directionMap[dir].map((i) => [`border${i}-style`, value] as [string, string])];
 }
 
 export const borders: Rule<Theme>[] = [
-  // ── border width / style / color (full + directional) ────────────────────────
-  // bare `border` → 1px all sides; `border-t`/`border-x` etc → directional 1px. Emitted as static
-  // rules (one per direction) — faster than a regex and enumerable for autocomplete. (No `b` abbrev.)
-  ...["", ...BORDER_DIRS].flatMap((d) => makeStaticRules(`border${d ? `-${d}` : ""}`, [""], { valueMap: { "": Object.fromEntries(borderWidth(d, "1px")) } })),
-  // explicit escapes (full + directional) — `border-width:`/`border-t-width:` etc. Accept spacing /
-  // px / arbitrary / $var / global; these are the disambiguation for the overloaded `border:` below.
+  // ── border width / style / color (1:1 prefixes + `--T-border-style` default-style mechanism; no value overload, v00.01) ──
+  // bare `border` → 1px all sides; `border-t`/`border-x` etc → directional 1px. Each emits width + the
+  // default-style var so it's visible without a separate style utility. (No `b` abbrev.)
+  ...["", ...BORDER_DIRS].map((d) => [`border${d ? `-${d}` : ""}`, [Object.fromEntries(borderWidthStyleVar(d, "1px")), BORDER_STYLE_PROP] as never] as Rule<Theme>),
+  // `border-width:`/`border-t-width:` etc — spacing / px / arbitrary / $var / global; also emit the default-style var.
   [
     new RegExp(`^border(?:-(${dirPattern}))?-width:(.+)$`),
-    (([, d = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+    (([, d = "", s]: string[], { theme }: RuleContext<Theme>) => {
       const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
-      if (width != null) return borderWidth(d, width);
+      return width == null ? undefined : [Object.fromEntries(borderWidthStyleVar(d, width)), BORDER_STYLE_PROP];
     }) as never,
     { autocomplete: ["border-width:<num>", "border-(x|y|t|r|b|l)-width:<num>"] },
   ],
-  // border-style: every enum keyword (incl. globals) × every direction → static rules (O(1) fast path).
-  // The regex only handles arbitrary `[…]` / `$var` (the values that can't be enumerated).
-  ...["", ...BORDER_DIRS].flatMap((d) => makeStaticRules(`border${d ? `-${d}` : ""}-style`, constants.borderStyleValues, { property: `border${directionMap[d][0]}-style` })),
+  // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global → set the shared
+  // --T-border-style var AND the concrete style. The var is the default for every width-only side.
   [
     new RegExp(`^border(?:-(${dirPattern}))?-style:(.+)$`),
-    (([, d = "", s]: string[]): CSSEntries | undefined => {
-      const val = h.bracket.cssvar(s);
-      if (val != null) return borderStyle(d, val);
+    (([, d = "", s]: string[]) => {
+      const val = (constants.borderStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar.global(s);
+      return val == null ? undefined : [Object.fromEntries(borderStyleVarSet(d, val)), BORDER_STYLE_PROP];
     }) as never,
     { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
   ],
   [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|t|r|b|l)-color:$colors"] }],
-  // overloaded shorthand (full + directional): definite width/style/color; ambiguous → escapes above.
-  [/^border:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => borderShorthand("", m[1], ctx)) as never, { autocomplete: ["border:<num>", "border:(solid|dashed|dotted|double)", "border:$colors"] }],
-  [new RegExp(`^border-(${reqDirPattern}):(.+)$`), (([, d, v]: string[], ctx: RuleContext<Theme>) => borderShorthand(d, v, ctx)) as never, { autocomplete: ["border-(x|y|t|r|b|l):<num>", "border-(x|y|t|r|b|l):(solid|dashed)", "border-(x|y|t|r|b|l):$colors"] }],
+  // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
+  // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
+  [/^border:(.+)$/, ([, v]) => { const out = h.bracket.cssvar.global(v); return out == null ? undefined : { border: out }; }, { autocomplete: "border:[]" }],
+  [
+    new RegExp(`^border-(${reqDirPattern}):(.+)$`),
+    (([, d, v]: string[]) => {
+      const out = h.bracket.cssvar.global(v);
+      return out == null ? undefined : Object.fromEntries(directionMap[d].map((i) => [`border${i}`, out]));
+    }) as never,
+    { autocomplete: "border-(x|y|t|r|b|l):[]" },
+  ],
 
   // ── radius (rounded) — no `rd` abbrev ───────────────────────────────────────
   [
