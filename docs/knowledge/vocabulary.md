@@ -294,31 +294,31 @@
 | `flex:[2_2_0%]` | `flex: 2 2 0%` | 任意值(可写三值简写) |
 | `flex:$x` | `flex: var(--x)` | 变量;另支持全局关键字 |
 
-### `flex-basis:` / `basis:` → `flex-basis`
+### `flex-basis:` → `flex-basis`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `basis:4` | `flex-basis: calc(var(--spacing) * 4)` | 数值走 spacing scale;两前缀等价 |
-| `basis:1c` | `flex-basis: var(--container-1c)` | container 命名值(`1c`…`9c`) |
-| `basis:auto` / `basis:full` | `flex-basis: auto` / `100%` | |
-| `basis:fit` / `min` / `max` | `flex-basis: fit-content` 等 | `fit`/`min`/`max` → `*-content`;`content`·`stretch` 直传 |
-| `basis:[20rem]` / `basis:$x` | 任意值 / 变量 | 另支持全局关键字 |
+| `flex-basis:4` | `flex-basis: calc(var(--spacing) * 4)` | 数值走 spacing scale;两前缀等价 |
+| `flex-basis:1c` | `flex-basis: var(--container-1c)` | container 命名值(`1c`…`9c`) |
+| `flex-basis:auto` / `flex-basis:full` | `flex-basis: auto` / `100%` | |
+| `flex-basis:fit` / `min` / `max` | `flex-basis: fit-content` 等 | `fit`/`min`/`max` → `*-content`;`content`·`stretch` 直传 |
+| `flex-basis:[20rem]` / `flex-basis:$x` | 任意值 / 变量 | 另支持全局关键字 |
 
-### `flex-grow:` / `grow:` → `flex-grow`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `grow:1` | `flex-grow: 1` | 数值直传;两前缀等价 |
-| `grow:0` | `flex-grow: 0` | |
-| `grow:[2]` / `grow:$x` | 任意值 / 变量 | 另支持全局关键字 |
-
-### `flex-shrink:` / `shrink:` → `flex-shrink`
+### `flex-grow:` → `flex-grow`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `shrink:1` | `flex-shrink: 1` | 数值直传;两前缀等价 |
-| `shrink:none` | `flex-shrink: 0` | `none` 便捷映射为 `0` |
-| `shrink:[2]` / `shrink:$x` | 任意值 / 变量 | 另支持全局关键字 |
+| `flex-grow:1` | `flex-grow: 1` | 数值直传;两前缀等价 |
+| `flex-grow:0` | `flex-grow: 0` | |
+| `flex-grow:[2]` / `flex-grow:$x` | 任意值 / 变量 | 另支持全局关键字 |
+
+### `flex-shrink:` → `flex-shrink`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `flex-shrink:1` | `flex-shrink: 1` | 数值直传;两前缀等价 |
+| `flex-shrink:none` | `flex-shrink: 0` | `none` 便捷映射为 `0` |
+| `flex-shrink:[2]` / `flex-shrink:$x` | 任意值 / 变量 | 另支持全局关键字 |
 
 ### `order:` → `order`
 
@@ -348,108 +348,108 @@
 | `grid-rows:2` | `grid-template-rows: repeat(2,minmax(0,1fr))` | row 轴同理 |
 | `grid-columns:[200px_1fr]` / `$x` | 任意 track-list / 变量 | 另支持全局关键字 |
 
-### `grid-auto-flow:` / `auto-flow:` → `grid-auto-flow`
+### `grid-auto-flow:` → `grid-auto-flow`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `auto-flow:row` / `column` / `dense` | `grid-auto-flow: row` 等 | 短写与全称等价 |
-| `auto-flow:row-dense` | `grid-auto-flow: row dense` | valueMap 拼接 |
-| `auto-flow:column-dense` | `grid-auto-flow: column dense` | valueMap 拼接;另支持全局关键字 |
+| `grid-auto-flow:row` / `column` / `dense` | `grid-auto-flow: row` 等 | 短写与全称等价 |
+| `grid-auto-flow:row-dense` | `grid-auto-flow: row dense` | valueMap 拼接 |
+| `grid-auto-flow:column-dense` | `grid-auto-flow: column dense` | valueMap 拼接;另支持全局关键字 |
 
-### `grid-auto-columns:` / `auto-columns:` (+ `-rows`) → `grid-auto-{columns,rows}`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `auto-columns:auto` | `grid-auto-columns: auto` | 全名 + `auto-columns`/`auto-rows` 简写 |
-| `auto-columns:min` / `max` | `grid-auto-columns: min-content` / `max-content` | gridDirectionMap |
-| `auto-columns:fr` | `grid-auto-columns: minmax(0,1fr)` | gridDirectionMap |
-| `auto-rows:[100px]` / `$x` | 任意值 / 变量 | row 轴同理;另支持全局关键字 |
-
-### `justify-content:` / `justify-c:` → `justify-content`
+### `grid-auto-columns:` (+ `-rows`) → `grid-auto-{columns,rows}`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `justify-c:center` | `justify-content: center` | 短写与全称等价 |
-| `justify-c:start` / `end` | `justify-content: flex-start` / `flex-end` | align map(`start`/`end` → `flex-*`) |
-| `justify-c:between` / `around` / `evenly` | `justify-content: space-between` 等 | |
-| `justify-c:end-safe` | `justify-content: safe flex-end` | safe 变体 |
-| `justify-c:normal` / `stretch` | `justify-content: normal` / `stretch` | 不含 `baseline`(非 `justify-content` 合法值);另支持全局关键字 |
+| `grid-auto-columns:auto` | `grid-auto-columns: auto` | 全名 + `auto-columns`/`auto-rows` 简写 |
+| `grid-auto-columns:min` / `max` | `grid-auto-columns: min-content` / `max-content` | gridDirectionMap |
+| `grid-auto-columns:fr` | `grid-auto-columns: minmax(0,1fr)` | gridDirectionMap |
+| `grid-auto-rows:[100px]` / `$x` | 任意值 / 变量 | row 轴同理;另支持全局关键字 |
 
-### `justify-items:` / `justify-i:` → `justify-items`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `justify-i:center` | `justify-items: center` | 短写与全称等价 |
-| `justify-i:start` / `end` | `justify-items: start` / `end` | place map(`start`/`end` 保持,不转 `flex-*`) |
-| `justify-i:end-safe` | `justify-items: safe end` | safe 变体 |
-| `justify-i:normal` / `stretch` | `justify-items: normal` / `stretch` | 另支持全局关键字 |
-
-### `justify-self:` / `justify-s:` → `justify-self`
+### `justify-content:` → `justify-content`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `justify-s:auto` | `justify-self: auto` | 额外含 `auto`(items 不含) |
-| `justify-s:center` | `justify-self: center` | 短写与全称等价 |
-| `justify-s:start` / `end` | `justify-self: start` / `end` | place map(`start`/`end` 保持) |
-| `justify-s:stretch` | `justify-self: stretch` | 另支持全局关键字 |
+| `justify-content:center` | `justify-content: center` | 短写与全称等价 |
+| `justify-content:start` / `end` | `justify-content: flex-start` / `flex-end` | align map(`start`/`end` → `flex-*`) |
+| `justify-content:between` / `around` / `evenly` | `justify-content: space-between` 等 | |
+| `justify-content:end-safe` | `justify-content: safe flex-end` | safe 变体 |
+| `justify-content:normal` / `stretch` | `justify-content: normal` / `stretch` | 不含 `baseline`(非 `justify-content` 合法值);另支持全局关键字 |
 
-### `align-content:` / `align-c:` → `align-content`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `align-c:center` | `align-content: center` | 短写与全称等价 |
-| `align-c:start` / `end` | `align-content: flex-start` / `flex-end` | align map(`start`/`end` → `flex-*`) |
-| `align-c:between` / `around` / `evenly` | `align-content: space-between` 等 | |
-| `align-c:baseline` | `align-content: baseline` | 含 `baseline`(`justify-content` 不含) |
-| `align-c:normal` / `stretch` | `align-content: normal` / `stretch` | 另支持全局关键字 |
-
-### `align-items:` / `align-i:` → `align-items`
+### `justify-items:` → `justify-items`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `align-i:center` | `align-items: center` | 短写与全称等价 |
-| `align-i:start` / `end` | `align-items: flex-start` / `flex-end` | align map(`start`/`end` → `flex-*`) |
-| `align-i:baseline` | `align-items: baseline` | |
-| `align-i:baseline-last` | `align-items: last baseline` | valueMap 拼接 |
-| `align-i:stretch` | `align-items: stretch` | 另支持全局关键字 |
+| `justify-items:center` | `justify-items: center` | 短写与全称等价 |
+| `justify-items:start` / `end` | `justify-items: start` / `end` | place map(`start`/`end` 保持,不转 `flex-*`) |
+| `justify-items:end-safe` | `justify-items: safe end` | safe 变体 |
+| `justify-items:normal` / `stretch` | `justify-items: normal` / `stretch` | 另支持全局关键字 |
 
-### `align-self:` / `align-s:` → `align-self`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `align-s:auto` | `align-self: auto` | 额外含 `auto`(items 不含) |
-| `align-s:center` | `align-self: center` | 短写与全称等价 |
-| `align-s:start` / `end` | `align-self: flex-start` / `flex-end` | align map |
-| `align-s:baseline-last` | `align-self: last baseline` | |
-| `align-s:stretch` | `align-self: stretch` | 另支持全局关键字 |
-
-### `place-content:` / `place-c:` → `place-content`
+### `justify-self:` → `justify-self`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `place-c:center` | `place-content: center` | 短写与全称等价 |
-| `place-c:start` / `end` | `place-content: start` / `end` | place map(`start`/`end` 保持) |
-| `place-c:between` / `around` / `evenly` | `place-content: space-between` 等 | |
-| `place-c:stretch` | `place-content: stretch` | 不含 `baseline`(单值对 `justify-content` 非法);另支持全局关键字 |
+| `justify-self:auto` | `justify-self: auto` | 额外含 `auto`(items 不含) |
+| `justify-self:center` | `justify-self: center` | 短写与全称等价 |
+| `justify-self:start` / `end` | `justify-self: start` / `end` | place map(`start`/`end` 保持) |
+| `justify-self:stretch` | `justify-self: stretch` | 另支持全局关键字 |
 
-### `place-items:` / `place-i:` → `place-items`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `place-i:center` | `place-items: center` | 短写与全称等价 |
-| `place-i:start` / `end` | `place-items: start` / `end` | place map(`start`/`end` 保持) |
-| `place-i:baseline` | `place-items: baseline` | 含 `baseline`(对 `align-items`/`justify-items` 均合法) |
-| `place-i:end-safe` | `place-items: safe end` | safe 变体 |
-| `place-i:stretch` | `place-items: stretch` | 另支持全局关键字 |
-
-### `place-self:` / `place-s:` → `place-self`
+### `align-content:` → `align-content`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `place-s:auto` | `place-self: auto` | 额外含 `auto`(items 不含) |
-| `place-s:center` | `place-self: center` | 短写与全称等价 |
-| `place-s:start` / `end` | `place-self: start` / `end` | place map(`start`/`end` 保持) |
-| `place-s:stretch` | `place-self: stretch` | 另支持全局关键字 |
+| `align-content:center` | `align-content: center` | 短写与全称等价 |
+| `align-content:start` / `end` | `align-content: flex-start` / `flex-end` | align map(`start`/`end` → `flex-*`) |
+| `align-content:between` / `around` / `evenly` | `align-content: space-between` 等 | |
+| `align-content:baseline` | `align-content: baseline` | 含 `baseline`(`justify-content` 不含) |
+| `align-content:normal` / `stretch` | `align-content: normal` / `stretch` | 另支持全局关键字 |
+
+### `align-items:` → `align-items`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `align-items:center` | `align-items: center` | 短写与全称等价 |
+| `align-items:start` / `end` | `align-items: flex-start` / `flex-end` | align map(`start`/`end` → `flex-*`) |
+| `align-items:baseline` | `align-items: baseline` | |
+| `align-items:baseline-last` | `align-items: last baseline` | valueMap 拼接 |
+| `align-items:stretch` | `align-items: stretch` | 另支持全局关键字 |
+
+### `align-self:` → `align-self`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `align-self:auto` | `align-self: auto` | 额外含 `auto`(items 不含) |
+| `align-self:center` | `align-self: center` | 短写与全称等价 |
+| `align-self:start` / `end` | `align-self: flex-start` / `flex-end` | align map |
+| `align-self:baseline-last` | `align-self: last baseline` | |
+| `align-self:stretch` | `align-self: stretch` | 另支持全局关键字 |
+
+### `place-content:` → `place-content`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `place-content:center` | `place-content: center` | 短写与全称等价 |
+| `place-content:start` / `end` | `place-content: start` / `end` | place map(`start`/`end` 保持) |
+| `place-content:between` / `around` / `evenly` | `place-content: space-between` 等 | |
+| `place-content:stretch` | `place-content: stretch` | 不含 `baseline`(单值对 `justify-content` 非法);另支持全局关键字 |
+
+### `place-items:` → `place-items`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `place-items:center` | `place-items: center` | 短写与全称等价 |
+| `place-items:start` / `end` | `place-items: start` / `end` | place map(`start`/`end` 保持) |
+| `place-items:baseline` | `place-items: baseline` | 含 `baseline`(对 `align-items`/`justify-items` 均合法) |
+| `place-items:end-safe` | `place-items: safe end` | safe 变体 |
+| `place-items:stretch` | `place-items: stretch` | 另支持全局关键字 |
+
+### `place-self:` → `place-self`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `place-self:auto` | `place-self: auto` | 额外含 `auto`(items 不含) |
+| `place-self:center` | `place-self: center` | 短写与全称等价 |
+| `place-self:start` / `end` | `place-self: start` / `end` | place map(`start`/`end` 保持) |
+| `place-self:stretch` | `place-self: stretch` | 另支持全局关键字 |
 
 ## Typography
 

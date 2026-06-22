@@ -46,15 +46,15 @@ export const flexbox: Rule<Theme>[] = [
 
   // ── flex-basis (`flex-basis:` / `basis:`) ──────────────────────────────────
   [
-    /^(?:flex-basis|basis):(.+)$/,
+    /^flex-basis:(.+)$/,
     ([, d], { theme }) => ({ "flex-basis": resolveThemeVariable(theme, "container", d) ?? resolveThemeVariable(theme, "spacing", d) ?? basisKeyword(d) ?? h.bracket.cssvar.global.auto.full.spacing.fraction.rem(d) }),
-    { autocomplete: ["(flex-basis|basis):$container", "(flex-basis|basis):<num>", "(flex-basis|basis):(auto|full|content|min|max|fit|stretch)"] },
+    { autocomplete: ["flex-basis:$container", "flex-basis:<num>", "flex-basis:(auto|full|content|min|max|fit|stretch)"] },
   ],
 
   // ── flex-grow (`flex-grow:` / `grow:`) ─────────────────────────────────────
-  [/^(?:flex-grow|grow):(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["(flex-grow|grow):<num>"] }],
+  [/^flex-grow:(.+)$/, ([, d]) => ({ "flex-grow": h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex-grow:<num>"] }],
   // ── flex-shrink (`flex-shrink:` / `shrink:`); `none` is a convenience for 0 ─
-  [/^(?:flex-shrink|shrink):(.+)$/, ([, d]) => ({ "flex-shrink": d === "none" ? "0" : h.bracket.cssvar.global.number(d) }), { autocomplete: ["(flex-shrink|shrink):<num>", "(flex-shrink|shrink):none"] }],
+  [/^flex-shrink:(.+)$/, ([, d]) => ({ "flex-shrink": d === "none" ? "0" : h.bracket.cssvar.global.number(d) }), { autocomplete: ["flex-shrink:<num>", "flex-shrink:none"] }],
 
   // ── order ────────────────────────────────────────────────────────────────
   ["order:first", { order: "calc(-infinity)" }],
@@ -100,20 +100,20 @@ export const flexbox: Rule<Theme>[] = [
   [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row):<num>", "(grid-column|grid-row):auto"] }],
 
   // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeStaticRules(["grid-auto-flow", "auto-flow"], constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
-  [/^(?:grid-auto-|auto-)(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|auto-columns|grid-auto-rows|auto-rows):<num>"] }],
+  ...makeStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
+  [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
 
   // ── grid-area ────────────────────────────────────────────────────────────
   [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
 
   // ── justify / align / place ──────────────────────────────────────────────
-  ...makeStaticRules(["justify-content", "justify-c"], constants.justifyContentValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["justify-items", "justify-i"], constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["justify-self", "justify-s"], constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["align-content", "align-c"], constants.alignContentValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["align-items", "align-i"], constants.alignItemsValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["align-self", "align-s"], constants.alignSelfValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules(["place-content", "place-c"], constants.placeContentValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["place-items", "place-i"], constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules(["place-self", "place-s"], constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
+  ...makeStaticRules("place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
+  ...makeStaticRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
 ];
