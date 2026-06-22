@@ -1,6 +1,8 @@
-import type { Rule } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
+import { isArbitrary } from "@teacss/core";
+import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, h, makeStaticRules } from "../helpers";
+import { colorHandler, h, isDefiniteColor, makeStaticRules, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -8,17 +10,31 @@ import type { Theme } from "../types";
  * stroke-offset (dashoffset), stroke-cap (linecap), stroke-join (linejoin),
  * fill-opacity / stroke-opacity, fill-rule / clip-rule, paint-order, stroke-miterlimit.
  *
- * `fill:`/`stroke:` are paint prefixes (reuse colorHandler) — each maps 1:1 to its property
- * (no value-dispatch overload, v00.01). Stroke width is the separate `stroke-width:` prefix.
+ * `fill:`/`stroke:` map 1:1 to their paint property (no value-dispatch overload, v00.01).
+ * `fill:` is a raw passthrough; `stroke:` is paint-only (rejects a bare width — use `stroke-width:`).
  */
+
+// `stroke:` accepts only a paint: <color> / url() / `context-*` keyword / escape hatch (`[…]` / `$var` /
+// global). Anything else (a bare width like `stroke:2`, or an unknown ident) emits nothing.
+const SVG_PAINT_KEYWORDS = new Set(["context-fill", "context-stroke"]);
+const strokePaint = (() => {
+  const emit = colorHandler("stroke");
+  return ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => {
+    const [colorPart] = splitOpacity(m[1]);
+    const explicit = isArbitrary(colorPart) || colorPart[0] === "$" || colorPart.includes("(") || (globalKeywords as readonly string[]).includes(colorPart);
+    if (explicit || SVG_PAINT_KEYWORDS.has(colorPart) || isDefiniteColor(m[1], ctx.theme)) return emit(m, ctx);
+    return undefined;
+  }) as never;
+})();
+
 export const svg: Rule<Theme>[] = [
   // fill
   ["fill:none", { fill: "none" }],
   [/^fill:(.+)$/, colorHandler("fill"), { autocomplete: "fill:$colors" }],
 
-  // stroke — paint only (1:1 to the `stroke` property; mirrors `fill:`). Width → stroke-width:.
+  // stroke — paint only (1:1 to the `stroke` property). Width → stroke-width:.
   ["stroke:none", { stroke: "none" }],
-  [/^stroke:(.+)$/, colorHandler("stroke"), { autocomplete: "stroke:$colors" }],
+  [/^stroke:(.+)$/, strokePaint, { autocomplete: "stroke:$colors" }],
   // stroke-color: explicit paint alias (now redundant with `stroke:`; removed in the abbreviation-dedup round).
   [/^stroke-color:(.+)$/, colorHandler("stroke"), { autocomplete: "stroke-color:$colors" }],
   [/^stroke-width:(.+)$/, ([, b]) => ({ "stroke-width": h.bracket.cssvar.global.fraction.number(b) }), { autocomplete: "stroke-width:<num>" }],

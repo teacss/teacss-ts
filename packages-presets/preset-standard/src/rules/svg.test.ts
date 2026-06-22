@@ -44,15 +44,17 @@ describe("stroke (paint only — no width overload, v00.01)", () => {
   assertRule("stroke:rgb(0,0,0)", ".stroke\\:rgb\\(0\\,0\\,0\\){stroke:rgb(0,0,0);}");
   assertRule("stroke:context-stroke", ".stroke\\:context-stroke{stroke:context-stroke;}");
   assertRule("stroke:context-fill", ".stroke\\:context-fill{stroke:context-fill;}");
-  // arbitrary / $var / global / url now resolve as paint (no longer "ambiguous → nothing")
+  // arbitrary / $var / global / url resolve as paint (escape hatches / explicit)
   assertRule("stroke:[#abc]", ".stroke\\:\\[\\#abc\\]{stroke:#abc;}");
   assertRule("stroke:[url(#g)]", ".stroke\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
+  assertRule("stroke:url(#g)", ".stroke\\:url\\(\\#g\\){stroke:url(#g);}");
   assertRule("stroke:$x", ".stroke\\:\\$x{stroke:var(--x);}");
   assertRule("stroke:inherit", ".stroke\\:inherit{stroke:inherit;}");
-  // width no longer dispatched via `stroke:` — a value passes through to the `stroke` paint
-  // property verbatim (same as `fill:`); use `stroke-width:` for width.
-  assertRule("stroke:2", ".stroke\\:2{stroke:2;}");
-  assertRule("stroke:1/2", ".stroke\\:1\\/2{stroke:color-mix(in oklab, 1 2%, transparent);}");
+  // paint-only (v00.01): a non-paint value (bare width / unknown ident) produces nothing —
+  // use stroke-width: for width. This is stricter than fill: (which is a raw passthrough).
+  assertRule("stroke:2", "");
+  assertRule("stroke:1/2", "");
+  assertRule("stroke:foobar", "");
 });
 
 describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () => {

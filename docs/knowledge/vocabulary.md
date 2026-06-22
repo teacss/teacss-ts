@@ -1469,15 +1469,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 
 ### `stroke:` → `stroke`(SVG paint)
 
-`stroke:` 1:1 对应 `stroke` paint 属性(与 `fill:` 一致,无宽度重载,v00.01);**宽度走 `stroke-width:`**。
+`stroke:` 1:1 对应 `stroke` paint 属性,且**只收 paint**(颜色 / `none` / `url()` / `context-*` / 转义口);**宽度走 `stroke-width:`**(v00.01)。比 `fill:`(原样透传)更严格。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `stroke:none` | `stroke: none` | 字面规则 |
-| `stroke:blue-09` / `current` / `#abc` / `context-stroke` | `stroke: <paint>` | 整套颜色语法 + paint 关键字 + `url`(`[url(#g)]`)|
+| `stroke:blue-09` / `current` / `#abc` / `context-stroke` | `stroke: <paint>` | 整套颜色语法 + paint 关键字 + `url`(`url(#g)` / `[url(#g)]`)|
 | `stroke:blue-09/50` | `stroke: color-mix(…)` | `/NN` 透明度 |
-| `stroke:$x` / `[…]` / 全局 | `stroke: <值>` | css-var / 任意值 / 全局都按 paint 透传(不再歧义) |
-| `stroke:2` | `stroke: 2`(非宽度) | 值原样进 paint 属性(同 `fill:`);要宽度写 `stroke-width:2` |
+| `stroke:$x` / `[…]` / 全局 | `stroke: <值>` | css-var / 任意值 / 全局是显式转义口,正常产出 |
+| `stroke:2` / `stroke:foobar` | (空) | 非 paint(裸宽度 / 未知 ident)不产出;要宽度写 `stroke-width:2` |
 
 颜色共用语法,详见 ## Colors。(`stroke-color:` 现与 `stroke:` 等价,属冗余别名,留待缩写去重轮移除。)
 
