@@ -9,33 +9,6 @@ export interface CSSColorValue {
 
 export type RGBAColorValue = [number, number, number, number] | [number, number, number];
 
-export interface ParsedColorValue {
-  /**
-   * Parsed color value.
-   */
-  color?: string;
-  /**
-   * Parsed opacity value.
-   */
-  opacity: string;
-  /**
-   * Color name.
-   */
-  name: string;
-  /**
-   * Color scale, preferably 000 - 999.
-   */
-  no: string;
-  /**
-   * {@link CSSColorValue}
-   */
-  cssColor: CSSColorValue | undefined;
-  /**
-   * Parsed alpha value from opacity
-   */
-  alpha: string | number | undefined;
-}
-
 export const cssColorFunctions = ["hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch", "rgb", "rgba"];
 
 export const rectangularColorSpace = ["srgb", "srgb-linear", "display-p3", "a98-rgb", "prophoto-rgb", "rec2020", "lab", "oklab", "xyz", "xyz-d50", "xyz-d65"];
