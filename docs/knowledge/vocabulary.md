@@ -1445,14 +1445,14 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `cells-empty:show` / `hide` | `empty-cells: <值>` | 前缀是 `cells-empty:` 而非 `empty-cells:`——`empty` token 被 `:empty` 伪类变体占用,全名无法作前缀;+ 全局关键字 |
 | `cells-empty:[…]` / `$x` | `empty-cells: var(--x)` | 任意值/变量/全局兜底 |
 
-### `border-spacing:` / `bsp:` (+ `-x` / `-y`) → `border-spacing`
+### `border-spacing:` (+ `-x` / `-y`) → `border-spacing`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border-spacing:4` / `bsp:4` | `--T-bsp-x: …; --T-bsp-y: …; border-spacing: var(--T-bsp-x, 0) var(--T-bsp-y, 0)` | 走 spacing scale;`bsp:` 是简写;x/y 同时写入分量变量 |
-| `bsp-x:4` / `border-spacing-x:4` | `--T-bsp-x: …; border-spacing: var(--T-bsp-x, 0) var(--T-bsp-y, 0)` | 只设 x 轴分量变量(可与 y 叠加) |
-| `bsp-y:2` / `border-spacing-y:2` | `--T-bsp-y: …; border-spacing: var(--T-bsp-x, 0) var(--T-bsp-y, 0)` | 只设 y 轴分量变量 |
-| `bsp:[10px]` / `$x` / `auto` / `1/2` | `border-spacing: …`(经分量变量) | 任意值/变量/`auto`/分数,经 `bspValue` 兜底 |
+| `border-spacing:4` / `border-spacing:4` | `--T-bsp-x: …; --T-bsp-y: …; border-spacing: var(--T-bsp-x, 0) var(--T-bsp-y, 0)` | 走 spacing scale;`border-spacing:` 是简写;x/y 同时写入分量变量 |
+| `border-spacing-x:4` / `border-spacing-x:4` | `--T-bsp-x: …; border-spacing: var(--T-bsp-x, 0) var(--T-bsp-y, 0)` | 只设 x 轴分量变量(可与 y 叠加) |
+| `border-spacing-y:2` / `border-spacing-y:2` | `--T-bsp-y: …; border-spacing: var(--T-bsp-x, 0) var(--T-bsp-y, 0)` | 只设 y 轴分量变量 |
+| `border-spacing:[10px]` / `$x` / `auto` / `1/2` | `border-spacing: …`(经分量变量) | 任意值/变量/`auto`/分数,经 `bspValue` 兜底 |
 
 ## SVG
 

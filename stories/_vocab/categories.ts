@@ -310,7 +310,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "table-layout", prefixes: ["table-layout"], values: c.tableLayoutValues },
     { property: "caption-side", prefixes: ["caption-side"], values: c.captionSideValues },
     { property: "empty-cells", prefixes: ["cells-empty"], values: c.emptyCellsValues },
-    { property: "border-spacing", prefixes: ["border-spacing", "bsp", "border-spacing-x", "bsp-x", "border-spacing-y", "bsp-y"], values: spacingValues },
+    { property: "border-spacing", prefixes: ["border-spacing", "border-spacing-x", "border-spacing-y"], values: spacingValues },
   ],
 
   optimization: [
