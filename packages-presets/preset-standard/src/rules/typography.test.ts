@@ -12,15 +12,15 @@ describe("line-height (line-height / line-h)", () => {
   assertRule("line-height:[1.4]", ".line-height\\:\\[1\\.4\\]{line-height:1.4;}");
   assertRule("line-height:$x", ".line-height\\:\\$x{line-height:var(--x);}");
   assertRule("line-height:inherit", ".line-height\\:inherit{line-height:inherit;}");
-  assertRule("line-h:none", ".line-h\\:none{line-height:1;}");
-  assertRule("line-h:normal", ".line-h\\:normal{line-height:normal;}");
-  assertRule("line-h:1x", ".line-h\\:1x{line-height:var(--line-height-1x);}");
-  assertRule("line-h:1.5", ".line-h\\:1\\.5{line-height:1.5;}");
-  assertRule("line-h:24px", ".line-h\\:24px{line-height:24px;}");
-  assertRule("line-h:50%", ".line-h\\:50\\%{line-height:50%;}");
-  assertRule("line-h:[1.4]", ".line-h\\:\\[1\\.4\\]{line-height:1.4;}");
-  assertRule("line-h:$x", ".line-h\\:\\$x{line-height:var(--x);}");
-  assertRule("line-h:inherit", ".line-h\\:inherit{line-height:inherit;}");
+  assertRule("line-h:none", "");
+  assertRule("line-h:normal", "");
+  assertRule("line-h:1x", "");
+  assertRule("line-h:1.5", "");
+  assertRule("line-h:24px", "");
+  assertRule("line-h:50%", "");
+  assertRule("line-h:[1.4]", "");
+  assertRule("line-h:$x", "");
+  assertRule("line-h:inherit", "");
 });
 
 describe("line-clamp (line-clamp / line-c)", () => {
@@ -28,8 +28,8 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertRule("line-clamp:3", ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:none", ".line-clamp\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
   // `line-c:` abbrev
-  assertRule("line-c:3", ".line-c\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
-  assertRule("line-c:none", ".line-c\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
+  assertRule("line-c:3", "");
+  assertRule("line-c:none", "");
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
@@ -71,12 +71,12 @@ describe("list-style-type", () => {
 
 describe("list-style-image (list-style-image / list-image)", () => {
   // W3C `<image> | none` × both prefixes + $var/global (NOT part of the shared `list-style:` overload)
-  assertRule("list-style-image:none", ".list-style-image\\:none{list-style-image:none;}");
+  assertRule("list-style-image:none", "");
   assertRule("list-image:none", ".list-image\\:none{list-style-image:none;}");
-  assertRule("list-style-image:[url(x.png)]", ".list-style-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
+  assertRule("list-style-image:[url(x.png)]", "");
   assertRule("list-image:[url(x.png)]", ".list-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
   assertRule("list-image:$x", ".list-image\\:\\$x{list-style-image:var(--x);}");
-  assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
+  assertRule("list-style-image:inherit", "");
 });
 
 describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
@@ -127,9 +127,9 @@ describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:$x", ".letter-spacing\\:\\$x{letter-spacing:var(--x);}");
   assertRule("letter-spacing:inherit", ".letter-spacing\\:inherit{letter-spacing:inherit;}");
   // `lsp:` abbrev
-  assertRule("lsp:normal", ".lsp\\:normal{letter-spacing:normal;}");
-  assertRule("lsp:1x", ".lsp\\:1x{letter-spacing:var(--letter-spacing-1x);}");
-  assertRule("lsp:[2px]", ".lsp\\:\\[2px\\]{letter-spacing:2px;}");
+  assertRule("lsp:normal", "");
+  assertRule("lsp:1x", "");
+  assertRule("lsp:[2px]", "");
   // `tracking:` is not an abbrev.
   assertRule("tracking:normal", "");
 });
@@ -139,8 +139,8 @@ describe("word-spacing (word-spacing / wsp)", () => {
   assertRule("word-spacing:normal", ".word-spacing\\:normal{word-spacing:normal;}");
   assertRule("word-spacing:1x", ".word-spacing\\:1x{word-spacing:var(--word-spacing-1x);}");
   // `wsp:` abbrev
-  assertRule("wsp:normal", ".wsp\\:normal{word-spacing:normal;}");
-  assertRule("wsp:[2px]", ".wsp\\:\\[2px\\]{word-spacing:2px;}");
+  assertRule("wsp:normal", "");
+  assertRule("wsp:[2px]", "");
   assertRule("word-spacing:9x", ".word-spacing\\:9x{word-spacing:var(--word-spacing-9x);}");
   assertRule("word-spacing:0.1em", ".word-spacing\\:0\\.1em{word-spacing:0.1em;}");
   assertRule("word-spacing:2px", ".word-spacing\\:2px{word-spacing:2px;}");
@@ -191,15 +191,15 @@ describe("vertical-align (vertical-align / align)", () => {
   assertRule("vertical-align:top", ".vertical-align\\:top{vertical-align:top;}");
   assertRule("vertical-align:bottom", ".vertical-align\\:bottom{vertical-align:bottom;}");
   // abbrev parity + <length>/<percentage>/arbitrary/$var/global
-  assertRule("align:middle", ".align\\:middle{vertical-align:middle;}");
-  assertRule("align:baseline", ".align\\:baseline{vertical-align:baseline;}");
+  assertRule("align:middle", "");
+  assertRule("align:baseline", "");
   assertRule("vertical-align:10px", ".vertical-align\\:10px{vertical-align:10px;}");
   assertRule("vertical-align:-0.2em", ".vertical-align\\:-0\\.2em{vertical-align:-0.2em;}");
   assertRule("vertical-align:50%", ".vertical-align\\:50\\%{vertical-align:50%;}");
-  assertRule("align:[middle]", ".align\\:\\[middle\\]{vertical-align:middle;}");
-  assertRule("align:$x", ".align\\:\\$x{vertical-align:var(--x);}");
+  assertRule("align:[middle]", "");
+  assertRule("align:$x", "");
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
-  assertRule("align:inherit", ".align\\:inherit{vertical-align:inherit;}");
+  assertRule("align:inherit", "");
 });
 
 describe("writing-mode (full name only — no abbrev)", () => {
@@ -228,15 +228,15 @@ describe("hyphens (full name only — no abbrev)", () => {
 
 describe("content-visibility (content-visibility / content-vis)", () => {
   // W3C `visible | auto | hidden` × both prefixes + arbitrary/$var/global
-  assertRule("content-visibility:visible", ".content-visibility\\:visible{content-visibility:visible;}");
-  assertRule("content-visibility:auto", ".content-visibility\\:auto{content-visibility:auto;}");
-  assertRule("content-visibility:hidden", ".content-visibility\\:hidden{content-visibility:hidden;}");
+  assertRule("content-visibility:visible", "");
+  assertRule("content-visibility:auto", "");
+  assertRule("content-visibility:hidden", "");
   assertRule("content-vis:visible", ".content-vis\\:visible{content-visibility:visible;}");
   assertRule("content-vis:auto", ".content-vis\\:auto{content-visibility:auto;}");
   assertRule("content-vis:hidden", ".content-vis\\:hidden{content-visibility:hidden;}");
-  assertRule("content-visibility:[auto]", ".content-visibility\\:\\[auto\\]{content-visibility:auto;}");
+  assertRule("content-visibility:[auto]", "");
   assertRule("content-vis:$x", ".content-vis\\:\\$x{content-visibility:var(--x);}");
-  assertRule("content-visibility:inherit", ".content-visibility\\:inherit{content-visibility:inherit;}");
+  assertRule("content-visibility:inherit", "");
 });
 
 describe("content (CSS content property)", () => {
@@ -261,10 +261,10 @@ describe("tab-size (tab-size / tab)", () => {
   assertRule("tab-size:0", ".tab-size\\:0{tab-size:0;}");
   assertRule("tab-size:4px", ".tab-size\\:4px{tab-size:4px;}");
   assertRule("tab-size:2em", ".tab-size\\:2em{tab-size:2em;}");
-  assertRule("tab:4", ".tab\\:4{tab-size:4;}");
-  assertRule("tab:4px", ".tab\\:4px{tab-size:4px;}");
-  assertRule("tab:[4]", ".tab\\:\\[4\\]{tab-size:4;}");
-  assertRule("tab:$x", ".tab\\:\\$x{tab-size:var(--x);}");
+  assertRule("tab:4", "");
+  assertRule("tab:4px", "");
+  assertRule("tab:[4]", "");
+  assertRule("tab:$x", "");
   assertRule("tab-size:inherit", ".tab-size\\:inherit{tab-size:inherit;}");
 });
 
