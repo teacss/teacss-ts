@@ -5144,7 +5144,7 @@
         "css": "row-gap:var(--spacing-9x);"
       }
     ],
-    "grid-template": [
+    "grid-columns": [
       {
         "class": "grid-columns:none",
         "css": "grid-template-columns:none;"
@@ -5192,7 +5192,9 @@
       {
         "class": "grid-columns:9",
         "css": "grid-template-columns:repeat(9,minmax(0,1fr));"
-      },
+      }
+    ],
+    "grid-rows": [
       {
         "class": "grid-rows:none",
         "css": "grid-template-rows:none;"
@@ -5284,7 +5286,7 @@
         "css": "grid-auto-flow:unset;"
       }
     ],
-    "grid-auto": [
+    "grid-auto-columns": [
       {
         "class": "grid-auto-columns:auto",
         "css": "grid-auto-columns:auto;"
@@ -5300,7 +5302,9 @@
       {
         "class": "grid-auto-columns:fr",
         "css": "grid-auto-columns:minmax(0,1fr);"
-      },
+      }
+    ],
+    "grid-auto-rows": [
       {
         "class": "grid-auto-rows:auto",
         "css": "grid-auto-rows:auto;"

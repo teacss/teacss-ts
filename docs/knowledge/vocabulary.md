@@ -370,7 +370,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `grid-auto-columns:auto` | `grid-auto-columns: auto` | 全名 + `auto-columns`/`auto-rows` 简写 |
+| `grid-auto-columns:auto` | `grid-auto-columns: auto` | 全名(无简写别名) |
 | `grid-auto-columns:min` / `max` | `grid-auto-columns: min-content` / `max-content` | gridDirectionMap |
 | `grid-auto-columns:fr` | `grid-auto-columns: minmax(0,1fr)` | gridDirectionMap |
 | `grid-auto-rows:[100px]` / `$x` | 任意值 / 变量 | row 轴同理;另支持全局关键字 |
