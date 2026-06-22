@@ -1,5 +1,5 @@
 import type { RuleMeta, StaticRule } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
+import { globalKeywords } from "./constants";
 
 /** Global keywords are never emitted as bare classes — their prefix-less form is meaningless for any property. */
 const bareGlobalKeywords = new Set<string>(globalKeywords);

@@ -1,16 +1,8 @@
-import { createValueHandler } from "@teacss/rule-helpers";
-import * as valueHandlers from "./handlers";
-
+// Generic rule-authoring helpers (value handlers `h`, makeStaticRules, regex,
+// notLastChildSelector) live in @teacss/rule-helpers and are surfaced here.
 export * from "@teacss/rule-helpers";
 export * from "./color";
 export { directionSize, numberResolver, resolveSpacingValue } from "./directionSize";
-export * from "./makeStaticRules";
 export * from "./mappings";
 export * from "./resolveThemeVariable";
 export * from "./timing";
-export * from "./utilities";
-
-export const handler = createValueHandler(valueHandlers);
-export const h = handler;
-
-export { valueHandlers };
