@@ -3830,26 +3830,6 @@
       {
         "class": "object-fit:scale-down",
         "css": "object-fit:scale-down;"
-      },
-      {
-        "class": "object:contain",
-        "css": "object-fit:contain;"
-      },
-      {
-        "class": "object:cover",
-        "css": "object-fit:cover;"
-      },
-      {
-        "class": "object:fill",
-        "css": "object-fit:fill;"
-      },
-      {
-        "class": "object:none",
-        "css": "object-fit:none;"
-      },
-      {
-        "class": "object:scale-down",
-        "css": "object-fit:scale-down;"
       }
     ],
     "object-position": [
@@ -3887,42 +3867,6 @@
       },
       {
         "class": "object-position:bottom-right",
-        "css": "object-position:bottom right;"
-      },
-      {
-        "class": "object:top",
-        "css": "object-position:top;"
-      },
-      {
-        "class": "object:bottom",
-        "css": "object-position:bottom;"
-      },
-      {
-        "class": "object:left",
-        "css": "object-position:left;"
-      },
-      {
-        "class": "object:right",
-        "css": "object-position:right;"
-      },
-      {
-        "class": "object:center",
-        "css": "object-position:center;"
-      },
-      {
-        "class": "object:top-left",
-        "css": "object-position:top left;"
-      },
-      {
-        "class": "object:top-right",
-        "css": "object-position:top right;"
-      },
-      {
-        "class": "object:bottom-left",
-        "css": "object-position:bottom left;"
-      },
-      {
-        "class": "object:bottom-right",
         "css": "object-position:bottom right;"
       }
     ],

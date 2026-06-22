@@ -30,8 +30,7 @@ export const floatValues = ["left", "right", "start", "end", "inline-start", "in
 export const clearValues = ["left", "right", "both", "start", "end", "inline-start", "inline-end", "none", ...globalKeywords] as const;
 export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
 export const columnSpanValues = ["none", "all", ...globalKeywords] as const;
-// No globals here: `object:` is the overloaded fit/position abbrev, and a global on it is ambiguous → nothing.
-// Globals on the full names go through the `object-fit:` / `object-position:` dynamic fallbacks.
+// No globals in the static set — globals go through the `object-fit:` / `object-position:` dynamic fallbacks.
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"] as const;
 export const objectPositionValues = [...placementKeywords] as const;
 export const overflowValues = ["auto", "hidden", "clip", "visible", "scroll", "overlay", ...globalKeywords] as const;

@@ -117,21 +117,21 @@
 | `isolation:auto` / `isolate` | `isolation: <值>` | + 全局关键字 |
 | `iso:isolate` | `isolation: isolate` | `iso:` 是简写 |
 
-### `object-fit:` / `object:` → `object-fit`
+### `object-fit:` → `object-fit`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `object-fit:contain` / `cover` / `fill` / `none` / `scale-down` | `object-fit: <值>` | 枚举(makeStaticRules) |
-| `object:cover` | `object-fit: cover` | `object:` 是简写(与 object-position 共用,值集不重叠) |
-| `object-fit:[…]` / `$x` / 全局关键字 | `object-fit: …` | 全名前缀走完整兜底 |
+| `object-fit:[…]` / `$x` / 全局关键字 | `object-fit: …` | 任意值 / css-var / 全局兜底 |
 
-### `object-position:` / `object:` → `object-position`
+> 无 `object:` 缩写(v00.01:取消按值分派的重载前缀);设 fit 用 `object-fit:`、设 position 用 `object-position:`。
+
+### `object-position:` → `object-position`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `object-position:top` / `center` / `bottom-right` … | `object-position: top` / `center` / `bottom right` | placement 关键字;`*-*` → 空格分隔(valueMap) |
-| `object:center` / `object:top-left` | `object-position: center` / `top left` | `object:` 简写;歧义值(`$x`/`[…]`/全局)在 `object:` 下不解析,需用全名 `object-position:` |
-| `object-position:[…]` / `$x` / 全局关键字 | `object-position: …` | 全名前缀走完整兜底 |
+| `object-position:[…]` / `$x` / 全局关键字 | `object-position: …` | 任意值 / css-var / 全局兜底 |
 
 ### `overflow:` (+ `-x` / `-y`) → `overflow`
 
