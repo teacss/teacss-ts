@@ -1563,11 +1563,11 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `appearance:[bar_baz]` | `appearance: bar baz` | `_` → 空格 |
 | `appearance:$x` | `appearance: var(--x)` | css-var |
 
-### `color-scheme:` / `scheme:` → `color-scheme`
+### `color-scheme:` → `color-scheme`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `color-scheme:normal` / `dark` / `light` | `color-scheme: <值>` | `scheme:` 是简写;+ 全局关键字 |
+| `color-scheme:normal` / `dark` / `light` | `color-scheme: <值>` | `color-scheme:` 是简写;+ 全局关键字 |
 | `color-scheme:light-dark` / `dark-light` | `color-scheme: light dark` / `dark light` | 连字符 → 空格(valueMap) |
 | `color-scheme:only-dark` / `only-light` | `color-scheme: only dark` / `only light` | 连字符 → 空格(valueMap) |
 | `color-scheme:[light_dark_only]` | `color-scheme: light dark only` | 任意组合,`_` → 空格 |
@@ -1646,23 +1646,23 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `print-color-adjust:[foo]` | `print-color-adjust: foo` | 任意值 |
 | `print-color-adjust:$x` | `print-color-adjust: var(--x)` | css-var(`.global` 兜底) |
 
-### `accent-color:` / `accent:` → `accent-color`
+### `accent-color:` → `accent-color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `accent:blue-09` | `accent-color: var(--color-blue-09)` | 调色板;`accent:` 是简写 |
-| `accent:auto` / `#fff` / `current` | `accent-color: auto` / `#fff` / `currentColor` | CSS 关键字裸值透传 / `current` 别名 |
-| `accent:blue-09/50` | `accent-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)` | `/NN` 透明度 |
+| `accent-color:blue-09` | `accent-color: var(--color-blue-09)` | 调色板;`accent-color:` 是简写 |
+| `accent-color:auto` / `#fff` / `current` | `accent-color: auto` / `#fff` / `currentColor` | CSS 关键字裸值透传 / `current` 别名 |
+| `accent-color:blue-09/50` | `accent-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)` | `/NN` 透明度 |
 
 复用 `colorHandler`,共用颜色语法,详见 ## Colors。
 
-### `caret-color:` / `caret:` → `caret-color`
+### `caret-color:` → `caret-color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `caret:blue-09` | `caret-color: var(--color-blue-09)` | 调色板;`caret:` 是简写 |
-| `caret:auto` / `transparent` / `current` | `caret-color: auto` / `transparent` / `currentColor` | CSS 关键字裸值 / `current` 别名 |
-| `caret:blue-09/50` | `caret-color: color-mix(in oklab, …)` | `/NN` 透明度 |
+| `caret-color:blue-09` | `caret-color: var(--color-blue-09)` | 调色板;`caret-color:` 是简写 |
+| `caret-color:auto` / `transparent` / `current` | `caret-color: auto` / `transparent` / `currentColor` | CSS 关键字裸值 / `current` 别名 |
+| `caret-color:blue-09/50` | `caret-color: color-mix(in oklab, …)` | `/NN` 透明度 |
 
 与 `accent-color` 完全平行,共用颜色语法,详见 ## Colors。
 
