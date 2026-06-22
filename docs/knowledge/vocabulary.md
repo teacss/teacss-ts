@@ -5,7 +5,7 @@
 - 语法以 v00 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 每节列**代表性示例**(关键枚举、任意值 `[]`、`$var`、以及重载/scale/歧义等行为),不穷举所有值;完整逐值枚举见 Storybook 画廊。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`decoration:` 等重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`border:` 等仍待拆分的重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ## 目录
@@ -646,36 +646,38 @@
 | `text-indent:[2em]` / `text-indent:50%` | `text-indent: 2em` / `50%` | 任意值 / 百分比透传 |
 | `text-indent:$x` / 全局 | `text-indent: var(--x)` / `<全局>` | css-var / 全局 |
 
-### `text-decoration-line:` / `decoration-line:` / `decoration:` → `text-decoration-line`
+> decoration 四个子属性各用 1:1 前缀,**无 `decoration:` 族重载**(v00.01):line 用 `decoration-line:`、style 用 `decoration-style:`、color 用 `decoration-color:`、thickness 用 `decoration-thickness:`(各自也有 `text-decoration-*:` 全称)。
+
+### `text-decoration-line:` / `decoration-line:` → `text-decoration-line`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration:underline` / `overline` / `blink` / `none` | `text-decoration-line: <值>` | W3C 关键字;`decoration:` 是重载族缩写 |
-| `decoration:strikeline` | `text-decoration-line: line-through` | `strikeline` 别名 |
-| `decoration-line:[…]` / `$x` / 全局 | `text-decoration-line: <值>` | 全称/`decoration-line:` 前缀接任意值/css-var/全局 |
+| `decoration-line:underline` / `overline` / `blink` / `none` | `text-decoration-line: <值>` | W3C 关键字 |
+| `decoration-line:strikeline` | `text-decoration-line: line-through` | `strikeline` 别名 |
+| `decoration-line:[…]` / `$x` / 全局 | `text-decoration-line: <值>` | 任意值/css-var/全局 |
 
-### `text-decoration-style:` / `decoration-style:` / `decoration:` → `text-decoration-style`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `decoration:solid` / `double` / `dotted` / `dashed` / `wavy` | `text-decoration-style: <值>` | W3C 全量关键字;`decoration:` 重载分派 |
-| `decoration-style:[…]` / `$x` / 全局 | `text-decoration-style: <值>` | 全称/`decoration-style:` 前缀接任意值/css-var/全局 |
-
-### `text-decoration-color:` / `decoration-color:` / `decoration:` → `text-decoration-color`
+### `text-decoration-style:` / `decoration-style:` → `text-decoration-style`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration:red-05` / `decoration-color:red-05` | `text-decoration-color: var(--color-red-05)` | 调色板;`decoration:` 重载颜色兜底 |
-| `decoration:#fff` / `current` | `text-decoration-color: #fff` / `currentColor` | 裸值透传 / `current` 简写 |
-| `decoration-color:$x` | `text-decoration-color: var(--x)` | css-var(`decoration:$x`/`[…]`/全局 歧义不产出,用 `decoration-color:`) |
+| `decoration-style:solid` / `double` / `dotted` / `dashed` / `wavy` | `text-decoration-style: <值>` | W3C 全量关键字 |
+| `decoration-style:[…]` / `$x` / 全局 | `text-decoration-style: <值>` | 任意值/css-var/全局 |
 
-`decoration:` 是重载族缩写(line/style/color/thickness),颜色为最后兜底,仅接格式无歧义颜色;共用颜色语法,详见 ## Colors。
-
-### `text-decoration-thickness:` / `decoration-thickness:` / `decoration:` → `text-decoration-thickness`
+### `text-decoration-color:` / `decoration-color:` → `text-decoration-color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration:auto` / `from-font` | `text-decoration-thickness: <值>` | W3C 关键字;`decoration:` 重载分派 |
+| `decoration-color:red-05` | `text-decoration-color: var(--color-red-05)` | 调色板 |
+| `decoration-color:#fff` / `current` | `text-decoration-color: #fff` / `currentColor` | 裸值透传 / `current` 简写 |
+| `decoration-color:$x` | `text-decoration-color: var(--x)` | css-var |
+
+共用颜色语法,详见 ## Colors。
+
+### `text-decoration-thickness:` / `decoration-thickness:` → `text-decoration-thickness`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `decoration-thickness:auto` / `from-font` | `text-decoration-thickness: <值>` | W3C 关键字 |
 | `decoration-thickness:2` | `text-decoration-thickness: 2px` | 裸数字 → px |
 | `decoration-thickness:[3px]` / `$x` / 全局 | `text-decoration-thickness: <值>` | 任意值/css-var/全局 |
 

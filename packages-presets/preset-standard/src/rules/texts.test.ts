@@ -136,7 +136,7 @@ describe("text-indent", () => {
   assertRule("text-indent:unset", ".text-indent\\:unset{text-indent:unset;}");
 });
 
-describe("text-decoration-line (text-decoration-line / decoration-line / decoration)", () => {
+describe("text-decoration-line (text-decoration-line / decoration-line)", () => {
   // every W3C value × all three prefixes; `strikeline`→`line-through`
   assertRule("text-decoration-line:underline", ".text-decoration-line\\:underline{text-decoration-line:underline;}");
   assertRule("text-decoration-line:overline", ".text-decoration-line\\:overline{text-decoration-line:overline;}");
@@ -148,11 +148,11 @@ describe("text-decoration-line (text-decoration-line / decoration-line / decorat
   assertRule("decoration-line:strikeline", ".decoration-line\\:strikeline{text-decoration-line:line-through;}");
   assertRule("decoration-line:blink", ".decoration-line\\:blink{text-decoration-line:blink;}");
   assertRule("decoration-line:none", ".decoration-line\\:none{text-decoration-line:none;}");
-  assertRule("decoration:underline", ".decoration\\:underline{text-decoration-line:underline;}");
-  assertRule("decoration:overline", ".decoration\\:overline{text-decoration-line:overline;}");
-  assertRule("decoration:strikeline", ".decoration\\:strikeline{text-decoration-line:line-through;}");
-  assertRule("decoration:blink", ".decoration\\:blink{text-decoration-line:blink;}");
-  assertRule("decoration:none", ".decoration\\:none{text-decoration-line:none;}");
+  assertRule("decoration:underline", "");
+  assertRule("decoration:overline", "");
+  assertRule("decoration:strikeline", "");
+  assertRule("decoration:blink", "");
+  assertRule("decoration:none", "");
   // arbitrary / $var / global (full + abbrev dynamic fallback)
   assertRule("text-decoration-line:[underline]", ".text-decoration-line\\:\\[underline\\]{text-decoration-line:underline;}");
   assertRule("text-decoration-line:$x", ".text-decoration-line\\:\\$x{text-decoration-line:var(--x);}");
@@ -161,7 +161,7 @@ describe("text-decoration-line (text-decoration-line / decoration-line / decorat
   assertRule("decoration-line:inherit", ".decoration-line\\:inherit{text-decoration-line:inherit;}");
 });
 
-describe("text-decoration-style (text-decoration-style / decoration-style / decoration)", () => {
+describe("text-decoration-style (text-decoration-style / decoration-style)", () => {
   // every W3C value × all three prefixes
   assertRule("text-decoration-style:solid", ".text-decoration-style\\:solid{text-decoration-style:solid;}");
   assertRule("text-decoration-style:double", ".text-decoration-style\\:double{text-decoration-style:double;}");
@@ -173,11 +173,11 @@ describe("text-decoration-style (text-decoration-style / decoration-style / deco
   assertRule("decoration-style:dotted", ".decoration-style\\:dotted{text-decoration-style:dotted;}");
   assertRule("decoration-style:dashed", ".decoration-style\\:dashed{text-decoration-style:dashed;}");
   assertRule("decoration-style:wavy", ".decoration-style\\:wavy{text-decoration-style:wavy;}");
-  assertRule("decoration:solid", ".decoration\\:solid{text-decoration-style:solid;}");
-  assertRule("decoration:double", ".decoration\\:double{text-decoration-style:double;}");
-  assertRule("decoration:dotted", ".decoration\\:dotted{text-decoration-style:dotted;}");
-  assertRule("decoration:dashed", ".decoration\\:dashed{text-decoration-style:dashed;}");
-  assertRule("decoration:wavy", ".decoration\\:wavy{text-decoration-style:wavy;}");
+  assertRule("decoration:solid", "");
+  assertRule("decoration:double", "");
+  assertRule("decoration:dotted", "");
+  assertRule("decoration:dashed", "");
+  assertRule("decoration:wavy", "");
   // arbitrary / $var / global
   assertRule("text-decoration-style:[wavy]", ".text-decoration-style\\:\\[wavy\\]{text-decoration-style:wavy;}");
   assertRule("text-decoration-style:$x", ".text-decoration-style\\:\\$x{text-decoration-style:var(--x);}");
@@ -185,7 +185,7 @@ describe("text-decoration-style (text-decoration-style / decoration-style / deco
   assertRule("decoration-style:inherit", ".decoration-style\\:inherit{text-decoration-style:inherit;}");
 });
 
-describe("text-decoration-color (text-decoration-color / decoration-color / decoration)", () => {
+describe("text-decoration-color (text-decoration-color / decoration-color)", () => {
   // full color grammar (colorHandler) × all three prefixes
   assertRule("text-decoration-color:red-09", ".text-decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
   assertRule("text-decoration-color:current", ".text-decoration-color\\:current{text-decoration-color:currentColor;}");
@@ -195,16 +195,16 @@ describe("text-decoration-color (text-decoration-color / decoration-color / deco
   assertRule("decoration-color:current", ".decoration-color\\:current{text-decoration-color:currentColor;}");
   assertRule("decoration-color:[#abc]", ".decoration-color\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
   // overloaded `decoration:` takes only format-unambiguous colors; ambiguous → nothing (use decoration-color:)
-  assertRule("decoration:red-09", ".decoration\\:red-09{text-decoration-color:var(--color-red-09);}");
+  assertRule("decoration:red-09", "");
   assertRule("decoration:[#abc]", "");
   assertRule("decoration:$x", "");
   assertRule("decoration:inherit", "");
 });
 
-describe("text-decoration-thickness (decoration / decoration-thickness / text-decoration-thickness)", () => {
+describe("text-decoration-thickness (decoration-thickness / text-decoration-thickness)", () => {
   // keywords: auto / from-font — via `decoration:` (family abbrev), `decoration-thickness:`, full prefix
-  assertRule("decoration:auto", ".decoration\\:auto{text-decoration-thickness:auto;}");
-  assertRule("decoration:from-font", ".decoration\\:from-font{text-decoration-thickness:from-font;}");
+  assertRule("decoration:auto", "");
+  assertRule("decoration:from-font", "");
   assertRule("decoration-thickness:auto", ".decoration-thickness\\:auto{text-decoration-thickness:auto;}");
   assertRule("decoration-thickness:from-font", ".decoration-thickness\\:from-font{text-decoration-thickness:from-font;}");
   assertRule("text-decoration-thickness:auto", ".text-decoration-thickness\\:auto{text-decoration-thickness:auto;}");

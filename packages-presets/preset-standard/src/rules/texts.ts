@@ -1,12 +1,8 @@
-import type { Rule, RuleContext } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
+import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
-// An overloaded abbrev (`text:`, `decoration:`) only dispatches format-unambiguous values.
-// Globals / `$var` / `[…]` carry no type → emit nothing; use the explicit full prefix.
-const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
 const textColor = colorHandler("color");
 const decorationColor = colorHandler("text-decoration-color");
 
@@ -45,17 +41,14 @@ export const texts: Rule<Theme>[] = [
   [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
-  // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev) + `decoration:` (overloaded family abbrev) ──
-  ...makeStaticRules(["text-decoration-line", "decoration-line", "decoration"], constants.decorationLineValues, { valueMap: { strikeline: "line-through" } }),
+  // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev). No `decoration:` family overload (v00.01). ──
+  ...makeStaticRules(["text-decoration-line", "decoration-line"], constants.decorationLineValues, { valueMap: { strikeline: "line-through" } }),
   [/^(?:text-decoration-line|decoration-line):(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-line:[]" }],
-  ...makeStaticRules(["text-decoration-style", "decoration-style", "decoration"], constants.decorationStyleValues),
+  ...makeStaticRules(["text-decoration-style", "decoration-style"], constants.decorationStyleValues),
   [/^(?:text-decoration-style|decoration-style):(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "text-decoration-style:[]" }],
   [/^(?:text-decoration-color|decoration-color):(.+)$/, decorationColor, { autocomplete: "text-decoration-color:$colors" }],
-  // `decoration:` is the overloaded family abbrev (line/style/color/thickness); its color fallback only takes
-  // format-unambiguous colors — `decoration:$x`/`[…]`/globals → nothing; use `decoration-color:` etc.
-  [/^decoration:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => (isAmbiguous(m[1]) ? undefined : decorationColor(m, ctx))) as never, { autocomplete: "decoration:$colors" }],
-  // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); auto/from-font also via `decoration:` family.
-  ...makeStaticRules("decoration", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
+  // text-decoration-thickness: `text-decoration-thickness:` (full) + `decoration-thickness:` (abbrev); enum (auto/from-font) + bare→px.
+  ...makeStaticRules("decoration-thickness", constants.decorationThicknessValues, { property: "text-decoration-thickness" }),
   [
     /^(?:text-decoration-thickness|decoration-thickness):(.+)$/,
     ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }),
