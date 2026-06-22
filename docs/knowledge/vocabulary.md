@@ -5,7 +5,7 @@
 - 语法以 v00 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 每节列**代表性示例**(关键枚举、任意值 `[]`、`$var`、以及重载/scale/歧义等行为),不穷举所有值;完整逐值枚举见 Storybook 画廊。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`transform:` / `text:` / `decoration:` 等重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`decoration:` 等重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ## 目录
@@ -30,13 +30,13 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 全称 `text-color:`、缩写 `text:` |
+| `text-color:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`text-color:` 是 color 的唯一前缀(无 `text:` 重载,v00.01) |
 | `bg-color:blue-09` | `background-color: var(--color-blue-09)` | `bg-color:` 是 background-color 的唯一前缀(无 `bg:` 重载、无 `background` 简写,v00.01);位置走 `bg-position:` |
-| `text:#fff` / `bg-color:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
-| `text:current` | `color: currentColor` | `current` 简写 |
-| `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
-| `text:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
-| `text:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
+| `text-color:#fff` / `bg-color:rgb(...)` / `text-color:transparent` | 原值 | 裸值透传 |
+| `text-color:current` | `color: currentColor` | `current` 简写 |
+| `text-color:[var(--x)]` / `text-color:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
+| `text-color:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
+| `text-color:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
 
 所有颜色规则(`bg-color` `accent` `caret` `text-color` `decoration-color` `fill` `stroke` `border-color` …)共用此语法。下文各颜色属性只给代表行并回指本节。
 
@@ -580,43 +580,45 @@
 
 ## Text
 
-### `text-align:` / `text:` → `text-align`
+> 以下 `text-*` 均为 1:1 单属性前缀,**无 `text:` 重载**(v00.01):对齐用 `text-align:`、大小写用 `text-transform:`、换行用 `text-wrap:`、朝向用 `text-orientation:`、溢出用 `text-overflow:`、颜色用 `text-color:`。
+
+### `text-align:` → `text-align`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text:left` / `center` / `right` / `justify` / `start` / `end` / `match-parent` / `justify-all` | `text-align: <值>` | W3C 关键字;`text:` 是重载缩写,静态枚举优先分派到 align |
-| `text-align:[…]` / `$x` / 全局 | `text-align: <值>` | 全称前缀接任意值/css-var/全局(`text:` 重载不处理这些歧义形态) |
+| `text-align:left` / `center` / `right` / `justify` / `start` / `end` / `match-parent` / `justify-all` | `text-align: <值>` | W3C 关键字 |
+| `text-align:[…]` / `$x` / 全局 | `text-align: <值>` | 任意值/css-var/全局兜底 |
 
-### `text-transform:` / `text:` → `text-transform`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `text:uppercase` / `lowercase` / `capitalize` / `none` / `full-width` / `full-size-kana` | `text-transform: <值>` | W3C 关键字;`text:` 重载分派 |
-| `text:normalcase` | `text-transform: none` | `normalcase` 别名 |
-| `text-transform:[…]` / `$x` / 全局 | `text-transform: <值>` | 全称前缀接任意值/css-var/全局 |
-
-### `text-wrap:` / `text:` → `text-wrap`
+### `text-transform:` → `text-transform`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text:wrap` / `nowrap` / `balance` / `pretty` / `stable` | `text-wrap: <值>` | W3C 关键字;`text:` 重载分派 |
-| `text-wrap:[…]` / `$x` / 全局 | `text-wrap: <值>` | 全称前缀接任意值/css-var/全局 |
+| `text-transform:uppercase` / `lowercase` / `capitalize` / `none` / `full-width` / `full-size-kana` | `text-transform: <值>` | W3C 关键字 |
+| `text-transform:normalcase` | `text-transform: none` | `normalcase` 别名 |
+| `text-transform:[…]` / `$x` / 全局 | `text-transform: <值>` | 任意值/css-var/全局 |
 
-### `text-orientation:` / `text:` → `text-orientation`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `text:mixed` / `upright` / `sideways` / `sideways-right` / `use-glyph-orientation` | `text-orientation: <值>` | W3C 关键字;`text:` 重载分派 |
-| `text-orientation:[…]` / `$x` / 全局 | `text-orientation: <值>` | 全称前缀接任意值/css-var/全局 |
-
-### `text-overflow:` / `text:` → `text-overflow`
+### `text-wrap:` → `text-wrap`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text:clip` / `ellipsis` | `text-overflow: <值>` | W3C 关键字;`text:` 重载分派 |
-| `text:truncate` | `text-overflow: ellipsis` | `truncate` 别名 |
+| `text-wrap:wrap` / `nowrap` / `balance` / `pretty` / `stable` | `text-wrap: <值>` | W3C 关键字 |
+| `text-wrap:[…]` / `$x` / 全局 | `text-wrap: <值>` | 任意值/css-var/全局 |
+
+### `text-orientation:` → `text-orientation`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-orientation:mixed` / `upright` / `sideways` / `sideways-right` / `use-glyph-orientation` | `text-orientation: <值>` | W3C 关键字 |
+| `text-orientation:[…]` / `$x` / 全局 | `text-orientation: <值>` | 任意值/css-var/全局 |
+
+### `text-overflow:` → `text-overflow`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-overflow:clip` / `ellipsis` | `text-overflow: <值>` | W3C 关键字 |
+| `text-overflow:truncate` | `text-overflow: ellipsis` | `truncate` 别名 |
 | `text-truncate` | `overflow: hidden; text-overflow: ellipsis; white-space: nowrap` | 裸词复合工具(单行省略号) |
-| `text-overflow:[…]` / `$x` / 全局 | `text-overflow: <值>` | 全称前缀接字符串/任意值/css-var/全局 |
+| `text-overflow:[…]` / `$x` / 全局 | `text-overflow: <值>` | 字符串/任意值/css-var/全局 |
 
 ### `text-align-last:` → `text-align-last`
 
@@ -625,15 +627,15 @@
 | `text-align-last:auto` / `start` / `end` / `left` / `right` / `center` / `justify` | `text-align-last: <值>` | W3C 全量关键字(仅全称前缀) |
 | `text-align-last:[…]` / `$x` / 全局 | `text-align-last: <值>` | 任意值/css-var/全局兜底 |
 
-### `text-color:` / `text:` → `color`
+### `text-color:` → `color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量 |
-| `text:current` / `text:#fff` | `color: currentColor` / `#fff` | `current` 简写 / 裸值透传 |
-| `text-color:[var(--x)]` / `text-color:$x` | `color: var(--x)` | 任意值 / css-var(`text:` 重载下歧义,需用全称 `text-color:`) |
+| `text-color:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量 |
+| `text-color:current` / `text-color:#fff` | `color: currentColor` / `#fff` | `current` 简写 / 裸值透传 |
+| `text-color:[var(--x)]` / `text-color:$x` | `color: var(--x)` | 任意值 / css-var |
 
-`text:` 是重载前缀:静态 text-* 枚举(align/transform/wrap/orientation/overflow)优先,颜色为最后兜底,且仅接格式无歧义的颜色;`text:$x` / `text:[…]` / `text:inherit` 歧义不产出,改用 `text-color:` / `text-align:`。共用颜色语法,详见 ## Colors。
+`text-color:` 是 color 的唯一前缀(无 `text:` 重载,v00.01);共用颜色语法,详见 ## Colors。
 
 ### `text-indent:` → `text-indent`
 

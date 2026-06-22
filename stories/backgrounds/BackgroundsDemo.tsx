@@ -17,9 +17,9 @@ export function BackgroundsDemo() {
         <div className="bg-size:cover bg-repeat:no-repeat bg-image:[radial-gradient(circle,#7c3aed,#1e1b4b)]" style={swatch}>cover</div>
       </DemoSection>
 
-      <DemoSection label="bg-clip:text text:transparent" note="Clips the background to the text glyphs.">
+      <DemoSection label="bg-clip:text text-color:transparent" note="Clips the background to the text glyphs.">
         <div
-          className="bg-clip:text text:transparent bg-image:[linear-gradient(90deg,#7c3aed,#ec4899)]"
+          className="bg-clip:text text-color:transparent bg-image:[linear-gradient(90deg,#7c3aed,#ec4899)]"
           style={{ fontSize: 40, fontWeight: 800 }}
         >
           clipped

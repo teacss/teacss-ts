@@ -21,7 +21,7 @@ describe("preset important option (force-all)", () => {
   });
 
   test("important: true → applies through the @ condition axis", async () => {
-    expect(await css("text:red-06@hover", true)).toBe(".text\\:red-06\\@hover:hover{color:var(--color-red-06) !important;}");
+    expect(await css("text-color:red-06@hover", true)).toBe(".text-color\\:red-06\\@hover:hover{color:var(--color-red-06) !important;}");
   });
 
   test("important: false / unset → no !important added", async () => {

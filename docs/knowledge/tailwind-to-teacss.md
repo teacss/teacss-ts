@@ -86,7 +86,7 @@
 | `leading-tight` / `leading-[1.4]` | `line-h:tight` / `line-h:[1.4]` |
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
-| `text-red-500` `text-[#333]` | `c:red-06` `c:[#333]` |
+| `text-red-500` `text-[#333]` | `text-color:red-06` `text-color:[#333]` |
 | `underline` `line-through` `no-underline` `overline` | 同名关键字 |
 | `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration:red-06` / `decoration:2` / `decoration:wavy` |
 | `underline-offset-4` | `underline-offset:4` |
