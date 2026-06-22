@@ -1242,29 +1242,29 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `transition-behavior:discrete` | `transition-behavior: allow-discrete` | `discrete` → `allow-discrete`(valueMap) |
 | `transition-behavior:[…]` / `$x` / 全局 | `transition-behavior: …` | 动态兜底(全局关键字走静态集) |
 
-### `transition-timing-function:` / `timing:` → `transition-timing-function`
+### `transition-timing:` → `transition-timing-function`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `timing:ease-in-out` | `transition-timing-function: ease-in-out` | 白名单 CSS 缓动关键字(`linear`/`ease`/`ease-in`/`ease-out`/`ease-in-out`/`step-start`/`step-end`) |
-| `timing:$timing-name` | `transition-timing-function: var(--timing-name)` | 主题 `--timing-*` 缓动曲线 |
-| `timing:[steps(4)]` / `timing:[cubic-bezier(.4,0,.2,1)]` | `transition-timing-function: steps(4)` | 函数式缓动用 `[]` |
-| `timing:foo` | (无输出) | 非白名单/非曲线的裸 token 被拒,不盲透传 |
+| `transition-timing:ease-in-out` | `transition-timing: ease-in-out` | 白名单 CSS 缓动关键字(`linear`/`ease`/`ease-in`/`ease-out`/`ease-in-out`/`step-start`/`step-end`) |
+| `transition-timing:$timing-name` | `transition-timing: var(--timing-name)` | 主题 `--timing-*` 缓动曲线 |
+| `transition-timing:[steps(4)]` / `transition-timing:[cubic-bezier(.4,0,.2,1)]` | `transition-timing: steps(4)` | 函数式缓动用 `[]` |
+| `transition-timing:foo` | (无输出) | 非白名单/非曲线的裸 token 被拒,不盲透传 |
 
-### `transition-duration:` / `duration:` → `transition-duration`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `duration:150ms` / `duration:.3s` | `transition-duration: 150ms` | time 处理器,无主题刻度 |
-| `duration:300` | `transition-duration: 300ms` | 裸数 → `ms` |
-| `duration:[2s]` / `duration:$x` | `transition-duration: 2s` / `var(--x)` | 任意值 / css-var / 全局 |
-
-### `transition-delay:` / `delay:` → `transition-delay`
+### `transition-duration:` → `transition-duration`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `delay:150ms` / `delay:75` | `transition-delay: 150ms` / `75ms` | time 处理器,裸数 → `ms`;同 `duration:` 形态 |
-| `delay:[2s]` / `delay:$x` | `transition-delay: 2s` / `var(--x)` | 任意值 / css-var / 全局 |
+| `transition-duration:150ms` / `transition-duration:.3s` | `transition-duration: 150ms` | time 处理器,无主题刻度 |
+| `transition-duration:300` | `transition-duration: 300ms` | 裸数 → `ms` |
+| `transition-duration:[2s]` / `transition-duration:$x` | `transition-duration: 2s` / `var(--x)` | 任意值 / css-var / 全局 |
+
+### `transition-delay:` → `transition-delay`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `transition-delay:150ms` / `transition-delay:75` | `transition-delay: 150ms` / `75ms` | time 处理器,裸数 → `ms`;同 `transition-duration:` 形态 |
+| `transition-delay:[2s]` / `transition-delay:$x` | `transition-delay: 2s` / `var(--x)` | 任意值 / css-var / 全局 |
 
 ## Animations
 
