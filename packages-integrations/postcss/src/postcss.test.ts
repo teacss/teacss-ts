@@ -1,8 +1,8 @@
+import { afterEach, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import { afterEach, expect, it } from "bun:test";
 import postcss from "postcss";
 import teacss from "./index";
 
