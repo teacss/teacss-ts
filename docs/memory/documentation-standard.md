@@ -9,7 +9,6 @@
 - Put reusable project knowledge in `docs/knowledge/`.
 - Put durable, concise rules in `docs/memory/`.
 - Put detailed operational material (doc-editing conventions, verification workflow) in `docs/guides/`.
-- Put dependency primers in `docs/knowledge/catalogs/`.
 - Put agent-facing instructions in `skills/llms.md` and `skills/teacss/SKILL.md`.
 - `AGENTS.md` is the single source of agent rules; `CLAUDE.md` stays a thin pointer to it.
 - Use lowercase kebab-case (ASCII) filenames under `docs/**`; Chinese is fine in content, not in filenames.
