@@ -15,6 +15,6 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-- [v00.03 · 调整部分留短前缀](v00.03-adjust-short-prefixes.md) — Draft(讨论中):把 v00.02 留短但不够明确的前缀改回全称 / 规范名(如 `overscroll`→`overscroll-behavior`);清单逐项确认中。
+- [v00.03 · 调整部分留短前缀](v00.03-adjust-short-prefixes.md) — Accepted(待实现):`overscroll`→`overscroll-behavior`、`size`/`min-size`/`max-size`→`square`/`min-square`/`max-square`、逻辑方向三字母(`mbs`/`mbe`/`mis`/`mie`+padding+scroll-)→完整 CSS 属性名;v00.02 其余留短维持不变。
 
 已实现的 v00.01(取消按值分派的重载前缀)与 v00.02(取消并存的缩写别名)不再保留契约文档 —— 现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md),git 历史保留原 spec。
