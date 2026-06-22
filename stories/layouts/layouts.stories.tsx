@@ -11,6 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Demo: Story = { name: "demo", render: demoRender(LayoutsDemo) };
+export const Columns: Story = { name: "columns", render: propRender("layouts", "columns") };
 export const ColumnSpan: Story = { name: "column-span", render: propRender("layouts", "column-span") };
 export const Direction: Story = { name: "direction", render: propRender("layouts", "direction") };
 export const BreakBefore: Story = { name: "break-before", render: propRender("layouts", "break-before") };

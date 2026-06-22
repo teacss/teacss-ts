@@ -60,6 +60,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   layouts: [
+    { property: "columns", prefixes: ["columns"], values: ["auto", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...c.containerKeywords] },
     { property: "column-span", prefixes: ["column-span"], values: c.columnSpanValues },
     { property: "direction", prefixes: ["direction"], values: c.directionValues },
     { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
