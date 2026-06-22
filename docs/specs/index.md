@@ -15,4 +15,4 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-_None yet._ — no specs are open. New behavior gets a spec here, tracing back to its source proposal, before it ships.
+- [v00.01 · 取消按值分派的重载前缀](v00.01-remove-overloaded-prefixes.md) — Draft(讨论中):每个前缀一一对应一个属性,删除 `bg:`/`text:`/`border:` 等按值分派的重载前缀,改用显式单属性前缀。
