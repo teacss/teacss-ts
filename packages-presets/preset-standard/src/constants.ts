@@ -104,7 +104,7 @@ export const letterSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8
 export const leadingTrimValues = ["normal", "start", "end", "both"] as const;
 export const lineHeightValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "tight", "dense", "basic", "loose", "spacy", "roomy"] as const;
 export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
-// globals omitted on purpose: `list-style:` is a shared overloaded abbrev, so globals route through the dynamic `list-style:` shorthand tail (and each full `list-style-*:` prefix's `.global`) to avoid a duplicate static key.
+// globals omitted from the static set on purpose: they route through the `list-style-type:` prefix's `.global` fallback.
 export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero"] as const;
 export const listStylePositionValues = ["inside", "outside"] as const;
 // W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.

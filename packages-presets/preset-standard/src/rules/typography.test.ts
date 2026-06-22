@@ -34,19 +34,17 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
 
-describe("list-style-position (list-style-position / list-style)", () => {
-  // W3C `inside | outside`; full prefix + shared `list-style:` abbrev (static keyword dispatch)
+describe("list-style-position", () => {
+  // W3C `inside | outside` (no `list-style:` abbrev — v00.01)
   assertRule("list-style-position:inside", ".list-style-position\\:inside{list-style-position:inside;}");
   assertRule("list-style-position:outside", ".list-style-position\\:outside{list-style-position:outside;}");
-  assertRule("list-style:inside", ".list-style\\:inside{list-style-position:inside;}");
-  assertRule("list-style:outside", ".list-style\\:outside{list-style-position:outside;}");
   // full prefix takes arbitrary/$var/global
   assertRule("list-style-position:[inside]", ".list-style-position\\:\\[inside\\]{list-style-position:inside;}");
   assertRule("list-style-position:$x", ".list-style-position\\:\\$x{list-style-position:var(--x);}");
   assertRule("list-style-position:inherit", ".list-style-position\\:inherit{list-style-position:inherit;}");
 });
 
-describe("list-style-type (list-style-type / list-style)", () => {
+describe("list-style-type", () => {
   // every counter-style keyword × full prefix
   assertRule("list-style-type:none", ".list-style-type\\:none{list-style-type:none;}");
   assertRule("list-style-type:disc", ".list-style-type\\:disc{list-style-type:disc;}");
@@ -64,10 +62,6 @@ describe("list-style-type (list-style-type / list-style)", () => {
   assertRule("list-style-type:upper-alpha", ".list-style-type\\:upper-alpha{list-style-type:upper-alpha;}");
   assertRule("list-style-type:armenian", ".list-style-type\\:armenian{list-style-type:armenian;}");
   assertRule("list-style-type:georgian", ".list-style-type\\:georgian{list-style-type:georgian;}");
-  // shared `list-style:` abbrev dispatches counter-styles / none / zero-alias to list-style-type
-  assertRule("list-style:disc", ".list-style\\:disc{list-style-type:disc;}");
-  assertRule("list-style:none", ".list-style\\:none{list-style-type:none;}");
-  assertRule("list-style:zero", ".list-style\\:zero{list-style-type:decimal-leading-zero;}");
   assertRule("list-style-type:zero", ".list-style-type\\:zero{list-style-type:decimal-leading-zero;}");
   // full prefix takes arbitrary/$var/global
   assertRule("list-style-type:[katakana]", ".list-style-type\\:\\[katakana\\]{list-style-type:katakana;}");
@@ -85,14 +79,36 @@ describe("list-style-image (list-style-image / list-image)", () => {
   assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
 });
 
-describe("list-style: abbrev only dispatches unambiguous keywords (overloaded position/type)", () => {
-  // ambiguous (position? type? image?) → nothing; use the full list-style-position: / -type: / -image: prefixes
+describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
+  // former position dispatch → use list-style-position:
+  assertRule("list-style:inside", "");
+  assertRule("list-style:outside", "");
+  // former type dispatch (every counter-style keyword + zero alias) → use list-style-type:
+  assertRule("list-style:none", "");
+  assertRule("list-style:disc", "");
+  assertRule("list-style:circle", "");
+  assertRule("list-style:square", "");
+  assertRule("list-style:decimal", "");
+  assertRule("list-style:decimal-leading-zero", "");
+  assertRule("list-style:lower-roman", "");
+  assertRule("list-style:upper-roman", "");
+  assertRule("list-style:lower-greek", "");
+  assertRule("list-style:upper-greek", "");
+  assertRule("list-style:lower-latin", "");
+  assertRule("list-style:upper-latin", "");
+  assertRule("list-style:lower-alpha", "");
+  assertRule("list-style:upper-alpha", "");
+  assertRule("list-style:armenian", "");
+  assertRule("list-style:georgian", "");
+  assertRule("list-style:zero", "");
+  // ambiguous forms stay nothing
   assertRule("list-style:[square]", "");
   assertRule("list-style:$x", "");
   assertRule("list-style:inherit", "");
   assertRule("list-style:initial", "");
   assertRule("list-style:unset", "");
   assertRule("list-style:revert", "");
+  assertRule("list-style:revert-layer", "");
 });
 
 describe("letter-spacing (letter-spacing / lsp)", () => {

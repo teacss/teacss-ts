@@ -21,22 +21,16 @@ export const typography: Rule<Theme>[] = [
   [/^(?:line-clamp|line-c):none$/, () => ({ "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" })],
   [/^(?:line-clamp|line-c):(\d+|\[.+?\]|\$[\w-]+)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
 
-  // ── list-style: `list-style-position` & `list-style-type` share the overloaded `list-style:` abbrev (like `decoration:`):
-  //   static keywords dispatch by value — `inside`/`outside` → list-style-position; counter-styles/`none` → list-style-type;
-  //   each longhand keeps its full `list-style-*:` prefix (for `[…]`/`$var`/global/none);
-  //   the `list-style:` dynamic tail emits the CSS `list-style` shorthand for `[…]`/`$var`/global.
-  //   `list-style-image` is NOT part of the overload — it uses its own `list-image:` abbrev.
-  // list-style-position — full + shared abbrev. W3C `inside | outside`.
-  ...makeStaticRules(["list-style-position", "list-style"], constants.listStylePositionValues),
+  // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
+  //   `list-style-image` uses its own `list-image:` abbrev. Set position / type / image via their explicit prefixes.
+  // list-style-position — W3C `inside | outside`.
+  ...makeStaticRules("list-style-position", constants.listStylePositionValues),
   [/^list-style-position:(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
-  // list-style-type — full + shared abbrev. W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
-  ...makeStaticRules(["list-style-type", "list-style"], constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
+  // list-style-type — W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
+  ...makeStaticRules("list-style-type", constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — full + `list-image:` abbrev. W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
   [/^(?:list-style-image|list-image):(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
-  // `list-style:` is the overloaded abbrev (position/type) — it dispatches ONLY the static keywords above.
-  // `[…]`/`$var`/globals are ambiguous (position? type? image?) → emit nothing; use the full
-  // `list-style-position:` / `list-style-type:` / `list-style-image:` (resp. `list-image:`) prefixes.
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:` (full) + `lsp:` (abbrev). W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.

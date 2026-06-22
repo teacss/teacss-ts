@@ -471,21 +471,22 @@
 | `line-clamp:none` | `-webkit-line-clamp: unset; overflow: visible; display: block; -webkit-box-orient: horizontal` | `none` 复位截断 |
 | `line-clamp:[5]` / `line-c:$n` | `-webkit-line-clamp: 5` / `$n`(+box 组) | 任意值 / css-var |
 
-### `list-style-position:` / `list-style:` → `list-style-position`
+### `list-style-position:` → `list-style-position`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `list-style:inside` / `list-style:outside` | `list-style-position: <值>` | W3C `inside \| outside`;`list-style:` 是重载缩写,按静态关键字分派到 position |
-| `list-style-position:[…]` / `$x` / 全局 | `list-style-position: <值>` | 全称前缀接任意值/css-var/全局(`list-style:` 重载不处理这些歧义形态) |
+| `list-style-position:inside` / `outside` | `list-style-position: <值>` | W3C `inside \| outside` |
+| `list-style-position:[…]` / `$x` / 全局 | `list-style-position: <值>` | 任意值/css-var/全局兜底 |
 
-### `list-style-type:` / `list-style:` → `list-style-type`
+> 无 `list-style:` 缩写(v00.01:取消按值分派的重载前缀);position 用 `list-style-position:`、type 用 `list-style-type:`、image 用 `list-image:`。
+
+### `list-style-type:` → `list-style-type`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `list-style:disc` / `circle` / `square` / `decimal` / `lower-roman` / … | `list-style-type: <值>` | counter-style 关键字;`list-style:` 重载按值分派到 type |
-| `list-style:zero` | `list-style-type: decimal-leading-zero` | `zero` 别名 |
-| `list-style:none` | `list-style-type: none` | `none` → type |
-| `list-style-type:[…]` / `$x` / `none` / 全局 | `list-style-type: <值>` | 全称前缀接任意值/css-var/none/全局 |
+| `list-style-type:disc` / `circle` / `square` / `decimal` / `lower-roman` / … | `list-style-type: <值>` | counter-style 关键字(全 17 个) |
+| `list-style-type:zero` | `list-style-type: decimal-leading-zero` | `zero` 别名 |
+| `list-style-type:[…]` / `$x` / `none` / 全局 | `list-style-type: <值>` | 任意值/css-var/none/全局兜底 |
 
 ### `letter-spacing:` / `lsp:` → `letter-spacing`
 
