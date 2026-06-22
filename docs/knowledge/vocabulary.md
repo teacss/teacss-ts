@@ -5,7 +5,7 @@
 - 语法以 v00 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 每节列**代表性示例**(关键枚举、任意值 `[]`、`$var`、以及重载/scale/歧义等行为),不穷举所有值;完整逐值枚举见 Storybook 画廊。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`divide-x:` / `shadow:` 等仍待拆分的重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`shadow:` 等仍待拆分的重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ## 目录
@@ -953,29 +953,26 @@
 
 颜色共用颜色语法,详见 ## Colors。
 
-### `divide-x:` / `divide-y:`(+ `divide-x-width:`)→ `divide-width`
+### `divide-x` / `divide-y` / `divide-x-width:` → `divide-width`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `divide-x` / `divide-y` | `> :not(:last-child)` 轴内边 `border-*-width: 1px` | 裸 = 子元素之间 1px |
-| `divide-x:2` / `divide-y:1` | 轴边 `border-left/right-width` / `border-top/bottom-width` | 重载:数字 → 轴宽度(`0`→`0px`) |
-| `divide-x-width:[3px]` / `$x` / `inherit` | 轴边 `border-*-width` | 轴宽度显式兜底(px / 任意值 / `$var` / 全局) |
+| `divide-x-width:2` / `[3px]` / `$x` / `inherit` | 轴边 `border-left/right-width`(`y` → top/bottom) | px / 任意值 / `$var` / 全局(`0`→`0px`) |
 
-`divide-x:$x` / `[3px]` / `inherit` 歧义不分派,须用 `divide-x-width:` / `divide-color:` / `divide-style:`。
+`divide-x:` 单值不再分派(v00.01),宽度走 `divide-x-width:`,颜色 / 线型走 `divide-color:` / `divide-style:`。
 
 ### `divide-style:` → `divide-style`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `divide-style:dashed` / `dotted` / `double` | 子元素 `> :not(:last-child)` `border-style: <值>`(全边) | 风格枚举(仅接受 `borderStyleValues` 内值) |
-| `divide-x:solid` / `divide-y:dashed` | 轴边 `border-*-style: <值>` | 经 `divide-x:`/`divide-y:` 重载只作用于轴边 |
 
 ### `divide-color:` → `divide-color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `divide-color:red-09` / `[#abc]` | 子元素 `> :not(:last-child)` `border-color: <色>`(全边) | 全边着色 |
-| `divide-x:red-09` / `divide-y:current` | 轴边 `border-*-color: <色>` | 经 `divide-x:`/`divide-y:` 重载只着轴边 |
+| `divide-color:red-09` / `current` / `[#abc]` / `$x` | 子元素 `> :not(:last-child)` `border-color: <色>`(全边) | 全边着色 |
 
 共用颜色语法,详见 ## Colors。
 

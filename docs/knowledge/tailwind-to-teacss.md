@@ -127,7 +127,7 @@
 | `border-solid` `border-dashed` `border-none` | `border-style:solid` `border-style:dashed` `border-style:none` |
 | `outline` `outline-2` `outline-hidden` | `outline` `outline-width:2` `outline-style:none` |
 | `outline-red-500` `outline-offset-2` `outline-dashed` | `outline-color:red-06` `outline-offset:2` `outline-style:dashed` |
-| `divide-x` `divide-y-2` `divide-red-500` `divide-dashed` | `divide-x:1` `divide-y:2` `divide:red-06` `divide:dashed`(rule 输出子选择器) |
+| `divide-x` `divide-y-2` `divide-red-500` `divide-dashed` | `divide-x` `divide-y-width:2` `divide-color:red-06` `divide-style:dashed`(rule 输出子选择器) |
 
 ## Effects
 

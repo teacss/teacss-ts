@@ -186,21 +186,17 @@ describe("outline-width / -offset / -color / -style longhands (--T-outline-style
   assertRule("outline-style:hidden", "");
 });
 
-describe("divide-x / divide-y: overloaded shorthand (width / style / color on axis edges)", () => {
+describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", () => {
   // bare → 1px between children
   assertRule("divide-x", ":where(.divide-x>:not(:last-child)){border-left-width:1px;border-right-width:1px;}");
   assertRule("divide-y", ":where(.divide-y>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
-  // definite width (bare number → px) on the axis edges
-  assertRule("divide-x:2", ":where(.divide-x\\:2>:not(:last-child)){border-left-width:2px;border-right-width:2px;}");
-  assertRule("divide-y:1", ":where(.divide-y\\:1>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
-  assertRule("divide-y:0", ":where(.divide-y\\:0>:not(:last-child)){border-top-width:0px;border-bottom-width:0px;}");
-  // definite style → axis-edge border-style
-  assertRule("divide-x:solid", ":where(.divide-x\\:solid>:not(:last-child)){border-left-style:solid;border-right-style:solid;}");
-  assertRule("divide-y:dashed", ":where(.divide-y\\:dashed>:not(:last-child)){border-top-style:dashed;border-bottom-style:dashed;}");
-  // definite color → axis-edge border-color
-  assertRule("divide-x:red", ":where(.divide-x\\:red>:not(:last-child)){border-left-color:red;border-right-color:red;}");
-  assertRule("divide-y:red-09", ":where(.divide-y\\:red-09>:not(:last-child)){border-top-color:var(--color-red-09);border-bottom-color:var(--color-red-09);}");
-  // ambiguous → nothing (use the escapes)
+  // the colon form no longer dispatches — use divide-(x|y)-width: / divide-color: / divide-style:
+  assertRule("divide-x:2", "");
+  assertRule("divide-y:1", "");
+  assertRule("divide-x:solid", "");
+  assertRule("divide-y:dashed", "");
+  assertRule("divide-x:red", "");
+  assertRule("divide-y:red-09", "");
   assertRule("divide-x:$x", "");
   assertRule("divide-x:[3px]", "");
   assertRule("divide-x:inherit", "");

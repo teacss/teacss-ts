@@ -1,7 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { applyColor, colorHandler, cornerMap, defineProperty, directionMap, h, isDefiniteColor, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
+import { applyColor, colorHandler, cornerMap, defineProperty, directionMap, h, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 // outline default-style mechanism: width-only utilities emit `outline-style: var(--T-outline-style, solid)`
@@ -31,10 +30,6 @@ const BORDER_DIRS = ["bs", "be", "is", "ie", "x", "y", "r", "l", "t", "b", "s", 
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerPattern = "(?:bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|ss|se|es|ee|x|y|r|l|t|b|s|e)?";
-
-// `divide-x:`/`divide-y:` still dispatch by value (width / style / color); `$x`/`[…]`/globals are
-// ambiguous → nothing (use divide-(x|y)-width: / divide-color: / divide-style:).
-const isAmbiguous = (v: string) => v[0] === "$" || v[0] === "[" || (globalKeywords as readonly string[]).includes(v);
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
 function borderWidthStyleVar(dir: string, value: string | number): CSSEntries {
@@ -159,11 +154,9 @@ export const borders: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["divide-(x|y)-width:<num>"] },
   ],
-  // bare `divide-x` / `divide-y` → 1px between children.
+  // bare `divide-x` / `divide-y` → 1px between children. No value overload (v00.01) — use
+  // divide-(x|y)-width: / divide-color: / divide-style: for width / color / style.
   [/^divide-([xy])$/, (([, axis]: string[], { symbols }: RuleContext<Theme>) => divideWidth(axis, "1px", symbols.selector)) as never, { autocomplete: ["divide-(x|y)"] }],
-  // overloaded `divide-x:`/`divide-y:` — definite width / style / color on the axis edges (mirrors border-<dir>:).
-  // Ambiguous ($x/[…]/globals) → nothing; use divide-(x|y)-width: / divide-color: / divide-style:.
-  [/^divide-([xy]):(.+)$/, (([, axis, v]: string[], ctx: RuleContext<Theme>) => divideShorthand(axis, v, ctx)) as never, { autocomplete: ["divide-(x|y):<num>", "divide-(x|y):(solid|dashed)", "divide-(x|y):$colors"] }],
 
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────
   // Mostly arbitrary-value territory: `[…]` (underscores → spaces) carries the multi-value forms.
@@ -182,28 +175,6 @@ const divideSides = (axis: string): string[] => (axis === "x" ? ["-left", "-righ
 /** divide width: set the inner axis edges' border-width on all but the last child. */
 function divideWidth(axis: string, v: string | number, selector: PropertyKey) {
   return { [selector]: notLastChildSelector, ...Object.fromEntries(divideSides(axis).map((side) => [`border${side}-width`, v])) };
-}
-
-/** `divide-x:`/`divide-y:` overloaded dispatch — definite width / style / color on the axis edges. */
-function divideShorthand(axis: string, v: string, ctx: RuleContext<Theme>) {
-  if (isAmbiguous(v)) return undefined;
-  let w = h.px(v);
-  if (w != null) {
-    if (w === "0") w = "0px";
-    return divideWidth(axis, w, ctx.symbols.selector);
-  }
-  if ((constants.borderStyleValues as readonly string[]).includes(v)) {
-    return { [ctx.symbols.selector]: notLastChildSelector, ...Object.fromEntries(divideSides(axis).map((side) => [`border${side}-style`, v])) };
-  }
-  if (isDefiniteColor(v, ctx.theme)) {
-    const out: Record<string, string> = {};
-    for (const side of divideSides(axis)) {
-      const r = applyColor(`border${side}-color`, v, ctx.theme);
-      if (r) Object.assign(out, r);
-    }
-    return Object.keys(out).length ? { [ctx.symbols.selector]: notLastChildSelector, ...out } : undefined;
-  }
-  return undefined;
 }
 
 // Apply a color to one-or-more border-direction color properties.
