@@ -17,8 +17,8 @@ export function TextsDemo() {
         <p className="text-color:red-06" style={{ ...frame, margin: 0 }}>red text</p>
       </DemoSection>
 
-      <DemoSection label="decoration:underline" note="Adds a decoration line.">
-        <p className="decoration:underline" style={{ ...frame, margin: 0 }}>underlined</p>
+      <DemoSection label="decoration-line:underline" note="Adds a decoration line.">
+        <p className="decoration-line:underline" style={{ ...frame, margin: 0 }}>underlined</p>
       </DemoSection>
 
       <DemoSection label="text-indent:8" note="Indents the first line.">

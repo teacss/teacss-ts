@@ -88,7 +88,7 @@
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
 | `text-red-500` `text-[#333]` | `text-color:red-06` `text-color:[#333]` |
 | `underline` `line-through` `no-underline` `overline` | 同名关键字 |
-| `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration:red-06` / `decoration:2` / `decoration:wavy` |
+| `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration-color:red-06` / `decoration-thickness:2` / `decoration-style:wavy` |
 | `underline-offset-4` | `underline-offset:4` |
 | `uppercase` `lowercase` `capitalize` `normal-case` | 同名关键字 |
 | `truncate` / `text-ellipsis` / `text-clip` | `truncate`(关键字,多声明) / `text-ellipsis` / `text-clip` |
