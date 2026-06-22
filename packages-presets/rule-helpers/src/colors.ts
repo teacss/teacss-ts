@@ -298,10 +298,11 @@ function parseHexColor(str: string): CSSColorValue | undefined {
   }
 }
 
+const cssColorKeywords: Record<string, number[]> = {
+  rebeccapurple: [102, 51, 153, 1],
+};
 function cssColorKeyword(str: string): CSSColorValue | undefined {
-  const color = {
-    rebeccapurple: [102, 51, 153, 1],
-  }[str];
+  const color = cssColorKeywords[str];
 
   if (color != null) {
     return {

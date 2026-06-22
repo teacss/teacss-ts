@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { colorToString, hex2rgba, parseCssColor } from "@teacss/rule-helpers";
+import { colorOpacityToString, colorToString, hex2rgba, isInterpolatedMethod, parseCssColor } from "@teacss/rule-helpers";
 
 describe("color utils", () => {
   it("convert hex to rgb", () => {
@@ -98,5 +98,32 @@ describe("color utils", () => {
     expect(fn("color(vary calc(0.1 / 5) calc(0.2 / 5) /calc(0.3 / 5))")).toEqual("color(vary calc(0.1 / 5) calc(0.2 / 5) / calc(0.3 / 5))");
     expect(fn("color(vary calc(0.1 / 5) calc(0.2 / 5)/ calc(0.3 / 5))")).toEqual("color(vary calc(0.1 / 5) calc(0.2 / 5) / calc(0.3 / 5))");
     expect(fn("color(vary calc(0.1 / 5) calc(0.2 / 5)/calc(0.3 / 5))")).toEqual("color(vary calc(0.1 / 5) calc(0.2 / 5) / calc(0.3 / 5))");
+  });
+
+  it("parses the rebeccapurple keyword", () => {
+    expect(parseCssColor("rebeccapurple")).toEqual({ type: "rgb", components: [102, 51, 153], alpha: 1 });
+    expect(parseCssColor("red")).toBeUndefined(); // named colors are detected elsewhere, not parsed here
+  });
+
+  it("normalizes opacity, treating alpha placeholders as 1", () => {
+    expect(colorOpacityToString({ type: "rgb", components: [0, 0, 0], alpha: undefined })).toBe(1);
+    expect(colorOpacityToString({ type: "rgb", components: [0, 0, 0], alpha: "%alpha" })).toBe(1);
+    expect(colorOpacityToString({ type: "rgb", components: [0, 0, 0], alpha: "0.5" })).toBe("0.5");
+    expect(colorOpacityToString({ type: "rgb", components: [0, 0, 0], alpha: 0.4 })).toBe(0.4);
+  });
+
+  it("overrides alpha and substitutes placeholders when serializing", () => {
+    expect(colorToString({ type: "rgb", components: [255, 0, 0], alpha: undefined }, "50%")).toBe("rgb(255 0 0 / 50%)");
+    // string passthrough replaces the <alpha-value> placeholder
+    expect(colorToString("rgb(0 0 0 / <alpha-value>)", "0.3")).toBe("rgb(0 0 0 / 0.3)");
+    expect(colorToString("rgb(0 0 0 / <alpha-value>)")).toBe("rgb(0 0 0 / 1)");
+  });
+
+  it("detects interpolation methods / color spaces", () => {
+    expect(isInterpolatedMethod("oklch")).toBe(true);
+    expect(isInterpolatedMethod("srgb")).toBe(true);
+    expect(isInterpolatedMethod("longer hue")).toBe(true);
+    expect(isInterpolatedMethod("nonsense")).toBe(false);
+    expect(isInterpolatedMethod()).toBe(false);
   });
 });

@@ -9,7 +9,7 @@ export function hasThemeFn(str: string) {
 }
 
 export function transformThemeFn(code: string, theme: Record<string, any>, throwOnMissing = true) {
-  const matches = Array.from(code.toString().matchAll(themeFnRE));
+  const matches = Array.from(code.matchAll(themeFnRE));
 
   if (!matches.length) return code;
 
