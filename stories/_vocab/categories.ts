@@ -214,7 +214,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "transform-origin", prefixes: ["transform-origin"], values: c.transformOriginValues },
     { property: "perspective", prefixes: ["perspective"], values: c.perspectiveValues },
     { property: "perspective-origin", prefixes: ["perspective-origin"], values: c.transformOriginValues },
-    { property: "backface-visibility", prefixes: ["backface-visibility", "backface-vis"], values: c.backfaceVisibilityValues },
+    { property: "backface-visibility", prefixes: ["backface-vis"], values: c.backfaceVisibilityValues },
   ],
 
   transitions: [

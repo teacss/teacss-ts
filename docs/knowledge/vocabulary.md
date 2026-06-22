@@ -1215,13 +1215,13 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `perspective-origin:center` | `perspective-origin: center` | placement 枚举 |
 | `perspective-origin:[50%_50%]` / `perspective-origin:$x` | `perspective-origin: 50% 50%` | 任意值 / css-var / 全局 |
 
-### `backface-visibility:` / `backface-vis:` → `backface-visibility`
+### `backface-vis:` → `backface-visibility`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `backface-vis:visible` / `hidden` | `backface-visibility: <值>` | W3C `visible \| hidden`;全称与缩写 `backface-vis:` 等价 |
-| `backface-visibility:[var(--b)]` | `backface-visibility: var(--b)` | 任意值 / 全局关键字兜底 |
-| `backface-vis:$x` | `backface-visibility: var(--x)` | css-var 简写 |
+| `backface-vis:visible` / `hidden` | `backface-vis: <值>` | W3C `visible \| hidden`;全称与缩写 `backface-vis:` 等价 |
+| `backface-vis:[var(--b)]` | `backface-vis: var(--b)` | 任意值 / 全局关键字兜底 |
+| `backface-vis:$x` | `backface-vis: var(--x)` | css-var 简写 |
 
 ## Transitions
 
