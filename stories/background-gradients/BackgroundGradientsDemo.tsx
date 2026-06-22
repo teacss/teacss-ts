@@ -5,12 +5,12 @@ const swatch = { width: 240, height: 72, borderRadius: 8, display: "grid", place
 export function BackgroundGradientsDemo() {
   return (
     <DemoCanvas title="Background Gradients" intro="linear, radial, and conic gradients composed from color-stop utilities.">
-      <DemoSection label="bg-linear:to-r bg-from:violet-06 bg-to:pink-06" note="Left-to-right linear gradient.">
-        <div className="bg-linear:to-r bg-from:violet-06 bg-to:pink-06" style={swatch}>linear</div>
+      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" note="Left-to-right linear gradient.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" style={swatch}>linear</div>
       </DemoSection>
 
-      <DemoSection label="bg-linear:to-r bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" note="Three-stop gradient with a via color.">
-        <div className="bg-linear:to-r bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>via</div>
+      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" note="Three-stop gradient with a via color.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>via</div>
       </DemoSection>
 
       <DemoSection label="bg-radial bg-from:violet-06 bg-to:indigo-09" note="Radial gradient from the center.">
