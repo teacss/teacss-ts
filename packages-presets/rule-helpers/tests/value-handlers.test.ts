@@ -1,0 +1,65 @@
+import { describe, expect, it } from "bun:test";
+import { h, valueHandlers as v } from "@teacss/rule-helpers";
+
+describe("value handlers (individual)", () => {
+  it("rem: number→rem, units kept, 0 special-cased", () => {
+    expect(v.rem("4")).toBe("1rem");
+    expect(v.rem("4px")).toBe("4px");
+    expect(v.rem("0")).toBe("0");
+    expect(v.rem("x")).toBeUndefined();
+  });
+
+  it("px: bare number→px, units kept", () => {
+    expect(v.px("4")).toBe("4px");
+    expect(v.px("2rem")).toBe("2rem");
+  });
+
+  it("number / percent / fraction", () => {
+    expect(v.number("3")).toBe(3);
+    expect(v.number("x")).toBeUndefined();
+    expect(v.percent("50")).toBe("50%");
+    expect(v.percent("50%")).toBe("50%");
+    expect(v.fraction("1/2")).toBe("50%");
+    expect(v.fraction("full")).toBe("100%");
+  });
+
+  it("bracket: arbitrary values, css vars, rejects non-brackets", () => {
+    expect(v.bracket("[10px]")).toBe("10px");
+    expect(v.bracket("[--foo]")).toBe("var(--foo)");
+    expect(v.bracket("nope")).toBeUndefined();
+  });
+
+  it("cssvar: $name with optional default", () => {
+    expect(v.cssvar("$foo")).toBe("var(--foo)");
+    expect(v.cssvar("$foo,red")).toBe("var(--foo, red)");
+    expect(v.cssvar("plain")).toBeUndefined();
+  });
+
+  it("time / degree with default units and 0 handling", () => {
+    expect(v.time("2s")).toBe("2s");
+    expect(v.time("200")).toBe("200ms");
+    expect(v.time("0")).toBe("0s");
+    expect(v.degree("45")).toBe("45deg");
+    expect(v.degree("1turn")).toBe("1turn");
+    expect(v.degree("0")).toBe("0");
+  });
+
+  it("keyword handlers", () => {
+    expect(v.global("inherit")).toBe("inherit");
+    expect(v.global("nope")).toBeUndefined();
+    expect(v.auto("a")).toBe("auto");
+    expect(v.none("none")).toBe("none");
+    expect(v.zero("zero")).toBe("0");
+    expect(v.position("top")).toBe("top");
+    expect(v.placement("top-left")).toBe("top-left");
+  });
+});
+
+describe("assembled handler `h` (chained)", () => {
+  it("tries each handler in chain order, first non-null wins", () => {
+    expect(h.bracket.rem("[10px]")).toBe("10px"); // bracket matches
+    expect(h.bracket.rem("4")).toBe("1rem"); // falls through to rem
+    expect(h.px.number("4")).toBe("4px");
+    expect(h.bracket.rem("nope")).toBeUndefined();
+  });
+});

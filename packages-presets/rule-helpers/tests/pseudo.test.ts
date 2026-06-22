@@ -65,3 +65,28 @@ describe("pseudo variant factories", () => {
     expect(typeof v.match).toBe("function");
   });
 });
+
+describe("pseudo variant factories (behavioral, fake ctx)", () => {
+  // Thanks to the joinSeparators seam, the only ctx a matcher reads is the
+  // separators list — so a tiny fake context drives real matching.
+  const ctx = { generator: { config: { separators: ["-", ":"] } } } as any;
+  const utils = {
+    getBracket,
+    h: { bracket: (s: string) => (s.startsWith("[") && s.endsWith("]") ? s.slice(1, -1) : undefined) },
+    variantGetBracket,
+  };
+
+  it("matches a base pseudo-class and strips it from the matcher", () => {
+    const [base] = createPseudoClassesAndElements(utils);
+    const r: any = base.match!("hover:c:red", ctx);
+    expect(r?.matcher).toBe("c:red");
+    expect(base.match!("notapseudo:x", ctx)).toBeUndefined();
+  });
+
+  it("matches a tagged pseudo (group-hover:)", () => {
+    const v = createTaggedPseudoClassMatcher("group", ".group", " ", utils);
+    const r: any = v.match!("group-hover:text", ctx);
+    expect(r?.matcher).toBe("text");
+    expect(v.match!("group-nope", ctx)).toBeUndefined();
+  });
+});

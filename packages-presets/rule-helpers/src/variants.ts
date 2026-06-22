@@ -1,13 +1,13 @@
 import type { Arrayable, VariantHandler, VariantHandlerContext, VariantObject } from "@teacss/core";
 import { escapeRegExp, toArray } from "@teacss/core";
-import { getBracket } from "./utilities";
+import { getBracket, joinSeparators } from "./utilities";
 
 export function variantMatcher<T extends object = object>(name: string, handler: Arrayable<(input: VariantHandlerContext) => Record<string, any>>, options: Omit<VariantObject<T>, "match"> = {}): VariantObject<T> {
   let re: RegExp;
   return {
     name,
     match(input, ctx) {
-      if (!re) re = new RegExp(`^${escapeRegExp(name)}(?:${ctx.generator.config.separators.join("|")})`);
+      if (!re) re = new RegExp(`^${escapeRegExp(name)}(?:${joinSeparators(ctx.generator.config.separators)})`);
 
       const match = input.match(re);
       if (match) {
@@ -33,7 +33,7 @@ export function variantParentMatcher<T extends object = object>(name: string, pa
   return {
     name,
     match(input, ctx) {
-      if (!re) re = new RegExp(`^${escapeRegExp(name)}(?:${ctx.generator.config.separators.join("|")})`);
+      if (!re) re = new RegExp(`^${escapeRegExp(name)}(?:${joinSeparators(ctx.generator.config.separators)})`);
 
       const match = input.match(re);
       if (match) {

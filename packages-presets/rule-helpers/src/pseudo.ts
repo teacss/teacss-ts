@@ -1,6 +1,7 @@
 import type { VariantObject } from "@teacss/core";
 import { escapeRegExp, escapeSelector } from "@teacss/core";
 import type { getBracket } from "./utilities";
+import { joinSeparators } from "./utilities";
 import type { variantGetBracket } from "./variants";
 
 const PseudoPlaceholder = "__pseudo_placeholder__";
@@ -186,10 +187,10 @@ export function createTaggedPseudoClassMatcher<T extends object = object>(tag: s
     name: `pseudo:${tag}`,
     match(input, ctx) {
       if (!(splitRE && pseudoRE && pseudoColonRE)) {
-        splitRE = new RegExp(`(?:${ctx.generator.config.separators.join("|")})`);
-        pseudoRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesStr}))(?:(/[\\w-]+))?(?:${ctx.generator.config.separators.join("|")})`);
-        pseudoColonRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesColonStr}))(?:(/[\\w-]+))?(?:${ctx.generator.config.separators.filter((x) => x !== "-").join("|")})`);
-        pseudoVarRE = new RegExp(`^${tag}-(?:(${PseudoClassFunctionsStr})-)?\\[(.+)\\](?:(/[\\w-]+))?(?:${ctx.generator.config.separators.filter((x) => x !== "-").join("|")})`);
+        splitRE = new RegExp(`(?:${joinSeparators(ctx.generator.config.separators)})`);
+        pseudoRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesStr}))(?:(/[\\w-]+))?(?:${joinSeparators(ctx.generator.config.separators)})`);
+        pseudoColonRE = new RegExp(`^${tag}-(?:(?:(${PseudoClassFunctionsStr})-)?(${PseudoClassesColonStr}))(?:(/[\\w-]+))?(?:${joinSeparators(ctx.generator.config.separators, true)})`);
+        pseudoVarRE = new RegExp(`^${tag}-(?:(${PseudoClassFunctionsStr})-)?\\[(.+)\\](?:(/[\\w-]+))?(?:${joinSeparators(ctx.generator.config.separators, true)})`);
       }
 
       if (!input.startsWith(tag)) return;
@@ -224,8 +225,8 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
       name: "pseudo",
       match(input, ctx) {
         if (!(PseudoClassesAndElementsRE && PseudoClassesAndElementsColonRE)) {
-          PseudoClassesAndElementsRE = new RegExp(`^(${PseudoClassesAndElementsStr})(?:-(\\d+|\\[(\\w|[+-.])+\\]))?(?:${ctx.generator.config.separators.join("|")})`);
-          PseudoClassesAndElementsColonRE = new RegExp(`^(${PseudoClassesAndElementsColonStr})(?:${ctx.generator.config.separators.filter((x) => x !== "-").join("|")})`);
+          PseudoClassesAndElementsRE = new RegExp(`^(${PseudoClassesAndElementsStr})(?:-(\\d+|\\[(\\w|[+-.])+\\]))?(?:${joinSeparators(ctx.generator.config.separators)})`);
+          PseudoClassesAndElementsColonRE = new RegExp(`^(${PseudoClassesAndElementsColonStr})(?:${joinSeparators(ctx.generator.config.separators, true)})`);
         }
 
         const match = input.match(PseudoClassesAndElementsRE) || input.match(PseudoClassesAndElementsColonRE);
@@ -279,7 +280,7 @@ export function createPseudoClassesAndElements<T extends object = object>(utils:
       name: "pseudo:multi",
       match(input, ctx) {
         if (!PseudoClassesMultiRE) {
-          PseudoClassesMultiRE = new RegExp(`^(${PseudoClassesMultiStr})(?:${ctx.generator.config.separators.join("|")})`);
+          PseudoClassesMultiRE = new RegExp(`^(${PseudoClassesMultiStr})(?:${joinSeparators(ctx.generator.config.separators)})`);
         }
 
         const match = input.match(PseudoClassesMultiRE);
@@ -311,9 +312,9 @@ export function createPseudoClassFunctions<T extends object = object>(utils: Pse
   return {
     match(input, ctx) {
       if (!(PseudoClassFunctionsRE && PseudoClassColonFunctionsRE)) {
-        PseudoClassFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesStr})(?:${ctx.generator.config.separators.join("|")})`);
-        PseudoClassColonFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesColonStr})(?:${ctx.generator.config.separators.filter((x) => x !== "-").join("|")})`);
-        PseudoClassVarFunctionRE = new RegExp(`^(${PseudoClassFunctionsStr})-(\\[.+\\])(?:${ctx.generator.config.separators.filter((x) => x !== "-").join("|")})`);
+        PseudoClassFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesStr})(?:${joinSeparators(ctx.generator.config.separators)})`);
+        PseudoClassColonFunctionsRE = new RegExp(`^(${PseudoClassFunctionsStr})-(${PseudoClassesColonStr})(?:${joinSeparators(ctx.generator.config.separators, true)})`);
+        PseudoClassVarFunctionRE = new RegExp(`^(${PseudoClassFunctionsStr})-(\\[.+\\])(?:${joinSeparators(ctx.generator.config.separators, true)})`);
       }
 
       const match = input.match(PseudoClassFunctionsRE) || input.match(PseudoClassColonFunctionsRE) || input.match(PseudoClassVarFunctionRE);

@@ -1,5 +1,14 @@
 import { isString } from "@teacss/core";
 
+/**
+ * Build the regex alternation fragment for a config's token separators, e.g.
+ * `["-", ":"] -> "-|:"`. Pass `excludeDash` for matchers that must not treat `-`
+ * as a separator. Pure (no generator context) so it can be unit-tested directly.
+ */
+export function joinSeparators(separators: string[], excludeDash = false): string {
+  return (excludeDash ? separators.filter((s) => s !== "-") : separators).join("|");
+}
+
 export function getBracket(str: string, open: string, close: string) {
   if (str === "") return;
 
