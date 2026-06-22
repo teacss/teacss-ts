@@ -5136,74 +5136,6 @@
       {
         "class": "flex-basis:9c",
         "css": "flex-basis:var(--container-9c);"
-      },
-      {
-        "class": "basis:auto",
-        "css": "flex-basis:auto;"
-      },
-      {
-        "class": "basis:full",
-        "css": "flex-basis:100%;"
-      },
-      {
-        "class": "basis:content",
-        "css": "flex-basis:content;"
-      },
-      {
-        "class": "basis:min",
-        "css": "flex-basis:min-content;"
-      },
-      {
-        "class": "basis:max",
-        "css": "flex-basis:max-content;"
-      },
-      {
-        "class": "basis:fit",
-        "css": "flex-basis:fit-content;"
-      },
-      {
-        "class": "basis:stretch",
-        "css": "flex-basis:stretch;"
-      },
-      {
-        "class": "basis:px",
-        "css": "flex-basis:1px;"
-      },
-      {
-        "class": "basis:1c",
-        "css": "flex-basis:var(--container-1c);"
-      },
-      {
-        "class": "basis:2c",
-        "css": "flex-basis:var(--container-2c);"
-      },
-      {
-        "class": "basis:3c",
-        "css": "flex-basis:var(--container-3c);"
-      },
-      {
-        "class": "basis:4c",
-        "css": "flex-basis:var(--container-4c);"
-      },
-      {
-        "class": "basis:5c",
-        "css": "flex-basis:var(--container-5c);"
-      },
-      {
-        "class": "basis:6c",
-        "css": "flex-basis:var(--container-6c);"
-      },
-      {
-        "class": "basis:7c",
-        "css": "flex-basis:var(--container-7c);"
-      },
-      {
-        "class": "basis:8c",
-        "css": "flex-basis:var(--container-8c);"
-      },
-      {
-        "class": "basis:9c",
-        "css": "flex-basis:var(--container-9c);"
       }
     ],
     "flex-grow": [
@@ -5213,14 +5145,6 @@
       },
       {
         "class": "flex-grow:1",
-        "css": "flex-grow:1;"
-      },
-      {
-        "class": "grow:0",
-        "css": "flex-grow:0;"
-      },
-      {
-        "class": "grow:1",
         "css": "flex-grow:1;"
       }
     ],
@@ -5235,18 +5159,6 @@
       },
       {
         "class": "flex-shrink:none",
-        "css": "flex-shrink:0;"
-      },
-      {
-        "class": "shrink:0",
-        "css": "flex-shrink:0;"
-      },
-      {
-        "class": "shrink:1",
-        "css": "flex-shrink:1;"
-      },
-      {
-        "class": "shrink:none",
         "css": "flex-shrink:0;"
       }
     ],
@@ -5524,46 +5436,6 @@
       {
         "class": "grid-auto-flow:unset",
         "css": "grid-auto-flow:unset;"
-      },
-      {
-        "class": "auto-flow:row",
-        "css": "grid-auto-flow:row;"
-      },
-      {
-        "class": "auto-flow:column",
-        "css": "grid-auto-flow:column;"
-      },
-      {
-        "class": "auto-flow:dense",
-        "css": "grid-auto-flow:dense;"
-      },
-      {
-        "class": "auto-flow:row-dense",
-        "css": "grid-auto-flow:row dense;"
-      },
-      {
-        "class": "auto-flow:column-dense",
-        "css": "grid-auto-flow:column dense;"
-      },
-      {
-        "class": "auto-flow:inherit",
-        "css": "grid-auto-flow:inherit;"
-      },
-      {
-        "class": "auto-flow:initial",
-        "css": "grid-auto-flow:initial;"
-      },
-      {
-        "class": "auto-flow:revert",
-        "css": "grid-auto-flow:revert;"
-      },
-      {
-        "class": "auto-flow:revert-layer",
-        "css": "grid-auto-flow:revert-layer;"
-      },
-      {
-        "class": "auto-flow:unset",
-        "css": "grid-auto-flow:unset;"
       }
     ],
     "grid-auto": [
@@ -5584,22 +5456,6 @@
         "css": "grid-auto-columns:minmax(0,1fr);"
       },
       {
-        "class": "auto-columns:auto",
-        "css": "grid-auto-columns:auto;"
-      },
-      {
-        "class": "auto-columns:min",
-        "css": "grid-auto-columns:min-content;"
-      },
-      {
-        "class": "auto-columns:max",
-        "css": "grid-auto-columns:max-content;"
-      },
-      {
-        "class": "auto-columns:fr",
-        "css": "grid-auto-columns:minmax(0,1fr);"
-      },
-      {
         "class": "grid-auto-rows:auto",
         "css": "grid-auto-rows:auto;"
       },
@@ -5613,22 +5469,6 @@
       },
       {
         "class": "grid-auto-rows:fr",
-        "css": "grid-auto-rows:minmax(0,1fr);"
-      },
-      {
-        "class": "auto-rows:auto",
-        "css": "grid-auto-rows:auto;"
-      },
-      {
-        "class": "auto-rows:min",
-        "css": "grid-auto-rows:min-content;"
-      },
-      {
-        "class": "auto-rows:max",
-        "css": "grid-auto-rows:max-content;"
-      },
-      {
-        "class": "auto-rows:fr",
         "css": "grid-auto-rows:minmax(0,1fr);"
       }
     ],
@@ -5692,66 +5532,6 @@
       {
         "class": "justify-content:unset",
         "css": "justify-content:unset;"
-      },
-      {
-        "class": "justify-c:center",
-        "css": "justify-content:center;"
-      },
-      {
-        "class": "justify-c:center-safe",
-        "css": "justify-content:safe center;"
-      },
-      {
-        "class": "justify-c:start",
-        "css": "justify-content:flex-start;"
-      },
-      {
-        "class": "justify-c:end",
-        "css": "justify-content:flex-end;"
-      },
-      {
-        "class": "justify-c:end-safe",
-        "css": "justify-content:safe flex-end;"
-      },
-      {
-        "class": "justify-c:normal",
-        "css": "justify-content:normal;"
-      },
-      {
-        "class": "justify-c:between",
-        "css": "justify-content:space-between;"
-      },
-      {
-        "class": "justify-c:around",
-        "css": "justify-content:space-around;"
-      },
-      {
-        "class": "justify-c:evenly",
-        "css": "justify-content:space-evenly;"
-      },
-      {
-        "class": "justify-c:stretch",
-        "css": "justify-content:stretch;"
-      },
-      {
-        "class": "justify-c:inherit",
-        "css": "justify-content:inherit;"
-      },
-      {
-        "class": "justify-c:initial",
-        "css": "justify-content:initial;"
-      },
-      {
-        "class": "justify-c:revert",
-        "css": "justify-content:revert;"
-      },
-      {
-        "class": "justify-c:revert-layer",
-        "css": "justify-content:revert-layer;"
-      },
-      {
-        "class": "justify-c:unset",
-        "css": "justify-content:unset;"
       }
     ],
     "justify-items": [
@@ -5802,54 +5582,6 @@
       {
         "class": "justify-items:unset",
         "css": "justify-items:unset;"
-      },
-      {
-        "class": "justify-i:center",
-        "css": "justify-items:center;"
-      },
-      {
-        "class": "justify-i:center-safe",
-        "css": "justify-items:safe center;"
-      },
-      {
-        "class": "justify-i:start",
-        "css": "justify-items:start;"
-      },
-      {
-        "class": "justify-i:end",
-        "css": "justify-items:end;"
-      },
-      {
-        "class": "justify-i:end-safe",
-        "css": "justify-items:safe end;"
-      },
-      {
-        "class": "justify-i:normal",
-        "css": "justify-items:normal;"
-      },
-      {
-        "class": "justify-i:stretch",
-        "css": "justify-items:stretch;"
-      },
-      {
-        "class": "justify-i:inherit",
-        "css": "justify-items:inherit;"
-      },
-      {
-        "class": "justify-i:initial",
-        "css": "justify-items:initial;"
-      },
-      {
-        "class": "justify-i:revert",
-        "css": "justify-items:revert;"
-      },
-      {
-        "class": "justify-i:revert-layer",
-        "css": "justify-items:revert-layer;"
-      },
-      {
-        "class": "justify-i:unset",
-        "css": "justify-items:unset;"
       }
     ],
     "justify-self": [
@@ -5899,54 +5631,6 @@
       },
       {
         "class": "justify-self:unset",
-        "css": "justify-self:unset;"
-      },
-      {
-        "class": "justify-s:auto",
-        "css": "justify-self:auto;"
-      },
-      {
-        "class": "justify-s:center",
-        "css": "justify-self:center;"
-      },
-      {
-        "class": "justify-s:center-safe",
-        "css": "justify-self:safe center;"
-      },
-      {
-        "class": "justify-s:start",
-        "css": "justify-self:start;"
-      },
-      {
-        "class": "justify-s:end",
-        "css": "justify-self:end;"
-      },
-      {
-        "class": "justify-s:end-safe",
-        "css": "justify-self:safe end;"
-      },
-      {
-        "class": "justify-s:stretch",
-        "css": "justify-self:stretch;"
-      },
-      {
-        "class": "justify-s:inherit",
-        "css": "justify-self:inherit;"
-      },
-      {
-        "class": "justify-s:initial",
-        "css": "justify-self:initial;"
-      },
-      {
-        "class": "justify-s:revert",
-        "css": "justify-self:revert;"
-      },
-      {
-        "class": "justify-s:revert-layer",
-        "css": "justify-self:revert-layer;"
-      },
-      {
-        "class": "justify-s:unset",
         "css": "justify-self:unset;"
       }
     ],
@@ -6006,62 +5690,6 @@
       {
         "class": "align-content:unset",
         "css": "align-content:unset;"
-      },
-      {
-        "class": "align-c:center",
-        "css": "align-content:center;"
-      },
-      {
-        "class": "align-c:start",
-        "css": "align-content:flex-start;"
-      },
-      {
-        "class": "align-c:end",
-        "css": "align-content:flex-end;"
-      },
-      {
-        "class": "align-c:normal",
-        "css": "align-content:normal;"
-      },
-      {
-        "class": "align-c:between",
-        "css": "align-content:space-between;"
-      },
-      {
-        "class": "align-c:around",
-        "css": "align-content:space-around;"
-      },
-      {
-        "class": "align-c:evenly",
-        "css": "align-content:space-evenly;"
-      },
-      {
-        "class": "align-c:baseline",
-        "css": "align-content:baseline;"
-      },
-      {
-        "class": "align-c:stretch",
-        "css": "align-content:stretch;"
-      },
-      {
-        "class": "align-c:inherit",
-        "css": "align-content:inherit;"
-      },
-      {
-        "class": "align-c:initial",
-        "css": "align-content:initial;"
-      },
-      {
-        "class": "align-c:revert",
-        "css": "align-content:revert;"
-      },
-      {
-        "class": "align-c:revert-layer",
-        "css": "align-content:revert-layer;"
-      },
-      {
-        "class": "align-c:unset",
-        "css": "align-content:unset;"
       }
     ],
     "align-items": [
@@ -6115,58 +5743,6 @@
       },
       {
         "class": "align-items:unset",
-        "css": "align-items:unset;"
-      },
-      {
-        "class": "align-i:center",
-        "css": "align-items:center;"
-      },
-      {
-        "class": "align-i:center-safe",
-        "css": "align-items:safe center;"
-      },
-      {
-        "class": "align-i:start",
-        "css": "align-items:flex-start;"
-      },
-      {
-        "class": "align-i:end",
-        "css": "align-items:flex-end;"
-      },
-      {
-        "class": "align-i:end-safe",
-        "css": "align-items:safe flex-end;"
-      },
-      {
-        "class": "align-i:baseline",
-        "css": "align-items:baseline;"
-      },
-      {
-        "class": "align-i:baseline-last",
-        "css": "align-items:last baseline;"
-      },
-      {
-        "class": "align-i:stretch",
-        "css": "align-items:stretch;"
-      },
-      {
-        "class": "align-i:inherit",
-        "css": "align-items:inherit;"
-      },
-      {
-        "class": "align-i:initial",
-        "css": "align-items:initial;"
-      },
-      {
-        "class": "align-i:revert",
-        "css": "align-items:revert;"
-      },
-      {
-        "class": "align-i:revert-layer",
-        "css": "align-items:revert-layer;"
-      },
-      {
-        "class": "align-i:unset",
         "css": "align-items:unset;"
       }
     ],
@@ -6226,62 +5802,6 @@
       {
         "class": "align-self:unset",
         "css": "align-self:unset;"
-      },
-      {
-        "class": "align-s:auto",
-        "css": "align-self:auto;"
-      },
-      {
-        "class": "align-s:center",
-        "css": "align-self:center;"
-      },
-      {
-        "class": "align-s:center-safe",
-        "css": "align-self:safe center;"
-      },
-      {
-        "class": "align-s:start",
-        "css": "align-self:flex-start;"
-      },
-      {
-        "class": "align-s:end",
-        "css": "align-self:flex-end;"
-      },
-      {
-        "class": "align-s:end-safe",
-        "css": "align-self:safe flex-end;"
-      },
-      {
-        "class": "align-s:baseline",
-        "css": "align-self:baseline;"
-      },
-      {
-        "class": "align-s:baseline-last",
-        "css": "align-self:last baseline;"
-      },
-      {
-        "class": "align-s:stretch",
-        "css": "align-self:stretch;"
-      },
-      {
-        "class": "align-s:inherit",
-        "css": "align-self:inherit;"
-      },
-      {
-        "class": "align-s:initial",
-        "css": "align-self:initial;"
-      },
-      {
-        "class": "align-s:revert",
-        "css": "align-self:revert;"
-      },
-      {
-        "class": "align-s:revert-layer",
-        "css": "align-self:revert-layer;"
-      },
-      {
-        "class": "align-s:unset",
-        "css": "align-self:unset;"
       }
     ],
     "place-content": [
@@ -6340,62 +5860,6 @@
       {
         "class": "place-content:unset",
         "css": "place-content:unset;"
-      },
-      {
-        "class": "place-c:center",
-        "css": "place-content:center;"
-      },
-      {
-        "class": "place-c:center-safe",
-        "css": "place-content:safe center;"
-      },
-      {
-        "class": "place-c:start",
-        "css": "place-content:start;"
-      },
-      {
-        "class": "place-c:end",
-        "css": "place-content:end;"
-      },
-      {
-        "class": "place-c:end-safe",
-        "css": "place-content:safe end;"
-      },
-      {
-        "class": "place-c:between",
-        "css": "place-content:space-between;"
-      },
-      {
-        "class": "place-c:around",
-        "css": "place-content:space-around;"
-      },
-      {
-        "class": "place-c:evenly",
-        "css": "place-content:space-evenly;"
-      },
-      {
-        "class": "place-c:stretch",
-        "css": "place-content:stretch;"
-      },
-      {
-        "class": "place-c:inherit",
-        "css": "place-content:inherit;"
-      },
-      {
-        "class": "place-c:initial",
-        "css": "place-content:initial;"
-      },
-      {
-        "class": "place-c:revert",
-        "css": "place-content:revert;"
-      },
-      {
-        "class": "place-c:revert-layer",
-        "css": "place-content:revert-layer;"
-      },
-      {
-        "class": "place-c:unset",
-        "css": "place-content:unset;"
       }
     ],
     "place-items": [
@@ -6446,54 +5910,6 @@
       {
         "class": "place-items:unset",
         "css": "place-items:unset;"
-      },
-      {
-        "class": "place-i:center",
-        "css": "place-items:center;"
-      },
-      {
-        "class": "place-i:center-safe",
-        "css": "place-items:safe center;"
-      },
-      {
-        "class": "place-i:start",
-        "css": "place-items:start;"
-      },
-      {
-        "class": "place-i:end",
-        "css": "place-items:end;"
-      },
-      {
-        "class": "place-i:end-safe",
-        "css": "place-items:safe end;"
-      },
-      {
-        "class": "place-i:baseline",
-        "css": "place-items:baseline;"
-      },
-      {
-        "class": "place-i:stretch",
-        "css": "place-items:stretch;"
-      },
-      {
-        "class": "place-i:inherit",
-        "css": "place-items:inherit;"
-      },
-      {
-        "class": "place-i:initial",
-        "css": "place-items:initial;"
-      },
-      {
-        "class": "place-i:revert",
-        "css": "place-items:revert;"
-      },
-      {
-        "class": "place-i:revert-layer",
-        "css": "place-items:revert-layer;"
-      },
-      {
-        "class": "place-i:unset",
-        "css": "place-items:unset;"
       }
     ],
     "place-self": [
@@ -6543,54 +5959,6 @@
       },
       {
         "class": "place-self:unset",
-        "css": "place-self:unset;"
-      },
-      {
-        "class": "place-s:auto",
-        "css": "place-self:auto;"
-      },
-      {
-        "class": "place-s:center",
-        "css": "place-self:center;"
-      },
-      {
-        "class": "place-s:center-safe",
-        "css": "place-self:safe center;"
-      },
-      {
-        "class": "place-s:start",
-        "css": "place-self:start;"
-      },
-      {
-        "class": "place-s:end",
-        "css": "place-self:end;"
-      },
-      {
-        "class": "place-s:end-safe",
-        "css": "place-self:safe end;"
-      },
-      {
-        "class": "place-s:stretch",
-        "css": "place-self:stretch;"
-      },
-      {
-        "class": "place-s:inherit",
-        "css": "place-self:inherit;"
-      },
-      {
-        "class": "place-s:initial",
-        "css": "place-self:initial;"
-      },
-      {
-        "class": "place-s:revert",
-        "css": "place-self:revert;"
-      },
-      {
-        "class": "place-s:revert-layer",
-        "css": "place-self:revert-layer;"
-      },
-      {
-        "class": "place-s:unset",
         "css": "place-self:unset;"
       }
     ]
