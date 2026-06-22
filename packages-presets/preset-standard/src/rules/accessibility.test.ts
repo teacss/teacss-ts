@@ -13,8 +13,8 @@ describe("forced-color-adjust", () => {
 });
 
 describe("screen reader", () => {
-  assertRule("screen-reader:only", ".screen-reader\\:only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}");
-  assertRule("screen-reader:visible", ".screen-reader\\:visible{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;}");
+  assertRule("screen-reader:only", "");
+  assertRule("screen-reader:visible", "");
   assertRule("sr:only", ".sr\\:only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;}");
   assertRule("sr:visible", ".sr\\:visible{position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;}");
   // trailing `!` → !important on every declaration in the group

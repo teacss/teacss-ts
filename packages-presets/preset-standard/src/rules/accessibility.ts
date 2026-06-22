@@ -5,7 +5,7 @@ import type { Theme } from "../types";
 
 export const accessibility: Rule<Theme>[] = [
   ...makeStaticRules("forced-color-adjust", constants.forcedColorAdjustValues),
-  ...makeStaticRules(["screen-reader", "sr"], constants.screenReadersValues, {
+  ...makeStaticRules("sr", constants.screenReadersValues, {
     valueMap: {
       only: {
         position: "absolute",
