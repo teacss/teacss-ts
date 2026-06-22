@@ -5,16 +5,16 @@ const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff", padding: 8
 export function TextsDemo() {
   return (
     <DemoCanvas title="Text" intro="text alignment, transform, color, decoration, and indent utilities.">
-      <DemoSection label="text:center" note="Centers inline text.">
-        <p className="text:center" style={{ ...frame, margin: 0 }}>centered</p>
+      <DemoSection label="text-align:center" note="Centers inline text.">
+        <p className="text-align:center" style={{ ...frame, margin: 0 }}>centered</p>
       </DemoSection>
 
-      <DemoSection label="text:uppercase" note="Uppercases text.">
-        <p className="text:uppercase" style={{ ...frame, margin: 0 }}>uppercase me</p>
+      <DemoSection label="text-transform:uppercase" note="Uppercases text.">
+        <p className="text-transform:uppercase" style={{ ...frame, margin: 0 }}>uppercase me</p>
       </DemoSection>
 
-      <DemoSection label="text:red-06" note="Sets text color from the palette.">
-        <p className="text:red-06" style={{ ...frame, margin: 0 }}>red text</p>
+      <DemoSection label="text-color:red-06" note="Sets text color from the palette.">
+        <p className="text-color:red-06" style={{ ...frame, margin: 0 }}>red text</p>
       </DemoSection>
 
       <DemoSection label="decoration:underline" note="Adds a decoration line.">

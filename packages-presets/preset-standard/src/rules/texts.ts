@@ -21,31 +21,28 @@ const decorationColor = colorHandler("text-decoration-color");
  * `decoration:` / `decoration-{line,style,color,thickness}:` abbreviations.
  */
 export const texts: Rule<Theme>[] = [
-  // ── text: align / transform / wrap / overflow / orientation ──────────────
-  // text-align: `text-align:` (full) + `text:` (abbrev). The full prefix also takes globals/arbitrary.
-  ...makeStaticRules(["text-align", "text"], constants.textAlignValues),
+  // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
+  // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
+  ...makeStaticRules("text-align", constants.textAlignValues),
   [/^text-align:(.+)$/, ([, s]) => ({ "text-align": h.bracket.cssvar.global(s) }), { autocomplete: "text-align:[]" }],
   // text-align-last: W3C `auto | start | end | left | right | center | justify`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("text-align-last", constants.textAlignLastValues),
   [/^text-align-last:(.+)$/, ([, s]) => ({ "text-align-last": h.bracket.cssvar.global(s) }), { autocomplete: "text-align-last:[]" }],
-  // text-transform: `text-transform:` (full) + `text:` (abbrev; `normalcase`→`none`). Full prefix also takes globals/arbitrary.
-  ...makeStaticRules(["text-transform", "text"], constants.textTransformValues, { valueMap: { normalcase: "none" } }),
+  // text-transform: `text-transform:` (`normalcase`→`none`).
+  ...makeStaticRules("text-transform", constants.textTransformValues, { valueMap: { normalcase: "none" } }),
   [/^text-transform:(.+)$/, ([, s]) => ({ "text-transform": h.bracket.cssvar.global(s) }), { autocomplete: "text-transform:[]" }],
-  // text-wrap: `text-wrap:` (full) + `text:` (abbrev). Full prefix also takes globals/arbitrary.
-  ...makeStaticRules(["text-wrap", "text"], constants.textWrapValues),
+  // text-wrap: `text-wrap:`.
+  ...makeStaticRules("text-wrap", constants.textWrapValues),
   [/^text-wrap:(.+)$/, ([, s]) => ({ "text-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "text-wrap:[]" }],
-  // text-orientation: `text-orientation:` (full) + `text:` (abbrev). Full prefix also takes globals/arbitrary.
-  ...makeStaticRules(["text-orientation", "text"], constants.textOrientationValues),
+  // text-orientation: `text-orientation:`.
+  ...makeStaticRules("text-orientation", constants.textOrientationValues),
   [/^text-orientation:(.+)$/, ([, s]) => ({ "text-orientation": h.bracket.cssvar.global(s) }), { autocomplete: "text-orientation:[]" }],
-  // text-overflow: `text-overflow:` (full) + `text:` (abbrev; `truncate`→`ellipsis`). Full prefix also takes string/globals/arbitrary.
-  ...makeStaticRules(["text-overflow", "text"], constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
+  // text-overflow: `text-overflow:` (`truncate`→`ellipsis`).
+  ...makeStaticRules("text-overflow", constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
   [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
   ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
-  // color: `text-color:` (full name — every value) + `text:` (abbrev — overloaded with text-align etc.). On `text:` the
-  // static text-* enums win first; color is the last fallback, and it ONLY takes format-unambiguous colors —
-  // `text:$x`/`text:[…]`/`text:inherit` are ambiguous (align vs color) → nothing; use `text-color:` / `text-align:`.
+  // color: `text-color:` only (no `text:` overload — v00.01); set alignment via `text-align:`, transform via `text-transform:`, etc.
   [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
-  [/^text:(.+)$/, ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => (isAmbiguous(m[1]) ? undefined : textColor(m, ctx))) as never, { autocomplete: "text:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
   // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev) + `decoration:` (overloaded family abbrev) ──
