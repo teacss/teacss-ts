@@ -12,6 +12,5 @@ This folder stores durable project notes explicitly requested by the user or dis
 
 ## Index
 
-- [AI Collaboration Principles](ai-collaboration-principles.md): stable rules for AI-assisted project structure.
 - [Language Contract](language-contract.md): durable syntax and package-boundary rules for TeaCSS.
 - [Documentation Standard](documentation-standard.md): durable documentation placement and writing rules.

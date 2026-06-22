@@ -59,7 +59,7 @@ works, and a reviewer can trust green.
   `bun test` / submit verification.
 - Fixing the `AGENTS.md` package list so the "has tests" claims are accurate, and
   recording the per-package verification expectation in
-  `docs/operations/maintaining.md`.
+  `docs/guides/maintaining.md`.
 
 **Out of scope**
 
@@ -77,7 +77,7 @@ works, and a reviewer can trust green.
 
 This builds directly on the project's stated process — `AGENTS.md` §Testing And
 Verification (`bun test`, `bun run test:rules`) and
-`docs/operations/maintaining.md` §Verify before submitting ("add or update
+`docs/guides/maintaining.md` §Verify before submitting ("add or update
 targeted tests near the code; compute real expected output rather than
 guessing"). Those documents already say *how* to verify; this proposal closes the
 loop by making it *universal and enforced* so the verification command's green is
