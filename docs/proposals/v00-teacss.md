@@ -10,7 +10,7 @@
 
 具体表现为:
 
-- **前缀一一对应属性**,不做"按值的书写格式变身成多个属性"的重载分派(故文末决定取消所有按值分派的重载前缀)。
+- **前缀 ↔ 属性一一对应(双射)**:既不做"按值的书写格式变身成多个属性"的重载分派(已取消所有按值分派的重载前缀),也不让同一属性并存多个缩写别名(已取消并存缩写)。见下文「前缀一一对应属性」与「一个属性一个前缀」两节。
 - **显式优于隐式、确定优于聪明**:宁可写长一点的全称(`text-color:`),也不要让模型去猜 `text:red-09` 命中的是颜色还是别的。
 - **可从源码文本预测**:输出能仅凭 token 文本推断,不依赖"背哪条规则有特例"。
 
@@ -232,7 +232,7 @@ rules: [
 
 **决策**:CSS 的**简写属性**(`font`、`grid`、`background`、`mask`、`text-decoration`、`list-style` 简写等)**既不提供工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]` 这类"整段简写值"入口)。提供的是各自的 longhand(`grid-template-columns:`、`bg-color:`、`list-style-type:` 等)。
 
-> **例外(见 spec v00.01):** 只有 `border` / `outline` 保留为前缀,且**常用路径不发简写** —— 用 `--T` 默认变量 + longhand 组合,原始 `border:[…]` 简写仅作显式逃生口。其它简写(含 `background`/`bg:`、`list-style`)一律走 longhand:这些 CSS 简写会**重置兄弟 longhand**、又无组合收益,留着违反可预测性。
+> **例外(见 spec v00.01):** 只有 `border` / `outline` 保留为前缀,且**常用路径不发简写** —— 用 `--T` 默认变量 + longhand 组合,原始 `border:[…]` 简写仅作显式逃生口。其它简写(`background`、`list-style`)一律走 longhand(`bg-color:`/`bg-position:`、`list-style-type:`/`list-style-position:` …):这些 CSS 简写会**重置兄弟 longhand**、又无组合收益,留着违反可预测性。
 
 **为什么**:longhand 拆开后天然**可组合** —— 响应式 / 状态 / 条件能分别作用在每个子属性上,语义更清晰;而一个整段简写值无法这样拆,再加上 `_`→空格 的拼接,可读性差、易出错。
 
@@ -259,7 +259,22 @@ rules: [
 | `divide-x:` / `divide-y:` | `divide-x-width:` / `divide-color:` / `divide-style:`(裸 `divide-x` / `divide-y` 保留) |
 | `decoration:` | `decoration-line:` / `decoration-style:` / `decoration-color:` / `decoration-thickness:` |
 
-副作用是**正向**的:`bg-color:$x`、`bg-color:[…]` 这类带变量/任意值的写法现在能正常输出(过去会被重载的"歧义不分派"静默吞掉)。颜色检测仍复用 `helpers/color.ts` 的 `cssNamedColors` + `isDefiniteColor`。保留的"非重载"前缀见文末「未来 / 未实现」对双射的说明。
+副作用是**正向**的:`bg-color:$x`、`bg-color:[…]` 这类带变量/任意值的写法现在能正常输出(过去会被重载的"歧义不分派"静默吞掉)。颜色检测仍复用 `helpers/color.ts` 的 `cssNamedColors` + `isDefiniteColor`。
+
+## 一个属性一个前缀(无并存缩写)
+
+> **已实现(spec v00.02)。** 上一节让"一个前缀 → 一个属性";这一节是其对偶:取消"一个属性 → 多个前缀"的并存缩写别名,使**前缀 ↔ 属性真正双射** —— 模型对任一属性只有一种写法,既不在多个同义前缀间选,也不必知道它们等价。
+
+**命名策略:curated「最清晰好记者胜」**(逐属性挑最清晰、最可预测的那个,删另一个;不机械取最长):
+
+- **删晦涩截断、留全称**:`line-h`→`line-height:`、`lsp`→`letter-spacing:`、`fwt`→`font-weight:`、`justify-c`→`justify-content:`、`align-i`→`align-items:`、`bsp`→`border-spacing:` …
+- **清晰短名可作规范名、删较长同义名**:`vis`(visibility)、`z`(z-index)、`d`(display)、`iso`(isolation)、`mix-blend`(mix-blend-mode)、`list-image`(list-style-image)、`overscroll`(overscroll-behavior)、`snap-*`(scroll-snap-*)、`backface-vis`、`content-vis`、`animation-fill`/`-play`/`-timing`/`-iteration` …
+- **取中间名**(比真实全称短、比裸名明确):`transition-timing`(← transition-timing-function)、`animation-iteration`(← animation-iteration-count)、`box-decoration`(← box-decoration-break)。
+- **颜色族统一 `-color` 后缀**(连 SVG paint):`accent-color` / `caret-color` / `fill-color` / `stroke-color`,与 `text-color:` / `bg-color:` / `fill-opacity:` 一致。
+- **font 半名规范化到真实 CSS 名**:`font-variant-numeric:`、`font-feature-settings:`。
+- **归属判据**:去掉家族前缀后裸短名是否仍独特?泛词(`grow`/`duration`/`auto-columns`)留家族全称(`flex-grow`/`transition-duration`/`grid-auto-columns`);仍独特的(`snap`/`overscroll`)可留短。
+
+**保留**:单一形态、本就无并存别名的短前缀(`p`/`m`/`w`/`h`/`gap`/`size`/`inset`/`order` …)作为该属性的唯一规范名保留,不改全称。完整逐对清单见 spec v00.02 与 `vocabulary.md`。
 
 ## 层级与覆盖
 
@@ -309,13 +324,13 @@ layers: {
 
 ```ts
 shortcuts: {
-  btn: 'inline-flex align-i:center p:4 r:md',
+  btn: 'inline-flex align-items:center p:4 rounded:md',
   'btn-green': 'text-color:white bg-color:green-06',
 }
 // 或动态
 shortcuts: [
-  { btn: 'inline-flex align-i:center p:4 r:md' },
-  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2 r:md`],
+  { btn: 'inline-flex align-items:center p:4 rounded:md' },
+  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2 rounded:md`],
 ]
 ```
 
@@ -336,8 +351,8 @@ shortcuts: [
 defineRecipe({
   name: 'button',
   part: {                                  // 部件 → 基础样式的映射;key 即 part
-    root: 'inline-flex align-i:center justify-c:center gap:2 r:md',
-    icon: 'shrink:0 size:4',
+    root: 'inline-flex align-items:center justify-content:center gap:2 rounded:md',
+    icon: 'flex-shrink:0 size:4',
     label: 'truncate',
   },
   variant: {                               // 对象映射 → 单数
@@ -435,13 +450,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 **(已实现)语言方向决策:取消所有按值分派的重载前缀,前缀一律一一对应属性。** 详见上文「前缀一一对应属性(无按值分派重载)」—— spec v00.01 已逐族落地;此处不再展开。随之删除了旧的「格式明确才分派 / 歧义静默不输出」机制,下文「工具 / DX 待办」里的"歧义未输出要有反馈"也因此作废。
 
-**语言方向决策(未实现):同一个属性只保留一个前缀,取消并存的缩写别名。**
-
-这是上一条的"对偶":重载去掉的是"一个前缀 → 多个属性",这条去掉的是"一个属性 → 多个前缀"。两条合起来让**前缀 ↔ 属性一一对应(双射)** —— 模型对任一属性只有一种写法,既不需要在多个同义前缀间选,也不需要知道它们等价。同样源自第一准则(可预测性优先)。
-
-- **规则**:当一个属性同时有全称和缩写时,**只保留全称、取消缩写**(clarity 优先)。例:`line-height:` 保留,`line-h:` 取消。
-- **波及面广**(完整清单见 vocabulary.md 里成对的 `全称: / 缩写:` 词条),代表性的有:`line-h`(line-height)、`line-c`(line-clamp)、`lsp`(letter-spacing)、`wsp`(word-spacing)、`tab`(tab-size)、`iso`(isolation)、`vis`(visibility)、`box`(box-decoration-break)、`scheme`(color-scheme)、`op`(opacity)、`mix-blend`(mix-blend-mode)、`bsp`(border-spacing)、`backface-vis`、`content-vis`、以及 fonts 一族 `fsy`/`fwt`/`ffm`/`fsr`/`fsz`/`fvn`/`fsm`/`fsn`。
-- **待定**:只有短前缀、没有全称的空间属性(`p`/`m`/`w`/`h`/`z`/`gap` 等)如何处理 —— 把它们视为该属性的**唯一规范名**(不算"缩写别名",保留),还是一并改成全称(`padding:`/`margin:`/`width:` …)?倾向前者(它们已是单一形态,不构成"同一属性多个写法"),但落地前需明确。
+**(已实现)语言方向决策:同一个属性只保留一个前缀,取消并存的缩写别名。** 详见上文「一个属性一个前缀(无并存缩写)」—— spec v00.02 已逐族落地(14 个前缀族),策略为 curated「最清晰好记者胜」(并非一律取全称:`vis`/`z`/`d`/`mix-blend`/`snap-*` 等清晰短名作规范名,`line-h`/`lsp`/`justify-c` 等晦涩缩写删除取全称);空间短前缀(`p`/`m`/`w`/`h`/`z`/`gap` …)作为唯一规范名保留,不改全称。
 
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
