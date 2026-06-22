@@ -291,8 +291,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   svg: [
-    { property: "fill", prefixes: ["fill"], values: colorValues },
-    { property: "stroke", prefixes: ["stroke", "stroke-color"], values: colorValues },
+    { property: "fill", prefixes: ["fill-color"], values: colorValues },
+    { property: "stroke", prefixes: ["stroke-color"], values: colorValues },
     { property: "stroke-width", prefixes: ["stroke-width"], values: c.strokeWidthValues },
     { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: c.strokeArrayValues },
     { property: "stroke-dashoffset", prefixes: ["stroke-dashoffset"], values: c.strokeOffsetValues },

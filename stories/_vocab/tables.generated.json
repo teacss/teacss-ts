@@ -68528,3015 +68528,1511 @@
   "svg": {
     "fill": [
       {
-        "class": "fill:gray-10",
+        "class": "fill-color:gray-10",
         "css": "fill:var(--color-gray-10);"
       },
       {
-        "class": "fill:gray-11",
+        "class": "fill-color:gray-11",
         "css": "fill:var(--color-gray-11);"
       },
       {
-        "class": "fill:gray-12",
+        "class": "fill-color:gray-12",
         "css": "fill:var(--color-gray-12);"
       },
       {
-        "class": "fill:gray-01",
+        "class": "fill-color:gray-01",
         "css": "fill:var(--color-gray-01);"
       },
       {
-        "class": "fill:gray-02",
+        "class": "fill-color:gray-02",
         "css": "fill:var(--color-gray-02);"
       },
       {
-        "class": "fill:gray-03",
+        "class": "fill-color:gray-03",
         "css": "fill:var(--color-gray-03);"
       },
       {
-        "class": "fill:gray-04",
+        "class": "fill-color:gray-04",
         "css": "fill:var(--color-gray-04);"
       },
       {
-        "class": "fill:gray-05",
+        "class": "fill-color:gray-05",
         "css": "fill:var(--color-gray-05);"
       },
       {
-        "class": "fill:gray-06",
+        "class": "fill-color:gray-06",
         "css": "fill:var(--color-gray-06);"
       },
       {
-        "class": "fill:gray-07",
+        "class": "fill-color:gray-07",
         "css": "fill:var(--color-gray-07);"
       },
       {
-        "class": "fill:gray-08",
+        "class": "fill-color:gray-08",
         "css": "fill:var(--color-gray-08);"
       },
       {
-        "class": "fill:gray-09",
+        "class": "fill-color:gray-09",
         "css": "fill:var(--color-gray-09);"
       },
       {
-        "class": "fill:mauve-10",
+        "class": "fill-color:mauve-10",
         "css": "fill:var(--color-mauve-10);"
       },
       {
-        "class": "fill:mauve-11",
+        "class": "fill-color:mauve-11",
         "css": "fill:var(--color-mauve-11);"
       },
       {
-        "class": "fill:mauve-12",
+        "class": "fill-color:mauve-12",
         "css": "fill:var(--color-mauve-12);"
       },
       {
-        "class": "fill:mauve-01",
+        "class": "fill-color:mauve-01",
         "css": "fill:var(--color-mauve-01);"
       },
       {
-        "class": "fill:mauve-02",
+        "class": "fill-color:mauve-02",
         "css": "fill:var(--color-mauve-02);"
       },
       {
-        "class": "fill:mauve-03",
+        "class": "fill-color:mauve-03",
         "css": "fill:var(--color-mauve-03);"
       },
       {
-        "class": "fill:mauve-04",
+        "class": "fill-color:mauve-04",
         "css": "fill:var(--color-mauve-04);"
       },
       {
-        "class": "fill:mauve-05",
+        "class": "fill-color:mauve-05",
         "css": "fill:var(--color-mauve-05);"
       },
       {
-        "class": "fill:mauve-06",
+        "class": "fill-color:mauve-06",
         "css": "fill:var(--color-mauve-06);"
       },
       {
-        "class": "fill:mauve-07",
+        "class": "fill-color:mauve-07",
         "css": "fill:var(--color-mauve-07);"
       },
       {
-        "class": "fill:mauve-08",
+        "class": "fill-color:mauve-08",
         "css": "fill:var(--color-mauve-08);"
       },
       {
-        "class": "fill:mauve-09",
+        "class": "fill-color:mauve-09",
         "css": "fill:var(--color-mauve-09);"
       },
       {
-        "class": "fill:slate-10",
+        "class": "fill-color:slate-10",
         "css": "fill:var(--color-slate-10);"
       },
       {
-        "class": "fill:slate-11",
+        "class": "fill-color:slate-11",
         "css": "fill:var(--color-slate-11);"
       },
       {
-        "class": "fill:slate-12",
+        "class": "fill-color:slate-12",
         "css": "fill:var(--color-slate-12);"
       },
       {
-        "class": "fill:slate-01",
+        "class": "fill-color:slate-01",
         "css": "fill:var(--color-slate-01);"
       },
       {
-        "class": "fill:slate-02",
+        "class": "fill-color:slate-02",
         "css": "fill:var(--color-slate-02);"
       },
       {
-        "class": "fill:slate-03",
+        "class": "fill-color:slate-03",
         "css": "fill:var(--color-slate-03);"
       },
       {
-        "class": "fill:slate-04",
+        "class": "fill-color:slate-04",
         "css": "fill:var(--color-slate-04);"
       },
       {
-        "class": "fill:slate-05",
+        "class": "fill-color:slate-05",
         "css": "fill:var(--color-slate-05);"
       },
       {
-        "class": "fill:slate-06",
+        "class": "fill-color:slate-06",
         "css": "fill:var(--color-slate-06);"
       },
       {
-        "class": "fill:slate-07",
+        "class": "fill-color:slate-07",
         "css": "fill:var(--color-slate-07);"
       },
       {
-        "class": "fill:slate-08",
+        "class": "fill-color:slate-08",
         "css": "fill:var(--color-slate-08);"
       },
       {
-        "class": "fill:slate-09",
+        "class": "fill-color:slate-09",
         "css": "fill:var(--color-slate-09);"
       },
       {
-        "class": "fill:sage-10",
+        "class": "fill-color:sage-10",
         "css": "fill:var(--color-sage-10);"
       },
       {
-        "class": "fill:sage-11",
+        "class": "fill-color:sage-11",
         "css": "fill:var(--color-sage-11);"
       },
       {
-        "class": "fill:sage-12",
+        "class": "fill-color:sage-12",
         "css": "fill:var(--color-sage-12);"
       },
       {
-        "class": "fill:sage-01",
+        "class": "fill-color:sage-01",
         "css": "fill:var(--color-sage-01);"
       },
       {
-        "class": "fill:sage-02",
+        "class": "fill-color:sage-02",
         "css": "fill:var(--color-sage-02);"
       },
       {
-        "class": "fill:sage-03",
+        "class": "fill-color:sage-03",
         "css": "fill:var(--color-sage-03);"
       },
       {
-        "class": "fill:sage-04",
+        "class": "fill-color:sage-04",
         "css": "fill:var(--color-sage-04);"
       },
       {
-        "class": "fill:sage-05",
+        "class": "fill-color:sage-05",
         "css": "fill:var(--color-sage-05);"
       },
       {
-        "class": "fill:sage-06",
+        "class": "fill-color:sage-06",
         "css": "fill:var(--color-sage-06);"
       },
       {
-        "class": "fill:sage-07",
+        "class": "fill-color:sage-07",
         "css": "fill:var(--color-sage-07);"
       },
       {
-        "class": "fill:sage-08",
+        "class": "fill-color:sage-08",
         "css": "fill:var(--color-sage-08);"
       },
       {
-        "class": "fill:sage-09",
+        "class": "fill-color:sage-09",
         "css": "fill:var(--color-sage-09);"
       },
       {
-        "class": "fill:olive-10",
+        "class": "fill-color:olive-10",
         "css": "fill:var(--color-olive-10);"
       },
       {
-        "class": "fill:olive-11",
+        "class": "fill-color:olive-11",
         "css": "fill:var(--color-olive-11);"
       },
       {
-        "class": "fill:olive-12",
+        "class": "fill-color:olive-12",
         "css": "fill:var(--color-olive-12);"
       },
       {
-        "class": "fill:olive-01",
+        "class": "fill-color:olive-01",
         "css": "fill:var(--color-olive-01);"
       },
       {
-        "class": "fill:olive-02",
+        "class": "fill-color:olive-02",
         "css": "fill:var(--color-olive-02);"
       },
       {
-        "class": "fill:olive-03",
+        "class": "fill-color:olive-03",
         "css": "fill:var(--color-olive-03);"
       },
       {
-        "class": "fill:olive-04",
+        "class": "fill-color:olive-04",
         "css": "fill:var(--color-olive-04);"
       },
       {
-        "class": "fill:olive-05",
+        "class": "fill-color:olive-05",
         "css": "fill:var(--color-olive-05);"
       },
       {
-        "class": "fill:olive-06",
+        "class": "fill-color:olive-06",
         "css": "fill:var(--color-olive-06);"
       },
       {
-        "class": "fill:olive-07",
+        "class": "fill-color:olive-07",
         "css": "fill:var(--color-olive-07);"
       },
       {
-        "class": "fill:olive-08",
+        "class": "fill-color:olive-08",
         "css": "fill:var(--color-olive-08);"
       },
       {
-        "class": "fill:olive-09",
+        "class": "fill-color:olive-09",
         "css": "fill:var(--color-olive-09);"
       },
       {
-        "class": "fill:sand-10",
+        "class": "fill-color:sand-10",
         "css": "fill:var(--color-sand-10);"
       },
       {
-        "class": "fill:sand-11",
+        "class": "fill-color:sand-11",
         "css": "fill:var(--color-sand-11);"
       },
       {
-        "class": "fill:sand-12",
+        "class": "fill-color:sand-12",
         "css": "fill:var(--color-sand-12);"
       },
       {
-        "class": "fill:sand-01",
+        "class": "fill-color:sand-01",
         "css": "fill:var(--color-sand-01);"
       },
       {
-        "class": "fill:sand-02",
+        "class": "fill-color:sand-02",
         "css": "fill:var(--color-sand-02);"
       },
       {
-        "class": "fill:sand-03",
+        "class": "fill-color:sand-03",
         "css": "fill:var(--color-sand-03);"
       },
       {
-        "class": "fill:sand-04",
+        "class": "fill-color:sand-04",
         "css": "fill:var(--color-sand-04);"
       },
       {
-        "class": "fill:sand-05",
+        "class": "fill-color:sand-05",
         "css": "fill:var(--color-sand-05);"
       },
       {
-        "class": "fill:sand-06",
+        "class": "fill-color:sand-06",
         "css": "fill:var(--color-sand-06);"
       },
       {
-        "class": "fill:sand-07",
+        "class": "fill-color:sand-07",
         "css": "fill:var(--color-sand-07);"
       },
       {
-        "class": "fill:sand-08",
+        "class": "fill-color:sand-08",
         "css": "fill:var(--color-sand-08);"
       },
       {
-        "class": "fill:sand-09",
+        "class": "fill-color:sand-09",
         "css": "fill:var(--color-sand-09);"
       },
       {
-        "class": "fill:tomato-10",
+        "class": "fill-color:tomato-10",
         "css": "fill:var(--color-tomato-10);"
       },
       {
-        "class": "fill:tomato-11",
+        "class": "fill-color:tomato-11",
         "css": "fill:var(--color-tomato-11);"
       },
       {
-        "class": "fill:tomato-12",
+        "class": "fill-color:tomato-12",
         "css": "fill:var(--color-tomato-12);"
       },
       {
-        "class": "fill:tomato-01",
+        "class": "fill-color:tomato-01",
         "css": "fill:var(--color-tomato-01);"
       },
       {
-        "class": "fill:tomato-02",
+        "class": "fill-color:tomato-02",
         "css": "fill:var(--color-tomato-02);"
       },
       {
-        "class": "fill:tomato-03",
+        "class": "fill-color:tomato-03",
         "css": "fill:var(--color-tomato-03);"
       },
       {
-        "class": "fill:tomato-04",
+        "class": "fill-color:tomato-04",
         "css": "fill:var(--color-tomato-04);"
       },
       {
-        "class": "fill:tomato-05",
+        "class": "fill-color:tomato-05",
         "css": "fill:var(--color-tomato-05);"
       },
       {
-        "class": "fill:tomato-06",
+        "class": "fill-color:tomato-06",
         "css": "fill:var(--color-tomato-06);"
       },
       {
-        "class": "fill:tomato-07",
+        "class": "fill-color:tomato-07",
         "css": "fill:var(--color-tomato-07);"
       },
       {
-        "class": "fill:tomato-08",
+        "class": "fill-color:tomato-08",
         "css": "fill:var(--color-tomato-08);"
       },
       {
-        "class": "fill:tomato-09",
+        "class": "fill-color:tomato-09",
         "css": "fill:var(--color-tomato-09);"
       },
       {
-        "class": "fill:red-10",
+        "class": "fill-color:red-10",
         "css": "fill:var(--color-red-10);"
       },
       {
-        "class": "fill:red-11",
+        "class": "fill-color:red-11",
         "css": "fill:var(--color-red-11);"
       },
       {
-        "class": "fill:red-12",
+        "class": "fill-color:red-12",
         "css": "fill:var(--color-red-12);"
       },
       {
-        "class": "fill:red-01",
+        "class": "fill-color:red-01",
         "css": "fill:var(--color-red-01);"
       },
       {
-        "class": "fill:red-02",
+        "class": "fill-color:red-02",
         "css": "fill:var(--color-red-02);"
       },
       {
-        "class": "fill:red-03",
+        "class": "fill-color:red-03",
         "css": "fill:var(--color-red-03);"
       },
       {
-        "class": "fill:red-04",
+        "class": "fill-color:red-04",
         "css": "fill:var(--color-red-04);"
       },
       {
-        "class": "fill:red-05",
+        "class": "fill-color:red-05",
         "css": "fill:var(--color-red-05);"
       },
       {
-        "class": "fill:red-06",
+        "class": "fill-color:red-06",
         "css": "fill:var(--color-red-06);"
       },
       {
-        "class": "fill:red-07",
+        "class": "fill-color:red-07",
         "css": "fill:var(--color-red-07);"
       },
       {
-        "class": "fill:red-08",
+        "class": "fill-color:red-08",
         "css": "fill:var(--color-red-08);"
       },
       {
-        "class": "fill:red-09",
+        "class": "fill-color:red-09",
         "css": "fill:var(--color-red-09);"
       },
       {
-        "class": "fill:ruby-10",
+        "class": "fill-color:ruby-10",
         "css": "fill:var(--color-ruby-10);"
       },
       {
-        "class": "fill:ruby-11",
+        "class": "fill-color:ruby-11",
         "css": "fill:var(--color-ruby-11);"
       },
       {
-        "class": "fill:ruby-12",
+        "class": "fill-color:ruby-12",
         "css": "fill:var(--color-ruby-12);"
       },
       {
-        "class": "fill:ruby-01",
+        "class": "fill-color:ruby-01",
         "css": "fill:var(--color-ruby-01);"
       },
       {
-        "class": "fill:ruby-02",
+        "class": "fill-color:ruby-02",
         "css": "fill:var(--color-ruby-02);"
       },
       {
-        "class": "fill:ruby-03",
+        "class": "fill-color:ruby-03",
         "css": "fill:var(--color-ruby-03);"
       },
       {
-        "class": "fill:ruby-04",
+        "class": "fill-color:ruby-04",
         "css": "fill:var(--color-ruby-04);"
       },
       {
-        "class": "fill:ruby-05",
+        "class": "fill-color:ruby-05",
         "css": "fill:var(--color-ruby-05);"
       },
       {
-        "class": "fill:ruby-06",
+        "class": "fill-color:ruby-06",
         "css": "fill:var(--color-ruby-06);"
       },
       {
-        "class": "fill:ruby-07",
+        "class": "fill-color:ruby-07",
         "css": "fill:var(--color-ruby-07);"
       },
       {
-        "class": "fill:ruby-08",
+        "class": "fill-color:ruby-08",
         "css": "fill:var(--color-ruby-08);"
       },
       {
-        "class": "fill:ruby-09",
+        "class": "fill-color:ruby-09",
         "css": "fill:var(--color-ruby-09);"
       },
       {
-        "class": "fill:crimson-10",
+        "class": "fill-color:crimson-10",
         "css": "fill:var(--color-crimson-10);"
       },
       {
-        "class": "fill:crimson-11",
+        "class": "fill-color:crimson-11",
         "css": "fill:var(--color-crimson-11);"
       },
       {
-        "class": "fill:crimson-12",
+        "class": "fill-color:crimson-12",
         "css": "fill:var(--color-crimson-12);"
       },
       {
-        "class": "fill:crimson-01",
+        "class": "fill-color:crimson-01",
         "css": "fill:var(--color-crimson-01);"
       },
       {
-        "class": "fill:crimson-02",
+        "class": "fill-color:crimson-02",
         "css": "fill:var(--color-crimson-02);"
       },
       {
-        "class": "fill:crimson-03",
+        "class": "fill-color:crimson-03",
         "css": "fill:var(--color-crimson-03);"
       },
       {
-        "class": "fill:crimson-04",
+        "class": "fill-color:crimson-04",
         "css": "fill:var(--color-crimson-04);"
       },
       {
-        "class": "fill:crimson-05",
+        "class": "fill-color:crimson-05",
         "css": "fill:var(--color-crimson-05);"
       },
       {
-        "class": "fill:crimson-06",
+        "class": "fill-color:crimson-06",
         "css": "fill:var(--color-crimson-06);"
       },
       {
-        "class": "fill:crimson-07",
+        "class": "fill-color:crimson-07",
         "css": "fill:var(--color-crimson-07);"
       },
       {
-        "class": "fill:crimson-08",
+        "class": "fill-color:crimson-08",
         "css": "fill:var(--color-crimson-08);"
       },
       {
-        "class": "fill:crimson-09",
+        "class": "fill-color:crimson-09",
         "css": "fill:var(--color-crimson-09);"
       },
       {
-        "class": "fill:pink-10",
+        "class": "fill-color:pink-10",
         "css": "fill:var(--color-pink-10);"
       },
       {
-        "class": "fill:pink-11",
+        "class": "fill-color:pink-11",
         "css": "fill:var(--color-pink-11);"
       },
       {
-        "class": "fill:pink-12",
+        "class": "fill-color:pink-12",
         "css": "fill:var(--color-pink-12);"
       },
       {
-        "class": "fill:pink-01",
+        "class": "fill-color:pink-01",
         "css": "fill:var(--color-pink-01);"
       },
       {
-        "class": "fill:pink-02",
+        "class": "fill-color:pink-02",
         "css": "fill:var(--color-pink-02);"
       },
       {
-        "class": "fill:pink-03",
+        "class": "fill-color:pink-03",
         "css": "fill:var(--color-pink-03);"
       },
       {
-        "class": "fill:pink-04",
+        "class": "fill-color:pink-04",
         "css": "fill:var(--color-pink-04);"
       },
       {
-        "class": "fill:pink-05",
+        "class": "fill-color:pink-05",
         "css": "fill:var(--color-pink-05);"
       },
       {
-        "class": "fill:pink-06",
+        "class": "fill-color:pink-06",
         "css": "fill:var(--color-pink-06);"
       },
       {
-        "class": "fill:pink-07",
+        "class": "fill-color:pink-07",
         "css": "fill:var(--color-pink-07);"
       },
       {
-        "class": "fill:pink-08",
+        "class": "fill-color:pink-08",
         "css": "fill:var(--color-pink-08);"
       },
       {
-        "class": "fill:pink-09",
+        "class": "fill-color:pink-09",
         "css": "fill:var(--color-pink-09);"
       },
       {
-        "class": "fill:plum-10",
+        "class": "fill-color:plum-10",
         "css": "fill:var(--color-plum-10);"
       },
       {
-        "class": "fill:plum-11",
+        "class": "fill-color:plum-11",
         "css": "fill:var(--color-plum-11);"
       },
       {
-        "class": "fill:plum-12",
+        "class": "fill-color:plum-12",
         "css": "fill:var(--color-plum-12);"
       },
       {
-        "class": "fill:plum-01",
+        "class": "fill-color:plum-01",
         "css": "fill:var(--color-plum-01);"
       },
       {
-        "class": "fill:plum-02",
+        "class": "fill-color:plum-02",
         "css": "fill:var(--color-plum-02);"
       },
       {
-        "class": "fill:plum-03",
+        "class": "fill-color:plum-03",
         "css": "fill:var(--color-plum-03);"
       },
       {
-        "class": "fill:plum-04",
+        "class": "fill-color:plum-04",
         "css": "fill:var(--color-plum-04);"
       },
       {
-        "class": "fill:plum-05",
+        "class": "fill-color:plum-05",
         "css": "fill:var(--color-plum-05);"
       },
       {
-        "class": "fill:plum-06",
+        "class": "fill-color:plum-06",
         "css": "fill:var(--color-plum-06);"
       },
       {
-        "class": "fill:plum-07",
+        "class": "fill-color:plum-07",
         "css": "fill:var(--color-plum-07);"
       },
       {
-        "class": "fill:plum-08",
+        "class": "fill-color:plum-08",
         "css": "fill:var(--color-plum-08);"
       },
       {
-        "class": "fill:plum-09",
+        "class": "fill-color:plum-09",
         "css": "fill:var(--color-plum-09);"
       },
       {
-        "class": "fill:purple-10",
+        "class": "fill-color:purple-10",
         "css": "fill:var(--color-purple-10);"
       },
       {
-        "class": "fill:purple-11",
+        "class": "fill-color:purple-11",
         "css": "fill:var(--color-purple-11);"
       },
       {
-        "class": "fill:purple-12",
+        "class": "fill-color:purple-12",
         "css": "fill:var(--color-purple-12);"
       },
       {
-        "class": "fill:purple-01",
+        "class": "fill-color:purple-01",
         "css": "fill:var(--color-purple-01);"
       },
       {
-        "class": "fill:purple-02",
+        "class": "fill-color:purple-02",
         "css": "fill:var(--color-purple-02);"
       },
       {
-        "class": "fill:purple-03",
+        "class": "fill-color:purple-03",
         "css": "fill:var(--color-purple-03);"
       },
       {
-        "class": "fill:purple-04",
+        "class": "fill-color:purple-04",
         "css": "fill:var(--color-purple-04);"
       },
       {
-        "class": "fill:purple-05",
+        "class": "fill-color:purple-05",
         "css": "fill:var(--color-purple-05);"
       },
       {
-        "class": "fill:purple-06",
+        "class": "fill-color:purple-06",
         "css": "fill:var(--color-purple-06);"
       },
       {
-        "class": "fill:purple-07",
+        "class": "fill-color:purple-07",
         "css": "fill:var(--color-purple-07);"
       },
       {
-        "class": "fill:purple-08",
+        "class": "fill-color:purple-08",
         "css": "fill:var(--color-purple-08);"
       },
       {
-        "class": "fill:purple-09",
+        "class": "fill-color:purple-09",
         "css": "fill:var(--color-purple-09);"
       },
       {
-        "class": "fill:violet-10",
+        "class": "fill-color:violet-10",
         "css": "fill:var(--color-violet-10);"
       },
       {
-        "class": "fill:violet-11",
+        "class": "fill-color:violet-11",
         "css": "fill:var(--color-violet-11);"
       },
       {
-        "class": "fill:violet-12",
+        "class": "fill-color:violet-12",
         "css": "fill:var(--color-violet-12);"
       },
       {
-        "class": "fill:violet-01",
+        "class": "fill-color:violet-01",
         "css": "fill:var(--color-violet-01);"
       },
       {
-        "class": "fill:violet-02",
+        "class": "fill-color:violet-02",
         "css": "fill:var(--color-violet-02);"
       },
       {
-        "class": "fill:violet-03",
+        "class": "fill-color:violet-03",
         "css": "fill:var(--color-violet-03);"
       },
       {
-        "class": "fill:violet-04",
+        "class": "fill-color:violet-04",
         "css": "fill:var(--color-violet-04);"
       },
       {
-        "class": "fill:violet-05",
+        "class": "fill-color:violet-05",
         "css": "fill:var(--color-violet-05);"
       },
       {
-        "class": "fill:violet-06",
+        "class": "fill-color:violet-06",
         "css": "fill:var(--color-violet-06);"
       },
       {
-        "class": "fill:violet-07",
+        "class": "fill-color:violet-07",
         "css": "fill:var(--color-violet-07);"
       },
       {
-        "class": "fill:violet-08",
+        "class": "fill-color:violet-08",
         "css": "fill:var(--color-violet-08);"
       },
       {
-        "class": "fill:violet-09",
+        "class": "fill-color:violet-09",
         "css": "fill:var(--color-violet-09);"
       },
       {
-        "class": "fill:iris-10",
+        "class": "fill-color:iris-10",
         "css": "fill:var(--color-iris-10);"
       },
       {
-        "class": "fill:iris-11",
+        "class": "fill-color:iris-11",
         "css": "fill:var(--color-iris-11);"
       },
       {
-        "class": "fill:iris-12",
+        "class": "fill-color:iris-12",
         "css": "fill:var(--color-iris-12);"
       },
       {
-        "class": "fill:iris-01",
+        "class": "fill-color:iris-01",
         "css": "fill:var(--color-iris-01);"
       },
       {
-        "class": "fill:iris-02",
+        "class": "fill-color:iris-02",
         "css": "fill:var(--color-iris-02);"
       },
       {
-        "class": "fill:iris-03",
+        "class": "fill-color:iris-03",
         "css": "fill:var(--color-iris-03);"
       },
       {
-        "class": "fill:iris-04",
+        "class": "fill-color:iris-04",
         "css": "fill:var(--color-iris-04);"
       },
       {
-        "class": "fill:iris-05",
+        "class": "fill-color:iris-05",
         "css": "fill:var(--color-iris-05);"
       },
       {
-        "class": "fill:iris-06",
+        "class": "fill-color:iris-06",
         "css": "fill:var(--color-iris-06);"
       },
       {
-        "class": "fill:iris-07",
+        "class": "fill-color:iris-07",
         "css": "fill:var(--color-iris-07);"
       },
       {
-        "class": "fill:iris-08",
+        "class": "fill-color:iris-08",
         "css": "fill:var(--color-iris-08);"
       },
       {
-        "class": "fill:iris-09",
+        "class": "fill-color:iris-09",
         "css": "fill:var(--color-iris-09);"
       },
       {
-        "class": "fill:indigo-10",
+        "class": "fill-color:indigo-10",
         "css": "fill:var(--color-indigo-10);"
       },
       {
-        "class": "fill:indigo-11",
+        "class": "fill-color:indigo-11",
         "css": "fill:var(--color-indigo-11);"
       },
       {
-        "class": "fill:indigo-12",
+        "class": "fill-color:indigo-12",
         "css": "fill:var(--color-indigo-12);"
       },
       {
-        "class": "fill:indigo-01",
+        "class": "fill-color:indigo-01",
         "css": "fill:var(--color-indigo-01);"
       },
       {
-        "class": "fill:indigo-02",
+        "class": "fill-color:indigo-02",
         "css": "fill:var(--color-indigo-02);"
       },
       {
-        "class": "fill:indigo-03",
+        "class": "fill-color:indigo-03",
         "css": "fill:var(--color-indigo-03);"
       },
       {
-        "class": "fill:indigo-04",
+        "class": "fill-color:indigo-04",
         "css": "fill:var(--color-indigo-04);"
       },
       {
-        "class": "fill:indigo-05",
+        "class": "fill-color:indigo-05",
         "css": "fill:var(--color-indigo-05);"
       },
       {
-        "class": "fill:indigo-06",
+        "class": "fill-color:indigo-06",
         "css": "fill:var(--color-indigo-06);"
       },
       {
-        "class": "fill:indigo-07",
+        "class": "fill-color:indigo-07",
         "css": "fill:var(--color-indigo-07);"
       },
       {
-        "class": "fill:indigo-08",
+        "class": "fill-color:indigo-08",
         "css": "fill:var(--color-indigo-08);"
       },
       {
-        "class": "fill:indigo-09",
+        "class": "fill-color:indigo-09",
         "css": "fill:var(--color-indigo-09);"
       },
       {
-        "class": "fill:blue-10",
+        "class": "fill-color:blue-10",
         "css": "fill:var(--color-blue-10);"
       },
       {
-        "class": "fill:blue-11",
+        "class": "fill-color:blue-11",
         "css": "fill:var(--color-blue-11);"
       },
       {
-        "class": "fill:blue-12",
+        "class": "fill-color:blue-12",
         "css": "fill:var(--color-blue-12);"
       },
       {
-        "class": "fill:blue-01",
+        "class": "fill-color:blue-01",
         "css": "fill:var(--color-blue-01);"
       },
       {
-        "class": "fill:blue-02",
+        "class": "fill-color:blue-02",
         "css": "fill:var(--color-blue-02);"
       },
       {
-        "class": "fill:blue-03",
+        "class": "fill-color:blue-03",
         "css": "fill:var(--color-blue-03);"
       },
       {
-        "class": "fill:blue-04",
+        "class": "fill-color:blue-04",
         "css": "fill:var(--color-blue-04);"
       },
       {
-        "class": "fill:blue-05",
+        "class": "fill-color:blue-05",
         "css": "fill:var(--color-blue-05);"
       },
       {
-        "class": "fill:blue-06",
+        "class": "fill-color:blue-06",
         "css": "fill:var(--color-blue-06);"
       },
       {
-        "class": "fill:blue-07",
+        "class": "fill-color:blue-07",
         "css": "fill:var(--color-blue-07);"
       },
       {
-        "class": "fill:blue-08",
+        "class": "fill-color:blue-08",
         "css": "fill:var(--color-blue-08);"
       },
       {
-        "class": "fill:blue-09",
+        "class": "fill-color:blue-09",
         "css": "fill:var(--color-blue-09);"
       },
       {
-        "class": "fill:cyan-10",
+        "class": "fill-color:cyan-10",
         "css": "fill:var(--color-cyan-10);"
       },
       {
-        "class": "fill:cyan-11",
+        "class": "fill-color:cyan-11",
         "css": "fill:var(--color-cyan-11);"
       },
       {
-        "class": "fill:cyan-12",
+        "class": "fill-color:cyan-12",
         "css": "fill:var(--color-cyan-12);"
       },
       {
-        "class": "fill:cyan-01",
+        "class": "fill-color:cyan-01",
         "css": "fill:var(--color-cyan-01);"
       },
       {
-        "class": "fill:cyan-02",
+        "class": "fill-color:cyan-02",
         "css": "fill:var(--color-cyan-02);"
       },
       {
-        "class": "fill:cyan-03",
+        "class": "fill-color:cyan-03",
         "css": "fill:var(--color-cyan-03);"
       },
       {
-        "class": "fill:cyan-04",
+        "class": "fill-color:cyan-04",
         "css": "fill:var(--color-cyan-04);"
       },
       {
-        "class": "fill:cyan-05",
+        "class": "fill-color:cyan-05",
         "css": "fill:var(--color-cyan-05);"
       },
       {
-        "class": "fill:cyan-06",
+        "class": "fill-color:cyan-06",
         "css": "fill:var(--color-cyan-06);"
       },
       {
-        "class": "fill:cyan-07",
+        "class": "fill-color:cyan-07",
         "css": "fill:var(--color-cyan-07);"
       },
       {
-        "class": "fill:cyan-08",
+        "class": "fill-color:cyan-08",
         "css": "fill:var(--color-cyan-08);"
       },
       {
-        "class": "fill:cyan-09",
+        "class": "fill-color:cyan-09",
         "css": "fill:var(--color-cyan-09);"
       },
       {
-        "class": "fill:teal-10",
+        "class": "fill-color:teal-10",
         "css": "fill:var(--color-teal-10);"
       },
       {
-        "class": "fill:teal-11",
+        "class": "fill-color:teal-11",
         "css": "fill:var(--color-teal-11);"
       },
       {
-        "class": "fill:teal-12",
+        "class": "fill-color:teal-12",
         "css": "fill:var(--color-teal-12);"
       },
       {
-        "class": "fill:teal-01",
+        "class": "fill-color:teal-01",
         "css": "fill:var(--color-teal-01);"
       },
       {
-        "class": "fill:teal-02",
+        "class": "fill-color:teal-02",
         "css": "fill:var(--color-teal-02);"
       },
       {
-        "class": "fill:teal-03",
+        "class": "fill-color:teal-03",
         "css": "fill:var(--color-teal-03);"
       },
       {
-        "class": "fill:teal-04",
+        "class": "fill-color:teal-04",
         "css": "fill:var(--color-teal-04);"
       },
       {
-        "class": "fill:teal-05",
+        "class": "fill-color:teal-05",
         "css": "fill:var(--color-teal-05);"
       },
       {
-        "class": "fill:teal-06",
+        "class": "fill-color:teal-06",
         "css": "fill:var(--color-teal-06);"
       },
       {
-        "class": "fill:teal-07",
+        "class": "fill-color:teal-07",
         "css": "fill:var(--color-teal-07);"
       },
       {
-        "class": "fill:teal-08",
+        "class": "fill-color:teal-08",
         "css": "fill:var(--color-teal-08);"
       },
       {
-        "class": "fill:teal-09",
+        "class": "fill-color:teal-09",
         "css": "fill:var(--color-teal-09);"
       },
       {
-        "class": "fill:jade-10",
+        "class": "fill-color:jade-10",
         "css": "fill:var(--color-jade-10);"
       },
       {
-        "class": "fill:jade-11",
+        "class": "fill-color:jade-11",
         "css": "fill:var(--color-jade-11);"
       },
       {
-        "class": "fill:jade-12",
+        "class": "fill-color:jade-12",
         "css": "fill:var(--color-jade-12);"
       },
       {
-        "class": "fill:jade-01",
+        "class": "fill-color:jade-01",
         "css": "fill:var(--color-jade-01);"
       },
       {
-        "class": "fill:jade-02",
+        "class": "fill-color:jade-02",
         "css": "fill:var(--color-jade-02);"
       },
       {
-        "class": "fill:jade-03",
+        "class": "fill-color:jade-03",
         "css": "fill:var(--color-jade-03);"
       },
       {
-        "class": "fill:jade-04",
+        "class": "fill-color:jade-04",
         "css": "fill:var(--color-jade-04);"
       },
       {
-        "class": "fill:jade-05",
+        "class": "fill-color:jade-05",
         "css": "fill:var(--color-jade-05);"
       },
       {
-        "class": "fill:jade-06",
+        "class": "fill-color:jade-06",
         "css": "fill:var(--color-jade-06);"
       },
       {
-        "class": "fill:jade-07",
+        "class": "fill-color:jade-07",
         "css": "fill:var(--color-jade-07);"
       },
       {
-        "class": "fill:jade-08",
+        "class": "fill-color:jade-08",
         "css": "fill:var(--color-jade-08);"
       },
       {
-        "class": "fill:jade-09",
+        "class": "fill-color:jade-09",
         "css": "fill:var(--color-jade-09);"
       },
       {
-        "class": "fill:green-10",
+        "class": "fill-color:green-10",
         "css": "fill:var(--color-green-10);"
       },
       {
-        "class": "fill:green-11",
+        "class": "fill-color:green-11",
         "css": "fill:var(--color-green-11);"
       },
       {
-        "class": "fill:green-12",
+        "class": "fill-color:green-12",
         "css": "fill:var(--color-green-12);"
       },
       {
-        "class": "fill:green-01",
+        "class": "fill-color:green-01",
         "css": "fill:var(--color-green-01);"
       },
       {
-        "class": "fill:green-02",
+        "class": "fill-color:green-02",
         "css": "fill:var(--color-green-02);"
       },
       {
-        "class": "fill:green-03",
+        "class": "fill-color:green-03",
         "css": "fill:var(--color-green-03);"
       },
       {
-        "class": "fill:green-04",
+        "class": "fill-color:green-04",
         "css": "fill:var(--color-green-04);"
       },
       {
-        "class": "fill:green-05",
+        "class": "fill-color:green-05",
         "css": "fill:var(--color-green-05);"
       },
       {
-        "class": "fill:green-06",
+        "class": "fill-color:green-06",
         "css": "fill:var(--color-green-06);"
       },
       {
-        "class": "fill:green-07",
+        "class": "fill-color:green-07",
         "css": "fill:var(--color-green-07);"
       },
       {
-        "class": "fill:green-08",
+        "class": "fill-color:green-08",
         "css": "fill:var(--color-green-08);"
       },
       {
-        "class": "fill:green-09",
+        "class": "fill-color:green-09",
         "css": "fill:var(--color-green-09);"
       },
       {
-        "class": "fill:grass-10",
+        "class": "fill-color:grass-10",
         "css": "fill:var(--color-grass-10);"
       },
       {
-        "class": "fill:grass-11",
+        "class": "fill-color:grass-11",
         "css": "fill:var(--color-grass-11);"
       },
       {
-        "class": "fill:grass-12",
+        "class": "fill-color:grass-12",
         "css": "fill:var(--color-grass-12);"
       },
       {
-        "class": "fill:grass-01",
+        "class": "fill-color:grass-01",
         "css": "fill:var(--color-grass-01);"
       },
       {
-        "class": "fill:grass-02",
+        "class": "fill-color:grass-02",
         "css": "fill:var(--color-grass-02);"
       },
       {
-        "class": "fill:grass-03",
+        "class": "fill-color:grass-03",
         "css": "fill:var(--color-grass-03);"
       },
       {
-        "class": "fill:grass-04",
+        "class": "fill-color:grass-04",
         "css": "fill:var(--color-grass-04);"
       },
       {
-        "class": "fill:grass-05",
+        "class": "fill-color:grass-05",
         "css": "fill:var(--color-grass-05);"
       },
       {
-        "class": "fill:grass-06",
+        "class": "fill-color:grass-06",
         "css": "fill:var(--color-grass-06);"
       },
       {
-        "class": "fill:grass-07",
+        "class": "fill-color:grass-07",
         "css": "fill:var(--color-grass-07);"
       },
       {
-        "class": "fill:grass-08",
+        "class": "fill-color:grass-08",
         "css": "fill:var(--color-grass-08);"
       },
       {
-        "class": "fill:grass-09",
+        "class": "fill-color:grass-09",
         "css": "fill:var(--color-grass-09);"
       },
       {
-        "class": "fill:brown-10",
+        "class": "fill-color:brown-10",
         "css": "fill:var(--color-brown-10);"
       },
       {
-        "class": "fill:brown-11",
+        "class": "fill-color:brown-11",
         "css": "fill:var(--color-brown-11);"
       },
       {
-        "class": "fill:brown-12",
+        "class": "fill-color:brown-12",
         "css": "fill:var(--color-brown-12);"
       },
       {
-        "class": "fill:brown-01",
+        "class": "fill-color:brown-01",
         "css": "fill:var(--color-brown-01);"
       },
       {
-        "class": "fill:brown-02",
+        "class": "fill-color:brown-02",
         "css": "fill:var(--color-brown-02);"
       },
       {
-        "class": "fill:brown-03",
+        "class": "fill-color:brown-03",
         "css": "fill:var(--color-brown-03);"
       },
       {
-        "class": "fill:brown-04",
+        "class": "fill-color:brown-04",
         "css": "fill:var(--color-brown-04);"
       },
       {
-        "class": "fill:brown-05",
+        "class": "fill-color:brown-05",
         "css": "fill:var(--color-brown-05);"
       },
       {
-        "class": "fill:brown-06",
+        "class": "fill-color:brown-06",
         "css": "fill:var(--color-brown-06);"
       },
       {
-        "class": "fill:brown-07",
+        "class": "fill-color:brown-07",
         "css": "fill:var(--color-brown-07);"
       },
       {
-        "class": "fill:brown-08",
+        "class": "fill-color:brown-08",
         "css": "fill:var(--color-brown-08);"
       },
       {
-        "class": "fill:brown-09",
+        "class": "fill-color:brown-09",
         "css": "fill:var(--color-brown-09);"
       },
       {
-        "class": "fill:bronze-10",
+        "class": "fill-color:bronze-10",
         "css": "fill:var(--color-bronze-10);"
       },
       {
-        "class": "fill:bronze-11",
+        "class": "fill-color:bronze-11",
         "css": "fill:var(--color-bronze-11);"
       },
       {
-        "class": "fill:bronze-12",
+        "class": "fill-color:bronze-12",
         "css": "fill:var(--color-bronze-12);"
       },
       {
-        "class": "fill:bronze-01",
+        "class": "fill-color:bronze-01",
         "css": "fill:var(--color-bronze-01);"
       },
       {
-        "class": "fill:bronze-02",
+        "class": "fill-color:bronze-02",
         "css": "fill:var(--color-bronze-02);"
       },
       {
-        "class": "fill:bronze-03",
+        "class": "fill-color:bronze-03",
         "css": "fill:var(--color-bronze-03);"
       },
       {
-        "class": "fill:bronze-04",
+        "class": "fill-color:bronze-04",
         "css": "fill:var(--color-bronze-04);"
       },
       {
-        "class": "fill:bronze-05",
+        "class": "fill-color:bronze-05",
         "css": "fill:var(--color-bronze-05);"
       },
       {
-        "class": "fill:bronze-06",
+        "class": "fill-color:bronze-06",
         "css": "fill:var(--color-bronze-06);"
       },
       {
-        "class": "fill:bronze-07",
+        "class": "fill-color:bronze-07",
         "css": "fill:var(--color-bronze-07);"
       },
       {
-        "class": "fill:bronze-08",
+        "class": "fill-color:bronze-08",
         "css": "fill:var(--color-bronze-08);"
       },
       {
-        "class": "fill:bronze-09",
+        "class": "fill-color:bronze-09",
         "css": "fill:var(--color-bronze-09);"
       },
       {
-        "class": "fill:gold-10",
+        "class": "fill-color:gold-10",
         "css": "fill:var(--color-gold-10);"
       },
       {
-        "class": "fill:gold-11",
+        "class": "fill-color:gold-11",
         "css": "fill:var(--color-gold-11);"
       },
       {
-        "class": "fill:gold-12",
+        "class": "fill-color:gold-12",
         "css": "fill:var(--color-gold-12);"
       },
       {
-        "class": "fill:gold-01",
+        "class": "fill-color:gold-01",
         "css": "fill:var(--color-gold-01);"
       },
       {
-        "class": "fill:gold-02",
+        "class": "fill-color:gold-02",
         "css": "fill:var(--color-gold-02);"
       },
       {
-        "class": "fill:gold-03",
+        "class": "fill-color:gold-03",
         "css": "fill:var(--color-gold-03);"
       },
       {
-        "class": "fill:gold-04",
+        "class": "fill-color:gold-04",
         "css": "fill:var(--color-gold-04);"
       },
       {
-        "class": "fill:gold-05",
+        "class": "fill-color:gold-05",
         "css": "fill:var(--color-gold-05);"
       },
       {
-        "class": "fill:gold-06",
+        "class": "fill-color:gold-06",
         "css": "fill:var(--color-gold-06);"
       },
       {
-        "class": "fill:gold-07",
+        "class": "fill-color:gold-07",
         "css": "fill:var(--color-gold-07);"
       },
       {
-        "class": "fill:gold-08",
+        "class": "fill-color:gold-08",
         "css": "fill:var(--color-gold-08);"
       },
       {
-        "class": "fill:gold-09",
+        "class": "fill-color:gold-09",
         "css": "fill:var(--color-gold-09);"
       },
       {
-        "class": "fill:sky-10",
+        "class": "fill-color:sky-10",
         "css": "fill:var(--color-sky-10);"
       },
       {
-        "class": "fill:sky-11",
+        "class": "fill-color:sky-11",
         "css": "fill:var(--color-sky-11);"
       },
       {
-        "class": "fill:sky-12",
+        "class": "fill-color:sky-12",
         "css": "fill:var(--color-sky-12);"
       },
       {
-        "class": "fill:sky-01",
+        "class": "fill-color:sky-01",
         "css": "fill:var(--color-sky-01);"
       },
       {
-        "class": "fill:sky-02",
+        "class": "fill-color:sky-02",
         "css": "fill:var(--color-sky-02);"
       },
       {
-        "class": "fill:sky-03",
+        "class": "fill-color:sky-03",
         "css": "fill:var(--color-sky-03);"
       },
       {
-        "class": "fill:sky-04",
+        "class": "fill-color:sky-04",
         "css": "fill:var(--color-sky-04);"
       },
       {
-        "class": "fill:sky-05",
+        "class": "fill-color:sky-05",
         "css": "fill:var(--color-sky-05);"
       },
       {
-        "class": "fill:sky-06",
+        "class": "fill-color:sky-06",
         "css": "fill:var(--color-sky-06);"
       },
       {
-        "class": "fill:sky-07",
+        "class": "fill-color:sky-07",
         "css": "fill:var(--color-sky-07);"
       },
       {
-        "class": "fill:sky-08",
+        "class": "fill-color:sky-08",
         "css": "fill:var(--color-sky-08);"
       },
       {
-        "class": "fill:sky-09",
+        "class": "fill-color:sky-09",
         "css": "fill:var(--color-sky-09);"
       },
       {
-        "class": "fill:mint-10",
+        "class": "fill-color:mint-10",
         "css": "fill:var(--color-mint-10);"
       },
       {
-        "class": "fill:mint-11",
+        "class": "fill-color:mint-11",
         "css": "fill:var(--color-mint-11);"
       },
       {
-        "class": "fill:mint-12",
+        "class": "fill-color:mint-12",
         "css": "fill:var(--color-mint-12);"
       },
       {
-        "class": "fill:mint-01",
+        "class": "fill-color:mint-01",
         "css": "fill:var(--color-mint-01);"
       },
       {
-        "class": "fill:mint-02",
+        "class": "fill-color:mint-02",
         "css": "fill:var(--color-mint-02);"
       },
       {
-        "class": "fill:mint-03",
+        "class": "fill-color:mint-03",
         "css": "fill:var(--color-mint-03);"
       },
       {
-        "class": "fill:mint-04",
+        "class": "fill-color:mint-04",
         "css": "fill:var(--color-mint-04);"
       },
       {
-        "class": "fill:mint-05",
+        "class": "fill-color:mint-05",
         "css": "fill:var(--color-mint-05);"
       },
       {
-        "class": "fill:mint-06",
+        "class": "fill-color:mint-06",
         "css": "fill:var(--color-mint-06);"
       },
       {
-        "class": "fill:mint-07",
+        "class": "fill-color:mint-07",
         "css": "fill:var(--color-mint-07);"
       },
       {
-        "class": "fill:mint-08",
+        "class": "fill-color:mint-08",
         "css": "fill:var(--color-mint-08);"
       },
       {
-        "class": "fill:mint-09",
+        "class": "fill-color:mint-09",
         "css": "fill:var(--color-mint-09);"
       },
       {
-        "class": "fill:lime-10",
+        "class": "fill-color:lime-10",
         "css": "fill:var(--color-lime-10);"
       },
       {
-        "class": "fill:lime-11",
+        "class": "fill-color:lime-11",
         "css": "fill:var(--color-lime-11);"
       },
       {
-        "class": "fill:lime-12",
+        "class": "fill-color:lime-12",
         "css": "fill:var(--color-lime-12);"
       },
       {
-        "class": "fill:lime-01",
+        "class": "fill-color:lime-01",
         "css": "fill:var(--color-lime-01);"
       },
       {
-        "class": "fill:lime-02",
+        "class": "fill-color:lime-02",
         "css": "fill:var(--color-lime-02);"
       },
       {
-        "class": "fill:lime-03",
+        "class": "fill-color:lime-03",
         "css": "fill:var(--color-lime-03);"
       },
       {
-        "class": "fill:lime-04",
+        "class": "fill-color:lime-04",
         "css": "fill:var(--color-lime-04);"
       },
       {
-        "class": "fill:lime-05",
+        "class": "fill-color:lime-05",
         "css": "fill:var(--color-lime-05);"
       },
       {
-        "class": "fill:lime-06",
+        "class": "fill-color:lime-06",
         "css": "fill:var(--color-lime-06);"
       },
       {
-        "class": "fill:lime-07",
+        "class": "fill-color:lime-07",
         "css": "fill:var(--color-lime-07);"
       },
       {
-        "class": "fill:lime-08",
+        "class": "fill-color:lime-08",
         "css": "fill:var(--color-lime-08);"
       },
       {
-        "class": "fill:lime-09",
+        "class": "fill-color:lime-09",
         "css": "fill:var(--color-lime-09);"
       },
       {
-        "class": "fill:yellow-10",
+        "class": "fill-color:yellow-10",
         "css": "fill:var(--color-yellow-10);"
       },
       {
-        "class": "fill:yellow-11",
+        "class": "fill-color:yellow-11",
         "css": "fill:var(--color-yellow-11);"
       },
       {
-        "class": "fill:yellow-12",
+        "class": "fill-color:yellow-12",
         "css": "fill:var(--color-yellow-12);"
       },
       {
-        "class": "fill:yellow-01",
+        "class": "fill-color:yellow-01",
         "css": "fill:var(--color-yellow-01);"
       },
       {
-        "class": "fill:yellow-02",
+        "class": "fill-color:yellow-02",
         "css": "fill:var(--color-yellow-02);"
       },
       {
-        "class": "fill:yellow-03",
+        "class": "fill-color:yellow-03",
         "css": "fill:var(--color-yellow-03);"
       },
       {
-        "class": "fill:yellow-04",
+        "class": "fill-color:yellow-04",
         "css": "fill:var(--color-yellow-04);"
       },
       {
-        "class": "fill:yellow-05",
+        "class": "fill-color:yellow-05",
         "css": "fill:var(--color-yellow-05);"
       },
       {
-        "class": "fill:yellow-06",
+        "class": "fill-color:yellow-06",
         "css": "fill:var(--color-yellow-06);"
       },
       {
-        "class": "fill:yellow-07",
+        "class": "fill-color:yellow-07",
         "css": "fill:var(--color-yellow-07);"
       },
       {
-        "class": "fill:yellow-08",
+        "class": "fill-color:yellow-08",
         "css": "fill:var(--color-yellow-08);"
       },
       {
-        "class": "fill:yellow-09",
+        "class": "fill-color:yellow-09",
         "css": "fill:var(--color-yellow-09);"
       },
       {
-        "class": "fill:amber-10",
+        "class": "fill-color:amber-10",
         "css": "fill:var(--color-amber-10);"
       },
       {
-        "class": "fill:amber-11",
+        "class": "fill-color:amber-11",
         "css": "fill:var(--color-amber-11);"
       },
       {
-        "class": "fill:amber-12",
+        "class": "fill-color:amber-12",
         "css": "fill:var(--color-amber-12);"
       },
       {
-        "class": "fill:amber-01",
+        "class": "fill-color:amber-01",
         "css": "fill:var(--color-amber-01);"
       },
       {
-        "class": "fill:amber-02",
+        "class": "fill-color:amber-02",
         "css": "fill:var(--color-amber-02);"
       },
       {
-        "class": "fill:amber-03",
+        "class": "fill-color:amber-03",
         "css": "fill:var(--color-amber-03);"
       },
       {
-        "class": "fill:amber-04",
+        "class": "fill-color:amber-04",
         "css": "fill:var(--color-amber-04);"
       },
       {
-        "class": "fill:amber-05",
+        "class": "fill-color:amber-05",
         "css": "fill:var(--color-amber-05);"
       },
       {
-        "class": "fill:amber-06",
+        "class": "fill-color:amber-06",
         "css": "fill:var(--color-amber-06);"
       },
       {
-        "class": "fill:amber-07",
+        "class": "fill-color:amber-07",
         "css": "fill:var(--color-amber-07);"
       },
       {
-        "class": "fill:amber-08",
+        "class": "fill-color:amber-08",
         "css": "fill:var(--color-amber-08);"
       },
       {
-        "class": "fill:amber-09",
+        "class": "fill-color:amber-09",
         "css": "fill:var(--color-amber-09);"
       },
       {
-        "class": "fill:orange-10",
+        "class": "fill-color:orange-10",
         "css": "fill:var(--color-orange-10);"
       },
       {
-        "class": "fill:orange-11",
+        "class": "fill-color:orange-11",
         "css": "fill:var(--color-orange-11);"
       },
       {
-        "class": "fill:orange-12",
+        "class": "fill-color:orange-12",
         "css": "fill:var(--color-orange-12);"
       },
       {
-        "class": "fill:orange-01",
+        "class": "fill-color:orange-01",
         "css": "fill:var(--color-orange-01);"
       },
       {
-        "class": "fill:orange-02",
+        "class": "fill-color:orange-02",
         "css": "fill:var(--color-orange-02);"
       },
       {
-        "class": "fill:orange-03",
+        "class": "fill-color:orange-03",
         "css": "fill:var(--color-orange-03);"
       },
       {
-        "class": "fill:orange-04",
+        "class": "fill-color:orange-04",
         "css": "fill:var(--color-orange-04);"
       },
       {
-        "class": "fill:orange-05",
+        "class": "fill-color:orange-05",
         "css": "fill:var(--color-orange-05);"
       },
       {
-        "class": "fill:orange-06",
+        "class": "fill-color:orange-06",
         "css": "fill:var(--color-orange-06);"
       },
       {
-        "class": "fill:orange-07",
+        "class": "fill-color:orange-07",
         "css": "fill:var(--color-orange-07);"
       },
       {
-        "class": "fill:orange-08",
+        "class": "fill-color:orange-08",
         "css": "fill:var(--color-orange-08);"
       },
       {
-        "class": "fill:orange-09",
+        "class": "fill-color:orange-09",
         "css": "fill:var(--color-orange-09);"
       },
       {
-        "class": "fill:transparent",
+        "class": "fill-color:transparent",
         "css": "fill:transparent;"
       },
       {
-        "class": "fill:current",
+        "class": "fill-color:current",
         "css": "fill:currentColor;"
       },
       {
-        "class": "fill:black",
+        "class": "fill-color:black",
         "css": "fill:black;"
       },
       {
-        "class": "fill:white",
+        "class": "fill-color:white",
         "css": "fill:white;"
       }
     ],
     "stroke": [
-      {
-        "class": "stroke:gray-10",
-        "css": "stroke:var(--color-gray-10);"
-      },
-      {
-        "class": "stroke:gray-11",
-        "css": "stroke:var(--color-gray-11);"
-      },
-      {
-        "class": "stroke:gray-12",
-        "css": "stroke:var(--color-gray-12);"
-      },
-      {
-        "class": "stroke:gray-01",
-        "css": "stroke:var(--color-gray-01);"
-      },
-      {
-        "class": "stroke:gray-02",
-        "css": "stroke:var(--color-gray-02);"
-      },
-      {
-        "class": "stroke:gray-03",
-        "css": "stroke:var(--color-gray-03);"
-      },
-      {
-        "class": "stroke:gray-04",
-        "css": "stroke:var(--color-gray-04);"
-      },
-      {
-        "class": "stroke:gray-05",
-        "css": "stroke:var(--color-gray-05);"
-      },
-      {
-        "class": "stroke:gray-06",
-        "css": "stroke:var(--color-gray-06);"
-      },
-      {
-        "class": "stroke:gray-07",
-        "css": "stroke:var(--color-gray-07);"
-      },
-      {
-        "class": "stroke:gray-08",
-        "css": "stroke:var(--color-gray-08);"
-      },
-      {
-        "class": "stroke:gray-09",
-        "css": "stroke:var(--color-gray-09);"
-      },
-      {
-        "class": "stroke:mauve-10",
-        "css": "stroke:var(--color-mauve-10);"
-      },
-      {
-        "class": "stroke:mauve-11",
-        "css": "stroke:var(--color-mauve-11);"
-      },
-      {
-        "class": "stroke:mauve-12",
-        "css": "stroke:var(--color-mauve-12);"
-      },
-      {
-        "class": "stroke:mauve-01",
-        "css": "stroke:var(--color-mauve-01);"
-      },
-      {
-        "class": "stroke:mauve-02",
-        "css": "stroke:var(--color-mauve-02);"
-      },
-      {
-        "class": "stroke:mauve-03",
-        "css": "stroke:var(--color-mauve-03);"
-      },
-      {
-        "class": "stroke:mauve-04",
-        "css": "stroke:var(--color-mauve-04);"
-      },
-      {
-        "class": "stroke:mauve-05",
-        "css": "stroke:var(--color-mauve-05);"
-      },
-      {
-        "class": "stroke:mauve-06",
-        "css": "stroke:var(--color-mauve-06);"
-      },
-      {
-        "class": "stroke:mauve-07",
-        "css": "stroke:var(--color-mauve-07);"
-      },
-      {
-        "class": "stroke:mauve-08",
-        "css": "stroke:var(--color-mauve-08);"
-      },
-      {
-        "class": "stroke:mauve-09",
-        "css": "stroke:var(--color-mauve-09);"
-      },
-      {
-        "class": "stroke:slate-10",
-        "css": "stroke:var(--color-slate-10);"
-      },
-      {
-        "class": "stroke:slate-11",
-        "css": "stroke:var(--color-slate-11);"
-      },
-      {
-        "class": "stroke:slate-12",
-        "css": "stroke:var(--color-slate-12);"
-      },
-      {
-        "class": "stroke:slate-01",
-        "css": "stroke:var(--color-slate-01);"
-      },
-      {
-        "class": "stroke:slate-02",
-        "css": "stroke:var(--color-slate-02);"
-      },
-      {
-        "class": "stroke:slate-03",
-        "css": "stroke:var(--color-slate-03);"
-      },
-      {
-        "class": "stroke:slate-04",
-        "css": "stroke:var(--color-slate-04);"
-      },
-      {
-        "class": "stroke:slate-05",
-        "css": "stroke:var(--color-slate-05);"
-      },
-      {
-        "class": "stroke:slate-06",
-        "css": "stroke:var(--color-slate-06);"
-      },
-      {
-        "class": "stroke:slate-07",
-        "css": "stroke:var(--color-slate-07);"
-      },
-      {
-        "class": "stroke:slate-08",
-        "css": "stroke:var(--color-slate-08);"
-      },
-      {
-        "class": "stroke:slate-09",
-        "css": "stroke:var(--color-slate-09);"
-      },
-      {
-        "class": "stroke:sage-10",
-        "css": "stroke:var(--color-sage-10);"
-      },
-      {
-        "class": "stroke:sage-11",
-        "css": "stroke:var(--color-sage-11);"
-      },
-      {
-        "class": "stroke:sage-12",
-        "css": "stroke:var(--color-sage-12);"
-      },
-      {
-        "class": "stroke:sage-01",
-        "css": "stroke:var(--color-sage-01);"
-      },
-      {
-        "class": "stroke:sage-02",
-        "css": "stroke:var(--color-sage-02);"
-      },
-      {
-        "class": "stroke:sage-03",
-        "css": "stroke:var(--color-sage-03);"
-      },
-      {
-        "class": "stroke:sage-04",
-        "css": "stroke:var(--color-sage-04);"
-      },
-      {
-        "class": "stroke:sage-05",
-        "css": "stroke:var(--color-sage-05);"
-      },
-      {
-        "class": "stroke:sage-06",
-        "css": "stroke:var(--color-sage-06);"
-      },
-      {
-        "class": "stroke:sage-07",
-        "css": "stroke:var(--color-sage-07);"
-      },
-      {
-        "class": "stroke:sage-08",
-        "css": "stroke:var(--color-sage-08);"
-      },
-      {
-        "class": "stroke:sage-09",
-        "css": "stroke:var(--color-sage-09);"
-      },
-      {
-        "class": "stroke:olive-10",
-        "css": "stroke:var(--color-olive-10);"
-      },
-      {
-        "class": "stroke:olive-11",
-        "css": "stroke:var(--color-olive-11);"
-      },
-      {
-        "class": "stroke:olive-12",
-        "css": "stroke:var(--color-olive-12);"
-      },
-      {
-        "class": "stroke:olive-01",
-        "css": "stroke:var(--color-olive-01);"
-      },
-      {
-        "class": "stroke:olive-02",
-        "css": "stroke:var(--color-olive-02);"
-      },
-      {
-        "class": "stroke:olive-03",
-        "css": "stroke:var(--color-olive-03);"
-      },
-      {
-        "class": "stroke:olive-04",
-        "css": "stroke:var(--color-olive-04);"
-      },
-      {
-        "class": "stroke:olive-05",
-        "css": "stroke:var(--color-olive-05);"
-      },
-      {
-        "class": "stroke:olive-06",
-        "css": "stroke:var(--color-olive-06);"
-      },
-      {
-        "class": "stroke:olive-07",
-        "css": "stroke:var(--color-olive-07);"
-      },
-      {
-        "class": "stroke:olive-08",
-        "css": "stroke:var(--color-olive-08);"
-      },
-      {
-        "class": "stroke:olive-09",
-        "css": "stroke:var(--color-olive-09);"
-      },
-      {
-        "class": "stroke:sand-10",
-        "css": "stroke:var(--color-sand-10);"
-      },
-      {
-        "class": "stroke:sand-11",
-        "css": "stroke:var(--color-sand-11);"
-      },
-      {
-        "class": "stroke:sand-12",
-        "css": "stroke:var(--color-sand-12);"
-      },
-      {
-        "class": "stroke:sand-01",
-        "css": "stroke:var(--color-sand-01);"
-      },
-      {
-        "class": "stroke:sand-02",
-        "css": "stroke:var(--color-sand-02);"
-      },
-      {
-        "class": "stroke:sand-03",
-        "css": "stroke:var(--color-sand-03);"
-      },
-      {
-        "class": "stroke:sand-04",
-        "css": "stroke:var(--color-sand-04);"
-      },
-      {
-        "class": "stroke:sand-05",
-        "css": "stroke:var(--color-sand-05);"
-      },
-      {
-        "class": "stroke:sand-06",
-        "css": "stroke:var(--color-sand-06);"
-      },
-      {
-        "class": "stroke:sand-07",
-        "css": "stroke:var(--color-sand-07);"
-      },
-      {
-        "class": "stroke:sand-08",
-        "css": "stroke:var(--color-sand-08);"
-      },
-      {
-        "class": "stroke:sand-09",
-        "css": "stroke:var(--color-sand-09);"
-      },
-      {
-        "class": "stroke:tomato-10",
-        "css": "stroke:var(--color-tomato-10);"
-      },
-      {
-        "class": "stroke:tomato-11",
-        "css": "stroke:var(--color-tomato-11);"
-      },
-      {
-        "class": "stroke:tomato-12",
-        "css": "stroke:var(--color-tomato-12);"
-      },
-      {
-        "class": "stroke:tomato-01",
-        "css": "stroke:var(--color-tomato-01);"
-      },
-      {
-        "class": "stroke:tomato-02",
-        "css": "stroke:var(--color-tomato-02);"
-      },
-      {
-        "class": "stroke:tomato-03",
-        "css": "stroke:var(--color-tomato-03);"
-      },
-      {
-        "class": "stroke:tomato-04",
-        "css": "stroke:var(--color-tomato-04);"
-      },
-      {
-        "class": "stroke:tomato-05",
-        "css": "stroke:var(--color-tomato-05);"
-      },
-      {
-        "class": "stroke:tomato-06",
-        "css": "stroke:var(--color-tomato-06);"
-      },
-      {
-        "class": "stroke:tomato-07",
-        "css": "stroke:var(--color-tomato-07);"
-      },
-      {
-        "class": "stroke:tomato-08",
-        "css": "stroke:var(--color-tomato-08);"
-      },
-      {
-        "class": "stroke:tomato-09",
-        "css": "stroke:var(--color-tomato-09);"
-      },
-      {
-        "class": "stroke:red-10",
-        "css": "stroke:var(--color-red-10);"
-      },
-      {
-        "class": "stroke:red-11",
-        "css": "stroke:var(--color-red-11);"
-      },
-      {
-        "class": "stroke:red-12",
-        "css": "stroke:var(--color-red-12);"
-      },
-      {
-        "class": "stroke:red-01",
-        "css": "stroke:var(--color-red-01);"
-      },
-      {
-        "class": "stroke:red-02",
-        "css": "stroke:var(--color-red-02);"
-      },
-      {
-        "class": "stroke:red-03",
-        "css": "stroke:var(--color-red-03);"
-      },
-      {
-        "class": "stroke:red-04",
-        "css": "stroke:var(--color-red-04);"
-      },
-      {
-        "class": "stroke:red-05",
-        "css": "stroke:var(--color-red-05);"
-      },
-      {
-        "class": "stroke:red-06",
-        "css": "stroke:var(--color-red-06);"
-      },
-      {
-        "class": "stroke:red-07",
-        "css": "stroke:var(--color-red-07);"
-      },
-      {
-        "class": "stroke:red-08",
-        "css": "stroke:var(--color-red-08);"
-      },
-      {
-        "class": "stroke:red-09",
-        "css": "stroke:var(--color-red-09);"
-      },
-      {
-        "class": "stroke:ruby-10",
-        "css": "stroke:var(--color-ruby-10);"
-      },
-      {
-        "class": "stroke:ruby-11",
-        "css": "stroke:var(--color-ruby-11);"
-      },
-      {
-        "class": "stroke:ruby-12",
-        "css": "stroke:var(--color-ruby-12);"
-      },
-      {
-        "class": "stroke:ruby-01",
-        "css": "stroke:var(--color-ruby-01);"
-      },
-      {
-        "class": "stroke:ruby-02",
-        "css": "stroke:var(--color-ruby-02);"
-      },
-      {
-        "class": "stroke:ruby-03",
-        "css": "stroke:var(--color-ruby-03);"
-      },
-      {
-        "class": "stroke:ruby-04",
-        "css": "stroke:var(--color-ruby-04);"
-      },
-      {
-        "class": "stroke:ruby-05",
-        "css": "stroke:var(--color-ruby-05);"
-      },
-      {
-        "class": "stroke:ruby-06",
-        "css": "stroke:var(--color-ruby-06);"
-      },
-      {
-        "class": "stroke:ruby-07",
-        "css": "stroke:var(--color-ruby-07);"
-      },
-      {
-        "class": "stroke:ruby-08",
-        "css": "stroke:var(--color-ruby-08);"
-      },
-      {
-        "class": "stroke:ruby-09",
-        "css": "stroke:var(--color-ruby-09);"
-      },
-      {
-        "class": "stroke:crimson-10",
-        "css": "stroke:var(--color-crimson-10);"
-      },
-      {
-        "class": "stroke:crimson-11",
-        "css": "stroke:var(--color-crimson-11);"
-      },
-      {
-        "class": "stroke:crimson-12",
-        "css": "stroke:var(--color-crimson-12);"
-      },
-      {
-        "class": "stroke:crimson-01",
-        "css": "stroke:var(--color-crimson-01);"
-      },
-      {
-        "class": "stroke:crimson-02",
-        "css": "stroke:var(--color-crimson-02);"
-      },
-      {
-        "class": "stroke:crimson-03",
-        "css": "stroke:var(--color-crimson-03);"
-      },
-      {
-        "class": "stroke:crimson-04",
-        "css": "stroke:var(--color-crimson-04);"
-      },
-      {
-        "class": "stroke:crimson-05",
-        "css": "stroke:var(--color-crimson-05);"
-      },
-      {
-        "class": "stroke:crimson-06",
-        "css": "stroke:var(--color-crimson-06);"
-      },
-      {
-        "class": "stroke:crimson-07",
-        "css": "stroke:var(--color-crimson-07);"
-      },
-      {
-        "class": "stroke:crimson-08",
-        "css": "stroke:var(--color-crimson-08);"
-      },
-      {
-        "class": "stroke:crimson-09",
-        "css": "stroke:var(--color-crimson-09);"
-      },
-      {
-        "class": "stroke:pink-10",
-        "css": "stroke:var(--color-pink-10);"
-      },
-      {
-        "class": "stroke:pink-11",
-        "css": "stroke:var(--color-pink-11);"
-      },
-      {
-        "class": "stroke:pink-12",
-        "css": "stroke:var(--color-pink-12);"
-      },
-      {
-        "class": "stroke:pink-01",
-        "css": "stroke:var(--color-pink-01);"
-      },
-      {
-        "class": "stroke:pink-02",
-        "css": "stroke:var(--color-pink-02);"
-      },
-      {
-        "class": "stroke:pink-03",
-        "css": "stroke:var(--color-pink-03);"
-      },
-      {
-        "class": "stroke:pink-04",
-        "css": "stroke:var(--color-pink-04);"
-      },
-      {
-        "class": "stroke:pink-05",
-        "css": "stroke:var(--color-pink-05);"
-      },
-      {
-        "class": "stroke:pink-06",
-        "css": "stroke:var(--color-pink-06);"
-      },
-      {
-        "class": "stroke:pink-07",
-        "css": "stroke:var(--color-pink-07);"
-      },
-      {
-        "class": "stroke:pink-08",
-        "css": "stroke:var(--color-pink-08);"
-      },
-      {
-        "class": "stroke:pink-09",
-        "css": "stroke:var(--color-pink-09);"
-      },
-      {
-        "class": "stroke:plum-10",
-        "css": "stroke:var(--color-plum-10);"
-      },
-      {
-        "class": "stroke:plum-11",
-        "css": "stroke:var(--color-plum-11);"
-      },
-      {
-        "class": "stroke:plum-12",
-        "css": "stroke:var(--color-plum-12);"
-      },
-      {
-        "class": "stroke:plum-01",
-        "css": "stroke:var(--color-plum-01);"
-      },
-      {
-        "class": "stroke:plum-02",
-        "css": "stroke:var(--color-plum-02);"
-      },
-      {
-        "class": "stroke:plum-03",
-        "css": "stroke:var(--color-plum-03);"
-      },
-      {
-        "class": "stroke:plum-04",
-        "css": "stroke:var(--color-plum-04);"
-      },
-      {
-        "class": "stroke:plum-05",
-        "css": "stroke:var(--color-plum-05);"
-      },
-      {
-        "class": "stroke:plum-06",
-        "css": "stroke:var(--color-plum-06);"
-      },
-      {
-        "class": "stroke:plum-07",
-        "css": "stroke:var(--color-plum-07);"
-      },
-      {
-        "class": "stroke:plum-08",
-        "css": "stroke:var(--color-plum-08);"
-      },
-      {
-        "class": "stroke:plum-09",
-        "css": "stroke:var(--color-plum-09);"
-      },
-      {
-        "class": "stroke:purple-10",
-        "css": "stroke:var(--color-purple-10);"
-      },
-      {
-        "class": "stroke:purple-11",
-        "css": "stroke:var(--color-purple-11);"
-      },
-      {
-        "class": "stroke:purple-12",
-        "css": "stroke:var(--color-purple-12);"
-      },
-      {
-        "class": "stroke:purple-01",
-        "css": "stroke:var(--color-purple-01);"
-      },
-      {
-        "class": "stroke:purple-02",
-        "css": "stroke:var(--color-purple-02);"
-      },
-      {
-        "class": "stroke:purple-03",
-        "css": "stroke:var(--color-purple-03);"
-      },
-      {
-        "class": "stroke:purple-04",
-        "css": "stroke:var(--color-purple-04);"
-      },
-      {
-        "class": "stroke:purple-05",
-        "css": "stroke:var(--color-purple-05);"
-      },
-      {
-        "class": "stroke:purple-06",
-        "css": "stroke:var(--color-purple-06);"
-      },
-      {
-        "class": "stroke:purple-07",
-        "css": "stroke:var(--color-purple-07);"
-      },
-      {
-        "class": "stroke:purple-08",
-        "css": "stroke:var(--color-purple-08);"
-      },
-      {
-        "class": "stroke:purple-09",
-        "css": "stroke:var(--color-purple-09);"
-      },
-      {
-        "class": "stroke:violet-10",
-        "css": "stroke:var(--color-violet-10);"
-      },
-      {
-        "class": "stroke:violet-11",
-        "css": "stroke:var(--color-violet-11);"
-      },
-      {
-        "class": "stroke:violet-12",
-        "css": "stroke:var(--color-violet-12);"
-      },
-      {
-        "class": "stroke:violet-01",
-        "css": "stroke:var(--color-violet-01);"
-      },
-      {
-        "class": "stroke:violet-02",
-        "css": "stroke:var(--color-violet-02);"
-      },
-      {
-        "class": "stroke:violet-03",
-        "css": "stroke:var(--color-violet-03);"
-      },
-      {
-        "class": "stroke:violet-04",
-        "css": "stroke:var(--color-violet-04);"
-      },
-      {
-        "class": "stroke:violet-05",
-        "css": "stroke:var(--color-violet-05);"
-      },
-      {
-        "class": "stroke:violet-06",
-        "css": "stroke:var(--color-violet-06);"
-      },
-      {
-        "class": "stroke:violet-07",
-        "css": "stroke:var(--color-violet-07);"
-      },
-      {
-        "class": "stroke:violet-08",
-        "css": "stroke:var(--color-violet-08);"
-      },
-      {
-        "class": "stroke:violet-09",
-        "css": "stroke:var(--color-violet-09);"
-      },
-      {
-        "class": "stroke:iris-10",
-        "css": "stroke:var(--color-iris-10);"
-      },
-      {
-        "class": "stroke:iris-11",
-        "css": "stroke:var(--color-iris-11);"
-      },
-      {
-        "class": "stroke:iris-12",
-        "css": "stroke:var(--color-iris-12);"
-      },
-      {
-        "class": "stroke:iris-01",
-        "css": "stroke:var(--color-iris-01);"
-      },
-      {
-        "class": "stroke:iris-02",
-        "css": "stroke:var(--color-iris-02);"
-      },
-      {
-        "class": "stroke:iris-03",
-        "css": "stroke:var(--color-iris-03);"
-      },
-      {
-        "class": "stroke:iris-04",
-        "css": "stroke:var(--color-iris-04);"
-      },
-      {
-        "class": "stroke:iris-05",
-        "css": "stroke:var(--color-iris-05);"
-      },
-      {
-        "class": "stroke:iris-06",
-        "css": "stroke:var(--color-iris-06);"
-      },
-      {
-        "class": "stroke:iris-07",
-        "css": "stroke:var(--color-iris-07);"
-      },
-      {
-        "class": "stroke:iris-08",
-        "css": "stroke:var(--color-iris-08);"
-      },
-      {
-        "class": "stroke:iris-09",
-        "css": "stroke:var(--color-iris-09);"
-      },
-      {
-        "class": "stroke:indigo-10",
-        "css": "stroke:var(--color-indigo-10);"
-      },
-      {
-        "class": "stroke:indigo-11",
-        "css": "stroke:var(--color-indigo-11);"
-      },
-      {
-        "class": "stroke:indigo-12",
-        "css": "stroke:var(--color-indigo-12);"
-      },
-      {
-        "class": "stroke:indigo-01",
-        "css": "stroke:var(--color-indigo-01);"
-      },
-      {
-        "class": "stroke:indigo-02",
-        "css": "stroke:var(--color-indigo-02);"
-      },
-      {
-        "class": "stroke:indigo-03",
-        "css": "stroke:var(--color-indigo-03);"
-      },
-      {
-        "class": "stroke:indigo-04",
-        "css": "stroke:var(--color-indigo-04);"
-      },
-      {
-        "class": "stroke:indigo-05",
-        "css": "stroke:var(--color-indigo-05);"
-      },
-      {
-        "class": "stroke:indigo-06",
-        "css": "stroke:var(--color-indigo-06);"
-      },
-      {
-        "class": "stroke:indigo-07",
-        "css": "stroke:var(--color-indigo-07);"
-      },
-      {
-        "class": "stroke:indigo-08",
-        "css": "stroke:var(--color-indigo-08);"
-      },
-      {
-        "class": "stroke:indigo-09",
-        "css": "stroke:var(--color-indigo-09);"
-      },
-      {
-        "class": "stroke:blue-10",
-        "css": "stroke:var(--color-blue-10);"
-      },
-      {
-        "class": "stroke:blue-11",
-        "css": "stroke:var(--color-blue-11);"
-      },
-      {
-        "class": "stroke:blue-12",
-        "css": "stroke:var(--color-blue-12);"
-      },
-      {
-        "class": "stroke:blue-01",
-        "css": "stroke:var(--color-blue-01);"
-      },
-      {
-        "class": "stroke:blue-02",
-        "css": "stroke:var(--color-blue-02);"
-      },
-      {
-        "class": "stroke:blue-03",
-        "css": "stroke:var(--color-blue-03);"
-      },
-      {
-        "class": "stroke:blue-04",
-        "css": "stroke:var(--color-blue-04);"
-      },
-      {
-        "class": "stroke:blue-05",
-        "css": "stroke:var(--color-blue-05);"
-      },
-      {
-        "class": "stroke:blue-06",
-        "css": "stroke:var(--color-blue-06);"
-      },
-      {
-        "class": "stroke:blue-07",
-        "css": "stroke:var(--color-blue-07);"
-      },
-      {
-        "class": "stroke:blue-08",
-        "css": "stroke:var(--color-blue-08);"
-      },
-      {
-        "class": "stroke:blue-09",
-        "css": "stroke:var(--color-blue-09);"
-      },
-      {
-        "class": "stroke:cyan-10",
-        "css": "stroke:var(--color-cyan-10);"
-      },
-      {
-        "class": "stroke:cyan-11",
-        "css": "stroke:var(--color-cyan-11);"
-      },
-      {
-        "class": "stroke:cyan-12",
-        "css": "stroke:var(--color-cyan-12);"
-      },
-      {
-        "class": "stroke:cyan-01",
-        "css": "stroke:var(--color-cyan-01);"
-      },
-      {
-        "class": "stroke:cyan-02",
-        "css": "stroke:var(--color-cyan-02);"
-      },
-      {
-        "class": "stroke:cyan-03",
-        "css": "stroke:var(--color-cyan-03);"
-      },
-      {
-        "class": "stroke:cyan-04",
-        "css": "stroke:var(--color-cyan-04);"
-      },
-      {
-        "class": "stroke:cyan-05",
-        "css": "stroke:var(--color-cyan-05);"
-      },
-      {
-        "class": "stroke:cyan-06",
-        "css": "stroke:var(--color-cyan-06);"
-      },
-      {
-        "class": "stroke:cyan-07",
-        "css": "stroke:var(--color-cyan-07);"
-      },
-      {
-        "class": "stroke:cyan-08",
-        "css": "stroke:var(--color-cyan-08);"
-      },
-      {
-        "class": "stroke:cyan-09",
-        "css": "stroke:var(--color-cyan-09);"
-      },
-      {
-        "class": "stroke:teal-10",
-        "css": "stroke:var(--color-teal-10);"
-      },
-      {
-        "class": "stroke:teal-11",
-        "css": "stroke:var(--color-teal-11);"
-      },
-      {
-        "class": "stroke:teal-12",
-        "css": "stroke:var(--color-teal-12);"
-      },
-      {
-        "class": "stroke:teal-01",
-        "css": "stroke:var(--color-teal-01);"
-      },
-      {
-        "class": "stroke:teal-02",
-        "css": "stroke:var(--color-teal-02);"
-      },
-      {
-        "class": "stroke:teal-03",
-        "css": "stroke:var(--color-teal-03);"
-      },
-      {
-        "class": "stroke:teal-04",
-        "css": "stroke:var(--color-teal-04);"
-      },
-      {
-        "class": "stroke:teal-05",
-        "css": "stroke:var(--color-teal-05);"
-      },
-      {
-        "class": "stroke:teal-06",
-        "css": "stroke:var(--color-teal-06);"
-      },
-      {
-        "class": "stroke:teal-07",
-        "css": "stroke:var(--color-teal-07);"
-      },
-      {
-        "class": "stroke:teal-08",
-        "css": "stroke:var(--color-teal-08);"
-      },
-      {
-        "class": "stroke:teal-09",
-        "css": "stroke:var(--color-teal-09);"
-      },
-      {
-        "class": "stroke:jade-10",
-        "css": "stroke:var(--color-jade-10);"
-      },
-      {
-        "class": "stroke:jade-11",
-        "css": "stroke:var(--color-jade-11);"
-      },
-      {
-        "class": "stroke:jade-12",
-        "css": "stroke:var(--color-jade-12);"
-      },
-      {
-        "class": "stroke:jade-01",
-        "css": "stroke:var(--color-jade-01);"
-      },
-      {
-        "class": "stroke:jade-02",
-        "css": "stroke:var(--color-jade-02);"
-      },
-      {
-        "class": "stroke:jade-03",
-        "css": "stroke:var(--color-jade-03);"
-      },
-      {
-        "class": "stroke:jade-04",
-        "css": "stroke:var(--color-jade-04);"
-      },
-      {
-        "class": "stroke:jade-05",
-        "css": "stroke:var(--color-jade-05);"
-      },
-      {
-        "class": "stroke:jade-06",
-        "css": "stroke:var(--color-jade-06);"
-      },
-      {
-        "class": "stroke:jade-07",
-        "css": "stroke:var(--color-jade-07);"
-      },
-      {
-        "class": "stroke:jade-08",
-        "css": "stroke:var(--color-jade-08);"
-      },
-      {
-        "class": "stroke:jade-09",
-        "css": "stroke:var(--color-jade-09);"
-      },
-      {
-        "class": "stroke:green-10",
-        "css": "stroke:var(--color-green-10);"
-      },
-      {
-        "class": "stroke:green-11",
-        "css": "stroke:var(--color-green-11);"
-      },
-      {
-        "class": "stroke:green-12",
-        "css": "stroke:var(--color-green-12);"
-      },
-      {
-        "class": "stroke:green-01",
-        "css": "stroke:var(--color-green-01);"
-      },
-      {
-        "class": "stroke:green-02",
-        "css": "stroke:var(--color-green-02);"
-      },
-      {
-        "class": "stroke:green-03",
-        "css": "stroke:var(--color-green-03);"
-      },
-      {
-        "class": "stroke:green-04",
-        "css": "stroke:var(--color-green-04);"
-      },
-      {
-        "class": "stroke:green-05",
-        "css": "stroke:var(--color-green-05);"
-      },
-      {
-        "class": "stroke:green-06",
-        "css": "stroke:var(--color-green-06);"
-      },
-      {
-        "class": "stroke:green-07",
-        "css": "stroke:var(--color-green-07);"
-      },
-      {
-        "class": "stroke:green-08",
-        "css": "stroke:var(--color-green-08);"
-      },
-      {
-        "class": "stroke:green-09",
-        "css": "stroke:var(--color-green-09);"
-      },
-      {
-        "class": "stroke:grass-10",
-        "css": "stroke:var(--color-grass-10);"
-      },
-      {
-        "class": "stroke:grass-11",
-        "css": "stroke:var(--color-grass-11);"
-      },
-      {
-        "class": "stroke:grass-12",
-        "css": "stroke:var(--color-grass-12);"
-      },
-      {
-        "class": "stroke:grass-01",
-        "css": "stroke:var(--color-grass-01);"
-      },
-      {
-        "class": "stroke:grass-02",
-        "css": "stroke:var(--color-grass-02);"
-      },
-      {
-        "class": "stroke:grass-03",
-        "css": "stroke:var(--color-grass-03);"
-      },
-      {
-        "class": "stroke:grass-04",
-        "css": "stroke:var(--color-grass-04);"
-      },
-      {
-        "class": "stroke:grass-05",
-        "css": "stroke:var(--color-grass-05);"
-      },
-      {
-        "class": "stroke:grass-06",
-        "css": "stroke:var(--color-grass-06);"
-      },
-      {
-        "class": "stroke:grass-07",
-        "css": "stroke:var(--color-grass-07);"
-      },
-      {
-        "class": "stroke:grass-08",
-        "css": "stroke:var(--color-grass-08);"
-      },
-      {
-        "class": "stroke:grass-09",
-        "css": "stroke:var(--color-grass-09);"
-      },
-      {
-        "class": "stroke:brown-10",
-        "css": "stroke:var(--color-brown-10);"
-      },
-      {
-        "class": "stroke:brown-11",
-        "css": "stroke:var(--color-brown-11);"
-      },
-      {
-        "class": "stroke:brown-12",
-        "css": "stroke:var(--color-brown-12);"
-      },
-      {
-        "class": "stroke:brown-01",
-        "css": "stroke:var(--color-brown-01);"
-      },
-      {
-        "class": "stroke:brown-02",
-        "css": "stroke:var(--color-brown-02);"
-      },
-      {
-        "class": "stroke:brown-03",
-        "css": "stroke:var(--color-brown-03);"
-      },
-      {
-        "class": "stroke:brown-04",
-        "css": "stroke:var(--color-brown-04);"
-      },
-      {
-        "class": "stroke:brown-05",
-        "css": "stroke:var(--color-brown-05);"
-      },
-      {
-        "class": "stroke:brown-06",
-        "css": "stroke:var(--color-brown-06);"
-      },
-      {
-        "class": "stroke:brown-07",
-        "css": "stroke:var(--color-brown-07);"
-      },
-      {
-        "class": "stroke:brown-08",
-        "css": "stroke:var(--color-brown-08);"
-      },
-      {
-        "class": "stroke:brown-09",
-        "css": "stroke:var(--color-brown-09);"
-      },
-      {
-        "class": "stroke:bronze-10",
-        "css": "stroke:var(--color-bronze-10);"
-      },
-      {
-        "class": "stroke:bronze-11",
-        "css": "stroke:var(--color-bronze-11);"
-      },
-      {
-        "class": "stroke:bronze-12",
-        "css": "stroke:var(--color-bronze-12);"
-      },
-      {
-        "class": "stroke:bronze-01",
-        "css": "stroke:var(--color-bronze-01);"
-      },
-      {
-        "class": "stroke:bronze-02",
-        "css": "stroke:var(--color-bronze-02);"
-      },
-      {
-        "class": "stroke:bronze-03",
-        "css": "stroke:var(--color-bronze-03);"
-      },
-      {
-        "class": "stroke:bronze-04",
-        "css": "stroke:var(--color-bronze-04);"
-      },
-      {
-        "class": "stroke:bronze-05",
-        "css": "stroke:var(--color-bronze-05);"
-      },
-      {
-        "class": "stroke:bronze-06",
-        "css": "stroke:var(--color-bronze-06);"
-      },
-      {
-        "class": "stroke:bronze-07",
-        "css": "stroke:var(--color-bronze-07);"
-      },
-      {
-        "class": "stroke:bronze-08",
-        "css": "stroke:var(--color-bronze-08);"
-      },
-      {
-        "class": "stroke:bronze-09",
-        "css": "stroke:var(--color-bronze-09);"
-      },
-      {
-        "class": "stroke:gold-10",
-        "css": "stroke:var(--color-gold-10);"
-      },
-      {
-        "class": "stroke:gold-11",
-        "css": "stroke:var(--color-gold-11);"
-      },
-      {
-        "class": "stroke:gold-12",
-        "css": "stroke:var(--color-gold-12);"
-      },
-      {
-        "class": "stroke:gold-01",
-        "css": "stroke:var(--color-gold-01);"
-      },
-      {
-        "class": "stroke:gold-02",
-        "css": "stroke:var(--color-gold-02);"
-      },
-      {
-        "class": "stroke:gold-03",
-        "css": "stroke:var(--color-gold-03);"
-      },
-      {
-        "class": "stroke:gold-04",
-        "css": "stroke:var(--color-gold-04);"
-      },
-      {
-        "class": "stroke:gold-05",
-        "css": "stroke:var(--color-gold-05);"
-      },
-      {
-        "class": "stroke:gold-06",
-        "css": "stroke:var(--color-gold-06);"
-      },
-      {
-        "class": "stroke:gold-07",
-        "css": "stroke:var(--color-gold-07);"
-      },
-      {
-        "class": "stroke:gold-08",
-        "css": "stroke:var(--color-gold-08);"
-      },
-      {
-        "class": "stroke:gold-09",
-        "css": "stroke:var(--color-gold-09);"
-      },
-      {
-        "class": "stroke:sky-10",
-        "css": "stroke:var(--color-sky-10);"
-      },
-      {
-        "class": "stroke:sky-11",
-        "css": "stroke:var(--color-sky-11);"
-      },
-      {
-        "class": "stroke:sky-12",
-        "css": "stroke:var(--color-sky-12);"
-      },
-      {
-        "class": "stroke:sky-01",
-        "css": "stroke:var(--color-sky-01);"
-      },
-      {
-        "class": "stroke:sky-02",
-        "css": "stroke:var(--color-sky-02);"
-      },
-      {
-        "class": "stroke:sky-03",
-        "css": "stroke:var(--color-sky-03);"
-      },
-      {
-        "class": "stroke:sky-04",
-        "css": "stroke:var(--color-sky-04);"
-      },
-      {
-        "class": "stroke:sky-05",
-        "css": "stroke:var(--color-sky-05);"
-      },
-      {
-        "class": "stroke:sky-06",
-        "css": "stroke:var(--color-sky-06);"
-      },
-      {
-        "class": "stroke:sky-07",
-        "css": "stroke:var(--color-sky-07);"
-      },
-      {
-        "class": "stroke:sky-08",
-        "css": "stroke:var(--color-sky-08);"
-      },
-      {
-        "class": "stroke:sky-09",
-        "css": "stroke:var(--color-sky-09);"
-      },
-      {
-        "class": "stroke:mint-10",
-        "css": "stroke:var(--color-mint-10);"
-      },
-      {
-        "class": "stroke:mint-11",
-        "css": "stroke:var(--color-mint-11);"
-      },
-      {
-        "class": "stroke:mint-12",
-        "css": "stroke:var(--color-mint-12);"
-      },
-      {
-        "class": "stroke:mint-01",
-        "css": "stroke:var(--color-mint-01);"
-      },
-      {
-        "class": "stroke:mint-02",
-        "css": "stroke:var(--color-mint-02);"
-      },
-      {
-        "class": "stroke:mint-03",
-        "css": "stroke:var(--color-mint-03);"
-      },
-      {
-        "class": "stroke:mint-04",
-        "css": "stroke:var(--color-mint-04);"
-      },
-      {
-        "class": "stroke:mint-05",
-        "css": "stroke:var(--color-mint-05);"
-      },
-      {
-        "class": "stroke:mint-06",
-        "css": "stroke:var(--color-mint-06);"
-      },
-      {
-        "class": "stroke:mint-07",
-        "css": "stroke:var(--color-mint-07);"
-      },
-      {
-        "class": "stroke:mint-08",
-        "css": "stroke:var(--color-mint-08);"
-      },
-      {
-        "class": "stroke:mint-09",
-        "css": "stroke:var(--color-mint-09);"
-      },
-      {
-        "class": "stroke:lime-10",
-        "css": "stroke:var(--color-lime-10);"
-      },
-      {
-        "class": "stroke:lime-11",
-        "css": "stroke:var(--color-lime-11);"
-      },
-      {
-        "class": "stroke:lime-12",
-        "css": "stroke:var(--color-lime-12);"
-      },
-      {
-        "class": "stroke:lime-01",
-        "css": "stroke:var(--color-lime-01);"
-      },
-      {
-        "class": "stroke:lime-02",
-        "css": "stroke:var(--color-lime-02);"
-      },
-      {
-        "class": "stroke:lime-03",
-        "css": "stroke:var(--color-lime-03);"
-      },
-      {
-        "class": "stroke:lime-04",
-        "css": "stroke:var(--color-lime-04);"
-      },
-      {
-        "class": "stroke:lime-05",
-        "css": "stroke:var(--color-lime-05);"
-      },
-      {
-        "class": "stroke:lime-06",
-        "css": "stroke:var(--color-lime-06);"
-      },
-      {
-        "class": "stroke:lime-07",
-        "css": "stroke:var(--color-lime-07);"
-      },
-      {
-        "class": "stroke:lime-08",
-        "css": "stroke:var(--color-lime-08);"
-      },
-      {
-        "class": "stroke:lime-09",
-        "css": "stroke:var(--color-lime-09);"
-      },
-      {
-        "class": "stroke:yellow-10",
-        "css": "stroke:var(--color-yellow-10);"
-      },
-      {
-        "class": "stroke:yellow-11",
-        "css": "stroke:var(--color-yellow-11);"
-      },
-      {
-        "class": "stroke:yellow-12",
-        "css": "stroke:var(--color-yellow-12);"
-      },
-      {
-        "class": "stroke:yellow-01",
-        "css": "stroke:var(--color-yellow-01);"
-      },
-      {
-        "class": "stroke:yellow-02",
-        "css": "stroke:var(--color-yellow-02);"
-      },
-      {
-        "class": "stroke:yellow-03",
-        "css": "stroke:var(--color-yellow-03);"
-      },
-      {
-        "class": "stroke:yellow-04",
-        "css": "stroke:var(--color-yellow-04);"
-      },
-      {
-        "class": "stroke:yellow-05",
-        "css": "stroke:var(--color-yellow-05);"
-      },
-      {
-        "class": "stroke:yellow-06",
-        "css": "stroke:var(--color-yellow-06);"
-      },
-      {
-        "class": "stroke:yellow-07",
-        "css": "stroke:var(--color-yellow-07);"
-      },
-      {
-        "class": "stroke:yellow-08",
-        "css": "stroke:var(--color-yellow-08);"
-      },
-      {
-        "class": "stroke:yellow-09",
-        "css": "stroke:var(--color-yellow-09);"
-      },
-      {
-        "class": "stroke:amber-10",
-        "css": "stroke:var(--color-amber-10);"
-      },
-      {
-        "class": "stroke:amber-11",
-        "css": "stroke:var(--color-amber-11);"
-      },
-      {
-        "class": "stroke:amber-12",
-        "css": "stroke:var(--color-amber-12);"
-      },
-      {
-        "class": "stroke:amber-01",
-        "css": "stroke:var(--color-amber-01);"
-      },
-      {
-        "class": "stroke:amber-02",
-        "css": "stroke:var(--color-amber-02);"
-      },
-      {
-        "class": "stroke:amber-03",
-        "css": "stroke:var(--color-amber-03);"
-      },
-      {
-        "class": "stroke:amber-04",
-        "css": "stroke:var(--color-amber-04);"
-      },
-      {
-        "class": "stroke:amber-05",
-        "css": "stroke:var(--color-amber-05);"
-      },
-      {
-        "class": "stroke:amber-06",
-        "css": "stroke:var(--color-amber-06);"
-      },
-      {
-        "class": "stroke:amber-07",
-        "css": "stroke:var(--color-amber-07);"
-      },
-      {
-        "class": "stroke:amber-08",
-        "css": "stroke:var(--color-amber-08);"
-      },
-      {
-        "class": "stroke:amber-09",
-        "css": "stroke:var(--color-amber-09);"
-      },
-      {
-        "class": "stroke:orange-10",
-        "css": "stroke:var(--color-orange-10);"
-      },
-      {
-        "class": "stroke:orange-11",
-        "css": "stroke:var(--color-orange-11);"
-      },
-      {
-        "class": "stroke:orange-12",
-        "css": "stroke:var(--color-orange-12);"
-      },
-      {
-        "class": "stroke:orange-01",
-        "css": "stroke:var(--color-orange-01);"
-      },
-      {
-        "class": "stroke:orange-02",
-        "css": "stroke:var(--color-orange-02);"
-      },
-      {
-        "class": "stroke:orange-03",
-        "css": "stroke:var(--color-orange-03);"
-      },
-      {
-        "class": "stroke:orange-04",
-        "css": "stroke:var(--color-orange-04);"
-      },
-      {
-        "class": "stroke:orange-05",
-        "css": "stroke:var(--color-orange-05);"
-      },
-      {
-        "class": "stroke:orange-06",
-        "css": "stroke:var(--color-orange-06);"
-      },
-      {
-        "class": "stroke:orange-07",
-        "css": "stroke:var(--color-orange-07);"
-      },
-      {
-        "class": "stroke:orange-08",
-        "css": "stroke:var(--color-orange-08);"
-      },
-      {
-        "class": "stroke:orange-09",
-        "css": "stroke:var(--color-orange-09);"
-      },
-      {
-        "class": "stroke:transparent",
-        "css": "stroke:transparent;"
-      },
-      {
-        "class": "stroke:current",
-        "css": "stroke:currentColor;"
-      },
-      {
-        "class": "stroke:black",
-        "css": "stroke:black;"
-      },
-      {
-        "class": "stroke:white",
-        "css": "stroke:white;"
-      },
       {
         "class": "stroke-color:gray-10",
         "css": "stroke:var(--color-gray-10);"
