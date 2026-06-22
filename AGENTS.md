@@ -58,7 +58,7 @@ Packages are grouped by role (UnoCSS-style): `packages-engine/*` (mechanism), `p
 - `packages-integrations/language-service`: transport-agnostic editor intelligence; `packages-integrations/language-server`: LSP adapter over it; `packages-integrations/vscode`: VS Code extension.
 - `stories`: Storybook stories for workspace packages.
 - `examples`: small example entry points and experiments.
-- `docs`: project documentation — knowledge (incl. usage, vocabulary, catalogs), memory, proposals, specs, and operations.
+- `docs`: project documentation — knowledge (incl. usage, vocabulary, catalogs), memory, proposals, specs, and guides.
 - `skills`: agent-facing TeaCSS instructions and compact contracts.
 - root config: Bun workspace, Nx release config, Biome config, TypeScript config.
 
@@ -99,11 +99,11 @@ Do not push output-specific assumptions deep into parsing unless the task clearl
 - `docs/knowledge/`: project background, architecture notes, reusable project knowledge, and design rationale.
 - `docs/memory/`: durable notes explicitly requested by the user or distilled from `docs/knowledge/`.
 - `docs/knowledge/catalogs/`: primers for the shared third-party dependencies in the workspace `catalog`.
-- `docs/operations/`: detailed operational material (doc-editing conventions, verification workflow) kept out of this file.
+- `docs/guides/`: detailed operational material (doc-editing conventions, verification workflow) kept out of this file.
 - `skills/`: publishable agent-facing instructions and compact usage references.
 - `skills/teacss/`: package-specific skill for TeaCSS.
 
-Naming and indexing conventions for `docs/**` (kebab-case, `index.md`, versioned proposal/spec names) live in [`docs/operations/maintaining.md`](docs/operations/maintaining.md).
+Naming and indexing conventions for `docs/**` (kebab-case, `index.md`, versioned proposal/spec names) live in [`docs/guides/maintaining.md`](docs/guides/maintaining.md).
 
 ## Skills Documentation
 
@@ -140,7 +140,7 @@ Use the repository commands when relevant:
 
 Every workspace package (`packages-engine/*`, `packages-presets/*`, `packages-integrations/*`) must carry at least one `*.test.ts`: `bun test` first runs a gate (`scripts/check-tests.mjs`) that fails, naming the offenders, if any package has no tests.
 
-For behavior changes, prefer targeted tests first and update nearby tests when needed. For documentation-only changes, at least inspect the affected links and command names. If you cannot run verification, say so explicitly. See [`docs/operations/maintaining.md`](docs/operations/maintaining.md) for the detailed verification workflow.
+For behavior changes, prefer targeted tests first and update nearby tests when needed. For documentation-only changes, at least inspect the affected links and command names. If you cannot run verification, say so explicitly. See [`docs/guides/maintaining.md`](docs/guides/maintaining.md) for the detailed verification workflow.
 
 ## Release
 

@@ -35,7 +35,7 @@ Direction, not implementation:
 - One reference docs page (MDX) per rule category, each containing the category's full class → emitted-CSS table, adjacent to the v03 story.
 - A landing/intro Docs page (overview: colon syntax, `@cond`, `!important`, how to read the tables) — the "getting started" surface the gallery lacks.
 - A small generation step that produces each category's table by running its tokens through `presetStandard` (the single source of truth), wired into the docs build.
-- An authoring convention (extending `docs/operations/storybook-gallery.md`) for keeping a category's token list current when rules change.
+- An authoring convention (extending `docs/guides/storybook-gallery.md`) for keeping a category's token list current when rules change.
 
 **Out of scope**
 

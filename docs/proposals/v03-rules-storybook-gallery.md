@@ -33,7 +33,7 @@ Direction, not implementation:
 - A consistent, reusable demo component pattern (render element + visible class name) shared across categories.
 - Light/dark coverage for categories where it's meaningful (reusing the existing `withThemeByClassName` decorator).
 - Aligning the gallery taxonomy with the existing `storySort` (extending the order list if categories are missing).
-- A short authoring note (in `docs/operations/` or alongside `stories/`) describing how to add a story when a new rule lands — so the gallery doesn't rot.
+- A short authoring note (in `docs/guides/` or alongside `stories/`) describing how to add a story when a new rule lands — so the gallery doesn't rot.
 
 **Out of scope**
 

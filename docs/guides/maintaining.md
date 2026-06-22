@@ -4,7 +4,7 @@ Operational detail kept out of `AGENTS.md`. How to edit the docs and verify a ch
 
 ## Documentation conventions
 
-- `docs/**` is classified by kind: `knowledge/` (background, rationale, reference), `memory/` (durable rules), `proposals/` (direction before implementation), `specs/` (executable behavior contracts), `operations/` (this folder). Put new material in the matching folder.
+- `docs/**` is classified by kind: `knowledge/` (background, rationale, reference), `memory/` (durable rules), `proposals/` (direction before implementation), `specs/` (executable behavior contracts), `guides/` (this folder). Put new material in the matching folder.
 - Filenames are ASCII lowercase kebab-case. Chinese is fine inside file content; not in filenames.
 - **Proposals**: `v<NN>-<slug>.md`, where `<NN>` is the proposal's stable, zero-padded identity (never renumbered). Status lives in the file body and `docs/proposals/index.md`, not the filename.
 - **Specs**: `v<NN>.<seq>-<slug>.md`, tracing back to the source proposal `<NN>`. Specs must trace to a proposal.

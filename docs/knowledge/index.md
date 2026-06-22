@@ -12,7 +12,6 @@ This folder stores project knowledge the user wants future agents to study befor
 
 ## Index
 
-- [AI Assisted Project Structure](ai-assisted-project-structure.md): reusable AI collaboration structure, workflow, and documentation rules.
 - [Language Architecture](language-architecture.md): TeaCSS mechanism-vocabulary split, token pipeline, package boundaries, and syntax direction.
 - [Usage Guide](usage.md): practical implemented syntax guide.
 - [Vocabulary](vocabulary.md): detailed `presetStandard` utility vocabulary reference.

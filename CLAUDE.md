@@ -4,7 +4,7 @@ The agent operating rules for this repository live in **[`AGENTS.md`](AGENTS.md)
 
 Start there for: the **Gotchas** (colon syntax, `bun:test`), priorities, working rules, architecture, the documentation map, the submit workflow, and verification.
 
-Detailed operational material (doc-editing conventions, verification workflow) lives in [`docs/operations/maintaining.md`](docs/operations/maintaining.md).
+Detailed operational material (doc-editing conventions, verification workflow) lives in [`docs/guides/maintaining.md`](docs/guides/maintaining.md).
 
 ## Claude-Code-specific notes
 

@@ -1,13 +1,13 @@
 # v02 · Documentation Restructure
 
 - **Status**: Implemented
-- **Source**: builds on `docs/knowledge/ai-assisted-project-structure.md`, `docs/memory/documentation-standard.md`, `docs/memory/ai-collaboration-principles.md`, and the billgo-skills documentation standard (`docs-structure`, `file-naming`, `agent-rules-location`).
+- **Source**: builds on `docs/guides/ai-assisted-project-structure.md`, `docs/memory/documentation-standard.md`, `docs/guides/ai-collaboration-principles.md`, and the billgo-skills documentation standard (`docs-structure`, `file-naming`, `agent-rules-location`).
 
 ## Problem (why now)
 
 The TeaCSS docs tree has grown organically and now diverges from the billgo-skills documentation standard that the project's own knowledge/memory already endorses. Concretely:
 
-- **Two folders sit outside the standard taxonomy.** `docs/features/` (29 numbered acceptance docs) and `docs/catalogs/` (14 dependency primers) have no place in the billgo classification (`knowledge / memory / proposals / operations / specs / plans`). `docs/catalogs/` additionally has **no `index.md`**, violating the "every indexed subdir has an index" rule.
+- **Two folders sit outside the standard taxonomy.** `docs/features/` (29 numbered acceptance docs) and `docs/catalogs/` (14 dependency primers) have no place in the billgo classification (`knowledge / memory / proposals / guides / specs / plans`). `docs/catalogs/` additionally has **no `index.md`**, violating the "every indexed subdir has an index" rule.
 - **Four reference docs sit loose at `docs/` root** — `usage.md`, `vocabulary.md`, `vocabulary-coverage.md`, `tailwind-to-teacss.md` — uncategorized and unindexed, while the standard requires everything to be classified into a subdirectory.
 - **Naming doesn't follow the versioned scheme.** Proposals are `proposal-v0.md` / `proposal-v1.md` instead of `v<NN>-<slug>.md`; the lone spec `token-syntax.md` carries no `v<NN>.<seq>-` trace back to its source proposal; `docs/features/` uses an `NN-slug` scheme found nowhere in the standard.
 - **`features/` uses `README.md`** as its index where the standard prefers `index.md`.
@@ -46,7 +46,7 @@ The dependency primers are reusable background material. Nest them under `docs/k
 
 ### 5. Consolidate agent rules into `AGENTS.md`; slim `CLAUDE.md`
 
-Move the rule content currently in `CLAUDE.md` (Gotchas, Priorities, Working rules, Architecture, Testing, Release, Done) into `AGENTS.md` (merging, not duplicating, with what's already there). Reduce `CLAUDE.md` to a thin pointer to `AGENTS.md` plus any genuinely Claude-Code-specific settings. Detailed operational material (editing rules, verification commands) may additionally be split into a new `docs/operations/` with its own `index.md` if it would otherwise bloat `AGENTS.md`.
+Move the rule content currently in `CLAUDE.md` (Gotchas, Priorities, Working rules, Architecture, Testing, Release, Done) into `AGENTS.md` (merging, not duplicating, with what's already there). Reduce `CLAUDE.md` to a thin pointer to `AGENTS.md` plus any genuinely Claude-Code-specific settings. Detailed operational material (editing rules, verification commands) may additionally be split into a new `docs/guides/` with its own `index.md` if it would otherwise bloat `AGENTS.md`.
 
 ### 6. Housekeeping
 
@@ -74,20 +74,20 @@ Move the rule content currently in `CLAUDE.md` (Gotchas, Priorities, Working rul
 
 ## Rationale
 
-The project's own `docs/knowledge/ai-assisted-project-structure.md` and `docs/memory/documentation-standard.md` already commit to the layered `knowledge / memory / proposals / specs` model and kebab-case naming; this proposal closes the gap between that stated standard and the actual tree, and adopts the billgo refinements (versioned proposal/spec naming, `operations/`, single-source `AGENTS.md`) the project has chosen to follow. Treating `features/` as specs honors the existing knowledge rule that executable requirements and acceptance criteria belong in `docs/specs/`. Keeping it a pure classification/naming pass (no content rewrite) bounds risk: the change is mechanically verifiable via link resolution and index/file parity.
+The project's own `docs/guides/ai-assisted-project-structure.md` and `docs/memory/documentation-standard.md` already commit to the layered `knowledge / memory / proposals / specs` model and kebab-case naming; this proposal closes the gap between that stated standard and the actual tree, and adopts the billgo refinements (versioned proposal/spec naming, `guides/`, single-source `AGENTS.md`) the project has chosen to follow. Treating `features/` as specs honors the existing knowledge rule that executable requirements and acceptance criteria belong in `docs/specs/`. Keeping it a pure classification/naming pass (no content rewrite) bounds risk: the change is mechanically verifiable via link resolution and index/file parity.
 
 ## Decisions (resolved at implementation)
 
 1. **Spec seq = original global ordinal** (`v00.01…`, `v01.18…`), so existing numeric "depends on NN" references stay valid without editing.
 2. **Slugs**: `v00-atomic-language`, `v01-shortcuts-recipes`.
-3. **`docs/operations/` introduced** with `maintaining.md` (doc-editing conventions + verification workflow); `AGENTS.md` points to it.
+3. **`docs/guides/` introduced** with `maintaining.md` (doc-editing conventions + verification workflow); `AGENTS.md` points to it.
 4. **Landed as one change.** Renaming the proposals also required updating their textual name in 22 `.ts` comment references (comment/label-only, no logic touched) — a necessary consequence of the rename, slightly beyond the original "docs-only" scope.
 
 ## Open questions
 
 1. **Spec sequence numbering across two proposals.** Partition `01…28` strictly by source proposal (v0 vs v1) and re-sequence each from `.1`, or preserve the original global ordinal inside the `<seq>`? Re-sequencing is cleaner; preserving ordinals keeps continuity with existing cross-references in `features/README.md`.
 2. **Slugs for the renamed proposals.** Suggested `v00-atomic-language` and `v01-shortcuts-recipes` — confirm wording.
-3. **`docs/operations/` now or later.** Introduce it in this pass (extracting verification/editing detail from `CLAUDE.md`), or keep everything in `AGENTS.md` for now and split only if it grows?
+3. **`docs/guides/` now or later.** Introduce it in this pass (extracting verification/editing detail from `CLAUDE.md`), or keep everything in `AGENTS.md` for now and split only if it grows?
 4. **Single large change vs staged.** This touches ~50 files and many links. Land as one reviewed change, or stage (1: reference docs + catalogs, 2: features→specs, 3: agent-file consolidation)?
 
 ## Handoff

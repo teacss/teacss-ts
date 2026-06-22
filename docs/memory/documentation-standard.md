@@ -8,7 +8,7 @@
 - Put executable behavior contracts and acceptance criteria in `docs/specs/`.
 - Put reusable project knowledge in `docs/knowledge/`.
 - Put durable, concise rules in `docs/memory/`.
-- Put detailed operational material (doc-editing conventions, verification workflow) in `docs/operations/`.
+- Put detailed operational material (doc-editing conventions, verification workflow) in `docs/guides/`.
 - Put dependency primers in `docs/knowledge/catalogs/`.
 - Put agent-facing instructions in `skills/llms.md` and `skills/teacss/SKILL.md`.
 - `AGENTS.md` is the single source of agent rules; `CLAUDE.md` stays a thin pointer to it.
