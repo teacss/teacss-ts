@@ -75,7 +75,7 @@ describe("animation-timing-function (animation-timing)", () => {
   // theme easing curves reference the shared `--timing-<key>` var (emitted by the preflight).
   assertRule("animation-timing:ease-in", ".animation-timing\\:ease-in{animation-timing-function:var(--timing-ease-in);}");
   assertRule("animation-timing:tooltip", ".animation-timing\\:tooltip{animation-timing-function:var(--timing-tooltip);}");
-  assertRule("animation-timing-function:ease-in", ".animation-timing-function\\:ease-in{animation-timing-function:var(--timing-ease-in);}");
+  assertRule("animation-timing-function:ease-in", ""); // 别名删除(v00.02)
   // whitelisted CSS keywords pass through; arbitrary `[…]` / `$var` / globals too.
   assertRule("animation-timing:linear", ".animation-timing\\:linear{animation-timing-function:linear;}");
   assertRule("animation-timing:step-start", ".animation-timing\\:step-start{animation-timing-function:step-start;}");
@@ -87,16 +87,18 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:foo", "");
 });
 
-describe("animation-iteration-count (animation-count)", () => {
-  // `<number> | infinite` (+ bracket / cssvar / global); junk rejected.
-  assertRule("animation-count:3", ".animation-count\\:3{animation-iteration-count:3;}");
-  assertRule("animation-count:2.5", ".animation-count\\:2\\.5{animation-iteration-count:2.5;}");
-  assertRule("animation-count:infinite", ".animation-count\\:infinite{animation-iteration-count:infinite;}");
-  assertRule("animation-count:[3]", ".animation-count\\:\\[3\\]{animation-iteration-count:3;}");
-  assertRule("animation-count:$x", ".animation-count\\:\\$x{animation-iteration-count:var(--x);}");
-  assertRule("animation-count:inherit", ".animation-count\\:inherit{animation-iteration-count:inherit;}");
-  assertRule("animation-iteration-count:infinite", ".animation-iteration-count\\:infinite{animation-iteration-count:infinite;}");
-  assertRule("animation-count:foo", "");
+describe("animation-iteration-count (animation-iteration)", () => {
+  // 规范名 animation-iteration(中间名;`<number> | infinite` + bracket / cssvar / global;junk rejected)
+  assertRule("animation-iteration:3", ".animation-iteration\\:3{animation-iteration-count:3;}");
+  assertRule("animation-iteration:2.5", ".animation-iteration\\:2\\.5{animation-iteration-count:2.5;}");
+  assertRule("animation-iteration:infinite", ".animation-iteration\\:infinite{animation-iteration-count:infinite;}");
+  assertRule("animation-iteration:[3]", ".animation-iteration\\:\\[3\\]{animation-iteration-count:3;}");
+  assertRule("animation-iteration:$x", ".animation-iteration\\:\\$x{animation-iteration-count:var(--x);}");
+  assertRule("animation-iteration:inherit", ".animation-iteration\\:inherit{animation-iteration-count:inherit;}");
+  assertRule("animation-iteration:foo", "");
+  // 删除的别名 → 不再产出(v00.02)
+  assertRule("animation-count:3", "");
+  assertRule("animation-iteration-count:infinite", "");
 });
 
 describe("animation-direction", () => {
@@ -111,21 +113,23 @@ describe("animation-direction", () => {
 });
 
 describe("animation-fill-mode (animation-fill)", () => {
-  assertRule("animation-fill-mode:none", ".animation-fill-mode\\:none{animation-fill-mode:none;}");
+  assertRule("animation-fill:none", ".animation-fill\\:none{animation-fill-mode:none;}");
   assertRule("animation-fill:forwards", ".animation-fill\\:forwards{animation-fill-mode:forwards;}");
   assertRule("animation-fill:backwards", ".animation-fill\\:backwards{animation-fill-mode:backwards;}");
   assertRule("animation-fill:both", ".animation-fill\\:both{animation-fill-mode:both;}");
-  assertRule("animation-fill-mode:both", ".animation-fill-mode\\:both{animation-fill-mode:both;}");
   assertRule("animation-fill:inherit", ".animation-fill\\:inherit{animation-fill-mode:inherit;}");
   assertRule("animation-fill:foo", "");
+  // 删除的别名 → 不再产出(v00.02)
+  assertRule("animation-fill-mode:both", "");
 });
 
 describe("animation-play-state (animation-play)", () => {
-  assertRule("animation-play-state:paused", ".animation-play-state\\:paused{animation-play-state:paused;}");
   assertRule("animation-play:paused", ".animation-play\\:paused{animation-play-state:paused;}");
   assertRule("animation-play:running", ".animation-play\\:running{animation-play-state:running;}");
   assertRule("animation-play:inherit", ".animation-play\\:inherit{animation-play-state:inherit;}");
   assertRule("animation-play:foo", "");
+  // 删除的别名 → 不再产出(v00.02)
+  assertRule("animation-play-state:paused", "");
 });
 
 describe("scroll-driven animation props", () => {

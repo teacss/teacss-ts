@@ -29126,34 +29126,6 @@
     ],
     "animation-timing-function": [
       {
-        "class": "animation-timing-function:linear",
-        "css": "animation-timing-function:linear;"
-      },
-      {
-        "class": "animation-timing-function:ease",
-        "css": "animation-timing-function:ease;"
-      },
-      {
-        "class": "animation-timing-function:ease-in",
-        "css": "animation-timing-function:var(--timing-ease-in);"
-      },
-      {
-        "class": "animation-timing-function:ease-out",
-        "css": "animation-timing-function:var(--timing-ease-out);"
-      },
-      {
-        "class": "animation-timing-function:ease-in-out",
-        "css": "animation-timing-function:var(--timing-ease-in-out);"
-      },
-      {
-        "class": "animation-timing-function:step-start",
-        "css": "animation-timing-function:step-start;"
-      },
-      {
-        "class": "animation-timing-function:step-end",
-        "css": "animation-timing-function:step-end;"
-      },
-      {
         "class": "animation-timing:linear",
         "css": "animation-timing-function:linear;"
       },
@@ -29202,22 +29174,6 @@
     ],
     "animation-fill-mode": [
       {
-        "class": "animation-fill-mode:none",
-        "css": "animation-fill-mode:none;"
-      },
-      {
-        "class": "animation-fill-mode:forwards",
-        "css": "animation-fill-mode:forwards;"
-      },
-      {
-        "class": "animation-fill-mode:backwards",
-        "css": "animation-fill-mode:backwards;"
-      },
-      {
-        "class": "animation-fill-mode:both",
-        "css": "animation-fill-mode:both;"
-      },
-      {
         "class": "animation-fill:none",
         "css": "animation-fill-mode:none;"
       },
@@ -29236,14 +29192,6 @@
     ],
     "animation-play-state": [
       {
-        "class": "animation-play-state:paused",
-        "css": "animation-play-state:paused;"
-      },
-      {
-        "class": "animation-play-state:running",
-        "css": "animation-play-state:running;"
-      },
-      {
         "class": "animation-play:paused",
         "css": "animation-play-state:paused;"
       },
@@ -29254,35 +29202,19 @@
     ],
     "animation-iteration-count": [
       {
-        "class": "animation-iteration-count:infinite",
+        "class": "animation-iteration:infinite",
         "css": "animation-iteration-count:infinite;"
       },
       {
-        "class": "animation-iteration-count:1",
+        "class": "animation-iteration:1",
         "css": "animation-iteration-count:1;"
       },
       {
-        "class": "animation-iteration-count:2",
+        "class": "animation-iteration:2",
         "css": "animation-iteration-count:2;"
       },
       {
-        "class": "animation-iteration-count:3",
-        "css": "animation-iteration-count:3;"
-      },
-      {
-        "class": "animation-count:infinite",
-        "css": "animation-iteration-count:infinite;"
-      },
-      {
-        "class": "animation-count:1",
-        "css": "animation-iteration-count:1;"
-      },
-      {
-        "class": "animation-count:2",
-        "css": "animation-iteration-count:2;"
-      },
-      {
-        "class": "animation-count:3",
+        "class": "animation-iteration:3",
         "css": "animation-iteration-count:3;"
       }
     ],

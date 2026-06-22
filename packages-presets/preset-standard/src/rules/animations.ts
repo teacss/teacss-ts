@@ -67,7 +67,7 @@ export const animations: Rule<Theme>[] = [
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-duration:<time>" }],
   [/^animation-delay:(.+)$/, ([, d]) => ({ "animation-delay": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-delay:<time>" }],
   [
-    /^(?:animation-timing-function|animation-timing):(.+)$/,
+    /^animation-timing:(.+)$/,
     ([, d], { theme }: RuleContext<Theme>) => {
       const v = resolveTimingFunction(d, theme);
       if (v != null) return { "animation-timing-function": v };
@@ -76,18 +76,18 @@ export const animations: Rule<Theme>[] = [
   ],
   // iteration-count: `<number> | infinite` (+ bracket / cssvar / global). No blind pass-through.
   [
-    /^(?:animation-iteration-count|animation-count):(.+)$/,
+    /^animation-iteration:(.+)$/,
     ([, d]) => {
       const v = h.bracket.cssvar.global(d) ?? (d === "infinite" || h.number(d) != null ? d : undefined);
       if (v != null) return { "animation-iteration-count": v };
     },
-    { autocomplete: "animation-count:<num>" },
+    { autocomplete: "animation-iteration:<num>" },
   ],
 
   ...makeStaticRules("animation-direction", ["normal", "reverse", "alternate", "alternate-reverse", ...globalKeywords]),
-  // full name + abbrev (primary name supplies the property)
-  ...makeStaticRules(["animation-fill-mode", "animation-fill"], ["none", "forwards", "backwards", "both", ...globalKeywords]),
-  ...makeStaticRules(["animation-play-state", "animation-play"], ["paused", "running", ...globalKeywords]),
+  // canonical short names (drop trailing -mode/-state); property is the real CSS name.
+  ...makeStaticRules("animation-fill", ["none", "forwards", "backwards", "both", ...globalKeywords], { property: "animation-fill-mode" }),
+  ...makeStaticRules("animation-play", ["paused", "running", ...globalKeywords], { property: "animation-play-state" }),
 
   // ── scroll-driven animations ─────────────────────────────────────────────────
   // animation-composition: `replace | add | accumulate`.
