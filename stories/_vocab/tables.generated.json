@@ -80010,1510 +80010,6 @@
     ],
     "stroke": [
       {
-        "class": "stroke-color:gray-10",
-        "css": "stroke:var(--color-gray-10);"
-      },
-      {
-        "class": "stroke-color:gray-11",
-        "css": "stroke:var(--color-gray-11);"
-      },
-      {
-        "class": "stroke-color:gray-12",
-        "css": "stroke:var(--color-gray-12);"
-      },
-      {
-        "class": "stroke-color:gray-01",
-        "css": "stroke:var(--color-gray-01);"
-      },
-      {
-        "class": "stroke-color:gray-02",
-        "css": "stroke:var(--color-gray-02);"
-      },
-      {
-        "class": "stroke-color:gray-03",
-        "css": "stroke:var(--color-gray-03);"
-      },
-      {
-        "class": "stroke-color:gray-04",
-        "css": "stroke:var(--color-gray-04);"
-      },
-      {
-        "class": "stroke-color:gray-05",
-        "css": "stroke:var(--color-gray-05);"
-      },
-      {
-        "class": "stroke-color:gray-06",
-        "css": "stroke:var(--color-gray-06);"
-      },
-      {
-        "class": "stroke-color:gray-07",
-        "css": "stroke:var(--color-gray-07);"
-      },
-      {
-        "class": "stroke-color:gray-08",
-        "css": "stroke:var(--color-gray-08);"
-      },
-      {
-        "class": "stroke-color:gray-09",
-        "css": "stroke:var(--color-gray-09);"
-      },
-      {
-        "class": "stroke-color:mauve-10",
-        "css": "stroke:var(--color-mauve-10);"
-      },
-      {
-        "class": "stroke-color:mauve-11",
-        "css": "stroke:var(--color-mauve-11);"
-      },
-      {
-        "class": "stroke-color:mauve-12",
-        "css": "stroke:var(--color-mauve-12);"
-      },
-      {
-        "class": "stroke-color:mauve-01",
-        "css": "stroke:var(--color-mauve-01);"
-      },
-      {
-        "class": "stroke-color:mauve-02",
-        "css": "stroke:var(--color-mauve-02);"
-      },
-      {
-        "class": "stroke-color:mauve-03",
-        "css": "stroke:var(--color-mauve-03);"
-      },
-      {
-        "class": "stroke-color:mauve-04",
-        "css": "stroke:var(--color-mauve-04);"
-      },
-      {
-        "class": "stroke-color:mauve-05",
-        "css": "stroke:var(--color-mauve-05);"
-      },
-      {
-        "class": "stroke-color:mauve-06",
-        "css": "stroke:var(--color-mauve-06);"
-      },
-      {
-        "class": "stroke-color:mauve-07",
-        "css": "stroke:var(--color-mauve-07);"
-      },
-      {
-        "class": "stroke-color:mauve-08",
-        "css": "stroke:var(--color-mauve-08);"
-      },
-      {
-        "class": "stroke-color:mauve-09",
-        "css": "stroke:var(--color-mauve-09);"
-      },
-      {
-        "class": "stroke-color:slate-10",
-        "css": "stroke:var(--color-slate-10);"
-      },
-      {
-        "class": "stroke-color:slate-11",
-        "css": "stroke:var(--color-slate-11);"
-      },
-      {
-        "class": "stroke-color:slate-12",
-        "css": "stroke:var(--color-slate-12);"
-      },
-      {
-        "class": "stroke-color:slate-01",
-        "css": "stroke:var(--color-slate-01);"
-      },
-      {
-        "class": "stroke-color:slate-02",
-        "css": "stroke:var(--color-slate-02);"
-      },
-      {
-        "class": "stroke-color:slate-03",
-        "css": "stroke:var(--color-slate-03);"
-      },
-      {
-        "class": "stroke-color:slate-04",
-        "css": "stroke:var(--color-slate-04);"
-      },
-      {
-        "class": "stroke-color:slate-05",
-        "css": "stroke:var(--color-slate-05);"
-      },
-      {
-        "class": "stroke-color:slate-06",
-        "css": "stroke:var(--color-slate-06);"
-      },
-      {
-        "class": "stroke-color:slate-07",
-        "css": "stroke:var(--color-slate-07);"
-      },
-      {
-        "class": "stroke-color:slate-08",
-        "css": "stroke:var(--color-slate-08);"
-      },
-      {
-        "class": "stroke-color:slate-09",
-        "css": "stroke:var(--color-slate-09);"
-      },
-      {
-        "class": "stroke-color:sage-10",
-        "css": "stroke:var(--color-sage-10);"
-      },
-      {
-        "class": "stroke-color:sage-11",
-        "css": "stroke:var(--color-sage-11);"
-      },
-      {
-        "class": "stroke-color:sage-12",
-        "css": "stroke:var(--color-sage-12);"
-      },
-      {
-        "class": "stroke-color:sage-01",
-        "css": "stroke:var(--color-sage-01);"
-      },
-      {
-        "class": "stroke-color:sage-02",
-        "css": "stroke:var(--color-sage-02);"
-      },
-      {
-        "class": "stroke-color:sage-03",
-        "css": "stroke:var(--color-sage-03);"
-      },
-      {
-        "class": "stroke-color:sage-04",
-        "css": "stroke:var(--color-sage-04);"
-      },
-      {
-        "class": "stroke-color:sage-05",
-        "css": "stroke:var(--color-sage-05);"
-      },
-      {
-        "class": "stroke-color:sage-06",
-        "css": "stroke:var(--color-sage-06);"
-      },
-      {
-        "class": "stroke-color:sage-07",
-        "css": "stroke:var(--color-sage-07);"
-      },
-      {
-        "class": "stroke-color:sage-08",
-        "css": "stroke:var(--color-sage-08);"
-      },
-      {
-        "class": "stroke-color:sage-09",
-        "css": "stroke:var(--color-sage-09);"
-      },
-      {
-        "class": "stroke-color:olive-10",
-        "css": "stroke:var(--color-olive-10);"
-      },
-      {
-        "class": "stroke-color:olive-11",
-        "css": "stroke:var(--color-olive-11);"
-      },
-      {
-        "class": "stroke-color:olive-12",
-        "css": "stroke:var(--color-olive-12);"
-      },
-      {
-        "class": "stroke-color:olive-01",
-        "css": "stroke:var(--color-olive-01);"
-      },
-      {
-        "class": "stroke-color:olive-02",
-        "css": "stroke:var(--color-olive-02);"
-      },
-      {
-        "class": "stroke-color:olive-03",
-        "css": "stroke:var(--color-olive-03);"
-      },
-      {
-        "class": "stroke-color:olive-04",
-        "css": "stroke:var(--color-olive-04);"
-      },
-      {
-        "class": "stroke-color:olive-05",
-        "css": "stroke:var(--color-olive-05);"
-      },
-      {
-        "class": "stroke-color:olive-06",
-        "css": "stroke:var(--color-olive-06);"
-      },
-      {
-        "class": "stroke-color:olive-07",
-        "css": "stroke:var(--color-olive-07);"
-      },
-      {
-        "class": "stroke-color:olive-08",
-        "css": "stroke:var(--color-olive-08);"
-      },
-      {
-        "class": "stroke-color:olive-09",
-        "css": "stroke:var(--color-olive-09);"
-      },
-      {
-        "class": "stroke-color:sand-10",
-        "css": "stroke:var(--color-sand-10);"
-      },
-      {
-        "class": "stroke-color:sand-11",
-        "css": "stroke:var(--color-sand-11);"
-      },
-      {
-        "class": "stroke-color:sand-12",
-        "css": "stroke:var(--color-sand-12);"
-      },
-      {
-        "class": "stroke-color:sand-01",
-        "css": "stroke:var(--color-sand-01);"
-      },
-      {
-        "class": "stroke-color:sand-02",
-        "css": "stroke:var(--color-sand-02);"
-      },
-      {
-        "class": "stroke-color:sand-03",
-        "css": "stroke:var(--color-sand-03);"
-      },
-      {
-        "class": "stroke-color:sand-04",
-        "css": "stroke:var(--color-sand-04);"
-      },
-      {
-        "class": "stroke-color:sand-05",
-        "css": "stroke:var(--color-sand-05);"
-      },
-      {
-        "class": "stroke-color:sand-06",
-        "css": "stroke:var(--color-sand-06);"
-      },
-      {
-        "class": "stroke-color:sand-07",
-        "css": "stroke:var(--color-sand-07);"
-      },
-      {
-        "class": "stroke-color:sand-08",
-        "css": "stroke:var(--color-sand-08);"
-      },
-      {
-        "class": "stroke-color:sand-09",
-        "css": "stroke:var(--color-sand-09);"
-      },
-      {
-        "class": "stroke-color:tomato-10",
-        "css": "stroke:var(--color-tomato-10);"
-      },
-      {
-        "class": "stroke-color:tomato-11",
-        "css": "stroke:var(--color-tomato-11);"
-      },
-      {
-        "class": "stroke-color:tomato-12",
-        "css": "stroke:var(--color-tomato-12);"
-      },
-      {
-        "class": "stroke-color:tomato-01",
-        "css": "stroke:var(--color-tomato-01);"
-      },
-      {
-        "class": "stroke-color:tomato-02",
-        "css": "stroke:var(--color-tomato-02);"
-      },
-      {
-        "class": "stroke-color:tomato-03",
-        "css": "stroke:var(--color-tomato-03);"
-      },
-      {
-        "class": "stroke-color:tomato-04",
-        "css": "stroke:var(--color-tomato-04);"
-      },
-      {
-        "class": "stroke-color:tomato-05",
-        "css": "stroke:var(--color-tomato-05);"
-      },
-      {
-        "class": "stroke-color:tomato-06",
-        "css": "stroke:var(--color-tomato-06);"
-      },
-      {
-        "class": "stroke-color:tomato-07",
-        "css": "stroke:var(--color-tomato-07);"
-      },
-      {
-        "class": "stroke-color:tomato-08",
-        "css": "stroke:var(--color-tomato-08);"
-      },
-      {
-        "class": "stroke-color:tomato-09",
-        "css": "stroke:var(--color-tomato-09);"
-      },
-      {
-        "class": "stroke-color:red-10",
-        "css": "stroke:var(--color-red-10);"
-      },
-      {
-        "class": "stroke-color:red-11",
-        "css": "stroke:var(--color-red-11);"
-      },
-      {
-        "class": "stroke-color:red-12",
-        "css": "stroke:var(--color-red-12);"
-      },
-      {
-        "class": "stroke-color:red-01",
-        "css": "stroke:var(--color-red-01);"
-      },
-      {
-        "class": "stroke-color:red-02",
-        "css": "stroke:var(--color-red-02);"
-      },
-      {
-        "class": "stroke-color:red-03",
-        "css": "stroke:var(--color-red-03);"
-      },
-      {
-        "class": "stroke-color:red-04",
-        "css": "stroke:var(--color-red-04);"
-      },
-      {
-        "class": "stroke-color:red-05",
-        "css": "stroke:var(--color-red-05);"
-      },
-      {
-        "class": "stroke-color:red-06",
-        "css": "stroke:var(--color-red-06);"
-      },
-      {
-        "class": "stroke-color:red-07",
-        "css": "stroke:var(--color-red-07);"
-      },
-      {
-        "class": "stroke-color:red-08",
-        "css": "stroke:var(--color-red-08);"
-      },
-      {
-        "class": "stroke-color:red-09",
-        "css": "stroke:var(--color-red-09);"
-      },
-      {
-        "class": "stroke-color:ruby-10",
-        "css": "stroke:var(--color-ruby-10);"
-      },
-      {
-        "class": "stroke-color:ruby-11",
-        "css": "stroke:var(--color-ruby-11);"
-      },
-      {
-        "class": "stroke-color:ruby-12",
-        "css": "stroke:var(--color-ruby-12);"
-      },
-      {
-        "class": "stroke-color:ruby-01",
-        "css": "stroke:var(--color-ruby-01);"
-      },
-      {
-        "class": "stroke-color:ruby-02",
-        "css": "stroke:var(--color-ruby-02);"
-      },
-      {
-        "class": "stroke-color:ruby-03",
-        "css": "stroke:var(--color-ruby-03);"
-      },
-      {
-        "class": "stroke-color:ruby-04",
-        "css": "stroke:var(--color-ruby-04);"
-      },
-      {
-        "class": "stroke-color:ruby-05",
-        "css": "stroke:var(--color-ruby-05);"
-      },
-      {
-        "class": "stroke-color:ruby-06",
-        "css": "stroke:var(--color-ruby-06);"
-      },
-      {
-        "class": "stroke-color:ruby-07",
-        "css": "stroke:var(--color-ruby-07);"
-      },
-      {
-        "class": "stroke-color:ruby-08",
-        "css": "stroke:var(--color-ruby-08);"
-      },
-      {
-        "class": "stroke-color:ruby-09",
-        "css": "stroke:var(--color-ruby-09);"
-      },
-      {
-        "class": "stroke-color:crimson-10",
-        "css": "stroke:var(--color-crimson-10);"
-      },
-      {
-        "class": "stroke-color:crimson-11",
-        "css": "stroke:var(--color-crimson-11);"
-      },
-      {
-        "class": "stroke-color:crimson-12",
-        "css": "stroke:var(--color-crimson-12);"
-      },
-      {
-        "class": "stroke-color:crimson-01",
-        "css": "stroke:var(--color-crimson-01);"
-      },
-      {
-        "class": "stroke-color:crimson-02",
-        "css": "stroke:var(--color-crimson-02);"
-      },
-      {
-        "class": "stroke-color:crimson-03",
-        "css": "stroke:var(--color-crimson-03);"
-      },
-      {
-        "class": "stroke-color:crimson-04",
-        "css": "stroke:var(--color-crimson-04);"
-      },
-      {
-        "class": "stroke-color:crimson-05",
-        "css": "stroke:var(--color-crimson-05);"
-      },
-      {
-        "class": "stroke-color:crimson-06",
-        "css": "stroke:var(--color-crimson-06);"
-      },
-      {
-        "class": "stroke-color:crimson-07",
-        "css": "stroke:var(--color-crimson-07);"
-      },
-      {
-        "class": "stroke-color:crimson-08",
-        "css": "stroke:var(--color-crimson-08);"
-      },
-      {
-        "class": "stroke-color:crimson-09",
-        "css": "stroke:var(--color-crimson-09);"
-      },
-      {
-        "class": "stroke-color:pink-10",
-        "css": "stroke:var(--color-pink-10);"
-      },
-      {
-        "class": "stroke-color:pink-11",
-        "css": "stroke:var(--color-pink-11);"
-      },
-      {
-        "class": "stroke-color:pink-12",
-        "css": "stroke:var(--color-pink-12);"
-      },
-      {
-        "class": "stroke-color:pink-01",
-        "css": "stroke:var(--color-pink-01);"
-      },
-      {
-        "class": "stroke-color:pink-02",
-        "css": "stroke:var(--color-pink-02);"
-      },
-      {
-        "class": "stroke-color:pink-03",
-        "css": "stroke:var(--color-pink-03);"
-      },
-      {
-        "class": "stroke-color:pink-04",
-        "css": "stroke:var(--color-pink-04);"
-      },
-      {
-        "class": "stroke-color:pink-05",
-        "css": "stroke:var(--color-pink-05);"
-      },
-      {
-        "class": "stroke-color:pink-06",
-        "css": "stroke:var(--color-pink-06);"
-      },
-      {
-        "class": "stroke-color:pink-07",
-        "css": "stroke:var(--color-pink-07);"
-      },
-      {
-        "class": "stroke-color:pink-08",
-        "css": "stroke:var(--color-pink-08);"
-      },
-      {
-        "class": "stroke-color:pink-09",
-        "css": "stroke:var(--color-pink-09);"
-      },
-      {
-        "class": "stroke-color:plum-10",
-        "css": "stroke:var(--color-plum-10);"
-      },
-      {
-        "class": "stroke-color:plum-11",
-        "css": "stroke:var(--color-plum-11);"
-      },
-      {
-        "class": "stroke-color:plum-12",
-        "css": "stroke:var(--color-plum-12);"
-      },
-      {
-        "class": "stroke-color:plum-01",
-        "css": "stroke:var(--color-plum-01);"
-      },
-      {
-        "class": "stroke-color:plum-02",
-        "css": "stroke:var(--color-plum-02);"
-      },
-      {
-        "class": "stroke-color:plum-03",
-        "css": "stroke:var(--color-plum-03);"
-      },
-      {
-        "class": "stroke-color:plum-04",
-        "css": "stroke:var(--color-plum-04);"
-      },
-      {
-        "class": "stroke-color:plum-05",
-        "css": "stroke:var(--color-plum-05);"
-      },
-      {
-        "class": "stroke-color:plum-06",
-        "css": "stroke:var(--color-plum-06);"
-      },
-      {
-        "class": "stroke-color:plum-07",
-        "css": "stroke:var(--color-plum-07);"
-      },
-      {
-        "class": "stroke-color:plum-08",
-        "css": "stroke:var(--color-plum-08);"
-      },
-      {
-        "class": "stroke-color:plum-09",
-        "css": "stroke:var(--color-plum-09);"
-      },
-      {
-        "class": "stroke-color:purple-10",
-        "css": "stroke:var(--color-purple-10);"
-      },
-      {
-        "class": "stroke-color:purple-11",
-        "css": "stroke:var(--color-purple-11);"
-      },
-      {
-        "class": "stroke-color:purple-12",
-        "css": "stroke:var(--color-purple-12);"
-      },
-      {
-        "class": "stroke-color:purple-01",
-        "css": "stroke:var(--color-purple-01);"
-      },
-      {
-        "class": "stroke-color:purple-02",
-        "css": "stroke:var(--color-purple-02);"
-      },
-      {
-        "class": "stroke-color:purple-03",
-        "css": "stroke:var(--color-purple-03);"
-      },
-      {
-        "class": "stroke-color:purple-04",
-        "css": "stroke:var(--color-purple-04);"
-      },
-      {
-        "class": "stroke-color:purple-05",
-        "css": "stroke:var(--color-purple-05);"
-      },
-      {
-        "class": "stroke-color:purple-06",
-        "css": "stroke:var(--color-purple-06);"
-      },
-      {
-        "class": "stroke-color:purple-07",
-        "css": "stroke:var(--color-purple-07);"
-      },
-      {
-        "class": "stroke-color:purple-08",
-        "css": "stroke:var(--color-purple-08);"
-      },
-      {
-        "class": "stroke-color:purple-09",
-        "css": "stroke:var(--color-purple-09);"
-      },
-      {
-        "class": "stroke-color:violet-10",
-        "css": "stroke:var(--color-violet-10);"
-      },
-      {
-        "class": "stroke-color:violet-11",
-        "css": "stroke:var(--color-violet-11);"
-      },
-      {
-        "class": "stroke-color:violet-12",
-        "css": "stroke:var(--color-violet-12);"
-      },
-      {
-        "class": "stroke-color:violet-01",
-        "css": "stroke:var(--color-violet-01);"
-      },
-      {
-        "class": "stroke-color:violet-02",
-        "css": "stroke:var(--color-violet-02);"
-      },
-      {
-        "class": "stroke-color:violet-03",
-        "css": "stroke:var(--color-violet-03);"
-      },
-      {
-        "class": "stroke-color:violet-04",
-        "css": "stroke:var(--color-violet-04);"
-      },
-      {
-        "class": "stroke-color:violet-05",
-        "css": "stroke:var(--color-violet-05);"
-      },
-      {
-        "class": "stroke-color:violet-06",
-        "css": "stroke:var(--color-violet-06);"
-      },
-      {
-        "class": "stroke-color:violet-07",
-        "css": "stroke:var(--color-violet-07);"
-      },
-      {
-        "class": "stroke-color:violet-08",
-        "css": "stroke:var(--color-violet-08);"
-      },
-      {
-        "class": "stroke-color:violet-09",
-        "css": "stroke:var(--color-violet-09);"
-      },
-      {
-        "class": "stroke-color:iris-10",
-        "css": "stroke:var(--color-iris-10);"
-      },
-      {
-        "class": "stroke-color:iris-11",
-        "css": "stroke:var(--color-iris-11);"
-      },
-      {
-        "class": "stroke-color:iris-12",
-        "css": "stroke:var(--color-iris-12);"
-      },
-      {
-        "class": "stroke-color:iris-01",
-        "css": "stroke:var(--color-iris-01);"
-      },
-      {
-        "class": "stroke-color:iris-02",
-        "css": "stroke:var(--color-iris-02);"
-      },
-      {
-        "class": "stroke-color:iris-03",
-        "css": "stroke:var(--color-iris-03);"
-      },
-      {
-        "class": "stroke-color:iris-04",
-        "css": "stroke:var(--color-iris-04);"
-      },
-      {
-        "class": "stroke-color:iris-05",
-        "css": "stroke:var(--color-iris-05);"
-      },
-      {
-        "class": "stroke-color:iris-06",
-        "css": "stroke:var(--color-iris-06);"
-      },
-      {
-        "class": "stroke-color:iris-07",
-        "css": "stroke:var(--color-iris-07);"
-      },
-      {
-        "class": "stroke-color:iris-08",
-        "css": "stroke:var(--color-iris-08);"
-      },
-      {
-        "class": "stroke-color:iris-09",
-        "css": "stroke:var(--color-iris-09);"
-      },
-      {
-        "class": "stroke-color:indigo-10",
-        "css": "stroke:var(--color-indigo-10);"
-      },
-      {
-        "class": "stroke-color:indigo-11",
-        "css": "stroke:var(--color-indigo-11);"
-      },
-      {
-        "class": "stroke-color:indigo-12",
-        "css": "stroke:var(--color-indigo-12);"
-      },
-      {
-        "class": "stroke-color:indigo-01",
-        "css": "stroke:var(--color-indigo-01);"
-      },
-      {
-        "class": "stroke-color:indigo-02",
-        "css": "stroke:var(--color-indigo-02);"
-      },
-      {
-        "class": "stroke-color:indigo-03",
-        "css": "stroke:var(--color-indigo-03);"
-      },
-      {
-        "class": "stroke-color:indigo-04",
-        "css": "stroke:var(--color-indigo-04);"
-      },
-      {
-        "class": "stroke-color:indigo-05",
-        "css": "stroke:var(--color-indigo-05);"
-      },
-      {
-        "class": "stroke-color:indigo-06",
-        "css": "stroke:var(--color-indigo-06);"
-      },
-      {
-        "class": "stroke-color:indigo-07",
-        "css": "stroke:var(--color-indigo-07);"
-      },
-      {
-        "class": "stroke-color:indigo-08",
-        "css": "stroke:var(--color-indigo-08);"
-      },
-      {
-        "class": "stroke-color:indigo-09",
-        "css": "stroke:var(--color-indigo-09);"
-      },
-      {
-        "class": "stroke-color:blue-10",
-        "css": "stroke:var(--color-blue-10);"
-      },
-      {
-        "class": "stroke-color:blue-11",
-        "css": "stroke:var(--color-blue-11);"
-      },
-      {
-        "class": "stroke-color:blue-12",
-        "css": "stroke:var(--color-blue-12);"
-      },
-      {
-        "class": "stroke-color:blue-01",
-        "css": "stroke:var(--color-blue-01);"
-      },
-      {
-        "class": "stroke-color:blue-02",
-        "css": "stroke:var(--color-blue-02);"
-      },
-      {
-        "class": "stroke-color:blue-03",
-        "css": "stroke:var(--color-blue-03);"
-      },
-      {
-        "class": "stroke-color:blue-04",
-        "css": "stroke:var(--color-blue-04);"
-      },
-      {
-        "class": "stroke-color:blue-05",
-        "css": "stroke:var(--color-blue-05);"
-      },
-      {
-        "class": "stroke-color:blue-06",
-        "css": "stroke:var(--color-blue-06);"
-      },
-      {
-        "class": "stroke-color:blue-07",
-        "css": "stroke:var(--color-blue-07);"
-      },
-      {
-        "class": "stroke-color:blue-08",
-        "css": "stroke:var(--color-blue-08);"
-      },
-      {
-        "class": "stroke-color:blue-09",
-        "css": "stroke:var(--color-blue-09);"
-      },
-      {
-        "class": "stroke-color:cyan-10",
-        "css": "stroke:var(--color-cyan-10);"
-      },
-      {
-        "class": "stroke-color:cyan-11",
-        "css": "stroke:var(--color-cyan-11);"
-      },
-      {
-        "class": "stroke-color:cyan-12",
-        "css": "stroke:var(--color-cyan-12);"
-      },
-      {
-        "class": "stroke-color:cyan-01",
-        "css": "stroke:var(--color-cyan-01);"
-      },
-      {
-        "class": "stroke-color:cyan-02",
-        "css": "stroke:var(--color-cyan-02);"
-      },
-      {
-        "class": "stroke-color:cyan-03",
-        "css": "stroke:var(--color-cyan-03);"
-      },
-      {
-        "class": "stroke-color:cyan-04",
-        "css": "stroke:var(--color-cyan-04);"
-      },
-      {
-        "class": "stroke-color:cyan-05",
-        "css": "stroke:var(--color-cyan-05);"
-      },
-      {
-        "class": "stroke-color:cyan-06",
-        "css": "stroke:var(--color-cyan-06);"
-      },
-      {
-        "class": "stroke-color:cyan-07",
-        "css": "stroke:var(--color-cyan-07);"
-      },
-      {
-        "class": "stroke-color:cyan-08",
-        "css": "stroke:var(--color-cyan-08);"
-      },
-      {
-        "class": "stroke-color:cyan-09",
-        "css": "stroke:var(--color-cyan-09);"
-      },
-      {
-        "class": "stroke-color:teal-10",
-        "css": "stroke:var(--color-teal-10);"
-      },
-      {
-        "class": "stroke-color:teal-11",
-        "css": "stroke:var(--color-teal-11);"
-      },
-      {
-        "class": "stroke-color:teal-12",
-        "css": "stroke:var(--color-teal-12);"
-      },
-      {
-        "class": "stroke-color:teal-01",
-        "css": "stroke:var(--color-teal-01);"
-      },
-      {
-        "class": "stroke-color:teal-02",
-        "css": "stroke:var(--color-teal-02);"
-      },
-      {
-        "class": "stroke-color:teal-03",
-        "css": "stroke:var(--color-teal-03);"
-      },
-      {
-        "class": "stroke-color:teal-04",
-        "css": "stroke:var(--color-teal-04);"
-      },
-      {
-        "class": "stroke-color:teal-05",
-        "css": "stroke:var(--color-teal-05);"
-      },
-      {
-        "class": "stroke-color:teal-06",
-        "css": "stroke:var(--color-teal-06);"
-      },
-      {
-        "class": "stroke-color:teal-07",
-        "css": "stroke:var(--color-teal-07);"
-      },
-      {
-        "class": "stroke-color:teal-08",
-        "css": "stroke:var(--color-teal-08);"
-      },
-      {
-        "class": "stroke-color:teal-09",
-        "css": "stroke:var(--color-teal-09);"
-      },
-      {
-        "class": "stroke-color:jade-10",
-        "css": "stroke:var(--color-jade-10);"
-      },
-      {
-        "class": "stroke-color:jade-11",
-        "css": "stroke:var(--color-jade-11);"
-      },
-      {
-        "class": "stroke-color:jade-12",
-        "css": "stroke:var(--color-jade-12);"
-      },
-      {
-        "class": "stroke-color:jade-01",
-        "css": "stroke:var(--color-jade-01);"
-      },
-      {
-        "class": "stroke-color:jade-02",
-        "css": "stroke:var(--color-jade-02);"
-      },
-      {
-        "class": "stroke-color:jade-03",
-        "css": "stroke:var(--color-jade-03);"
-      },
-      {
-        "class": "stroke-color:jade-04",
-        "css": "stroke:var(--color-jade-04);"
-      },
-      {
-        "class": "stroke-color:jade-05",
-        "css": "stroke:var(--color-jade-05);"
-      },
-      {
-        "class": "stroke-color:jade-06",
-        "css": "stroke:var(--color-jade-06);"
-      },
-      {
-        "class": "stroke-color:jade-07",
-        "css": "stroke:var(--color-jade-07);"
-      },
-      {
-        "class": "stroke-color:jade-08",
-        "css": "stroke:var(--color-jade-08);"
-      },
-      {
-        "class": "stroke-color:jade-09",
-        "css": "stroke:var(--color-jade-09);"
-      },
-      {
-        "class": "stroke-color:green-10",
-        "css": "stroke:var(--color-green-10);"
-      },
-      {
-        "class": "stroke-color:green-11",
-        "css": "stroke:var(--color-green-11);"
-      },
-      {
-        "class": "stroke-color:green-12",
-        "css": "stroke:var(--color-green-12);"
-      },
-      {
-        "class": "stroke-color:green-01",
-        "css": "stroke:var(--color-green-01);"
-      },
-      {
-        "class": "stroke-color:green-02",
-        "css": "stroke:var(--color-green-02);"
-      },
-      {
-        "class": "stroke-color:green-03",
-        "css": "stroke:var(--color-green-03);"
-      },
-      {
-        "class": "stroke-color:green-04",
-        "css": "stroke:var(--color-green-04);"
-      },
-      {
-        "class": "stroke-color:green-05",
-        "css": "stroke:var(--color-green-05);"
-      },
-      {
-        "class": "stroke-color:green-06",
-        "css": "stroke:var(--color-green-06);"
-      },
-      {
-        "class": "stroke-color:green-07",
-        "css": "stroke:var(--color-green-07);"
-      },
-      {
-        "class": "stroke-color:green-08",
-        "css": "stroke:var(--color-green-08);"
-      },
-      {
-        "class": "stroke-color:green-09",
-        "css": "stroke:var(--color-green-09);"
-      },
-      {
-        "class": "stroke-color:grass-10",
-        "css": "stroke:var(--color-grass-10);"
-      },
-      {
-        "class": "stroke-color:grass-11",
-        "css": "stroke:var(--color-grass-11);"
-      },
-      {
-        "class": "stroke-color:grass-12",
-        "css": "stroke:var(--color-grass-12);"
-      },
-      {
-        "class": "stroke-color:grass-01",
-        "css": "stroke:var(--color-grass-01);"
-      },
-      {
-        "class": "stroke-color:grass-02",
-        "css": "stroke:var(--color-grass-02);"
-      },
-      {
-        "class": "stroke-color:grass-03",
-        "css": "stroke:var(--color-grass-03);"
-      },
-      {
-        "class": "stroke-color:grass-04",
-        "css": "stroke:var(--color-grass-04);"
-      },
-      {
-        "class": "stroke-color:grass-05",
-        "css": "stroke:var(--color-grass-05);"
-      },
-      {
-        "class": "stroke-color:grass-06",
-        "css": "stroke:var(--color-grass-06);"
-      },
-      {
-        "class": "stroke-color:grass-07",
-        "css": "stroke:var(--color-grass-07);"
-      },
-      {
-        "class": "stroke-color:grass-08",
-        "css": "stroke:var(--color-grass-08);"
-      },
-      {
-        "class": "stroke-color:grass-09",
-        "css": "stroke:var(--color-grass-09);"
-      },
-      {
-        "class": "stroke-color:brown-10",
-        "css": "stroke:var(--color-brown-10);"
-      },
-      {
-        "class": "stroke-color:brown-11",
-        "css": "stroke:var(--color-brown-11);"
-      },
-      {
-        "class": "stroke-color:brown-12",
-        "css": "stroke:var(--color-brown-12);"
-      },
-      {
-        "class": "stroke-color:brown-01",
-        "css": "stroke:var(--color-brown-01);"
-      },
-      {
-        "class": "stroke-color:brown-02",
-        "css": "stroke:var(--color-brown-02);"
-      },
-      {
-        "class": "stroke-color:brown-03",
-        "css": "stroke:var(--color-brown-03);"
-      },
-      {
-        "class": "stroke-color:brown-04",
-        "css": "stroke:var(--color-brown-04);"
-      },
-      {
-        "class": "stroke-color:brown-05",
-        "css": "stroke:var(--color-brown-05);"
-      },
-      {
-        "class": "stroke-color:brown-06",
-        "css": "stroke:var(--color-brown-06);"
-      },
-      {
-        "class": "stroke-color:brown-07",
-        "css": "stroke:var(--color-brown-07);"
-      },
-      {
-        "class": "stroke-color:brown-08",
-        "css": "stroke:var(--color-brown-08);"
-      },
-      {
-        "class": "stroke-color:brown-09",
-        "css": "stroke:var(--color-brown-09);"
-      },
-      {
-        "class": "stroke-color:bronze-10",
-        "css": "stroke:var(--color-bronze-10);"
-      },
-      {
-        "class": "stroke-color:bronze-11",
-        "css": "stroke:var(--color-bronze-11);"
-      },
-      {
-        "class": "stroke-color:bronze-12",
-        "css": "stroke:var(--color-bronze-12);"
-      },
-      {
-        "class": "stroke-color:bronze-01",
-        "css": "stroke:var(--color-bronze-01);"
-      },
-      {
-        "class": "stroke-color:bronze-02",
-        "css": "stroke:var(--color-bronze-02);"
-      },
-      {
-        "class": "stroke-color:bronze-03",
-        "css": "stroke:var(--color-bronze-03);"
-      },
-      {
-        "class": "stroke-color:bronze-04",
-        "css": "stroke:var(--color-bronze-04);"
-      },
-      {
-        "class": "stroke-color:bronze-05",
-        "css": "stroke:var(--color-bronze-05);"
-      },
-      {
-        "class": "stroke-color:bronze-06",
-        "css": "stroke:var(--color-bronze-06);"
-      },
-      {
-        "class": "stroke-color:bronze-07",
-        "css": "stroke:var(--color-bronze-07);"
-      },
-      {
-        "class": "stroke-color:bronze-08",
-        "css": "stroke:var(--color-bronze-08);"
-      },
-      {
-        "class": "stroke-color:bronze-09",
-        "css": "stroke:var(--color-bronze-09);"
-      },
-      {
-        "class": "stroke-color:gold-10",
-        "css": "stroke:var(--color-gold-10);"
-      },
-      {
-        "class": "stroke-color:gold-11",
-        "css": "stroke:var(--color-gold-11);"
-      },
-      {
-        "class": "stroke-color:gold-12",
-        "css": "stroke:var(--color-gold-12);"
-      },
-      {
-        "class": "stroke-color:gold-01",
-        "css": "stroke:var(--color-gold-01);"
-      },
-      {
-        "class": "stroke-color:gold-02",
-        "css": "stroke:var(--color-gold-02);"
-      },
-      {
-        "class": "stroke-color:gold-03",
-        "css": "stroke:var(--color-gold-03);"
-      },
-      {
-        "class": "stroke-color:gold-04",
-        "css": "stroke:var(--color-gold-04);"
-      },
-      {
-        "class": "stroke-color:gold-05",
-        "css": "stroke:var(--color-gold-05);"
-      },
-      {
-        "class": "stroke-color:gold-06",
-        "css": "stroke:var(--color-gold-06);"
-      },
-      {
-        "class": "stroke-color:gold-07",
-        "css": "stroke:var(--color-gold-07);"
-      },
-      {
-        "class": "stroke-color:gold-08",
-        "css": "stroke:var(--color-gold-08);"
-      },
-      {
-        "class": "stroke-color:gold-09",
-        "css": "stroke:var(--color-gold-09);"
-      },
-      {
-        "class": "stroke-color:sky-10",
-        "css": "stroke:var(--color-sky-10);"
-      },
-      {
-        "class": "stroke-color:sky-11",
-        "css": "stroke:var(--color-sky-11);"
-      },
-      {
-        "class": "stroke-color:sky-12",
-        "css": "stroke:var(--color-sky-12);"
-      },
-      {
-        "class": "stroke-color:sky-01",
-        "css": "stroke:var(--color-sky-01);"
-      },
-      {
-        "class": "stroke-color:sky-02",
-        "css": "stroke:var(--color-sky-02);"
-      },
-      {
-        "class": "stroke-color:sky-03",
-        "css": "stroke:var(--color-sky-03);"
-      },
-      {
-        "class": "stroke-color:sky-04",
-        "css": "stroke:var(--color-sky-04);"
-      },
-      {
-        "class": "stroke-color:sky-05",
-        "css": "stroke:var(--color-sky-05);"
-      },
-      {
-        "class": "stroke-color:sky-06",
-        "css": "stroke:var(--color-sky-06);"
-      },
-      {
-        "class": "stroke-color:sky-07",
-        "css": "stroke:var(--color-sky-07);"
-      },
-      {
-        "class": "stroke-color:sky-08",
-        "css": "stroke:var(--color-sky-08);"
-      },
-      {
-        "class": "stroke-color:sky-09",
-        "css": "stroke:var(--color-sky-09);"
-      },
-      {
-        "class": "stroke-color:mint-10",
-        "css": "stroke:var(--color-mint-10);"
-      },
-      {
-        "class": "stroke-color:mint-11",
-        "css": "stroke:var(--color-mint-11);"
-      },
-      {
-        "class": "stroke-color:mint-12",
-        "css": "stroke:var(--color-mint-12);"
-      },
-      {
-        "class": "stroke-color:mint-01",
-        "css": "stroke:var(--color-mint-01);"
-      },
-      {
-        "class": "stroke-color:mint-02",
-        "css": "stroke:var(--color-mint-02);"
-      },
-      {
-        "class": "stroke-color:mint-03",
-        "css": "stroke:var(--color-mint-03);"
-      },
-      {
-        "class": "stroke-color:mint-04",
-        "css": "stroke:var(--color-mint-04);"
-      },
-      {
-        "class": "stroke-color:mint-05",
-        "css": "stroke:var(--color-mint-05);"
-      },
-      {
-        "class": "stroke-color:mint-06",
-        "css": "stroke:var(--color-mint-06);"
-      },
-      {
-        "class": "stroke-color:mint-07",
-        "css": "stroke:var(--color-mint-07);"
-      },
-      {
-        "class": "stroke-color:mint-08",
-        "css": "stroke:var(--color-mint-08);"
-      },
-      {
-        "class": "stroke-color:mint-09",
-        "css": "stroke:var(--color-mint-09);"
-      },
-      {
-        "class": "stroke-color:lime-10",
-        "css": "stroke:var(--color-lime-10);"
-      },
-      {
-        "class": "stroke-color:lime-11",
-        "css": "stroke:var(--color-lime-11);"
-      },
-      {
-        "class": "stroke-color:lime-12",
-        "css": "stroke:var(--color-lime-12);"
-      },
-      {
-        "class": "stroke-color:lime-01",
-        "css": "stroke:var(--color-lime-01);"
-      },
-      {
-        "class": "stroke-color:lime-02",
-        "css": "stroke:var(--color-lime-02);"
-      },
-      {
-        "class": "stroke-color:lime-03",
-        "css": "stroke:var(--color-lime-03);"
-      },
-      {
-        "class": "stroke-color:lime-04",
-        "css": "stroke:var(--color-lime-04);"
-      },
-      {
-        "class": "stroke-color:lime-05",
-        "css": "stroke:var(--color-lime-05);"
-      },
-      {
-        "class": "stroke-color:lime-06",
-        "css": "stroke:var(--color-lime-06);"
-      },
-      {
-        "class": "stroke-color:lime-07",
-        "css": "stroke:var(--color-lime-07);"
-      },
-      {
-        "class": "stroke-color:lime-08",
-        "css": "stroke:var(--color-lime-08);"
-      },
-      {
-        "class": "stroke-color:lime-09",
-        "css": "stroke:var(--color-lime-09);"
-      },
-      {
-        "class": "stroke-color:yellow-10",
-        "css": "stroke:var(--color-yellow-10);"
-      },
-      {
-        "class": "stroke-color:yellow-11",
-        "css": "stroke:var(--color-yellow-11);"
-      },
-      {
-        "class": "stroke-color:yellow-12",
-        "css": "stroke:var(--color-yellow-12);"
-      },
-      {
-        "class": "stroke-color:yellow-01",
-        "css": "stroke:var(--color-yellow-01);"
-      },
-      {
-        "class": "stroke-color:yellow-02",
-        "css": "stroke:var(--color-yellow-02);"
-      },
-      {
-        "class": "stroke-color:yellow-03",
-        "css": "stroke:var(--color-yellow-03);"
-      },
-      {
-        "class": "stroke-color:yellow-04",
-        "css": "stroke:var(--color-yellow-04);"
-      },
-      {
-        "class": "stroke-color:yellow-05",
-        "css": "stroke:var(--color-yellow-05);"
-      },
-      {
-        "class": "stroke-color:yellow-06",
-        "css": "stroke:var(--color-yellow-06);"
-      },
-      {
-        "class": "stroke-color:yellow-07",
-        "css": "stroke:var(--color-yellow-07);"
-      },
-      {
-        "class": "stroke-color:yellow-08",
-        "css": "stroke:var(--color-yellow-08);"
-      },
-      {
-        "class": "stroke-color:yellow-09",
-        "css": "stroke:var(--color-yellow-09);"
-      },
-      {
-        "class": "stroke-color:amber-10",
-        "css": "stroke:var(--color-amber-10);"
-      },
-      {
-        "class": "stroke-color:amber-11",
-        "css": "stroke:var(--color-amber-11);"
-      },
-      {
-        "class": "stroke-color:amber-12",
-        "css": "stroke:var(--color-amber-12);"
-      },
-      {
-        "class": "stroke-color:amber-01",
-        "css": "stroke:var(--color-amber-01);"
-      },
-      {
-        "class": "stroke-color:amber-02",
-        "css": "stroke:var(--color-amber-02);"
-      },
-      {
-        "class": "stroke-color:amber-03",
-        "css": "stroke:var(--color-amber-03);"
-      },
-      {
-        "class": "stroke-color:amber-04",
-        "css": "stroke:var(--color-amber-04);"
-      },
-      {
-        "class": "stroke-color:amber-05",
-        "css": "stroke:var(--color-amber-05);"
-      },
-      {
-        "class": "stroke-color:amber-06",
-        "css": "stroke:var(--color-amber-06);"
-      },
-      {
-        "class": "stroke-color:amber-07",
-        "css": "stroke:var(--color-amber-07);"
-      },
-      {
-        "class": "stroke-color:amber-08",
-        "css": "stroke:var(--color-amber-08);"
-      },
-      {
-        "class": "stroke-color:amber-09",
-        "css": "stroke:var(--color-amber-09);"
-      },
-      {
-        "class": "stroke-color:orange-10",
-        "css": "stroke:var(--color-orange-10);"
-      },
-      {
-        "class": "stroke-color:orange-11",
-        "css": "stroke:var(--color-orange-11);"
-      },
-      {
-        "class": "stroke-color:orange-12",
-        "css": "stroke:var(--color-orange-12);"
-      },
-      {
-        "class": "stroke-color:orange-01",
-        "css": "stroke:var(--color-orange-01);"
-      },
-      {
-        "class": "stroke-color:orange-02",
-        "css": "stroke:var(--color-orange-02);"
-      },
-      {
-        "class": "stroke-color:orange-03",
-        "css": "stroke:var(--color-orange-03);"
-      },
-      {
-        "class": "stroke-color:orange-04",
-        "css": "stroke:var(--color-orange-04);"
-      },
-      {
-        "class": "stroke-color:orange-05",
-        "css": "stroke:var(--color-orange-05);"
-      },
-      {
-        "class": "stroke-color:orange-06",
-        "css": "stroke:var(--color-orange-06);"
-      },
-      {
-        "class": "stroke-color:orange-07",
-        "css": "stroke:var(--color-orange-07);"
-      },
-      {
-        "class": "stroke-color:orange-08",
-        "css": "stroke:var(--color-orange-08);"
-      },
-      {
-        "class": "stroke-color:orange-09",
-        "css": "stroke:var(--color-orange-09);"
-      },
-      {
-        "class": "stroke-color:transparent",
-        "css": "stroke:transparent;"
-      },
-      {
-        "class": "stroke-color:current",
-        "css": "stroke:currentColor;"
-      },
-      {
-        "class": "stroke-color:black",
-        "css": "stroke:black;"
-      },
-      {
-        "class": "stroke-color:white",
-        "css": "stroke:white;"
-      },
-      {
         "class": "stroke:gray-10",
         "css": "stroke:var(--color-gray-10);"
       },
@@ -83016,6 +81512,1510 @@
       {
         "class": "stroke:white",
         "css": "stroke:white;"
+      },
+      {
+        "class": "stroke-color:gray-10",
+        "css": "stroke:var(--color-gray-10);"
+      },
+      {
+        "class": "stroke-color:gray-11",
+        "css": "stroke:var(--color-gray-11);"
+      },
+      {
+        "class": "stroke-color:gray-12",
+        "css": "stroke:var(--color-gray-12);"
+      },
+      {
+        "class": "stroke-color:gray-01",
+        "css": "stroke:var(--color-gray-01);"
+      },
+      {
+        "class": "stroke-color:gray-02",
+        "css": "stroke:var(--color-gray-02);"
+      },
+      {
+        "class": "stroke-color:gray-03",
+        "css": "stroke:var(--color-gray-03);"
+      },
+      {
+        "class": "stroke-color:gray-04",
+        "css": "stroke:var(--color-gray-04);"
+      },
+      {
+        "class": "stroke-color:gray-05",
+        "css": "stroke:var(--color-gray-05);"
+      },
+      {
+        "class": "stroke-color:gray-06",
+        "css": "stroke:var(--color-gray-06);"
+      },
+      {
+        "class": "stroke-color:gray-07",
+        "css": "stroke:var(--color-gray-07);"
+      },
+      {
+        "class": "stroke-color:gray-08",
+        "css": "stroke:var(--color-gray-08);"
+      },
+      {
+        "class": "stroke-color:gray-09",
+        "css": "stroke:var(--color-gray-09);"
+      },
+      {
+        "class": "stroke-color:mauve-10",
+        "css": "stroke:var(--color-mauve-10);"
+      },
+      {
+        "class": "stroke-color:mauve-11",
+        "css": "stroke:var(--color-mauve-11);"
+      },
+      {
+        "class": "stroke-color:mauve-12",
+        "css": "stroke:var(--color-mauve-12);"
+      },
+      {
+        "class": "stroke-color:mauve-01",
+        "css": "stroke:var(--color-mauve-01);"
+      },
+      {
+        "class": "stroke-color:mauve-02",
+        "css": "stroke:var(--color-mauve-02);"
+      },
+      {
+        "class": "stroke-color:mauve-03",
+        "css": "stroke:var(--color-mauve-03);"
+      },
+      {
+        "class": "stroke-color:mauve-04",
+        "css": "stroke:var(--color-mauve-04);"
+      },
+      {
+        "class": "stroke-color:mauve-05",
+        "css": "stroke:var(--color-mauve-05);"
+      },
+      {
+        "class": "stroke-color:mauve-06",
+        "css": "stroke:var(--color-mauve-06);"
+      },
+      {
+        "class": "stroke-color:mauve-07",
+        "css": "stroke:var(--color-mauve-07);"
+      },
+      {
+        "class": "stroke-color:mauve-08",
+        "css": "stroke:var(--color-mauve-08);"
+      },
+      {
+        "class": "stroke-color:mauve-09",
+        "css": "stroke:var(--color-mauve-09);"
+      },
+      {
+        "class": "stroke-color:slate-10",
+        "css": "stroke:var(--color-slate-10);"
+      },
+      {
+        "class": "stroke-color:slate-11",
+        "css": "stroke:var(--color-slate-11);"
+      },
+      {
+        "class": "stroke-color:slate-12",
+        "css": "stroke:var(--color-slate-12);"
+      },
+      {
+        "class": "stroke-color:slate-01",
+        "css": "stroke:var(--color-slate-01);"
+      },
+      {
+        "class": "stroke-color:slate-02",
+        "css": "stroke:var(--color-slate-02);"
+      },
+      {
+        "class": "stroke-color:slate-03",
+        "css": "stroke:var(--color-slate-03);"
+      },
+      {
+        "class": "stroke-color:slate-04",
+        "css": "stroke:var(--color-slate-04);"
+      },
+      {
+        "class": "stroke-color:slate-05",
+        "css": "stroke:var(--color-slate-05);"
+      },
+      {
+        "class": "stroke-color:slate-06",
+        "css": "stroke:var(--color-slate-06);"
+      },
+      {
+        "class": "stroke-color:slate-07",
+        "css": "stroke:var(--color-slate-07);"
+      },
+      {
+        "class": "stroke-color:slate-08",
+        "css": "stroke:var(--color-slate-08);"
+      },
+      {
+        "class": "stroke-color:slate-09",
+        "css": "stroke:var(--color-slate-09);"
+      },
+      {
+        "class": "stroke-color:sage-10",
+        "css": "stroke:var(--color-sage-10);"
+      },
+      {
+        "class": "stroke-color:sage-11",
+        "css": "stroke:var(--color-sage-11);"
+      },
+      {
+        "class": "stroke-color:sage-12",
+        "css": "stroke:var(--color-sage-12);"
+      },
+      {
+        "class": "stroke-color:sage-01",
+        "css": "stroke:var(--color-sage-01);"
+      },
+      {
+        "class": "stroke-color:sage-02",
+        "css": "stroke:var(--color-sage-02);"
+      },
+      {
+        "class": "stroke-color:sage-03",
+        "css": "stroke:var(--color-sage-03);"
+      },
+      {
+        "class": "stroke-color:sage-04",
+        "css": "stroke:var(--color-sage-04);"
+      },
+      {
+        "class": "stroke-color:sage-05",
+        "css": "stroke:var(--color-sage-05);"
+      },
+      {
+        "class": "stroke-color:sage-06",
+        "css": "stroke:var(--color-sage-06);"
+      },
+      {
+        "class": "stroke-color:sage-07",
+        "css": "stroke:var(--color-sage-07);"
+      },
+      {
+        "class": "stroke-color:sage-08",
+        "css": "stroke:var(--color-sage-08);"
+      },
+      {
+        "class": "stroke-color:sage-09",
+        "css": "stroke:var(--color-sage-09);"
+      },
+      {
+        "class": "stroke-color:olive-10",
+        "css": "stroke:var(--color-olive-10);"
+      },
+      {
+        "class": "stroke-color:olive-11",
+        "css": "stroke:var(--color-olive-11);"
+      },
+      {
+        "class": "stroke-color:olive-12",
+        "css": "stroke:var(--color-olive-12);"
+      },
+      {
+        "class": "stroke-color:olive-01",
+        "css": "stroke:var(--color-olive-01);"
+      },
+      {
+        "class": "stroke-color:olive-02",
+        "css": "stroke:var(--color-olive-02);"
+      },
+      {
+        "class": "stroke-color:olive-03",
+        "css": "stroke:var(--color-olive-03);"
+      },
+      {
+        "class": "stroke-color:olive-04",
+        "css": "stroke:var(--color-olive-04);"
+      },
+      {
+        "class": "stroke-color:olive-05",
+        "css": "stroke:var(--color-olive-05);"
+      },
+      {
+        "class": "stroke-color:olive-06",
+        "css": "stroke:var(--color-olive-06);"
+      },
+      {
+        "class": "stroke-color:olive-07",
+        "css": "stroke:var(--color-olive-07);"
+      },
+      {
+        "class": "stroke-color:olive-08",
+        "css": "stroke:var(--color-olive-08);"
+      },
+      {
+        "class": "stroke-color:olive-09",
+        "css": "stroke:var(--color-olive-09);"
+      },
+      {
+        "class": "stroke-color:sand-10",
+        "css": "stroke:var(--color-sand-10);"
+      },
+      {
+        "class": "stroke-color:sand-11",
+        "css": "stroke:var(--color-sand-11);"
+      },
+      {
+        "class": "stroke-color:sand-12",
+        "css": "stroke:var(--color-sand-12);"
+      },
+      {
+        "class": "stroke-color:sand-01",
+        "css": "stroke:var(--color-sand-01);"
+      },
+      {
+        "class": "stroke-color:sand-02",
+        "css": "stroke:var(--color-sand-02);"
+      },
+      {
+        "class": "stroke-color:sand-03",
+        "css": "stroke:var(--color-sand-03);"
+      },
+      {
+        "class": "stroke-color:sand-04",
+        "css": "stroke:var(--color-sand-04);"
+      },
+      {
+        "class": "stroke-color:sand-05",
+        "css": "stroke:var(--color-sand-05);"
+      },
+      {
+        "class": "stroke-color:sand-06",
+        "css": "stroke:var(--color-sand-06);"
+      },
+      {
+        "class": "stroke-color:sand-07",
+        "css": "stroke:var(--color-sand-07);"
+      },
+      {
+        "class": "stroke-color:sand-08",
+        "css": "stroke:var(--color-sand-08);"
+      },
+      {
+        "class": "stroke-color:sand-09",
+        "css": "stroke:var(--color-sand-09);"
+      },
+      {
+        "class": "stroke-color:tomato-10",
+        "css": "stroke:var(--color-tomato-10);"
+      },
+      {
+        "class": "stroke-color:tomato-11",
+        "css": "stroke:var(--color-tomato-11);"
+      },
+      {
+        "class": "stroke-color:tomato-12",
+        "css": "stroke:var(--color-tomato-12);"
+      },
+      {
+        "class": "stroke-color:tomato-01",
+        "css": "stroke:var(--color-tomato-01);"
+      },
+      {
+        "class": "stroke-color:tomato-02",
+        "css": "stroke:var(--color-tomato-02);"
+      },
+      {
+        "class": "stroke-color:tomato-03",
+        "css": "stroke:var(--color-tomato-03);"
+      },
+      {
+        "class": "stroke-color:tomato-04",
+        "css": "stroke:var(--color-tomato-04);"
+      },
+      {
+        "class": "stroke-color:tomato-05",
+        "css": "stroke:var(--color-tomato-05);"
+      },
+      {
+        "class": "stroke-color:tomato-06",
+        "css": "stroke:var(--color-tomato-06);"
+      },
+      {
+        "class": "stroke-color:tomato-07",
+        "css": "stroke:var(--color-tomato-07);"
+      },
+      {
+        "class": "stroke-color:tomato-08",
+        "css": "stroke:var(--color-tomato-08);"
+      },
+      {
+        "class": "stroke-color:tomato-09",
+        "css": "stroke:var(--color-tomato-09);"
+      },
+      {
+        "class": "stroke-color:red-10",
+        "css": "stroke:var(--color-red-10);"
+      },
+      {
+        "class": "stroke-color:red-11",
+        "css": "stroke:var(--color-red-11);"
+      },
+      {
+        "class": "stroke-color:red-12",
+        "css": "stroke:var(--color-red-12);"
+      },
+      {
+        "class": "stroke-color:red-01",
+        "css": "stroke:var(--color-red-01);"
+      },
+      {
+        "class": "stroke-color:red-02",
+        "css": "stroke:var(--color-red-02);"
+      },
+      {
+        "class": "stroke-color:red-03",
+        "css": "stroke:var(--color-red-03);"
+      },
+      {
+        "class": "stroke-color:red-04",
+        "css": "stroke:var(--color-red-04);"
+      },
+      {
+        "class": "stroke-color:red-05",
+        "css": "stroke:var(--color-red-05);"
+      },
+      {
+        "class": "stroke-color:red-06",
+        "css": "stroke:var(--color-red-06);"
+      },
+      {
+        "class": "stroke-color:red-07",
+        "css": "stroke:var(--color-red-07);"
+      },
+      {
+        "class": "stroke-color:red-08",
+        "css": "stroke:var(--color-red-08);"
+      },
+      {
+        "class": "stroke-color:red-09",
+        "css": "stroke:var(--color-red-09);"
+      },
+      {
+        "class": "stroke-color:ruby-10",
+        "css": "stroke:var(--color-ruby-10);"
+      },
+      {
+        "class": "stroke-color:ruby-11",
+        "css": "stroke:var(--color-ruby-11);"
+      },
+      {
+        "class": "stroke-color:ruby-12",
+        "css": "stroke:var(--color-ruby-12);"
+      },
+      {
+        "class": "stroke-color:ruby-01",
+        "css": "stroke:var(--color-ruby-01);"
+      },
+      {
+        "class": "stroke-color:ruby-02",
+        "css": "stroke:var(--color-ruby-02);"
+      },
+      {
+        "class": "stroke-color:ruby-03",
+        "css": "stroke:var(--color-ruby-03);"
+      },
+      {
+        "class": "stroke-color:ruby-04",
+        "css": "stroke:var(--color-ruby-04);"
+      },
+      {
+        "class": "stroke-color:ruby-05",
+        "css": "stroke:var(--color-ruby-05);"
+      },
+      {
+        "class": "stroke-color:ruby-06",
+        "css": "stroke:var(--color-ruby-06);"
+      },
+      {
+        "class": "stroke-color:ruby-07",
+        "css": "stroke:var(--color-ruby-07);"
+      },
+      {
+        "class": "stroke-color:ruby-08",
+        "css": "stroke:var(--color-ruby-08);"
+      },
+      {
+        "class": "stroke-color:ruby-09",
+        "css": "stroke:var(--color-ruby-09);"
+      },
+      {
+        "class": "stroke-color:crimson-10",
+        "css": "stroke:var(--color-crimson-10);"
+      },
+      {
+        "class": "stroke-color:crimson-11",
+        "css": "stroke:var(--color-crimson-11);"
+      },
+      {
+        "class": "stroke-color:crimson-12",
+        "css": "stroke:var(--color-crimson-12);"
+      },
+      {
+        "class": "stroke-color:crimson-01",
+        "css": "stroke:var(--color-crimson-01);"
+      },
+      {
+        "class": "stroke-color:crimson-02",
+        "css": "stroke:var(--color-crimson-02);"
+      },
+      {
+        "class": "stroke-color:crimson-03",
+        "css": "stroke:var(--color-crimson-03);"
+      },
+      {
+        "class": "stroke-color:crimson-04",
+        "css": "stroke:var(--color-crimson-04);"
+      },
+      {
+        "class": "stroke-color:crimson-05",
+        "css": "stroke:var(--color-crimson-05);"
+      },
+      {
+        "class": "stroke-color:crimson-06",
+        "css": "stroke:var(--color-crimson-06);"
+      },
+      {
+        "class": "stroke-color:crimson-07",
+        "css": "stroke:var(--color-crimson-07);"
+      },
+      {
+        "class": "stroke-color:crimson-08",
+        "css": "stroke:var(--color-crimson-08);"
+      },
+      {
+        "class": "stroke-color:crimson-09",
+        "css": "stroke:var(--color-crimson-09);"
+      },
+      {
+        "class": "stroke-color:pink-10",
+        "css": "stroke:var(--color-pink-10);"
+      },
+      {
+        "class": "stroke-color:pink-11",
+        "css": "stroke:var(--color-pink-11);"
+      },
+      {
+        "class": "stroke-color:pink-12",
+        "css": "stroke:var(--color-pink-12);"
+      },
+      {
+        "class": "stroke-color:pink-01",
+        "css": "stroke:var(--color-pink-01);"
+      },
+      {
+        "class": "stroke-color:pink-02",
+        "css": "stroke:var(--color-pink-02);"
+      },
+      {
+        "class": "stroke-color:pink-03",
+        "css": "stroke:var(--color-pink-03);"
+      },
+      {
+        "class": "stroke-color:pink-04",
+        "css": "stroke:var(--color-pink-04);"
+      },
+      {
+        "class": "stroke-color:pink-05",
+        "css": "stroke:var(--color-pink-05);"
+      },
+      {
+        "class": "stroke-color:pink-06",
+        "css": "stroke:var(--color-pink-06);"
+      },
+      {
+        "class": "stroke-color:pink-07",
+        "css": "stroke:var(--color-pink-07);"
+      },
+      {
+        "class": "stroke-color:pink-08",
+        "css": "stroke:var(--color-pink-08);"
+      },
+      {
+        "class": "stroke-color:pink-09",
+        "css": "stroke:var(--color-pink-09);"
+      },
+      {
+        "class": "stroke-color:plum-10",
+        "css": "stroke:var(--color-plum-10);"
+      },
+      {
+        "class": "stroke-color:plum-11",
+        "css": "stroke:var(--color-plum-11);"
+      },
+      {
+        "class": "stroke-color:plum-12",
+        "css": "stroke:var(--color-plum-12);"
+      },
+      {
+        "class": "stroke-color:plum-01",
+        "css": "stroke:var(--color-plum-01);"
+      },
+      {
+        "class": "stroke-color:plum-02",
+        "css": "stroke:var(--color-plum-02);"
+      },
+      {
+        "class": "stroke-color:plum-03",
+        "css": "stroke:var(--color-plum-03);"
+      },
+      {
+        "class": "stroke-color:plum-04",
+        "css": "stroke:var(--color-plum-04);"
+      },
+      {
+        "class": "stroke-color:plum-05",
+        "css": "stroke:var(--color-plum-05);"
+      },
+      {
+        "class": "stroke-color:plum-06",
+        "css": "stroke:var(--color-plum-06);"
+      },
+      {
+        "class": "stroke-color:plum-07",
+        "css": "stroke:var(--color-plum-07);"
+      },
+      {
+        "class": "stroke-color:plum-08",
+        "css": "stroke:var(--color-plum-08);"
+      },
+      {
+        "class": "stroke-color:plum-09",
+        "css": "stroke:var(--color-plum-09);"
+      },
+      {
+        "class": "stroke-color:purple-10",
+        "css": "stroke:var(--color-purple-10);"
+      },
+      {
+        "class": "stroke-color:purple-11",
+        "css": "stroke:var(--color-purple-11);"
+      },
+      {
+        "class": "stroke-color:purple-12",
+        "css": "stroke:var(--color-purple-12);"
+      },
+      {
+        "class": "stroke-color:purple-01",
+        "css": "stroke:var(--color-purple-01);"
+      },
+      {
+        "class": "stroke-color:purple-02",
+        "css": "stroke:var(--color-purple-02);"
+      },
+      {
+        "class": "stroke-color:purple-03",
+        "css": "stroke:var(--color-purple-03);"
+      },
+      {
+        "class": "stroke-color:purple-04",
+        "css": "stroke:var(--color-purple-04);"
+      },
+      {
+        "class": "stroke-color:purple-05",
+        "css": "stroke:var(--color-purple-05);"
+      },
+      {
+        "class": "stroke-color:purple-06",
+        "css": "stroke:var(--color-purple-06);"
+      },
+      {
+        "class": "stroke-color:purple-07",
+        "css": "stroke:var(--color-purple-07);"
+      },
+      {
+        "class": "stroke-color:purple-08",
+        "css": "stroke:var(--color-purple-08);"
+      },
+      {
+        "class": "stroke-color:purple-09",
+        "css": "stroke:var(--color-purple-09);"
+      },
+      {
+        "class": "stroke-color:violet-10",
+        "css": "stroke:var(--color-violet-10);"
+      },
+      {
+        "class": "stroke-color:violet-11",
+        "css": "stroke:var(--color-violet-11);"
+      },
+      {
+        "class": "stroke-color:violet-12",
+        "css": "stroke:var(--color-violet-12);"
+      },
+      {
+        "class": "stroke-color:violet-01",
+        "css": "stroke:var(--color-violet-01);"
+      },
+      {
+        "class": "stroke-color:violet-02",
+        "css": "stroke:var(--color-violet-02);"
+      },
+      {
+        "class": "stroke-color:violet-03",
+        "css": "stroke:var(--color-violet-03);"
+      },
+      {
+        "class": "stroke-color:violet-04",
+        "css": "stroke:var(--color-violet-04);"
+      },
+      {
+        "class": "stroke-color:violet-05",
+        "css": "stroke:var(--color-violet-05);"
+      },
+      {
+        "class": "stroke-color:violet-06",
+        "css": "stroke:var(--color-violet-06);"
+      },
+      {
+        "class": "stroke-color:violet-07",
+        "css": "stroke:var(--color-violet-07);"
+      },
+      {
+        "class": "stroke-color:violet-08",
+        "css": "stroke:var(--color-violet-08);"
+      },
+      {
+        "class": "stroke-color:violet-09",
+        "css": "stroke:var(--color-violet-09);"
+      },
+      {
+        "class": "stroke-color:iris-10",
+        "css": "stroke:var(--color-iris-10);"
+      },
+      {
+        "class": "stroke-color:iris-11",
+        "css": "stroke:var(--color-iris-11);"
+      },
+      {
+        "class": "stroke-color:iris-12",
+        "css": "stroke:var(--color-iris-12);"
+      },
+      {
+        "class": "stroke-color:iris-01",
+        "css": "stroke:var(--color-iris-01);"
+      },
+      {
+        "class": "stroke-color:iris-02",
+        "css": "stroke:var(--color-iris-02);"
+      },
+      {
+        "class": "stroke-color:iris-03",
+        "css": "stroke:var(--color-iris-03);"
+      },
+      {
+        "class": "stroke-color:iris-04",
+        "css": "stroke:var(--color-iris-04);"
+      },
+      {
+        "class": "stroke-color:iris-05",
+        "css": "stroke:var(--color-iris-05);"
+      },
+      {
+        "class": "stroke-color:iris-06",
+        "css": "stroke:var(--color-iris-06);"
+      },
+      {
+        "class": "stroke-color:iris-07",
+        "css": "stroke:var(--color-iris-07);"
+      },
+      {
+        "class": "stroke-color:iris-08",
+        "css": "stroke:var(--color-iris-08);"
+      },
+      {
+        "class": "stroke-color:iris-09",
+        "css": "stroke:var(--color-iris-09);"
+      },
+      {
+        "class": "stroke-color:indigo-10",
+        "css": "stroke:var(--color-indigo-10);"
+      },
+      {
+        "class": "stroke-color:indigo-11",
+        "css": "stroke:var(--color-indigo-11);"
+      },
+      {
+        "class": "stroke-color:indigo-12",
+        "css": "stroke:var(--color-indigo-12);"
+      },
+      {
+        "class": "stroke-color:indigo-01",
+        "css": "stroke:var(--color-indigo-01);"
+      },
+      {
+        "class": "stroke-color:indigo-02",
+        "css": "stroke:var(--color-indigo-02);"
+      },
+      {
+        "class": "stroke-color:indigo-03",
+        "css": "stroke:var(--color-indigo-03);"
+      },
+      {
+        "class": "stroke-color:indigo-04",
+        "css": "stroke:var(--color-indigo-04);"
+      },
+      {
+        "class": "stroke-color:indigo-05",
+        "css": "stroke:var(--color-indigo-05);"
+      },
+      {
+        "class": "stroke-color:indigo-06",
+        "css": "stroke:var(--color-indigo-06);"
+      },
+      {
+        "class": "stroke-color:indigo-07",
+        "css": "stroke:var(--color-indigo-07);"
+      },
+      {
+        "class": "stroke-color:indigo-08",
+        "css": "stroke:var(--color-indigo-08);"
+      },
+      {
+        "class": "stroke-color:indigo-09",
+        "css": "stroke:var(--color-indigo-09);"
+      },
+      {
+        "class": "stroke-color:blue-10",
+        "css": "stroke:var(--color-blue-10);"
+      },
+      {
+        "class": "stroke-color:blue-11",
+        "css": "stroke:var(--color-blue-11);"
+      },
+      {
+        "class": "stroke-color:blue-12",
+        "css": "stroke:var(--color-blue-12);"
+      },
+      {
+        "class": "stroke-color:blue-01",
+        "css": "stroke:var(--color-blue-01);"
+      },
+      {
+        "class": "stroke-color:blue-02",
+        "css": "stroke:var(--color-blue-02);"
+      },
+      {
+        "class": "stroke-color:blue-03",
+        "css": "stroke:var(--color-blue-03);"
+      },
+      {
+        "class": "stroke-color:blue-04",
+        "css": "stroke:var(--color-blue-04);"
+      },
+      {
+        "class": "stroke-color:blue-05",
+        "css": "stroke:var(--color-blue-05);"
+      },
+      {
+        "class": "stroke-color:blue-06",
+        "css": "stroke:var(--color-blue-06);"
+      },
+      {
+        "class": "stroke-color:blue-07",
+        "css": "stroke:var(--color-blue-07);"
+      },
+      {
+        "class": "stroke-color:blue-08",
+        "css": "stroke:var(--color-blue-08);"
+      },
+      {
+        "class": "stroke-color:blue-09",
+        "css": "stroke:var(--color-blue-09);"
+      },
+      {
+        "class": "stroke-color:cyan-10",
+        "css": "stroke:var(--color-cyan-10);"
+      },
+      {
+        "class": "stroke-color:cyan-11",
+        "css": "stroke:var(--color-cyan-11);"
+      },
+      {
+        "class": "stroke-color:cyan-12",
+        "css": "stroke:var(--color-cyan-12);"
+      },
+      {
+        "class": "stroke-color:cyan-01",
+        "css": "stroke:var(--color-cyan-01);"
+      },
+      {
+        "class": "stroke-color:cyan-02",
+        "css": "stroke:var(--color-cyan-02);"
+      },
+      {
+        "class": "stroke-color:cyan-03",
+        "css": "stroke:var(--color-cyan-03);"
+      },
+      {
+        "class": "stroke-color:cyan-04",
+        "css": "stroke:var(--color-cyan-04);"
+      },
+      {
+        "class": "stroke-color:cyan-05",
+        "css": "stroke:var(--color-cyan-05);"
+      },
+      {
+        "class": "stroke-color:cyan-06",
+        "css": "stroke:var(--color-cyan-06);"
+      },
+      {
+        "class": "stroke-color:cyan-07",
+        "css": "stroke:var(--color-cyan-07);"
+      },
+      {
+        "class": "stroke-color:cyan-08",
+        "css": "stroke:var(--color-cyan-08);"
+      },
+      {
+        "class": "stroke-color:cyan-09",
+        "css": "stroke:var(--color-cyan-09);"
+      },
+      {
+        "class": "stroke-color:teal-10",
+        "css": "stroke:var(--color-teal-10);"
+      },
+      {
+        "class": "stroke-color:teal-11",
+        "css": "stroke:var(--color-teal-11);"
+      },
+      {
+        "class": "stroke-color:teal-12",
+        "css": "stroke:var(--color-teal-12);"
+      },
+      {
+        "class": "stroke-color:teal-01",
+        "css": "stroke:var(--color-teal-01);"
+      },
+      {
+        "class": "stroke-color:teal-02",
+        "css": "stroke:var(--color-teal-02);"
+      },
+      {
+        "class": "stroke-color:teal-03",
+        "css": "stroke:var(--color-teal-03);"
+      },
+      {
+        "class": "stroke-color:teal-04",
+        "css": "stroke:var(--color-teal-04);"
+      },
+      {
+        "class": "stroke-color:teal-05",
+        "css": "stroke:var(--color-teal-05);"
+      },
+      {
+        "class": "stroke-color:teal-06",
+        "css": "stroke:var(--color-teal-06);"
+      },
+      {
+        "class": "stroke-color:teal-07",
+        "css": "stroke:var(--color-teal-07);"
+      },
+      {
+        "class": "stroke-color:teal-08",
+        "css": "stroke:var(--color-teal-08);"
+      },
+      {
+        "class": "stroke-color:teal-09",
+        "css": "stroke:var(--color-teal-09);"
+      },
+      {
+        "class": "stroke-color:jade-10",
+        "css": "stroke:var(--color-jade-10);"
+      },
+      {
+        "class": "stroke-color:jade-11",
+        "css": "stroke:var(--color-jade-11);"
+      },
+      {
+        "class": "stroke-color:jade-12",
+        "css": "stroke:var(--color-jade-12);"
+      },
+      {
+        "class": "stroke-color:jade-01",
+        "css": "stroke:var(--color-jade-01);"
+      },
+      {
+        "class": "stroke-color:jade-02",
+        "css": "stroke:var(--color-jade-02);"
+      },
+      {
+        "class": "stroke-color:jade-03",
+        "css": "stroke:var(--color-jade-03);"
+      },
+      {
+        "class": "stroke-color:jade-04",
+        "css": "stroke:var(--color-jade-04);"
+      },
+      {
+        "class": "stroke-color:jade-05",
+        "css": "stroke:var(--color-jade-05);"
+      },
+      {
+        "class": "stroke-color:jade-06",
+        "css": "stroke:var(--color-jade-06);"
+      },
+      {
+        "class": "stroke-color:jade-07",
+        "css": "stroke:var(--color-jade-07);"
+      },
+      {
+        "class": "stroke-color:jade-08",
+        "css": "stroke:var(--color-jade-08);"
+      },
+      {
+        "class": "stroke-color:jade-09",
+        "css": "stroke:var(--color-jade-09);"
+      },
+      {
+        "class": "stroke-color:green-10",
+        "css": "stroke:var(--color-green-10);"
+      },
+      {
+        "class": "stroke-color:green-11",
+        "css": "stroke:var(--color-green-11);"
+      },
+      {
+        "class": "stroke-color:green-12",
+        "css": "stroke:var(--color-green-12);"
+      },
+      {
+        "class": "stroke-color:green-01",
+        "css": "stroke:var(--color-green-01);"
+      },
+      {
+        "class": "stroke-color:green-02",
+        "css": "stroke:var(--color-green-02);"
+      },
+      {
+        "class": "stroke-color:green-03",
+        "css": "stroke:var(--color-green-03);"
+      },
+      {
+        "class": "stroke-color:green-04",
+        "css": "stroke:var(--color-green-04);"
+      },
+      {
+        "class": "stroke-color:green-05",
+        "css": "stroke:var(--color-green-05);"
+      },
+      {
+        "class": "stroke-color:green-06",
+        "css": "stroke:var(--color-green-06);"
+      },
+      {
+        "class": "stroke-color:green-07",
+        "css": "stroke:var(--color-green-07);"
+      },
+      {
+        "class": "stroke-color:green-08",
+        "css": "stroke:var(--color-green-08);"
+      },
+      {
+        "class": "stroke-color:green-09",
+        "css": "stroke:var(--color-green-09);"
+      },
+      {
+        "class": "stroke-color:grass-10",
+        "css": "stroke:var(--color-grass-10);"
+      },
+      {
+        "class": "stroke-color:grass-11",
+        "css": "stroke:var(--color-grass-11);"
+      },
+      {
+        "class": "stroke-color:grass-12",
+        "css": "stroke:var(--color-grass-12);"
+      },
+      {
+        "class": "stroke-color:grass-01",
+        "css": "stroke:var(--color-grass-01);"
+      },
+      {
+        "class": "stroke-color:grass-02",
+        "css": "stroke:var(--color-grass-02);"
+      },
+      {
+        "class": "stroke-color:grass-03",
+        "css": "stroke:var(--color-grass-03);"
+      },
+      {
+        "class": "stroke-color:grass-04",
+        "css": "stroke:var(--color-grass-04);"
+      },
+      {
+        "class": "stroke-color:grass-05",
+        "css": "stroke:var(--color-grass-05);"
+      },
+      {
+        "class": "stroke-color:grass-06",
+        "css": "stroke:var(--color-grass-06);"
+      },
+      {
+        "class": "stroke-color:grass-07",
+        "css": "stroke:var(--color-grass-07);"
+      },
+      {
+        "class": "stroke-color:grass-08",
+        "css": "stroke:var(--color-grass-08);"
+      },
+      {
+        "class": "stroke-color:grass-09",
+        "css": "stroke:var(--color-grass-09);"
+      },
+      {
+        "class": "stroke-color:brown-10",
+        "css": "stroke:var(--color-brown-10);"
+      },
+      {
+        "class": "stroke-color:brown-11",
+        "css": "stroke:var(--color-brown-11);"
+      },
+      {
+        "class": "stroke-color:brown-12",
+        "css": "stroke:var(--color-brown-12);"
+      },
+      {
+        "class": "stroke-color:brown-01",
+        "css": "stroke:var(--color-brown-01);"
+      },
+      {
+        "class": "stroke-color:brown-02",
+        "css": "stroke:var(--color-brown-02);"
+      },
+      {
+        "class": "stroke-color:brown-03",
+        "css": "stroke:var(--color-brown-03);"
+      },
+      {
+        "class": "stroke-color:brown-04",
+        "css": "stroke:var(--color-brown-04);"
+      },
+      {
+        "class": "stroke-color:brown-05",
+        "css": "stroke:var(--color-brown-05);"
+      },
+      {
+        "class": "stroke-color:brown-06",
+        "css": "stroke:var(--color-brown-06);"
+      },
+      {
+        "class": "stroke-color:brown-07",
+        "css": "stroke:var(--color-brown-07);"
+      },
+      {
+        "class": "stroke-color:brown-08",
+        "css": "stroke:var(--color-brown-08);"
+      },
+      {
+        "class": "stroke-color:brown-09",
+        "css": "stroke:var(--color-brown-09);"
+      },
+      {
+        "class": "stroke-color:bronze-10",
+        "css": "stroke:var(--color-bronze-10);"
+      },
+      {
+        "class": "stroke-color:bronze-11",
+        "css": "stroke:var(--color-bronze-11);"
+      },
+      {
+        "class": "stroke-color:bronze-12",
+        "css": "stroke:var(--color-bronze-12);"
+      },
+      {
+        "class": "stroke-color:bronze-01",
+        "css": "stroke:var(--color-bronze-01);"
+      },
+      {
+        "class": "stroke-color:bronze-02",
+        "css": "stroke:var(--color-bronze-02);"
+      },
+      {
+        "class": "stroke-color:bronze-03",
+        "css": "stroke:var(--color-bronze-03);"
+      },
+      {
+        "class": "stroke-color:bronze-04",
+        "css": "stroke:var(--color-bronze-04);"
+      },
+      {
+        "class": "stroke-color:bronze-05",
+        "css": "stroke:var(--color-bronze-05);"
+      },
+      {
+        "class": "stroke-color:bronze-06",
+        "css": "stroke:var(--color-bronze-06);"
+      },
+      {
+        "class": "stroke-color:bronze-07",
+        "css": "stroke:var(--color-bronze-07);"
+      },
+      {
+        "class": "stroke-color:bronze-08",
+        "css": "stroke:var(--color-bronze-08);"
+      },
+      {
+        "class": "stroke-color:bronze-09",
+        "css": "stroke:var(--color-bronze-09);"
+      },
+      {
+        "class": "stroke-color:gold-10",
+        "css": "stroke:var(--color-gold-10);"
+      },
+      {
+        "class": "stroke-color:gold-11",
+        "css": "stroke:var(--color-gold-11);"
+      },
+      {
+        "class": "stroke-color:gold-12",
+        "css": "stroke:var(--color-gold-12);"
+      },
+      {
+        "class": "stroke-color:gold-01",
+        "css": "stroke:var(--color-gold-01);"
+      },
+      {
+        "class": "stroke-color:gold-02",
+        "css": "stroke:var(--color-gold-02);"
+      },
+      {
+        "class": "stroke-color:gold-03",
+        "css": "stroke:var(--color-gold-03);"
+      },
+      {
+        "class": "stroke-color:gold-04",
+        "css": "stroke:var(--color-gold-04);"
+      },
+      {
+        "class": "stroke-color:gold-05",
+        "css": "stroke:var(--color-gold-05);"
+      },
+      {
+        "class": "stroke-color:gold-06",
+        "css": "stroke:var(--color-gold-06);"
+      },
+      {
+        "class": "stroke-color:gold-07",
+        "css": "stroke:var(--color-gold-07);"
+      },
+      {
+        "class": "stroke-color:gold-08",
+        "css": "stroke:var(--color-gold-08);"
+      },
+      {
+        "class": "stroke-color:gold-09",
+        "css": "stroke:var(--color-gold-09);"
+      },
+      {
+        "class": "stroke-color:sky-10",
+        "css": "stroke:var(--color-sky-10);"
+      },
+      {
+        "class": "stroke-color:sky-11",
+        "css": "stroke:var(--color-sky-11);"
+      },
+      {
+        "class": "stroke-color:sky-12",
+        "css": "stroke:var(--color-sky-12);"
+      },
+      {
+        "class": "stroke-color:sky-01",
+        "css": "stroke:var(--color-sky-01);"
+      },
+      {
+        "class": "stroke-color:sky-02",
+        "css": "stroke:var(--color-sky-02);"
+      },
+      {
+        "class": "stroke-color:sky-03",
+        "css": "stroke:var(--color-sky-03);"
+      },
+      {
+        "class": "stroke-color:sky-04",
+        "css": "stroke:var(--color-sky-04);"
+      },
+      {
+        "class": "stroke-color:sky-05",
+        "css": "stroke:var(--color-sky-05);"
+      },
+      {
+        "class": "stroke-color:sky-06",
+        "css": "stroke:var(--color-sky-06);"
+      },
+      {
+        "class": "stroke-color:sky-07",
+        "css": "stroke:var(--color-sky-07);"
+      },
+      {
+        "class": "stroke-color:sky-08",
+        "css": "stroke:var(--color-sky-08);"
+      },
+      {
+        "class": "stroke-color:sky-09",
+        "css": "stroke:var(--color-sky-09);"
+      },
+      {
+        "class": "stroke-color:mint-10",
+        "css": "stroke:var(--color-mint-10);"
+      },
+      {
+        "class": "stroke-color:mint-11",
+        "css": "stroke:var(--color-mint-11);"
+      },
+      {
+        "class": "stroke-color:mint-12",
+        "css": "stroke:var(--color-mint-12);"
+      },
+      {
+        "class": "stroke-color:mint-01",
+        "css": "stroke:var(--color-mint-01);"
+      },
+      {
+        "class": "stroke-color:mint-02",
+        "css": "stroke:var(--color-mint-02);"
+      },
+      {
+        "class": "stroke-color:mint-03",
+        "css": "stroke:var(--color-mint-03);"
+      },
+      {
+        "class": "stroke-color:mint-04",
+        "css": "stroke:var(--color-mint-04);"
+      },
+      {
+        "class": "stroke-color:mint-05",
+        "css": "stroke:var(--color-mint-05);"
+      },
+      {
+        "class": "stroke-color:mint-06",
+        "css": "stroke:var(--color-mint-06);"
+      },
+      {
+        "class": "stroke-color:mint-07",
+        "css": "stroke:var(--color-mint-07);"
+      },
+      {
+        "class": "stroke-color:mint-08",
+        "css": "stroke:var(--color-mint-08);"
+      },
+      {
+        "class": "stroke-color:mint-09",
+        "css": "stroke:var(--color-mint-09);"
+      },
+      {
+        "class": "stroke-color:lime-10",
+        "css": "stroke:var(--color-lime-10);"
+      },
+      {
+        "class": "stroke-color:lime-11",
+        "css": "stroke:var(--color-lime-11);"
+      },
+      {
+        "class": "stroke-color:lime-12",
+        "css": "stroke:var(--color-lime-12);"
+      },
+      {
+        "class": "stroke-color:lime-01",
+        "css": "stroke:var(--color-lime-01);"
+      },
+      {
+        "class": "stroke-color:lime-02",
+        "css": "stroke:var(--color-lime-02);"
+      },
+      {
+        "class": "stroke-color:lime-03",
+        "css": "stroke:var(--color-lime-03);"
+      },
+      {
+        "class": "stroke-color:lime-04",
+        "css": "stroke:var(--color-lime-04);"
+      },
+      {
+        "class": "stroke-color:lime-05",
+        "css": "stroke:var(--color-lime-05);"
+      },
+      {
+        "class": "stroke-color:lime-06",
+        "css": "stroke:var(--color-lime-06);"
+      },
+      {
+        "class": "stroke-color:lime-07",
+        "css": "stroke:var(--color-lime-07);"
+      },
+      {
+        "class": "stroke-color:lime-08",
+        "css": "stroke:var(--color-lime-08);"
+      },
+      {
+        "class": "stroke-color:lime-09",
+        "css": "stroke:var(--color-lime-09);"
+      },
+      {
+        "class": "stroke-color:yellow-10",
+        "css": "stroke:var(--color-yellow-10);"
+      },
+      {
+        "class": "stroke-color:yellow-11",
+        "css": "stroke:var(--color-yellow-11);"
+      },
+      {
+        "class": "stroke-color:yellow-12",
+        "css": "stroke:var(--color-yellow-12);"
+      },
+      {
+        "class": "stroke-color:yellow-01",
+        "css": "stroke:var(--color-yellow-01);"
+      },
+      {
+        "class": "stroke-color:yellow-02",
+        "css": "stroke:var(--color-yellow-02);"
+      },
+      {
+        "class": "stroke-color:yellow-03",
+        "css": "stroke:var(--color-yellow-03);"
+      },
+      {
+        "class": "stroke-color:yellow-04",
+        "css": "stroke:var(--color-yellow-04);"
+      },
+      {
+        "class": "stroke-color:yellow-05",
+        "css": "stroke:var(--color-yellow-05);"
+      },
+      {
+        "class": "stroke-color:yellow-06",
+        "css": "stroke:var(--color-yellow-06);"
+      },
+      {
+        "class": "stroke-color:yellow-07",
+        "css": "stroke:var(--color-yellow-07);"
+      },
+      {
+        "class": "stroke-color:yellow-08",
+        "css": "stroke:var(--color-yellow-08);"
+      },
+      {
+        "class": "stroke-color:yellow-09",
+        "css": "stroke:var(--color-yellow-09);"
+      },
+      {
+        "class": "stroke-color:amber-10",
+        "css": "stroke:var(--color-amber-10);"
+      },
+      {
+        "class": "stroke-color:amber-11",
+        "css": "stroke:var(--color-amber-11);"
+      },
+      {
+        "class": "stroke-color:amber-12",
+        "css": "stroke:var(--color-amber-12);"
+      },
+      {
+        "class": "stroke-color:amber-01",
+        "css": "stroke:var(--color-amber-01);"
+      },
+      {
+        "class": "stroke-color:amber-02",
+        "css": "stroke:var(--color-amber-02);"
+      },
+      {
+        "class": "stroke-color:amber-03",
+        "css": "stroke:var(--color-amber-03);"
+      },
+      {
+        "class": "stroke-color:amber-04",
+        "css": "stroke:var(--color-amber-04);"
+      },
+      {
+        "class": "stroke-color:amber-05",
+        "css": "stroke:var(--color-amber-05);"
+      },
+      {
+        "class": "stroke-color:amber-06",
+        "css": "stroke:var(--color-amber-06);"
+      },
+      {
+        "class": "stroke-color:amber-07",
+        "css": "stroke:var(--color-amber-07);"
+      },
+      {
+        "class": "stroke-color:amber-08",
+        "css": "stroke:var(--color-amber-08);"
+      },
+      {
+        "class": "stroke-color:amber-09",
+        "css": "stroke:var(--color-amber-09);"
+      },
+      {
+        "class": "stroke-color:orange-10",
+        "css": "stroke:var(--color-orange-10);"
+      },
+      {
+        "class": "stroke-color:orange-11",
+        "css": "stroke:var(--color-orange-11);"
+      },
+      {
+        "class": "stroke-color:orange-12",
+        "css": "stroke:var(--color-orange-12);"
+      },
+      {
+        "class": "stroke-color:orange-01",
+        "css": "stroke:var(--color-orange-01);"
+      },
+      {
+        "class": "stroke-color:orange-02",
+        "css": "stroke:var(--color-orange-02);"
+      },
+      {
+        "class": "stroke-color:orange-03",
+        "css": "stroke:var(--color-orange-03);"
+      },
+      {
+        "class": "stroke-color:orange-04",
+        "css": "stroke:var(--color-orange-04);"
+      },
+      {
+        "class": "stroke-color:orange-05",
+        "css": "stroke:var(--color-orange-05);"
+      },
+      {
+        "class": "stroke-color:orange-06",
+        "css": "stroke:var(--color-orange-06);"
+      },
+      {
+        "class": "stroke-color:orange-07",
+        "css": "stroke:var(--color-orange-07);"
+      },
+      {
+        "class": "stroke-color:orange-08",
+        "css": "stroke:var(--color-orange-08);"
+      },
+      {
+        "class": "stroke-color:orange-09",
+        "css": "stroke:var(--color-orange-09);"
+      },
+      {
+        "class": "stroke-color:transparent",
+        "css": "stroke:transparent;"
+      },
+      {
+        "class": "stroke-color:current",
+        "css": "stroke:currentColor;"
+      },
+      {
+        "class": "stroke-color:black",
+        "css": "stroke:black;"
+      },
+      {
+        "class": "stroke-color:white",
+        "css": "stroke:white;"
       }
     ],
     "stroke-width": [
@@ -83053,42 +83053,6 @@
       },
       {
         "class": "stroke-width:9",
-        "css": "stroke-width:9;"
-      },
-      {
-        "class": "stroke:1",
-        "css": "stroke-width:1;"
-      },
-      {
-        "class": "stroke:2",
-        "css": "stroke-width:2;"
-      },
-      {
-        "class": "stroke:3",
-        "css": "stroke-width:3;"
-      },
-      {
-        "class": "stroke:4",
-        "css": "stroke-width:4;"
-      },
-      {
-        "class": "stroke:5",
-        "css": "stroke-width:5;"
-      },
-      {
-        "class": "stroke:6",
-        "css": "stroke-width:6;"
-      },
-      {
-        "class": "stroke:7",
-        "css": "stroke-width:7;"
-      },
-      {
-        "class": "stroke:8",
-        "css": "stroke-width:8;"
-      },
-      {
-        "class": "stroke:9",
         "css": "stroke-width:9;"
       }
     ],
