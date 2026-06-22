@@ -25,7 +25,7 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   const resolved = await main.resolveId("virtual:teacss.css");
   expect(resolved).toBe("/__tea.css");
 
-  await main.transform('<div class="p:4 bg:red-06"></div>', join(root, "demo.html"));
+  await main.transform('<div class="p:4 bg-color:red-06"></div>', join(root, "demo.html"));
 
   const css = await main.load(resolved);
   expect(css).toContain("padding");

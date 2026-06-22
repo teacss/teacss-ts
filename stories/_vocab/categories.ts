@@ -157,8 +157,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   backgrounds: [
-    { property: "background-color", prefixes: ["bg-color", "bg"], values: colorValues },
-    { property: "background-position", prefixes: ["bg-position", "bg"], values: [...c.backgroundPositionValues, ...c.placementKeywords] },
+    { property: "background-color", prefixes: ["bg-color"], values: colorValues },
+    { property: "background-position", prefixes: ["bg-position"], values: [...c.backgroundPositionValues, ...c.placementKeywords] },
     { property: "background-origin", prefixes: ["bg-origin"], values: c.backgroundOriginValues },
     { property: "background-repeat", prefixes: ["bg-repeat"], values: c.backgroundRepeatValues },
     { property: "background-clip", prefixes: ["bg-clip"], values: c.backgroundClipValues },

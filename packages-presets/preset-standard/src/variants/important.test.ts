@@ -12,8 +12,8 @@ describe("!important suffix (v00 §结构规则 2)", () => {
     expect(await css("p:4!")).toBe(".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   });
 
-  test("palette color: bg:red-06! → resolves var + !important", async () => {
-    expect(await css("bg:red-06!")).toBe(".bg\\:red-06\\!{background-color:var(--color-red-06) !important;}");
+  test("palette color: bg-color:red-06! → resolves var + !important", async () => {
+    expect(await css("bg-color:red-06!")).toBe(".bg-color\\:red-06\\!{background-color:var(--color-red-06) !important;}");
   });
 
   test("with a condition: text:red-06!@hover → !important under :hover", async () => {

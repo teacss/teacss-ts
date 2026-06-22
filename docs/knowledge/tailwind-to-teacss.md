@@ -6,7 +6,7 @@
 
 - **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**值-only 关键字**(`flex`/`block`/`italic`)两边同名。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
-- **颜色**:Tailwind 色阶 `50–950` → TeaCSS **`01–12`**(非 1:1;`500 ≈ 06`、`950 ≈ 12`)。`bg-red-500` → `bg:red-06`。透明度 `/n`:`bg-red-500/50` → `bg:red-06/50`。
+- **颜色**:Tailwind 色阶 `50–950` → TeaCSS **`01–12`**(非 1:1;`500 ≈ 06`、`950 ≈ 12`)。`bg-red-500` → `bg-color:red-06`。透明度 `/n`:`bg-red-500/50` → `bg-color:red-06/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
 - **负值**:`-mt-4` → `mt:-4`。
 - **important**:`!p-4` / `p-4!` → `p:4!`。
@@ -106,14 +106,14 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `bg-red-500` `bg-[#fff]` `bg-red-500/40` | `bg:red-06` `bg:[#fff]` `bg:red-06/40` |
-| `bg-transparent` `bg-current` `bg-white` | `bg:transparent` `bg:current` `bg:white`(裸名 = CSS 原值) |
+| `bg-red-500` `bg-[#fff]` `bg-red-500/40` | `bg-color:red-06` `bg-color:[#fff]` `bg-color:red-06/40` |
+| `bg-transparent` `bg-current` `bg-white` | `bg-color:transparent` `bg-color:current` `bg-color:white`(裸名 = CSS 原值) |
 | `bg-fixed` `bg-local` `bg-scroll` | `bg-attach:fixed` …(或关键字) |
 | `bg-clip-text` `bg-clip-border` | `bg-clip:text` `bg-clip:border` |
 | `bg-center` `bg-[center_top]` | `bg-position:center` `bg-position:[center_top]` |
 | `bg-no-repeat` `bg-repeat-x` | `bg-repeat:no-repeat` `bg-repeat:repeat-x` |
 | `bg-cover` `bg-contain` `bg-[length:200px]` | `bg-size:cover` `bg-size:contain` `bg-size:[200px]` |
-| `bg-[url(/x.png)]` | `bg:[url(/x.png)]` |
+| `bg-[url(/x.png)]` | `bg-image:[url(/x.png)]` |
 | `bg-linear-to-r` / `bg-linear-45` / `bg-radial` / `bg-conic` | `bg-linear-to:right` / `bg-linear:45` / `bg-radial` / `bg-conic` |
 | `from-blue-500` `via-50%` `to-red-500` | `from:blue-06` `via:50%` `to:red-06`(rule 协调渐变变量) |
 
@@ -254,7 +254,7 @@ Tailwind 前缀 `xxx:` → TeaCSS **后缀 `@xxx`**;多个**重复 `@`**(恒 AND
 **对应示例**:
 ```txt
 Tailwind:  md:hover:bg-red-500/50
-TeaCSS:    bg:red-06/50@hover@md
+TeaCSS:    bg-color:red-06/50@hover@md
 
 Tailwind:  dark:lg:grid-cols-4
 TeaCSS:    grid-columns:4@lg@dark

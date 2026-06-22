@@ -36,17 +36,17 @@ function makeDoc(root: string, code: string) {
 
 it("matches TeaCSS tokens in a document", async () => {
   const { root, service } = await createWorkspace();
-  const doc = makeDoc(root, '<div class="bg:red-06 p:4" />\n');
+  const doc = makeDoc(root, '<div class="bg-color:red-06 p:4" />\n');
 
   const positions = await service.getMatchedPositions(doc);
   const texts = positions.map((p) => p.text);
-  expect(texts).toContain("bg:red-06");
+  expect(texts).toContain("bg-color:red-06");
   expect(texts).toContain("p:4");
 });
 
 it("emits semantic tokens for confirmed tokens", async () => {
   const { root, service } = await createWorkspace();
-  const doc = makeDoc(root, '<div class="bg:red-06" />\n');
+  const doc = makeDoc(root, '<div class="bg-color:red-06" />\n');
 
   const tokens = await service.getSemanticTokens(doc);
   expect(tokens.data.length).toBeGreaterThan(0);
@@ -55,7 +55,7 @@ it("emits semantic tokens for confirmed tokens", async () => {
 
 it("returns no semantic tokens when syntax highlighting is disabled", async () => {
   const { root, service } = await createWorkspace({ ...defaultSettings, syntaxHighlight: false });
-  const doc = makeDoc(root, '<div class="bg:red-06" />\n');
+  const doc = makeDoc(root, '<div class="bg-color:red-06" />\n');
 
   const tokens = await service.getSemanticTokens(doc);
   expect(tokens.data).toEqual([]);
@@ -63,17 +63,17 @@ it("returns no semantic tokens when syntax highlighting is disabled", async () =
 
 it("renders hover CSS for the token under the cursor", async () => {
   const { root, service } = await createWorkspace();
-  const code = '<div class="bg:red-06" />\n';
+  const code = '<div class="bg-color:red-06" />\n';
   const doc = makeDoc(root, code);
 
-  const offset = code.indexOf("bg:red-06") + 2;
+  const offset = code.indexOf("bg-color:red-06") + 2;
   const hover = await service.getHover(doc, doc.positionAt(offset));
   expect(hover).not.toBeNull();
   expect(String((hover?.contents as any).value)).toContain("background");
 });
 
 it("provides document colors only when color preview is enabled", async () => {
-  const code = '<div class="bg:#3b82f6" />\n';
+  const code = '<div class="bg-color:#3b82f6" />\n';
 
   const off = await createWorkspace();
   const offColors = await off.service.getDocumentColors(makeDoc(off.root, code));
@@ -87,10 +87,10 @@ it("provides document colors only when color preview is enabled", async () => {
 
 it("suggests completions for a partial token", async () => {
   const { root, service } = await createWorkspace();
-  const code = '<div class="bg:red-0" />\n';
+  const code = '<div class="bg-color:red-0" />\n';
   const doc = makeDoc(root, code);
 
-  const offset = code.indexOf("bg:red-0") + "bg:red-0".length;
+  const offset = code.indexOf("bg-color:red-0") + "bg-color:red-0".length;
   const result = await service.getCompletions(doc, doc.positionAt(offset));
   expect(result).not.toBeNull();
   expect(Array.isArray(result?.items)).toBe(true);

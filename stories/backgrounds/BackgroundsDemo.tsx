@@ -5,8 +5,8 @@ const swatch = { width: 220, height: 64, borderRadius: 6, display: "grid", place
 export function BackgroundsDemo() {
   return (
     <DemoCanvas title="Backgrounds" intro="background color, image, size, repeat, and clip utilities.">
-      <DemoSection label="bg:blue-06" note="Background color from the palette.">
-        <div className="bg:blue-06" style={swatch}>bg:blue-06</div>
+      <DemoSection label="bg-color:blue-06" note="Background color from the palette.">
+        <div className="bg-color:blue-06" style={swatch}>bg-color:blue-06</div>
       </DemoSection>
 
       <DemoSection label="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" note="Arbitrary background image.">

@@ -31,14 +31,14 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `text-color:red-09` / `text:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`color` 全称 `text-color:`、缩写 `text:` |
-| `bg-color:blue-09` / `bg:blue-09` | `background-color: var(--color-blue-09)` | 全称 `bg-color:`、缩写 `bg:`(整套颜色语法);本组 `bg` 替代 `background`,无 `background-*` 拼写前缀;`bg:` 重载,位置关键字优先、颜色兜底;**`bg:` 不处理全局(`bg:inherit` 无输出,歧义),全局用 `bg-color:`/`bg-position:`** |
-| `text:#fff` / `bg:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
+| `bg-color:blue-09` | `background-color: var(--color-blue-09)` | `bg-color:` 是 background-color 的唯一前缀(无 `bg:` 重载、无 `background` 简写,v00.01);位置走 `bg-position:` |
+| `text:#fff` / `bg-color:rgb(...)` / `text:transparent` | 原值 | 裸值透传 |
 | `text:current` | `color: currentColor` | `current` 简写 |
 | `text:[var(--x)]` / `text:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
 | `text:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
 | `text:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
 
-所有颜色规则(`c` `bg` `accent` `caret` `text` `decoration` `fill` `stroke` `border-color` …)共用此语法。下文各颜色属性只给代表行并回指本节。
+所有颜色规则(`bg-color` `accent` `caret` `text-color` `decoration-color` `fill` `stroke` `border-color` …)共用此语法。下文各颜色属性只给代表行并回指本节。
 
 ---
 
@@ -770,24 +770,24 @@
 
 ## Backgrounds
 
-### `bg-color:` / `bg:` → `background-color`
+### `bg-color:` → `background-color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-color:red-09` / `bg:red` / `#abc` / `current` | `background-color: <色>` | 全名 `bg-color:`;`bg:` 重载分派的颜色分支(调色板/命名/hex/`current`);非颜色不在此 |
-| `bg-color:[oklch(…)]` / `$x` / `inherit` | `background-color: <值>` | 任意值 / `$var` / 全局须用显式 `bg-color:`(`bg:` 不分派) |
+| `bg-color:red-09` / `red` / `#abc` / `current` | `background-color: <色>` | 整套颜色语法(调色板/命名/hex/`current`) |
+| `bg-color:[oklch(…)]` / `$x` / 全局关键字 | `background-color: <值>` | 任意值 / `$var` / 全局 |
 
 共用颜色语法,详见 ## Colors。
 
-### `bg-position:` / `bg:` → `background-position`
+### `bg-position:` → `background-position`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg:center` / `top-left` / `bg-position:bottom-right` | `background-position: top left` … | 关键字(placementMap,`top-left`→`top left`);`bg:` 重载的位置分支 |
-| `bg:50%` / `bg:10px` | `background-position: 50%` / `10px` | `bg:` 按格式分派:带单位的 `<length-percentage>` → 位置 |
-| `bg-position:[center_top]` / `$x` / `inherit` | `background-position: <值>` | 任意值(下划线→空格)/ `$var` / 全局须用显式 `bg-position:`(`bg:` 不分派) |
+| `bg-position:center` / `top-left` / `bottom-right` | `background-position: center` / `top left` … | 关键字(placementMap,`top-left`→`top left`)|
+| `bg-position:50%` / `10px` | `background-position: 50%` / `10px` | `<length-percentage>` |
+| `bg-position:[center_top]` / `$x` / 全局关键字 | `background-position: <值>` | 任意值(下划线→空格)/ `$var` / 全局 |
 
-`bg:` 是重载前缀,**只分派格式明确的值**:位置关键字与带单位的 `<length-percentage>`(`bg:50%`/`bg:10px`)→ `background-position`;颜色 → `background-color`。**格式无法判定类型的值一律不处理** —— 全局关键字(`bg:inherit`)、`$var`(`bg:$x`)、任意值(`bg:[…]`)均无输出,必须写显式的 `bg-color:` / `bg-position:`。
+> 无 `bg:` 缩写、也不做 `background` 简写(v00.01:取消按值分派的重载前缀)。背景色用 `bg-color:`、位置用 `bg-position:`,其余 `bg-origin:`/`bg-repeat:`/`bg-clip:`/`bg-image:`/`bg-attach:`/`bg-blend:`/`bg-size:`。
 
 ### `bg-origin:` → `background-origin`
 

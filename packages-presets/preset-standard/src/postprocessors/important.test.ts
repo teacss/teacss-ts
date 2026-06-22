@@ -10,7 +10,7 @@ async function css(input: string, important?: boolean) {
 describe("preset important option (force-all)", () => {
   test("important: true → every declaration gets !important", async () => {
     expect(await css("p:4", true)).toBe(".p\\:4{padding:calc(var(--spacing) * 4) !important;}");
-    expect(await css("bg:red-06", true)).toBe(".bg\\:red-06{background-color:var(--color-red-06) !important;}");
+    expect(await css("bg-color:red-06", true)).toBe(".bg-color\\:red-06{background-color:var(--color-red-06) !important;}");
   });
 
   test("important: true → multi-declaration rule marks each declaration", async () => {
