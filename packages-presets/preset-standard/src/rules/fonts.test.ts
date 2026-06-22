@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("font: shorthand removed (use the longhands)", () => {
   assertRule("font:italic", "");

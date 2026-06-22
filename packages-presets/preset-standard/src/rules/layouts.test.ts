@@ -1,7 +1,7 @@
 import { describe } from "bun:test";
 import { globalKeywords } from "@teacss/rule-helpers";
 import { displayValues } from "../constants";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("aspect-ratio", () => {
   assertRule("aspect:square", ".aspect\\:square{aspect-ratio:1/1;}");

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("opacity (opacity / op)", () => {
   // W3C `<number> | <percentage>`. Integer → 0–100 percentage scale; decimal → number; both prefixes.

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 // `colors` list (includes outline-color); the bare-transition default extends it.
 const COMMON = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke";

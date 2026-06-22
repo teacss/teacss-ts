@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../testers";
+import { assertRule } from "../../tests/testers";
 
 describe("border bare width (1px) — full + every direction", () => {
   assertRule("border", ".border{border-width:1px;}");

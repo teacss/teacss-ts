@@ -1,5 +1,5 @@
 import { it } from "bun:test";
-import { presetStandard } from "./index";
+import { presetStandard } from "../src/index";
 import { createTester } from "./tester";
 
 export const tester = await createTester(presetStandard, {
