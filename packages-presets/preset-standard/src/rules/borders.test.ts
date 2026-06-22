@@ -1,120 +1,91 @@
 import { describe } from "bun:test";
 import { assertRule } from "../../tests/testers";
 
-describe("border bare width (1px) — full + every direction", () => {
-  assertRule("border", ".border{border-width:1px;}");
+describe("border bare width (1px + default-style var) — full + every direction", () => {
+  // bare `border`/`border-<dir>` → 1px width + `border-style: var(--T-border-style, solid)` so it's visible.
+  assertRule("border", ".border{border-width:1px;border-style:var(--T-border-style, solid);}");
   // physical
-  assertRule("border-t", ".border-t{border-top-width:1px;}");
-  assertRule("border-r", ".border-r{border-right-width:1px;}");
-  assertRule("border-b", ".border-b{border-bottom-width:1px;}");
-  assertRule("border-l", ".border-l{border-left-width:1px;}");
+  assertRule("border-t", ".border-t{border-top-width:1px;border-top-style:var(--T-border-style, solid);}");
+  assertRule("border-r", ".border-r{border-right-width:1px;border-right-style:var(--T-border-style, solid);}");
+  assertRule("border-b", ".border-b{border-bottom-width:1px;border-bottom-style:var(--T-border-style, solid);}");
+  assertRule("border-l", ".border-l{border-left-width:1px;border-left-style:var(--T-border-style, solid);}");
   // axes
-  assertRule("border-x", ".border-x{border-inline-width:1px;}");
-  assertRule("border-y", ".border-y{border-block-width:1px;}");
+  assertRule("border-x", ".border-x{border-inline-width:1px;border-inline-style:var(--T-border-style, solid);}");
+  assertRule("border-y", ".border-y{border-block-width:1px;border-block-style:var(--T-border-style, solid);}");
   // logical sides
-  assertRule("border-s", ".border-s{border-inline-start-width:1px;}");
-  assertRule("border-e", ".border-e{border-inline-end-width:1px;}");
-  assertRule("border-bs", ".border-bs{border-block-start-width:1px;}");
-  assertRule("border-be", ".border-be{border-block-end-width:1px;}");
-  assertRule("border-is", ".border-is{border-inline-start-width:1px;}");
-  assertRule("border-ie", ".border-ie{border-inline-end-width:1px;}");
+  assertRule("border-s", ".border-s{border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);}");
+  assertRule("border-e", ".border-e{border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);}");
+  assertRule("border-bs", ".border-bs{border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);}");
+  assertRule("border-be", ".border-be{border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);}");
+  assertRule("border-is", ".border-is{border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);}");
+  assertRule("border-ie", ".border-ie{border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);}");
   // `b` / `b-*` is NOT a border abbrev (too ambiguous) → nothing
   assertRule("b", "");
   assertRule("b-y:2", "");
 });
 
-describe("border: overloaded shorthand (width / style / color, definite only)", () => {
-  // definite width: bare number → px, spacing scale
-  assertRule("border:2", ".border\\:2{border-width:2px;}");
-  assertRule("border:1x", ".border\\:1x{border-width:var(--spacing-1x);}");
-  // definite style keyword → border-style
-  assertRule("border:solid", ".border\\:solid{border-style:solid;}");
-  assertRule("border:dashed", ".border\\:dashed{border-style:dashed;}");
-  assertRule("border:dotted", ".border\\:dotted{border-style:dotted;}");
-  assertRule("border:double", ".border\\:double{border-style:double;}");
-  assertRule("border:none", ".border\\:none{border-style:none;}");
-  // definite color → border-color
-  assertRule("border:red", ".border\\:red{border-color:red;}");
-  assertRule("border:red-09", ".border\\:red-09{border-color:var(--color-red-09);}");
-  assertRule("border:#abc", ".border\\:\\#abc{border-color:#abc;}");
-  assertRule("border:current", ".border\\:current{border-color:currentColor;}");
-  assertRule("border:transparent", ".border\\:transparent{border-color:transparent;}");
-  // ambiguous (width vs color vs style) → nothing; use the explicit prefixes
-  assertRule("border:[3px]", "");
-  assertRule("border:$x", "");
-  assertRule("border:inherit", "");
+describe("border: shorthand escape — only []/$var/global resolve (v00.01, no value overload)", () => {
+  // whole-shorthand escape hatch
+  assertRule("border:[1px_solid_red]", ".border\\:\\[1px_solid_red\\]{border:1px solid red;}");
+  assertRule("border:[3px]", ".border\\:\\[3px\\]{border:3px;}");
+  assertRule("border:$x", ".border\\:\\$x{border:var(--x);}");
+  assertRule("border:inherit", ".border\\:inherit{border:inherit;}");
+  // single values no longer dispatch — use border-width: / border-style: / border-color:
+  assertRule("border:2", "");
+  assertRule("border:1x", "");
+  assertRule("border:solid", "");
+  assertRule("border:dashed", "");
+  assertRule("border:dotted", "");
+  assertRule("border:double", "");
+  assertRule("border:none", "");
+  assertRule("border:red", "");
+  assertRule("border:red-09", "");
+  assertRule("border:#abc", "");
+  assertRule("border:current", "");
+  assertRule("border:transparent", "");
 });
 
-describe("border-<dir>: overloaded directional shorthand — every direction × facet", () => {
-  // definite width (bare number → px) — all 12 directions
-  assertRule("border-t:2", ".border-t\\:2{border-top-width:2px;}");
-  assertRule("border-r:2", ".border-r\\:2{border-right-width:2px;}");
-  assertRule("border-b:2", ".border-b\\:2{border-bottom-width:2px;}");
-  assertRule("border-l:2", ".border-l\\:2{border-left-width:2px;}");
-  assertRule("border-x:2", ".border-x\\:2{border-inline-width:2px;}");
-  assertRule("border-y:2", ".border-y\\:2{border-block-width:2px;}");
-  assertRule("border-s:2", ".border-s\\:2{border-inline-start-width:2px;}");
-  assertRule("border-e:2", ".border-e\\:2{border-inline-end-width:2px;}");
-  assertRule("border-bs:2", ".border-bs\\:2{border-block-start-width:2px;}");
-  assertRule("border-be:2", ".border-be\\:2{border-block-end-width:2px;}");
-  assertRule("border-is:2", ".border-is\\:2{border-inline-start-width:2px;}");
-  assertRule("border-ie:2", ".border-ie\\:2{border-inline-end-width:2px;}");
-  // definite style keyword → border-{dir}-style — all 12 directions
-  assertRule("border-t:solid", ".border-t\\:solid{border-top-style:solid;}");
-  assertRule("border-r:solid", ".border-r\\:solid{border-right-style:solid;}");
-  assertRule("border-b:solid", ".border-b\\:solid{border-bottom-style:solid;}");
-  assertRule("border-l:solid", ".border-l\\:solid{border-left-style:solid;}");
-  assertRule("border-x:dashed", ".border-x\\:dashed{border-inline-style:dashed;}");
-  assertRule("border-y:dashed", ".border-y\\:dashed{border-block-style:dashed;}");
-  assertRule("border-s:dotted", ".border-s\\:dotted{border-inline-start-style:dotted;}");
-  assertRule("border-e:dotted", ".border-e\\:dotted{border-inline-end-style:dotted;}");
-  assertRule("border-bs:double", ".border-bs\\:double{border-block-start-style:double;}");
-  assertRule("border-be:none", ".border-be\\:none{border-block-end-style:none;}");
-  assertRule("border-is:solid", ".border-is\\:solid{border-inline-start-style:solid;}");
-  assertRule("border-ie:solid", ".border-ie\\:solid{border-inline-end-style:solid;}");
-  // definite color → border-{dir}-color — all 12 directions
-  assertRule("border-t:red", ".border-t\\:red{border-top-color:red;}");
-  assertRule("border-r:red", ".border-r\\:red{border-right-color:red;}");
-  assertRule("border-b:red-09", ".border-b\\:red-09{border-bottom-color:var(--color-red-09);}");
-  assertRule("border-l:#abc", ".border-l\\:\\#abc{border-left-color:#abc;}");
-  assertRule("border-x:red", ".border-x\\:red{border-inline-color:red;}");
-  assertRule("border-y:current", ".border-y\\:current{border-block-color:currentColor;}");
-  assertRule("border-s:blue-09", ".border-s\\:blue-09{border-inline-start-color:var(--color-blue-09);}");
-  assertRule("border-e:transparent", ".border-e\\:transparent{border-inline-end-color:transparent;}");
-  assertRule("border-bs:red", ".border-bs\\:red{border-block-start-color:red;}");
-  assertRule("border-be:red", ".border-be\\:red{border-block-end-color:red;}");
-  assertRule("border-is:red", ".border-is\\:red{border-inline-start-color:red;}");
-  assertRule("border-ie:red", ".border-ie\\:red{border-inline-end-color:red;}");
-  // ambiguous → nothing (use border-{dir}-width|color|style:)
-  assertRule("border-t:$x", "");
-  assertRule("border-x:[2px]", "");
-  assertRule("border-y:inherit", "");
+describe("border-<dir>: directional shorthand escape — only []/$var/global resolve (v00.01)", () => {
+  // whole-shorthand escape hatch per direction → `border-<seg>: <value>`
+  assertRule("border-t:[2px_solid_red]", ".border-t\\:\\[2px_solid_red\\]{border-top:2px solid red;}");
+  assertRule("border-r:[1px_dashed]", ".border-r\\:\\[1px_dashed\\]{border-right:1px dashed;}");
+  assertRule("border-x:$x", ".border-x\\:\\$x{border-inline:var(--x);}");
+  assertRule("border-y:inherit", ".border-y\\:inherit{border-block:inherit;}");
+  assertRule("border-bs:[2px]", ".border-bs\\:\\[2px\\]{border-block-start:2px;}");
+  assertRule("border-ie:$x", ".border-ie\\:\\$x{border-inline-end:var(--x);}");
+  // single values no longer dispatch — use border-<dir>-width|style|color:
+  assertRule("border-t:2", "");
+  assertRule("border-t:solid", "");
+  assertRule("border-t:red", "");
+  assertRule("border-x:dashed", "");
+  assertRule("border-y:current", "");
+  assertRule("border-bs:double", "");
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
-  // border-width: / border-{dir}-width: (accept spacing / px / arbitrary / $var / global)
-  assertRule("border-width:2", ".border-width\\:2{border-width:2px;}");
-  assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);}");
-  assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;}");
-  assertRule("border-width:$x", ".border-width\\:\\$x{border-width:var(--x);}");
-  assertRule("border-width:inherit", ".border-width\\:inherit{border-width:inherit;}");
-  assertRule("border-t-width:$x", ".border-t-width\\:\\$x{border-top-width:var(--x);}");
-  assertRule("border-r-width:$x", ".border-r-width\\:\\$x{border-right-width:var(--x);}");
-  assertRule("border-b-width:$x", ".border-b-width\\:\\$x{border-bottom-width:var(--x);}");
-  assertRule("border-l-width:$x", ".border-l-width\\:\\$x{border-left-width:var(--x);}");
-  assertRule("border-x-width:[2px]", ".border-x-width\\:\\[2px\\]{border-inline-width:2px;}");
-  assertRule("border-y-width:[2px]", ".border-y-width\\:\\[2px\\]{border-block-width:2px;}");
-  assertRule("border-s-width:1x", ".border-s-width\\:1x{border-inline-start-width:var(--spacing-1x);}");
-  assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;}");
-  assertRule("border-bs-width:$x", ".border-bs-width\\:\\$x{border-block-start-width:var(--x);}");
-  assertRule("border-be-width:$x", ".border-be-width\\:\\$x{border-block-end-width:var(--x);}");
-  assertRule("border-is-width:$x", ".border-is-width\\:\\$x{border-inline-start-width:var(--x);}");
-  assertRule("border-ie-width:$x", ".border-ie-width\\:\\$x{border-inline-end-width:var(--x);}");
-  // border-{dir}-style: (style keyword / arbitrary / $var / global)
-  assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
-  assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-inline-style:var(--x);}");
-  assertRule("border-bs-style:dotted", ".border-bs-style\\:dotted{border-block-start-style:dotted;}");
-  assertRule("border-ie-style:inherit", ".border-ie-style\\:inherit{border-inline-end-style:inherit;}");
+  // border-width: / border-{dir}-width: emit the width + default-style var (so width-only is visible).
+  assertRule("border-width:2", ".border-width\\:2{border-width:2px;border-style:var(--T-border-style, solid);}");
+  assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);border-style:var(--T-border-style, solid);}");
+  assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;border-style:var(--T-border-style, solid);}");
+  assertRule("border-width:$x", ".border-width\\:\\$x{border-width:var(--x);border-style:var(--T-border-style, solid);}");
+  assertRule("border-width:inherit", ".border-width\\:inherit{border-width:inherit;border-style:var(--T-border-style, solid);}");
+  assertRule("border-t-width:$x", ".border-t-width\\:\\$x{border-top-width:var(--x);border-top-style:var(--T-border-style, solid);}");
+  assertRule("border-r-width:$x", ".border-r-width\\:\\$x{border-right-width:var(--x);border-right-style:var(--T-border-style, solid);}");
+  assertRule("border-b-width:$x", ".border-b-width\\:\\$x{border-bottom-width:var(--x);border-bottom-style:var(--T-border-style, solid);}");
+  assertRule("border-l-width:$x", ".border-l-width\\:\\$x{border-left-width:var(--x);border-left-style:var(--T-border-style, solid);}");
+  assertRule("border-x-width:[2px]", ".border-x-width\\:\\[2px\\]{border-inline-width:2px;border-inline-style:var(--T-border-style, solid);}");
+  assertRule("border-y-width:[2px]", ".border-y-width\\:\\[2px\\]{border-block-width:2px;border-block-style:var(--T-border-style, solid);}");
+  assertRule("border-s-width:1x", ".border-s-width\\:1x{border-inline-start-width:var(--spacing-1x);border-inline-start-style:var(--T-border-style, solid);}");
+  assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;border-inline-end-style:var(--T-border-style, solid);}");
+  assertRule("border-bs-width:$x", ".border-bs-width\\:\\$x{border-block-start-width:var(--x);border-block-start-style:var(--T-border-style, solid);}");
+  assertRule("border-be-width:$x", ".border-be-width\\:\\$x{border-block-end-width:var(--x);border-block-end-style:var(--T-border-style, solid);}");
+  assertRule("border-is-width:$x", ".border-is-width\\:\\$x{border-inline-start-width:var(--x);border-inline-start-style:var(--T-border-style, solid);}");
+  assertRule("border-ie-width:$x", ".border-ie-width\\:\\$x{border-inline-end-width:var(--x);border-inline-end-style:var(--T-border-style, solid);}");
+  // border-{dir}-style: sets the shared --T-border-style var + the concrete side style.
+  assertRule("border-t-style:dashed", ".border-t-style\\:dashed{--T-border-style:dashed;border-top-style:dashed;}");
+  assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
+  assertRule("border-bs-style:dotted", ".border-bs-style\\:dotted{--T-border-style:dotted;border-block-start-style:dotted;}");
+  assertRule("border-ie-style:inherit", ".border-ie-style\\:inherit{--T-border-style:inherit;border-inline-end-style:inherit;}");
   // border-{dir}-color:
   assertRule("border-t-color:blue-09", ".border-t-color\\:blue-09{border-top-color:var(--color-blue-09);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
@@ -133,18 +104,18 @@ describe("border-color (full + directional, full color grammar)", () => {
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
 });
 
-describe("border-style", () => {
-  assertRule("border-style:solid", ".border-style\\:solid{border-style:solid;}");
-  assertRule("border-style:dashed", ".border-style\\:dashed{border-style:dashed;}");
-  assertRule("border-style:dotted", ".border-style\\:dotted{border-style:dotted;}");
-  assertRule("border-style:double", ".border-style\\:double{border-style:double;}");
-  assertRule("border-style:none", ".border-style\\:none{border-style:none;}");
-  assertRule("border-style:[dotted]", ".border-style\\:\\[dotted\\]{border-style:dotted;}");
-  assertRule("border-style:$x", ".border-style\\:\\$x{border-style:var(--x);}");
-  assertRule("border-style:inherit", ".border-style\\:inherit{border-style:inherit;}");
+describe("border-style (sets shared --T-border-style var + concrete style)", () => {
+  assertRule("border-style:solid", ".border-style\\:solid{--T-border-style:solid;border-style:solid;}");
+  assertRule("border-style:dashed", ".border-style\\:dashed{--T-border-style:dashed;border-style:dashed;}");
+  assertRule("border-style:dotted", ".border-style\\:dotted{--T-border-style:dotted;border-style:dotted;}");
+  assertRule("border-style:double", ".border-style\\:double{--T-border-style:double;border-style:double;}");
+  assertRule("border-style:none", ".border-style\\:none{--T-border-style:none;border-style:none;}");
+  assertRule("border-style:[dotted]", ".border-style\\:\\[dotted\\]{--T-border-style:dotted;border-style:dotted;}");
+  assertRule("border-style:$x", ".border-style\\:\\$x{--T-border-style:var(--x);border-style:var(--x);}");
+  assertRule("border-style:inherit", ".border-style\\:inherit{--T-border-style:inherit;border-style:inherit;}");
   // directional explicit escape — border-{dir}-style:
-  assertRule("border-t-style:dashed", ".border-t-style\\:dashed{border-top-style:dashed;}");
-  assertRule("border-x-style:$x", ".border-x-style\\:\\$x{border-inline-style:var(--x);}");
+  assertRule("border-t-style:dashed", ".border-t-style\\:dashed{--T-border-style:dashed;border-top-style:dashed;}");
+  assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
 });
 
 describe("border-radius (rounded)", () => {

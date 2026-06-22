@@ -169,9 +169,9 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   borders: [
-    { property: "border-width", prefixes: ["border-width", "border"], values: c.borderWidthValues },
-    { property: "border-color", prefixes: ["border-color", "border"], values: colorValues },
-    { property: "border-style", prefixes: ["border-style", "border"], values: c.borderStyleValues },
+    { property: "border-width", prefixes: ["border-width"], values: c.borderWidthValues },
+    { property: "border-color", prefixes: ["border-color"], values: colorValues },
+    { property: "border-style", prefixes: ["border-style"], values: c.borderStyleValues },
     { property: "border-radius", prefixes: ["border-radius", "rounded"], values: c.borderRadiusValues },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
     { property: "outline-style", prefixes: ["outline-style"], values: c.outlineStyleValues },

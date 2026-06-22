@@ -5,7 +5,7 @@
 - 语法以 v00 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 每节列**代表性示例**(关键枚举、任意值 `[]`、`$var`、以及重载/scale/歧义等行为),不穷举所有值;完整逐值枚举见 Storybook 画廊。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。
-- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`border:` 等仍待拆分的重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
+- 所有标准 CSS 属性均接受全局关键字(`inherit` / `initial` / `revert` / `revert-layer` / `unset`),下表不再逐条标注;`divide-x:` / `shadow:` 等仍待拆分的重载前缀的 `<prefix>:inherit` 走各自的动态兜底属性。
 - 覆盖完整的 CSS utility 词汇 + 背景/遮罩渐变引擎。
 
 ## 目录
@@ -875,35 +875,40 @@
 
 ## Borders
 
-### `border-width:` / `border:`(+ 方向)→ `border-width`
+### `border` / `border-width:`(+ 方向)→ `border-width`(+ 默认线型)
+
+裸 `border`、方向式与 `border-width:` 都同时补一条 `border-style: var(--T-border-style, solid)`,故"只写宽度也可见 solid",并与单写的 `border-style:` 组合(详见 §一 默认线型机制)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border` / `border-x` / `border-t` | `border-width: 1px` / `border-inline-width` / `border-top-width: 1px` | 裸 = 四边 1px,方向式 = 该向 1px;无 `b` 简写 |
-| `border:2` / `border:1x` | `border-width: <值>` | `border:` 重载:数字/spacing → 宽度 |
-| `border-t:2` / `border-x:1x` | `border-top-width` / `border-inline-width: <值>` | 方向式重载同样分派宽度 |
-| `border-width:2` / `border-t-width:[3px]` / `$x` | `border*-width: <值>` | 显式宽度兜底(全名 + 方向;spacing / 裸数字→px / 任意值 / `$var` / 全局) |
+| `border` / `border-x` / `border-t` | `border-width: 1px; border-style: var(--T-border-style, solid)`(方向式同结构) | 裸 = 四边 1px,方向式 = 该向 1px;无 `b` 简写 |
+| `border-width:2` / `border-t-width:[3px]` / `$x` | `border*-width: <值>; border*-style: var(--T-border-style, solid)` | 全名 + 方向;spacing / 裸数字→px / 任意值 / `$var` / 全局 |
 
-方向后缀同 spacing(`x/y/t/r/b/l/s/e/bs/be/is/ie`)。`border:$x` / `[3px]` / `inherit` 歧义不分派,须用显式前缀。
+方向后缀同 spacing(`x/y/t/r/b/l/s/e/bs/be/is/ie`)。`border:` 单值(`border:2` `border:solid` `border:red` …)不再分派,须用对应 longhand。
 
 ### `border-color:`(+ 方向)→ `border-color`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border:red-09` / `#abc` / `current` | `border-color: <色>` | `border:` 重载:明确颜色 → border-color |
-| `border-color:red-09` / `border-t-color:blue-09` / `[#abc]` | `border*-color: <值>` | 显式颜色兜底(全名 + 方向);`$var`/`[…]` 须经此 |
+| `border-color:red-09` / `border-t-color:blue-09` / `#abc` / `current` / `[#abc]` / `$x` | `border*-color: <值>` | 全名 + 方向,整套颜色语法 |
 
 共用颜色语法,详见 ## Colors。
 
-### `border-style:` / `border:`(+ 方向)→ `border-style`
+### `border-style:`(+ 方向)→ `border-style`
+
+`border-style:` 同时写共享变量 `--T-border-style` 与具体 `border*-style`,故它就是所有"只写宽度"边的默认线型(影响同元素所有边)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border:solid` / `dashed` / `dotted` / `double` / `none` … | `border-style: <值>` | `border:` 重载:风格关键字 → border-style |
-| `border-x:dashed` / `border-t:dotted` | `border-inline-style` / `border-top-style: <值>` | 方向式重载同样分派风格 |
-| `border-style:solid` / `border-t-style:dashed` / `[…]` / `$x` | `border*-style: <值>` | 全枚举(含全局)× 全方向走静态规则;`[…]`/`$var` 经显式兜底 |
+| `border-style:solid` / `dashed` / `dotted` / `double` / `none` / `[…]` / `$x` / `inherit` | `--T-border-style: <值>; border-style: <值>` | 枚举 + 任意值/`$var`/全局 |
+| `border-t-style:dashed` / `border-x-style:$x` | `--T-border-style: <值>; border-top-style` / `border-inline-style: <值>` | 方向式:写共享变量 + 该向具体线型 |
 
-`border:$x` / `[…]` / `inherit` 歧义(宽/色/风格)不分派,须用显式前缀。
+### `border` / `border-<dir>:` 简写逃生口 → `border` / `border-<dir>`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `border:[1px_solid_red]` / `$x` / `inherit` | `border: <值>` | 整段简写只收任意值 `[…]` / `$var` / 全局 |
+| `border-t:[2px_solid_red]` / `border-x:$x` | `border-top` / `border-inline: <值>` | 方向式整段简写同理 |
 
 ### `border-radius:` / `rounded:` → `border-radius`
 
