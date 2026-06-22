@@ -210,27 +210,54 @@ describe("isolation", () => {
   assertRule("iso:auto", ".iso\\:auto{isolation:auto;}");
 });
 
-describe("object-fit / object-position", () => {
+describe("object-fit / object-position (no `object:` overload — v00.01)", () => {
+  // object-fit: — every fit value
+  assertRule("object-fit:contain", ".object-fit\\:contain{object-fit:contain;}");
   assertRule("object-fit:cover", ".object-fit\\:cover{object-fit:cover;}");
+  assertRule("object-fit:fill", ".object-fit\\:fill{object-fit:fill;}");
+  assertRule("object-fit:none", ".object-fit\\:none{object-fit:none;}");
   assertRule("object-fit:scale-down", ".object-fit\\:scale-down{object-fit:scale-down;}");
-  assertRule("object:contain", ".object\\:contain{object-fit:contain;}");
+  // object-fit: — every global keyword
   assertRule("object-fit:inherit", ".object-fit\\:inherit{object-fit:inherit;}");
+  assertRule("object-fit:initial", ".object-fit\\:initial{object-fit:initial;}");
+  assertRule("object-fit:revert", ".object-fit\\:revert{object-fit:revert;}");
+  assertRule("object-fit:revert-layer", ".object-fit\\:revert-layer{object-fit:revert-layer;}");
+  assertRule("object-fit:unset", ".object-fit\\:unset{object-fit:unset;}");
+  // object-fit: — arbitrary / css-var; bare non-keyword → nothing
+  assertRule("object-fit:[cover]", ".object-fit\\:\\[cover\\]{object-fit:cover;}");
+  assertRule("object-fit:$x", ".object-fit\\:\\$x{object-fit:var(--x);}");
   assertRule("object-fit:foo", "");
+
+  // object-position: — every placement keyword (hyphenated → space via valueMap)
+  assertRule("object-position:top", ".object-position\\:top{object-position:top;}");
+  assertRule("object-position:bottom", ".object-position\\:bottom{object-position:bottom;}");
+  assertRule("object-position:left", ".object-position\\:left{object-position:left;}");
+  assertRule("object-position:right", ".object-position\\:right{object-position:right;}");
   assertRule("object-position:center", ".object-position\\:center{object-position:center;}");
   assertRule("object-position:top-left", ".object-position\\:top-left{object-position:top left;}");
+  assertRule("object-position:top-right", ".object-position\\:top-right{object-position:top right;}");
+  assertRule("object-position:bottom-left", ".object-position\\:bottom-left{object-position:bottom left;}");
   assertRule("object-position:bottom-right", ".object-position\\:bottom-right{object-position:bottom right;}");
+  // object-position: — arbitrary / css-var / global
   assertRule("object-position:[50%_50%]", ".object-position\\:\\[50\\%_50\\%\\]{object-position:50% 50%;}");
   assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
-  // global keyword
   assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
-  // object-fit full prefix takes everything (escape for `object:`'s rejected values)
-  assertRule("object-fit:$x", ".object-fit\\:\\$x{object-fit:var(--x);}");
-  assertRule("object-fit:[cover]", ".object-fit\\:\\[cover\\]{object-fit:cover;}");
-  // `object:` abbrev dispatches only unambiguous keywords (placement → object-position, fit → object-fit)
-  assertRule("object:center", ".object\\:center{object-position:center;}");
-  assertRule("object:top-left", ".object\\:top-left{object-position:top left;}");
-  assertRule("object:cover", ".object\\:cover{object-fit:cover;}");
-  // ambiguous (fit vs position) → nothing; use object-fit: / object-position:
+
+  // `object:` overload removed — every previously-dispatched value now emits nothing
+  assertRule("object:contain", "");
+  assertRule("object:cover", "");
+  assertRule("object:fill", "");
+  assertRule("object:none", "");
+  assertRule("object:scale-down", "");
+  assertRule("object:top", "");
+  assertRule("object:bottom", "");
+  assertRule("object:left", "");
+  assertRule("object:right", "");
+  assertRule("object:center", "");
+  assertRule("object:top-left", "");
+  assertRule("object:top-right", "");
+  assertRule("object:bottom-left", "");
+  assertRule("object:bottom-right", "");
   assertRule("object:[50%_50%]", "");
   assertRule("object:$x", "");
   assertRule("object:inherit", "");
