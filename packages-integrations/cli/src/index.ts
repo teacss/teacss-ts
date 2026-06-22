@@ -1,9 +1,8 @@
 import { existsSync, promises as fs } from "node:fs";
 import process from "node:process";
 import type { ResolvedConfig, SourceCodeTransformerEnforce, UserConfig } from "@teacss/core";
-import { toArray } from "@teacss/core";
+import { hash, SKIP_COMMENT_RE, toArray } from "@teacss/core";
 import { applyTransformers, createContext } from "@teacss/runtime";
-import { hash, SKIP_COMMENT_RE } from "@teacss/core";
 import { cyan, dim, green, yellow } from "colorette";
 import { consola } from "consola";
 import { basename, dirname, normalize, relative, resolve } from "pathe";

@@ -1,7 +1,7 @@
 # v02 · Documentation Restructure
 
 - **Status**: Implemented
-- **Source**: builds on `docs/guides/ai-assisted-project-structure.md`, `docs/memory/documentation-standard.md`, `docs/guides/ai-collaboration-principles.md`, and the billgo-skills documentation standard (`docs-structure`, `file-naming`, `agent-rules-location`).
+- **Source**: builds on `docs/guides/ai-assisted-project-structure.md`, `docs/memory/documentation-standard.md`, and the billgo-skills documentation standard (`docs-structure`, `file-naming`, `agent-rules-location`).
 
 ## Problem (why now)
 

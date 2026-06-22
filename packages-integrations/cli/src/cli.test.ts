@@ -1,9 +1,9 @@
+import { afterEach, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { afterEach, expect, it } from "bun:test";
 
 // Built bin; the test exercises the shipped artifact. Run `bun run build` first.
 const here = dirname(fileURLToPath(import.meta.url));

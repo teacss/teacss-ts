@@ -19,7 +19,9 @@ Do not treat AI collaboration as a one-off chat. Treat it as a repository system
 │   │   └── index.md
 │   ├── proposals/
 │   │   └── index.md
-│   └── specs/
+│   ├── specs/
+│   │   └── index.md
+│   └── guides/
 │       └── index.md
 ├── skills/
 │   ├── llms.md
@@ -41,14 +43,16 @@ Do not treat AI collaboration as a one-off chat. Treat it as a repository system
 | `docs/memory/` | Short durable rules and decisions future agents should remember. |
 | `docs/proposals/` | Version-level direction, tradeoffs, priorities, and decisions before implementation. |
 | `docs/specs/` | Executable SDD contracts with requirements, behavior, verification, and acceptance criteria. |
-| `skills/` | Publishable agent-facing instructions and compact usage references. |
+| `docs/guides/` | Operational material (doc-editing conventions, verification workflow) kept out of `AGENTS.md`. |
+| `skills/` | Publishable agent-facing instructions (`llms.md`, `teacss/SKILL.md`) and compact usage references. |
 
 ## Collaboration Rules
 
+- Orient in order: `README.md`, then `AGENTS.md`, then the relevant `docs/**` and `skills/**` files.
 - Put stable collaboration rules in the repository, not only in chat history.
 - Keep `README.md` short. Link to deeper docs instead of duplicating them.
 - Put learning material in `docs/knowledge/`; distill stable preferences into `docs/memory/`.
 - Discuss naming, compatibility, public API boundaries, runtime targets, and testing strategy before implementation when the user asks to decide first.
 - Use docs and tests to lock down real public behavior.
-- Do not document utilities, aliases, package exports, CLI flags, or config fields that the project does not actually support.
+- Document only real behavior, approved proposals, or clearly marked pending work; do not invent utilities, aliases, package exports, CLI flags, or config fields the project does not support.
 - Organize tests by public method, component, command, business capability, or narrow concept once behavior is stable.
