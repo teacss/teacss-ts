@@ -22,11 +22,11 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 
 > **一个 class = 一条声明 + 可选的 `!important` + 一串 `@` 条件。**
 
-拿一个完整例子拆开看:`bg:red-06@hover@md`
+拿一个完整例子拆开看:`bg-color:red-06@hover@md`
 
 | 片段 | 角色 | 含义 |
 | --- | --- | --- |
-| `bg` | 属性 | 别名,展开为 `background-color` |
+| `bg-color` | 属性 | 别名,展开为 `background-color` |
 | `red-06` | 值 | 调色板 `red` 的第 `06` 档 |
 | `@hover` | 条件 | 悬停状态 |
 | `@md` | 条件 | 视口 ≥ `md` 断点 |
@@ -66,20 +66,20 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 一组真实例子:
 
 ```txt
-flex                      裸关键字 → display:flex
-block                     裸关键字 → display:block
-bg:red                    属性:值
-bg:red!                   带 !important
-w:calc(100%-1rem)         值里直接写 CSS 函数
-hidden@max-sm             带断点条件
-bg:red@hover              带状态条件
-bg:red@::after            作用到伪元素
-bg:red@>li:hover          作用到子元素 li 的 hover
-bg:red@.is-dragging@md    叠加自身类 + 媒体条件
-content:[""]@>li::after   任意值 + 子元素伪元素
+flex                            裸关键字 → display:flex
+block                           裸关键字 → display:block
+bg-color:red                    属性:值
+bg-color:red!                   带 !important
+w:calc(100%-1rem)               值里直接写 CSS 函数
+hidden@max-sm                   带断点条件
+bg-color:red@hover              带状态条件
+bg-color:red@::after            作用到伪元素
+bg-color:red@>li:hover          作用到子元素 li 的 hover
+bg-color:red@.is-dragging@md    叠加自身类 + 媒体条件
+content:[""]@>li::after         任意值 + 子元素伪元素
 ```
 
-> **CSS 是怎么生成的**:整个 token 作为 class 名,生成时**转义特殊字符**(`:` `@` `/` `[` `]` `!` `.` 等),例如 `bg:red` → `.bg\:red`;每个 `@` 段再拼成真实选择器(`@hover` → `…:hover`、`@::after` → `…::after`、`@>li` → `… > li`)。这一步由引擎自动完成。
+> **CSS 是怎么生成的**:整个 token 作为 class 名,生成时**转义特殊字符**(`:` `@` `/` `[` `]` `!` `.` 等),例如 `bg-color:red` → `.bg-color\:red`;每个 `@` 段再拼成真实选择器(`@hover` → `…:hover`、`@::after` → `…::after`、`@>li` → `… > li`)。这一步由引擎自动完成。
 
 ## 结构规则
 
@@ -93,7 +93,7 @@ content:[""]@>li::after   任意值 + 子元素伪元素
 
 **2. `!important` = 紧跟在值后面的 `!`。**
 
-例如 `bg:red!`、`bg:red!@hover`。它和条件里的 NOT 靠位置区分:**值后面的 `!` 是 important,`@` 后面的 `!` 是 NOT**(如 `@!disabled`)。
+例如 `bg-color:red!`、`bg-color:red!@hover`。它和条件里的 NOT 靠位置区分:**值后面的 `!` 是 important,`@` 后面的 `!` 是 NOT**(如 `@!disabled`)。
 
 **3. 条件 / 选择器 `@…` = 一段相对当前元素的选择器或条件,可叠加多个。**
 
@@ -129,7 +129,7 @@ content:[""]@>li::after   任意值 + 子元素伪元素
 
 - `{}` 内多条声明用 `;` 分隔,每条都是 `property:value[!]`。
 - `}` 之后的 `@cond` **分配给组内每一条声明**。
-- 生成前会展开成一个个单声明原子类,`{}` 本身不产生 CSS。例如 `{bg:red;c:white;p:4}@hover` 等价于 `bg:red@hover c:white@hover p:4@hover`。
+- 生成前会展开成一个个单声明原子类,`{}` 本身不产生 CSS。例如 `{bg-color:red;text-color:white;p:4}@hover` 等价于 `bg-color:red@hover text-color:white@hover p:4@hover`。
 
 > **为什么是 `{ ; }`,而不是 `( )` + 空格(设计决策)。** 定界符要无歧义、且不含内部空格:
 > - **空格是 class 的提取分隔符**(token 从 class 字符串按空白切分,故"token 内无空格")。用空格作组内分隔,`(a b c)@cond` 在解析前就会被 class 列表拆成多块 —— 分组被撕碎。
@@ -164,15 +164,15 @@ content:[""]@>li::after   任意值 + 子元素伪元素
 
 **1. 数字默认原样输出,scale 由规则按需启用。** 默认情况下值原样输出、**不自动补单位**(`w:50` → `width:50`)。如果某个属性规则启用了 scale,则 `4` = `1rem`(每步 `0.25rem`,即 `n × 0.25rem`):`p:4` → `padding:1rem`、`m:2` → `margin:0.5rem`。哪些属性走 scale,由各自的规则声明。
 
-**2. 调色板颜色必须带色阶 `01`–`12`(两位零填充)。** 只提供 `red` / `blue` / `slate` 这类**具名色**(每色 12 档),**不内置语义色**(`primary`/`surface` 等由使用者用 shortcut 或变量自行组织)。`bg:red-06`、`c:slate-12` 会去查调色板(`var(--color-red-06)`)。**不带色阶的裸名当作 CSS 原始值**:`c:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量用 `$` 逐字引用(`c:$color-card`,见规则 5)。
+**2. 调色板颜色必须带色阶 `01`–`12`(两位零填充)。** 只提供 `red` / `blue` / `slate` 这类**具名色**(每色 12 档),**不内置语义色**(`primary`/`surface` 等由使用者用 shortcut 或变量自行组织)。`bg-color:red-06`、`text-color:slate-12` 会去查调色板(`var(--color-red-06)`)。**不带色阶的裸名当作 CSS 原始值**:`text-color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量用 `$` 逐字引用(`text-color:$color-card`,见规则 5)。
 
-**3. `/` 在颜色后表示透明度,其余位置原样保留。** 颜色后接 `/`(0–100)是透明度:`bg:red-06/50` 即 50% 不透明度。其他位置的 `/` 默认作为 CSS 字面原样保留(`aspect:16/9`、`grid-row:1/3`、`16px/1.5`)—— 也就是说 **`/` 不是全局的分数操作符**。不过**属性规则可以自行解释它**:比如 `w` 规则把 `w:1/2` 解析为 `width:50%`(分数是 preset/规则的行为,不是语法符号)。
+**3. `/` 在颜色后表示透明度,其余位置原样保留。** 颜色后接 `/`(0–100)是透明度:`bg-color:red-06/50` 即 50% 不透明度。其他位置的 `/` 默认作为 CSS 字面原样保留(`aspect:16/9`、`grid-row:1/3`、`16px/1.5`)—— 也就是说 **`/` 不是全局的分数操作符**。不过**属性规则可以自行解释它**:比如 `w` 规则把 `w:1/2` 解析为 `width:50%`(分数是 preset/规则的行为,不是语法符号)。
 
 **4. 负值写在值里:`m:-4`**(= `margin:-1rem`)。负号属于值;**不支持** `-m:4`(属性侧不带符号)。
 
 **5. 主题变量用 `$`,引用与定义靠位置区分。**
 
-- **值侧 = 引用**(写变量全名):`m:$gap` → `margin:var(--gap)`、`c:$color-card-red` → `color:var(--color-card-red)`。`$` **不做命名空间映射**;要用调色板色请走短写 `bg:red-06`(规则 2),两条路径互相独立。
+- **值侧 = 引用**(写变量全名):`m:$gap` → `margin:var(--gap)`、`text-color:$color-card-red` → `color:var(--color-card-red)`。`$` **不做命名空间映射**;要用调色板色请走短写 `bg-color:red-06`(规则 2),两条路径互相独立。
 - **属性侧 = 定义**:`$size:2.5rem` → `--size:2.5rem`,也可带条件,如 `$size:2.5rem@dark`。
 - 配合模式条件即得"该模式下的变量值":`m:$gap@dark`、`m:$gap@light`。CSS 变量按模式级联。
 
@@ -205,7 +205,7 @@ defineConfig({
 
 几条要点:
 
-- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性规则驱动工具(`bg:red-06` → `var(--color-red-06)`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
+- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性规则驱动工具(`bg-color:red-06` → `var(--color-red-06)`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
 - **与默认主题深合并,所有类别一致**:你写的 `theme` 与默认主题**深合并**(包括 breakpoints);要整类替换用显式重置(`{ $reset: true, … }`)。
 - **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 01–12 色阶)。编译成 `:root` 加 `@media (prefers-color-scheme)` 或 `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发方式。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `01`–`12` 色阶。
@@ -240,25 +240,26 @@ rules: [
 
 **注意**:已实现的「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎、`animate:[a,b]` 等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。
 
-## 重载前缀与歧义分派
+## 前缀一一对应属性(无按值分派重载)
 
-> **方向决策(待实现):取消所有按值分派的重载前缀。** 本节描述的是**当前已实现**行为;按文末「未来 / 未实现」的决策,这些重载前缀将逐步移除,改为前缀一律一一对应属性。新代码与示例请优先用显式全称前缀(`text-color:` / `bg-color:` / `border-width:` …)。
+> **已实现(spec v00.01)。** 早期版本有一批**重载前缀**:同一个前缀按值的书写格式分派到不同 CSS 属性(如 `text:red-09` 当颜色、`text:center` 当对齐;`bg:` 按值分到 position / color)。它们已**全部移除** —— 每个前缀现在只对应一个属性,模型零推理即可预测输出(第一准则:可预测性优先)。
 
-有些缩写前缀是**重载**的:同一个前缀按值分派到不同 CSS 属性,例如 `text:`、`bg:`、`border:`、`outline:`、`ring:`、`shadow:`、`object:`、`list-style:`、`stroke:`、`scrollbar:`,以及 `divide-x:`/`divide-y:` 和方向式 `border-<dir>:`。
+具体替换(均已落地):
 
-**核心原则:重载前缀只分派"格式明确"的值** —— 仅凭值的书写格式就能唯一判定目标属性。凡是无法从格式判定类型的值(全局关键字 `inherit`/`initial`、CSS 变量 `$x`、任意值 `[…]`),重载前缀一律**不输出**,必须改用对应的**全称前缀**(`bg-color:`、`bg-position:`、`border-width:`、`border-color:` …)。
+| 旧重载前缀 | 现在改用 |
+| --- | --- |
+| `text:` | `text-align:` / `text-transform:` / `text-wrap:` / `text-orientation:` / `text-overflow:` / `text-color:` |
+| `bg:` | `bg-color:` / `bg-position:` / `bg-size:` …(各 longhand) |
+| `border:` / `border-<dir>:` | `border-width:` / `border-style:` / `border-color:`(+ 方向式);裸 `border` 默认可见,`border:[…]` 为整段逃生口 |
+| `outline:` | `outline-width:` / `outline-style:` / `outline-color:`;裸 `outline` 默认可见 |
+| `ring:` / `inset-ring:` | `ring-width:` / `ring-color:`(`inset-ring-*` 同);裸 `ring` / `inset-ring` 保留 |
+| `shadow:` | `box-shadow:`(值) / `shadow-color:`(色) |
+| `inset-shadow:` / `text-shadow:` | 值前缀保留;色走新增的 `inset-shadow-color:` / `text-shadow-color:` |
+| `object:` / `list-style:` / `stroke:` / `scrollbar:` | 各自 longhand(`object-fit:` / `list-style-type:` / `stroke-width:` / `scrollbar-width:` …) |
+| `divide-x:` / `divide-y:` | `divide-x-width:` / `divide-color:` / `divide-style:`(裸 `divide-x` / `divide-y` 保留) |
+| `decoration:` | `decoration-line:` / `decoration-style:` / `decoration-color:` / `decoration-thickness:` |
 
-以 `bg:` 为例:
-
-| 值的格式 | 判定 | `bg:` 的结果 |
-| --- | --- | --- |
-| 位置关键字 `center` / `top-left` | 明确(位置) | → `background-position` |
-| 带单位的 `<length-percentage>` `50%` / `10px` | 明确(位置) | → `background-position` |
-| 调色板 `red-09`、命名 `red`、hex `#fff`、`current` | 明确(颜色) | → `background-color` |
-| 全局关键字 `inherit` / `initial` / `unset` | **歧义** | 无输出 → 改用全称前缀 |
-| CSS 变量 `$x`、任意值 `[…]` | **歧义** | 无输出 → 改用全称前缀 |
-
-要点:静态枚举(关键字)走静态 map,天然优先于动态兜底;"明确"只看值的**词法格式**,不解析括号或变量内部;**全称前缀**是消歧的唯一出口,处理全部值(含歧义格式)。这条原则适用于所有重载前缀,目的是宁可不输出、也不"猜错属性"产生非预期 CSS。颜色检测复用 `helpers/color.ts` 的 `cssNamedColors` + `isDefiniteColor`。
+副作用是**正向**的:`bg-color:$x`、`bg-color:[…]` 这类带变量/任意值的写法现在能正常输出(过去会被重载的"歧义不分派"静默吞掉)。颜色检测仍复用 `helpers/color.ts` 的 `cssNamedColors` + `isDefiniteColor`。保留的"非重载"前缀见文末「未来 / 未实现」对双射的说明。
 
 ## 层级与覆盖
 
@@ -309,18 +310,18 @@ layers: {
 ```ts
 shortcuts: {
   btn: 'inline-flex align-i:center p:4 r:md',
-  'btn-green': 'c:white bg:green-06',
+  'btn-green': 'text-color:white bg-color:green-06',
 }
 // 或动态
 shortcuts: [
   { btn: 'inline-flex align-i:center p:4 r:md' },
-  [/^btn-(.*)$/, ([, c]) => `bg:${c}-04 c:${c}-12 p:2 r:md`],
+  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2 r:md`],
 ]
 ```
 
 要点:
 
-- **编译成同名 class**(不是在元素上展开成原子类,也不是内联):`btn` → `.btn { … }`;其中带条件的工具(如 `bg:blue-07@hover`)会生成附加规则 `.btn:hover { … }`。
+- **编译成同名 class**(不是在元素上展开成原子类,也不是内联):`btn` → `.btn { … }`;其中带条件的工具(如 `bg-color:blue-07@hover`)会生成附加规则 `.btn:hover { … }`。
 - **构建时解析**,输出到 `shortcuts` 层(-10);后定义优先;可以引用其他 shortcut。
 - **`@cond` 作用于整个 shortcut class**:`btn@hover` → `.btn\@hover:hover { … }`,**而不是**分配到每条工具上。
 - 和**分组 `{}`** 的区别:`{}` 是内联、无名、展开成单声明原子类;Shortcut 是命名 class、编译合并样式。
@@ -341,12 +342,12 @@ defineRecipe({
   },
   variant: {                               // 对象映射 → 单数
     size: {                                // 跨多 part → 对象
-      sm: { root: 'h:8 px:3 text:sm', icon: 'size:3' },
-      md: { root: 'h:10 px:4 text:base', icon: 'size:4' },
+      sm: { root: 'h:8 px:3 font-size:sm', icon: 'size:3' },
+      md: { root: 'h:10 px:4 font-size:base', icon: 'size:4' },
     },
     tone: {                                // 只动 root → 字符串(= { root })
-      primary: 'bg:blue-06 c:white bg:blue-07@hover',
-      neutral: 'bg:slate-03 c:slate-12 bg:slate-04@hover',
+      primary: 'bg-color:blue-06 text-color:white bg-color:blue-07@hover',
+      neutral: 'bg-color:slate-03 text-color:slate-12 bg-color:slate-04@hover',
     },
   },
   compoundVariants: [                       // { when 匹配, then 样式 }
@@ -380,7 +381,7 @@ defineRecipe({
 判断标准很简单:**这个值是不是组件以 prop 形式传进来的?**
 
 - **是 → 设计 variant**(prop 驱动、封闭集合、需要类型)→ 放进 `variant` 字段。
-- **否 → 运行时 state**(浏览器或库设置的,如 hover、`data-state=open`)→ **不进字段**,在 part 的 token 里用 `@` 条件写(`bg:slate-02@hover`、`bg:slate-03@data-[state=open]`)。
+- **否 → 运行时 state**(浏览器或库设置的,如 hover、`data-state=open`)→ **不进字段**,在 part 的 token 里用 `@` 条件写(`bg-color:slate-02@hover`、`bg-color:slate-03@data-[state=open]`)。
 
 这样 `VariantProps` 只包含真正的 prop,不被库的运行时状态污染。
 
@@ -432,36 +433,9 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 以下方向尚未实现(语言方向决策 + 原 v10 codebase-health 草案 + v1 待定项),保留为后续工作。
 
-**语言方向决策:取消所有按值分派的重载前缀,前缀一律一一对应属性。**
+**(已实现)语言方向决策:取消所有按值分派的重载前缀,前缀一律一一对应属性。** 详见上文「前缀一一对应属性(无按值分派重载)」—— spec v00.01 已逐族落地;此处不再展开。随之删除了旧的「格式明确才分派 / 歧义静默不输出」机制,下文「工具 / DX 待办」里的"歧义未输出要有反馈"也因此作废。
 
-理由:TeaCSS 以**面向大模型**为首要受众,**可预测性(clarity)优先于简短(brevity)**。"一个前缀按值的书写格式变身成多个属性"(如 `text:red-09` 是颜色、`text:center` 是对齐)要求消费者先判断值的类别才能预测输出 —— 这是最大的歧义与出错来源,也是当前「重载前缀与歧义分派」「格式明确才分派」「歧义静默不输出」一整套复杂度的根源。取消重载后,每个前缀↔一个属性,模型零推理;并且 `bg-color:$x`、`bg-color:[…]` 这类**反而能正常工作**(不再被静默吞掉)。
-
-- **要砍的(仅限"按值分派式重载")**——下表每个重载前缀改为只能用其显式替代:
-
-  | 重载前缀 | 当前按值分派到 | 显式替代(保留) |
-  | --- | --- | --- |
-  | `text:` | align / transform / wrap / orientation / overflow / **color** | `text-align:` `text-transform:` `text-wrap:` `text-orientation:` `text-overflow:` `text-color:` |
-  | `bg:` | background-position / background-color | `bg-position:` / `bg-color:` |
-  | `border:` / `border-<dir>:` | width / color / style | `border-width:` / `border-color:` / `border-style:`(+ 方向式 `border-t-width:` 等) |
-  | `outline:` | width / color / style | `outline-width:` / `outline-color:` / `outline-style:` |
-  | `ring:` / `inset-ring:` | width / color | `ring-width:` / `ring-color:`(`inset-ring-*` 同) |
-  | `shadow:` | 阴影值 / 颜色 | `box-shadow:` / `shadow-color:` |
-  | `object:` | fit / position | `object-fit:` / `object-position:` |
-  | `list-style:` | position / type | `list-style-position:` / `list-style-type:` |
-  | `stroke:` | width / 描边色 | `stroke-width:` / `stroke-color:` |
-  | `scrollbar:` | width / thumb 颜色 | `scrollbar-width:` / `scrollbar-color:` |
-  | `divide-x:` / `divide-y:` | width / color / style | `divide-x-width:` / `divide-color:` / `divide-style:` |
-  | `decoration:` | line / style / color / thickness | `decoration-line:` / `decoration-style:` / `decoration-color:` / `decoration-thickness:` |
-
-- **要保留的(本就无歧义,不在此列)**:
-  - **1:1 短别名**:`p:`=padding、`m:`=margin、`rounded:`=border-radius、`d:`=display、`gap:` …(一个别名永远只对应一个属性)。
-  - **1:1 子前缀**:`decoration-line:`、`border-t-width:`、`bg-color:` 这类全称/半全称(每个对应唯一属性)。
-  - **裸值关键字**:`flex`、`block`、`hidden`、`truncate`(值-only,唯一解析)。
-
-- **连带收益**:删除「重载前缀与歧义分派」整节、「格式明确才分派」规则,并**作废**下文「工具 / DX 待办」里的"歧义未输出要有反馈"(没有歧义分派,也就没有静默不输出)。
-- **代价**:跨整套词汇的**破坏性变更**,需迁移说明(pre-1.0 允许);人手写更啰嗦(目标受众是模型,可接受);断掉 `bg:`/`text:` 的 Tailwind 肌肉记忆(模型无此包袱)。
-
-**语言方向决策:同一个属性只保留一个前缀,取消并存的缩写别名。**
+**语言方向决策(未实现):同一个属性只保留一个前缀,取消并存的缩写别名。**
 
 这是上一条的"对偶":重载去掉的是"一个前缀 → 多个属性",这条去掉的是"一个属性 → 多个前缀"。两条合起来让**前缀 ↔ 属性一一对应(双射)** —— 模型对任一属性只有一种写法,既不需要在多个同义前缀间选,也不需要知道它们等价。同样源自第一准则(可预测性优先)。
 
@@ -479,7 +453,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 **工具 / DX 待办**:
 
-- **歧义未输出要有反馈**(若采纳上面的「取消重载前缀」决策,则本项作废 —— 没有歧义分派也就无需诊断)—— 重载前缀(`bg:`、`text:`、`border:` …)匹配到一个**格式有歧义**的值(全局关键字 / `$var` / `[…]`)时,目前会**静默不产出 CSS**。这是有意的"不猜"行为,但 DX 上很容易让人困惑("写了个看着合法的类,却没有任何样式")。改进:生成器在这种情况下记录一条 **warning 级诊断**(如 `bg:$x` 未输出,请改用 `bg-color:` / `bg-position:`),由 language-server 在该 token 上标黄(已有 matched-position,span 现成),并在构建/CLI 末尾汇总(每个不同 token 报一次,不刷屏)。**只加反馈,不改 emit 语义**——仍然不猜。
+- ~~**歧义未输出要有反馈**~~(已作废)—— 随重载前缀全部移除而失去意义:不再有"格式有歧义就静默不产出"的分派,也就无需为它加诊断。
 
 **语言 / 复用层待定**:
 
