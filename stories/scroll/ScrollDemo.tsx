@@ -19,8 +19,8 @@ export function ScrollDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="scrollbar:thin" note="Thinner scrollbar where supported.">
-        <div className="scrollbar:thin" style={{ height: 80, overflowY: "auto", padding: 8, outline: "1px dashed #a1a1aa" }}>
+      <DemoSection label="scrollbar-width:thin" note="Thinner scrollbar where supported.">
+        <div className="scrollbar-width:thin" style={{ height: 80, overflowY: "auto", padding: 8, outline: "1px dashed #a1a1aa" }}>
           <div style={{ height: 200 }}>thin scrollbar</div>
         </div>
       </DemoSection>
