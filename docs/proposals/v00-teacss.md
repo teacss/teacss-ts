@@ -2,6 +2,20 @@
 
 > **状态:Implemented.** 本文是当前版本(v0)已实现功能的单一记录,取代原先按版本拆分的 v00–v09 提案与已删除的 `docs/specs/`(git 历史仍保留)。文末「未来 / 未实现」一节列出尚未落地的方向。
 
+## 第一准则:LLM 友好
+
+> **TeaCSS 的首要受众是大模型。一切语言与设计取舍,以"对 LLM 友好"为第一基准 —— 可预测性(clarity)优先于简短(brevity)。**
+
+这是评判任何调整的最高准则:当便利性、简短、或对其他工具的肌肉记忆与"模型能否零推理地预测输出"冲突时,**一律让位于可预测性**。
+
+具体表现为:
+
+- **前缀一一对应属性**,不做"按值的书写格式变身成多个属性"的重载分派(故文末决定取消所有按值分派的重载前缀)。
+- **显式优于隐式、确定优于聪明**:宁可写长一点的全称(`text-color:`),也不要让模型去猜 `text:red-09` 命中的是颜色还是别的。
+- **可从源码文本预测**:输出能仅凭 token 文本推断,不依赖"背哪条规则有特例"。
+
+后续每次设计决策,都应先回到这一准则再判断怎么调整。
+
 ## 怎么读这篇文档
 
 TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记住一句话:
@@ -221,6 +235,8 @@ rules: [
 
 ## 重载前缀与歧义分派
 
+> **方向决策(待实现):取消所有按值分派的重载前缀。** 本节描述的是**当前已实现**行为;按文末「未来 / 未实现」的决策,这些重载前缀将逐步移除,改为前缀一律一一对应属性。新代码与示例请优先用显式全称前缀(`text-color:` / `bg-color:` / `border-width:` …)。
+
 有些缩写前缀是**重载**的:同一个前缀按值分派到不同 CSS 属性,例如 `text:`、`bg:`、`border:`、`outline:`、`ring:`、`shadow:`、`object:`、`list-style:`、`stroke:`、`scrollbar:`,以及 `divide-x:`/`divide-y:` 和方向式 `border-<dir>:`。
 
 **核心原则:重载前缀只分派"格式明确"的值** —— 仅凭值的书写格式就能唯一判定目标属性。凡是无法从格式判定类型的值(全局关键字 `inherit`/`initial`、CSS 变量 `$x`、任意值 `[…]`),重载前缀一律**不输出**,必须改用对应的**全称前缀**(`bg-color:`、`bg-position:`、`border-width:`、`border-color:` …)。
@@ -407,7 +423,36 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 # 未来 / 未实现
 
-以下方向尚未实现(原 v10 codebase-health 草案加上 v1 的待定项),保留为后续工作。
+以下方向尚未实现(语言方向决策 + 原 v10 codebase-health 草案 + v1 待定项),保留为后续工作。
+
+**语言方向决策:取消所有按值分派的重载前缀,前缀一律一一对应属性。**
+
+理由:TeaCSS 以**面向大模型**为首要受众,**可预测性(clarity)优先于简短(brevity)**。"一个前缀按值的书写格式变身成多个属性"(如 `text:red-09` 是颜色、`text:center` 是对齐)要求消费者先判断值的类别才能预测输出 —— 这是最大的歧义与出错来源,也是当前「重载前缀与歧义分派」「格式明确才分派」「歧义静默不输出」一整套复杂度的根源。取消重载后,每个前缀↔一个属性,模型零推理;并且 `bg-color:$x`、`bg-color:[…]` 这类**反而能正常工作**(不再被静默吞掉)。
+
+- **要砍的(仅限"按值分派式重载")**——下表每个重载前缀改为只能用其显式替代:
+
+  | 重载前缀 | 当前按值分派到 | 显式替代(保留) |
+  | --- | --- | --- |
+  | `text:` | align / transform / wrap / orientation / overflow / **color** | `text-align:` `text-transform:` `text-wrap:` `text-orientation:` `text-overflow:` `text-color:` |
+  | `bg:` | background-position / background-color | `bg-position:` / `bg-color:` |
+  | `border:` / `border-<dir>:` | width / color / style | `border-width:` / `border-color:` / `border-style:`(+ 方向式 `border-t-width:` 等) |
+  | `outline:` | width / color / style | `outline-width:` / `outline-color:` / `outline-style:` |
+  | `ring:` / `inset-ring:` | width / color | `ring-width:` / `ring-color:`(`inset-ring-*` 同) |
+  | `shadow:` | 阴影值 / 颜色 | `box-shadow:` / `shadow-color:` |
+  | `object:` | fit / position | `object-fit:` / `object-position:` |
+  | `list-style:` | position / type | `list-style-position:` / `list-style-type:` |
+  | `stroke:` | width / 描边色 | `stroke-width:` / `stroke-color:` |
+  | `scrollbar:` | width / thumb 颜色 | `scrollbar-width:` / `scrollbar-color:` |
+  | `divide-x:` / `divide-y:` | width / color / style | `divide-x-width:` / `divide-color:` / `divide-style:` |
+  | `decoration:` | line / style / color / thickness | `decoration-line:` / `decoration-style:` / `decoration-color:` / `decoration-thickness:` |
+
+- **要保留的(本就无歧义,不在此列)**:
+  - **1:1 短别名**:`p:`=padding、`m:`=margin、`rounded:`=border-radius、`d:`=display、`gap:` …(一个别名永远只对应一个属性)。
+  - **1:1 子前缀**:`decoration-line:`、`border-t-width:`、`bg-color:` 这类全称/半全称(每个对应唯一属性)。
+  - **裸值关键字**:`flex`、`block`、`hidden`、`truncate`(值-only,唯一解析)。
+
+- **连带收益**:删除「重载前缀与歧义分派」整节、「格式明确才分派」规则,并**作废**下文「工具 / DX 待办」里的"歧义未输出要有反馈"(没有歧义分派,也就没有静默不输出)。
+- **代价**:跨整套词汇的**破坏性变更**,需迁移说明(pre-1.0 允许);人手写更啰嗦(目标受众是模型,可接受);断掉 `bg:`/`text:` 的 Tailwind 肌肉记忆(模型无此包袱)。
 
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
@@ -419,7 +464,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 **工具 / DX 待办**:
 
-- **歧义未输出要有反馈** —— 重载前缀(`bg:`、`text:`、`border:` …)匹配到一个**格式有歧义**的值(全局关键字 / `$var` / `[…]`)时,目前会**静默不产出 CSS**。这是有意的"不猜"行为,但 DX 上很容易让人困惑("写了个看着合法的类,却没有任何样式")。改进:生成器在这种情况下记录一条 **warning 级诊断**(如 `bg:$x` 未输出,请改用 `bg-color:` / `bg-position:`),由 language-server 在该 token 上标黄(已有 matched-position,span 现成),并在构建/CLI 末尾汇总(每个不同 token 报一次,不刷屏)。**只加反馈,不改 emit 语义**——仍然不猜。
+- **歧义未输出要有反馈**(若采纳上面的「取消重载前缀」决策,则本项作废 —— 没有歧义分派也就无需诊断)—— 重载前缀(`bg:`、`text:`、`border:` …)匹配到一个**格式有歧义**的值(全局关键字 / `$var` / `[…]`)时,目前会**静默不产出 CSS**。这是有意的"不猜"行为,但 DX 上很容易让人困惑("写了个看着合法的类,却没有任何样式")。改进:生成器在这种情况下记录一条 **warning 级诊断**(如 `bg:$x` 未输出,请改用 `bg-color:` / `bg-position:`),由 language-server 在该 token 上标黄(已有 matched-position,span 现成),并在构建/CLI 末尾汇总(每个不同 token 报一次,不刷屏)。**只加反馈,不改 emit 语义**——仍然不猜。
 
 **语言 / 复用层待定**:
 
