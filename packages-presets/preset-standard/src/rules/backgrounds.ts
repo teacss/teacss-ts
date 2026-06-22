@@ -2,7 +2,7 @@ import type { Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
 import { boxMap, colorHandler, h, makeStaticRules, placementMap, repeatMap } from "../helpers";
-import { numberWithUnitRE } from "../helpers/regex";
+import { numberWithUnitRE } from "../helpers";
 import type { Theme } from "../types";
 
 const bgColor = colorHandler("background-color");

@@ -1,5 +1,5 @@
 import { escapeSelector } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
+import { globalKeywords } from "./constants";
 import { bracketTypeRe, numberRE, numberWithUnitRE, unitOnlyMap, unitOnlyRE } from "./regex";
 
 // Not all, but covers most high frequency attributes
