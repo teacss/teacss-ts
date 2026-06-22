@@ -6,8 +6,8 @@ const filled = { width: 240, height: 80, borderRadius: 8, background: "linear-gr
 export function MaskGradientsDemo() {
   return (
     <DemoCanvas title="Mask Gradients" intro="gradient masks fade an element's own pixels to transparent. The colored fill is masked away toward the transparent stops.">
-      <DemoSection label="mask-linear:to-r mask-linear-from:black mask-linear-to:transparent" note="Fades out left-to-right.">
-        <div className="mask-linear:to-r mask-linear-from:black mask-linear-to:transparent" style={filled} />
+      <DemoSection label="mask-linear:90 mask-linear-from:black mask-linear-to:transparent" note="Fades out left-to-right.">
+        <div className="mask-linear:90 mask-linear-from:black mask-linear-to:transparent" style={filled} />
       </DemoSection>
 
       <DemoSection label="mask-radial mask-radial-from:black mask-radial-to:transparent" note="Visible at the center, fading outward.">
