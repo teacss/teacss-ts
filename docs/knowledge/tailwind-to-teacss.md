@@ -125,8 +125,8 @@
 | `border` `border-2` `border-x` `border-[3px]` | `border:1` `border:2` `border-x:1` `border:[3px]` |
 | `border-red-500` `border-[#333]` | `border:red-06` `border:[#333]` |
 | `border-solid` `border-dashed` `border-none` | `border:solid` `border:dashed` `border:none` |
-| `outline` `outline-2` `outline-hidden` | `outline:1` `outline:2` `outline:hidden` |
-| `outline-red-500` `outline-offset-2` `outline-dashed` | `outline:red-06` `outline-offset:2` `outline:dashed` |
+| `outline` `outline-2` `outline-hidden` | `outline` `outline-width:2` `outline-style:none` |
+| `outline-red-500` `outline-offset-2` `outline-dashed` | `outline-color:red-06` `outline-offset:2` `outline-style:dashed` |
 | `divide-x` `divide-y-2` `divide-red-500` `divide-dashed` | `divide-x:1` `divide-y:2` `divide:red-06` `divide:dashed`(rule 输出子选择器) |
 
 ## Effects

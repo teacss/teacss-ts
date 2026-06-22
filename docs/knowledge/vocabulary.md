@@ -915,31 +915,38 @@
 | `rounded-t:2x` / `rounded-tl:1x` | 角后缀 `border*-radius` | `t`→上两角、`tl`→左上角(cornerMap) |
 | `rounded:[10px]` / `1/2` / `$x` | `border-radius: <值>` | 任意值 / 分数 / `$var` / 全局兜底 |
 
-### `outline-width:` / `outline:` → `outline-width`
+### `outline` / `outline:` → `outline`(简写)
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `outline:2` / `thin` / `medium` / `thick` | `outline-width: <值>` | `outline:` 重载:裸数字→px / 关键字宽度 → 宽度 |
-| `outline-width:2` / `[3px]` / `$x` / `inherit` | `outline-width: <值>` | 显式宽度兜底(关键字 + 裸数字→px + 任意值/`$var`/全局) |
-| `outline-offset:2` / `[2px]` | `outline-offset: 2px` | 相关偏移属性 |
+| `outline` | `outline-width: 1px; outline-style: var(--T-outline-style, solid)` | 裸关键字 → 默认 1px 可见描边;线型走 `--T-outline-style` 默认变量(默认 `solid`) |
+| `outline:[2px_solid_red]` / `$x` / `inherit` | `outline: <值>` | 简写只收任意值 `[…]` / `$var` / 全局;`outline:2` `outline:solid` `outline:red` 等单值不分派(返回空),须用对应 longhand |
 
-### `outline-style:` / `outline:` → `outline-style`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `outline:solid` / `dashed` / `dotted` / `double` … | `outline-style: <值>` | `outline:` 重载:线型关键字 → outline-style(注意:`auto` 不在重载分派内) |
-| `outline-style:solid` / `auto` / `[…]` / `$var` | `outline-style: <值>` | W3C 枚举(含 `auto`,无 `hidden`)+ 任意值/`$var`/全局 |
-
-`outline:auto` / `invert` / `$x` / `[…]` / `inherit` 歧义不分派,须用显式 `outline-width:` / `outline-style:` / `outline-color:`。
-
-### `outline-color:` / `outline:` → `outline-color`
+### `outline-width:` → `outline-width`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `outline:red-09` / `#abc` | `outline-color: <色>` | `outline:` 重载:明确颜色 → outline-color |
-| `outline-color:red-09` / `auto` / `invert` | `outline-color: <值>` | 显式颜色兜底(整套颜色语法 + `auto`/`invert`) |
+| `outline-width:2` / `thin` / `medium` / `thick` / `[3px]` / `$x` / `inherit` | `outline-width: <值>; outline-style: var(--T-outline-style, solid)` | 关键字 + 裸数字→px + 任意值/`$var`/全局;同时补默认线型保证可见 |
 
-共用颜色语法,详见 ## Colors。
+### `outline-style:` → `outline-style`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `outline-style:solid` / `dashed` / `dotted` / `double` / `auto` / `[…]` / `$var` | `--T-outline-style: <值>; outline-style: <值>` | W3C 枚举(含 `auto`,无 `hidden`)+ 任意值/`$var`/全局;同时写 `--T-outline-style` 供 `outline` / `outline-width:` 复用 |
+
+### `outline-color:` → `outline-color`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `outline-color:red-09` / `#abc` / `auto` / `invert` | `outline-color: <值>` | 整套颜色语法 + `auto`/`invert` |
+
+### `outline-offset:` → `outline-offset`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `outline-offset:2` / `[2px]` / `$x` | `outline-offset: <值>` | 裸数字→px + 任意值/`$var`/全局 |
+
+颜色共用颜色语法,详见 ## Colors。
 
 ### `divide-x:` / `divide-y:`(+ `divide-x-width:`)→ `divide-width`
 

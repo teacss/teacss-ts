@@ -165,51 +165,52 @@ describe("border-radius (rounded)", () => {
   assertRule("rounded:inherit", ".rounded\\:inherit{border-radius:inherit;}");
 });
 
-describe("outline: overloaded shorthand (width / style / color, definite only)", () => {
-  // definite width: bare number → px, keyword widths
-  assertRule("outline:2", ".outline\\:2{outline-width:2px;}");
-  assertRule("outline:thin", ".outline\\:thin{outline-width:thin;}");
-  assertRule("outline:medium", ".outline\\:medium{outline-width:medium;}");
-  assertRule("outline:thick", ".outline\\:thick{outline-width:thick;}");
-  // definite style keyword → outline-style
-  assertRule("outline:solid", ".outline\\:solid{outline-style:solid;}");
-  assertRule("outline:dashed", ".outline\\:dashed{outline-style:dashed;}");
-  assertRule("outline:none", ".outline\\:none{outline-style:none;}");
-  // definite color → outline-color
-  assertRule("outline:red", ".outline\\:red{outline-color:red;}");
-  assertRule("outline:red-09", ".outline\\:red-09{outline-color:var(--color-red-09);}");
-  assertRule("outline:#abc", ".outline\\:\\#abc{outline-color:#abc;}");
-  // ambiguous → nothing (use the explicit prefixes)
-  assertRule("outline:auto", ""); // outline-style:auto vs outline-color:auto
-  assertRule("outline:invert", ""); // outline-color keyword, not a definite color format
-  assertRule("outline:$x", "");
-  assertRule("outline:[2px]", "");
-  assertRule("outline:inherit", "");
+describe("outline (--T-outline-style mechanism, no value overload — v00.01)", () => {
+  // bare `outline` → visible 1px, style via the default-style var
+  assertRule("outline", ".outline{outline-width:1px;outline-style:var(--T-outline-style, solid);}");
+  // `outline:` is the raw shorthand escape — only []/$var/global resolve
+  assertRule("outline:[2px_solid_red]", ".outline\\:\\[2px_solid_red\\]{outline:2px solid red;}");
+  assertRule("outline:[2px]", ".outline\\:\\[2px\\]{outline:2px;}");
+  assertRule("outline:$x", ".outline\\:\\$x{outline:var(--x);}");
+  assertRule("outline:inherit", ".outline\\:inherit{outline:inherit;}");
+  // bare keyword/number/color no longer dispatch via `outline:` — use the longhands
+  assertRule("outline:2", "");
+  assertRule("outline:thin", "");
+  assertRule("outline:solid", "");
+  assertRule("outline:dashed", "");
+  assertRule("outline:none", "");
+  assertRule("outline:red", "");
+  assertRule("outline:red-09", "");
+  assertRule("outline:#abc", "");
+  assertRule("outline:auto", "");
+  assertRule("outline:invert", "");
 });
 
-describe("outline-width / -offset / -color / -style escapes", () => {
-  // outline-width: keyword widths (static) + px / arbitrary / $var / global
-  assertRule("outline-width:2", ".outline-width\\:2{outline-width:2px;}");
-  assertRule("outline-width:thin", ".outline-width\\:thin{outline-width:thin;}");
-  assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;}");
-  assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);}");
-  assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;}");
-  // outline-offset
+describe("outline-width / -offset / -color / -style longhands (--T-outline-style)", () => {
+  // outline-width: → width + the default-style var (so width-only is visible & composable)
+  assertRule("outline-width:2", ".outline-width\\:2{outline-width:2px;outline-style:var(--T-outline-style, solid);}");
+  assertRule("outline-width:thin", ".outline-width\\:thin{outline-width:thin;outline-style:var(--T-outline-style, solid);}");
+  assertRule("outline-width:medium", ".outline-width\\:medium{outline-width:medium;outline-style:var(--T-outline-style, solid);}");
+  assertRule("outline-width:thick", ".outline-width\\:thick{outline-width:thick;outline-style:var(--T-outline-style, solid);}");
+  assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;outline-style:var(--T-outline-style, solid);}");
+  assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);outline-style:var(--T-outline-style, solid);}");
+  assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;outline-style:var(--T-outline-style, solid);}");
+  // outline-offset (plain)
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
   assertRule("outline-offset:[2px]", ".outline-offset\\:\\[2px\\]{outline-offset:2px;}");
-  // outline-color: full color grammar + auto / invert via the explicit prefix
+  // outline-color (plain color grammar + auto / invert)
   assertRule("outline-color:red-09", ".outline-color\\:red-09{outline-color:var(--color-red-09);}");
   assertRule("outline-color:current", ".outline-color\\:current{outline-color:currentColor;}");
   assertRule("outline-color:$x", ".outline-color\\:\\$x{outline-color:var(--x);}");
   assertRule("outline-color:auto", ".outline-color\\:auto{outline-color:auto;}");
   assertRule("outline-color:invert", ".outline-color\\:invert{outline-color:invert;}");
-  // outline-style: W3C enums (incl. auto, no hidden) + arbitrary / $var / global
-  assertRule("outline-style:solid", ".outline-style\\:solid{outline-style:solid;}");
-  assertRule("outline-style:dashed", ".outline-style\\:dashed{outline-style:dashed;}");
-  assertRule("outline-style:auto", ".outline-style\\:auto{outline-style:auto;}");
-  assertRule("outline-style:[dashed]", ".outline-style\\:\\[dashed\\]{outline-style:dashed;}");
-  assertRule("outline-style:$x", ".outline-style\\:\\$x{outline-style:var(--x);}");
-  assertRule("outline-style:inherit", ".outline-style\\:inherit{outline-style:inherit;}");
+  // outline-style: → sets the --T var AND the property (so a sibling width util picks it up)
+  assertRule("outline-style:solid", ".outline-style\\:solid{--T-outline-style:solid;outline-style:solid;}");
+  assertRule("outline-style:dashed", ".outline-style\\:dashed{--T-outline-style:dashed;outline-style:dashed;}");
+  assertRule("outline-style:auto", ".outline-style\\:auto{--T-outline-style:auto;outline-style:auto;}");
+  assertRule("outline-style:[dashed]", ".outline-style\\:\\[dashed\\]{--T-outline-style:dashed;outline-style:dashed;}");
+  assertRule("outline-style:$x", ".outline-style\\:\\$x{--T-outline-style:var(--x);outline-style:var(--x);}");
+  assertRule("outline-style:inherit", ".outline-style\\:inherit{--T-outline-style:inherit;outline-style:inherit;}");
   // `hidden` is not a valid outline-style → nothing
   assertRule("outline-style:hidden", "");
 });

@@ -1,8 +1,14 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { applyColor, colorHandler, cornerMap, directionMap, h, isDefiniteColor, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
+import { applyColor, colorHandler, cornerMap, defineProperty, directionMap, h, isDefiniteColor, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
+
+// outline default-style mechanism: width-only utilities emit `outline-style: var(--T-outline-style, solid)`
+// so they're visible; `outline-style:` overrides the var. @property (inherits:false) stops it inheriting;
+// the default ("solid") lives in the var() fallback (universal `@property` syntax can't carry an initial-value).
+const OUTLINE_STYLE_VAR = "var(--T-outline-style, solid)";
+const OUTLINE_STYLE_PROP = defineProperty("--T-outline-style");
 
 /**
  * Border utilities: border width/color/style, radius (rounded), outline-*, and
@@ -96,31 +102,34 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: ["rounded:$radius", "rounded:full", "rounded:none"] },
   ],
 
-  // ── outline (overloaded shorthand, mirrors border) ──────────────────────────
-  // outline-style enum (incl. globals) → static; regex only for arbitrary `[…]` / `$var`.
-  ...makeStaticRules("outline-style", constants.outlineStyleValues),
-  [/^outline-style:(.+)$/, ([, s]) => ({ "outline-style": h.bracket.cssvar(s) }), { autocomplete: "outline-style:[]" }],
-  // outline-width: keyword widths static; regex for px / arbitrary / $var / global.
-  ...makeStaticRules("outline-width", constants.outlineWidthKeywords),
-  [/^outline-width:(.+)$/, ([, d]) => ({ "outline-width": h.bracket.cssvar.global.px(d) }), { autocomplete: ["outline-width:<num>", "outline-width:(thin|medium|thick)"] }],
+  // ── outline (1:1 prefixes + `--T-outline-style` default-style mechanism; no value overload, v00.01) ──
+  // A width-only utility (or bare `outline`) emits `outline-style: var(--T-outline-style, solid)` so it's
+  // visible; `outline-style:` sets the var (so a sibling width util picks it up). @property keeps the var
+  // from inheriting; the default lives in the var() fallback.
+  // bare `outline` → 1px + default style var.
+  ["outline", [{ "outline-width": "1px", "outline-style": OUTLINE_STYLE_VAR }, OUTLINE_STYLE_PROP] as never],
+  // outline-width: keyword (thin|medium|thick) / px / arbitrary / $var / global → width + style var.
+  [
+    /^outline-width:(.+)$/,
+    (([, d]: string[]) => {
+      const w = (constants.outlineWidthKeywords as readonly string[]).includes(d) ? d : h.bracket.cssvar.global.px(d);
+      return w == null ? undefined : [{ "outline-width": w, "outline-style": OUTLINE_STYLE_VAR }, OUTLINE_STYLE_PROP];
+    }) as never,
+    { autocomplete: ["outline-width:<num>", "outline-width:(thin|medium|thick)"] },
+  ],
+  // outline-style: enum (incl. globals) / arbitrary / $var → set the --T var AND the property.
+  [
+    /^outline-style:(.+)$/,
+    (([, s]: string[]) => {
+      const v = (constants.outlineStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar(s);
+      return v == null ? undefined : [{ "--T-outline-style": v, "outline-style": v }, OUTLINE_STYLE_PROP];
+    }) as never,
+    { autocomplete: "outline-style:[]" },
+  ],
   [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],
   [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
-  // `outline:` overloaded shorthand — definite values only: width (number/thin|medium|thick) →
-  // outline-width, line style → outline-style, definite color → outline-color. `auto`/`invert`/$var/
-  // [..]/globals are ambiguous → nothing; use the explicit `outline-width|style|color:`.
-  [
-    /^outline:(.+)$/,
-    ((m: RegExpMatchArray, ctx: RuleContext<Theme>): Record<string, string> | undefined => {
-      const v = m[1];
-      if (isAmbiguous(v)) return undefined;
-      const width = (constants.outlineWidthKeywords as readonly string[]).includes(v) ? v : h.px(v);
-      if (width != null) return { "outline-width": String(width) };
-      if (v !== "auto" && (constants.outlineStyleValues as readonly string[]).includes(v)) return { "outline-style": v };
-      if (isDefiniteColor(v, ctx.theme)) return applyColor("outline-color", v, ctx.theme);
-      return undefined;
-    }) as never,
-    { autocomplete: ["outline:<num>", "outline:(solid|dashed|dotted|double)", "outline:$colors"] },
-  ],
+  // `outline:` is the raw `outline` shorthand escape — only `[…]` / `$var` / globals resolve (others → use the longhands).
+  [/^outline:(.+)$/, ([, v]) => { const out = h.bracket.cssvar.global(v); return out == null ? undefined : { outline: out }; }, { autocomplete: "outline:[]" }],
 
   // ── divide (child borders, x/y) — `divide-x:`/`divide-y:` overloaded like border-<dir>: ───────
   // all-edges escapes: divide-color: / divide-style: (apply to every edge of the non-last children).
