@@ -31,22 +31,28 @@ describe("fill (<paint>: none / color / url / global)", () => {
   assertRule("fill:inherit", ".fill\\:inherit{fill:inherit;}");
 });
 
-describe("stroke (overloaded: width vs paint) — only unambiguous values", () => {
-  // none + bare number/fraction → stroke-width; color / paint keyword → stroke (paint)
+describe("stroke (paint only — no width overload, v00.01)", () => {
+  // `stroke:` maps 1:1 to the `stroke` paint property (mirrors `fill:`)
   assertRule("stroke:none", ".stroke\\:none{stroke:none;}");
-  assertRule("stroke:2", ".stroke\\:2{stroke-width:2;}");
-  assertRule("stroke:1/2", ".stroke\\:1\\/2{stroke-width:50%;}");
   assertRule("stroke:blue-09", ".stroke\\:blue-09{stroke:var(--color-blue-09);}");
-  // bare hex paint (unambiguous — not a number → stroke, not stroke-width)
+  assertRule("stroke:red", ".stroke\\:red{stroke:red;}");
+  assertRule("stroke:transparent", ".stroke\\:transparent{stroke:transparent;}");
+  assertRule("stroke:current", ".stroke\\:current{stroke:currentColor;}");
   assertRule("stroke:#abc", ".stroke\\:\\#abc{stroke:#abc;}");
   assertRule("stroke:#abc/50", ".stroke\\:\\#abc\\/50{stroke:color-mix(in oklab, #abc 50%, transparent);}");
-  assertRule("stroke:current", ".stroke\\:current{stroke:currentColor;}");
+  assertRule("stroke:blue-09/50", ".stroke\\:blue-09\\/50{stroke:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  assertRule("stroke:rgb(0,0,0)", ".stroke\\:rgb\\(0\\,0\\,0\\){stroke:rgb(0,0,0);}");
   assertRule("stroke:context-stroke", ".stroke\\:context-stroke{stroke:context-stroke;}");
-  // ambiguous (width or paint) → nothing; use stroke-width: / stroke-color:
-  assertRule("stroke:$x", "");
-  assertRule("stroke:[#abc]", "");
-  assertRule("stroke:[2px]", "");
-  assertRule("stroke:inherit", "");
+  assertRule("stroke:context-fill", ".stroke\\:context-fill{stroke:context-fill;}");
+  // arbitrary / $var / global / url now resolve as paint (no longer "ambiguous → nothing")
+  assertRule("stroke:[#abc]", ".stroke\\:\\[\\#abc\\]{stroke:#abc;}");
+  assertRule("stroke:[url(#g)]", ".stroke\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
+  assertRule("stroke:$x", ".stroke\\:\\$x{stroke:var(--x);}");
+  assertRule("stroke:inherit", ".stroke\\:inherit{stroke:inherit;}");
+  // width no longer dispatched via `stroke:` — a value passes through to the `stroke` paint
+  // property verbatim (same as `fill:`); use `stroke-width:` for width.
+  assertRule("stroke:2", ".stroke\\:2{stroke:2;}");
+  assertRule("stroke:1/2", ".stroke\\:1\\/2{stroke:color-mix(in oklab, 1 2%, transparent);}");
 });
 
 describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () => {
