@@ -42,14 +42,14 @@
 - [x] `break-before`
 - [x] `break-after`
 - [x] `break-inside`
-- [x] `box-decoration-break` (`box`)
+- [x] `box-decoration-break` (`box-decoration`)
 - [x] `box-sizing` (bare `border-box` / `content-box`)
-- [x] `display` (`d`, bare `flex` / `block` / `grid` …)
+- [x] `display` (bare `flex` / `block` / `grid` …)
 - [x] `float`
 - [x] `clear`
-- [x] `isolation` (`iso`)
-- [x] `object-fit` (`object`)
-- [x] `object-position` (`object`)
+- [x] `isolation`
+- [x] `object-fit`
+- [x] `object-position`
 - [x] `overflow`
 - [x] `overflow-x`
 - [x] `overflow-y`
@@ -63,7 +63,7 @@
 - [x] `anchor-name`
 - [x] `position-anchor`
 - [x] `position-area`
-- [x] `aspect-ratio` (`aspect`)
+- [x] `aspect-ratio`
 - [x] `inset`
 - [x] `inset-x`
 - [x] `inset-y`
@@ -79,9 +79,9 @@
 - [x] `flex`
 - [x] `flex-direction` (bare `flex-row` / `flex-column` / `flex-*-reverse`)
 - [x] `flex-wrap` (bare `flex-wrap` / `flex-nowrap` / `flex-wrap-reverse`)
-- [x] `flex-basis` (`basis`)
-- [x] `flex-grow` (`grow`)
-- [x] `flex-shrink` (`shrink`)
+- [x] `flex-basis`
+- [x] `flex-grow`
+- [x] `flex-shrink`
 - [x] `order`
 - [x] `gap`
 - [x] `gap-x`
@@ -96,45 +96,45 @@
 - [x] `grid-row-span`
 - [x] `grid-row-start`
 - [x] `grid-row-end`
-- [x] `grid-auto-flow` (`auto-flow`)
-- [x] `grid-auto-columns` (`auto-columns`)
-- [x] `grid-auto-rows` (`auto-rows`)
+- [x] `grid-auto-flow`
+- [x] `grid-auto-columns`
+- [x] `grid-auto-rows`
 - [x] `grid-area`
-- [x] `justify-content` (`justify-c`)
-- [x] `justify-items` (`justify-i`)
-- [x] `justify-self` (`justify-s`)
-- [x] `align-content` (`align-c`)
-- [x] `align-items` (`align-i`)
-- [x] `align-self` (`align-s`)
-- [x] `place-content` (`place-c`)
-- [x] `place-items` (`place-i`)
-- [x] `place-self` (`place-s`)
+- [x] `justify-content`
+- [x] `justify-items`
+- [x] `justify-self`
+- [x] `align-content`
+- [x] `align-items`
+- [x] `align-self`
+- [x] `place-content`
+- [x] `place-items`
+- [x] `place-self`
 
 ## fonts.ts
 
-- [x] `font-style` (`fsy`)
-- [x] `font-size` (`fsz`)
-- [x] `font-weight` (`fwt`)
-- [x] `font-family` (`ffm`)
-- [x] `font-stretch` (`fsr`)
-- [x] `font-numeric` (`fvn`)
-- [x] `font-feature` (`ffs`)
-- [x] `font-smoothing` (`fsm`)
-- [x] `font-synthesis` (`fsn`)
+- [x] `font-style`
+- [x] `font-size`
+- [x] `font-weight`
+- [x] `font-family`
+- [x] `font-stretch`
+- [x] `font-variant-numeric`
+- [x] `font-feature-settings`
+- [x] `font-smoothing`
+- [x] `font-synthesis`
 
 ## texts.ts
 
-- [x] `text-align` (`text`)
-- [x] `text-transform` (`text`)
-- [x] `text-wrap` (`text`)
-- [x] `text-overflow` (`text`)
-- [x] `text-orientation` (`text`)
-- [x] `text-color` (`text`)
+- [x] `text-align`
+- [x] `text-transform`
+- [x] `text-wrap`
+- [x] `text-overflow`
+- [x] `text-orientation`
+- [x] `text-color`
 - [x] `text-indent`
-- [x] `text-decoration-line` (`decoration-line` / `decoration`)
-- [x] `text-decoration-style` (`decoration-style` / `decoration`)
-- [x] `text-decoration-color` (`decoration-color` / `decoration`)
-- [x] `text-decoration-thickness` (`decoration-thickness` / `decoration:auto`)
+- [x] `text-decoration-line` (`decoration-line`)
+- [x] `text-decoration-style` (`decoration-style`)
+- [x] `text-decoration-color` (`decoration-color`)
+- [x] `text-decoration-thickness` (`decoration-thickness`)
 - [x] `text-underline-offset` (`underline-offset`)
 - [x] `text-stroke`
 - [x] `text-stroke-width`
@@ -147,13 +147,13 @@
 
 ## typography.ts
 
-- [x] `line-height` (`line-h`)
-- [x] `line-clamp` (`line-c`)
-- [x] `list-style-position` (`list-style`)
-- [x] `list-style-type` (`list-style`)
+- [x] `line-height`
+- [x] `line-clamp`
+- [x] `list-style-position`
+- [x] `list-style-type`
 - [x] `list-style-image` (`list-image`)
-- [x] `letter-spacing` (`lsp`)
-- [x] `word-spacing` (`wsp`)
+- [x] `letter-spacing`
+- [x] `word-spacing`
 - [x] `word-break`
 - [x] `overflow-wrap`
 - [x] `white-space`
@@ -165,12 +165,12 @@
 - [x] `counter-set`
 - [x] `content-visibility` (`content-vis`)
 - [x] `content`
-- [x] `tab-size` (`tab`)
+- [x] `tab-size`
 
 ## backgrounds.ts
 
-- [x] `bg-color` (`bg`)
-- [x] `bg-position` (`bg`)
+- [x] `bg-color`
+- [x] `bg-position`
 - [x] `bg-origin`
 - [x] `bg-clip`
 - [x] `bg-repeat`
@@ -196,16 +196,16 @@
 
 ## borders.ts
 
-- [x] `border-width` (`border`)
-- [x] `border-color` (`border`)
-- [x] `border-style` (`border`)
+- [x] `border-width`
+- [x] `border-color`
+- [x] `border-style`
 - [x] `border-radius` (`rounded`)
-- [x] `outline-width` (`outline`)
+- [x] `outline-width`
 - [x] `outline-offset`
-- [x] `outline-color` (`outline`)
-- [x] `outline-style` (`outline`)
-- [x] `divide-x` (overloaded: width / style / color)
-- [x] `divide-y` (overloaded: width / style / color)
+- [x] `outline-color`
+- [x] `outline-style`
+- [x] `divide-x`
+- [x] `divide-y`
 - [x] `divide-x-width` / `divide-y-width`
 - [x] `divide-color`
 - [x] `divide-style`
@@ -218,12 +218,12 @@
 
 ## effects.ts
 
-- [x] `opacity` (`op`)
+- [x] `opacity`
 - [x] `mix-blend-mode` (`mix-blend`)
 
 ## shadow.ts
 
-- [x] `box-shadow` (`shadow`)
+- [x] `box-shadow`
 - [x] `shadow-color`
 - [x] `inset-shadow`
 - [x] `text-shadow`
@@ -305,11 +305,11 @@
 ## transitions.ts
 
 - [x] `transition`
-- [x] `transition-property` (`property`)
+- [x] `transition-property`
 - [x] `transition-behavior`
-- [x] `transition-duration` (`duration`)
-- [x] `transition-delay` (`delay`)
-- [x] `transition-timing-function` (`timing`)
+- [x] `transition-duration`
+- [x] `transition-delay`
+- [x] `transition-timing-function` (`transition-timing`)
 
 ## animations.ts
 
@@ -318,7 +318,7 @@
 - [x] `animation-duration`
 - [x] `animation-delay`
 - [x] `animation-timing-function` (`animation-timing`)
-- [x] `animation-iteration-count` (`animation-count`)
+- [x] `animation-iteration-count` (`animation-iteration`)
 - [x] `animation-direction`
 - [x] `animation-fill-mode` (`animation-fill`)
 - [x] `animation-play-state` (`animation-play`)
@@ -334,15 +334,15 @@
 - [x] `table-layout`
 - [x] `caption-side`
 - [x] `empty-cells` (prefix `cells-empty`)
-- [x] `border-spacing` (`bsp`)
-- [x] `border-spacing-x` (`bsp-x`)
-- [x] `border-spacing-y` (`bsp-y`)
+- [x] `border-spacing`
+- [x] `border-spacing-x`
+- [x] `border-spacing-y`
 
 ## svg.ts
 
-- [x] `fill`
-- [x] `stroke-width` (`stroke`)
-- [x] `stroke-color` (`stroke`)
+- [x] `fill-color`
+- [x] `stroke-width`
+- [x] `stroke-color`
 - [x] `stroke-dasharray`
 - [x] `stroke-dashoffset`
 - [x] `stroke-linecap`
@@ -357,9 +357,9 @@
 ## interactivity.ts
 
 - [x] `appearance`
-- [x] `accent-color` (`accent`)
-- [x] `caret-color` (`caret`)
-- [x] `color-scheme` (`scheme`)
+- [x] `accent-color`
+- [x] `caret-color`
+- [x] `color-scheme`
 - [x] `cursor`
 - [x] `field-sizing`
 - [x] `pointer-events`
@@ -379,7 +379,7 @@
 
 ## scroll.ts
 
-- [x] `scroll-behavior` (`scroll`)
+- [x] `scroll-behavior`
 - [x] `overscroll-behavior` (`overscroll`)
 - [x] `overscroll-behavior-x` (`overscroll-x`)
 - [x] `overscroll-behavior-y` (`overscroll-y`)
@@ -388,8 +388,8 @@
 - [x] `scroll-snap-stop` (`snap-stop`)
 - [x] `scroll-margin` (`scroll-m*`)
 - [x] `scroll-padding` (`scroll-p*`)
-- [x] `scrollbar-width` (`scrollbar`)
-- [x] `scrollbar-color` (`scrollbar`)
+- [x] `scrollbar-width`
+- [x] `scrollbar-color`
 - [x] `scrollbar-gutter`
 - [x] `scroll-timeline-name`
 - [x] `scroll-timeline-axis`

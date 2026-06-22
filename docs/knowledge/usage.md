@@ -21,7 +21,7 @@
 ## 值
 
 - **scale 值由规则驱动**:`p:4` 可生成 `padding: calc(var(--spacing) * 4)`。负值写在值里(`m:-4`),没有 `-m:4` 这种写法。
-- **调色板颜色要带色阶 `01`–`12`**:`bg-color:red-06` → `var(--color-red-06)`。不带色阶的裸名当作 CSS 原始值:`text:red`、`text:transparent`、`text:#fff`。
+- **调色板颜色要带色阶 `01`–`12`**:`bg-color:red-06` → `var(--color-red-06)`。不带色阶的裸名当作 CSS 原始值:`text-color:red`、`text-color:transparent`、`text-color:#fff`。
 - **透明度**接在颜色后,用 `/NN`:`bg-color:red-06/50` → `color-mix(… 50%, transparent)`。
 - **主题变量**用 `$`:值侧是引用(`m:$gap` → `var(--gap)`),属性侧是定义(`$size:2.5rem` → `--size:2.5rem`)。
 - **任意值**用 `[]`,空格写成 `_`:`m:[1rem_2rem]`、`border:[1px_solid_red]`;`\_` 表示字面下划线。
@@ -32,15 +32,15 @@
 
 | 示例 | 生成 |
 | --- | --- |
-| `text:red-06@hover` | `…:hover` |
-| `text:red-06@!disabled` | `…:not(:disabled)`(NOT 前缀) |
-| `text:red-06@group-hover` | `.group:hover …` |
-| `text:red-06@data-[state=open]` | `…[data-state="open"]` |
-| `text:red-06@>li` | `… > li` |
-| `text:red-06@::after` | `…::after` |
-| `text:red-06@md` | `@media (min-width: …)` |
-| `text:red-06@container-sm` | `@container (min-width: …)` |
-| `text:red-06@dark` | `.dark …` 或 `@media (prefers-color-scheme: dark)` |
+| `text-color:red-06@hover` | `…:hover` |
+| `text-color:red-06@!disabled` | `…:not(:disabled)`(NOT 前缀) |
+| `text-color:red-06@group-hover` | `.group:hover …` |
+| `text-color:red-06@data-[state=open]` | `…[data-state="open"]` |
+| `text-color:red-06@>li` | `… > li` |
+| `text-color:red-06@::after` | `…::after` |
+| `text-color:red-06@md` | `@media (min-width: …)` |
+| `text-color:red-06@container-sm` | `@container (min-width: …)` |
+| `text-color:red-06@dark` | `.dark …` 或 `@media (prefers-color-scheme: dark)` |
 | `flex@supports(display:grid)` | `@supports (display:grid)` |
 
 书写顺序遵循 selector-first:先写目标/选择器条件,再写状态/关系,最后写媒体/环境。引擎会按 selector-first 规范化输出。
@@ -50,7 +50,7 @@
 分组用于局部 DRY。它会展开成原子 token,本身不产生 CSS;`}` 之后的 `@cond` 分配给组内每条声明。
 
 ```txt
-{bg-color:red-06;text:white;p:4}@hover  →  bg-color:red-06@hover text:white@hover p:4@hover
+{bg-color:red-06;text-color:white;p:4}@hover  →  bg-color:red-06@hover text-color:white@hover p:4@hover
 ```
 
 ## 主题与模式
@@ -75,8 +75,8 @@ Shortcuts 是命名的 token 复用,编译成同名 class,输出到 `shortcuts` 
 
 ```ts
 shortcuts: {
-  btn: "inline-flex align-i:center p:4 r:md",
-  "btn-green": "text:white bg-color:green-06",
+  btn: "inline-flex align-items:center p:4 rounded:md",
+  "btn-green": "text-color:white bg-color:green-06",
 }
 ```
 
@@ -84,7 +84,7 @@ shortcuts: {
 
 ```ts
 shortcuts: [
-  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text:${c}-12 p:2`],
+  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2`],
 ]
 ```
 
@@ -96,10 +96,10 @@ Recipes 是结构化、config-driven 的组件样式。它一律全量生成,不
 recipes: [
   defineRecipe({
     name: "button",
-    part: { root: "inline-flex p:4 r:md", icon: "size:4", label: "" },
+    part: { root: "inline-flex p:4 rounded:md", icon: "size:4", label: "" },
     variant: {
       size: { sm: { root: "h:8" }, md: { root: "h:10" } },
-      tone: { primary: "bg-color:blue-06 text:white", neutral: { root: "bg-color:slate-03" } },
+      tone: { primary: "bg-color:blue-06 text-color:white", neutral: { root: "bg-color:slate-03" } },
     },
     compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
   }),
