@@ -41,17 +41,17 @@ export const transitions: Rule<Theme>[] = [
   [/^transition-property:(.+)$/, ([, v]) => ({ "transition-property": PROPERTY_MAP[v] ?? h.bracket.cssvar.global(v) }), { autocomplete: ["transition-property:(none|all|colors|opacity|shadow|transform)"] }],
 
   // duration / delay (time handler, no theme scale) — full name + abbrev
-  [/^(?:transition-duration|duration):(.+)$/, ([, d]) => ({ "transition-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "duration:<time>" }],
-  [/^(?:transition-delay|delay):(.+)$/, ([, d]) => ({ "transition-delay": h.bracket.cssvar.global.time(d) }), { autocomplete: "delay:<time>" }],
+  [/^transition-duration:(.+)$/, ([, d]) => ({ "transition-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "transition-duration:<time>" }],
+  [/^transition-delay:(.+)$/, ([, d]) => ({ "transition-delay": h.bracket.cssvar.global.time(d) }), { autocomplete: "transition-delay:<time>" }],
 
   // timing-function — theme easing curves → bracket/cssvar/global → whitelisted CSS keyword.
   // A bare token that is none of these is rejected (no blind pass-through). Full name + `timing:` abbrev.
   [
-    /^(?:transition-timing-function|timing):(.+)$/,
+    /^transition-timing:(.+)$/,
     ([, d], { theme }: RuleContext<Theme>) => {
       const v = resolveTimingFunction(d, theme);
       if (v != null) return { "transition-timing-function": v };
     },
-    { autocomplete: "timing:$timing" },
+    { autocomplete: "transition-timing:$timing" },
   ],
 ];

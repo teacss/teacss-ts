@@ -221,9 +221,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "transition", bare: true, prefixes: [], values: ["transition"] },
     { property: "transition-property", prefixes: ["transition-property", "property"], values: c.transitionPropertyValues },
     { property: "transition-behavior", prefixes: ["transition-behavior"], values: c.transitionBehaviorValues },
-    { property: "transition-timing-function", prefixes: ["transition-timing-function", "timing"], values: c.easingKeywords },
-    { property: "transition-duration", prefixes: ["transition-duration", "duration"], values: ["75", "100", "150", "200", "300", "500", "700", "1000"] },
-    { property: "transition-delay", prefixes: ["transition-delay", "delay"], values: ["75", "100", "150", "200", "300", "500", "700", "1000"] },
+    { property: "transition-timing-function", prefixes: ["transition-timing"], values: c.easingKeywords },
+    { property: "transition-duration", prefixes: ["transition-duration"], values: ["75", "100", "150", "200", "300", "500", "700", "1000"] },
+    { property: "transition-delay", prefixes: ["transition-delay"], values: ["75", "100", "150", "200", "300", "500", "700", "1000"] },
   ],
 
   animations: [

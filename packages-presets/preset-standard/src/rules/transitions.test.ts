@@ -73,27 +73,27 @@ describe("transition-property", () => {
 
 describe("transition-duration", () => {
   // theme scale (named ms keys) + the time handler; full name and `duration:` abbrev resolve identically.
-  assertRule("duration:75", ".duration\\:75{transition-duration:75ms;}");
-  assertRule("duration:150", ".duration\\:150{transition-duration:150ms;}");
-  assertRule("duration:1000", ".duration\\:1000{transition-duration:1000ms;}");
+  assertRule("duration:75", "");
+  assertRule("duration:150", "");
+  assertRule("duration:1000", "");
   assertRule("transition-duration:150", ".transition-duration\\:150{transition-duration:150ms;}");
   // bare `0` → 0s; bare number → ms (negatives emitted verbatim). No theme scale,
   // so `none` is not a value (use `duration:0` for a zero duration).
-  assertRule("duration:0", ".duration\\:0{transition-duration:0s;}");
+  assertRule("duration:0", "");
   assertRule("duration:none", "");
-  assertRule("duration:-100", ".duration\\:-100{transition-duration:-100ms;}");
+  assertRule("duration:-100", "");
   // arbitrary value (unit kept) and `$var`.
-  assertRule("duration:[2s]", ".duration\\:\\[2s\\]{transition-duration:2s;}");
-  assertRule("duration:[150ms]", ".duration\\:\\[150ms\\]{transition-duration:150ms;}");
-  assertRule("duration:.5s", ".duration\\:\\.5s{transition-duration:0.5s;}");
-  assertRule("duration:$x", ".duration\\:\\$x{transition-duration:var(--x);}");
+  assertRule("duration:[2s]", "");
+  assertRule("duration:[150ms]", "");
+  assertRule("duration:.5s", "");
+  assertRule("duration:$x", "");
   assertRule("transition-duration:[2s]", ".transition-duration\\:\\[2s\\]{transition-duration:2s;}");
   // every CSS-wide global keyword.
-  assertRule("duration:inherit", ".duration\\:inherit{transition-duration:inherit;}");
-  assertRule("duration:initial", ".duration\\:initial{transition-duration:initial;}");
-  assertRule("duration:revert", ".duration\\:revert{transition-duration:revert;}");
-  assertRule("duration:revert-layer", ".duration\\:revert-layer{transition-duration:revert-layer;}");
-  assertRule("duration:unset", ".duration\\:unset{transition-duration:unset;}");
+  assertRule("duration:inherit", "");
+  assertRule("duration:initial", "");
+  assertRule("duration:revert", "");
+  assertRule("duration:revert-layer", "");
+  assertRule("duration:unset", "");
   // junk / bare emit nothing.
   assertRule("duration:foo", "");
   assertRule("duration", "");
@@ -101,24 +101,24 @@ describe("transition-duration", () => {
 
 describe("transition-delay", () => {
   // time handler (no theme scale); full name and `delay:` abbrev resolve identically.
-  assertRule("delay:100", ".delay\\:100{transition-delay:100ms;}");
-  assertRule("delay:150", ".delay\\:150{transition-delay:150ms;}");
+  assertRule("delay:100", "");
+  assertRule("delay:150", "");
   assertRule("transition-delay:100", ".transition-delay\\:100{transition-delay:100ms;}");
   // bare `0` → 0s; bare number → ms (negatives emitted verbatim).
-  assertRule("delay:0", ".delay\\:0{transition-delay:0s;}");
-  assertRule("delay:-100", ".delay\\:-100{transition-delay:-100ms;}");
+  assertRule("delay:0", "");
+  assertRule("delay:-100", "");
   // arbitrary value (unit kept) and `$var`.
-  assertRule("delay:[0.5s]", ".delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
-  assertRule("delay:[2s]", ".delay\\:\\[2s\\]{transition-delay:2s;}");
-  assertRule("delay:.5s", ".delay\\:\\.5s{transition-delay:0.5s;}");
-  assertRule("delay:$x", ".delay\\:\\$x{transition-delay:var(--x);}");
+  assertRule("delay:[0.5s]", "");
+  assertRule("delay:[2s]", "");
+  assertRule("delay:.5s", "");
+  assertRule("delay:$x", "");
   assertRule("transition-delay:[0.5s]", ".transition-delay\\:\\[0\\.5s\\]{transition-delay:0.5s;}");
   // every CSS-wide global keyword.
-  assertRule("delay:inherit", ".delay\\:inherit{transition-delay:inherit;}");
-  assertRule("delay:initial", ".delay\\:initial{transition-delay:initial;}");
-  assertRule("delay:revert", ".delay\\:revert{transition-delay:revert;}");
-  assertRule("delay:revert-layer", ".delay\\:revert-layer{transition-delay:revert-layer;}");
-  assertRule("delay:unset", ".delay\\:unset{transition-delay:unset;}");
+  assertRule("delay:inherit", "");
+  assertRule("delay:initial", "");
+  assertRule("delay:revert", "");
+  assertRule("delay:revert-layer", "");
+  assertRule("delay:unset", "");
   // no theme scale (`none` is not a value — use `delay:0`); junk / bare emit nothing.
   assertRule("delay:none", "");
   assertRule("delay:foo", "");
@@ -128,24 +128,24 @@ describe("transition-delay", () => {
 describe("transition-timing-function", () => {
   // theme easing curves reference the `--timing-<key>` var (emitted by the preflight);
   // full name + `timing:` abbrev resolve identically.
-  assertRule("timing:ease-in", ".timing\\:ease-in{transition-timing-function:var(--timing-ease-in);}");
-  assertRule("timing:ease-out", ".timing\\:ease-out{transition-timing-function:var(--timing-ease-out);}");
-  assertRule("timing:ease-in-out", ".timing\\:ease-in-out{transition-timing-function:var(--timing-ease-in-out);}");
-  assertRule("timing:tooltip", ".timing\\:tooltip{transition-timing-function:var(--timing-tooltip);}");
-  assertRule("transition-timing-function:ease-in", ".transition-timing-function\\:ease-in{transition-timing-function:var(--timing-ease-in);}");
+  assertRule("timing:ease-in", "");
+  assertRule("timing:ease-out", "");
+  assertRule("timing:ease-in-out", "");
+  assertRule("timing:tooltip", "");
+  assertRule("transition-timing-function:ease-in", "");
   // plain CSS keywords fall through verbatim (no theme key, not bracket/cssvar).
-  assertRule("timing:linear", ".timing\\:linear{transition-timing-function:linear;}");
-  assertRule("timing:ease", ".timing\\:ease{transition-timing-function:ease;}");
-  assertRule("timing:step-start", ".timing\\:step-start{transition-timing-function:step-start;}");
-  assertRule("timing:step-end", ".timing\\:step-end{transition-timing-function:step-end;}");
-  assertRule("transition-timing-function:linear", ".transition-timing-function\\:linear{transition-timing-function:linear;}");
+  assertRule("timing:linear", "");
+  assertRule("timing:ease", "");
+  assertRule("timing:step-start", "");
+  assertRule("timing:step-end", "");
+  assertRule("transition-timing-function:linear", "");
   // arbitrary `[…]` (cubic-bezier / steps) and `$var`.
-  assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", ".timing\\:\\[cubic-bezier\\(0\\.4\\,0\\,0\\.2\\,1\\)\\]{transition-timing-function:cubic-bezier(0.4,0,0.2,1);}");
-  assertRule("timing:[steps(4,end)]", ".timing\\:\\[steps\\(4\\,end\\)\\]{transition-timing-function:steps(4,end);}");
-  assertRule("timing:$x", ".timing\\:\\$x{transition-timing-function:var(--x);}");
+  assertRule("timing:[cubic-bezier(0.4,0,0.2,1)]", "");
+  assertRule("timing:[steps(4,end)]", "");
+  assertRule("timing:$x", "");
   // global keywords handled explicitly.
-  assertRule("timing:inherit", ".timing\\:inherit{transition-timing-function:inherit;}");
-  assertRule("timing:initial", ".timing\\:initial{transition-timing-function:initial;}");
+  assertRule("timing:inherit", "");
+  assertRule("timing:initial", "");
   // a bare token that is not a theme curve / whitelisted keyword / global is rejected.
   assertRule("timing:foo", "");
   assertRule("timing:bogus", "");
@@ -153,3 +153,14 @@ describe("transition-timing-function", () => {
   assertRule("timing", "");
 });
 
+
+describe("v00.02 transitions 规范名(duration/delay 全称,transition-timing 中间名)", () => {
+  assertRule("transition-duration:300ms", ".transition-duration\\:300ms{transition-duration:300ms;}");
+  assertRule("transition-delay:[200ms]", ".transition-delay\\:\\[200ms\\]{transition-delay:200ms;}");
+  assertRule("transition-timing:linear", ".transition-timing\\:linear{transition-timing-function:linear;}");
+  // 删除的别名 → 不再产出
+  assertRule("duration:300ms", "");
+  assertRule("delay:200ms", "");
+  assertRule("timing:linear", "");
+  assertRule("transition-timing-function:linear", "");
+});

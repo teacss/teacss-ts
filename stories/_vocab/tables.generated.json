@@ -27528,59 +27528,31 @@
     ],
     "transition-timing-function": [
       {
-        "class": "transition-timing-function:linear",
+        "class": "transition-timing:linear",
         "css": "transition-timing-function:linear;"
       },
       {
-        "class": "transition-timing-function:ease",
+        "class": "transition-timing:ease",
         "css": "transition-timing-function:ease;"
       },
       {
-        "class": "transition-timing-function:ease-in",
+        "class": "transition-timing:ease-in",
         "css": "transition-timing-function:var(--timing-ease-in);"
       },
       {
-        "class": "transition-timing-function:ease-out",
+        "class": "transition-timing:ease-out",
         "css": "transition-timing-function:var(--timing-ease-out);"
       },
       {
-        "class": "transition-timing-function:ease-in-out",
+        "class": "transition-timing:ease-in-out",
         "css": "transition-timing-function:var(--timing-ease-in-out);"
       },
       {
-        "class": "transition-timing-function:step-start",
+        "class": "transition-timing:step-start",
         "css": "transition-timing-function:step-start;"
       },
       {
-        "class": "transition-timing-function:step-end",
-        "css": "transition-timing-function:step-end;"
-      },
-      {
-        "class": "timing:linear",
-        "css": "transition-timing-function:linear;"
-      },
-      {
-        "class": "timing:ease",
-        "css": "transition-timing-function:ease;"
-      },
-      {
-        "class": "timing:ease-in",
-        "css": "transition-timing-function:var(--timing-ease-in);"
-      },
-      {
-        "class": "timing:ease-out",
-        "css": "transition-timing-function:var(--timing-ease-out);"
-      },
-      {
-        "class": "timing:ease-in-out",
-        "css": "transition-timing-function:var(--timing-ease-in-out);"
-      },
-      {
-        "class": "timing:step-start",
-        "css": "transition-timing-function:step-start;"
-      },
-      {
-        "class": "timing:step-end",
+        "class": "transition-timing:step-end",
         "css": "transition-timing-function:step-end;"
       }
     ],
@@ -27616,38 +27588,6 @@
       {
         "class": "transition-duration:1000",
         "css": "transition-duration:1000ms;"
-      },
-      {
-        "class": "duration:75",
-        "css": "transition-duration:75ms;"
-      },
-      {
-        "class": "duration:100",
-        "css": "transition-duration:100ms;"
-      },
-      {
-        "class": "duration:150",
-        "css": "transition-duration:150ms;"
-      },
-      {
-        "class": "duration:200",
-        "css": "transition-duration:200ms;"
-      },
-      {
-        "class": "duration:300",
-        "css": "transition-duration:300ms;"
-      },
-      {
-        "class": "duration:500",
-        "css": "transition-duration:500ms;"
-      },
-      {
-        "class": "duration:700",
-        "css": "transition-duration:700ms;"
-      },
-      {
-        "class": "duration:1000",
-        "css": "transition-duration:1000ms;"
       }
     ],
     "transition-delay": [
@@ -27681,38 +27621,6 @@
       },
       {
         "class": "transition-delay:1000",
-        "css": "transition-delay:1000ms;"
-      },
-      {
-        "class": "delay:75",
-        "css": "transition-delay:75ms;"
-      },
-      {
-        "class": "delay:100",
-        "css": "transition-delay:100ms;"
-      },
-      {
-        "class": "delay:150",
-        "css": "transition-delay:150ms;"
-      },
-      {
-        "class": "delay:200",
-        "css": "transition-delay:200ms;"
-      },
-      {
-        "class": "delay:300",
-        "css": "transition-delay:300ms;"
-      },
-      {
-        "class": "delay:500",
-        "css": "transition-delay:500ms;"
-      },
-      {
-        "class": "delay:700",
-        "css": "transition-delay:700ms;"
-      },
-      {
-        "class": "delay:1000",
         "css": "transition-delay:1000ms;"
       }
     ]
