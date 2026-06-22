@@ -493,7 +493,7 @@
 | `bg-blend:multiply` … | `background-blend-mode: <值>` | W3C `<blend-mode>` 全 16 种(normal/multiply/screen/overlay/darken/lighten/color-dodge/color-burn/hard-light/soft-light/difference/exclusion/hue/saturation/color/luminosity);`[…]`/`$var`/全局走兜底 |
 | `bg-size:cover` / `contain` / `auto` / `full` / `50%` / `[…]` | `background-size: <值>` | W3C `cover`/`contain`/`<length-percentage>`/`auto`(单/双值);`full`→`100%`;`[…]`/`$var`/全局走兜底 |
 
-`bg:` 是重载前缀,**只分派格式明确的值**:位置关键字(`bg:center`)与带单位的 `<length-percentage>`(`bg:50%`/`bg:10px`)→ `background-position`;调色板/命名/hex/`current` 颜色 → `background-color`(类比 `text:`)。**格式无法判定类型的值一律不处理** —— 全局关键字(`bg:inherit`)、css 变量(`bg:$x`)、任意值(`bg:[…]`)都无输出,必须写显式的 `bg-color:` / `bg-position:`。这是重载前缀的通用原则,详见 [v00](../proposals/v00-atomic-language.md)。`bg:<color>` 背景色见 [Colors](#colors)。
+`bg:` 是重载前缀,**只分派格式明确的值**:位置关键字(`bg:center`)与带单位的 `<length-percentage>`(`bg:50%`/`bg:10px`)→ `background-position`;调色板/命名/hex/`current` 颜色 → `background-color`(类比 `text:`)。**格式无法判定类型的值一律不处理** —— 全局关键字(`bg:inherit`)、css 变量(`bg:$x`)、任意值(`bg:[…]`)都无输出,必须写显式的 `bg-color:` / `bg-position:`。这是重载前缀的通用原则,详见 [v00](../proposals/v00-teacss.md)。`bg:<color>` 背景色见 [Colors](#colors)。
 
 ### 背景渐变
 

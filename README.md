@@ -30,7 +30,7 @@ For AI agents:
 - Read [docs/knowledge/index.md](./docs/knowledge/index.md), then [docs/memory/index.md](./docs/memory/index.md).
 - Read [skills/llms.md](./skills/llms.md) for the compact TeaCSS contract.
 - Use [skills/teacss/SKILL.md](./skills/teacss/SKILL.md) when the agent runtime supports skills.
-- Check [docs/specs/index.md](./docs/specs/index.md) before changing syntax, CLI behavior, or package-facing contracts.
+- Check [docs/proposals/v00-teacss.md](./docs/proposals/v00-teacss.md) — the consolidated implemented-feature record — before changing syntax, CLI behavior, or package-facing contracts.
 
 ## Package Role
 
@@ -127,8 +127,8 @@ bun run release -- patch --first-release
 | `docs/knowledge/usage.md` | Practical implemented syntax guide. |
 | `docs/knowledge/vocabulary.md` | Detailed standard preset vocabulary reference. |
 | `docs/knowledge/vocabulary-coverage.md` | Standard preset coverage tracking. |
-| `docs/proposals/` | Language proposals, direction, and tradeoffs. |
-| `docs/specs/` | Executable behavior contracts and acceptance criteria. |
+| `docs/proposals/` | Language proposals, direction, tradeoffs, and the consolidated implemented-feature record. |
+| `docs/specs/` | Executable behavior contracts and acceptance criteria for future behavior. |
 | `docs/knowledge/` | Background, architecture notes, design rationale, and reusable project knowledge. |
 | `docs/knowledge/catalogs/` | Primers for the shared third-party dependencies in the workspace `catalog`. |
 | `docs/memory/` | Short durable project rules future agents should remember. |

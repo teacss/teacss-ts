@@ -1,6 +1,6 @@
 # Authoring a Rules Gallery Page
 
-How to add Storybook gallery pages when a new rule category (or property) lands. The gallery is a **demo + generated per-property reference tables** per category — see specs [`v03.1`](../specs/v03.1-rules-storybook-gallery.md) (demos), [`v04.1`](../specs/v04.1-vocabulary-reference-docs.md) (generated tables), and [`v06.1`](../specs/v06.1-property-page-split.md) (per-property page split, current model).
+How to add Storybook gallery pages when a new rule category (or property) lands. The gallery is a **demo + generated per-property reference tables** per category — see the "文档画廊" section of [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md) for the model (demos, generated tables, per-property page split).
 
 ## Layout
 
