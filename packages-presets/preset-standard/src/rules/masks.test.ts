@@ -40,12 +40,14 @@ describe("mask-repeat", () => {
   // W3C literal `repeat | repeat-x | repeat-y | space | round | no-repeat` + repeatMap abbrevs
   assertRule("mask-repeat:repeat", ".mask-repeat\\:repeat{mask-repeat:repeat;}");
   assertRule("mask-repeat:repeat-x", ".mask-repeat\\:repeat-x{mask-repeat:repeat-x;}");
+  assertRule("mask-repeat:repeat-y", ".mask-repeat\\:repeat-y{mask-repeat:repeat-y;}");
   assertRule("mask-repeat:no-repeat", ".mask-repeat\\:no-repeat{mask-repeat:no-repeat;}");
   assertRule("mask-repeat:space", ".mask-repeat\\:space{mask-repeat:space;}");
   assertRule("mask-repeat:round", ".mask-repeat\\:round{mask-repeat:round;}");
   assertRule("mask-repeat:x", ".mask-repeat\\:x{mask-repeat:repeat-x;}");
   assertRule("mask-repeat:none", ".mask-repeat\\:none{mask-repeat:no-repeat;}");
   assertRule("mask-repeat:[repeat_space]", ".mask-repeat\\:\\[repeat_space\\]{mask-repeat:repeat space;}");
+  assertRule("mask-repeat:$x", ".mask-repeat\\:\\$x{mask-repeat:var(--x);}");
   assertRule("mask-repeat:inherit", ".mask-repeat\\:inherit{mask-repeat:inherit;}");
 });
 

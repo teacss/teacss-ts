@@ -11,16 +11,11 @@ describe("text-align (text-align)", () => {
   assertRule("text-align:end", ".text-align\\:end{text-align:end;}");
   assertRule("text-align:match-parent", ".text-align\\:match-parent{text-align:match-parent;}"); // W3C
   assertRule("text-align:justify-all", ".text-align\\:justify-all{text-align:justify-all;}"); // CSS Text L4
-  // abbrev `text:` — every value (text: is overloaded — color is the last fallback)
+  // `text:` no longer dispatches alignment (v00.01) → emits nothing for align values
   assertRule("text:left", "");
   assertRule("text:center", "");
-  assertRule("text:right", "");
-  assertRule("text:justify", "");
-  assertRule("text:start", "");
-  assertRule("text:end", "");
-  assertRule("text:match-parent", "");
-  assertRule("text:justify-all", "");
   // globals / arbitrary / css-var via the full prefix
+  assertRule("text-align:[center]", ".text-align\\:\\[center\\]{text-align:center;}");
   assertRule("text-align:$x", ".text-align\\:\\$x{text-align:var(--x);}");
   assertRule("text-align:inherit", ".text-align\\:inherit{text-align:inherit;}");
   assertRule("text-align:initial", ".text-align\\:initial{text-align:initial;}");
@@ -38,14 +33,9 @@ describe("text-transform (text-transform)", () => {
   assertRule("text-transform:normalcase", ".text-transform\\:normalcase{text-transform:none;}");
   assertRule("text-transform:full-width", ".text-transform\\:full-width{text-transform:full-width;}");
   assertRule("text-transform:full-size-kana", ".text-transform\\:full-size-kana{text-transform:full-size-kana;}");
-  // abbrev `text:` — every value
-  assertRule("text:none", "");
+  // `text:` no longer dispatches transform (v00.01) → emits nothing for transform values
   assertRule("text:uppercase", "");
-  assertRule("text:lowercase", "");
-  assertRule("text:capitalize", "");
   assertRule("text:normalcase", "");
-  assertRule("text:full-width", "");
-  assertRule("text:full-size-kana", "");
   // combination + globals / arbitrary / css-var via the full prefix
   assertRule("text-transform:[uppercase_full-width]", ".text-transform\\:\\[uppercase_full-width\\]{text-transform:uppercase full-width;}");
   assertRule("text-transform:$x", ".text-transform\\:\\$x{text-transform:var(--x);}");
@@ -60,13 +50,11 @@ describe("text-wrap (text-wrap)", () => {
   assertRule("text-wrap:balance", ".text-wrap\\:balance{text-wrap:balance;}");
   assertRule("text-wrap:pretty", ".text-wrap\\:pretty{text-wrap:pretty;}");
   assertRule("text-wrap:stable", ".text-wrap\\:stable{text-wrap:stable;}");
-  // abbrev `text:` — every value
+  // `text:` no longer dispatches wrap (v00.01) → emits nothing for wrap values
   assertRule("text:wrap", "");
-  assertRule("text:nowrap", "");
   assertRule("text:balance", "");
-  assertRule("text:pretty", "");
-  assertRule("text:stable", "");
   // globals / arbitrary / css-var via the full prefix
+  assertRule("text-wrap:[balance]", ".text-wrap\\:\\[balance\\]{text-wrap:balance;}");
   assertRule("text-wrap:$x", ".text-wrap\\:\\$x{text-wrap:var(--x);}");
   assertRule("text-wrap:inherit", ".text-wrap\\:inherit{text-wrap:inherit;}");
   assertRule("text-wrap:unset", ".text-wrap\\:unset{text-wrap:unset;}");
@@ -77,9 +65,8 @@ describe("text-overflow (text-overflow)", () => {
   assertRule("text-overflow:clip", ".text-overflow\\:clip{text-overflow:clip;}");
   assertRule("text-overflow:ellipsis", ".text-overflow\\:ellipsis{text-overflow:ellipsis;}");
   assertRule("text-overflow:truncate", ".text-overflow\\:truncate{text-overflow:ellipsis;}");
-  // abbrev `text:`
+  // `text:` no longer dispatches overflow (v00.01) → emits nothing
   assertRule("text:clip", "");
-  assertRule("text:ellipsis", "");
   assertRule("text:truncate", "");
   // <string> / globals / css-var via the full prefix
   assertRule("text-overflow:$x", ".text-overflow\\:\\$x{text-overflow:var(--x);}");
@@ -94,11 +81,11 @@ describe("text-orientation (text-orientation)", () => {
   assertRule("text-orientation:sideways", ".text-orientation\\:sideways{text-orientation:sideways;}");
   assertRule("text-orientation:sideways-right", ".text-orientation\\:sideways-right{text-orientation:sideways-right;}");
   assertRule("text-orientation:use-glyph-orientation", ".text-orientation\\:use-glyph-orientation{text-orientation:use-glyph-orientation;}");
-  // abbrev `text:`
+  // `text:` no longer dispatches orientation (v00.01) → emits nothing
   assertRule("text:mixed", "");
   assertRule("text:upright", "");
-  assertRule("text:sideways", "");
   // globals / arbitrary / css-var via the full prefix
+  assertRule("text-orientation:[upright]", ".text-orientation\\:\\[upright\\]{text-orientation:upright;}");
   assertRule("text-orientation:$x", ".text-orientation\\:\\$x{text-orientation:var(--x);}");
   assertRule("text-orientation:inherit", ".text-orientation\\:inherit{text-orientation:inherit;}");
   assertRule("text-orientation:unset", ".text-orientation\\:unset{text-orientation:unset;}");
@@ -112,15 +99,15 @@ describe("text-color (text-color)", () => {
   assertRule("text-color:[#abc]", ".text-color\\:\\[\\#abc\\]{color:#abc;}");
   assertRule("text-color:$x", ".text-color\\:\\$x{color:var(--x);}");
   assertRule("text-color:blue-09/50", ".text-color\\:blue-09\\/50{color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
-  // `text:` (overloaded with text-align etc.) takes only format-unambiguous colors
-  assertRule("text:red", "");
+  // `text:` color overload removed (v00.01) → emits nothing for any color form
+  // (palette / opacity-modifier shown); use the explicit `text-color:` / `text-align:`.
   assertRule("text:red-09", "");
-  assertRule("text:current", "");
   assertRule("text:blue-09/50", "");
-  // ambiguous (align vs color) → nothing; use the explicit text-color: / text-align:
-  assertRule("text:[#abc]", "");
-  assertRule("text:$x", "");
-  assertRule("text:inherit", "");
+});
+
+describe("text-truncate (single-line ellipsis helper)", () => {
+  // static utility: overflow:hidden + text-overflow:ellipsis + white-space:nowrap
+  assertRule("text-truncate", ".text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}");
 });
 
 describe("text-indent", () => {
@@ -137,88 +124,62 @@ describe("text-indent", () => {
 });
 
 describe("text-decoration-line (text-decoration-line / decoration-line)", () => {
-  // every W3C value × all three prefixes; `strikeline`→`line-through`
-  assertRule("text-decoration-line:underline", "");
-  assertRule("text-decoration-line:overline", "");
-  assertRule("text-decoration-line:strikeline", "");
-  assertRule("text-decoration-line:blink", ""); // W3C (deprecated)
-  assertRule("text-decoration-line:none", "");
+  // every W3C value via the `decoration-line:` abbrev; `strikeline`→`line-through`
   assertRule("decoration-line:underline", ".decoration-line\\:underline{text-decoration-line:underline;}");
   assertRule("decoration-line:overline", ".decoration-line\\:overline{text-decoration-line:overline;}");
   assertRule("decoration-line:strikeline", ".decoration-line\\:strikeline{text-decoration-line:line-through;}");
   assertRule("decoration-line:blink", ".decoration-line\\:blink{text-decoration-line:blink;}");
   assertRule("decoration-line:none", ".decoration-line\\:none{text-decoration-line:none;}");
-  assertRule("decoration:underline", "");
-  assertRule("decoration:overline", "");
-  assertRule("decoration:strikeline", "");
-  assertRule("decoration:blink", "");
-  assertRule("decoration:none", "");
-  // arbitrary / $var / global (full + abbrev dynamic fallback)
-  assertRule("text-decoration-line:[underline]", "");
-  assertRule("text-decoration-line:$x", "");
-  assertRule("text-decoration-line:inherit", "");
+  // arbitrary / $var / global via the `decoration-line:` dynamic fallback
   assertRule("decoration-line:[underline]", ".decoration-line\\:\\[underline\\]{text-decoration-line:underline;}");
+  assertRule("decoration-line:$x", ".decoration-line\\:\\$x{text-decoration-line:var(--x);}");
   assertRule("decoration-line:inherit", ".decoration-line\\:inherit{text-decoration-line:inherit;}");
+  // full `text-decoration-line:` and family `decoration:` prefixes removed (v00.01) → nothing
+  assertRule("text-decoration-line:underline", "");
+  assertRule("decoration:underline", "");
 });
 
 describe("text-decoration-style (text-decoration-style / decoration-style)", () => {
-  // every W3C value × all three prefixes
-  assertRule("text-decoration-style:solid", "");
-  assertRule("text-decoration-style:double", "");
-  assertRule("text-decoration-style:dotted", "");
-  assertRule("text-decoration-style:dashed", "");
-  assertRule("text-decoration-style:wavy", "");
+  // every W3C value via the `decoration-style:` abbrev
   assertRule("decoration-style:solid", ".decoration-style\\:solid{text-decoration-style:solid;}");
   assertRule("decoration-style:double", ".decoration-style\\:double{text-decoration-style:double;}");
   assertRule("decoration-style:dotted", ".decoration-style\\:dotted{text-decoration-style:dotted;}");
   assertRule("decoration-style:dashed", ".decoration-style\\:dashed{text-decoration-style:dashed;}");
   assertRule("decoration-style:wavy", ".decoration-style\\:wavy{text-decoration-style:wavy;}");
-  assertRule("decoration:solid", "");
-  assertRule("decoration:double", "");
-  assertRule("decoration:dotted", "");
-  assertRule("decoration:dashed", "");
-  assertRule("decoration:wavy", "");
-  // arbitrary / $var / global
-  assertRule("text-decoration-style:[wavy]", "");
-  assertRule("text-decoration-style:$x", "");
-  assertRule("text-decoration-style:inherit", "");
+  // arbitrary / $var / global via the `decoration-style:` dynamic fallback
+  assertRule("decoration-style:[wavy]", ".decoration-style\\:\\[wavy\\]{text-decoration-style:wavy;}");
+  assertRule("decoration-style:$x", ".decoration-style\\:\\$x{text-decoration-style:var(--x);}");
   assertRule("decoration-style:inherit", ".decoration-style\\:inherit{text-decoration-style:inherit;}");
+  // full `text-decoration-style:` and family `decoration:` prefixes removed (v00.01) → nothing
+  assertRule("text-decoration-style:solid", "");
+  assertRule("decoration:solid", "");
 });
 
 describe("text-decoration-color (text-decoration-color / decoration-color)", () => {
-  // full color grammar (colorHandler) × all three prefixes
-  assertRule("text-decoration-color:red-09", "");
-  assertRule("text-decoration-color:current", "");
-  assertRule("text-decoration-color:[#abc]", "");
-  assertRule("text-decoration-color:$x", "");
+  // full color grammar (colorHandler) via the `decoration-color:` abbrev
   assertRule("decoration-color:red-09", ".decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
   assertRule("decoration-color:current", ".decoration-color\\:current{text-decoration-color:currentColor;}");
   assertRule("decoration-color:[#abc]", ".decoration-color\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
-  // overloaded `decoration:` takes only format-unambiguous colors; ambiguous → nothing (use decoration-color:)
+  assertRule("decoration-color:$x", ".decoration-color\\:\\$x{text-decoration-color:var(--x);}");
+  assertRule("decoration-color:red-09/50", ".decoration-color\\:red-09\\/50{text-decoration-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  // full `text-decoration-color:` and family `decoration:` prefixes removed (v00.01) → nothing
+  assertRule("text-decoration-color:red-09", "");
   assertRule("decoration:red-09", "");
-  assertRule("decoration:[#abc]", "");
-  assertRule("decoration:$x", "");
-  assertRule("decoration:inherit", "");
 });
 
 describe("text-decoration-thickness (decoration-thickness / text-decoration-thickness)", () => {
-  // keywords: auto / from-font — via `decoration:` (family abbrev), `decoration-thickness:`, full prefix
-  assertRule("decoration:auto", "");
-  assertRule("decoration:from-font", "");
+  // keywords: auto / from-font via the `decoration-thickness:` abbrev
   assertRule("decoration-thickness:auto", ".decoration-thickness\\:auto{text-decoration-thickness:auto;}");
   assertRule("decoration-thickness:from-font", ".decoration-thickness\\:from-font{text-decoration-thickness:from-font;}");
-  assertRule("text-decoration-thickness:auto", "");
-  assertRule("text-decoration-thickness:from-font", "");
-  // <length> (bare → px) / <percentage> / arbitrary — both prefixes
+  // <length> (bare → px) / <percentage> / arbitrary / $var / global via the `decoration-thickness:` abbrev
   assertRule("decoration-thickness:2", ".decoration-thickness\\:2{text-decoration-thickness:2px;}");
   assertRule("decoration-thickness:50%", ".decoration-thickness\\:50\\%{text-decoration-thickness:50%;}");
   assertRule("decoration-thickness:[3px]", ".decoration-thickness\\:\\[3px\\]{text-decoration-thickness:3px;}");
-  assertRule("text-decoration-thickness:2", "");
-  assertRule("text-decoration-thickness:50%", "");
-  assertRule("text-decoration-thickness:[3px]", "");
-  // $var / globals
-  assertRule("text-decoration-thickness:$x", "");
-  assertRule("text-decoration-thickness:inherit", "");
+  assertRule("decoration-thickness:$x", ".decoration-thickness\\:\\$x{text-decoration-thickness:var(--x);}");
+  assertRule("decoration-thickness:inherit", ".decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
+  // full `text-decoration-thickness:` and family `decoration:` prefixes removed (v00.01) → nothing
+  assertRule("text-decoration-thickness:auto", "");
+  assertRule("decoration:auto", "");
 });
 
 describe("text-underline-offset (text-underline-offset / underline-offset)", () => {
@@ -229,12 +190,9 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("underline-offset:[3px]", ".underline-offset\\:\\[3px\\]{text-underline-offset:3px;}");
   assertRule("underline-offset:$x", ".underline-offset\\:\\$x{text-underline-offset:var(--x);}");
   assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
+  // full `text-underline-offset:` prefix not provided (use `underline-offset:`) → nothing
   assertRule("text-underline-offset:auto", "");
   assertRule("text-underline-offset:2", "");
-  assertRule("text-underline-offset:50%", "");
-  assertRule("text-underline-offset:[3px]", "");
-  assertRule("text-underline-offset:$x", "");
-  assertRule("text-underline-offset:inherit", "");
 });
 
 describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {

@@ -178,26 +178,10 @@ describe("scrollbar", () => {
 });
 
 describe("scrollbar: overload removed (v00.01) — every value now emits nothing", () => {
-  // former width-keyword dispatch → use scrollbar-width:
-  assertRule("scrollbar:auto", "");
-  assertRule("scrollbar:thin", "");
-  assertRule("scrollbar:none", "");
-  // former color dispatch (hex / palette / fn / current / named / opacity) → use scrollbar-color:
-  assertRule("scrollbar:#abc", "");
-  assertRule("scrollbar:red-09", "");
-  assertRule("scrollbar:rgb(0,0,0)", "");
-  assertRule("scrollbar:current", "");
-  assertRule("scrollbar:red-09/50", "");
-  assertRule("scrollbar:red", "");
-  assertRule("scrollbar:rebeccapurple", "");
-  assertRule("scrollbar:transparent", "");
-  assertRule("scrollbar:red/50", "");
-  // already-nothing forms stay nothing
-  assertRule("scrollbar:stable", "");
-  assertRule("scrollbar:foobar", "");
-  assertRule("scrollbar:$x", "");
-  assertRule("scrollbar:[#abc]", "");
-  assertRule("scrollbar:inherit", "");
+  // The `scrollbar:` prefix is removed, so it emits nothing for ANY value — one rep per
+  // former dispatch category. Set width via `scrollbar-width:`, thumb color via `scrollbar-color:`.
+  assertRule("scrollbar:thin", ""); // former width-keyword dispatch
+  assertRule("scrollbar:red-09", ""); // former color dispatch
 });
 
 describe("W3C: scrollbar global keywords", () => {
@@ -220,9 +204,10 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline-axis:block", ".scroll-timeline-axis\\:block{scroll-timeline-axis:block;}");
   assertRule("view-timeline-axis:inline", ".view-timeline-axis\\:inline{view-timeline-axis:inline;}");
   assertRule("scroll-timeline-axis:foo", "");
-  // view-timeline-inset — auto + length pairs via [].
+  // view-timeline-inset — auto + length pairs via [] + $var fallback.
   assertRule("view-timeline-inset:auto", ".view-timeline-inset\\:auto{view-timeline-inset:auto;}");
   assertRule("view-timeline-inset:[10px_20px]", ".view-timeline-inset\\:\\[10px_20px\\]{view-timeline-inset:10px 20px;}");
+  assertRule("view-timeline-inset:$x", ".view-timeline-inset\\:\\$x{view-timeline-inset:var(--x);}");
   // shorthands — dashed-ident passthrough.
   assertRule("scroll-timeline:--t", ".scroll-timeline\\:--t{scroll-timeline:--t;}");
   assertRule("view-timeline:--v", ".view-timeline\\:--v{view-timeline:--v;}");

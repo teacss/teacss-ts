@@ -12,6 +12,8 @@ describe("aspect-ratio", () => {
   // full `aspect-ratio:` name (alongside the `aspect:` shorthand)
   assertRule("aspect-ratio:16/9", ".aspect-ratio\\:16\\/9{aspect-ratio:16/9;}");
   assertRule("aspect-ratio:square", ".aspect-ratio\\:square{aspect-ratio:1/1;}");
+  assertRule("aspect-ratio:video", ".aspect-ratio\\:video{aspect-ratio:16/9;}");
+  assertRule("aspect-ratio:$x", ".aspect-ratio\\:\\$x{aspect-ratio:var(--x);}");
   // single-number ratio, both (auto + ratio), css-var
   assertRule("aspect:1.5", "");
   assertRule("aspect:[auto_16/9]", "");
@@ -112,15 +114,11 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
 });
 
 describe("box-decoration-break", () => {
+  // neither the full CSS name `box-decoration-break:` nor the old `box:` shorthand
+  // is a prefix — only `box-decoration:` is (see the v00.02 block). Both removed
+  // forms emit nothing for any value.
   assertRule("box-decoration-break:slice", "");
-  assertRule("box-decoration-break:clone", "");
-  // `box:` shorthand
   assertRule("box:slice", "");
-  assertRule("box:clone", "");
-  // global keyword
-  assertRule("box-decoration-break:inherit", "");
-  // invalid → no output
-  assertRule("box-decoration-break:foo", "");
 });
 
 describe("box-sizing", () => {
@@ -158,11 +156,9 @@ describe("display", () => {
   assertRule("display:[grid]", ".display\\:\\[grid\\]{display:grid;}");
   // invalid → no output
   assertRule("display:foo", "");
-  // `d:` shorthand
+  // `d:` shorthand removed — the prefix is gone, so any value emits nothing.
   assertRule("d:flex", "");
-  assertRule("d:grid", "");
   assertRule("d:hidden", "");
-  assertRule("d:inherit", "");
   // bare single-value mode — every non-global display value (`hidden`→none; `none` excluded)
   for (const v of displayValues.filter((x) => x !== "none" && !(globalKeywords as readonly string[]).includes(x))) {
     assertRule(v, `.${v}{display:${v === "hidden" ? "none" : v};}`);
@@ -205,9 +201,8 @@ describe("isolation", () => {
   assertRule("isolation:auto", ".isolation\\:auto{isolation:auto;}");
   assertRule("isolation:inherit", ".isolation\\:inherit{isolation:inherit;}");
   assertRule("isolation:foo", "");
-  // `iso:` shorthand
+  // `iso:` shorthand removed — the prefix is gone, so any value emits nothing.
   assertRule("iso:isolate", "");
-  assertRule("iso:auto", "");
 });
 
 describe("object-fit / object-position (no `object:` overload — v00.01)", () => {
@@ -243,24 +238,10 @@ describe("object-fit / object-position (no `object:` overload — v00.01)", () =
   assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
   assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
 
-  // `object:` overload removed — every previously-dispatched value now emits nothing
-  assertRule("object:contain", "");
+  // `object:` overload removed (v00.01) — the prefix is gone, so ANY value emits
+  // nothing. One former-fit value + one former-position value suffice.
   assertRule("object:cover", "");
-  assertRule("object:fill", "");
-  assertRule("object:none", "");
-  assertRule("object:scale-down", "");
-  assertRule("object:top", "");
-  assertRule("object:bottom", "");
-  assertRule("object:left", "");
-  assertRule("object:right", "");
-  assertRule("object:center", "");
   assertRule("object:top-left", "");
-  assertRule("object:top-right", "");
-  assertRule("object:bottom-left", "");
-  assertRule("object:bottom-right", "");
-  assertRule("object:[50%_50%]", "");
-  assertRule("object:$x", "");
-  assertRule("object:inherit", "");
 });
 
 describe("overflow", () => {
@@ -301,28 +282,29 @@ describe("position", () => {
 });
 
 describe("visibility", () => {
+  // full CSS name `visibility:` is NOT a prefix (collides with the `:visible`-style
+  // tokens); the canonical prefix is `vis:`. The removed full name emits nothing.
   assertRule("visibility:visible", "");
-  assertRule("visibility:hidden", "");
-  assertRule("visibility:collapse", "");
-  assertRule("visibility:inherit", "");
   // `vis:` shorthand
+  assertRule("vis:visible", ".vis\\:visible{visibility:visible;}");
   assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");
   assertRule("vis:collapse", ".vis\\:collapse{visibility:collapse;}");
-  assertRule("visibility:foo", "");
+  // `vis:` static enum carries the global keywords; there is no `[…]`/`$var` fallback.
+  assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
+  assertRule("vis:$x", "");
+  assertRule("vis:foo", "");
 });
 
 describe("z-index", () => {
+  // full CSS name `z-index:` is NOT a prefix; the canonical prefix is `z:`. The
+  // removed full name emits nothing for any value (number, keyword, …).
   assertRule("z-index:10", "");
-  assertRule("z:100", ".z\\:100{z-index:100;}");
   assertRule("z-index:auto", "");
-  // bare arbitrary integers (incl. negative) — no brackets needed
-  assertRule("z-index:7", "");
-  assertRule("z-index:-5", "");
-  // arbitrary / css-var / global keyword
-  assertRule("z-index:[5]", "");
+  // `z:` — bare integers (incl. negative), css-var, global keyword.
+  assertRule("z:100", ".z\\:100{z-index:100;}");
+  assertRule("z:-5", ".z\\:-5{z-index:-5;}");
   assertRule("z:$x", ".z\\:\\$x{z-index:var(--x);}");
-  assertRule("z-index:inherit", "");
-  assertRule("z-index:foo", "");
+  assertRule("z:inherit", ".z\\:inherit{z-index:inherit;}");
 });
 
 describe("container-type / container-name (container-query definition)", () => {

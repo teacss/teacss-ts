@@ -59,6 +59,7 @@ describe("stroke (paint only — no width overload, v00.01)", () => {
 
 describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () => {
   assertRule("stroke-width:2", ".stroke-width\\:2{stroke-width:2;}");
+  assertRule("stroke-width:1/2", ".stroke-width\\:1\\/2{stroke-width:50%;}"); // fraction → %
   assertRule("stroke-width:[2px]", ".stroke-width\\:\\[2px\\]{stroke-width:2px;}");
   assertRule("stroke-width:$x", ".stroke-width\\:\\$x{stroke-width:var(--x);}");
   assertRule("stroke-color:red-09", ".stroke-color\\:red-09{stroke:var(--color-red-09);}");
@@ -73,9 +74,10 @@ describe("stroke-dasharray / stroke-dashoffset (standard names)", () => {
   assertRule("stroke-dasharray:none", ".stroke-dasharray\\:none{stroke-dasharray:none;}");
   assertRule("stroke-dasharray:[4_2]", ".stroke-dasharray\\:\\[4_2\\]{stroke-dasharray:4 2;}");
   assertRule("stroke-dasharray:$x", ".stroke-dasharray\\:\\$x{stroke-dasharray:var(--x);}");
-  // stroke-dashoffset: length / number / arbitrary
+  // stroke-dashoffset: length / number / arbitrary / $var
   assertRule("stroke-dashoffset:2", ".stroke-dashoffset\\:2{stroke-dashoffset:2px;}");
   assertRule("stroke-dashoffset:[2px]", ".stroke-dashoffset\\:\\[2px\\]{stroke-dashoffset:2px;}");
+  assertRule("stroke-dashoffset:$x", ".stroke-dashoffset\\:\\$x{stroke-dashoffset:var(--x);}");
   // non-standard abbrevs removed
   assertRule("stroke-array:4", "");
   assertRule("stroke-offset:2", "");
@@ -137,8 +139,7 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
 });
 
 describe("v00.02: 裸 fill/stroke 删除(改名为 fill-color/stroke-color)", () => {
+  // bare `fill:` / `stroke:` prefixes removed → emit nothing for any value (one per removed prefix)
   assertRule("fill:red-09", "");
-  assertRule("fill:none", "");
   assertRule("stroke:red-09", "");
-  assertRule("stroke:none", "");
 });

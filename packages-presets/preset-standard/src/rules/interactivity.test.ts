@@ -34,90 +34,35 @@ describe("appearance", () => {
 describe("accent-color", () => {
   // palette name-NN -> var(--color-name-NN)
   assertRule("accent-color:blue-09", ".accent-color\\:blue-09{accent-color:var(--color-blue-09);}");
-  // `accent:` shorthand, same handler
+  // `accent:` shorthand is not provided → emits nothing for any value (palette / opacity shown)
   assertRule("accent:blue-09", "");
-  // CSS keyword `auto` passes through raw
-  assertRule("accent:auto", "");
-  // raw hex / rgb / hsl pass through unchanged
-  assertRule("accent:#fff", "");
-  assertRule("accent:rgb(0,0,0)", "");
-  assertRule("accent:hsl(200,50%,50%)", "");
-  // arbitrary value
-  assertRule("accent:[#abc]", "");
-  // css-var shorthand
-  assertRule("accent:$x", "");
-  // current alias
-  assertRule("accent:current", "");
-  // opacity via color-mix
   assertRule("accent:blue-09/50", "");
-
-  // bare CSS keyword passthrough (distinct from hex/fn)
-  assertRule("accent:transparent", "");
-  // css-var with fallback: `$x,fallback` -> var(--x, fallback)
-  assertRule("accent:$x,red", "");
-  // arbitrary var form
-  assertRule("accent:[var(--x)]", "");
-  // opacity combined with other color forms
-  assertRule("accent:[#abc]/50", "");
-  assertRule("accent:$x/50", "");
-  assertRule("accent:current/50", "");
-  // opacity boundaries: 0, 100, and >100 clamps to 100
-  assertRule("accent:blue-09/0", "");
-  assertRule("accent:blue-09/100", "");
-  assertRule("accent:blue-09/150", "");
-  // full `accent-color:` name parity (auto + opacity)
+  // full `accent-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
+  assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
+  assertRule("accent-color:[#abc]", ".accent-color\\:\\[\\#abc\\]{accent-color:#abc;}");
+  assertRule("accent-color:$x", ".accent-color\\:\\$x{accent-color:var(--x);}");
   assertRule("accent-color:blue-09/50", ".accent-color\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
-  // trailing `!` → !important
-  assertRule("accent:blue-09!", "");
-  assertRule("accent:blue-09/50!", "");
+  assertRule("accent-color:blue-09!", ".accent-color\\:blue-09\\!{accent-color:var(--color-blue-09) !important;}");
+  // out-of-range palette step → nothing
+  assertRule("accent-color:red-13", "");
 });
 
 describe("caret-color", () => {
   // palette name-NN -> var(--color-name-NN)
   assertRule("caret-color:blue-09", ".caret-color\\:blue-09{caret-color:var(--color-blue-09);}");
-  // `caret:` shorthand, same handler
+  // `caret:` shorthand is not provided → emits nothing for any value (palette / opacity shown)
   assertRule("caret:blue-09", "");
-  // CSS keyword `auto` passes through raw
-  assertRule("caret:auto", "");
-  // raw keyword / hex / rgb / hsl pass through unchanged
-  assertRule("caret:transparent", "");
-  assertRule("caret:#fff", "");
-  assertRule("caret:rgb(0,0,0)", "");
-  assertRule("caret:hsl(200,50%,50%)", "");
-  // arbitrary value
-  assertRule("caret:[#abc]", "");
-  // css-var shorthand
-  assertRule("caret:$x", "");
-  // current alias
-  assertRule("caret:current", "");
-  // opacity via color-mix (oklab)
   assertRule("caret:blue-09/50", "");
-
-  // css-var with fallback: `$x,fallback` -> var(--x, fallback)
-  assertRule("caret:$x,red", "");
-  // arbitrary var form
-  assertRule("caret:[var(--x)]", "");
-  // opacity combined with other color forms
-  assertRule("caret:[#abc]/50", "");
-  assertRule("caret:$x/50", "");
-  assertRule("caret:current/50", "");
-  // opacity boundaries: 0, 100, and >100 clamps to 100
-  assertRule("caret:blue-09/0", "");
-  assertRule("caret:blue-09/100", "");
-  assertRule("caret:blue-09/150", "");
-  // full `caret-color:` name parity (auto + opacity)
+  // full `caret-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
   assertRule("caret-color:auto", ".caret-color\\:auto{caret-color:auto;}");
+  assertRule("caret-color:current", ".caret-color\\:current{caret-color:currentColor;}");
+  assertRule("caret-color:[#abc]", ".caret-color\\:\\[\\#abc\\]{caret-color:#abc;}");
+  assertRule("caret-color:$x", ".caret-color\\:\\$x{caret-color:var(--x);}");
   assertRule("caret-color:blue-09/50", ".caret-color\\:blue-09\\/50{caret-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  assertRule("caret-color:red-09!", ".caret-color\\:red-09\\!{caret-color:var(--color-red-09) !important;}");
   // invalid palette reference: known family, absent step → no output
-  assertRule("caret:red-20", "");
-  assertRule("caret:blue-99", "");
-
-  // trailing `!` → !important, appended after the resolved value (incl. color-mix)
-  assertRule("caret:red-09!", "");
-  assertRule("caret:[#abc]!", "");
-  assertRule("caret:current!", "");
-  assertRule("caret:blue-09/50!", "");
+  assertRule("caret-color:red-20", "");
 });
 
 describe("color-scheme", () => {
@@ -133,11 +78,11 @@ describe("color-scheme", () => {
   assertRule("color-scheme:dark-light", ".color-scheme\\:dark-light{color-scheme:dark light;}");
   assertRule("color-scheme:only-dark", ".color-scheme\\:only-dark{color-scheme:only dark;}");
   assertRule("color-scheme:only-light", ".color-scheme\\:only-light{color-scheme:only light;}");
-  // `scheme:` shorthand
+  // `scheme:` shorthand is not provided → emits nothing for any value
   assertRule("scheme:dark", "");
   assertRule("scheme:light-dark", "");
-  assertRule("scheme:$x", "");
   // arbitrary / css-var fallback
+  assertRule("color-scheme:[only_dark]", ".color-scheme\\:\\[only_dark\\]{color-scheme:only dark;}");
   assertRule("color-scheme:$x", ".color-scheme\\:\\$x{color-scheme:var(--x);}");
 });
 
@@ -291,6 +236,7 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret-shape:bar", ".caret-shape\\:bar{caret-shape:bar;}");
   assertRule("caret-shape:block", ".caret-shape\\:block{caret-shape:block;}");
   assertRule("caret-shape:underscore", ".caret-shape\\:underscore{caret-shape:underscore;}");
+  assertRule("caret-shape:$x", ".caret-shape\\:\\$x{caret-shape:var(--x);}"); // css-var fallback
   assertRule("caret-shape:foo", "");
   assertRule("print-color-adjust:exact", ".print-color-adjust\\:exact{print-color-adjust:exact;}");
   assertRule("print-color-adjust:economy", ".print-color-adjust\\:economy{print-color-adjust:economy;}");

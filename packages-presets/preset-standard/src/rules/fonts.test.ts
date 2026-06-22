@@ -2,12 +2,9 @@ import { describe } from "bun:test";
 import { assertRule } from "../../tests/testers";
 
 describe("font: shorthand removed (use the longhands)", () => {
+  // `font:` shorthand removed → emits nothing for any value (former style / size dispatch shown)
   assertRule("font:italic", "");
-  assertRule("font:sans", "");
-  assertRule("font:medium", "");
-  assertRule("font:bold", "");
   assertRule("font:3x", "");
-  assertRule("font:[20px]", "");
   // the longhands are the only way in
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
   assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
@@ -161,11 +158,9 @@ describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, n
   assertRule("font-variant-numeric:[lining-nums_tabular-nums]", ".font-variant-numeric\\:\\[lining-nums_tabular-nums\\]{font-variant-numeric:lining-nums tabular-nums;}"); // combination via arbitrary
   assertRule("font-variant-numeric:$x", ".font-variant-numeric\\:\\$x{font-variant-numeric:var(--x);}");
   assertRule("font-variant-numeric:inherit", ".font-variant-numeric\\:inherit{font-variant-numeric:inherit;}");
-  // `fvn:` abbrev — equivalent to `font-variant-numeric:`
+  // `fvn:` abbrev removed → emits nothing for any value (enum / arbitrary shown)
   assertRule("fvn:tabular-nums", "");
-  assertRule("fvn:normal-nums", "");
   assertRule("fvn:[lining-nums_tabular-nums]", "");
-  assertRule("fvn:unset", "");
   // 删除的别名 → 不再产出(v00.02)
   assertRule("font-numeric:tabular-nums", "");
   // bare values are NOT provided (prefix required)

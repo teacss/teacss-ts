@@ -80,35 +80,10 @@ describe("list-style-image (list-style-image / list-image)", () => {
 });
 
 describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
-  // former position dispatch → use list-style-position:
-  assertRule("list-style:inside", "");
-  assertRule("list-style:outside", "");
-  // former type dispatch (every counter-style keyword + zero alias) → use list-style-type:
-  assertRule("list-style:none", "");
-  assertRule("list-style:disc", "");
-  assertRule("list-style:circle", "");
-  assertRule("list-style:square", "");
-  assertRule("list-style:decimal", "");
-  assertRule("list-style:decimal-leading-zero", "");
-  assertRule("list-style:lower-roman", "");
-  assertRule("list-style:upper-roman", "");
-  assertRule("list-style:lower-greek", "");
-  assertRule("list-style:upper-greek", "");
-  assertRule("list-style:lower-latin", "");
-  assertRule("list-style:upper-latin", "");
-  assertRule("list-style:lower-alpha", "");
-  assertRule("list-style:upper-alpha", "");
-  assertRule("list-style:armenian", "");
-  assertRule("list-style:georgian", "");
-  assertRule("list-style:zero", "");
-  // ambiguous forms stay nothing
-  assertRule("list-style:[square]", "");
-  assertRule("list-style:$x", "");
-  assertRule("list-style:inherit", "");
-  assertRule("list-style:initial", "");
-  assertRule("list-style:unset", "");
-  assertRule("list-style:revert", "");
-  assertRule("list-style:revert-layer", "");
+  // The `list-style:` prefix is removed, so ANY value emits nothing regardless of its
+  // former dispatch category. One representative per former category is enough.
+  assertRule("list-style:inside", ""); // former position dispatch → use list-style-position:
+  assertRule("list-style:disc", ""); // former type dispatch → use list-style-type:
 });
 
 describe("letter-spacing (letter-spacing / lsp)", () => {
@@ -126,10 +101,9 @@ describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:[0.1em]", ".letter-spacing\\:\\[0\\.1em\\]{letter-spacing:0.1em;}");
   assertRule("letter-spacing:$x", ".letter-spacing\\:\\$x{letter-spacing:var(--x);}");
   assertRule("letter-spacing:inherit", ".letter-spacing\\:inherit{letter-spacing:inherit;}");
-  // `lsp:` abbrev
+  // `lsp:` abbrev removed → emits nothing for any value (keyword / theme-key shown)
   assertRule("lsp:normal", "");
   assertRule("lsp:1x", "");
-  assertRule("lsp:[2px]", "");
   // `tracking:` is not an abbrev.
   assertRule("tracking:normal", "");
 });
@@ -190,16 +164,16 @@ describe("vertical-align (vertical-align / align)", () => {
   assertRule("vertical-align:middle", ".vertical-align\\:middle{vertical-align:middle;}");
   assertRule("vertical-align:top", ".vertical-align\\:top{vertical-align:top;}");
   assertRule("vertical-align:bottom", ".vertical-align\\:bottom{vertical-align:bottom;}");
-  // abbrev parity + <length>/<percentage>/arbitrary/$var/global
+  // `align:` abbrev removed → emits nothing for any value (keyword / bracket shown)
   assertRule("align:middle", "");
-  assertRule("align:baseline", "");
+  assertRule("align:[middle]", "");
+  // <length>/<percentage>/arbitrary/$var/global via the full prefix
   assertRule("vertical-align:10px", ".vertical-align\\:10px{vertical-align:10px;}");
   assertRule("vertical-align:-0.2em", ".vertical-align\\:-0\\.2em{vertical-align:-0.2em;}");
   assertRule("vertical-align:50%", ".vertical-align\\:50\\%{vertical-align:50%;}");
-  assertRule("align:[middle]", "");
-  assertRule("align:$x", "");
+  assertRule("vertical-align:[middle]", ".vertical-align\\:\\[middle\\]{vertical-align:middle;}");
+  assertRule("vertical-align:$x", ".vertical-align\\:\\$x{vertical-align:var(--x);}");
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
-  assertRule("align:inherit", "");
 });
 
 describe("writing-mode (full name only — no abbrev)", () => {
@@ -227,16 +201,17 @@ describe("hyphens (full name only — no abbrev)", () => {
 });
 
 describe("content-visibility (content-visibility / content-vis)", () => {
-  // W3C `visible | auto | hidden` × both prefixes + arbitrary/$var/global
-  assertRule("content-visibility:visible", "");
-  assertRule("content-visibility:auto", "");
-  assertRule("content-visibility:hidden", "");
+  // W3C `visible | auto | hidden` via the `content-vis:` abbrev only — the full
+  // `content-visibility:` prefix is not provided, so it emits nothing for any value.
   assertRule("content-vis:visible", ".content-vis\\:visible{content-visibility:visible;}");
   assertRule("content-vis:auto", ".content-vis\\:auto{content-visibility:auto;}");
   assertRule("content-vis:hidden", ".content-vis\\:hidden{content-visibility:hidden;}");
-  assertRule("content-visibility:[auto]", "");
+  assertRule("content-vis:[auto]", ".content-vis\\:\\[auto\\]{content-visibility:auto;}");
   assertRule("content-vis:$x", ".content-vis\\:\\$x{content-visibility:var(--x);}");
-  assertRule("content-visibility:inherit", "");
+  assertRule("content-vis:inherit", ".content-vis\\:inherit{content-visibility:inherit;}");
+  // full `content-visibility:` prefix not provided → nothing (enum / bracket shown)
+  assertRule("content-visibility:visible", "");
+  assertRule("content-visibility:[auto]", "");
 });
 
 describe("content (CSS content property)", () => {
@@ -261,10 +236,9 @@ describe("tab-size (tab-size / tab)", () => {
   assertRule("tab-size:0", ".tab-size\\:0{tab-size:0;}");
   assertRule("tab-size:4px", ".tab-size\\:4px{tab-size:4px;}");
   assertRule("tab-size:2em", ".tab-size\\:2em{tab-size:2em;}");
+  // `tab:` abbrev removed → emits nothing for any value (number / bracket shown)
   assertRule("tab:4", "");
-  assertRule("tab:4px", "");
   assertRule("tab:[4]", "");
-  assertRule("tab:$x", "");
   assertRule("tab-size:inherit", ".tab-size\\:inherit{tab-size:inherit;}");
 });
 

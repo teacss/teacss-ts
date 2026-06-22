@@ -30,9 +30,9 @@ describe("table-layout (full name only — no `table:` abbrev)", () => {
   assertRule("table-layout:[fixed]", ".table-layout\\:\\[fixed\\]{table-layout:fixed;}");
   assertRule("table-layout:$x", ".table-layout\\:\\$x{table-layout:var(--x);}");
   assertRule("table-layout:foo", "");
-  // `table:` is intentionally NOT a prefix (would read as a `table` shorthand, not a CSS property)
+  // `table:` is intentionally NOT a prefix (would read as a `table` shorthand, not
+  // a CSS property) — removed prefix, so any value emits nothing.
   assertRule("table:auto", "");
-  assertRule("table:fixed", "");
   assertRule("table:$x", "");
 });
 
@@ -67,15 +67,15 @@ describe("empty-cells (cells-empty:)", () => {
 describe("border-spacing (bsp, x/y axes)", () => {
   // uniform — spacing scale
   assertRule("border-spacing:4", ".border-spacing\\:4{--T-bsp-x:calc(var(--spacing) * 4);--T-bsp-y:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
-  assertRule("bsp:2", "");
-  // per-axis — full name and abbrev
+  // per-axis — full name
   assertRule("border-spacing-x:4", ".border-spacing-x\\:4{--T-bsp-x:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("border-spacing-y:2", ".border-spacing-y\\:2{--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  // arbitrary length / $var on the full name
+  assertRule("border-spacing:[3px]", ".border-spacing\\:\\[3px\\]{--T-bsp-x:3px;--T-bsp-y:3px;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("border-spacing:$x", ".border-spacing\\:\\$x{--T-bsp-x:var(--x);--T-bsp-y:var(--x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  // `bsp` abbrev is NOT a prefix — removed, so any value (uniform / per-axis / arbitrary) emits nothing.
+  assertRule("bsp:2", "");
   assertRule("bsp-x:4", "");
-  assertRule("bsp-y:2", "");
-  // arbitrary length / $var
-  assertRule("bsp:[3px]", "");
-  assertRule("bsp:$x", "");
 });
 
 describe("W3C: global keywords", () => {
