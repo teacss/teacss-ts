@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 export const interactivity: Rule<Theme>[] = [
   // Static enum rules first; dynamic arbitrary-value fallbacks follow below.
   ...makeStaticRules("appearance", constants.appearanceValues),
-  ...makeStaticRules(["color-scheme", "scheme"], constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
+  ...makeStaticRules("color-scheme", constants.colorSchemeValues, { valueMap: hyphenToSpace(["light-dark", "dark-light", "only-dark", "only-light"]) }),
   ...makeStaticRules("cursor", constants.cursorValues),
   ...makeStaticRules("field-sizing", constants.fieldSizingValues),
   ...makeStaticRules("pointer-events", constants.pointerEventsValues),
@@ -21,7 +21,7 @@ export const interactivity: Rule<Theme>[] = [
   // handler result (un-parseable value) is dropped by the engine.
   // `appearance:[foo]` -> appearance:foo, `appearance:$x` -> appearance:var(--x).
   [/^appearance:(.+)$/, ([, v]) => ({ appearance: h.bracket.cssvar(v) }), { autocomplete: "appearance:[]" }],
-  [/^(?:color-scheme|scheme):(.+)$/, ([, v]) => ({ "color-scheme": h.bracket.cssvar(v) }), { autocomplete: ["color-scheme:[]", "scheme:[]"] }],
+  [/^color-scheme:(.+)$/, ([, v]) => ({ "color-scheme": h.bracket.cssvar(v) }), { autocomplete: ["color-scheme:[]"] }],
   [/^cursor:(.+)$/, ([, v]) => ({ cursor: h.bracket.cssvar(v) }), { autocomplete: "cursor:[]" }],
   [/^field-sizing:(.+)$/, ([, v]) => ({ "field-sizing": h.bracket.cssvar(v) }), { autocomplete: "field-sizing:[]" }],
   [/^pointer-events:(.+)$/, ([, v]) => ({ "pointer-events": h.bracket.cssvar(v) }), { autocomplete: "pointer-events:[]" }],
@@ -33,11 +33,11 @@ export const interactivity: Rule<Theme>[] = [
   // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
   // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,
   // raw passthrough). The CSS keyword `auto` passes through as a raw value.
-  [/^(?:accent-color|accent):([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["(accent-color|accent):$colors", "(accent-color|accent):auto"] }],
+  [/^accent-color:([^-].*)$/, colorHandler("accent-color"), { autocomplete: ["accent-color:$colors", "accent-color:auto"] }],
 
   // caret-color (full + `caret:` shorthand). Same color grammar as accent-color;
   // the CSS keyword `auto` passes through as a raw value.
-  [/^(?:caret-color|caret):([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["(caret-color|caret):$colors", "(caret-color|caret):auto"] }],
+  [/^caret-color:([^-].*)$/, colorHandler("caret-color"), { autocomplete: ["caret-color:$colors", "caret-color:auto"] }],
   // caret-shape: `auto | bar | block | underscore`.
   ...makeStaticRules("caret-shape", constants.caretShapeValues),
   [/^caret-shape:(.+)$/, ([, v]) => ({ "caret-shape": h.bracket.cssvar.global(v) }), { autocomplete: "caret-shape:[]" }],

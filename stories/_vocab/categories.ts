@@ -264,7 +264,7 @@ export const categories: Record<string, VocabGroup[]> = {
 
   interactivity: [
     { property: "appearance", prefixes: ["appearance"], values: c.appearanceValues },
-    { property: "color-scheme", prefixes: ["color-scheme", "scheme"], values: c.colorSchemeValues },
+    { property: "color-scheme", prefixes: ["color-scheme"], values: c.colorSchemeValues },
     { property: "cursor", prefixes: ["cursor"], values: c.cursorValues },
     { property: "field-sizing", prefixes: ["field-sizing"], values: c.fieldSizingValues },
     { property: "pointer-events", prefixes: ["pointer-events"], values: c.pointerEventsValues },
@@ -274,8 +274,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "user-drag", prefixes: ["user-drag"], values: c.userDragValues },
     { property: "caret-shape", prefixes: ["caret-shape"], values: c.caretShapeValues },
     { property: "print-color-adjust", prefixes: ["print-color-adjust"], values: c.printColorAdjustValues },
-    { property: "accent-color", prefixes: ["accent-color", "accent"], values: colorValues },
-    { property: "caret-color", prefixes: ["caret-color", "caret"], values: colorValues },
+    { property: "accent-color", prefixes: ["accent-color"], values: colorValues },
+    { property: "caret-color", prefixes: ["caret-color"], values: colorValues },
   ],
 
   scroll: [
