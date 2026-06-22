@@ -453,23 +453,23 @@
 
 ## Typography
 
-### `line-height:` / `line-h:` → `line-height`
+### `line-height:` → `line-height`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `line-h:3x` | `line-height: var(--line-height-3x)` | 数值刻度 `1x`–`9x` → 主题变量 |
-| `line-h:none` | `line-height: 1` | `none` 别名 → `1` |
-| `line-h:normal` | `line-height: normal` | `normal` 关键字 |
-| `line-h:1.5` | `line-height: 1.5` | 裸数字保持无单位 |
-| `line-h:[2]` / `line-h:$x` | `line-height: 2` / `var(--x)` | 任意值 / css-var |
+| `line-height:3x` | `line-height: var(--line-height-3x)` | 数值刻度 `1x`–`9x` → 主题变量 |
+| `line-height:none` | `line-height: 1` | `none` 别名 → `1` |
+| `line-height:normal` | `line-height: normal` | `normal` 关键字 |
+| `line-height:1.5` | `line-height: 1.5` | 裸数字保持无单位 |
+| `line-height:[2]` / `line-height:$x` | `line-height: 2` / `var(--x)` | 任意值 / css-var |
 
-### `line-clamp:` / `line-c:` → `-webkit-line-clamp`
+### `line-clamp:` → `-webkit-line-clamp`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `line-clamp:3` | `-webkit-line-clamp: 3; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical` | 整数设置截断行数,连带 `-webkit-box` 组属性 |
 | `line-clamp:none` | `-webkit-line-clamp: unset; overflow: visible; display: block; -webkit-box-orient: horizontal` | `none` 复位截断 |
-| `line-clamp:[5]` / `line-c:$n` | `-webkit-line-clamp: 5` / `$n`(+box 组) | 任意值 / css-var |
+| `line-clamp:[5]` / `line-clamp:$n` | `-webkit-line-clamp: 5` / `$n`(+box 组) | 任意值 / css-var |
 
 ### `list-style-position:` → `list-style-position`
 
@@ -488,22 +488,22 @@
 | `list-style-type:zero` | `list-style-type: decimal-leading-zero` | `zero` 别名 |
 | `list-style-type:[…]` / `$x` / `none` / 全局 | `list-style-type: <值>` | 任意值/css-var/none/全局兜底 |
 
-### `letter-spacing:` / `lsp:` → `letter-spacing`
+### `letter-spacing:` → `letter-spacing`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `letter-spacing:2x` | `letter-spacing: var(--letter-spacing-2x)` | 数值刻度 `1x`–`9x` → 主题变量 |
 | `letter-spacing:normal` | `letter-spacing: normal` | `normal` 关键字 |
-| `lsp:[2px]` / `lsp:$x` | `letter-spacing: 2px` / `var(--x)` | 任意值 / css-var |
+| `letter-spacing:[2px]` / `letter-spacing:$x` | `letter-spacing: 2px` / `var(--x)` | 任意值 / css-var |
 | `letter-spacing:4` | `letter-spacing: 1rem` | 裸数字 → spacing 刻度长度(rem) |
 
-### `word-spacing:` / `wsp:` → `word-spacing`
+### `word-spacing:` → `word-spacing`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `word-spacing:5x` | `word-spacing: var(--word-spacing-5x)` | 数值刻度 `1x`–`9x` → 主题变量 |
 | `word-spacing:normal` | `word-spacing: normal` | `normal` 关键字 |
-| `wsp:[0.1em]` / `wsp:$x` | `word-spacing: 0.1em` / `var(--x)` | 任意值 / css-var |
+| `word-spacing:[0.1em]` / `word-spacing:$x` | `word-spacing: 0.1em` / `var(--x)` | 任意值 / css-var |
 | `word-spacing:4` | `word-spacing: 1rem` | 裸数字 → spacing 刻度长度(rem) |
 
 ### `word-break:` → `word-break`
@@ -531,12 +531,12 @@
 | `white-space:normal` / `nowrap` / `pre` / `pre-line` / `pre-wrap` / `break-spaces` | `white-space: <值>` | W3C 全量关键字(仅全称前缀) |
 | `white-space:[…]` / `$x` / 全局 | `white-space: <值>` | 任意值/css-var/全局兜底 |
 
-### `vertical-align:` / `align:` → `vertical-align`
+### `vertical-align:` → `vertical-align`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `vertical-align:baseline` / `sub` / `super` / `text-top` / `middle` / `top` / `bottom` / … | `vertical-align: <值>` | W3C 关键字;`align:` 是缩写 |
-| `align:2px` | `vertical-align: 2px` | 裸长度/百分比 → rem(`px` 等带单位透传) |
+| `vertical-align:baseline` / `sub` / `super` / `text-top` / `middle` / `top` / `bottom` / … | `vertical-align: <值>` | W3C 关键字;`vertical-align:` 是缩写 |
+| `vertical-align:2px` | `vertical-align: 2px` | 裸长度/百分比 → rem(`px` 等带单位透传) |
 | `vertical-align:[…]` / `$x` / 全局 | `vertical-align: <值>` | 任意值/css-var/全局兜底 |
 
 ### `writing-mode:` → `writing-mode`
@@ -563,20 +563,20 @@
 | `content:[attr(x)]` / `content:["·"]` | `content: attr(x)` / `"·"` | 任意值(字符串/image/counter/attr) |
 | `content:$x` / 全局 | `content: var(--x)` / `<全局>` | css-var / 全局 |
 
-### `tab-size:` / `tab:` → `tab-size`
+### `tab-size:` → `tab-size`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `tab:4` | `tab-size: 4` | 裸数字 → 无单位整数 |
-| `tab:[2em]` | `tab-size: 2em` | 任意值(长度透传) |
+| `tab-size:4` | `tab-size: 4` | 裸数字 → 无单位整数 |
+| `tab-size:[2em]` | `tab-size: 2em` | 任意值(长度透传) |
 | `tab-size:$x` / 全局 | `tab-size: var(--x)` / `<全局>` | css-var / 全局 |
 
-### `content-visibility:` / `content-vis:` → `content-visibility`
+### `content-vis:` → `content-visibility`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `content-visibility:visible` / `hidden` / `auto` | `content-visibility: <值>` | W3C 全量关键字;`content-vis:` 是缩写 |
-| `content-vis:[…]` / `$x` / 全局 | `content-visibility: <值>` | 任意值/css-var/全局兜底 |
+| `content-vis:visible` / `hidden` / `auto` | `content-vis: <值>` | W3C 全量关键字;`content-vis:` 是缩写 |
+| `content-vis:[…]` / `$x` / 全局 | `content-vis: <值>` | 任意值/css-var/全局兜底 |
 
 ## Text
 

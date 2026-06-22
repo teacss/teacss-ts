@@ -5772,46 +5772,6 @@
       {
         "class": "line-height:9x",
         "css": "line-height:var(--line-height-9x);"
-      },
-      {
-        "class": "line-h:none",
-        "css": "line-height:1;"
-      },
-      {
-        "class": "line-h:1x",
-        "css": "line-height:var(--line-height-1x);"
-      },
-      {
-        "class": "line-h:2x",
-        "css": "line-height:var(--line-height-2x);"
-      },
-      {
-        "class": "line-h:3x",
-        "css": "line-height:var(--line-height-3x);"
-      },
-      {
-        "class": "line-h:4x",
-        "css": "line-height:var(--line-height-4x);"
-      },
-      {
-        "class": "line-h:5x",
-        "css": "line-height:var(--line-height-5x);"
-      },
-      {
-        "class": "line-h:6x",
-        "css": "line-height:var(--line-height-6x);"
-      },
-      {
-        "class": "line-h:7x",
-        "css": "line-height:var(--line-height-7x);"
-      },
-      {
-        "class": "line-h:8x",
-        "css": "line-height:var(--line-height-8x);"
-      },
-      {
-        "class": "line-h:9x",
-        "css": "line-height:var(--line-height-9x);"
       }
     ],
     "line-clamp": [
@@ -5853,46 +5813,6 @@
       },
       {
         "class": "line-clamp:9",
-        "css": "-webkit-line-clamp:9;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:none",
-        "css": "-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;"
-      },
-      {
-        "class": "line-c:1",
-        "css": "-webkit-line-clamp:1;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:2",
-        "css": "-webkit-line-clamp:2;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:3",
-        "css": "-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:4",
-        "css": "-webkit-line-clamp:4;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:5",
-        "css": "-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:6",
-        "css": "-webkit-line-clamp:6;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:7",
-        "css": "-webkit-line-clamp:7;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:8",
-        "css": "-webkit-line-clamp:8;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
-      },
-      {
-        "class": "line-c:9",
         "css": "-webkit-line-clamp:9;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
       }
     ],
@@ -6016,46 +5936,6 @@
       {
         "class": "letter-spacing:normal",
         "css": "letter-spacing:normal;"
-      },
-      {
-        "class": "lsp:1x",
-        "css": "letter-spacing:var(--letter-spacing-1x);"
-      },
-      {
-        "class": "lsp:2x",
-        "css": "letter-spacing:var(--letter-spacing-2x);"
-      },
-      {
-        "class": "lsp:3x",
-        "css": "letter-spacing:var(--letter-spacing-3x);"
-      },
-      {
-        "class": "lsp:4x",
-        "css": "letter-spacing:var(--letter-spacing-4x);"
-      },
-      {
-        "class": "lsp:5x",
-        "css": "letter-spacing:var(--letter-spacing-5x);"
-      },
-      {
-        "class": "lsp:6x",
-        "css": "letter-spacing:var(--letter-spacing-6x);"
-      },
-      {
-        "class": "lsp:7x",
-        "css": "letter-spacing:var(--letter-spacing-7x);"
-      },
-      {
-        "class": "lsp:8x",
-        "css": "letter-spacing:var(--letter-spacing-8x);"
-      },
-      {
-        "class": "lsp:9x",
-        "css": "letter-spacing:var(--letter-spacing-9x);"
-      },
-      {
-        "class": "lsp:normal",
-        "css": "letter-spacing:normal;"
       }
     ],
     "word-spacing": [
@@ -6093,42 +5973,6 @@
       },
       {
         "class": "word-spacing:9x",
-        "css": "word-spacing:var(--word-spacing-9x);"
-      },
-      {
-        "class": "wsp:1x",
-        "css": "word-spacing:var(--word-spacing-1x);"
-      },
-      {
-        "class": "wsp:2x",
-        "css": "word-spacing:var(--word-spacing-2x);"
-      },
-      {
-        "class": "wsp:3x",
-        "css": "word-spacing:var(--word-spacing-3x);"
-      },
-      {
-        "class": "wsp:4x",
-        "css": "word-spacing:var(--word-spacing-4x);"
-      },
-      {
-        "class": "wsp:5x",
-        "css": "word-spacing:var(--word-spacing-5x);"
-      },
-      {
-        "class": "wsp:6x",
-        "css": "word-spacing:var(--word-spacing-6x);"
-      },
-      {
-        "class": "wsp:7x",
-        "css": "word-spacing:var(--word-spacing-7x);"
-      },
-      {
-        "class": "wsp:8x",
-        "css": "word-spacing:var(--word-spacing-8x);"
-      },
-      {
-        "class": "wsp:9x",
         "css": "word-spacing:var(--word-spacing-9x);"
       }
     ],
@@ -6238,38 +6082,6 @@
       {
         "class": "vertical-align:bottom",
         "css": "vertical-align:bottom;"
-      },
-      {
-        "class": "align:baseline",
-        "css": "vertical-align:baseline;"
-      },
-      {
-        "class": "align:sub",
-        "css": "vertical-align:sub;"
-      },
-      {
-        "class": "align:super",
-        "css": "vertical-align:super;"
-      },
-      {
-        "class": "align:text-top",
-        "css": "vertical-align:text-top;"
-      },
-      {
-        "class": "align:text-bottom",
-        "css": "vertical-align:text-bottom;"
-      },
-      {
-        "class": "align:middle",
-        "css": "vertical-align:middle;"
-      },
-      {
-        "class": "align:top",
-        "css": "vertical-align:top;"
-      },
-      {
-        "class": "align:bottom",
-        "css": "vertical-align:bottom;"
       }
     ],
     "writing-mode": [
@@ -6358,41 +6170,9 @@
       {
         "class": "tab-size:8",
         "css": "tab-size:8;"
-      },
-      {
-        "class": "tab:0",
-        "css": "tab-size:0;"
-      },
-      {
-        "class": "tab:1",
-        "css": "tab-size:1;"
-      },
-      {
-        "class": "tab:2",
-        "css": "tab-size:2;"
-      },
-      {
-        "class": "tab:4",
-        "css": "tab-size:4;"
-      },
-      {
-        "class": "tab:8",
-        "css": "tab-size:8;"
       }
     ],
     "content-visibility": [
-      {
-        "class": "content-visibility:visible",
-        "css": "content-visibility:visible;"
-      },
-      {
-        "class": "content-visibility:hidden",
-        "css": "content-visibility:hidden;"
-      },
-      {
-        "class": "content-visibility:auto",
-        "css": "content-visibility:auto;"
-      },
       {
         "class": "content-vis:visible",
         "css": "content-visibility:visible;"

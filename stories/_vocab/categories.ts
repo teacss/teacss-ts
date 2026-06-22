@@ -110,21 +110,21 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   typography: [
-    { property: "line-height", prefixes: ["line-height", "line-h"], values: c.lineHeightValues },
-    { property: "line-clamp", prefixes: ["line-clamp", "line-c"], values: c.lineClampValues },
+    { property: "line-height", prefixes: ["line-height"], values: c.lineHeightValues },
+    { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
     { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
     { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
-    { property: "letter-spacing", prefixes: ["letter-spacing", "lsp"], values: c.letterSpacingValues },
-    { property: "word-spacing", prefixes: ["word-spacing", "wsp"], values: c.wordSpacingValues },
+    { property: "letter-spacing", prefixes: ["letter-spacing"], values: c.letterSpacingValues },
+    { property: "word-spacing", prefixes: ["word-spacing"], values: c.wordSpacingValues },
     { property: "word-break", prefixes: ["word-break"], values: c.wordBreakValues },
     { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: c.overflowWrapValues },
     { property: "white-space", prefixes: ["white-space"], values: c.whiteSpaceValues },
-    { property: "vertical-align", prefixes: ["vertical-align", "align"], values: c.verticalAlignValues },
+    { property: "vertical-align", prefixes: ["vertical-align"], values: c.verticalAlignValues },
     { property: "writing-mode", prefixes: ["writing-mode"], values: c.writingModeValues },
     { property: "hyphens", prefixes: ["hyphens"], values: c.hyphensValues },
     { property: "content", prefixes: ["content"], values: c.contentValues },
-    { property: "tab-size", prefixes: ["tab-size", "tab"], values: c.tabSizeValues },
-    { property: "content-visibility", prefixes: ["content-visibility", "content-vis"], values: c.contentVisibilityValues },
+    { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
+    { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
   ],
 
   texts: [
