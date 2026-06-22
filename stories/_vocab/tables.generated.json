@@ -73968,42 +73968,6 @@
         "css": "--T-bsp-x:var(--spacing-9x);--T-bsp-y:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
       },
       {
-        "class": "bsp:1x",
-        "css": "--T-bsp-x:var(--spacing-1x);--T-bsp-y:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:2x",
-        "css": "--T-bsp-x:var(--spacing-2x);--T-bsp-y:var(--spacing-2x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:3x",
-        "css": "--T-bsp-x:var(--spacing-3x);--T-bsp-y:var(--spacing-3x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:4x",
-        "css": "--T-bsp-x:var(--spacing-4x);--T-bsp-y:var(--spacing-4x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:5x",
-        "css": "--T-bsp-x:var(--spacing-5x);--T-bsp-y:var(--spacing-5x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:6x",
-        "css": "--T-bsp-x:var(--spacing-6x);--T-bsp-y:var(--spacing-6x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:7x",
-        "css": "--T-bsp-x:var(--spacing-7x);--T-bsp-y:var(--spacing-7x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:8x",
-        "css": "--T-bsp-x:var(--spacing-8x);--T-bsp-y:var(--spacing-8x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp:9x",
-        "css": "--T-bsp-x:var(--spacing-9x);--T-bsp-y:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
         "class": "border-spacing-x:1x",
         "css": "--T-bsp-x:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
       },
@@ -74040,42 +74004,6 @@
         "css": "--T-bsp-x:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
       },
       {
-        "class": "bsp-x:1x",
-        "css": "--T-bsp-x:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:2x",
-        "css": "--T-bsp-x:var(--spacing-2x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:3x",
-        "css": "--T-bsp-x:var(--spacing-3x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:4x",
-        "css": "--T-bsp-x:var(--spacing-4x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:5x",
-        "css": "--T-bsp-x:var(--spacing-5x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:6x",
-        "css": "--T-bsp-x:var(--spacing-6x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:7x",
-        "css": "--T-bsp-x:var(--spacing-7x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:8x",
-        "css": "--T-bsp-x:var(--spacing-8x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-x:9x",
-        "css": "--T-bsp-x:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
         "class": "border-spacing-y:1x",
         "css": "--T-bsp-y:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
       },
@@ -74109,42 +74037,6 @@
       },
       {
         "class": "border-spacing-y:9x",
-        "css": "--T-bsp-y:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:1x",
-        "css": "--T-bsp-y:var(--spacing-1x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:2x",
-        "css": "--T-bsp-y:var(--spacing-2x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:3x",
-        "css": "--T-bsp-y:var(--spacing-3x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:4x",
-        "css": "--T-bsp-y:var(--spacing-4x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:5x",
-        "css": "--T-bsp-y:var(--spacing-5x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:6x",
-        "css": "--T-bsp-y:var(--spacing-6x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:7x",
-        "css": "--T-bsp-y:var(--spacing-7x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:8x",
-        "css": "--T-bsp-y:var(--spacing-8x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
-      },
-      {
-        "class": "bsp-y:9x",
         "css": "--T-bsp-y:var(--spacing-9x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);"
       }
     ]

@@ -67,15 +67,15 @@ describe("empty-cells (cells-empty:)", () => {
 describe("border-spacing (bsp, x/y axes)", () => {
   // uniform — spacing scale
   assertRule("border-spacing:4", ".border-spacing\\:4{--T-bsp-x:calc(var(--spacing) * 4);--T-bsp-y:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
-  assertRule("bsp:2", ".bsp\\:2{--T-bsp-x:calc(var(--spacing) * 2);--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("bsp:2", "");
   // per-axis — full name and abbrev
   assertRule("border-spacing-x:4", ".border-spacing-x\\:4{--T-bsp-x:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
   assertRule("border-spacing-y:2", ".border-spacing-y\\:2{--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
-  assertRule("bsp-x:4", ".bsp-x\\:4{--T-bsp-x:calc(var(--spacing) * 4);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
-  assertRule("bsp-y:2", ".bsp-y\\:2{--T-bsp-y:calc(var(--spacing) * 2);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("bsp-x:4", "");
+  assertRule("bsp-y:2", "");
   // arbitrary length / $var
-  assertRule("bsp:[3px]", ".bsp\\:\\[3px\\]{--T-bsp-x:3px;--T-bsp-y:3px;border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
-  assertRule("bsp:$x", ".bsp\\:\\$x{--T-bsp-x:var(--x);--T-bsp-y:var(--x);border-spacing:var(--T-bsp-x, 0) var(--T-bsp-y, 0);}");
+  assertRule("bsp:[3px]", "");
+  assertRule("bsp:$x", "");
 });
 
 describe("W3C: global keywords", () => {

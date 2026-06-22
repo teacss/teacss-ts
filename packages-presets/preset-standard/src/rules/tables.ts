@@ -32,21 +32,21 @@ export const tables: Rule<Theme>[] = [
 
   // border-spacing / bsp (spacing scale, x/y axes)
   [
-    /^(?:border-spacing|bsp)-([xy]):(.+)$/,
+    /^border-spacing-([xy]):(.+)$/,
     (([, d, s]: string[], { theme }: RuleContext<Theme>): CSSObject | undefined => {
       const v = bspValue(theme, s);
       if (v == null) return;
       return { [`--T-bsp-${d}`]: v, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
     }) as never,
-    { autocomplete: ["(border-spacing|bsp)-(x|y):$spacing"] },
+    { autocomplete: ["border-spacing-(x|y):$spacing"] },
   ],
   [
-    /^(?:border-spacing|bsp):(.+)$/,
+    /^border-spacing:(.+)$/,
     (([, s]: string[], { theme }: RuleContext<Theme>): CSSObject | undefined => {
       const v = bspValue(theme, s);
       if (v == null) return;
       return { "--T-bsp-x": v, "--T-bsp-y": v, "border-spacing": "var(--T-bsp-x, 0) var(--T-bsp-y, 0)" };
     }) as never,
-    { autocomplete: ["(border-spacing|bsp):$spacing"] },
+    { autocomplete: ["border-spacing:$spacing"] },
   ],
 ];
