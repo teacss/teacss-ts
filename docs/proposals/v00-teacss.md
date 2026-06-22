@@ -19,13 +19,12 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 
 读作:**"视口在 md 以上、且悬停时,背景色取 red-06。"** 整套语言就是这一个形态的展开。
 
-本文分五部分:
+本文分四部分:
 
 1. [原子语言核心](#一原子语言核心) —— token 形态、条件、值、主题、规则、层级。
 2. [复用与组件层](#二复用与组件层shortcuts--recipes) —— Shortcuts 与 Recipes。
-3. [文档画廊](#三文档画廊storybook) —— Storybook 词汇表。
-4. [编辑器智能](#四编辑器智能language-service--language-server) —— 语言服务与 LSP。
-5. [测试与验证](#五测试与验证) —— 测试门禁。
+3. [编辑器智能](#三编辑器智能language-service--language-server) —— 语言服务与 LSP。
+4. [测试与验证](#四测试与验证) —— 测试门禁。
 
 ---
 
@@ -380,20 +379,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 ---
 
-# 三、文档画廊(Storybook)
-
-`@teacss/preset-standard` 覆盖了完整的标准 CSS 工具词汇(25 个规则模块、数百词条,见 `docs/knowledge/vocabulary-coverage.md`)。Storybook 画廊把它渲染成可浏览的视觉契约:
-
-- **按 CSS 属性拆页(teasim 式)**:每个 `rules/<category>` 组以一个 **demo 故事**领头,后面跟着**每个 CSS 属性一页**的纯表格故事(如 `rules/sizing` → `width`、`min-width`、…),全部约 120–150 个故事。
-- **生成式参考表,单一真源**:每个属性页的"class → 输出"表由 `gen-vocab` 生成器把 token 跑过 `presetStandard` 得到(`tables.generated.json`),再用共享的 `VocabTable` 组件渲染,因此永远不会和代码漂移。词条同时记入 `docs/knowledge/vocabulary.md`(规范清单)。
-- **主题**:支持 `light` / `dark` 切换(`withThemeByClassName`)。
-- 站点由 `bun run docs:build` 构建(Storybook → `storybook-static/`),部署在 Cloudflare Pages(配置在 dashboard,不在仓库)。
-
-新增规则类别 / 属性时怎么加页,见 [`docs/guides/storybook-gallery.md`](../guides/storybook-gallery.md)。
-
----
-
-# 四、编辑器智能(language-service / language-server)
+# 三、编辑器智能(language-service / language-server)
 
 遵循 *core 拥有机制、preset 拥有词汇、工具包消费二者* 的边界:智能本身是机制,LSP 协议只是一种传输,因此拆成两层。
 
@@ -408,7 +394,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 ---
 
-# 五、测试与验证
+# 四、测试与验证
 
 "每个包都被有意义地测过"是仓库的一条**强制属性**:
 
@@ -430,6 +416,10 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 - **C. 打包正确性检查** —— CI 校验每个包"运行期 external 的 import 都已在依赖里声明",且 `types`/`exports` 的目标文件存在,把一类潜在发布 bug 变成显式失败。
 - **D. typed core seam** —— 用 core 的一个小型 typed 访问器,替换 `@teacss/language-service` 对 generator 私有解析缓存的 `@ts-expect-error` 访问,让工具消费契约而非私有字段。
 - **E.(较轻)收敛 `export *` 的公共面泄漏** —— 为每个包显式定义 public entrypoint。
+
+**工具 / DX 待办**:
+
+- **歧义未输出要有反馈** —— 重载前缀(`bg:`、`text:`、`border:` …)匹配到一个**格式有歧义**的值(全局关键字 / `$var` / `[…]`)时,目前会**静默不产出 CSS**。这是有意的"不猜"行为,但 DX 上很容易让人困惑("写了个看着合法的类,却没有任何样式")。改进:生成器在这种情况下记录一条 **warning 级诊断**(如 `bg:$x` 未输出,请改用 `bg-color:` / `bg-position:`),由 language-server 在该 token 上标黄(已有 matched-position,span 现成),并在构建/CLI 末尾汇总(每个不同 token 报一次,不刷屏)。**只加反馈,不改 emit 语义**——仍然不猜。
 
 **语言 / 复用层待定**:
 
