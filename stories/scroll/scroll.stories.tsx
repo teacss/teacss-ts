@@ -17,6 +17,7 @@ export const ScrollSnapType: Story = { name: "scroll-snap-type", render: propRen
 export const ScrollSnapAlign: Story = { name: "scroll-snap-align", render: propRender("scroll", "scroll-snap-align") };
 export const ScrollSnapStop: Story = { name: "scroll-snap-stop", render: propRender("scroll", "scroll-snap-stop") };
 export const ScrollTimelineAxis: Story = { name: "scroll-timeline-axis", render: propRender("scroll", "scroll-timeline-axis") };
+export const ViewTimelineAxis: Story = { name: "view-timeline-axis", render: propRender("scroll", "view-timeline-axis") };
 export const ScrollbarWidth: Story = { name: "scrollbar-width", render: propRender("scroll", "scrollbar-width") };
 export const ScrollMargin: Story = { name: "scroll-margin", render: propRender("scroll", "scroll-margin") };
 export const ScrollPadding: Story = { name: "scroll-padding", render: propRender("scroll", "scroll-padding") };

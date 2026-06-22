@@ -233,12 +233,11 @@ describe("transform (shorthand)", () => {
   assertRule("transform:revert", ".transform\\:revert{transform:revert;}");
   assertRule("transform:revert-layer", ".transform\\:revert-layer{transform:revert-layer;}");
   assertRule("transform:unset", ".transform\\:unset{transform:unset;}");
-  // a bare function (must be bracketed) and junk emit nothing; the moved utilities no longer match here.
+  // a bare function (must be bracketed) and junk emit nothing; the moved
+  // transform-box / transform-style utilities no longer match the `transform:` namespace.
   assertRule("transform:rotate(5deg)", "");
   assertRule("transform:foo", "");
   assertRule("transform:border", "");
-  assertRule("transform:flat", "");
-  assertRule("transform:3d", "");
 });
 
 describe("zoom", () => {
@@ -275,30 +274,19 @@ describe("W3C: translate global keywords (no doubling)", () => {
   assertRule("translate:[inherit]", ".translate\\:\\[inherit\\]{translate:inherit;}");
 });
 
-describe("backface-visibility (backface-visibility / backface-vis)", () => {
-  // W3C values: `visible | hidden`. Full name + `backface-vis` abbrev resolve identically.
-  assertRule("backface-visibility:visible", "");
-  assertRule("backface-visibility:hidden", "");
+describe("backface-visibility (backface-vis)", () => {
+  // The canonical prefix is `backface-vis:`. W3C values: `visible | hidden`.
   assertRule("backface-vis:visible", ".backface-vis\\:visible{backface-visibility:visible;}");
   assertRule("backface-vis:hidden", ".backface-vis\\:hidden{backface-visibility:hidden;}");
-  // every CSS-wide global keyword, on both the full name and the abbrev.
-  assertRule("backface-visibility:inherit", "");
-  assertRule("backface-visibility:initial", "");
-  assertRule("backface-visibility:revert", "");
-  assertRule("backface-visibility:revert-layer", "");
-  assertRule("backface-visibility:unset", "");
+  // global keywords + arbitrary `[…]` / `$var` escape hatch (via the fallback rule).
   assertRule("backface-vis:inherit", ".backface-vis\\:inherit{backface-visibility:inherit;}");
   assertRule("backface-vis:unset", ".backface-vis\\:unset{backface-visibility:unset;}");
-  // arbitrary `[…]` / `$var` escape hatch (via the fallback rule).
   assertRule("backface-vis:$x", ".backface-vis\\:\\$x{backface-visibility:var(--x);}");
-  assertRule("backface-visibility:[hidden]", "");
   assertRule("backface-vis:[visible]", ".backface-vis\\:\\[visible\\]{backface-visibility:visible;}");
   // unknown bare value → nothing.
-  assertRule("backface-visibility:foo", "");
   assertRule("backface-vis:foo", "");
-  // the old ad-hoc `backface` prefix is gone (use `backface-vis`).
+  // the full CSS name `backface-visibility:` is NOT a prefix, and the old ad-hoc
+  // `backface` prefix is gone — both removed forms emit nothing for any value.
+  assertRule("backface-visibility:hidden", "");
   assertRule("backface:hidden", "");
-  assertRule("backface:visible", "");
-  assertRule("backface", "");
-  assertRule("backface-vis", "");
 });

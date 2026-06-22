@@ -42,30 +42,10 @@ describe("background-position (bg-position)", () => {
 });
 
 describe("bg: overload removed (v00.01) — no `background` shorthand; every bg:<value> emits nothing", () => {
-  // former background-color dispatch → use bg-color:
+  // The `bg:` prefix is gone, so ANY value emits nothing. One former
+  // background-color dispatch + one former background-position dispatch suffice.
   assertRule("bg:red-06", "");
-  assertRule("bg:slate-12", "");
-  assertRule("bg:red", "");
-  assertRule("bg:transparent", "");
-  assertRule("bg:currentColor", "");
-  assertRule("bg:current", "");
-  assertRule("bg:current/50", "");
-  assertRule("bg:#fff", "");
-  assertRule("bg:red-06/50", "");
-  // former background-position dispatch → use bg-position:
   assertRule("bg:center", "");
-  assertRule("bg:top", "");
-  assertRule("bg:top-left", "");
-  assertRule("bg:50%", "");
-  assertRule("bg:10px", "");
-  assertRule("bg:2rem", "");
-  // already-nothing forms stay nothing
-  assertRule("bg:$x", "");
-  assertRule("bg:$x/50", "");
-  assertRule("bg:[lab(50%_40_59.5)]", "");
-  assertRule("bg:inherit", "");
-  assertRule("bg:initial", "");
-  assertRule("bg:unset", "");
 });
 
 describe("background-origin (bg-origin)", () => {

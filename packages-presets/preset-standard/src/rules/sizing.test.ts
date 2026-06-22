@@ -102,6 +102,7 @@ describe("size (both axes)", () => {
   assertRule("size:1c", ".size\\:1c{width:var(--container-1c);height:var(--container-1c);}");
   assertRule("size:full", ".size\\:full{width:100%;height:100%;}");
   assertRule("size:auto", ".size\\:auto{width:auto;height:auto;}");
+  assertRule("size:screen", ".size\\:screen{width:100vw;height:100vh;}"); // axis-dependent: width→100vw, height→100vh
   assertRule("min-size:4", ".min-size\\:4{min-width:calc(var(--spacing) * 4);min-height:calc(var(--spacing) * 4);}");
   assertRule("max-size:9c", ".max-size\\:9c{max-width:var(--container-9c);max-height:var(--container-9c);}");
   // `none` only on max-size (both max-*); plain size rejects it

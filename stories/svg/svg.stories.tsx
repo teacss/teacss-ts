@@ -22,3 +22,4 @@ export const FillRule: Story = { name: "fill-rule", render: propRender("svg", "f
 export const ClipRule: Story = { name: "clip-rule", render: propRender("svg", "clip-rule") };
 export const PaintOrder: Story = { name: "paint-order", render: propRender("svg", "paint-order") };
 export const FillOpacity: Story = { name: "fill-opacity", render: propRender("svg", "fill-opacity") };
+export const StrokeOpacity: Story = { name: "stroke-opacity", render: propRender("svg", "stroke-opacity") };

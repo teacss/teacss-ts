@@ -6,15 +6,10 @@ const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-sha
 const OFFSET = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
 
 describe("shadow: abbrev removed (v00.01) — use box-shadow: (value) / shadow-color: (color)", () => {
-  assertRule("shadow:none", "");
-  assertRule("shadow:1x", "");
-  assertRule("shadow:2x", "");
-  assertRule("shadow:1x/20", "");
-  assertRule("shadow:red-09", "");
-  assertRule("shadow:current", "");
-  assertRule("shadow:[0_1px_2px_red]", "");
-  assertRule("shadow:$x", "");
-  assertRule("shadow:inherit", "");
+  // The `shadow:` abbrev is removed, so it emits nothing for ANY value — one rep per former
+  // dispatch category. Use `box-shadow:` for the value, `shadow-color:` for the color.
+  assertRule("shadow:1x", ""); // former themed-scale dispatch
+  assertRule("shadow:red-09", ""); // former color dispatch
 });
 
 describe("box-shadow: (value prefix) — themed key → var(--shadow-<key>), composed; no color dispatch", () => {
@@ -91,12 +86,9 @@ describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () =
 describe("ring — bare 1px kept; ring: width form removed (v00.01, use ring-width:)", () => {
   // bare → 1px default ring
   assertRule("ring", `.ring{--T-ring-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
-  // the colon form no longer dispatches a width — use ring-width:
+  // the colon form no longer dispatches — use ring-width: (one rep for width, one for arbitrary).
   assertRule("ring:2", "");
-  assertRule("ring:0", "");
-  assertRule("ring:$x", "");
   assertRule("ring:[3px]", "");
-  assertRule("ring:[#abc]", "");
 });
 
 describe("ring-width (explicit ring width — handles [], $var)", () => {
@@ -109,9 +101,8 @@ describe("ring-width (explicit ring width — handles [], $var)", () => {
 
 describe("inset-ring — bare 1px kept; inset-ring: removed (use inset-ring-width:)", () => {
   assertRule("inset-ring", `.inset-ring{--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);${BOX}}`);
-  // colon form removed
+  // colon form removed — use inset-ring-width: (one rep for width, one for arbitrary).
   assertRule("inset-ring:2", "");
-  assertRule("inset-ring:$x", "");
   assertRule("inset-ring:[3px]", "");
   // inset-ring-width: explicit width
   assertRule("inset-ring-width:[3px]", `.inset-ring-width\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
