@@ -985,22 +985,20 @@
 
 ## Effects
 
-### `opacity:` / `op:` → `opacity`
+### `opacity:` → `opacity`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `op:50` | `opacity: 50%` | 裸整数按 0–100 百分比尺度,`<alpha-value>` 的 percentage 写法 |
-| `op:0.5` | `opacity: 0.5` | 裸小数(`\d*\.\d+`)按 number 写法直接透传 |
-| `opacity:50` | `opacity: 50%` | 全称 `opacity:` 与缩写 `op:` 等价 |
-| `op:[0.6]` | `opacity: 0.6` | 任意值 |
-| `op:$x` | `opacity: var(--x)` | css-var 简写 |
+| `opacity:50` | `opacity: 50%` | 裸整数按 0–100 百分比尺度,`<alpha-value>` 的 percentage 写法 |
+| `opacity:0.5` | `opacity: 0.5` | 裸小数(`\d*\.\d+`)按 number 写法直接透传 |
+| `opacity:[0.6]` | `opacity: 0.6` | 任意值 |
+| `opacity:$x` | `opacity: var(--x)` | css-var 简写 |
 
-### `mix-blend-mode:` / `mix-blend:` → `mix-blend-mode`
+### `mix-blend:` → `mix-blend-mode`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `mix-blend:multiply` / `screen` / `overlay` / `difference` … | `mix-blend-mode: <值>` | W3C 全量混合模式枚举(含 `plus-darker` / `plus-lighter`),静态规则 O(1) |
-| `mix-blend-mode:luminosity` | `mix-blend-mode: luminosity` | 全称与缩写 `mix-blend:` 等价 |
+| `mix-blend:multiply` / `screen` / `overlay` / `difference` … | `mix-blend-mode: <值>` | W3C 全量混合模式枚举(含 `plus-darker` / `plus-lighter`),静态规则 O(1)(规范短名,丢尾部 `-mode`) |
 | `mix-blend:[var(--m)]` | `mix-blend-mode: var(--m)` | 任意值 / 全局关键字兜底 |
 | `mix-blend:$x` | `mix-blend-mode: var(--x)` | css-var 简写 |
 

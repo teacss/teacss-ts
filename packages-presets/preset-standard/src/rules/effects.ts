@@ -10,9 +10,9 @@ import type { Theme } from "../types";
 export const effects: Rule<Theme>[] = [
   // ── opacity ────────────────────────────────────────────────────────────────
   // W3C `<alpha-value>` = `<number> | <percentage>`. A bare decimal (`op:0.5`) is a number; a bare integer (`op:50`) is on the 0–100 percentage scale; `[…]`/`$var`/globals pass through.
-  [/^op(?:acity)?:(.+)$/, ([, d]) => ({ opacity: /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>", "op:<percent>"] }],
+  [/^opacity:(.+)$/, ([, d]) => ({ opacity: /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: ["opacity:<percent>"] }],
 
-  // ── mix-blend-mode: `mix-blend-mode:` (full) + `mix-blend:` (abbrev) ───────
-  ...makeStaticRules(["mix-blend-mode", "mix-blend"], constants.mixBlendModeValues),
-  [/^(?:mix-blend-mode|mix-blend):(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mix-blend-mode:[]" }],
+  // ── mix-blend-mode: `mix-blend:` (规范短名,丢尾部 -mode) ───────
+  ...makeStaticRules("mix-blend", constants.mixBlendModeValues, { property: "mix-blend-mode" }),
+  [/^mix-blend:(.+)$/, ([, s]) => ({ "mix-blend-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mix-blend:[]" }],
 ];
