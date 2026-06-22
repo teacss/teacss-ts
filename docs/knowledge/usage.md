@@ -4,7 +4,7 @@
 
 权威的语言定义见 [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) —— 已实现的原子语言、shortcuts、recipes 的单一记录。本文是它的快速实用版。
 
-> 语法用冒号、不用连字符:写 `p:4`、`bg:red-06`,而不是 `p-4`。
+> 语法用冒号、不用连字符:写 `p:4`、`bg-color:red-06`,而不是 `p-4`。
 
 ## Token 形态
 
@@ -12,17 +12,17 @@
 (property:value | keyword)[!](@cond)*
 ```
 
-- `property:value` —— 按第一个 depth-0 的 `:` 切分(`p:4`、`bg:red-06`)。
+- `property:value` —— 按第一个 depth-0 的 `:` 切分(`p:4`、`bg-color:red-06`)。
 - `keyword` —— 由静态规则匹配的裸 token(`flex`、`hidden`、`border-box`)。
-- 值后紧跟 `!` = `!important`(`bg:red-06!`)。
+- 值后紧跟 `!` = `!important`(`bg-color:red-06!`)。
 - `@cond` —— 零个或多个尾随条件。
 - `()` 和 `[]` 是原文区:内部的操作符按字面照搬。
 
 ## 值
 
 - **scale 值由规则驱动**:`p:4` 可生成 `padding: calc(var(--spacing) * 4)`。负值写在值里(`m:-4`),没有 `-m:4` 这种写法。
-- **调色板颜色要带色阶 `01`–`12`**:`bg:red-06` → `var(--color-red-06)`。不带色阶的裸名当作 CSS 原始值:`text:red`、`text:transparent`、`text:#fff`。
-- **透明度**接在颜色后,用 `/NN`:`bg:red-06/50` → `color-mix(… 50%, transparent)`。
+- **调色板颜色要带色阶 `01`–`12`**:`bg-color:red-06` → `var(--color-red-06)`。不带色阶的裸名当作 CSS 原始值:`text:red`、`text:transparent`、`text:#fff`。
+- **透明度**接在颜色后,用 `/NN`:`bg-color:red-06/50` → `color-mix(… 50%, transparent)`。
 - **主题变量**用 `$`:值侧是引用(`m:$gap` → `var(--gap)`),属性侧是定义(`$size:2.5rem` → `--size:2.5rem`)。
 - **任意值**用 `[]`,空格写成 `_`:`m:[1rem_2rem]`、`border:[1px_solid_red]`;`\_` 表示字面下划线。
 
@@ -50,7 +50,7 @@
 分组用于局部 DRY。它会展开成原子 token,本身不产生 CSS;`}` 之后的 `@cond` 分配给组内每条声明。
 
 ```txt
-{bg:red-06;text:white;p:4}@hover  →  bg:red-06@hover text:white@hover p:4@hover
+{bg-color:red-06;text:white;p:4}@hover  →  bg-color:red-06@hover text:white@hover p:4@hover
 ```
 
 ## 主题与模式
@@ -67,7 +67,7 @@ theme: {
 }
 ```
 
-token 编译成 `:root` 下带命名空间的 CSS 变量。模式会覆盖这些变量,所以 `bg:red-06` 和 `$var` 引用都会随模式自动切换。
+token 编译成 `:root` 下带命名空间的 CSS 变量。模式会覆盖这些变量,所以 `bg-color:red-06` 和 `$var` 引用都会随模式自动切换。
 
 ## Shortcuts
 
@@ -76,7 +76,7 @@ Shortcuts 是命名的 token 复用,编译成同名 class,输出到 `shortcuts` 
 ```ts
 shortcuts: {
   btn: "inline-flex align-i:center p:4 r:md",
-  "btn-green": "text:white bg:green-06",
+  "btn-green": "text:white bg-color:green-06",
 }
 ```
 
@@ -84,7 +84,7 @@ shortcuts: {
 
 ```ts
 shortcuts: [
-  [/^btn-(.*)$/, ([, c]) => `bg:${c}-04 text:${c}-12 p:2`],
+  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text:${c}-12 p:2`],
 ]
 ```
 
@@ -99,7 +99,7 @@ recipes: [
     part: { root: "inline-flex p:4 r:md", icon: "size:4", label: "" },
     variant: {
       size: { sm: { root: "h:8" }, md: { root: "h:10" } },
-      tone: { primary: "bg:blue-06 text:white", neutral: { root: "bg:slate-03" } },
+      tone: { primary: "bg-color:blue-06 text:white", neutral: { root: "bg-color:slate-03" } },
     },
     compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
   }),

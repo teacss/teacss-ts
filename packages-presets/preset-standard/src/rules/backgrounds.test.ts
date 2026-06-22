@@ -1,66 +1,71 @@
 import { describe } from "bun:test";
 import { assertRule } from "../../tests/testers";
 
-describe("background-color (bg-color / bg)", () => {
-  // `bg-color:` full form + `bg:` abbrev — `bg` replaces `background` (no spelled-out background-color:)
+describe("background-color (bg-color)", () => {
+  // `bg-color:` is the only background-color prefix (no `bg:` overload, no `background` shorthand — v00.01)
   assertRule("bg-color:red-06", ".bg-color\\:red-06{background-color:var(--color-red-06);}");
+  assertRule("bg-color:slate-12", ".bg-color\\:slate-12{background-color:var(--color-slate-12);}");
+  assertRule("bg-color:red", ".bg-color\\:red{background-color:red;}");
+  assertRule("bg-color:transparent", ".bg-color\\:transparent{background-color:transparent;}");
   assertRule("bg-color:current", ".bg-color\\:current{background-color:currentColor;}");
+  assertRule("bg-color:#fff", ".bg-color\\:\\#fff{background-color:#fff;}");
   assertRule("bg-color:[#abc]", ".bg-color\\:\\[\\#abc\\]{background-color:#abc;}");
   assertRule("bg-color:red-06/50", ".bg-color\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
-  assertRule("bg-color:inherit", ".bg-color\\:inherit{background-color:inherit;}");
-  assertRule("bg-color:red-13", ""); // invalid palette step → no output
-  // `bg:` is overloaded so it does NOT resolve globals (ambiguous color vs position) — use bg-color:/bg-position:
-  assertRule("bg:inherit", "");
-  assertRule("bg:initial", "");
-  assertRule("bg:unset", "");
-  // spelled-out `background-color:` is not a prefix in this group
-  assertRule("background-color:red-06", "");
-  // palette: name-NN -> var(--color-name-NN)
-  assertRule("bg:red-06", ".bg\\:red-06{background-color:var(--color-red-06);}");
-  assertRule("bg:slate-12", ".bg\\:slate-12{background-color:var(--color-slate-12);}");
-  // bare color name / keyword / hex = raw CSS value
-  assertRule("bg:red", ".bg\\:red{background-color:red;}");
-  assertRule("bg:transparent", ".bg\\:transparent{background-color:transparent;}");
-  assertRule("bg:currentColor", ".bg\\:currentColor{background-color:currentColor;}");
-  // `current` is the shorthand alias for the CSS `currentColor` keyword
-  assertRule("bg:current", ".bg\\:current{background-color:currentColor;}");
-  assertRule("bg:current/50", ".bg\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
-  // hex passes through; the `#` in the class name is escaped
-  assertRule("bg:#fff", ".bg\\:\\#fff{background-color:#fff;}");
-  // opacity after a palette color
-  assertRule("bg:red-06/50", ".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
-  // invalid palette reference: `red` is a known family but step 13 is absent → no output
-  assertRule("bg:red-13", "");
-  // ── `bg:` dispatches only format-unambiguous values; css-var (`$x`) and arbitrary (`[…]`)
-  //    are ambiguous (color vs position) → no output. Use the explicit bg-color:/bg-position:.
-  assertRule("bg:$x", "");
-  assertRule("bg:$x/50", "");
-  assertRule("bg:[lab(50%_40_59.5)]", "");
+  assertRule("bg-color:current/50", ".bg-color\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
   assertRule("bg-color:$x", ".bg-color\\:\\$x{background-color:var(--x);}");
   assertRule("bg-color:$x,red", ".bg-color\\:\\$x\\,red{background-color:var(--x, red);}");
   assertRule("bg-color:$x/50", ".bg-color\\:\\$x\\/50{background-color:color-mix(in oklab, var(--x) 50%, transparent);}");
   assertRule("bg-color:[lab(50%_40_59.5)]", ".bg-color\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
+  // every global keyword
+  assertRule("bg-color:inherit", ".bg-color\\:inherit{background-color:inherit;}");
+  assertRule("bg-color:initial", ".bg-color\\:initial{background-color:initial;}");
+  assertRule("bg-color:revert", ".bg-color\\:revert{background-color:revert;}");
+  assertRule("bg-color:revert-layer", ".bg-color\\:revert-layer{background-color:revert-layer;}");
+  assertRule("bg-color:unset", ".bg-color\\:unset{background-color:unset;}");
+  // invalid palette step → no output
+  assertRule("bg-color:red-13", "");
+  // the spelled-out `background-color:` is not a prefix
+  assertRule("background-color:red-06", "");
 });
 
-describe("background-position (bg-position / bg)", () => {
-  // keywords + combos (placementMap); `bg:` is overloaded (keyword → position, color → background-color)
+describe("background-position (bg-position)", () => {
   assertRule("bg-position:center", ".bg-position\\:center{background-position:center;}");
+  assertRule("bg-position:top", ".bg-position\\:top{background-position:top;}");
   assertRule("bg-position:top-left", ".bg-position\\:top-left{background-position:top left;}");
-  assertRule("bg:center", ".bg\\:center{background-position:center;}");
-  assertRule("bg:top", ".bg\\:top{background-position:top;}");
-  assertRule("bg:top-left", ".bg\\:top-left{background-position:top left;}");
-  // <length-percentage> on `bg:` is unambiguously a position (distinguishable from colors by format)
-  assertRule("bg:50%", ".bg\\:50\\%{background-position:50%;}");
-  assertRule("bg:10px", ".bg\\:10px{background-position:10px;}");
-  assertRule("bg:2rem", ".bg\\:2rem{background-position:2rem;}");
-  // <length-percentage> + arbitrary/$var/global via bg-position:
+  assertRule("bg-position:bottom-right", ".bg-position\\:bottom-right{background-position:bottom right;}");
   assertRule("bg-position:50%", ".bg-position\\:50\\%{background-position:50%;}");
   assertRule("bg-position:10px", ".bg-position\\:10px{background-position:10px;}");
   assertRule("bg-position:[10px_20px]", ".bg-position\\:\\[10px_20px\\]{background-position:10px 20px;}");
   assertRule("bg-position:$x", ".bg-position\\:\\$x{background-position:var(--x);}");
   assertRule("bg-position:inherit", ".bg-position\\:inherit{background-position:inherit;}");
-  // spelled-out `background-position:` is not a prefix in this group
   assertRule("background-position:center", "");
+});
+
+describe("bg: overload removed (v00.01) — no `background` shorthand; every bg:<value> emits nothing", () => {
+  // former background-color dispatch → use bg-color:
+  assertRule("bg:red-06", "");
+  assertRule("bg:slate-12", "");
+  assertRule("bg:red", "");
+  assertRule("bg:transparent", "");
+  assertRule("bg:currentColor", "");
+  assertRule("bg:current", "");
+  assertRule("bg:current/50", "");
+  assertRule("bg:#fff", "");
+  assertRule("bg:red-06/50", "");
+  // former background-position dispatch → use bg-position:
+  assertRule("bg:center", "");
+  assertRule("bg:top", "");
+  assertRule("bg:top-left", "");
+  assertRule("bg:50%", "");
+  assertRule("bg:10px", "");
+  assertRule("bg:2rem", "");
+  // already-nothing forms stay nothing
+  assertRule("bg:$x", "");
+  assertRule("bg:$x/50", "");
+  assertRule("bg:[lab(50%_40_59.5)]", "");
+  assertRule("bg:inherit", "");
+  assertRule("bg:initial", "");
+  assertRule("bg:unset", "");
 });
 
 describe("background-origin (bg-origin)", () => {

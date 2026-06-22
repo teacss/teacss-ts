@@ -20,11 +20,11 @@ describe("v0 — utilities & values", () => {
   test("value-side negative: m:-4", async () => {
     expect(await css("m:-4")).toBe(".m\\:-4{margin:calc(var(--spacing) * -4);}");
   });
-  test("palette color: bg:red-06 → var(--color-red-06)", async () => {
-    expect(await css("bg:red-06")).toBe(".bg\\:red-06{background-color:var(--color-red-06);}");
+  test("palette color: bg-color:red-06 → var(--color-red-06)", async () => {
+    expect(await css("bg-color:red-06")).toBe(".bg-color\\:red-06{background-color:var(--color-red-06);}");
   });
-  test("opacity after color: bg:red-06/50 → color-mix", async () => {
-    expect(await css("bg:red-06/50")).toBe(".bg\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
+  test("opacity after color: bg-color:red-06/50 → color-mix", async () => {
+    expect(await css("bg-color:red-06/50")).toBe(".bg-color\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
   });
   test("$ theme variable define: $size:2.5rem → --size", async () => {
     expect(await css("$size:2.5rem")).toBe(".\\$size\\:2\\.5rem{--size:2.5rem;}");
@@ -56,7 +56,7 @@ describe("v0 — grouping (#24)", () => {
 
 describe("v1 — shortcuts (#18)", () => {
   test("static shortcut compiles to a same-named class in the shortcuts layer", async () => {
-    const gen = await createGenerator({ presets: [presetStandard()], shortcuts: { card: "p:4 bg:red-06" } });
+    const gen = await createGenerator({ presets: [presetStandard()], shortcuts: { card: "p:4 bg-color:red-06" } });
     const res = await gen.generate("card", { preflights: false, minify: true });
     expect(res.getLayer("shortcuts")).toBe(".card{padding:calc(var(--spacing) * 4);background-color:var(--color-red-06);}");
   });
@@ -92,7 +92,7 @@ describe("v1 — layer cascade (#17/#23)", () => {
 describe("modes (#16)", () => {
   test("default palette in :root + .dark override (class trigger)", async () => {
     const gen = await createGenerator({ presets: [presetStandard()] });
-    const pf = (await gen.generate("bg:slate-12", { preflights: true, minify: true })).getLayer("preflights") ?? "";
+    const pf = (await gen.generate("bg-color:slate-12", { preflights: true, minify: true })).getLayer("preflights") ?? "";
     expect(pf).toContain(":where(:root)");
     expect(pf).toContain(":where(.dark)");
     expect(pf).toContain("--color-slate-12:oklch(24.1% 0.01 249.517)");

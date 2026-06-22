@@ -16,7 +16,7 @@ afterEach(() => {
 function run(css: string) {
   return postcss([
     teacss({
-      configOrPath: { presets: [presetStandard()], content: { inline: ["bg:red-06"] } } as any,
+      configOrPath: { presets: [presetStandard()], content: { inline: ["bg-color:red-06"] } } as any,
     }),
   ]).process(css, { from: "input.css" });
 }
@@ -24,13 +24,13 @@ function run(css: string) {
 it("injects generated utilities at the @teacss at-rule", async () => {
   const result = await run("a{color:red}\n@teacss;");
 
-  expect(result.css).toContain("background-color"); // bg:red-06 from content.inline
+  expect(result.css).toContain("background-color"); // bg-color:red-06 from content.inline
   expect(result.css).not.toContain("@teacss");
   expect(result.css).toContain("color:red"); // original CSS preserved
 });
 
 it("expands @apply inside a rule", async () => {
-  const result = await run(".btn{ @apply p:4 bg:red-06; }");
+  const result = await run(".btn{ @apply p:4 bg-color:red-06; }");
 
   expect(result.css).toContain("padding:");
   expect(result.css).toContain("background-color:");
