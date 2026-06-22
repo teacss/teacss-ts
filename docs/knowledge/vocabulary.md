@@ -44,6 +44,16 @@
 
 ## Layout
 
+### `columns:` → `columns`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `columns:3` | `columns: 3` | 列数(`<integer>`) |
+| `columns:1c` / `3c` | `columns: var(--container-1c)` / `var(--container-3c)` | 容器尺度键 → 列宽 |
+| `columns:auto` | `columns: auto` | 关键字 |
+| `columns:[200px_3]` | `columns: 200px 3` | 任意值(列宽 + 列数组合) |
+| `columns:[…]` / `$x` / 全局关键字 | `columns: …` | 动态兜底(`h.bracket.cssvar.global.auto.number`) |
+
 ### `column-span:` → `column-span`
 
 | 名称 | 结果 | 说明 |

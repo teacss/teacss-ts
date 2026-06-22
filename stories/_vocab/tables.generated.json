@@ -2960,6 +2960,84 @@
     ]
   },
   "layouts": {
+    "columns": [
+      {
+        "class": "columns:auto",
+        "css": "columns:auto;"
+      },
+      {
+        "class": "columns:1",
+        "css": "columns:1;"
+      },
+      {
+        "class": "columns:2",
+        "css": "columns:2;"
+      },
+      {
+        "class": "columns:3",
+        "css": "columns:3;"
+      },
+      {
+        "class": "columns:4",
+        "css": "columns:4;"
+      },
+      {
+        "class": "columns:5",
+        "css": "columns:5;"
+      },
+      {
+        "class": "columns:6",
+        "css": "columns:6;"
+      },
+      {
+        "class": "columns:7",
+        "css": "columns:7;"
+      },
+      {
+        "class": "columns:8",
+        "css": "columns:8;"
+      },
+      {
+        "class": "columns:9",
+        "css": "columns:9;"
+      },
+      {
+        "class": "columns:1c",
+        "css": "columns:var(--container-1c);"
+      },
+      {
+        "class": "columns:2c",
+        "css": "columns:var(--container-2c);"
+      },
+      {
+        "class": "columns:3c",
+        "css": "columns:var(--container-3c);"
+      },
+      {
+        "class": "columns:4c",
+        "css": "columns:var(--container-4c);"
+      },
+      {
+        "class": "columns:5c",
+        "css": "columns:var(--container-5c);"
+      },
+      {
+        "class": "columns:6c",
+        "css": "columns:var(--container-6c);"
+      },
+      {
+        "class": "columns:7c",
+        "css": "columns:var(--container-7c);"
+      },
+      {
+        "class": "columns:8c",
+        "css": "columns:var(--container-8c);"
+      },
+      {
+        "class": "columns:9c",
+        "css": "columns:var(--container-9c);"
+      }
+    ],
     "column-span": [
       {
         "class": "column-span:none",
