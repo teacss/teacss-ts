@@ -19,10 +19,10 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `aspect-square` / `aspect-video` / `aspect-[16/9]` | `aspect:square` / `aspect:video` / `aspect:16/9` |
+| `aspect-square` / `aspect-video` / `aspect-[16/9]` | `aspect-ratio:square` / `aspect-ratio:video` / `aspect-ratio:16/9` |
 | `columns-3` / `columns-[10rem]` | `columns:3` / `columns:[10rem]` |
 | `break-after-page` / `break-before-*` / `break-inside-avoid` | `break-after:page` / `break-before:*` / `break-inside:avoid` |
-| `box-border` / `box-content` | `box:border` / `box:content`(或关键字 `box-border`) |
+| `box-border` / `box-content` | `box-sizing:border` / `box-sizing:content`(或裸关键字 `border-box` / `content-box`) |
 | `block` `inline` `inline-block` `flex` `inline-flex` `grid` `inline-grid` `contents` `table` `hidden` `flow-root` | 同名关键字 |
 | `float-left` / `float-right` / `float-none` | `float:left` / `float:right` / `float:none` |
 | `clear-both` | `clear:both` |
@@ -39,21 +39,21 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `basis-1/2` / `basis-64` | `basis:1/2` / `basis:64` |
+| `basis-1/2` / `basis-64` | `flex-basis:1/2` / `flex-basis:64` |
 | `flex-row` `flex-col` `flex-row-reverse` | `flex-row` `flex-col` `flex-row-reverse`(关键字) |
 | `flex-wrap` / `flex-nowrap` | `flex-wrap` / `flex-nowrap` |
 | `flex-1` / `flex-auto` / `flex-none` / `flex-[2_2_0%]` | `flex:1` / `flex:auto` / `flex:none` / `flex:[2_2_0%]` |
-| `grow` / `grow-0` / `shrink` / `shrink-0` | `grow` / `grow:0` / `shrink` / `shrink:0` |
+| `grow` / `grow-0` / `shrink` / `shrink-0` | `flex-grow:1` / `flex-grow:0` / `flex-shrink:1` / `flex-shrink:0` |
 | `order-1` / `order-first` / `order-last` | `order:1` / `order:first` / `order:last` |
 | `grid-cols-3` / `grid-cols-[1fr_2fr]` | `grid-columns:3` / `grid-columns:[1fr_2fr]` |
 | `col-span-2` / `col-start-1` / `col-end-3` / `col-auto` | `col-span:2` / `col-start:1` / `col-end:3` / `col:auto` |
 | `grid-rows-4` / `row-span-2` | `grid-rows:4` / `row-span:2` |
 | `grid-flow-row-dense` | `grid-flow:row-dense` |
-| `auto-cols-fr` / `auto-rows-min` | `auto-cols:fr` / `auto-rows:min` |
+| `auto-cols-fr` / `auto-rows-min` | `grid-auto-columns:fr` / `grid-auto-rows:min` |
 | `gap-4` / `gap-x-2` / `gap-y-6` | `gap:4` / `gap-x:2` / `gap-y:6` |
-| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-c:center` `justify-c:between` `justify-i:start` `justify-s:end` |
-| `items-center` `content-center` `self-start` | `align-i:center` `align-c:center` `align-s:start` |
-| `place-content-center` `place-items-center` `place-self-center` | `place-c:center` `place-i:center` `place-s:center` |
+| `justify-center` `justify-between` `justify-items-start` `justify-self-end` | `justify-content:center` `justify-content:between` `justify-items:start` `justify-self:end` |
+| `items-center` `content-center` `self-start` | `align-items:center` `align-content:center` `align-self:start` |
+| `place-content-center` `place-items-center` `place-self-center` | `place-content:center` `place-items:center` `place-self:center` |
 
 ## Spacing
 
@@ -83,7 +83,7 @@
 | `italic` / `not-italic` | `italic` / `not-italic` |
 | `antialiased` / `subpixel-antialiased` | 同名关键字 |
 | `tracking-wide` / `tracking-[.1em]` | `letter-spacing:[.025em]` / `letter-spacing:[.1em]` |
-| `leading-tight` / `leading-[1.4]` | `line-h:tight` / `line-h:[1.4]` |
+| `leading-tight` / `leading-[1.4]` | `line-height:tight` / `line-height:[1.4]` |
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
 | `text-red-500` `text-[#333]` | `text-color:red-06` `text-color:[#333]` |
@@ -165,9 +165,9 @@
 | Tailwind | TeaCSS |
 | --- | --- |
 | `transition` `transition-colors` `transition-none` | `transition:DEFAULT` `transition:colors` `transition:none` |
-| `duration-200` `duration-[120ms]` | `duration:200` `duration:[120ms]` |
+| `duration-200` `duration-[120ms]` | `transition-duration:200` `transition-duration:[120ms]` |
 | `ease-in-out` `ease-[...]` | `ease:in-out` `ease:[...]` |
-| `delay-150` | `delay:150` |
+| `delay-150` | `transition-delay:150` |
 | `animate-spin` `animate-pulse` `animate-none` `animate-[...]` | `animate:spin` `animate:pulse` `animate:none` `animate:[...]`(rule 发 `@keyframes`) |
 
 ## Transforms
@@ -187,16 +187,16 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `accent-red-500` `caret-blue-500` | `accent:red-06` `caret:blue-06` |
+| `accent-red-500` `caret-blue-500` | `accent-color:red-06` `caret-color:blue-06` |
 | `appearance-none` | `appearance:none` |
 | `color-scheme-dark`(若有) / `scheme-*` | `color-scheme:dark` |
 | `cursor-pointer` `cursor-[grab]` | `cursor:pointer` `cursor:[grab]` |
 | `field-sizing-content` | `field-sizing:content` |
 | `pointer-events-none` | `pointer-events:none` |
 | `resize` `resize-none` `resize-y` | `resize` `resize:none` `resize:y` |
-| `scroll-auto` `scroll-smooth` | `scroll:auto` `scroll:smooth` |
+| `scroll-auto` `scroll-smooth` | `scroll-behavior:auto` `scroll-behavior:smooth` |
 | `scroll-m-4` `scroll-p-2` | `scroll-m:4` `scroll-p:2` |
-| `snap-x` `snap-mandatory` `snap-center` `snap-always` | `snap:x` `snap:mandatory` `snap-align:center` `snap-stop:always` |
+| `snap-x` `snap-mandatory` `snap-center` `snap-always` | `snap-type:x` `snap-type:mandatory` `snap-align:center` `snap-stop:always` |
 | `touch-pan-x` `touch-none` | `touch:pan-x` `touch:none` |
 | `select-none` `select-text` | `select:none` `select:text` |
 | `will-change-transform` | `will-change:transform` |
@@ -205,8 +205,8 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `fill-red-500` `fill-none` | `fill:red-06` `fill:none` |
-| `stroke-blue-500` `stroke-2` | `stroke:blue-06` `stroke:2` |
+| `fill-red-500` `fill-none` | `fill-color:red-06` `fill-color:none` |
+| `stroke-blue-500` `stroke-2` | `stroke-color:blue-06` `stroke-width:2` |
 
 ## Accessibility
 
