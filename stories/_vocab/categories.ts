@@ -183,8 +183,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   effects: [
-    { property: "opacity", prefixes: ["opacity", "op"], values: percentRamp },
-    { property: "mix-blend-mode", prefixes: ["mix-blend-mode", "mix-blend"], values: c.mixBlendModeValues },
+    { property: "opacity", prefixes: ["opacity"], values: percentRamp },
+    { property: "mix-blend-mode", prefixes: ["mix-blend"], values: c.mixBlendModeValues },
   ],
 
   shadow: [
