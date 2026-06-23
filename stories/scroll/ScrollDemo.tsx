@@ -13,8 +13,8 @@ export function ScrollDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="overscroll:contain" note="Stops scroll chaining to the page when this area hits its edge.">
-        <div className="overscroll:contain" style={{ height: 100, overflowY: "auto", padding: 8, outline: "1px dashed #a1a1aa" }}>
+      <DemoSection label="overscroll-behavior:contain" note="Stops scroll chaining to the page when this area hits its edge.">
+        <div className="overscroll-behavior:contain" style={{ height: 100, overflowY: "auto", padding: 8, outline: "1px dashed #a1a1aa" }}>
           <div style={{ height: 260 }}>scroll inside me — the page won't scroll when this reaches its end</div>
         </div>
       </DemoSection>

@@ -1685,15 +1685,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll-behavior:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
 | `scroll-behavior:$x` / `[…]` / `scroll-behavior:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底,全名与 `scroll-behavior:` 简写均可 |
 
-### `overscroll:` (+ `-x` / `-y`) → `overscroll-behavior`
+### `overscroll-behavior:` (+ `-x` / `-y`) → `overscroll-behavior`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `overscroll:auto` / `contain` / `none` | `overscroll: <值>` | `overscroll:` 是简写;+ 全局关键字 |
-| `overscroll-x:none` / `overscroll-x:none` | `overscroll-x: none` | x 轴 |
-| `overscroll-y:auto` / `overscroll-y:auto` | `overscroll-y: auto` | y 轴 |
-| `overscroll:[contain_auto]` | `overscroll: contain auto` | 双值简写(x y)走任意值 |
-| `overscroll:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 全名、简写、x/y 轴均有 `[…]`/`$var` 兜底 |
+| `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: <值>` | 全名(v00.03:留短 `overscroll` 已删);+ 全局关键字 |
+| `overscroll-behavior-x:none` | `overscroll-behavior-x: none` | x 轴 |
+| `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
+| `overscroll-behavior:[contain_auto]` | `overscroll-behavior: contain auto` | 双值简写(x y)走任意值 |
+| `overscroll-behavior:$x` / `overscroll-behavior-x:$x` / `overscroll-behavior-y:[…]` | `overscroll-behavior*: var(--x)` | shorthand、x/y 轴均有 `[…]`/`$var` 兜底 |
 
 ### `snap-type:` → `scroll-snap-type`
 

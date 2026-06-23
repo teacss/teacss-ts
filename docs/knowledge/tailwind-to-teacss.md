@@ -29,7 +29,7 @@
 | `isolate` / `isolation-auto` | `isolate` / `isolation:auto` |
 | `object-cover` / `object-center` / `object-[...]` | `object:cover` / `object:center` / `object:[...]` |
 | `overflow-auto` / `overflow-x-hidden` / `overflow-clip` | `overflow:auto` / `overflow-x:hidden` / `overflow:clip` |
-| `overscroll-contain` | `overscroll:contain` |
+| `overscroll-contain` | `overscroll-behavior:contain` |
 | `static` `fixed` `absolute` `relative` `sticky` | 同名关键字 |
 | `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `top:0` `inset-x:4` `bottom:-2` `left:1/2` |
 | `visible` / `invisible` / `collapse` | 同名关键字 |

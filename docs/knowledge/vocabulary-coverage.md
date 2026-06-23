@@ -380,9 +380,9 @@
 ## scroll.ts
 
 - [x] `scroll-behavior`
-- [x] `overscroll-behavior` (`overscroll`)
-- [x] `overscroll-behavior-x` (`overscroll-x`)
-- [x] `overscroll-behavior-y` (`overscroll-y`)
+- [x] `overscroll-behavior`
+- [x] `overscroll-behavior-x`
+- [x] `overscroll-behavior-y`
 - [x] `scroll-snap-type` (`snap-type`)
 - [x] `scroll-snap-align` (`snap-align`)
 - [x] `scroll-snap-stop` (`snap-stop`)
