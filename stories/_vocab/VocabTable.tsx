@@ -2,6 +2,7 @@
 // Mounted on each rules/<category> story page below the demo.
 
 import type { CSSProperties } from "react";
+import { formatCss } from "./formatCss";
 
 export type VocabRow = { class: string; css: string };
 
@@ -29,7 +30,7 @@ export function VocabTable({ rows }: { rows: VocabRow[] }) {
               <code style={{ ...code, color: "color-mix(in oklab, currentColor 50%, #7c3aed)" }}>{r.class}</code>
             </td>
             <td style={cell}>
-              <code style={code}>{r.css}</code>
+              <code style={code}>{formatCss(r.class, r.css)}</code>
             </td>
           </tr>
         ))}
