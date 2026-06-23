@@ -26,3 +26,7 @@ export const Hyphens: Story = { name: "hyphens", render: propRender("typography"
 export const Content: Story = { name: "content", render: propRender("typography", "content") };
 export const TabSize: Story = { name: "tab-size", render: propRender("typography", "tab-size") };
 export const ContentVisibility: Story = { name: "content-visibility", render: propRender("typography", "content-visibility") };
+export const CounterIncrement: Story = { name: "counter-increment", render: propRender("typography", "counter-increment") };
+export const CounterReset: Story = { name: "counter-reset", render: propRender("typography", "counter-reset") };
+export const CounterSet: Story = { name: "counter-set", render: propRender("typography", "counter-set") };
+export const ListImage: Story = { name: "list-image", render: propRender("typography", "list-image") };

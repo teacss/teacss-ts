@@ -83,6 +83,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left", "start", "end"], values: c.positionEdgeValues },
     { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: c.aspectValues },
     { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
+    { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
+    { property: "anchor-name", prefixes: ["anchor-name"], values: ["none", "--anchor", "--tooltip"] },
+    { property: "position-anchor", prefixes: ["position-anchor"], values: ["auto", "--anchor", "--tooltip"] },
+    { property: "position-area", prefixes: ["position-area"], values: ["none", "[top]", "[bottom_right]", "[center]", "[span-all]"] },
+    { property: "overflow-anchor", prefixes: ["overflow-anchor"], values: ["auto", "none"] },
+    { property: "overflow-clip-margin", prefixes: ["overflow-clip-margin"], values: ["0", "2", "4", "[1rem]", "[content-box_2px]"] },
   ],
 
   flexbox: [
@@ -101,6 +107,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-auto-flow", prefixes: ["grid-auto-flow"], values: c.gridAutoFlowValues },
     { property: "grid-auto-columns", prefixes: ["grid-auto-columns"], values: c.gridAutoRowsColumnsValues },
     { property: "grid-auto-rows", prefixes: ["grid-auto-rows"], values: c.gridAutoRowsColumnsValues },
+    { property: "grid-area", prefixes: ["grid-area"], values: ["[1/1/2/3]", "[a]", "auto"] },
+    { property: "grid-column", prefixes: ["grid-column"], values: ["[1/3]", "[span_2/auto]", "auto"] },
+    { property: "grid-row", prefixes: ["grid-row"], values: ["[1/3]", "[span_2/auto]", "auto"] },
+    { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3", "full"] },
+    { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
     { property: "justify-content", prefixes: ["justify-content"], values: c.justifyContentValues },
     { property: "justify-items", prefixes: ["justify-items"], values: c.justifyItemsValues },
     { property: "justify-self", prefixes: ["justify-self"], values: c.justifySelfValues },
@@ -128,6 +139,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "content", prefixes: ["content"], values: c.contentValues },
     { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
     { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
+    { property: "counter-increment", prefixes: ["counter-increment"], values: ["[section]", "[section_2]", "none"] },
+    { property: "counter-reset", prefixes: ["counter-reset"], values: ["[section]", "[section_0]", "none"] },
+    { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
+    { property: "list-image", prefixes: ["list-image"], values: ["[url(checkmark.png)]", "none"] },
   ],
 
   texts: [
@@ -146,6 +161,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-underline-offset", prefixes: ["underline-offset"], values: c.underlineOffsetValues },
     { property: "text-emphasis-style", prefixes: ["text-emphasis-style"], values: c.textEmphasisStyleValues },
     { property: "text-emphasis-position", prefixes: ["text-emphasis-position"], values: c.textEmphasisPositionValues },
+    { property: "text-emphasis-color", prefixes: ["text-emphasis-color"], values: colorValues },
+    { property: "text-emphasis", prefixes: ["text-emphasis"], values: ["none", "[filled_red]", "[open_dot]", "inherit"] },
+    { property: "text-stroke-width", prefixes: ["text-stroke-width"], values: c.borderWidthValues },
+    { property: "text-stroke-color", prefixes: ["text-stroke-color"], values: colorValues },
+    { property: "text-stroke", prefixes: ["text-stroke"], values: ["0", "1", "2", "[2px_red]", "inherit"] },
   ],
 
   fonts: [
@@ -157,6 +177,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "font-variant-numeric", prefixes: ["font-variant-numeric"], values: c.fontNumericValues },
     { property: "font-smoothing", prefixes: ["font-smoothing"], values: c.fontSmoothingValues },
     { property: "font-synthesis", prefixes: ["font-synthesis"], values: c.fontSynthesisValues },
+    { property: "font-feature-settings", prefixes: ["font-feature-settings"], values: ["normal", "[liga_1]", "[smcp]", "[tnum]"] },
   ],
 
   backgrounds: [
@@ -183,6 +204,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues },
     { property: "divide-color", prefixes: ["divide-color"], values: colorValues },
     { property: "border-repeat", prefixes: ["border-repeat"], values: c.borderImageRepeatValues },
+    { property: "outline-offset", prefixes: ["outline-offset"], values: c.borderWidthValues },
+    { property: "border-image-source", prefixes: ["border-image-source"], values: ["none", "[url(star.png)]", "[linear-gradient(red,blue)]", "inherit"] },
+    { property: "border-image-slice", prefixes: ["border-image-slice"], values: ["0", "1", "2", "3", "4", "[30_fill]"] },
+    { property: "border-image-width", prefixes: ["border-image-width"], values: ["0", "1", "2", "3", "4", "[10px]"] },
+    { property: "border-image-outset", prefixes: ["border-image-outset"], values: ["0", "1", "2", "3", "4", "[7px]"] },
+    { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "inherit"] },
   ],
 
   effects: [
@@ -242,6 +269,19 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "perspective", prefixes: ["perspective"], values: c.perspectiveValues },
     { property: "perspective-origin", prefixes: ["perspective-origin"], values: c.transformOriginValues },
     { property: "backface-visibility", prefixes: ["backface-vis"], values: c.backfaceVisibilityValues },
+    { property: "skew", prefixes: ["skew"], values: ["3", "6", "12", "45"] },
+    { property: "skew-x", prefixes: ["skew-x"], values: ["3", "6", "12", "45"] },
+    { property: "skew-y", prefixes: ["skew-y"], values: ["3", "6", "12", "45"] },
+    { property: "rotate-x", prefixes: ["rotate-x"], values: ["45", "90", "180", "270"] },
+    { property: "rotate-y", prefixes: ["rotate-y"], values: ["45", "90", "180", "270"] },
+    { property: "rotate-z", prefixes: ["rotate-z"], values: ["45", "90", "180", "270"] },
+    { property: "scale-x", prefixes: ["scale-x"], values: ["50", "75", "90", "100", "110", "125"] },
+    { property: "scale-y", prefixes: ["scale-y"], values: ["50", "75", "90", "100", "110", "125"] },
+    { property: "scale-z", prefixes: ["scale-z"], values: ["50", "75", "90", "100", "110", "125"] },
+    { property: "translate-x", prefixes: ["translate-x"], values: ["1", "2", "4", "8", "full"] },
+    { property: "translate-y", prefixes: ["translate-y"], values: ["1", "2", "4", "8", "full"] },
+    { property: "translate-z", prefixes: ["translate-z"], values: ["1", "2", "4", "8", "full"] },
+    { property: "zoom", prefixes: ["zoom"], values: ["50", "100", "150", "200"] },
   ],
 
   transitions: [
@@ -261,11 +301,23 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-play-state", prefixes: ["animation-play"], values: ["paused", "running"] },
     { property: "animation-iteration-count", prefixes: ["animation-iteration"], values: ["infinite", "1", "2", "3"] },
     { property: "animation-composition", prefixes: ["animation-composition"], values: c.animationCompositionValues },
+    { property: "animation-delay", prefixes: ["animation-delay"], values: ["0", "200", "300", "500", "700", "1000"] },
+    { property: "animation-duration", prefixes: ["animation-duration"], values: ["200", "300", "500", "700", "1000"] },
+    { property: "animation-timeline", prefixes: ["animation-timeline"], values: ["auto", "none", "[scroll()]", "[view()]"] },
+    { property: "animation-range", prefixes: ["animation-range"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
+    { property: "animation-range-start", prefixes: ["animation-range-start"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
+    { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
   "background-gradients": [
     { property: "gradient", bare: true, prefixes: [], values: ["bg-linear", "bg-radial", "bg-conic"] },
     { property: "gradient-stops", prefixes: ["bg-from", "bg-via", "bg-to"], values: colorValues },
+    { property: "bg-linear-to", prefixes: ["bg-linear-to"], values: ["top", "right", "bottom", "left", "top-right", "bottom-left"] },
+    { property: "bg-radial-at", prefixes: ["bg-radial-at"], values: [...c.placementKeywords] },
+    { property: "bg-conic-at", prefixes: ["bg-conic-at"], values: [...c.placementKeywords] },
+    { property: "bg-from-position", prefixes: ["bg-from-position"], values: ["0%", "25%", "50%"] },
+    { property: "bg-via-position", prefixes: ["bg-via-position"], values: ["25%", "50%", "75%"] },
+    { property: "bg-to-position", prefixes: ["bg-to-position"], values: ["50%", "75%", "100%"] },
   ],
 
   "mask-gradients": [
@@ -275,6 +327,8 @@ export const categories: Record<string, VocabGroup[]> = {
       prefixes: ["mask-linear-from", "mask-linear-to", "mask-linear-via", "mask-radial-from", "mask-radial-to", "mask-radial-via", "mask-conic-from", "mask-conic-to", "mask-conic-via", "mask-x-from", "mask-x-to", "mask-y-from", "mask-y-to", "mask-t-from", "mask-t-to", "mask-b-from", "mask-b-to", "mask-l-from", "mask-l-to", "mask-r-from", "mask-r-to"],
       values: colorValues,
     },
+    { property: "mask-radial-at", prefixes: ["mask-radial-at"], values: [...c.placementKeywords] },
+    { property: "mask-conic-at", prefixes: ["mask-conic-at"], values: [...c.placementKeywords] },
   ],
 
   masks: [
@@ -287,6 +341,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-size", prefixes: ["mask-size"], values: c.maskSizeValues },
     { property: "mask-position", prefixes: ["mask-position"], values: c.backgroundPositionValues },
     { property: "mask-image", prefixes: ["mask-image"], values: c.maskImageValues },
+    { property: "clip-path", prefixes: ["clip-path"], values: ["none", "[circle(50%)]", "[inset(10%)]", "[polygon(0_0,100%_0,50%_100%)]", "inherit"] },
   ],
 
   interactivity: [
@@ -313,6 +368,13 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "scroll-snap-stop", prefixes: ["snap-stop"], values: c.scrollSnapStopValues },
     { property: "scroll-timeline-axis", prefixes: ["scroll-timeline-axis"], values: c.timelineAxisValues },
     { property: "view-timeline-axis", prefixes: ["view-timeline-axis"], values: c.timelineAxisValues },
+    { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: colorValues },
+    { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "both-edges"] },
+    { property: "scroll-timeline-name", prefixes: ["scroll-timeline-name"], values: ["none", "--reveal", "--page"] },
+    { property: "scroll-timeline", prefixes: ["scroll-timeline"], values: ["none", "--reveal", "[--reveal_block]", "[--reveal_inline]"] },
+    { property: "view-timeline-name", prefixes: ["view-timeline-name"], values: ["none", "--reveal", "--page"] },
+    { property: "view-timeline", prefixes: ["view-timeline"], values: ["none", "--reveal", "[--reveal_block]", "[--reveal_inline]"] },
+    { property: "view-timeline-inset", prefixes: ["view-timeline-inset"], values: ["auto", "0", "[10%]", "[auto_20%]"] },
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
     { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml"], values: spacingValues },
     { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl"], values: spacingValues },
@@ -331,6 +393,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "paint-order", prefixes: ["paint-order"], values: c.paintOrderValues },
     { property: "fill-opacity", prefixes: ["fill-opacity"], values: percentRamp },
     { property: "stroke-opacity", prefixes: ["stroke-opacity"], values: percentRamp },
+    { property: "stroke-miterlimit", prefixes: ["stroke-miterlimit"], values: ["1", "2", "4", "10"] },
   ],
 
   tables: [

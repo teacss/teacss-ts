@@ -20,3 +20,4 @@ export const MaskComposite: Story = { name: "mask-composite", render: propRender
 export const MaskSize: Story = { name: "mask-size", render: propRender("masks", "mask-size") };
 export const MaskPosition: Story = { name: "mask-position", render: propRender("masks", "mask-position") };
 export const MaskImage: Story = { name: "mask-image", render: propRender("masks", "mask-image") };
+export const ClipPath: Story = { name: "clip-path", render: propRender("masks", "clip-path") };

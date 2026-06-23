@@ -19,3 +19,4 @@ export const FontSize: Story = { name: "font-size", render: propRender("fonts", 
 export const FontVariantNumeric: Story = { name: "font-variant-numeric", render: propRender("fonts", "font-variant-numeric") };
 export const FontSmoothing: Story = { name: "font-smoothing", render: propRender("fonts", "font-smoothing") };
 export const FontSynthesis: Story = { name: "font-synthesis", render: propRender("fonts", "font-synthesis") };
+export const FontFeatureSettings: Story = { name: "font-feature-settings", render: propRender("fonts", "font-feature-settings") };
