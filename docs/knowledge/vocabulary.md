@@ -192,6 +192,55 @@
 | `container-type:normal` / `size` / `inline-size` | `container-type: <值>` | 容器查询**定义**端(查询端是 `@container-*` 条件) |
 | `container-type:[…]` / `$x` / 全局关键字 | `container-type: …` | 任意值 / css-var / 全局兜底 |
 
+### `container-name:` → `container-name`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `container-name:sidebar` / `main` | `container-name: <值>` | 自定义容器标识符,原样透传;供容器查询按名引用 |
+| `container-name:none` | `container-name: none` | 无容器名 |
+| `container-name:[…]` / `$x` / 全局关键字 | `container-name: …` | 任意值 / css-var / 全局兜底 |
+
+### `anchor-name:` → `anchor-name`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `anchor-name:--anchor` / `--tooltip` | `anchor-name: <值>` | dashed-ident 锚点名,原样透传;供 `position-anchor` 引用 |
+| `anchor-name:none` | `anchor-name: none` | 不作为锚点 |
+| `anchor-name:[…]` / `$x` / 全局关键字 | `anchor-name: …` | 任意值 / css-var / 全局兜底 |
+
+### `position-anchor:` → `position-anchor`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `position-anchor:--anchor` | `position-anchor: --anchor` | 引用具名锚点,原样透传 |
+| `position-anchor:auto` | `position-anchor: auto` | 自动绑定隐式锚点 |
+| `position-anchor:[…]` / `$x` / 全局关键字 | `position-anchor: …` | 任意值 / css-var / 全局兜底 |
+
+### `position-area:` → `position-area`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `position-area:[top]` | `position-area: top` | 单关键字区域 |
+| `position-area:[bottom_right]` | `position-area: bottom right` | 多关键字组合用 `[…]`(`_`→空格) |
+| `position-area:none` | `position-area: none` | 不使用区域定位 |
+| `position-area:[…]` / `$x` / 全局关键字 | `position-area: …` | 任意值 / css-var / 全局兜底 |
+
+### `overflow-anchor:` → `overflow-anchor`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `overflow-anchor:auto` / `none` | `overflow-anchor: <值>` | 启用 / 关闭滚动锚定 |
+| `overflow-anchor:[…]` / `$x` / 全局关键字 | `overflow-anchor: …` | 任意值 / css-var / 全局兜底 |
+
+### `overflow-clip-margin:` → `overflow-clip-margin`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `overflow-clip-margin:4` | `overflow-clip-margin: 4px` | 裸数字 → px;`overflow:clip` 的可见外延 |
+| `overflow-clip-margin:[1rem]` | `overflow-clip-margin: 1rem` | `[…]` 带单位长度 |
+| `overflow-clip-margin:[content-box_2px]` | `overflow-clip-margin: content-box 2px` | visual-box + 长度组合(`_`→空格) |
+| `overflow-clip-margin:[…]` / `$x` / 全局关键字 | `overflow-clip-margin: …` | 任意值 / css-var / 全局兜底 |
+
 ## Sizing
 
 `w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,仅全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
@@ -463,6 +512,49 @@
 | `place-self:start` / `end` | `place-self: start` / `end` | place map(`start`/`end` 保持) |
 | `place-self:stretch` | `place-self: stretch` | 另支持全局关键字 |
 
+### `grid-area:` → `grid-area`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-area:[1/1/2/3]` | `grid-area: 1/1/2/3` | `[…]` 写 row/col 起止四线 |
+| `grid-area:[a]` | `grid-area: a` | 引用具名网格区域 |
+| `grid-area:auto` | `grid-area: auto` | 自动放置 |
+| `grid-area:[…]` / `$x` / 全局关键字 | `grid-area: …` | 任意值 / css-var / 全局兜底 |
+
+### `grid-column:` → `grid-column`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-column:[1/3]` | `grid-column: 1/3` | `[…]` 写起止线 |
+| `grid-column:[span_2/auto]` | `grid-column: span 2/auto` | 跨度 + 终点(`_`→空格) |
+| `grid-column:auto` | `grid-column: auto` | 自动列定位 |
+| `grid-column:[…]` / `$x` / 全局关键字 | `grid-column: …` | 任意值 / css-var / 全局兜底 |
+
+### `grid-row:` → `grid-row`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-row:[1/3]` | `grid-row: 1/3` | `[…]` 写起止线 |
+| `grid-row:[span_2/auto]` | `grid-row: span 2/auto` | 跨度 + 终点(`_`→空格) |
+| `grid-row:auto` | `grid-row: auto` | 自动行定位 |
+| `grid-row:[…]` / `$x` / 全局关键字 | `grid-row: …` | 任意值 / css-var / 全局兜底 |
+
+### `grid-column-span:` → `grid-column`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-column-span:2` | `grid-column: span 2/span 2` | 数字 → 列跨度 |
+| `grid-column-span:full` | `grid-column: 1/-1` | `full` 跨满整行 |
+| `grid-column-span:<num>` | `grid-column: span <num>/span <num>` | 仅接受数字或 `full`,无 `[…]`/`$x`/全局兜底 |
+
+### `grid-row-span:` → `grid-row`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-row-span:2` | `grid-row: span 2/span 2` | 数字 → 行跨度 |
+| `grid-row-span:full` | `grid-row: 1/-1` | `full` 跨满整列 |
+| `grid-row-span:<num>` | `grid-row: span <num>/span <num>` | 仅接受数字或 `full`,无 `[…]`/`$x`/全局兜底 |
+
 ## Typography
 
 ### `line-height:` → `line-height`
@@ -589,6 +681,33 @@
 |---|---|---|
 | `content-vis:visible` / `hidden` / `auto` | `content-vis: <值>` | W3C 全量关键字;`content-vis:` 是缩写 |
 | `content-vis:[…]` / `$x` / 全局 | `content-vis: <值>` | 任意值/css-var/全局兜底 |
+
+### `counter-increment:` → `counter-increment`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `counter-increment:[section]` | `counter-increment: section` | 裸计数器名经 `[…]` 透传 |
+| `counter-increment:[section_2]` | `counter-increment: section 2` | name + int 组合(`_`→空格) |
+| `counter-increment:none` | `counter-increment: none` | 字面关键字 |
+| `counter-increment:[…]` / `$x` / 全局关键字 | `counter-increment: …` | 任意值 / css-var / 全局兜底 |
+
+### `counter-reset:` → `counter-reset`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `counter-reset:[section]` | `counter-reset: section` | 裸计数器名经 `[…]` 透传 |
+| `counter-reset:[section_0]` | `counter-reset: section 0` | name + int 组合(`_`→空格) |
+| `counter-reset:none` | `counter-reset: none` | 字面关键字 |
+| `counter-reset:[…]` / `$x` / 全局关键字 | `counter-reset: …` | 任意值 / css-var / 全局兜底 |
+
+### `counter-set:` → `counter-set`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `counter-set:[section]` | `counter-set: section` | 裸计数器名经 `[…]` 透传 |
+| `counter-set:[section_1]` | `counter-set: section 1` | name + int 组合(`_`→空格) |
+| `counter-set:none` | `counter-set: none` | 字面关键字 |
+| `counter-set:[…]` / `$x` / 全局关键字 | `counter-set: …` | 任意值 / css-var / 全局兜底 |
 
 ## Text
 
@@ -718,6 +837,39 @@
 | `text-emphasis-position:[over_right]` | `text-emphasis-position: over right` | 组合值经 `[…]`,`_` → 空格 |
 | `text-emphasis-position:$x` / 全局 | `text-emphasis-position: var(--x)` / `<全局>` | css-var / 全局 |
 
+### `text-emphasis-color:` → `text-emphasis-color`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-emphasis-color:red-09` | `text-emphasis-color: var(--color-red-09)` | 色板 token |
+| `text-emphasis-color:current` | `text-emphasis-color: currentColor` | `current` 简写 |
+| `text-emphasis-color:red-09/50` | `text-emphasis-color: color-mix(in oklab, … 50%, transparent)` | `/NN` 透明度 |
+| `text-emphasis-color:[#abc]` / `$x` / 全局关键字 | `text-emphasis-color: …` | 任意值 / css-var / 全局兜底 |
+
+### `text-stroke-width:` → `-webkit-text-stroke-width`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-stroke-width:2` | `-webkit-text-stroke-width: 2px` | 裸数值 → `px` |
+| `text-stroke-width:px` | `-webkit-text-stroke-width: 1px` | `px` 简写 → `1px` |
+| `text-stroke-width:[…]` / `$x` / 全局关键字 | `-webkit-text-stroke-width: …` | 任意值 / css-var / 全局兜底 |
+
+### `text-stroke-color:` → `-webkit-text-stroke-color`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-stroke-color:red-09` | `-webkit-text-stroke-color: var(--color-red-09)` | 色板 token |
+| `text-stroke-color:current` | `-webkit-text-stroke-color: currentColor` | `current` 简写 |
+| `text-stroke-color:[#abc]` / `$x` / 全局关键字 | `-webkit-text-stroke-color: …` | 任意值 / css-var / 全局兜底 |
+
+### `text-stroke:` → `-webkit-text-stroke`(简写)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-stroke:2` | `-webkit-text-stroke: 2px` | 裸数值 → `px` 宽度 |
+| `text-stroke:[2px_red]` | `-webkit-text-stroke: 2px red` | 宽度 + 颜色(`_`→空格) |
+| `text-stroke:[…]` / `$x` / 全局关键字 | `-webkit-text-stroke: …` | 任意值 / css-var / 全局兜底 |
+
 ## Fonts
 
 ### `font-style:` → `font-style`
@@ -783,6 +935,15 @@
 | `font-synthesis:none` / `weight` / `style` / `small-caps` / `position` | `font-synthesis: <值>` | 全名 + `font-synthesis:` 简写;单值枚举直透 |
 | `font-synthesis:[weight_style]` | `font-synthesis: weight style` | 组合走任意值(下划线→空格) |
 | `font-synthesis:$x` / `inherit` | `font-synthesis: <值>` | 非关键字走 `$var` / 全局兜底 |
+
+### `font-feature-settings:` → `font-feature-settings`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-feature-settings:normal` | `font-feature-settings: normal` | 字面关键字 |
+| `font-feature-settings:[smcp]` | `font-feature-settings: smcp` | 特性标签经 `[…]` 透传 |
+| `font-feature-settings:[liga_1]` | `font-feature-settings: liga 1` | 标签 + 值(`_`→空格) |
+| `font-feature-settings:[…]` / `$x` / 全局关键字 | `font-feature-settings: …` | 任意值 / css-var / 全局兜底 |
 
 ## Backgrounds
 
@@ -996,6 +1157,39 @@
 |---|---|---|
 | `border-repeat:stretch` / `repeat` / `round` / `space` | `border-image-repeat: <值>` | W3C 单值枚举(含全局走静态规则) |
 | `border-repeat:[stretch_round]` / `$x` / `inherit` | `border-image-repeat: <值>` | 双值组合走任意值(下划线→空格)/ `$var` / 全局兜底 |
+
+### `border-image-source:` → `border-image-source`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `border-image-source:none` | `border-image-source: none` | 关闭边框图,回退到 border-style |
+| `border-image-source:[url(star.png)]` | `border-image-source: url(star.png)` | 任意值:图片 URL |
+| `border-image-source:[linear-gradient(red,blue)]` | `border-image-source: linear-gradient(red,blue)` | 任意值:渐变作边框图 |
+| `border-image-source:[…]` / `$x` / 全局关键字 | `border-image-source: …` | 任意值 / css-var / 全局兜底 |
+
+### `border-image-slice:` → `border-image-slice`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `border-image-slice:30` | `border-image-slice: 30` | 数字切片偏移 |
+| `border-image-slice:[30_fill]` | `border-image-slice: 30 fill` | 任意值:含 `fill` 关键字(`_`→空格) |
+| `border-image-slice:[…]` / `$x` / 全局关键字 | `border-image-slice: …` | 任意值 / css-var / 全局兜底 |
+
+### `border-image-width:` → `border-image-width`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `border-image-width:3` | `border-image-width: 3` | 数字宽度倍数 |
+| `border-image-width:[10px]` | `border-image-width: 10px` | 任意值:带单位长度 |
+| `border-image-width:[…]` / `$x` / 全局关键字 | `border-image-width: …` | 任意值 / css-var / 全局兜底 |
+
+### `border-image-outset:` → `border-image-outset`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `border-image-outset:2` | `border-image-outset: 2` | 数字外延量 |
+| `border-image-outset:[7px]` | `border-image-outset: 7px` | 任意值:带单位长度 |
+| `border-image-outset:[…]` / `$x` / 全局关键字 | `border-image-outset: …` | 任意值 / css-var / 全局兜底 |
 
 ## Effects
 
@@ -1237,6 +1431,21 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `backface-vis:[var(--b)]` | `backface-vis: var(--b)` | 任意值 / 全局关键字兜底 |
 | `backface-vis:$x` | `backface-vis: var(--x)` | css-var 简写 |
 
+### `skew:` (+ `-x` / `-y`) → `transform`(skew 分量)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `skew:6` | `--T-skew-x: skewX(6deg); --T-skew-y: skewY(6deg)` | 裸数字 → 度;双轴同时写入 transform 组合链 |
+| `skew-x:6` / `skew-y:6` | `--T-skew-x: skewX(6deg)` / `--T-skew-y: skewY(6deg)` | 单轴分量(与轴旋转共用组合链,可叠加) |
+
+### `zoom:` → `zoom`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `zoom:150` | `zoom: 150%` | 裸数字 → 百分比缩放 |
+| `zoom:100` | `zoom: 100%` | 原始大小 |
+| `zoom:[…]` / `$x` / 全局关键字 | `zoom: …` | 任意值 / css-var / 全局兜底 |
+
 ## Transitions
 
 ### `transition` (裸) / `transition:<kw>` / `transition-property:` → `transition-property` (+ 默认 timing/duration)
@@ -1333,6 +1542,38 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `animation-composition:replace` / `add` / `accumulate` | `animation-composition: <值>` | 静态枚举 + 全局 |
 | `animation-composition:[…]` / `$x` | `animation-composition: …` | bracket/css-var/全局动态兜底 |
 
+### `animation-delay:` → `animation-delay`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `animation-delay:0` | `animation-delay: 0s` | 纯 `0` → `0s` |
+| `animation-delay:200` / `500` | `animation-delay: 200ms` / `500ms` | 裸数字 → 毫秒 |
+| `animation-delay:[…]` / `$x` / 全局关键字 | `animation-delay: …` | 任意值 / css-var / 全局兜底 |
+
+### `animation-duration:` → `animation-duration`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `animation-duration:300` / `1000` | `animation-duration: 300ms` / `1000ms` | 裸数字 → 毫秒 |
+| `animation-duration:[…]` / `$x` / 全局关键字 | `animation-duration: …` | 任意值 / css-var / 全局兜底 |
+
+### `animation-timeline:` → `animation-timeline`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `animation-timeline:auto` / `none` | `animation-timeline: <值>` | 关键字直传 |
+| `animation-timeline:[scroll()]` / `[view()]` | `animation-timeline: scroll()` / `view()` | 任意值:滚动 / 视图时间线函数 |
+| `animation-timeline:[…]` / `$x` / 全局关键字 | `animation-timeline: …` | 任意值 / css-var / 全局兜底;ident 原样透传 |
+
+### `animation-range:` → `animation-range` · `-start:` · `-end:`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `animation-range:normal` | `animation-range: normal` | 默认范围 |
+| `animation-range:[cover]` / `[entry]` / `[exit]` | `animation-range: cover` / `entry` / `exit` | 任意值:范围名(组合经 `[…]`) |
+| `animation-range-start:[entry]` / `animation-range-end:[exit]` | `animation-range-start: entry` / `animation-range-end: exit` | 各自起 / 止端,语法同上 |
+| `animation-range:[…]` / `$x` / 全局关键字 | `animation-range*: …` | 任意值 / css-var / 全局兜底;ident 原样透传 |
+
 ## Masks
 
 ### `mask-clip:` → `mask-clip`
@@ -1401,6 +1642,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 |---|---|---|
 | `mask-image:none` | `mask-image: none` | 静态枚举 |
 | `mask-image:[url(m.svg)]` / `$x` / 全局 | `mask-image: url(m.svg)` | `<image>` 经 `[]` / css-var / 全局 |
+
+### `clip-path:` → `clip-path`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `clip-path:none` | `clip-path: none` | 字面关键字 |
+| `clip-path:[circle(50%)]` | `clip-path: circle(50%)` | basic-shape 经 `[…]` 透传 |
+| `clip-path:[polygon(0_0,100%_0,50%_100%)]` | `clip-path: polygon(0 0,100% 0,50% 100%)` | 多边形(`_`→空格) |
+| `clip-path:[…]` / `$x` / 全局关键字 | `clip-path: …` | 任意值 / css-var / 全局兜底 |
 
 ## Mask gradients
 
@@ -1565,6 +1815,13 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `fill-opacity:0.5` | `fill-opacity: 0.5` | 裸小数原样保留 |
 | `fill-opacity:50` | `fill-opacity: 50%` | 其余数值 → `%`(同 `opacity:`) |
 | `fill-opacity:[…]` / `$x` | `fill-opacity: <值>` | 任意值/变量/全局。`stroke-opacity:` 同款逻辑 |
+
+### `stroke-miterlimit:` → `stroke-miterlimit`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `stroke-miterlimit:1` / `4` / `10` | `stroke-miterlimit: <值>` | 裸数值(CSS 默认 `4`) |
+| `stroke-miterlimit:[…]` / `$x` / 全局关键字 | `stroke-miterlimit: …` | 任意值 / css-var / 全局兜底 |
 
 ## Interactivity
 
@@ -1761,6 +2018,48 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `scroll-p:[10px]` / `$x` | `scroll-padding: 10px` / `var(--x)` | 任意值/变量 |
 
 镜像 `p:`,复用 `directionSize`。
+
+### `scrollbar-color:` → `scrollbar-color`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scrollbar-color:slate-10` | `scrollbar-color: var(--color-slate-10)` | thumb 颜色,走整套调色板 |
+| `scrollbar-color:[…]` / `$x` / 全局关键字 | `scrollbar-color: …` | 完整颜色语法(含 `auto` / 双色 `[thumb_track]`) / css-var / 全局兜底 |
+
+### `scrollbar-gutter:` → `scrollbar-gutter`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scrollbar-gutter:auto` / `stable` | `scrollbar-gutter: <值>` | 值集 + 全局关键字(静态规则) |
+| `scrollbar-gutter:both-edges` | `scrollbar-gutter: stable both-edges` | 连字符 → `stable both-edges`(valueMap) |
+| `scrollbar-gutter:[…]` / `$x` | `scrollbar-gutter: …` | 任意值 / css-var 兜底 |
+
+### `scroll-timeline-name:` → `scroll-timeline-name` · `view-timeline-name:` → `view-timeline-name`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scroll-timeline-name:--reveal` | `scroll-timeline-name: --reveal` | dashed-ident 原样透传 |
+| `view-timeline-name:--page` | `view-timeline-name: --page` | 视图时间线同理 |
+| `scroll-timeline-name:none` | `scroll-timeline-name: none` | 不命名时间线 |
+| `<prefix>:[…]` / `$x` / 全局关键字 | `…-timeline-name: …` | 任意值 / css-var / 全局兜底 |
+
+### `view-timeline:` → `view-timeline`(简写)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `view-timeline:--reveal` | `view-timeline: --reveal` | dashed-ident 原样透传 |
+| `view-timeline:[--reveal_block]` | `view-timeline: var(--reveal block)` | 任意值:名 + 轴(`_`→空格) |
+| `view-timeline:none` | `view-timeline: none` | 清空 |
+| `view-timeline:[…]` / `$x` / 全局关键字 | `view-timeline: …` | 任意值 / css-var / 全局兜底 |
+
+### `view-timeline-inset:` → `view-timeline-inset`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `view-timeline-inset:auto` / `0` | `view-timeline-inset: auto` / `0` | `auto` 关键字 / 数字 |
+| `view-timeline-inset:[10%]` | `view-timeline-inset: 10%` | 任意值:百分比 |
+| `view-timeline-inset:[auto_20%]` | `view-timeline-inset: auto 20%` | 任意值:双值(`_`→空格) |
+| `view-timeline-inset:[…]` / `$x` / 全局关键字 | `view-timeline-inset: …` | 任意值 / css-var / 全局兜底 |
 
 ## Optimization
 

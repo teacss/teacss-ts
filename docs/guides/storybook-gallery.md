@@ -10,8 +10,12 @@ stories/
   _vocab/
     categories.ts              # authored input: per-category prefix→value-set mapping
     tables.generated.json      # generated class→emitted-CSS data (from gen:vocab)
+    declsOf.ts                 # shared CSS→declarations reducer (gen:vocab + parity test)
     VocabTable.tsx             # renders a property's class→CSS table
+    formatCss.ts               # pretty-prints a row's emitted CSS into a readable rule
     vocabRender.tsx            # demoRender / propRender story-render factories
+    vocab.test.ts              # guards: no empty pages; story exports ↔ property keys
+    gallery-parity.test.ts     # guards: every shown class still emits exactly its row's CSS
   <category>/
     <Category>Demo.tsx         # presentational demo (representative subset)
     <category>.stories.tsx     # demo story + one static story per property
@@ -50,5 +54,6 @@ stories/
 ## Verify
 
 - `bun run gen:vocab` — deterministic, every property page non-empty.
+- `bun test stories/_vocab` — `vocab.test.ts` checks no page is empty and each category's story exports match its property keys; `gallery-parity.test.ts` re-generates every shown class and asserts it still emits exactly the CSS the gallery displays.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
 - `bun run docs:start` (`:3000`) — `rules/<category>` shows `demo` plus one table page per property, no console errors.
