@@ -8,21 +8,30 @@ const data = tables as Record<string, Record<string, VocabRow[]>>;
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 
 // Render functions for the per-property split. Each property story renders its
-// own visual demo (when one exists) above the generated class → emitted-CSS
-// table — there is no separate category-wide "demo" story. Story files set a
-// static `name` literal (so the CSF indexer shows the exact property) and use:
+// own visual demo (when one exists) beside the generated class → emitted-CSS
+// table — demo on the left, table on the right (stacking on narrow viewports).
+// There is no separate category-wide "demo" story. Story files set a static
+// `name` literal (so the CSF indexer shows the exact property) and use:
 //   export const Padding: Story = { name: "padding", render: propRender("spacings", "padding", PaddingDemo) };
 
 /**
  * A property page: its visual `Demo` (optional — only properties with a
- * hand-authored demo) stacked above the generated class → emitted-CSS table.
+ * hand-authored demo) on the left, the generated class → emitted-CSS table on
+ * the right. Without a demo the table fills the width.
  */
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
-  return () => (
-    <>
-      {Demo ? <Demo /> : null}
-      <VocabTable rows={rows} />
-    </>
-  );
+  return () => {
+    if (!Demo) return <VocabTable rows={rows} />;
+    return (
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
+        <div style={{ flex: "1 1 320px", minWidth: 280 }}>
+          <Demo />
+        </div>
+        <div style={{ flex: "1.4 1 420px", minWidth: 320 }}>
+          <VocabTable rows={rows} />
+        </div>
+      </div>
+    );
+  };
 }
