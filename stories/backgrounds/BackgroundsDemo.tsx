@@ -1,20 +1,38 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const swatch = { width: 220, height: 64, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
+const tile = { backgroundImage: "linear-gradient(45deg,#7c3aed 25%,transparent 25%,transparent 75%,#7c3aed 75%),linear-gradient(45deg,#7c3aed 25%,transparent 25%,transparent 75%,#7c3aed 75%)", backgroundSize: "24px 24px", backgroundPosition: "0 0,12px 12px" } as const;
+const photo = { backgroundImage: "linear-gradient(135deg,#7c3aed,#22d3ee,#facc15)" } as const;
 
 export function BackgroundsDemo() {
   return (
-    <DemoCanvas title="Backgrounds" intro="background color, image, size, repeat, and clip utilities.">
+    <DemoCanvas title="Backgrounds" intro="background color and opacity, position, repeat, sizing, clipping, origin, attachment, and blending utilities.">
       <DemoSection label="bg-color:blue-06" note="Background color from the palette.">
         <div className="bg-color:blue-06" style={swatch}>bg-color:blue-06</div>
       </DemoSection>
 
-      <DemoSection label="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" note="Arbitrary background image.">
-        <div className="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" style={swatch}>image</div>
+      <DemoSection label="bg-color:violet-06" note="Any palette token works as a fill.">
+        <div className="bg-color:violet-06" style={swatch}>bg-color:violet-06</div>
       </DemoSection>
 
-      <DemoSection label="bg-size:cover bg-repeat:no-repeat" note="Sizing and repeat control.">
-        <div className="bg-size:cover bg-repeat:no-repeat bg-image:[radial-gradient(circle,#7c3aed,#1e1b4b)]" style={swatch}>cover</div>
+      <DemoSection label="bg-color:blue-06/50" note="Palette color at 50% alpha.">
+        <div className="bg-color:blue-06/50" style={{ ...swatch, color: "#1e1b4b" }}>50% alpha</div>
+      </DemoSection>
+
+      <DemoSection label="bg-repeat:repeat-x" note="Tiles the image along one axis only.">
+        <div className="bg-repeat:repeat-x" style={{ ...swatch, ...tile, backgroundRepeat: undefined, color: "#fff" }}>repeat-x</div>
+      </DemoSection>
+
+      <DemoSection label="bg-position:top-left bg-repeat:no-repeat" note="Anchors a single image to a corner.">
+        <div className="bg-position:top-left bg-repeat:no-repeat" style={{ ...swatch, ...photo, backgroundRepeat: undefined, backgroundSize: "120px auto" }}>top-left</div>
+      </DemoSection>
+
+      <DemoSection label="bg-size:cover bg-repeat:no-repeat" note="Scales the image to fill the box.">
+        <div className="bg-size:cover bg-repeat:no-repeat" style={{ ...swatch, ...photo, backgroundRepeat: undefined }}>cover</div>
+      </DemoSection>
+
+      <DemoSection label="bg-size:contain bg-repeat:no-repeat" note="Scales the image to fit inside the box.">
+        <div className="bg-size:contain bg-repeat:no-repeat" style={{ ...swatch, background: "#1e1b4b", ...photo, backgroundRepeat: undefined }}>contain</div>
       </DemoSection>
 
       <DemoSection label="bg-clip:text text-color:transparent" note="Clips the background to the text glyphs.">
@@ -24,6 +42,18 @@ export function BackgroundsDemo() {
         >
           clipped
         </div>
+      </DemoSection>
+
+      <DemoSection label="bg-origin:content-box" note="Positions the background relative to the content box.">
+        <div className="bg-origin:content-box bg-color:emerald-06 bg-repeat:no-repeat" style={{ ...swatch, padding: 16, backgroundClip: "content-box" }}>content-box</div>
+      </DemoSection>
+
+      <DemoSection label="bg-blend:multiply" note="Blends the background image with the background color.">
+        <div className="bg-blend:multiply bg-color:emerald-06 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>multiply</div>
+      </DemoSection>
+
+      <DemoSection label="bg-blend:overlay" note="Overlay blend between image layers and color.">
+        <div className="bg-blend:overlay bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>overlay</div>
       </DemoSection>
     </DemoCanvas>
   );

@@ -5,7 +5,7 @@ const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff", padding: 8
 
 export function FlexboxDemo() {
   return (
-    <DemoCanvas title="Flexbox & Grid" intro="flex direction, alignment, gap, order, and grid-template utilities.">
+    <DemoCanvas title="Flexbox & Grid" intro="Flex direction, alignment, gap, wrap, order, grow/shrink, plus grid templates, axis gaps, and place utilities — the core layout engine for rows, columns, and grids.">
       <DemoSection label="flex gap:3" note="A flex row with gap between items.">
         <div className="flex gap:3" style={frame}>
           <span style={box}>1</span>
@@ -14,7 +14,7 @@ export function FlexboxDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="flex flex-column" note="Stacks items on the block axis.">
+      <DemoSection label="flex flex-column gap:2" note="Stacks items on the block axis.">
         <div className="flex flex-column gap:2" style={frame}>
           <span style={box}>top</span>
           <span style={box}>bottom</span>
@@ -35,11 +35,12 @@ export function FlexboxDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="grid grid-columns:3 gap:2" note="A three-column grid.">
-        <div className="grid grid-columns:3 gap:2" style={frame}>
-          <span style={box}>a</span>
-          <span style={box}>b</span>
-          <span style={box}>c</span>
+      <DemoSection label="flex flex-wrap gap:2" note="Lets items wrap onto a new line when they run out of room.">
+        <div className="flex flex-wrap gap:2" style={{ ...frame, width: 200 }}>
+          <span style={box}>alpha</span>
+          <span style={box}>beta</span>
+          <span style={box}>gamma</span>
+          <span style={box}>delta</span>
         </div>
       </DemoSection>
 
@@ -47,6 +48,45 @@ export function FlexboxDemo() {
         <div className="flex gap:2" style={frame}>
           <span style={box}>first in DOM</span>
           <span className="order:-1" style={box}>order:-1</span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="flex-grow:1" note="One item grows to absorb all remaining free space.">
+        <div className="flex gap:2" style={frame}>
+          <span style={box}>fixed</span>
+          <span className="flex-grow:1" style={box}>grows</span>
+          <span style={box}>fixed</span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="grid grid-columns:3 gap:2" note="A three-column grid with equal tracks.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span style={box}>a</span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+          <span style={box}>e</span>
+          <span style={box}>f</span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="grid grid-columns:3 gap-x:4 gap-y:1" note="Independent column and row gaps on a grid.">
+        <div className="grid grid-columns:3 gap-x:4 gap-y:1" style={frame}>
+          <span style={box}>a</span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+          <span style={box}>e</span>
+          <span style={box}>f</span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="grid place-items:center" note="Centers every grid item within its cell on both axes.">
+        <div className="grid grid-columns:2 gap:2 place-items:center" style={{ ...frame, height: 96 }}>
+          <span style={box}>a</span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
         </div>
       </DemoSection>
     </DemoCanvas>

@@ -5,21 +5,57 @@ const stage = { display: "grid", placeItems: "center", height: 96, outline: "1px
 
 export function TransformsDemo() {
   return (
-    <DemoCanvas title="Transforms" intro="translate, rotate, scale, skew, and perspective utilities.">
-      <DemoSection label="translate:[8px,4px]" note="Moves the element.">
+    <DemoCanvas title="Transforms" intro="translate, rotate, scale, and skew (with per-axis variants that compose), plus 3D helpers — rotate-x, scale-x, perspective, transform-origin, transform-style, and zoom. Pair with transition + @hover to animate a transform on hover.">
+      <DemoSection label="translate:[8px,4px]" note="Moves the element right and down.">
         <div style={stage}><div className="translate:[8px,4px]" style={box}>move</div></div>
       </DemoSection>
 
-      <DemoSection label="rotate:12" note="Rotates the element.">
+      <DemoSection label="rotate:12" note="Rotates 12 degrees (the rotate property).">
         <div style={stage}><div className="rotate:12" style={box}>rotate</div></div>
       </DemoSection>
 
-      <DemoSection label="scale:125" note="Scales the element up.">
+      <DemoSection label="scale:125" note="Scales both axes up to 125%.">
         <div style={stage}><div className="scale:125" style={box}>scale</div></div>
       </DemoSection>
 
-      <DemoSection label="skew-x:12" note="Skews along the x axis.">
+      <DemoSection label="scale-x:150" note="Scales the x axis only.">
+        <div style={stage}><div className="scale-x:150" style={box}>scale-x</div></div>
+      </DemoSection>
+
+      <DemoSection label="skew-x:12" note="Skews along the x axis (composes via transform).">
         <div style={stage}><div className="skew-x:12" style={box}>skew</div></div>
+      </DemoSection>
+
+      <DemoSection label="rotate-x:45" note="3D rotation about the x axis — needs perspective on the stage to read as depth.">
+        <div style={{ ...stage, perspective: 300 }}><div className="rotate-x:45" style={box}>rot-x</div></div>
+      </DemoSection>
+
+      <DemoSection label="perspective:300 transform-style:3d rotate-y:40" note="perspective + preserve-3d on the parent give child rotation real depth.">
+        <div style={stage}>
+          <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
+            <div className="rotate-y:40" style={box}>3d</div>
+          </div>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="rotate:45 transform-origin:top-left" note="transform-origin moves the pivot to the top-left corner.">
+        <div style={stage}><div className="rotate:45 transform-origin:top-left" style={box}>origin</div></div>
+      </DemoSection>
+
+      <DemoSection label="zoom:150" note="zoom magnifies the box and its layout footprint.">
+        <div style={stage}><div className="zoom:150" style={box}>zoom</div></div>
+      </DemoSection>
+
+      <DemoSection label="rotate:12 scale:110 translate:[6px,0]" note="Individual transforms compose on one element.">
+        <div style={stage}><div className="rotate:12 scale:110 translate:[6px,0]" style={box}>combo</div></div>
+      </DemoSection>
+
+      <DemoSection label="transition rotate:180@hover" note="Hover to see the rotation animate.">
+        <div style={stage}><div className="transition rotate:180@hover" style={{ ...box, cursor: "pointer" }}>hover</div></div>
+      </DemoSection>
+
+      <DemoSection label="transition scale:140@hover" note="Hover to grow smoothly.">
+        <div style={stage}><div className="transition scale:140@hover" style={{ ...box, cursor: "pointer" }}>hover</div></div>
       </DemoSection>
     </DemoCanvas>
   );
