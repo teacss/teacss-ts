@@ -68,6 +68,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
     { property: "box-decoration-break", prefixes: ["box-decoration"], values: c.boxDecorationValues },
     { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
+    { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
     { property: "display", prefixes: ["display"], values: c.displayValues },
     { property: "display", bare: true, prefixes: [], values: c.displayValues },
     { property: "float", prefixes: ["float"], values: c.floatValues },
