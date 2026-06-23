@@ -988,12 +988,14 @@
 
 共用颜色语法,详见 ## Colors。
 
-### `border-image-repeat:` → `border-image-repeat`
+### `border-repeat:` → `border-image-repeat`
+
+> v00.03:前缀由 `border-image-repeat` 改为 `border-repeat`,对齐 `bg-repeat`/`mask-repeat` 的 `-repeat` 工具族(属性仍是 `border-image-repeat`)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border-image-repeat:stretch` / `repeat` / `round` / `space` | `border-image-repeat: <值>` | W3C 单值枚举(含全局走静态规则) |
-| `border-image-repeat:[stretch_round]` / `$x` / `inherit` | `border-image-repeat: <值>` | 双值组合走任意值(下划线→空格)/ `$var` / 全局兜底 |
+| `border-repeat:stretch` / `repeat` / `round` / `space` | `border-image-repeat: <值>` | W3C 单值枚举(含全局走静态规则) |
+| `border-repeat:[stretch_round]` / `$x` / `inherit` | `border-image-repeat: <值>` | 双值组合走任意值(下划线→空格)/ `$var` / 全局兜底 |
 
 ## Effects
 

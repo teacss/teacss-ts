@@ -16676,41 +16676,41 @@
         "css": "border-color:white;"
       }
     ],
-    "border-image-repeat": [
+    "border-repeat": [
       {
-        "class": "border-image-repeat:stretch",
+        "class": "border-repeat:stretch",
         "css": "border-image-repeat:stretch;"
       },
       {
-        "class": "border-image-repeat:repeat",
+        "class": "border-repeat:repeat",
         "css": "border-image-repeat:repeat;"
       },
       {
-        "class": "border-image-repeat:round",
+        "class": "border-repeat:round",
         "css": "border-image-repeat:round;"
       },
       {
-        "class": "border-image-repeat:space",
+        "class": "border-repeat:space",
         "css": "border-image-repeat:space;"
       },
       {
-        "class": "border-image-repeat:inherit",
+        "class": "border-repeat:inherit",
         "css": "border-image-repeat:inherit;"
       },
       {
-        "class": "border-image-repeat:initial",
+        "class": "border-repeat:initial",
         "css": "border-image-repeat:initial;"
       },
       {
-        "class": "border-image-repeat:revert",
+        "class": "border-repeat:revert",
         "css": "border-image-repeat:revert;"
       },
       {
-        "class": "border-image-repeat:revert-layer",
+        "class": "border-repeat:revert-layer",
         "css": "border-image-repeat:revert-layer;"
       },
       {
-        "class": "border-image-repeat:unset",
+        "class": "border-repeat:unset",
         "css": "border-image-repeat:unset;"
       }
     ]

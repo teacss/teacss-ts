@@ -182,7 +182,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues },
     { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues },
     { property: "divide-color", prefixes: ["divide-color"], values: colorValues },
-    { property: "border-image-repeat", prefixes: ["border-image-repeat"], values: c.borderImageRepeatValues },
+    { property: "border-repeat", prefixes: ["border-repeat"], values: c.borderImageRepeatValues },
   ],
 
   effects: [

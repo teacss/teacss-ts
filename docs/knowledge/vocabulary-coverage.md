@@ -213,7 +213,7 @@
 - [x] `border-image-slice`
 - [x] `border-image-width`
 - [x] `border-image-outset`
-- [x] `border-image-repeat`
+- [x] `border-image-repeat` (前缀 `border-repeat:`)
 - [x] `border-image`
 
 ## effects.ts
