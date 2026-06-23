@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff", padding: 12, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } as const;
+const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } as const;
 const chip = { padding: "8px 12px", borderRadius: 6, color: "#fff" } as const;
 
 // Per-property demo: renders above the property's reference table.
@@ -25,7 +25,7 @@ export function VariableDemo() {
       </DemoSection>
 
       <DemoSection label="$gap:1rem  +  p:$gap / gap:$gap" note="One spacing token reused as both padding and flex gap on the children.">
-        <div className="$gap:1rem" style={{ outline: "1px dashed #a1a1aa", background: "#faf5ff" }}>
+        <div className="$gap:1rem" style={{ outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
           <div className="p:$gap gap:$gap" style={{ display: "flex" }}>
             <span style={{ ...chip, background: "#7c3aed" }}>p:$gap</span>
             <span style={{ ...chip, background: "#7c3aed" }}>gap:$gap</span>
@@ -34,7 +34,7 @@ export function VariableDemo() {
       </DemoSection>
 
       <DemoSection label="$gap:1rem  +  m:$gap" note="The same token applied as margin around the inner chip.">
-        <div className="$gap:1rem" style={{ outline: "1px dashed #a1a1aa", background: "#faf5ff" }}>
+        <div className="$gap:1rem" style={{ outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
           <span className="m:$gap" style={{ ...chip, background: "#7c3aed", display: "inline-block" }}>m:$gap</span>
         </div>
       </DemoSection>

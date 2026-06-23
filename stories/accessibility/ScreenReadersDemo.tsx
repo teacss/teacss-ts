@@ -16,7 +16,7 @@ export function ScreenReaderDemo() {
         <button
           data-recipe="button"
           type="button"
-          style={{ justifySelf: "start", padding: "10px 14px", border: "1px solid #a1a1aa", borderRadius: 6, background: "#f4f4f5", color: "#18181b", font: "inherit" }}
+          style={{ justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", borderRadius: 6, background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" }}
         >
           <span className="sr:only">Open account settings: </span>
           Edit profile

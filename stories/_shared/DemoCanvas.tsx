@@ -1,46 +1,35 @@
 import type { CSSProperties, ReactNode } from "react";
 
-// Inline-style scaffolding shared by every rules gallery demo. Only the layout
-// frame uses inline styles; the utilities being demonstrated are applied as real
-// TeaCSS className strings inside each demo and surfaced via DemoSection's label.
+// Inline-style scaffolding shared by every rules gallery demo. Restrained and
+// theme-aware: neutral surfaces and hairlines derive from `currentColor` so they
+// adapt to light/dark; a single violet accent marks the property title. The
+// utilities being demonstrated are real TeaCSS className strings inside each
+// demo, surfaced via DemoSection's `label`.
 
-const canvasStyle: CSSProperties = {
-  display: "grid",
-  gap: 24,
-  maxWidth: 860,
-  padding: 24,
-  color: "var(--color-foreground, #18181b)",
-  background: "var(--color-background, #fff)",
-  fontFamily: "ui-sans-serif, system-ui, sans-serif",
-};
+const fg = "var(--color-foreground, #18181b)";
+const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const muted = "color-mix(in oklab, currentColor 55%, transparent)";
+const accent = "#7c3aed";
 
-const headingStyle: CSSProperties = { margin: 0, fontSize: 24, lineHeight: 1.2 };
-const introStyle: CSSProperties = { margin: 0, lineHeight: 1.6, color: "#52525b" };
-
-const sectionStyle: CSSProperties = {
-  display: "grid",
-  gap: 12,
-  padding: 16,
-  border: "1px solid #d4d4d8",
-  borderRadius: 8,
-};
-
-const labelStyle: CSSProperties = {
-  margin: 0,
-  fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
-  fontSize: 14,
-  color: "#7c3aed",
-};
-
-const noteStyle: CSSProperties = { margin: 0, fontSize: 13, lineHeight: 1.5, color: "#71717a" };
+const canvasStyle: CSSProperties = { display: "grid", gap: 22, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
+const headerStyle: CSSProperties = { display: "grid", gap: 6 };
+const titleStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", color: accent };
+const introStyle: CSSProperties = { margin: 0, fontSize: 13, lineHeight: 1.6, color: muted, maxWidth: "62ch" };
+const sectionsStyle: CSSProperties = { display: "grid", gap: 18 };
+const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
+const labelStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 13, color: fg };
+const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
 
 export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
   return (
-    <main style={canvasStyle}>
-      <h1 style={headingStyle}>{title}</h1>
-      {intro ? <p style={introStyle}>{intro}</p> : null}
-      {children}
-    </main>
+    <section style={canvasStyle}>
+      <header style={headerStyle}>
+        <h2 style={titleStyle}>{title}</h2>
+        {intro ? <p style={introStyle}>{intro}</p> : null}
+      </header>
+      <div style={sectionsStyle}>{children}</div>
+    </section>
   );
 }
 
@@ -48,10 +37,10 @@ export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro
 // string is applied as a className on an element inside `children`.
 export function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
   return (
-    <section style={sectionStyle}>
+    <div style={sectionStyle}>
       <code style={labelStyle}>{label}</code>
       {note ? <p style={noteStyle}>{note}</p> : null}
       {children}
-    </section>
+    </div>
   );
 }

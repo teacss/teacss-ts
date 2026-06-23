@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff", padding: 12 } as const;
+const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12 } as const;
 
 // A 2x2 checker upscaled, so image-rendering is visibly different.
 const tinyChecker =

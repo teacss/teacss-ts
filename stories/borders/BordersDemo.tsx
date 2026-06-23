@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { padding: "10px 14px", background: "#faf5ff", display: "inline-block" } as const;
+const box = { padding: "10px 14px", background: "color-mix(in oklab, currentColor 3%, transparent)", display: "inline-block" } as const;
 
 // Per-property demos: each renders above its property's reference table.
 
@@ -52,7 +52,7 @@ export function DivideStyleDemo() {
   return (
     <DemoCanvas title="divide-style" intro="Switches the line style of borders inserted between stacked children.">
       <DemoSection label="divide-style:dashed divide-y-width:2 divide-color:violet-06" note="Dashes the divider lines between children.">
-        <div className="divide-style:dashed divide-y-width:2 divide-color:violet-06" style={{ background: "#faf5ff" }}>
+        <div className="divide-style:dashed divide-y-width:2 divide-color:violet-06" style={{ background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
           <div style={{ padding: 8 }}>row one</div>
           <div style={{ padding: 8 }}>row two</div>
           <div style={{ padding: 8 }}>row three</div>
@@ -66,7 +66,7 @@ export function DivideColorDemo() {
   return (
     <DemoCanvas title="divide-color" intro="Colors the borders inserted between stacked children.">
       <DemoSection label="divide-color:violet-06 divide-y-width:2" note="Colors the divider lines between children.">
-        <div className="divide-color:violet-06 divide-y-width:2" style={{ background: "#faf5ff" }}>
+        <div className="divide-color:violet-06 divide-y-width:2" style={{ background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
           <div style={{ padding: 8 }}>row one</div>
           <div style={{ padding: 8 }}>row two</div>
           <div style={{ padding: 8 }}>row three</div>
@@ -178,7 +178,7 @@ export function DivideWidthDemo() {
   return (
     <DemoCanvas title="divide-width" intro="Borders inserted between stacked children.">
       <DemoSection label="divide-y-width:2 divide-color:violet-06" note="Borders inserted between stacked children.">
-        <div className="divide-y-width:2 divide-color:violet-06" style={{ background: "#faf5ff" }}>
+        <div className="divide-y-width:2 divide-color:violet-06" style={{ background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
           <div style={{ padding: 8 }}>row one</div>
           <div style={{ padding: 8 }}>row two</div>
           <div style={{ padding: 8 }}>row three</div>
