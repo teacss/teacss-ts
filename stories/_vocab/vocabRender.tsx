@@ -19,11 +19,13 @@ const rowsFor = (category: string, property: string) => data[category]?.[propert
  * hand-authored demo) on the left, the generated class → emitted-CSS table on
  * the right. Without a demo the table fills the width.
  */
-// Demo on the left at a fixed width; the class reference takes the rest and
-// flows into columns. Separation reads through surface + spacing (the reference
-// sits on a faint theme-aware inset, set in VocabTable) — no hard divider.
-const demoCol: CSSProperties = { flex: "0 0 380px", maxWidth: "100%" };
-const refCol: CSSProperties = { flex: "1 1 320px", minWidth: 0 };
+// Two fluid columns: the demo takes the larger share and the class reference
+// fills the rest, flowing into columns. Both grow (flex-grow > 0), so when the
+// pair no longer fits side by side they wrap and each spans the full width —
+// the demo becomes full-width on its own line. Separation reads through surface
+// + spacing (the reference sits on a faint inset, set in VocabTable).
+const demoCol: CSSProperties = { flex: "3 1 460px", minWidth: 0 };
+const refCol: CSSProperties = { flex: "2 1 320px", minWidth: 0 };
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
