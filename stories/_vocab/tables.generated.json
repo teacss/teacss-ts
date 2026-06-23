@@ -3210,6 +3210,14 @@
       {
         "class": "box-sizing:unset",
         "css": "box-sizing:unset;"
+      },
+      {
+        "class": "border-box",
+        "css": "box-sizing:border-box;"
+      },
+      {
+        "class": "content-box",
+        "css": "box-sizing:content-box;"
       }
     ],
     "display": [

@@ -203,10 +203,22 @@ export function BoxDecorationBreakDemo() {
 
 export function BoxSizingDemo() {
   return (
-    <DemoCanvas title="box-sizing" intro="Decides whether width/height include padding and border.">
-      <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared width.">
+    <DemoCanvas title="box-sizing" intro="Decides whether width/height include padding and border. `border-box` and `content-box` are also available as bare values (no prefix).">
+      <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
         <div style={frame}>
-          <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>border-box 160px</div>
+          <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>declared 160px</div>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
+        <div style={frame}>
+          <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>declared 160px</div>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
+        <div style={frame}>
+          <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>declared 160px → wider</div>
         </div>
       </DemoSection>
     </DemoCanvas>
