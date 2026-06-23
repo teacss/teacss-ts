@@ -10,22 +10,12 @@ import { writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
+import { declsOf } from "../stories/_vocab/declsOf.ts";
 
 const OUT = "stories/_vocab/tables.generated.json";
 
 // Reduce the generated CSS to the utility's own declarations: take the last
-// `{ … }` block (the rule for the class itself, after any @property/@keyframes)
-// and strip the wrapping selector/braces.
-function declsOf(css) {
-  if (!css) return "";
-  const open = css.lastIndexOf("{");
-  const close = css.lastIndexOf("}");
-  if (open < 0 || close < open) return css.trim();
-  return css
-    .slice(open + 1, close)
-    .replace(/\s+/g, " ")
-    .trim();
-}
+// `{ … }` block — see `stories/_vocab/declsOf.ts` (shared with the parity test).
 
 const gen = await createGenerator({ presets: [presetStandard()] });
 const out = {};
