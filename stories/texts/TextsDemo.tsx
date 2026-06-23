@@ -117,3 +117,105 @@ export function TextEmphasisStyleDemo() {
     </DemoCanvas>
   );
 }
+
+export function TextOrientationDemo() {
+  return (
+    <DemoCanvas title="text-orientation" intro="text-orientation sets how characters sit within a vertical writing mode.">
+      <DemoSection label="text-orientation:upright" note="Holds each glyph upright in a vertical-rl flow.">
+        <p className="text-orientation:upright" style={{ ...frame, writingMode: "vertical-rl", height: 120 }}>upright text</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextAlignLastDemo() {
+  return (
+    <DemoCanvas title="text-align-last" intro="text-align-last aligns the final line of a justified block.">
+      <DemoSection label="text-align-last:center" note="Centers only the last line of the block.">
+        <p className="text-align-last:center" style={{ ...frame, maxWidth: 240, textAlign: "justify" }}>
+          This justified paragraph spreads its lines, but the last line is centered on its own.
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextDecorationColorDemo() {
+  return (
+    <DemoCanvas title="text-decoration-color" intro="text-decoration-color tints the decoration line independently of the text.">
+      <DemoSection label="decoration-line:underline decoration-color:violet-06" note="Colors the underline with a palette token.">
+        <p className="decoration-line:underline decoration-color:violet-06" style={frame}>colored underline</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextDecorationThicknessDemo() {
+  return (
+    <DemoCanvas title="text-decoration-thickness" intro="text-decoration-thickness sets how thick the decoration line is drawn.">
+      <DemoSection label="decoration-line:underline decoration-thickness:from-font" note="Takes the underline thickness from the font metrics.">
+        <p className="decoration-line:underline decoration-thickness:from-font" style={frame}>from-font underline</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextEmphasisPositionDemo() {
+  return (
+    <DemoCanvas title="text-emphasis-position" intro="text-emphasis-position sets which side of the text the emphasis marks sit on.">
+      <DemoSection label="text-emphasis-position:under" note="Places the emphasis marks under the text.">
+        <p className="text-emphasis-style:filled text-emphasis-color:red-06 text-emphasis-position:under" style={frame}>emphasized</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextEmphasisColorDemo() {
+  return (
+    <DemoCanvas title="text-emphasis-color" intro="text-emphasis-color tints the emphasis marks independently of the text.">
+      <DemoSection label="text-emphasis-style:filled text-emphasis-color:red-06" note="Colors the emphasis marks with a palette token.">
+        <p className="text-emphasis-style:filled text-emphasis-color:red-06" style={frame}>emphasized</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextEmphasisDemo() {
+  return (
+    <DemoCanvas title="text-emphasis" intro="text-emphasis is the shorthand for emphasis mark fill, shape, and color.">
+      <DemoSection label="text-emphasis:[filled_red]" note="Sets a filled red emphasis mark in one shorthand.">
+        <p className="text-emphasis:[filled_red]" style={frame}>emphasized</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextStrokeWidthDemo() {
+  return (
+    <DemoCanvas title="text-stroke-width" intro="text-stroke-width sets how thick the outline drawn around each glyph is.">
+      <DemoSection label="text-stroke-width:2 text-stroke-color:violet-06" note="Draws a 2px outline around the glyphs.">
+        <p className="text-stroke-width:2 text-stroke-color:violet-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>STROKE</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextStrokeColorDemo() {
+  return (
+    <DemoCanvas title="text-stroke-color" intro="text-stroke-color tints the outline drawn around each glyph.">
+      <DemoSection label="text-stroke-width:2 text-stroke-color:violet-06" note="Colors the glyph outline with a palette token.">
+        <p className="text-stroke-width:2 text-stroke-color:violet-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>STROKE</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextStrokeDemo() {
+  return (
+    <DemoCanvas title="text-stroke" intro="text-stroke is the shorthand for the glyph outline width and color.">
+      <DemoSection label="text-stroke:[2px_red]" note="Sets a 2px red glyph outline in one shorthand.">
+        <p className="text-stroke:[2px_red]" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>STROKE</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

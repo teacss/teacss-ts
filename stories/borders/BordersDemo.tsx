@@ -18,6 +18,114 @@ export function BorderWidthDemo() {
   );
 }
 
+export function BorderColorDemo() {
+  return (
+    <DemoCanvas title="border-color" intro="Sets the border line color (paired with a width so it is visible).">
+      <DemoSection label="border-color:violet-06 border-width:2" note="Colors the border line.">
+        <div className="border-color:violet-06 border-width:2" style={box}>bordered</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OutlineStyleDemo() {
+  return (
+    <DemoCanvas title="outline-style" intro="Switches the outline line style (sits outside the box, off the layout).">
+      <DemoSection label="outline-style:dashed outline-color:pink-06 outline-width:2" note="Switches the outline line style.">
+        <div className="outline-style:dashed outline-color:pink-06 outline-width:2" style={{ ...box, margin: 4 }}>dashed outline</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OutlineColorDemo() {
+  return (
+    <DemoCanvas title="outline-color" intro="Sets the outline line color (sits outside the box, off the layout).">
+      <DemoSection label="outline-color:pink-06 outline-width:2" note="Colors the outline line.">
+        <div className="outline-color:pink-06 outline-width:2" style={{ ...box, margin: 4 }}>outlined</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function DivideStyleDemo() {
+  return (
+    <DemoCanvas title="divide-style" intro="Switches the line style of borders inserted between stacked children.">
+      <DemoSection label="divide-style:dashed divide-y-width:2 divide-color:violet-06" note="Dashes the divider lines between children.">
+        <div className="divide-style:dashed divide-y-width:2 divide-color:violet-06" style={{ background: "#faf5ff" }}>
+          <div style={{ padding: 8 }}>row one</div>
+          <div style={{ padding: 8 }}>row two</div>
+          <div style={{ padding: 8 }}>row three</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function DivideColorDemo() {
+  return (
+    <DemoCanvas title="divide-color" intro="Colors the borders inserted between stacked children.">
+      <DemoSection label="divide-color:violet-06 divide-y-width:2" note="Colors the divider lines between children.">
+        <div className="divide-color:violet-06 divide-y-width:2" style={{ background: "#faf5ff" }}>
+          <div style={{ padding: 8 }}>row one</div>
+          <div style={{ padding: 8 }}>row two</div>
+          <div style={{ padding: 8 }}>row three</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BorderImageSourceDemo() {
+  return (
+    <DemoCanvas title="border-image-source" intro="Picks the image (or gradient) used to paint the border.">
+      <DemoSection label="border-image-source:[linear-gradient(red,blue)]" note="A gradient becomes the border-image source; pair with slice/width to paint it.">
+        <div className="border-image-source:[linear-gradient(red,blue)]" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSlice: 1 }}>gradient border</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BorderImageSliceDemo() {
+  return (
+    <DemoCanvas title="border-image-slice" intro="Slices the source image into the nine border regions.">
+      <DemoSection label="border-image-slice:[30_fill]" note="Slices the source 30 units in on every edge; fill keeps the center.">
+        <div className="border-image-slice:[30_fill]" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: "linear-gradient(45deg,#7c3aed,#ec4899)" }}>sliced border</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BorderImageWidthDemo() {
+  return (
+    <DemoCanvas title="border-image-width" intro="Sets the width of the painted border-image band.">
+      <DemoSection label="border-image-width:[10px]" note="Widens the band the border-image paints into.">
+        <div className="border-image-width:[10px]" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: "linear-gradient(45deg,#7c3aed,#ec4899)", borderImageSlice: 1 }}>wide image band</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BorderImageOutsetDemo() {
+  return (
+    <DemoCanvas title="border-image-outset" intro="Pushes the border-image outward past the border box.">
+      <DemoSection label="border-image-outset:[7px]" note="Extends the border-image beyond the border edge.">
+        <div className="border-image-outset:[7px]" style={{ ...box, margin: 8, borderWidth: 8, borderStyle: "solid", borderImageSource: "linear-gradient(45deg,#7c3aed,#ec4899)", borderImageSlice: 1 }}>outset image</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BorderImageDemo() {
+  return (
+    <DemoCanvas title="border-image" intro="Shorthand setting source, slice, and repeat in one declaration.">
+      <DemoSection label="border-image:[linear-gradient(red,blue)_1]" note="Source plus a slice value in one shorthand; pair with a border width.">
+        <div className="border-image:[linear-gradient(red,blue)_1]" style={{ ...box, borderWidth: 8, borderStyle: "solid" }}>shorthand border</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function BorderStyleDemo() {
   return (
     <DemoCanvas title="border-style" intro="Switches the border line style.">

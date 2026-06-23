@@ -108,3 +108,13 @@ export function ClipPathDemo() {
     </DemoCanvas>
   );
 }
+
+export function MaskOriginDemo() {
+  return (
+    <DemoCanvas title="mask-origin" intro="Chooses which box (border / padding / content) the mask image is positioned against.">
+      <DemoSection label={`mask-origin:content-box ${tile}`} note="Positions the mask from the content box, so the padding ring stays fully painted while the disc mask sits inside it.">
+        <div className={`mask-origin:content-box ${tile}`} style={{ ...filled, padding: 24, boxSizing: "border-box" }} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

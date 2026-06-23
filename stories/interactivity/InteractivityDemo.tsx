@@ -144,3 +144,26 @@ export function FieldSizingDemo() {
     </DemoCanvas>
   );
 }
+
+export function UserDragDemo() {
+  return (
+    <DemoCanvas title="user-drag" intro="Controls whether an element can be picked up and dragged with the mouse (WebKit).">
+      <DemoSection label="user-drag:none" note="Stops the element from being dragged as a draggable item. Try to drag each chip — the second resists.">
+        <div style={{ ...frame, display: "flex", gap: 8 }}>
+          <span style={chip}>draggable (default)</span>
+          <span className="user-drag:none" style={chip}>user-drag:none</span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function PrintColorAdjustDemo() {
+  return (
+    <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing.">
+      <DemoSection label="print-color-adjust:exact" note="exact forces backgrounds and colors to print as-shown instead of being optimized away. Only affects the printed page.">
+        <div className="print-color-adjust:exact bg-color:violet-06" style={{ ...frame, color: "#fff" }}>prints its background exactly</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

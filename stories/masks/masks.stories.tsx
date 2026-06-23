@@ -6,6 +6,7 @@ import {
   MaskCompositeDemo,
   MaskImageDemo,
   MaskModeDemo,
+  MaskOriginDemo,
   MaskPositionDemo,
   MaskRepeatDemo,
   MaskSizeDemo,
@@ -20,7 +21,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const MaskClip: Story = { name: "mask-clip", render: propRender("masks", "mask-clip", MaskClipDemo) };
-export const MaskOrigin: Story = { name: "mask-origin", render: propRender("masks", "mask-origin") };
+export const MaskOrigin: Story = { name: "mask-origin", render: propRender("masks", "mask-origin", MaskOriginDemo) };
 export const MaskRepeat: Story = { name: "mask-repeat", render: propRender("masks", "mask-repeat", MaskRepeatDemo) };
 export const MaskType: Story = { name: "mask-type", render: propRender("masks", "mask-type", MaskTypeDemo) };
 export const MaskMode: Story = { name: "mask-mode", render: propRender("masks", "mask-mode", MaskModeDemo) };

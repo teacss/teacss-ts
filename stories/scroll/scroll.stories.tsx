@@ -6,10 +6,18 @@ import {
   ScrollMarginDemo,
   ScrollPaddingDemo,
   ScrollSnapAlignDemo,
+  ScrollSnapStopDemo,
   ScrollSnapTypeDemo,
+  ScrollTimelineAxisDemo,
+  ScrollTimelineDemo,
+  ScrollTimelineNameDemo,
   ScrollbarColorDemo,
   ScrollbarGutterDemo,
   ScrollbarWidthDemo,
+  ViewTimelineAxisDemo,
+  ViewTimelineDemo,
+  ViewTimelineInsetDemo,
+  ViewTimelineNameDemo,
 } from "./ScrollDemo";
 
 const meta = {
@@ -23,16 +31,16 @@ export const ScrollBehavior: Story = { name: "scroll-behavior", render: propRend
 export const OverscrollBehavior: Story = { name: "overscroll-behavior", render: propRender("scroll", "overscroll-behavior", OverscrollBehaviorDemo) };
 export const ScrollSnapType: Story = { name: "scroll-snap-type", render: propRender("scroll", "scroll-snap-type", ScrollSnapTypeDemo) };
 export const ScrollSnapAlign: Story = { name: "scroll-snap-align", render: propRender("scroll", "scroll-snap-align", ScrollSnapAlignDemo) };
-export const ScrollSnapStop: Story = { name: "scroll-snap-stop", render: propRender("scroll", "scroll-snap-stop") };
-export const ScrollTimelineAxis: Story = { name: "scroll-timeline-axis", render: propRender("scroll", "scroll-timeline-axis") };
-export const ViewTimelineAxis: Story = { name: "view-timeline-axis", render: propRender("scroll", "view-timeline-axis") };
+export const ScrollSnapStop: Story = { name: "scroll-snap-stop", render: propRender("scroll", "scroll-snap-stop", ScrollSnapStopDemo) };
+export const ScrollTimelineAxis: Story = { name: "scroll-timeline-axis", render: propRender("scroll", "scroll-timeline-axis", ScrollTimelineAxisDemo) };
+export const ViewTimelineAxis: Story = { name: "view-timeline-axis", render: propRender("scroll", "view-timeline-axis", ViewTimelineAxisDemo) };
 export const ScrollbarWidth: Story = { name: "scrollbar-width", render: propRender("scroll", "scrollbar-width", ScrollbarWidthDemo) };
 export const ScrollMargin: Story = { name: "scroll-margin", render: propRender("scroll", "scroll-margin", ScrollMarginDemo) };
 export const ScrollPadding: Story = { name: "scroll-padding", render: propRender("scroll", "scroll-padding", ScrollPaddingDemo) };
 export const ScrollbarColor: Story = { name: "scrollbar-color", render: propRender("scroll", "scrollbar-color", ScrollbarColorDemo) };
 export const ScrollbarGutter: Story = { name: "scrollbar-gutter", render: propRender("scroll", "scrollbar-gutter", ScrollbarGutterDemo) };
-export const ScrollTimelineName: Story = { name: "scroll-timeline-name", render: propRender("scroll", "scroll-timeline-name") };
-export const ScrollTimeline: Story = { name: "scroll-timeline", render: propRender("scroll", "scroll-timeline") };
-export const ViewTimelineName: Story = { name: "view-timeline-name", render: propRender("scroll", "view-timeline-name") };
-export const ViewTimeline: Story = { name: "view-timeline", render: propRender("scroll", "view-timeline") };
-export const ViewTimelineInset: Story = { name: "view-timeline-inset", render: propRender("scroll", "view-timeline-inset") };
+export const ScrollTimelineName: Story = { name: "scroll-timeline-name", render: propRender("scroll", "scroll-timeline-name", ScrollTimelineNameDemo) };
+export const ScrollTimeline: Story = { name: "scroll-timeline", render: propRender("scroll", "scroll-timeline", ScrollTimelineDemo) };
+export const ViewTimelineName: Story = { name: "view-timeline-name", render: propRender("scroll", "view-timeline-name", ViewTimelineNameDemo) };
+export const ViewTimeline: Story = { name: "view-timeline", render: propRender("scroll", "view-timeline", ViewTimelineDemo) };
+export const ViewTimelineInset: Story = { name: "view-timeline-inset", render: propRender("scroll", "view-timeline-inset", ViewTimelineInsetDemo) };

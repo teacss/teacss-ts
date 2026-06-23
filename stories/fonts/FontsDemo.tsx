@@ -95,3 +95,13 @@ export function FontFeatureSettingsDemo() {
     </DemoCanvas>
   );
 }
+
+export function FontSynthesisDemo() {
+  return (
+    <DemoCanvas title="font-synthesis" intro="Controls whether the browser may fake bold, italic, small-caps, or subscript/superscript when the font lacks a real face.">
+      <DemoSection label="font-synthesis:none" note="font-synthesis:none forbids faux styling — bold/italic only render if the font ships those faces. No change when a real face exists.">
+        <p className="font-synthesis:none font-weight:700" style={{ ...frame, fontStyle: "italic" }}>no synthesized bold/italic</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

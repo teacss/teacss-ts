@@ -76,6 +76,32 @@ export function BgConicAtDemo() {
   );
 }
 
+export function BgViaPositionDemo() {
+  return (
+    <DemoCanvas title="bg-via-position" intro="Moves the middle (via) color stop along the gradient axis.">
+      <DemoSection
+        label="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:75% bg-to:pink-06"
+        note="Pushes the via stop out to 75%, so the cyan band sits near the right end instead of the center."
+      >
+        <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:75% bg-to:pink-06" style={swatch}>via @ 75%</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BgToPositionDemo() {
+  return (
+    <DemoCanvas title="bg-to-position" intro="Moves the end (to) color stop along the gradient axis.">
+      <DemoSection
+        label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:50%"
+        note="Pulls the to stop in to 50%, so the gradient reaches solid pink by the middle and holds it across the rest."
+      >
+        <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:50%" style={swatch}>to @ 50%</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function BgFromPositionDemo() {
   return (
     <DemoCanvas title="bg-from-position" intro="Stop positions push the solid color bands inward along the gradient axis.">
