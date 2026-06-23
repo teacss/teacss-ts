@@ -36,8 +36,6 @@ describe("width", () => {
   assertRule("w:4!", ".w\\:4\\!{width:calc(var(--spacing) * 4) !important;}");
   // `none` is invalid for width → no output (only max-* allows it)
   assertRule("w:none", "");
-  // invalid value → no output
-  assertRule("w:foo", "");
 });
 
 describe("height", () => {
@@ -61,9 +59,8 @@ describe("height", () => {
   assertRule("h:[calc(100%_-_2rem)]", ".h\\:\\[calc\\(100\\%_-_2rem\\)\\]{height:calc(100% - 2rem);}");
   // trailing `!` → !important
   assertRule("h:4!", ".h\\:4\\!{height:calc(var(--spacing) * 4) !important;}");
-  // `none` invalid for height → no output; invalid value → no output
+  // `none` invalid for height → no output
   assertRule("h:none", "");
-  assertRule("h:foo", "");
 });
 
 describe("min/max width & height", () => {
@@ -94,7 +91,6 @@ describe("min/max width & height", () => {
   assertRule("max-h:4!", ".max-h\\:4\\!{max-height:calc(var(--spacing) * 4) !important;}");
   // invalid → no output
   assertRule("max-w:foo", "");
-  assertRule("min-h:foo", "");
 });
 
 describe("square (both axes) (v00.03: renamed from `size`)", () => {

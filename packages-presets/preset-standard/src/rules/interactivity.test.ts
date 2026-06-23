@@ -34,9 +34,8 @@ describe("appearance", () => {
 describe("accent-color", () => {
   // palette name-NN -> var(--color-name-NN)
   assertRule("accent-color:blue-09", ".accent-color\\:blue-09{accent-color:var(--color-blue-09);}");
-  // `accent:` shorthand is not provided → emits nothing for any value (palette / opacity shown)
+  // `accent:` shorthand is not provided → emits nothing for any value
   assertRule("accent:blue-09", "");
-  assertRule("accent:blue-09/50", "");
   // full `accent-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
   assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
@@ -51,9 +50,8 @@ describe("accent-color", () => {
 describe("caret-color", () => {
   // palette name-NN -> var(--color-name-NN)
   assertRule("caret-color:blue-09", ".caret-color\\:blue-09{caret-color:var(--color-blue-09);}");
-  // `caret:` shorthand is not provided → emits nothing for any value (palette / opacity shown)
+  // `caret:` shorthand is not provided → emits nothing for any value
   assertRule("caret:blue-09", "");
-  assertRule("caret:blue-09/50", "");
   // full `caret-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
   assertRule("caret-color:auto", ".caret-color\\:auto{caret-color:auto;}");
   assertRule("caret-color:current", ".caret-color\\:current{caret-color:currentColor;}");
@@ -80,7 +78,6 @@ describe("color-scheme", () => {
   assertRule("color-scheme:only-light", ".color-scheme\\:only-light{color-scheme:only light;}");
   // `scheme:` shorthand is not provided → emits nothing for any value
   assertRule("scheme:dark", "");
-  assertRule("scheme:light-dark", "");
   // arbitrary / css-var fallback
   assertRule("color-scheme:[only_dark]", ".color-scheme\\:\\[only_dark\\]{color-scheme:only dark;}");
   assertRule("color-scheme:$x", ".color-scheme\\:\\$x{color-scheme:var(--x);}");

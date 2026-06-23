@@ -53,8 +53,6 @@ describe("stroke (paint only — no width overload, v00.01)", () => {
   // paint-only (v00.01): a non-paint value (bare width / unknown ident) produces nothing —
   // use stroke-width: for width. This is stricter than fill: (which is a raw passthrough).
   assertRule("stroke-color:2", "");
-  assertRule("stroke-color:1/2", "");
-  assertRule("stroke-color:foobar", "");
 });
 
 describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () => {

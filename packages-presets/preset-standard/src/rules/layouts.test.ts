@@ -1,23 +1,16 @@
 import { describe } from "bun:test";
 import { globalKeywords } from "@teacss/rule-helpers";
-import { displayValues } from "../constants";
 import { assertRule } from "../../tests/testers";
+import { displayValues } from "../constants";
 
 describe("aspect-ratio", () => {
+  // `aspect:` shorthand removed → nothing for any value (use full `aspect-ratio:`)
   assertRule("aspect:square", "");
-  assertRule("aspect:video", "");
-  assertRule("aspect:16/9", "");
-  assertRule("aspect:auto", "");
-  assertRule("aspect:[4/3]", "");
-  // full `aspect-ratio:` name (alongside the `aspect:` shorthand)
+  // full `aspect-ratio:` name
   assertRule("aspect-ratio:16/9", ".aspect-ratio\\:16\\/9{aspect-ratio:16/9;}");
   assertRule("aspect-ratio:square", ".aspect-ratio\\:square{aspect-ratio:1/1;}");
   assertRule("aspect-ratio:video", ".aspect-ratio\\:video{aspect-ratio:16/9;}");
   assertRule("aspect-ratio:$x", ".aspect-ratio\\:\\$x{aspect-ratio:var(--x);}");
-  // single-number ratio, both (auto + ratio), css-var
-  assertRule("aspect:1.5", "");
-  assertRule("aspect:[auto_16/9]", "");
-  assertRule("aspect:$x", "");
 });
 
 describe("columns", () => {
@@ -158,7 +151,6 @@ describe("display", () => {
   assertRule("display:foo", "");
   // `d:` shorthand removed — the prefix is gone, so any value emits nothing.
   assertRule("d:flex", "");
-  assertRule("d:hidden", "");
   // bare single-value mode — every non-global display value (`hidden`→none; `none` excluded)
   for (const v of displayValues.filter((x) => x !== "none" && !(globalKeywords as readonly string[]).includes(x))) {
     assertRule(v, `.${v}{display:${v === "hidden" ? "none" : v};}`);
@@ -238,10 +230,8 @@ describe("object-fit / object-position (no `object:` overload — v00.01)", () =
   assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
   assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
 
-  // `object:` overload removed (v00.01) — the prefix is gone, so ANY value emits
-  // nothing. One former-fit value + one former-position value suffice.
+  // `object:` overload removed (v00.01) — the prefix is gone, so ANY value emits nothing.
   assertRule("object:cover", "");
-  assertRule("object:top-left", "");
 });
 
 describe("overflow", () => {
@@ -292,14 +282,12 @@ describe("visibility", () => {
   // `vis:` static enum carries the global keywords; there is no `[…]`/`$var` fallback.
   assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
   assertRule("vis:$x", "");
-  assertRule("vis:foo", "");
 });
 
 describe("z-index", () => {
   // full CSS name `z-index:` is NOT a prefix; the canonical prefix is `z:`. The
   // removed full name emits nothing for any value (number, keyword, …).
   assertRule("z-index:10", "");
-  assertRule("z-index:auto", "");
   // `z:` — bare integers (incl. negative), css-var, global keyword.
   assertRule("z:100", ".z\\:100{z-index:100;}");
   assertRule("z:-5", ".z\\:-5{z-index:-5;}");

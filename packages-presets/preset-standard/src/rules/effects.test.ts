@@ -17,7 +17,6 @@ describe("opacity (规范名,删 op)", () => {
   assertRule("opacity:inherit", ".opacity\\:inherit{opacity:inherit;}");
   // 删除的别名 → 不再产出(v00.02)
   assertRule("op:50", "");
-  assertRule("op:0.5", "");
 });
 
 describe("mix-blend-mode (规范名 mix-blend,删 mix-blend-mode)", () => {

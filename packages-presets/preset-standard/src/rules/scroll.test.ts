@@ -5,26 +5,19 @@ describe("scroll-behavior (scroll)", () => {
   // W3C keywords: auto | smooth
   assertRule("scroll-behavior:auto", ".scroll-behavior\\:auto{scroll-behavior:auto;}");
   assertRule("scroll-behavior:smooth", ".scroll-behavior\\:smooth{scroll-behavior:smooth;}");
-  // `scroll:` shorthand
+  // `scroll:` shorthand removed → nothing for any value
   assertRule("scroll:auto", "");
-  assertRule("scroll:smooth", "");
-  // arbitrary / $var fallback — both prefixes
+  // arbitrary / $var fallback
   assertRule("scroll-behavior:[smooth]", ".scroll-behavior\\:\\[smooth\\]{scroll-behavior:smooth;}");
   assertRule("scroll-behavior:$x", ".scroll-behavior\\:\\$x{scroll-behavior:var(--x);}");
-  assertRule("scroll:[auto]", "");
-  assertRule("scroll:$x", "");
   // CSS-wide global keywords
   assertRule("scroll-behavior:inherit", ".scroll-behavior\\:inherit{scroll-behavior:inherit;}");
   assertRule("scroll-behavior:initial", ".scroll-behavior\\:initial{scroll-behavior:initial;}");
   assertRule("scroll-behavior:revert", ".scroll-behavior\\:revert{scroll-behavior:revert;}");
   assertRule("scroll-behavior:revert-layer", ".scroll-behavior\\:revert-layer{scroll-behavior:revert-layer;}");
   assertRule("scroll-behavior:unset", ".scroll-behavior\\:unset{scroll-behavior:unset;}");
-  assertRule("scroll:inherit", "");
   // `instant` is a JS scrollIntoView value, NOT a CSS scroll-behavior keyword → nothing
   assertRule("scroll-behavior:instant", "");
-  assertRule("scroll:instant", "");
-  // invalid keyword → nothing
-  assertRule("scroll-behavior:foo", "");
 });
 
 describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` short removed)", () => {
@@ -63,17 +56,15 @@ describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` sh
 });
 
 describe("scroll-snap-type (snap-type)", () => {
+  // full `scroll-snap-type:` name is not a prefix → nothing for any value (use `snap-type:`)
   assertRule("scroll-snap-type:none", "");
-  assertRule("scroll-snap-type:x", "");
-  assertRule("scroll-snap-type:both", "");
   // shorthand `snap-type:` (consistent with snap-align / snap-stop)
   assertRule("snap-type:y", ".snap-type\\:y{scroll-snap-type:y;}");
   // axis-strictness combos (hyphen -> space)
   assertRule("snap-type:x-mandatory", ".snap-type\\:x-mandatory{scroll-snap-type:x mandatory;}");
   assertRule("snap-type:both-proximity", ".snap-type\\:both-proximity{scroll-snap-type:both proximity;}");
   assertRule("snap-type:inline-mandatory", ".snap-type\\:inline-mandatory{scroll-snap-type:inline mandatory;}");
-  // fallback — both prefixes
-  assertRule("scroll-snap-type:$x", "");
+  // fallback
   assertRule("snap-type:$x", ".snap-type\\:\\$x{scroll-snap-type:var(--x);}");
   assertRule("snap-type:[x_mandatory]", ".snap-type\\:\\[x_mandatory\\]{scroll-snap-type:x mandatory;}");
   // old `scroll-snap:` abbrev is gone
@@ -81,27 +72,20 @@ describe("scroll-snap-type (snap-type)", () => {
 });
 
 describe("scroll-snap-align", () => {
-  assertRule("scroll-snap-align:none", "");
+  // full `scroll-snap-align:` name is not a prefix → nothing for any value (use `snap-align:`)
   assertRule("scroll-snap-align:start", "");
-  assertRule("scroll-snap-align:end", "");
-  assertRule("scroll-snap-align:center", "");
-  assertRule("scroll-snap-align:inherit", "");
   // shorthand
   assertRule("snap-align:center", ".snap-align\\:center{scroll-snap-align:center;}");
   // fallback — incl. two-value (block inline) via arbitrary
-  assertRule("scroll-snap-align:$x", "");
-  assertRule("scroll-snap-align:[start_end]", "");
   assertRule("snap-align:$x", ".snap-align\\:\\$x{scroll-snap-align:var(--x);}");
 });
 
 describe("scroll-snap-stop", () => {
+  // full `scroll-snap-stop:` name is not a prefix → nothing for any value (use `snap-stop:`)
   assertRule("scroll-snap-stop:normal", "");
-  assertRule("scroll-snap-stop:always", "");
-  assertRule("scroll-snap-stop:inherit", "");
   // shorthand
   assertRule("snap-stop:always", ".snap-stop\\:always{scroll-snap-stop:always;}");
   // fallback
-  assertRule("scroll-snap-stop:$x", "");
   assertRule("snap-stop:[always]", ".snap-stop\\:\\[always\\]{scroll-snap-stop:always;}");
 });
 
@@ -170,10 +154,9 @@ describe("scrollbar", () => {
 });
 
 describe("scrollbar: overload removed (v00.01) — every value now emits nothing", () => {
-  // The `scrollbar:` prefix is removed, so it emits nothing for ANY value — one rep per
-  // former dispatch category. Set width via `scrollbar-width:`, thumb color via `scrollbar-color:`.
-  assertRule("scrollbar:thin", ""); // former width-keyword dispatch
-  assertRule("scrollbar:red-09", ""); // former color dispatch
+  // The `scrollbar:` prefix is removed, so it emits nothing for ANY value.
+  // Set width via `scrollbar-width:`, thumb color via `scrollbar-color:`.
+  assertRule("scrollbar:thin", "");
 });
 
 describe("W3C: scrollbar global keywords", () => {

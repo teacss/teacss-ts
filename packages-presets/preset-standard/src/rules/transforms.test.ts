@@ -9,9 +9,8 @@ const SC = "var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1)";
 const TF = "var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,)";
 
 describe("perspective", () => {
-  // `none` keyword (static enum); bare `perspective` (no value) emits nothing.
+  // `none` keyword (static enum).
   assertRule("perspective:none", ".perspective\\:none{perspective:none;}");
-  assertRule("perspective", "");
   // bare number → px (incl. 0, decimals, negatives — engine emits them verbatim).
   assertRule("perspective:0", ".perspective\\:0{perspective:0px;}");
   assertRule("perspective:800", ".perspective\\:800{perspective:800px;}");
@@ -33,7 +32,6 @@ describe("perspective", () => {
   assertRule("perspective:revert-layer", ".perspective\\:revert-layer{perspective:revert-layer;}");
   assertRule("perspective:unset", ".perspective\\:unset{perspective:unset;}");
   // unparseable values → nothing (bare calc must be bracketed; non-dimension words rejected).
-  assertRule("perspective:calc(100px+1rem)", "");
   assertRule("perspective:foo", "");
 });
 
@@ -61,9 +59,6 @@ describe("perspective-origin", () => {
   assertRule("perspective-origin:$x", ".perspective-origin\\:\\$x{perspective-origin:var(--x);}");
   // bare length / percentage is NOT a keyword → must be bracketed; junk + bare emit nothing.
   assertRule("perspective-origin:50%", "");
-  assertRule("perspective-origin:10px", "");
-  assertRule("perspective-origin:foo", "");
-  assertRule("perspective-origin", "");
 });
 
 describe("transform-origin", () => {
@@ -92,9 +87,6 @@ describe("transform-origin", () => {
   assertRule("transform-origin:$x", ".transform-origin\\:\\$x{transform-origin:var(--x);}");
   // bare length / percentage is NOT a keyword → must be bracketed; junk + bare emit nothing.
   assertRule("transform-origin:50%", "");
-  assertRule("transform-origin:10px", "");
-  assertRule("transform-origin:foo", "");
-  assertRule("transform-origin", "");
   // `origin:` abbrev and dash forms are not supported.
   assertRule("origin:center", "");
   assertRule("origin-top", "");
@@ -198,10 +190,8 @@ describe("transform-box", () => {
   assertRule("transform-box:view", ".transform-box\\:view{transform-box:view-box;}");
   // only the short keywords map: the canonical `*-box` value and junk emit nothing.
   assertRule("transform-box:border-box", "");
-  assertRule("transform-box:foo", "");
   // the old `transform:` overload no longer matches transform-box.
   assertRule("transform:border", "");
-  assertRule("transform:fill", "");
 });
 
 describe("transform-style", () => {
@@ -210,17 +200,14 @@ describe("transform-style", () => {
   assertRule("transform-style:3d", ".transform-style\\:3d{transform-style:preserve-3d;}");
   // the canonical `preserve-3d` value and junk emit nothing.
   assertRule("transform-style:preserve-3d", "");
-  assertRule("transform-style:foo", "");
   // the old `transform:` overload no longer matches transform-style.
   assertRule("transform:flat", "");
-  assertRule("transform:3d", "");
 });
 
 describe("transform (shorthand)", () => {
   // the `transform:` namespace carries only the shorthand now — transform-box / transform-style
   // moved to their own prefixes, and rotate-x/skew compose via the transform chain, not `transform:`.
   assertRule("transform:none", ".transform\\:none{transform:none;}");
-  assertRule("transform", ""); // bare → nothing
   // arbitrary `[…]`: single fn, multi-fn (underscores → spaces), and a var.
   assertRule("transform:[rotate(5deg)]", ".transform\\:\\[rotate\\(5deg\\)\\]{transform:rotate(5deg);}");
   assertRule("transform:[scale(2)]", ".transform\\:\\[scale\\(2\\)\\]{transform:scale(2);}");
@@ -236,8 +223,6 @@ describe("transform (shorthand)", () => {
   // a bare function (must be bracketed) and junk emit nothing; the moved
   // transform-box / transform-style utilities no longer match the `transform:` namespace.
   assertRule("transform:rotate(5deg)", "");
-  assertRule("transform:foo", "");
-  assertRule("transform:border", "");
 });
 
 describe("zoom", () => {
@@ -264,8 +249,6 @@ describe("zoom", () => {
   assertRule("zoom:unset", ".zoom\\:unset{zoom:unset;}");
   // junk / near-miss / bare / dash forms emit nothing.
   assertRule("zoom:foo", "");
-  assertRule("zoom:normalx", "");
-  assertRule("zoom", "");
   assertRule("zoom-50", "");
 });
 

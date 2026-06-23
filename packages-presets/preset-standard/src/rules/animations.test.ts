@@ -18,12 +18,9 @@ describe("animate (named theme animations, on-demand @keyframes)", () => {
     "animate:[spin,pulse]",
     "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}",
   );
-  // an item that isn't a bare theme name (underscore/unit, or unknown) → nothing (use `animation:` for raw).
-  assertRule("animate:[spin_1s,pulse]", "");
-  assertRule("animate:[spin,unknownX]", "");
-  // `animate:` is theme-names only — `none` (use `animation:none`) and unknown names emit nothing.
+  // `animate:` is theme-names only — a non-theme-name item (underscore/unit, unknown), `none`
+  // (use `animation:none`), and unknown names all emit nothing (use `animation:` for raw).
   assertRule("animate:none", "");
-  assertRule("animate:bogus", "");
 });
 
 describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {

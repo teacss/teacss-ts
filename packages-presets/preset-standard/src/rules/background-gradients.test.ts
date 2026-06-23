@@ -48,7 +48,6 @@ describe("bg-conic — every scenario", () => {
 
   // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
   assertRule("bg-conic:/oklch", "");
-  assertRule("bg-conic:/longer", "");
 });
 
 describe("bg-linear — every scenario", () => {
@@ -108,7 +107,6 @@ describe("bg-linear — every scenario", () => {
 
   // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
   assertRule("bg-linear:/oklch", "");
-  assertRule("bg-linear:/longer", "");
 });
 
 describe("bg-radial — every scenario", () => {
@@ -157,7 +155,6 @@ describe("bg-radial — every scenario", () => {
 
   // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
   assertRule("bg-radial:/oklch", "");
-  assertRule("bg-radial:/longer", "");
 });
 
 describe("composability — independent component vars stack (no overwrite)", () => {

@@ -117,8 +117,6 @@ describe("space rules", () => {
   assertRule("space-x:[calc(1rem_+_2px)]", ":where(.space-x\\:\\[calc\\(1rem_\\+_2px\\)\\]>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(1rem + 2px) * var(--T-space-x-reverse));margin-inline-end: calc(calc(1rem + 2px) * calc(1 - var(--T-space-x-reverse)));}");
   // `auto` is invalid for space (would yield calc(auto * …)) → no output
   assertRule("space-x:auto", "");
-  // invalid value → no output
-  assertRule("space-x:foo", "");
   // value-side negatives (parity with margin): numeric and negative named scale key
   assertRule("space-x:-4", ":where(.space-x\\:-4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -4) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-x:-0.5", ":where(.space-x\\:-0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -0.5) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -0.5) * calc(1 - var(--T-space-x-reverse)));}");

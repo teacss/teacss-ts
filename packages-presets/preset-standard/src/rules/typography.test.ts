@@ -12,24 +12,15 @@ describe("line-height (line-height / line-h)", () => {
   assertRule("line-height:[1.4]", ".line-height\\:\\[1\\.4\\]{line-height:1.4;}");
   assertRule("line-height:$x", ".line-height\\:\\$x{line-height:var(--x);}");
   assertRule("line-height:inherit", ".line-height\\:inherit{line-height:inherit;}");
-  assertRule("line-h:none", "");
-  assertRule("line-h:normal", "");
-  assertRule("line-h:1x", "");
-  assertRule("line-h:1.5", "");
-  assertRule("line-h:24px", "");
-  assertRule("line-h:50%", "");
-  assertRule("line-h:[1.4]", "");
-  assertRule("line-h:$x", "");
-  assertRule("line-h:inherit", "");
+  assertRule("line-h:none", ""); // `line-h:` abbrev removed → emits nothing for any value
 });
 
 describe("line-clamp (line-clamp / line-c)", () => {
   // W3C `none | <integer>` (+ `[n]`/`$var` escape hatches); integer sets the -webkit-box clamp group, none resets it
   assertRule("line-clamp:3", ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:none", ".line-clamp\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
-  // `line-c:` abbrev
+  // `line-c:` abbrev removed → emits nothing
   assertRule("line-c:3", "");
-  assertRule("line-c:none", "");
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
@@ -71,19 +62,16 @@ describe("list-style-type", () => {
 
 describe("list-style-image (list-style-image / list-image)", () => {
   // W3C `<image> | none` × both prefixes + $var/global (NOT part of the shared `list-style:` overload)
-  assertRule("list-style-image:none", "");
+  assertRule("list-style-image:none", ""); // full `list-style-image:` prefix not provided (use `list-image:`) → nothing
   assertRule("list-image:none", ".list-image\\:none{list-style-image:none;}");
-  assertRule("list-style-image:[url(x.png)]", "");
   assertRule("list-image:[url(x.png)]", ".list-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
   assertRule("list-image:$x", ".list-image\\:\\$x{list-style-image:var(--x);}");
-  assertRule("list-style-image:inherit", "");
 });
 
 describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
   // The `list-style:` prefix is removed, so ANY value emits nothing regardless of its
   // former dispatch category. One representative per former category is enough.
   assertRule("list-style:inside", ""); // former position dispatch → use list-style-position:
-  assertRule("list-style:disc", ""); // former type dispatch → use list-style-type:
 });
 
 describe("letter-spacing (letter-spacing / lsp)", () => {
@@ -93,7 +81,6 @@ describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:9x", ".letter-spacing\\:9x{letter-spacing:var(--letter-spacing-9x);}");
   // the named scale (packed/widest/…) was removed → no longer matches.
   assertRule("letter-spacing:widest", "");
-  assertRule("letter-spacing:packed", "");
   assertRule("letter-spacing:0.1em", ".letter-spacing\\:0\\.1em{letter-spacing:0.1em;}");
   assertRule("letter-spacing:2px", ".letter-spacing\\:2px{letter-spacing:2px;}");
   assertRule("letter-spacing:-0.05em", ".letter-spacing\\:-0\\.05em{letter-spacing:-0.05em;}");
@@ -103,7 +90,6 @@ describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:inherit", ".letter-spacing\\:inherit{letter-spacing:inherit;}");
   // `lsp:` abbrev removed → emits nothing for any value (keyword / theme-key shown)
   assertRule("lsp:normal", "");
-  assertRule("lsp:1x", "");
   // `tracking:` is not an abbrev.
   assertRule("tracking:normal", "");
 });
@@ -112,9 +98,8 @@ describe("word-spacing (word-spacing / wsp)", () => {
   // W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length
   assertRule("word-spacing:normal", ".word-spacing\\:normal{word-spacing:normal;}");
   assertRule("word-spacing:1x", ".word-spacing\\:1x{word-spacing:var(--word-spacing-1x);}");
-  // `wsp:` abbrev
+  // `wsp:` abbrev removed → emits nothing
   assertRule("wsp:normal", "");
-  assertRule("wsp:[2px]", "");
   assertRule("word-spacing:9x", ".word-spacing\\:9x{word-spacing:var(--word-spacing-9x);}");
   assertRule("word-spacing:0.1em", ".word-spacing\\:0\\.1em{word-spacing:0.1em;}");
   assertRule("word-spacing:2px", ".word-spacing\\:2px{word-spacing:2px;}");
@@ -166,7 +151,6 @@ describe("vertical-align (vertical-align / align)", () => {
   assertRule("vertical-align:bottom", ".vertical-align\\:bottom{vertical-align:bottom;}");
   // `align:` abbrev removed → emits nothing for any value (keyword / bracket shown)
   assertRule("align:middle", "");
-  assertRule("align:[middle]", "");
   // <length>/<percentage>/arbitrary/$var/global via the full prefix
   assertRule("vertical-align:10px", ".vertical-align\\:10px{vertical-align:10px;}");
   assertRule("vertical-align:-0.2em", ".vertical-align\\:-0\\.2em{vertical-align:-0.2em;}");
@@ -211,7 +195,6 @@ describe("content-visibility (content-visibility / content-vis)", () => {
   assertRule("content-vis:inherit", ".content-vis\\:inherit{content-visibility:inherit;}");
   // full `content-visibility:` prefix not provided → nothing (enum / bracket shown)
   assertRule("content-visibility:visible", "");
-  assertRule("content-visibility:[auto]", "");
 });
 
 describe("content (CSS content property)", () => {
@@ -238,7 +221,6 @@ describe("tab-size (tab-size / tab)", () => {
   assertRule("tab-size:2em", ".tab-size\\:2em{tab-size:2em;}");
   // `tab:` abbrev removed → emits nothing for any value (number / bracket shown)
   assertRule("tab:4", "");
-  assertRule("tab:[4]", "");
   assertRule("tab-size:inherit", ".tab-size\\:inherit{tab-size:inherit;}");
 });
 

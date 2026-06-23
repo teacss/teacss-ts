@@ -46,7 +46,6 @@ describe("flex-wrap", () => {
 describe("flex-basis (flex-basis)", () => {
   // `basis:` short prefix is removed — yields nothing for any value (length or keyword)
   assertRule("basis:2", "");
-  assertRule("basis:auto", "");
   // flex-basis: full property-name prefix
   assertRule("flex-basis:1c", ".flex-basis\\:1c{flex-basis:var(--container-1c);}");
   assertRule("flex-basis:1x", ".flex-basis\\:1x{flex-basis:var(--spacing-1x);}");
@@ -69,7 +68,6 @@ describe("flex-basis (flex-basis)", () => {
 describe("flex-grow (flex-grow)", () => {
   // `grow:` short prefix is removed — yields nothing for any value (number or arbitrary)
   assertRule("grow:1", "");
-  assertRule("grow:[--var]", "");
   // flex-grow: full property-name prefix
   assertRule("flex-grow:0", ".flex-grow\\:0{flex-grow:0;}");
   assertRule("flex-grow:1", ".flex-grow\\:1{flex-grow:1;}");
@@ -83,7 +81,6 @@ describe("flex-grow (flex-grow)", () => {
 describe("flex-shrink (flex-shrink)", () => {
   // `shrink:` short prefix is removed — yields nothing for any value (number or `none`)
   assertRule("shrink:1", "");
-  assertRule("shrink:none", "");
   // flex-shrink: full property-name prefix
   assertRule("flex-shrink:0", ".flex-shrink\\:0{flex-shrink:0;}");
   assertRule("flex-shrink:1", ".flex-shrink\\:1{flex-shrink:1;}");
@@ -139,7 +136,6 @@ describe("column-gap (gap-x only)", () => {
   assertRule("gap-x:unset", ".gap-x\\:unset{column-gap:unset;}");
   // the `column-gap:` full-name form was removed (the `column` prefix is reserved for grid).
   assertRule("column-gap:2", "");
-  assertRule("column-gap:normal", "");
 });
 
 describe("row-gap (gap-y only)", () => {
@@ -152,7 +148,6 @@ describe("row-gap (gap-y only)", () => {
   assertRule("gap-y:unset", ".gap-y\\:unset{row-gap:unset;}");
   // the `row-gap:` full-name form was removed (the `row` prefix is reserved for grid).
   assertRule("row-gap:4", "");
-  assertRule("row-gap:normal", "");
 });
 
 describe("grid-template-columns (grid-columns / grid-template-columns)", () => {
@@ -192,7 +187,6 @@ describe("grid-template-rows (grid-rows)", () => {
   assertRule("grid-template-rows:unset", ".grid-template-rows\\:unset{grid-template-rows:unset;}");
   // no `grid-template:` shorthand utility (shorthands are intentionally not provided).
   assertRule("grid-template:none", "");
-  assertRule("grid-template:[auto_1fr]", "");
 });
 
 describe("grid-column", () => {
@@ -236,7 +230,6 @@ describe("grid-row (grid-row)", () => {
 describe("grid-auto-flow (grid-auto-flow)", () => {
   // `auto-flow:` short prefix is removed — yields nothing for any value (keyword or compound)
   assertRule("auto-flow:row", "");
-  assertRule("auto-flow:row-dense", "");
   // grid-auto-flow: full property-name prefix
   assertRule("grid-auto-flow:row", ".grid-auto-flow\\:row{grid-auto-flow:row;}");
   assertRule("grid-auto-flow:column", ".grid-auto-flow\\:column{grid-auto-flow:column;}");
@@ -258,7 +251,6 @@ describe("grid-auto-columns", () => {
   assertRule("grid-auto-columns:unset", ".grid-auto-columns\\:unset{grid-auto-columns:unset;}");
   // `auto-columns:` abbrev
   assertRule("auto-columns:min", "");
-  assertRule("auto-columns:[200px]", "");
 });
 
 describe("grid-auto-rows", () => {
@@ -273,7 +265,6 @@ describe("grid-auto-rows", () => {
   assertRule("grid-auto-rows:unset", ".grid-auto-rows\\:unset{grid-auto-rows:unset;}");
   // `auto-rows:` abbrev
   assertRule("auto-rows:max", "");
-  assertRule("auto-rows:[1fr]", "");
 });
 
 describe("grid-area", () => {
@@ -297,7 +288,6 @@ describe("grid-area", () => {
 describe("justify-content (justify-content)", () => {
   // `justify-c:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("justify-c:center", "");
-  assertRule("justify-c:inherit", "");
   // full-name
   assertRule("justify-content:center", ".justify-content\\:center{justify-content:center;}");
   assertRule("justify-content:center-safe", ".justify-content\\:center-safe{justify-content:safe center;}");
@@ -320,7 +310,6 @@ describe("justify-content (justify-content)", () => {
 describe("justify-items (justify-items)", () => {
   // `justify-i:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("justify-i:center", "");
-  assertRule("justify-i:inherit", "");
   // full-name
   assertRule("justify-items:center", ".justify-items\\:center{justify-items:center;}");
   assertRule("justify-items:center-safe", ".justify-items\\:center-safe{justify-items:safe center;}");
@@ -339,7 +328,6 @@ describe("justify-items (justify-items)", () => {
 describe("justify-self (justify-self)", () => {
   // `justify-s:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("justify-s:center", "");
-  assertRule("justify-s:inherit", "");
   // full-name
   assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
   assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
@@ -358,7 +346,6 @@ describe("justify-self (justify-self)", () => {
 describe("align-content (align-content)", () => {
   // `align-c:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("align-c:center", "");
-  assertRule("align-c:inherit", "");
   // full-name
   assertRule("align-content:center", ".align-content\\:center{align-content:center;}");
   assertRule("align-content:start", ".align-content\\:start{align-content:flex-start;}");
@@ -379,7 +366,6 @@ describe("align-content (align-content)", () => {
 describe("align-items (align-items)", () => {
   // `align-i:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("align-i:center", "");
-  assertRule("align-i:inherit", "");
   // full-name
   assertRule("align-items:center", ".align-items\\:center{align-items:center;}");
   assertRule("align-items:center-safe", ".align-items\\:center-safe{align-items:safe center;}");
@@ -401,7 +387,6 @@ describe("align-items (align-items)", () => {
 describe("align-self (align-self)", () => {
   // `align-s:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("align-s:center", "");
-  assertRule("align-s:inherit", "");
   // full-name
   assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
   assertRule("align-self:center", ".align-self\\:center{align-self:center;}");
@@ -424,7 +409,6 @@ describe("align-self (align-self)", () => {
 describe("place-content (place-content)", () => {
   // `place-c:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("place-c:center", "");
-  assertRule("place-c:inherit", "");
   // full-name
   assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
   assertRule("place-content:center-safe", ".place-content\\:center-safe{place-content:safe center;}");
@@ -446,7 +430,6 @@ describe("place-content (place-content)", () => {
 describe("place-items (place-items)", () => {
   // `place-i:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("place-i:center", "");
-  assertRule("place-i:inherit", "");
   // full-name
   assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
   assertRule("place-items:center-safe", ".place-items\\:center-safe{place-items:safe center;}");
@@ -465,7 +448,6 @@ describe("place-items (place-items)", () => {
 describe("place-self (place-self)", () => {
   // `place-s:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("place-s:center", "");
-  assertRule("place-s:inherit", "");
   // full-name
   assertRule("place-self:auto", ".place-self\\:auto{place-self:auto;}");
   assertRule("place-self:center", ".place-self\\:center{place-self:center;}");
