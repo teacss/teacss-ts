@@ -2,7 +2,7 @@ import type { Rule, RuleContext } from "@teacss/core";
 import { defineProperty, directionMap, directionSize, h, notLastChildSelector, numberResolver, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
-const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b|s|e)?";
+const directionPattern = "(?:bs|be|x|y|r|l|t|b|s|e)?";
 
 const spaceDirectionMap = {
   x: { directions: directionMap.inline, reverseProperty: "--T-space-x-reverse" },
@@ -47,8 +47,8 @@ function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", au
 }
 
 export const spacings: Rule<Theme>[] = [
-  createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "p:0", "p(x|y|t|r|b|l|s|e|bs|be|is|ie):0", "p:<num>", "p(x|y|t|r|b|l|s|e|bs|be|is|ie):<num>"]),
-  createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):<multiplier>", "m:auto", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):auto", "m:0", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):0", "m:<num>", "m(x|y|t|r|b|l|s|e|bs|be|is|ie):<num>"]),
+  createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "p:0", "p(x|y|t|r|b|l|s|e|bs|be):0", "p:<num>", "p(x|y|t|r|b|l|s|e|bs|be):<num>"]),
+  createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "m:auto", "m(x|y|t|r|b|l|s|e|bs|be):auto", "m:0", "m(x|y|t|r|b|l|s|e|bs|be):0", "m:<num>", "m(x|y|t|r|b|l|s|e|bs|be):<num>"]),
 
   [/^space-([xy]):(.+)$/, handlerSpace, { autocomplete: ["space-(x|y):$spacing", "space-(x|y):reverse"] }],
 ];

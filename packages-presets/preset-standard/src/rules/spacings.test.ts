@@ -22,11 +22,9 @@ describe("padding spacing rules", () => {
   // negatives are written in the value (v00 §值 4): `p:-4`, not `-p:4`
   assertRule("p:-4", ".p\\:-4{padding:calc(var(--spacing) * -4);}");
   assertRule("px:-1x", ".px\\:-1x{padding-inline:calc(var(--spacing-1x) * -1);}");
-  // logical block/inline directions
+  // logical block directions (inline axis uses single-letter `ps`/`pe`, see above)
   assertRule("pbs:4", ".pbs\\:4{padding-block-start:calc(var(--spacing) * 4);}");
   assertRule("pbe:4", ".pbe\\:4{padding-block-end:calc(var(--spacing) * 4);}");
-  assertRule("pis:4", ".pis\\:4{padding-inline-start:calc(var(--spacing) * 4);}");
-  assertRule("pie:4", ".pie\\:4{padding-inline-end:calc(var(--spacing) * 4);}");
   // trailing `!` → !important
   assertRule("p:4!", ".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   assertRule("px:4!", ".px\\:4\\!{padding-inline:calc(var(--spacing) * 4) !important;}");
@@ -55,12 +53,9 @@ describe("margin spacing rules", () => {
   assertRule("m:auto", ".m\\:auto{margin:auto;}");
   assertRule("mx:auto", ".mx\\:auto{margin-inline:auto;}");
   assertRule("my:auto", ".my\\:auto{margin-block:auto;}");
-  // logical block/inline directions (incl. auto)
+  // logical block directions (inline axis uses single-letter `ms`/`me`, see above)
   assertRule("mbs:4", ".mbs\\:4{margin-block-start:calc(var(--spacing) * 4);}");
   assertRule("mbe:4", ".mbe\\:4{margin-block-end:calc(var(--spacing) * 4);}");
-  assertRule("mis:4", ".mis\\:4{margin-inline-start:calc(var(--spacing) * 4);}");
-  assertRule("mie:4", ".mie\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
-  assertRule("mis:auto", ".mis\\:auto{margin-inline-start:auto;}");
   // trailing `!` → !important (incl. negative)
   assertRule("m:4!", ".m\\:4\\!{margin:calc(var(--spacing) * 4) !important;}");
   assertRule("mx:-4!", ".mx\\:-4\\!{margin-inline:calc(var(--spacing) * -4) !important;}");
@@ -130,12 +125,11 @@ describe("space rules", () => {
 describe("block/inline axis directions", () => {
   assertRule("pbs:4", ".pbs\\:4{padding-block-start:calc(var(--spacing) * 4);}");
   assertRule("pbe:4", ".pbe\\:4{padding-block-end:calc(var(--spacing) * 4);}");
-  assertRule("pis:4", ".pis\\:4{padding-inline-start:calc(var(--spacing) * 4);}");
-  assertRule("pie:4", ".pie\\:4{padding-inline-end:calc(var(--spacing) * 4);}");
   assertRule("mbs:4", ".mbs\\:4{margin-block-start:calc(var(--spacing) * 4);}");
   assertRule("mbe:4", ".mbe\\:4{margin-block-end:calc(var(--spacing) * 4);}");
-  assertRule("mis:4", ".mis\\:4{margin-inline-start:calc(var(--spacing) * 4);}");
-  assertRule("mie:4", ".mie\\:4{margin-inline-end:calc(var(--spacing) * 4);}");
+  // de-dup: three-letter inline `is`/`ie` removed (use single-letter `s`/`e`); only block keeps `bs`/`be`
+  assertRule("pis:4", "");
+  assertRule("mis:4", "");
   assertRule("pbs:0", ".pbs\\:0{padding-block-start:0;}");
   assertRule("pbs:auto", ".pbs\\:auto{padding-block-start:auto;}");
   assertRule("pbs:1x", ".pbs\\:1x{padding-block-start:var(--spacing-1x);}");

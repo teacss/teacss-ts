@@ -26,7 +26,9 @@ const BORDER_STYLE_PROP = defineProperty("--T-border-style");
  */
 
 // Border directions (longer logical pairs first so the regex alternation prefers them).
-const BORDER_DIRS = ["bs", "be", "is", "ie", "x", "y", "r", "l", "t", "b", "s", "e"] as const;
+// Inline axis uses single-letter `s`/`e` only (de-dup — no three-letter `is`/`ie`);
+// block axis keeps `bs`/`be` (no single-letter form).
+const BORDER_DIRS = ["bs", "be", "x", "y", "r", "l", "t", "b", "s", "e"] as const;
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerPattern = "(?:bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|ss|se|es|ee|x|y|r|l|t|b|s|e)?";
