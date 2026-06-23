@@ -1,29 +1,31 @@
 import type { CSSProperties, ReactNode } from "react";
 
 // Inline-style scaffolding shared by every rules gallery demo. Restrained and
-// theme-aware: neutral surfaces and hairlines derive from `currentColor` so they
-// adapt to light/dark; a single violet accent marks the property title. The
-// utilities being demonstrated are real TeaCSS className strings inside each
-// demo, surfaced via DemoSection's `label`.
+// theme-aware (neutral surfaces and hairlines derive from `currentColor` so they
+// adapt to light/dark). A docs-style header (neutral title + muted description
+// under a hairline) tops a stack of "example" blocks: each pairs a code-chip
+// class label with the real element it's applied to. Section dividers keep the
+// examples distinct.
 
 const fg = "var(--color-foreground, #18181b)";
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
+const hairline = "color-mix(in oklab, currentColor 10%, transparent)";
 const accent = "#7c3aed";
 
 const canvasStyle: CSSProperties = { display: "grid", gap: 20, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
-const headerStyle: CSSProperties = { display: "grid", gap: 6 };
-const titleStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 14, fontWeight: 600, color: accent };
-const introStyle: CSSProperties = { margin: 0, fontSize: 13, lineHeight: 1.6, color: muted, maxWidth: "62ch" };
+const headerStyle: CSSProperties = { display: "grid", gap: 5, paddingBottom: 16, borderBottom: `1px solid ${hairline}` };
+const titleStyle: CSSProperties = { margin: 0, fontFamily: sans, fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em", color: fg };
+const introStyle: CSSProperties = { margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "62ch" };
 const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
-const labelStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 13, color: fg };
+const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px", borderRadius: 5 };
 const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
 
-// Hairline divider between sections so each utility reads as a distinct block
-// (the first keeps no rule). `dc-*` names have no colon → ignored by TeaCSS.
+// Hairline divider between examples so each reads as a distinct block (the first
+// keeps no rule). `dc-*` names have no colon → ignored by the TeaCSS scanner.
 const sectionsCss = `.dc-sections { display: grid; }
-.dc-sections > * { padding-top: 16px; margin-top: 16px; border-top: 1px solid color-mix(in oklab, currentColor 9%, transparent); }
+.dc-sections > * { padding-top: 18px; margin-top: 18px; border-top: 1px solid ${hairline}; }
 .dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }`;
 
 export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
@@ -39,8 +41,8 @@ export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro
   );
 }
 
-// `label` is the literal class string being demonstrated (e.g. "p:4"); the same
-// string is applied as a className on an element inside `children`.
+// `label` is the literal class string being demonstrated (e.g. "p:4"), rendered
+// as a code chip; the same string is applied as a className on `children`.
 export function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
   return (
     <div style={sectionStyle}>
