@@ -27,47 +27,39 @@ describe("scroll-behavior (scroll)", () => {
   assertRule("scroll-behavior:foo", "");
 });
 
-describe("overscroll-behavior (overscroll) + -x / -y axes", () => {
-  // W3C keywords: auto | contain | none — shorthand
-  assertRule("overscroll-behavior:auto", "");
-  assertRule("overscroll-behavior:contain", "");
-  assertRule("overscroll-behavior:none", "");
-  // `overscroll:` shorthand abbrev
-  assertRule("overscroll:auto", ".overscroll\\:auto{overscroll-behavior:auto;}");
-  assertRule("overscroll:contain", ".overscroll\\:contain{overscroll-behavior:contain;}");
-  assertRule("overscroll:none", ".overscroll\\:none{overscroll-behavior:none;}");
-  // two-value shorthand (x y) via arbitrary
-  assertRule("overscroll-behavior:[contain_auto]", "");
-  // x axis — full name + abbrev
-  assertRule("overscroll-behavior-x:auto", "");
-  assertRule("overscroll-behavior-x:contain", "");
-  assertRule("overscroll-behavior-x:none", "");
-  assertRule("overscroll-x:none", ".overscroll-x\\:none{overscroll-behavior-x:none;}");
-  // y axis — full name + abbrev
-  assertRule("overscroll-behavior-y:auto", "");
-  assertRule("overscroll-behavior-y:contain", "");
-  assertRule("overscroll-behavior-y:none", "");
-  assertRule("overscroll-y:auto", ".overscroll-y\\:auto{overscroll-behavior-y:auto;}");
-  // arbitrary / $var fallback — shorthand (both prefixes) + axes (both prefixes)
-  assertRule("overscroll-behavior:$x", "");
-  assertRule("overscroll:$x", ".overscroll\\:\\$x{overscroll-behavior:var(--x);}");
-  assertRule("overscroll-behavior:[contain]", "");
-  assertRule("overscroll-behavior-x:$x", "");
-  assertRule("overscroll-x:$x", ".overscroll-x\\:\\$x{overscroll-behavior-x:var(--x);}");
-  assertRule("overscroll-behavior-y:[contain]", "");
-  assertRule("overscroll-y:$x", ".overscroll-y\\:\\$x{overscroll-behavior-y:var(--x);}");
-  // CSS-wide global keywords — shorthand + axes
-  assertRule("overscroll-behavior:inherit", "");
-  assertRule("overscroll-behavior:initial", "");
-  assertRule("overscroll-behavior:revert", "");
-  assertRule("overscroll-behavior:revert-layer", "");
-  assertRule("overscroll-behavior:unset", "");
-  assertRule("overscroll:inherit", ".overscroll\\:inherit{overscroll-behavior:inherit;}");
-  assertRule("overscroll-x:inherit", ".overscroll-x\\:inherit{overscroll-behavior-x:inherit;}");
-  assertRule("overscroll-y:unset", ".overscroll-y\\:unset{overscroll-behavior-y:unset;}");
+describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` short removed)", () => {
+  // W3C keywords: auto | contain | none — shorthand (full property name)
+  assertRule("overscroll-behavior:auto", ".overscroll-behavior\\:auto{overscroll-behavior:auto;}");
+  assertRule("overscroll-behavior:contain", ".overscroll-behavior\\:contain{overscroll-behavior:contain;}");
+  assertRule("overscroll-behavior:none", ".overscroll-behavior\\:none{overscroll-behavior:none;}");
+  // removed `overscroll:` short prefix → nothing (use overscroll-behavior:)
+  assertRule("overscroll:contain", "");
+  // x axis — full name
+  assertRule("overscroll-behavior-x:auto", ".overscroll-behavior-x\\:auto{overscroll-behavior-x:auto;}");
+  assertRule("overscroll-behavior-x:contain", ".overscroll-behavior-x\\:contain{overscroll-behavior-x:contain;}");
+  assertRule("overscroll-behavior-x:none", ".overscroll-behavior-x\\:none{overscroll-behavior-x:none;}");
+  assertRule("overscroll-x:none", "");
+  // y axis — full name
+  assertRule("overscroll-behavior-y:auto", ".overscroll-behavior-y\\:auto{overscroll-behavior-y:auto;}");
+  assertRule("overscroll-behavior-y:contain", ".overscroll-behavior-y\\:contain{overscroll-behavior-y:contain;}");
+  assertRule("overscroll-behavior-y:none", ".overscroll-behavior-y\\:none{overscroll-behavior-y:none;}");
+  assertRule("overscroll-y:auto", "");
+  // arbitrary / $var fallback — shorthand + axes
+  assertRule("overscroll-behavior:$x", ".overscroll-behavior\\:\\$x{overscroll-behavior:var(--x);}");
+  assertRule("overscroll-behavior:[contain_auto]", ".overscroll-behavior\\:\\[contain_auto\\]{overscroll-behavior:contain auto;}");
+  assertRule("overscroll-behavior-x:$x", ".overscroll-behavior-x\\:\\$x{overscroll-behavior-x:var(--x);}");
+  assertRule("overscroll-behavior-y:[contain]", ".overscroll-behavior-y\\:\\[contain\\]{overscroll-behavior-y:contain;}");
+  // CSS-wide global keywords
+  assertRule("overscroll-behavior:inherit", ".overscroll-behavior\\:inherit{overscroll-behavior:inherit;}");
+  assertRule("overscroll-behavior:initial", ".overscroll-behavior\\:initial{overscroll-behavior:initial;}");
+  assertRule("overscroll-behavior:revert", ".overscroll-behavior\\:revert{overscroll-behavior:revert;}");
+  assertRule("overscroll-behavior:revert-layer", ".overscroll-behavior\\:revert-layer{overscroll-behavior:revert-layer;}");
+  assertRule("overscroll-behavior:unset", ".overscroll-behavior\\:unset{overscroll-behavior:unset;}");
+  assertRule("overscroll-behavior-x:inherit", ".overscroll-behavior-x\\:inherit{overscroll-behavior-x:inherit;}");
+  assertRule("overscroll-behavior-y:unset", ".overscroll-behavior-y\\:unset{overscroll-behavior-y:unset;}");
   // invalid keyword → nothing
   assertRule("overscroll-behavior:foo", "");
-  assertRule("overscroll-x:foo", "");
+  assertRule("overscroll-behavior-x:foo", "");
 });
 
 describe("scroll-snap-type (snap-type)", () => {

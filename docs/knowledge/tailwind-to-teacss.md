@@ -29,7 +29,7 @@
 | `isolate` / `isolation-auto` | `isolate` / `isolation:auto` |
 | `object-cover` / `object-center` / `object-[...]` | `object:cover` / `object:center` / `object:[...]` |
 | `overflow-auto` / `overflow-x-hidden` / `overflow-clip` | `overflow:auto` / `overflow-x:hidden` / `overflow:clip` |
-| `overscroll-contain` | `overscroll:contain` |
+| `overscroll-contain` | `overscroll-behavior:contain` |
 | `static` `fixed` `absolute` `relative` `sticky` | 同名关键字 |
 | `top-0` `inset-x-4` `-bottom-2` `left-1/2` | `top:0` `inset-x:4` `bottom:-2` `left:1/2` |
 | `visible` / `invisible` / `collapse` | 同名关键字 |
@@ -71,7 +71,7 @@
 | `min-w-0` `max-w-md` `max-w-prose` | `min-w:0` `max-w:md` `max-w:prose` |
 | `h-4` `h-full` `h-dvh` | `h:4` `h:full` `h:dvh` |
 | `min-h-screen` `max-h-96` | `min-h:screen` `max-h:96` |
-| `size-4` `size-full` | `size:4` `size:full` |
+| `size-4` `size-full` | `square:4` `square:full` |
 
 ## Typography
 

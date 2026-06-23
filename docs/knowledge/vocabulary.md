@@ -194,7 +194,7 @@
 
 ## Sizing
 
-`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `size:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,仅全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
+`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,仅全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
 
 ### `w:` → `width`
 
@@ -224,13 +224,15 @@
 | `min-h:1c` / `max-h:none` | `min-height: var(--container-1c)` / `max-height: none` | `none` 仅 `max-*` 有效 |
 | `h:none` / `min-h:none` | (不输出) | 非法,丢弃 |
 
-### `size:` → `width` + `height` · `min-size:` · `max-size:`
+### `square:` → `width` + `height` · `min-square:` · `max-square:`
+
+> v00.03:语义重命名,旧前缀 `size`/`min-size`/`max-size` 已删(更明确:设的是正方形)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `size:4` | `width: …` + `height: …` | 同时设两轴(轴相关值如 `screen` 各取各轴) |
-| `min-size:4` / `max-size:9c` | `min-width`+`min-height` / `max-width`+`max-height` | 加 `min-`/`max-` 前缀到两轴 |
-| `max-size:none` | `max-width: none` + `max-height: none` | `none` 仅 `max-size` 有效 |
+| `square:4` | `width: …` + `height: …` | 同时设两轴等值(轴相关值如 `screen` 各取各轴) |
+| `min-square:4` / `max-square:9c` | `min-width`+`min-height` / `max-width`+`max-height` | 加 `min-`/`max-` 前缀到两轴 |
+| `max-square:none` | `max-width: none` + `max-height: none` | `none` 仅 `max-square` 有效 |
 
 ### `inline-size:` / `block-size:` 及 `min-`/`max-` 变体 → 逻辑尺寸
 
@@ -986,12 +988,14 @@
 
 共用颜色语法,详见 ## Colors。
 
-### `border-image-repeat:` → `border-image-repeat`
+### `border-repeat:` → `border-image-repeat`
+
+> v00.03:前缀由 `border-image-repeat` 改为 `border-repeat`,对齐 `bg-repeat`/`mask-repeat` 的 `-repeat` 工具族(属性仍是 `border-image-repeat`)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border-image-repeat:stretch` / `repeat` / `round` / `space` | `border-image-repeat: <值>` | W3C 单值枚举(含全局走静态规则) |
-| `border-image-repeat:[stretch_round]` / `$x` / `inherit` | `border-image-repeat: <值>` | 双值组合走任意值(下划线→空格)/ `$var` / 全局兜底 |
+| `border-repeat:stretch` / `repeat` / `round` / `space` | `border-image-repeat: <值>` | W3C 单值枚举(含全局走静态规则) |
+| `border-repeat:[stretch_round]` / `$x` / `inherit` | `border-image-repeat: <值>` | 双值组合走任意值(下划线→空格)/ `$var` / 全局兜底 |
 
 ## Effects
 
@@ -1685,15 +1689,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll-behavior:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
 | `scroll-behavior:$x` / `[…]` / `scroll-behavior:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底,全名与 `scroll-behavior:` 简写均可 |
 
-### `overscroll:` (+ `-x` / `-y`) → `overscroll-behavior`
+### `overscroll-behavior:` (+ `-x` / `-y`) → `overscroll-behavior`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `overscroll:auto` / `contain` / `none` | `overscroll: <值>` | `overscroll:` 是简写;+ 全局关键字 |
-| `overscroll-x:none` / `overscroll-x:none` | `overscroll-x: none` | x 轴 |
-| `overscroll-y:auto` / `overscroll-y:auto` | `overscroll-y: auto` | y 轴 |
-| `overscroll:[contain_auto]` | `overscroll: contain auto` | 双值简写(x y)走任意值 |
-| `overscroll:$x` / `overscroll-x:$x` / `overscroll-y:[…]` | `overscroll-behavior*: var(--x)` | 全名、简写、x/y 轴均有 `[…]`/`$var` 兜底 |
+| `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: <值>` | 全名(v00.03:留短 `overscroll` 已删);+ 全局关键字 |
+| `overscroll-behavior-x:none` | `overscroll-behavior-x: none` | x 轴 |
+| `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
+| `overscroll-behavior:[contain_auto]` | `overscroll-behavior: contain auto` | 双值简写(x y)走任意值 |
+| `overscroll-behavior:$x` / `overscroll-behavior-x:$x` / `overscroll-behavior-y:[…]` | `overscroll-behavior*: var(--x)` | shorthand、x/y 轴均有 `[…]`/`$var` 兜底 |
 
 ### `snap-type:` → `scroll-snap-type`
 

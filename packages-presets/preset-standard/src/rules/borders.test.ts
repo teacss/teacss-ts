@@ -202,8 +202,15 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-image-slice:[30%_fill]", ".border-image-slice\\:\\[30\\%_fill\\]{border-image-slice:30% fill;}");
   assertRule("border-image-width:3", ".border-image-width\\:3{border-image-width:3;}");
   assertRule("border-image-outset:[2]", ".border-image-outset\\:\\[2\\]{border-image-outset:2;}");
-  assertRule("border-image-repeat:round", ".border-image-repeat\\:round{border-image-repeat:round;}");
-  assertRule("border-image-repeat:stretch", ".border-image-repeat\\:stretch{border-image-repeat:stretch;}");
-  assertRule("border-image-repeat:foo", "");
+  // v00.03: `border-image-repeat` renamed to `border-repeat` (aligns with bg-repeat/mask-repeat)
+  assertRule("border-repeat:round", ".border-repeat\\:round{border-image-repeat:round;}");
+  assertRule("border-repeat:stretch", ".border-repeat\\:stretch{border-image-repeat:stretch;}");
+  assertRule("border-repeat:space", ".border-repeat\\:space{border-image-repeat:space;}");
+  assertRule("border-repeat:[stretch_round]", ".border-repeat\\:\\[stretch_round\\]{border-image-repeat:stretch round;}");
+  assertRule("border-repeat:$x", ".border-repeat\\:\\$x{border-image-repeat:var(--x);}");
+  assertRule("border-repeat:inherit", ".border-repeat\\:inherit{border-image-repeat:inherit;}");
+  assertRule("border-repeat:foo", "");
+  // removed `border-image-repeat:` long prefix → nothing
+  assertRule("border-image-repeat:round", "");
   assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
 });

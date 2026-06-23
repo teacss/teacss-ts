@@ -19,9 +19,9 @@
 - [x] `max-width` (`max-w`)
 - [x] `min-height` (`min-h`)
 - [x] `max-height` (`max-h`)
-- [x] `size`
-- [x] `min-size`
-- [x] `max-size`
+- [x] `square`
+- [x] `min-square`
+- [x] `max-square`
 - [x] `inline-size`
 - [x] `block-size`
 - [x] `min-inline-size`
@@ -213,7 +213,7 @@
 - [x] `border-image-slice`
 - [x] `border-image-width`
 - [x] `border-image-outset`
-- [x] `border-image-repeat`
+- [x] `border-image-repeat` (前缀 `border-repeat:`)
 - [x] `border-image`
 
 ## effects.ts
@@ -380,9 +380,9 @@
 ## scroll.ts
 
 - [x] `scroll-behavior`
-- [x] `overscroll-behavior` (`overscroll`)
-- [x] `overscroll-behavior-x` (`overscroll-x`)
-- [x] `overscroll-behavior-y` (`overscroll-y`)
+- [x] `overscroll-behavior`
+- [x] `overscroll-behavior-x`
+- [x] `overscroll-behavior-y`
 - [x] `scroll-snap-type` (`snap-type`)
 - [x] `scroll-snap-align` (`snap-align`)
 - [x] `scroll-snap-stop` (`snap-stop`)

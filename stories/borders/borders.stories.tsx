@@ -21,4 +21,4 @@ export const OutlineColor: Story = { name: "outline-color", render: propRender("
 export const DivideWidth: Story = { name: "divide-width", render: propRender("borders", "divide-width") };
 export const DivideStyle: Story = { name: "divide-style", render: propRender("borders", "divide-style") };
 export const DivideColor: Story = { name: "divide-color", render: propRender("borders", "divide-color") };
-export const BorderImageRepeat: Story = { name: "border-image-repeat", render: propRender("borders", "border-image-repeat") };
+export const BorderRepeat: Story = { name: "border-repeat", render: propRender("borders", "border-repeat") };

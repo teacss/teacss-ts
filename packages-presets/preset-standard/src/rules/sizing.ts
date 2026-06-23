@@ -4,7 +4,7 @@ import type { Theme } from "../types";
 
 /**
  * Sizing utilities: `w:` `h:` plus the
- * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps and `size:` (sets both axes).
+ * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps and `square:` (sets both axes equal).
  *
  * Value resolution:
  * 1. container key `1c`–`9c` → `var(--container-Nc)`
@@ -50,9 +50,9 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
 }
 
 export const sizing: Rule<Theme>[] = [
-  // size: / min-size: / max-size: — both axes at once.
+  // square: / min-square: / max-square: — both axes at once (equal width + height).
   [
-    /^(?:(min|max)-)?size:(.+)$/,
+    /^(?:(min|max)-)?square:(.+)$/,
     (([, mm, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       const allowNone = mm === "max";
       const v = resolveSize(theme, "w", s, allowNone);
@@ -63,7 +63,7 @@ export const sizing: Rule<Theme>[] = [
         [sizeProp(prefix, "h"), resolveSize(theme, "h", s, allowNone) ?? v],
       ];
     }) as never,
-    { autocomplete: ["size:<num>", "size:$container", "size:(full|screen|fit|min|max|auto)", "(min|max)-size:<num>"] },
+    { autocomplete: ["square:<num>", "square:$container", "square:(full|screen|fit|min|max|auto)", "(min|max)-square:<num>"] },
   ],
 
   // w: / h: / min-w: / max-w: / min-h: / max-h:

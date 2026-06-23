@@ -48,9 +48,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "height", prefixes: ["h"], values: c.sizingValues },
     { property: "min-height", prefixes: ["min-h"], values: c.sizingValues },
     { property: "max-height", prefixes: ["max-h"], values: c.sizingValues },
-    { property: "size", prefixes: ["size"], values: c.sizingValues },
-    { property: "min-size", prefixes: ["min-size"], values: c.sizingValues },
-    { property: "max-size", prefixes: ["max-size"], values: c.sizingValues },
+    { property: "square", prefixes: ["square"], values: c.sizingValues },
+    { property: "min-square", prefixes: ["min-square"], values: c.sizingValues },
+    { property: "max-square", prefixes: ["max-square"], values: c.sizingValues },
     { property: "inline-size", prefixes: ["inline-size"], values: c.sizingValues },
     { property: "block-size", prefixes: ["block-size"], values: c.sizingValues },
     { property: "min-inline-size", prefixes: ["min-inline-size"], values: c.sizingValues },
@@ -182,7 +182,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues },
     { property: "divide-style", prefixes: ["divide-style"], values: c.borderStyleValues },
     { property: "divide-color", prefixes: ["divide-color"], values: colorValues },
-    { property: "border-image-repeat", prefixes: ["border-image-repeat"], values: c.borderImageRepeatValues },
+    { property: "border-repeat", prefixes: ["border-repeat"], values: c.borderImageRepeatValues },
   ],
 
   effects: [
@@ -307,7 +307,7 @@ export const categories: Record<string, VocabGroup[]> = {
 
   scroll: [
     { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
-    { property: "overscroll-behavior", prefixes: ["overscroll", "overscroll-x", "overscroll-y"], values: c.overscrollBehaviorValues },
+    { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll-behavior-x", "overscroll-behavior-y"], values: c.overscrollBehaviorValues },
     { property: "scroll-snap-type", prefixes: ["snap-type"], values: c.scrollSnapTypeValues },
     { property: "scroll-snap-align", prefixes: ["snap-align"], values: c.scrollSnapAlignValues },
     { property: "scroll-snap-stop", prefixes: ["snap-stop"], values: c.scrollSnapStopValues },
