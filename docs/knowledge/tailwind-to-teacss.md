@@ -71,7 +71,7 @@
 | `min-w-0` `max-w-md` `max-w-prose` | `min-w:0` `max-w:md` `max-w:prose` |
 | `h-4` `h-full` `h-dvh` | `h:4` `h:full` `h:dvh` |
 | `min-h-screen` `max-h-96` | `min-h:screen` `max-h:96` |
-| `size-4` `size-full` | `size:4` `size:full` |
+| `size-4` `size-full` | `square:4` `square:full` |
 
 ## Typography
 

@@ -19,9 +19,9 @@
 - [x] `max-width` (`max-w`)
 - [x] `min-height` (`min-h`)
 - [x] `max-height` (`max-h`)
-- [x] `size`
-- [x] `min-size`
-- [x] `max-size`
+- [x] `square`
+- [x] `min-square`
+- [x] `max-square`
 - [x] `inline-size`
 - [x] `block-size`
 - [x] `min-inline-size`

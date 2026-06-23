@@ -96,7 +96,7 @@ Recipes 是结构化、config-driven 的组件样式。它一律全量生成,不
 recipes: [
   defineRecipe({
     name: "button",
-    part: { root: "inline-flex p:4 rounded:md", icon: "size:4", label: "" },
+    part: { root: "inline-flex p:4 rounded:md", icon: "square:4", label: "" },
     variant: {
       size: { sm: { root: "h:8" }, md: { root: "h:10" } },
       tone: { primary: "bg-color:blue-06 text-color:white", neutral: { root: "bg-color:slate-03" } },

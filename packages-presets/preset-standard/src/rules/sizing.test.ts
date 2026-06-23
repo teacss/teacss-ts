@@ -97,15 +97,19 @@ describe("min/max width & height", () => {
   assertRule("min-h:foo", "");
 });
 
-describe("size (both axes)", () => {
-  assertRule("size:4", ".size\\:4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);}");
-  assertRule("size:1c", ".size\\:1c{width:var(--container-1c);height:var(--container-1c);}");
-  assertRule("size:full", ".size\\:full{width:100%;height:100%;}");
-  assertRule("size:auto", ".size\\:auto{width:auto;height:auto;}");
-  assertRule("size:screen", ".size\\:screen{width:100vw;height:100vh;}"); // axis-dependent: width→100vw, height→100vh
-  assertRule("min-size:4", ".min-size\\:4{min-width:calc(var(--spacing) * 4);min-height:calc(var(--spacing) * 4);}");
-  assertRule("max-size:9c", ".max-size\\:9c{max-width:var(--container-9c);max-height:var(--container-9c);}");
-  // `none` only on max-size (both max-*); plain size rejects it
-  assertRule("max-size:none", ".max-size\\:none{max-width:none;max-height:none;}");
-  assertRule("size:none", "");
+describe("square (both axes) (v00.03: renamed from `size`)", () => {
+  assertRule("square:4", ".square\\:4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);}");
+  assertRule("square:1c", ".square\\:1c{width:var(--container-1c);height:var(--container-1c);}");
+  assertRule("square:full", ".square\\:full{width:100%;height:100%;}");
+  assertRule("square:auto", ".square\\:auto{width:auto;height:auto;}");
+  assertRule("square:screen", ".square\\:screen{width:100vw;height:100vh;}"); // axis-dependent: width→100vw, height→100vh
+  assertRule("min-square:4", ".min-square\\:4{min-width:calc(var(--spacing) * 4);min-height:calc(var(--spacing) * 4);}");
+  assertRule("max-square:9c", ".max-square\\:9c{max-width:var(--container-9c);max-height:var(--container-9c);}");
+  // `none` only on max-square (both max-*); plain square rejects it
+  assertRule("max-square:none", ".max-square\\:none{max-width:none;max-height:none;}");
+  assertRule("square:none", "");
+  // removed `size`/`min-size`/`max-size` short prefixes → nothing (use square:)
+  assertRule("size:4", "");
+  assertRule("min-size:4", "");
+  assertRule("max-size:9c", "");
 });

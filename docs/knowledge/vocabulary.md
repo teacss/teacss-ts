@@ -194,7 +194,7 @@
 
 ## Sizing
 
-`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `size:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,仅全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
+`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,仅全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
 
 ### `w:` → `width`
 
@@ -224,13 +224,15 @@
 | `min-h:1c` / `max-h:none` | `min-height: var(--container-1c)` / `max-height: none` | `none` 仅 `max-*` 有效 |
 | `h:none` / `min-h:none` | (不输出) | 非法,丢弃 |
 
-### `size:` → `width` + `height` · `min-size:` · `max-size:`
+### `square:` → `width` + `height` · `min-square:` · `max-square:`
+
+> v00.03:语义重命名,旧前缀 `size`/`min-size`/`max-size` 已删(更明确:设的是正方形)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `size:4` | `width: …` + `height: …` | 同时设两轴(轴相关值如 `screen` 各取各轴) |
-| `min-size:4` / `max-size:9c` | `min-width`+`min-height` / `max-width`+`max-height` | 加 `min-`/`max-` 前缀到两轴 |
-| `max-size:none` | `max-width: none` + `max-height: none` | `none` 仅 `max-size` 有效 |
+| `square:4` | `width: …` + `height: …` | 同时设两轴等值(轴相关值如 `screen` 各取各轴) |
+| `min-square:4` / `max-square:9c` | `min-width`+`min-height` / `max-width`+`max-height` | 加 `min-`/`max-` 前缀到两轴 |
+| `max-square:none` | `max-width: none` + `max-height: none` | `none` 仅 `max-square` 有效 |
 
 ### `inline-size:` / `block-size:` 及 `min-`/`max-` 变体 → 逻辑尺寸
 

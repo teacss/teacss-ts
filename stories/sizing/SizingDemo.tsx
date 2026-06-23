@@ -22,8 +22,8 @@ export function SizingDemo() {
         <div className="min-w:40" style={{ ...box, display: "inline-grid" }}>x</div>
       </DemoSection>
 
-      <DemoSection label="size:24" note="Sets width and height together.">
-        <div className="size:24" style={box}>size</div>
+      <DemoSection label="square:24" note="Sets width and height together.">
+        <div className="square:24" style={box}>size</div>
       </DemoSection>
 
       <DemoSection label="aspect-ratio:16/9" note="Locks the width-to-height ratio.">
