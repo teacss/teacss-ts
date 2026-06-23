@@ -278,6 +278,8 @@ rules: [
 
 **v00.03 微调(已实现)**:复盘后把三处短名改得更明确——① `overscroll`/`-x`/`-y` → 全称 `overscroll-behavior`/`-x`/`-y`;② 语义重命名 `size`/`min-size`/`max-size` → `square`/`min-square`/`max-square`(设的是等宽高的正方形);③ `border-image-repeat` → `border-repeat`(对齐 `bg-repeat`/`mask-repeat` 的 `-repeat` 族,属性仍是 border-image-repeat)。旧前缀一律不再产出。
 
+**inline 逻辑方向去重(已实现)**:逻辑 inline 轴此前有两套等价后缀——单字母 `s`/`e` 与三字母 `is`/`ie`(均 → `*-inline-start`/`-end`)。按"一个属性一个前缀",删三字母 `is`/`ie`、留单字母 `s`/`e`(与 block 轴只有 `bs`/`be`、无单字母形对称)。涉及 `p`/`m`/`scroll-m`/`scroll-p`/`border-<dir>` 各族;`mis`/`pis`/`border-is` 等不再产出。(border-radius 角的 `is`/`ie` 是另一套逻辑角映射,不受影响。)
+
 ## 层级与覆盖
 
 输出按层(layer)排序,数字越大越靠后、优先级越高:

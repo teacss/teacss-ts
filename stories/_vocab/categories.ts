@@ -28,7 +28,7 @@ const colorValues = [...palette, "transparent", "current", "black", "white"];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
-const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "ps", "pe", "pbs", "pbe", "pis", "pie"];
+const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "ps", "pe", "pbs", "pbe"];
 const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
@@ -376,8 +376,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "view-timeline", prefixes: ["view-timeline"], values: ["none", "--reveal", "[--reveal_block]", "[--reveal_inline]"] },
     { property: "view-timeline-inset", prefixes: ["view-timeline-inset"], values: ["auto", "0", "[10%]", "[auto_20%]"] },
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
-    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml", "scroll-ms", "scroll-me", "scroll-mbs", "scroll-mbe", "scroll-mis", "scroll-mie"], values: spacingValues },
-    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl", "scroll-ps", "scroll-pe", "scroll-pbs", "scroll-pbe", "scroll-pis", "scroll-pie"], values: spacingValues },
+    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml", "scroll-ms", "scroll-me", "scroll-mbs", "scroll-mbe"], values: spacingValues },
+    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl", "scroll-ps", "scroll-pe", "scroll-pbs", "scroll-pbe"], values: spacingValues },
   ],
 
   svg: [

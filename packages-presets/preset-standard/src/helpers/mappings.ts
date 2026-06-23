@@ -12,8 +12,8 @@ export const directionMap: Record<string, string[]> = {
   "": [""],
   bs: ["-block-start"],
   be: ["-block-end"],
-  is: ["-inline-start"],
-  ie: ["-inline-end"],
+  // No three-letter `is`/`ie`: the inline axis uses single-letter `s`/`e`
+  // (de-dup — `mis`≡`ms`). Block axis keeps `bs`/`be` (no single-letter form).
   block: ["-block-start", "-block-end"],
   inline: ["-inline-start", "-inline-end"],
 };
