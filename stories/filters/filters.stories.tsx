@@ -1,26 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { demoRender, propRender } from "../_vocab/vocabRender";
-import { FiltersDemo } from "./FiltersDemo";
+import { propRender } from "../_vocab/vocabRender";
+import { BackdropFilterDemo, BlurDemo, BrightnessDemo, ContrastDemo, DropShadowDemo, FilterDemo, GrayscaleDemo, HueRotateDemo, InvertDemo, SaturateDemo, SepiaDemo } from "./FiltersDemo";
 
 const meta = {
   title: "rules/filters",
-  component: FiltersDemo,
-} satisfies Meta<typeof FiltersDemo>;
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Demo: Story = { name: "demo", render: demoRender(FiltersDemo) };
-export const Blur: Story = { name: "blur", render: propRender("filters", "blur") };
-export const Brightness: Story = { name: "brightness", render: propRender("filters", "brightness") };
-export const Contrast: Story = { name: "contrast", render: propRender("filters", "contrast") };
-export const DropShadow: Story = { name: "drop-shadow", render: propRender("filters", "drop-shadow") };
-export const Grayscale: Story = { name: "grayscale", render: propRender("filters", "grayscale") };
-export const HueRotate: Story = { name: "hue-rotate", render: propRender("filters", "hue-rotate") };
-export const Invert: Story = { name: "invert", render: propRender("filters", "invert") };
-export const Saturate: Story = { name: "saturate", render: propRender("filters", "saturate") };
-export const Sepia: Story = { name: "sepia", render: propRender("filters", "sepia") };
-export const Filter: Story = { name: "filter", render: propRender("filters", "filter") };
+export const Blur: Story = { name: "blur", render: propRender("filters", "blur", BlurDemo) };
+export const Brightness: Story = { name: "brightness", render: propRender("filters", "brightness", BrightnessDemo) };
+export const Contrast: Story = { name: "contrast", render: propRender("filters", "contrast", ContrastDemo) };
+export const DropShadow: Story = { name: "drop-shadow", render: propRender("filters", "drop-shadow", DropShadowDemo) };
+export const Grayscale: Story = { name: "grayscale", render: propRender("filters", "grayscale", GrayscaleDemo) };
+export const HueRotate: Story = { name: "hue-rotate", render: propRender("filters", "hue-rotate", HueRotateDemo) };
+export const Invert: Story = { name: "invert", render: propRender("filters", "invert", InvertDemo) };
+export const Saturate: Story = { name: "saturate", render: propRender("filters", "saturate", SaturateDemo) };
+export const Sepia: Story = { name: "sepia", render: propRender("filters", "sepia", SepiaDemo) };
+export const Filter: Story = { name: "filter", render: propRender("filters", "filter", FilterDemo) };
 export const BackdropBlur: Story = { name: "backdrop-blur", render: propRender("filters", "backdrop-blur") };
 export const BackdropBrightness: Story = { name: "backdrop-brightness", render: propRender("filters", "backdrop-brightness") };
 export const BackdropContrast: Story = { name: "backdrop-contrast", render: propRender("filters", "backdrop-contrast") };
@@ -30,4 +28,4 @@ export const BackdropInvert: Story = { name: "backdrop-invert", render: propRend
 export const BackdropOpacity: Story = { name: "backdrop-opacity", render: propRender("filters", "backdrop-opacity") };
 export const BackdropSaturate: Story = { name: "backdrop-saturate", render: propRender("filters", "backdrop-saturate") };
 export const BackdropSepia: Story = { name: "backdrop-sepia", render: propRender("filters", "backdrop-sepia") };
-export const BackdropFilter: Story = { name: "backdrop-filter", render: propRender("filters", "backdrop-filter") };
+export const BackdropFilter: Story = { name: "backdrop-filter", render: propRender("filters", "backdrop-filter", BackdropFilterDemo) };

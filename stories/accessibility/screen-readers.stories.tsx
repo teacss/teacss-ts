@@ -1,15 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { demoRender, propRender } from "../_vocab/vocabRender";
-import { ScreenReadersDemo } from "./ScreenReadersDemo";
+import { propRender } from "../_vocab/vocabRender";
+import { ForcedColorAdjustDemo, ScreenReaderDemo } from "./ScreenReadersDemo";
 
 const meta = {
   title: "rules/accessibility",
-  component: ScreenReadersDemo,
-} satisfies Meta<typeof ScreenReadersDemo>;
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Demo: Story = { name: "demo", render: demoRender(ScreenReadersDemo) };
-export const ForcedColorAdjust: Story = { name: "forced-color-adjust", render: propRender("accessibility", "forced-color-adjust") };
-export const ScreenReader: Story = { name: "screen-reader", render: propRender("accessibility", "screen-reader") };
+export const ForcedColorAdjust: Story = { name: "forced-color-adjust", render: propRender("accessibility", "forced-color-adjust", ForcedColorAdjustDemo) };
+export const ScreenReader: Story = { name: "screen-reader", render: propRender("accessibility", "screen-reader", ScreenReaderDemo) };

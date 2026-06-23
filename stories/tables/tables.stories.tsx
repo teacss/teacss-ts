@@ -1,18 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { demoRender, propRender } from "../_vocab/vocabRender";
-import { TablesDemo } from "./TablesDemo";
+import { propRender } from "../_vocab/vocabRender";
+import { BorderCollapseDemo, BorderSpacingDemo, CaptionSideDemo, EmptyCellsDemo, TableLayoutDemo } from "./TablesDemo";
 
 const meta = {
   title: "rules/tables",
-  component: TablesDemo,
-} satisfies Meta<typeof TablesDemo>;
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Demo: Story = { name: "demo", render: demoRender(TablesDemo) };
-export const BorderCollapse: Story = { name: "border-collapse", render: propRender("tables", "border-collapse") };
-export const TableLayout: Story = { name: "table-layout", render: propRender("tables", "table-layout") };
-export const CaptionSide: Story = { name: "caption-side", render: propRender("tables", "caption-side") };
-export const EmptyCells: Story = { name: "empty-cells", render: propRender("tables", "empty-cells") };
-export const BorderSpacing: Story = { name: "border-spacing", render: propRender("tables", "border-spacing") };
+export const BorderCollapse: Story = { name: "border-collapse", render: propRender("tables", "border-collapse", BorderCollapseDemo) };
+export const TableLayout: Story = { name: "table-layout", render: propRender("tables", "table-layout", TableLayoutDemo) };
+export const CaptionSide: Story = { name: "caption-side", render: propRender("tables", "caption-side", CaptionSideDemo) };
+export const EmptyCells: Story = { name: "empty-cells", render: propRender("tables", "empty-cells", EmptyCellsDemo) };
+export const BorderSpacing: Story = { name: "border-spacing", render: propRender("tables", "border-spacing", BorderSpacingDemo) };
