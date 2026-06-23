@@ -127,6 +127,7 @@ export const categories: Record<string, VocabGroup[]> = {
   typography: [
     { property: "line-height", prefixes: ["line-height"], values: c.lineHeightValues },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
+    { property: "line-clamp", bare: true, prefixes: [], values: ["text-truncate"] },
     { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
     { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
     { property: "letter-spacing", prefixes: ["letter-spacing"], values: c.letterSpacingValues },
@@ -195,10 +196,12 @@ export const categories: Record<string, VocabGroup[]> = {
 
   borders: [
     { property: "border-width", prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width"], values: c.borderWidthValues },
+    { property: "border-width", bare: true, prefixes: [], values: ["border", "border-x", "border-y", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-bs", "border-be"] },
     { property: "border-color", prefixes: ["border-color", "border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color"], values: colorValues },
     { property: "border-style", prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style"], values: c.borderStyleValues },
     { property: "border-radius", prefixes: ["border-radius", "rounded", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br"], values: c.borderRadiusValues },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
+    { property: "outline-width", bare: true, prefixes: [], values: ["outline"] },
     { property: "outline-style", prefixes: ["outline-style"], values: c.outlineStyleValues },
     { property: "outline-color", prefixes: ["outline-color"], values: colorValues },
     { property: "divide-width", prefixes: ["divide-x-width", "divide-y-width"], values: c.borderWidthValues },
@@ -223,7 +226,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: c.boxShadowSizeValues },
     { property: "text-shadow", prefixes: ["text-shadow"], values: c.boxShadowSizeValues },
     { property: "ring-width", prefixes: ["ring-width"], values: c.borderWidthValues },
+    { property: "ring-width", bare: true, prefixes: [], values: ["ring"] },
     { property: "inset-ring-width", prefixes: ["inset-ring-width"], values: c.borderWidthValues },
+    { property: "inset-ring-width", bare: true, prefixes: [], values: ["inset-ring"] },
     { property: "ring-offset", prefixes: ["ring-offset"], values: c.borderWidthValues },
     { property: "shadow-color", prefixes: ["shadow-color"], values: colorValues },
     { property: "inset-shadow-color", prefixes: ["inset-shadow-color"], values: colorValues },
@@ -247,6 +252,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "saturate", prefixes: ["saturate"], values: percentRamp },
     { property: "sepia", prefixes: ["sepia"], values: percentRamp },
     { property: "filter", prefixes: ["filter"], values: c.filterValues },
+    { property: "filter", bare: true, prefixes: [], values: ["filter"] },
     { property: "backdrop-blur", prefixes: ["backdrop-blur"], values: c.blurValues },
     { property: "backdrop-brightness", prefixes: ["backdrop-brightness"], values: percentRamp },
     { property: "backdrop-contrast", prefixes: ["backdrop-contrast"], values: percentRamp },
@@ -257,6 +263,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "backdrop-saturate", prefixes: ["backdrop-saturate"], values: percentRamp },
     { property: "backdrop-sepia", prefixes: ["backdrop-sepia"], values: percentRamp },
     { property: "backdrop-filter", prefixes: ["backdrop-filter"], values: c.filterValues },
+    { property: "backdrop-filter", bare: true, prefixes: [], values: ["backdrop-filter"] },
   ],
 
   transforms: [

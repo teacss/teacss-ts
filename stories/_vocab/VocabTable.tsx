@@ -20,6 +20,7 @@ const styles = `
 .vt-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in oklab, currentColor 50%, transparent); }
 .vt-hint { margin: 0; font-size: 12px; color: color-mix(in oklab, currentColor 42%, transparent); }
 .vt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 0 4px; font-family: ${mono}; }
+.vt-divider { height: 1px; margin: 12px 2px; background: color-mix(in oklab, currentColor 12%, transparent); }
 .vt-chip { position: relative; padding: 3px 7px; border-radius: 5px; font-size: 12px; line-height: 1.65; color: color-mix(in oklab, currentColor 72%, transparent); cursor: default; overflow-wrap: anywhere; transition: color .1s ease, background .1s ease; }
 .vt-chip:hover { color: ${accent}; background: color-mix(in oklab, ${accent} 9%, transparent); }
 /* Fallback (no CSS anchor positioning, e.g. Firefox): a plain chip-relative
@@ -45,7 +46,26 @@ const styles = `
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
 
+// A bare value sets its property with no prefix (e.g. `border-box`, `flex`); a
+// prefixed class carries a colon (`box-sizing:border-box`). Anchor names stay
+// unique by keying off each row's index in the original list.
+const isBare = (cls: string) => !cls.includes(":");
+
+function Chip({ row, anchor }: { row: VocabRow; anchor: string }) {
+  return (
+    <div className="vt-chip" style={anchorName(anchor)}>
+      <code>{row.class}</code>
+      <div className="vt-pop" style={positionAnchor(anchor)}>
+        <code>{formatCss(row.class, row.css)}</code>
+      </div>
+    </div>
+  );
+}
+
 export function VocabTable({ rows }: { rows: VocabRow[] }) {
+  const items = rows.map((row, i) => ({ row, anchor: `--vt-c${i}` }));
+  const prefixed = items.filter((x) => !isBare(x.row.class));
+  const bare = items.filter((x) => isBare(x.row.class));
   return (
     <div className="vt-root">
       <style>{styles}</style>
@@ -54,18 +74,21 @@ export function VocabTable({ rows }: { rows: VocabRow[] }) {
         <p className="vt-hint">hover a class for its emitted CSS</p>
       </div>
       <div className="vt-grid">
-        {rows.map((r, i) => {
-          const a = `--vt-c${i}`;
-          return (
-            <div className="vt-chip" key={r.class} style={anchorName(a)}>
-              <code>{r.class}</code>
-              <div className="vt-pop" style={positionAnchor(a)}>
-                <code>{formatCss(r.class, r.css)}</code>
-              </div>
-            </div>
-          );
-        })}
+        {prefixed.map((x) => (
+          <Chip key={x.row.class} row={x.row} anchor={x.anchor} />
+        ))}
       </div>
+      {bare.length > 0 && (
+        <>
+          {/* Bare values (no prefix) are set off from the prefixed classes. */}
+          <div className="vt-divider" />
+          <div className="vt-grid">
+            {bare.map((x) => (
+              <Chip key={x.row.class} row={x.row} anchor={x.anchor} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   );
 }
