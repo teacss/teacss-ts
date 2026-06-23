@@ -1,47 +1,44 @@
-// Renders a category's generated class -> emitted-CSS reference table.
+// Renders a category's generated classes as a compact list. The emitted CSS for
+// each class is kept out of the way and revealed in a popover on hover, so the
+// default view stays a clean, scannable column of class names.
 // Mounted beside each rules/<category> demo on the property page.
 
-import type { CSSProperties } from "react";
 import { formatCss } from "./formatCss";
 
 export type VocabRow = { class: string; css: string };
 
-// Theme-aware via currentColor: the table sits inside the story canvas, which
-// sets foreground per light/dark theme. Hairlines and muted text derive from
-// currentColor so they adapt instead of being hardcoded. Restrained: a quiet
-// uppercase header, hairline row separators, the input class in the one accent,
-// the emitted rule in the foreground.
+// Theme-aware via currentColor / --color-* so it adapts to light & dark. The
+// input class carries the one accent; the emitted rule shows on hover only.
+// Plain `vt-*` class names (no colon) are ignored by the TeaCSS scanner.
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const hairline = "color-mix(in oklab, currentColor 9%, transparent)";
-const headRule = "color-mix(in oklab, currentColor 16%, transparent)";
-const muted = "color-mix(in oklab, currentColor 50%, transparent)";
-const accent = "#7c3aed";
-
-const th: CSSProperties = { padding: "4px 16px 8px", textAlign: "left", fontFamily: mono, fontSize: 11, fontWeight: 600, letterSpacing: "0.07em", textTransform: "uppercase", color: muted, borderBottom: `1px solid ${headRule}` };
-const td: CSSProperties = { padding: "7px 16px", borderBottom: `1px solid ${hairline}`, verticalAlign: "top", textAlign: "left" };
-const code: CSSProperties = { fontFamily: mono, fontSize: 12.5, lineHeight: 1.5, whiteSpace: "pre-wrap" };
+const styles = `
+.vt-root { color: var(--color-foreground); font-family: ${mono}; }
+.vt-caption { margin: 0 0 6px; padding: 0 8px; font-size: 11px; letter-spacing: 0.04em; color: color-mix(in oklab, currentColor 45%, transparent); }
+.vt-row { position: relative; display: flex; align-items: center; gap: 16px; min-height: 30px; padding: 4px 8px; border-bottom: 1px solid color-mix(in oklab, currentColor 9%, transparent); font-size: 12.5px; }
+.vt-row:hover { background: color-mix(in oklab, currentColor 4%, transparent); }
+.vt-class { color: #7c3aed; }
+.vt-hint { margin-left: auto; color: color-mix(in oklab, currentColor 28%, transparent); font-size: 12px; }
+.vt-pop { position: absolute; left: 8px; top: calc(100% - 1px); z-index: 10; display: none; max-width: 560px; white-space: pre-wrap; line-height: 1.5; font-size: 12.5px; background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 16%, transparent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 8px 28px color-mix(in oklab, currentColor 20%, transparent); }
+.vt-row:hover .vt-pop { display: block; }
+.vt-row:hover .vt-hint { color: #7c3aed; }
+`;
 
 export function VocabTable({ rows }: { rows: VocabRow[] }) {
   return (
-    <table style={{ borderCollapse: "collapse", width: "100%", color: "var(--color-foreground)" }}>
-      <thead>
-        <tr>
-          <th style={th}>Class</th>
-          <th style={th}>Emitted CSS</th>
-        </tr>
-      </thead>
-      <tbody>
+    <div className="vt-root">
+      <style>{styles}</style>
+      <p className="vt-caption">Hover a class for its emitted CSS</p>
+      <div>
         {rows.map((r) => (
-          <tr key={r.class}>
-            <td style={{ ...td, width: "1%", whiteSpace: "nowrap" }}>
-              <code style={{ ...code, color: accent }}>{r.class}</code>
-            </td>
-            <td style={td}>
-              <code style={code}>{formatCss(r.class, r.css)}</code>
-            </td>
-          </tr>
+          <div className="vt-row" key={r.class}>
+            <code className="vt-class">{r.class}</code>
+            <span className="vt-hint" aria-hidden="true">{"{…}"}</span>
+            <div className="vt-pop">
+              <code>{formatCss(r.class, r.css)}</code>
+            </div>
+          </div>
         ))}
-      </tbody>
-    </table>
+      </div>
+    </div>
   );
 }

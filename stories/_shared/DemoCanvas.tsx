@@ -12,23 +12,29 @@ const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const accent = "#7c3aed";
 
-const canvasStyle: CSSProperties = { display: "grid", gap: 22, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
+const canvasStyle: CSSProperties = { display: "grid", gap: 20, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
 const headerStyle: CSSProperties = { display: "grid", gap: 6 };
-const titleStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 12, fontWeight: 600, letterSpacing: "0.04em", color: accent };
+const titleStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 14, fontWeight: 600, color: accent };
 const introStyle: CSSProperties = { margin: 0, fontSize: 13, lineHeight: 1.6, color: muted, maxWidth: "62ch" };
-const sectionsStyle: CSSProperties = { display: "grid", gap: 18 };
 const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
 const labelStyle: CSSProperties = { margin: 0, fontFamily: mono, fontSize: 13, color: fg };
 const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
 
+// Hairline divider between sections so each utility reads as a distinct block
+// (the first keeps no rule). `dc-*` names have no colon → ignored by TeaCSS.
+const sectionsCss = `.dc-sections { display: grid; }
+.dc-sections > * { padding-top: 16px; margin-top: 16px; border-top: 1px solid color-mix(in oklab, currentColor 9%, transparent); }
+.dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }`;
+
 export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
   return (
     <section style={canvasStyle}>
+      <style>{sectionsCss}</style>
       <header style={headerStyle}>
         <h2 style={titleStyle}>{title}</h2>
         {intro ? <p style={introStyle}>{intro}</p> : null}
       </header>
-      <div style={sectionsStyle}>{children}</div>
+      <div className="dc-sections">{children}</div>
     </section>
   );
 }
