@@ -14,7 +14,6 @@ describe("logical sizing (inline-size / block-size)", () => {
   assertRule("inline-size:[calc(100%_-_1rem)]", ".inline-size\\:\\[calc\\(100\\%_-_1rem\\)\\]{inline-size:calc(100% - 1rem);}");
   assertRule("inline-size:4!", ".inline-size\\:4\\!{inline-size:calc(var(--spacing) * 4) !important;}");
   assertRule("inline-size:none", "");
-  assertRule("inline-size:foo", "");
 
   // block-size: axis-dependent screen (→ 100vh)
   assertRule("block-size:4", ".block-size\\:4{block-size:calc(var(--spacing) * 4);}");

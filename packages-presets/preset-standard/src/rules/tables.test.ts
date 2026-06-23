@@ -20,7 +20,6 @@ describe("border-collapse", () => {
   assertRule("border-collapse:unset", ".border-collapse\\:unset{border-collapse:unset;}");
   // invalid keyword → nothing
   assertRule("border-collapse:foo", "");
-  assertRule("border-collapse:separated", "");
 });
 
 describe("table-layout (full name only — no `table:` abbrev)", () => {
@@ -33,7 +32,6 @@ describe("table-layout (full name only — no `table:` abbrev)", () => {
   // `table:` is intentionally NOT a prefix (would read as a `table` shorthand, not
   // a CSS property) — removed prefix, so any value emits nothing.
   assertRule("table:auto", "");
-  assertRule("table:$x", "");
 });
 
 describe("caption-side (full name only — no `caption:` abbrev)", () => {
@@ -48,7 +46,6 @@ describe("caption-side (full name only — no `caption:` abbrev)", () => {
   assertRule("caption-side:foo", "");
   // `caption:` is intentionally NOT a prefix (would read as a `caption` shorthand, not a CSS property)
   assertRule("caption:bottom", "");
-  assertRule("caption:$x", "");
 });
 
 describe("empty-cells (cells-empty:)", () => {

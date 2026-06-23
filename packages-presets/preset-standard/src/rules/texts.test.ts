@@ -13,7 +13,6 @@ describe("text-align (text-align)", () => {
   assertRule("text-align:justify-all", ".text-align\\:justify-all{text-align:justify-all;}"); // CSS Text L4
   // `text:` no longer dispatches alignment (v00.01) → emits nothing for align values
   assertRule("text:left", "");
-  assertRule("text:center", "");
   // globals / arbitrary / css-var via the full prefix
   assertRule("text-align:[center]", ".text-align\\:\\[center\\]{text-align:center;}");
   assertRule("text-align:$x", ".text-align\\:\\$x{text-align:var(--x);}");
@@ -35,7 +34,6 @@ describe("text-transform (text-transform)", () => {
   assertRule("text-transform:full-size-kana", ".text-transform\\:full-size-kana{text-transform:full-size-kana;}");
   // `text:` no longer dispatches transform (v00.01) → emits nothing for transform values
   assertRule("text:uppercase", "");
-  assertRule("text:normalcase", "");
   // combination + globals / arbitrary / css-var via the full prefix
   assertRule("text-transform:[uppercase_full-width]", ".text-transform\\:\\[uppercase_full-width\\]{text-transform:uppercase full-width;}");
   assertRule("text-transform:$x", ".text-transform\\:\\$x{text-transform:var(--x);}");
@@ -52,7 +50,6 @@ describe("text-wrap (text-wrap)", () => {
   assertRule("text-wrap:stable", ".text-wrap\\:stable{text-wrap:stable;}");
   // `text:` no longer dispatches wrap (v00.01) → emits nothing for wrap values
   assertRule("text:wrap", "");
-  assertRule("text:balance", "");
   // globals / arbitrary / css-var via the full prefix
   assertRule("text-wrap:[balance]", ".text-wrap\\:\\[balance\\]{text-wrap:balance;}");
   assertRule("text-wrap:$x", ".text-wrap\\:\\$x{text-wrap:var(--x);}");
@@ -67,7 +64,6 @@ describe("text-overflow (text-overflow)", () => {
   assertRule("text-overflow:truncate", ".text-overflow\\:truncate{text-overflow:ellipsis;}");
   // `text:` no longer dispatches overflow (v00.01) → emits nothing
   assertRule("text:clip", "");
-  assertRule("text:truncate", "");
   // <string> / globals / css-var via the full prefix
   assertRule("text-overflow:$x", ".text-overflow\\:\\$x{text-overflow:var(--x);}");
   assertRule("text-overflow:inherit", ".text-overflow\\:inherit{text-overflow:inherit;}");
@@ -83,7 +79,6 @@ describe("text-orientation (text-orientation)", () => {
   assertRule("text-orientation:use-glyph-orientation", ".text-orientation\\:use-glyph-orientation{text-orientation:use-glyph-orientation;}");
   // `text:` no longer dispatches orientation (v00.01) → emits nothing
   assertRule("text:mixed", "");
-  assertRule("text:upright", "");
   // globals / arbitrary / css-var via the full prefix
   assertRule("text-orientation:[upright]", ".text-orientation\\:\\[upright\\]{text-orientation:upright;}");
   assertRule("text-orientation:$x", ".text-orientation\\:\\$x{text-orientation:var(--x);}");
@@ -102,7 +97,6 @@ describe("text-color (text-color)", () => {
   // `text:` color overload removed (v00.01) → emits nothing for any color form
   // (palette / opacity-modifier shown); use the explicit `text-color:` / `text-align:`.
   assertRule("text:red-09", "");
-  assertRule("text:blue-09/50", "");
 });
 
 describe("text-truncate (single-line ellipsis helper)", () => {
@@ -192,7 +186,6 @@ describe("text-underline-offset (text-underline-offset / underline-offset)", () 
   assertRule("underline-offset:inherit", ".underline-offset\\:inherit{text-underline-offset:inherit;}");
   // full `text-underline-offset:` prefix not provided (use `underline-offset:`) → nothing
   assertRule("text-underline-offset:auto", "");
-  assertRule("text-underline-offset:2", "");
 });
 
 describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {

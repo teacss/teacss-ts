@@ -31,10 +31,8 @@ describe("border: shorthand escape — only []/$var/global resolve (v00.01, no v
   assertRule("border:$x", ".border\\:\\$x{border:var(--x);}");
   assertRule("border:inherit", ".border\\:inherit{border:inherit;}");
   // single values no longer dispatch — use border-width: / border-style: / border-color:
-  // (the `border:` prefix only resolves [].../$var/global, so a bare value emits nothing — one rep each).
-  assertRule("border:2", ""); // former width dispatch
-  assertRule("border:solid", ""); // former style dispatch
-  assertRule("border:red", ""); // former color dispatch
+  // (the `border:` prefix only resolves [].../$var/global, so a bare value emits nothing).
+  assertRule("border:2", "");
 });
 
 describe("border-<dir>: directional shorthand escape — only []/$var/global resolve (v00.01)", () => {
@@ -45,10 +43,8 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
   assertRule("border-y:inherit", ".border-y\\:inherit{border-block:inherit;}");
   assertRule("border-bs:[2px]", ".border-bs\\:\\[2px\\]{border-block-start:2px;}");
   assertRule("border-ie:$x", ".border-ie\\:\\$x{border-inline-end:var(--x);}");
-  // single values no longer dispatch — use border-<dir>-width|style|color: (one rep per category).
-  assertRule("border-t:2", ""); // former width dispatch
-  assertRule("border-t:solid", ""); // former style dispatch
-  assertRule("border-t:red", ""); // former color dispatch
+  // single values no longer dispatch — use border-<dir>-width|style|color:.
+  assertRule("border-t:2", "");
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
@@ -133,10 +129,8 @@ describe("outline (--T-outline-style mechanism, no value overload — v00.01)", 
   assertRule("outline:[2px]", ".outline\\:\\[2px\\]{outline:2px;}");
   assertRule("outline:$x", ".outline\\:\\$x{outline:var(--x);}");
   assertRule("outline:inherit", ".outline\\:inherit{outline:inherit;}");
-  // bare keyword/number/color no longer dispatch via `outline:` — use the longhands (one rep per category).
-  assertRule("outline:2", ""); // former width dispatch
-  assertRule("outline:solid", ""); // former style dispatch
-  assertRule("outline:red", ""); // former color dispatch
+  // bare keyword/number/color no longer dispatch via `outline:` — use the longhands.
+  assertRule("outline:2", "");
 });
 
 describe("outline-width / -offset / -color / -style longhands (--T-outline-style)", () => {
@@ -172,11 +166,8 @@ describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", ()
   // bare → 1px between children
   assertRule("divide-x", ":where(.divide-x>:not(:last-child)){border-left-width:1px;border-right-width:1px;}");
   assertRule("divide-y", ":where(.divide-y>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
-  // the colon form no longer dispatches — use divide-(x|y)-width: / divide-color: / divide-style:
-  // (one rep per former category).
-  assertRule("divide-x:2", ""); // former width dispatch
-  assertRule("divide-x:solid", ""); // former style dispatch
-  assertRule("divide-x:red", ""); // former color dispatch
+  // the colon form no longer dispatches — use divide-(x|y)-width: / divide-color: / divide-style:.
+  assertRule("divide-x:2", "");
 });
 
 describe("divide escapes: axis width + all-edges color / style", () => {

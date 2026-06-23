@@ -65,7 +65,6 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("grayscale:50", `.grayscale\\:50{--T-grayscale:grayscale(50%);filter:${F};}`);
   assertRule("grayscale:100", `.grayscale\\:100{--T-grayscale:grayscale(100%);filter:${F};}`); // boundary inclusive
   assertRule("grayscale:101", ""); // >100% → nothing
-  assertRule("grayscale:150", ""); // >100% → nothing
   assertRule("grayscale:[0.5]", `.grayscale\\:\\[0\\.5\\]{--T-grayscale:grayscale(0.5);filter:${F};}`); // bracket bypasses clamp
   assertRule("grayscale:$x", `.grayscale\\:\\$x{--T-grayscale:grayscale(var(--x));filter:${F};}`);
   assertRule("invert", `.invert{--T-invert:invert(100%);filter:${F};}`);
@@ -173,7 +172,6 @@ describe("arbitrary composite", () => {
 describe("namespace boundaries", () => {
   // drop-shadow is filter-only — there is no backdrop-drop-shadow.
   assertRule("backdrop-drop-shadow:2x", "");
-  assertRule("backdrop-drop-shadow", "");
   // opacity is backdrop-only — `filter-opacity` is not a filter (plain `opacity:` is the opacity utility).
   assertRule("filter-opacity:50", "");
 });

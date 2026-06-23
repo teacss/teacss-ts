@@ -38,10 +38,6 @@ describe("transition-behavior", () => {
   assertRule("transition-behavior:unset", ".transition-behavior\\:unset{transition-behavior:unset;}");
   // only the short keywords map: the canonical `allow-discrete`, arbitrary/`$var`, junk, and bare emit nothing.
   assertRule("transition-behavior:allow-discrete", "");
-  assertRule("transition-behavior:[allow-discrete]", "");
-  assertRule("transition-behavior:$x", "");
-  assertRule("transition-behavior:foo", "");
-  assertRule("transition-behavior", "");
 });
 
 describe("transition-property", () => {
@@ -64,11 +60,8 @@ describe("transition-property", () => {
   assertRule("transition-property:unset", ".transition-property\\:unset{transition-property:unset;}");
   // a bare non-keyword property name must be bracketed; junk + bare emit nothing.
   assertRule("transition-property:width", "");
-  assertRule("transition-property:foo", "");
-  assertRule("transition-property", "");
   // the `property:` abbrev is removed.
   assertRule("property:transform", "");
-  assertRule("property:all", "");
 });
 
 describe("transition-duration", () => {

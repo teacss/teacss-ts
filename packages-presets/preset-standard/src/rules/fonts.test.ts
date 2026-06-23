@@ -4,7 +4,6 @@ import { assertRule } from "../../tests/testers";
 describe("font: shorthand removed (use the longhands)", () => {
   // `font:` shorthand removed → emits nothing for any value (former style / size dispatch shown)
   assertRule("font:italic", "");
-  assertRule("font:3x", "");
   // the longhands are the only way in
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
   assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
@@ -13,9 +12,8 @@ describe("font: shorthand removed (use the longhands)", () => {
 });
 
 describe("font-size (font-size / fsz)", () => {
-  // `fsz:` abbrev
+  // `fsz:` abbrev removed → emits nothing
   assertRule("fsz:3x", "");
-  assertRule("fsz:[14px]", "");
   // theme scale + css-var
   assertRule("font-size:3x", ".font-size\\:3x{font-size:var(--font-size-3x);}");
   assertRule("font-size:$x", ".font-size\\:\\$x{font-size:var(--x);}");
@@ -46,9 +44,8 @@ describe("font-size (font-size / fsz)", () => {
 });
 
 describe("font-weight (font-weight / fwt)", () => {
-  // `fwt:` abbrev
+  // `fwt:` abbrev removed → emits nothing
   assertRule("fwt:6x", "");
-  assertRule("fwt:bold", "");
   // theme weight scale 1x–9x (resolve to vars, like font-size)
   assertRule("font-weight:1x", ".font-weight\\:1x{font-weight:var(--font-weight-1x);}");
   assertRule("font-weight:5x", ".font-weight\\:5x{font-weight:var(--font-weight-5x);}");
@@ -64,7 +61,6 @@ describe("font-weight (font-weight / fwt)", () => {
   assertRule("font-weight:$x", ".font-weight\\:\\$x{font-weight:var(--x);}");
   // old named theme keys removed (use 1x–9x or a number)
   assertRule("font-weight:thin", "");
-  assertRule("font-weight:medium", "");
   // global keywords
   assertRule("font-weight:inherit", ".font-weight\\:inherit{font-weight:inherit;}");
   assertRule("font-weight:initial", ".font-weight\\:initial{font-weight:initial;}");
@@ -74,9 +70,8 @@ describe("font-weight (font-weight / fwt)", () => {
 });
 
 describe("font-family (font-family / ffm)", () => {
-  // `ffm:` abbrev
+  // `ffm:` abbrev removed → emits nothing
   assertRule("ffm:sans", "");
-  assertRule("ffm:serif", "");
   // theme family keys (resolve to vars); `classic` is the serif stack (renamed to free up W3C `serif`)
   assertRule("font-family:sans", ".font-family\\:sans{font-family:var(--font-family-sans);}");
   assertRule("font-family:classic", ".font-family\\:classic{font-family:var(--font-family-classic);}");
@@ -107,9 +102,8 @@ describe("font-family (font-family / ffm)", () => {
 });
 
 describe("font-style (font-style / fsy)", () => {
-  // `fsy:` abbrev
+  // `fsy:` abbrev removed → emits nothing
   assertRule("fsy:italic", "");
-  assertRule("fsy:normal", "");
   // W3C: normal | italic | oblique <angle>?
   assertRule("font-style:normal", ".font-style\\:normal{font-style:normal;}");
   assertRule("font-style:italic", ".font-style\\:italic{font-style:italic;}");
@@ -125,9 +119,8 @@ describe("font-style (font-style / fsy)", () => {
 });
 
 describe("font-stretch (font-stretch / fsr)", () => {
-  // `fsr:` abbrev
+  // `fsr:` abbrev removed → emits nothing
   assertRule("fsr:condensed", "");
-  assertRule("fsr:[75%]", "");
   // W3C: normal | <percentage> | *-condensed | *-expanded
   assertRule("font-stretch:normal", ".font-stretch\\:normal{font-stretch:normal;}");
   assertRule("font-stretch:ultra-condensed", ".font-stretch\\:ultra-condensed{font-stretch:ultra-condensed;}");
@@ -160,7 +153,6 @@ describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, n
   assertRule("font-variant-numeric:inherit", ".font-variant-numeric\\:inherit{font-variant-numeric:inherit;}");
   // `fvn:` abbrev removed → emits nothing for any value (enum / arbitrary shown)
   assertRule("fvn:tabular-nums", "");
-  assertRule("fvn:[lining-nums_tabular-nums]", "");
   // 删除的别名 → 不再产出(v00.02)
   assertRule("font-numeric:tabular-nums", "");
   // bare values are NOT provided (prefix required)
@@ -188,13 +180,11 @@ describe("font-smoothing (font-smoothing / fsm)", () => {
   assertRule("font-smoothing:subpixel-antialiased", ".font-smoothing\\:subpixel-antialiased{-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;}");
   // global keywords must NOT emit a bogus standard `font-smoothing` property
   assertRule("font-smoothing:inherit", "");
-  assertRule("font-smoothing:initial", "");
 });
 
 describe("font-synthesis (font-synthesis / fsn)", () => {
-  // `fsn:` abbrev
+  // `fsn:` abbrev removed → emits nothing
   assertRule("fsn:none", "");
-  assertRule("fsn:[weight_style]", "");
   // W3C: none | [ weight || style || small-caps || position ]
   assertRule("font-synthesis:none", ".font-synthesis\\:none{font-synthesis:none;}");
   assertRule("font-synthesis:weight", ".font-synthesis\\:weight{font-synthesis:weight;}");

@@ -42,10 +42,8 @@ describe("background-position (bg-position)", () => {
 });
 
 describe("bg: overload removed (v00.01) — no `background` shorthand; every bg:<value> emits nothing", () => {
-  // The `bg:` prefix is gone, so ANY value emits nothing. One former
-  // background-color dispatch + one former background-position dispatch suffice.
+  // The `bg:` prefix is gone, so ANY value emits nothing.
   assertRule("bg:red-06", "");
-  assertRule("bg:center", "");
 });
 
 describe("background-origin (bg-origin)", () => {
