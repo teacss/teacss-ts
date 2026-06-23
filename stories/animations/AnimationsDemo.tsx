@@ -5,12 +5,12 @@ const stage = { display: "grid", placeItems: "center", height: 80, outline: "1px
 
 export function AnimationsDemo() {
   return (
-    <DemoCanvas title="Animations" intro="named theme animations (animate:<name>) emit their @keyframes on demand. These loop continuously.">
-      <DemoSection label="animate:spin" note="Continuous rotation.">
+    <DemoCanvas title="Animations" intro="Named theme animations (animate:<name>) emit their @keyframes on demand and bring sensible defaults for duration, timing, and iteration count. The animation-* utilities override those defaults — duration, delay, direction, iteration count, play state, and fill mode.">
+      <DemoSection label="animate:spin" note="Continuous 360° rotation.">
         <div style={stage}><div className="animate:spin" style={box} /></div>
       </DemoSection>
 
-      <DemoSection label="animate:pulse" note="Fades in and out.">
+      <DemoSection label="animate:pulse" note="Fades opacity in and out.">
         <div style={stage}><div className="animate:pulse" style={box} /></div>
       </DemoSection>
 
@@ -20,6 +20,38 @@ export function AnimationsDemo() {
 
       <DemoSection label="animate:ping" note="Scales out and fades — a radar ping.">
         <div style={stage}><div className="animate:ping" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:flash" note="Flashes in and out (named keyframe).">
+        <div style={stage}><div className="animate:flash" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:heart-beat" note="A double heartbeat pulse.">
+        <div style={stage}><div className="animate:heart-beat" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:spin animation-duration:3s" note="Override the default speed — slow 3s spin.">
+        <div style={stage}><div className="animate:spin animation-duration:3s" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:bounce animation-delay:500" note="Waits 500ms before the first bounce.">
+        <div style={stage}><div className="animate:bounce animation-delay:500" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:spin animation-direction:alternate animation-duration:2s" note="alternate reverses direction each cycle.">
+        <div style={stage}><div className="animate:spin animation-direction:alternate animation-duration:2s" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:ping animation-iteration:infinite" note="Loops forever (explicit infinite count).">
+        <div style={stage}><div className="animate:ping animation-iteration:infinite" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:spin animation-play:paused" note="Paused — the animation is loaded but not running.">
+        <div style={stage}><div className="animate:spin animation-play:paused" style={box} /></div>
+      </DemoSection>
+
+      <DemoSection label="animate:fade-in animation-fill:forwards animation-duration:2s" note="fill:forwards keeps the final keyframe state after one play.">
+        <div style={stage}><div className="animate:fade-in animation-fill:forwards animation-duration:2s" style={box} /></div>
       </DemoSection>
     </DemoCanvas>
   );

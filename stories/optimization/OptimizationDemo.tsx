@@ -8,24 +8,46 @@ const tinyChecker =
 
 export function OptimizationDemo() {
   return (
-    <DemoCanvas title="Optimization" intro="will-change, contain, text-rendering, and image-rendering. Most are rendering/perf hints with no visible change; image-rendering is the visible one.">
-      <DemoSection label="image-rendering:pixelated" note="Upscaled image keeps hard pixel edges instead of smoothing.">
+    <DemoCanvas
+      title="Optimization"
+      intro="Rendering and performance hints: will-change, contain, content-visibility, text-rendering, image-rendering. Most have no visible change — they tune how the engine renders, not what. image-rendering is the visible one."
+    >
+      <DemoSection label="image-rendering:pixelated" note="Upscaled image keeps hard pixel edges instead of smoothing them.">
         <div
           className="image-rendering:pixelated"
           style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }}
         />
       </DemoSection>
 
-      <DemoSection label="will-change:transform" note="Hints the browser to promote the element to its own layer (no visible change).">
-        <div className="will-change:transform" style={{ ...frame, display: "inline-block" }}>promoted</div>
+      <DemoSection label="image-rendering:edge" note="crisp-edges: preserves contrast and edges when scaling, without the strict nearest-neighbor of pixelated.">
+        <div
+          className="image-rendering:edge"
+          style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }}
+        />
       </DemoSection>
 
-      <DemoSection label="contain:content" note="Isolates layout/paint of the subtree (no visible change).">
-        <div className="contain:content" style={frame}>contained subtree</div>
+      <DemoSection label="will-change:transform" note="Hints the browser to promote the element to its own compositing layer ahead of an animation. No visible change.">
+        <div className="will-change:transform" style={{ ...frame, display: "inline-block" }}>promoted layer</div>
       </DemoSection>
 
-      <DemoSection label="text-rendering:optimizeLegibility" note="Prefers legibility (ligatures/kerning) over speed.">
-        <p className="text-rendering:optimizeLegibility" style={{ ...frame, margin: 0 }}>Affluent typography — fi fl</p>
+      <DemoSection label="contain:layout" note="Promises the subtree's layout is independent of the rest of the page, so the browser can skip re-laying-out siblings. No visible change.">
+        <div className="contain:layout" style={frame}>layout-contained subtree</div>
+      </DemoSection>
+
+      <DemoSection label="contain:paint" note="Clips painting to the element's box and skips painting it when fully off-screen. No visible change here.">
+        <div className="contain:paint" style={frame}>paint-contained subtree</div>
+      </DemoSection>
+
+      <DemoSection label="contain:content" note="Shorthand for layout + paint + style containment — a self-contained rendering boundary. No visible change.">
+        <div className="contain:content" style={frame}>content-contained subtree</div>
+      </DemoSection>
+
+      <DemoSection label="content-vis:auto" note="Skips rendering work for off-screen content until it scrolls near the viewport — a big win for long pages. No visible change.">
+        <div className="content-vis:auto" style={frame}>visibility-optimized block</div>
+      </DemoSection>
+
+      <DemoSection label="text-rendering:legibility" note="Asks the browser to prefer legibility (ligatures, kerning) over rendering speed. Subtle at best.">
+        <p className="text-rendering:legibility" style={{ ...frame, margin: 0 }}>Affluent typography — fi fl ffi</p>
       </DemoSection>
     </DemoCanvas>
   );

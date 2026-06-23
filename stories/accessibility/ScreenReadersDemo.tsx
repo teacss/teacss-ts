@@ -2,15 +2,18 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 export function ScreenReadersDemo() {
   return (
-    <DemoCanvas title="Accessibility" intro="Screen-reader utilities hide or reveal content for assistive technology without affecting visual layout.">
-      <DemoSection label="sr:only" note="Hidden visually, still present in the accessibility tree.">
+    <DemoCanvas
+      title="Accessibility"
+      intro="Screen-reader and forced-colors utilities: hide or reveal content for assistive technology, and opt out of OS high-contrast color overrides."
+    >
+      <DemoSection label="sr:only" note="Visually hidden but still read by screen readers — adds context that sighted users get from layout.">
         <p style={{ margin: 0, lineHeight: 1.6 }}>
           <span className="sr:only">Screen reader only: </span>
           <strong className="code">Published</strong>
         </p>
       </DemoSection>
 
-      <DemoSection label="sr:only (in a control)" note="A hidden prefix gives the button extra context for screen readers.">
+      <DemoSection label="sr:only (in a control)" note="A hidden prefix gives an icon button a meaningful label for screen readers.">
         <button
           data-recipe="button"
           type="button"
@@ -21,10 +24,16 @@ export function ScreenReadersDemo() {
         </button>
       </DemoSection>
 
-      <DemoSection label="sr:only sr:visible" note="sr:visible resets sr:only — useful for checking the reset rule while developing the preset.">
+      <DemoSection label="sr:only sr:visible" note="sr:visible resets sr:only, returning the element to the normal visual flow. Useful for skip-links that appear on focus.">
         <p className="sr:only sr:visible" style={{ margin: 0, lineHeight: 1.6 }}>
-          This line applies sr:only first and sr:visible after it.
+          This line applies sr:only first and sr:visible after it, so it stays visible.
         </p>
+      </DemoSection>
+
+      <DemoSection label="forced-color-adjust:none" note="Opts the element out of Windows High Contrast / forced-colors mode, keeping your chosen colors. No visible change unless forced colors are active.">
+        <div className="forced-color-adjust:none" style={{ padding: 12, borderRadius: 6, color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)" }}>
+          keeps this gradient even in forced-colors mode
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
