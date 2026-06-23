@@ -151,7 +151,7 @@
 - [x] `line-clamp`
 - [x] `list-style-position`
 - [x] `list-style-type`
-- [x] `list-style-image` (`list-image`)
+- [x] `list-style-image`
 - [x] `letter-spacing`
 - [x] `word-spacing`
 - [x] `word-break`

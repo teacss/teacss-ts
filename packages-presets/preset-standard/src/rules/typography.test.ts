@@ -60,12 +60,15 @@ describe("list-style-type", () => {
   assertRule("list-style-type:inherit", ".list-style-type\\:inherit{list-style-type:inherit;}");
 });
 
-describe("list-style-image (list-style-image / list-image)", () => {
-  // W3C `<image> | none` × both prefixes + $var/global (NOT part of the shared `list-style:` overload)
-  assertRule("list-style-image:none", ""); // full `list-style-image:` prefix not provided (use `list-image:`) → nothing
-  assertRule("list-image:none", ".list-image\\:none{list-style-image:none;}");
-  assertRule("list-image:[url(x.png)]", ".list-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
-  assertRule("list-image:$x", ".list-image\\:\\$x{list-style-image:var(--x);}");
+describe("list-style-image", () => {
+  // W3C `<image> | none` via the explicit `list-style-image:` prefix + $var/global,
+  // aligned with list-style-position / list-style-type (NOT part of any `list-style:` overload).
+  assertRule("list-style-image:none", ".list-style-image\\:none{list-style-image:none;}");
+  assertRule("list-style-image:[url(x.png)]", ".list-style-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
+  assertRule("list-style-image:$x", ".list-style-image\\:\\$x{list-style-image:var(--x);}");
+  assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
+  // the old `list-image:` abbrev no longer dispatches.
+  assertRule("list-image:none", "");
 });
 
 describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {

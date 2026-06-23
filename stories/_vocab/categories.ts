@@ -144,7 +144,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "counter-increment", prefixes: ["counter-increment"], values: ["[section]", "[section_2]", "none"] },
     { property: "counter-reset", prefixes: ["counter-reset"], values: ["[section]", "[section_0]", "none"] },
     { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
-    { property: "list-image", prefixes: ["list-image"], values: ["[url(checkmark.png)]", "none"] },
+    { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
   ],
 
   texts: [
