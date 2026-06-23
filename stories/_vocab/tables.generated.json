@@ -4837,6 +4837,106 @@
         "class": "container-type:unset",
         "css": "container-type:unset;"
       }
+    ],
+    "container-name": [
+      {
+        "class": "container-name:none",
+        "css": "container-name:none;"
+      },
+      {
+        "class": "container-name:sidebar",
+        "css": "container-name:sidebar;"
+      },
+      {
+        "class": "container-name:main",
+        "css": "container-name:main;"
+      },
+      {
+        "class": "container-name:card",
+        "css": "container-name:card;"
+      }
+    ],
+    "anchor-name": [
+      {
+        "class": "anchor-name:none",
+        "css": "anchor-name:none;"
+      },
+      {
+        "class": "anchor-name:--anchor",
+        "css": "anchor-name:--anchor;"
+      },
+      {
+        "class": "anchor-name:--tooltip",
+        "css": "anchor-name:--tooltip;"
+      }
+    ],
+    "position-anchor": [
+      {
+        "class": "position-anchor:auto",
+        "css": "position-anchor:auto;"
+      },
+      {
+        "class": "position-anchor:--anchor",
+        "css": "position-anchor:--anchor;"
+      },
+      {
+        "class": "position-anchor:--tooltip",
+        "css": "position-anchor:--tooltip;"
+      }
+    ],
+    "position-area": [
+      {
+        "class": "position-area:none",
+        "css": "position-area:none;"
+      },
+      {
+        "class": "position-area:[top]",
+        "css": "position-area:top;"
+      },
+      {
+        "class": "position-area:[bottom_right]",
+        "css": "position-area:bottom right;"
+      },
+      {
+        "class": "position-area:[center]",
+        "css": "position-area:center;"
+      },
+      {
+        "class": "position-area:[span-all]",
+        "css": "position-area:span-all;"
+      }
+    ],
+    "overflow-anchor": [
+      {
+        "class": "overflow-anchor:auto",
+        "css": "overflow-anchor:auto;"
+      },
+      {
+        "class": "overflow-anchor:none",
+        "css": "overflow-anchor:none;"
+      }
+    ],
+    "overflow-clip-margin": [
+      {
+        "class": "overflow-clip-margin:0",
+        "css": "overflow-clip-margin:0px;"
+      },
+      {
+        "class": "overflow-clip-margin:2",
+        "css": "overflow-clip-margin:2px;"
+      },
+      {
+        "class": "overflow-clip-margin:4",
+        "css": "overflow-clip-margin:4px;"
+      },
+      {
+        "class": "overflow-clip-margin:[1rem]",
+        "css": "overflow-clip-margin:1rem;"
+      },
+      {
+        "class": "overflow-clip-margin:[content-box_2px]",
+        "css": "overflow-clip-margin:content-box 2px;"
+      }
     ]
   },
   "flexbox": {
@@ -5320,6 +5420,84 @@
       {
         "class": "grid-auto-rows:fr",
         "css": "grid-auto-rows:minmax(0,1fr);"
+      }
+    ],
+    "grid-area": [
+      {
+        "class": "grid-area:[1/1/2/3]",
+        "css": "grid-area:1/1/2/3;"
+      },
+      {
+        "class": "grid-area:[a]",
+        "css": "grid-area:a;"
+      },
+      {
+        "class": "grid-area:auto",
+        "css": "grid-area:auto;"
+      }
+    ],
+    "grid-column": [
+      {
+        "class": "grid-column:[1/3]",
+        "css": "grid-column:1/3;"
+      },
+      {
+        "class": "grid-column:[span_2/auto]",
+        "css": "grid-column:span 2/auto;"
+      },
+      {
+        "class": "grid-column:auto",
+        "css": "grid-column:auto;"
+      }
+    ],
+    "grid-row": [
+      {
+        "class": "grid-row:[1/3]",
+        "css": "grid-row:1/3;"
+      },
+      {
+        "class": "grid-row:[span_2/auto]",
+        "css": "grid-row:span 2/auto;"
+      },
+      {
+        "class": "grid-row:auto",
+        "css": "grid-row:auto;"
+      }
+    ],
+    "grid-column-span": [
+      {
+        "class": "grid-column-span:1",
+        "css": "grid-column:span 1/span 1;"
+      },
+      {
+        "class": "grid-column-span:2",
+        "css": "grid-column:span 2/span 2;"
+      },
+      {
+        "class": "grid-column-span:3",
+        "css": "grid-column:span 3/span 3;"
+      },
+      {
+        "class": "grid-column-span:full",
+        "css": "grid-column:1/-1;"
+      }
+    ],
+    "grid-row-span": [
+      {
+        "class": "grid-row-span:1",
+        "css": "grid-row:span 1/span 1;"
+      },
+      {
+        "class": "grid-row-span:2",
+        "css": "grid-row:span 2/span 2;"
+      },
+      {
+        "class": "grid-row-span:3",
+        "css": "grid-row:span 3/span 3;"
+      },
+      {
+        "class": "grid-row-span:full",
+        "css": "grid-row:1/-1;"
       }
     ],
     "justify-content": [
@@ -6266,6 +6444,58 @@
       {
         "class": "content-vis:auto",
         "css": "content-visibility:auto;"
+      }
+    ],
+    "counter-increment": [
+      {
+        "class": "counter-increment:[section]",
+        "css": "counter-increment:section;"
+      },
+      {
+        "class": "counter-increment:[section_2]",
+        "css": "counter-increment:section 2;"
+      },
+      {
+        "class": "counter-increment:none",
+        "css": "counter-increment:none;"
+      }
+    ],
+    "counter-reset": [
+      {
+        "class": "counter-reset:[section]",
+        "css": "counter-reset:section;"
+      },
+      {
+        "class": "counter-reset:[section_0]",
+        "css": "counter-reset:section 0;"
+      },
+      {
+        "class": "counter-reset:none",
+        "css": "counter-reset:none;"
+      }
+    ],
+    "counter-set": [
+      {
+        "class": "counter-set:[section]",
+        "css": "counter-set:section;"
+      },
+      {
+        "class": "counter-set:[section_1]",
+        "css": "counter-set:section 1;"
+      },
+      {
+        "class": "counter-set:none",
+        "css": "counter-set:none;"
+      }
+    ],
+    "list-image": [
+      {
+        "class": "list-image:[url(checkmark.png)]",
+        "css": "list-style-image:url(checkmark.png);"
+      },
+      {
+        "class": "list-image:none",
+        "css": "list-style-image:none;"
       }
     ]
   },
@@ -9603,6 +9833,3104 @@
         "class": "text-emphasis-position:unset",
         "css": "text-emphasis-position:unset;"
       }
+    ],
+    "text-emphasis-color": [
+      {
+        "class": "text-emphasis-color:gray-10",
+        "css": "text-emphasis-color:var(--color-gray-10);"
+      },
+      {
+        "class": "text-emphasis-color:gray-11",
+        "css": "text-emphasis-color:var(--color-gray-11);"
+      },
+      {
+        "class": "text-emphasis-color:gray-12",
+        "css": "text-emphasis-color:var(--color-gray-12);"
+      },
+      {
+        "class": "text-emphasis-color:gray-01",
+        "css": "text-emphasis-color:var(--color-gray-01);"
+      },
+      {
+        "class": "text-emphasis-color:gray-02",
+        "css": "text-emphasis-color:var(--color-gray-02);"
+      },
+      {
+        "class": "text-emphasis-color:gray-03",
+        "css": "text-emphasis-color:var(--color-gray-03);"
+      },
+      {
+        "class": "text-emphasis-color:gray-04",
+        "css": "text-emphasis-color:var(--color-gray-04);"
+      },
+      {
+        "class": "text-emphasis-color:gray-05",
+        "css": "text-emphasis-color:var(--color-gray-05);"
+      },
+      {
+        "class": "text-emphasis-color:gray-06",
+        "css": "text-emphasis-color:var(--color-gray-06);"
+      },
+      {
+        "class": "text-emphasis-color:gray-07",
+        "css": "text-emphasis-color:var(--color-gray-07);"
+      },
+      {
+        "class": "text-emphasis-color:gray-08",
+        "css": "text-emphasis-color:var(--color-gray-08);"
+      },
+      {
+        "class": "text-emphasis-color:gray-09",
+        "css": "text-emphasis-color:var(--color-gray-09);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-10",
+        "css": "text-emphasis-color:var(--color-mauve-10);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-11",
+        "css": "text-emphasis-color:var(--color-mauve-11);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-12",
+        "css": "text-emphasis-color:var(--color-mauve-12);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-01",
+        "css": "text-emphasis-color:var(--color-mauve-01);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-02",
+        "css": "text-emphasis-color:var(--color-mauve-02);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-03",
+        "css": "text-emphasis-color:var(--color-mauve-03);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-04",
+        "css": "text-emphasis-color:var(--color-mauve-04);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-05",
+        "css": "text-emphasis-color:var(--color-mauve-05);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-06",
+        "css": "text-emphasis-color:var(--color-mauve-06);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-07",
+        "css": "text-emphasis-color:var(--color-mauve-07);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-08",
+        "css": "text-emphasis-color:var(--color-mauve-08);"
+      },
+      {
+        "class": "text-emphasis-color:mauve-09",
+        "css": "text-emphasis-color:var(--color-mauve-09);"
+      },
+      {
+        "class": "text-emphasis-color:slate-10",
+        "css": "text-emphasis-color:var(--color-slate-10);"
+      },
+      {
+        "class": "text-emphasis-color:slate-11",
+        "css": "text-emphasis-color:var(--color-slate-11);"
+      },
+      {
+        "class": "text-emphasis-color:slate-12",
+        "css": "text-emphasis-color:var(--color-slate-12);"
+      },
+      {
+        "class": "text-emphasis-color:slate-01",
+        "css": "text-emphasis-color:var(--color-slate-01);"
+      },
+      {
+        "class": "text-emphasis-color:slate-02",
+        "css": "text-emphasis-color:var(--color-slate-02);"
+      },
+      {
+        "class": "text-emphasis-color:slate-03",
+        "css": "text-emphasis-color:var(--color-slate-03);"
+      },
+      {
+        "class": "text-emphasis-color:slate-04",
+        "css": "text-emphasis-color:var(--color-slate-04);"
+      },
+      {
+        "class": "text-emphasis-color:slate-05",
+        "css": "text-emphasis-color:var(--color-slate-05);"
+      },
+      {
+        "class": "text-emphasis-color:slate-06",
+        "css": "text-emphasis-color:var(--color-slate-06);"
+      },
+      {
+        "class": "text-emphasis-color:slate-07",
+        "css": "text-emphasis-color:var(--color-slate-07);"
+      },
+      {
+        "class": "text-emphasis-color:slate-08",
+        "css": "text-emphasis-color:var(--color-slate-08);"
+      },
+      {
+        "class": "text-emphasis-color:slate-09",
+        "css": "text-emphasis-color:var(--color-slate-09);"
+      },
+      {
+        "class": "text-emphasis-color:sage-10",
+        "css": "text-emphasis-color:var(--color-sage-10);"
+      },
+      {
+        "class": "text-emphasis-color:sage-11",
+        "css": "text-emphasis-color:var(--color-sage-11);"
+      },
+      {
+        "class": "text-emphasis-color:sage-12",
+        "css": "text-emphasis-color:var(--color-sage-12);"
+      },
+      {
+        "class": "text-emphasis-color:sage-01",
+        "css": "text-emphasis-color:var(--color-sage-01);"
+      },
+      {
+        "class": "text-emphasis-color:sage-02",
+        "css": "text-emphasis-color:var(--color-sage-02);"
+      },
+      {
+        "class": "text-emphasis-color:sage-03",
+        "css": "text-emphasis-color:var(--color-sage-03);"
+      },
+      {
+        "class": "text-emphasis-color:sage-04",
+        "css": "text-emphasis-color:var(--color-sage-04);"
+      },
+      {
+        "class": "text-emphasis-color:sage-05",
+        "css": "text-emphasis-color:var(--color-sage-05);"
+      },
+      {
+        "class": "text-emphasis-color:sage-06",
+        "css": "text-emphasis-color:var(--color-sage-06);"
+      },
+      {
+        "class": "text-emphasis-color:sage-07",
+        "css": "text-emphasis-color:var(--color-sage-07);"
+      },
+      {
+        "class": "text-emphasis-color:sage-08",
+        "css": "text-emphasis-color:var(--color-sage-08);"
+      },
+      {
+        "class": "text-emphasis-color:sage-09",
+        "css": "text-emphasis-color:var(--color-sage-09);"
+      },
+      {
+        "class": "text-emphasis-color:olive-10",
+        "css": "text-emphasis-color:var(--color-olive-10);"
+      },
+      {
+        "class": "text-emphasis-color:olive-11",
+        "css": "text-emphasis-color:var(--color-olive-11);"
+      },
+      {
+        "class": "text-emphasis-color:olive-12",
+        "css": "text-emphasis-color:var(--color-olive-12);"
+      },
+      {
+        "class": "text-emphasis-color:olive-01",
+        "css": "text-emphasis-color:var(--color-olive-01);"
+      },
+      {
+        "class": "text-emphasis-color:olive-02",
+        "css": "text-emphasis-color:var(--color-olive-02);"
+      },
+      {
+        "class": "text-emphasis-color:olive-03",
+        "css": "text-emphasis-color:var(--color-olive-03);"
+      },
+      {
+        "class": "text-emphasis-color:olive-04",
+        "css": "text-emphasis-color:var(--color-olive-04);"
+      },
+      {
+        "class": "text-emphasis-color:olive-05",
+        "css": "text-emphasis-color:var(--color-olive-05);"
+      },
+      {
+        "class": "text-emphasis-color:olive-06",
+        "css": "text-emphasis-color:var(--color-olive-06);"
+      },
+      {
+        "class": "text-emphasis-color:olive-07",
+        "css": "text-emphasis-color:var(--color-olive-07);"
+      },
+      {
+        "class": "text-emphasis-color:olive-08",
+        "css": "text-emphasis-color:var(--color-olive-08);"
+      },
+      {
+        "class": "text-emphasis-color:olive-09",
+        "css": "text-emphasis-color:var(--color-olive-09);"
+      },
+      {
+        "class": "text-emphasis-color:sand-10",
+        "css": "text-emphasis-color:var(--color-sand-10);"
+      },
+      {
+        "class": "text-emphasis-color:sand-11",
+        "css": "text-emphasis-color:var(--color-sand-11);"
+      },
+      {
+        "class": "text-emphasis-color:sand-12",
+        "css": "text-emphasis-color:var(--color-sand-12);"
+      },
+      {
+        "class": "text-emphasis-color:sand-01",
+        "css": "text-emphasis-color:var(--color-sand-01);"
+      },
+      {
+        "class": "text-emphasis-color:sand-02",
+        "css": "text-emphasis-color:var(--color-sand-02);"
+      },
+      {
+        "class": "text-emphasis-color:sand-03",
+        "css": "text-emphasis-color:var(--color-sand-03);"
+      },
+      {
+        "class": "text-emphasis-color:sand-04",
+        "css": "text-emphasis-color:var(--color-sand-04);"
+      },
+      {
+        "class": "text-emphasis-color:sand-05",
+        "css": "text-emphasis-color:var(--color-sand-05);"
+      },
+      {
+        "class": "text-emphasis-color:sand-06",
+        "css": "text-emphasis-color:var(--color-sand-06);"
+      },
+      {
+        "class": "text-emphasis-color:sand-07",
+        "css": "text-emphasis-color:var(--color-sand-07);"
+      },
+      {
+        "class": "text-emphasis-color:sand-08",
+        "css": "text-emphasis-color:var(--color-sand-08);"
+      },
+      {
+        "class": "text-emphasis-color:sand-09",
+        "css": "text-emphasis-color:var(--color-sand-09);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-10",
+        "css": "text-emphasis-color:var(--color-tomato-10);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-11",
+        "css": "text-emphasis-color:var(--color-tomato-11);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-12",
+        "css": "text-emphasis-color:var(--color-tomato-12);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-01",
+        "css": "text-emphasis-color:var(--color-tomato-01);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-02",
+        "css": "text-emphasis-color:var(--color-tomato-02);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-03",
+        "css": "text-emphasis-color:var(--color-tomato-03);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-04",
+        "css": "text-emphasis-color:var(--color-tomato-04);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-05",
+        "css": "text-emphasis-color:var(--color-tomato-05);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-06",
+        "css": "text-emphasis-color:var(--color-tomato-06);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-07",
+        "css": "text-emphasis-color:var(--color-tomato-07);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-08",
+        "css": "text-emphasis-color:var(--color-tomato-08);"
+      },
+      {
+        "class": "text-emphasis-color:tomato-09",
+        "css": "text-emphasis-color:var(--color-tomato-09);"
+      },
+      {
+        "class": "text-emphasis-color:red-10",
+        "css": "text-emphasis-color:var(--color-red-10);"
+      },
+      {
+        "class": "text-emphasis-color:red-11",
+        "css": "text-emphasis-color:var(--color-red-11);"
+      },
+      {
+        "class": "text-emphasis-color:red-12",
+        "css": "text-emphasis-color:var(--color-red-12);"
+      },
+      {
+        "class": "text-emphasis-color:red-01",
+        "css": "text-emphasis-color:var(--color-red-01);"
+      },
+      {
+        "class": "text-emphasis-color:red-02",
+        "css": "text-emphasis-color:var(--color-red-02);"
+      },
+      {
+        "class": "text-emphasis-color:red-03",
+        "css": "text-emphasis-color:var(--color-red-03);"
+      },
+      {
+        "class": "text-emphasis-color:red-04",
+        "css": "text-emphasis-color:var(--color-red-04);"
+      },
+      {
+        "class": "text-emphasis-color:red-05",
+        "css": "text-emphasis-color:var(--color-red-05);"
+      },
+      {
+        "class": "text-emphasis-color:red-06",
+        "css": "text-emphasis-color:var(--color-red-06);"
+      },
+      {
+        "class": "text-emphasis-color:red-07",
+        "css": "text-emphasis-color:var(--color-red-07);"
+      },
+      {
+        "class": "text-emphasis-color:red-08",
+        "css": "text-emphasis-color:var(--color-red-08);"
+      },
+      {
+        "class": "text-emphasis-color:red-09",
+        "css": "text-emphasis-color:var(--color-red-09);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-10",
+        "css": "text-emphasis-color:var(--color-ruby-10);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-11",
+        "css": "text-emphasis-color:var(--color-ruby-11);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-12",
+        "css": "text-emphasis-color:var(--color-ruby-12);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-01",
+        "css": "text-emphasis-color:var(--color-ruby-01);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-02",
+        "css": "text-emphasis-color:var(--color-ruby-02);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-03",
+        "css": "text-emphasis-color:var(--color-ruby-03);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-04",
+        "css": "text-emphasis-color:var(--color-ruby-04);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-05",
+        "css": "text-emphasis-color:var(--color-ruby-05);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-06",
+        "css": "text-emphasis-color:var(--color-ruby-06);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-07",
+        "css": "text-emphasis-color:var(--color-ruby-07);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-08",
+        "css": "text-emphasis-color:var(--color-ruby-08);"
+      },
+      {
+        "class": "text-emphasis-color:ruby-09",
+        "css": "text-emphasis-color:var(--color-ruby-09);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-10",
+        "css": "text-emphasis-color:var(--color-crimson-10);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-11",
+        "css": "text-emphasis-color:var(--color-crimson-11);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-12",
+        "css": "text-emphasis-color:var(--color-crimson-12);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-01",
+        "css": "text-emphasis-color:var(--color-crimson-01);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-02",
+        "css": "text-emphasis-color:var(--color-crimson-02);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-03",
+        "css": "text-emphasis-color:var(--color-crimson-03);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-04",
+        "css": "text-emphasis-color:var(--color-crimson-04);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-05",
+        "css": "text-emphasis-color:var(--color-crimson-05);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-06",
+        "css": "text-emphasis-color:var(--color-crimson-06);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-07",
+        "css": "text-emphasis-color:var(--color-crimson-07);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-08",
+        "css": "text-emphasis-color:var(--color-crimson-08);"
+      },
+      {
+        "class": "text-emphasis-color:crimson-09",
+        "css": "text-emphasis-color:var(--color-crimson-09);"
+      },
+      {
+        "class": "text-emphasis-color:pink-10",
+        "css": "text-emphasis-color:var(--color-pink-10);"
+      },
+      {
+        "class": "text-emphasis-color:pink-11",
+        "css": "text-emphasis-color:var(--color-pink-11);"
+      },
+      {
+        "class": "text-emphasis-color:pink-12",
+        "css": "text-emphasis-color:var(--color-pink-12);"
+      },
+      {
+        "class": "text-emphasis-color:pink-01",
+        "css": "text-emphasis-color:var(--color-pink-01);"
+      },
+      {
+        "class": "text-emphasis-color:pink-02",
+        "css": "text-emphasis-color:var(--color-pink-02);"
+      },
+      {
+        "class": "text-emphasis-color:pink-03",
+        "css": "text-emphasis-color:var(--color-pink-03);"
+      },
+      {
+        "class": "text-emphasis-color:pink-04",
+        "css": "text-emphasis-color:var(--color-pink-04);"
+      },
+      {
+        "class": "text-emphasis-color:pink-05",
+        "css": "text-emphasis-color:var(--color-pink-05);"
+      },
+      {
+        "class": "text-emphasis-color:pink-06",
+        "css": "text-emphasis-color:var(--color-pink-06);"
+      },
+      {
+        "class": "text-emphasis-color:pink-07",
+        "css": "text-emphasis-color:var(--color-pink-07);"
+      },
+      {
+        "class": "text-emphasis-color:pink-08",
+        "css": "text-emphasis-color:var(--color-pink-08);"
+      },
+      {
+        "class": "text-emphasis-color:pink-09",
+        "css": "text-emphasis-color:var(--color-pink-09);"
+      },
+      {
+        "class": "text-emphasis-color:plum-10",
+        "css": "text-emphasis-color:var(--color-plum-10);"
+      },
+      {
+        "class": "text-emphasis-color:plum-11",
+        "css": "text-emphasis-color:var(--color-plum-11);"
+      },
+      {
+        "class": "text-emphasis-color:plum-12",
+        "css": "text-emphasis-color:var(--color-plum-12);"
+      },
+      {
+        "class": "text-emphasis-color:plum-01",
+        "css": "text-emphasis-color:var(--color-plum-01);"
+      },
+      {
+        "class": "text-emphasis-color:plum-02",
+        "css": "text-emphasis-color:var(--color-plum-02);"
+      },
+      {
+        "class": "text-emphasis-color:plum-03",
+        "css": "text-emphasis-color:var(--color-plum-03);"
+      },
+      {
+        "class": "text-emphasis-color:plum-04",
+        "css": "text-emphasis-color:var(--color-plum-04);"
+      },
+      {
+        "class": "text-emphasis-color:plum-05",
+        "css": "text-emphasis-color:var(--color-plum-05);"
+      },
+      {
+        "class": "text-emphasis-color:plum-06",
+        "css": "text-emphasis-color:var(--color-plum-06);"
+      },
+      {
+        "class": "text-emphasis-color:plum-07",
+        "css": "text-emphasis-color:var(--color-plum-07);"
+      },
+      {
+        "class": "text-emphasis-color:plum-08",
+        "css": "text-emphasis-color:var(--color-plum-08);"
+      },
+      {
+        "class": "text-emphasis-color:plum-09",
+        "css": "text-emphasis-color:var(--color-plum-09);"
+      },
+      {
+        "class": "text-emphasis-color:purple-10",
+        "css": "text-emphasis-color:var(--color-purple-10);"
+      },
+      {
+        "class": "text-emphasis-color:purple-11",
+        "css": "text-emphasis-color:var(--color-purple-11);"
+      },
+      {
+        "class": "text-emphasis-color:purple-12",
+        "css": "text-emphasis-color:var(--color-purple-12);"
+      },
+      {
+        "class": "text-emphasis-color:purple-01",
+        "css": "text-emphasis-color:var(--color-purple-01);"
+      },
+      {
+        "class": "text-emphasis-color:purple-02",
+        "css": "text-emphasis-color:var(--color-purple-02);"
+      },
+      {
+        "class": "text-emphasis-color:purple-03",
+        "css": "text-emphasis-color:var(--color-purple-03);"
+      },
+      {
+        "class": "text-emphasis-color:purple-04",
+        "css": "text-emphasis-color:var(--color-purple-04);"
+      },
+      {
+        "class": "text-emphasis-color:purple-05",
+        "css": "text-emphasis-color:var(--color-purple-05);"
+      },
+      {
+        "class": "text-emphasis-color:purple-06",
+        "css": "text-emphasis-color:var(--color-purple-06);"
+      },
+      {
+        "class": "text-emphasis-color:purple-07",
+        "css": "text-emphasis-color:var(--color-purple-07);"
+      },
+      {
+        "class": "text-emphasis-color:purple-08",
+        "css": "text-emphasis-color:var(--color-purple-08);"
+      },
+      {
+        "class": "text-emphasis-color:purple-09",
+        "css": "text-emphasis-color:var(--color-purple-09);"
+      },
+      {
+        "class": "text-emphasis-color:violet-10",
+        "css": "text-emphasis-color:var(--color-violet-10);"
+      },
+      {
+        "class": "text-emphasis-color:violet-11",
+        "css": "text-emphasis-color:var(--color-violet-11);"
+      },
+      {
+        "class": "text-emphasis-color:violet-12",
+        "css": "text-emphasis-color:var(--color-violet-12);"
+      },
+      {
+        "class": "text-emphasis-color:violet-01",
+        "css": "text-emphasis-color:var(--color-violet-01);"
+      },
+      {
+        "class": "text-emphasis-color:violet-02",
+        "css": "text-emphasis-color:var(--color-violet-02);"
+      },
+      {
+        "class": "text-emphasis-color:violet-03",
+        "css": "text-emphasis-color:var(--color-violet-03);"
+      },
+      {
+        "class": "text-emphasis-color:violet-04",
+        "css": "text-emphasis-color:var(--color-violet-04);"
+      },
+      {
+        "class": "text-emphasis-color:violet-05",
+        "css": "text-emphasis-color:var(--color-violet-05);"
+      },
+      {
+        "class": "text-emphasis-color:violet-06",
+        "css": "text-emphasis-color:var(--color-violet-06);"
+      },
+      {
+        "class": "text-emphasis-color:violet-07",
+        "css": "text-emphasis-color:var(--color-violet-07);"
+      },
+      {
+        "class": "text-emphasis-color:violet-08",
+        "css": "text-emphasis-color:var(--color-violet-08);"
+      },
+      {
+        "class": "text-emphasis-color:violet-09",
+        "css": "text-emphasis-color:var(--color-violet-09);"
+      },
+      {
+        "class": "text-emphasis-color:iris-10",
+        "css": "text-emphasis-color:var(--color-iris-10);"
+      },
+      {
+        "class": "text-emphasis-color:iris-11",
+        "css": "text-emphasis-color:var(--color-iris-11);"
+      },
+      {
+        "class": "text-emphasis-color:iris-12",
+        "css": "text-emphasis-color:var(--color-iris-12);"
+      },
+      {
+        "class": "text-emphasis-color:iris-01",
+        "css": "text-emphasis-color:var(--color-iris-01);"
+      },
+      {
+        "class": "text-emphasis-color:iris-02",
+        "css": "text-emphasis-color:var(--color-iris-02);"
+      },
+      {
+        "class": "text-emphasis-color:iris-03",
+        "css": "text-emphasis-color:var(--color-iris-03);"
+      },
+      {
+        "class": "text-emphasis-color:iris-04",
+        "css": "text-emphasis-color:var(--color-iris-04);"
+      },
+      {
+        "class": "text-emphasis-color:iris-05",
+        "css": "text-emphasis-color:var(--color-iris-05);"
+      },
+      {
+        "class": "text-emphasis-color:iris-06",
+        "css": "text-emphasis-color:var(--color-iris-06);"
+      },
+      {
+        "class": "text-emphasis-color:iris-07",
+        "css": "text-emphasis-color:var(--color-iris-07);"
+      },
+      {
+        "class": "text-emphasis-color:iris-08",
+        "css": "text-emphasis-color:var(--color-iris-08);"
+      },
+      {
+        "class": "text-emphasis-color:iris-09",
+        "css": "text-emphasis-color:var(--color-iris-09);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-10",
+        "css": "text-emphasis-color:var(--color-indigo-10);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-11",
+        "css": "text-emphasis-color:var(--color-indigo-11);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-12",
+        "css": "text-emphasis-color:var(--color-indigo-12);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-01",
+        "css": "text-emphasis-color:var(--color-indigo-01);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-02",
+        "css": "text-emphasis-color:var(--color-indigo-02);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-03",
+        "css": "text-emphasis-color:var(--color-indigo-03);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-04",
+        "css": "text-emphasis-color:var(--color-indigo-04);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-05",
+        "css": "text-emphasis-color:var(--color-indigo-05);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-06",
+        "css": "text-emphasis-color:var(--color-indigo-06);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-07",
+        "css": "text-emphasis-color:var(--color-indigo-07);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-08",
+        "css": "text-emphasis-color:var(--color-indigo-08);"
+      },
+      {
+        "class": "text-emphasis-color:indigo-09",
+        "css": "text-emphasis-color:var(--color-indigo-09);"
+      },
+      {
+        "class": "text-emphasis-color:blue-10",
+        "css": "text-emphasis-color:var(--color-blue-10);"
+      },
+      {
+        "class": "text-emphasis-color:blue-11",
+        "css": "text-emphasis-color:var(--color-blue-11);"
+      },
+      {
+        "class": "text-emphasis-color:blue-12",
+        "css": "text-emphasis-color:var(--color-blue-12);"
+      },
+      {
+        "class": "text-emphasis-color:blue-01",
+        "css": "text-emphasis-color:var(--color-blue-01);"
+      },
+      {
+        "class": "text-emphasis-color:blue-02",
+        "css": "text-emphasis-color:var(--color-blue-02);"
+      },
+      {
+        "class": "text-emphasis-color:blue-03",
+        "css": "text-emphasis-color:var(--color-blue-03);"
+      },
+      {
+        "class": "text-emphasis-color:blue-04",
+        "css": "text-emphasis-color:var(--color-blue-04);"
+      },
+      {
+        "class": "text-emphasis-color:blue-05",
+        "css": "text-emphasis-color:var(--color-blue-05);"
+      },
+      {
+        "class": "text-emphasis-color:blue-06",
+        "css": "text-emphasis-color:var(--color-blue-06);"
+      },
+      {
+        "class": "text-emphasis-color:blue-07",
+        "css": "text-emphasis-color:var(--color-blue-07);"
+      },
+      {
+        "class": "text-emphasis-color:blue-08",
+        "css": "text-emphasis-color:var(--color-blue-08);"
+      },
+      {
+        "class": "text-emphasis-color:blue-09",
+        "css": "text-emphasis-color:var(--color-blue-09);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-10",
+        "css": "text-emphasis-color:var(--color-cyan-10);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-11",
+        "css": "text-emphasis-color:var(--color-cyan-11);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-12",
+        "css": "text-emphasis-color:var(--color-cyan-12);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-01",
+        "css": "text-emphasis-color:var(--color-cyan-01);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-02",
+        "css": "text-emphasis-color:var(--color-cyan-02);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-03",
+        "css": "text-emphasis-color:var(--color-cyan-03);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-04",
+        "css": "text-emphasis-color:var(--color-cyan-04);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-05",
+        "css": "text-emphasis-color:var(--color-cyan-05);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-06",
+        "css": "text-emphasis-color:var(--color-cyan-06);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-07",
+        "css": "text-emphasis-color:var(--color-cyan-07);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-08",
+        "css": "text-emphasis-color:var(--color-cyan-08);"
+      },
+      {
+        "class": "text-emphasis-color:cyan-09",
+        "css": "text-emphasis-color:var(--color-cyan-09);"
+      },
+      {
+        "class": "text-emphasis-color:teal-10",
+        "css": "text-emphasis-color:var(--color-teal-10);"
+      },
+      {
+        "class": "text-emphasis-color:teal-11",
+        "css": "text-emphasis-color:var(--color-teal-11);"
+      },
+      {
+        "class": "text-emphasis-color:teal-12",
+        "css": "text-emphasis-color:var(--color-teal-12);"
+      },
+      {
+        "class": "text-emphasis-color:teal-01",
+        "css": "text-emphasis-color:var(--color-teal-01);"
+      },
+      {
+        "class": "text-emphasis-color:teal-02",
+        "css": "text-emphasis-color:var(--color-teal-02);"
+      },
+      {
+        "class": "text-emphasis-color:teal-03",
+        "css": "text-emphasis-color:var(--color-teal-03);"
+      },
+      {
+        "class": "text-emphasis-color:teal-04",
+        "css": "text-emphasis-color:var(--color-teal-04);"
+      },
+      {
+        "class": "text-emphasis-color:teal-05",
+        "css": "text-emphasis-color:var(--color-teal-05);"
+      },
+      {
+        "class": "text-emphasis-color:teal-06",
+        "css": "text-emphasis-color:var(--color-teal-06);"
+      },
+      {
+        "class": "text-emphasis-color:teal-07",
+        "css": "text-emphasis-color:var(--color-teal-07);"
+      },
+      {
+        "class": "text-emphasis-color:teal-08",
+        "css": "text-emphasis-color:var(--color-teal-08);"
+      },
+      {
+        "class": "text-emphasis-color:teal-09",
+        "css": "text-emphasis-color:var(--color-teal-09);"
+      },
+      {
+        "class": "text-emphasis-color:jade-10",
+        "css": "text-emphasis-color:var(--color-jade-10);"
+      },
+      {
+        "class": "text-emphasis-color:jade-11",
+        "css": "text-emphasis-color:var(--color-jade-11);"
+      },
+      {
+        "class": "text-emphasis-color:jade-12",
+        "css": "text-emphasis-color:var(--color-jade-12);"
+      },
+      {
+        "class": "text-emphasis-color:jade-01",
+        "css": "text-emphasis-color:var(--color-jade-01);"
+      },
+      {
+        "class": "text-emphasis-color:jade-02",
+        "css": "text-emphasis-color:var(--color-jade-02);"
+      },
+      {
+        "class": "text-emphasis-color:jade-03",
+        "css": "text-emphasis-color:var(--color-jade-03);"
+      },
+      {
+        "class": "text-emphasis-color:jade-04",
+        "css": "text-emphasis-color:var(--color-jade-04);"
+      },
+      {
+        "class": "text-emphasis-color:jade-05",
+        "css": "text-emphasis-color:var(--color-jade-05);"
+      },
+      {
+        "class": "text-emphasis-color:jade-06",
+        "css": "text-emphasis-color:var(--color-jade-06);"
+      },
+      {
+        "class": "text-emphasis-color:jade-07",
+        "css": "text-emphasis-color:var(--color-jade-07);"
+      },
+      {
+        "class": "text-emphasis-color:jade-08",
+        "css": "text-emphasis-color:var(--color-jade-08);"
+      },
+      {
+        "class": "text-emphasis-color:jade-09",
+        "css": "text-emphasis-color:var(--color-jade-09);"
+      },
+      {
+        "class": "text-emphasis-color:green-10",
+        "css": "text-emphasis-color:var(--color-green-10);"
+      },
+      {
+        "class": "text-emphasis-color:green-11",
+        "css": "text-emphasis-color:var(--color-green-11);"
+      },
+      {
+        "class": "text-emphasis-color:green-12",
+        "css": "text-emphasis-color:var(--color-green-12);"
+      },
+      {
+        "class": "text-emphasis-color:green-01",
+        "css": "text-emphasis-color:var(--color-green-01);"
+      },
+      {
+        "class": "text-emphasis-color:green-02",
+        "css": "text-emphasis-color:var(--color-green-02);"
+      },
+      {
+        "class": "text-emphasis-color:green-03",
+        "css": "text-emphasis-color:var(--color-green-03);"
+      },
+      {
+        "class": "text-emphasis-color:green-04",
+        "css": "text-emphasis-color:var(--color-green-04);"
+      },
+      {
+        "class": "text-emphasis-color:green-05",
+        "css": "text-emphasis-color:var(--color-green-05);"
+      },
+      {
+        "class": "text-emphasis-color:green-06",
+        "css": "text-emphasis-color:var(--color-green-06);"
+      },
+      {
+        "class": "text-emphasis-color:green-07",
+        "css": "text-emphasis-color:var(--color-green-07);"
+      },
+      {
+        "class": "text-emphasis-color:green-08",
+        "css": "text-emphasis-color:var(--color-green-08);"
+      },
+      {
+        "class": "text-emphasis-color:green-09",
+        "css": "text-emphasis-color:var(--color-green-09);"
+      },
+      {
+        "class": "text-emphasis-color:grass-10",
+        "css": "text-emphasis-color:var(--color-grass-10);"
+      },
+      {
+        "class": "text-emphasis-color:grass-11",
+        "css": "text-emphasis-color:var(--color-grass-11);"
+      },
+      {
+        "class": "text-emphasis-color:grass-12",
+        "css": "text-emphasis-color:var(--color-grass-12);"
+      },
+      {
+        "class": "text-emphasis-color:grass-01",
+        "css": "text-emphasis-color:var(--color-grass-01);"
+      },
+      {
+        "class": "text-emphasis-color:grass-02",
+        "css": "text-emphasis-color:var(--color-grass-02);"
+      },
+      {
+        "class": "text-emphasis-color:grass-03",
+        "css": "text-emphasis-color:var(--color-grass-03);"
+      },
+      {
+        "class": "text-emphasis-color:grass-04",
+        "css": "text-emphasis-color:var(--color-grass-04);"
+      },
+      {
+        "class": "text-emphasis-color:grass-05",
+        "css": "text-emphasis-color:var(--color-grass-05);"
+      },
+      {
+        "class": "text-emphasis-color:grass-06",
+        "css": "text-emphasis-color:var(--color-grass-06);"
+      },
+      {
+        "class": "text-emphasis-color:grass-07",
+        "css": "text-emphasis-color:var(--color-grass-07);"
+      },
+      {
+        "class": "text-emphasis-color:grass-08",
+        "css": "text-emphasis-color:var(--color-grass-08);"
+      },
+      {
+        "class": "text-emphasis-color:grass-09",
+        "css": "text-emphasis-color:var(--color-grass-09);"
+      },
+      {
+        "class": "text-emphasis-color:brown-10",
+        "css": "text-emphasis-color:var(--color-brown-10);"
+      },
+      {
+        "class": "text-emphasis-color:brown-11",
+        "css": "text-emphasis-color:var(--color-brown-11);"
+      },
+      {
+        "class": "text-emphasis-color:brown-12",
+        "css": "text-emphasis-color:var(--color-brown-12);"
+      },
+      {
+        "class": "text-emphasis-color:brown-01",
+        "css": "text-emphasis-color:var(--color-brown-01);"
+      },
+      {
+        "class": "text-emphasis-color:brown-02",
+        "css": "text-emphasis-color:var(--color-brown-02);"
+      },
+      {
+        "class": "text-emphasis-color:brown-03",
+        "css": "text-emphasis-color:var(--color-brown-03);"
+      },
+      {
+        "class": "text-emphasis-color:brown-04",
+        "css": "text-emphasis-color:var(--color-brown-04);"
+      },
+      {
+        "class": "text-emphasis-color:brown-05",
+        "css": "text-emphasis-color:var(--color-brown-05);"
+      },
+      {
+        "class": "text-emphasis-color:brown-06",
+        "css": "text-emphasis-color:var(--color-brown-06);"
+      },
+      {
+        "class": "text-emphasis-color:brown-07",
+        "css": "text-emphasis-color:var(--color-brown-07);"
+      },
+      {
+        "class": "text-emphasis-color:brown-08",
+        "css": "text-emphasis-color:var(--color-brown-08);"
+      },
+      {
+        "class": "text-emphasis-color:brown-09",
+        "css": "text-emphasis-color:var(--color-brown-09);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-10",
+        "css": "text-emphasis-color:var(--color-bronze-10);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-11",
+        "css": "text-emphasis-color:var(--color-bronze-11);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-12",
+        "css": "text-emphasis-color:var(--color-bronze-12);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-01",
+        "css": "text-emphasis-color:var(--color-bronze-01);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-02",
+        "css": "text-emphasis-color:var(--color-bronze-02);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-03",
+        "css": "text-emphasis-color:var(--color-bronze-03);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-04",
+        "css": "text-emphasis-color:var(--color-bronze-04);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-05",
+        "css": "text-emphasis-color:var(--color-bronze-05);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-06",
+        "css": "text-emphasis-color:var(--color-bronze-06);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-07",
+        "css": "text-emphasis-color:var(--color-bronze-07);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-08",
+        "css": "text-emphasis-color:var(--color-bronze-08);"
+      },
+      {
+        "class": "text-emphasis-color:bronze-09",
+        "css": "text-emphasis-color:var(--color-bronze-09);"
+      },
+      {
+        "class": "text-emphasis-color:gold-10",
+        "css": "text-emphasis-color:var(--color-gold-10);"
+      },
+      {
+        "class": "text-emphasis-color:gold-11",
+        "css": "text-emphasis-color:var(--color-gold-11);"
+      },
+      {
+        "class": "text-emphasis-color:gold-12",
+        "css": "text-emphasis-color:var(--color-gold-12);"
+      },
+      {
+        "class": "text-emphasis-color:gold-01",
+        "css": "text-emphasis-color:var(--color-gold-01);"
+      },
+      {
+        "class": "text-emphasis-color:gold-02",
+        "css": "text-emphasis-color:var(--color-gold-02);"
+      },
+      {
+        "class": "text-emphasis-color:gold-03",
+        "css": "text-emphasis-color:var(--color-gold-03);"
+      },
+      {
+        "class": "text-emphasis-color:gold-04",
+        "css": "text-emphasis-color:var(--color-gold-04);"
+      },
+      {
+        "class": "text-emphasis-color:gold-05",
+        "css": "text-emphasis-color:var(--color-gold-05);"
+      },
+      {
+        "class": "text-emphasis-color:gold-06",
+        "css": "text-emphasis-color:var(--color-gold-06);"
+      },
+      {
+        "class": "text-emphasis-color:gold-07",
+        "css": "text-emphasis-color:var(--color-gold-07);"
+      },
+      {
+        "class": "text-emphasis-color:gold-08",
+        "css": "text-emphasis-color:var(--color-gold-08);"
+      },
+      {
+        "class": "text-emphasis-color:gold-09",
+        "css": "text-emphasis-color:var(--color-gold-09);"
+      },
+      {
+        "class": "text-emphasis-color:sky-10",
+        "css": "text-emphasis-color:var(--color-sky-10);"
+      },
+      {
+        "class": "text-emphasis-color:sky-11",
+        "css": "text-emphasis-color:var(--color-sky-11);"
+      },
+      {
+        "class": "text-emphasis-color:sky-12",
+        "css": "text-emphasis-color:var(--color-sky-12);"
+      },
+      {
+        "class": "text-emphasis-color:sky-01",
+        "css": "text-emphasis-color:var(--color-sky-01);"
+      },
+      {
+        "class": "text-emphasis-color:sky-02",
+        "css": "text-emphasis-color:var(--color-sky-02);"
+      },
+      {
+        "class": "text-emphasis-color:sky-03",
+        "css": "text-emphasis-color:var(--color-sky-03);"
+      },
+      {
+        "class": "text-emphasis-color:sky-04",
+        "css": "text-emphasis-color:var(--color-sky-04);"
+      },
+      {
+        "class": "text-emphasis-color:sky-05",
+        "css": "text-emphasis-color:var(--color-sky-05);"
+      },
+      {
+        "class": "text-emphasis-color:sky-06",
+        "css": "text-emphasis-color:var(--color-sky-06);"
+      },
+      {
+        "class": "text-emphasis-color:sky-07",
+        "css": "text-emphasis-color:var(--color-sky-07);"
+      },
+      {
+        "class": "text-emphasis-color:sky-08",
+        "css": "text-emphasis-color:var(--color-sky-08);"
+      },
+      {
+        "class": "text-emphasis-color:sky-09",
+        "css": "text-emphasis-color:var(--color-sky-09);"
+      },
+      {
+        "class": "text-emphasis-color:mint-10",
+        "css": "text-emphasis-color:var(--color-mint-10);"
+      },
+      {
+        "class": "text-emphasis-color:mint-11",
+        "css": "text-emphasis-color:var(--color-mint-11);"
+      },
+      {
+        "class": "text-emphasis-color:mint-12",
+        "css": "text-emphasis-color:var(--color-mint-12);"
+      },
+      {
+        "class": "text-emphasis-color:mint-01",
+        "css": "text-emphasis-color:var(--color-mint-01);"
+      },
+      {
+        "class": "text-emphasis-color:mint-02",
+        "css": "text-emphasis-color:var(--color-mint-02);"
+      },
+      {
+        "class": "text-emphasis-color:mint-03",
+        "css": "text-emphasis-color:var(--color-mint-03);"
+      },
+      {
+        "class": "text-emphasis-color:mint-04",
+        "css": "text-emphasis-color:var(--color-mint-04);"
+      },
+      {
+        "class": "text-emphasis-color:mint-05",
+        "css": "text-emphasis-color:var(--color-mint-05);"
+      },
+      {
+        "class": "text-emphasis-color:mint-06",
+        "css": "text-emphasis-color:var(--color-mint-06);"
+      },
+      {
+        "class": "text-emphasis-color:mint-07",
+        "css": "text-emphasis-color:var(--color-mint-07);"
+      },
+      {
+        "class": "text-emphasis-color:mint-08",
+        "css": "text-emphasis-color:var(--color-mint-08);"
+      },
+      {
+        "class": "text-emphasis-color:mint-09",
+        "css": "text-emphasis-color:var(--color-mint-09);"
+      },
+      {
+        "class": "text-emphasis-color:lime-10",
+        "css": "text-emphasis-color:var(--color-lime-10);"
+      },
+      {
+        "class": "text-emphasis-color:lime-11",
+        "css": "text-emphasis-color:var(--color-lime-11);"
+      },
+      {
+        "class": "text-emphasis-color:lime-12",
+        "css": "text-emphasis-color:var(--color-lime-12);"
+      },
+      {
+        "class": "text-emphasis-color:lime-01",
+        "css": "text-emphasis-color:var(--color-lime-01);"
+      },
+      {
+        "class": "text-emphasis-color:lime-02",
+        "css": "text-emphasis-color:var(--color-lime-02);"
+      },
+      {
+        "class": "text-emphasis-color:lime-03",
+        "css": "text-emphasis-color:var(--color-lime-03);"
+      },
+      {
+        "class": "text-emphasis-color:lime-04",
+        "css": "text-emphasis-color:var(--color-lime-04);"
+      },
+      {
+        "class": "text-emphasis-color:lime-05",
+        "css": "text-emphasis-color:var(--color-lime-05);"
+      },
+      {
+        "class": "text-emphasis-color:lime-06",
+        "css": "text-emphasis-color:var(--color-lime-06);"
+      },
+      {
+        "class": "text-emphasis-color:lime-07",
+        "css": "text-emphasis-color:var(--color-lime-07);"
+      },
+      {
+        "class": "text-emphasis-color:lime-08",
+        "css": "text-emphasis-color:var(--color-lime-08);"
+      },
+      {
+        "class": "text-emphasis-color:lime-09",
+        "css": "text-emphasis-color:var(--color-lime-09);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-10",
+        "css": "text-emphasis-color:var(--color-yellow-10);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-11",
+        "css": "text-emphasis-color:var(--color-yellow-11);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-12",
+        "css": "text-emphasis-color:var(--color-yellow-12);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-01",
+        "css": "text-emphasis-color:var(--color-yellow-01);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-02",
+        "css": "text-emphasis-color:var(--color-yellow-02);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-03",
+        "css": "text-emphasis-color:var(--color-yellow-03);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-04",
+        "css": "text-emphasis-color:var(--color-yellow-04);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-05",
+        "css": "text-emphasis-color:var(--color-yellow-05);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-06",
+        "css": "text-emphasis-color:var(--color-yellow-06);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-07",
+        "css": "text-emphasis-color:var(--color-yellow-07);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-08",
+        "css": "text-emphasis-color:var(--color-yellow-08);"
+      },
+      {
+        "class": "text-emphasis-color:yellow-09",
+        "css": "text-emphasis-color:var(--color-yellow-09);"
+      },
+      {
+        "class": "text-emphasis-color:amber-10",
+        "css": "text-emphasis-color:var(--color-amber-10);"
+      },
+      {
+        "class": "text-emphasis-color:amber-11",
+        "css": "text-emphasis-color:var(--color-amber-11);"
+      },
+      {
+        "class": "text-emphasis-color:amber-12",
+        "css": "text-emphasis-color:var(--color-amber-12);"
+      },
+      {
+        "class": "text-emphasis-color:amber-01",
+        "css": "text-emphasis-color:var(--color-amber-01);"
+      },
+      {
+        "class": "text-emphasis-color:amber-02",
+        "css": "text-emphasis-color:var(--color-amber-02);"
+      },
+      {
+        "class": "text-emphasis-color:amber-03",
+        "css": "text-emphasis-color:var(--color-amber-03);"
+      },
+      {
+        "class": "text-emphasis-color:amber-04",
+        "css": "text-emphasis-color:var(--color-amber-04);"
+      },
+      {
+        "class": "text-emphasis-color:amber-05",
+        "css": "text-emphasis-color:var(--color-amber-05);"
+      },
+      {
+        "class": "text-emphasis-color:amber-06",
+        "css": "text-emphasis-color:var(--color-amber-06);"
+      },
+      {
+        "class": "text-emphasis-color:amber-07",
+        "css": "text-emphasis-color:var(--color-amber-07);"
+      },
+      {
+        "class": "text-emphasis-color:amber-08",
+        "css": "text-emphasis-color:var(--color-amber-08);"
+      },
+      {
+        "class": "text-emphasis-color:amber-09",
+        "css": "text-emphasis-color:var(--color-amber-09);"
+      },
+      {
+        "class": "text-emphasis-color:orange-10",
+        "css": "text-emphasis-color:var(--color-orange-10);"
+      },
+      {
+        "class": "text-emphasis-color:orange-11",
+        "css": "text-emphasis-color:var(--color-orange-11);"
+      },
+      {
+        "class": "text-emphasis-color:orange-12",
+        "css": "text-emphasis-color:var(--color-orange-12);"
+      },
+      {
+        "class": "text-emphasis-color:orange-01",
+        "css": "text-emphasis-color:var(--color-orange-01);"
+      },
+      {
+        "class": "text-emphasis-color:orange-02",
+        "css": "text-emphasis-color:var(--color-orange-02);"
+      },
+      {
+        "class": "text-emphasis-color:orange-03",
+        "css": "text-emphasis-color:var(--color-orange-03);"
+      },
+      {
+        "class": "text-emphasis-color:orange-04",
+        "css": "text-emphasis-color:var(--color-orange-04);"
+      },
+      {
+        "class": "text-emphasis-color:orange-05",
+        "css": "text-emphasis-color:var(--color-orange-05);"
+      },
+      {
+        "class": "text-emphasis-color:orange-06",
+        "css": "text-emphasis-color:var(--color-orange-06);"
+      },
+      {
+        "class": "text-emphasis-color:orange-07",
+        "css": "text-emphasis-color:var(--color-orange-07);"
+      },
+      {
+        "class": "text-emphasis-color:orange-08",
+        "css": "text-emphasis-color:var(--color-orange-08);"
+      },
+      {
+        "class": "text-emphasis-color:orange-09",
+        "css": "text-emphasis-color:var(--color-orange-09);"
+      },
+      {
+        "class": "text-emphasis-color:transparent",
+        "css": "text-emphasis-color:transparent;"
+      },
+      {
+        "class": "text-emphasis-color:current",
+        "css": "text-emphasis-color:currentColor;"
+      },
+      {
+        "class": "text-emphasis-color:black",
+        "css": "text-emphasis-color:black;"
+      },
+      {
+        "class": "text-emphasis-color:white",
+        "css": "text-emphasis-color:white;"
+      }
+    ],
+    "text-emphasis": [
+      {
+        "class": "text-emphasis:none",
+        "css": "text-emphasis:none;"
+      },
+      {
+        "class": "text-emphasis:[filled_red]",
+        "css": "text-emphasis:filled red;"
+      },
+      {
+        "class": "text-emphasis:[open_dot]",
+        "css": "text-emphasis:open dot;"
+      },
+      {
+        "class": "text-emphasis:inherit",
+        "css": "text-emphasis:inherit;"
+      }
+    ],
+    "text-stroke-width": [
+      {
+        "class": "text-stroke-width:px",
+        "css": "-webkit-text-stroke-width:1px;"
+      },
+      {
+        "class": "text-stroke-width:0",
+        "css": "-webkit-text-stroke-width:0px;"
+      },
+      {
+        "class": "text-stroke-width:1",
+        "css": "-webkit-text-stroke-width:1px;"
+      },
+      {
+        "class": "text-stroke-width:2",
+        "css": "-webkit-text-stroke-width:2px;"
+      },
+      {
+        "class": "text-stroke-width:3",
+        "css": "-webkit-text-stroke-width:3px;"
+      },
+      {
+        "class": "text-stroke-width:4",
+        "css": "-webkit-text-stroke-width:4px;"
+      },
+      {
+        "class": "text-stroke-width:5",
+        "css": "-webkit-text-stroke-width:5px;"
+      },
+      {
+        "class": "text-stroke-width:6",
+        "css": "-webkit-text-stroke-width:6px;"
+      },
+      {
+        "class": "text-stroke-width:7",
+        "css": "-webkit-text-stroke-width:7px;"
+      },
+      {
+        "class": "text-stroke-width:8",
+        "css": "-webkit-text-stroke-width:8px;"
+      },
+      {
+        "class": "text-stroke-width:9",
+        "css": "-webkit-text-stroke-width:9px;"
+      }
+    ],
+    "text-stroke-color": [
+      {
+        "class": "text-stroke-color:gray-10",
+        "css": "-webkit-text-stroke-color:var(--color-gray-10);"
+      },
+      {
+        "class": "text-stroke-color:gray-11",
+        "css": "-webkit-text-stroke-color:var(--color-gray-11);"
+      },
+      {
+        "class": "text-stroke-color:gray-12",
+        "css": "-webkit-text-stroke-color:var(--color-gray-12);"
+      },
+      {
+        "class": "text-stroke-color:gray-01",
+        "css": "-webkit-text-stroke-color:var(--color-gray-01);"
+      },
+      {
+        "class": "text-stroke-color:gray-02",
+        "css": "-webkit-text-stroke-color:var(--color-gray-02);"
+      },
+      {
+        "class": "text-stroke-color:gray-03",
+        "css": "-webkit-text-stroke-color:var(--color-gray-03);"
+      },
+      {
+        "class": "text-stroke-color:gray-04",
+        "css": "-webkit-text-stroke-color:var(--color-gray-04);"
+      },
+      {
+        "class": "text-stroke-color:gray-05",
+        "css": "-webkit-text-stroke-color:var(--color-gray-05);"
+      },
+      {
+        "class": "text-stroke-color:gray-06",
+        "css": "-webkit-text-stroke-color:var(--color-gray-06);"
+      },
+      {
+        "class": "text-stroke-color:gray-07",
+        "css": "-webkit-text-stroke-color:var(--color-gray-07);"
+      },
+      {
+        "class": "text-stroke-color:gray-08",
+        "css": "-webkit-text-stroke-color:var(--color-gray-08);"
+      },
+      {
+        "class": "text-stroke-color:gray-09",
+        "css": "-webkit-text-stroke-color:var(--color-gray-09);"
+      },
+      {
+        "class": "text-stroke-color:mauve-10",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-10);"
+      },
+      {
+        "class": "text-stroke-color:mauve-11",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-11);"
+      },
+      {
+        "class": "text-stroke-color:mauve-12",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-12);"
+      },
+      {
+        "class": "text-stroke-color:mauve-01",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-01);"
+      },
+      {
+        "class": "text-stroke-color:mauve-02",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-02);"
+      },
+      {
+        "class": "text-stroke-color:mauve-03",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-03);"
+      },
+      {
+        "class": "text-stroke-color:mauve-04",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-04);"
+      },
+      {
+        "class": "text-stroke-color:mauve-05",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-05);"
+      },
+      {
+        "class": "text-stroke-color:mauve-06",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-06);"
+      },
+      {
+        "class": "text-stroke-color:mauve-07",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-07);"
+      },
+      {
+        "class": "text-stroke-color:mauve-08",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-08);"
+      },
+      {
+        "class": "text-stroke-color:mauve-09",
+        "css": "-webkit-text-stroke-color:var(--color-mauve-09);"
+      },
+      {
+        "class": "text-stroke-color:slate-10",
+        "css": "-webkit-text-stroke-color:var(--color-slate-10);"
+      },
+      {
+        "class": "text-stroke-color:slate-11",
+        "css": "-webkit-text-stroke-color:var(--color-slate-11);"
+      },
+      {
+        "class": "text-stroke-color:slate-12",
+        "css": "-webkit-text-stroke-color:var(--color-slate-12);"
+      },
+      {
+        "class": "text-stroke-color:slate-01",
+        "css": "-webkit-text-stroke-color:var(--color-slate-01);"
+      },
+      {
+        "class": "text-stroke-color:slate-02",
+        "css": "-webkit-text-stroke-color:var(--color-slate-02);"
+      },
+      {
+        "class": "text-stroke-color:slate-03",
+        "css": "-webkit-text-stroke-color:var(--color-slate-03);"
+      },
+      {
+        "class": "text-stroke-color:slate-04",
+        "css": "-webkit-text-stroke-color:var(--color-slate-04);"
+      },
+      {
+        "class": "text-stroke-color:slate-05",
+        "css": "-webkit-text-stroke-color:var(--color-slate-05);"
+      },
+      {
+        "class": "text-stroke-color:slate-06",
+        "css": "-webkit-text-stroke-color:var(--color-slate-06);"
+      },
+      {
+        "class": "text-stroke-color:slate-07",
+        "css": "-webkit-text-stroke-color:var(--color-slate-07);"
+      },
+      {
+        "class": "text-stroke-color:slate-08",
+        "css": "-webkit-text-stroke-color:var(--color-slate-08);"
+      },
+      {
+        "class": "text-stroke-color:slate-09",
+        "css": "-webkit-text-stroke-color:var(--color-slate-09);"
+      },
+      {
+        "class": "text-stroke-color:sage-10",
+        "css": "-webkit-text-stroke-color:var(--color-sage-10);"
+      },
+      {
+        "class": "text-stroke-color:sage-11",
+        "css": "-webkit-text-stroke-color:var(--color-sage-11);"
+      },
+      {
+        "class": "text-stroke-color:sage-12",
+        "css": "-webkit-text-stroke-color:var(--color-sage-12);"
+      },
+      {
+        "class": "text-stroke-color:sage-01",
+        "css": "-webkit-text-stroke-color:var(--color-sage-01);"
+      },
+      {
+        "class": "text-stroke-color:sage-02",
+        "css": "-webkit-text-stroke-color:var(--color-sage-02);"
+      },
+      {
+        "class": "text-stroke-color:sage-03",
+        "css": "-webkit-text-stroke-color:var(--color-sage-03);"
+      },
+      {
+        "class": "text-stroke-color:sage-04",
+        "css": "-webkit-text-stroke-color:var(--color-sage-04);"
+      },
+      {
+        "class": "text-stroke-color:sage-05",
+        "css": "-webkit-text-stroke-color:var(--color-sage-05);"
+      },
+      {
+        "class": "text-stroke-color:sage-06",
+        "css": "-webkit-text-stroke-color:var(--color-sage-06);"
+      },
+      {
+        "class": "text-stroke-color:sage-07",
+        "css": "-webkit-text-stroke-color:var(--color-sage-07);"
+      },
+      {
+        "class": "text-stroke-color:sage-08",
+        "css": "-webkit-text-stroke-color:var(--color-sage-08);"
+      },
+      {
+        "class": "text-stroke-color:sage-09",
+        "css": "-webkit-text-stroke-color:var(--color-sage-09);"
+      },
+      {
+        "class": "text-stroke-color:olive-10",
+        "css": "-webkit-text-stroke-color:var(--color-olive-10);"
+      },
+      {
+        "class": "text-stroke-color:olive-11",
+        "css": "-webkit-text-stroke-color:var(--color-olive-11);"
+      },
+      {
+        "class": "text-stroke-color:olive-12",
+        "css": "-webkit-text-stroke-color:var(--color-olive-12);"
+      },
+      {
+        "class": "text-stroke-color:olive-01",
+        "css": "-webkit-text-stroke-color:var(--color-olive-01);"
+      },
+      {
+        "class": "text-stroke-color:olive-02",
+        "css": "-webkit-text-stroke-color:var(--color-olive-02);"
+      },
+      {
+        "class": "text-stroke-color:olive-03",
+        "css": "-webkit-text-stroke-color:var(--color-olive-03);"
+      },
+      {
+        "class": "text-stroke-color:olive-04",
+        "css": "-webkit-text-stroke-color:var(--color-olive-04);"
+      },
+      {
+        "class": "text-stroke-color:olive-05",
+        "css": "-webkit-text-stroke-color:var(--color-olive-05);"
+      },
+      {
+        "class": "text-stroke-color:olive-06",
+        "css": "-webkit-text-stroke-color:var(--color-olive-06);"
+      },
+      {
+        "class": "text-stroke-color:olive-07",
+        "css": "-webkit-text-stroke-color:var(--color-olive-07);"
+      },
+      {
+        "class": "text-stroke-color:olive-08",
+        "css": "-webkit-text-stroke-color:var(--color-olive-08);"
+      },
+      {
+        "class": "text-stroke-color:olive-09",
+        "css": "-webkit-text-stroke-color:var(--color-olive-09);"
+      },
+      {
+        "class": "text-stroke-color:sand-10",
+        "css": "-webkit-text-stroke-color:var(--color-sand-10);"
+      },
+      {
+        "class": "text-stroke-color:sand-11",
+        "css": "-webkit-text-stroke-color:var(--color-sand-11);"
+      },
+      {
+        "class": "text-stroke-color:sand-12",
+        "css": "-webkit-text-stroke-color:var(--color-sand-12);"
+      },
+      {
+        "class": "text-stroke-color:sand-01",
+        "css": "-webkit-text-stroke-color:var(--color-sand-01);"
+      },
+      {
+        "class": "text-stroke-color:sand-02",
+        "css": "-webkit-text-stroke-color:var(--color-sand-02);"
+      },
+      {
+        "class": "text-stroke-color:sand-03",
+        "css": "-webkit-text-stroke-color:var(--color-sand-03);"
+      },
+      {
+        "class": "text-stroke-color:sand-04",
+        "css": "-webkit-text-stroke-color:var(--color-sand-04);"
+      },
+      {
+        "class": "text-stroke-color:sand-05",
+        "css": "-webkit-text-stroke-color:var(--color-sand-05);"
+      },
+      {
+        "class": "text-stroke-color:sand-06",
+        "css": "-webkit-text-stroke-color:var(--color-sand-06);"
+      },
+      {
+        "class": "text-stroke-color:sand-07",
+        "css": "-webkit-text-stroke-color:var(--color-sand-07);"
+      },
+      {
+        "class": "text-stroke-color:sand-08",
+        "css": "-webkit-text-stroke-color:var(--color-sand-08);"
+      },
+      {
+        "class": "text-stroke-color:sand-09",
+        "css": "-webkit-text-stroke-color:var(--color-sand-09);"
+      },
+      {
+        "class": "text-stroke-color:tomato-10",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-10);"
+      },
+      {
+        "class": "text-stroke-color:tomato-11",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-11);"
+      },
+      {
+        "class": "text-stroke-color:tomato-12",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-12);"
+      },
+      {
+        "class": "text-stroke-color:tomato-01",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-01);"
+      },
+      {
+        "class": "text-stroke-color:tomato-02",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-02);"
+      },
+      {
+        "class": "text-stroke-color:tomato-03",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-03);"
+      },
+      {
+        "class": "text-stroke-color:tomato-04",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-04);"
+      },
+      {
+        "class": "text-stroke-color:tomato-05",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-05);"
+      },
+      {
+        "class": "text-stroke-color:tomato-06",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-06);"
+      },
+      {
+        "class": "text-stroke-color:tomato-07",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-07);"
+      },
+      {
+        "class": "text-stroke-color:tomato-08",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-08);"
+      },
+      {
+        "class": "text-stroke-color:tomato-09",
+        "css": "-webkit-text-stroke-color:var(--color-tomato-09);"
+      },
+      {
+        "class": "text-stroke-color:red-10",
+        "css": "-webkit-text-stroke-color:var(--color-red-10);"
+      },
+      {
+        "class": "text-stroke-color:red-11",
+        "css": "-webkit-text-stroke-color:var(--color-red-11);"
+      },
+      {
+        "class": "text-stroke-color:red-12",
+        "css": "-webkit-text-stroke-color:var(--color-red-12);"
+      },
+      {
+        "class": "text-stroke-color:red-01",
+        "css": "-webkit-text-stroke-color:var(--color-red-01);"
+      },
+      {
+        "class": "text-stroke-color:red-02",
+        "css": "-webkit-text-stroke-color:var(--color-red-02);"
+      },
+      {
+        "class": "text-stroke-color:red-03",
+        "css": "-webkit-text-stroke-color:var(--color-red-03);"
+      },
+      {
+        "class": "text-stroke-color:red-04",
+        "css": "-webkit-text-stroke-color:var(--color-red-04);"
+      },
+      {
+        "class": "text-stroke-color:red-05",
+        "css": "-webkit-text-stroke-color:var(--color-red-05);"
+      },
+      {
+        "class": "text-stroke-color:red-06",
+        "css": "-webkit-text-stroke-color:var(--color-red-06);"
+      },
+      {
+        "class": "text-stroke-color:red-07",
+        "css": "-webkit-text-stroke-color:var(--color-red-07);"
+      },
+      {
+        "class": "text-stroke-color:red-08",
+        "css": "-webkit-text-stroke-color:var(--color-red-08);"
+      },
+      {
+        "class": "text-stroke-color:red-09",
+        "css": "-webkit-text-stroke-color:var(--color-red-09);"
+      },
+      {
+        "class": "text-stroke-color:ruby-10",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-10);"
+      },
+      {
+        "class": "text-stroke-color:ruby-11",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-11);"
+      },
+      {
+        "class": "text-stroke-color:ruby-12",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-12);"
+      },
+      {
+        "class": "text-stroke-color:ruby-01",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-01);"
+      },
+      {
+        "class": "text-stroke-color:ruby-02",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-02);"
+      },
+      {
+        "class": "text-stroke-color:ruby-03",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-03);"
+      },
+      {
+        "class": "text-stroke-color:ruby-04",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-04);"
+      },
+      {
+        "class": "text-stroke-color:ruby-05",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-05);"
+      },
+      {
+        "class": "text-stroke-color:ruby-06",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-06);"
+      },
+      {
+        "class": "text-stroke-color:ruby-07",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-07);"
+      },
+      {
+        "class": "text-stroke-color:ruby-08",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-08);"
+      },
+      {
+        "class": "text-stroke-color:ruby-09",
+        "css": "-webkit-text-stroke-color:var(--color-ruby-09);"
+      },
+      {
+        "class": "text-stroke-color:crimson-10",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-10);"
+      },
+      {
+        "class": "text-stroke-color:crimson-11",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-11);"
+      },
+      {
+        "class": "text-stroke-color:crimson-12",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-12);"
+      },
+      {
+        "class": "text-stroke-color:crimson-01",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-01);"
+      },
+      {
+        "class": "text-stroke-color:crimson-02",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-02);"
+      },
+      {
+        "class": "text-stroke-color:crimson-03",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-03);"
+      },
+      {
+        "class": "text-stroke-color:crimson-04",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-04);"
+      },
+      {
+        "class": "text-stroke-color:crimson-05",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-05);"
+      },
+      {
+        "class": "text-stroke-color:crimson-06",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-06);"
+      },
+      {
+        "class": "text-stroke-color:crimson-07",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-07);"
+      },
+      {
+        "class": "text-stroke-color:crimson-08",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-08);"
+      },
+      {
+        "class": "text-stroke-color:crimson-09",
+        "css": "-webkit-text-stroke-color:var(--color-crimson-09);"
+      },
+      {
+        "class": "text-stroke-color:pink-10",
+        "css": "-webkit-text-stroke-color:var(--color-pink-10);"
+      },
+      {
+        "class": "text-stroke-color:pink-11",
+        "css": "-webkit-text-stroke-color:var(--color-pink-11);"
+      },
+      {
+        "class": "text-stroke-color:pink-12",
+        "css": "-webkit-text-stroke-color:var(--color-pink-12);"
+      },
+      {
+        "class": "text-stroke-color:pink-01",
+        "css": "-webkit-text-stroke-color:var(--color-pink-01);"
+      },
+      {
+        "class": "text-stroke-color:pink-02",
+        "css": "-webkit-text-stroke-color:var(--color-pink-02);"
+      },
+      {
+        "class": "text-stroke-color:pink-03",
+        "css": "-webkit-text-stroke-color:var(--color-pink-03);"
+      },
+      {
+        "class": "text-stroke-color:pink-04",
+        "css": "-webkit-text-stroke-color:var(--color-pink-04);"
+      },
+      {
+        "class": "text-stroke-color:pink-05",
+        "css": "-webkit-text-stroke-color:var(--color-pink-05);"
+      },
+      {
+        "class": "text-stroke-color:pink-06",
+        "css": "-webkit-text-stroke-color:var(--color-pink-06);"
+      },
+      {
+        "class": "text-stroke-color:pink-07",
+        "css": "-webkit-text-stroke-color:var(--color-pink-07);"
+      },
+      {
+        "class": "text-stroke-color:pink-08",
+        "css": "-webkit-text-stroke-color:var(--color-pink-08);"
+      },
+      {
+        "class": "text-stroke-color:pink-09",
+        "css": "-webkit-text-stroke-color:var(--color-pink-09);"
+      },
+      {
+        "class": "text-stroke-color:plum-10",
+        "css": "-webkit-text-stroke-color:var(--color-plum-10);"
+      },
+      {
+        "class": "text-stroke-color:plum-11",
+        "css": "-webkit-text-stroke-color:var(--color-plum-11);"
+      },
+      {
+        "class": "text-stroke-color:plum-12",
+        "css": "-webkit-text-stroke-color:var(--color-plum-12);"
+      },
+      {
+        "class": "text-stroke-color:plum-01",
+        "css": "-webkit-text-stroke-color:var(--color-plum-01);"
+      },
+      {
+        "class": "text-stroke-color:plum-02",
+        "css": "-webkit-text-stroke-color:var(--color-plum-02);"
+      },
+      {
+        "class": "text-stroke-color:plum-03",
+        "css": "-webkit-text-stroke-color:var(--color-plum-03);"
+      },
+      {
+        "class": "text-stroke-color:plum-04",
+        "css": "-webkit-text-stroke-color:var(--color-plum-04);"
+      },
+      {
+        "class": "text-stroke-color:plum-05",
+        "css": "-webkit-text-stroke-color:var(--color-plum-05);"
+      },
+      {
+        "class": "text-stroke-color:plum-06",
+        "css": "-webkit-text-stroke-color:var(--color-plum-06);"
+      },
+      {
+        "class": "text-stroke-color:plum-07",
+        "css": "-webkit-text-stroke-color:var(--color-plum-07);"
+      },
+      {
+        "class": "text-stroke-color:plum-08",
+        "css": "-webkit-text-stroke-color:var(--color-plum-08);"
+      },
+      {
+        "class": "text-stroke-color:plum-09",
+        "css": "-webkit-text-stroke-color:var(--color-plum-09);"
+      },
+      {
+        "class": "text-stroke-color:purple-10",
+        "css": "-webkit-text-stroke-color:var(--color-purple-10);"
+      },
+      {
+        "class": "text-stroke-color:purple-11",
+        "css": "-webkit-text-stroke-color:var(--color-purple-11);"
+      },
+      {
+        "class": "text-stroke-color:purple-12",
+        "css": "-webkit-text-stroke-color:var(--color-purple-12);"
+      },
+      {
+        "class": "text-stroke-color:purple-01",
+        "css": "-webkit-text-stroke-color:var(--color-purple-01);"
+      },
+      {
+        "class": "text-stroke-color:purple-02",
+        "css": "-webkit-text-stroke-color:var(--color-purple-02);"
+      },
+      {
+        "class": "text-stroke-color:purple-03",
+        "css": "-webkit-text-stroke-color:var(--color-purple-03);"
+      },
+      {
+        "class": "text-stroke-color:purple-04",
+        "css": "-webkit-text-stroke-color:var(--color-purple-04);"
+      },
+      {
+        "class": "text-stroke-color:purple-05",
+        "css": "-webkit-text-stroke-color:var(--color-purple-05);"
+      },
+      {
+        "class": "text-stroke-color:purple-06",
+        "css": "-webkit-text-stroke-color:var(--color-purple-06);"
+      },
+      {
+        "class": "text-stroke-color:purple-07",
+        "css": "-webkit-text-stroke-color:var(--color-purple-07);"
+      },
+      {
+        "class": "text-stroke-color:purple-08",
+        "css": "-webkit-text-stroke-color:var(--color-purple-08);"
+      },
+      {
+        "class": "text-stroke-color:purple-09",
+        "css": "-webkit-text-stroke-color:var(--color-purple-09);"
+      },
+      {
+        "class": "text-stroke-color:violet-10",
+        "css": "-webkit-text-stroke-color:var(--color-violet-10);"
+      },
+      {
+        "class": "text-stroke-color:violet-11",
+        "css": "-webkit-text-stroke-color:var(--color-violet-11);"
+      },
+      {
+        "class": "text-stroke-color:violet-12",
+        "css": "-webkit-text-stroke-color:var(--color-violet-12);"
+      },
+      {
+        "class": "text-stroke-color:violet-01",
+        "css": "-webkit-text-stroke-color:var(--color-violet-01);"
+      },
+      {
+        "class": "text-stroke-color:violet-02",
+        "css": "-webkit-text-stroke-color:var(--color-violet-02);"
+      },
+      {
+        "class": "text-stroke-color:violet-03",
+        "css": "-webkit-text-stroke-color:var(--color-violet-03);"
+      },
+      {
+        "class": "text-stroke-color:violet-04",
+        "css": "-webkit-text-stroke-color:var(--color-violet-04);"
+      },
+      {
+        "class": "text-stroke-color:violet-05",
+        "css": "-webkit-text-stroke-color:var(--color-violet-05);"
+      },
+      {
+        "class": "text-stroke-color:violet-06",
+        "css": "-webkit-text-stroke-color:var(--color-violet-06);"
+      },
+      {
+        "class": "text-stroke-color:violet-07",
+        "css": "-webkit-text-stroke-color:var(--color-violet-07);"
+      },
+      {
+        "class": "text-stroke-color:violet-08",
+        "css": "-webkit-text-stroke-color:var(--color-violet-08);"
+      },
+      {
+        "class": "text-stroke-color:violet-09",
+        "css": "-webkit-text-stroke-color:var(--color-violet-09);"
+      },
+      {
+        "class": "text-stroke-color:iris-10",
+        "css": "-webkit-text-stroke-color:var(--color-iris-10);"
+      },
+      {
+        "class": "text-stroke-color:iris-11",
+        "css": "-webkit-text-stroke-color:var(--color-iris-11);"
+      },
+      {
+        "class": "text-stroke-color:iris-12",
+        "css": "-webkit-text-stroke-color:var(--color-iris-12);"
+      },
+      {
+        "class": "text-stroke-color:iris-01",
+        "css": "-webkit-text-stroke-color:var(--color-iris-01);"
+      },
+      {
+        "class": "text-stroke-color:iris-02",
+        "css": "-webkit-text-stroke-color:var(--color-iris-02);"
+      },
+      {
+        "class": "text-stroke-color:iris-03",
+        "css": "-webkit-text-stroke-color:var(--color-iris-03);"
+      },
+      {
+        "class": "text-stroke-color:iris-04",
+        "css": "-webkit-text-stroke-color:var(--color-iris-04);"
+      },
+      {
+        "class": "text-stroke-color:iris-05",
+        "css": "-webkit-text-stroke-color:var(--color-iris-05);"
+      },
+      {
+        "class": "text-stroke-color:iris-06",
+        "css": "-webkit-text-stroke-color:var(--color-iris-06);"
+      },
+      {
+        "class": "text-stroke-color:iris-07",
+        "css": "-webkit-text-stroke-color:var(--color-iris-07);"
+      },
+      {
+        "class": "text-stroke-color:iris-08",
+        "css": "-webkit-text-stroke-color:var(--color-iris-08);"
+      },
+      {
+        "class": "text-stroke-color:iris-09",
+        "css": "-webkit-text-stroke-color:var(--color-iris-09);"
+      },
+      {
+        "class": "text-stroke-color:indigo-10",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-10);"
+      },
+      {
+        "class": "text-stroke-color:indigo-11",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-11);"
+      },
+      {
+        "class": "text-stroke-color:indigo-12",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-12);"
+      },
+      {
+        "class": "text-stroke-color:indigo-01",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-01);"
+      },
+      {
+        "class": "text-stroke-color:indigo-02",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-02);"
+      },
+      {
+        "class": "text-stroke-color:indigo-03",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-03);"
+      },
+      {
+        "class": "text-stroke-color:indigo-04",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-04);"
+      },
+      {
+        "class": "text-stroke-color:indigo-05",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-05);"
+      },
+      {
+        "class": "text-stroke-color:indigo-06",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-06);"
+      },
+      {
+        "class": "text-stroke-color:indigo-07",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-07);"
+      },
+      {
+        "class": "text-stroke-color:indigo-08",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-08);"
+      },
+      {
+        "class": "text-stroke-color:indigo-09",
+        "css": "-webkit-text-stroke-color:var(--color-indigo-09);"
+      },
+      {
+        "class": "text-stroke-color:blue-10",
+        "css": "-webkit-text-stroke-color:var(--color-blue-10);"
+      },
+      {
+        "class": "text-stroke-color:blue-11",
+        "css": "-webkit-text-stroke-color:var(--color-blue-11);"
+      },
+      {
+        "class": "text-stroke-color:blue-12",
+        "css": "-webkit-text-stroke-color:var(--color-blue-12);"
+      },
+      {
+        "class": "text-stroke-color:blue-01",
+        "css": "-webkit-text-stroke-color:var(--color-blue-01);"
+      },
+      {
+        "class": "text-stroke-color:blue-02",
+        "css": "-webkit-text-stroke-color:var(--color-blue-02);"
+      },
+      {
+        "class": "text-stroke-color:blue-03",
+        "css": "-webkit-text-stroke-color:var(--color-blue-03);"
+      },
+      {
+        "class": "text-stroke-color:blue-04",
+        "css": "-webkit-text-stroke-color:var(--color-blue-04);"
+      },
+      {
+        "class": "text-stroke-color:blue-05",
+        "css": "-webkit-text-stroke-color:var(--color-blue-05);"
+      },
+      {
+        "class": "text-stroke-color:blue-06",
+        "css": "-webkit-text-stroke-color:var(--color-blue-06);"
+      },
+      {
+        "class": "text-stroke-color:blue-07",
+        "css": "-webkit-text-stroke-color:var(--color-blue-07);"
+      },
+      {
+        "class": "text-stroke-color:blue-08",
+        "css": "-webkit-text-stroke-color:var(--color-blue-08);"
+      },
+      {
+        "class": "text-stroke-color:blue-09",
+        "css": "-webkit-text-stroke-color:var(--color-blue-09);"
+      },
+      {
+        "class": "text-stroke-color:cyan-10",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-10);"
+      },
+      {
+        "class": "text-stroke-color:cyan-11",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-11);"
+      },
+      {
+        "class": "text-stroke-color:cyan-12",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-12);"
+      },
+      {
+        "class": "text-stroke-color:cyan-01",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-01);"
+      },
+      {
+        "class": "text-stroke-color:cyan-02",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-02);"
+      },
+      {
+        "class": "text-stroke-color:cyan-03",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-03);"
+      },
+      {
+        "class": "text-stroke-color:cyan-04",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-04);"
+      },
+      {
+        "class": "text-stroke-color:cyan-05",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-05);"
+      },
+      {
+        "class": "text-stroke-color:cyan-06",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-06);"
+      },
+      {
+        "class": "text-stroke-color:cyan-07",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-07);"
+      },
+      {
+        "class": "text-stroke-color:cyan-08",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-08);"
+      },
+      {
+        "class": "text-stroke-color:cyan-09",
+        "css": "-webkit-text-stroke-color:var(--color-cyan-09);"
+      },
+      {
+        "class": "text-stroke-color:teal-10",
+        "css": "-webkit-text-stroke-color:var(--color-teal-10);"
+      },
+      {
+        "class": "text-stroke-color:teal-11",
+        "css": "-webkit-text-stroke-color:var(--color-teal-11);"
+      },
+      {
+        "class": "text-stroke-color:teal-12",
+        "css": "-webkit-text-stroke-color:var(--color-teal-12);"
+      },
+      {
+        "class": "text-stroke-color:teal-01",
+        "css": "-webkit-text-stroke-color:var(--color-teal-01);"
+      },
+      {
+        "class": "text-stroke-color:teal-02",
+        "css": "-webkit-text-stroke-color:var(--color-teal-02);"
+      },
+      {
+        "class": "text-stroke-color:teal-03",
+        "css": "-webkit-text-stroke-color:var(--color-teal-03);"
+      },
+      {
+        "class": "text-stroke-color:teal-04",
+        "css": "-webkit-text-stroke-color:var(--color-teal-04);"
+      },
+      {
+        "class": "text-stroke-color:teal-05",
+        "css": "-webkit-text-stroke-color:var(--color-teal-05);"
+      },
+      {
+        "class": "text-stroke-color:teal-06",
+        "css": "-webkit-text-stroke-color:var(--color-teal-06);"
+      },
+      {
+        "class": "text-stroke-color:teal-07",
+        "css": "-webkit-text-stroke-color:var(--color-teal-07);"
+      },
+      {
+        "class": "text-stroke-color:teal-08",
+        "css": "-webkit-text-stroke-color:var(--color-teal-08);"
+      },
+      {
+        "class": "text-stroke-color:teal-09",
+        "css": "-webkit-text-stroke-color:var(--color-teal-09);"
+      },
+      {
+        "class": "text-stroke-color:jade-10",
+        "css": "-webkit-text-stroke-color:var(--color-jade-10);"
+      },
+      {
+        "class": "text-stroke-color:jade-11",
+        "css": "-webkit-text-stroke-color:var(--color-jade-11);"
+      },
+      {
+        "class": "text-stroke-color:jade-12",
+        "css": "-webkit-text-stroke-color:var(--color-jade-12);"
+      },
+      {
+        "class": "text-stroke-color:jade-01",
+        "css": "-webkit-text-stroke-color:var(--color-jade-01);"
+      },
+      {
+        "class": "text-stroke-color:jade-02",
+        "css": "-webkit-text-stroke-color:var(--color-jade-02);"
+      },
+      {
+        "class": "text-stroke-color:jade-03",
+        "css": "-webkit-text-stroke-color:var(--color-jade-03);"
+      },
+      {
+        "class": "text-stroke-color:jade-04",
+        "css": "-webkit-text-stroke-color:var(--color-jade-04);"
+      },
+      {
+        "class": "text-stroke-color:jade-05",
+        "css": "-webkit-text-stroke-color:var(--color-jade-05);"
+      },
+      {
+        "class": "text-stroke-color:jade-06",
+        "css": "-webkit-text-stroke-color:var(--color-jade-06);"
+      },
+      {
+        "class": "text-stroke-color:jade-07",
+        "css": "-webkit-text-stroke-color:var(--color-jade-07);"
+      },
+      {
+        "class": "text-stroke-color:jade-08",
+        "css": "-webkit-text-stroke-color:var(--color-jade-08);"
+      },
+      {
+        "class": "text-stroke-color:jade-09",
+        "css": "-webkit-text-stroke-color:var(--color-jade-09);"
+      },
+      {
+        "class": "text-stroke-color:green-10",
+        "css": "-webkit-text-stroke-color:var(--color-green-10);"
+      },
+      {
+        "class": "text-stroke-color:green-11",
+        "css": "-webkit-text-stroke-color:var(--color-green-11);"
+      },
+      {
+        "class": "text-stroke-color:green-12",
+        "css": "-webkit-text-stroke-color:var(--color-green-12);"
+      },
+      {
+        "class": "text-stroke-color:green-01",
+        "css": "-webkit-text-stroke-color:var(--color-green-01);"
+      },
+      {
+        "class": "text-stroke-color:green-02",
+        "css": "-webkit-text-stroke-color:var(--color-green-02);"
+      },
+      {
+        "class": "text-stroke-color:green-03",
+        "css": "-webkit-text-stroke-color:var(--color-green-03);"
+      },
+      {
+        "class": "text-stroke-color:green-04",
+        "css": "-webkit-text-stroke-color:var(--color-green-04);"
+      },
+      {
+        "class": "text-stroke-color:green-05",
+        "css": "-webkit-text-stroke-color:var(--color-green-05);"
+      },
+      {
+        "class": "text-stroke-color:green-06",
+        "css": "-webkit-text-stroke-color:var(--color-green-06);"
+      },
+      {
+        "class": "text-stroke-color:green-07",
+        "css": "-webkit-text-stroke-color:var(--color-green-07);"
+      },
+      {
+        "class": "text-stroke-color:green-08",
+        "css": "-webkit-text-stroke-color:var(--color-green-08);"
+      },
+      {
+        "class": "text-stroke-color:green-09",
+        "css": "-webkit-text-stroke-color:var(--color-green-09);"
+      },
+      {
+        "class": "text-stroke-color:grass-10",
+        "css": "-webkit-text-stroke-color:var(--color-grass-10);"
+      },
+      {
+        "class": "text-stroke-color:grass-11",
+        "css": "-webkit-text-stroke-color:var(--color-grass-11);"
+      },
+      {
+        "class": "text-stroke-color:grass-12",
+        "css": "-webkit-text-stroke-color:var(--color-grass-12);"
+      },
+      {
+        "class": "text-stroke-color:grass-01",
+        "css": "-webkit-text-stroke-color:var(--color-grass-01);"
+      },
+      {
+        "class": "text-stroke-color:grass-02",
+        "css": "-webkit-text-stroke-color:var(--color-grass-02);"
+      },
+      {
+        "class": "text-stroke-color:grass-03",
+        "css": "-webkit-text-stroke-color:var(--color-grass-03);"
+      },
+      {
+        "class": "text-stroke-color:grass-04",
+        "css": "-webkit-text-stroke-color:var(--color-grass-04);"
+      },
+      {
+        "class": "text-stroke-color:grass-05",
+        "css": "-webkit-text-stroke-color:var(--color-grass-05);"
+      },
+      {
+        "class": "text-stroke-color:grass-06",
+        "css": "-webkit-text-stroke-color:var(--color-grass-06);"
+      },
+      {
+        "class": "text-stroke-color:grass-07",
+        "css": "-webkit-text-stroke-color:var(--color-grass-07);"
+      },
+      {
+        "class": "text-stroke-color:grass-08",
+        "css": "-webkit-text-stroke-color:var(--color-grass-08);"
+      },
+      {
+        "class": "text-stroke-color:grass-09",
+        "css": "-webkit-text-stroke-color:var(--color-grass-09);"
+      },
+      {
+        "class": "text-stroke-color:brown-10",
+        "css": "-webkit-text-stroke-color:var(--color-brown-10);"
+      },
+      {
+        "class": "text-stroke-color:brown-11",
+        "css": "-webkit-text-stroke-color:var(--color-brown-11);"
+      },
+      {
+        "class": "text-stroke-color:brown-12",
+        "css": "-webkit-text-stroke-color:var(--color-brown-12);"
+      },
+      {
+        "class": "text-stroke-color:brown-01",
+        "css": "-webkit-text-stroke-color:var(--color-brown-01);"
+      },
+      {
+        "class": "text-stroke-color:brown-02",
+        "css": "-webkit-text-stroke-color:var(--color-brown-02);"
+      },
+      {
+        "class": "text-stroke-color:brown-03",
+        "css": "-webkit-text-stroke-color:var(--color-brown-03);"
+      },
+      {
+        "class": "text-stroke-color:brown-04",
+        "css": "-webkit-text-stroke-color:var(--color-brown-04);"
+      },
+      {
+        "class": "text-stroke-color:brown-05",
+        "css": "-webkit-text-stroke-color:var(--color-brown-05);"
+      },
+      {
+        "class": "text-stroke-color:brown-06",
+        "css": "-webkit-text-stroke-color:var(--color-brown-06);"
+      },
+      {
+        "class": "text-stroke-color:brown-07",
+        "css": "-webkit-text-stroke-color:var(--color-brown-07);"
+      },
+      {
+        "class": "text-stroke-color:brown-08",
+        "css": "-webkit-text-stroke-color:var(--color-brown-08);"
+      },
+      {
+        "class": "text-stroke-color:brown-09",
+        "css": "-webkit-text-stroke-color:var(--color-brown-09);"
+      },
+      {
+        "class": "text-stroke-color:bronze-10",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-10);"
+      },
+      {
+        "class": "text-stroke-color:bronze-11",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-11);"
+      },
+      {
+        "class": "text-stroke-color:bronze-12",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-12);"
+      },
+      {
+        "class": "text-stroke-color:bronze-01",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-01);"
+      },
+      {
+        "class": "text-stroke-color:bronze-02",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-02);"
+      },
+      {
+        "class": "text-stroke-color:bronze-03",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-03);"
+      },
+      {
+        "class": "text-stroke-color:bronze-04",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-04);"
+      },
+      {
+        "class": "text-stroke-color:bronze-05",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-05);"
+      },
+      {
+        "class": "text-stroke-color:bronze-06",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-06);"
+      },
+      {
+        "class": "text-stroke-color:bronze-07",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-07);"
+      },
+      {
+        "class": "text-stroke-color:bronze-08",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-08);"
+      },
+      {
+        "class": "text-stroke-color:bronze-09",
+        "css": "-webkit-text-stroke-color:var(--color-bronze-09);"
+      },
+      {
+        "class": "text-stroke-color:gold-10",
+        "css": "-webkit-text-stroke-color:var(--color-gold-10);"
+      },
+      {
+        "class": "text-stroke-color:gold-11",
+        "css": "-webkit-text-stroke-color:var(--color-gold-11);"
+      },
+      {
+        "class": "text-stroke-color:gold-12",
+        "css": "-webkit-text-stroke-color:var(--color-gold-12);"
+      },
+      {
+        "class": "text-stroke-color:gold-01",
+        "css": "-webkit-text-stroke-color:var(--color-gold-01);"
+      },
+      {
+        "class": "text-stroke-color:gold-02",
+        "css": "-webkit-text-stroke-color:var(--color-gold-02);"
+      },
+      {
+        "class": "text-stroke-color:gold-03",
+        "css": "-webkit-text-stroke-color:var(--color-gold-03);"
+      },
+      {
+        "class": "text-stroke-color:gold-04",
+        "css": "-webkit-text-stroke-color:var(--color-gold-04);"
+      },
+      {
+        "class": "text-stroke-color:gold-05",
+        "css": "-webkit-text-stroke-color:var(--color-gold-05);"
+      },
+      {
+        "class": "text-stroke-color:gold-06",
+        "css": "-webkit-text-stroke-color:var(--color-gold-06);"
+      },
+      {
+        "class": "text-stroke-color:gold-07",
+        "css": "-webkit-text-stroke-color:var(--color-gold-07);"
+      },
+      {
+        "class": "text-stroke-color:gold-08",
+        "css": "-webkit-text-stroke-color:var(--color-gold-08);"
+      },
+      {
+        "class": "text-stroke-color:gold-09",
+        "css": "-webkit-text-stroke-color:var(--color-gold-09);"
+      },
+      {
+        "class": "text-stroke-color:sky-10",
+        "css": "-webkit-text-stroke-color:var(--color-sky-10);"
+      },
+      {
+        "class": "text-stroke-color:sky-11",
+        "css": "-webkit-text-stroke-color:var(--color-sky-11);"
+      },
+      {
+        "class": "text-stroke-color:sky-12",
+        "css": "-webkit-text-stroke-color:var(--color-sky-12);"
+      },
+      {
+        "class": "text-stroke-color:sky-01",
+        "css": "-webkit-text-stroke-color:var(--color-sky-01);"
+      },
+      {
+        "class": "text-stroke-color:sky-02",
+        "css": "-webkit-text-stroke-color:var(--color-sky-02);"
+      },
+      {
+        "class": "text-stroke-color:sky-03",
+        "css": "-webkit-text-stroke-color:var(--color-sky-03);"
+      },
+      {
+        "class": "text-stroke-color:sky-04",
+        "css": "-webkit-text-stroke-color:var(--color-sky-04);"
+      },
+      {
+        "class": "text-stroke-color:sky-05",
+        "css": "-webkit-text-stroke-color:var(--color-sky-05);"
+      },
+      {
+        "class": "text-stroke-color:sky-06",
+        "css": "-webkit-text-stroke-color:var(--color-sky-06);"
+      },
+      {
+        "class": "text-stroke-color:sky-07",
+        "css": "-webkit-text-stroke-color:var(--color-sky-07);"
+      },
+      {
+        "class": "text-stroke-color:sky-08",
+        "css": "-webkit-text-stroke-color:var(--color-sky-08);"
+      },
+      {
+        "class": "text-stroke-color:sky-09",
+        "css": "-webkit-text-stroke-color:var(--color-sky-09);"
+      },
+      {
+        "class": "text-stroke-color:mint-10",
+        "css": "-webkit-text-stroke-color:var(--color-mint-10);"
+      },
+      {
+        "class": "text-stroke-color:mint-11",
+        "css": "-webkit-text-stroke-color:var(--color-mint-11);"
+      },
+      {
+        "class": "text-stroke-color:mint-12",
+        "css": "-webkit-text-stroke-color:var(--color-mint-12);"
+      },
+      {
+        "class": "text-stroke-color:mint-01",
+        "css": "-webkit-text-stroke-color:var(--color-mint-01);"
+      },
+      {
+        "class": "text-stroke-color:mint-02",
+        "css": "-webkit-text-stroke-color:var(--color-mint-02);"
+      },
+      {
+        "class": "text-stroke-color:mint-03",
+        "css": "-webkit-text-stroke-color:var(--color-mint-03);"
+      },
+      {
+        "class": "text-stroke-color:mint-04",
+        "css": "-webkit-text-stroke-color:var(--color-mint-04);"
+      },
+      {
+        "class": "text-stroke-color:mint-05",
+        "css": "-webkit-text-stroke-color:var(--color-mint-05);"
+      },
+      {
+        "class": "text-stroke-color:mint-06",
+        "css": "-webkit-text-stroke-color:var(--color-mint-06);"
+      },
+      {
+        "class": "text-stroke-color:mint-07",
+        "css": "-webkit-text-stroke-color:var(--color-mint-07);"
+      },
+      {
+        "class": "text-stroke-color:mint-08",
+        "css": "-webkit-text-stroke-color:var(--color-mint-08);"
+      },
+      {
+        "class": "text-stroke-color:mint-09",
+        "css": "-webkit-text-stroke-color:var(--color-mint-09);"
+      },
+      {
+        "class": "text-stroke-color:lime-10",
+        "css": "-webkit-text-stroke-color:var(--color-lime-10);"
+      },
+      {
+        "class": "text-stroke-color:lime-11",
+        "css": "-webkit-text-stroke-color:var(--color-lime-11);"
+      },
+      {
+        "class": "text-stroke-color:lime-12",
+        "css": "-webkit-text-stroke-color:var(--color-lime-12);"
+      },
+      {
+        "class": "text-stroke-color:lime-01",
+        "css": "-webkit-text-stroke-color:var(--color-lime-01);"
+      },
+      {
+        "class": "text-stroke-color:lime-02",
+        "css": "-webkit-text-stroke-color:var(--color-lime-02);"
+      },
+      {
+        "class": "text-stroke-color:lime-03",
+        "css": "-webkit-text-stroke-color:var(--color-lime-03);"
+      },
+      {
+        "class": "text-stroke-color:lime-04",
+        "css": "-webkit-text-stroke-color:var(--color-lime-04);"
+      },
+      {
+        "class": "text-stroke-color:lime-05",
+        "css": "-webkit-text-stroke-color:var(--color-lime-05);"
+      },
+      {
+        "class": "text-stroke-color:lime-06",
+        "css": "-webkit-text-stroke-color:var(--color-lime-06);"
+      },
+      {
+        "class": "text-stroke-color:lime-07",
+        "css": "-webkit-text-stroke-color:var(--color-lime-07);"
+      },
+      {
+        "class": "text-stroke-color:lime-08",
+        "css": "-webkit-text-stroke-color:var(--color-lime-08);"
+      },
+      {
+        "class": "text-stroke-color:lime-09",
+        "css": "-webkit-text-stroke-color:var(--color-lime-09);"
+      },
+      {
+        "class": "text-stroke-color:yellow-10",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-10);"
+      },
+      {
+        "class": "text-stroke-color:yellow-11",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-11);"
+      },
+      {
+        "class": "text-stroke-color:yellow-12",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-12);"
+      },
+      {
+        "class": "text-stroke-color:yellow-01",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-01);"
+      },
+      {
+        "class": "text-stroke-color:yellow-02",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-02);"
+      },
+      {
+        "class": "text-stroke-color:yellow-03",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-03);"
+      },
+      {
+        "class": "text-stroke-color:yellow-04",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-04);"
+      },
+      {
+        "class": "text-stroke-color:yellow-05",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-05);"
+      },
+      {
+        "class": "text-stroke-color:yellow-06",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-06);"
+      },
+      {
+        "class": "text-stroke-color:yellow-07",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-07);"
+      },
+      {
+        "class": "text-stroke-color:yellow-08",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-08);"
+      },
+      {
+        "class": "text-stroke-color:yellow-09",
+        "css": "-webkit-text-stroke-color:var(--color-yellow-09);"
+      },
+      {
+        "class": "text-stroke-color:amber-10",
+        "css": "-webkit-text-stroke-color:var(--color-amber-10);"
+      },
+      {
+        "class": "text-stroke-color:amber-11",
+        "css": "-webkit-text-stroke-color:var(--color-amber-11);"
+      },
+      {
+        "class": "text-stroke-color:amber-12",
+        "css": "-webkit-text-stroke-color:var(--color-amber-12);"
+      },
+      {
+        "class": "text-stroke-color:amber-01",
+        "css": "-webkit-text-stroke-color:var(--color-amber-01);"
+      },
+      {
+        "class": "text-stroke-color:amber-02",
+        "css": "-webkit-text-stroke-color:var(--color-amber-02);"
+      },
+      {
+        "class": "text-stroke-color:amber-03",
+        "css": "-webkit-text-stroke-color:var(--color-amber-03);"
+      },
+      {
+        "class": "text-stroke-color:amber-04",
+        "css": "-webkit-text-stroke-color:var(--color-amber-04);"
+      },
+      {
+        "class": "text-stroke-color:amber-05",
+        "css": "-webkit-text-stroke-color:var(--color-amber-05);"
+      },
+      {
+        "class": "text-stroke-color:amber-06",
+        "css": "-webkit-text-stroke-color:var(--color-amber-06);"
+      },
+      {
+        "class": "text-stroke-color:amber-07",
+        "css": "-webkit-text-stroke-color:var(--color-amber-07);"
+      },
+      {
+        "class": "text-stroke-color:amber-08",
+        "css": "-webkit-text-stroke-color:var(--color-amber-08);"
+      },
+      {
+        "class": "text-stroke-color:amber-09",
+        "css": "-webkit-text-stroke-color:var(--color-amber-09);"
+      },
+      {
+        "class": "text-stroke-color:orange-10",
+        "css": "-webkit-text-stroke-color:var(--color-orange-10);"
+      },
+      {
+        "class": "text-stroke-color:orange-11",
+        "css": "-webkit-text-stroke-color:var(--color-orange-11);"
+      },
+      {
+        "class": "text-stroke-color:orange-12",
+        "css": "-webkit-text-stroke-color:var(--color-orange-12);"
+      },
+      {
+        "class": "text-stroke-color:orange-01",
+        "css": "-webkit-text-stroke-color:var(--color-orange-01);"
+      },
+      {
+        "class": "text-stroke-color:orange-02",
+        "css": "-webkit-text-stroke-color:var(--color-orange-02);"
+      },
+      {
+        "class": "text-stroke-color:orange-03",
+        "css": "-webkit-text-stroke-color:var(--color-orange-03);"
+      },
+      {
+        "class": "text-stroke-color:orange-04",
+        "css": "-webkit-text-stroke-color:var(--color-orange-04);"
+      },
+      {
+        "class": "text-stroke-color:orange-05",
+        "css": "-webkit-text-stroke-color:var(--color-orange-05);"
+      },
+      {
+        "class": "text-stroke-color:orange-06",
+        "css": "-webkit-text-stroke-color:var(--color-orange-06);"
+      },
+      {
+        "class": "text-stroke-color:orange-07",
+        "css": "-webkit-text-stroke-color:var(--color-orange-07);"
+      },
+      {
+        "class": "text-stroke-color:orange-08",
+        "css": "-webkit-text-stroke-color:var(--color-orange-08);"
+      },
+      {
+        "class": "text-stroke-color:orange-09",
+        "css": "-webkit-text-stroke-color:var(--color-orange-09);"
+      },
+      {
+        "class": "text-stroke-color:transparent",
+        "css": "-webkit-text-stroke-color:transparent;"
+      },
+      {
+        "class": "text-stroke-color:current",
+        "css": "-webkit-text-stroke-color:currentColor;"
+      },
+      {
+        "class": "text-stroke-color:black",
+        "css": "-webkit-text-stroke-color:black;"
+      },
+      {
+        "class": "text-stroke-color:white",
+        "css": "-webkit-text-stroke-color:white;"
+      }
+    ],
+    "text-stroke": [
+      {
+        "class": "text-stroke:0",
+        "css": "-webkit-text-stroke:0px;"
+      },
+      {
+        "class": "text-stroke:1",
+        "css": "-webkit-text-stroke:1px;"
+      },
+      {
+        "class": "text-stroke:2",
+        "css": "-webkit-text-stroke:2px;"
+      },
+      {
+        "class": "text-stroke:[2px_red]",
+        "css": "-webkit-text-stroke:2px red;"
+      },
+      {
+        "class": "text-stroke:inherit",
+        "css": "-webkit-text-stroke:inherit;"
+      }
     ]
   },
   "fonts": {
@@ -9984,6 +13312,24 @@
       {
         "class": "font-synthesis:unset",
         "css": "font-synthesis:unset;"
+      }
+    ],
+    "font-feature-settings": [
+      {
+        "class": "font-feature-settings:normal",
+        "css": "font-feature-settings:normal;"
+      },
+      {
+        "class": "font-feature-settings:[liga_1]",
+        "css": "font-feature-settings:liga 1;"
+      },
+      {
+        "class": "font-feature-settings:[smcp]",
+        "css": "font-feature-settings:smcp;"
+      },
+      {
+        "class": "font-feature-settings:[tnum]",
+        "css": "font-feature-settings:tnum;"
       }
     ]
   },
@@ -16712,6 +20058,162 @@
       {
         "class": "border-repeat:unset",
         "css": "border-image-repeat:unset;"
+      }
+    ],
+    "outline-offset": [
+      {
+        "class": "outline-offset:px",
+        "css": "outline-offset:1px;"
+      },
+      {
+        "class": "outline-offset:0",
+        "css": "outline-offset:0px;"
+      },
+      {
+        "class": "outline-offset:1",
+        "css": "outline-offset:1px;"
+      },
+      {
+        "class": "outline-offset:2",
+        "css": "outline-offset:2px;"
+      },
+      {
+        "class": "outline-offset:3",
+        "css": "outline-offset:3px;"
+      },
+      {
+        "class": "outline-offset:4",
+        "css": "outline-offset:4px;"
+      },
+      {
+        "class": "outline-offset:5",
+        "css": "outline-offset:5px;"
+      },
+      {
+        "class": "outline-offset:6",
+        "css": "outline-offset:6px;"
+      },
+      {
+        "class": "outline-offset:7",
+        "css": "outline-offset:7px;"
+      },
+      {
+        "class": "outline-offset:8",
+        "css": "outline-offset:8px;"
+      },
+      {
+        "class": "outline-offset:9",
+        "css": "outline-offset:9px;"
+      }
+    ],
+    "border-image-source": [
+      {
+        "class": "border-image-source:none",
+        "css": "border-image-source:none;"
+      },
+      {
+        "class": "border-image-source:[url(star.png)]",
+        "css": "border-image-source:url(star.png);"
+      },
+      {
+        "class": "border-image-source:[linear-gradient(red,blue)]",
+        "css": "border-image-source:linear-gradient(red,blue);"
+      },
+      {
+        "class": "border-image-source:inherit",
+        "css": "border-image-source:inherit;"
+      }
+    ],
+    "border-image-slice": [
+      {
+        "class": "border-image-slice:0",
+        "css": "border-image-slice:0;"
+      },
+      {
+        "class": "border-image-slice:1",
+        "css": "border-image-slice:1;"
+      },
+      {
+        "class": "border-image-slice:2",
+        "css": "border-image-slice:2;"
+      },
+      {
+        "class": "border-image-slice:3",
+        "css": "border-image-slice:3;"
+      },
+      {
+        "class": "border-image-slice:4",
+        "css": "border-image-slice:4;"
+      },
+      {
+        "class": "border-image-slice:[30_fill]",
+        "css": "border-image-slice:30 fill;"
+      }
+    ],
+    "border-image-width": [
+      {
+        "class": "border-image-width:0",
+        "css": "border-image-width:0;"
+      },
+      {
+        "class": "border-image-width:1",
+        "css": "border-image-width:1;"
+      },
+      {
+        "class": "border-image-width:2",
+        "css": "border-image-width:2;"
+      },
+      {
+        "class": "border-image-width:3",
+        "css": "border-image-width:3;"
+      },
+      {
+        "class": "border-image-width:4",
+        "css": "border-image-width:4;"
+      },
+      {
+        "class": "border-image-width:[10px]",
+        "css": "border-image-width:10px;"
+      }
+    ],
+    "border-image-outset": [
+      {
+        "class": "border-image-outset:0",
+        "css": "border-image-outset:0;"
+      },
+      {
+        "class": "border-image-outset:1",
+        "css": "border-image-outset:1;"
+      },
+      {
+        "class": "border-image-outset:2",
+        "css": "border-image-outset:2;"
+      },
+      {
+        "class": "border-image-outset:3",
+        "css": "border-image-outset:3;"
+      },
+      {
+        "class": "border-image-outset:4",
+        "css": "border-image-outset:4;"
+      },
+      {
+        "class": "border-image-outset:[7px]",
+        "css": "border-image-outset:7px;"
+      }
+    ],
+    "border-image": [
+      {
+        "class": "border-image:[url(star.png)_30_round]",
+        "css": "border-image:url(star.png) 30 round;"
+      },
+      {
+        "class": "border-image:[linear-gradient(red,blue)_1]",
+        "css": "border-image:linear-gradient(red,blue) 1;"
+      },
+      {
+        "class": "border-image:inherit",
+        "css": "border-image:inherit;"
       }
     ]
   },
@@ -27345,6 +30847,276 @@
         "class": "backface-vis:unset",
         "css": "backface-visibility:unset;"
       }
+    ],
+    "skew": [
+      {
+        "class": "skew:3",
+        "css": "--T-skew-x:skewX(3deg);--T-skew-y:skewY(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew:6",
+        "css": "--T-skew-x:skewX(6deg);--T-skew-y:skewY(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew:12",
+        "css": "--T-skew-x:skewX(12deg);--T-skew-y:skewY(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew:45",
+        "css": "--T-skew-x:skewX(45deg);--T-skew-y:skewY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      }
+    ],
+    "skew-x": [
+      {
+        "class": "skew-x:3",
+        "css": "--T-skew-x:skewX(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew-x:6",
+        "css": "--T-skew-x:skewX(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew-x:12",
+        "css": "--T-skew-x:skewX(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew-x:45",
+        "css": "--T-skew-x:skewX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      }
+    ],
+    "skew-y": [
+      {
+        "class": "skew-y:3",
+        "css": "--T-skew-y:skewY(3deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew-y:6",
+        "css": "--T-skew-y:skewY(6deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew-y:12",
+        "css": "--T-skew-y:skewY(12deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "skew-y:45",
+        "css": "--T-skew-y:skewY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      }
+    ],
+    "rotate-x": [
+      {
+        "class": "rotate-x:45",
+        "css": "--T-rotate-x:rotateX(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-x:90",
+        "css": "--T-rotate-x:rotateX(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-x:180",
+        "css": "--T-rotate-x:rotateX(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-x:270",
+        "css": "--T-rotate-x:rotateX(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      }
+    ],
+    "rotate-y": [
+      {
+        "class": "rotate-y:45",
+        "css": "--T-rotate-y:rotateY(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-y:90",
+        "css": "--T-rotate-y:rotateY(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-y:180",
+        "css": "--T-rotate-y:rotateY(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-y:270",
+        "css": "--T-rotate-y:rotateY(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      }
+    ],
+    "rotate-z": [
+      {
+        "class": "rotate-z:45",
+        "css": "--T-rotate-z:rotateZ(45deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-z:90",
+        "css": "--T-rotate-z:rotateZ(90deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-z:180",
+        "css": "--T-rotate-z:rotateZ(180deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      },
+      {
+        "class": "rotate-z:270",
+        "css": "--T-rotate-z:rotateZ(270deg);transform:var(--T-rotate-x,) var(--T-rotate-y,) var(--T-rotate-z,) var(--T-skew-x,) var(--T-skew-y,);"
+      }
+    ],
+    "scale-x": [
+      {
+        "class": "scale-x:50",
+        "css": "--T-scale-x:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-x:75",
+        "css": "--T-scale-x:75%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-x:90",
+        "css": "--T-scale-x:90%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-x:100",
+        "css": "--T-scale-x:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-x:110",
+        "css": "--T-scale-x:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-x:125",
+        "css": "--T-scale-x:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      }
+    ],
+    "scale-y": [
+      {
+        "class": "scale-y:50",
+        "css": "--T-scale-y:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-y:75",
+        "css": "--T-scale-y:75%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-y:90",
+        "css": "--T-scale-y:90%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-y:100",
+        "css": "--T-scale-y:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-y:110",
+        "css": "--T-scale-y:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-y:125",
+        "css": "--T-scale-y:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      }
+    ],
+    "scale-z": [
+      {
+        "class": "scale-z:50",
+        "css": "--T-scale-z:50%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-z:75",
+        "css": "--T-scale-z:75%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-z:90",
+        "css": "--T-scale-z:90%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-z:100",
+        "css": "--T-scale-z:100%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-z:110",
+        "css": "--T-scale-z:110%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      },
+      {
+        "class": "scale-z:125",
+        "css": "--T-scale-z:125%;scale:var(--T-scale-x, 1) var(--T-scale-y, 1) var(--T-scale-z, 1);"
+      }
+    ],
+    "translate-x": [
+      {
+        "class": "translate-x:1",
+        "css": "--T-translate-x:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-x:2",
+        "css": "--T-translate-x:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-x:4",
+        "css": "--T-translate-x:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-x:8",
+        "css": "--T-translate-x:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-x:full",
+        "css": "--T-translate-x:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      }
+    ],
+    "translate-y": [
+      {
+        "class": "translate-y:1",
+        "css": "--T-translate-y:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-y:2",
+        "css": "--T-translate-y:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-y:4",
+        "css": "--T-translate-y:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-y:8",
+        "css": "--T-translate-y:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-y:full",
+        "css": "--T-translate-y:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      }
+    ],
+    "translate-z": [
+      {
+        "class": "translate-z:1",
+        "css": "--T-translate-z:calc(var(--spacing) * 1);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-z:2",
+        "css": "--T-translate-z:calc(var(--spacing) * 2);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-z:4",
+        "css": "--T-translate-z:calc(var(--spacing) * 4);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-z:8",
+        "css": "--T-translate-z:calc(var(--spacing) * 8);translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      },
+      {
+        "class": "translate-z:full",
+        "css": "--T-translate-z:100%;translate:var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0);"
+      }
+    ],
+    "zoom": [
+      {
+        "class": "zoom:50",
+        "css": "zoom:50%;"
+      },
+      {
+        "class": "zoom:100",
+        "css": "zoom:100%;"
+      },
+      {
+        "class": "zoom:150",
+        "css": "zoom:150%;"
+      },
+      {
+        "class": "zoom:200",
+        "css": "zoom:200%;"
+      }
     ]
   },
   "transitions": {
@@ -27674,6 +31446,126 @@
       {
         "class": "animation-composition:unset",
         "css": "animation-composition:unset;"
+      }
+    ],
+    "animation-delay": [
+      {
+        "class": "animation-delay:0",
+        "css": "animation-delay:0s;"
+      },
+      {
+        "class": "animation-delay:200",
+        "css": "animation-delay:200ms;"
+      },
+      {
+        "class": "animation-delay:300",
+        "css": "animation-delay:300ms;"
+      },
+      {
+        "class": "animation-delay:500",
+        "css": "animation-delay:500ms;"
+      },
+      {
+        "class": "animation-delay:700",
+        "css": "animation-delay:700ms;"
+      },
+      {
+        "class": "animation-delay:1000",
+        "css": "animation-delay:1000ms;"
+      }
+    ],
+    "animation-duration": [
+      {
+        "class": "animation-duration:200",
+        "css": "animation-duration:200ms;"
+      },
+      {
+        "class": "animation-duration:300",
+        "css": "animation-duration:300ms;"
+      },
+      {
+        "class": "animation-duration:500",
+        "css": "animation-duration:500ms;"
+      },
+      {
+        "class": "animation-duration:700",
+        "css": "animation-duration:700ms;"
+      },
+      {
+        "class": "animation-duration:1000",
+        "css": "animation-duration:1000ms;"
+      }
+    ],
+    "animation-timeline": [
+      {
+        "class": "animation-timeline:auto",
+        "css": "animation-timeline:auto;"
+      },
+      {
+        "class": "animation-timeline:none",
+        "css": "animation-timeline:none;"
+      },
+      {
+        "class": "animation-timeline:[scroll()]",
+        "css": "animation-timeline:scroll();"
+      },
+      {
+        "class": "animation-timeline:[view()]",
+        "css": "animation-timeline:view();"
+      }
+    ],
+    "animation-range": [
+      {
+        "class": "animation-range:normal",
+        "css": "animation-range:normal;"
+      },
+      {
+        "class": "animation-range:[cover]",
+        "css": "animation-range:cover;"
+      },
+      {
+        "class": "animation-range:[entry]",
+        "css": "animation-range:entry;"
+      },
+      {
+        "class": "animation-range:[exit]",
+        "css": "animation-range:exit;"
+      }
+    ],
+    "animation-range-start": [
+      {
+        "class": "animation-range-start:normal",
+        "css": "animation-range-start:normal;"
+      },
+      {
+        "class": "animation-range-start:[cover]",
+        "css": "animation-range-start:cover;"
+      },
+      {
+        "class": "animation-range-start:[entry]",
+        "css": "animation-range-start:entry;"
+      },
+      {
+        "class": "animation-range-start:[exit]",
+        "css": "animation-range-start:exit;"
+      }
+    ],
+    "animation-range-end": [
+      {
+        "class": "animation-range-end:normal",
+        "css": "animation-range-end:normal;"
+      },
+      {
+        "class": "animation-range-end:[cover]",
+        "css": "animation-range-end:cover;"
+      },
+      {
+        "class": "animation-range-end:[entry]",
+        "css": "animation-range-end:entry;"
+      },
+      {
+        "class": "animation-range-end:[exit]",
+        "css": "animation-range-end:exit;"
       }
     ]
   },
@@ -32204,6 +36096,150 @@
       {
         "class": "bg-to:white",
         "css": "--T-bg-gradient-to:white;--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));"
+      }
+    ],
+    "bg-linear-to": [
+      {
+        "class": "bg-linear-to:top",
+        "css": "--T-bg-gradient-position:to top;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:right",
+        "css": "--T-bg-gradient-position:to right;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:bottom",
+        "css": "--T-bg-gradient-position:to bottom;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:left",
+        "css": "--T-bg-gradient-position:to left;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:top-right",
+        "css": "--T-bg-gradient-position:to top right;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:bottom-left",
+        "css": "--T-bg-gradient-position:to bottom left;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      }
+    ],
+    "bg-radial-at": [
+      {
+        "class": "bg-radial-at:top",
+        "css": "--T-bg-gradient-at:at top;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:bottom",
+        "css": "--T-bg-gradient-at:at bottom;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:left",
+        "css": "--T-bg-gradient-at:at left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:right",
+        "css": "--T-bg-gradient-at:at right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:center",
+        "css": "--T-bg-gradient-at:at center;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:top-left",
+        "css": "--T-bg-gradient-at:at top left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:top-right",
+        "css": "--T-bg-gradient-at:at top right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:bottom-left",
+        "css": "--T-bg-gradient-at:at bottom left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:bottom-right",
+        "css": "--T-bg-gradient-at:at bottom right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      }
+    ],
+    "bg-conic-at": [
+      {
+        "class": "bg-conic-at:top",
+        "css": "--T-bg-gradient-at:at top;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:bottom",
+        "css": "--T-bg-gradient-at:at bottom;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:left",
+        "css": "--T-bg-gradient-at:at left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:right",
+        "css": "--T-bg-gradient-at:at right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:center",
+        "css": "--T-bg-gradient-at:at center;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:top-left",
+        "css": "--T-bg-gradient-at:at top left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:top-right",
+        "css": "--T-bg-gradient-at:at top right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:bottom-left",
+        "css": "--T-bg-gradient-at:at bottom left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:bottom-right",
+        "css": "--T-bg-gradient-at:at bottom right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      }
+    ],
+    "bg-from-position": [
+      {
+        "class": "bg-from-position:0%",
+        "css": "--T-bg-gradient-from-position:0%;"
+      },
+      {
+        "class": "bg-from-position:25%",
+        "css": "--T-bg-gradient-from-position:25%;"
+      },
+      {
+        "class": "bg-from-position:50%",
+        "css": "--T-bg-gradient-from-position:50%;"
+      }
+    ],
+    "bg-via-position": [
+      {
+        "class": "bg-via-position:25%",
+        "css": "--T-bg-gradient-via-position:25%;"
+      },
+      {
+        "class": "bg-via-position:50%",
+        "css": "--T-bg-gradient-via-position:50%;"
+      },
+      {
+        "class": "bg-via-position:75%",
+        "css": "--T-bg-gradient-via-position:75%;"
+      }
+    ],
+    "bg-to-position": [
+      {
+        "class": "bg-to-position:50%",
+        "css": "--T-bg-gradient-to-position:50%;"
+      },
+      {
+        "class": "bg-to-position:75%",
+        "css": "--T-bg-gradient-to-position:75%;"
+      },
+      {
+        "class": "bg-to-position:100%",
+        "css": "--T-bg-gradient-to-position:100%;"
       }
     ]
   },
@@ -63807,6 +67843,82 @@
         "class": "mask-r-to:white",
         "css": "mask-image:var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic);mask-composite:intersect;--T-mask-linear:var(--T-mask-left), var(--T-mask-right), var(--T-mask-bottom), var(--T-mask-top);--T-mask-right:linear-gradient(to right, var(--T-mask-right-from-color) var(--T-mask-right-from-position), var(--T-mask-right-to-color) var(--T-mask-right-to-position));--T-mask-right-to-color:white;"
       }
+    ],
+    "mask-radial-at": [
+      {
+        "class": "mask-radial-at:top",
+        "css": "--T-mask-radial-position:top;"
+      },
+      {
+        "class": "mask-radial-at:bottom",
+        "css": "--T-mask-radial-position:bottom;"
+      },
+      {
+        "class": "mask-radial-at:left",
+        "css": "--T-mask-radial-position:left;"
+      },
+      {
+        "class": "mask-radial-at:right",
+        "css": "--T-mask-radial-position:right;"
+      },
+      {
+        "class": "mask-radial-at:center",
+        "css": "--T-mask-radial-position:center;"
+      },
+      {
+        "class": "mask-radial-at:top-left",
+        "css": "--T-mask-radial-position:top left;"
+      },
+      {
+        "class": "mask-radial-at:top-right",
+        "css": "--T-mask-radial-position:top right;"
+      },
+      {
+        "class": "mask-radial-at:bottom-left",
+        "css": "--T-mask-radial-position:bottom left;"
+      },
+      {
+        "class": "mask-radial-at:bottom-right",
+        "css": "--T-mask-radial-position:bottom right;"
+      }
+    ],
+    "mask-conic-at": [
+      {
+        "class": "mask-conic-at:top",
+        "css": "--T-mask-conic-at:top;"
+      },
+      {
+        "class": "mask-conic-at:bottom",
+        "css": "--T-mask-conic-at:bottom;"
+      },
+      {
+        "class": "mask-conic-at:left",
+        "css": "--T-mask-conic-at:left;"
+      },
+      {
+        "class": "mask-conic-at:right",
+        "css": "--T-mask-conic-at:right;"
+      },
+      {
+        "class": "mask-conic-at:center",
+        "css": "--T-mask-conic-at:center;"
+      },
+      {
+        "class": "mask-conic-at:top-left",
+        "css": "--T-mask-conic-at:top left;"
+      },
+      {
+        "class": "mask-conic-at:top-right",
+        "css": "--T-mask-conic-at:top right;"
+      },
+      {
+        "class": "mask-conic-at:bottom-left",
+        "css": "--T-mask-conic-at:bottom left;"
+      },
+      {
+        "class": "mask-conic-at:bottom-right",
+        "css": "--T-mask-conic-at:bottom right;"
+      }
     ]
   },
   "masks": {
@@ -64086,6 +68198,28 @@
       {
         "class": "mask-image:none",
         "css": "mask-image:none;"
+      }
+    ],
+    "clip-path": [
+      {
+        "class": "clip-path:none",
+        "css": "clip-path:none;"
+      },
+      {
+        "class": "clip-path:[circle(50%)]",
+        "css": "clip-path:circle(50%);"
+      },
+      {
+        "class": "clip-path:[inset(10%)]",
+        "css": "clip-path:inset(10%);"
+      },
+      {
+        "class": "clip-path:[polygon(0_0,100%_0,50%_100%)]",
+        "css": "clip-path:polygon(0 0,100% 0,50% 100%);"
+      },
+      {
+        "class": "clip-path:inherit",
+        "css": "clip-path:inherit;"
       }
     ]
   },
@@ -68128,6 +72262,1608 @@
         "css": "view-timeline-axis:unset;"
       }
     ],
+    "scrollbar-color": [
+      {
+        "class": "scrollbar-color:gray-10",
+        "css": "scrollbar-color:var(--color-gray-10);"
+      },
+      {
+        "class": "scrollbar-color:gray-11",
+        "css": "scrollbar-color:var(--color-gray-11);"
+      },
+      {
+        "class": "scrollbar-color:gray-12",
+        "css": "scrollbar-color:var(--color-gray-12);"
+      },
+      {
+        "class": "scrollbar-color:gray-01",
+        "css": "scrollbar-color:var(--color-gray-01);"
+      },
+      {
+        "class": "scrollbar-color:gray-02",
+        "css": "scrollbar-color:var(--color-gray-02);"
+      },
+      {
+        "class": "scrollbar-color:gray-03",
+        "css": "scrollbar-color:var(--color-gray-03);"
+      },
+      {
+        "class": "scrollbar-color:gray-04",
+        "css": "scrollbar-color:var(--color-gray-04);"
+      },
+      {
+        "class": "scrollbar-color:gray-05",
+        "css": "scrollbar-color:var(--color-gray-05);"
+      },
+      {
+        "class": "scrollbar-color:gray-06",
+        "css": "scrollbar-color:var(--color-gray-06);"
+      },
+      {
+        "class": "scrollbar-color:gray-07",
+        "css": "scrollbar-color:var(--color-gray-07);"
+      },
+      {
+        "class": "scrollbar-color:gray-08",
+        "css": "scrollbar-color:var(--color-gray-08);"
+      },
+      {
+        "class": "scrollbar-color:gray-09",
+        "css": "scrollbar-color:var(--color-gray-09);"
+      },
+      {
+        "class": "scrollbar-color:mauve-10",
+        "css": "scrollbar-color:var(--color-mauve-10);"
+      },
+      {
+        "class": "scrollbar-color:mauve-11",
+        "css": "scrollbar-color:var(--color-mauve-11);"
+      },
+      {
+        "class": "scrollbar-color:mauve-12",
+        "css": "scrollbar-color:var(--color-mauve-12);"
+      },
+      {
+        "class": "scrollbar-color:mauve-01",
+        "css": "scrollbar-color:var(--color-mauve-01);"
+      },
+      {
+        "class": "scrollbar-color:mauve-02",
+        "css": "scrollbar-color:var(--color-mauve-02);"
+      },
+      {
+        "class": "scrollbar-color:mauve-03",
+        "css": "scrollbar-color:var(--color-mauve-03);"
+      },
+      {
+        "class": "scrollbar-color:mauve-04",
+        "css": "scrollbar-color:var(--color-mauve-04);"
+      },
+      {
+        "class": "scrollbar-color:mauve-05",
+        "css": "scrollbar-color:var(--color-mauve-05);"
+      },
+      {
+        "class": "scrollbar-color:mauve-06",
+        "css": "scrollbar-color:var(--color-mauve-06);"
+      },
+      {
+        "class": "scrollbar-color:mauve-07",
+        "css": "scrollbar-color:var(--color-mauve-07);"
+      },
+      {
+        "class": "scrollbar-color:mauve-08",
+        "css": "scrollbar-color:var(--color-mauve-08);"
+      },
+      {
+        "class": "scrollbar-color:mauve-09",
+        "css": "scrollbar-color:var(--color-mauve-09);"
+      },
+      {
+        "class": "scrollbar-color:slate-10",
+        "css": "scrollbar-color:var(--color-slate-10);"
+      },
+      {
+        "class": "scrollbar-color:slate-11",
+        "css": "scrollbar-color:var(--color-slate-11);"
+      },
+      {
+        "class": "scrollbar-color:slate-12",
+        "css": "scrollbar-color:var(--color-slate-12);"
+      },
+      {
+        "class": "scrollbar-color:slate-01",
+        "css": "scrollbar-color:var(--color-slate-01);"
+      },
+      {
+        "class": "scrollbar-color:slate-02",
+        "css": "scrollbar-color:var(--color-slate-02);"
+      },
+      {
+        "class": "scrollbar-color:slate-03",
+        "css": "scrollbar-color:var(--color-slate-03);"
+      },
+      {
+        "class": "scrollbar-color:slate-04",
+        "css": "scrollbar-color:var(--color-slate-04);"
+      },
+      {
+        "class": "scrollbar-color:slate-05",
+        "css": "scrollbar-color:var(--color-slate-05);"
+      },
+      {
+        "class": "scrollbar-color:slate-06",
+        "css": "scrollbar-color:var(--color-slate-06);"
+      },
+      {
+        "class": "scrollbar-color:slate-07",
+        "css": "scrollbar-color:var(--color-slate-07);"
+      },
+      {
+        "class": "scrollbar-color:slate-08",
+        "css": "scrollbar-color:var(--color-slate-08);"
+      },
+      {
+        "class": "scrollbar-color:slate-09",
+        "css": "scrollbar-color:var(--color-slate-09);"
+      },
+      {
+        "class": "scrollbar-color:sage-10",
+        "css": "scrollbar-color:var(--color-sage-10);"
+      },
+      {
+        "class": "scrollbar-color:sage-11",
+        "css": "scrollbar-color:var(--color-sage-11);"
+      },
+      {
+        "class": "scrollbar-color:sage-12",
+        "css": "scrollbar-color:var(--color-sage-12);"
+      },
+      {
+        "class": "scrollbar-color:sage-01",
+        "css": "scrollbar-color:var(--color-sage-01);"
+      },
+      {
+        "class": "scrollbar-color:sage-02",
+        "css": "scrollbar-color:var(--color-sage-02);"
+      },
+      {
+        "class": "scrollbar-color:sage-03",
+        "css": "scrollbar-color:var(--color-sage-03);"
+      },
+      {
+        "class": "scrollbar-color:sage-04",
+        "css": "scrollbar-color:var(--color-sage-04);"
+      },
+      {
+        "class": "scrollbar-color:sage-05",
+        "css": "scrollbar-color:var(--color-sage-05);"
+      },
+      {
+        "class": "scrollbar-color:sage-06",
+        "css": "scrollbar-color:var(--color-sage-06);"
+      },
+      {
+        "class": "scrollbar-color:sage-07",
+        "css": "scrollbar-color:var(--color-sage-07);"
+      },
+      {
+        "class": "scrollbar-color:sage-08",
+        "css": "scrollbar-color:var(--color-sage-08);"
+      },
+      {
+        "class": "scrollbar-color:sage-09",
+        "css": "scrollbar-color:var(--color-sage-09);"
+      },
+      {
+        "class": "scrollbar-color:olive-10",
+        "css": "scrollbar-color:var(--color-olive-10);"
+      },
+      {
+        "class": "scrollbar-color:olive-11",
+        "css": "scrollbar-color:var(--color-olive-11);"
+      },
+      {
+        "class": "scrollbar-color:olive-12",
+        "css": "scrollbar-color:var(--color-olive-12);"
+      },
+      {
+        "class": "scrollbar-color:olive-01",
+        "css": "scrollbar-color:var(--color-olive-01);"
+      },
+      {
+        "class": "scrollbar-color:olive-02",
+        "css": "scrollbar-color:var(--color-olive-02);"
+      },
+      {
+        "class": "scrollbar-color:olive-03",
+        "css": "scrollbar-color:var(--color-olive-03);"
+      },
+      {
+        "class": "scrollbar-color:olive-04",
+        "css": "scrollbar-color:var(--color-olive-04);"
+      },
+      {
+        "class": "scrollbar-color:olive-05",
+        "css": "scrollbar-color:var(--color-olive-05);"
+      },
+      {
+        "class": "scrollbar-color:olive-06",
+        "css": "scrollbar-color:var(--color-olive-06);"
+      },
+      {
+        "class": "scrollbar-color:olive-07",
+        "css": "scrollbar-color:var(--color-olive-07);"
+      },
+      {
+        "class": "scrollbar-color:olive-08",
+        "css": "scrollbar-color:var(--color-olive-08);"
+      },
+      {
+        "class": "scrollbar-color:olive-09",
+        "css": "scrollbar-color:var(--color-olive-09);"
+      },
+      {
+        "class": "scrollbar-color:sand-10",
+        "css": "scrollbar-color:var(--color-sand-10);"
+      },
+      {
+        "class": "scrollbar-color:sand-11",
+        "css": "scrollbar-color:var(--color-sand-11);"
+      },
+      {
+        "class": "scrollbar-color:sand-12",
+        "css": "scrollbar-color:var(--color-sand-12);"
+      },
+      {
+        "class": "scrollbar-color:sand-01",
+        "css": "scrollbar-color:var(--color-sand-01);"
+      },
+      {
+        "class": "scrollbar-color:sand-02",
+        "css": "scrollbar-color:var(--color-sand-02);"
+      },
+      {
+        "class": "scrollbar-color:sand-03",
+        "css": "scrollbar-color:var(--color-sand-03);"
+      },
+      {
+        "class": "scrollbar-color:sand-04",
+        "css": "scrollbar-color:var(--color-sand-04);"
+      },
+      {
+        "class": "scrollbar-color:sand-05",
+        "css": "scrollbar-color:var(--color-sand-05);"
+      },
+      {
+        "class": "scrollbar-color:sand-06",
+        "css": "scrollbar-color:var(--color-sand-06);"
+      },
+      {
+        "class": "scrollbar-color:sand-07",
+        "css": "scrollbar-color:var(--color-sand-07);"
+      },
+      {
+        "class": "scrollbar-color:sand-08",
+        "css": "scrollbar-color:var(--color-sand-08);"
+      },
+      {
+        "class": "scrollbar-color:sand-09",
+        "css": "scrollbar-color:var(--color-sand-09);"
+      },
+      {
+        "class": "scrollbar-color:tomato-10",
+        "css": "scrollbar-color:var(--color-tomato-10);"
+      },
+      {
+        "class": "scrollbar-color:tomato-11",
+        "css": "scrollbar-color:var(--color-tomato-11);"
+      },
+      {
+        "class": "scrollbar-color:tomato-12",
+        "css": "scrollbar-color:var(--color-tomato-12);"
+      },
+      {
+        "class": "scrollbar-color:tomato-01",
+        "css": "scrollbar-color:var(--color-tomato-01);"
+      },
+      {
+        "class": "scrollbar-color:tomato-02",
+        "css": "scrollbar-color:var(--color-tomato-02);"
+      },
+      {
+        "class": "scrollbar-color:tomato-03",
+        "css": "scrollbar-color:var(--color-tomato-03);"
+      },
+      {
+        "class": "scrollbar-color:tomato-04",
+        "css": "scrollbar-color:var(--color-tomato-04);"
+      },
+      {
+        "class": "scrollbar-color:tomato-05",
+        "css": "scrollbar-color:var(--color-tomato-05);"
+      },
+      {
+        "class": "scrollbar-color:tomato-06",
+        "css": "scrollbar-color:var(--color-tomato-06);"
+      },
+      {
+        "class": "scrollbar-color:tomato-07",
+        "css": "scrollbar-color:var(--color-tomato-07);"
+      },
+      {
+        "class": "scrollbar-color:tomato-08",
+        "css": "scrollbar-color:var(--color-tomato-08);"
+      },
+      {
+        "class": "scrollbar-color:tomato-09",
+        "css": "scrollbar-color:var(--color-tomato-09);"
+      },
+      {
+        "class": "scrollbar-color:red-10",
+        "css": "scrollbar-color:var(--color-red-10);"
+      },
+      {
+        "class": "scrollbar-color:red-11",
+        "css": "scrollbar-color:var(--color-red-11);"
+      },
+      {
+        "class": "scrollbar-color:red-12",
+        "css": "scrollbar-color:var(--color-red-12);"
+      },
+      {
+        "class": "scrollbar-color:red-01",
+        "css": "scrollbar-color:var(--color-red-01);"
+      },
+      {
+        "class": "scrollbar-color:red-02",
+        "css": "scrollbar-color:var(--color-red-02);"
+      },
+      {
+        "class": "scrollbar-color:red-03",
+        "css": "scrollbar-color:var(--color-red-03);"
+      },
+      {
+        "class": "scrollbar-color:red-04",
+        "css": "scrollbar-color:var(--color-red-04);"
+      },
+      {
+        "class": "scrollbar-color:red-05",
+        "css": "scrollbar-color:var(--color-red-05);"
+      },
+      {
+        "class": "scrollbar-color:red-06",
+        "css": "scrollbar-color:var(--color-red-06);"
+      },
+      {
+        "class": "scrollbar-color:red-07",
+        "css": "scrollbar-color:var(--color-red-07);"
+      },
+      {
+        "class": "scrollbar-color:red-08",
+        "css": "scrollbar-color:var(--color-red-08);"
+      },
+      {
+        "class": "scrollbar-color:red-09",
+        "css": "scrollbar-color:var(--color-red-09);"
+      },
+      {
+        "class": "scrollbar-color:ruby-10",
+        "css": "scrollbar-color:var(--color-ruby-10);"
+      },
+      {
+        "class": "scrollbar-color:ruby-11",
+        "css": "scrollbar-color:var(--color-ruby-11);"
+      },
+      {
+        "class": "scrollbar-color:ruby-12",
+        "css": "scrollbar-color:var(--color-ruby-12);"
+      },
+      {
+        "class": "scrollbar-color:ruby-01",
+        "css": "scrollbar-color:var(--color-ruby-01);"
+      },
+      {
+        "class": "scrollbar-color:ruby-02",
+        "css": "scrollbar-color:var(--color-ruby-02);"
+      },
+      {
+        "class": "scrollbar-color:ruby-03",
+        "css": "scrollbar-color:var(--color-ruby-03);"
+      },
+      {
+        "class": "scrollbar-color:ruby-04",
+        "css": "scrollbar-color:var(--color-ruby-04);"
+      },
+      {
+        "class": "scrollbar-color:ruby-05",
+        "css": "scrollbar-color:var(--color-ruby-05);"
+      },
+      {
+        "class": "scrollbar-color:ruby-06",
+        "css": "scrollbar-color:var(--color-ruby-06);"
+      },
+      {
+        "class": "scrollbar-color:ruby-07",
+        "css": "scrollbar-color:var(--color-ruby-07);"
+      },
+      {
+        "class": "scrollbar-color:ruby-08",
+        "css": "scrollbar-color:var(--color-ruby-08);"
+      },
+      {
+        "class": "scrollbar-color:ruby-09",
+        "css": "scrollbar-color:var(--color-ruby-09);"
+      },
+      {
+        "class": "scrollbar-color:crimson-10",
+        "css": "scrollbar-color:var(--color-crimson-10);"
+      },
+      {
+        "class": "scrollbar-color:crimson-11",
+        "css": "scrollbar-color:var(--color-crimson-11);"
+      },
+      {
+        "class": "scrollbar-color:crimson-12",
+        "css": "scrollbar-color:var(--color-crimson-12);"
+      },
+      {
+        "class": "scrollbar-color:crimson-01",
+        "css": "scrollbar-color:var(--color-crimson-01);"
+      },
+      {
+        "class": "scrollbar-color:crimson-02",
+        "css": "scrollbar-color:var(--color-crimson-02);"
+      },
+      {
+        "class": "scrollbar-color:crimson-03",
+        "css": "scrollbar-color:var(--color-crimson-03);"
+      },
+      {
+        "class": "scrollbar-color:crimson-04",
+        "css": "scrollbar-color:var(--color-crimson-04);"
+      },
+      {
+        "class": "scrollbar-color:crimson-05",
+        "css": "scrollbar-color:var(--color-crimson-05);"
+      },
+      {
+        "class": "scrollbar-color:crimson-06",
+        "css": "scrollbar-color:var(--color-crimson-06);"
+      },
+      {
+        "class": "scrollbar-color:crimson-07",
+        "css": "scrollbar-color:var(--color-crimson-07);"
+      },
+      {
+        "class": "scrollbar-color:crimson-08",
+        "css": "scrollbar-color:var(--color-crimson-08);"
+      },
+      {
+        "class": "scrollbar-color:crimson-09",
+        "css": "scrollbar-color:var(--color-crimson-09);"
+      },
+      {
+        "class": "scrollbar-color:pink-10",
+        "css": "scrollbar-color:var(--color-pink-10);"
+      },
+      {
+        "class": "scrollbar-color:pink-11",
+        "css": "scrollbar-color:var(--color-pink-11);"
+      },
+      {
+        "class": "scrollbar-color:pink-12",
+        "css": "scrollbar-color:var(--color-pink-12);"
+      },
+      {
+        "class": "scrollbar-color:pink-01",
+        "css": "scrollbar-color:var(--color-pink-01);"
+      },
+      {
+        "class": "scrollbar-color:pink-02",
+        "css": "scrollbar-color:var(--color-pink-02);"
+      },
+      {
+        "class": "scrollbar-color:pink-03",
+        "css": "scrollbar-color:var(--color-pink-03);"
+      },
+      {
+        "class": "scrollbar-color:pink-04",
+        "css": "scrollbar-color:var(--color-pink-04);"
+      },
+      {
+        "class": "scrollbar-color:pink-05",
+        "css": "scrollbar-color:var(--color-pink-05);"
+      },
+      {
+        "class": "scrollbar-color:pink-06",
+        "css": "scrollbar-color:var(--color-pink-06);"
+      },
+      {
+        "class": "scrollbar-color:pink-07",
+        "css": "scrollbar-color:var(--color-pink-07);"
+      },
+      {
+        "class": "scrollbar-color:pink-08",
+        "css": "scrollbar-color:var(--color-pink-08);"
+      },
+      {
+        "class": "scrollbar-color:pink-09",
+        "css": "scrollbar-color:var(--color-pink-09);"
+      },
+      {
+        "class": "scrollbar-color:plum-10",
+        "css": "scrollbar-color:var(--color-plum-10);"
+      },
+      {
+        "class": "scrollbar-color:plum-11",
+        "css": "scrollbar-color:var(--color-plum-11);"
+      },
+      {
+        "class": "scrollbar-color:plum-12",
+        "css": "scrollbar-color:var(--color-plum-12);"
+      },
+      {
+        "class": "scrollbar-color:plum-01",
+        "css": "scrollbar-color:var(--color-plum-01);"
+      },
+      {
+        "class": "scrollbar-color:plum-02",
+        "css": "scrollbar-color:var(--color-plum-02);"
+      },
+      {
+        "class": "scrollbar-color:plum-03",
+        "css": "scrollbar-color:var(--color-plum-03);"
+      },
+      {
+        "class": "scrollbar-color:plum-04",
+        "css": "scrollbar-color:var(--color-plum-04);"
+      },
+      {
+        "class": "scrollbar-color:plum-05",
+        "css": "scrollbar-color:var(--color-plum-05);"
+      },
+      {
+        "class": "scrollbar-color:plum-06",
+        "css": "scrollbar-color:var(--color-plum-06);"
+      },
+      {
+        "class": "scrollbar-color:plum-07",
+        "css": "scrollbar-color:var(--color-plum-07);"
+      },
+      {
+        "class": "scrollbar-color:plum-08",
+        "css": "scrollbar-color:var(--color-plum-08);"
+      },
+      {
+        "class": "scrollbar-color:plum-09",
+        "css": "scrollbar-color:var(--color-plum-09);"
+      },
+      {
+        "class": "scrollbar-color:purple-10",
+        "css": "scrollbar-color:var(--color-purple-10);"
+      },
+      {
+        "class": "scrollbar-color:purple-11",
+        "css": "scrollbar-color:var(--color-purple-11);"
+      },
+      {
+        "class": "scrollbar-color:purple-12",
+        "css": "scrollbar-color:var(--color-purple-12);"
+      },
+      {
+        "class": "scrollbar-color:purple-01",
+        "css": "scrollbar-color:var(--color-purple-01);"
+      },
+      {
+        "class": "scrollbar-color:purple-02",
+        "css": "scrollbar-color:var(--color-purple-02);"
+      },
+      {
+        "class": "scrollbar-color:purple-03",
+        "css": "scrollbar-color:var(--color-purple-03);"
+      },
+      {
+        "class": "scrollbar-color:purple-04",
+        "css": "scrollbar-color:var(--color-purple-04);"
+      },
+      {
+        "class": "scrollbar-color:purple-05",
+        "css": "scrollbar-color:var(--color-purple-05);"
+      },
+      {
+        "class": "scrollbar-color:purple-06",
+        "css": "scrollbar-color:var(--color-purple-06);"
+      },
+      {
+        "class": "scrollbar-color:purple-07",
+        "css": "scrollbar-color:var(--color-purple-07);"
+      },
+      {
+        "class": "scrollbar-color:purple-08",
+        "css": "scrollbar-color:var(--color-purple-08);"
+      },
+      {
+        "class": "scrollbar-color:purple-09",
+        "css": "scrollbar-color:var(--color-purple-09);"
+      },
+      {
+        "class": "scrollbar-color:violet-10",
+        "css": "scrollbar-color:var(--color-violet-10);"
+      },
+      {
+        "class": "scrollbar-color:violet-11",
+        "css": "scrollbar-color:var(--color-violet-11);"
+      },
+      {
+        "class": "scrollbar-color:violet-12",
+        "css": "scrollbar-color:var(--color-violet-12);"
+      },
+      {
+        "class": "scrollbar-color:violet-01",
+        "css": "scrollbar-color:var(--color-violet-01);"
+      },
+      {
+        "class": "scrollbar-color:violet-02",
+        "css": "scrollbar-color:var(--color-violet-02);"
+      },
+      {
+        "class": "scrollbar-color:violet-03",
+        "css": "scrollbar-color:var(--color-violet-03);"
+      },
+      {
+        "class": "scrollbar-color:violet-04",
+        "css": "scrollbar-color:var(--color-violet-04);"
+      },
+      {
+        "class": "scrollbar-color:violet-05",
+        "css": "scrollbar-color:var(--color-violet-05);"
+      },
+      {
+        "class": "scrollbar-color:violet-06",
+        "css": "scrollbar-color:var(--color-violet-06);"
+      },
+      {
+        "class": "scrollbar-color:violet-07",
+        "css": "scrollbar-color:var(--color-violet-07);"
+      },
+      {
+        "class": "scrollbar-color:violet-08",
+        "css": "scrollbar-color:var(--color-violet-08);"
+      },
+      {
+        "class": "scrollbar-color:violet-09",
+        "css": "scrollbar-color:var(--color-violet-09);"
+      },
+      {
+        "class": "scrollbar-color:iris-10",
+        "css": "scrollbar-color:var(--color-iris-10);"
+      },
+      {
+        "class": "scrollbar-color:iris-11",
+        "css": "scrollbar-color:var(--color-iris-11);"
+      },
+      {
+        "class": "scrollbar-color:iris-12",
+        "css": "scrollbar-color:var(--color-iris-12);"
+      },
+      {
+        "class": "scrollbar-color:iris-01",
+        "css": "scrollbar-color:var(--color-iris-01);"
+      },
+      {
+        "class": "scrollbar-color:iris-02",
+        "css": "scrollbar-color:var(--color-iris-02);"
+      },
+      {
+        "class": "scrollbar-color:iris-03",
+        "css": "scrollbar-color:var(--color-iris-03);"
+      },
+      {
+        "class": "scrollbar-color:iris-04",
+        "css": "scrollbar-color:var(--color-iris-04);"
+      },
+      {
+        "class": "scrollbar-color:iris-05",
+        "css": "scrollbar-color:var(--color-iris-05);"
+      },
+      {
+        "class": "scrollbar-color:iris-06",
+        "css": "scrollbar-color:var(--color-iris-06);"
+      },
+      {
+        "class": "scrollbar-color:iris-07",
+        "css": "scrollbar-color:var(--color-iris-07);"
+      },
+      {
+        "class": "scrollbar-color:iris-08",
+        "css": "scrollbar-color:var(--color-iris-08);"
+      },
+      {
+        "class": "scrollbar-color:iris-09",
+        "css": "scrollbar-color:var(--color-iris-09);"
+      },
+      {
+        "class": "scrollbar-color:indigo-10",
+        "css": "scrollbar-color:var(--color-indigo-10);"
+      },
+      {
+        "class": "scrollbar-color:indigo-11",
+        "css": "scrollbar-color:var(--color-indigo-11);"
+      },
+      {
+        "class": "scrollbar-color:indigo-12",
+        "css": "scrollbar-color:var(--color-indigo-12);"
+      },
+      {
+        "class": "scrollbar-color:indigo-01",
+        "css": "scrollbar-color:var(--color-indigo-01);"
+      },
+      {
+        "class": "scrollbar-color:indigo-02",
+        "css": "scrollbar-color:var(--color-indigo-02);"
+      },
+      {
+        "class": "scrollbar-color:indigo-03",
+        "css": "scrollbar-color:var(--color-indigo-03);"
+      },
+      {
+        "class": "scrollbar-color:indigo-04",
+        "css": "scrollbar-color:var(--color-indigo-04);"
+      },
+      {
+        "class": "scrollbar-color:indigo-05",
+        "css": "scrollbar-color:var(--color-indigo-05);"
+      },
+      {
+        "class": "scrollbar-color:indigo-06",
+        "css": "scrollbar-color:var(--color-indigo-06);"
+      },
+      {
+        "class": "scrollbar-color:indigo-07",
+        "css": "scrollbar-color:var(--color-indigo-07);"
+      },
+      {
+        "class": "scrollbar-color:indigo-08",
+        "css": "scrollbar-color:var(--color-indigo-08);"
+      },
+      {
+        "class": "scrollbar-color:indigo-09",
+        "css": "scrollbar-color:var(--color-indigo-09);"
+      },
+      {
+        "class": "scrollbar-color:blue-10",
+        "css": "scrollbar-color:var(--color-blue-10);"
+      },
+      {
+        "class": "scrollbar-color:blue-11",
+        "css": "scrollbar-color:var(--color-blue-11);"
+      },
+      {
+        "class": "scrollbar-color:blue-12",
+        "css": "scrollbar-color:var(--color-blue-12);"
+      },
+      {
+        "class": "scrollbar-color:blue-01",
+        "css": "scrollbar-color:var(--color-blue-01);"
+      },
+      {
+        "class": "scrollbar-color:blue-02",
+        "css": "scrollbar-color:var(--color-blue-02);"
+      },
+      {
+        "class": "scrollbar-color:blue-03",
+        "css": "scrollbar-color:var(--color-blue-03);"
+      },
+      {
+        "class": "scrollbar-color:blue-04",
+        "css": "scrollbar-color:var(--color-blue-04);"
+      },
+      {
+        "class": "scrollbar-color:blue-05",
+        "css": "scrollbar-color:var(--color-blue-05);"
+      },
+      {
+        "class": "scrollbar-color:blue-06",
+        "css": "scrollbar-color:var(--color-blue-06);"
+      },
+      {
+        "class": "scrollbar-color:blue-07",
+        "css": "scrollbar-color:var(--color-blue-07);"
+      },
+      {
+        "class": "scrollbar-color:blue-08",
+        "css": "scrollbar-color:var(--color-blue-08);"
+      },
+      {
+        "class": "scrollbar-color:blue-09",
+        "css": "scrollbar-color:var(--color-blue-09);"
+      },
+      {
+        "class": "scrollbar-color:cyan-10",
+        "css": "scrollbar-color:var(--color-cyan-10);"
+      },
+      {
+        "class": "scrollbar-color:cyan-11",
+        "css": "scrollbar-color:var(--color-cyan-11);"
+      },
+      {
+        "class": "scrollbar-color:cyan-12",
+        "css": "scrollbar-color:var(--color-cyan-12);"
+      },
+      {
+        "class": "scrollbar-color:cyan-01",
+        "css": "scrollbar-color:var(--color-cyan-01);"
+      },
+      {
+        "class": "scrollbar-color:cyan-02",
+        "css": "scrollbar-color:var(--color-cyan-02);"
+      },
+      {
+        "class": "scrollbar-color:cyan-03",
+        "css": "scrollbar-color:var(--color-cyan-03);"
+      },
+      {
+        "class": "scrollbar-color:cyan-04",
+        "css": "scrollbar-color:var(--color-cyan-04);"
+      },
+      {
+        "class": "scrollbar-color:cyan-05",
+        "css": "scrollbar-color:var(--color-cyan-05);"
+      },
+      {
+        "class": "scrollbar-color:cyan-06",
+        "css": "scrollbar-color:var(--color-cyan-06);"
+      },
+      {
+        "class": "scrollbar-color:cyan-07",
+        "css": "scrollbar-color:var(--color-cyan-07);"
+      },
+      {
+        "class": "scrollbar-color:cyan-08",
+        "css": "scrollbar-color:var(--color-cyan-08);"
+      },
+      {
+        "class": "scrollbar-color:cyan-09",
+        "css": "scrollbar-color:var(--color-cyan-09);"
+      },
+      {
+        "class": "scrollbar-color:teal-10",
+        "css": "scrollbar-color:var(--color-teal-10);"
+      },
+      {
+        "class": "scrollbar-color:teal-11",
+        "css": "scrollbar-color:var(--color-teal-11);"
+      },
+      {
+        "class": "scrollbar-color:teal-12",
+        "css": "scrollbar-color:var(--color-teal-12);"
+      },
+      {
+        "class": "scrollbar-color:teal-01",
+        "css": "scrollbar-color:var(--color-teal-01);"
+      },
+      {
+        "class": "scrollbar-color:teal-02",
+        "css": "scrollbar-color:var(--color-teal-02);"
+      },
+      {
+        "class": "scrollbar-color:teal-03",
+        "css": "scrollbar-color:var(--color-teal-03);"
+      },
+      {
+        "class": "scrollbar-color:teal-04",
+        "css": "scrollbar-color:var(--color-teal-04);"
+      },
+      {
+        "class": "scrollbar-color:teal-05",
+        "css": "scrollbar-color:var(--color-teal-05);"
+      },
+      {
+        "class": "scrollbar-color:teal-06",
+        "css": "scrollbar-color:var(--color-teal-06);"
+      },
+      {
+        "class": "scrollbar-color:teal-07",
+        "css": "scrollbar-color:var(--color-teal-07);"
+      },
+      {
+        "class": "scrollbar-color:teal-08",
+        "css": "scrollbar-color:var(--color-teal-08);"
+      },
+      {
+        "class": "scrollbar-color:teal-09",
+        "css": "scrollbar-color:var(--color-teal-09);"
+      },
+      {
+        "class": "scrollbar-color:jade-10",
+        "css": "scrollbar-color:var(--color-jade-10);"
+      },
+      {
+        "class": "scrollbar-color:jade-11",
+        "css": "scrollbar-color:var(--color-jade-11);"
+      },
+      {
+        "class": "scrollbar-color:jade-12",
+        "css": "scrollbar-color:var(--color-jade-12);"
+      },
+      {
+        "class": "scrollbar-color:jade-01",
+        "css": "scrollbar-color:var(--color-jade-01);"
+      },
+      {
+        "class": "scrollbar-color:jade-02",
+        "css": "scrollbar-color:var(--color-jade-02);"
+      },
+      {
+        "class": "scrollbar-color:jade-03",
+        "css": "scrollbar-color:var(--color-jade-03);"
+      },
+      {
+        "class": "scrollbar-color:jade-04",
+        "css": "scrollbar-color:var(--color-jade-04);"
+      },
+      {
+        "class": "scrollbar-color:jade-05",
+        "css": "scrollbar-color:var(--color-jade-05);"
+      },
+      {
+        "class": "scrollbar-color:jade-06",
+        "css": "scrollbar-color:var(--color-jade-06);"
+      },
+      {
+        "class": "scrollbar-color:jade-07",
+        "css": "scrollbar-color:var(--color-jade-07);"
+      },
+      {
+        "class": "scrollbar-color:jade-08",
+        "css": "scrollbar-color:var(--color-jade-08);"
+      },
+      {
+        "class": "scrollbar-color:jade-09",
+        "css": "scrollbar-color:var(--color-jade-09);"
+      },
+      {
+        "class": "scrollbar-color:green-10",
+        "css": "scrollbar-color:var(--color-green-10);"
+      },
+      {
+        "class": "scrollbar-color:green-11",
+        "css": "scrollbar-color:var(--color-green-11);"
+      },
+      {
+        "class": "scrollbar-color:green-12",
+        "css": "scrollbar-color:var(--color-green-12);"
+      },
+      {
+        "class": "scrollbar-color:green-01",
+        "css": "scrollbar-color:var(--color-green-01);"
+      },
+      {
+        "class": "scrollbar-color:green-02",
+        "css": "scrollbar-color:var(--color-green-02);"
+      },
+      {
+        "class": "scrollbar-color:green-03",
+        "css": "scrollbar-color:var(--color-green-03);"
+      },
+      {
+        "class": "scrollbar-color:green-04",
+        "css": "scrollbar-color:var(--color-green-04);"
+      },
+      {
+        "class": "scrollbar-color:green-05",
+        "css": "scrollbar-color:var(--color-green-05);"
+      },
+      {
+        "class": "scrollbar-color:green-06",
+        "css": "scrollbar-color:var(--color-green-06);"
+      },
+      {
+        "class": "scrollbar-color:green-07",
+        "css": "scrollbar-color:var(--color-green-07);"
+      },
+      {
+        "class": "scrollbar-color:green-08",
+        "css": "scrollbar-color:var(--color-green-08);"
+      },
+      {
+        "class": "scrollbar-color:green-09",
+        "css": "scrollbar-color:var(--color-green-09);"
+      },
+      {
+        "class": "scrollbar-color:grass-10",
+        "css": "scrollbar-color:var(--color-grass-10);"
+      },
+      {
+        "class": "scrollbar-color:grass-11",
+        "css": "scrollbar-color:var(--color-grass-11);"
+      },
+      {
+        "class": "scrollbar-color:grass-12",
+        "css": "scrollbar-color:var(--color-grass-12);"
+      },
+      {
+        "class": "scrollbar-color:grass-01",
+        "css": "scrollbar-color:var(--color-grass-01);"
+      },
+      {
+        "class": "scrollbar-color:grass-02",
+        "css": "scrollbar-color:var(--color-grass-02);"
+      },
+      {
+        "class": "scrollbar-color:grass-03",
+        "css": "scrollbar-color:var(--color-grass-03);"
+      },
+      {
+        "class": "scrollbar-color:grass-04",
+        "css": "scrollbar-color:var(--color-grass-04);"
+      },
+      {
+        "class": "scrollbar-color:grass-05",
+        "css": "scrollbar-color:var(--color-grass-05);"
+      },
+      {
+        "class": "scrollbar-color:grass-06",
+        "css": "scrollbar-color:var(--color-grass-06);"
+      },
+      {
+        "class": "scrollbar-color:grass-07",
+        "css": "scrollbar-color:var(--color-grass-07);"
+      },
+      {
+        "class": "scrollbar-color:grass-08",
+        "css": "scrollbar-color:var(--color-grass-08);"
+      },
+      {
+        "class": "scrollbar-color:grass-09",
+        "css": "scrollbar-color:var(--color-grass-09);"
+      },
+      {
+        "class": "scrollbar-color:brown-10",
+        "css": "scrollbar-color:var(--color-brown-10);"
+      },
+      {
+        "class": "scrollbar-color:brown-11",
+        "css": "scrollbar-color:var(--color-brown-11);"
+      },
+      {
+        "class": "scrollbar-color:brown-12",
+        "css": "scrollbar-color:var(--color-brown-12);"
+      },
+      {
+        "class": "scrollbar-color:brown-01",
+        "css": "scrollbar-color:var(--color-brown-01);"
+      },
+      {
+        "class": "scrollbar-color:brown-02",
+        "css": "scrollbar-color:var(--color-brown-02);"
+      },
+      {
+        "class": "scrollbar-color:brown-03",
+        "css": "scrollbar-color:var(--color-brown-03);"
+      },
+      {
+        "class": "scrollbar-color:brown-04",
+        "css": "scrollbar-color:var(--color-brown-04);"
+      },
+      {
+        "class": "scrollbar-color:brown-05",
+        "css": "scrollbar-color:var(--color-brown-05);"
+      },
+      {
+        "class": "scrollbar-color:brown-06",
+        "css": "scrollbar-color:var(--color-brown-06);"
+      },
+      {
+        "class": "scrollbar-color:brown-07",
+        "css": "scrollbar-color:var(--color-brown-07);"
+      },
+      {
+        "class": "scrollbar-color:brown-08",
+        "css": "scrollbar-color:var(--color-brown-08);"
+      },
+      {
+        "class": "scrollbar-color:brown-09",
+        "css": "scrollbar-color:var(--color-brown-09);"
+      },
+      {
+        "class": "scrollbar-color:bronze-10",
+        "css": "scrollbar-color:var(--color-bronze-10);"
+      },
+      {
+        "class": "scrollbar-color:bronze-11",
+        "css": "scrollbar-color:var(--color-bronze-11);"
+      },
+      {
+        "class": "scrollbar-color:bronze-12",
+        "css": "scrollbar-color:var(--color-bronze-12);"
+      },
+      {
+        "class": "scrollbar-color:bronze-01",
+        "css": "scrollbar-color:var(--color-bronze-01);"
+      },
+      {
+        "class": "scrollbar-color:bronze-02",
+        "css": "scrollbar-color:var(--color-bronze-02);"
+      },
+      {
+        "class": "scrollbar-color:bronze-03",
+        "css": "scrollbar-color:var(--color-bronze-03);"
+      },
+      {
+        "class": "scrollbar-color:bronze-04",
+        "css": "scrollbar-color:var(--color-bronze-04);"
+      },
+      {
+        "class": "scrollbar-color:bronze-05",
+        "css": "scrollbar-color:var(--color-bronze-05);"
+      },
+      {
+        "class": "scrollbar-color:bronze-06",
+        "css": "scrollbar-color:var(--color-bronze-06);"
+      },
+      {
+        "class": "scrollbar-color:bronze-07",
+        "css": "scrollbar-color:var(--color-bronze-07);"
+      },
+      {
+        "class": "scrollbar-color:bronze-08",
+        "css": "scrollbar-color:var(--color-bronze-08);"
+      },
+      {
+        "class": "scrollbar-color:bronze-09",
+        "css": "scrollbar-color:var(--color-bronze-09);"
+      },
+      {
+        "class": "scrollbar-color:gold-10",
+        "css": "scrollbar-color:var(--color-gold-10);"
+      },
+      {
+        "class": "scrollbar-color:gold-11",
+        "css": "scrollbar-color:var(--color-gold-11);"
+      },
+      {
+        "class": "scrollbar-color:gold-12",
+        "css": "scrollbar-color:var(--color-gold-12);"
+      },
+      {
+        "class": "scrollbar-color:gold-01",
+        "css": "scrollbar-color:var(--color-gold-01);"
+      },
+      {
+        "class": "scrollbar-color:gold-02",
+        "css": "scrollbar-color:var(--color-gold-02);"
+      },
+      {
+        "class": "scrollbar-color:gold-03",
+        "css": "scrollbar-color:var(--color-gold-03);"
+      },
+      {
+        "class": "scrollbar-color:gold-04",
+        "css": "scrollbar-color:var(--color-gold-04);"
+      },
+      {
+        "class": "scrollbar-color:gold-05",
+        "css": "scrollbar-color:var(--color-gold-05);"
+      },
+      {
+        "class": "scrollbar-color:gold-06",
+        "css": "scrollbar-color:var(--color-gold-06);"
+      },
+      {
+        "class": "scrollbar-color:gold-07",
+        "css": "scrollbar-color:var(--color-gold-07);"
+      },
+      {
+        "class": "scrollbar-color:gold-08",
+        "css": "scrollbar-color:var(--color-gold-08);"
+      },
+      {
+        "class": "scrollbar-color:gold-09",
+        "css": "scrollbar-color:var(--color-gold-09);"
+      },
+      {
+        "class": "scrollbar-color:sky-10",
+        "css": "scrollbar-color:var(--color-sky-10);"
+      },
+      {
+        "class": "scrollbar-color:sky-11",
+        "css": "scrollbar-color:var(--color-sky-11);"
+      },
+      {
+        "class": "scrollbar-color:sky-12",
+        "css": "scrollbar-color:var(--color-sky-12);"
+      },
+      {
+        "class": "scrollbar-color:sky-01",
+        "css": "scrollbar-color:var(--color-sky-01);"
+      },
+      {
+        "class": "scrollbar-color:sky-02",
+        "css": "scrollbar-color:var(--color-sky-02);"
+      },
+      {
+        "class": "scrollbar-color:sky-03",
+        "css": "scrollbar-color:var(--color-sky-03);"
+      },
+      {
+        "class": "scrollbar-color:sky-04",
+        "css": "scrollbar-color:var(--color-sky-04);"
+      },
+      {
+        "class": "scrollbar-color:sky-05",
+        "css": "scrollbar-color:var(--color-sky-05);"
+      },
+      {
+        "class": "scrollbar-color:sky-06",
+        "css": "scrollbar-color:var(--color-sky-06);"
+      },
+      {
+        "class": "scrollbar-color:sky-07",
+        "css": "scrollbar-color:var(--color-sky-07);"
+      },
+      {
+        "class": "scrollbar-color:sky-08",
+        "css": "scrollbar-color:var(--color-sky-08);"
+      },
+      {
+        "class": "scrollbar-color:sky-09",
+        "css": "scrollbar-color:var(--color-sky-09);"
+      },
+      {
+        "class": "scrollbar-color:mint-10",
+        "css": "scrollbar-color:var(--color-mint-10);"
+      },
+      {
+        "class": "scrollbar-color:mint-11",
+        "css": "scrollbar-color:var(--color-mint-11);"
+      },
+      {
+        "class": "scrollbar-color:mint-12",
+        "css": "scrollbar-color:var(--color-mint-12);"
+      },
+      {
+        "class": "scrollbar-color:mint-01",
+        "css": "scrollbar-color:var(--color-mint-01);"
+      },
+      {
+        "class": "scrollbar-color:mint-02",
+        "css": "scrollbar-color:var(--color-mint-02);"
+      },
+      {
+        "class": "scrollbar-color:mint-03",
+        "css": "scrollbar-color:var(--color-mint-03);"
+      },
+      {
+        "class": "scrollbar-color:mint-04",
+        "css": "scrollbar-color:var(--color-mint-04);"
+      },
+      {
+        "class": "scrollbar-color:mint-05",
+        "css": "scrollbar-color:var(--color-mint-05);"
+      },
+      {
+        "class": "scrollbar-color:mint-06",
+        "css": "scrollbar-color:var(--color-mint-06);"
+      },
+      {
+        "class": "scrollbar-color:mint-07",
+        "css": "scrollbar-color:var(--color-mint-07);"
+      },
+      {
+        "class": "scrollbar-color:mint-08",
+        "css": "scrollbar-color:var(--color-mint-08);"
+      },
+      {
+        "class": "scrollbar-color:mint-09",
+        "css": "scrollbar-color:var(--color-mint-09);"
+      },
+      {
+        "class": "scrollbar-color:lime-10",
+        "css": "scrollbar-color:var(--color-lime-10);"
+      },
+      {
+        "class": "scrollbar-color:lime-11",
+        "css": "scrollbar-color:var(--color-lime-11);"
+      },
+      {
+        "class": "scrollbar-color:lime-12",
+        "css": "scrollbar-color:var(--color-lime-12);"
+      },
+      {
+        "class": "scrollbar-color:lime-01",
+        "css": "scrollbar-color:var(--color-lime-01);"
+      },
+      {
+        "class": "scrollbar-color:lime-02",
+        "css": "scrollbar-color:var(--color-lime-02);"
+      },
+      {
+        "class": "scrollbar-color:lime-03",
+        "css": "scrollbar-color:var(--color-lime-03);"
+      },
+      {
+        "class": "scrollbar-color:lime-04",
+        "css": "scrollbar-color:var(--color-lime-04);"
+      },
+      {
+        "class": "scrollbar-color:lime-05",
+        "css": "scrollbar-color:var(--color-lime-05);"
+      },
+      {
+        "class": "scrollbar-color:lime-06",
+        "css": "scrollbar-color:var(--color-lime-06);"
+      },
+      {
+        "class": "scrollbar-color:lime-07",
+        "css": "scrollbar-color:var(--color-lime-07);"
+      },
+      {
+        "class": "scrollbar-color:lime-08",
+        "css": "scrollbar-color:var(--color-lime-08);"
+      },
+      {
+        "class": "scrollbar-color:lime-09",
+        "css": "scrollbar-color:var(--color-lime-09);"
+      },
+      {
+        "class": "scrollbar-color:yellow-10",
+        "css": "scrollbar-color:var(--color-yellow-10);"
+      },
+      {
+        "class": "scrollbar-color:yellow-11",
+        "css": "scrollbar-color:var(--color-yellow-11);"
+      },
+      {
+        "class": "scrollbar-color:yellow-12",
+        "css": "scrollbar-color:var(--color-yellow-12);"
+      },
+      {
+        "class": "scrollbar-color:yellow-01",
+        "css": "scrollbar-color:var(--color-yellow-01);"
+      },
+      {
+        "class": "scrollbar-color:yellow-02",
+        "css": "scrollbar-color:var(--color-yellow-02);"
+      },
+      {
+        "class": "scrollbar-color:yellow-03",
+        "css": "scrollbar-color:var(--color-yellow-03);"
+      },
+      {
+        "class": "scrollbar-color:yellow-04",
+        "css": "scrollbar-color:var(--color-yellow-04);"
+      },
+      {
+        "class": "scrollbar-color:yellow-05",
+        "css": "scrollbar-color:var(--color-yellow-05);"
+      },
+      {
+        "class": "scrollbar-color:yellow-06",
+        "css": "scrollbar-color:var(--color-yellow-06);"
+      },
+      {
+        "class": "scrollbar-color:yellow-07",
+        "css": "scrollbar-color:var(--color-yellow-07);"
+      },
+      {
+        "class": "scrollbar-color:yellow-08",
+        "css": "scrollbar-color:var(--color-yellow-08);"
+      },
+      {
+        "class": "scrollbar-color:yellow-09",
+        "css": "scrollbar-color:var(--color-yellow-09);"
+      },
+      {
+        "class": "scrollbar-color:amber-10",
+        "css": "scrollbar-color:var(--color-amber-10);"
+      },
+      {
+        "class": "scrollbar-color:amber-11",
+        "css": "scrollbar-color:var(--color-amber-11);"
+      },
+      {
+        "class": "scrollbar-color:amber-12",
+        "css": "scrollbar-color:var(--color-amber-12);"
+      },
+      {
+        "class": "scrollbar-color:amber-01",
+        "css": "scrollbar-color:var(--color-amber-01);"
+      },
+      {
+        "class": "scrollbar-color:amber-02",
+        "css": "scrollbar-color:var(--color-amber-02);"
+      },
+      {
+        "class": "scrollbar-color:amber-03",
+        "css": "scrollbar-color:var(--color-amber-03);"
+      },
+      {
+        "class": "scrollbar-color:amber-04",
+        "css": "scrollbar-color:var(--color-amber-04);"
+      },
+      {
+        "class": "scrollbar-color:amber-05",
+        "css": "scrollbar-color:var(--color-amber-05);"
+      },
+      {
+        "class": "scrollbar-color:amber-06",
+        "css": "scrollbar-color:var(--color-amber-06);"
+      },
+      {
+        "class": "scrollbar-color:amber-07",
+        "css": "scrollbar-color:var(--color-amber-07);"
+      },
+      {
+        "class": "scrollbar-color:amber-08",
+        "css": "scrollbar-color:var(--color-amber-08);"
+      },
+      {
+        "class": "scrollbar-color:amber-09",
+        "css": "scrollbar-color:var(--color-amber-09);"
+      },
+      {
+        "class": "scrollbar-color:orange-10",
+        "css": "scrollbar-color:var(--color-orange-10);"
+      },
+      {
+        "class": "scrollbar-color:orange-11",
+        "css": "scrollbar-color:var(--color-orange-11);"
+      },
+      {
+        "class": "scrollbar-color:orange-12",
+        "css": "scrollbar-color:var(--color-orange-12);"
+      },
+      {
+        "class": "scrollbar-color:orange-01",
+        "css": "scrollbar-color:var(--color-orange-01);"
+      },
+      {
+        "class": "scrollbar-color:orange-02",
+        "css": "scrollbar-color:var(--color-orange-02);"
+      },
+      {
+        "class": "scrollbar-color:orange-03",
+        "css": "scrollbar-color:var(--color-orange-03);"
+      },
+      {
+        "class": "scrollbar-color:orange-04",
+        "css": "scrollbar-color:var(--color-orange-04);"
+      },
+      {
+        "class": "scrollbar-color:orange-05",
+        "css": "scrollbar-color:var(--color-orange-05);"
+      },
+      {
+        "class": "scrollbar-color:orange-06",
+        "css": "scrollbar-color:var(--color-orange-06);"
+      },
+      {
+        "class": "scrollbar-color:orange-07",
+        "css": "scrollbar-color:var(--color-orange-07);"
+      },
+      {
+        "class": "scrollbar-color:orange-08",
+        "css": "scrollbar-color:var(--color-orange-08);"
+      },
+      {
+        "class": "scrollbar-color:orange-09",
+        "css": "scrollbar-color:var(--color-orange-09);"
+      },
+      {
+        "class": "scrollbar-color:transparent",
+        "css": "scrollbar-color:transparent;"
+      },
+      {
+        "class": "scrollbar-color:current",
+        "css": "scrollbar-color:currentColor;"
+      },
+      {
+        "class": "scrollbar-color:black",
+        "css": "scrollbar-color:black;"
+      },
+      {
+        "class": "scrollbar-color:white",
+        "css": "scrollbar-color:white;"
+      }
+    ],
+    "scrollbar-gutter": [
+      {
+        "class": "scrollbar-gutter:auto",
+        "css": "scrollbar-gutter:auto;"
+      },
+      {
+        "class": "scrollbar-gutter:stable",
+        "css": "scrollbar-gutter:stable;"
+      },
+      {
+        "class": "scrollbar-gutter:both-edges",
+        "css": "scrollbar-gutter:stable both-edges;"
+      }
+    ],
+    "scroll-timeline-name": [
+      {
+        "class": "scroll-timeline-name:none",
+        "css": "scroll-timeline-name:none;"
+      },
+      {
+        "class": "scroll-timeline-name:--reveal",
+        "css": "scroll-timeline-name:--reveal;"
+      },
+      {
+        "class": "scroll-timeline-name:--page",
+        "css": "scroll-timeline-name:--page;"
+      }
+    ],
+    "scroll-timeline": [
+      {
+        "class": "scroll-timeline:none",
+        "css": "scroll-timeline:none;"
+      },
+      {
+        "class": "scroll-timeline:--reveal",
+        "css": "scroll-timeline:--reveal;"
+      },
+      {
+        "class": "scroll-timeline:[--reveal_block]",
+        "css": "scroll-timeline:var(--reveal block);"
+      },
+      {
+        "class": "scroll-timeline:[--reveal_inline]",
+        "css": "scroll-timeline:var(--reveal inline);"
+      }
+    ],
+    "view-timeline-name": [
+      {
+        "class": "view-timeline-name:none",
+        "css": "view-timeline-name:none;"
+      },
+      {
+        "class": "view-timeline-name:--reveal",
+        "css": "view-timeline-name:--reveal;"
+      },
+      {
+        "class": "view-timeline-name:--page",
+        "css": "view-timeline-name:--page;"
+      }
+    ],
+    "view-timeline": [
+      {
+        "class": "view-timeline:none",
+        "css": "view-timeline:none;"
+      },
+      {
+        "class": "view-timeline:--reveal",
+        "css": "view-timeline:--reveal;"
+      },
+      {
+        "class": "view-timeline:[--reveal_block]",
+        "css": "view-timeline:var(--reveal block);"
+      },
+      {
+        "class": "view-timeline:[--reveal_inline]",
+        "css": "view-timeline:var(--reveal inline);"
+      }
+    ],
+    "view-timeline-inset": [
+      {
+        "class": "view-timeline-inset:auto",
+        "css": "view-timeline-inset:auto;"
+      },
+      {
+        "class": "view-timeline-inset:0",
+        "css": "view-timeline-inset:0;"
+      },
+      {
+        "class": "view-timeline-inset:[10%]",
+        "css": "view-timeline-inset:10%;"
+      },
+      {
+        "class": "view-timeline-inset:[auto_20%]",
+        "css": "view-timeline-inset:auto 20%;"
+      }
+    ],
     "scrollbar-width": [
       {
         "class": "scrollbar-width:auto",
@@ -72074,6 +77810,24 @@
       {
         "class": "stroke-opacity:100",
         "css": "stroke-opacity:100%;"
+      }
+    ],
+    "stroke-miterlimit": [
+      {
+        "class": "stroke-miterlimit:1",
+        "css": "stroke-miterlimit:1;"
+      },
+      {
+        "class": "stroke-miterlimit:2",
+        "css": "stroke-miterlimit:2;"
+      },
+      {
+        "class": "stroke-miterlimit:4",
+        "css": "stroke-miterlimit:4;"
+      },
+      {
+        "class": "stroke-miterlimit:10",
+        "css": "stroke-miterlimit:10;"
       }
     ]
   },
