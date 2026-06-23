@@ -5930,6 +5930,10 @@
       {
         "class": "line-clamp:9",
         "css": "-webkit-line-clamp:9;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;"
+      },
+      {
+        "class": "text-truncate",
+        "css": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
       }
     ],
     "list-style-position": [
@@ -15266,6 +15270,50 @@
       {
         "class": "border-y-width:9",
         "css": "border-block-width:9px;border-block-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border",
+        "css": "border-width:1px;border-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-x",
+        "css": "border-inline-width:1px;border-inline-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-y",
+        "css": "border-block-width:1px;border-block-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-t",
+        "css": "border-top-width:1px;border-top-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-r",
+        "css": "border-right-width:1px;border-right-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-b",
+        "css": "border-bottom-width:1px;border-bottom-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-l",
+        "css": "border-left-width:1px;border-left-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-s",
+        "css": "border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-e",
+        "css": "border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-bs",
+        "css": "border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);"
+      },
+      {
+        "class": "border-be",
+        "css": "border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);"
       }
     ],
     "border-color": [
@@ -26554,6 +26602,10 @@
       {
         "class": "outline-width:9",
         "css": "outline-width:9px;outline-style:var(--T-outline-style, solid);"
+      },
+      {
+        "class": "outline",
+        "css": "outline-width:1px;outline-style:var(--T-outline-style, solid);"
       }
     ],
     "outline-style": [
@@ -30234,6 +30286,10 @@
       {
         "class": "ring-width:9",
         "css": "--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(9px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
+      },
+      {
+        "class": "ring",
+        "css": "--T-ring-shadow:0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff), 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
       }
     ],
     "inset-ring-width": [
@@ -30280,6 +30336,10 @@
       {
         "class": "inset-ring-width:9",
         "css": "--T-inset-ring-shadow:inset 0 0 0 9px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
+      },
+      {
+        "class": "inset-ring",
+        "css": "--T-inset-ring-shadow:inset 0 0 0 1px var(--T-inset-ring-color, currentColor);box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);"
       }
     ],
     "ring-offset": [
@@ -39840,6 +39900,10 @@
       {
         "class": "filter:unset",
         "css": "filter:unset;"
+      },
+      {
+        "class": "filter",
+        "css": "filter:var(--T-blur,) var(--T-brightness,) var(--T-contrast,) var(--T-grayscale,) var(--T-hue-rotate,) var(--T-invert,) var(--T-saturate,) var(--T-sepia,) var(--T-drop-shadow,);"
       }
     ],
     "backdrop-blur": [
@@ -40352,6 +40416,10 @@
       {
         "class": "backdrop-filter:unset",
         "css": "backdrop-filter:unset;"
+      },
+      {
+        "class": "backdrop-filter",
+        "css": "-webkit-backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);backdrop-filter:var(--T-backdrop-blur,) var(--T-backdrop-brightness,) var(--T-backdrop-contrast,) var(--T-backdrop-grayscale,) var(--T-backdrop-hue-rotate,) var(--T-backdrop-invert,) var(--T-backdrop-opacity,) var(--T-backdrop-saturate,) var(--T-backdrop-sepia,);"
       }
     ]
   },
