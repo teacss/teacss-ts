@@ -22,15 +22,15 @@ export const typography: Rule<Theme>[] = [
   [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
 
   // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
-  //   `list-style-image` uses its own `list-image:` abbrev. Set position / type / image via their explicit prefixes.
+  //   Set position / type / image via their explicit `list-style-*:` prefixes.
   // list-style-position — W3C `inside | outside`.
   ...makeStaticRules("list-style-position", constants.listStylePositionValues),
   [/^list-style-position:(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
   // list-style-type — W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
   ...makeStaticRules("list-style-type", constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
-  // list-style-image — full + `list-image:` abbrev. W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
-  [/^list-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-image:[]" }],
+  // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
+  [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:` (full) + `lsp:` (abbrev). W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.

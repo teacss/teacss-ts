@@ -47,4 +47,4 @@ export const ContentVisibility: Story = { name: "content-visibility", render: pr
 export const CounterIncrement: Story = { name: "counter-increment", render: propRender("typography", "counter-increment", CounterIncrementDemo) };
 export const CounterReset: Story = { name: "counter-reset", render: propRender("typography", "counter-reset", CounterResetDemo) };
 export const CounterSet: Story = { name: "counter-set", render: propRender("typography", "counter-set", CounterSetDemo) };
-export const ListImage: Story = { name: "list-image", render: propRender("typography", "list-image", ListImageDemo) };
+export const ListImage: Story = { name: "list-style-image", render: propRender("typography", "list-style-image", ListImageDemo) };

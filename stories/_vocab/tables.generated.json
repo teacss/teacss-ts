@@ -6348,13 +6348,13 @@
         "css": "counter-set:none;"
       }
     ],
-    "list-image": [
+    "list-style-image": [
       {
-        "class": "list-image:[url(checkmark.png)]",
+        "class": "list-style-image:[url(checkmark.png)]",
         "css": "list-style-image:url(checkmark.png);"
       },
       {
-        "class": "list-image:none",
+        "class": "list-style-image:none",
         "css": "list-style-image:none;"
       }
     ]

@@ -184,9 +184,9 @@ export function CounterSetDemo() {
 
 export function ListImageDemo() {
   return (
-    <DemoCanvas title="list-image" intro="Sets list-style-image — an image marker for list items. `none` clears it; a real image is supplied via an arbitrary bracket value (an image URL), omitted here so no asset is bundled.">
-      <DemoSection label="list-image:none" note="No image marker (the default); a custom marker takes an arbitrary image-URL value.">
-        <ul className="list-image:none" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+    <DemoCanvas title="list-style-image" intro="Sets list-style-image — an image marker for list items. `none` clears it; a real image is supplied via an arbitrary bracket value (an image URL), omitted here so no asset is bundled.">
+      <DemoSection label="list-style-image:none" note="No image marker (the default); a custom marker takes an arbitrary image-URL value.">
+        <ul className="list-style-image:none" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
           <li>item one</li>
           <li>item two</li>
         </ul>

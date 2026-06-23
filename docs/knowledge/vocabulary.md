@@ -582,7 +582,7 @@
 | `list-style-position:inside` / `outside` | `list-style-position: <值>` | W3C `inside \| outside` |
 | `list-style-position:[…]` / `$x` / 全局 | `list-style-position: <值>` | 任意值/css-var/全局兜底 |
 
-> 无 `list-style:` 缩写(v00.01:取消按值分派的重载前缀);position 用 `list-style-position:`、type 用 `list-style-type:`、image 用 `list-image:`。
+> 无 `list-style:` 缩写(v00.01:取消按值分派的重载前缀);三个子属性各用完整前缀:position 用 `list-style-position:`、type 用 `list-style-type:`、image 用 `list-style-image:`(`[url(…)]` / `$var` / `none` / 全局)。
 
 ### `list-style-type:` → `list-style-type`
 
