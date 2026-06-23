@@ -24,11 +24,12 @@ export function propRender(category: string, property: string, Demo?: ComponentT
   return () => {
     if (!Demo) return <VocabTable rows={rows} />;
     return (
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "flex-start" }}>
-        <div style={{ flex: "1 1 320px", minWidth: 280 }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 28, alignItems: "flex-start" }}>
+        {/* Demo is a fixed width; the class list takes the rest and flows into columns. */}
+        <div style={{ flex: "0 0 360px", maxWidth: "100%" }}>
           <Demo />
         </div>
-        <div style={{ flex: "1.4 1 420px", minWidth: 320 }}>
+        <div style={{ flex: "1 1 360px", minWidth: 0 }}>
           <VocabTable rows={rows} />
         </div>
       </div>
