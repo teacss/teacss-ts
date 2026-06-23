@@ -17,15 +17,13 @@ function declarations(css: string): string[] {
 }
 
 /**
- * Pretty-print a gallery row's emitted CSS into a readable, copy-pasteable rule.
- *
- * Single-declaration utilities stay compact on one line; multi-declaration ones
- * (shadows, gradients, masks…) expand to an indented `selector { … }` block.
+ * Pretty-print a gallery row's emitted CSS into a readable, copy-pasteable rule:
+ * the selector on its own line, each declaration indented on its own line, and
+ * the closing brace on its own line — for every rule, single- or multi-line.
  */
 export function formatCss(cls: string, css: string): string {
   const decls = declarations(css).map((decl) => `${decl};`);
   const selector = toSelector(cls);
-  if (decls.length <= 1) return `${selector} { ${decls.join("")} }`;
   const body = decls.map((decl) => `  ${decl}`).join("\n");
   return `${selector} {\n${body}\n}`;
 }
