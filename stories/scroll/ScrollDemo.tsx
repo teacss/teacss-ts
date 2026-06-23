@@ -129,3 +129,97 @@ export function ScrollbarGutterDemo() {
     </DemoCanvas>
   );
 }
+
+// Scroll/view-timeline properties and snap-stop wire up scroll-driven
+// animations. They have no static visual effect on their own — the class just
+// sets the property; the note explains what it does.
+
+export function ScrollSnapStopDemo() {
+  return (
+    <DemoCanvas title="scroll-snap-stop" intro="Forces the scroll to stop at every snap point instead of skipping past them.">
+      <DemoSection label="snap-stop:always" note="With snap-stop:always a fast fling can't skip a snap point — scrolling stops at each one.">
+        <div className="snap-type:x-mandatory" style={scroller}>
+          {["one", "two", "three", "four", "five"].map((t) => (
+            <div key={t} className="snap-align:start snap-stop:always" style={card}>{t}</div>
+          ))}
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollTimelineAxisDemo() {
+  return (
+    <DemoCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks.">
+      <DemoSection label="scroll-timeline-axis:inline" note="Sets the axis (inline = horizontal) for a scroll-timeline on this scroll container. No static visual change.">
+        <div className="scroll-timeline-axis:inline" style={{ ...box, height: 60, overflowX: "auto" }}>
+          <div style={{ width: 600 }}>scroll-timeline tracks the inline axis</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTimelineAxisDemo() {
+  return (
+    <DemoCanvas title="view-timeline-axis" intro="Picks which scroll axis a named view-timeline tracks as the element enters the viewport.">
+      <DemoSection label="view-timeline-axis:block" note="Sets the axis (block = vertical) for a view-timeline on this element. No static visual change.">
+        <div className="view-timeline-axis:block" style={box}>view-timeline tracks the block axis</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollTimelineNameDemo() {
+  return (
+    <DemoCanvas title="scroll-timeline-name" intro="Names a scroll-progress timeline that animations can reference by name.">
+      <DemoSection label="scroll-timeline-name:--reveal" note="Declares a named scroll-timeline (--reveal) other elements can drive animations from. No static visual change.">
+        <div className="scroll-timeline-name:--reveal" style={{ ...box, height: 60, overflowY: "auto" }}>
+          <div style={{ height: 200 }}>names a --reveal scroll-timeline</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollTimelineDemo() {
+  return (
+    <DemoCanvas title="scroll-timeline" intro="Shorthand that names a scroll-timeline and sets its axis at once.">
+      <DemoSection label="scroll-timeline:[--reveal_inline]" note="Shorthand: names the --reveal timeline and sets its inline axis together. No static visual change.">
+        <div className="scroll-timeline:[--reveal_inline]" style={{ ...box, height: 60, overflowX: "auto" }}>
+          <div style={{ width: 600 }}>scroll-timeline shorthand</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTimelineNameDemo() {
+  return (
+    <DemoCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport.">
+      <DemoSection label="view-timeline-name:--reveal" note="Declares a named view-timeline (--reveal) animations can reference. No static visual change.">
+        <div className="view-timeline-name:--reveal" style={box}>names a --reveal view-timeline</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTimelineDemo() {
+  return (
+    <DemoCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once.">
+      <DemoSection label="view-timeline:[--reveal_block]" note="Shorthand: names the --reveal view-timeline and sets its block axis together. No static visual change.">
+        <div className="view-timeline:[--reveal_block]" style={box}>view-timeline shorthand</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTimelineInsetDemo() {
+  return (
+    <DemoCanvas title="view-timeline-inset" intro="Insets the view-timeline's scrollport so the element's range starts/ends short of the edges.">
+      <DemoSection label="view-timeline-inset:[10%]" note="Insets the view-timeline's active range by 10% from each edge. No static visual change.">
+        <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>view-timeline inset by 10%</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

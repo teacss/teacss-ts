@@ -5,6 +5,8 @@ import {
   BgFromPositionDemo,
   BgLinearToDemo,
   BgRadialAtDemo,
+  BgToPositionDemo,
+  BgViaPositionDemo,
   GradientDemo,
   GradientStopsDemo,
 } from "./BackgroundGradientsDemo";
@@ -22,5 +24,5 @@ export const BgLinearTo: Story = { name: "bg-linear-to", render: propRender("bac
 export const BgRadialAt: Story = { name: "bg-radial-at", render: propRender("background-gradients", "bg-radial-at", BgRadialAtDemo) };
 export const BgConicAt: Story = { name: "bg-conic-at", render: propRender("background-gradients", "bg-conic-at", BgConicAtDemo) };
 export const BgFromPosition: Story = { name: "bg-from-position", render: propRender("background-gradients", "bg-from-position", BgFromPositionDemo) };
-export const BgViaPosition: Story = { name: "bg-via-position", render: propRender("background-gradients", "bg-via-position") };
-export const BgToPosition: Story = { name: "bg-to-position", render: propRender("background-gradients", "bg-to-position") };
+export const BgViaPosition: Story = { name: "bg-via-position", render: propRender("background-gradients", "bg-via-position", BgViaPositionDemo) };
+export const BgToPosition: Story = { name: "bg-to-position", render: propRender("background-gradients", "bg-to-position", BgToPositionDemo) };

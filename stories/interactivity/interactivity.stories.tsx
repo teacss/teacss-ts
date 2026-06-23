@@ -9,8 +9,10 @@ import {
   CursorDemo,
   FieldSizingDemo,
   PointerEventsDemo,
+  PrintColorAdjustDemo,
   ResizeDemo,
   TouchActionDemo,
+  UserDragDemo,
   UserSelectDemo,
 } from "./InteractivityDemo";
 
@@ -29,8 +31,8 @@ export const PointerEvents: Story = { name: "pointer-events", render: propRender
 export const Resize: Story = { name: "resize", render: propRender("interactivity", "resize", ResizeDemo) };
 export const TouchAction: Story = { name: "touch-action", render: propRender("interactivity", "touch-action", TouchActionDemo) };
 export const UserSelect: Story = { name: "user-select", render: propRender("interactivity", "user-select", UserSelectDemo) };
-export const UserDrag: Story = { name: "user-drag", render: propRender("interactivity", "user-drag") };
+export const UserDrag: Story = { name: "user-drag", render: propRender("interactivity", "user-drag", UserDragDemo) };
 export const CaretShape: Story = { name: "caret-shape", render: propRender("interactivity", "caret-shape", CaretShapeDemo) };
-export const PrintColorAdjust: Story = { name: "print-color-adjust", render: propRender("interactivity", "print-color-adjust") };
+export const PrintColorAdjust: Story = { name: "print-color-adjust", render: propRender("interactivity", "print-color-adjust", PrintColorAdjustDemo) };
 export const AccentColor: Story = { name: "accent-color", render: propRender("interactivity", "accent-color", AccentColorDemo) };
 export const CaretColor: Story = { name: "caret-color", render: propRender("interactivity", "caret-color", CaretColorDemo) };

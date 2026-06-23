@@ -94,3 +94,63 @@ export function AnimationFillModeDemo() {
     </DemoCanvas>
   );
 }
+
+export function AnimationTimingFunctionDemo() {
+  return (
+    <DemoCanvas title="animation-timing-function" intro="animation-timing-function shapes the easing curve between keyframes.">
+      <DemoSection label="animate:bounce animation-timing:linear animation-duration:2s" note="Forces a constant linear pace instead of the named animation's default easing.">
+        <div style={stage}><div className="animate:bounce animation-timing:linear animation-duration:2s" style={box} /></div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function AnimationCompositionDemo() {
+  return (
+    <DemoCanvas title="animation-composition" intro="animation-composition controls how an animated value combines with the element's underlying value.">
+      <DemoSection label="animate:spin animation-composition:add" note="add composites the animation onto the base value instead of replacing it. No standalone visual change here.">
+        <div style={stage}><div className="animate:spin animation-composition:add" style={box} /></div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function AnimationTimelineDemo() {
+  return (
+    <DemoCanvas title="animation-timeline" intro="animation-timeline drives an animation off scroll or view progress instead of time.">
+      <DemoSection label="animate:fade-in animation-timeline:[scroll()]" note="Ties the animation to the nearest scroller's progress rather than a clock. No time-based playback here.">
+        <div style={stage}><div className="animate:fade-in animation-timeline:[scroll()]" style={box} /></div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function AnimationRangeDemo() {
+  return (
+    <DemoCanvas title="animation-range" intro="animation-range sets the start and end of a scroll/view-driven animation in one shorthand.">
+      <DemoSection label="animate:fade-in animation-range:[entry]" note="Maps the animation to the element's entry phase of a view-timeline. No effect without a scroll/view timeline.">
+        <div style={stage}><div className="animate:fade-in animation-range:[entry]" style={box} /></div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function AnimationRangeStartDemo() {
+  return (
+    <DemoCanvas title="animation-range-start" intro="animation-range-start sets only the start of a scroll/view-driven animation's range.">
+      <DemoSection label="animate:fade-in animation-range-start:[entry]" note="Sets where the animation begins along its timeline. No effect without a scroll/view timeline.">
+        <div style={stage}><div className="animate:fade-in animation-range-start:[entry]" style={box} /></div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function AnimationRangeEndDemo() {
+  return (
+    <DemoCanvas title="animation-range-end" intro="animation-range-end sets only the end of a scroll/view-driven animation's range.">
+      <DemoSection label="animate:fade-in animation-range-end:[exit]" note="Sets where the animation finishes along its timeline. No effect without a scroll/view timeline.">
+        <div style={stage}><div className="animate:fade-in animation-range-end:[exit]" style={box} /></div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

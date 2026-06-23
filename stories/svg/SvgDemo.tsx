@@ -123,6 +123,30 @@ export function FillRuleDemo() {
   );
 }
 
+export function StrokeWidthDemo() {
+  return (
+    <DemoCanvas title="stroke-width" intro="Sets the thickness of a shape's stroke.">
+      <DemoSection label="stroke-color:violet-06 stroke-width:4 fill-color:transparent" note="A thicker stroke outlines the shape.">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <circle className="stroke-color:violet-06 stroke-width:4 fill-color:transparent" cx="40" cy="40" r="30" />
+        </svg>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ClipRuleDemo() {
+  return (
+    <DemoCanvas title="clip-rule" intro="Decides which overlapping regions of a clip path are kept.">
+      <DemoSection label="fill-color:cyan-06 clip-rule:evenodd" note="Even-odd rule carves a hole out of the overlapping region.">
+        <svg width="80" height="80" viewBox="0 0 80 80">
+          <path className="fill-color:cyan-06 clip-rule:evenodd" d="M40 8 L72 64 L8 64 Z M40 32 L56 56 L24 56 Z" />
+        </svg>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function PaintOrderDemo() {
   return (
     <DemoCanvas title="paint-order" intro="Controls the order fill, stroke, and markers are painted in.">

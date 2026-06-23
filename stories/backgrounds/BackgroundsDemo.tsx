@@ -83,6 +83,28 @@ export function BackgroundOriginDemo() {
   );
 }
 
+export function BackgroundImageDemo() {
+  return (
+    <DemoCanvas title="background-image" intro="Sets the background image layer — here an arbitrary CSS gradient value.">
+      <DemoSection label="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" note="An arbitrary linear-gradient supplied as the background image.">
+        <div className="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" style={swatch}>bg-image</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackgroundAttachmentDemo() {
+  return (
+    <DemoCanvas title="background-attachment" intro="Controls whether the background scrolls with the element or stays fixed to the viewport.">
+      <DemoSection label="bg-attach:local" note="local pins the background to the scrolled content, so it scrolls with the inner text. Scroll the box.">
+        <div className="bg-attach:local bg-repeat:no-repeat" style={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }}>
+          <div style={{ height: 240, padding: 8 }}>scroll me — the gradient scrolls with the content</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function BackgroundBlendModeDemo() {
   return (
     <DemoCanvas title="background-blend-mode" intro="Blends background layers with the background color.">

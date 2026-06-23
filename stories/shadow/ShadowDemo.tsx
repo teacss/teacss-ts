@@ -100,3 +100,43 @@ export function ShadowColorDemo() {
     </DemoCanvas>
   );
 }
+
+export function InsetShadowColorDemo() {
+  return (
+    <DemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer.">
+      <DemoSection label="inset-shadow:3x inset-shadow-color:violet-06" note="A tinted inset shadow cast inward.">
+        <div className="inset-shadow:3x inset-shadow-color:violet-06" style={{ ...box, background: "#f4f4f5" }}>inset tint</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextShadowColorDemo() {
+  return (
+    <DemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs.">
+      <DemoSection label="text-shadow:4x text-shadow-color:pink-06" note="A tinted shadow behind the text glyphs.">
+        <div className="text-shadow:4x text-shadow-color:pink-06" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>glow</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function InsetRingColorDemo() {
+  return (
+    <DemoCanvas title="inset-ring-color" intro="inset-ring-color tints the inset-ring layer drawn inside the edge.">
+      <DemoSection label="inset-ring-width:3 inset-ring-color:violet-06" note="A tinted ring drawn inside the box edge.">
+        <div className="inset-ring-width:3 inset-ring-color:violet-06" style={ringBox}>inset ring</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function RingOffsetColorDemo() {
+  return (
+    <DemoCanvas title="ring-offset-color" intro="ring-offset-color fills the offset gap between the box and its ring.">
+      <DemoSection label="ring-width:2 ring-color:emerald-06 ring-offset:3 ring-offset-color:amber-05" note="The offset gap is filled with the offset color.">
+        <div className="ring-width:2 ring-color:emerald-06 ring-offset:3 ring-offset-color:amber-05" style={{ ...ringBox, margin: 10 }}>offset color</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

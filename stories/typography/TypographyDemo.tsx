@@ -85,6 +85,116 @@ export function ListStyleTypeDemo() {
   );
 }
 
+export function ListStylePositionDemo() {
+  return (
+    <DemoCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box.">
+      <DemoSection label="list-style-position:inside" note="Pulls the marker inside the content flow.">
+        <ul className="list-style-position:inside" style={{ ...frame, margin: 0 }}>
+          <li>inside marker one</li>
+          <li>inside marker two</li>
+        </ul>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function WordBreakDemo() {
+  return (
+    <DemoCanvas title="word-break" intro="Controls where lines may break inside words.">
+      <DemoSection label="word-break:break-all" note="Breaks anywhere, even mid-word, to fit a narrow box.">
+        <p className="word-break:break-all" style={{ ...frame, margin: 0, width: 120 }}>
+          supercalifragilisticexpialidocious
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OverflowWrapDemo() {
+  return (
+    <DemoCanvas title="overflow-wrap" intro="Lets long words break to avoid overflowing the box.">
+      <DemoSection label="overflow-wrap:break-word" note="Breaks an over-long word only when it would otherwise overflow.">
+        <p className="overflow-wrap:break-word" style={{ ...frame, margin: 0, width: 120 }}>
+          supercalifragilisticexpialidocious
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContentDemo() {
+  return (
+    <DemoCanvas title="content" intro="Sets generated content; takes effect on pseudo-elements such as ::before and ::after.">
+      <DemoSection label="content:open-quote" note="Generates an opening quotation mark on the matching pseudo-element (no visible change on a plain block).">
+        <p className="content:open-quote" style={{ ...frame, margin: 0 }}>generated content value</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TabSizeDemo() {
+  return (
+    <DemoCanvas title="tab-size" intro="Sets how many spaces a tab character occupies in preformatted text.">
+      <DemoSection label="tab-size:4" note="Renders each tab as four character widths.">
+        <pre className="tab-size:4" style={{ ...frame, margin: 0 }}>{"name\tvalue\nfoo\tbar"}</pre>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContentVisibilityDemo() {
+  return (
+    <DemoCanvas title="content-visibility" intro="Lets the browser skip rendering off-screen content until it is needed.">
+      <DemoSection label="content-vis:auto" note="Defers rendering of off-screen content for performance; no visible change here.">
+        <div className="content-vis:auto" style={frame}>deferred-render region</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function CounterIncrementDemo() {
+  return (
+    <DemoCanvas title="counter-increment" intro="Advances a named CSS counter, typically used with generated content.">
+      <DemoSection label="counter-increment:[section]" note="Increments the 'section' counter; surfaces through a counter()-based marker.">
+        <div className="counter-increment:[section]" style={frame}>increments section counter</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function CounterResetDemo() {
+  return (
+    <DemoCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element.">
+      <DemoSection label="counter-reset:[section]" note="Initializes the 'section' counter to zero for descendants.">
+        <div className="counter-reset:[section]" style={frame}>resets section counter</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function CounterSetDemo() {
+  return (
+    <DemoCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating nesting scope.">
+      <DemoSection label="counter-set:[section]" note="Sets the 'section' counter to a fixed value.">
+        <div className="counter-set:[section]" style={frame}>sets section counter</div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ListImageDemo() {
+  return (
+    <DemoCanvas title="list-image" intro="Sets list-style-image — an image marker for list items. `none` clears it; a real image is supplied via an arbitrary bracket value (an image URL), omitted here so no asset is bundled.">
+      <DemoSection label="list-image:none" note="No image marker (the default); a custom marker takes an arbitrary image-URL value.">
+        <ul className="list-image:none" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>item one</li>
+          <li>item two</li>
+        </ul>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function VerticalAlignDemo() {
   return (
     <DemoCanvas title="vertical-align" intro="Aligns inline content against the line box.">

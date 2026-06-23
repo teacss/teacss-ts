@@ -115,3 +115,117 @@ export function BackdropFilterDemo() {
     </DemoCanvas>
   );
 }
+
+// Each backdrop-* utility is one sub-filter of backdrop-filter — it acts on
+// whatever sits behind the panel. The patterned background gives it something
+// to act on; the panel floats over it via position:absolute.
+const backdropStage = { position: "relative", width: 220, height: 80, background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px)" } as const;
+const backdropPanel = { position: "absolute", inset: 16, display: "grid", placeItems: "center", color: "#fff" } as const;
+
+export function BackdropBlurDemo() {
+  return (
+    <DemoCanvas title="backdrop-blur" intro="Blurs the content behind the panel.">
+      <DemoSection label="backdrop-blur:2x" note="Gaussian-blurs whatever sits behind the panel.">
+        <div style={backdropStage}>
+          <div className="backdrop-blur:2x" style={backdropPanel}>blur</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropBrightnessDemo() {
+  return (
+    <DemoCanvas title="backdrop-brightness" intro="Scales the brightness of the content behind the panel.">
+      <DemoSection label="backdrop-brightness:50" note="Darkens the backdrop to 50% brightness.">
+        <div style={backdropStage}>
+          <div className="backdrop-brightness:50" style={backdropPanel}>bright</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropContrastDemo() {
+  return (
+    <DemoCanvas title="backdrop-contrast" intro="Scales the contrast of the content behind the panel.">
+      <DemoSection label="backdrop-contrast:50" note="Lowers the backdrop's contrast to 50%.">
+        <div style={backdropStage}>
+          <div className="backdrop-contrast:50" style={backdropPanel}>contrast</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropGrayscaleDemo() {
+  return (
+    <DemoCanvas title="backdrop-grayscale" intro="Desaturates the content behind the panel toward gray.">
+      <DemoSection label="backdrop-grayscale:100" note="Removes all color from the backdrop.">
+        <div style={backdropStage}>
+          <div className="backdrop-grayscale:100" style={backdropPanel}>gray</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropHueRotateDemo() {
+  return (
+    <DemoCanvas title="backdrop-hue-rotate" intro="Rotates the hues of the content behind the panel.">
+      <DemoSection label="backdrop-hue-rotate:90" note="Rotates the backdrop's hues by 90 degrees.">
+        <div style={backdropStage}>
+          <div className="backdrop-hue-rotate:90" style={backdropPanel}>hue</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropInvertDemo() {
+  return (
+    <DemoCanvas title="backdrop-invert" intro="Inverts the color channels of the content behind the panel.">
+      <DemoSection label="backdrop-invert:100" note="Inverts every channel of the backdrop.">
+        <div style={backdropStage}>
+          <div className="backdrop-invert:100" style={backdropPanel}>invert</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropOpacityDemo() {
+  return (
+    <DemoCanvas title="backdrop-opacity" intro="Fades the strength of the backdrop filter.">
+      <DemoSection label="backdrop-blur:2x backdrop-opacity:50" note="Applies the backdrop blur at 50% strength.">
+        <div style={backdropStage}>
+          <div className="backdrop-blur:2x backdrop-opacity:50" style={backdropPanel}>opacity</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropSaturateDemo() {
+  return (
+    <DemoCanvas title="backdrop-saturate" intro="Scales the color saturation of the content behind the panel.">
+      <DemoSection label="backdrop-saturate:50" note="Halves the backdrop's color saturation.">
+        <div style={backdropStage}>
+          <div className="backdrop-saturate:50" style={backdropPanel}>saturate</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackdropSepiaDemo() {
+  return (
+    <DemoCanvas title="backdrop-sepia" intro="Applies a warm sepia tone to the content behind the panel.">
+      <DemoSection label="backdrop-sepia:100" note="Gives the backdrop a warm sepia tone.">
+        <div style={backdropStage}>
+          <div className="backdrop-sepia:100" style={backdropPanel}>sepia</div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
