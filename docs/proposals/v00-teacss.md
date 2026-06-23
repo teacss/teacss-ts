@@ -268,13 +268,15 @@ rules: [
 **命名策略:curated「最清晰好记者胜」**(逐属性挑最清晰、最可预测的那个,删另一个;不机械取最长):
 
 - **删晦涩截断、留全称**:`line-h`→`line-height:`、`lsp`→`letter-spacing:`、`fwt`→`font-weight:`、`justify-c`→`justify-content:`、`align-i`→`align-items:`、`bsp`→`border-spacing:` …
-- **清晰短名可作规范名、删较长同义名**:`vis`(visibility)、`z`(z-index)、`d`(display)、`iso`(isolation)、`mix-blend`(mix-blend-mode)、`list-image`(list-style-image)、`overscroll`(overscroll-behavior)、`snap-*`(scroll-snap-*)、`backface-vis`、`content-vis`、`animation-fill`/`-play`/`-timing`/`-iteration` …
+- **清晰短名可作规范名、删较长同义名**:`vis`(visibility)、`z`(z-index)、`d`(display)、`iso`(isolation)、`mix-blend`(mix-blend-mode)、`list-image`(list-style-image)、`snap-*`(scroll-snap-*)、`backface-vis`、`content-vis`、`animation-fill`/`-play`/`-timing`/`-iteration` …
 - **取中间名**(比真实全称短、比裸名明确):`transition-timing`(← transition-timing-function)、`animation-iteration`(← animation-iteration-count)、`box-decoration`(← box-decoration-break)。
 - **颜色族统一 `-color` 后缀**(连 SVG paint):`accent-color` / `caret-color` / `fill-color` / `stroke-color`,与 `text-color:` / `bg-color:` / `fill-opacity:` 一致。
 - **font 半名规范化到真实 CSS 名**:`font-variant-numeric:`、`font-feature-settings:`。
-- **归属判据**:去掉家族前缀后裸短名是否仍独特?泛词(`grow`/`duration`/`auto-columns`)留家族全称(`flex-grow`/`transition-duration`/`grid-auto-columns`);仍独特的(`snap`/`overscroll`)可留短。
+- **归属判据**:去掉家族前缀后裸短名是否仍独特?泛词(`grow`/`duration`/`auto-columns`)留家族全称(`flex-grow`/`transition-duration`/`grid-auto-columns`);仍独特的(如 `snap`)可留短。
 
-**保留**:单一形态、本就无并存别名的短前缀(`p`/`m`/`w`/`h`/`gap`/`size`/`inset`/`order` …)作为该属性的唯一规范名保留,不改全称。完整逐对清单见 `vocabulary.md`。
+**保留**:单一形态、本就无并存别名的短前缀(`p`/`m`/`w`/`h`/`gap`/`square`/`inset`/`order` …)作为该属性的唯一规范名保留,不改全称。完整逐对清单见 `vocabulary.md`。
+
+**v00.03 微调(已实现)**:复盘后把三处短名改得更明确——① `overscroll`/`-x`/`-y` → 全称 `overscroll-behavior`/`-x`/`-y`;② 语义重命名 `size`/`min-size`/`max-size` → `square`/`min-square`/`max-square`(设的是等宽高的正方形);③ `border-image-repeat` → `border-repeat`(对齐 `bg-repeat`/`mask-repeat` 的 `-repeat` 族,属性仍是 border-image-repeat)。旧前缀一律不再产出。
 
 ## 层级与覆盖
 
@@ -352,13 +354,13 @@ defineRecipe({
   name: 'button',
   part: {                                  // 部件 → 基础样式的映射;key 即 part
     root: 'inline-flex align-items:center justify-content:center gap:2 rounded:md',
-    icon: 'flex-shrink:0 size:4',
+    icon: 'flex-shrink:0 square:4',
     label: 'truncate',
   },
   variant: {                               // 对象映射 → 单数
     size: {                                // 跨多 part → 对象
-      sm: { root: 'h:8 px:3 font-size:sm', icon: 'size:3' },
-      md: { root: 'h:10 px:4 font-size:base', icon: 'size:4' },
+      sm: { root: 'h:8 px:3 font-size:sm', icon: 'square:3' },
+      md: { root: 'h:10 px:4 font-size:base', icon: 'square:4' },
     },
     tone: {                                // 只动 root → 字符串(= { root })
       primary: 'bg-color:blue-06 text-color:white bg-color:blue-07@hover',
