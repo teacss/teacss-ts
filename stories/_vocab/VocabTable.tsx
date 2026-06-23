@@ -3,6 +3,7 @@
 // the way and revealed in a popover on hover, so the default view stays a clean,
 // dense, scannable index. Mounted beside each rules/<category> demo.
 
+import type { CSSProperties } from "react";
 import { formatCss } from "./formatCss";
 
 export type VocabRow = { class: string; css: string };
@@ -21,9 +22,28 @@ const styles = `
 .vt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 0 4px; font-family: ${mono}; }
 .vt-chip { position: relative; padding: 3px 7px; border-radius: 5px; font-size: 12px; line-height: 1.65; color: color-mix(in oklab, currentColor 72%, transparent); cursor: default; overflow-wrap: anywhere; transition: color .1s ease, background .1s ease; }
 .vt-chip:hover { color: ${accent}; background: color-mix(in oklab, ${accent} 9%, transparent); }
-.vt-pop { position: absolute; left: 0; top: calc(100% + 2px); z-index: 10; display: none; width: max-content; max-width: min(560px, 80vw); white-space: pre-wrap; line-height: 1.55; font-size: 12.5px; color: var(--color-foreground); background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 14%, transparent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in oklab, currentColor 22%, transparent); }
+/* Fallback (no CSS anchor positioning, e.g. Firefox): a plain chip-relative
+   popover below the class. */
+.vt-pop { position: absolute; left: 0; top: calc(100% + 2px); z-index: 10; display: none; width: max-content; max-width: min(440px, calc(100vw - 24px)); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: 12.5px; color: var(--color-foreground); background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 14%, transparent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in oklab, currentColor 22%, transparent); }
+/* Last-resort fallbacks: pin to the viewport's right edge (below, then above) so
+   a popover wider than the room on either side of its chip — which can't be
+   solved by flipping — still fits on screen at narrow viewports. */
+@position-try --vt-shift { left: auto; right: 12px; top: calc(anchor(bottom) + 2px); bottom: auto; }
+@position-try --vt-shift-up { left: auto; right: 12px; bottom: calc(anchor(top) + 2px); top: auto; }
+/* With anchor positioning: pin to the chip but make the containing block the
+   viewport (position: fixed) so position-try can flip the popover left/above
+   when it would leave the viewport — it never forces a horizontal scrollbar. */
+@supports (anchor-name: --x) {
+  .vt-pop { position: fixed; left: anchor(left); right: auto; top: calc(anchor(bottom) + 2px); bottom: auto; position-try-fallbacks: flip-inline, flip-block, flip-inline flip-block, --vt-shift, --vt-shift-up; }
+}
 .vt-chip:hover .vt-pop { display: block; }
 `;
+
+// anchor-name / position-anchor aren't in React's CSSProperties type yet. Each
+// chip gets a unique anchor name so its popover anchors to it (not to the last
+// chip on the page) and position-try can flip it to stay in the viewport.
+const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
+const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
 
 export function VocabTable({ rows }: { rows: VocabRow[] }) {
   return (
@@ -34,14 +54,17 @@ export function VocabTable({ rows }: { rows: VocabRow[] }) {
         <p className="vt-hint">hover a class for its emitted CSS</p>
       </div>
       <div className="vt-grid">
-        {rows.map((r) => (
-          <div className="vt-chip" key={r.class}>
-            <code>{r.class}</code>
-            <div className="vt-pop">
-              <code>{formatCss(r.class, r.css)}</code>
+        {rows.map((r, i) => {
+          const a = `--vt-c${i}`;
+          return (
+            <div className="vt-chip" key={r.class} style={anchorName(a)}>
+              <code>{r.class}</code>
+              <div className="vt-pop" style={positionAnchor(a)}>
+                <code>{formatCss(r.class, r.css)}</code>
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
