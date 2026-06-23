@@ -2,9 +2,11 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const box = { width: 120, height: 56, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
 
-export function EffectsDemo() {
+// Per-property demos: each renders above its property's reference table.
+
+export function OpacityDemo() {
   return (
-    <DemoCanvas title="Effects" intro="opacity levels and mix-blend-mode utilities, plus opacity combined with palette color.">
+    <DemoCanvas title="opacity" intro="Opacity levels, including opacity combined with a palette background.">
       <DemoSection label="opacity:25" note="25% opacity.">
         <div className="opacity:25" style={box}>opacity:25</div>
       </DemoSection>
@@ -20,7 +22,13 @@ export function EffectsDemo() {
       <DemoSection label="opacity:50 bg-color:emerald-06" note="Opacity combined with a palette background.">
         <div className="opacity:50 bg-color:emerald-06" style={{ ...box, background: undefined }}>combo</div>
       </DemoSection>
+    </DemoCanvas>
+  );
+}
 
+export function MixBlendModeDemo() {
+  return (
+    <DemoCanvas title="mix-blend-mode" intro="Blends an element with whatever sits behind it.">
       <DemoSection label="mix-blend:multiply" note="Multiplies overlapping layers with the backdrop.">
         <div style={{ position: "relative", width: 160, height: 80 }}>
           <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />

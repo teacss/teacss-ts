@@ -3,10 +3,12 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff", padding: 12, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } as const;
 const chip = { padding: "8px 12px", borderRadius: 6, color: "#fff" } as const;
 
+// Per-property demo: renders above the property's reference table.
+
 export function VariableDemo() {
   return (
     <DemoCanvas
-      title="Variables"
+      title="variable"
       intro="$name:value defines a CSS custom property on the element; a value-side $name references it. Define on a parent, then consume on the children."
     >
       <DemoSection label="$brand:#7c3aed  +  bg-color:$brand / text-color:$brand" note="Definition on the parent; color references on the children.">

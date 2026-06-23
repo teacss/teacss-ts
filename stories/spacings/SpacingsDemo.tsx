@@ -3,9 +3,11 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const frame = { outline: "1px dashed #a1a1aa", background: "#faf5ff" } as const;
 const inner = { background: "#7c3aed", color: "#fff", padding: "4px 8px", borderRadius: 4 } as const;
 
-export function SpacingsDemo() {
+// Per-property demos: each renders above its property's reference table.
+
+export function PaddingDemo() {
   return (
-    <DemoCanvas title="Spacings" intro="Core padding, margin, negative margin, logical-direction, and space-between utilities — the everyday spacing scale (p:N, m:N) plus directional and axis variants.">
+    <DemoCanvas title="padding" intro="All-sides, axis (x/y), single-edge, and logical-direction padding on the spacing scale.">
       <DemoSection label="p:4" note="Padding on all sides.">
         <div className="p:4" style={frame}>
           <span style={inner}>padded</span>
@@ -30,6 +32,18 @@ export function SpacingsDemo() {
         </div>
       </DemoSection>
 
+      <DemoSection label="ps:8" note="Logical-direction padding — inline-start (left in LTR, right in RTL).">
+        <div className="ps:8" style={frame}>
+          <span style={inner}>ps</span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MarginDemo() {
+  return (
+    <DemoCanvas title="margin" intro="All-sides, axis, and negative margin (the minus is written on the value side).">
       <DemoSection label="m:4" note="Margin on all sides (shown via the outlined frame's offset).">
         <div style={frame}>
           <div className="m:4" style={inner}>margin</div>
@@ -47,13 +61,13 @@ export function SpacingsDemo() {
           <div className="m:-4" style={inner}>pulled up</div>
         </div>
       </DemoSection>
+    </DemoCanvas>
+  );
+}
 
-      <DemoSection label="ps:8" note="Logical-direction padding — inline-start (left in LTR, right in RTL).">
-        <div className="ps:8" style={frame}>
-          <span style={inner}>ps</span>
-        </div>
-      </DemoSection>
-
+export function SpaceDemo() {
+  return (
+    <DemoCanvas title="space" intro="Gap inserted between stacked or inline children via the space-between utilities.">
       <DemoSection label="space-y:4" note="Vertical gap inserted between stacked children.">
         <div className="space-y:4" style={frame}>
           <div style={inner}>one</div>
