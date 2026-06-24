@@ -1103,7 +1103,7 @@
 | `bg-size:full` | `background-size: 100%` | 别名 `full`→`100%` |
 | `bg-size:50%` / `[200px_auto]` / `$x` / `inherit` | `background-size: <值>` | `<length-percentage>`(裸数字→`rem`)/ 任意值(下划线→空格)/ `$var` / 全局兜底 |
 
-### `gradient` — `bg-linear` / `bg-radial` / `bg-conic`(+ `-to:` / `-at:`)→ `background-image: <type>-gradient(…)`(可叠加分量变量)
+### `bg-linear` / `bg-radial` / `bg-conic` — 渐变引擎(+ 方向 `bg-linear-to:` / 位置 `bg-radial-at:` `bg-conic-at:`)→ `background-image: <type>-gradient(…)`(可叠加分量变量)
 
 引擎把渐变首段拆成多个独立分量变量,工具类各写各的变量、互相叠加而非覆盖:几何角度/方向 → `--T-bg-gradient-position`,radial 形状 → `--T-bg-gradient-shape`,radial 尺寸 → `--T-bg-gradient-size`,`-at:` 位置 → `--T-bg-gradient-at`,插值 → `--T-bg-gradient-interp`(默认 `in oklab`)。
 

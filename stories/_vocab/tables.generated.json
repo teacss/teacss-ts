@@ -15110,18 +15110,190 @@
         "css": "background-size:100%;"
       }
     ],
-    "gradient": [
+    "bg-linear": [
       {
         "class": "bg-linear",
         "css": "background-image:linear-gradient(var(--T-bg-gradient-stops));"
       },
       {
+        "class": "bg-linear:45",
+        "css": "--T-bg-gradient-position:45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear:90",
+        "css": "--T-bg-gradient-position:90deg;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear:135",
+        "css": "--T-bg-gradient-position:135deg;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear:180",
+        "css": "--T-bg-gradient-position:180deg;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear:[0.5turn]",
+        "css": "--T-bg-gradient-position:0.5turn;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear:oklch",
+        "css": "--T-bg-gradient-interp:in oklch;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear:longer",
+        "css": "--T-bg-gradient-interp:in oklch longer hue;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:top",
+        "css": "--T-bg-gradient-position:to top;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:right",
+        "css": "--T-bg-gradient-position:to right;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:bottom",
+        "css": "--T-bg-gradient-position:to bottom;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:left",
+        "css": "--T-bg-gradient-position:to left;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:top-right",
+        "css": "--T-bg-gradient-position:to top right;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-linear-to:bottom-left",
+        "css": "--T-bg-gradient-position:to bottom left;background-image:linear-gradient(var(--T-bg-gradient-stops));"
+      }
+    ],
+    "bg-radial": [
+      {
         "class": "bg-radial",
         "css": "background-image:radial-gradient(var(--T-bg-gradient-stops));"
       },
       {
+        "class": "bg-radial:circle",
+        "css": "--T-bg-gradient-shape:circle;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial:ellipse",
+        "css": "--T-bg-gradient-shape:ellipse;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial:closest-side",
+        "css": "--T-bg-gradient-size:closest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial:closest-corner",
+        "css": "--T-bg-gradient-size:closest-corner;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial:farthest-side",
+        "css": "--T-bg-gradient-size:farthest-side;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial:farthest-corner",
+        "css": "--T-bg-gradient-size:farthest-corner;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:top",
+        "css": "--T-bg-gradient-at:at top;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:bottom",
+        "css": "--T-bg-gradient-at:at bottom;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:left",
+        "css": "--T-bg-gradient-at:at left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:right",
+        "css": "--T-bg-gradient-at:at right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:center",
+        "css": "--T-bg-gradient-at:at center;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:top-left",
+        "css": "--T-bg-gradient-at:at top left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:top-right",
+        "css": "--T-bg-gradient-at:at top right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:bottom-left",
+        "css": "--T-bg-gradient-at:at bottom left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-radial-at:bottom-right",
+        "css": "--T-bg-gradient-at:at bottom right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
+      }
+    ],
+    "bg-conic": [
+      {
         "class": "bg-conic",
         "css": "background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic:45",
+        "css": "--T-bg-gradient-position:from 45deg;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic:90",
+        "css": "--T-bg-gradient-position:from 90deg;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic:135",
+        "css": "--T-bg-gradient-position:from 135deg;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic:180",
+        "css": "--T-bg-gradient-position:from 180deg;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic:[0.5turn]",
+        "css": "--T-bg-gradient-position:0.5turn;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:top",
+        "css": "--T-bg-gradient-at:at top;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:bottom",
+        "css": "--T-bg-gradient-at:at bottom;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:left",
+        "css": "--T-bg-gradient-at:at left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:right",
+        "css": "--T-bg-gradient-at:at right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:center",
+        "css": "--T-bg-gradient-at:at center;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:top-left",
+        "css": "--T-bg-gradient-at:at top left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:top-right",
+        "css": "--T-bg-gradient-at:at top right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:bottom-left",
+        "css": "--T-bg-gradient-at:at bottom left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
+      },
+      {
+        "class": "bg-conic-at:bottom-right",
+        "css": "--T-bg-gradient-at:at bottom right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
       }
     ],
     "gradient-stops": [
@@ -19636,108 +19808,6 @@
       {
         "class": "bg-to:white",
         "css": "--T-bg-gradient-to:white;--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));"
-      }
-    ],
-    "bg-linear-to": [
-      {
-        "class": "bg-linear-to:top",
-        "css": "--T-bg-gradient-position:to top;background-image:linear-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-linear-to:right",
-        "css": "--T-bg-gradient-position:to right;background-image:linear-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-linear-to:bottom",
-        "css": "--T-bg-gradient-position:to bottom;background-image:linear-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-linear-to:left",
-        "css": "--T-bg-gradient-position:to left;background-image:linear-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-linear-to:top-right",
-        "css": "--T-bg-gradient-position:to top right;background-image:linear-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-linear-to:bottom-left",
-        "css": "--T-bg-gradient-position:to bottom left;background-image:linear-gradient(var(--T-bg-gradient-stops));"
-      }
-    ],
-    "bg-radial-at": [
-      {
-        "class": "bg-radial-at:top",
-        "css": "--T-bg-gradient-at:at top;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:bottom",
-        "css": "--T-bg-gradient-at:at bottom;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:left",
-        "css": "--T-bg-gradient-at:at left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:right",
-        "css": "--T-bg-gradient-at:at right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:center",
-        "css": "--T-bg-gradient-at:at center;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:top-left",
-        "css": "--T-bg-gradient-at:at top left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:top-right",
-        "css": "--T-bg-gradient-at:at top right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:bottom-left",
-        "css": "--T-bg-gradient-at:at bottom left;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-radial-at:bottom-right",
-        "css": "--T-bg-gradient-at:at bottom right;background-image:radial-gradient(var(--T-bg-gradient-stops));"
-      }
-    ],
-    "bg-conic-at": [
-      {
-        "class": "bg-conic-at:top",
-        "css": "--T-bg-gradient-at:at top;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:bottom",
-        "css": "--T-bg-gradient-at:at bottom;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:left",
-        "css": "--T-bg-gradient-at:at left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:right",
-        "css": "--T-bg-gradient-at:at right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:center",
-        "css": "--T-bg-gradient-at:at center;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:top-left",
-        "css": "--T-bg-gradient-at:at top left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:top-right",
-        "css": "--T-bg-gradient-at:at top right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:bottom-left",
-        "css": "--T-bg-gradient-at:at bottom left;background-image:conic-gradient(var(--T-bg-gradient-stops));"
-      },
-      {
-        "class": "bg-conic-at:bottom-right",
-        "css": "--T-bg-gradient-at:at bottom right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
       }
     ],
     "bg-from-position": [
