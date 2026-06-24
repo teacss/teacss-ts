@@ -228,6 +228,8 @@ rules: [
 - 后定义的规则优先级更高;CSS body 相同的 token 自动合并;动态规则组内按字母序排列。**固定枚举 → 属性**的规则用静态 map(O(1)),不写成正则。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在规则 / preset 里定义**,不属于语法本身。
 
+> **v00.31 分组(已实现)**:`rules/*.ts` 源码与 Storybook 画廊统一按 **29 个对齐 CSS 规范模块的分组**组织——一组一文件,`rules/index.ts` 按分组顺序聚合,画廊侧边栏同序。纯组织重排:**类名 / 生成的 CSS / 公共 API 均不变**,每条 class 的输出逐条等价(`gallery-parity` 逐 class 校验 + 排序后规则集合与重排前完全一致)。分组顺序:variables · spacing · sizing · display · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · lists-and-counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊内各属性页另按 CSS 亲和度成组排序(非字母序),控制权落在各 `*.stories.tsx` 的 export 顺序。
+
 ## 简写属性策略:走 longhand,不做 CSS 简写
 
 **决策**:CSS 的**简写属性**(`font`、`grid`、`background`、`mask`、`text-decoration`、`list-style` 简写等)**既不提供工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]` 这类"整段简写值"入口)。提供的是各自的 longhand(`grid-template-columns:`、`bg-color:`、`list-style-type:` 等)。
@@ -279,6 +281,12 @@ rules: [
 **v00.03 微调(已实现)**:复盘后把三处短名改得更明确——① `overscroll`/`-x`/`-y` → 全称 `overscroll-behavior`/`-x`/`-y`;② 语义重命名 `size`/`min-size`/`max-size` → `square`/`min-square`/`max-square`(设的是等宽高的正方形);③ `border-image-repeat` → `border-repeat`(对齐 `bg-repeat`/`mask-repeat` 的 `-repeat` 族,属性仍是 border-image-repeat)。旧前缀一律不再产出。
 
 **inline 逻辑方向去重(已实现)**:逻辑 inline 轴此前有两套等价后缀——单字母 `s`/`e` 与三字母 `is`/`ie`(均 → `*-inline-start`/`-end`)。按"一个属性一个前缀",删三字母 `is`/`ie`、留单字母 `s`/`e`(与 block 轴只有 `bs`/`be`、无单字母形对称)。涉及 `p`/`m`/`scroll-m`/`scroll-p`/`border-<dir>` 各族;`mis`/`pis`/`border-is` 等不再产出。(border-radius 角的 `is`/`ie` 是另一套逻辑角映射,不受影响。)
+
+**v00.30 批次(已实现)**:一轮词汇微调与新增,沿用「短前缀但输出属性保持 W3C 全名」的既有惯例——
+
+- **前缀改名**:text-emphasis 四前缀去 `text-`(`emphasis-style:` / `emphasis-color:` / `emphasis-position:` / `emphasis:`,输出仍 `text-emphasis-*`);`font-feature-settings:` 缩为 `font-feature:`;`bg-attach:` 加长为 `bg-attachment:`。旧前缀一律不再产出。
+- **收紧枚举**:`position-area` 改为枚举单关键字(`position-area:top`)并去掉盲透传——未枚举的裸 ident(拼写错误)不再放行,组合仍用 `[…]`(贴「no blind pass-through」)。
+- **新增**:`text-decoration-line` 补裸值族 `underline` / `overline` / `strikeline`(→ line-through) / `blinkline`(→ blink) / `noneline`(→ none),`blink`/`none` 仅作前缀值不出裸形;新增 `font-variant` **简写**属性(`font-variant:`),与 `font-variant-numeric:` longhand 并存。
 
 ## 层级与覆盖
 
