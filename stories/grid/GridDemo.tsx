@@ -240,3 +240,87 @@ export function GridRowSpanDemo() {
     </DemoCanvas>
   );
 }
+
+export function GridColumnStartDemo() {
+  return (
+    <DemoCanvas title="grid-column-start" intro="The column grid line where an item starts — one half of the grid-column shorthand. (Lines in a 3-column grid run 1…4.)">
+      <DemoSection label="grid-column-start:1  (… end:4)" note="Starting at line 1, the item begins in the first track and spans the full width.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span className="grid-column-start:1 grid-column-end:4" style={box}>
+            start 1
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-column-start:2  (… end:4)" note="Bumping the start to line 2 begins the item one track in, so the first track stays empty.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span className="grid-column-start:2 grid-column-end:4" style={box}>
+            start 2
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function GridColumnEndDemo() {
+  return (
+    <DemoCanvas title="grid-column-end" intro="The column grid line where an item ends — one half of the grid-column shorthand.">
+      <DemoSection label="grid-column-start:1  grid-column-end:2" note="Ending at line 2 stops the item after the first track.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span className="grid-column-start:1 grid-column-end:2" style={box}>
+            end 2
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-column-start:1  grid-column-end:-1" note="Line -1 is the last line, so the item stretches across every track.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span className="grid-column-start:1 grid-column-end:-1" style={box}>
+            end -1 (full)
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function GridRowStartDemo() {
+  return (
+    <DemoCanvas title="grid-row-start" intro="The row grid line where an item starts — one half of the grid-row shorthand.">
+      <DemoSection label="grid-row-start:1  (… end:4)" note="Starting at line 1, the item begins in the top row and fills the full height.">
+        <div className="grid grid-rows:3 gap:2" style={{ ...frame, height: 150 }}>
+          <span className="grid-row-start:1 grid-row-end:4" style={{ ...box, display: "grid", placeItems: "center" }}>
+            start 1
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-row-start:2  (… end:4)" note="Starting at line 2 begins the item one row down, leaving the top row empty.">
+        <div className="grid grid-rows:3 gap:2" style={{ ...frame, height: 150 }}>
+          <span className="grid-row-start:2 grid-row-end:4" style={{ ...box, display: "grid", placeItems: "center" }}>
+            start 2
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function GridRowEndDemo() {
+  return (
+    <DemoCanvas title="grid-row-end" intro="The row grid line where an item ends — one half of the grid-row shorthand.">
+      <DemoSection label="grid-row-start:1  grid-row-end:2" note="Ending at line 2 stops the item after the top row.">
+        <div className="grid grid-rows:3 gap:2" style={{ ...frame, height: 150 }}>
+          <span className="grid-row-start:1 grid-row-end:2" style={{ ...box, display: "grid", placeItems: "center" }}>
+            end 2
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-row-start:1  grid-row-end:-1" note="Line -1 is the last line, so the item stretches across every row.">
+        <div className="grid grid-rows:3 gap:2" style={{ ...frame, height: 150 }}>
+          <span className="grid-row-start:1 grid-row-end:-1" style={{ ...box, display: "grid", placeItems: "center" }}>
+            end -1 (full)
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
