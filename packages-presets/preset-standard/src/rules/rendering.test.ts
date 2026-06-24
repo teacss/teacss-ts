@@ -47,3 +47,31 @@ describe("image-rendering", () => {
   // arbitrary / css-var fallback
   assertRule("image-rendering:$x", ".image-rendering\\:\\$x{image-rendering:var(--x);}");
 });
+
+describe("image-orientation", () => {
+  // W3C `from-image | none | [<angle>? flip?]`
+  assertRule("image-orientation:from-image", ".image-orientation\\:from-image{image-orientation:from-image;}");
+  assertRule("image-orientation:none", ".image-orientation\\:none{image-orientation:none;}");
+  assertRule("image-orientation:[90deg]", ".image-orientation\\:\\[90deg\\]{image-orientation:90deg;}");
+  assertRule("image-orientation:[flip]", ".image-orientation\\:\\[flip\\]{image-orientation:flip;}");
+  assertRule("image-orientation:[90deg_flip]", ".image-orientation\\:\\[90deg_flip\\]{image-orientation:90deg flip;}");
+  assertRule("image-orientation:$x", ".image-orientation\\:\\$x{image-orientation:var(--x);}");
+  assertRule("image-orientation:inherit", ".image-orientation\\:inherit{image-orientation:inherit;}");
+  assertRule("image-orientation:initial", ".image-orientation\\:initial{image-orientation:initial;}");
+  assertRule("image-orientation:revert", ".image-orientation\\:revert{image-orientation:revert;}");
+  assertRule("image-orientation:revert-layer", ".image-orientation\\:revert-layer{image-orientation:revert-layer;}");
+  assertRule("image-orientation:unset", ".image-orientation\\:unset{image-orientation:unset;}");
+});
+
+describe("view-transition-name", () => {
+  // W3C `none | <custom-ident>`; custom idents pass through
+  assertRule("view-transition-name:none", ".view-transition-name\\:none{view-transition-name:none;}");
+  assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
+  assertRule("view-transition-name:[a]", ".view-transition-name\\:\\[a\\]{view-transition-name:a;}");
+  assertRule("view-transition-name:$x", ".view-transition-name\\:\\$x{view-transition-name:var(--x);}");
+  assertRule("view-transition-name:inherit", ".view-transition-name\\:inherit{view-transition-name:inherit;}");
+  assertRule("view-transition-name:initial", ".view-transition-name\\:initial{view-transition-name:initial;}");
+  assertRule("view-transition-name:revert", ".view-transition-name\\:revert{view-transition-name:revert;}");
+  assertRule("view-transition-name:revert-layer", ".view-transition-name\\:revert-layer{view-transition-name:revert-layer;}");
+  assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
+});

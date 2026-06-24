@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
 import { MaskConicDemo, MaskEdgesDemo, MaskLinearDemo, MaskRadialDemo } from "./MaskGradientsDemo";
-import { ClipPathDemo, MaskClipDemo, MaskCompositeDemo, MaskImageDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskRepeatDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
+import { ClipPathDemo, MaskBorderModeDemo, MaskBorderOutsetDemo, MaskBorderRepeatDemo, MaskBorderSliceDemo, MaskBorderSourceDemo, MaskBorderWidthDemo, MaskClipDemo, MaskCompositeDemo, MaskImageDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskRepeatDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
 
 const meta = {
   title: "rules/masking",
@@ -19,6 +19,12 @@ export const MaskComposite: Story = { name: "mask-composite", render: propRender
 export const MaskSize: Story = { name: "mask-size", render: propRender("masking", "mask-size", MaskSizeDemo) };
 export const MaskPosition: Story = { name: "mask-position", render: propRender("masking", "mask-position", MaskPositionDemo) };
 export const MaskImage: Story = { name: "mask-image", render: propRender("masking", "mask-image", MaskImageDemo) };
+export const MaskBorderSource: Story = { name: "mask-border-source", render: propRender("masking", "mask-border-source", MaskBorderSourceDemo) };
+export const MaskBorderSlice: Story = { name: "mask-border-slice", render: propRender("masking", "mask-border-slice", MaskBorderSliceDemo) };
+export const MaskBorderWidth: Story = { name: "mask-border-width", render: propRender("masking", "mask-border-width", MaskBorderWidthDemo) };
+export const MaskBorderOutset: Story = { name: "mask-border-outset", render: propRender("masking", "mask-border-outset", MaskBorderOutsetDemo) };
+export const MaskBorderRepeat: Story = { name: "mask-border-repeat", render: propRender("masking", "mask-border-repeat", MaskBorderRepeatDemo) };
+export const MaskBorderMode: Story = { name: "mask-border-mode", render: propRender("masking", "mask-border-mode", MaskBorderModeDemo) };
 export const ClipPath: Story = { name: "clip-path", render: propRender("masking", "clip-path", ClipPathDemo) };
 
 // gradients (merged in from the former mask-gradients category)

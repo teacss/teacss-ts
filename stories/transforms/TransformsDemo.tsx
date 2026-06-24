@@ -584,3 +584,80 @@ export function TranslateZDemo() {
     </DemoCanvas>
   );
 }
+
+// CSS Motion Path (offset-*): a dot rides along an offset-path. A small keyframe
+// animation drives offset-distance from 0% → 100% so the motion is actually visible.
+const motionStage = { display: "grid", placeItems: "center", height: 120, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
+const dot = { width: 16, height: 16, borderRadius: "50%", background: "#7c3aed" } as const;
+const motionKeyframes = "@keyframes T-offset-ride{from{offset-distance:0%}to{offset-distance:100%}}";
+
+export function OffsetPathDemo() {
+  return (
+    <DemoCanvas title="offset-path" intro="Defines the geometry a positioned element travels along (ray / shape / url / coord-box). path('…') needs a quoted string, so supply it via a $var.">
+      <style>{motionKeyframes}</style>
+      <DemoSection label="offset-path:[ray(45deg)] (animated along the ray)" note="The dot rides a 45° ray as offset-distance animates 0% → 100%.">
+        <div style={motionStage}>
+          <div className="offset-path:[ray(45deg)]" style={{ ...dot, animation: "T-offset-ride 2s linear infinite alternate" }} />
+        </div>
+      </DemoSection>
+      <DemoSection label="offset-path:[circle(40px_at_center)]" note="Riding a basic-shape path instead of a ray.">
+        <div style={motionStage}>
+          <div className="offset-path:[circle(40px_at_center)]" style={{ ...dot, animation: "T-offset-ride 2.5s linear infinite" }} />
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OffsetDistanceDemo() {
+  return (
+    <DemoCanvas title="offset-distance" intro="How far along the offset-path the element sits (length / percentage). Bare numbers become rem.">
+      <DemoSection label="offset-path:[ray(0deg)] offset-distance:50%" note="Places the dot halfway along a horizontal ray.">
+        <div style={motionStage}>
+          <div className="offset-path:[ray(0deg)] offset-distance:50%" style={dot} />
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OffsetRotateDemo() {
+  return (
+    <DemoCanvas title="offset-rotate" intro="The element's rotation as it follows the path: auto (tangent), reverse, a fixed angle, or auto plus an angle offset.">
+      <DemoSection label="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" note="Forces a fixed 90° rotation regardless of the path tangent.">
+        <div style={motionStage}>
+          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" style={{ ...dot, width: 28, height: 12, borderRadius: 4 }} />
+        </div>
+      </DemoSection>
+      <DemoSection label="offset-rotate:[auto_90deg]" note="auto tangent plus a 90° offset, combined via [a_b].">
+        <div style={motionStage}>
+          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:[auto_90deg]" style={{ ...dot, width: 28, height: 12, borderRadius: 4 }} />
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OffsetAnchorDemo() {
+  return (
+    <DemoCanvas title="offset-anchor" intro="Which point of the element is placed on the path: auto (the transform-origin) or an explicit position.">
+      <DemoSection label="offset-anchor:[top_left]" note="Anchors the element by its top-left corner to the path point.">
+        <div style={motionStage}>
+          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-anchor:[top_left]" style={dot} />
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OffsetPositionDemo() {
+  return (
+    <DemoCanvas title="offset-position" intro="The starting position of a path that begins at the element itself (normal | auto | a position) — used when offset-path is a bare ray or shape without an origin.">
+      <DemoSection label="offset-position:[top_left]" note="Starts the implicit path origin at the top-left of the containing box.">
+        <div style={motionStage}>
+          <div className="offset-position:[top_left] offset-path:[ray(0deg)] offset-distance:30%" style={dot} />
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

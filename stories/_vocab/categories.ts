@@ -378,6 +378,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "translate-y", prefixes: ["translate-y"], values: ["1", "2", "4", "8", "full"] },
     { property: "translate-z", prefixes: ["translate-z"], values: ["1", "2", "4", "8", "full"] },
     { property: "zoom", prefixes: ["zoom"], values: ["50", "100", "150", "200"] },
+    { property: "offset-path", prefixes: ["offset-path"], values: ["none", "[ray(45deg)]", "[circle(50%)]", "border-box"] },
+    { property: "offset-distance", prefixes: ["offset-distance"], values: ["0", "10", "50%", "100%"] },
+    { property: "offset-rotate", prefixes: ["offset-rotate"], values: ["auto", "reverse", "90deg", "[auto_90deg]"] },
+    { property: "offset-anchor", prefixes: ["offset-anchor"], values: ["auto", "center", "[top_left]"] },
+    { property: "offset-position", prefixes: ["offset-position"], values: ["normal", "auto", "[top_left]"] },
   ],
 
   transitions: [
@@ -415,6 +420,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-size", prefixes: ["mask-size"], values: c.maskSizeValues },
     { property: "mask-position", prefixes: ["mask-position"], values: c.backgroundPositionValues },
     { property: "mask-image", prefixes: ["mask-image"], values: c.maskImageValues },
+    { property: "mask-border-source", prefixes: ["mask-border-source"], values: ["none", "[url(m.png)]", "[linear-gradient(black,transparent)]"] },
+    { property: "mask-border-slice", prefixes: ["mask-border-slice"], values: ["30", "30%", "[30_fill]"] },
+    { property: "mask-border-width", prefixes: ["mask-border-width"], values: ["auto", "10", "10px", "[10px_20px]"] },
+    { property: "mask-border-outset", prefixes: ["mask-border-outset"], values: ["0", "2", "[2_4]"] },
+    { property: "mask-border-repeat", prefixes: ["mask-border-repeat"], values: c.maskBorderRepeatValues },
+    { property: "mask-border-mode", prefixes: ["mask-border-mode"], values: c.maskBorderModeValues },
     { property: "clip-path", prefixes: ["clip-path"], values: ["none", "[circle(50%)]", "[inset(10%)]", "[polygon(0_0,100%_0,50%_100%)]", "inherit"] },
     // gradient masks — one page per type (geometry + position + its own from/via/to
     // stops), plus a dedicated edge-fade page. Stops only care about alpha, so the
@@ -498,6 +509,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "will-change", prefixes: ["will-change"], values: c.willChangeValues },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
     { property: "image-rendering", prefixes: ["image-rendering"], values: c.imageRenderingValues },
+    { property: "image-orientation", prefixes: ["image-orientation"], values: c.imageOrientationValues },
+    { property: "view-transition-name", prefixes: ["view-transition-name"], values: ["none", "header", "[a]"] },
   ],
 
   a11y: [

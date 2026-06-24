@@ -224,6 +224,12 @@ export const maskSizeValues = ["auto", "cover", "contain", "full"] as const;
 // W3C `luminance | alpha`. Globals via the dynamic fallback.
 export const maskTypeValues = ["luminance", "alpha"] as const;
 export const maskRadialShapeValues = ["circle", "ellipse", "closest-side", "closest-corner", "farthest-corner", "farthest-side"] as const;
+// mask-border-repeat: W3C `[stretch | repeat | round | space]{1,2}`. Combos via `[…]`; globals via the dynamic fallback.
+export const maskBorderRepeatValues = ["stretch", "repeat", "round", "space", ...globalKeywords] as const;
+// mask-border-mode: W3C `luminance | alpha`. Globals via the dynamic fallback.
+export const maskBorderModeValues = ["luminance", "alpha", ...globalKeywords] as const;
+// image-orientation: W3C `from-image | none | [<angle>? flip?]`. Angle/flip via `[…]`; globals via the dynamic fallback.
+export const imageOrientationValues = ["from-image", "none", ...globalKeywords] as const;
 
 // filter
 export const filterValues = ["none", ...globalKeywords] as const;
