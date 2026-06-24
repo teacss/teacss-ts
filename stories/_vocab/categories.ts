@@ -226,10 +226,13 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "bg-conic", bare: true, prefixes: [], values: ["bg-conic"] },
     { property: "bg-conic", prefixes: ["bg-conic"], values: ["45", "90", "135", "180", "[0.5turn]"] },
     { property: "bg-conic", prefixes: ["bg-conic-at"], values: [...c.placementKeywords] },
-    { property: "gradient-stops", prefixes: ["bg-from", "bg-via", "bg-to"], values: colorValues },
-    { property: "bg-from-position", prefixes: ["bg-from-position"], values: ["0%", "25%", "50%"] },
-    { property: "bg-via-position", prefixes: ["bg-via-position"], values: ["25%", "50%", "75%"] },
-    { property: "bg-to-position", prefixes: ["bg-to-position"], values: ["50%", "75%", "100%"] },
+    // one page per color stop — each merges the color prefix with its `-position:` prefix.
+    { property: "bg-from", prefixes: ["bg-from"], values: colorValues },
+    { property: "bg-from", prefixes: ["bg-from-position"], values: ["0%", "25%", "50%"] },
+    { property: "bg-via", prefixes: ["bg-via"], values: colorValues },
+    { property: "bg-via", prefixes: ["bg-via-position"], values: ["25%", "50%", "75%"] },
+    { property: "bg-to", prefixes: ["bg-to"], values: colorValues },
+    { property: "bg-to", prefixes: ["bg-to-position"], values: ["50%", "75%", "100%"] },
   ],
 
   borders: [

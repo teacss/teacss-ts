@@ -15296,7 +15296,7 @@
         "css": "--T-bg-gradient-at:at bottom right;background-image:conic-gradient(var(--T-bg-gradient-stops));"
       }
     ],
-    "gradient-stops": [
+    "bg-from": [
       {
         "class": "bg-from:gray-10",
         "css": "--T-bg-gradient-from:var(--color-gray-10);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));"
@@ -16802,6 +16802,20 @@
         "css": "--T-bg-gradient-from:white;--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));"
       },
       {
+        "class": "bg-from-position:0%",
+        "css": "--T-bg-gradient-from-position:0%;"
+      },
+      {
+        "class": "bg-from-position:25%",
+        "css": "--T-bg-gradient-from-position:25%;"
+      },
+      {
+        "class": "bg-from-position:50%",
+        "css": "--T-bg-gradient-from-position:50%;"
+      }
+    ],
+    "bg-via": [
+      {
         "class": "bg-via:gray-10",
         "css": "--T-bg-gradient-via:var(--color-gray-10);--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);"
       },
@@ -18306,6 +18320,20 @@
         "css": "--T-bg-gradient-via:white;--T-bg-gradient-via-stops:var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);"
       },
       {
+        "class": "bg-via-position:25%",
+        "css": "--T-bg-gradient-via-position:25%;"
+      },
+      {
+        "class": "bg-via-position:50%",
+        "css": "--T-bg-gradient-via-position:50%;"
+      },
+      {
+        "class": "bg-via-position:75%",
+        "css": "--T-bg-gradient-via-position:75%;"
+      }
+    ],
+    "bg-to": [
+      {
         "class": "bg-to:gray-10",
         "css": "--T-bg-gradient-to:var(--color-gray-10);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));"
       },
@@ -19808,37 +19836,7 @@
       {
         "class": "bg-to:white",
         "css": "--T-bg-gradient-to:white;--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));"
-      }
-    ],
-    "bg-from-position": [
-      {
-        "class": "bg-from-position:0%",
-        "css": "--T-bg-gradient-from-position:0%;"
       },
-      {
-        "class": "bg-from-position:25%",
-        "css": "--T-bg-gradient-from-position:25%;"
-      },
-      {
-        "class": "bg-from-position:50%",
-        "css": "--T-bg-gradient-from-position:50%;"
-      }
-    ],
-    "bg-via-position": [
-      {
-        "class": "bg-via-position:25%",
-        "css": "--T-bg-gradient-via-position:25%;"
-      },
-      {
-        "class": "bg-via-position:50%",
-        "css": "--T-bg-gradient-via-position:50%;"
-      },
-      {
-        "class": "bg-via-position:75%",
-        "css": "--T-bg-gradient-via-position:75%;"
-      }
-    ],
-    "bg-to-position": [
       {
         "class": "bg-to-position:50%",
         "css": "--T-bg-gradient-to-position:50%;"
