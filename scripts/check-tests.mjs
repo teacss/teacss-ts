@@ -1,25 +1,40 @@
 #!/usr/bin/env node
-// Verification gate (v08.1): every workspace package must have at least one
-// `*.test.ts`. Fails (exit 1) listing any package without tests, so a green
-// `bun test` actually proves the whole workspace is exercised.
-import { existsSync, readdirSync } from "node:fs";
+// Verification gate: every workspace package must carry tests that actually assert
+// something — not just an empty or all-skipped `*.test.ts`. Fails (exit 1) listing
+// each offending package, so a green `bun test` proves the whole workspace is
+// genuinely exercised.
+//
+// Per package, across all its `*.test.ts` files, it flags:
+//   • no test file at all
+//   • no assertions (no `expect(` and no `assert<Name>(` helper call) — hollow tests
+//   • all tests skipped (`.skip` / `.todo` / `xit` / `xdescribe`, with no live test)
+//   • a committed `.only` (silently disables every sibling test in the run)
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
 const IGNORE = new Set(["node_modules", "dist"]);
 
-function hasTest(dir) {
+// An assertion is a raw `expect(` or any `assert<Name>(` helper (assertRule,
+// assertShortcut, assertProperties, … — the preset tests' real assertions).
+const ASSERTION = /\bexpect\(|\bassert[A-Z]\w*\(/;
+// A live test declaration: `it(` / `test(` (the `.skip`/`.only` forms don't match
+// because a `.` sits between the name and the paren), or an assert helper call.
+const LIVE_TEST = /\b(?:it|test)\(|\bassert[A-Z]\w*\(/g;
+const SKIPPED = /\b(?:it|test|describe)\.(?:skip|todo)\(|\bxit\(|\bxdescribe\(/g;
+const ONLY = /\b(?:it|test|describe)\.only\(/g;
+
+function testFiles(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (IGNORE.has(entry.name)) continue;
     const path = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      if (hasTest(path)) return true;
-    } else if (entry.name.endsWith(".test.ts")) {
-      return true;
-    }
+    if (entry.isDirectory()) testFiles(path, out);
+    else if (entry.name.endsWith(".test.ts")) out.push(path);
   }
-  return false;
+  return out;
 }
+
+const count = (src, re) => (src.match(re) ?? []).length;
 
 const packages = GROUPS.filter((group) => existsSync(group)).flatMap((group) =>
   readdirSync(group, { withFileTypes: true })
@@ -27,12 +42,27 @@ const packages = GROUPS.filter((group) => existsSync(group)).flatMap((group) =>
     .map((e) => ({ name: e.name, dir: join(group, e.name) })),
 );
 
-const missing = packages.filter((pkg) => !hasTest(pkg.dir)).map((pkg) => pkg.name);
+const failures = [];
+for (const pkg of packages) {
+  const files = testFiles(pkg.dir);
+  if (files.length === 0) {
+    failures.push(`${pkg.name}: no *.test.ts`);
+    continue;
+  }
+  const src = files.map((f) => readFileSync(f, "utf8")).join("\n");
+  const live = count(src, LIVE_TEST);
+  const skipped = count(src, SKIPPED);
+  const only = count(src, ONLY);
+  if (only > 0) failures.push(`${pkg.name}: committed .only (disables sibling tests)`);
+  if (!ASSERTION.test(src)) failures.push(`${pkg.name}: no assertions (expect/assert*) — hollow tests`);
+  else if (live === 0 && skipped > 0) failures.push(`${pkg.name}: all tests skipped`);
+}
 
-if (missing.length) {
-  console.error(`✖ packages with no *.test.ts: ${missing.join(", ")}`);
-  console.error("  Every workspace package must carry at least one test (spec v08.1).");
+if (failures.length) {
+  console.error("✖ test-gate failures:");
+  for (const f of failures) console.error(`  - ${f}`);
+  console.error("  Every workspace package must carry tests that actually assert (not empty / skipped).");
   process.exit(1);
 }
 
-console.log(`✓ all ${packages.length} packages have tests`);
+console.log(`✓ all ${packages.length} packages have real, asserting tests`);

@@ -14,7 +14,7 @@ Operational detail kept out of `AGENTS.md`: how to organize docs and verify a ch
 Run the narrowest useful set:
 
 - **Behavior changes** — `bun test`, then `bun run test:rules`; add `bun run build` / `bun run typecheck` when types or build wiring change. Add targeted tests near the code with real expected output (hashes, matched positions, generated CSS), not guesses.
-- **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package lacks a `*.test.ts`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
+- **Test gate** — `bun test` first runs `scripts/check-tests.mjs`, which fails if any package has no `*.test.ts`, no assertions (no `expect(` / `assert*(`), only skipped/`todo` tests, or a committed `.only`. The `cli`/`vscode` smokes target built artifacts, so run `bun run build` first to exercise (not skip) them.
 - **Docs-only changes** — every relative `.md` link resolves (resolve `./` against the file's own directory), and each `index.md` lists exactly its files.
 
 If you can't run verification, say so explicitly.
