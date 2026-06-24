@@ -38,7 +38,7 @@
 - [x] `box-decoration-break` (`box-decoration`)
 - [x] `box-sizing` (bare `border-box` / `content-box`)
 - [x] `display` (bare `flex` / `block` / `grid` …)
-- [x] `visibility` (`vis`)
+- [x] `visibility` (`vis`; bare `visible` / `invisible`→hidden / `collapse`)
 - [x] `float`
 - [x] `clear`
 - [x] `position` (bare `static` / `relative` / `absolute` / `fixed` / `sticky`)

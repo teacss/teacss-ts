@@ -102,6 +102,20 @@ export function VisibilityDemo() {
         </div>
       </DemoSection>
 
+      <DemoSection label="visible / invisible (bare)" note="Bare values: `visible` shows, `invisible` hides (→ visibility:hidden) while keeping its space. Bare `hidden` is `display:none`, so the hide alias is `invisible`.">
+        <div style={{ ...frame, display: "flex", gap: 8 }}>
+          <span className="visible" style={box}>
+            visible
+          </span>
+          <span className="invisible" style={box}>
+            invisible
+          </span>
+          <span className="visible" style={box}>
+            visible
+          </span>
+        </div>
+      </DemoSection>
+
       <DemoSection label="vis:collapse" note="Like hidden for most boxes, but collapses table rows/columns out of the layout.">
         <table style={{ ...frame, borderCollapse: "collapse" }}>
           <tbody>

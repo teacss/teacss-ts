@@ -173,8 +173,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `vis:visible` / `hidden` / `collapse` | `vis: <值>` | + 全局关键字 |
-| `vis:hidden` | `vis: hidden` | `vis:` 是简写 |
+| `vis:visible` / `vis:hidden` / `vis:collapse` | `visibility: visible` / `hidden` / `collapse` | `vis:` 是简写;+ 全局关键字 |
+| `visible` / `invisible` / `collapse` | `visibility: visible` / `hidden` / `collapse` | 裸值;`invisible` 对应 `hidden`(裸 `hidden` 已是 `display:none`) |
 
 ### `float:` → `float`
 

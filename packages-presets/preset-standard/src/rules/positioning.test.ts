@@ -168,6 +168,13 @@ describe("visibility", () => {
   // `vis:` static enum carries the global keywords; there is no `[…]`/`$var` fallback.
   assertRule("vis:inherit", ".vis\\:inherit{visibility:inherit;}");
   assertRule("vis:$x", "");
+  // bare values: `visible` / `invisible`(→hidden) / `collapse`. `invisible` is the
+  // bare-only alias for `visibility:hidden`, since bare `hidden` already means `display:none`.
+  assertRule("visible", ".visible{visibility:visible;}");
+  assertRule("invisible", ".invisible{visibility:hidden;}");
+  assertRule("collapse", ".collapse{visibility:collapse;}");
+  // no bare `hidden` for visibility — `hidden` stays `display:none`.
+  assertRule("hidden", ".hidden{display:none;}");
 });
 
 describe("v00.02 layouts 规范名(留短/中间名)", () => {
