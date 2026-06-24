@@ -49,6 +49,9 @@ export const typography: Rule<Theme>[] = [
   // writing-mode: `writing-mode:` (full name only). W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal`→`horizontal-tb` alias; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
   [/^writing-mode:(.+)$/, ([, s]) => ({ "writing-mode": h.bracket.cssvar.global(s) }), { autocomplete: "writing-mode:[]" }],
+  // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("direction", constants.directionValues),
+  [/^direction:(.+)$/, ([, v]) => ({ direction: h.bracket.cssvar.global(v) }), { autocomplete: "direction:[]" }],
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
   [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],
@@ -57,9 +60,6 @@ export const typography: Rule<Theme>[] = [
   [/^counter-reset:(.+)$/, ([, s]) => ({ "counter-reset": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-reset:none", "counter-reset:[]"] }],
   [/^counter-increment:(.+)$/, ([, s]) => ({ "counter-increment": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-increment:none", "counter-increment:[]"] }],
   [/^counter-set:(.+)$/, ([, s]) => ({ "counter-set": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-set:none", "counter-set:[]"] }],
-  // content-visibility: `content-visibility:` (full) + `content-vis:` (abbrev). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
-  ...makeStaticRules("content-vis", constants.contentVisibilityValues, { property: "content-visibility" }),
-  [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
   // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
   ...makeStaticRules("content", constants.contentValues),
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],

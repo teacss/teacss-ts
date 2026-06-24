@@ -5,13 +5,16 @@ import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
 import { compositing } from "./compositing";
 import { alignments } from "./alignments";
+import { containment } from "./containment";
+import { display } from "./display";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
 import { grid } from "./grid";
 import { interactivity } from "./interactivity";
-import { layouts } from "./layouts";
+import { layout } from "./layout";
 import { masking } from "./masking";
+import { positioning } from "./positioning";
 import { optimization } from "./optimization";
 import { scrolling } from "./scrolling";
 import { shadows } from "./shadows";
@@ -38,7 +41,10 @@ export const rules: Rule<Theme>[] = [
   alignments,
   fonts,
   interactivity,
-  layouts,
+  display,
+  positioning,
+  layout,
+  containment,
   masking,
   optimization,
   scrolling,
