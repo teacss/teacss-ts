@@ -22,12 +22,12 @@
 - [x] `square`
 - [x] `min-square`
 - [x] `max-square`
-- [x] `inline-size`
-- [x] `block-size`
-- [x] `min-inline-size`
-- [x] `max-inline-size`
-- [x] `min-block-size`
-- [x] `max-block-size`
+- [x] `inline-size` (`inline`)
+- [x] `block-size` (`block`)
+- [x] `min-inline-size` (`min-inline`)
+- [x] `max-inline-size` (`max-inline`)
+- [x] `min-block-size` (`min-block`)
+- [x] `max-block-size` (`max-block`)
 
 ## accessibility.ts
 
@@ -117,8 +117,9 @@
 - [x] `font-weight`
 - [x] `font-family`
 - [x] `font-stretch`
+- [x] `font-variant` (简写)
 - [x] `font-variant-numeric`
-- [x] `font-feature-settings`
+- [x] `font-feature-settings` (`font-feature`)
 - [x] `font-smoothing`
 - [x] `font-synthesis`
 
@@ -131,7 +132,7 @@
 - [x] `text-orientation`
 - [x] `text-color`
 - [x] `text-indent`
-- [x] `text-decoration-line` (`decoration-line`)
+- [x] `text-decoration-line` (`decoration-line` + 裸值 `underline`/`overline`/`strikeline`/`blinkline`/`noneline`)
 - [x] `text-decoration-style` (`decoration-style`)
 - [x] `text-decoration-color` (`decoration-color`)
 - [x] `text-decoration-thickness` (`decoration-thickness`)
@@ -140,10 +141,10 @@
 - [x] `text-stroke-width`
 - [x] `text-stroke-color`
 - [x] `text-align-last`
-- [x] `text-emphasis-style`
-- [x] `text-emphasis-color`
-- [x] `text-emphasis-position`
-- [x] `text-emphasis`
+- [x] `text-emphasis-style` (`emphasis-style`)
+- [x] `text-emphasis-color` (`emphasis-color`)
+- [x] `text-emphasis-position` (`emphasis-position`)
+- [x] `text-emphasis` (`emphasis`)
 
 ## typography.ts
 
@@ -175,7 +176,7 @@
 - [x] `bg-clip`
 - [x] `bg-repeat`
 - [x] `bg-image`
-- [x] `bg-attach`
+- [x] `bg-attachment`
 - [x] `bg-blend`
 - [x] `bg-size`
 

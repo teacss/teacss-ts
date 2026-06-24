@@ -88,6 +88,16 @@ export const fontStyleValues = ["normal", "italic", "oblique"] as const;
 export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", ...globalKeywords] as const;
 export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions", ...globalKeywords] as const;
 export const fontSynthesisValues = ["weight", "style", "small-caps", "position", "none", ...globalKeywords] as const;
+// `font-variant` shorthand single keywords; multi-keyword combinations go via `[…]`.
+export const fontVariantValues = [
+  "normal", "none",
+  "small-caps", "all-small-caps", "petite-caps", "all-petite-caps", "unicase", "titling-caps",
+  "common-ligatures", "no-common-ligatures", "discretionary-ligatures", "no-discretionary-ligatures",
+  "historical-ligatures", "no-historical-ligatures", "contextual", "no-contextual",
+  "ordinal", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums",
+  "diagonal-fractions", "stacked-fractions",
+  "ruby", "historical-forms",
+] as const;
 export const textAlignValues = ["left", "center", "right", "justify", "start", "end", "match-parent", "justify-all"] as const;
 export const textWrapValues = ["wrap", "nowrap", "balance", "pretty", "stable"] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
@@ -254,6 +264,16 @@ export const textEmphasisPositionValues = ["over", "under", ...globalKeywords] a
 export const animationCompositionValues = ["replace", "add", "accumulate", ...globalKeywords] as const;
 export const timelineAxisValues = ["block", "inline", "x", "y", ...globalKeywords] as const; // scroll-timeline-axis / view-timeline-axis
 export const overflowAnchorValues = ["auto", "none", ...globalKeywords] as const;
+// `position-area` single keywords (CSS anchor positioning); two-keyword combinations go via `[…]`.
+export const positionAreaValues = [
+  "center", "top", "bottom", "left", "right",
+  "start", "end", "self-start", "self-end",
+  "span-start", "span-end", "span-self-start", "span-self-end", "span-all",
+  "x-start", "x-end", "span-x-start", "span-x-end",
+  "y-start", "y-end", "span-y-start", "span-y-end",
+  "block-start", "block-end", "span-block-start", "span-block-end",
+  "inline-start", "inline-end", "span-inline-start", "span-inline-end",
+] as const;
 export const caretShapeValues = ["auto", "bar", "block", "underscore", ...globalKeywords] as const;
 export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as const;
 

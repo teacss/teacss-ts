@@ -101,14 +101,16 @@ describe("background-image (bg-image)", () => {
   assertRule("bg-image:inherit", ".bg-image\\:inherit{background-image:inherit;}");
 });
 
-describe("background-attachment (bg-attach)", () => {
+describe("background-attachment (bg-attachment)", () => {
   // W3C `scroll | fixed | local` + arbitrary/$var/global
-  assertRule("bg-attach:scroll", ".bg-attach\\:scroll{background-attachment:scroll;}");
-  assertRule("bg-attach:fixed", ".bg-attach\\:fixed{background-attachment:fixed;}");
-  assertRule("bg-attach:local", ".bg-attach\\:local{background-attachment:local;}");
-  assertRule("bg-attach:[fixed]", ".bg-attach\\:\\[fixed\\]{background-attachment:fixed;}");
-  assertRule("bg-attach:$x", ".bg-attach\\:\\$x{background-attachment:var(--x);}");
-  assertRule("bg-attach:inherit", ".bg-attach\\:inherit{background-attachment:inherit;}");
+  assertRule("bg-attachment:scroll", ".bg-attachment\\:scroll{background-attachment:scroll;}");
+  assertRule("bg-attachment:fixed", ".bg-attachment\\:fixed{background-attachment:fixed;}");
+  assertRule("bg-attachment:local", ".bg-attachment\\:local{background-attachment:local;}");
+  assertRule("bg-attachment:[fixed]", ".bg-attachment\\:\\[fixed\\]{background-attachment:fixed;}");
+  assertRule("bg-attachment:$x", ".bg-attachment\\:\\$x{background-attachment:var(--x);}");
+  assertRule("bg-attachment:inherit", ".bg-attachment\\:inherit{background-attachment:inherit;}");
+  // old `bg-attach:` prefix no longer dispatches
+  assertRule("bg-attach:scroll", "");
 });
 
 describe("background-blend-mode (bg-blend)", () => {

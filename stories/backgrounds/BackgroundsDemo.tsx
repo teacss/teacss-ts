@@ -96,8 +96,8 @@ export function BackgroundImageDemo() {
 export function BackgroundAttachmentDemo() {
   return (
     <DemoCanvas title="background-attachment" intro="Controls whether the background scrolls with the element or stays fixed to the viewport.">
-      <DemoSection label="bg-attach:local" note="local pins the background to the scrolled content, so it scrolls with the inner text. Scroll the box.">
-        <div className="bg-attach:local bg-repeat:no-repeat" style={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }}>
+      <DemoSection label="bg-attachment:local" note="local pins the background to the scrolled content, so it scrolls with the inner text. Scroll the box.">
+        <div className="bg-attachment:local bg-repeat:no-repeat" style={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }}>
           <div style={{ height: 240, padding: 8 }}>scroll me — the gradient scrolls with the content</div>
         </div>
       </DemoSection>

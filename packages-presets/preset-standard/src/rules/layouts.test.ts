@@ -349,6 +349,16 @@ describe("anchor positioning (anchor-name / position-anchor / position-area)", (
   assertRule("position-anchor:--btn", ".position-anchor\\:--btn{position-anchor:--btn;}");
   assertRule("position-area:none", ".position-area\\:none{position-area:none;}");
   assertRule("position-area:[top_left]", ".position-area\\:\\[top_left\\]{position-area:top left;}");
+  // enumerated single keywords (no brackets)
+  assertRule("position-area:top", ".position-area\\:top{position-area:top;}");
+  assertRule("position-area:center", ".position-area\\:center{position-area:center;}");
+  assertRule("position-area:span-all", ".position-area\\:span-all{position-area:span-all;}");
+  assertRule("position-area:block-start", ".position-area\\:block-start{position-area:block-start;}");
+  assertRule("position-area:inline-end", ".position-area\\:inline-end{position-area:inline-end;}");
+  assertRule("position-area:$x", ".position-area\\:\\$x{position-area:var(--x);}");
+  assertRule("position-area:inherit", ".position-area\\:inherit{position-area:inherit;}");
+  // unknown bare ident no longer passes through (no blind passthrough)
+  assertRule("position-area:tpo", "");
 });
 
 describe("v00.02 layouts 规范名(留短/中间名)", () => {

@@ -111,8 +111,8 @@ export function TextIndentDemo() {
 export function TextEmphasisStyleDemo() {
   return (
     <DemoCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character.">
-      <DemoSection label="text-emphasis-style:filled text-emphasis-color:red-06" note="Draws emphasis marks above each character.">
-        <p className="text-emphasis-style:filled text-emphasis-color:red-06" style={frame}>emphasized</p>
+      <DemoSection label="emphasis-style:filled emphasis-color:red-06" note="Draws emphasis marks above each character.">
+        <p className="emphasis-style:filled emphasis-color:red-06" style={frame}>emphasized</p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -163,8 +163,8 @@ export function TextDecorationThicknessDemo() {
 export function TextEmphasisPositionDemo() {
   return (
     <DemoCanvas title="text-emphasis-position" intro="text-emphasis-position sets which side of the text the emphasis marks sit on.">
-      <DemoSection label="text-emphasis-position:under" note="Places the emphasis marks under the text.">
-        <p className="text-emphasis-style:filled text-emphasis-color:red-06 text-emphasis-position:under" style={frame}>emphasized</p>
+      <DemoSection label="emphasis-position:under" note="Places the emphasis marks under the text.">
+        <p className="emphasis-style:filled emphasis-color:red-06 emphasis-position:under" style={frame}>emphasized</p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -173,8 +173,8 @@ export function TextEmphasisPositionDemo() {
 export function TextEmphasisColorDemo() {
   return (
     <DemoCanvas title="text-emphasis-color" intro="text-emphasis-color tints the emphasis marks independently of the text.">
-      <DemoSection label="text-emphasis-style:filled text-emphasis-color:red-06" note="Colors the emphasis marks with a palette token.">
-        <p className="text-emphasis-style:filled text-emphasis-color:red-06" style={frame}>emphasized</p>
+      <DemoSection label="emphasis-style:filled emphasis-color:red-06" note="Colors the emphasis marks with a palette token.">
+        <p className="emphasis-style:filled emphasis-color:red-06" style={frame}>emphasized</p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -183,8 +183,8 @@ export function TextEmphasisColorDemo() {
 export function TextEmphasisDemo() {
   return (
     <DemoCanvas title="text-emphasis" intro="text-emphasis is the shorthand for emphasis mark fill, shape, and color.">
-      <DemoSection label="text-emphasis:[filled_red]" note="Sets a filled red emphasis mark in one shorthand.">
-        <p className="text-emphasis:[filled_red]" style={frame}>emphasized</p>
+      <DemoSection label="emphasis:[filled_red]" note="Sets a filled red emphasis mark in one shorthand.">
+        <p className="emphasis:[filled_red]" style={frame}>emphasized</p>
       </DemoSection>
     </DemoCanvas>
   );

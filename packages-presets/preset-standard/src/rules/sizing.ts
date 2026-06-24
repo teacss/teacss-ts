@@ -79,15 +79,16 @@ export const sizing: Rule<Theme>[] = [
     },
   ],
 
-  // logical sizes: inline-size / block-size (full names, no shorthand) (+ min/max)
+  // logical sizes: inline / block prefixes set inline-size / block-size (output keeps
+  // the W3C `*-size` property names; the prefix drops `-size`). (+ min/max)
   [
-    /^(?:(min|max)-)?(inline|block)-size:(.+)$/,
+    /^(?:(min|max)-)?(inline|block):(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       // resolve via the inline (w) or block (h) screen axis
       const v = resolveSize(theme, axis === "inline" ? "w" : "h", s, mm === "max");
       if (v == null) return;
       return [[`${mm ? `${mm}-` : ""}${axis}-size`, v]];
     }) as never,
-    { autocomplete: ["(inline|block)-size:<num>", "(min|max)-(inline|block)-size:<num>"] },
+    { autocomplete: ["(inline|block):<num>", "(min|max)-(inline|block):<num>"] },
   ],
 ];

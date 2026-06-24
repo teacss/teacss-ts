@@ -8,6 +8,7 @@ import {
   FontStretchDemo,
   FontStyleDemo,
   FontSynthesisDemo,
+  FontVariantDemo,
   FontVariantNumericDemo,
   FontWeightDemo,
 } from "./FontsDemo";
@@ -24,6 +25,7 @@ export const FontWeight: Story = { name: "font-weight", render: propRender("font
 export const FontFamily: Story = { name: "font-family", render: propRender("fonts", "font-family", FontFamilyDemo) };
 export const FontStretch: Story = { name: "font-stretch", render: propRender("fonts", "font-stretch", FontStretchDemo) };
 export const FontSize: Story = { name: "font-size", render: propRender("fonts", "font-size", FontSizeDemo) };
+export const FontVariant: Story = { name: "font-variant", render: propRender("fonts", "font-variant", FontVariantDemo) };
 export const FontVariantNumeric: Story = { name: "font-variant-numeric", render: propRender("fonts", "font-variant-numeric", FontVariantNumericDemo) };
 export const FontSmoothing: Story = { name: "font-smoothing", render: propRender("fonts", "font-smoothing", FontSmoothingDemo) };
 export const FontSynthesis: Story = { name: "font-synthesis", render: propRender("fonts", "font-synthesis", FontSynthesisDemo) };

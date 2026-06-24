@@ -56,16 +56,10 @@ export function WordSpacingDemo() {
 
 export function WhiteSpaceDemo() {
   return (
-    <DemoCanvas title="white-space" intro="Controls how whitespace collapses and whether text wraps, plus first-line indentation.">
+    <DemoCanvas title="white-space" intro="Controls how whitespace collapses and whether text wraps.">
       <DemoSection label="white-space:nowrap" note="Prevents wrapping onto a second line.">
         <p className="white-space:nowrap overflow:hidden" style={{ ...frame, margin: 0 }}>
           this single line will not wrap onto a second line
-        </p>
-      </DemoSection>
-
-      <DemoSection label="text-indent:8" note="Indents the first line of a block.">
-        <p className="text-indent:8" style={{ ...frame, margin: 0 }}>
-          The first line of this paragraph is indented while the remaining wrapped lines stay flush to the left edge.
         </p>
       </DemoSection>
     </DemoCanvas>
