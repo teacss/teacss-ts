@@ -88461,9 +88461,7 @@
         "class": "image-rendering:unset",
         "css": "image-rendering:unset;"
       }
-    ]
-  },
-  "accessibility": {
+    ],
     "forced-color-adjust": [
       {
         "class": "forced-color-adjust:auto",

@@ -9,7 +9,7 @@ import tables from "./tables.generated.json";
 
 const data = tables as Record<string, Record<string, { class: string; css: string }[]>>;
 
-const storyFile = (category: string) => (category === "accessibility" ? "stories/accessibility/screen-readers.stories.tsx" : `stories/${category}/${category}.stories.tsx`);
+const storyFile = (category: string) => `stories/${category}/${category}.stories.tsx`;
 
 describe("vocab gallery data ↔ stories", () => {
   test("no empty property pages", () => {

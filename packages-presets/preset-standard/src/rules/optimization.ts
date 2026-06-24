@@ -9,6 +9,8 @@ import type { Theme } from "../types";
  * `text-rendering`, `image-rendering`. (`font-smoothing` / `font-synthesis` are
  * font-rendering controls and live in `fonts.ts`.)
  *
+ * Accessibility utilities (`forced-color-adjust`, `sr`) are merged in here too.
+ *
  * The enums carry a dynamic `[…]` / `$x` fallback, with static enums winning
  * first via `rulesStaticMap`.
  */
@@ -24,4 +26,32 @@ export const optimization: Rule<Theme>[] = [
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],
   [/^text-rendering:(.+)$/, ([, v]) => ({ "text-rendering": h.bracket.cssvar(v) }), { autocomplete: "text-rendering:[]" }],
   [/^image-rendering:(.+)$/, ([, v]) => ({ "image-rendering": h.bracket.cssvar(v) }), { autocomplete: "image-rendering:[]" }],
+
+  // ── accessibility (merged in from the former accessibility.ts) ───────────────
+  ...makeStaticRules("forced-color-adjust", constants.forcedColorAdjustValues),
+  ...makeStaticRules("sr", constants.screenReadersValues, {
+    valueMap: {
+      only: {
+        position: "absolute",
+        width: "1px",
+        height: "1px",
+        padding: "0",
+        margin: "-1px",
+        overflow: "hidden",
+        clip: "rect(0,0,0,0)",
+        "white-space": "nowrap",
+        "border-width": 0,
+      },
+      visible: {
+        position: "static",
+        width: "auto",
+        height: "auto",
+        padding: "0",
+        margin: "0",
+        overflow: "visible",
+        clip: "auto",
+        "white-space": "normal",
+      },
+    },
+  }),
 ];

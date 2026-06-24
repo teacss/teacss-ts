@@ -59,7 +59,6 @@ const preview: Preview = {
             "animations",
             "masks",
             "optimization",
-            "accessibility",
           ],
           "shortcuts",
           "recipes",
