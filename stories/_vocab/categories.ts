@@ -35,7 +35,7 @@ const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
 
 export const categories: Record<string, VocabGroup[]> = {
-  spacings: [
+  spacing: [
     { property: "padding", prefixes: paddingPrefixes, values: spacingValues },
     { property: "margin", prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
     { property: "space", prefixes: ["space-x", "space-y"], values: spacingValues },
@@ -95,6 +95,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   containment: [
+    { property: "contain", prefixes: ["contain"], values: c.containValues },
     { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
     { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
     { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
@@ -250,7 +251,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "opacity", prefixes: ["opacity"], values: percentRamp },
   ],
 
-  shadow: [
+  shadows: [
     { property: "box-shadow", prefixes: ["box-shadow"], values: c.boxShadowSizeValues },
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: c.boxShadowSizeValues },
     { property: "text-shadow", prefixes: ["text-shadow"], values: c.boxShadowSizeValues },
@@ -346,7 +347,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
-  masks: [
+  masking: [
     { property: "mask-clip", prefixes: ["mask-clip"], values: c.maskClipValues },
     { property: "mask-origin", prefixes: ["mask-origin"], values: c.maskOriginValues },
     { property: "mask-repeat", prefixes: ["mask-repeat"], values: c.maskRepeatValues },
@@ -406,7 +407,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "caret-color", prefixes: ["caret-color"], values: colorValues },
   ],
 
-  scroll: [
+  scrolling: [
     { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
     { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll-behavior-x", "overscroll-behavior-y"], values: c.overscrollBehaviorValues },
     { property: "scroll-snap-type", prefixes: ["snap-type"], values: c.scrollSnapTypeValues },
@@ -451,16 +452,17 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-spacing", prefixes: ["border-spacing", "border-spacing-x", "border-spacing-y"], values: spacingValues },
   ],
 
-  optimization: [
+  rendering: [
     { property: "will-change", prefixes: ["will-change"], values: c.willChangeValues },
-    { property: "contain", prefixes: ["contain"], values: c.containValues },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
     { property: "image-rendering", prefixes: ["image-rendering"], values: c.imageRenderingValues },
-    // accessibility (merged in from the former accessibility category)
-    { property: "forced-color-adjust", prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
+  ],
+
+  a11y: [
     { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues },
+    { property: "forced-color-adjust", prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
   ],
 
   // `$name:value` defines a custom property; a value-side `$name` references it.
-  variable: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
+  variables: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
 };

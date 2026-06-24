@@ -1,5 +1,5 @@
 {
-  "spacings": {
+  "spacing": {
     "padding": [
       {
         "class": "p:1x",
@@ -4720,6 +4720,60 @@
     ]
   },
   "containment": {
+    "contain": [
+      {
+        "class": "contain:none",
+        "css": "contain:none;"
+      },
+      {
+        "class": "contain:strict",
+        "css": "contain:strict;"
+      },
+      {
+        "class": "contain:content",
+        "css": "contain:content;"
+      },
+      {
+        "class": "contain:size",
+        "css": "contain:size;"
+      },
+      {
+        "class": "contain:inline-size",
+        "css": "contain:inline-size;"
+      },
+      {
+        "class": "contain:layout",
+        "css": "contain:layout;"
+      },
+      {
+        "class": "contain:style",
+        "css": "contain:style;"
+      },
+      {
+        "class": "contain:paint",
+        "css": "contain:paint;"
+      },
+      {
+        "class": "contain:inherit",
+        "css": "contain:inherit;"
+      },
+      {
+        "class": "contain:initial",
+        "css": "contain:initial;"
+      },
+      {
+        "class": "contain:revert",
+        "css": "contain:revert;"
+      },
+      {
+        "class": "contain:revert-layer",
+        "css": "contain:revert-layer;"
+      },
+      {
+        "class": "contain:unset",
+        "css": "contain:unset;"
+      }
+    ],
     "content-visibility": [
       {
         "class": "content-vis:visible",
@@ -34933,7 +34987,7 @@
       }
     ]
   },
-  "shadow": {
+  "shadows": {
     "box-shadow": [
       {
         "class": "box-shadow:none",
@@ -46163,7 +46217,7 @@
       }
     ]
   },
-  "masks": {
+  "masking": {
     "mask-clip": [
       {
         "class": "mask-clip:border-box",
@@ -81821,7 +81875,7 @@
       }
     ]
   },
-  "scroll": {
+  "scrolling": {
     "scroll-behavior": [
       {
         "class": "scroll-behavior:auto",
@@ -88285,7 +88339,7 @@
       }
     ]
   },
-  "optimization": {
+  "rendering": {
     "will-change": [
       {
         "class": "will-change:auto",
@@ -88322,60 +88376,6 @@
       {
         "class": "will-change:unset",
         "css": "will-change:unset;"
-      }
-    ],
-    "contain": [
-      {
-        "class": "contain:none",
-        "css": "contain:none;"
-      },
-      {
-        "class": "contain:strict",
-        "css": "contain:strict;"
-      },
-      {
-        "class": "contain:content",
-        "css": "contain:content;"
-      },
-      {
-        "class": "contain:size",
-        "css": "contain:size;"
-      },
-      {
-        "class": "contain:inline-size",
-        "css": "contain:inline-size;"
-      },
-      {
-        "class": "contain:layout",
-        "css": "contain:layout;"
-      },
-      {
-        "class": "contain:style",
-        "css": "contain:style;"
-      },
-      {
-        "class": "contain:paint",
-        "css": "contain:paint;"
-      },
-      {
-        "class": "contain:inherit",
-        "css": "contain:inherit;"
-      },
-      {
-        "class": "contain:initial",
-        "css": "contain:initial;"
-      },
-      {
-        "class": "contain:revert",
-        "css": "contain:revert;"
-      },
-      {
-        "class": "contain:revert-layer",
-        "css": "contain:revert-layer;"
-      },
-      {
-        "class": "contain:unset",
-        "css": "contain:unset;"
       }
     ],
     "text-rendering": [
@@ -88473,6 +88473,18 @@
         "class": "image-rendering:unset",
         "css": "image-rendering:unset;"
       }
+    ]
+  },
+  "a11y": {
+    "screen-reader": [
+      {
+        "class": "sr:only",
+        "css": "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;"
+      },
+      {
+        "class": "sr:visible",
+        "css": "position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;"
+      }
     ],
     "forced-color-adjust": [
       {
@@ -88507,19 +88519,9 @@
         "class": "forced-color-adjust:unset",
         "css": "forced-color-adjust:unset;"
       }
-    ],
-    "screen-reader": [
-      {
-        "class": "sr:only",
-        "css": "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;"
-      },
-      {
-        "class": "sr:visible",
-        "css": "position:static;width:auto;height:auto;padding:0;margin:0;overflow:visible;clip:auto;white-space:normal;"
-      }
     ]
   },
-  "variable": {
+  "variables": {
     "variable": [
       {
         "class": "$gap:1rem",
