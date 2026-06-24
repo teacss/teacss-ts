@@ -321,8 +321,8 @@ export function PositionAnchorDemo() {
 export function PositionAreaDemo() {
   return (
     <DemoCanvas title="position-area" intro="Places an anchor-positioned element on a region of the anchor's grid.">
-      <DemoSection label="position-area:[top]" note="Requests the 'top' region of the anchor's position grid. No visible change without an anchor.">
-        <div className="position-area:[top]" style={box}>top region</div>
+      <DemoSection label="position-area:top" note="Requests the 'top' region of the anchor's position grid. No visible change without an anchor.">
+        <div className="position-area:top" style={box}>top region</div>
       </DemoSection>
     </DemoCanvas>
   );

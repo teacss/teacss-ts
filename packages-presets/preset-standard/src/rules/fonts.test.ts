@@ -160,16 +160,32 @@ describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, n
   assertRule("slashed-zero", "");
 });
 
-describe("font-feature-settings (规范化到真实 CSS 名,删 font-feature/ffs)", () => {
-  // W3C: normal | <feature-tag-value>#
-  assertRule("font-feature-settings:normal", ".font-feature-settings\\:normal{font-feature-settings:normal;}");
+describe("font-feature (prefix → font-feature-settings)", () => {
+  // W3C: normal | <feature-tag-value>#  (prefix drops `-settings`; output keeps the full name)
+  assertRule("font-feature:normal", ".font-feature\\:normal{font-feature-settings:normal;}");
   // feature-tag list via css-var (quoted tags can't be written inline in `[…]`)
-  assertRule("font-feature-settings:$x", ".font-feature-settings\\:\\$x{font-feature-settings:var(--x);}");
+  assertRule("font-feature:$x", ".font-feature\\:\\$x{font-feature-settings:var(--x);}");
   // global keywords
-  assertRule("font-feature-settings:inherit", ".font-feature-settings\\:inherit{font-feature-settings:inherit;}");
-  // 删除的别名 → 不再产出(v00.02)
-  assertRule("font-feature:normal", "");
+  assertRule("font-feature:inherit", ".font-feature\\:inherit{font-feature-settings:inherit;}");
+  // old full prefix + removed aliases no longer dispatch
+  assertRule("font-feature-settings:normal", "");
   assertRule("ffs:normal", "");
+});
+
+describe("font-variant (shorthand)", () => {
+  // single keyword from the shorthand keyword set; combinations via `[…]`; $var/global.
+  assertRule("font-variant:normal", ".font-variant\\:normal{font-variant:normal;}");
+  assertRule("font-variant:none", ".font-variant\\:none{font-variant:none;}");
+  assertRule("font-variant:small-caps", ".font-variant\\:small-caps{font-variant:small-caps;}");
+  assertRule("font-variant:all-small-caps", ".font-variant\\:all-small-caps{font-variant:all-small-caps;}");
+  assertRule("font-variant:tabular-nums", ".font-variant\\:tabular-nums{font-variant:tabular-nums;}");
+  assertRule("font-variant:[small-caps_tabular-nums]", ".font-variant\\:\\[small-caps_tabular-nums\\]{font-variant:small-caps tabular-nums;}");
+  assertRule("font-variant:$x", ".font-variant\\:\\$x{font-variant:var(--x);}");
+  assertRule("font-variant:inherit", ".font-variant\\:inherit{font-variant:inherit;}");
+  // unknown bare keyword (not in the set) → nothing (no blind passthrough)
+  assertRule("font-variant:foo", "");
+  // the numeric longhand prefix is a distinct prefix, unaffected
+  assertRule("font-variant-numeric:tabular-nums", ".font-variant-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
 });
 
 describe("font-smoothing (font-smoothing / fsm)", () => {

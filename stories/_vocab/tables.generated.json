@@ -2052,757 +2052,757 @@
     ],
     "inline-size": [
       {
-        "class": "inline-size:auto",
+        "class": "inline:auto",
         "css": "inline-size:auto;"
       },
       {
-        "class": "inline-size:full",
+        "class": "inline:full",
         "css": "inline-size:100%;"
       },
       {
-        "class": "inline-size:1c",
+        "class": "inline:1c",
         "css": "inline-size:var(--container-1c);"
       },
       {
-        "class": "inline-size:2c",
+        "class": "inline:2c",
         "css": "inline-size:var(--container-2c);"
       },
       {
-        "class": "inline-size:3c",
+        "class": "inline:3c",
         "css": "inline-size:var(--container-3c);"
       },
       {
-        "class": "inline-size:4c",
+        "class": "inline:4c",
         "css": "inline-size:var(--container-4c);"
       },
       {
-        "class": "inline-size:5c",
+        "class": "inline:5c",
         "css": "inline-size:var(--container-5c);"
       },
       {
-        "class": "inline-size:6c",
+        "class": "inline:6c",
         "css": "inline-size:var(--container-6c);"
       },
       {
-        "class": "inline-size:7c",
+        "class": "inline:7c",
         "css": "inline-size:var(--container-7c);"
       },
       {
-        "class": "inline-size:8c",
+        "class": "inline:8c",
         "css": "inline-size:var(--container-8c);"
       },
       {
-        "class": "inline-size:9c",
+        "class": "inline:9c",
         "css": "inline-size:var(--container-9c);"
       },
       {
-        "class": "inline-size:1x",
+        "class": "inline:1x",
         "css": "inline-size:var(--spacing-1x);"
       },
       {
-        "class": "inline-size:2x",
+        "class": "inline:2x",
         "css": "inline-size:var(--spacing-2x);"
       },
       {
-        "class": "inline-size:3x",
+        "class": "inline:3x",
         "css": "inline-size:var(--spacing-3x);"
       },
       {
-        "class": "inline-size:4x",
+        "class": "inline:4x",
         "css": "inline-size:var(--spacing-4x);"
       },
       {
-        "class": "inline-size:5x",
+        "class": "inline:5x",
         "css": "inline-size:var(--spacing-5x);"
       },
       {
-        "class": "inline-size:6x",
+        "class": "inline:6x",
         "css": "inline-size:var(--spacing-6x);"
       },
       {
-        "class": "inline-size:7x",
+        "class": "inline:7x",
         "css": "inline-size:var(--spacing-7x);"
       },
       {
-        "class": "inline-size:8x",
+        "class": "inline:8x",
         "css": "inline-size:var(--spacing-8x);"
       },
       {
-        "class": "inline-size:9x",
+        "class": "inline:9x",
         "css": "inline-size:var(--spacing-9x);"
       },
       {
-        "class": "inline-size:screen",
+        "class": "inline:screen",
         "css": "inline-size:100vw;"
       },
       {
-        "class": "inline-size:dvw",
+        "class": "inline:dvw",
         "css": "inline-size:100dvw;"
       },
       {
-        "class": "inline-size:dvh",
+        "class": "inline:dvh",
         "css": "inline-size:100dvh;"
       },
       {
-        "class": "inline-size:lvw",
+        "class": "inline:lvw",
         "css": "inline-size:100lvw;"
       },
       {
-        "class": "inline-size:lvh",
+        "class": "inline:lvh",
         "css": "inline-size:100lvh;"
       },
       {
-        "class": "inline-size:svw",
+        "class": "inline:svw",
         "css": "inline-size:100svw;"
       },
       {
-        "class": "inline-size:svh",
+        "class": "inline:svh",
         "css": "inline-size:100svh;"
       },
       {
-        "class": "inline-size:min",
+        "class": "inline:min",
         "css": "inline-size:min-content;"
       },
       {
-        "class": "inline-size:max",
+        "class": "inline:max",
         "css": "inline-size:max-content;"
       },
       {
-        "class": "inline-size:fit",
+        "class": "inline:fit",
         "css": "inline-size:fit-content;"
       },
       {
-        "class": "inline-size:stretch",
+        "class": "inline:stretch",
         "css": "inline-size:stretch;"
       }
     ],
     "block-size": [
       {
-        "class": "block-size:auto",
+        "class": "block:auto",
         "css": "block-size:auto;"
       },
       {
-        "class": "block-size:full",
+        "class": "block:full",
         "css": "block-size:100%;"
       },
       {
-        "class": "block-size:1c",
+        "class": "block:1c",
         "css": "block-size:var(--container-1c);"
       },
       {
-        "class": "block-size:2c",
+        "class": "block:2c",
         "css": "block-size:var(--container-2c);"
       },
       {
-        "class": "block-size:3c",
+        "class": "block:3c",
         "css": "block-size:var(--container-3c);"
       },
       {
-        "class": "block-size:4c",
+        "class": "block:4c",
         "css": "block-size:var(--container-4c);"
       },
       {
-        "class": "block-size:5c",
+        "class": "block:5c",
         "css": "block-size:var(--container-5c);"
       },
       {
-        "class": "block-size:6c",
+        "class": "block:6c",
         "css": "block-size:var(--container-6c);"
       },
       {
-        "class": "block-size:7c",
+        "class": "block:7c",
         "css": "block-size:var(--container-7c);"
       },
       {
-        "class": "block-size:8c",
+        "class": "block:8c",
         "css": "block-size:var(--container-8c);"
       },
       {
-        "class": "block-size:9c",
+        "class": "block:9c",
         "css": "block-size:var(--container-9c);"
       },
       {
-        "class": "block-size:1x",
+        "class": "block:1x",
         "css": "block-size:var(--spacing-1x);"
       },
       {
-        "class": "block-size:2x",
+        "class": "block:2x",
         "css": "block-size:var(--spacing-2x);"
       },
       {
-        "class": "block-size:3x",
+        "class": "block:3x",
         "css": "block-size:var(--spacing-3x);"
       },
       {
-        "class": "block-size:4x",
+        "class": "block:4x",
         "css": "block-size:var(--spacing-4x);"
       },
       {
-        "class": "block-size:5x",
+        "class": "block:5x",
         "css": "block-size:var(--spacing-5x);"
       },
       {
-        "class": "block-size:6x",
+        "class": "block:6x",
         "css": "block-size:var(--spacing-6x);"
       },
       {
-        "class": "block-size:7x",
+        "class": "block:7x",
         "css": "block-size:var(--spacing-7x);"
       },
       {
-        "class": "block-size:8x",
+        "class": "block:8x",
         "css": "block-size:var(--spacing-8x);"
       },
       {
-        "class": "block-size:9x",
+        "class": "block:9x",
         "css": "block-size:var(--spacing-9x);"
       },
       {
-        "class": "block-size:screen",
+        "class": "block:screen",
         "css": "block-size:100vh;"
       },
       {
-        "class": "block-size:dvw",
+        "class": "block:dvw",
         "css": "block-size:100dvw;"
       },
       {
-        "class": "block-size:dvh",
+        "class": "block:dvh",
         "css": "block-size:100dvh;"
       },
       {
-        "class": "block-size:lvw",
+        "class": "block:lvw",
         "css": "block-size:100lvw;"
       },
       {
-        "class": "block-size:lvh",
+        "class": "block:lvh",
         "css": "block-size:100lvh;"
       },
       {
-        "class": "block-size:svw",
+        "class": "block:svw",
         "css": "block-size:100svw;"
       },
       {
-        "class": "block-size:svh",
+        "class": "block:svh",
         "css": "block-size:100svh;"
       },
       {
-        "class": "block-size:min",
+        "class": "block:min",
         "css": "block-size:min-content;"
       },
       {
-        "class": "block-size:max",
+        "class": "block:max",
         "css": "block-size:max-content;"
       },
       {
-        "class": "block-size:fit",
+        "class": "block:fit",
         "css": "block-size:fit-content;"
       },
       {
-        "class": "block-size:stretch",
+        "class": "block:stretch",
         "css": "block-size:stretch;"
       }
     ],
     "min-inline-size": [
       {
-        "class": "min-inline-size:auto",
+        "class": "min-inline:auto",
         "css": "min-inline-size:auto;"
       },
       {
-        "class": "min-inline-size:full",
+        "class": "min-inline:full",
         "css": "min-inline-size:100%;"
       },
       {
-        "class": "min-inline-size:1c",
+        "class": "min-inline:1c",
         "css": "min-inline-size:var(--container-1c);"
       },
       {
-        "class": "min-inline-size:2c",
+        "class": "min-inline:2c",
         "css": "min-inline-size:var(--container-2c);"
       },
       {
-        "class": "min-inline-size:3c",
+        "class": "min-inline:3c",
         "css": "min-inline-size:var(--container-3c);"
       },
       {
-        "class": "min-inline-size:4c",
+        "class": "min-inline:4c",
         "css": "min-inline-size:var(--container-4c);"
       },
       {
-        "class": "min-inline-size:5c",
+        "class": "min-inline:5c",
         "css": "min-inline-size:var(--container-5c);"
       },
       {
-        "class": "min-inline-size:6c",
+        "class": "min-inline:6c",
         "css": "min-inline-size:var(--container-6c);"
       },
       {
-        "class": "min-inline-size:7c",
+        "class": "min-inline:7c",
         "css": "min-inline-size:var(--container-7c);"
       },
       {
-        "class": "min-inline-size:8c",
+        "class": "min-inline:8c",
         "css": "min-inline-size:var(--container-8c);"
       },
       {
-        "class": "min-inline-size:9c",
+        "class": "min-inline:9c",
         "css": "min-inline-size:var(--container-9c);"
       },
       {
-        "class": "min-inline-size:1x",
+        "class": "min-inline:1x",
         "css": "min-inline-size:var(--spacing-1x);"
       },
       {
-        "class": "min-inline-size:2x",
+        "class": "min-inline:2x",
         "css": "min-inline-size:var(--spacing-2x);"
       },
       {
-        "class": "min-inline-size:3x",
+        "class": "min-inline:3x",
         "css": "min-inline-size:var(--spacing-3x);"
       },
       {
-        "class": "min-inline-size:4x",
+        "class": "min-inline:4x",
         "css": "min-inline-size:var(--spacing-4x);"
       },
       {
-        "class": "min-inline-size:5x",
+        "class": "min-inline:5x",
         "css": "min-inline-size:var(--spacing-5x);"
       },
       {
-        "class": "min-inline-size:6x",
+        "class": "min-inline:6x",
         "css": "min-inline-size:var(--spacing-6x);"
       },
       {
-        "class": "min-inline-size:7x",
+        "class": "min-inline:7x",
         "css": "min-inline-size:var(--spacing-7x);"
       },
       {
-        "class": "min-inline-size:8x",
+        "class": "min-inline:8x",
         "css": "min-inline-size:var(--spacing-8x);"
       },
       {
-        "class": "min-inline-size:9x",
+        "class": "min-inline:9x",
         "css": "min-inline-size:var(--spacing-9x);"
       },
       {
-        "class": "min-inline-size:screen",
+        "class": "min-inline:screen",
         "css": "min-inline-size:100vw;"
       },
       {
-        "class": "min-inline-size:dvw",
+        "class": "min-inline:dvw",
         "css": "min-inline-size:100dvw;"
       },
       {
-        "class": "min-inline-size:dvh",
+        "class": "min-inline:dvh",
         "css": "min-inline-size:100dvh;"
       },
       {
-        "class": "min-inline-size:lvw",
+        "class": "min-inline:lvw",
         "css": "min-inline-size:100lvw;"
       },
       {
-        "class": "min-inline-size:lvh",
+        "class": "min-inline:lvh",
         "css": "min-inline-size:100lvh;"
       },
       {
-        "class": "min-inline-size:svw",
+        "class": "min-inline:svw",
         "css": "min-inline-size:100svw;"
       },
       {
-        "class": "min-inline-size:svh",
+        "class": "min-inline:svh",
         "css": "min-inline-size:100svh;"
       },
       {
-        "class": "min-inline-size:min",
+        "class": "min-inline:min",
         "css": "min-inline-size:min-content;"
       },
       {
-        "class": "min-inline-size:max",
+        "class": "min-inline:max",
         "css": "min-inline-size:max-content;"
       },
       {
-        "class": "min-inline-size:fit",
+        "class": "min-inline:fit",
         "css": "min-inline-size:fit-content;"
       },
       {
-        "class": "min-inline-size:stretch",
+        "class": "min-inline:stretch",
         "css": "min-inline-size:stretch;"
       }
     ],
     "max-inline-size": [
       {
-        "class": "max-inline-size:auto",
+        "class": "max-inline:auto",
         "css": "max-inline-size:auto;"
       },
       {
-        "class": "max-inline-size:full",
+        "class": "max-inline:full",
         "css": "max-inline-size:100%;"
       },
       {
-        "class": "max-inline-size:1c",
+        "class": "max-inline:1c",
         "css": "max-inline-size:var(--container-1c);"
       },
       {
-        "class": "max-inline-size:2c",
+        "class": "max-inline:2c",
         "css": "max-inline-size:var(--container-2c);"
       },
       {
-        "class": "max-inline-size:3c",
+        "class": "max-inline:3c",
         "css": "max-inline-size:var(--container-3c);"
       },
       {
-        "class": "max-inline-size:4c",
+        "class": "max-inline:4c",
         "css": "max-inline-size:var(--container-4c);"
       },
       {
-        "class": "max-inline-size:5c",
+        "class": "max-inline:5c",
         "css": "max-inline-size:var(--container-5c);"
       },
       {
-        "class": "max-inline-size:6c",
+        "class": "max-inline:6c",
         "css": "max-inline-size:var(--container-6c);"
       },
       {
-        "class": "max-inline-size:7c",
+        "class": "max-inline:7c",
         "css": "max-inline-size:var(--container-7c);"
       },
       {
-        "class": "max-inline-size:8c",
+        "class": "max-inline:8c",
         "css": "max-inline-size:var(--container-8c);"
       },
       {
-        "class": "max-inline-size:9c",
+        "class": "max-inline:9c",
         "css": "max-inline-size:var(--container-9c);"
       },
       {
-        "class": "max-inline-size:1x",
+        "class": "max-inline:1x",
         "css": "max-inline-size:var(--spacing-1x);"
       },
       {
-        "class": "max-inline-size:2x",
+        "class": "max-inline:2x",
         "css": "max-inline-size:var(--spacing-2x);"
       },
       {
-        "class": "max-inline-size:3x",
+        "class": "max-inline:3x",
         "css": "max-inline-size:var(--spacing-3x);"
       },
       {
-        "class": "max-inline-size:4x",
+        "class": "max-inline:4x",
         "css": "max-inline-size:var(--spacing-4x);"
       },
       {
-        "class": "max-inline-size:5x",
+        "class": "max-inline:5x",
         "css": "max-inline-size:var(--spacing-5x);"
       },
       {
-        "class": "max-inline-size:6x",
+        "class": "max-inline:6x",
         "css": "max-inline-size:var(--spacing-6x);"
       },
       {
-        "class": "max-inline-size:7x",
+        "class": "max-inline:7x",
         "css": "max-inline-size:var(--spacing-7x);"
       },
       {
-        "class": "max-inline-size:8x",
+        "class": "max-inline:8x",
         "css": "max-inline-size:var(--spacing-8x);"
       },
       {
-        "class": "max-inline-size:9x",
+        "class": "max-inline:9x",
         "css": "max-inline-size:var(--spacing-9x);"
       },
       {
-        "class": "max-inline-size:screen",
+        "class": "max-inline:screen",
         "css": "max-inline-size:100vw;"
       },
       {
-        "class": "max-inline-size:dvw",
+        "class": "max-inline:dvw",
         "css": "max-inline-size:100dvw;"
       },
       {
-        "class": "max-inline-size:dvh",
+        "class": "max-inline:dvh",
         "css": "max-inline-size:100dvh;"
       },
       {
-        "class": "max-inline-size:lvw",
+        "class": "max-inline:lvw",
         "css": "max-inline-size:100lvw;"
       },
       {
-        "class": "max-inline-size:lvh",
+        "class": "max-inline:lvh",
         "css": "max-inline-size:100lvh;"
       },
       {
-        "class": "max-inline-size:svw",
+        "class": "max-inline:svw",
         "css": "max-inline-size:100svw;"
       },
       {
-        "class": "max-inline-size:svh",
+        "class": "max-inline:svh",
         "css": "max-inline-size:100svh;"
       },
       {
-        "class": "max-inline-size:min",
+        "class": "max-inline:min",
         "css": "max-inline-size:min-content;"
       },
       {
-        "class": "max-inline-size:max",
+        "class": "max-inline:max",
         "css": "max-inline-size:max-content;"
       },
       {
-        "class": "max-inline-size:fit",
+        "class": "max-inline:fit",
         "css": "max-inline-size:fit-content;"
       },
       {
-        "class": "max-inline-size:stretch",
+        "class": "max-inline:stretch",
         "css": "max-inline-size:stretch;"
       }
     ],
     "min-block-size": [
       {
-        "class": "min-block-size:auto",
+        "class": "min-block:auto",
         "css": "min-block-size:auto;"
       },
       {
-        "class": "min-block-size:full",
+        "class": "min-block:full",
         "css": "min-block-size:100%;"
       },
       {
-        "class": "min-block-size:1c",
+        "class": "min-block:1c",
         "css": "min-block-size:var(--container-1c);"
       },
       {
-        "class": "min-block-size:2c",
+        "class": "min-block:2c",
         "css": "min-block-size:var(--container-2c);"
       },
       {
-        "class": "min-block-size:3c",
+        "class": "min-block:3c",
         "css": "min-block-size:var(--container-3c);"
       },
       {
-        "class": "min-block-size:4c",
+        "class": "min-block:4c",
         "css": "min-block-size:var(--container-4c);"
       },
       {
-        "class": "min-block-size:5c",
+        "class": "min-block:5c",
         "css": "min-block-size:var(--container-5c);"
       },
       {
-        "class": "min-block-size:6c",
+        "class": "min-block:6c",
         "css": "min-block-size:var(--container-6c);"
       },
       {
-        "class": "min-block-size:7c",
+        "class": "min-block:7c",
         "css": "min-block-size:var(--container-7c);"
       },
       {
-        "class": "min-block-size:8c",
+        "class": "min-block:8c",
         "css": "min-block-size:var(--container-8c);"
       },
       {
-        "class": "min-block-size:9c",
+        "class": "min-block:9c",
         "css": "min-block-size:var(--container-9c);"
       },
       {
-        "class": "min-block-size:1x",
+        "class": "min-block:1x",
         "css": "min-block-size:var(--spacing-1x);"
       },
       {
-        "class": "min-block-size:2x",
+        "class": "min-block:2x",
         "css": "min-block-size:var(--spacing-2x);"
       },
       {
-        "class": "min-block-size:3x",
+        "class": "min-block:3x",
         "css": "min-block-size:var(--spacing-3x);"
       },
       {
-        "class": "min-block-size:4x",
+        "class": "min-block:4x",
         "css": "min-block-size:var(--spacing-4x);"
       },
       {
-        "class": "min-block-size:5x",
+        "class": "min-block:5x",
         "css": "min-block-size:var(--spacing-5x);"
       },
       {
-        "class": "min-block-size:6x",
+        "class": "min-block:6x",
         "css": "min-block-size:var(--spacing-6x);"
       },
       {
-        "class": "min-block-size:7x",
+        "class": "min-block:7x",
         "css": "min-block-size:var(--spacing-7x);"
       },
       {
-        "class": "min-block-size:8x",
+        "class": "min-block:8x",
         "css": "min-block-size:var(--spacing-8x);"
       },
       {
-        "class": "min-block-size:9x",
+        "class": "min-block:9x",
         "css": "min-block-size:var(--spacing-9x);"
       },
       {
-        "class": "min-block-size:screen",
+        "class": "min-block:screen",
         "css": "min-block-size:100vh;"
       },
       {
-        "class": "min-block-size:dvw",
+        "class": "min-block:dvw",
         "css": "min-block-size:100dvw;"
       },
       {
-        "class": "min-block-size:dvh",
+        "class": "min-block:dvh",
         "css": "min-block-size:100dvh;"
       },
       {
-        "class": "min-block-size:lvw",
+        "class": "min-block:lvw",
         "css": "min-block-size:100lvw;"
       },
       {
-        "class": "min-block-size:lvh",
+        "class": "min-block:lvh",
         "css": "min-block-size:100lvh;"
       },
       {
-        "class": "min-block-size:svw",
+        "class": "min-block:svw",
         "css": "min-block-size:100svw;"
       },
       {
-        "class": "min-block-size:svh",
+        "class": "min-block:svh",
         "css": "min-block-size:100svh;"
       },
       {
-        "class": "min-block-size:min",
+        "class": "min-block:min",
         "css": "min-block-size:min-content;"
       },
       {
-        "class": "min-block-size:max",
+        "class": "min-block:max",
         "css": "min-block-size:max-content;"
       },
       {
-        "class": "min-block-size:fit",
+        "class": "min-block:fit",
         "css": "min-block-size:fit-content;"
       },
       {
-        "class": "min-block-size:stretch",
+        "class": "min-block:stretch",
         "css": "min-block-size:stretch;"
       }
     ],
     "max-block-size": [
       {
-        "class": "max-block-size:auto",
+        "class": "max-block:auto",
         "css": "max-block-size:auto;"
       },
       {
-        "class": "max-block-size:full",
+        "class": "max-block:full",
         "css": "max-block-size:100%;"
       },
       {
-        "class": "max-block-size:1c",
+        "class": "max-block:1c",
         "css": "max-block-size:var(--container-1c);"
       },
       {
-        "class": "max-block-size:2c",
+        "class": "max-block:2c",
         "css": "max-block-size:var(--container-2c);"
       },
       {
-        "class": "max-block-size:3c",
+        "class": "max-block:3c",
         "css": "max-block-size:var(--container-3c);"
       },
       {
-        "class": "max-block-size:4c",
+        "class": "max-block:4c",
         "css": "max-block-size:var(--container-4c);"
       },
       {
-        "class": "max-block-size:5c",
+        "class": "max-block:5c",
         "css": "max-block-size:var(--container-5c);"
       },
       {
-        "class": "max-block-size:6c",
+        "class": "max-block:6c",
         "css": "max-block-size:var(--container-6c);"
       },
       {
-        "class": "max-block-size:7c",
+        "class": "max-block:7c",
         "css": "max-block-size:var(--container-7c);"
       },
       {
-        "class": "max-block-size:8c",
+        "class": "max-block:8c",
         "css": "max-block-size:var(--container-8c);"
       },
       {
-        "class": "max-block-size:9c",
+        "class": "max-block:9c",
         "css": "max-block-size:var(--container-9c);"
       },
       {
-        "class": "max-block-size:1x",
+        "class": "max-block:1x",
         "css": "max-block-size:var(--spacing-1x);"
       },
       {
-        "class": "max-block-size:2x",
+        "class": "max-block:2x",
         "css": "max-block-size:var(--spacing-2x);"
       },
       {
-        "class": "max-block-size:3x",
+        "class": "max-block:3x",
         "css": "max-block-size:var(--spacing-3x);"
       },
       {
-        "class": "max-block-size:4x",
+        "class": "max-block:4x",
         "css": "max-block-size:var(--spacing-4x);"
       },
       {
-        "class": "max-block-size:5x",
+        "class": "max-block:5x",
         "css": "max-block-size:var(--spacing-5x);"
       },
       {
-        "class": "max-block-size:6x",
+        "class": "max-block:6x",
         "css": "max-block-size:var(--spacing-6x);"
       },
       {
-        "class": "max-block-size:7x",
+        "class": "max-block:7x",
         "css": "max-block-size:var(--spacing-7x);"
       },
       {
-        "class": "max-block-size:8x",
+        "class": "max-block:8x",
         "css": "max-block-size:var(--spacing-8x);"
       },
       {
-        "class": "max-block-size:9x",
+        "class": "max-block:9x",
         "css": "max-block-size:var(--spacing-9x);"
       },
       {
-        "class": "max-block-size:screen",
+        "class": "max-block:screen",
         "css": "max-block-size:100vh;"
       },
       {
-        "class": "max-block-size:dvw",
+        "class": "max-block:dvw",
         "css": "max-block-size:100dvw;"
       },
       {
-        "class": "max-block-size:dvh",
+        "class": "max-block:dvh",
         "css": "max-block-size:100dvh;"
       },
       {
-        "class": "max-block-size:lvw",
+        "class": "max-block:lvw",
         "css": "max-block-size:100lvw;"
       },
       {
-        "class": "max-block-size:lvh",
+        "class": "max-block:lvh",
         "css": "max-block-size:100lvh;"
       },
       {
-        "class": "max-block-size:svw",
+        "class": "max-block:svw",
         "css": "max-block-size:100svw;"
       },
       {
-        "class": "max-block-size:svh",
+        "class": "max-block:svh",
         "css": "max-block-size:100svh;"
       },
       {
-        "class": "max-block-size:min",
+        "class": "max-block:min",
         "css": "max-block-size:min-content;"
       },
       {
-        "class": "max-block-size:max",
+        "class": "max-block:max",
         "css": "max-block-size:max-content;"
       },
       {
-        "class": "max-block-size:fit",
+        "class": "max-block:fit",
         "css": "max-block-size:fit-content;"
       },
       {
-        "class": "max-block-size:stretch",
+        "class": "max-block:stretch",
         "css": "max-block-size:stretch;"
       }
     ]
@@ -4742,24 +4742,56 @@
     ],
     "position-area": [
       {
+        "class": "position-area:top",
+        "css": "position-area:top;"
+      },
+      {
+        "class": "position-area:bottom",
+        "css": "position-area:bottom;"
+      },
+      {
+        "class": "position-area:left",
+        "css": "position-area:left;"
+      },
+      {
+        "class": "position-area:right",
+        "css": "position-area:right;"
+      },
+      {
+        "class": "position-area:center",
+        "css": "position-area:center;"
+      },
+      {
+        "class": "position-area:start",
+        "css": "position-area:start;"
+      },
+      {
+        "class": "position-area:end",
+        "css": "position-area:end;"
+      },
+      {
+        "class": "position-area:span-all",
+        "css": "position-area:span-all;"
+      },
+      {
+        "class": "position-area:block-start",
+        "css": "position-area:block-start;"
+      },
+      {
+        "class": "position-area:inline-end",
+        "css": "position-area:inline-end;"
+      },
+      {
         "class": "position-area:none",
         "css": "position-area:none;"
       },
       {
-        "class": "position-area:[top]",
-        "css": "position-area:top;"
+        "class": "position-area:[top_left]",
+        "css": "position-area:top left;"
       },
       {
         "class": "position-area:[bottom_right]",
         "css": "position-area:bottom right;"
-      },
-      {
-        "class": "position-area:[center]",
-        "css": "position-area:center;"
-      },
-      {
-        "class": "position-area:[span-all]",
-        "css": "position-area:span-all;"
       }
     ],
     "overflow-anchor": [
@@ -8064,6 +8096,26 @@
       {
         "class": "decoration-line:none",
         "css": "text-decoration-line:none;"
+      },
+      {
+        "class": "underline",
+        "css": "text-decoration-line:underline;"
+      },
+      {
+        "class": "overline",
+        "css": "text-decoration-line:overline;"
+      },
+      {
+        "class": "strikeline",
+        "css": "text-decoration-line:line-through;"
+      },
+      {
+        "class": "blinkline",
+        "css": "text-decoration-line:blink;"
+      },
+      {
+        "class": "noneline",
+        "css": "text-decoration-line:none;"
       }
     ],
     "text-decoration-style": [
@@ -9612,1609 +9664,1609 @@
     ],
     "text-emphasis-style": [
       {
-        "class": "text-emphasis-style:none",
+        "class": "emphasis-style:none",
         "css": "text-emphasis-style:none;"
       },
       {
-        "class": "text-emphasis-style:filled",
+        "class": "emphasis-style:filled",
         "css": "text-emphasis-style:filled;"
       },
       {
-        "class": "text-emphasis-style:open",
+        "class": "emphasis-style:open",
         "css": "text-emphasis-style:open;"
       },
       {
-        "class": "text-emphasis-style:dot",
+        "class": "emphasis-style:dot",
         "css": "text-emphasis-style:dot;"
       },
       {
-        "class": "text-emphasis-style:circle",
+        "class": "emphasis-style:circle",
         "css": "text-emphasis-style:circle;"
       },
       {
-        "class": "text-emphasis-style:double-circle",
+        "class": "emphasis-style:double-circle",
         "css": "text-emphasis-style:double-circle;"
       },
       {
-        "class": "text-emphasis-style:triangle",
+        "class": "emphasis-style:triangle",
         "css": "text-emphasis-style:triangle;"
       },
       {
-        "class": "text-emphasis-style:sesame",
+        "class": "emphasis-style:sesame",
         "css": "text-emphasis-style:sesame;"
       },
       {
-        "class": "text-emphasis-style:inherit",
+        "class": "emphasis-style:inherit",
         "css": "text-emphasis-style:inherit;"
       },
       {
-        "class": "text-emphasis-style:initial",
+        "class": "emphasis-style:initial",
         "css": "text-emphasis-style:initial;"
       },
       {
-        "class": "text-emphasis-style:revert",
+        "class": "emphasis-style:revert",
         "css": "text-emphasis-style:revert;"
       },
       {
-        "class": "text-emphasis-style:revert-layer",
+        "class": "emphasis-style:revert-layer",
         "css": "text-emphasis-style:revert-layer;"
       },
       {
-        "class": "text-emphasis-style:unset",
+        "class": "emphasis-style:unset",
         "css": "text-emphasis-style:unset;"
       }
     ],
     "text-emphasis-position": [
       {
-        "class": "text-emphasis-position:over",
+        "class": "emphasis-position:over",
         "css": "text-emphasis-position:over;"
       },
       {
-        "class": "text-emphasis-position:under",
+        "class": "emphasis-position:under",
         "css": "text-emphasis-position:under;"
       },
       {
-        "class": "text-emphasis-position:inherit",
+        "class": "emphasis-position:inherit",
         "css": "text-emphasis-position:inherit;"
       },
       {
-        "class": "text-emphasis-position:initial",
+        "class": "emphasis-position:initial",
         "css": "text-emphasis-position:initial;"
       },
       {
-        "class": "text-emphasis-position:revert",
+        "class": "emphasis-position:revert",
         "css": "text-emphasis-position:revert;"
       },
       {
-        "class": "text-emphasis-position:revert-layer",
+        "class": "emphasis-position:revert-layer",
         "css": "text-emphasis-position:revert-layer;"
       },
       {
-        "class": "text-emphasis-position:unset",
+        "class": "emphasis-position:unset",
         "css": "text-emphasis-position:unset;"
       }
     ],
     "text-emphasis-color": [
       {
-        "class": "text-emphasis-color:gray-10",
+        "class": "emphasis-color:gray-10",
         "css": "text-emphasis-color:var(--color-gray-10);"
       },
       {
-        "class": "text-emphasis-color:gray-11",
+        "class": "emphasis-color:gray-11",
         "css": "text-emphasis-color:var(--color-gray-11);"
       },
       {
-        "class": "text-emphasis-color:gray-12",
+        "class": "emphasis-color:gray-12",
         "css": "text-emphasis-color:var(--color-gray-12);"
       },
       {
-        "class": "text-emphasis-color:gray-01",
+        "class": "emphasis-color:gray-01",
         "css": "text-emphasis-color:var(--color-gray-01);"
       },
       {
-        "class": "text-emphasis-color:gray-02",
+        "class": "emphasis-color:gray-02",
         "css": "text-emphasis-color:var(--color-gray-02);"
       },
       {
-        "class": "text-emphasis-color:gray-03",
+        "class": "emphasis-color:gray-03",
         "css": "text-emphasis-color:var(--color-gray-03);"
       },
       {
-        "class": "text-emphasis-color:gray-04",
+        "class": "emphasis-color:gray-04",
         "css": "text-emphasis-color:var(--color-gray-04);"
       },
       {
-        "class": "text-emphasis-color:gray-05",
+        "class": "emphasis-color:gray-05",
         "css": "text-emphasis-color:var(--color-gray-05);"
       },
       {
-        "class": "text-emphasis-color:gray-06",
+        "class": "emphasis-color:gray-06",
         "css": "text-emphasis-color:var(--color-gray-06);"
       },
       {
-        "class": "text-emphasis-color:gray-07",
+        "class": "emphasis-color:gray-07",
         "css": "text-emphasis-color:var(--color-gray-07);"
       },
       {
-        "class": "text-emphasis-color:gray-08",
+        "class": "emphasis-color:gray-08",
         "css": "text-emphasis-color:var(--color-gray-08);"
       },
       {
-        "class": "text-emphasis-color:gray-09",
+        "class": "emphasis-color:gray-09",
         "css": "text-emphasis-color:var(--color-gray-09);"
       },
       {
-        "class": "text-emphasis-color:mauve-10",
+        "class": "emphasis-color:mauve-10",
         "css": "text-emphasis-color:var(--color-mauve-10);"
       },
       {
-        "class": "text-emphasis-color:mauve-11",
+        "class": "emphasis-color:mauve-11",
         "css": "text-emphasis-color:var(--color-mauve-11);"
       },
       {
-        "class": "text-emphasis-color:mauve-12",
+        "class": "emphasis-color:mauve-12",
         "css": "text-emphasis-color:var(--color-mauve-12);"
       },
       {
-        "class": "text-emphasis-color:mauve-01",
+        "class": "emphasis-color:mauve-01",
         "css": "text-emphasis-color:var(--color-mauve-01);"
       },
       {
-        "class": "text-emphasis-color:mauve-02",
+        "class": "emphasis-color:mauve-02",
         "css": "text-emphasis-color:var(--color-mauve-02);"
       },
       {
-        "class": "text-emphasis-color:mauve-03",
+        "class": "emphasis-color:mauve-03",
         "css": "text-emphasis-color:var(--color-mauve-03);"
       },
       {
-        "class": "text-emphasis-color:mauve-04",
+        "class": "emphasis-color:mauve-04",
         "css": "text-emphasis-color:var(--color-mauve-04);"
       },
       {
-        "class": "text-emphasis-color:mauve-05",
+        "class": "emphasis-color:mauve-05",
         "css": "text-emphasis-color:var(--color-mauve-05);"
       },
       {
-        "class": "text-emphasis-color:mauve-06",
+        "class": "emphasis-color:mauve-06",
         "css": "text-emphasis-color:var(--color-mauve-06);"
       },
       {
-        "class": "text-emphasis-color:mauve-07",
+        "class": "emphasis-color:mauve-07",
         "css": "text-emphasis-color:var(--color-mauve-07);"
       },
       {
-        "class": "text-emphasis-color:mauve-08",
+        "class": "emphasis-color:mauve-08",
         "css": "text-emphasis-color:var(--color-mauve-08);"
       },
       {
-        "class": "text-emphasis-color:mauve-09",
+        "class": "emphasis-color:mauve-09",
         "css": "text-emphasis-color:var(--color-mauve-09);"
       },
       {
-        "class": "text-emphasis-color:slate-10",
+        "class": "emphasis-color:slate-10",
         "css": "text-emphasis-color:var(--color-slate-10);"
       },
       {
-        "class": "text-emphasis-color:slate-11",
+        "class": "emphasis-color:slate-11",
         "css": "text-emphasis-color:var(--color-slate-11);"
       },
       {
-        "class": "text-emphasis-color:slate-12",
+        "class": "emphasis-color:slate-12",
         "css": "text-emphasis-color:var(--color-slate-12);"
       },
       {
-        "class": "text-emphasis-color:slate-01",
+        "class": "emphasis-color:slate-01",
         "css": "text-emphasis-color:var(--color-slate-01);"
       },
       {
-        "class": "text-emphasis-color:slate-02",
+        "class": "emphasis-color:slate-02",
         "css": "text-emphasis-color:var(--color-slate-02);"
       },
       {
-        "class": "text-emphasis-color:slate-03",
+        "class": "emphasis-color:slate-03",
         "css": "text-emphasis-color:var(--color-slate-03);"
       },
       {
-        "class": "text-emphasis-color:slate-04",
+        "class": "emphasis-color:slate-04",
         "css": "text-emphasis-color:var(--color-slate-04);"
       },
       {
-        "class": "text-emphasis-color:slate-05",
+        "class": "emphasis-color:slate-05",
         "css": "text-emphasis-color:var(--color-slate-05);"
       },
       {
-        "class": "text-emphasis-color:slate-06",
+        "class": "emphasis-color:slate-06",
         "css": "text-emphasis-color:var(--color-slate-06);"
       },
       {
-        "class": "text-emphasis-color:slate-07",
+        "class": "emphasis-color:slate-07",
         "css": "text-emphasis-color:var(--color-slate-07);"
       },
       {
-        "class": "text-emphasis-color:slate-08",
+        "class": "emphasis-color:slate-08",
         "css": "text-emphasis-color:var(--color-slate-08);"
       },
       {
-        "class": "text-emphasis-color:slate-09",
+        "class": "emphasis-color:slate-09",
         "css": "text-emphasis-color:var(--color-slate-09);"
       },
       {
-        "class": "text-emphasis-color:sage-10",
+        "class": "emphasis-color:sage-10",
         "css": "text-emphasis-color:var(--color-sage-10);"
       },
       {
-        "class": "text-emphasis-color:sage-11",
+        "class": "emphasis-color:sage-11",
         "css": "text-emphasis-color:var(--color-sage-11);"
       },
       {
-        "class": "text-emphasis-color:sage-12",
+        "class": "emphasis-color:sage-12",
         "css": "text-emphasis-color:var(--color-sage-12);"
       },
       {
-        "class": "text-emphasis-color:sage-01",
+        "class": "emphasis-color:sage-01",
         "css": "text-emphasis-color:var(--color-sage-01);"
       },
       {
-        "class": "text-emphasis-color:sage-02",
+        "class": "emphasis-color:sage-02",
         "css": "text-emphasis-color:var(--color-sage-02);"
       },
       {
-        "class": "text-emphasis-color:sage-03",
+        "class": "emphasis-color:sage-03",
         "css": "text-emphasis-color:var(--color-sage-03);"
       },
       {
-        "class": "text-emphasis-color:sage-04",
+        "class": "emphasis-color:sage-04",
         "css": "text-emphasis-color:var(--color-sage-04);"
       },
       {
-        "class": "text-emphasis-color:sage-05",
+        "class": "emphasis-color:sage-05",
         "css": "text-emphasis-color:var(--color-sage-05);"
       },
       {
-        "class": "text-emphasis-color:sage-06",
+        "class": "emphasis-color:sage-06",
         "css": "text-emphasis-color:var(--color-sage-06);"
       },
       {
-        "class": "text-emphasis-color:sage-07",
+        "class": "emphasis-color:sage-07",
         "css": "text-emphasis-color:var(--color-sage-07);"
       },
       {
-        "class": "text-emphasis-color:sage-08",
+        "class": "emphasis-color:sage-08",
         "css": "text-emphasis-color:var(--color-sage-08);"
       },
       {
-        "class": "text-emphasis-color:sage-09",
+        "class": "emphasis-color:sage-09",
         "css": "text-emphasis-color:var(--color-sage-09);"
       },
       {
-        "class": "text-emphasis-color:olive-10",
+        "class": "emphasis-color:olive-10",
         "css": "text-emphasis-color:var(--color-olive-10);"
       },
       {
-        "class": "text-emphasis-color:olive-11",
+        "class": "emphasis-color:olive-11",
         "css": "text-emphasis-color:var(--color-olive-11);"
       },
       {
-        "class": "text-emphasis-color:olive-12",
+        "class": "emphasis-color:olive-12",
         "css": "text-emphasis-color:var(--color-olive-12);"
       },
       {
-        "class": "text-emphasis-color:olive-01",
+        "class": "emphasis-color:olive-01",
         "css": "text-emphasis-color:var(--color-olive-01);"
       },
       {
-        "class": "text-emphasis-color:olive-02",
+        "class": "emphasis-color:olive-02",
         "css": "text-emphasis-color:var(--color-olive-02);"
       },
       {
-        "class": "text-emphasis-color:olive-03",
+        "class": "emphasis-color:olive-03",
         "css": "text-emphasis-color:var(--color-olive-03);"
       },
       {
-        "class": "text-emphasis-color:olive-04",
+        "class": "emphasis-color:olive-04",
         "css": "text-emphasis-color:var(--color-olive-04);"
       },
       {
-        "class": "text-emphasis-color:olive-05",
+        "class": "emphasis-color:olive-05",
         "css": "text-emphasis-color:var(--color-olive-05);"
       },
       {
-        "class": "text-emphasis-color:olive-06",
+        "class": "emphasis-color:olive-06",
         "css": "text-emphasis-color:var(--color-olive-06);"
       },
       {
-        "class": "text-emphasis-color:olive-07",
+        "class": "emphasis-color:olive-07",
         "css": "text-emphasis-color:var(--color-olive-07);"
       },
       {
-        "class": "text-emphasis-color:olive-08",
+        "class": "emphasis-color:olive-08",
         "css": "text-emphasis-color:var(--color-olive-08);"
       },
       {
-        "class": "text-emphasis-color:olive-09",
+        "class": "emphasis-color:olive-09",
         "css": "text-emphasis-color:var(--color-olive-09);"
       },
       {
-        "class": "text-emphasis-color:sand-10",
+        "class": "emphasis-color:sand-10",
         "css": "text-emphasis-color:var(--color-sand-10);"
       },
       {
-        "class": "text-emphasis-color:sand-11",
+        "class": "emphasis-color:sand-11",
         "css": "text-emphasis-color:var(--color-sand-11);"
       },
       {
-        "class": "text-emphasis-color:sand-12",
+        "class": "emphasis-color:sand-12",
         "css": "text-emphasis-color:var(--color-sand-12);"
       },
       {
-        "class": "text-emphasis-color:sand-01",
+        "class": "emphasis-color:sand-01",
         "css": "text-emphasis-color:var(--color-sand-01);"
       },
       {
-        "class": "text-emphasis-color:sand-02",
+        "class": "emphasis-color:sand-02",
         "css": "text-emphasis-color:var(--color-sand-02);"
       },
       {
-        "class": "text-emphasis-color:sand-03",
+        "class": "emphasis-color:sand-03",
         "css": "text-emphasis-color:var(--color-sand-03);"
       },
       {
-        "class": "text-emphasis-color:sand-04",
+        "class": "emphasis-color:sand-04",
         "css": "text-emphasis-color:var(--color-sand-04);"
       },
       {
-        "class": "text-emphasis-color:sand-05",
+        "class": "emphasis-color:sand-05",
         "css": "text-emphasis-color:var(--color-sand-05);"
       },
       {
-        "class": "text-emphasis-color:sand-06",
+        "class": "emphasis-color:sand-06",
         "css": "text-emphasis-color:var(--color-sand-06);"
       },
       {
-        "class": "text-emphasis-color:sand-07",
+        "class": "emphasis-color:sand-07",
         "css": "text-emphasis-color:var(--color-sand-07);"
       },
       {
-        "class": "text-emphasis-color:sand-08",
+        "class": "emphasis-color:sand-08",
         "css": "text-emphasis-color:var(--color-sand-08);"
       },
       {
-        "class": "text-emphasis-color:sand-09",
+        "class": "emphasis-color:sand-09",
         "css": "text-emphasis-color:var(--color-sand-09);"
       },
       {
-        "class": "text-emphasis-color:tomato-10",
+        "class": "emphasis-color:tomato-10",
         "css": "text-emphasis-color:var(--color-tomato-10);"
       },
       {
-        "class": "text-emphasis-color:tomato-11",
+        "class": "emphasis-color:tomato-11",
         "css": "text-emphasis-color:var(--color-tomato-11);"
       },
       {
-        "class": "text-emphasis-color:tomato-12",
+        "class": "emphasis-color:tomato-12",
         "css": "text-emphasis-color:var(--color-tomato-12);"
       },
       {
-        "class": "text-emphasis-color:tomato-01",
+        "class": "emphasis-color:tomato-01",
         "css": "text-emphasis-color:var(--color-tomato-01);"
       },
       {
-        "class": "text-emphasis-color:tomato-02",
+        "class": "emphasis-color:tomato-02",
         "css": "text-emphasis-color:var(--color-tomato-02);"
       },
       {
-        "class": "text-emphasis-color:tomato-03",
+        "class": "emphasis-color:tomato-03",
         "css": "text-emphasis-color:var(--color-tomato-03);"
       },
       {
-        "class": "text-emphasis-color:tomato-04",
+        "class": "emphasis-color:tomato-04",
         "css": "text-emphasis-color:var(--color-tomato-04);"
       },
       {
-        "class": "text-emphasis-color:tomato-05",
+        "class": "emphasis-color:tomato-05",
         "css": "text-emphasis-color:var(--color-tomato-05);"
       },
       {
-        "class": "text-emphasis-color:tomato-06",
+        "class": "emphasis-color:tomato-06",
         "css": "text-emphasis-color:var(--color-tomato-06);"
       },
       {
-        "class": "text-emphasis-color:tomato-07",
+        "class": "emphasis-color:tomato-07",
         "css": "text-emphasis-color:var(--color-tomato-07);"
       },
       {
-        "class": "text-emphasis-color:tomato-08",
+        "class": "emphasis-color:tomato-08",
         "css": "text-emphasis-color:var(--color-tomato-08);"
       },
       {
-        "class": "text-emphasis-color:tomato-09",
+        "class": "emphasis-color:tomato-09",
         "css": "text-emphasis-color:var(--color-tomato-09);"
       },
       {
-        "class": "text-emphasis-color:red-10",
+        "class": "emphasis-color:red-10",
         "css": "text-emphasis-color:var(--color-red-10);"
       },
       {
-        "class": "text-emphasis-color:red-11",
+        "class": "emphasis-color:red-11",
         "css": "text-emphasis-color:var(--color-red-11);"
       },
       {
-        "class": "text-emphasis-color:red-12",
+        "class": "emphasis-color:red-12",
         "css": "text-emphasis-color:var(--color-red-12);"
       },
       {
-        "class": "text-emphasis-color:red-01",
+        "class": "emphasis-color:red-01",
         "css": "text-emphasis-color:var(--color-red-01);"
       },
       {
-        "class": "text-emphasis-color:red-02",
+        "class": "emphasis-color:red-02",
         "css": "text-emphasis-color:var(--color-red-02);"
       },
       {
-        "class": "text-emphasis-color:red-03",
+        "class": "emphasis-color:red-03",
         "css": "text-emphasis-color:var(--color-red-03);"
       },
       {
-        "class": "text-emphasis-color:red-04",
+        "class": "emphasis-color:red-04",
         "css": "text-emphasis-color:var(--color-red-04);"
       },
       {
-        "class": "text-emphasis-color:red-05",
+        "class": "emphasis-color:red-05",
         "css": "text-emphasis-color:var(--color-red-05);"
       },
       {
-        "class": "text-emphasis-color:red-06",
+        "class": "emphasis-color:red-06",
         "css": "text-emphasis-color:var(--color-red-06);"
       },
       {
-        "class": "text-emphasis-color:red-07",
+        "class": "emphasis-color:red-07",
         "css": "text-emphasis-color:var(--color-red-07);"
       },
       {
-        "class": "text-emphasis-color:red-08",
+        "class": "emphasis-color:red-08",
         "css": "text-emphasis-color:var(--color-red-08);"
       },
       {
-        "class": "text-emphasis-color:red-09",
+        "class": "emphasis-color:red-09",
         "css": "text-emphasis-color:var(--color-red-09);"
       },
       {
-        "class": "text-emphasis-color:ruby-10",
+        "class": "emphasis-color:ruby-10",
         "css": "text-emphasis-color:var(--color-ruby-10);"
       },
       {
-        "class": "text-emphasis-color:ruby-11",
+        "class": "emphasis-color:ruby-11",
         "css": "text-emphasis-color:var(--color-ruby-11);"
       },
       {
-        "class": "text-emphasis-color:ruby-12",
+        "class": "emphasis-color:ruby-12",
         "css": "text-emphasis-color:var(--color-ruby-12);"
       },
       {
-        "class": "text-emphasis-color:ruby-01",
+        "class": "emphasis-color:ruby-01",
         "css": "text-emphasis-color:var(--color-ruby-01);"
       },
       {
-        "class": "text-emphasis-color:ruby-02",
+        "class": "emphasis-color:ruby-02",
         "css": "text-emphasis-color:var(--color-ruby-02);"
       },
       {
-        "class": "text-emphasis-color:ruby-03",
+        "class": "emphasis-color:ruby-03",
         "css": "text-emphasis-color:var(--color-ruby-03);"
       },
       {
-        "class": "text-emphasis-color:ruby-04",
+        "class": "emphasis-color:ruby-04",
         "css": "text-emphasis-color:var(--color-ruby-04);"
       },
       {
-        "class": "text-emphasis-color:ruby-05",
+        "class": "emphasis-color:ruby-05",
         "css": "text-emphasis-color:var(--color-ruby-05);"
       },
       {
-        "class": "text-emphasis-color:ruby-06",
+        "class": "emphasis-color:ruby-06",
         "css": "text-emphasis-color:var(--color-ruby-06);"
       },
       {
-        "class": "text-emphasis-color:ruby-07",
+        "class": "emphasis-color:ruby-07",
         "css": "text-emphasis-color:var(--color-ruby-07);"
       },
       {
-        "class": "text-emphasis-color:ruby-08",
+        "class": "emphasis-color:ruby-08",
         "css": "text-emphasis-color:var(--color-ruby-08);"
       },
       {
-        "class": "text-emphasis-color:ruby-09",
+        "class": "emphasis-color:ruby-09",
         "css": "text-emphasis-color:var(--color-ruby-09);"
       },
       {
-        "class": "text-emphasis-color:crimson-10",
+        "class": "emphasis-color:crimson-10",
         "css": "text-emphasis-color:var(--color-crimson-10);"
       },
       {
-        "class": "text-emphasis-color:crimson-11",
+        "class": "emphasis-color:crimson-11",
         "css": "text-emphasis-color:var(--color-crimson-11);"
       },
       {
-        "class": "text-emphasis-color:crimson-12",
+        "class": "emphasis-color:crimson-12",
         "css": "text-emphasis-color:var(--color-crimson-12);"
       },
       {
-        "class": "text-emphasis-color:crimson-01",
+        "class": "emphasis-color:crimson-01",
         "css": "text-emphasis-color:var(--color-crimson-01);"
       },
       {
-        "class": "text-emphasis-color:crimson-02",
+        "class": "emphasis-color:crimson-02",
         "css": "text-emphasis-color:var(--color-crimson-02);"
       },
       {
-        "class": "text-emphasis-color:crimson-03",
+        "class": "emphasis-color:crimson-03",
         "css": "text-emphasis-color:var(--color-crimson-03);"
       },
       {
-        "class": "text-emphasis-color:crimson-04",
+        "class": "emphasis-color:crimson-04",
         "css": "text-emphasis-color:var(--color-crimson-04);"
       },
       {
-        "class": "text-emphasis-color:crimson-05",
+        "class": "emphasis-color:crimson-05",
         "css": "text-emphasis-color:var(--color-crimson-05);"
       },
       {
-        "class": "text-emphasis-color:crimson-06",
+        "class": "emphasis-color:crimson-06",
         "css": "text-emphasis-color:var(--color-crimson-06);"
       },
       {
-        "class": "text-emphasis-color:crimson-07",
+        "class": "emphasis-color:crimson-07",
         "css": "text-emphasis-color:var(--color-crimson-07);"
       },
       {
-        "class": "text-emphasis-color:crimson-08",
+        "class": "emphasis-color:crimson-08",
         "css": "text-emphasis-color:var(--color-crimson-08);"
       },
       {
-        "class": "text-emphasis-color:crimson-09",
+        "class": "emphasis-color:crimson-09",
         "css": "text-emphasis-color:var(--color-crimson-09);"
       },
       {
-        "class": "text-emphasis-color:pink-10",
+        "class": "emphasis-color:pink-10",
         "css": "text-emphasis-color:var(--color-pink-10);"
       },
       {
-        "class": "text-emphasis-color:pink-11",
+        "class": "emphasis-color:pink-11",
         "css": "text-emphasis-color:var(--color-pink-11);"
       },
       {
-        "class": "text-emphasis-color:pink-12",
+        "class": "emphasis-color:pink-12",
         "css": "text-emphasis-color:var(--color-pink-12);"
       },
       {
-        "class": "text-emphasis-color:pink-01",
+        "class": "emphasis-color:pink-01",
         "css": "text-emphasis-color:var(--color-pink-01);"
       },
       {
-        "class": "text-emphasis-color:pink-02",
+        "class": "emphasis-color:pink-02",
         "css": "text-emphasis-color:var(--color-pink-02);"
       },
       {
-        "class": "text-emphasis-color:pink-03",
+        "class": "emphasis-color:pink-03",
         "css": "text-emphasis-color:var(--color-pink-03);"
       },
       {
-        "class": "text-emphasis-color:pink-04",
+        "class": "emphasis-color:pink-04",
         "css": "text-emphasis-color:var(--color-pink-04);"
       },
       {
-        "class": "text-emphasis-color:pink-05",
+        "class": "emphasis-color:pink-05",
         "css": "text-emphasis-color:var(--color-pink-05);"
       },
       {
-        "class": "text-emphasis-color:pink-06",
+        "class": "emphasis-color:pink-06",
         "css": "text-emphasis-color:var(--color-pink-06);"
       },
       {
-        "class": "text-emphasis-color:pink-07",
+        "class": "emphasis-color:pink-07",
         "css": "text-emphasis-color:var(--color-pink-07);"
       },
       {
-        "class": "text-emphasis-color:pink-08",
+        "class": "emphasis-color:pink-08",
         "css": "text-emphasis-color:var(--color-pink-08);"
       },
       {
-        "class": "text-emphasis-color:pink-09",
+        "class": "emphasis-color:pink-09",
         "css": "text-emphasis-color:var(--color-pink-09);"
       },
       {
-        "class": "text-emphasis-color:plum-10",
+        "class": "emphasis-color:plum-10",
         "css": "text-emphasis-color:var(--color-plum-10);"
       },
       {
-        "class": "text-emphasis-color:plum-11",
+        "class": "emphasis-color:plum-11",
         "css": "text-emphasis-color:var(--color-plum-11);"
       },
       {
-        "class": "text-emphasis-color:plum-12",
+        "class": "emphasis-color:plum-12",
         "css": "text-emphasis-color:var(--color-plum-12);"
       },
       {
-        "class": "text-emphasis-color:plum-01",
+        "class": "emphasis-color:plum-01",
         "css": "text-emphasis-color:var(--color-plum-01);"
       },
       {
-        "class": "text-emphasis-color:plum-02",
+        "class": "emphasis-color:plum-02",
         "css": "text-emphasis-color:var(--color-plum-02);"
       },
       {
-        "class": "text-emphasis-color:plum-03",
+        "class": "emphasis-color:plum-03",
         "css": "text-emphasis-color:var(--color-plum-03);"
       },
       {
-        "class": "text-emphasis-color:plum-04",
+        "class": "emphasis-color:plum-04",
         "css": "text-emphasis-color:var(--color-plum-04);"
       },
       {
-        "class": "text-emphasis-color:plum-05",
+        "class": "emphasis-color:plum-05",
         "css": "text-emphasis-color:var(--color-plum-05);"
       },
       {
-        "class": "text-emphasis-color:plum-06",
+        "class": "emphasis-color:plum-06",
         "css": "text-emphasis-color:var(--color-plum-06);"
       },
       {
-        "class": "text-emphasis-color:plum-07",
+        "class": "emphasis-color:plum-07",
         "css": "text-emphasis-color:var(--color-plum-07);"
       },
       {
-        "class": "text-emphasis-color:plum-08",
+        "class": "emphasis-color:plum-08",
         "css": "text-emphasis-color:var(--color-plum-08);"
       },
       {
-        "class": "text-emphasis-color:plum-09",
+        "class": "emphasis-color:plum-09",
         "css": "text-emphasis-color:var(--color-plum-09);"
       },
       {
-        "class": "text-emphasis-color:purple-10",
+        "class": "emphasis-color:purple-10",
         "css": "text-emphasis-color:var(--color-purple-10);"
       },
       {
-        "class": "text-emphasis-color:purple-11",
+        "class": "emphasis-color:purple-11",
         "css": "text-emphasis-color:var(--color-purple-11);"
       },
       {
-        "class": "text-emphasis-color:purple-12",
+        "class": "emphasis-color:purple-12",
         "css": "text-emphasis-color:var(--color-purple-12);"
       },
       {
-        "class": "text-emphasis-color:purple-01",
+        "class": "emphasis-color:purple-01",
         "css": "text-emphasis-color:var(--color-purple-01);"
       },
       {
-        "class": "text-emphasis-color:purple-02",
+        "class": "emphasis-color:purple-02",
         "css": "text-emphasis-color:var(--color-purple-02);"
       },
       {
-        "class": "text-emphasis-color:purple-03",
+        "class": "emphasis-color:purple-03",
         "css": "text-emphasis-color:var(--color-purple-03);"
       },
       {
-        "class": "text-emphasis-color:purple-04",
+        "class": "emphasis-color:purple-04",
         "css": "text-emphasis-color:var(--color-purple-04);"
       },
       {
-        "class": "text-emphasis-color:purple-05",
+        "class": "emphasis-color:purple-05",
         "css": "text-emphasis-color:var(--color-purple-05);"
       },
       {
-        "class": "text-emphasis-color:purple-06",
+        "class": "emphasis-color:purple-06",
         "css": "text-emphasis-color:var(--color-purple-06);"
       },
       {
-        "class": "text-emphasis-color:purple-07",
+        "class": "emphasis-color:purple-07",
         "css": "text-emphasis-color:var(--color-purple-07);"
       },
       {
-        "class": "text-emphasis-color:purple-08",
+        "class": "emphasis-color:purple-08",
         "css": "text-emphasis-color:var(--color-purple-08);"
       },
       {
-        "class": "text-emphasis-color:purple-09",
+        "class": "emphasis-color:purple-09",
         "css": "text-emphasis-color:var(--color-purple-09);"
       },
       {
-        "class": "text-emphasis-color:violet-10",
+        "class": "emphasis-color:violet-10",
         "css": "text-emphasis-color:var(--color-violet-10);"
       },
       {
-        "class": "text-emphasis-color:violet-11",
+        "class": "emphasis-color:violet-11",
         "css": "text-emphasis-color:var(--color-violet-11);"
       },
       {
-        "class": "text-emphasis-color:violet-12",
+        "class": "emphasis-color:violet-12",
         "css": "text-emphasis-color:var(--color-violet-12);"
       },
       {
-        "class": "text-emphasis-color:violet-01",
+        "class": "emphasis-color:violet-01",
         "css": "text-emphasis-color:var(--color-violet-01);"
       },
       {
-        "class": "text-emphasis-color:violet-02",
+        "class": "emphasis-color:violet-02",
         "css": "text-emphasis-color:var(--color-violet-02);"
       },
       {
-        "class": "text-emphasis-color:violet-03",
+        "class": "emphasis-color:violet-03",
         "css": "text-emphasis-color:var(--color-violet-03);"
       },
       {
-        "class": "text-emphasis-color:violet-04",
+        "class": "emphasis-color:violet-04",
         "css": "text-emphasis-color:var(--color-violet-04);"
       },
       {
-        "class": "text-emphasis-color:violet-05",
+        "class": "emphasis-color:violet-05",
         "css": "text-emphasis-color:var(--color-violet-05);"
       },
       {
-        "class": "text-emphasis-color:violet-06",
+        "class": "emphasis-color:violet-06",
         "css": "text-emphasis-color:var(--color-violet-06);"
       },
       {
-        "class": "text-emphasis-color:violet-07",
+        "class": "emphasis-color:violet-07",
         "css": "text-emphasis-color:var(--color-violet-07);"
       },
       {
-        "class": "text-emphasis-color:violet-08",
+        "class": "emphasis-color:violet-08",
         "css": "text-emphasis-color:var(--color-violet-08);"
       },
       {
-        "class": "text-emphasis-color:violet-09",
+        "class": "emphasis-color:violet-09",
         "css": "text-emphasis-color:var(--color-violet-09);"
       },
       {
-        "class": "text-emphasis-color:iris-10",
+        "class": "emphasis-color:iris-10",
         "css": "text-emphasis-color:var(--color-iris-10);"
       },
       {
-        "class": "text-emphasis-color:iris-11",
+        "class": "emphasis-color:iris-11",
         "css": "text-emphasis-color:var(--color-iris-11);"
       },
       {
-        "class": "text-emphasis-color:iris-12",
+        "class": "emphasis-color:iris-12",
         "css": "text-emphasis-color:var(--color-iris-12);"
       },
       {
-        "class": "text-emphasis-color:iris-01",
+        "class": "emphasis-color:iris-01",
         "css": "text-emphasis-color:var(--color-iris-01);"
       },
       {
-        "class": "text-emphasis-color:iris-02",
+        "class": "emphasis-color:iris-02",
         "css": "text-emphasis-color:var(--color-iris-02);"
       },
       {
-        "class": "text-emphasis-color:iris-03",
+        "class": "emphasis-color:iris-03",
         "css": "text-emphasis-color:var(--color-iris-03);"
       },
       {
-        "class": "text-emphasis-color:iris-04",
+        "class": "emphasis-color:iris-04",
         "css": "text-emphasis-color:var(--color-iris-04);"
       },
       {
-        "class": "text-emphasis-color:iris-05",
+        "class": "emphasis-color:iris-05",
         "css": "text-emphasis-color:var(--color-iris-05);"
       },
       {
-        "class": "text-emphasis-color:iris-06",
+        "class": "emphasis-color:iris-06",
         "css": "text-emphasis-color:var(--color-iris-06);"
       },
       {
-        "class": "text-emphasis-color:iris-07",
+        "class": "emphasis-color:iris-07",
         "css": "text-emphasis-color:var(--color-iris-07);"
       },
       {
-        "class": "text-emphasis-color:iris-08",
+        "class": "emphasis-color:iris-08",
         "css": "text-emphasis-color:var(--color-iris-08);"
       },
       {
-        "class": "text-emphasis-color:iris-09",
+        "class": "emphasis-color:iris-09",
         "css": "text-emphasis-color:var(--color-iris-09);"
       },
       {
-        "class": "text-emphasis-color:indigo-10",
+        "class": "emphasis-color:indigo-10",
         "css": "text-emphasis-color:var(--color-indigo-10);"
       },
       {
-        "class": "text-emphasis-color:indigo-11",
+        "class": "emphasis-color:indigo-11",
         "css": "text-emphasis-color:var(--color-indigo-11);"
       },
       {
-        "class": "text-emphasis-color:indigo-12",
+        "class": "emphasis-color:indigo-12",
         "css": "text-emphasis-color:var(--color-indigo-12);"
       },
       {
-        "class": "text-emphasis-color:indigo-01",
+        "class": "emphasis-color:indigo-01",
         "css": "text-emphasis-color:var(--color-indigo-01);"
       },
       {
-        "class": "text-emphasis-color:indigo-02",
+        "class": "emphasis-color:indigo-02",
         "css": "text-emphasis-color:var(--color-indigo-02);"
       },
       {
-        "class": "text-emphasis-color:indigo-03",
+        "class": "emphasis-color:indigo-03",
         "css": "text-emphasis-color:var(--color-indigo-03);"
       },
       {
-        "class": "text-emphasis-color:indigo-04",
+        "class": "emphasis-color:indigo-04",
         "css": "text-emphasis-color:var(--color-indigo-04);"
       },
       {
-        "class": "text-emphasis-color:indigo-05",
+        "class": "emphasis-color:indigo-05",
         "css": "text-emphasis-color:var(--color-indigo-05);"
       },
       {
-        "class": "text-emphasis-color:indigo-06",
+        "class": "emphasis-color:indigo-06",
         "css": "text-emphasis-color:var(--color-indigo-06);"
       },
       {
-        "class": "text-emphasis-color:indigo-07",
+        "class": "emphasis-color:indigo-07",
         "css": "text-emphasis-color:var(--color-indigo-07);"
       },
       {
-        "class": "text-emphasis-color:indigo-08",
+        "class": "emphasis-color:indigo-08",
         "css": "text-emphasis-color:var(--color-indigo-08);"
       },
       {
-        "class": "text-emphasis-color:indigo-09",
+        "class": "emphasis-color:indigo-09",
         "css": "text-emphasis-color:var(--color-indigo-09);"
       },
       {
-        "class": "text-emphasis-color:blue-10",
+        "class": "emphasis-color:blue-10",
         "css": "text-emphasis-color:var(--color-blue-10);"
       },
       {
-        "class": "text-emphasis-color:blue-11",
+        "class": "emphasis-color:blue-11",
         "css": "text-emphasis-color:var(--color-blue-11);"
       },
       {
-        "class": "text-emphasis-color:blue-12",
+        "class": "emphasis-color:blue-12",
         "css": "text-emphasis-color:var(--color-blue-12);"
       },
       {
-        "class": "text-emphasis-color:blue-01",
+        "class": "emphasis-color:blue-01",
         "css": "text-emphasis-color:var(--color-blue-01);"
       },
       {
-        "class": "text-emphasis-color:blue-02",
+        "class": "emphasis-color:blue-02",
         "css": "text-emphasis-color:var(--color-blue-02);"
       },
       {
-        "class": "text-emphasis-color:blue-03",
+        "class": "emphasis-color:blue-03",
         "css": "text-emphasis-color:var(--color-blue-03);"
       },
       {
-        "class": "text-emphasis-color:blue-04",
+        "class": "emphasis-color:blue-04",
         "css": "text-emphasis-color:var(--color-blue-04);"
       },
       {
-        "class": "text-emphasis-color:blue-05",
+        "class": "emphasis-color:blue-05",
         "css": "text-emphasis-color:var(--color-blue-05);"
       },
       {
-        "class": "text-emphasis-color:blue-06",
+        "class": "emphasis-color:blue-06",
         "css": "text-emphasis-color:var(--color-blue-06);"
       },
       {
-        "class": "text-emphasis-color:blue-07",
+        "class": "emphasis-color:blue-07",
         "css": "text-emphasis-color:var(--color-blue-07);"
       },
       {
-        "class": "text-emphasis-color:blue-08",
+        "class": "emphasis-color:blue-08",
         "css": "text-emphasis-color:var(--color-blue-08);"
       },
       {
-        "class": "text-emphasis-color:blue-09",
+        "class": "emphasis-color:blue-09",
         "css": "text-emphasis-color:var(--color-blue-09);"
       },
       {
-        "class": "text-emphasis-color:cyan-10",
+        "class": "emphasis-color:cyan-10",
         "css": "text-emphasis-color:var(--color-cyan-10);"
       },
       {
-        "class": "text-emphasis-color:cyan-11",
+        "class": "emphasis-color:cyan-11",
         "css": "text-emphasis-color:var(--color-cyan-11);"
       },
       {
-        "class": "text-emphasis-color:cyan-12",
+        "class": "emphasis-color:cyan-12",
         "css": "text-emphasis-color:var(--color-cyan-12);"
       },
       {
-        "class": "text-emphasis-color:cyan-01",
+        "class": "emphasis-color:cyan-01",
         "css": "text-emphasis-color:var(--color-cyan-01);"
       },
       {
-        "class": "text-emphasis-color:cyan-02",
+        "class": "emphasis-color:cyan-02",
         "css": "text-emphasis-color:var(--color-cyan-02);"
       },
       {
-        "class": "text-emphasis-color:cyan-03",
+        "class": "emphasis-color:cyan-03",
         "css": "text-emphasis-color:var(--color-cyan-03);"
       },
       {
-        "class": "text-emphasis-color:cyan-04",
+        "class": "emphasis-color:cyan-04",
         "css": "text-emphasis-color:var(--color-cyan-04);"
       },
       {
-        "class": "text-emphasis-color:cyan-05",
+        "class": "emphasis-color:cyan-05",
         "css": "text-emphasis-color:var(--color-cyan-05);"
       },
       {
-        "class": "text-emphasis-color:cyan-06",
+        "class": "emphasis-color:cyan-06",
         "css": "text-emphasis-color:var(--color-cyan-06);"
       },
       {
-        "class": "text-emphasis-color:cyan-07",
+        "class": "emphasis-color:cyan-07",
         "css": "text-emphasis-color:var(--color-cyan-07);"
       },
       {
-        "class": "text-emphasis-color:cyan-08",
+        "class": "emphasis-color:cyan-08",
         "css": "text-emphasis-color:var(--color-cyan-08);"
       },
       {
-        "class": "text-emphasis-color:cyan-09",
+        "class": "emphasis-color:cyan-09",
         "css": "text-emphasis-color:var(--color-cyan-09);"
       },
       {
-        "class": "text-emphasis-color:teal-10",
+        "class": "emphasis-color:teal-10",
         "css": "text-emphasis-color:var(--color-teal-10);"
       },
       {
-        "class": "text-emphasis-color:teal-11",
+        "class": "emphasis-color:teal-11",
         "css": "text-emphasis-color:var(--color-teal-11);"
       },
       {
-        "class": "text-emphasis-color:teal-12",
+        "class": "emphasis-color:teal-12",
         "css": "text-emphasis-color:var(--color-teal-12);"
       },
       {
-        "class": "text-emphasis-color:teal-01",
+        "class": "emphasis-color:teal-01",
         "css": "text-emphasis-color:var(--color-teal-01);"
       },
       {
-        "class": "text-emphasis-color:teal-02",
+        "class": "emphasis-color:teal-02",
         "css": "text-emphasis-color:var(--color-teal-02);"
       },
       {
-        "class": "text-emphasis-color:teal-03",
+        "class": "emphasis-color:teal-03",
         "css": "text-emphasis-color:var(--color-teal-03);"
       },
       {
-        "class": "text-emphasis-color:teal-04",
+        "class": "emphasis-color:teal-04",
         "css": "text-emphasis-color:var(--color-teal-04);"
       },
       {
-        "class": "text-emphasis-color:teal-05",
+        "class": "emphasis-color:teal-05",
         "css": "text-emphasis-color:var(--color-teal-05);"
       },
       {
-        "class": "text-emphasis-color:teal-06",
+        "class": "emphasis-color:teal-06",
         "css": "text-emphasis-color:var(--color-teal-06);"
       },
       {
-        "class": "text-emphasis-color:teal-07",
+        "class": "emphasis-color:teal-07",
         "css": "text-emphasis-color:var(--color-teal-07);"
       },
       {
-        "class": "text-emphasis-color:teal-08",
+        "class": "emphasis-color:teal-08",
         "css": "text-emphasis-color:var(--color-teal-08);"
       },
       {
-        "class": "text-emphasis-color:teal-09",
+        "class": "emphasis-color:teal-09",
         "css": "text-emphasis-color:var(--color-teal-09);"
       },
       {
-        "class": "text-emphasis-color:jade-10",
+        "class": "emphasis-color:jade-10",
         "css": "text-emphasis-color:var(--color-jade-10);"
       },
       {
-        "class": "text-emphasis-color:jade-11",
+        "class": "emphasis-color:jade-11",
         "css": "text-emphasis-color:var(--color-jade-11);"
       },
       {
-        "class": "text-emphasis-color:jade-12",
+        "class": "emphasis-color:jade-12",
         "css": "text-emphasis-color:var(--color-jade-12);"
       },
       {
-        "class": "text-emphasis-color:jade-01",
+        "class": "emphasis-color:jade-01",
         "css": "text-emphasis-color:var(--color-jade-01);"
       },
       {
-        "class": "text-emphasis-color:jade-02",
+        "class": "emphasis-color:jade-02",
         "css": "text-emphasis-color:var(--color-jade-02);"
       },
       {
-        "class": "text-emphasis-color:jade-03",
+        "class": "emphasis-color:jade-03",
         "css": "text-emphasis-color:var(--color-jade-03);"
       },
       {
-        "class": "text-emphasis-color:jade-04",
+        "class": "emphasis-color:jade-04",
         "css": "text-emphasis-color:var(--color-jade-04);"
       },
       {
-        "class": "text-emphasis-color:jade-05",
+        "class": "emphasis-color:jade-05",
         "css": "text-emphasis-color:var(--color-jade-05);"
       },
       {
-        "class": "text-emphasis-color:jade-06",
+        "class": "emphasis-color:jade-06",
         "css": "text-emphasis-color:var(--color-jade-06);"
       },
       {
-        "class": "text-emphasis-color:jade-07",
+        "class": "emphasis-color:jade-07",
         "css": "text-emphasis-color:var(--color-jade-07);"
       },
       {
-        "class": "text-emphasis-color:jade-08",
+        "class": "emphasis-color:jade-08",
         "css": "text-emphasis-color:var(--color-jade-08);"
       },
       {
-        "class": "text-emphasis-color:jade-09",
+        "class": "emphasis-color:jade-09",
         "css": "text-emphasis-color:var(--color-jade-09);"
       },
       {
-        "class": "text-emphasis-color:green-10",
+        "class": "emphasis-color:green-10",
         "css": "text-emphasis-color:var(--color-green-10);"
       },
       {
-        "class": "text-emphasis-color:green-11",
+        "class": "emphasis-color:green-11",
         "css": "text-emphasis-color:var(--color-green-11);"
       },
       {
-        "class": "text-emphasis-color:green-12",
+        "class": "emphasis-color:green-12",
         "css": "text-emphasis-color:var(--color-green-12);"
       },
       {
-        "class": "text-emphasis-color:green-01",
+        "class": "emphasis-color:green-01",
         "css": "text-emphasis-color:var(--color-green-01);"
       },
       {
-        "class": "text-emphasis-color:green-02",
+        "class": "emphasis-color:green-02",
         "css": "text-emphasis-color:var(--color-green-02);"
       },
       {
-        "class": "text-emphasis-color:green-03",
+        "class": "emphasis-color:green-03",
         "css": "text-emphasis-color:var(--color-green-03);"
       },
       {
-        "class": "text-emphasis-color:green-04",
+        "class": "emphasis-color:green-04",
         "css": "text-emphasis-color:var(--color-green-04);"
       },
       {
-        "class": "text-emphasis-color:green-05",
+        "class": "emphasis-color:green-05",
         "css": "text-emphasis-color:var(--color-green-05);"
       },
       {
-        "class": "text-emphasis-color:green-06",
+        "class": "emphasis-color:green-06",
         "css": "text-emphasis-color:var(--color-green-06);"
       },
       {
-        "class": "text-emphasis-color:green-07",
+        "class": "emphasis-color:green-07",
         "css": "text-emphasis-color:var(--color-green-07);"
       },
       {
-        "class": "text-emphasis-color:green-08",
+        "class": "emphasis-color:green-08",
         "css": "text-emphasis-color:var(--color-green-08);"
       },
       {
-        "class": "text-emphasis-color:green-09",
+        "class": "emphasis-color:green-09",
         "css": "text-emphasis-color:var(--color-green-09);"
       },
       {
-        "class": "text-emphasis-color:grass-10",
+        "class": "emphasis-color:grass-10",
         "css": "text-emphasis-color:var(--color-grass-10);"
       },
       {
-        "class": "text-emphasis-color:grass-11",
+        "class": "emphasis-color:grass-11",
         "css": "text-emphasis-color:var(--color-grass-11);"
       },
       {
-        "class": "text-emphasis-color:grass-12",
+        "class": "emphasis-color:grass-12",
         "css": "text-emphasis-color:var(--color-grass-12);"
       },
       {
-        "class": "text-emphasis-color:grass-01",
+        "class": "emphasis-color:grass-01",
         "css": "text-emphasis-color:var(--color-grass-01);"
       },
       {
-        "class": "text-emphasis-color:grass-02",
+        "class": "emphasis-color:grass-02",
         "css": "text-emphasis-color:var(--color-grass-02);"
       },
       {
-        "class": "text-emphasis-color:grass-03",
+        "class": "emphasis-color:grass-03",
         "css": "text-emphasis-color:var(--color-grass-03);"
       },
       {
-        "class": "text-emphasis-color:grass-04",
+        "class": "emphasis-color:grass-04",
         "css": "text-emphasis-color:var(--color-grass-04);"
       },
       {
-        "class": "text-emphasis-color:grass-05",
+        "class": "emphasis-color:grass-05",
         "css": "text-emphasis-color:var(--color-grass-05);"
       },
       {
-        "class": "text-emphasis-color:grass-06",
+        "class": "emphasis-color:grass-06",
         "css": "text-emphasis-color:var(--color-grass-06);"
       },
       {
-        "class": "text-emphasis-color:grass-07",
+        "class": "emphasis-color:grass-07",
         "css": "text-emphasis-color:var(--color-grass-07);"
       },
       {
-        "class": "text-emphasis-color:grass-08",
+        "class": "emphasis-color:grass-08",
         "css": "text-emphasis-color:var(--color-grass-08);"
       },
       {
-        "class": "text-emphasis-color:grass-09",
+        "class": "emphasis-color:grass-09",
         "css": "text-emphasis-color:var(--color-grass-09);"
       },
       {
-        "class": "text-emphasis-color:brown-10",
+        "class": "emphasis-color:brown-10",
         "css": "text-emphasis-color:var(--color-brown-10);"
       },
       {
-        "class": "text-emphasis-color:brown-11",
+        "class": "emphasis-color:brown-11",
         "css": "text-emphasis-color:var(--color-brown-11);"
       },
       {
-        "class": "text-emphasis-color:brown-12",
+        "class": "emphasis-color:brown-12",
         "css": "text-emphasis-color:var(--color-brown-12);"
       },
       {
-        "class": "text-emphasis-color:brown-01",
+        "class": "emphasis-color:brown-01",
         "css": "text-emphasis-color:var(--color-brown-01);"
       },
       {
-        "class": "text-emphasis-color:brown-02",
+        "class": "emphasis-color:brown-02",
         "css": "text-emphasis-color:var(--color-brown-02);"
       },
       {
-        "class": "text-emphasis-color:brown-03",
+        "class": "emphasis-color:brown-03",
         "css": "text-emphasis-color:var(--color-brown-03);"
       },
       {
-        "class": "text-emphasis-color:brown-04",
+        "class": "emphasis-color:brown-04",
         "css": "text-emphasis-color:var(--color-brown-04);"
       },
       {
-        "class": "text-emphasis-color:brown-05",
+        "class": "emphasis-color:brown-05",
         "css": "text-emphasis-color:var(--color-brown-05);"
       },
       {
-        "class": "text-emphasis-color:brown-06",
+        "class": "emphasis-color:brown-06",
         "css": "text-emphasis-color:var(--color-brown-06);"
       },
       {
-        "class": "text-emphasis-color:brown-07",
+        "class": "emphasis-color:brown-07",
         "css": "text-emphasis-color:var(--color-brown-07);"
       },
       {
-        "class": "text-emphasis-color:brown-08",
+        "class": "emphasis-color:brown-08",
         "css": "text-emphasis-color:var(--color-brown-08);"
       },
       {
-        "class": "text-emphasis-color:brown-09",
+        "class": "emphasis-color:brown-09",
         "css": "text-emphasis-color:var(--color-brown-09);"
       },
       {
-        "class": "text-emphasis-color:bronze-10",
+        "class": "emphasis-color:bronze-10",
         "css": "text-emphasis-color:var(--color-bronze-10);"
       },
       {
-        "class": "text-emphasis-color:bronze-11",
+        "class": "emphasis-color:bronze-11",
         "css": "text-emphasis-color:var(--color-bronze-11);"
       },
       {
-        "class": "text-emphasis-color:bronze-12",
+        "class": "emphasis-color:bronze-12",
         "css": "text-emphasis-color:var(--color-bronze-12);"
       },
       {
-        "class": "text-emphasis-color:bronze-01",
+        "class": "emphasis-color:bronze-01",
         "css": "text-emphasis-color:var(--color-bronze-01);"
       },
       {
-        "class": "text-emphasis-color:bronze-02",
+        "class": "emphasis-color:bronze-02",
         "css": "text-emphasis-color:var(--color-bronze-02);"
       },
       {
-        "class": "text-emphasis-color:bronze-03",
+        "class": "emphasis-color:bronze-03",
         "css": "text-emphasis-color:var(--color-bronze-03);"
       },
       {
-        "class": "text-emphasis-color:bronze-04",
+        "class": "emphasis-color:bronze-04",
         "css": "text-emphasis-color:var(--color-bronze-04);"
       },
       {
-        "class": "text-emphasis-color:bronze-05",
+        "class": "emphasis-color:bronze-05",
         "css": "text-emphasis-color:var(--color-bronze-05);"
       },
       {
-        "class": "text-emphasis-color:bronze-06",
+        "class": "emphasis-color:bronze-06",
         "css": "text-emphasis-color:var(--color-bronze-06);"
       },
       {
-        "class": "text-emphasis-color:bronze-07",
+        "class": "emphasis-color:bronze-07",
         "css": "text-emphasis-color:var(--color-bronze-07);"
       },
       {
-        "class": "text-emphasis-color:bronze-08",
+        "class": "emphasis-color:bronze-08",
         "css": "text-emphasis-color:var(--color-bronze-08);"
       },
       {
-        "class": "text-emphasis-color:bronze-09",
+        "class": "emphasis-color:bronze-09",
         "css": "text-emphasis-color:var(--color-bronze-09);"
       },
       {
-        "class": "text-emphasis-color:gold-10",
+        "class": "emphasis-color:gold-10",
         "css": "text-emphasis-color:var(--color-gold-10);"
       },
       {
-        "class": "text-emphasis-color:gold-11",
+        "class": "emphasis-color:gold-11",
         "css": "text-emphasis-color:var(--color-gold-11);"
       },
       {
-        "class": "text-emphasis-color:gold-12",
+        "class": "emphasis-color:gold-12",
         "css": "text-emphasis-color:var(--color-gold-12);"
       },
       {
-        "class": "text-emphasis-color:gold-01",
+        "class": "emphasis-color:gold-01",
         "css": "text-emphasis-color:var(--color-gold-01);"
       },
       {
-        "class": "text-emphasis-color:gold-02",
+        "class": "emphasis-color:gold-02",
         "css": "text-emphasis-color:var(--color-gold-02);"
       },
       {
-        "class": "text-emphasis-color:gold-03",
+        "class": "emphasis-color:gold-03",
         "css": "text-emphasis-color:var(--color-gold-03);"
       },
       {
-        "class": "text-emphasis-color:gold-04",
+        "class": "emphasis-color:gold-04",
         "css": "text-emphasis-color:var(--color-gold-04);"
       },
       {
-        "class": "text-emphasis-color:gold-05",
+        "class": "emphasis-color:gold-05",
         "css": "text-emphasis-color:var(--color-gold-05);"
       },
       {
-        "class": "text-emphasis-color:gold-06",
+        "class": "emphasis-color:gold-06",
         "css": "text-emphasis-color:var(--color-gold-06);"
       },
       {
-        "class": "text-emphasis-color:gold-07",
+        "class": "emphasis-color:gold-07",
         "css": "text-emphasis-color:var(--color-gold-07);"
       },
       {
-        "class": "text-emphasis-color:gold-08",
+        "class": "emphasis-color:gold-08",
         "css": "text-emphasis-color:var(--color-gold-08);"
       },
       {
-        "class": "text-emphasis-color:gold-09",
+        "class": "emphasis-color:gold-09",
         "css": "text-emphasis-color:var(--color-gold-09);"
       },
       {
-        "class": "text-emphasis-color:sky-10",
+        "class": "emphasis-color:sky-10",
         "css": "text-emphasis-color:var(--color-sky-10);"
       },
       {
-        "class": "text-emphasis-color:sky-11",
+        "class": "emphasis-color:sky-11",
         "css": "text-emphasis-color:var(--color-sky-11);"
       },
       {
-        "class": "text-emphasis-color:sky-12",
+        "class": "emphasis-color:sky-12",
         "css": "text-emphasis-color:var(--color-sky-12);"
       },
       {
-        "class": "text-emphasis-color:sky-01",
+        "class": "emphasis-color:sky-01",
         "css": "text-emphasis-color:var(--color-sky-01);"
       },
       {
-        "class": "text-emphasis-color:sky-02",
+        "class": "emphasis-color:sky-02",
         "css": "text-emphasis-color:var(--color-sky-02);"
       },
       {
-        "class": "text-emphasis-color:sky-03",
+        "class": "emphasis-color:sky-03",
         "css": "text-emphasis-color:var(--color-sky-03);"
       },
       {
-        "class": "text-emphasis-color:sky-04",
+        "class": "emphasis-color:sky-04",
         "css": "text-emphasis-color:var(--color-sky-04);"
       },
       {
-        "class": "text-emphasis-color:sky-05",
+        "class": "emphasis-color:sky-05",
         "css": "text-emphasis-color:var(--color-sky-05);"
       },
       {
-        "class": "text-emphasis-color:sky-06",
+        "class": "emphasis-color:sky-06",
         "css": "text-emphasis-color:var(--color-sky-06);"
       },
       {
-        "class": "text-emphasis-color:sky-07",
+        "class": "emphasis-color:sky-07",
         "css": "text-emphasis-color:var(--color-sky-07);"
       },
       {
-        "class": "text-emphasis-color:sky-08",
+        "class": "emphasis-color:sky-08",
         "css": "text-emphasis-color:var(--color-sky-08);"
       },
       {
-        "class": "text-emphasis-color:sky-09",
+        "class": "emphasis-color:sky-09",
         "css": "text-emphasis-color:var(--color-sky-09);"
       },
       {
-        "class": "text-emphasis-color:mint-10",
+        "class": "emphasis-color:mint-10",
         "css": "text-emphasis-color:var(--color-mint-10);"
       },
       {
-        "class": "text-emphasis-color:mint-11",
+        "class": "emphasis-color:mint-11",
         "css": "text-emphasis-color:var(--color-mint-11);"
       },
       {
-        "class": "text-emphasis-color:mint-12",
+        "class": "emphasis-color:mint-12",
         "css": "text-emphasis-color:var(--color-mint-12);"
       },
       {
-        "class": "text-emphasis-color:mint-01",
+        "class": "emphasis-color:mint-01",
         "css": "text-emphasis-color:var(--color-mint-01);"
       },
       {
-        "class": "text-emphasis-color:mint-02",
+        "class": "emphasis-color:mint-02",
         "css": "text-emphasis-color:var(--color-mint-02);"
       },
       {
-        "class": "text-emphasis-color:mint-03",
+        "class": "emphasis-color:mint-03",
         "css": "text-emphasis-color:var(--color-mint-03);"
       },
       {
-        "class": "text-emphasis-color:mint-04",
+        "class": "emphasis-color:mint-04",
         "css": "text-emphasis-color:var(--color-mint-04);"
       },
       {
-        "class": "text-emphasis-color:mint-05",
+        "class": "emphasis-color:mint-05",
         "css": "text-emphasis-color:var(--color-mint-05);"
       },
       {
-        "class": "text-emphasis-color:mint-06",
+        "class": "emphasis-color:mint-06",
         "css": "text-emphasis-color:var(--color-mint-06);"
       },
       {
-        "class": "text-emphasis-color:mint-07",
+        "class": "emphasis-color:mint-07",
         "css": "text-emphasis-color:var(--color-mint-07);"
       },
       {
-        "class": "text-emphasis-color:mint-08",
+        "class": "emphasis-color:mint-08",
         "css": "text-emphasis-color:var(--color-mint-08);"
       },
       {
-        "class": "text-emphasis-color:mint-09",
+        "class": "emphasis-color:mint-09",
         "css": "text-emphasis-color:var(--color-mint-09);"
       },
       {
-        "class": "text-emphasis-color:lime-10",
+        "class": "emphasis-color:lime-10",
         "css": "text-emphasis-color:var(--color-lime-10);"
       },
       {
-        "class": "text-emphasis-color:lime-11",
+        "class": "emphasis-color:lime-11",
         "css": "text-emphasis-color:var(--color-lime-11);"
       },
       {
-        "class": "text-emphasis-color:lime-12",
+        "class": "emphasis-color:lime-12",
         "css": "text-emphasis-color:var(--color-lime-12);"
       },
       {
-        "class": "text-emphasis-color:lime-01",
+        "class": "emphasis-color:lime-01",
         "css": "text-emphasis-color:var(--color-lime-01);"
       },
       {
-        "class": "text-emphasis-color:lime-02",
+        "class": "emphasis-color:lime-02",
         "css": "text-emphasis-color:var(--color-lime-02);"
       },
       {
-        "class": "text-emphasis-color:lime-03",
+        "class": "emphasis-color:lime-03",
         "css": "text-emphasis-color:var(--color-lime-03);"
       },
       {
-        "class": "text-emphasis-color:lime-04",
+        "class": "emphasis-color:lime-04",
         "css": "text-emphasis-color:var(--color-lime-04);"
       },
       {
-        "class": "text-emphasis-color:lime-05",
+        "class": "emphasis-color:lime-05",
         "css": "text-emphasis-color:var(--color-lime-05);"
       },
       {
-        "class": "text-emphasis-color:lime-06",
+        "class": "emphasis-color:lime-06",
         "css": "text-emphasis-color:var(--color-lime-06);"
       },
       {
-        "class": "text-emphasis-color:lime-07",
+        "class": "emphasis-color:lime-07",
         "css": "text-emphasis-color:var(--color-lime-07);"
       },
       {
-        "class": "text-emphasis-color:lime-08",
+        "class": "emphasis-color:lime-08",
         "css": "text-emphasis-color:var(--color-lime-08);"
       },
       {
-        "class": "text-emphasis-color:lime-09",
+        "class": "emphasis-color:lime-09",
         "css": "text-emphasis-color:var(--color-lime-09);"
       },
       {
-        "class": "text-emphasis-color:yellow-10",
+        "class": "emphasis-color:yellow-10",
         "css": "text-emphasis-color:var(--color-yellow-10);"
       },
       {
-        "class": "text-emphasis-color:yellow-11",
+        "class": "emphasis-color:yellow-11",
         "css": "text-emphasis-color:var(--color-yellow-11);"
       },
       {
-        "class": "text-emphasis-color:yellow-12",
+        "class": "emphasis-color:yellow-12",
         "css": "text-emphasis-color:var(--color-yellow-12);"
       },
       {
-        "class": "text-emphasis-color:yellow-01",
+        "class": "emphasis-color:yellow-01",
         "css": "text-emphasis-color:var(--color-yellow-01);"
       },
       {
-        "class": "text-emphasis-color:yellow-02",
+        "class": "emphasis-color:yellow-02",
         "css": "text-emphasis-color:var(--color-yellow-02);"
       },
       {
-        "class": "text-emphasis-color:yellow-03",
+        "class": "emphasis-color:yellow-03",
         "css": "text-emphasis-color:var(--color-yellow-03);"
       },
       {
-        "class": "text-emphasis-color:yellow-04",
+        "class": "emphasis-color:yellow-04",
         "css": "text-emphasis-color:var(--color-yellow-04);"
       },
       {
-        "class": "text-emphasis-color:yellow-05",
+        "class": "emphasis-color:yellow-05",
         "css": "text-emphasis-color:var(--color-yellow-05);"
       },
       {
-        "class": "text-emphasis-color:yellow-06",
+        "class": "emphasis-color:yellow-06",
         "css": "text-emphasis-color:var(--color-yellow-06);"
       },
       {
-        "class": "text-emphasis-color:yellow-07",
+        "class": "emphasis-color:yellow-07",
         "css": "text-emphasis-color:var(--color-yellow-07);"
       },
       {
-        "class": "text-emphasis-color:yellow-08",
+        "class": "emphasis-color:yellow-08",
         "css": "text-emphasis-color:var(--color-yellow-08);"
       },
       {
-        "class": "text-emphasis-color:yellow-09",
+        "class": "emphasis-color:yellow-09",
         "css": "text-emphasis-color:var(--color-yellow-09);"
       },
       {
-        "class": "text-emphasis-color:amber-10",
+        "class": "emphasis-color:amber-10",
         "css": "text-emphasis-color:var(--color-amber-10);"
       },
       {
-        "class": "text-emphasis-color:amber-11",
+        "class": "emphasis-color:amber-11",
         "css": "text-emphasis-color:var(--color-amber-11);"
       },
       {
-        "class": "text-emphasis-color:amber-12",
+        "class": "emphasis-color:amber-12",
         "css": "text-emphasis-color:var(--color-amber-12);"
       },
       {
-        "class": "text-emphasis-color:amber-01",
+        "class": "emphasis-color:amber-01",
         "css": "text-emphasis-color:var(--color-amber-01);"
       },
       {
-        "class": "text-emphasis-color:amber-02",
+        "class": "emphasis-color:amber-02",
         "css": "text-emphasis-color:var(--color-amber-02);"
       },
       {
-        "class": "text-emphasis-color:amber-03",
+        "class": "emphasis-color:amber-03",
         "css": "text-emphasis-color:var(--color-amber-03);"
       },
       {
-        "class": "text-emphasis-color:amber-04",
+        "class": "emphasis-color:amber-04",
         "css": "text-emphasis-color:var(--color-amber-04);"
       },
       {
-        "class": "text-emphasis-color:amber-05",
+        "class": "emphasis-color:amber-05",
         "css": "text-emphasis-color:var(--color-amber-05);"
       },
       {
-        "class": "text-emphasis-color:amber-06",
+        "class": "emphasis-color:amber-06",
         "css": "text-emphasis-color:var(--color-amber-06);"
       },
       {
-        "class": "text-emphasis-color:amber-07",
+        "class": "emphasis-color:amber-07",
         "css": "text-emphasis-color:var(--color-amber-07);"
       },
       {
-        "class": "text-emphasis-color:amber-08",
+        "class": "emphasis-color:amber-08",
         "css": "text-emphasis-color:var(--color-amber-08);"
       },
       {
-        "class": "text-emphasis-color:amber-09",
+        "class": "emphasis-color:amber-09",
         "css": "text-emphasis-color:var(--color-amber-09);"
       },
       {
-        "class": "text-emphasis-color:orange-10",
+        "class": "emphasis-color:orange-10",
         "css": "text-emphasis-color:var(--color-orange-10);"
       },
       {
-        "class": "text-emphasis-color:orange-11",
+        "class": "emphasis-color:orange-11",
         "css": "text-emphasis-color:var(--color-orange-11);"
       },
       {
-        "class": "text-emphasis-color:orange-12",
+        "class": "emphasis-color:orange-12",
         "css": "text-emphasis-color:var(--color-orange-12);"
       },
       {
-        "class": "text-emphasis-color:orange-01",
+        "class": "emphasis-color:orange-01",
         "css": "text-emphasis-color:var(--color-orange-01);"
       },
       {
-        "class": "text-emphasis-color:orange-02",
+        "class": "emphasis-color:orange-02",
         "css": "text-emphasis-color:var(--color-orange-02);"
       },
       {
-        "class": "text-emphasis-color:orange-03",
+        "class": "emphasis-color:orange-03",
         "css": "text-emphasis-color:var(--color-orange-03);"
       },
       {
-        "class": "text-emphasis-color:orange-04",
+        "class": "emphasis-color:orange-04",
         "css": "text-emphasis-color:var(--color-orange-04);"
       },
       {
-        "class": "text-emphasis-color:orange-05",
+        "class": "emphasis-color:orange-05",
         "css": "text-emphasis-color:var(--color-orange-05);"
       },
       {
-        "class": "text-emphasis-color:orange-06",
+        "class": "emphasis-color:orange-06",
         "css": "text-emphasis-color:var(--color-orange-06);"
       },
       {
-        "class": "text-emphasis-color:orange-07",
+        "class": "emphasis-color:orange-07",
         "css": "text-emphasis-color:var(--color-orange-07);"
       },
       {
-        "class": "text-emphasis-color:orange-08",
+        "class": "emphasis-color:orange-08",
         "css": "text-emphasis-color:var(--color-orange-08);"
       },
       {
-        "class": "text-emphasis-color:orange-09",
+        "class": "emphasis-color:orange-09",
         "css": "text-emphasis-color:var(--color-orange-09);"
       },
       {
-        "class": "text-emphasis-color:transparent",
+        "class": "emphasis-color:transparent",
         "css": "text-emphasis-color:transparent;"
       },
       {
-        "class": "text-emphasis-color:current",
+        "class": "emphasis-color:current",
         "css": "text-emphasis-color:currentColor;"
       },
       {
-        "class": "text-emphasis-color:black",
+        "class": "emphasis-color:black",
         "css": "text-emphasis-color:black;"
       },
       {
-        "class": "text-emphasis-color:white",
+        "class": "emphasis-color:white",
         "css": "text-emphasis-color:white;"
       }
     ],
     "text-emphasis": [
       {
-        "class": "text-emphasis:none",
+        "class": "emphasis:none",
         "css": "text-emphasis:none;"
       },
       {
-        "class": "text-emphasis:[filled_red]",
+        "class": "emphasis:[filled_red]",
         "css": "text-emphasis:filled red;"
       },
       {
-        "class": "text-emphasis:[open_dot]",
+        "class": "emphasis:[open_dot]",
         "css": "text-emphasis:open dot;"
       },
       {
-        "class": "text-emphasis:inherit",
+        "class": "emphasis:inherit",
         "css": "text-emphasis:inherit;"
       }
     ],
@@ -13122,6 +13174,36 @@
         "css": "font-variant-numeric:unset;"
       }
     ],
+    "font-variant": [
+      {
+        "class": "font-variant:normal",
+        "css": "font-variant:normal;"
+      },
+      {
+        "class": "font-variant:none",
+        "css": "font-variant:none;"
+      },
+      {
+        "class": "font-variant:small-caps",
+        "css": "font-variant:small-caps;"
+      },
+      {
+        "class": "font-variant:all-small-caps",
+        "css": "font-variant:all-small-caps;"
+      },
+      {
+        "class": "font-variant:tabular-nums",
+        "css": "font-variant:tabular-nums;"
+      },
+      {
+        "class": "font-variant:slashed-zero",
+        "css": "font-variant:slashed-zero;"
+      },
+      {
+        "class": "font-variant:[small-caps_tabular-nums]",
+        "css": "font-variant:small-caps tabular-nums;"
+      }
+    ],
     "font-smoothing": [
       {
         "class": "font-smoothing:antialiased",
@@ -13176,19 +13258,19 @@
     ],
     "font-feature-settings": [
       {
-        "class": "font-feature-settings:normal",
+        "class": "font-feature:normal",
         "css": "font-feature-settings:normal;"
       },
       {
-        "class": "font-feature-settings:[liga_1]",
+        "class": "font-feature:[liga_1]",
         "css": "font-feature-settings:liga 1;"
       },
       {
-        "class": "font-feature-settings:[smcp]",
+        "class": "font-feature:[smcp]",
         "css": "font-feature-settings:smcp;"
       },
       {
-        "class": "font-feature-settings:[tnum]",
+        "class": "font-feature:[tnum]",
         "css": "font-feature-settings:tnum;"
       }
     ]
@@ -14864,15 +14946,15 @@
     ],
     "background-attachment": [
       {
-        "class": "bg-attach:fixed",
+        "class": "bg-attachment:fixed",
         "css": "background-attachment:fixed;"
       },
       {
-        "class": "bg-attach:local",
+        "class": "bg-attachment:local",
         "css": "background-attachment:local;"
       },
       {
-        "class": "bg-attach:scroll",
+        "class": "bg-attachment:scroll",
         "css": "background-attachment:scroll;"
       }
     ],

@@ -220,10 +220,10 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `position-area:[top]` | `position-area: top` | 单关键字区域 |
+| `position-area:top` / `center` / `span-all` / `block-start` … | `position-area: <值>` | 单关键字枚举(白名单,W3C `<position-area>`) |
 | `position-area:[bottom_right]` | `position-area: bottom right` | 多关键字组合用 `[…]`(`_`→空格) |
 | `position-area:none` | `position-area: none` | 不使用区域定位 |
-| `position-area:[…]` / `$x` / 全局关键字 | `position-area: …` | 任意值 / css-var / 全局兜底 |
+| `position-area:[…]` / `$x` / 全局关键字 | `position-area: …` | 任意值 / css-var / 全局兜底;未枚举的裸 ident 不再透传 |
 
 ### `overflow-anchor:` → `overflow-anchor`
 
@@ -243,7 +243,7 @@
 
 ## Sizing
 
-`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,仅全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
+`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline:` `block:`(逻辑轴,前缀去 `-size`,输出仍为 `inline-size`/`block-size`)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
 
 ### `w:` → `width`
 
@@ -283,14 +283,16 @@
 | `min-square:4` / `max-square:9c` | `min-width`+`min-height` / `max-width`+`max-height` | 加 `min-`/`max-` 前缀到两轴 |
 | `max-square:none` | `max-width: none` + `max-height: none` | `none` 仅 `max-square` 有效 |
 
-### `inline-size:` / `block-size:` 及 `min-`/`max-` 变体 → 逻辑尺寸
+### `inline:` / `block:` 及 `min-`/`max-` 变体 → 逻辑尺寸
+
+> 前缀去掉 `-size`(裸 `inline`/`block` 仍是 `display`,靠"有无冒号+值"区分,同 `flex`);输出仍为 W3C 全名 `inline-size`/`block-size`。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `inline-size:4` | `inline-size: calc(var(--spacing) * 4)` | 逻辑行向轴(按 `w` 轴解析,如 `screen`→`100vw`) |
-| `block-size:1c` | `block-size: var(--container-1c)` | 逻辑块向轴(按 `h` 轴解析) |
-| `min-inline-size:full` / `max-block-size:none` | `min-inline-size: 100%` / `max-block-size: none` | `min-`/`max-` 前缀;`none` 仅 `max-*` |
-| `inline-size:$x` / `block-size:[20vh]` | `inline-size: var(--x)` / `block-size: 20vh` | css-var / 任意值;仅全名,无缩写 |
+| `inline:4` | `inline-size: calc(var(--spacing) * 4)` | 逻辑行向轴(按 `w` 轴解析,如 `screen`→`100vw`) |
+| `block:1c` | `block-size: var(--container-1c)` | 逻辑块向轴(按 `h` 轴解析) |
+| `min-inline:full` / `max-block:none` | `min-inline-size: 100%` / `max-block-size: none` | `min-`/`max-` 前缀;`none` 仅 `max-*` |
+| `inline:$x` / `block:[20vh]` | `inline-size: var(--x)` / `block-size: 20vh` | css-var / 任意值 |
 
 ## Spacing
 
@@ -787,6 +789,15 @@
 | `decoration-line:strikeline` | `decoration-line: line-through` | `strikeline` 别名 |
 | `decoration-line:[…]` / `$x` / 全局 | `decoration-line: <值>` | 任意值/css-var/全局 |
 
+裸值 `*line` 家族(无前缀):
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `underline` / `overline` | `text-decoration-line: underline` / `overline` | 裸值 |
+| `strikeline` | `text-decoration-line: line-through` | 裸值别名 |
+| `blinkline` | `text-decoration-line: blink` | bare-only(前缀仍用 `decoration-line:blink`) |
+| `noneline` | `text-decoration-line: none` | bare-only(避开 `no-` 命名空间;前缀仍用 `decoration-line:none`) |
+
 ### `decoration-style:` → `text-decoration-style`
 
 | 名称 | 结果 | 说明 |
@@ -821,30 +832,40 @@
 | `underline-offset:[0.2em]` / `50%` | `underline-offset: 0.2em` / `50%` | 任意值 / 百分比 |
 | `underline-offset:$x` / 全局 | `underline-offset: var(--x)` / `<全局>` | css-var / 全局 |
 
-### `text-emphasis-style:` → `text-emphasis-style`
+> text-emphasis 系列前缀去掉 `text-`(`emphasis-style:` / `emphasis-color:` / `emphasis-position:` / `emphasis:`);输出仍为 W3C 全名 `text-emphasis-*`。
+
+### `emphasis-style:` → `text-emphasis-style`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-emphasis-style:none` / `filled` / `open` / `dot` / `circle` / `double-circle` / `triangle` / `sesame` | `text-emphasis-style: <值>` | W3C 关键字 |
-| `text-emphasis-style:[filled_dot]` | `text-emphasis-style: filled dot` | 组合值经 `[…]`,`_` → 空格 |
-| `text-emphasis-style:$x` / 全局 | `text-emphasis-style: var(--x)` / `<全局>` | css-var / 全局 |
+| `emphasis-style:none` / `filled` / `open` / `dot` / `circle` / `double-circle` / `triangle` / `sesame` | `text-emphasis-style: <值>` | W3C 关键字 |
+| `emphasis-style:[filled_dot]` | `text-emphasis-style: filled dot` | 组合值经 `[…]`,`_` → 空格 |
+| `emphasis-style:$x` / 全局 | `text-emphasis-style: var(--x)` / `<全局>` | css-var / 全局 |
 
-### `text-emphasis-position:` → `text-emphasis-position`
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `text-emphasis-position:over` / `under` | `text-emphasis-position: <值>` | W3C 关键字 |
-| `text-emphasis-position:[over_right]` | `text-emphasis-position: over right` | 组合值经 `[…]`,`_` → 空格 |
-| `text-emphasis-position:$x` / 全局 | `text-emphasis-position: var(--x)` / `<全局>` | css-var / 全局 |
-
-### `text-emphasis-color:` → `text-emphasis-color`
+### `emphasis-position:` → `text-emphasis-position`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-emphasis-color:red-09` | `text-emphasis-color: var(--color-red-09)` | 色板 token |
-| `text-emphasis-color:current` | `text-emphasis-color: currentColor` | `current` 简写 |
-| `text-emphasis-color:red-09/50` | `text-emphasis-color: color-mix(in oklab, … 50%, transparent)` | `/NN` 透明度 |
-| `text-emphasis-color:[#abc]` / `$x` / 全局关键字 | `text-emphasis-color: …` | 任意值 / css-var / 全局兜底 |
+| `emphasis-position:over` / `under` | `text-emphasis-position: <值>` | W3C 关键字 |
+| `emphasis-position:[over_right]` | `text-emphasis-position: over right` | 组合值经 `[…]`,`_` → 空格 |
+| `emphasis-position:$x` / 全局 | `text-emphasis-position: var(--x)` / `<全局>` | css-var / 全局 |
+
+### `emphasis-color:` → `text-emphasis-color`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `emphasis-color:red-09` | `text-emphasis-color: var(--color-red-09)` | 色板 token |
+| `emphasis-color:current` | `text-emphasis-color: currentColor` | `current` 简写 |
+| `emphasis-color:red-09/50` | `text-emphasis-color: color-mix(in oklab, … 50%, transparent)` | `/NN` 透明度 |
+| `emphasis-color:[#abc]` / `$x` / 全局关键字 | `text-emphasis-color: …` | 任意值 / css-var / 全局兜底 |
+
+### `emphasis:` → `text-emphasis`(简写)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `emphasis:none` | `text-emphasis: none` | 关闭强调标记 |
+| `emphasis:[filled_red]` | `text-emphasis: filled red` | 组合值经 `[…]`,`_` → 空格 |
+| `emphasis:$x` / 全局 | `text-emphasis: var(--x)` / `<全局>` | css-var / 全局 |
 
 ### `text-stroke-width:` → `-webkit-text-stroke-width`
 
@@ -913,11 +934,21 @@
 | `font-size:small` / `medium` / `large` / `larger` / `xx-large` … | `font-size: <值>` | W3C 绝对/相对尺寸关键字直透 |
 | `font-size:16` / `[1.25rem]` / `$x` / `inherit` | `font-size: <值>` | 裸数字→`rem`;任意值 / `$var` / 全局兜底 |
 
+### `font-variant:` → `font-variant`(简写)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant:normal` / `none` / `small-caps` / `all-small-caps` / `tabular-nums` … | `font-variant: <值>` | 简写单关键字白名单(caps / 连字 / numeric / east-asian …) |
+| `font-variant:[small-caps_tabular-nums]` | `font-variant: small-caps tabular-nums` | 多值组合走 `[…]`(`_`→空格) |
+| `font-variant:$x` / 全局 | `font-variant: var(--x)` / `<全局>` | css-var / 全局;未在白名单的裸 ident 不透传 |
+
+> `font-variant:` 是简写,与下面的 `font-variant-numeric:` longhand 并存(前缀不同,正则不重叠)。
+
 ### `font-variant-numeric:` → `font-variant-numeric`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-variant-numeric:tabular-nums` / `slashed-zero` / `oldstyle-nums` … | `font-variant-numeric: <值>` | 全名为 `font-variant-numeric:`(无长 `font-variant-numeric:` 前缀)+ `font-variant-numeric:` 简写;单值枚举 |
+| `font-variant-numeric:tabular-nums` / `slashed-zero` / `oldstyle-nums` … | `font-variant-numeric: <值>` | longhand,保持全名前缀;单值枚举 |
 | `font-variant-numeric:normal-nums` / `ordinal-nums` | `font-variant-numeric: normal` / `ordinal` | 别名:`normal-nums`→`normal`、`ordinal-nums`→`ordinal`(避开与他属性同名 token) |
 | `font-variant-numeric:[lining-nums_tabular-nums]` / `$x` / `inherit` | `font-variant-numeric: <值>` | 多值组合走任意值(下划线→空格);`$var` / 全局兜底 |
 
@@ -936,13 +967,15 @@
 | `font-synthesis:[weight_style]` | `font-synthesis: weight style` | 组合走任意值(下划线→空格) |
 | `font-synthesis:$x` / `inherit` | `font-synthesis: <值>` | 非关键字走 `$var` / 全局兜底 |
 
-### `font-feature-settings:` → `font-feature-settings`
+### `font-feature:` → `font-feature-settings`
+
+> 前缀去掉 `-settings`;输出仍为 W3C 全名 `font-feature-settings`。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `font-feature-settings:normal` | `font-feature-settings: normal` | 字面关键字 |
-| `font-feature-settings:[smcp]` | `font-feature-settings: smcp` | 特性标签经 `[…]` 透传 |
-| `font-feature-settings:[liga_1]` | `font-feature-settings: liga 1` | 标签 + 值(`_`→空格) |
+| `font-feature:normal` | `font-feature-settings: normal` | 字面关键字 |
+| `font-feature:[smcp]` | `font-feature-settings: smcp` | 特性标签经 `[…]` 透传 |
+| `font-feature:[liga_1]` | `font-feature-settings: liga 1` | 标签 + 值(`_`→空格) |
 | `font-feature-settings:[…]` / `$x` / 全局关键字 | `font-feature-settings: …` | 任意值 / css-var / 全局兜底 |
 
 ## Backgrounds
@@ -964,7 +997,7 @@
 | `bg-position:50%` / `10px` | `background-position: 50%` / `10px` | `<length-percentage>` |
 | `bg-position:[center_top]` / `$x` / 全局关键字 | `background-position: <值>` | 任意值(下划线→空格)/ `$var` / 全局 |
 
-> 无 `bg:` 缩写、也不做 `background` 简写(v00.01:取消按值分派的重载前缀)。背景色用 `bg-color:`、位置用 `bg-position:`,其余 `bg-origin:`/`bg-repeat:`/`bg-clip:`/`bg-image:`/`bg-attach:`/`bg-blend:`/`bg-size:`。
+> 无 `bg:` 缩写、也不做 `background` 简写(v00.01:取消按值分派的重载前缀)。背景色用 `bg-color:`、位置用 `bg-position:`,其余 `bg-origin:`/`bg-repeat:`/`bg-clip:`/`bg-image:`/`bg-attachment:`/`bg-blend:`/`bg-size:`。
 
 ### `bg-origin:` → `background-origin`
 
@@ -998,12 +1031,12 @@
 | `bg-image:[url(x.png)]` / `[linear-gradient(…)]` | `background-image: <值>` | 图像(url/渐变/image-set)用任意值 `[…]` |
 | `bg-image:$x` / `inherit` | `background-image: <值>` | `$var` / 全局兜底 |
 
-### `bg-attach:` → `background-attachment`
+### `bg-attachment:` → `background-attachment`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-attach:fixed` / `local` / `scroll` | `background-attachment: <值>` | W3C 三值 |
-| `bg-attach:[…]` / `$x` / `inherit` | `background-attachment: <值>` | 任意值 / `$var` / 全局兜底 |
+| `bg-attachment:fixed` / `local` / `scroll` | `background-attachment: <值>` | W3C 三值 |
+| `bg-attachment:[…]` / `$x` / `inherit` | `background-attachment: <值>` | 任意值 / `$var` / 全局兜底 |
 
 ### `bg-blend:` → `background-blend-mode`
 

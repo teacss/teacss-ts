@@ -121,9 +121,11 @@ export const layouts: Rule<Theme>[] = [
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
   [/^overflow-clip-margin:(.+)$/, ([, v]) => ({ "overflow-clip-margin": h.bracket.cssvar.global.px(v) ?? v }), { autocomplete: "overflow-clip-margin:<num>" }],
 
-  // anchor positioning: anchor-name `none | <dashed-ident>`; position-anchor `auto | <ident>`;
-  // position-area `none | <position-area keywords>` (combos via `[…]`). Idents pass through.
+  // anchor positioning: anchor-name `none | <dashed-ident>`; position-anchor `auto | <ident>`.
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["anchor-name:none", "anchor-name:[]"] }],
   [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["position-anchor:auto", "position-anchor:[]"] }],
-  [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["position-area:none", "position-area:[]"] }],
+  // position-area: enumerated single keywords (`position-area:top`); two-keyword
+  // combinations via `[…]`; `none`/`$var`/global. No blind ident passthrough.
+  ...makeStaticRules("position-area", constants.positionAreaValues),
+  [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
 ];

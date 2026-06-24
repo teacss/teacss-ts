@@ -131,6 +131,19 @@ describe("text-decoration-line (text-decoration-line / decoration-line)", () => 
   // full `text-decoration-line:` and family `decoration:` prefixes removed (v00.01) → nothing
   assertRule("text-decoration-line:underline", "");
   assertRule("decoration:underline", "");
+
+  // bare `*line` family — underline / overline / strikeline (→ line-through),
+  // plus bare-only aliases blinkline (→ blink) and noneline (→ none).
+  assertRule("underline", ".underline{text-decoration-line:underline;}");
+  assertRule("overline", ".overline{text-decoration-line:overline;}");
+  assertRule("strikeline", ".strikeline{text-decoration-line:line-through;}");
+  assertRule("blinkline", ".blinkline{text-decoration-line:blink;}");
+  assertRule("noneline", ".noneline{text-decoration-line:none;}");
+  // bare `blink` / `none` and a `decoration-line:`-prefixed alias do NOT produce these
+  assertRule("blink", "");
+  assertRule("none", "");
+  assertRule("decoration-line:blinkline", "");
+  assertRule("decoration-line:noneline", "");
 });
 
 describe("text-decoration-style (text-decoration-style / decoration-style)", () => {
@@ -218,17 +231,23 @@ describe("text-align-last", () => {
 });
 
 describe("text-emphasis (style / color / position + shorthand)", () => {
+  // Prefixes drop `text-`; emitted CSS keeps the W3C `text-emphasis-*` names.
   // style: keywords static; combos / strings via `[…]`.
-  assertRule("text-emphasis-style:filled", ".text-emphasis-style\\:filled{text-emphasis-style:filled;}");
-  assertRule("text-emphasis-style:sesame", ".text-emphasis-style\\:sesame{text-emphasis-style:sesame;}");
-  assertRule("text-emphasis-style:[filled_dot]", ".text-emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
-  assertRule("text-emphasis-style:foo", "");
+  assertRule("emphasis-style:filled", ".emphasis-style\\:filled{text-emphasis-style:filled;}");
+  assertRule("emphasis-style:sesame", ".emphasis-style\\:sesame{text-emphasis-style:sesame;}");
+  assertRule("emphasis-style:[filled_dot]", ".emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
+  assertRule("emphasis-style:foo", "");
   // color reuses the palette/color grammar.
-  assertRule("text-emphasis-color:red-06", ".text-emphasis-color\\:red-06{text-emphasis-color:var(--color-red-06);}");
+  assertRule("emphasis-color:red-06", ".emphasis-color\\:red-06{text-emphasis-color:var(--color-red-06);}");
   // position: over | under; combos via `[…]`.
-  assertRule("text-emphasis-position:over", ".text-emphasis-position\\:over{text-emphasis-position:over;}");
-  assertRule("text-emphasis-position:[over_right]", ".text-emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
+  assertRule("emphasis-position:over", ".emphasis-position\\:over{text-emphasis-position:over;}");
+  assertRule("emphasis-position:[over_right]", ".emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
   // shorthand: none + combos.
-  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none;}");
-  assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+  assertRule("emphasis:none", ".emphasis\\:none{text-emphasis:none;}");
+  assertRule("emphasis:[filled_red]", ".emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+  // old `text-emphasis*:` prefixes no longer dispatch.
+  assertRule("text-emphasis-style:filled", "");
+  assertRule("text-emphasis-color:red-06", "");
+  assertRule("text-emphasis-position:over", "");
+  assertRule("text-emphasis:none", "");
 });

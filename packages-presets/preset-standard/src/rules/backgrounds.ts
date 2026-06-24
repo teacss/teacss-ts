@@ -9,7 +9,7 @@ const bgColor = colorHandler("background-color");
  * Background utilities, non-gradient part. Each prefix maps 1:1 to its property
  * (no `bg:` overload, no `background` shorthand — v00.01): `bg-color:` →
  * background-color, `bg-position:` → background-position, plus `bg-origin:` /
- * `bg-repeat:` / `bg-clip:` / `bg-image:` / `bg-attach:` / `bg-blend:` / `bg-size:`.
+ * `bg-repeat:` / `bg-clip:` / `bg-image:` / `bg-attachment:` / `bg-blend:` / `bg-size:`.
  * Gradients live in background-gradients.
  */
 export const backgrounds: Rule<Theme>[] = [
@@ -20,7 +20,7 @@ export const backgrounds: Rule<Theme>[] = [
   ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),
   ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip", valueMap: boxMap }),
   ...makeStaticRules("bg-image", constants.backgroundImageValues, { property: "background-image" }),
-  ...makeStaticRules("bg-attach", constants.backgroundAttachmentValues, { property: "background-attachment" }),
+  ...makeStaticRules("bg-attachment", constants.backgroundAttachmentValues, { property: "background-attachment" }),
   ...makeStaticRules("bg-blend", constants.backgroundBlendModeValues, { property: "background-blend-mode" }),
   ...makeStaticRules("bg-size", constants.backgroundSizeValues, { property: "background-size", valueMap: { full: "100%" } }),
 
@@ -32,6 +32,6 @@ export const backgrounds: Rule<Theme>[] = [
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],
   [/^bg-clip:(.+)$/, ([, s]) => ({ "background-clip": h.bracket.cssvar.global(s) })],
   [/^bg-origin:(.+)$/, ([, s]) => ({ "background-origin": h.bracket.cssvar.global(s) })],
-  [/^bg-attach:(.+)$/, ([, s]) => ({ "background-attachment": h.bracket.cssvar.global(s) })],
+  [/^bg-attachment:(.+)$/, ([, s]) => ({ "background-attachment": h.bracket.cssvar.global(s) })],
   [/^bg-blend:(.+)$/, ([, s]) => ({ "background-blend-mode": h.bracket.cssvar.global(s) })],
 ];

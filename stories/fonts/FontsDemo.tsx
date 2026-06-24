@@ -76,6 +76,20 @@ export function FontVariantNumericDemo() {
   );
 }
 
+export function FontVariantDemo() {
+  return (
+    <DemoCanvas title="font-variant" intro="The font-variant shorthand — caps, ligatures, numeric and more in one prefix. Combine values via [a_b].">
+      <DemoSection label="font-variant:small-caps" note="Renders lowercase letters as small capitals.">
+        <p className="font-variant:small-caps" style={frame}>Small Caps Heading</p>
+      </DemoSection>
+
+      <DemoSection label="font-variant:[small-caps_tabular-nums]" note="Combines small-caps with tabular figures.">
+        <p className="font-variant:[small-caps_tabular-nums]" style={{ ...frame, fontFamily: "ui-monospace, monospace" }}>Total 1234567890</p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function FontSmoothingDemo() {
   return (
     <DemoCanvas title="font-smoothing" intro="Hints the glyph rendering mode.">
@@ -89,8 +103,8 @@ export function FontSmoothingDemo() {
 export function FontFeatureSettingsDemo() {
   return (
     <DemoCanvas title="font-feature-settings" intro="Low-level OpenType feature control.">
-      <DemoSection label="font-feature-settings:[normal]" note="Low-level OpenType feature control.">
-        <p className="font-feature-settings:[normal]" style={frame}>feature settings</p>
+      <DemoSection label="font-feature:[normal]" note="Low-level OpenType feature control.">
+        <p className="font-feature:[normal]" style={frame}>feature settings</p>
       </DemoSection>
     </DemoCanvas>
   );

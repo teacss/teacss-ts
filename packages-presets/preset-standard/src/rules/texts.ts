@@ -42,7 +42,11 @@ export const texts: Rule<Theme>[] = [
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],
 
   // ── text decoration: `text-decoration-{line,style,color,thickness}:` (full) + `decoration-{line,style,color,thickness}:` (abbrev). No `decoration:` family overload (v00.01). ──
-  ...makeStaticRules("decoration-line", constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line" }),
+  // `decoration-line:` prefix + bare `*line` family: underline / overline /
+  // strikeline (→ line-through) / blinkline (→ blink) / noneline (→ none).
+  ...makeStaticRules(["decoration-line", false], constants.decorationLineValues, { valueMap: { strikeline: "line-through" }, property: "text-decoration-line", bareExclude: ["none", "blink"] }),
+  ["blinkline", { "text-decoration-line": "blink" }],
+  ["noneline", { "text-decoration-line": "none" }],
   [/^decoration-line:(.+)$/, ([, s]) => ({ "text-decoration-line": h.bracket.cssvar.global(s) }), { autocomplete: "decoration-line:[]" }],
   ...makeStaticRules("decoration-style", constants.decorationStyleValues, { property: "text-decoration-style" }),
   [/^decoration-style:(.+)$/, ([, s]) => ({ "text-decoration-style": h.bracket.cssvar.global(s) }), { autocomplete: "decoration-style:[]" }],
@@ -65,13 +69,15 @@ export const texts: Rule<Theme>[] = [
   [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],
 
   // ── text-emphasis (style / color / position + shorthand) ─────────────────────
+  // Prefixes drop the `text-` (emphasis-style / emphasis-color / emphasis-position
+  // / emphasis); the emitted CSS keeps the W3C `text-emphasis-*` property names.
   // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
-  ...makeStaticRules("text-emphasis-style", constants.textEmphasisStyleValues),
-  [/^text-emphasis-style:(.+)$/, ([, s]) => ({ "text-emphasis-style": h.bracket.cssvar.global(s) }), { autocomplete: "text-emphasis-style:[]" }],
-  [/^text-emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "text-emphasis-color:$colors" }],
+  ...makeStaticRules("emphasis-style", constants.textEmphasisStyleValues, { property: "text-emphasis-style" }),
+  [/^emphasis-style:(.+)$/, ([, s]) => ({ "text-emphasis-style": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-style:[]" }],
+  [/^emphasis-color:(.+)$/, colorHandler("text-emphasis-color"), { autocomplete: "emphasis-color:$colors" }],
   // position: `over | under` (combos like `over right` via `[…]`).
-  ...makeStaticRules("text-emphasis-position", constants.textEmphasisPositionValues),
-  [/^text-emphasis-position:(.+)$/, ([, s]) => ({ "text-emphasis-position": h.bracket.cssvar.global(s) }), { autocomplete: "text-emphasis-position:[]" }],
+  ...makeStaticRules("emphasis-position", constants.textEmphasisPositionValues, { property: "text-emphasis-position" }),
+  [/^emphasis-position:(.+)$/, ([, s]) => ({ "text-emphasis-position": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-position:[]" }],
   // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.
-  [/^text-emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["text-emphasis:none", "text-emphasis:[]"] }],
+  [/^emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["emphasis:none", "emphasis:[]"] }],
 ];
