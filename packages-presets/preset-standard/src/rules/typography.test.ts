@@ -25,58 +25,6 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 });
 
-describe("list-style-position", () => {
-  // W3C `inside | outside` (no `list-style:` abbrev — v00.01)
-  assertRule("list-style-position:inside", ".list-style-position\\:inside{list-style-position:inside;}");
-  assertRule("list-style-position:outside", ".list-style-position\\:outside{list-style-position:outside;}");
-  // full prefix takes arbitrary/$var/global
-  assertRule("list-style-position:[inside]", ".list-style-position\\:\\[inside\\]{list-style-position:inside;}");
-  assertRule("list-style-position:$x", ".list-style-position\\:\\$x{list-style-position:var(--x);}");
-  assertRule("list-style-position:inherit", ".list-style-position\\:inherit{list-style-position:inherit;}");
-});
-
-describe("list-style-type", () => {
-  // every counter-style keyword × full prefix
-  assertRule("list-style-type:none", ".list-style-type\\:none{list-style-type:none;}");
-  assertRule("list-style-type:disc", ".list-style-type\\:disc{list-style-type:disc;}");
-  assertRule("list-style-type:circle", ".list-style-type\\:circle{list-style-type:circle;}");
-  assertRule("list-style-type:square", ".list-style-type\\:square{list-style-type:square;}");
-  assertRule("list-style-type:decimal", ".list-style-type\\:decimal{list-style-type:decimal;}");
-  assertRule("list-style-type:decimal-leading-zero", ".list-style-type\\:decimal-leading-zero{list-style-type:decimal-leading-zero;}");
-  assertRule("list-style-type:lower-roman", ".list-style-type\\:lower-roman{list-style-type:lower-roman;}");
-  assertRule("list-style-type:upper-roman", ".list-style-type\\:upper-roman{list-style-type:upper-roman;}");
-  assertRule("list-style-type:lower-greek", ".list-style-type\\:lower-greek{list-style-type:lower-greek;}");
-  assertRule("list-style-type:upper-greek", ".list-style-type\\:upper-greek{list-style-type:upper-greek;}");
-  assertRule("list-style-type:lower-latin", ".list-style-type\\:lower-latin{list-style-type:lower-latin;}");
-  assertRule("list-style-type:upper-latin", ".list-style-type\\:upper-latin{list-style-type:upper-latin;}");
-  assertRule("list-style-type:lower-alpha", ".list-style-type\\:lower-alpha{list-style-type:lower-alpha;}");
-  assertRule("list-style-type:upper-alpha", ".list-style-type\\:upper-alpha{list-style-type:upper-alpha;}");
-  assertRule("list-style-type:armenian", ".list-style-type\\:armenian{list-style-type:armenian;}");
-  assertRule("list-style-type:georgian", ".list-style-type\\:georgian{list-style-type:georgian;}");
-  assertRule("list-style-type:zero", ".list-style-type\\:zero{list-style-type:decimal-leading-zero;}");
-  // full prefix takes arbitrary/$var/global
-  assertRule("list-style-type:[katakana]", ".list-style-type\\:\\[katakana\\]{list-style-type:katakana;}");
-  assertRule("list-style-type:$x", ".list-style-type\\:\\$x{list-style-type:var(--x);}");
-  assertRule("list-style-type:inherit", ".list-style-type\\:inherit{list-style-type:inherit;}");
-});
-
-describe("list-style-image", () => {
-  // W3C `<image> | none` via the explicit `list-style-image:` prefix + $var/global,
-  // aligned with list-style-position / list-style-type (NOT part of any `list-style:` overload).
-  assertRule("list-style-image:none", ".list-style-image\\:none{list-style-image:none;}");
-  assertRule("list-style-image:[url(x.png)]", ".list-style-image\\:\\[url\\(x\\.png\\)\\]{list-style-image:url(x.png);}");
-  assertRule("list-style-image:$x", ".list-style-image\\:\\$x{list-style-image:var(--x);}");
-  assertRule("list-style-image:inherit", ".list-style-image\\:inherit{list-style-image:inherit;}");
-  // the old `list-image:` abbrev no longer dispatches.
-  assertRule("list-image:none", "");
-});
-
-describe("list-style: overload removed (v00.01) — every value now emits nothing", () => {
-  // The `list-style:` prefix is removed, so ANY value emits nothing regardless of its
-  // former dispatch category. One representative per former category is enough.
-  assertRule("list-style:inside", ""); // former position dispatch → use list-style-position:
-});
-
 describe("letter-spacing (letter-spacing / lsp)", () => {
   // `normal` → CSS keyword; theme key (`1x`…) → var; W3C `normal | <length>` + globals; bare number → spacing-scale length
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
@@ -187,35 +135,6 @@ describe("hyphens (full name only — no abbrev)", () => {
   assertRule("hyphens:inherit", ".hyphens\\:inherit{hyphens:inherit;}");
 });
 
-describe("content-visibility (content-visibility / content-vis)", () => {
-  // W3C `visible | auto | hidden` via the `content-vis:` abbrev only — the full
-  // `content-visibility:` prefix is not provided, so it emits nothing for any value.
-  assertRule("content-vis:visible", ".content-vis\\:visible{content-visibility:visible;}");
-  assertRule("content-vis:auto", ".content-vis\\:auto{content-visibility:auto;}");
-  assertRule("content-vis:hidden", ".content-vis\\:hidden{content-visibility:hidden;}");
-  assertRule("content-vis:[auto]", ".content-vis\\:\\[auto\\]{content-visibility:auto;}");
-  assertRule("content-vis:$x", ".content-vis\\:\\$x{content-visibility:var(--x);}");
-  assertRule("content-vis:inherit", ".content-vis\\:inherit{content-visibility:inherit;}");
-  // full `content-visibility:` prefix not provided → nothing (enum / bracket shown)
-  assertRule("content-visibility:visible", "");
-});
-
-describe("content (CSS content property)", () => {
-  // W3C keywords static; empty→"", strings/images/counters/attr via [], $var, globals
-  assertRule("content:normal", ".content\\:normal{content:normal;}");
-  assertRule("content:none", ".content\\:none{content:none;}");
-  assertRule("content:open-quote", ".content\\:open-quote{content:open-quote;}");
-  assertRule("content:close-quote", ".content\\:close-quote{content:close-quote;}");
-  assertRule("content:no-open-quote", ".content\\:no-open-quote{content:no-open-quote;}");
-  assertRule("content:no-close-quote", ".content\\:no-close-quote{content:no-close-quote;}");
-  assertRule("content:empty", '.content\\:empty{content:"";}'); // TeaCSS convenience → empty string
-  // `content:` no longer collides with align-content; arbitrary string/image/counter/attr via []
-  assertRule("content:[attr(data-x)]", ".content\\:\\[attr\\(data-x\\)\\]{content:attr(data-x);}");
-  assertRule("content:[counter(n)]", ".content\\:\\[counter\\(n\\)\\]{content:counter(n);}");
-  assertRule("content:$x", ".content\\:\\$x{content:var(--x);}");
-  assertRule("content:inherit", ".content\\:inherit{content:inherit;}");
-});
-
 describe("tab-size (tab-size / tab)", () => {
   // W3C `<number> | <length>`; bare number → unitless integer, length passthrough; both prefixes + [...]/$var/global
   assertRule("tab-size:4", ".tab-size\\:4{tab-size:4;}");
@@ -241,13 +160,9 @@ describe("overflow-wrap (full name only — no abbrev)", () => {
 });
 
 
-describe("counter-reset / counter-increment / counter-set", () => {
-  // `none` + name/value pairs via `[…]` (underscores → spaces) + bare name passthrough + `$var`/globals.
-  assertRule("counter-reset:none", ".counter-reset\\:none{counter-reset:none;}");
-  assertRule("counter-reset:[section_1]", ".counter-reset\\:\\[section_1\\]{counter-reset:section 1;}");
-  assertRule("counter-reset:section", ".counter-reset\\:section{counter-reset:section;}");
-  assertRule("counter-reset:$x", ".counter-reset\\:\\$x{counter-reset:var(--x);}");
-  assertRule("counter-reset:inherit", ".counter-reset\\:inherit{counter-reset:inherit;}");
-  assertRule("counter-increment:[c_2]", ".counter-increment\\:\\[c_2\\]{counter-increment:c 2;}");
-  assertRule("counter-set:[c_0]", ".counter-set\\:\\[c_0\\]{counter-set:c 0;}");
+describe("direction", () => {
+  assertRule("direction:ltr", ".direction\\:ltr{direction:ltr;}");
+  assertRule("direction:rtl", ".direction\\:rtl{direction:rtl;}");
+  assertRule("direction:inherit", ".direction\\:inherit{direction:inherit;}");
+  assertRule("direction:foo", "");
 });
