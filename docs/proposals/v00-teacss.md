@@ -240,7 +240,7 @@ rules: [
 
 **真要写整段时的出路**:用对应 longhand 的任意值(`grid-template-columns:[repeat(3,1fr)]`),或者干脆在自定义 CSS / `@apply` 里写。
 
-**注意**:已实现的「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎、`animate:[a,b]` 等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。
+**注意**:已实现的「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎、`animate:[a,b]` 等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。**背景**(`bg-linear`/`bg-from`…→ `background-image`)、**遮罩**(`mask-linear`…→ `mask-image`)、**边框**(`border-linear`/`border-from`…→ `border-image-source`,各用独立的 `--T-bg-gradient-*` / `--T-mask-*` / `--T-border-gradient-*` 分量变量,互不干扰、可同元素共存)三套渐变引擎同构。
 
 ## 前缀一一对应属性(无按值分派重载)
 

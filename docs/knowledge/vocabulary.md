@@ -1274,6 +1274,20 @@
 | `border-image-outset:[7px]` | `border-image-outset: 7px` | 任意值:带单位长度 |
 | `border-image-outset:[…]` / `$x` / 全局关键字 | `border-image-outset: …` | 任意值 / css-var / 全局兜底 |
 
+### `border-linear` / `border-radial` / `border-conic` — 渐变边框引擎(+ 色标 `border-from:` / `border-via:` / `border-to:`)→ `border-image-source`(可叠加分量变量)
+
+与背景渐变引擎同构,但产出到 `border-image-source`(+ `border-image-slice: 1`),并用**独立的** `--T-border-gradient-*` 分量变量(与 `--T-bg-gradient-*` 分开,故同一元素背景渐变和边框渐变可共存)。几何类产出图像;`border-from:`/`-via:`/`-to:` 各写自己的色标变量。**渐变边框需要边框宽度**:配 `border` / `border-width:<n>`。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `border-width:4 border-linear border-from:red-06 border-to:blue-06` | `border-image-source: linear-gradient(…); border-image-slice: 1`(+ 宽度来自 `border-width:4`) | 最小可见组合:宽度 + 类型 + 起止色标 |
+| `border-linear:45` / `border-linear:[0.5turn]` | `--T-border-gradient-position: 45deg`;`border-image-source: linear-gradient(var(--T-border-gradient-stops))` | 数字 → `deg`;方向用 `border-linear-to:right` |
+| `border-radial:circle` / `border-radial-at:center` | `--T-border-gradient-shape: circle` / `--T-border-gradient-at: at center` | shape/size/position 各落分量变量 |
+| `border-conic:90` / `border-conic-at:center` | `--T-border-gradient-position: from 90deg` / `--T-border-gradient-at: at center` | conic 角度前缀 `from` |
+| `border-from:red-06` / `border-via:blue-05/50` / `border-to:transparent` | `--T-border-gradient-from/via/to: …`;装配 stops 链 | 复用全套颜色语法(`/NN` 透明度);`via` 触发三段链 |
+| `border-from:50%` / `border-to-position:75%` | `--T-border-gradient-from-position: 50%` / `--T-border-gradient-to-position: 75%` | 裸百分比 → 该段位置;显式位置词条 |
+| `border-linear:oklch` / `border-linear/longer` | `--T-border-gradient-interp: in oklch` / `in oklch longer hue` | 插值;`/<interp>` 是几何→插值分隔 |
+
 ---
 
 ## Shadows

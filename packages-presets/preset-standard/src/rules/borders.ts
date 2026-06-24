@@ -1,6 +1,6 @@
-import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, colorHandler, cornerMap, defineProperty, directionMap, h, makeStaticRules, notLastChildSelector, resolveThemeVariable } from "../helpers";
+import { applyColor, colorHandler, cornerMap, defineProperty, directionMap, h, makeStaticRules, notLastChildSelector, placementMap, resolveStopColor, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 // outline default-style mechanism: width-only utilities emit `outline-style: var(--T-outline-style, solid)`
@@ -44,6 +44,78 @@ function borderWidthStyleVar(dir: string, value: string | number): CSSEntries {
 // Style side: set the shared --T-border-style var + the concrete style on each segment of `dir`.
 function borderStyleVarSet(dir: string, value: string): CSSEntries {
   return [["--T-border-style", value], ...directionMap[dir].map((i) => [`border${i}-style`, value] as [string, string])];
+}
+
+// ── border gradient engine ──────────────────────────────────────────────────────
+// A composable gradient-border engine, mirroring the background gradient engine but
+// targeting `border-image-source` (with `border-image-slice: 1` so it shows on the
+// border). Independent `--T-border-gradient-*` component vars so utilities stack
+// instead of overwriting — and separate from `--T-bg-gradient-*`, so a background
+// gradient and a border gradient can coexist on the same element. A visible gradient
+// border still needs a width: pair with `border` / `border-<n>`.
+const borderGradientProps: CSSValueInput[] = [
+  defineProperty("--T-border-gradient-position"),
+  defineProperty("--T-border-gradient-shape"),
+  defineProperty("--T-border-gradient-size"),
+  defineProperty("--T-border-gradient-at"),
+  defineProperty("--T-border-gradient-interp"),
+  defineProperty("--T-border-gradient-from", { syntax: "<color>", initialValue: "#0000" }),
+  defineProperty("--T-border-gradient-via", { syntax: "<color>", initialValue: "#0000" }),
+  defineProperty("--T-border-gradient-to", { syntax: "<color>", initialValue: "#0000" }),
+  defineProperty("--T-border-gradient-stops"),
+  defineProperty("--T-border-gradient-via-stops"),
+  defineProperty("--T-border-gradient-from-position", { syntax: "<length-percentage>", initialValue: "0%" }),
+  defineProperty("--T-border-gradient-via-position", { syntax: "<length-percentage>", initialValue: "50%" }),
+  defineProperty("--T-border-gradient-to-position", { syntax: "<length-percentage>", initialValue: "100%" }),
+];
+
+const BG_FIRST = "var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab)";
+const BG_STOPS = `var(--T-border-gradient-via-stops, ${BG_FIRST}, var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position))`;
+const BG_VIA_STOPS = `${BG_FIRST}, var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position)`;
+
+// The gradient image on the border. `slice: 1` makes the gradient fill the border box.
+const borderGradientImage = (type: string): Record<string, string> => ({ "border-image-source": `${type}-gradient(var(--T-border-gradient-stops))`, "border-image-slice": "1" });
+
+/** `/<interpolation>` → `<color-interpolation-method>`; `in` is always prepended. Default `in oklab`. */
+function resolveModifier(modifier?: string): string {
+  if (!modifier) return "in oklab";
+  if (modifier.startsWith("[") && modifier.endsWith("]")) return modifier.slice(1, -1).replace(/_/g, " ");
+  if (["longer", "shorter", "increasing", "decreasing"].includes(modifier)) return `in oklch ${modifier} hue`;
+  const hue = modifier.match(/^(.+)-(longer|shorter|increasing|decreasing)$/);
+  if (hue) return `in ${hue[1]} ${hue[2]} hue`;
+  return `in ${modifier}`;
+}
+
+const RADIAL_SHAPE = new Set(["circle", "ellipse"]);
+const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
+const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
+const isAnglePosition = (pos: string): boolean => pos[0] === "[" || ANGLE_RE.test(pos);
+const isRadialPosition = (pos: string): boolean => pos[0] === "[" || RADIAL_SHAPE_SIZE.has(pos);
+
+/** `border-linear-to:<side>` / `border-(radial|conic)-at:<pos>` → `<kw> <placement>`. */
+const resolveDirective = (kw: string, val: string): string => `${kw} ${h.bracket.cssvar(val) ?? placementMap[val] ?? val.replace(/-/g, " ")}`;
+
+/** angle geometry value: `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary. `from` prefixes the conic `from <angle>`. */
+function resolveAngle(pos: string, from: boolean): string {
+  if (pos[0] === "[") return h.bracket(pos) ?? "";
+  const angle = pos.match(ANGLE_RE);
+  if (!angle) return "";
+  const deg = angle[2] ? pos : `${pos}deg`;
+  return from ? `from ${deg}` : deg;
+}
+
+function borderGradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
+  const asPos = h.bracket.cssvar.percent(raw);
+  if (asPos != null && raw.endsWith("%")) return [{ [`--T-border-gradient-${pos}-position`]: asPos }, ...borderGradientProps];
+  const color = resolveStopColor(raw, theme);
+  if (!color) return;
+  const css: Record<string, string> = { [`--T-border-gradient-${pos}`]: color };
+  if (pos === "from" || pos === "to") css["--T-border-gradient-stops"] = BG_STOPS;
+  else if (pos === "via") {
+    css["--T-border-gradient-via-stops"] = BG_VIA_STOPS;
+    css["--T-border-gradient-stops"] = "var(--T-border-gradient-via-stops)";
+  }
+  return [css, ...borderGradientProps];
 }
 
 export const borders: Rule<Theme>[] = [
@@ -184,6 +256,55 @@ export const borders: Rule<Theme>[] = [
   ...makeStaticRules("border-repeat", constants.borderImageRepeatValues, { property: "border-image-repeat" }),
   [/^border-repeat:(.+)$/, ([, s]) => ({ "border-image-repeat": h.bracket.cssvar.global(s) }), { autocomplete: "border-repeat:[]" }],
   [/^border-image:(.+)$/, ([, s]) => ({ "border-image": h.bracket.cssvar.global(s) }), { autocomplete: "border-image:[]" }],
+
+  // ── gradient borders (composable engine; → border-image-source + slice:1) ─────
+  // Pair with a width: `border` / `border-<n>`. Geometry classes emit the image;
+  // `border-from:` / `-via:` / `-to:` set the color stops (each its own component var).
+  //   linear: border-linear · border-linear:45 · border-linear-to:right
+  //   radial: border-radial:circle · border-radial:closest-side · border-radial-at:center
+  //   conic:  border-conic:90 · border-conic-at:center      interpolation: border-linear:oklch
+  [
+    /^border-linear-to:([^/]+)(?:\/(.+))?$/,
+    (([, side, mod]: string[]) => {
+      const css: Record<string, string> = { "--T-border-gradient-position": resolveDirective("to", side), ...borderGradientImage("linear") };
+      if (mod != null) css["--T-border-gradient-interp"] = resolveModifier(mod);
+      return css;
+    }) as never,
+    { autocomplete: ["border-linear-to:(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
+  ],
+  [
+    /^border-(radial|conic)-at:([^/]+)(?:\/(.+))?$/,
+    (([, type, pos, mod]: string[]) => {
+      const css: Record<string, string> = { "--T-border-gradient-at": resolveDirective("at", pos), ...borderGradientImage(type) };
+      if (mod != null) css["--T-border-gradient-interp"] = resolveModifier(mod);
+      return css;
+    }) as never,
+    { autocomplete: ["border-(radial|conic)-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
+  ],
+  [
+    /^border-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?)?$/,
+    (([, type, pos, mod]: string[]) => {
+      const css: Record<string, string> = {};
+      if (pos != null) {
+        const isPos = type === "radial" ? isRadialPosition : isAnglePosition;
+        if (!isPos(pos)) {
+          css["--T-border-gradient-interp"] = resolveModifier(pos);
+        } else if (type === "radial") {
+          if (pos[0] === "[") css["--T-border-gradient-size"] = h.bracket(pos) ?? "";
+          else if (RADIAL_SHAPE.has(pos)) css["--T-border-gradient-shape"] = pos;
+          else css["--T-border-gradient-size"] = pos;
+        } else {
+          css["--T-border-gradient-position"] = resolveAngle(pos, type === "conic");
+        }
+      }
+      if (mod != null) css["--T-border-gradient-interp"] = resolveModifier(mod);
+      Object.assign(css, borderGradientImage(type));
+      return css;
+    }) as never,
+    { autocomplete: ["border-(linear|radial|conic)", "border-(linear|radial|conic):<num>", "border-radial:(circle|ellipse|closest-side|farthest-corner)"] },
+  ],
+  [/^border-(from|via|to):(.+)$/, borderGradientColor as never, { autocomplete: ["border-(from|via|to):$colors"] }],
+  [/^border-(from|via|to)-position:(.+)$/, (([, pos, v]: string[]) => ({ [`--T-border-gradient-${pos}-position`]: h.bracket.cssvar.percent(v) })) as never, { autocomplete: ["border-(from|via|to)-position:<percent>"] }],
 ];
 
 /** Axis edges for a divide axis: x → left/right, y → top/bottom. */
