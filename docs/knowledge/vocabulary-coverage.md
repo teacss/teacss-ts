@@ -33,15 +33,12 @@
 - [x] `min-block-size`
 - [x] `max-block-size`
 
-## display.ts
+## positioning.ts
 
 - [x] `box-decoration-break` (`box-decoration`)
 - [x] `box-sizing` (bare `border-box` / `content-box`)
 - [x] `display` (bare `flex` / `block` / `grid` …)
 - [x] `visibility` (`vis`)
-
-## positioning.ts
-
 - [x] `float`
 - [x] `clear`
 - [x] `position` (bare `static` / `relative` / `absolute` / `fixed` / `sticky`)

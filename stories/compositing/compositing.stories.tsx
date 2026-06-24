@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { propRender } from "../_vocab/vocabRender";
 import { BackgroundBlendModeDemo } from "../backgrounds/BackgroundsDemo";
 import { IsolationDemo } from "../layout/LayoutsDemo";
-import { propRender } from "../_vocab/vocabRender";
 import { MixBlendModeDemo, OpacityDemo } from "./EffectsDemo";
 
 const meta = {

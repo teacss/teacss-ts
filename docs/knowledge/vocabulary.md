@@ -11,7 +11,7 @@
 ## 目录
 
 - [Colors](#colors)
-- [Variable](#variable) · [Spacing](#spacing) · [Sizing](#sizing) · [Display](#display)
+- [Variable](#variable) · [Spacing](#spacing) · [Sizing](#sizing)
 - [Positioning](#positioning) · [Flexbox](#flexbox) · [Grid](#grid) · [Alignments](#alignments)
 - [Layout](#layout) · [Containment](#containment) · [Fonts](#fonts) · [Typography](#typography)
 - [Text](#text) · [Counters](#counters) · [Backgrounds](#backgrounds) · [Borders](#borders)
@@ -143,7 +143,7 @@
 
 ---
 
-## Display
+## Positioning
 
 ### `box-decoration:` → `box-decoration-break`
 
@@ -175,10 +175,6 @@
 |---|---|---|
 | `vis:visible` / `hidden` / `collapse` | `vis: <值>` | + 全局关键字 |
 | `vis:hidden` | `vis: hidden` | `vis:` 是简写 |
-
----
-
-## Positioning
 
 ### `float:` → `float`
 

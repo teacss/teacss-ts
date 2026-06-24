@@ -4,9 +4,11 @@ import { h, makeStaticRules, resolveSpacingValue } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Positioned-layout utilities: `position` (+ bare `static`/`relative`/…), the inset
- * edge rules (top/right/bottom/left/inset[-x/-y]/start/end), `z-index`, `float`,
- * `clear`, and CSS anchor positioning (`anchor-name`, `position-anchor`, `position-area`).
+ * Display + positioned-layout utilities (merged group):
+ *   - display: `display`, `box-sizing`, `box-decoration-break`, `visibility`.
+ *   - positioned layout: `position` (+ bare `static`/`relative`/…), the inset edge
+ *     rules (top/right/bottom/left/inset[-x/-y]/start/end), `z-index`, `float`,
+ *     `clear`, and CSS anchor positioning (`anchor-name`, `position-anchor`, `position-area`).
  *
  * Edge rules walk the spacing scale via the shared `resolveSpacingValue` (so
  * `top:4` mirrors `m:4`).
@@ -50,6 +52,19 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
 }
 
 export const positioning: Rule<Theme>[] = [
+  // ── display (CSS Display module): display, box-sizing, box-decoration-break, visibility ──
+  ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
+  ...makeStaticRules("box-sizing", constants.boxSizingValues, { valueMap: { border: "border-box", content: "content-box" } }),
+  // bare `border-box` / `content-box` also set box-sizing directly.
+  ["border-box", { "box-sizing": "border-box" }],
+  ["content-box", { "box-sizing": "content-box" }],
+  // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
+  // `none` is excluded from the bare form — its prefix-less class is `hidden`.
+  ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
+  ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
+  [/^display:(.+)$/, ([, v]) => ({ display: h.bracket.cssvar.global(v) }), { autocomplete: ["display:[]"] }],
+
+  // ── positioned layout ───────────────────────────────────────────────────────
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("position", constants.positionValues),

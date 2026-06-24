@@ -7,7 +7,6 @@ import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
 import { compositing } from "./compositing";
 import { containment } from "./containment";
-import { display } from "./display";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
@@ -35,7 +34,6 @@ export const rules: Rule<Theme>[] = [
   variable,
   spacing,
   sizing,
-  display,
   positioning,
   flexbox,
   grid,
