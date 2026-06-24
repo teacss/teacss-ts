@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowDemo, GridRowSpanDemo, GridRowsDemo } from "./GridDemo";
+import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo } from "./GridDemo";
 
 const meta = {
   title: "rules/grid",
@@ -19,7 +19,7 @@ export const GridColumn: Story = { name: "grid-column", render: propRender("grid
 export const GridRow: Story = { name: "grid-row", render: propRender("grid", "grid-row", GridRowDemo) };
 export const GridColumnSpan: Story = { name: "grid-column-span", render: propRender("grid", "grid-column-span", GridColumnSpanDemo) };
 export const GridRowSpan: Story = { name: "grid-row-span", render: propRender("grid", "grid-row-span", GridRowSpanDemo) };
-export const GridColumnStart: Story = { name: "grid-column-start", render: propRender("grid", "grid-column-start") };
-export const GridColumnEnd: Story = { name: "grid-column-end", render: propRender("grid", "grid-column-end") };
-export const GridRowStart: Story = { name: "grid-row-start", render: propRender("grid", "grid-row-start") };
-export const GridRowEnd: Story = { name: "grid-row-end", render: propRender("grid", "grid-row-end") };
+export const GridColumnStart: Story = { name: "grid-column-start", render: propRender("grid", "grid-column-start", GridColumnStartDemo) };
+export const GridColumnEnd: Story = { name: "grid-column-end", render: propRender("grid", "grid-column-end", GridColumnEndDemo) };
+export const GridRowStart: Story = { name: "grid-row-start", render: propRender("grid", "grid-row-start", GridRowStartDemo) };
+export const GridRowEnd: Story = { name: "grid-row-end", render: propRender("grid", "grid-row-end", GridRowEndDemo) };
