@@ -115,3 +115,74 @@ export function MaskOriginDemo() {
     </DemoCanvas>
   );
 }
+
+// mask-border longhands: a border-image acting as a mask. The visible effect needs an
+// actual mask-border-source, so each demo pairs the longhand under test with a gradient source.
+const borderedBox = { width: 140, height: 140, border: "20px solid #7c3aed", background: "linear-gradient(135deg,#7c3aed,#ec4899)" } as const;
+const maskSrc = "mask-border-source:[linear-gradient(45deg,black,transparent)]";
+
+export function MaskBorderSourceDemo() {
+  return (
+    <DemoCanvas title="mask-border-source" intro="The image whose edges are sliced into a mask applied to the element's border area (parallel to border-image-source).">
+      <DemoSection label="mask-border-source:[linear-gradient(black,transparent)]" note="A gradient source fades the thick border out toward the bottom.">
+        <div className="mask-border-source:[linear-gradient(black,transparent)] mask-border-slice:[20_fill]" style={borderedBox} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MaskBorderSliceDemo() {
+  return (
+    <DemoCanvas title="mask-border-slice" intro="Slices the source into nine regions (corners / edges / middle). fill keeps the middle region.">
+      <DemoSection label="mask-border-slice:[20_fill]" note="A 20px slice on every side, with the middle filled.">
+        <div className={`${maskSrc} mask-border-slice:[20_fill]`} style={borderedBox} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MaskBorderWidthDemo() {
+  return (
+    <DemoCanvas title="mask-border-width" intro="Width of the mask border (length / percentage / number multiple of border-width / auto).">
+      <DemoSection label="mask-border-width:30px" note="Widens the masked border band beyond the border-width.">
+        <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-width:30px`} style={borderedBox} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MaskBorderOutsetDemo() {
+  return (
+    <DemoCanvas title="mask-border-outset" intro="Pushes the mask border outward beyond the border box by a length or number.">
+      <DemoSection label="mask-border-outset:10" note="Outsets the masked border band outward from the box.">
+        <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-outset:10`} style={borderedBox} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MaskBorderRepeatDemo() {
+  return (
+    <DemoCanvas title="mask-border-repeat" intro="How the edge slices fill the border area: stretch / repeat / round / space (one or two keywords for horizontal / vertical).">
+      <DemoSection label="mask-border-repeat:round" note="Tiles the edge slices, scaling them so a whole number fits.">
+        <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-repeat:round`} style={borderedBox} />
+      </DemoSection>
+      <DemoSection label="mask-border-repeat:[round_space]" note="Different horizontal / vertical repeat via [a_b].">
+        <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-repeat:[round_space]`} style={borderedBox} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MaskBorderModeDemo() {
+  return (
+    <DemoCanvas title="mask-border-mode" intro="Whether the source's luminance or its alpha channel defines the mask.">
+      <DemoSection label="mask-border-mode:luminance" note="Bright source pixels keep the border; dark ones hide it.">
+        <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:luminance`} style={borderedBox} />
+      </DemoSection>
+      <DemoSection label="mask-border-mode:alpha" note="Uses the source alpha channel as the mask (the default).">
+        <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:alpha`} style={borderedBox} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

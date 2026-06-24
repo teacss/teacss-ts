@@ -16,10 +16,15 @@ export const rendering: Rule<Theme>[] = [
   ...makeStaticRules("will-change", constants.willChangeValues, { valueMap: { scroll: "scroll-position" } }),
   ...makeStaticRules("text-rendering", constants.textRenderingValues, { valueMap: { speed: "optimizeSpeed", legibility: "optimizeLegibility", precision: "geometricPrecision" } }),
   ...makeStaticRules("image-rendering", constants.imageRenderingValues, { valueMap: { edge: "crisp-edges" } }),
+  // image-orientation: `from-image | none | [<angle>? flip?]`. Enums direct; `[90deg]` / `[flip]` / combos via `[…]`; `$var`/globals.
+  ...makeStaticRules("image-orientation", constants.imageOrientationValues),
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
   // will-change values are <custom-ident> (property names) — pass bare idents through (e.g. opacity, scroll-position).
   [/^will-change:(.+)$/, ([, v]) => ({ "will-change": h.bracket.cssvar(v) ?? v }), { autocomplete: "will-change:[]" }],
   [/^text-rendering:(.+)$/, ([, v]) => ({ "text-rendering": h.bracket.cssvar(v) }), { autocomplete: "text-rendering:[]" }],
   [/^image-rendering:(.+)$/, ([, v]) => ({ "image-rendering": h.bracket.cssvar(v) }), { autocomplete: "image-rendering:[]" }],
+  [/^image-orientation:(.+)$/, ([, v]) => ({ "image-orientation": h.bracket.cssvar.global(v) }), { autocomplete: ["image-orientation:from-image", "image-orientation:none", "image-orientation:[flip]"] }],
+  // view-transition-name: `none | <custom-ident>`. `none`/`$var`/globals direct; custom idents (e.g. `header`) pass through via `?? v`.
+  [/^view-transition-name:(.+)$/, ([, v]) => ({ "view-transition-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-name:none", "view-transition-name:[]"] }],
 ];

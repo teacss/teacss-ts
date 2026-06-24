@@ -1715,6 +1715,53 @@ drop-shadow 仅在 `filter`(无 backdrop 对应),写入与 blur 等共用的同�
 | `mask-image:none` | `mask-image: none` | 静态枚举 |
 | `mask-image:[url(m.svg)]` / `$x` / 全局 | `mask-image: url(m.svg)` | `<image>` 经 `[]` / css-var / 全局 |
 
+### `mask-border-source:` → `mask-border-source`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-border-source:none` | `mask-border-source: none` | 字面关键字(并行 `border-image-source`) |
+| `mask-border-source:[url(m.png)]` / `[linear-gradient(…)]` | `mask-border-source: url(m.png)` / `linear-gradient(…)` | `<image>` 经 `[…]` 透传 |
+| `mask-border-source:$x` / 全局关键字 | `mask-border-source: …` | css-var / 全局兜底 |
+
+### `mask-border-slice:` → `mask-border-slice`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-border-slice:30` / `30%` | `mask-border-slice: 30` / `30%` | `[<number>|<percentage>]{1,4}` 裸值直透 |
+| `mask-border-slice:[30_fill]` | `mask-border-slice: 30 fill` | 多值组合 + `fill` 经任意值(`_`→空格) |
+| `mask-border-slice:$x` / 全局关键字 | `mask-border-slice: …` | css-var / 全局兜底 |
+
+### `mask-border-width:` → `mask-border-width`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-border-width:auto` / `10` / `10px` | `mask-border-width: <值>` | `[<length-percentage>|<number>|auto]{1,4}` 裸值直透 |
+| `mask-border-width:[10px_20px]` | `mask-border-width: 10px 20px` | 多值组合经任意值(`_`→空格) |
+| `mask-border-width:$x` / 全局关键字 | `mask-border-width: …` | css-var / 全局兜底 |
+
+### `mask-border-outset:` → `mask-border-outset`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-border-outset:0` / `2` | `mask-border-outset: <值>` | `[<length>|<number>]{1,4}` 裸值直透 |
+| `mask-border-outset:[2_4]` | `mask-border-outset: 2 4` | 多值组合经任意值(`_`→空格) |
+| `mask-border-outset:$x` / 全局关键字 | `mask-border-outset: …` | css-var / 全局兜底 |
+
+### `mask-border-repeat:` → `mask-border-repeat`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-border-repeat:stretch` / `repeat` / `round` / `space` | `mask-border-repeat: <值>` | 单关键字枚举 |
+| `mask-border-repeat:[round_space]` | `mask-border-repeat: round space` | 横/纵两值组合经任意值(`_`→空格) |
+| `mask-border-repeat:$x` / 全局关键字 | `mask-border-repeat: …` | css-var / 全局兜底 |
+
+### `mask-border-mode:` → `mask-border-mode`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `mask-border-mode:luminance` / `alpha` | `mask-border-mode: <值>` | W3C 全量枚举 |
+| `mask-border-mode:[…]` / `$x` / 全局关键字 | `mask-border-mode: …` | 任意值 / css-var / 全局兜底 |
+
 ### `clip-path:` → `clip-path`
 
 | 名称 | 结果 | 说明 |
@@ -1857,6 +1904,49 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `zoom:150` | `zoom: 150%` | 裸数字 → 百分比缩放 |
 | `zoom:100` | `zoom: 100%` | 原始大小 |
 | `zoom:[…]` / `$x` / 全局关键字 | `zoom: …` | 任意值 / css-var / 全局兜底 |
+
+### `offset-path:` → `offset-path`(CSS Motion Path)
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `offset-path:none` | `offset-path: none` | 字面关键字 |
+| `offset-path:[ray(45deg)]` / `[circle(50%)]` | `offset-path: ray(45deg)` / `circle(50%)` | `<ray()>` / `<basic-shape>` 经 `[…]` 透传 |
+| `offset-path:border-box` | `offset-path: border-box` | `<coord-box>` 关键字 `?? s` 透传 |
+| `offset-path:$x` / 全局关键字 | `offset-path: …` | css-var / 全局兜底;`path("…")` 需带引号字符串,`[…]` 无法生成 → 走 `$var` |
+
+### `offset-distance:` → `offset-distance`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `offset-distance:10` | `offset-distance: 2.5rem` | 裸数字 → rem |
+| `offset-distance:50%` | `offset-distance: 50%` | 百分比直透 |
+| `offset-distance:[10px]` / `$x` / 全局关键字 | `offset-distance: …` | 任意值 / css-var / 全局兜底 |
+
+### `offset-rotate:` → `offset-rotate`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `offset-rotate:auto` / `reverse` / `90deg` | `offset-rotate: <值>` | `[auto|reverse] || <angle>`,`?? s` 透传 |
+| `offset-rotate:[auto_90deg]` | `offset-rotate: auto 90deg` | 组合经任意值(`_`→空格) |
+| `offset-rotate:$x` / 全局关键字 | `offset-rotate: …` | css-var / 全局兜底 |
+
+### `offset-anchor:` → `offset-anchor`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `offset-anchor:auto` | `offset-anchor: auto` | 字面关键字 |
+| `offset-anchor:center` | `offset-anchor: center` | `<position>` 关键字 `?? s` 透传 |
+| `offset-anchor:[top_left]` | `offset-anchor: top left` | `<position>` 经任意值(`_`→空格) |
+| `offset-anchor:$x` / 全局关键字 | `offset-anchor: …` | css-var / 全局兜底 |
+
+### `offset-position:` → `offset-position`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `offset-position:normal` | `offset-position: normal` | `normal` 关键字 `?? s` 透传 |
+| `offset-position:auto` | `offset-position: auto` | 字面关键字 |
+| `offset-position:[top_left]` | `offset-position: top left` | `<position>` 经任意值(`_`→空格) |
+| `offset-position:$x` / 全局关键字 | `offset-position: …` | css-var / 全局兜底 |
 
 ---
 
@@ -2414,6 +2504,22 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `image-rendering:smooth` | `image-rendering: smooth` | |
 | `image-rendering:high-quality` | `image-rendering: high-quality` | + 全局关键字 |
 | `image-rendering:$x` | `image-rendering: var(--x)` | 任意值/变量兜底 |
+
+### `image-orientation:` → `image-orientation`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `image-orientation:from-image` / `none` | `image-orientation: <值>` | 静态枚举(`from-image` 遵循 EXIF 方向) |
+| `image-orientation:[90deg]` / `[flip]` / `[90deg_flip]` | `image-orientation: 90deg` / `flip` / `90deg flip` | `[<angle>? flip?]` 经任意值(`_`→空格) |
+| `image-orientation:$x` / 全局关键字 | `image-orientation: …` | css-var / 全局兜底 |
+
+### `view-transition-name:` → `view-transition-name`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `view-transition-name:none` | `view-transition-name: none` | 字面关键字 |
+| `view-transition-name:header` | `view-transition-name: header` | `<custom-ident>` 裸值 `?? v` 透传 |
+| `view-transition-name:[a]` / `$x` / 全局关键字 | `view-transition-name: …` | 任意值 / css-var / 全局兜底 |
 
 ---
 

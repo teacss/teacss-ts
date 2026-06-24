@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
 import {
   BackfaceVisibilityDemo,
+  OffsetAnchorDemo,
+  OffsetDistanceDemo,
+  OffsetPathDemo,
+  OffsetPositionDemo,
+  OffsetRotateDemo,
   PerspectiveDemo,
   PerspectiveOriginDemo,
   RotateDemo,
@@ -56,3 +61,8 @@ export const TranslateX: Story = { name: "translate-x", render: propRender("tran
 export const TranslateY: Story = { name: "translate-y", render: propRender("transforms", "translate-y", TranslateYDemo) };
 export const TranslateZ: Story = { name: "translate-z", render: propRender("transforms", "translate-z", TranslateZDemo) };
 export const Zoom: Story = { name: "zoom", render: propRender("transforms", "zoom", ZoomDemo) };
+export const OffsetPath: Story = { name: "offset-path", render: propRender("transforms", "offset-path", OffsetPathDemo) };
+export const OffsetDistance: Story = { name: "offset-distance", render: propRender("transforms", "offset-distance", OffsetDistanceDemo) };
+export const OffsetRotate: Story = { name: "offset-rotate", render: propRender("transforms", "offset-rotate", OffsetRotateDemo) };
+export const OffsetAnchor: Story = { name: "offset-anchor", render: propRender("transforms", "offset-anchor", OffsetAnchorDemo) };
+export const OffsetPosition: Story = { name: "offset-position", render: propRender("transforms", "offset-position", OffsetPositionDemo) };

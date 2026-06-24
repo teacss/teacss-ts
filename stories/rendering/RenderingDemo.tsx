@@ -44,3 +44,33 @@ export function TextRenderingDemo() {
     </DemoCanvas>
   );
 }
+
+export function ImageOrientationDemo() {
+  return (
+    <DemoCanvas title="image-orientation" intro="Controls how the engine rotates/flips an image. from-image honors the source's EXIF orientation; an angle or flip applies a manual rotation. The visible effect needs a rotated or EXIF-tagged source — the checker here has no orientation data, so this is illustrative.">
+      <DemoSection label="image-orientation:from-image" note="Respects the orientation metadata baked into the image (EXIF).">
+        <div className="image-orientation:from-image" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }} />
+      </DemoSection>
+      <DemoSection label="image-orientation:[90deg_flip]" note="A manual 90° rotation plus a horizontal flip, combined via [a_b].">
+        <div className="image-orientation:[90deg_flip]" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTransitionNameDemo() {
+  return (
+    <DemoCanvas title="view-transition-name" intro="Tags an element with a name so the View Transitions API can animate it independently between two document states. The animation happens during a cross-document/SPA transition, so this is illustrative — the name just marks the element.">
+      <DemoSection label="view-transition-name:header" note="Marks this element as the 'header' transition group; a startViewTransition() then animates it independently.">
+        <div className="view-transition-name:header" style={{ ...frame, display: "inline-block" }}>
+          tagged: header
+        </div>
+      </DemoSection>
+      <DemoSection label="view-transition-name:none" note="Opts the element out of being its own transition group (the default).">
+        <div className="view-transition-name:none" style={{ ...frame, display: "inline-block" }}>
+          untagged
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

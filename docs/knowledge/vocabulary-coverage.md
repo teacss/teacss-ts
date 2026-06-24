@@ -310,6 +310,12 @@
 - [x] `mask-position`
 - [x] `mask-composite`
 - [x] `mask-image`
+- [x] `mask-border-source`
+- [x] `mask-border-slice`
+- [x] `mask-border-width`
+- [x] `mask-border-outset`
+- [x] `mask-border-repeat`
+- [x] `mask-border-mode`
 - [x] `mask-linear`
 - [x] `mask-linear-from`
 - [x] `mask-linear-to`
@@ -345,6 +351,11 @@
 - [x] `transform-style`
 - [x] `transform`
 - [x] `zoom`
+- [x] `offset-path`
+- [x] `offset-distance`
+- [x] `offset-rotate`
+- [x] `offset-anchor`
+- [x] `offset-position`
 
 ## transitions.ts
 
@@ -441,6 +452,8 @@
 - [x] `will-change`
 - [x] `text-rendering`
 - [x] `image-rendering`
+- [x] `image-orientation`
+- [x] `view-transition-name`
 
 ## a11y.ts
 
