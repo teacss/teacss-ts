@@ -1,5 +1,5 @@
-// Renders a category's generated classes as a multi-column grid of class names
-// that fills the available width. The emitted CSS for each class is kept out of
+// Renders a category's generated classes as a two-column grid of class names.
+// The emitted CSS for each class is kept out of
 // the way and revealed in a popover on hover, so the default view stays a clean,
 // dense, scannable index. Mounted beside each rules/<category> demo.
 
@@ -19,7 +19,7 @@ const styles = `
 .vt-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-family: ${sans}; }
 .vt-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in oklab, currentColor 50%, transparent); }
 .vt-hint { margin: 0; font-size: 12px; color: color-mix(in oklab, currentColor 42%, transparent); }
-.vt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 0 4px; font-family: ${mono}; }
+.vt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; font-family: ${mono}; }
 .vt-divider { height: 1px; margin: 12px 2px; background: color-mix(in oklab, currentColor 12%, transparent); }
 .vt-chip { position: relative; padding: 3px 7px; border-radius: 5px; font-size: 12px; line-height: 1.65; color: color-mix(in oklab, currentColor 72%, transparent); cursor: default; overflow-wrap: anywhere; transition: color .1s ease, background .1s ease; }
 .vt-chip:hover { color: ${accent}; background: color-mix(in oklab, ${accent} 9%, transparent); }
