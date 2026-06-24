@@ -14940,72 +14940,6 @@
         "css": "background-attachment:scroll;"
       }
     ],
-    "background-blend-mode": [
-      {
-        "class": "bg-blend:normal",
-        "css": "background-blend-mode:normal;"
-      },
-      {
-        "class": "bg-blend:multiply",
-        "css": "background-blend-mode:multiply;"
-      },
-      {
-        "class": "bg-blend:screen",
-        "css": "background-blend-mode:screen;"
-      },
-      {
-        "class": "bg-blend:overlay",
-        "css": "background-blend-mode:overlay;"
-      },
-      {
-        "class": "bg-blend:darken",
-        "css": "background-blend-mode:darken;"
-      },
-      {
-        "class": "bg-blend:lighten",
-        "css": "background-blend-mode:lighten;"
-      },
-      {
-        "class": "bg-blend:color-dodge",
-        "css": "background-blend-mode:color-dodge;"
-      },
-      {
-        "class": "bg-blend:color-burn",
-        "css": "background-blend-mode:color-burn;"
-      },
-      {
-        "class": "bg-blend:hard-light",
-        "css": "background-blend-mode:hard-light;"
-      },
-      {
-        "class": "bg-blend:soft-light",
-        "css": "background-blend-mode:soft-light;"
-      },
-      {
-        "class": "bg-blend:difference",
-        "css": "background-blend-mode:difference;"
-      },
-      {
-        "class": "bg-blend:exclusion",
-        "css": "background-blend-mode:exclusion;"
-      },
-      {
-        "class": "bg-blend:hue",
-        "css": "background-blend-mode:hue;"
-      },
-      {
-        "class": "bg-blend:saturation",
-        "css": "background-blend-mode:saturation;"
-      },
-      {
-        "class": "bg-blend:color",
-        "css": "background-blend-mode:color;"
-      },
-      {
-        "class": "bg-blend:luminosity",
-        "css": "background-blend-mode:luminosity;"
-      }
-    ],
     "background-size": [
       {
         "class": "bg-size:auto",
@@ -34765,67 +34699,35 @@
       }
     ]
   },
-  "effects": {
-    "opacity": [
+  "compositing": {
+    "isolation": [
       {
-        "class": "opacity:0",
-        "css": "opacity:0%;"
+        "class": "isolation:auto",
+        "css": "isolation:auto;"
       },
       {
-        "class": "opacity:5",
-        "css": "opacity:5%;"
+        "class": "isolation:isolate",
+        "css": "isolation:isolate;"
       },
       {
-        "class": "opacity:10",
-        "css": "opacity:10%;"
+        "class": "isolation:inherit",
+        "css": "isolation:inherit;"
       },
       {
-        "class": "opacity:20",
-        "css": "opacity:20%;"
+        "class": "isolation:initial",
+        "css": "isolation:initial;"
       },
       {
-        "class": "opacity:25",
-        "css": "opacity:25%;"
+        "class": "isolation:revert",
+        "css": "isolation:revert;"
       },
       {
-        "class": "opacity:30",
-        "css": "opacity:30%;"
+        "class": "isolation:revert-layer",
+        "css": "isolation:revert-layer;"
       },
       {
-        "class": "opacity:40",
-        "css": "opacity:40%;"
-      },
-      {
-        "class": "opacity:50",
-        "css": "opacity:50%;"
-      },
-      {
-        "class": "opacity:60",
-        "css": "opacity:60%;"
-      },
-      {
-        "class": "opacity:70",
-        "css": "opacity:70%;"
-      },
-      {
-        "class": "opacity:75",
-        "css": "opacity:75%;"
-      },
-      {
-        "class": "opacity:80",
-        "css": "opacity:80%;"
-      },
-      {
-        "class": "opacity:90",
-        "css": "opacity:90%;"
-      },
-      {
-        "class": "opacity:95",
-        "css": "opacity:95%;"
-      },
-      {
-        "class": "opacity:100",
-        "css": "opacity:100%;"
+        "class": "isolation:unset",
+        "css": "isolation:unset;"
       }
     ],
     "mix-blend-mode": [
@@ -34900,6 +34802,134 @@
       {
         "class": "mix-blend:plus-lighter",
         "css": "mix-blend-mode:plus-lighter;"
+      }
+    ],
+    "background-blend-mode": [
+      {
+        "class": "bg-blend:normal",
+        "css": "background-blend-mode:normal;"
+      },
+      {
+        "class": "bg-blend:multiply",
+        "css": "background-blend-mode:multiply;"
+      },
+      {
+        "class": "bg-blend:screen",
+        "css": "background-blend-mode:screen;"
+      },
+      {
+        "class": "bg-blend:overlay",
+        "css": "background-blend-mode:overlay;"
+      },
+      {
+        "class": "bg-blend:darken",
+        "css": "background-blend-mode:darken;"
+      },
+      {
+        "class": "bg-blend:lighten",
+        "css": "background-blend-mode:lighten;"
+      },
+      {
+        "class": "bg-blend:color-dodge",
+        "css": "background-blend-mode:color-dodge;"
+      },
+      {
+        "class": "bg-blend:color-burn",
+        "css": "background-blend-mode:color-burn;"
+      },
+      {
+        "class": "bg-blend:hard-light",
+        "css": "background-blend-mode:hard-light;"
+      },
+      {
+        "class": "bg-blend:soft-light",
+        "css": "background-blend-mode:soft-light;"
+      },
+      {
+        "class": "bg-blend:difference",
+        "css": "background-blend-mode:difference;"
+      },
+      {
+        "class": "bg-blend:exclusion",
+        "css": "background-blend-mode:exclusion;"
+      },
+      {
+        "class": "bg-blend:hue",
+        "css": "background-blend-mode:hue;"
+      },
+      {
+        "class": "bg-blend:saturation",
+        "css": "background-blend-mode:saturation;"
+      },
+      {
+        "class": "bg-blend:color",
+        "css": "background-blend-mode:color;"
+      },
+      {
+        "class": "bg-blend:luminosity",
+        "css": "background-blend-mode:luminosity;"
+      }
+    ],
+    "opacity": [
+      {
+        "class": "opacity:0",
+        "css": "opacity:0%;"
+      },
+      {
+        "class": "opacity:5",
+        "css": "opacity:5%;"
+      },
+      {
+        "class": "opacity:10",
+        "css": "opacity:10%;"
+      },
+      {
+        "class": "opacity:20",
+        "css": "opacity:20%;"
+      },
+      {
+        "class": "opacity:25",
+        "css": "opacity:25%;"
+      },
+      {
+        "class": "opacity:30",
+        "css": "opacity:30%;"
+      },
+      {
+        "class": "opacity:40",
+        "css": "opacity:40%;"
+      },
+      {
+        "class": "opacity:50",
+        "css": "opacity:50%;"
+      },
+      {
+        "class": "opacity:60",
+        "css": "opacity:60%;"
+      },
+      {
+        "class": "opacity:70",
+        "css": "opacity:70%;"
+      },
+      {
+        "class": "opacity:75",
+        "css": "opacity:75%;"
+      },
+      {
+        "class": "opacity:80",
+        "css": "opacity:80%;"
+      },
+      {
+        "class": "opacity:90",
+        "css": "opacity:90%;"
+      },
+      {
+        "class": "opacity:95",
+        "css": "opacity:95%;"
+      },
+      {
+        "class": "opacity:100",
+        "css": "opacity:100%;"
       }
     ]
   },

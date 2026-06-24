@@ -209,7 +209,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-clip", prefixes: ["bg-clip"], values: c.backgroundClipValues },
     { property: "background-image", prefixes: ["bg-image"], values: c.backgroundImageValues },
     { property: "background-attachment", prefixes: ["bg-attachment"], values: c.backgroundAttachmentValues },
-    { property: "background-blend-mode", prefixes: ["bg-blend"], values: c.backgroundBlendModeValues },
     { property: "background-size", prefixes: ["bg-size"], values: c.backgroundSizeValues },
     // gradients (merged in from the former background-gradients category)
     { property: "gradient", bare: true, prefixes: [], values: ["bg-linear", "bg-radial", "bg-conic"] },
@@ -244,9 +243,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "inherit"] },
   ],
 
-  effects: [
-    { property: "opacity", prefixes: ["opacity"], values: percentRamp },
+  compositing: [
+    { property: "isolation", prefixes: ["isolation"], values: c.isolationValues },
     { property: "mix-blend-mode", prefixes: ["mix-blend"], values: c.mixBlendModeValues },
+    { property: "background-blend-mode", prefixes: ["bg-blend"], values: c.backgroundBlendModeValues },
+    { property: "opacity", prefixes: ["opacity"], values: percentRamp },
   ],
 
   shadow: [

@@ -12,7 +12,6 @@ import {
 } from "./BackgroundGradientsDemo";
 import {
   BackgroundAttachmentDemo,
-  BackgroundBlendModeDemo,
   BackgroundClipDemo,
   BackgroundColorDemo,
   BackgroundImageDemo,
@@ -36,7 +35,6 @@ export const BackgroundRepeat: Story = { name: "background-repeat", render: prop
 export const BackgroundClip: Story = { name: "background-clip", render: propRender("backgrounds", "background-clip", BackgroundClipDemo) };
 export const BackgroundImage: Story = { name: "background-image", render: propRender("backgrounds", "background-image", BackgroundImageDemo) };
 export const BackgroundAttachment: Story = { name: "background-attachment", render: propRender("backgrounds", "background-attachment", BackgroundAttachmentDemo) };
-export const BackgroundBlendMode: Story = { name: "background-blend-mode", render: propRender("backgrounds", "background-blend-mode", BackgroundBlendModeDemo) };
 export const BackgroundSize: Story = { name: "background-size", render: propRender("backgrounds", "background-size", BackgroundSizeDemo) };
 
 // gradients (merged in from the former background-gradients category)
