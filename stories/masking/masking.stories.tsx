@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { MaskConicAtDemo, MaskGradientDemo, MaskRadialAtDemo, MaskStopsDemo } from "./MaskGradientsDemo";
+import { MaskConicDemo, MaskEdgesDemo, MaskLinearDemo, MaskRadialDemo } from "./MaskGradientsDemo";
 import { ClipPathDemo, MaskClipDemo, MaskCompositeDemo, MaskImageDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskRepeatDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
 
 const meta = {
@@ -22,7 +22,7 @@ export const MaskImage: Story = { name: "mask-image", render: propRender("maskin
 export const ClipPath: Story = { name: "clip-path", render: propRender("masking", "clip-path", ClipPathDemo) };
 
 // gradients (merged in from the former mask-gradients category)
-export const MaskGradient: Story = { name: "mask-gradient", render: propRender("masking", "mask-gradient", MaskGradientDemo) };
-export const MaskStops: Story = { name: "mask-stops", render: propRender("masking", "mask-stops", MaskStopsDemo) };
-export const MaskRadialAt: Story = { name: "mask-radial-at", render: propRender("masking", "mask-radial-at", MaskRadialAtDemo) };
-export const MaskConicAt: Story = { name: "mask-conic-at", render: propRender("masking", "mask-conic-at", MaskConicAtDemo) };
+export const MaskLinear: Story = { name: "mask-linear", render: propRender("masking", "mask-linear", MaskLinearDemo) };
+export const MaskRadial: Story = { name: "mask-radial", render: propRender("masking", "mask-radial", MaskRadialDemo) };
+export const MaskConic: Story = { name: "mask-conic", render: propRender("masking", "mask-conic", MaskConicDemo) };
+export const MaskEdges: Story = { name: "mask-edges", render: propRender("masking", "mask-edges", MaskEdgesDemo) };

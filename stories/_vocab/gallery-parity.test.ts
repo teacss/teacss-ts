@@ -30,6 +30,6 @@ test("every gallery class generates exactly the CSS shown", async () => {
     }
   }
   // Sanity: the gallery isn't empty (guards against an import/shape regression).
-  expect(checked).toBeGreaterThan(20000);
+  expect(checked).toBeGreaterThan(13000);
   expect(mismatches).toEqual([]);
-}, 120_000); // ~22k generations; well above the default 5s per-test timeout
+}, 120_000); // ~14k generations; well above the default 5s per-test timeout
