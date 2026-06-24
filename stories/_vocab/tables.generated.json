@@ -46151,7 +46151,307 @@
       }
     ]
   },
-  "mask-gradients": {
+  "masks": {
+    "mask-clip": [
+      {
+        "class": "mask-clip:border-box",
+        "css": "mask-clip:border-box;"
+      },
+      {
+        "class": "mask-clip:padding-box",
+        "css": "mask-clip:padding-box;"
+      },
+      {
+        "class": "mask-clip:content-box",
+        "css": "mask-clip:content-box;"
+      },
+      {
+        "class": "mask-clip:fill-box",
+        "css": "mask-clip:fill-box;"
+      },
+      {
+        "class": "mask-clip:stroke-box",
+        "css": "mask-clip:stroke-box;"
+      },
+      {
+        "class": "mask-clip:view-box",
+        "css": "mask-clip:view-box;"
+      },
+      {
+        "class": "mask-clip:no-clip",
+        "css": "mask-clip:no-clip;"
+      },
+      {
+        "class": "mask-clip:border",
+        "css": "mask-clip:border-box;"
+      },
+      {
+        "class": "mask-clip:padding",
+        "css": "mask-clip:padding-box;"
+      },
+      {
+        "class": "mask-clip:content",
+        "css": "mask-clip:content-box;"
+      },
+      {
+        "class": "mask-clip:fill",
+        "css": "mask-clip:fill-box;"
+      },
+      {
+        "class": "mask-clip:stroke",
+        "css": "mask-clip:stroke-box;"
+      },
+      {
+        "class": "mask-clip:view",
+        "css": "mask-clip:view-box;"
+      },
+      {
+        "class": "mask-clip:none",
+        "css": "mask-clip:no-clip;"
+      }
+    ],
+    "mask-origin": [
+      {
+        "class": "mask-origin:border-box",
+        "css": "mask-origin:border-box;"
+      },
+      {
+        "class": "mask-origin:padding-box",
+        "css": "mask-origin:padding-box;"
+      },
+      {
+        "class": "mask-origin:content-box",
+        "css": "mask-origin:content-box;"
+      },
+      {
+        "class": "mask-origin:fill-box",
+        "css": "mask-origin:fill-box;"
+      },
+      {
+        "class": "mask-origin:stroke-box",
+        "css": "mask-origin:stroke-box;"
+      },
+      {
+        "class": "mask-origin:view-box",
+        "css": "mask-origin:view-box;"
+      },
+      {
+        "class": "mask-origin:border",
+        "css": "mask-origin:border-box;"
+      },
+      {
+        "class": "mask-origin:padding",
+        "css": "mask-origin:padding-box;"
+      },
+      {
+        "class": "mask-origin:content",
+        "css": "mask-origin:content-box;"
+      },
+      {
+        "class": "mask-origin:fill",
+        "css": "mask-origin:fill-box;"
+      },
+      {
+        "class": "mask-origin:stroke",
+        "css": "mask-origin:stroke-box;"
+      },
+      {
+        "class": "mask-origin:view",
+        "css": "mask-origin:view-box;"
+      }
+    ],
+    "mask-repeat": [
+      {
+        "class": "mask-repeat:repeat",
+        "css": "mask-repeat:repeat;"
+      },
+      {
+        "class": "mask-repeat:repeat-x",
+        "css": "mask-repeat:repeat-x;"
+      },
+      {
+        "class": "mask-repeat:repeat-y",
+        "css": "mask-repeat:repeat-y;"
+      },
+      {
+        "class": "mask-repeat:no-repeat",
+        "css": "mask-repeat:no-repeat;"
+      },
+      {
+        "class": "mask-repeat:space",
+        "css": "mask-repeat:space;"
+      },
+      {
+        "class": "mask-repeat:round",
+        "css": "mask-repeat:round;"
+      },
+      {
+        "class": "mask-repeat:both",
+        "css": "mask-repeat:repeat;"
+      },
+      {
+        "class": "mask-repeat:x",
+        "css": "mask-repeat:repeat-x;"
+      },
+      {
+        "class": "mask-repeat:y",
+        "css": "mask-repeat:repeat-y;"
+      },
+      {
+        "class": "mask-repeat:none",
+        "css": "mask-repeat:no-repeat;"
+      }
+    ],
+    "mask-type": [
+      {
+        "class": "mask-type:luminance",
+        "css": "mask-type:luminance;"
+      },
+      {
+        "class": "mask-type:alpha",
+        "css": "mask-type:alpha;"
+      }
+    ],
+    "mask-mode": [
+      {
+        "class": "mask-mode:alpha",
+        "css": "mask-mode:alpha;"
+      },
+      {
+        "class": "mask-mode:luminance",
+        "css": "mask-mode:luminance;"
+      },
+      {
+        "class": "mask-mode:match-source",
+        "css": "mask-mode:match-source;"
+      },
+      {
+        "class": "mask-mode:match",
+        "css": "mask-mode:match-source;"
+      }
+    ],
+    "mask-composite": [
+      {
+        "class": "mask-composite:add",
+        "css": "mask-composite:add;"
+      },
+      {
+        "class": "mask-composite:subtract",
+        "css": "mask-composite:subtract;"
+      },
+      {
+        "class": "mask-composite:intersect",
+        "css": "mask-composite:intersect;"
+      },
+      {
+        "class": "mask-composite:exclude",
+        "css": "mask-composite:exclude;"
+      }
+    ],
+    "mask-size": [
+      {
+        "class": "mask-size:auto",
+        "css": "mask-size:auto;"
+      },
+      {
+        "class": "mask-size:cover",
+        "css": "mask-size:cover;"
+      },
+      {
+        "class": "mask-size:contain",
+        "css": "mask-size:contain;"
+      },
+      {
+        "class": "mask-size:full",
+        "css": "mask-size:100%;"
+      }
+    ],
+    "mask-position": [
+      {
+        "class": "mask-position:top",
+        "css": "mask-position:top;"
+      },
+      {
+        "class": "mask-position:bottom",
+        "css": "mask-position:bottom;"
+      },
+      {
+        "class": "mask-position:left",
+        "css": "mask-position:left;"
+      },
+      {
+        "class": "mask-position:right",
+        "css": "mask-position:right;"
+      },
+      {
+        "class": "mask-position:center",
+        "css": "mask-position:center;"
+      },
+      {
+        "class": "mask-position:top-left",
+        "css": "mask-position:top left;"
+      },
+      {
+        "class": "mask-position:top-right",
+        "css": "mask-position:top right;"
+      },
+      {
+        "class": "mask-position:bottom-left",
+        "css": "mask-position:bottom left;"
+      },
+      {
+        "class": "mask-position:bottom-right",
+        "css": "mask-position:bottom right;"
+      },
+      {
+        "class": "mask-position:inherit",
+        "css": "mask-position:inherit;"
+      },
+      {
+        "class": "mask-position:initial",
+        "css": "mask-position:initial;"
+      },
+      {
+        "class": "mask-position:revert",
+        "css": "mask-position:revert;"
+      },
+      {
+        "class": "mask-position:revert-layer",
+        "css": "mask-position:revert-layer;"
+      },
+      {
+        "class": "mask-position:unset",
+        "css": "mask-position:unset;"
+      }
+    ],
+    "mask-image": [
+      {
+        "class": "mask-image:none",
+        "css": "mask-image:none;"
+      }
+    ],
+    "clip-path": [
+      {
+        "class": "clip-path:none",
+        "css": "clip-path:none;"
+      },
+      {
+        "class": "clip-path:[circle(50%)]",
+        "css": "clip-path:circle(50%);"
+      },
+      {
+        "class": "clip-path:[inset(10%)]",
+        "css": "clip-path:inset(10%);"
+      },
+      {
+        "class": "clip-path:[polygon(0_0,100%_0,50%_100%)]",
+        "css": "clip-path:polygon(0 0,100% 0,50% 100%);"
+      },
+      {
+        "class": "clip-path:inherit",
+        "css": "clip-path:inherit;"
+      }
+    ],
     "mask-gradient": [
       {
         "class": "mask-linear",
@@ -77826,308 +78126,6 @@
       {
         "class": "mask-conic-at:bottom-right",
         "css": "--T-mask-conic-at:bottom right;"
-      }
-    ]
-  },
-  "masks": {
-    "mask-clip": [
-      {
-        "class": "mask-clip:border-box",
-        "css": "mask-clip:border-box;"
-      },
-      {
-        "class": "mask-clip:padding-box",
-        "css": "mask-clip:padding-box;"
-      },
-      {
-        "class": "mask-clip:content-box",
-        "css": "mask-clip:content-box;"
-      },
-      {
-        "class": "mask-clip:fill-box",
-        "css": "mask-clip:fill-box;"
-      },
-      {
-        "class": "mask-clip:stroke-box",
-        "css": "mask-clip:stroke-box;"
-      },
-      {
-        "class": "mask-clip:view-box",
-        "css": "mask-clip:view-box;"
-      },
-      {
-        "class": "mask-clip:no-clip",
-        "css": "mask-clip:no-clip;"
-      },
-      {
-        "class": "mask-clip:border",
-        "css": "mask-clip:border-box;"
-      },
-      {
-        "class": "mask-clip:padding",
-        "css": "mask-clip:padding-box;"
-      },
-      {
-        "class": "mask-clip:content",
-        "css": "mask-clip:content-box;"
-      },
-      {
-        "class": "mask-clip:fill",
-        "css": "mask-clip:fill-box;"
-      },
-      {
-        "class": "mask-clip:stroke",
-        "css": "mask-clip:stroke-box;"
-      },
-      {
-        "class": "mask-clip:view",
-        "css": "mask-clip:view-box;"
-      },
-      {
-        "class": "mask-clip:none",
-        "css": "mask-clip:no-clip;"
-      }
-    ],
-    "mask-origin": [
-      {
-        "class": "mask-origin:border-box",
-        "css": "mask-origin:border-box;"
-      },
-      {
-        "class": "mask-origin:padding-box",
-        "css": "mask-origin:padding-box;"
-      },
-      {
-        "class": "mask-origin:content-box",
-        "css": "mask-origin:content-box;"
-      },
-      {
-        "class": "mask-origin:fill-box",
-        "css": "mask-origin:fill-box;"
-      },
-      {
-        "class": "mask-origin:stroke-box",
-        "css": "mask-origin:stroke-box;"
-      },
-      {
-        "class": "mask-origin:view-box",
-        "css": "mask-origin:view-box;"
-      },
-      {
-        "class": "mask-origin:border",
-        "css": "mask-origin:border-box;"
-      },
-      {
-        "class": "mask-origin:padding",
-        "css": "mask-origin:padding-box;"
-      },
-      {
-        "class": "mask-origin:content",
-        "css": "mask-origin:content-box;"
-      },
-      {
-        "class": "mask-origin:fill",
-        "css": "mask-origin:fill-box;"
-      },
-      {
-        "class": "mask-origin:stroke",
-        "css": "mask-origin:stroke-box;"
-      },
-      {
-        "class": "mask-origin:view",
-        "css": "mask-origin:view-box;"
-      }
-    ],
-    "mask-repeat": [
-      {
-        "class": "mask-repeat:repeat",
-        "css": "mask-repeat:repeat;"
-      },
-      {
-        "class": "mask-repeat:repeat-x",
-        "css": "mask-repeat:repeat-x;"
-      },
-      {
-        "class": "mask-repeat:repeat-y",
-        "css": "mask-repeat:repeat-y;"
-      },
-      {
-        "class": "mask-repeat:no-repeat",
-        "css": "mask-repeat:no-repeat;"
-      },
-      {
-        "class": "mask-repeat:space",
-        "css": "mask-repeat:space;"
-      },
-      {
-        "class": "mask-repeat:round",
-        "css": "mask-repeat:round;"
-      },
-      {
-        "class": "mask-repeat:both",
-        "css": "mask-repeat:repeat;"
-      },
-      {
-        "class": "mask-repeat:x",
-        "css": "mask-repeat:repeat-x;"
-      },
-      {
-        "class": "mask-repeat:y",
-        "css": "mask-repeat:repeat-y;"
-      },
-      {
-        "class": "mask-repeat:none",
-        "css": "mask-repeat:no-repeat;"
-      }
-    ],
-    "mask-type": [
-      {
-        "class": "mask-type:luminance",
-        "css": "mask-type:luminance;"
-      },
-      {
-        "class": "mask-type:alpha",
-        "css": "mask-type:alpha;"
-      }
-    ],
-    "mask-mode": [
-      {
-        "class": "mask-mode:alpha",
-        "css": "mask-mode:alpha;"
-      },
-      {
-        "class": "mask-mode:luminance",
-        "css": "mask-mode:luminance;"
-      },
-      {
-        "class": "mask-mode:match-source",
-        "css": "mask-mode:match-source;"
-      },
-      {
-        "class": "mask-mode:match",
-        "css": "mask-mode:match-source;"
-      }
-    ],
-    "mask-composite": [
-      {
-        "class": "mask-composite:add",
-        "css": "mask-composite:add;"
-      },
-      {
-        "class": "mask-composite:subtract",
-        "css": "mask-composite:subtract;"
-      },
-      {
-        "class": "mask-composite:intersect",
-        "css": "mask-composite:intersect;"
-      },
-      {
-        "class": "mask-composite:exclude",
-        "css": "mask-composite:exclude;"
-      }
-    ],
-    "mask-size": [
-      {
-        "class": "mask-size:auto",
-        "css": "mask-size:auto;"
-      },
-      {
-        "class": "mask-size:cover",
-        "css": "mask-size:cover;"
-      },
-      {
-        "class": "mask-size:contain",
-        "css": "mask-size:contain;"
-      },
-      {
-        "class": "mask-size:full",
-        "css": "mask-size:100%;"
-      }
-    ],
-    "mask-position": [
-      {
-        "class": "mask-position:top",
-        "css": "mask-position:top;"
-      },
-      {
-        "class": "mask-position:bottom",
-        "css": "mask-position:bottom;"
-      },
-      {
-        "class": "mask-position:left",
-        "css": "mask-position:left;"
-      },
-      {
-        "class": "mask-position:right",
-        "css": "mask-position:right;"
-      },
-      {
-        "class": "mask-position:center",
-        "css": "mask-position:center;"
-      },
-      {
-        "class": "mask-position:top-left",
-        "css": "mask-position:top left;"
-      },
-      {
-        "class": "mask-position:top-right",
-        "css": "mask-position:top right;"
-      },
-      {
-        "class": "mask-position:bottom-left",
-        "css": "mask-position:bottom left;"
-      },
-      {
-        "class": "mask-position:bottom-right",
-        "css": "mask-position:bottom right;"
-      },
-      {
-        "class": "mask-position:inherit",
-        "css": "mask-position:inherit;"
-      },
-      {
-        "class": "mask-position:initial",
-        "css": "mask-position:initial;"
-      },
-      {
-        "class": "mask-position:revert",
-        "css": "mask-position:revert;"
-      },
-      {
-        "class": "mask-position:revert-layer",
-        "css": "mask-position:revert-layer;"
-      },
-      {
-        "class": "mask-position:unset",
-        "css": "mask-position:unset;"
-      }
-    ],
-    "mask-image": [
-      {
-        "class": "mask-image:none",
-        "css": "mask-image:none;"
-      }
-    ],
-    "clip-path": [
-      {
-        "class": "clip-path:none",
-        "css": "clip-path:none;"
-      },
-      {
-        "class": "clip-path:[circle(50%)]",
-        "css": "clip-path:circle(50%);"
-      },
-      {
-        "class": "clip-path:[inset(10%)]",
-        "css": "clip-path:inset(10%);"
-      },
-      {
-        "class": "clip-path:[polygon(0_0,100%_0,50%_100%)]",
-        "css": "clip-path:polygon(0 0,100% 0,50% 100%);"
-      },
-      {
-        "class": "clip-path:inherit",
-        "css": "clip-path:inherit;"
       }
     ]
   },

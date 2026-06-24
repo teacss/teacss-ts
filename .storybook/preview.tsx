@@ -58,7 +58,6 @@ const preview: Preview = {
             "transitions",
             "animations",
             "masks",
-            "mask-gradients",
             "optimization",
             "accessibility",
           ],
