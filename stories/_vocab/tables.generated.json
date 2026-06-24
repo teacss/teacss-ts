@@ -2807,7 +2807,7 @@
       }
     ]
   },
-  "display": {
+  "positioning": {
     "display": [
       {
         "class": "display:block",
@@ -3139,9 +3139,7 @@
         "class": "vis:unset",
         "css": "visibility:unset;"
       }
-    ]
-  },
-  "positioning": {
+    ],
     "position": [
       {
         "class": "position:static",

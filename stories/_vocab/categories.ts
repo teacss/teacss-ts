@@ -59,16 +59,15 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "max-block-size", prefixes: ["max-block-size"], values: c.sizingValues },
   ],
 
-  display: [
+  positioning: [
+    // display
     { property: "display", prefixes: ["display"], values: c.displayValues },
     { property: "display", bare: true, prefixes: [], values: c.displayValues },
     { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
     { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
     { property: "box-decoration-break", prefixes: ["box-decoration"], values: c.boxDecorationValues },
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
-  ],
-
-  positioning: [
+    // positioned layout
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: c.positionValues },
     { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left", "start", "end"], values: c.positionEdgeValues },
