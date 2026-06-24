@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingsDemo";
+import { MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
 
 const meta = {
   title: "rules/spacing",

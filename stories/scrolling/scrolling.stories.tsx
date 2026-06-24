@@ -18,7 +18,7 @@ import {
   ViewTimelineDemo,
   ViewTimelineInsetDemo,
   ViewTimelineNameDemo,
-} from "./ScrollDemo";
+} from "./ScrollingDemo";
 
 const meta = {
   title: "rules/scrolling",

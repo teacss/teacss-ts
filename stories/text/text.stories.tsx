@@ -21,7 +21,7 @@ import {
   TextTransformDemo,
   TextUnderlineOffsetDemo,
   TextWrapDemo,
-} from "./TextsDemo";
+} from "./TextDemo";
 
 const meta = {
   title: "rules/text",
