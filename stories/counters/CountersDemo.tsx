@@ -142,3 +142,21 @@ export function ListImageDemo() {
     </DemoCanvas>
   );
 }
+
+export function QuotesDemo() {
+  // Custom quote-pair strings are quoted CSS strings, so they come through a $var (--q).
+  return (
+    <DemoCanvas title="quotes" intro="Chooses the glyphs used by content:open-quote / close-quote. `none` suppresses them, `auto` uses locale defaults; a custom pair list (quoted strings) is passed via a $var.">
+      <DemoSection label='quotes:$q  (--q: "«" "»")  with content:open-quote' note="The q element draws the var-supplied guillemets around its text.">
+        <p className="quotes:$q" style={{ ...frame, ["--q" as string]: '"«" "»"' }}>
+          <q>guillemet quotes</q>
+        </p>
+      </DemoSection>
+      <DemoSection label="quotes:none  with content:open-quote" note="`none` makes open-quote/close-quote insert nothing.">
+        <p className="quotes:none" style={frame}>
+          <q>no quote glyphs</q>
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

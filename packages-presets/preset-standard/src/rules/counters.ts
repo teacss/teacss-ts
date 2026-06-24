@@ -28,4 +28,8 @@ export const counters: Rule<Theme>[] = [
   // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
   ...makeStaticRules("content", constants.contentValues),
   [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],
+  // quotes: W3C `none | auto | [<string> <string>]+`. `none`/`auto` enums direct. Custom quote-pair strings need
+  // quotes which `[…]` cannot emit (same limit as `content`/`font-feature`), so a pair list (e.g. `"«" "»"`) must come through a `$var`.
+  ...makeStaticRules("quotes", constants.quotesValues),
+  [/^quotes:(.+)$/, ([, s]) => ({ quotes: h.bracket.cssvar.global(s) }), { autocomplete: ["quotes:none", "quotes:auto", "quotes:$q"] }],
 ];

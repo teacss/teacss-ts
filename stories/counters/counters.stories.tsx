@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo } from "./CountersDemo";
+import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, QuotesDemo } from "./CountersDemo";
 
 const meta = {
   title: "rules/counters",
@@ -16,3 +16,4 @@ export const CounterIncrement: Story = { name: "counter-increment", render: prop
 export const CounterReset: Story = { name: "counter-reset", render: propRender("counters", "counter-reset", CounterResetDemo) };
 export const CounterSet: Story = { name: "counter-set", render: propRender("counters", "counter-set", CounterSetDemo) };
 export const Content: Story = { name: "content", render: propRender("counters", "content", ContentDemo) };
+export const Quotes: Story = { name: "quotes", render: propRender("counters", "quotes", QuotesDemo) };

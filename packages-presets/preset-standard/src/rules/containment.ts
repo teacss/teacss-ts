@@ -17,6 +17,13 @@ export const containment: Rule<Theme>[] = [
   // content-visibility: `content-visibility:` (full) + `content-vis:` (abbrev). W3C `visible | auto | hidden`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("content-vis", constants.contentVisibilityValues, { property: "content-visibility" }),
   [/^content-vis:(.+)$/, ([, s]) => ({ "content-visibility": h.bracket.cssvar.global(s) }), { autocomplete: "content-vis:[]" }],
+  // contain-intrinsic-size / -width / -height / -block-size / -inline-size: W3C `auto? [ none | <length> ]`.
+  // `none`→none, bare number→px (`300`→`300px`), `[auto_300px]`→`auto 300px`; `$var`/globals. One combined regex over the suffix.
+  [
+    /^contain-intrinsic-(size|width|height|block-size|inline-size):(.+)$/,
+    ([, k, s]) => ({ [`contain-intrinsic-${k}`]: h.bracket.cssvar.none.global.px(s) }),
+    { autocomplete: ["contain-intrinsic-(size|width|height|block-size|inline-size):none", "contain-intrinsic-(size|width|height|block-size|inline-size):<num>", "contain-intrinsic-(size|width|height|block-size|inline-size):[auto_300px]"] },
+  ],
   // container-query DEFINITION. container-type: `normal | size | inline-size`;
   // container-name: `none | <custom-ident>+` (raw ident passthrough).
   ...makeStaticRules("container-type", constants.containerTypeValues),

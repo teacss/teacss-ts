@@ -48,4 +48,10 @@ export const grid: Rule<Theme>[] = [
 
   // ── grid-area ────────────────────────────────────────────────────────────
   [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
+
+  // ── grid-template-areas ──────────────────────────────────────────────────
+  // W3C `none | <string>+`. Real area templates are quoted strings which `[…]` cannot emit
+  // (same limit as `font-feature`), so a row template (e.g. `"a a" "b c"`) must come through a `$var`.
+  // Only `none` / `$var` / globals are supported directly.
+  [/^grid-template-areas:(.+)$/, ([, s]) => ({ "grid-template-areas": h.bracket.cssvar.none.global(s) }), { autocomplete: ["grid-template-areas:none", "grid-template-areas:$layout"] }],
 ];

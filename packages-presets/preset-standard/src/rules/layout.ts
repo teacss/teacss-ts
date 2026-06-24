@@ -49,4 +49,15 @@ export const layout: Rule<Theme>[] = [
   ...makeStaticRules("overflow-anchor", constants.overflowAnchorValues),
   [/^overflow-anchor:(.+)$/, ([, v]) => ({ "overflow-anchor": h.bracket.cssvar.global(v) }), { autocomplete: "overflow-anchor:[]" }],
   [/^overflow-clip-margin:(.+)$/, ([, v]) => ({ "overflow-clip-margin": h.bracket.cssvar.global.px(v) ?? v }), { autocomplete: "overflow-clip-margin:<num>" }],
+
+  // ── CSS Shapes (`shape-outside` / `shape-margin` / `shape-image-threshold`) ──
+  // shape-outside: W3C `none | <basic-shape> | <image> | <shape-box>`. shape-box keywords are enums;
+  // basic-shapes / images go through the `[…]` fallback (e.g. `[circle(50%)]`, `[url(mask.png)]`); `$var`/globals.
+  ...makeStaticRules("shape-outside", constants.shapeOutsideValues),
+  [/^shape-outside:(.+)$/, ([, v]) => ({ "shape-outside": h.bracket.cssvar.none.global(v) }), { autocomplete: ["shape-outside:(none|margin-box|border-box|padding-box|content-box)", "shape-outside:[circle(50%)]"] }],
+  // shape-margin: W3C `<length-percentage>`. Bare number → rem; `<percentage>` / `[…]` / `$var` / globals.
+  [/^shape-margin:(.+)$/, ([, v]) => ({ "shape-margin": h.bracket.cssvar.global.rem(v) }), { autocomplete: "shape-margin:<num>" }],
+  // shape-image-threshold: W3C `<number> | <percentage>` (alpha cutoff 0..1). Bare number passes through (`0.5`→`0.5`),
+  // `<percentage>` (`50%`) passes through, `[…]` / `$var` / globals.
+  [/^shape-image-threshold:(.+)$/, ([, v]) => ({ "shape-image-threshold": h.bracket.cssvar.global.number(v) ?? v }), { autocomplete: "shape-image-threshold:<num>" }],
 ];

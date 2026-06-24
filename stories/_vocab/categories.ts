@@ -92,6 +92,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "object-fit", prefixes: ["object-fit"], values: c.objectFitValues },
     { property: "object-position", prefixes: ["object-position"], values: c.objectPositionValues },
     { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: c.aspectValues },
+    { property: "shape-outside", prefixes: ["shape-outside"], values: [...c.shapeOutsideValues, "[circle(50%)]", "[url(mask.png)]"] },
+    { property: "shape-margin", prefixes: ["shape-margin"], values: ["8", "1rem", "10%", "[2px]"] },
+    { property: "shape-image-threshold", prefixes: ["shape-image-threshold"], values: ["0", "0.5", "1", "50%"] },
   ],
 
   containment: [
@@ -99,6 +102,11 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
     { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
     { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
+    { property: "contain-intrinsic-size", prefixes: ["contain-intrinsic-size"], values: ["none", "300px", "300", "[auto_300px]"] },
+    { property: "contain-intrinsic-width", prefixes: ["contain-intrinsic-width"], values: ["none", "300px", "300", "[auto_300px]"] },
+    { property: "contain-intrinsic-height", prefixes: ["contain-intrinsic-height"], values: ["none", "200px", "200", "[auto_200px]"] },
+    { property: "contain-intrinsic-block-size", prefixes: ["contain-intrinsic-block-size"], values: ["none", "100px", "100", "[auto_100px]"] },
+    { property: "contain-intrinsic-inline-size", prefixes: ["contain-intrinsic-inline-size"], values: ["none", "50px", "50", "[auto_50px]"] },
   ],
 
   flexbox: [
@@ -129,6 +137,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-column-end", prefixes: ["grid-column-end"], values: ["1", "3", "-1", "auto", "[span_2]"] },
     { property: "grid-row-start", prefixes: ["grid-row-start"], values: ["1", "2", "-1", "auto", "[span_2]"] },
     { property: "grid-row-end", prefixes: ["grid-row-end"], values: ["1", "3", "-1", "auto", "[span_2]"] },
+    { property: "grid-template-areas", prefixes: ["grid-template-areas"], values: ["none", "$layout"] },
   ],
 
   alignments: [
@@ -173,6 +182,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "counter-reset", prefixes: ["counter-reset"], values: ["[section]", "[section_0]", "none"] },
     { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
     { property: "content", prefixes: ["content"], values: c.contentValues },
+    { property: "quotes", prefixes: ["quotes"], values: ["none", "auto", "$q"] },
   ],
 
   text: [

@@ -70,3 +70,71 @@ export function ContainDemo() {
     </DemoCanvas>
   );
 }
+
+// contain-intrinsic-size and its axis longhands: placeholder size for an element whose
+// own content is skipped (e.g. `content-vis:auto` while off-screen), so the page reserves
+// space and the scrollbar stays stable. No visible change once content renders.
+export function ContainIntrinsicSizeDemo() {
+  return (
+    <DemoCanvas title="contain-intrinsic-size" intro="Reserves a placeholder size for an element whose rendering is skipped (e.g. with content-visibility:auto), keeping layout and scrollbars stable.">
+      <DemoSection label="contain-intrinsic-size:[auto_300px]" note="Reserves 300px in both axes while content is skipped; `auto` lets the last-rendered size win once known.">
+        <div className="content-vis:auto contain-intrinsic-size:[auto_300px]" style={frame}>
+          off-screen-sized region
+        </div>
+      </DemoSection>
+      <DemoSection label="contain-intrinsic-size:300" note="Bare number → px. Reserves a 300px square placeholder.">
+        <div className="content-vis:auto contain-intrinsic-size:300" style={frame}>
+          300px placeholder
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContainIntrinsicWidthDemo() {
+  return (
+    <DemoCanvas title="contain-intrinsic-width" intro="The inline (width) axis of contain-intrinsic-size — placeholder width for skipped content.">
+      <DemoSection label="contain-intrinsic-width:300px" note="Reserves a 300px width while the element's content is skipped.">
+        <div className="content-vis:auto contain-intrinsic-width:300px" style={frame}>
+          width-reserved region
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContainIntrinsicHeightDemo() {
+  return (
+    <DemoCanvas title="contain-intrinsic-height" intro="The block (height) axis of contain-intrinsic-size — placeholder height for skipped content.">
+      <DemoSection label="contain-intrinsic-height:200px" note="Reserves a 200px height while the element's content is skipped.">
+        <div className="content-vis:auto contain-intrinsic-height:200px" style={frame}>
+          height-reserved region
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContainIntrinsicBlockSizeDemo() {
+  return (
+    <DemoCanvas title="contain-intrinsic-block-size" intro="Logical block-axis placeholder size (height in horizontal writing modes) for skipped content.">
+      <DemoSection label="contain-intrinsic-block-size:100px" note="Reserves 100px in the block axis while content is skipped.">
+        <div className="content-vis:auto contain-intrinsic-block-size:100px" style={frame}>
+          block-size-reserved region
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContainIntrinsicInlineSizeDemo() {
+  return (
+    <DemoCanvas title="contain-intrinsic-inline-size" intro="Logical inline-axis placeholder size (width in horizontal writing modes) for skipped content.">
+      <DemoSection label="contain-intrinsic-inline-size:50px" note="Reserves 50px in the inline axis while content is skipped.">
+        <div className="content-vis:auto contain-intrinsic-inline-size:50px" style={frame}>
+          inline-size-reserved region
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

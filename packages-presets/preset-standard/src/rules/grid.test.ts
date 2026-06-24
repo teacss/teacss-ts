@@ -141,3 +141,16 @@ describe("grid-area", () => {
   assertRule("grid-area:revert-layer", ".grid-area\\:revert-layer{grid-area:revert-layer;}");
   assertRule("grid-area:unset", ".grid-area\\:unset{grid-area:unset;}");
 });
+
+describe("grid-template-areas", () => {
+  // none
+  assertRule("grid-template-areas:none", ".grid-template-areas\\:none{grid-template-areas:none;}");
+  // $var (quoted area templates must come through a $var — [...] cannot emit string quotes)
+  assertRule("grid-template-areas:$layout", ".grid-template-areas\\:\\$layout{grid-template-areas:var(--layout);}");
+  // globals
+  assertRule("grid-template-areas:inherit", ".grid-template-areas\\:inherit{grid-template-areas:inherit;}");
+  assertRule("grid-template-areas:initial", ".grid-template-areas\\:initial{grid-template-areas:initial;}");
+  assertRule("grid-template-areas:revert", ".grid-template-areas\\:revert{grid-template-areas:revert;}");
+  assertRule("grid-template-areas:revert-layer", ".grid-template-areas\\:revert-layer{grid-template-areas:revert-layer;}");
+  assertRule("grid-template-areas:unset", ".grid-template-areas\\:unset{grid-template-areas:unset;}");
+});

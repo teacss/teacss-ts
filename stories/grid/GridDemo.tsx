@@ -324,3 +324,24 @@ export function GridRowEndDemo() {
     </DemoCanvas>
   );
 }
+
+export function GridTemplateAreasDemo() {
+  // Named-area templates are quoted strings, so they come through a CSS var ($area):
+  // TeaCSS emits `grid-template-areas: var(--area)`, with --area set on the element's style.
+  return (
+    <DemoCanvas title="grid-template-areas" intro="Names grid cells so items place by `grid-area`. Quoted row strings can't go in [ ] (no string quotes), so pass the template via a $var — e.g. grid-template-areas:$area with --area set in CSS.">
+      <DemoSection label='grid-template-areas:$area  (--area: "head head" "nav main")' note="Items place into the named areas via grid-area.">
+        <div className="grid grid-template-areas:$area gap:2" style={{ ...frame, ["--area" as string]: '"head head" "nav main"', gridTemplateColumns: "60px 1fr" }}>
+          <span style={{ ...box, gridArea: "head" }}>head</span>
+          <span style={{ ...box, gridArea: "nav" }}>nav</span>
+          <span style={{ ...box, gridArea: "main" }}>main</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-template-areas:none" note="Clears any inherited named template.">
+        <div className="grid-template-areas:none" style={{ ...frame, display: "inline-block" }}>
+          no named areas
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

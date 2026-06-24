@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { AspectRatioDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "./LayoutDemo";
+import { AspectRatioDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeMarginDemo, ShapeOutsideDemo } from "./LayoutDemo";
 
 const meta = {
   title: "rules/layout",
@@ -20,3 +20,6 @@ export const OverflowClipMargin: Story = { name: "overflow-clip-margin", render:
 export const ObjectFit: Story = { name: "object-fit", render: propRender("layout", "object-fit", ObjectFitDemo) };
 export const ObjectPosition: Story = { name: "object-position", render: propRender("layout", "object-position", ObjectPositionDemo) };
 export const AspectRatio: Story = { name: "aspect-ratio", render: propRender("layout", "aspect-ratio", AspectRatioDemo) };
+export const ShapeOutside: Story = { name: "shape-outside", render: propRender("layout", "shape-outside", ShapeOutsideDemo) };
+export const ShapeMargin: Story = { name: "shape-margin", render: propRender("layout", "shape-margin", ShapeMarginDemo) };
+export const ShapeImageThreshold: Story = { name: "shape-image-threshold", render: propRender("layout", "shape-image-threshold", ShapeImageThresholdDemo) };

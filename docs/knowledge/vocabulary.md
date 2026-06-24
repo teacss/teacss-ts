@@ -349,6 +349,16 @@
 | `grid-area:auto` | `grid-area: auto` | 自动放置 |
 | `grid-area:[…]` / `$x` / 全局关键字 | `grid-area: …` | 任意值 / css-var / 全局兜底 |
 
+### `grid-template-areas:` → `grid-template-areas`
+
+> 区域模板是带引号的字符串(`"a a" "b c"`),`[…]` 无法发射引号,故自定义模板须经 `$var` 传入;直接支持 `none` / `$var` / 全局。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-template-areas:none` | `grid-template-areas: none` | 清除具名模板 |
+| `grid-template-areas:$layout` | `grid-template-areas: var(--layout)` | 真实模板经 `$var` 传入(行字符串带引号) |
+| `grid-template-areas:inherit` 等 | `grid-template-areas: …` | 全局兜底 |
+
 ### `grid-column:` → `grid-column`
 
 | 名称 | 结果 | 说明 |
@@ -568,6 +578,17 @@
 | `aspect-ratio:[auto_16/9]` | `aspect-ratio: auto 16/9` | 任意值(`auto` + ratio 组合) |
 | `aspect-ratio:auto` / `$x` | `aspect-ratio: auto` / `var(--x)` | 关键字 / css-var;`aspect-ratio:` 是全名 |
 
+### `shape-outside:` / `shape-margin:` / `shape-image-threshold:` → CSS Shapes
+
+> 让行内文字绕排浮动元素的几何形状。基础形状/图片经 `[…]`(如 `[circle(50%)]`、`[url(mask.png)]`)。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `shape-outside:none` / `margin-box` / `border-box` / `padding-box` / `content-box` | `shape-outside: <值>` | shape-box 关键字枚举 + 全局 |
+| `shape-outside:[circle(50%)]` / `[url(mask.png)]` / `$x` | `shape-outside: …` | 基础形状 / 图片 / css-var 走任意值兜底 |
+| `shape-margin:8` / `1rem` / `10%` | `shape-margin: 8rem` / `1rem` / `10%` | `<length-percentage>`,裸数字→rem |
+| `shape-image-threshold:0.5` / `50%` | `shape-image-threshold: 0.5` / `50%` | alpha 阈值 `<number>`/`<percentage>` 原样;`[…]`/`$var`/全局兜底 |
+
 ---
 
 ## Containment
@@ -586,6 +607,17 @@
 |---|---|---|
 | `content-vis:visible` / `hidden` / `auto` | `content-vis: <值>` | W3C 全量关键字;`content-vis:` 是缩写 |
 | `content-vis:[…]` / `$x` / 全局 | `content-vis: <值>` | 任意值/css-var/全局兜底 |
+
+### `contain-intrinsic-size:` / `-width` / `-height` / `-block-size` / `-inline-size` → 同名属性
+
+> `content-visibility:auto` 的尺寸占位搭档:在内容未渲染时给出占位尺寸,避免滚动跳动。语法 `auto? [ none | <length> ]`。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `contain-intrinsic-size:none` | `contain-intrinsic-size: none` | 无占位 |
+| `contain-intrinsic-size:300` / `300px` | `contain-intrinsic-size: 300px` | 裸数字→px |
+| `contain-intrinsic-width:[auto_300px]` | `contain-intrinsic-width: auto 300px` | `auto + 长度` 走任意值(`_`→空格) |
+| `contain-intrinsic-height:$x` / 全局 | `contain-intrinsic-height: …` | css-var / 全局兜底(`-block-size` / `-inline-size` 同理) |
 
 ### `container-type:` → `container-type`
 
@@ -1153,6 +1185,17 @@
 | `content:empty` | `content: ""` | `empty` → 空串 |
 | `content:[attr(x)]` / `content:["·"]` | `content: attr(x)` / `"·"` | 任意值(字符串/image/counter/attr) |
 | `content:$x` / 全局 | `content: var(--x)` / `<全局>` | css-var / 全局 |
+
+### `quotes:` → `quotes`
+
+> 决定 `content:open-quote` / `close-quote` 使用的引号字形。自定义引号对是带引号的字符串,`[…]` 无法发射引号,故须经 `$var` 传入;直接支持 `none` / `auto` / 全局。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `quotes:none` | `quotes: none` | open-quote/close-quote 不插入任何字形 |
+| `quotes:auto` | `quotes: auto` | 按语言环境取默认引号 |
+| `quotes:$q` | `quotes: var(--q)` | 自定义引号对(如 `"«" "»"`)经 `$var` 传入 |
+| `quotes:inherit` 等 | `quotes: …` | 全局兜底 |
 
 ### `counter-increment:` → `counter-increment`
 

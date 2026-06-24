@@ -47,3 +47,50 @@ describe("contain", () => {
   assertRule("contain:[layout_paint]", ".contain\\:\\[layout_paint\\]{contain:layout paint;}");
   assertRule("contain:$x", ".contain\\:\\$x{contain:var(--x);}");
 });
+
+describe("contain-intrinsic-size / -width / -height / -block-size / -inline-size", () => {
+  // none
+  assertRule("contain-intrinsic-size:none", ".contain-intrinsic-size\\:none{contain-intrinsic-size:none;}");
+  // bare number → px
+  assertRule("contain-intrinsic-size:300", ".contain-intrinsic-size\\:300{contain-intrinsic-size:300px;}");
+  // explicit length passthrough
+  assertRule("contain-intrinsic-size:300px", ".contain-intrinsic-size\\:300px{contain-intrinsic-size:300px;}");
+  // auto + length via [...]
+  assertRule("contain-intrinsic-size:[auto_300px]", ".contain-intrinsic-size\\:\\[auto_300px\\]{contain-intrinsic-size:auto 300px;}");
+  // $var
+  assertRule("contain-intrinsic-size:$x", ".contain-intrinsic-size\\:\\$x{contain-intrinsic-size:var(--x);}");
+  // globals
+  assertRule("contain-intrinsic-size:inherit", ".contain-intrinsic-size\\:inherit{contain-intrinsic-size:inherit;}");
+  assertRule("contain-intrinsic-size:initial", ".contain-intrinsic-size\\:initial{contain-intrinsic-size:initial;}");
+  assertRule("contain-intrinsic-size:revert", ".contain-intrinsic-size\\:revert{contain-intrinsic-size:revert;}");
+  assertRule("contain-intrinsic-size:revert-layer", ".contain-intrinsic-size\\:revert-layer{contain-intrinsic-size:revert-layer;}");
+  assertRule("contain-intrinsic-size:unset", ".contain-intrinsic-size\\:unset{contain-intrinsic-size:unset;}");
+
+  // contain-intrinsic-width
+  assertRule("contain-intrinsic-width:none", ".contain-intrinsic-width\\:none{contain-intrinsic-width:none;}");
+  assertRule("contain-intrinsic-width:300", ".contain-intrinsic-width\\:300{contain-intrinsic-width:300px;}");
+  assertRule("contain-intrinsic-width:[auto_300px]", ".contain-intrinsic-width\\:\\[auto_300px\\]{contain-intrinsic-width:auto 300px;}");
+  assertRule("contain-intrinsic-width:$x", ".contain-intrinsic-width\\:\\$x{contain-intrinsic-width:var(--x);}");
+  assertRule("contain-intrinsic-width:inherit", ".contain-intrinsic-width\\:inherit{contain-intrinsic-width:inherit;}");
+
+  // contain-intrinsic-height
+  assertRule("contain-intrinsic-height:none", ".contain-intrinsic-height\\:none{contain-intrinsic-height:none;}");
+  assertRule("contain-intrinsic-height:200", ".contain-intrinsic-height\\:200{contain-intrinsic-height:200px;}");
+  assertRule("contain-intrinsic-height:[auto_200px]", ".contain-intrinsic-height\\:\\[auto_200px\\]{contain-intrinsic-height:auto 200px;}");
+  assertRule("contain-intrinsic-height:$x", ".contain-intrinsic-height\\:\\$x{contain-intrinsic-height:var(--x);}");
+  assertRule("contain-intrinsic-height:inherit", ".contain-intrinsic-height\\:inherit{contain-intrinsic-height:inherit;}");
+
+  // contain-intrinsic-block-size
+  assertRule("contain-intrinsic-block-size:none", ".contain-intrinsic-block-size\\:none{contain-intrinsic-block-size:none;}");
+  assertRule("contain-intrinsic-block-size:100", ".contain-intrinsic-block-size\\:100{contain-intrinsic-block-size:100px;}");
+  assertRule("contain-intrinsic-block-size:[auto_100px]", ".contain-intrinsic-block-size\\:\\[auto_100px\\]{contain-intrinsic-block-size:auto 100px;}");
+  assertRule("contain-intrinsic-block-size:$x", ".contain-intrinsic-block-size\\:\\$x{contain-intrinsic-block-size:var(--x);}");
+  assertRule("contain-intrinsic-block-size:inherit", ".contain-intrinsic-block-size\\:inherit{contain-intrinsic-block-size:inherit;}");
+
+  // contain-intrinsic-inline-size
+  assertRule("contain-intrinsic-inline-size:none", ".contain-intrinsic-inline-size\\:none{contain-intrinsic-inline-size:none;}");
+  assertRule("contain-intrinsic-inline-size:50", ".contain-intrinsic-inline-size\\:50{contain-intrinsic-inline-size:50px;}");
+  assertRule("contain-intrinsic-inline-size:[auto_50px]", ".contain-intrinsic-inline-size\\:\\[auto_50px\\]{contain-intrinsic-inline-size:auto 50px;}");
+  assertRule("contain-intrinsic-inline-size:$x", ".contain-intrinsic-inline-size\\:\\$x{contain-intrinsic-inline-size:var(--x);}");
+  assertRule("contain-intrinsic-inline-size:inherit", ".contain-intrinsic-inline-size\\:inherit{contain-intrinsic-inline-size:inherit;}");
+});
