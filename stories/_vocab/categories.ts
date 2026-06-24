@@ -255,6 +255,22 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-image-width", prefixes: ["border-image-width"], values: ["0", "1", "2", "3", "4", "[10px]"] },
     { property: "border-image-outset", prefixes: ["border-image-outset"], values: ["0", "1", "2", "3", "4", "[7px]"] },
     { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "inherit"] },
+    // gradient borders — composable engine (→ border-image-source); pair with a width.
+    { property: "border-linear", bare: true, prefixes: [], values: ["border-linear"] },
+    { property: "border-linear", prefixes: ["border-linear"], values: ["45", "90", "135", "180", "[0.5turn]", "oklch", "longer"] },
+    { property: "border-linear", prefixes: ["border-linear-to"], values: ["top", "right", "bottom", "left", "top-right", "bottom-left"] },
+    { property: "border-radial", bare: true, prefixes: [], values: ["border-radial"] },
+    { property: "border-radial", prefixes: ["border-radial"], values: ["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"] },
+    { property: "border-radial", prefixes: ["border-radial-at"], values: [...c.placementKeywords] },
+    { property: "border-conic", bare: true, prefixes: [], values: ["border-conic"] },
+    { property: "border-conic", prefixes: ["border-conic"], values: ["45", "90", "135", "180", "[0.5turn]"] },
+    { property: "border-conic", prefixes: ["border-conic-at"], values: [...c.placementKeywords] },
+    { property: "border-from", prefixes: ["border-from"], values: colorValues },
+    { property: "border-from", prefixes: ["border-from-position"], values: ["0%", "25%", "50%"] },
+    { property: "border-via", prefixes: ["border-via"], values: colorValues },
+    { property: "border-via", prefixes: ["border-via-position"], values: ["25%", "50%", "75%"] },
+    { property: "border-to", prefixes: ["border-to"], values: colorValues },
+    { property: "border-to", prefixes: ["border-to-position"], values: ["50%", "75%", "100%"] },
   ],
 
   compositing: [

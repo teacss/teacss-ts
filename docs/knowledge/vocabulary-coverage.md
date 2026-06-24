@@ -226,6 +226,11 @@
 - [x] `border-image-outset`
 - [x] `border-image-repeat` (前缀 `border-repeat:`)
 - [x] `border-image`
+- [x] gradient borders → `border-image-source` (composable `--T-border-gradient-*`)
+  - [x] `border-linear` (+ `border-linear-to:`)
+  - [x] `border-radial` (+ `border-radial-at:`)
+  - [x] `border-conic` (+ `border-conic-at:`)
+  - [x] `border-from` / `border-via` / `border-to` (+ `border-*-position:`)
 
 ## shadows.ts
 
