@@ -1519,7 +1519,7 @@ drop-shadow 仅在 `filter`(无 backdrop 对应),写入与 blur 等共用的同�
 | `clip-path:[polygon(0_0,100%_0,50%_100%)]` | `clip-path: polygon(0 0,100% 0,50% 100%)` | 多边形(`_`→空格) |
 | `clip-path:[…]` / `$x` / 全局关键字 | `clip-path: …` | 任意值 / css-var / 全局兜底 |
 
-### `mask-gradient` — `mask-linear` / `mask-radial` / `mask-conic`(+ 边缘 `mask-t/r/b/l/x/y`、`mask-radial-at:` / `mask-conic-at:`)→ `mask-image`(可叠加分量变量)
+### `mask-linear` / `mask-radial` / `mask-conic` / `mask-edges`(`mask-t/r/b/l/x/y`)— 遮罩渐变引擎(+ 位置 `mask-radial-at:` / `mask-conic-at:`)→ `mask-image`(可叠加分量变量)
 
 遮罩渐变引擎把 `--T-mask-linear` / `--T-mask-radial` / `--T-mask-conic` 三条渐变合成进 `mask-image`(`mask-composite: intersect`,各自 `@property` 初值 `linear-gradient(#fff,#fff)`,未用即透明)。边缘遮罩 `mask-t/r/b/l/x/y` 展开为对应方向的 `linear-gradient(to <dir>, …)`,通过 `--T-mask-<dir>-*` 分量叠加。`mask-conic-at:` 是 TeaCSS 自有扩展(标准 conic 无独立 at 关键字)。
 
