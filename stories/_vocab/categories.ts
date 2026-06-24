@@ -329,16 +329,6 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
 
-  "mask-gradients": [
-    { property: "mask-gradient", bare: true, prefixes: [], values: ["mask-linear", "mask-radial", "mask-conic"] },
-    {
-      property: "mask-stops",
-      prefixes: ["mask-linear-from", "mask-linear-to", "mask-linear-via", "mask-radial-from", "mask-radial-to", "mask-radial-via", "mask-conic-from", "mask-conic-to", "mask-conic-via", "mask-x-from", "mask-x-to", "mask-y-from", "mask-y-to", "mask-t-from", "mask-t-to", "mask-b-from", "mask-b-to", "mask-l-from", "mask-l-to", "mask-r-from", "mask-r-to"],
-      values: colorValues,
-    },
-    { property: "mask-radial-at", prefixes: ["mask-radial-at"], values: [...c.placementKeywords] },
-    { property: "mask-conic-at", prefixes: ["mask-conic-at"], values: [...c.placementKeywords] },
-  ],
 
   masks: [
     { property: "mask-clip", prefixes: ["mask-clip"], values: c.maskClipValues },
@@ -351,6 +341,15 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-position", prefixes: ["mask-position"], values: c.backgroundPositionValues },
     { property: "mask-image", prefixes: ["mask-image"], values: c.maskImageValues },
     { property: "clip-path", prefixes: ["clip-path"], values: ["none", "[circle(50%)]", "[inset(10%)]", "[polygon(0_0,100%_0,50%_100%)]", "inherit"] },
+    // gradients (merged in from the former mask-gradients category)
+    { property: "mask-gradient", bare: true, prefixes: [], values: ["mask-linear", "mask-radial", "mask-conic"] },
+    {
+      property: "mask-stops",
+      prefixes: ["mask-linear-from", "mask-linear-to", "mask-linear-via", "mask-radial-from", "mask-radial-to", "mask-radial-via", "mask-conic-from", "mask-conic-to", "mask-conic-via", "mask-x-from", "mask-x-to", "mask-y-from", "mask-y-to", "mask-t-from", "mask-t-to", "mask-b-from", "mask-b-to", "mask-l-from", "mask-l-to", "mask-r-from", "mask-r-to"],
+      values: colorValues,
+    },
+    { property: "mask-radial-at", prefixes: ["mask-radial-at"], values: [...c.placementKeywords] },
+    { property: "mask-conic-at", prefixes: ["mask-conic-at"], values: [...c.placementKeywords] },
   ],
 
   interactivity: [
