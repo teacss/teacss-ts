@@ -1,21 +1,40 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
+const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4, minWidth: 18, textAlign: "center" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
-// CSS Grid demos: each renders above its property's reference table.
+// CSS Grid demos: each renders above its property's reference table,
+// illustrating its representative values.
+
+// A run of lettered boxes — the items being placed on the grid.
+function Boxes({ n = 6 }: { n?: number }) {
+  return (
+    <>
+      {Array.from({ length: n }, (_, i) => (
+        <span key={i} style={box}>
+          {String.fromCharCode(97 + i)}
+        </span>
+      ))}
+    </>
+  );
+}
 
 export function GridColumnsDemo() {
   return (
-    <DemoCanvas title="grid-columns" intro="Defines the grid's column tracks.">
-      <DemoSection label="grid grid-columns:3 gap:2" note="A three-column grid with equal tracks.">
+    <DemoCanvas title="grid-columns" intro="Defines how many equal column tracks the grid has.">
+      <DemoSection label="grid-columns:2" note="Two equal columns; items flow across then onto the next row.">
+        <div className="grid grid-columns:2 gap:2" style={frame}>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-columns:3" note="Three equal columns.">
         <div className="grid grid-columns:3 gap:2" style={frame}>
-          <span style={box}>a</span>
-          <span style={box}>b</span>
-          <span style={box}>c</span>
-          <span style={box}>d</span>
-          <span style={box}>e</span>
-          <span style={box}>f</span>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-columns:4" note="Four equal columns — same property, denser layout.">
+        <div className="grid grid-columns:4 gap:2" style={frame}>
+          <Boxes n={8} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -24,13 +43,15 @@ export function GridColumnsDemo() {
 
 export function GridRowsDemo() {
   return (
-    <DemoCanvas title="grid-rows" intro="Defines the grid's row tracks.">
-      <DemoSection label="grid grid-rows:2" note="A two-row grid; items flow down its columns.">
+    <DemoCanvas title="grid-rows" intro="Defines how many explicit row tracks the grid has.">
+      <DemoSection label="grid-rows:2" note="Two rows; with column flow, items fill each column top-to-bottom first.">
         <div className="grid grid-rows:2 grid-auto-flow:column gap:2" style={frame}>
-          <span style={box}>a</span>
-          <span style={box}>b</span>
-          <span style={box}>c</span>
-          <span style={box}>d</span>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-rows:3" note="Three rows — items fill three deep before starting a new column.">
+        <div className="grid grid-rows:3 grid-auto-flow:column gap:2" style={frame}>
+          <Boxes n={6} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -39,13 +60,26 @@ export function GridRowsDemo() {
 
 export function GridAutoFlowDemo() {
   return (
-    <DemoCanvas title="grid-auto-flow" intro="Controls how auto-placed items fill the grid.">
-      <DemoSection label="grid grid-auto-flow:column" note="Auto-placed items fill down columns instead of across rows.">
+    <DemoCanvas title="grid-auto-flow" intro="Controls the direction and packing of auto-placed items.">
+      <DemoSection label="grid-auto-flow:row" note="Auto-placed items fill across each row, then wrap down (the default).">
+        <div className="grid grid-columns:3 grid-auto-flow:row gap:2" style={frame}>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-auto-flow:column" note="Items fill down each column instead of across rows.">
         <div className="grid grid-rows:2 grid-auto-flow:column gap:2" style={frame}>
-          <span style={box}>1</span>
-          <span style={box}>2</span>
-          <span style={box}>3</span>
-          <span style={box}>4</span>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-auto-flow:dense" note="Backfills earlier gaps so a wide item doesn't leave holes behind it.">
+        <div className="grid grid-columns:3 grid-auto-flow:dense gap:2" style={frame}>
+          <span className="grid-column-span:2" style={box}>
+            wide
+          </span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+          <span style={box}>e</span>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -55,10 +89,15 @@ export function GridAutoFlowDemo() {
 export function GridAutoColumnsDemo() {
   return (
     <DemoCanvas title="grid-auto-columns" intro="Sizes implicitly-created column tracks.">
-      <DemoSection label="grid grid-auto-columns:fr" note="Implicit columns each take one fraction of free space.">
+      <DemoSection label="grid-auto-columns:fr" note="Implicit columns each take one equal fraction of free space.">
         <div className="grid grid-auto-flow:column grid-auto-columns:fr gap:2" style={frame}>
+          <Boxes n={3} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-auto-columns:max" note="Implicit columns each grow to fit their widest content.">
+        <div className="grid grid-auto-flow:column grid-auto-columns:max gap:2" style={frame}>
           <span style={box}>a</span>
-          <span style={box}>b</span>
+          <span style={box}>wider item</span>
           <span style={box}>c</span>
         </div>
       </DemoSection>
@@ -69,12 +108,14 @@ export function GridAutoColumnsDemo() {
 export function GridAutoRowsDemo() {
   return (
     <DemoCanvas title="grid-auto-rows" intro="Sizes implicitly-created row tracks.">
-      <DemoSection label="grid grid-auto-rows:max" note="Implicit rows grow to fit their tallest content.">
+      <DemoSection label="grid-auto-rows:max" note="Implicit rows grow to fit their tallest content.">
         <div className="grid grid-columns:2 grid-auto-rows:max gap:2" style={frame}>
-          <span style={box}>a</span>
-          <span style={box}>b</span>
-          <span style={box}>c</span>
-          <span style={box}>d</span>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-auto-rows:min" note="Implicit rows collapse to their content's minimum height.">
+        <div className="grid grid-columns:2 grid-auto-rows:min gap:2" style={frame}>
+          <Boxes n={4} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -83,8 +124,8 @@ export function GridAutoRowsDemo() {
 
 export function GridAreaDemo() {
   return (
-    <DemoCanvas title="grid-area" intro="Places an item by its row/column start and end lines.">
-      <DemoSection label="grid-area:[1/1/2/3]" note="The first item spans both columns of the top row.">
+    <DemoCanvas title="grid-area" intro="Places an item by its row/column start and end lines at once.">
+      <DemoSection label="grid-area:[1/1/2/3]" note="The item spans both columns of the top row (rows 1→2, columns 1→3).">
         <div className="grid grid-columns:2 gap:2" style={frame}>
           <span className="grid-area:[1/1/2/3]" style={box}>
             area
@@ -99,13 +140,22 @@ export function GridAreaDemo() {
 
 export function GridColumnDemo() {
   return (
-    <DemoCanvas title="grid-column" intro="Sets which column lines an item spans.">
-      <DemoSection label="grid-column:[1/3]" note="The first item stretches from column line 1 to 3.">
+    <DemoCanvas title="grid-column" intro="Sets which column lines an item starts and ends on.">
+      <DemoSection label="grid-column:[1/3]" note="The item stretches from column line 1 to line 3, covering two tracks.">
         <div className="grid grid-columns:2 gap:2" style={frame}>
           <span className="grid-column:[1/3]" style={box}>
             1 / 3
           </span>
           <span style={box}>b</span>
+          <span style={box}>c</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-column:[span_2/auto]" note="The item spans two tracks starting from its auto-placed position.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span style={box}>a</span>
+          <span className="grid-column:[span_2/auto]" style={box}>
+            span 2
+          </span>
           <span style={box}>c</span>
         </div>
       </DemoSection>
@@ -115,11 +165,20 @@ export function GridColumnDemo() {
 
 export function GridRowDemo() {
   return (
-    <DemoCanvas title="grid-row" intro="Sets which row lines an item spans.">
-      <DemoSection label="grid-row:[1/3]" note="The first item stretches down from row line 1 to 3.">
+    <DemoCanvas title="grid-row" intro="Sets which row lines an item starts and ends on.">
+      <DemoSection label="grid-row:[1/3]" note="The item stretches down from row line 1 to line 3, covering two tracks.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2" style={frame}>
           <span className="grid-row:[1/3]" style={{ ...box, height: "100%" }}>
             1 / 3
+          </span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-row:[span_2/auto]" note="The item spans two rows starting from its auto-placed position.">
+        <div className="grid grid-columns:2 grid-rows:2 gap:2" style={frame}>
+          <span className="grid-row:[span_2/auto]" style={{ ...box, height: "100%" }}>
+            span 2
           </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
@@ -142,6 +201,16 @@ export function GridColumnSpanDemo() {
           <span style={box}>d</span>
         </div>
       </DemoSection>
+      <DemoSection label="grid-column-span:3" note="The first item spans all three columns, forming a full-width band.">
+        <div className="grid grid-columns:3 gap:2" style={frame}>
+          <span className="grid-column-span:3" style={box}>
+            span 3
+          </span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
@@ -156,6 +225,16 @@ export function GridRowSpanDemo() {
           </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-row-span:3" note="The first item spans all three rows down the column.">
+        <div className="grid grid-columns:2 grid-rows:3 gap:2" style={frame}>
+          <span className="grid-row-span:3" style={{ ...box, height: "100%" }}>
+            span 3
+          </span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
         </div>
       </DemoSection>
     </DemoCanvas>

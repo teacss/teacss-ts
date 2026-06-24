@@ -3,15 +3,41 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=240&q=60";
+const thumb = { width: 96, height: 64, borderRadius: 4, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Per-property demos: each renders above its property's reference table,
+// illustrating representative values side by side.
 
 export function OverflowDemo() {
   return (
-    <DemoCanvas title="overflow" intro="Controls how content past the box edge is clipped or scrolled.">
-      <DemoSection label="overflow:hidden" note="Clips content past the box edge.">
-        <div className="overflow:hidden" style={{ ...frame, width: 120, height: 40, whiteSpace: "nowrap" }}>
-          this text is clipped at the edge of the box
+    <DemoCanvas title="overflow" intro="Controls how content past the box edge is clipped, scrolled, or shown.">
+      <DemoSection label="overflow:visible" note="Content spills past the box edge instead of being clipped.">
+        <div className="overflow:visible" style={{ ...frame, width: 120, height: 32, whiteSpace: "nowrap" }}>
+          this text overflows the box visibly
+        </div>
+      </DemoSection>
+
+      <DemoSection label="overflow:hidden" note="Clips content past the box edge with no scrollbar.">
+        <div className="overflow:hidden" style={{ ...frame, width: 120, height: 32, whiteSpace: "nowrap" }}>
+          this text is clipped at the edge
+        </div>
+      </DemoSection>
+
+      <DemoSection label="overflow:scroll" note="Always shows scrollbars so overflowing content can be scrolled.">
+        <div className="overflow:scroll" style={{ ...frame, width: 120, height: 48, whiteSpace: "nowrap" }}>
+          this text can be scrolled horizontally and vertically
+        </div>
+      </DemoSection>
+
+      <DemoSection label="overflow:auto" note="Adds scrollbars only when content actually overflows.">
+        <div className="overflow:auto" style={{ ...frame, width: 120, height: 48, whiteSpace: "nowrap" }}>
+          this text scrolls only when it overflows
+        </div>
+      </DemoSection>
+
+      <DemoSection label="overflow:clip" note="Clips content like hidden but disallows all scrolling (even programmatic).">
+        <div className="overflow:clip" style={{ ...frame, width: 120, height: 32, whiteSpace: "nowrap" }}>
+          this text is clipped and cannot scroll
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -21,9 +47,14 @@ export function OverflowDemo() {
 export function ColumnsDemo() {
   return (
     <DemoCanvas title="columns" intro="Flows content into a multi-column layout.">
-      <DemoSection label="columns:3" note="Flows content into three CSS columns.">
-        <div className="columns:3" style={{ ...frame, columnGap: 12 }}>
-          one two three four five six seven eight nine ten eleven twelve thirteen fourteen
+      <DemoSection label="columns:2 vs columns:3" note="The same text reflowed into two versus three CSS columns.">
+        <div style={{ display: "grid", gap: 8 }}>
+          <div className="columns:2" style={{ ...frame, columnGap: 12 }}>
+            one two three four five six seven eight nine ten eleven twelve thirteen fourteen
+          </div>
+          <div className="columns:3" style={{ ...frame, columnGap: 12 }}>
+            one two three four five six seven eight nine ten eleven twelve thirteen fourteen
+          </div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -44,6 +75,10 @@ export function ColumnSpanDemo() {
     </DemoCanvas>
   );
 }
+
+// Fragmentation properties (break-before / break-after / break-inside) only
+// take visible effect in multi-column or paged contexts, so each shows one
+// clear example rather than a value sweep.
 
 export function BreakBeforeDemo() {
   return (
@@ -95,9 +130,30 @@ export function BreakInsideDemo() {
 
 export function ObjectFitDemo() {
   return (
-    <DemoCanvas title="object-fit" intro="Sizes replaced content (images) within its box.">
-      <DemoSection label="object-fit:cover" note="Scales an image to fill its box, cropping the overflow.">
-        <img className="object-fit:cover" src={photo} alt="cat" style={{ width: 120, height: 80, borderRadius: 4, display: "block" }} />
+    <DemoCanvas title="object-fit" intro="Sizes replaced content (an image) within a fixed box.">
+      <DemoSection label="cover / contain / fill / none / scale-down" note="Same image in identical boxes — each fit rule sizes and crops it differently.">
+        <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:cover" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>cover</figcaption>
+          </figure>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:contain" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>contain</figcaption>
+          </figure>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:fill" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>fill</figcaption>
+          </figure>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:none" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>none</figcaption>
+          </figure>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:scale-down" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>scale-down</figcaption>
+          </figure>
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -106,8 +162,21 @@ export function ObjectFitDemo() {
 export function ObjectPositionDemo() {
   return (
     <DemoCanvas title="object-position" intro="Positions replaced content (an image) within its box.">
-      <DemoSection label="object-position:top" note="Aligns the cropped image to the top of its box.">
-        <img className="object-fit:cover object-position:top" src={photo} alt="cat" style={{ width: 120, height: 80, borderRadius: 4, display: "block" }} />
+      <DemoSection label="top / center / bottom-right" note="A cover-cropped image anchored to different regions of its box.">
+        <div style={{ display: "flex", gap: 8 }}>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:cover object-position:top" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>top</figcaption>
+          </figure>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:cover object-position:center" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>center</figcaption>
+          </figure>
+          <figure style={{ margin: 0, textAlign: "center" }}>
+            <img className="object-fit:cover object-position:bottom-right" src={photo} alt="cat" style={thumb} />
+            <figcaption style={{ fontSize: 11, marginTop: 2 }}>bottom-right</figcaption>
+          </figure>
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -116,14 +185,25 @@ export function ObjectPositionDemo() {
 export function AspectRatioDemo() {
   return (
     <DemoCanvas title="aspect-ratio" intro="Forces a fixed width-to-height ratio regardless of content.">
-      <DemoSection label="aspect-ratio:square" note="Forces a 1:1 box regardless of content.">
-        <div className="aspect-ratio:square" style={{ ...box, width: 80, display: "grid", placeItems: "center" }}>
-          1:1
+      <DemoSection label="square / video / [4/3]" note="Each box has the same width but a different locked ratio.">
+        <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
+          <div className="aspect-ratio:square" style={{ ...box, width: 80, display: "grid", placeItems: "center" }}>
+            1:1
+          </div>
+          <div className="aspect-ratio:video" style={{ ...box, width: 120, display: "grid", placeItems: "center" }}>
+            16:9
+          </div>
+          <div className="aspect-ratio:[4/3]" style={{ ...box, width: 100, display: "grid", placeItems: "center" }}>
+            4:3
+          </div>
         </div>
       </DemoSection>
     </DemoCanvas>
   );
 }
+
+// No-visible-effect properties below: each keeps a single clear example, since
+// they have no on-screen change without scroll anchoring / clip contexts.
 
 export function OverflowAnchorDemo() {
   return (

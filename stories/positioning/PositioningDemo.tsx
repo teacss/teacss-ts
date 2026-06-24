@@ -3,19 +3,20 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Per-property demos: each renders above its property's reference table,
+// illustrating representative values side by side.
 
 export function DisplayDemo() {
   return (
-    <DemoCanvas title="display" intro="Switches the box's outer/inner display mode — flex, grid, and inline-block.">
-      <DemoSection label="display:flex" note="Sets display: flex.">
+    <DemoCanvas title="display" intro="Switches the box's outer/inner display mode — flex, grid, inline-block, inline, and none.">
+      <DemoSection label="display:flex" note="Lays children out in a row on the main axis.">
         <div className="display:flex" style={{ ...frame, gap: 8 }}>
           <span style={box}>a</span>
           <span style={box}>b</span>
         </div>
       </DemoSection>
 
-      <DemoSection label="display:grid" note="Sets display: grid.">
+      <DemoSection label="display:grid" note="Lays children out on a grid of columns.">
         <div className="display:grid" style={{ ...frame, gap: 8, gridTemplateColumns: "repeat(3, 1fr)" }}>
           <span style={box}>1</span>
           <span style={box}>2</span>
@@ -32,18 +33,56 @@ export function DisplayDemo() {
           text
         </div>
       </DemoSection>
+
+      <DemoSection label="display:inline" note="Flows with surrounding text and ignores width/height.">
+        <div style={frame}>
+          text{" "}
+          <span className="display:inline" style={{ ...box, width: 80 }}>
+            inline
+          </span>{" "}
+          text wraps right alongside it
+        </div>
+      </DemoSection>
+
+      <DemoSection label="display:none" note="Removes the box entirely — it takes up no layout space.">
+        <div style={{ ...frame, display: "flex", gap: 8 }}>
+          <span style={box}>before</span>
+          <span className="display:none" style={box}>
+            gone
+          </span>
+          <span style={box}>after</span>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
 
 export function PositionDemo() {
   return (
-    <DemoCanvas title="position" intro="A positioned child pinned to a corner of its relative ancestor and layered with z-index.">
-      <DemoSection label="relative + absolute top:2 right:2 z:10" note="A positioned child pinned to a corner and layered with z-index.">
+    <DemoCanvas title="position" intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling.">
+      <DemoSection label="relative + absolute (corner pinning)" note="An absolutely positioned child pinned to a corner of its relative ancestor, layered with z-index.">
         <div className="relative" style={{ ...frame, height: 64 }}>
           <span className="absolute top:2 right:2 z:10" style={box}>
-            pinned
+            top-right
           </span>
+          <span className="absolute bottom:2 left:2 z:10" style={box}>
+            bottom-left
+          </span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="sticky" note="The header sticks to the top of the scroll container as the list scrolls under it.">
+        <div style={{ ...frame, height: 120, overflow: "auto", padding: 0 }}>
+          <div className="sticky top:0" style={{ ...box, borderRadius: 0, position: "sticky" }}>
+            sticky header
+          </div>
+          <div style={{ padding: 8, display: "grid", gap: 6 }}>
+            {Array.from({ length: 8 }, (_, i) => (
+              <div key={i} style={{ ...box, background: "#a78bfa" }}>
+                row {i + 1}
+              </div>
+            ))}
+          </div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -52,8 +91,8 @@ export function PositionDemo() {
 
 export function VisibilityDemo() {
   return (
-    <DemoCanvas title="visibility" intro="Hides the element while keeping its layout space reserved.">
-      <DemoSection label="vis:hidden" note="Hides the element but keeps its layout space reserved.">
+    <DemoCanvas title="visibility" intro="Hides an element while keeping (or collapsing) its layout space.">
+      <DemoSection label="vis:hidden" note="Hides the element but keeps its layout space reserved — note the gap left behind.">
         <div style={{ ...frame, display: "flex", gap: 8 }}>
           <span style={box}>visible</span>
           <span className="vis:hidden" style={box}>
@@ -62,6 +101,22 @@ export function VisibilityDemo() {
           <span style={box}>visible</span>
         </div>
       </DemoSection>
+
+      <DemoSection label="vis:collapse" note="Like hidden for most boxes, but collapses table rows/columns out of the layout.">
+        <table style={{ ...frame, borderCollapse: "collapse" }}>
+          <tbody>
+            <tr>
+              <td style={{ ...box, borderRadius: 0 }}>row 1</td>
+            </tr>
+            <tr className="vis:collapse">
+              <td style={{ ...box, borderRadius: 0 }}>row 2 (collapsed)</td>
+            </tr>
+            <tr>
+              <td style={{ ...box, borderRadius: 0 }}>row 3</td>
+            </tr>
+          </tbody>
+        </table>
+      </DemoSection>
     </DemoCanvas>
   );
 }
@@ -69,12 +124,21 @@ export function VisibilityDemo() {
 export function FloatDemo() {
   return (
     <DemoCanvas title="float" intro="Floats the element so surrounding text wraps around it.">
-      <DemoSection label="float:left" note="Floats the element; surrounding text wraps around it.">
+      <DemoSection label="float:left" note="Floats to the left; text wraps around its right side.">
         <div style={frame}>
           <span className="float:left" style={{ ...box, marginRight: 8 }}>
-            float
+            left
           </span>
-          Surrounding text flows around the floated element on the right side, wrapping below once it clears.
+          Surrounding text flows around the floated element, wrapping below once it clears the box.
+        </div>
+      </DemoSection>
+
+      <DemoSection label="float:right" note="Floats to the right; text wraps around its left side.">
+        <div style={frame}>
+          <span className="float:right" style={{ ...box, marginLeft: 8 }}>
+            right
+          </span>
+          Surrounding text flows around the floated element, wrapping below once it clears the box.
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -146,13 +210,16 @@ export function ClearDemo() {
 export function ZIndexDemo() {
   return (
     <DemoCanvas title="z-index" intro="Controls stacking order of positioned, overlapping boxes.">
-      <DemoSection label="z:10 over z:1" note="The higher z-index box stacks on top of the overlapping one.">
-        <div className="relative" style={{ ...frame, height: 72 }}>
-          <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#a78bfa" }}>
+      <DemoSection label="z:1 / z:10 / z:100 stacked" note="Higher z-index boxes paint on top of lower ones where they overlap.">
+        <div className="relative" style={{ ...frame, height: 84 }}>
+          <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#c4b5fd" }}>
             z:1
           </span>
-          <span className="absolute z:10" style={{ ...box, top: 24, left: 36 }}>
+          <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#a78bfa" }}>
             z:10
+          </span>
+          <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>
+            z:100
           </span>
         </div>
       </DemoSection>
@@ -162,7 +229,7 @@ export function ZIndexDemo() {
 
 export function InsetDemo() {
   return (
-    <DemoCanvas title="inset" intro="Pins all four edges of an absolutely positioned child at once.">
+    <DemoCanvas title="inset" intro="Pins the edges of an absolutely positioned child — all four at once, or per axis.">
       <DemoSection label="inset:4x" note="Insets the child equally from every edge of its relative parent.">
         <div className="relative" style={{ ...frame, height: 96 }}>
           <span className="absolute inset:4x" style={{ ...box, display: "grid", placeItems: "center" }}>
@@ -170,9 +237,21 @@ export function InsetDemo() {
           </span>
         </div>
       </DemoSection>
+
+      <DemoSection label="inset-x:4x" note="Pins only the inline (left/right) edges; the block axis stays auto.">
+        <div className="relative" style={{ ...frame, height: 64 }}>
+          <span className="absolute inset-x:4x top:2x" style={{ ...box, display: "grid", placeItems: "center" }}>
+            inset-x:4x
+          </span>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
+
+// No-visible-effect anchor-positioning properties below: each keeps a single
+// clear example, since they need a paired anchor/positioned element to show
+// any on-screen change.
 
 export function AnchorNameDemo() {
   return (
