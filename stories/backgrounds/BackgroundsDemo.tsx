@@ -119,21 +119,3 @@ export function BackgroundAttachmentDemo() {
     </DemoCanvas>
   );
 }
-
-export function BackgroundBlendModeDemo() {
-  return (
-    <DemoCanvas title="background-blend-mode" intro="Blends background layers with the background color.">
-      <DemoSection label="bg-blend:multiply" note="Blends the background image with the background color.">
-        <div className="bg-blend:multiply bg-color:emerald-06 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>
-          multiply
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-blend:overlay" note="Overlay blend between image layers and color.">
-        <div className="bg-blend:overlay bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
-          overlay
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
