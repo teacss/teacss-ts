@@ -1,0 +1,22 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { propRender } from "../_vocab/vocabRender";
+import { AspectRatioDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "./LayoutsDemo";
+
+const meta = {
+  title: "rules/layout",
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Columns: Story = { name: "columns", render: propRender("layout", "columns", ColumnsDemo) };
+export const ColumnSpan: Story = { name: "column-span", render: propRender("layout", "column-span", ColumnSpanDemo) };
+export const BreakBefore: Story = { name: "break-before", render: propRender("layout", "break-before", BreakBeforeDemo) };
+export const BreakAfter: Story = { name: "break-after", render: propRender("layout", "break-after", BreakAfterDemo) };
+export const BreakInside: Story = { name: "break-inside", render: propRender("layout", "break-inside", BreakInsideDemo) };
+export const Overflow: Story = { name: "overflow", render: propRender("layout", "overflow", OverflowDemo) };
+export const OverflowAnchor: Story = { name: "overflow-anchor", render: propRender("layout", "overflow-anchor", OverflowAnchorDemo) };
+export const OverflowClipMargin: Story = { name: "overflow-clip-margin", render: propRender("layout", "overflow-clip-margin", OverflowClipMarginDemo) };
+export const ObjectFit: Story = { name: "object-fit", render: propRender("layout", "object-fit", ObjectFitDemo) };
+export const ObjectPosition: Story = { name: "object-position", render: propRender("layout", "object-position", ObjectPositionDemo) };
+export const AspectRatio: Story = { name: "aspect-ratio", render: propRender("layout", "aspect-ratio", AspectRatioDemo) };

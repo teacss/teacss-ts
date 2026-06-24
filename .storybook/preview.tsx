@@ -36,7 +36,7 @@ const preview: Preview = {
           "bases",
           ["colors", "preflights"],
           "rules",
-          ["variable", "spacings", "sizing", "layouts", "flexbox", "texts", "fonts", "typography", "backgrounds", "masks", "borders", "tables", "shadow", "filters", "transforms", "transitions", "animations", "effects", "interactivity", "scroll", "svg", "optimization"],
+          ["variables", "spacing", "sizing", "display", "positioning", "flexbox", "grid", "alignments", "layout", "containment", "fonts", "typography", "text", "lists-and-counters", "backgrounds", "borders", "shadows", "filters", "compositing", "masking", "transforms", "transitions", "animations", "scrolling", "tables", "interactivity", "svg", "rendering", "a11y"],
           "shortcuts",
           "recipes",
           "*",

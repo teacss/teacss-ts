@@ -12,7 +12,7 @@ const rowsFor = (category: string, property: string) => data[category]?.[propert
 // table — demo on the left, table on the right (stacking on narrow viewports).
 // There is no separate category-wide "demo" story. Story files set a static
 // `name` literal (so the CSF indexer shows the exact property) and use:
-//   export const Padding: Story = { name: "padding", render: propRender("spacings", "padding", PaddingDemo) };
+//   export const Padding: Story = { name: "padding", render: propRender("spacing", "padding", PaddingDemo) };
 
 /**
  * A property page: its visual `Demo` (optional — only properties with a

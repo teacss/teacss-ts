@@ -35,7 +35,7 @@ const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
 
 export const categories: Record<string, VocabGroup[]> = {
-  spacings: [
+  spacing: [
     { property: "padding", prefixes: paddingPrefixes, values: spacingValues },
     { property: "margin", prefixes: marginPrefixes, values: [...spacingValues, "auto"] },
     { property: "space", prefixes: ["space-x", "space-y"], values: spacingValues },
@@ -59,37 +59,46 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "max-block-size", prefixes: ["max-block-size"], values: c.sizingValues },
   ],
 
-  layouts: [
-    { property: "columns", prefixes: ["columns"], values: ["auto", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...c.containerKeywords] },
-    { property: "column-span", prefixes: ["column-span"], values: c.columnSpanValues },
-    { property: "direction", prefixes: ["direction"], values: c.directionValues },
-    { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
-    { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
-    { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
-    { property: "box-decoration-break", prefixes: ["box-decoration"], values: c.boxDecorationValues },
-    { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
-    { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
+  display: [
     { property: "display", prefixes: ["display"], values: c.displayValues },
     { property: "display", bare: true, prefixes: [], values: c.displayValues },
-    { property: "float", prefixes: ["float"], values: c.floatValues },
-    { property: "clear", prefixes: ["clear"], values: c.clearValues },
-    { property: "isolation", prefixes: ["isolation"], values: c.isolationValues },
-    { property: "object-fit", prefixes: ["object-fit"], values: c.objectFitValues },
-    { property: "object-position", prefixes: ["object-position"], values: c.objectPositionValues },
-    { property: "overflow", prefixes: ["overflow", "overflow-x", "overflow-y"], values: c.overflowValues },
+    { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
+    { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
+    { property: "box-decoration-break", prefixes: ["box-decoration"], values: c.boxDecorationValues },
+    { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
+  ],
+
+  positioning: [
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: c.positionValues },
-    { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
-    { property: "z-index", prefixes: ["z"], values: c.zIndexValues },
     { property: "inset", prefixes: ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left", "start", "end"], values: c.positionEdgeValues },
-    { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: c.aspectValues },
-    { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
-    { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
+    { property: "z-index", prefixes: ["z"], values: c.zIndexValues },
+    { property: "float", prefixes: ["float"], values: c.floatValues },
+    { property: "clear", prefixes: ["clear"], values: c.clearValues },
     { property: "anchor-name", prefixes: ["anchor-name"], values: ["none", "--anchor", "--tooltip"] },
     { property: "position-anchor", prefixes: ["position-anchor"], values: ["auto", "--anchor", "--tooltip"] },
     { property: "position-area", prefixes: ["position-area"], values: ["top", "bottom", "left", "right", "center", "start", "end", "span-all", "block-start", "inline-end", "none", "[top_left]", "[bottom_right]"] },
+  ],
+
+  layout: [
+    { property: "columns", prefixes: ["columns"], values: ["auto", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...c.containerKeywords] },
+    { property: "column-span", prefixes: ["column-span"], values: c.columnSpanValues },
+    { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
+    { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
+    { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
+    { property: "overflow", prefixes: ["overflow", "overflow-x", "overflow-y"], values: c.overflowValues },
     { property: "overflow-anchor", prefixes: ["overflow-anchor"], values: ["auto", "none"] },
     { property: "overflow-clip-margin", prefixes: ["overflow-clip-margin"], values: ["0", "2", "4", "[1rem]", "[content-box_2px]"] },
+    { property: "object-fit", prefixes: ["object-fit"], values: c.objectFitValues },
+    { property: "object-position", prefixes: ["object-position"], values: c.objectPositionValues },
+    { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: c.aspectValues },
+  ],
+
+  containment: [
+    { property: "contain", prefixes: ["contain"], values: c.containValues },
+    { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
+    { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
+    { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
   ],
 
   flexbox: [
@@ -103,6 +112,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "flex-shrink", prefixes: ["flex-shrink"], values: c.flexShrinkValues },
     { property: "order", prefixes: ["order"], values: c.orderValues },
     { property: "gap", prefixes: ["gap", "gap-x", "gap-y"], values: c.gapValues },
+  ],
+
+  grid: [
     { property: "grid-columns", prefixes: ["grid-columns"], values: c.gridTemplateRowsColumnsValues },
     { property: "grid-rows", prefixes: ["grid-rows"], values: c.gridTemplateRowsColumnsValues },
     { property: "grid-auto-flow", prefixes: ["grid-auto-flow"], values: c.gridAutoFlowValues },
@@ -113,6 +125,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-row", prefixes: ["grid-row"], values: ["[1/3]", "[span_2/auto]", "auto"] },
     { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3", "full"] },
     { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
+  ],
+
+  alignments: [
     { property: "justify-content", prefixes: ["justify-content"], values: c.justifyContentValues },
     { property: "justify-items", prefixes: ["justify-items"], values: c.justifyItemsValues },
     { property: "justify-self", prefixes: ["justify-self"], values: c.justifySelfValues },
@@ -125,29 +140,32 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   typography: [
+    { property: "white-space", prefixes: ["white-space"], values: c.whiteSpaceValues },
+    { property: "word-break", prefixes: ["word-break"], values: c.wordBreakValues },
+    { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: c.overflowWrapValues },
+    { property: "hyphens", prefixes: ["hyphens"], values: c.hyphensValues },
+    { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
+    { property: "letter-spacing", prefixes: ["letter-spacing"], values: c.letterSpacingValues },
+    { property: "word-spacing", prefixes: ["word-spacing"], values: c.wordSpacingValues },
     { property: "line-height", prefixes: ["line-height"], values: c.lineHeightValues },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
     { property: "line-clamp", bare: true, prefixes: [], values: ["text-truncate"] },
+    { property: "vertical-align", prefixes: ["vertical-align"], values: c.verticalAlignValues },
+    { property: "direction", prefixes: ["direction"], values: c.directionValues },
+    { property: "writing-mode", prefixes: ["writing-mode"], values: c.writingModeValues },
+  ],
+
+  "lists-and-counters": [
     { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
     { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
-    { property: "letter-spacing", prefixes: ["letter-spacing"], values: c.letterSpacingValues },
-    { property: "word-spacing", prefixes: ["word-spacing"], values: c.wordSpacingValues },
-    { property: "word-break", prefixes: ["word-break"], values: c.wordBreakValues },
-    { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: c.overflowWrapValues },
-    { property: "white-space", prefixes: ["white-space"], values: c.whiteSpaceValues },
-    { property: "vertical-align", prefixes: ["vertical-align"], values: c.verticalAlignValues },
-    { property: "writing-mode", prefixes: ["writing-mode"], values: c.writingModeValues },
-    { property: "hyphens", prefixes: ["hyphens"], values: c.hyphensValues },
-    { property: "content", prefixes: ["content"], values: c.contentValues },
-    { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
-    { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
+    { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
     { property: "counter-increment", prefixes: ["counter-increment"], values: ["[section]", "[section_2]", "none"] },
     { property: "counter-reset", prefixes: ["counter-reset"], values: ["[section]", "[section_0]", "none"] },
     { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
-    { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
+    { property: "content", prefixes: ["content"], values: c.contentValues },
   ],
 
-  texts: [
+  text: [
     { property: "text-align", prefixes: ["text-align"], values: c.textAlignValues },
     { property: "text-transform", prefixes: ["text-transform"], values: c.textTransformValues },
     { property: "text-wrap", prefixes: ["text-wrap"], values: c.textWrapValues },
@@ -192,7 +210,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-clip", prefixes: ["bg-clip"], values: c.backgroundClipValues },
     { property: "background-image", prefixes: ["bg-image"], values: c.backgroundImageValues },
     { property: "background-attachment", prefixes: ["bg-attachment"], values: c.backgroundAttachmentValues },
-    { property: "background-blend-mode", prefixes: ["bg-blend"], values: c.backgroundBlendModeValues },
     { property: "background-size", prefixes: ["bg-size"], values: c.backgroundSizeValues },
     // gradients (merged in from the former background-gradients category)
     { property: "gradient", bare: true, prefixes: [], values: ["bg-linear", "bg-radial", "bg-conic"] },
@@ -227,12 +244,14 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-image", prefixes: ["border-image"], values: ["[url(star.png)_30_round]", "[linear-gradient(red,blue)_1]", "inherit"] },
   ],
 
-  effects: [
-    { property: "opacity", prefixes: ["opacity"], values: percentRamp },
+  compositing: [
+    { property: "isolation", prefixes: ["isolation"], values: c.isolationValues },
     { property: "mix-blend-mode", prefixes: ["mix-blend"], values: c.mixBlendModeValues },
+    { property: "background-blend-mode", prefixes: ["bg-blend"], values: c.backgroundBlendModeValues },
+    { property: "opacity", prefixes: ["opacity"], values: percentRamp },
   ],
 
-  shadow: [
+  shadows: [
     { property: "box-shadow", prefixes: ["box-shadow"], values: c.boxShadowSizeValues },
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: c.boxShadowSizeValues },
     { property: "text-shadow", prefixes: ["text-shadow"], values: c.boxShadowSizeValues },
@@ -328,7 +347,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
-  masks: [
+  masking: [
     { property: "mask-clip", prefixes: ["mask-clip"], values: c.maskClipValues },
     { property: "mask-origin", prefixes: ["mask-origin"], values: c.maskOriginValues },
     { property: "mask-repeat", prefixes: ["mask-repeat"], values: c.maskRepeatValues },
@@ -388,7 +407,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "caret-color", prefixes: ["caret-color"], values: colorValues },
   ],
 
-  scroll: [
+  scrolling: [
     { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
     { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll-behavior-x", "overscroll-behavior-y"], values: c.overscrollBehaviorValues },
     { property: "scroll-snap-type", prefixes: ["snap-type"], values: c.scrollSnapTypeValues },
@@ -433,16 +452,17 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "border-spacing", prefixes: ["border-spacing", "border-spacing-x", "border-spacing-y"], values: spacingValues },
   ],
 
-  optimization: [
+  rendering: [
     { property: "will-change", prefixes: ["will-change"], values: c.willChangeValues },
-    { property: "contain", prefixes: ["contain"], values: c.containValues },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
     { property: "image-rendering", prefixes: ["image-rendering"], values: c.imageRenderingValues },
-    // accessibility (merged in from the former accessibility category)
-    { property: "forced-color-adjust", prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
+  ],
+
+  a11y: [
     { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues },
+    { property: "forced-color-adjust", prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
   ],
 
   // `$name:value` defines a custom property; a value-side `$name` references it.
-  variable: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
+  variables: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
 };

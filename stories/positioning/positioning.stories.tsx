@@ -1,0 +1,19 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { AnchorNameDemo, ClearDemo, FloatDemo, InsetDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, ZIndexDemo } from "../layout/LayoutsDemo";
+import { propRender } from "../_vocab/vocabRender";
+
+const meta = {
+  title: "rules/positioning",
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Position: Story = { name: "position", render: propRender("positioning", "position", PositionDemo) };
+export const Inset: Story = { name: "inset", render: propRender("positioning", "inset", InsetDemo) };
+export const ZIndex: Story = { name: "z-index", render: propRender("positioning", "z-index", ZIndexDemo) };
+export const Float: Story = { name: "float", render: propRender("positioning", "float", FloatDemo) };
+export const Clear: Story = { name: "clear", render: propRender("positioning", "clear", ClearDemo) };
+export const AnchorName: Story = { name: "anchor-name", render: propRender("positioning", "anchor-name", AnchorNameDemo) };
+export const PositionAnchor: Story = { name: "position-anchor", render: propRender("positioning", "position-anchor", PositionAnchorDemo) };
+export const PositionArea: Story = { name: "position-area", render: propRender("positioning", "position-area", PositionAreaDemo) };
