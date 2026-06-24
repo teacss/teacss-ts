@@ -194,6 +194,15 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "background-attachment", prefixes: ["bg-attachment"], values: c.backgroundAttachmentValues },
     { property: "background-blend-mode", prefixes: ["bg-blend"], values: c.backgroundBlendModeValues },
     { property: "background-size", prefixes: ["bg-size"], values: c.backgroundSizeValues },
+    // gradients (merged in from the former background-gradients category)
+    { property: "gradient", bare: true, prefixes: [], values: ["bg-linear", "bg-radial", "bg-conic"] },
+    { property: "gradient-stops", prefixes: ["bg-from", "bg-via", "bg-to"], values: colorValues },
+    { property: "bg-linear-to", prefixes: ["bg-linear-to"], values: ["top", "right", "bottom", "left", "top-right", "bottom-left"] },
+    { property: "bg-radial-at", prefixes: ["bg-radial-at"], values: [...c.placementKeywords] },
+    { property: "bg-conic-at", prefixes: ["bg-conic-at"], values: [...c.placementKeywords] },
+    { property: "bg-from-position", prefixes: ["bg-from-position"], values: ["0%", "25%", "50%"] },
+    { property: "bg-via-position", prefixes: ["bg-via-position"], values: ["25%", "50%", "75%"] },
+    { property: "bg-to-position", prefixes: ["bg-to-position"], values: ["50%", "75%", "100%"] },
   ],
 
   borders: [
@@ -319,16 +328,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
-  "background-gradients": [
-    { property: "gradient", bare: true, prefixes: [], values: ["bg-linear", "bg-radial", "bg-conic"] },
-    { property: "gradient-stops", prefixes: ["bg-from", "bg-via", "bg-to"], values: colorValues },
-    { property: "bg-linear-to", prefixes: ["bg-linear-to"], values: ["top", "right", "bottom", "left", "top-right", "bottom-left"] },
-    { property: "bg-radial-at", prefixes: ["bg-radial-at"], values: [...c.placementKeywords] },
-    { property: "bg-conic-at", prefixes: ["bg-conic-at"], values: [...c.placementKeywords] },
-    { property: "bg-from-position", prefixes: ["bg-from-position"], values: ["0%", "25%", "50%"] },
-    { property: "bg-via-position", prefixes: ["bg-via-position"], values: ["25%", "50%", "75%"] },
-    { property: "bg-to-position", prefixes: ["bg-to-position"], values: ["50%", "75%", "100%"] },
-  ],
 
   "mask-gradients": [
     { property: "mask-gradient", bare: true, prefixes: [], values: ["mask-linear", "mask-radial", "mask-conic"] },
