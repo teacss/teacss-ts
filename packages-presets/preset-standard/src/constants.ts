@@ -42,6 +42,8 @@ export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", 
 export const visibilityValues = ["visible", "hidden", "collapse", ...globalKeywords] as const;
 // W3C `visible | auto | hidden`. Globals handled by the dynamic fallback.
 export const contentVisibilityValues = ["visible", "hidden", "auto"] as const;
+// CSS Shapes: `shape-outside` shape-box keywords + `none`; basic-shape/image values go through the dynamic `[…]` fallback.
+export const shapeOutsideValues = ["none", "margin-box", "border-box", "padding-box", "content-box", ...globalKeywords] as const;
 export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox
@@ -164,6 +166,8 @@ export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x"
 export const hyphensValues = ["none", "manual", "auto"] as const;
 // CSS `content` keywords: W3C `normal | none | open-quote | close-quote | no-open-quote | no-close-quote`. `empty`→`""`, strings/images/counters/attr (`[…]`), `$var` and globals go through the dynamic rule.
 export const contentValues = ["normal", "none", "open-quote", "close-quote", "no-open-quote", "no-close-quote"] as const;
+// `quotes`: W3C `none | auto | [<string> <string>]+`. Custom quote-pair strings need quotes which `[…]` cannot emit, so they must come through a `$var`.
+export const quotesValues = ["none", "auto", ...globalKeywords] as const;
 export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds

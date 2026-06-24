@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo } from "./GridDemo";
+import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo, GridTemplateAreasDemo } from "./GridDemo";
 
 const meta = {
   title: "rules/grid",
@@ -23,3 +23,4 @@ export const GridColumnStart: Story = { name: "grid-column-start", render: propR
 export const GridColumnEnd: Story = { name: "grid-column-end", render: propRender("grid", "grid-column-end", GridColumnEndDemo) };
 export const GridRowStart: Story = { name: "grid-row-start", render: propRender("grid", "grid-row-start", GridRowStartDemo) };
 export const GridRowEnd: Story = { name: "grid-row-end", render: propRender("grid", "grid-row-end", GridRowEndDemo) };
+export const GridTemplateAreas: Story = { name: "grid-template-areas", render: propRender("grid", "grid-template-areas", GridTemplateAreasDemo) };

@@ -85,6 +85,7 @@
 - [x] `grid-auto-columns`
 - [x] `grid-auto-rows`
 - [x] `grid-area`
+- [x] `grid-template-areas`
 
 ## alignments.ts
 
@@ -113,6 +114,9 @@
 - [x] `overflow-anchor`
 - [x] `overflow-clip-margin`
 - [x] `aspect-ratio`
+- [x] `shape-outside`
+- [x] `shape-margin`
+- [x] `shape-image-threshold`
 
 ## containment.ts
 
@@ -120,6 +124,11 @@
 - [x] `container-name`
 - [x] `content-visibility` (`content-vis`)
 - [x] `contain`
+- [x] `contain-intrinsic-size`
+- [x] `contain-intrinsic-width`
+- [x] `contain-intrinsic-height`
+- [x] `contain-intrinsic-block-size`
+- [x] `contain-intrinsic-inline-size`
 
 ## fonts.ts
 
@@ -200,6 +209,7 @@
 - [x] `counter-increment`
 - [x] `counter-set`
 - [x] `content`
+- [x] `quotes`
 
 ## backgrounds.ts
 

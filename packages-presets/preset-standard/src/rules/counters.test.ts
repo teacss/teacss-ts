@@ -79,3 +79,17 @@ describe("counter-reset / counter-increment / counter-set", () => {
   assertRule("counter-increment:[c_2]", ".counter-increment\\:\\[c_2\\]{counter-increment:c 2;}");
   assertRule("counter-set:[c_0]", ".counter-set\\:\\[c_0\\]{counter-set:c 0;}");
 });
+
+describe("quotes", () => {
+  // enums
+  assertRule("quotes:none", ".quotes\\:none{quotes:none;}");
+  assertRule("quotes:auto", ".quotes\\:auto{quotes:auto;}");
+  // $var (custom quote-pair strings must come through a $var — [...] cannot emit string quotes)
+  assertRule("quotes:$q", ".quotes\\:\\$q{quotes:var(--q);}");
+  // globals
+  assertRule("quotes:inherit", ".quotes\\:inherit{quotes:inherit;}");
+  assertRule("quotes:initial", ".quotes\\:initial{quotes:initial;}");
+  assertRule("quotes:revert", ".quotes\\:revert{quotes:revert;}");
+  assertRule("quotes:revert-layer", ".quotes\\:revert-layer{quotes:revert-layer;}");
+  assertRule("quotes:unset", ".quotes\\:unset{quotes:unset;}");
+});

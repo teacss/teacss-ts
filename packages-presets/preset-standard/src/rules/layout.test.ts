@@ -164,3 +164,61 @@ describe("overflow-anchor / overflow-clip-margin", () => {
   assertRule("overflow-clip-margin:content-box", ".overflow-clip-margin\\:content-box{overflow-clip-margin:content-box;}");
   assertRule("overflow-clip-margin:[10px]", ".overflow-clip-margin\\:\\[10px\\]{overflow-clip-margin:10px;}");
 });
+
+describe("shape-outside", () => {
+  // shape-box keywords + none (enum)
+  assertRule("shape-outside:none", ".shape-outside\\:none{shape-outside:none;}");
+  assertRule("shape-outside:margin-box", ".shape-outside\\:margin-box{shape-outside:margin-box;}");
+  assertRule("shape-outside:border-box", ".shape-outside\\:border-box{shape-outside:border-box;}");
+  assertRule("shape-outside:padding-box", ".shape-outside\\:padding-box{shape-outside:padding-box;}");
+  assertRule("shape-outside:content-box", ".shape-outside\\:content-box{shape-outside:content-box;}");
+  // basic-shape / image via [...]
+  assertRule("shape-outside:[circle(50%)]", ".shape-outside\\:\\[circle\\(50\\%\\)\\]{shape-outside:circle(50%);}");
+  assertRule("shape-outside:[url(mask.png)]", ".shape-outside\\:\\[url\\(mask\\.png\\)\\]{shape-outside:url(mask.png);}");
+  // $var
+  assertRule("shape-outside:$s", ".shape-outside\\:\\$s{shape-outside:var(--s);}");
+  // globals
+  assertRule("shape-outside:inherit", ".shape-outside\\:inherit{shape-outside:inherit;}");
+  assertRule("shape-outside:initial", ".shape-outside\\:initial{shape-outside:initial;}");
+  assertRule("shape-outside:revert", ".shape-outside\\:revert{shape-outside:revert;}");
+  assertRule("shape-outside:revert-layer", ".shape-outside\\:revert-layer{shape-outside:revert-layer;}");
+  assertRule("shape-outside:unset", ".shape-outside\\:unset{shape-outside:unset;}");
+});
+
+describe("shape-margin", () => {
+  // bare number → rem (spacing scale)
+  assertRule("shape-margin:8", ".shape-margin\\:8{shape-margin:2rem;}");
+  // explicit length passthrough
+  assertRule("shape-margin:1rem", ".shape-margin\\:1rem{shape-margin:1rem;}");
+  // percentage
+  assertRule("shape-margin:10%", ".shape-margin\\:10\\%{shape-margin:10%;}");
+  // arbitrary
+  assertRule("shape-margin:[2px]", ".shape-margin\\:\\[2px\\]{shape-margin:2px;}");
+  // $var
+  assertRule("shape-margin:$m", ".shape-margin\\:\\$m{shape-margin:var(--m);}");
+  // globals
+  assertRule("shape-margin:inherit", ".shape-margin\\:inherit{shape-margin:inherit;}");
+  assertRule("shape-margin:initial", ".shape-margin\\:initial{shape-margin:initial;}");
+  assertRule("shape-margin:revert", ".shape-margin\\:revert{shape-margin:revert;}");
+  assertRule("shape-margin:revert-layer", ".shape-margin\\:revert-layer{shape-margin:revert-layer;}");
+  assertRule("shape-margin:unset", ".shape-margin\\:unset{shape-margin:unset;}");
+});
+
+describe("shape-image-threshold", () => {
+  // number passthrough (alpha cutoff 0..1)
+  assertRule("shape-image-threshold:0", ".shape-image-threshold\\:0{shape-image-threshold:0;}");
+  assertRule("shape-image-threshold:0.5", ".shape-image-threshold\\:0\\.5{shape-image-threshold:0.5;}");
+  assertRule("shape-image-threshold:1", ".shape-image-threshold\\:1{shape-image-threshold:1;}");
+  // percentage passthrough
+  assertRule("shape-image-threshold:50%", ".shape-image-threshold\\:50\\%{shape-image-threshold:50%;}");
+  // arbitrary
+  assertRule("shape-image-threshold:[0.5]", ".shape-image-threshold\\:\\[0\\.5\\]{shape-image-threshold:0.5;}");
+  // $var
+  assertRule("shape-image-threshold:$t", ".shape-image-threshold\\:\\$t{shape-image-threshold:var(--t);}");
+  // globals
+  assertRule("shape-image-threshold:inherit", ".shape-image-threshold\\:inherit{shape-image-threshold:inherit;}");
+  assertRule("shape-image-threshold:initial", ".shape-image-threshold\\:initial{shape-image-threshold:initial;}");
+  assertRule("shape-image-threshold:revert", ".shape-image-threshold\\:revert{shape-image-threshold:revert;}");
+  assertRule("shape-image-threshold:revert-layer", ".shape-image-threshold\\:revert-layer{shape-image-threshold:revert-layer;}");
+  assertRule("shape-image-threshold:unset", ".shape-image-threshold\\:unset{shape-image-threshold:unset;}");
+});

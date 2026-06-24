@@ -228,3 +228,52 @@ export function OverflowClipMarginDemo() {
     </DemoCanvas>
   );
 }
+
+export function ShapeOutsideDemo() {
+  return (
+    <DemoCanvas title="shape-outside" intro="Wraps inline content around the geometry of a floated element — a basic-shape, image, or shape-box. Basic shapes go through [ ], e.g. [circle(50%)].">
+      <DemoSection label="shape-outside:[circle(50%)]  (floated)" note="Text hugs the circular float instead of its square box.">
+        <div style={{ ...frame }}>
+          <div className="shape-outside:[circle(50%)]" style={{ float: "left", width: 96, height: 96, borderRadius: "50%", background: "#7c3aed", marginRight: 12, shapeMargin: 8 }} />
+          <p style={{ margin: 0 }}>This paragraph flows around the floated circle. With shape-outside the text follows the circle's edge rather than the bounding box, so the line lengths curve in toward the middle and back out — a magazine-style wrap.</p>
+        </div>
+      </DemoSection>
+      <DemoSection label="shape-outside:border-box" note="A shape-box keyword wraps around the float's border edge.">
+        <div style={{ ...frame }}>
+          <div className="shape-outside:border-box" style={{ float: "left", width: 80, height: 60, background: "#7c3aed", marginRight: 12 }} />
+          <p style={{ margin: 0 }}>With a shape-box keyword the wrap follows the named box edge.</p>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ShapeMarginDemo() {
+  return (
+    <DemoCanvas title="shape-margin" intro="Adds a margin around a shape-outside contour, pushing wrapped text further from the float.">
+      <DemoSection label="shape-margin:4  vs  shape-margin:16" note="A larger shape-margin opens more breathing room around the circular float.">
+        <div style={{ ...frame }}>
+          <div className="shape-outside:[circle(50%)] shape-margin:16" style={{ float: "left", width: 96, height: 96, borderRadius: "50%", background: "#7c3aed", marginRight: 8 }} />
+          <p style={{ margin: 0 }}>The wrapped text keeps a 16px gap from the circle's contour all the way around, so it never crowds the floated shape even where the curve bulges out.</p>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ShapeImageThresholdDemo() {
+  return (
+    <DemoCanvas title="shape-image-threshold" intro="When shape-outside is an image, sets the alpha cutoff (0..1 or %) above which pixels count as part of the shape.">
+      <DemoSection label="shape-image-threshold:0.5" note="Only pixels with alpha ≥ 0.5 form the wrap contour (needs an image shape-outside).">
+        <div className="shape-image-threshold:0.5" style={{ ...frame, display: "inline-block" }}>
+          alpha cutoff 0.5
+        </div>
+      </DemoSection>
+      <DemoSection label="shape-image-threshold:50%" note="A percentage form of the same cutoff.">
+        <div className="shape-image-threshold:50%" style={{ ...frame, display: "inline-block" }}>
+          alpha cutoff 50%
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

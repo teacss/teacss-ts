@@ -4727,6 +4727,92 @@
         "class": "aspect-ratio:video",
         "css": "aspect-ratio:16/9;"
       }
+    ],
+    "shape-outside": [
+      {
+        "class": "shape-outside:none",
+        "css": "shape-outside:none;"
+      },
+      {
+        "class": "shape-outside:margin-box",
+        "css": "shape-outside:margin-box;"
+      },
+      {
+        "class": "shape-outside:border-box",
+        "css": "shape-outside:border-box;"
+      },
+      {
+        "class": "shape-outside:padding-box",
+        "css": "shape-outside:padding-box;"
+      },
+      {
+        "class": "shape-outside:content-box",
+        "css": "shape-outside:content-box;"
+      },
+      {
+        "class": "shape-outside:inherit",
+        "css": "shape-outside:inherit;"
+      },
+      {
+        "class": "shape-outside:initial",
+        "css": "shape-outside:initial;"
+      },
+      {
+        "class": "shape-outside:revert",
+        "css": "shape-outside:revert;"
+      },
+      {
+        "class": "shape-outside:revert-layer",
+        "css": "shape-outside:revert-layer;"
+      },
+      {
+        "class": "shape-outside:unset",
+        "css": "shape-outside:unset;"
+      },
+      {
+        "class": "shape-outside:[circle(50%)]",
+        "css": "shape-outside:circle(50%);"
+      },
+      {
+        "class": "shape-outside:[url(mask.png)]",
+        "css": "shape-outside:url(mask.png);"
+      }
+    ],
+    "shape-margin": [
+      {
+        "class": "shape-margin:8",
+        "css": "shape-margin:2rem;"
+      },
+      {
+        "class": "shape-margin:1rem",
+        "css": "shape-margin:1rem;"
+      },
+      {
+        "class": "shape-margin:10%",
+        "css": "shape-margin:10%;"
+      },
+      {
+        "class": "shape-margin:[2px]",
+        "css": "shape-margin:2px;"
+      }
+    ],
+    "shape-image-threshold": [
+      {
+        "class": "shape-image-threshold:0",
+        "css": "shape-image-threshold:0;"
+      },
+      {
+        "class": "shape-image-threshold:0.5",
+        "css": "shape-image-threshold:0.5;"
+      },
+      {
+        "class": "shape-image-threshold:1",
+        "css": "shape-image-threshold:1;"
+      },
+      {
+        "class": "shape-image-threshold:50%",
+        "css": "shape-image-threshold:50%;"
+      }
     ]
   },
   "containment": {
@@ -4848,6 +4934,96 @@
       {
         "class": "container-name:card",
         "css": "container-name:card;"
+      }
+    ],
+    "contain-intrinsic-size": [
+      {
+        "class": "contain-intrinsic-size:none",
+        "css": "contain-intrinsic-size:none;"
+      },
+      {
+        "class": "contain-intrinsic-size:300px",
+        "css": "contain-intrinsic-size:300px;"
+      },
+      {
+        "class": "contain-intrinsic-size:300",
+        "css": "contain-intrinsic-size:300px;"
+      },
+      {
+        "class": "contain-intrinsic-size:[auto_300px]",
+        "css": "contain-intrinsic-size:auto 300px;"
+      }
+    ],
+    "contain-intrinsic-width": [
+      {
+        "class": "contain-intrinsic-width:none",
+        "css": "contain-intrinsic-width:none;"
+      },
+      {
+        "class": "contain-intrinsic-width:300px",
+        "css": "contain-intrinsic-width:300px;"
+      },
+      {
+        "class": "contain-intrinsic-width:300",
+        "css": "contain-intrinsic-width:300px;"
+      },
+      {
+        "class": "contain-intrinsic-width:[auto_300px]",
+        "css": "contain-intrinsic-width:auto 300px;"
+      }
+    ],
+    "contain-intrinsic-height": [
+      {
+        "class": "contain-intrinsic-height:none",
+        "css": "contain-intrinsic-height:none;"
+      },
+      {
+        "class": "contain-intrinsic-height:200px",
+        "css": "contain-intrinsic-height:200px;"
+      },
+      {
+        "class": "contain-intrinsic-height:200",
+        "css": "contain-intrinsic-height:200px;"
+      },
+      {
+        "class": "contain-intrinsic-height:[auto_200px]",
+        "css": "contain-intrinsic-height:auto 200px;"
+      }
+    ],
+    "contain-intrinsic-block-size": [
+      {
+        "class": "contain-intrinsic-block-size:none",
+        "css": "contain-intrinsic-block-size:none;"
+      },
+      {
+        "class": "contain-intrinsic-block-size:100px",
+        "css": "contain-intrinsic-block-size:100px;"
+      },
+      {
+        "class": "contain-intrinsic-block-size:100",
+        "css": "contain-intrinsic-block-size:100px;"
+      },
+      {
+        "class": "contain-intrinsic-block-size:[auto_100px]",
+        "css": "contain-intrinsic-block-size:auto 100px;"
+      }
+    ],
+    "contain-intrinsic-inline-size": [
+      {
+        "class": "contain-intrinsic-inline-size:none",
+        "css": "contain-intrinsic-inline-size:none;"
+      },
+      {
+        "class": "contain-intrinsic-inline-size:50px",
+        "css": "contain-intrinsic-inline-size:50px;"
+      },
+      {
+        "class": "contain-intrinsic-inline-size:50",
+        "css": "contain-intrinsic-inline-size:50px;"
+      },
+      {
+        "class": "contain-intrinsic-inline-size:[auto_50px]",
+        "css": "contain-intrinsic-inline-size:auto 50px;"
       }
     ]
   },
@@ -5500,6 +5676,16 @@
       {
         "class": "grid-row-end:[span_2]",
         "css": "grid-row-end:span 2;"
+      }
+    ],
+    "grid-template-areas": [
+      {
+        "class": "grid-template-areas:none",
+        "css": "grid-template-areas:none;"
+      },
+      {
+        "class": "grid-template-areas:$layout",
+        "css": "grid-template-areas:var(--layout);"
       }
     ]
   },
@@ -6714,6 +6900,20 @@
       {
         "class": "content:no-close-quote",
         "css": "content:no-close-quote;"
+      }
+    ],
+    "quotes": [
+      {
+        "class": "quotes:none",
+        "css": "quotes:none;"
+      },
+      {
+        "class": "quotes:auto",
+        "css": "quotes:auto;"
+      },
+      {
+        "class": "quotes:$q",
+        "css": "quotes:var(--q);"
       }
     ]
   },
