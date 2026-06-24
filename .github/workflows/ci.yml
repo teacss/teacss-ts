@@ -27,6 +27,9 @@ jobs:
       - name: Install
         run: bun install --frozen-lockfile
 
+      - name: Lint (Biome)
+        run: bun run lint:check
+
       - name: Typecheck
         run: bun run typecheck
 
