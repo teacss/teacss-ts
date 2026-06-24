@@ -1,22 +1,15 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { flexboxAlignMap, flexboxPlaceMap, gridDirectionMap, h, makeStaticRules, resolveThemeVariable } from "../helpers";
+import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Flexbox & Grid utilities, in TeaCSS colon syntax:
- * `flex-direction:row`, `justify-c:center`, `gap:4`, `grid-columns:3`, etc.
+ * Flexbox utilities, in TeaCSS colon syntax: `flex-direction:row`, `flex:1`,
+ * `flex-basis:…`, `flex-grow:…`, `flex-shrink:…`, `order:…`, `gap:4`. (Grid lives
+ * in grid.ts; box-alignment `justify-*`/`align-*`/`place-*` in alignments.ts.)
  *
  * Core value semantics only (as with sizing) — no bare-value `flex`→CSS-var convention.
  */
-
-// grid-template-columns/rows value: keywords + `<num>` repeat() sugar; track-lists via arbitrary `[…]`.
-function gridTemplateValue(v: string): string | number | undefined {
-  if (v === "none" || v === "subgrid") return v;
-  if (v === "stretch") return "minmax(0, 1fr)";
-  if (/^\d+$/.test(v)) return `repeat(${v},minmax(0,1fr))`;
-  return h.bracket.cssvar.global(v);
-}
 
 function spacingScale(theme: Theme, size: string): string | number | undefined {
   return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
@@ -74,46 +67,4 @@ export const flexbox: Rule<Theme>[] = [
     }) as never,
     { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y):<num>"] },
   ],
-
-  // ── grid templates ─────────────────────────────────────────────────────────
-  [
-    /^(grid-columns|grid-rows|grid-template-columns|grid-template-rows):(.+)$/,
-    ([, prefix, v]) => {
-      const val = gridTemplateValue(v);
-      if (val == null) return;
-      return { [prefix.includes("col") ? "grid-template-columns" : "grid-template-rows"]: val };
-    },
-    { autocomplete: ["(grid-columns|grid-rows):<num>", "(grid-columns|grid-rows):(none|subgrid|stretch)", "(grid-template-columns|grid-template-rows):<num>"] },
-  ],
-
-  // ── grid-column / grid-row ───────────────────────────────────────────────
-  [
-    /^grid-(column|row)-span:(.+)$/,
-    ([, c, s]) => {
-      if (s === "full") return { [`grid-${c}`]: "1/-1" };
-      const v = h.bracket.number(s);
-      if (v != null) return { [`grid-${c}`]: `span ${v}/span ${v}` };
-    },
-    { autocomplete: ["(grid-column|grid-row)-span:<num>", "(grid-column|grid-row)-span:full"] },
-  ],
-  [/^grid-(column|row)-(start|end):(.+)$/, ([, c, d, v]) => ({ [`grid-${c}-${d}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row)-(start|end):<num>"] }],
-  [/^grid-(column|row):(.+)$/, ([, c, v]) => ({ [`grid-${c}`]: h.bracket.cssvar.global.auto.number(v) }), { autocomplete: ["(grid-column|grid-row):<num>", "(grid-column|grid-row):auto"] }],
-
-  // ── grid-auto-flow / grid-auto-columns/rows ──────────────────────────────
-  ...makeStaticRules("grid-auto-flow", constants.gridAutoFlowValues, { valueMap: { "row-dense": "row dense", "column-dense": "column dense" } }),
-  [/^grid-auto-(columns|rows):(.+)$/, ([, c, v]) => ({ [`grid-auto-${c}`]: gridDirectionMap[v] ?? h.bracket.cssvar.global.auto.rem(v) }), { autocomplete: ["(grid-auto-columns|grid-auto-rows):<num>"] }],
-
-  // ── grid-area ────────────────────────────────────────────────────────────
-  [/^grid-area:(.+)$/, ([, v]) => ({ "grid-area": h.bracket.cssvar.global.auto(v) }), { autocomplete: ["grid-area:auto", "grid-area:[<grid-lines>]"] }],
-
-  // ── justify / align / place ──────────────────────────────────────────────
-  ...makeStaticRules("justify-content", constants.justifyContentValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules("justify-items", constants.justifyItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules("justify-self", constants.justifySelfValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules("align-content", constants.alignContentValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules("align-items", constants.alignItemsValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules("align-self", constants.alignSelfValues, { valueMap: flexboxAlignMap }),
-  ...makeStaticRules("place-content", constants.placeContentValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules("place-items", constants.placeItemsValues, { valueMap: flexboxPlaceMap }),
-  ...makeStaticRules("place-self", constants.placeSelfValues, { valueMap: flexboxPlaceMap }),
 ];

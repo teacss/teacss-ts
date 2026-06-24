@@ -4,9 +4,11 @@ import { animations } from "./animations";
 import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
 import { compositing } from "./compositing";
+import { alignments } from "./alignments";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
+import { grid } from "./grid";
 import { interactivity } from "./interactivity";
 import { layouts } from "./layouts";
 import { masking } from "./masking";
@@ -32,6 +34,8 @@ export const rules: Rule<Theme>[] = [
   compositing,
   filters,
   flexbox,
+  grid,
+  alignments,
   fonts,
   interactivity,
   layouts,
