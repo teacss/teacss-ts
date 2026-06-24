@@ -270,7 +270,7 @@ rules: [
 **命名策略:curated「最清晰好记者胜」**(逐属性挑最清晰、最可预测的那个,删另一个;不机械取最长):
 
 - **删晦涩截断、留全称**:`line-h`→`line-height:`、`lsp`→`letter-spacing:`、`fwt`→`font-weight:`、`justify-c`→`justify-content:`、`align-i`→`align-items:`、`bsp`→`border-spacing:` …
-- **清晰短名可作规范名、删较长同义名**:`vis`(visibility)、`z`(z-index)、`d`(display)、`iso`(isolation)、`mix-blend`(mix-blend-mode)、`snap-*`(scroll-snap-*)、`backface-vis`、`content-vis`、`animation-fill`/`-play`/`-timing`/`-iteration` …
+- **清晰短名可作规范名、删较长同义名**:`vis`(visibility)、`z`(z-index)、`mix-blend`(mix-blend-mode)、`snap-*`(scroll-snap-*)、`backface-vis`、`content-vis`、`animation-fill`/`-play`/`-timing`/`-iteration` …(`display` / `isolation` 等本身已够短、且无歧义短名的属性,直接用全名前缀 `display:` / `isolation:`,不在此列)
 - **取中间名**(比真实全称短、比裸名明确):`transition-timing`(← transition-timing-function)、`animation-iteration`(← animation-iteration-count)、`box-decoration`(← box-decoration-break)。
 - **颜色族统一 `-color` 后缀**(连 SVG paint):`accent-color` / `caret-color` / `fill-color` / `stroke-color`,与 `text-color:` / `bg-color:` / `fill-opacity:` 一致。
 - **font 半名规范化到真实 CSS 名**:`font-variant-numeric:`、`font-feature-settings:`。
