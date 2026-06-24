@@ -130,52 +130,52 @@ export function BgConicDemo() {
   );
 }
 
-export function GradientStopsDemo() {
+export function BgFromDemo() {
   return (
-    <DemoCanvas title="gradient-stops" intro="Color stops — from / via / to — set the colors the gradient blends through.">
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" note="Two stops: the gradient blends straight from the from color to the to color.">
+    <DemoCanvas title="bg-from" intro="The start color stop — where the gradient begins. `bg-from:<color>` sets the color (with optional `/NN` opacity); `bg-from-position:` moves where it sits.">
+      <DemoSection label="bg-from:violet-06  bg-to:pink-06" note="The from color anchors the start of the blend.">
         <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" style={swatch}>
-          from → to
+          from violet
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" note="Adding via inserts a middle stop, so the blend passes through a third color.">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
-          from → via → to
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" note="The same three-stop structure with a different palette.">
-        <div className="bg-linear-to:right bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" style={swatch}>
-          warm → cool
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right bg-from:transparent bg-to:violet-06" note="A from-transparent stop fades the gradient in from nothing.">
+      <DemoSection label="bg-from:transparent  …" note="Starting from `transparent` fades the gradient in from nothing — useful over a background.">
         <div className="bg-linear-to:right bg-from:transparent bg-to:violet-06" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
           transparent → solid
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-from:violet-06/50  …" note="A `/NN` suffix sets the stop's opacity (here 50%).">
+        <div className="bg-linear-to:right bg-from:violet-06/50 bg-to:pink-06" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+          50% opacity start
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-from-position:25%  …" note="Pushing the start stop in to 25% holds solid violet across the first quarter, then blends.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-from-position:25% bg-to:pink-06" style={swatch}>
+          from @ 25%
         </div>
       </DemoSection>
     </DemoCanvas>
   );
 }
 
-export function BgViaPositionDemo() {
+export function BgViaDemo() {
   return (
-    <DemoCanvas title="bg-via-position" intro="Moves the middle (via) color stop along the gradient axis.">
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:25% bg-to:pink-06" note="Pulls the via stop in to 25%, so the cyan band sits near the start.">
+    <DemoCanvas title="bg-via" intro="The optional middle color stop — adding `bg-via:` makes a three-color gradient. `bg-via-position:` slides it along the axis.">
+      <DemoSection label="bg-from:violet-06  bg-via:cyan-06  bg-to:pink-06" note="The via color sits in the middle, so the blend passes through a third color.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
+          from → via → to
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-via-position:25%  …" note="Pulls the via stop in to 25%, so the cyan band sits near the start.">
         <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:25% bg-to:pink-06" style={swatch}>
           via @ 25%
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:50% bg-to:pink-06" note="Centered via stop (the default position).">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:50% bg-to:pink-06" style={swatch}>
-          via @ 50%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:75% bg-to:pink-06" note="Pushes the via stop out to 75%, so the cyan band sits near the end.">
+      <DemoSection label="bg-via-position:75%  …" note="Pushes the via stop out to 75%, so the cyan band sits near the end.">
         <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-via-position:75% bg-to:pink-06" style={swatch}>
           via @ 75%
         </div>
@@ -184,48 +184,30 @@ export function BgViaPositionDemo() {
   );
 }
 
-export function BgToPositionDemo() {
+export function BgToDemo() {
   return (
-    <DemoCanvas title="bg-to-position" intro="Moves the end (to) color stop along the gradient axis.">
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:50%" note="Pulls the to stop in to 50%, so the gradient reaches solid pink by the middle and holds it across the rest.">
+    <DemoCanvas title="bg-to" intro="The end color stop — where the gradient finishes. `bg-to:<color>` sets the color; `bg-to-position:` moves where it sits.">
+      <DemoSection label="bg-from:violet-06  bg-to:pink-06" note="The to color anchors the end of the blend.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" style={swatch}>
+          to pink
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-to:transparent  …" note="Ending at `transparent` fades the gradient out to nothing.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-to:transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+          solid → transparent
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-to-position:50%  …" note="Pulling the end stop in to 50% reaches solid pink by the middle, then holds it.">
         <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:50%" style={swatch}>
           to @ 50%
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:75%" note="A later end stop spreads the blend across more of the axis.">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:75%" style={swatch}>
-          to @ 75%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:100%" note="The end stop reaches the far edge — a full-width blend.">
+      <DemoSection label="bg-to-position:100%  …" note="The end stop reaches the far edge — a full-width blend.">
         <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06 bg-to-position:100%" style={swatch}>
           to @ 100%
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function BgFromPositionDemo() {
-  return (
-    <DemoCanvas title="bg-from-position" intro="Moves the start (from) color stop along the gradient axis, holding the solid band before it.">
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-from-position:0% bg-to:pink-06" note="The start stop sits at the edge — a full-width blend (the default).">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-from-position:0% bg-to:pink-06" style={swatch}>
-          from @ 0%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-from-position:25% bg-to:pink-06" note="Pushes the start stop in to 25%, holding solid violet across the first quarter.">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-from-position:25% bg-to:pink-06" style={swatch}>
-          from @ 25%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-from-position:25% bg-to:pink-06 bg-to-position:75%" note="Combining from and to positions pushes both solid bands inward, widening the blend in the middle.">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-from-position:25% bg-to:pink-06 bg-to-position:75%" style={swatch}>
-          from 25% · to 75%
         </div>
       </DemoSection>
     </DemoCanvas>

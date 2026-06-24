@@ -1115,7 +1115,7 @@
 | `bg-conic:90` / `bg-conic-at:center` | `--T-bg-gradient-position: from 90deg` / `--T-bg-gradient-at: at center` | conic 角度前缀 `from`;位置用 `-at:` |
 | `bg-linear:oklch` / `bg-linear:longer` / `bg-linear/oklch-longer` | `--T-bg-gradient-interp: in oklch` / `in oklch longer hue` | 裸非几何 token 即插值;`/<interp>` 是几何→插值分隔;`srgb-linear`/`display-p3` 连字符保留,`[in_oklch_longer_hue]` 任意值 |
 
-### `gradient-stops` — `bg-from:` / `bg-via:` / `bg-to:`(+ `-position:`)→ 色标分量变量
+### `bg-from:` / `bg-via:` / `bg-to:` — 渐变色标(+ 位置 `bg-from-position:` / `bg-via-position:` / `bg-to-position:`)→ 色标分量变量
 
 色标按 from/via/to 写入 `--T-bg-gradient-from/via/to`(`@property` 类型化 `<color>`)与对应 `-position`,组装进 `--T-bg-gradient-stops` 链;用到 `via` 时切换到三段的 `--T-bg-gradient-via-stops` 链。
 
