@@ -85,7 +85,6 @@ export const layouts: Rule<Theme>[] = [
   ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
   ...makeStaticRules("float", constants.floatValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
   ...makeStaticRules("clear", constants.clearValues, { valueMap: { start: "inline-start", end: "inline-end" } }),
-  ...makeStaticRules("isolation", constants.isolationValues),
   ...makeStaticRules("object-fit", constants.objectFitValues),
   ...makeStaticRules("object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
   ...makeStaticRules("overflow", constants.overflowValues),

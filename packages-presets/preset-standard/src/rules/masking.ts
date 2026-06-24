@@ -1,11 +1,14 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
-import { defineProperty, h, linearMap, numberResolver, placementMap, resolveStopColor } from "../helpers";
+import * as constants from "../constants";
+import { boxMap, defineProperty, h, linearMap, makeStaticRules, numberResolver, placementMap, repeatMap, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Mask gradient image engine: edge masks (`mask-t/r/b/l/x/y-from/to`) and
- * `mask-linear/radial/conic-from/to`. Composes `--T-mask-{linear,radial,conic}`
- * into `mask-image` via the `--T-mask-*` var system.
+ * Masking utilities. Two parts, in emission order:
+ *   1. the mask gradient image engine — edge masks (`mask-t/r/b/l/x/y-from/to`) and
+ *      `mask-linear/radial/conic-from/to`, composed into `mask-image` via `--T-mask-*` vars;
+ *   2. mask static (non-gradient) properties — clip / origin / repeat / type / mode /
+ *      composite / size / position / image, plus `clip-path`.
  */
 
 const MASK_INITIAL = "linear-gradient(#fff, #fff)";
@@ -92,7 +95,8 @@ function handleMaskImage([, gradient = "", direction, val = ""]: string[], { the
 /** `mask-(radial|conic)-at:<pos>` placement value → spaced (arbitrary `[…]`, `$var`, keyword). */
 const resolvePlacement = (s: string): string => h.bracket.cssvar(s) ?? placementMap[s] ?? s.replace(/-/g, " ");
 
-export const maskGradients: Rule<Theme>[] = [
+export const masking: Rule<Theme>[] = [
+  // ── mask gradient image engine ───────────────────────────────────────────────
   // `mask-<key>` is the key; the stop value (color or position) is after `:`.
   //   color stops: mask-linear-from:<color> · mask-conic-to:<color> · mask-t-from:50% (edges)
   //   via (3-stop middle): mask-(linear|radial|conic)-via:<color> — not on edge masks
@@ -104,4 +108,27 @@ export const maskGradients: Rule<Theme>[] = [
   [/^mask-radial-at:(.+)$/, ([, s]) => ({ "--T-mask-radial-position": resolvePlacement(s) }), { autocomplete: "mask-radial-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)" }],
   [/^mask-conic-at:(.+)$/, ([, s]) => ({ "--T-mask-conic-at": resolvePlacement(s) }), { autocomplete: "mask-conic-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)" }],
   [/^mask-(linear|radial|conic)(?::(.+))?$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], undefined as unknown as string, m[2] ?? ""], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)", "mask-(linear|radial|conic):<num>"] }],
+
+  // ── mask static (non-gradient) properties ────────────────────────────────────
+  // clip-path: `none | <basic-shape> | <geometry-box> | url(…)`. `none`/`$var`/globals direct; shapes via `[…]`.
+  [/^clip-path:(.+)$/, ([, s]) => ({ "clip-path": h.bracket.cssvar.none.global(s) }), { autocomplete: ["clip-path:none", "clip-path:[]"] }],
+  ...makeStaticRules("mask-clip", constants.maskClipValues, { valueMap: { ...boxMap, none: "no-clip" } }),
+  [/^mask-clip:(.+)$/, ([, s]) => ({ "mask-clip": h.bracket.cssvar.global(s) }), { autocomplete: "mask-clip:[]" }],
+  ...makeStaticRules("mask-origin", constants.maskOriginValues, { valueMap: boxMap }),
+  [/^mask-origin:(.+)$/, ([, s]) => ({ "mask-origin": h.bracket.cssvar.global(s) }), { autocomplete: "mask-origin:[]" }],
+  ...makeStaticRules("mask-repeat", constants.maskRepeatValues, { valueMap: repeatMap }),
+  [/^mask-repeat:(.+)$/, ([, s]) => ({ "mask-repeat": h.bracket.cssvar.global(s) }), { autocomplete: "mask-repeat:[]" }],
+  ...makeStaticRules("mask-type", constants.maskTypeValues),
+  [/^mask-type:(.+)$/, ([, s]) => ({ "mask-type": h.bracket.cssvar.global(s) }), { autocomplete: "mask-type:[]" }],
+  ...makeStaticRules("mask-mode", constants.maskModeValues, { valueMap: { match: "match-source" } }),
+  [/^mask-mode:(.+)$/, ([, s]) => ({ "mask-mode": h.bracket.cssvar.global(s) }), { autocomplete: "mask-mode:[]" }],
+  ...makeStaticRules("mask-composite", constants.maskCompositeValues),
+  [/^mask-composite:(.+)$/, ([, s]) => ({ "mask-composite": h.bracket.cssvar.global(s) }), { autocomplete: "mask-composite:[]" }],
+  ...makeStaticRules("mask-size", constants.maskSizeValues, { valueMap: { full: "100%" } }),
+  [/^mask-size:(.+)$/, ([, s]) => ({ "mask-size": h.bracket.cssvar.global.rem(s) }), { autocomplete: "mask-size:[]" }],
+  ...makeStaticRules("mask-position", constants.backgroundPositionValues, { valueMap: placementMap }),
+  [/^mask-position:(.+)$/, ([, s]) => ({ "mask-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "mask-position:[]" }],
+  // mask-image: `none | <image>`; image via `[…]`, `$var`, globals.
+  ...makeStaticRules("mask-image", constants.maskImageValues),
+  [/^mask-image:(.+)$/, ([, v]) => ({ "mask-image": h.bracket.cssvar.global(v) }), { autocomplete: "mask-image:[]" }],
 ];

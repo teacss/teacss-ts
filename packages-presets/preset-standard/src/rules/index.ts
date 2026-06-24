@@ -1,17 +1,15 @@
 import type { Rule } from "@teacss/core";
 import type { Theme } from "../types";
 import { animations } from "./animations";
-import { gradients } from "./background-gradients";
 import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
-import { effects } from "./effects";
+import { compositing } from "./compositing";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
 import { interactivity } from "./interactivity";
 import { layouts } from "./layouts";
-import { maskGradients } from "./mask-gradients";
-import { masks } from "./masks";
+import { masking } from "./masking";
 import { optimization } from "./optimization";
 import { scrolling } from "./scrolling";
 import { shadows } from "./shadows";
@@ -31,15 +29,13 @@ export const rules: Rule<Theme>[] = [
   animations,
   backgrounds,
   borders,
-  effects,
+  compositing,
   filters,
   flexbox,
   fonts,
-  gradients,
   interactivity,
   layouts,
-  maskGradients,
-  masks,
+  masking,
   optimization,
   scrolling,
   shadows,
