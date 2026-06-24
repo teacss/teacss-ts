@@ -13,21 +13,21 @@ import { layouts } from "./layouts";
 import { maskGradients } from "./mask-gradients";
 import { masks } from "./masks";
 import { optimization } from "./optimization";
-import { scroll } from "./scroll";
-import { shadows } from "./shadow";
+import { scrolling } from "./scrolling";
+import { shadows } from "./shadows";
 import { sizing } from "./sizing";
-import { spacings } from "./spacings";
+import { spacing } from "./spacing";
 import { svg } from "./svg";
 import { tables } from "./tables";
 import { texts } from "./texts";
 import { transforms } from "./transforms";
 import { transitions } from "./transitions";
 import { typography } from "./typography";
-import { variableRules } from "./variable";
+import { variables } from "./variables";
 
 export const rules: Rule<Theme>[] = [
   //
-  spacings,
+  spacing,
   animations,
   backgrounds,
   borders,
@@ -41,7 +41,7 @@ export const rules: Rule<Theme>[] = [
   maskGradients,
   masks,
   optimization,
-  scroll,
+  scrolling,
   shadows,
   sizing,
   svg,
@@ -50,5 +50,5 @@ export const rules: Rule<Theme>[] = [
   transforms,
   transitions,
   typography,
-  variableRules,
+  variables,
 ].flat(1);

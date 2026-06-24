@@ -29,7 +29,7 @@ for (const axis of ["x", "y", "both", "block", "inline"]) {
   }
 }
 
-export const scroll: Rule<Theme>[] = [
+export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scroll-behavior", constants.scrollBehaviorValues),
   ...makeStaticRules("overscroll-behavior", constants.overscrollBehaviorValues),
   ...makeStaticRules("overscroll-behavior-x", constants.overscrollBehaviorValues),

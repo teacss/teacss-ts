@@ -29,4 +29,4 @@ function variableDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<The
   return { [`--${name}`]: h.bracket.cssvar(value) ?? value };
 }
 
-export const variableRules: Rule<Theme>[] = [[variableDefineRE, variableDefine]];
+export const variables: Rule<Theme>[] = [[variableDefineRE, variableDefine]];
