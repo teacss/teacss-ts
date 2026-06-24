@@ -424,3 +424,71 @@ export function TextStrokeDemo() {
     </DemoCanvas>
   );
 }
+
+export function TextJustifyDemo() {
+  return (
+    <DemoCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect.">
+      <DemoSection label="text-justify:inter-word" note="Distributes extra space between words (default for Latin text).">
+        <p className="text-align:justify text-justify:inter-word" style={{ ...frame, maxWidth: 220 }}>
+          Justified copy spreads the spaces between words to fill each line.
+        </p>
+      </DemoSection>
+      <DemoSection label="text-justify:none" note="Disables justification spacing entirely.">
+        <p className="text-align:justify text-justify:none" style={{ ...frame, maxWidth: 220 }}>
+          Justified copy spreads the spaces between words to fill each line.
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextDecorationSkipInkDemo() {
+  return (
+    <DemoCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross.">
+      <DemoSection label="text-decoration-skip-ink:auto" note="The underline lifts around descenders like g, j, p, y.">
+        <p className="decoration-line:underline text-decoration-skip-ink:auto" style={{ ...frame, fontSize: 24 }}>
+          jumping greyhounds
+        </p>
+      </DemoSection>
+      <DemoSection label="text-decoration-skip-ink:none" note="The underline runs straight through every descender.">
+        <p className="decoration-line:underline text-decoration-skip-ink:none" style={{ ...frame, fontSize: 24 }}>
+          jumping greyhounds
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextWrapModeDemo() {
+  return (
+    <DemoCanvas title="text-wrap-mode" intro="Whether lines may wrap at soft break opportunities — wrap (yes) or nowrap (no).">
+      <DemoSection label="text-wrap-mode:wrap" note="Soft wrapping enabled — text breaks onto new lines.">
+        <p className="text-wrap-mode:wrap" style={{ ...frame, maxWidth: 200 }}>
+          This sentence wraps onto multiple lines inside its box.
+        </p>
+      </DemoSection>
+      <DemoSection label="text-wrap-mode:nowrap" note="Wrapping disabled — text stays on one line and overflows.">
+        <p className="text-wrap-mode:nowrap" style={{ ...frame, maxWidth: 200, overflow: "hidden" }}>
+          This sentence stays on a single line regardless of width.
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextWrapStyleDemo() {
+  return (
+    <DemoCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few.">
+      <DemoSection label="text-wrap-style:balance" note="Evens out the length of each wrapped line (best for short headings).">
+        <p className="text-wrap-style:balance" style={{ ...frame, maxWidth: 260 }}>
+          A balanced heading that avoids a lonely last word
+        </p>
+      </DemoSection>
+      <DemoSection label="text-wrap-style:pretty" note="Tunes the last lines to avoid orphans in longer copy.">
+        <p className="text-wrap-style:pretty" style={{ ...frame, maxWidth: 260 }}>
+          A pretty-wrapped paragraph keeps its final lines from leaving a single orphan word behind.
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

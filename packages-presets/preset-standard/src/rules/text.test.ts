@@ -251,3 +251,64 @@ describe("text-emphasis (style / color / position + shorthand)", () => {
   assertRule("text-emphasis-position:over", "");
   assertRule("text-emphasis:none", "");
 });
+
+describe("text-justify", () => {
+  assertRule("text-justify:auto", ".text-justify\\:auto{text-justify:auto;}");
+  assertRule("text-justify:none", ".text-justify\\:none{text-justify:none;}");
+  assertRule("text-justify:inter-word", ".text-justify\\:inter-word{text-justify:inter-word;}");
+  assertRule("text-justify:inter-character", ".text-justify\\:inter-character{text-justify:inter-character;}");
+  // globals
+  assertRule("text-justify:inherit", ".text-justify\\:inherit{text-justify:inherit;}");
+  assertRule("text-justify:initial", ".text-justify\\:initial{text-justify:initial;}");
+  assertRule("text-justify:revert", ".text-justify\\:revert{text-justify:revert;}");
+  assertRule("text-justify:revert-layer", ".text-justify\\:revert-layer{text-justify:revert-layer;}");
+  assertRule("text-justify:unset", ".text-justify\\:unset{text-justify:unset;}");
+  // arbitrary / var
+  assertRule("text-justify:[auto]", ".text-justify\\:\\[auto\\]{text-justify:auto;}");
+  assertRule("text-justify:$x", ".text-justify\\:\\$x{text-justify:var(--x);}");
+});
+
+describe("text-decoration-skip-ink", () => {
+  assertRule("text-decoration-skip-ink:auto", ".text-decoration-skip-ink\\:auto{text-decoration-skip-ink:auto;}");
+  assertRule("text-decoration-skip-ink:none", ".text-decoration-skip-ink\\:none{text-decoration-skip-ink:none;}");
+  assertRule("text-decoration-skip-ink:all", ".text-decoration-skip-ink\\:all{text-decoration-skip-ink:all;}");
+  // globals
+  assertRule("text-decoration-skip-ink:inherit", ".text-decoration-skip-ink\\:inherit{text-decoration-skip-ink:inherit;}");
+  assertRule("text-decoration-skip-ink:initial", ".text-decoration-skip-ink\\:initial{text-decoration-skip-ink:initial;}");
+  assertRule("text-decoration-skip-ink:revert", ".text-decoration-skip-ink\\:revert{text-decoration-skip-ink:revert;}");
+  assertRule("text-decoration-skip-ink:revert-layer", ".text-decoration-skip-ink\\:revert-layer{text-decoration-skip-ink:revert-layer;}");
+  assertRule("text-decoration-skip-ink:unset", ".text-decoration-skip-ink\\:unset{text-decoration-skip-ink:unset;}");
+  // arbitrary / var
+  assertRule("text-decoration-skip-ink:[all]", ".text-decoration-skip-ink\\:\\[all\\]{text-decoration-skip-ink:all;}");
+  assertRule("text-decoration-skip-ink:$x", ".text-decoration-skip-ink\\:\\$x{text-decoration-skip-ink:var(--x);}");
+});
+
+describe("text-wrap-mode", () => {
+  assertRule("text-wrap-mode:wrap", ".text-wrap-mode\\:wrap{text-wrap-mode:wrap;}");
+  assertRule("text-wrap-mode:nowrap", ".text-wrap-mode\\:nowrap{text-wrap-mode:nowrap;}");
+  // globals
+  assertRule("text-wrap-mode:inherit", ".text-wrap-mode\\:inherit{text-wrap-mode:inherit;}");
+  assertRule("text-wrap-mode:initial", ".text-wrap-mode\\:initial{text-wrap-mode:initial;}");
+  assertRule("text-wrap-mode:revert", ".text-wrap-mode\\:revert{text-wrap-mode:revert;}");
+  assertRule("text-wrap-mode:revert-layer", ".text-wrap-mode\\:revert-layer{text-wrap-mode:revert-layer;}");
+  assertRule("text-wrap-mode:unset", ".text-wrap-mode\\:unset{text-wrap-mode:unset;}");
+  // arbitrary / var
+  assertRule("text-wrap-mode:[nowrap]", ".text-wrap-mode\\:\\[nowrap\\]{text-wrap-mode:nowrap;}");
+  assertRule("text-wrap-mode:$x", ".text-wrap-mode\\:\\$x{text-wrap-mode:var(--x);}");
+});
+
+describe("text-wrap-style", () => {
+  assertRule("text-wrap-style:auto", ".text-wrap-style\\:auto{text-wrap-style:auto;}");
+  assertRule("text-wrap-style:balance", ".text-wrap-style\\:balance{text-wrap-style:balance;}");
+  assertRule("text-wrap-style:stable", ".text-wrap-style\\:stable{text-wrap-style:stable;}");
+  assertRule("text-wrap-style:pretty", ".text-wrap-style\\:pretty{text-wrap-style:pretty;}");
+  // globals
+  assertRule("text-wrap-style:inherit", ".text-wrap-style\\:inherit{text-wrap-style:inherit;}");
+  assertRule("text-wrap-style:initial", ".text-wrap-style\\:initial{text-wrap-style:initial;}");
+  assertRule("text-wrap-style:revert", ".text-wrap-style\\:revert{text-wrap-style:revert;}");
+  assertRule("text-wrap-style:revert-layer", ".text-wrap-style\\:revert-layer{text-wrap-style:revert-layer;}");
+  assertRule("text-wrap-style:unset", ".text-wrap-style\\:unset{text-wrap-style:unset;}");
+  // arbitrary / var
+  assertRule("text-wrap-style:[pretty]", ".text-wrap-style\\:\\[pretty\\]{text-wrap-style:pretty;}");
+  assertRule("text-wrap-style:$x", ".text-wrap-style\\:\\$x{text-wrap-style:var(--x);}");
+});

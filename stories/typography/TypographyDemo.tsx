@@ -281,3 +281,101 @@ export function WritingModeDemo() {
     </DemoCanvas>
   );
 }
+
+export function LineBreakDemo() {
+  return (
+    <DemoCanvas title="line-break" intro="How strictly the UA breaks lines, mainly affecting CJK punctuation — auto | loose | normal | strict | anywhere.">
+      <DemoSection label="line-break:strict" note="Applies the strictest set of line-breaking rules.">
+        <p className="line-break:strict" style={{ ...frame, maxWidth: 200 }}>
+          約物の禁則処理を厳格に適用します。
+        </p>
+      </DemoSection>
+      <DemoSection label="line-break:anywhere" note="Allows a break between any two characters.">
+        <p className="line-break:anywhere" style={{ ...frame, maxWidth: 200 }}>
+          supercalifragilisticexpialidocious breaks anywhere
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function WhiteSpaceCollapseDemo() {
+  return (
+    <DemoCanvas title="white-space-collapse" intro="How runs of white space and line breaks collapse — the collapse longhand of white-space.">
+      <DemoSection label="white-space-collapse:collapse" note="Collapses runs of spaces and newlines into one (default).">
+        <p className="white-space-collapse:collapse" style={{ ...frame }}>
+          {"spaces    and\nnewlines   collapse"}
+        </p>
+      </DemoSection>
+      <DemoSection label="white-space-collapse:preserve" note="Preserves every space and newline as authored.">
+        <p className="white-space-collapse:preserve" style={{ ...frame }}>
+          {"spaces    and\nnewlines   preserved"}
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function HyphenateCharacterDemo() {
+  return (
+    <DemoCanvas title="hyphenate-character" intro="The glyph shown at a soft-hyphenation break. auto uses the UA default; a custom string must come through a $var (CSS string quotes are unsupported in [ ]).">
+      <DemoSection label="hyphenate-character:auto" note="Uses the locale's default hyphen glyph at break points.">
+        <p lang="en" className="hyphens:auto hyphenate-character:auto" style={{ ...frame, maxWidth: 90 }}>
+          hyphenation example
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextCombineUprightDemo() {
+  return (
+    <DemoCanvas title="text-combine-upright" intro="Combines a short run of characters into the space of one upright glyph (tate-chu-yoko) in vertical text.">
+      <DemoSection label="text-combine-upright:all" note="Packs the run into a single upright square — here inside vertical text.">
+        <p className="writing-mode:vertical-rl" style={{ ...frame, height: 140 }}>
+          令和<span className="text-combine-upright:all">25</span>年
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function HangingPunctuationDemo() {
+  return (
+    <DemoCanvas title="hanging-punctuation" intro="Lets opening/closing punctuation hang outside the text box edge for a cleaner margin.">
+      <DemoSection label="hanging-punctuation:first" note="Hangs an opening quote/bracket into the start margin.">
+        <p className="hanging-punctuation:first" style={{ ...frame, maxWidth: 220 }}>
+          “Hanging punctuation pulls the opening quote into the margin.”
+        </p>
+      </DemoSection>
+      <DemoSection label="hanging-punctuation:[first_force-end]" note="Combines first with force-end (stop pushed to the line edge).">
+        <p className="hanging-punctuation:[first_force-end]" style={{ ...frame, maxWidth: 220 }}>
+          “Both ends hang for a tidy optical margin.”
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function InitialLetterDemo() {
+  return (
+    <DemoCanvas title="initial-letter" intro="Sizes and sinks the first letter as a drop cap — a bare number sets the size (lines tall); [size_sink] also sets how far it sinks.">
+      <DemoSection label="initial-letter:3" note="A drop cap three lines tall, sunk by default.">
+        <p style={{ ...frame, maxWidth: 280 }}>
+          <span className="initial-letter:3" style={{ fontWeight: 700, paddingRight: 6 }}>
+            T
+          </span>
+          his paragraph opens with a three-line drop cap created purely with initial-letter.
+        </p>
+      </DemoSection>
+      <DemoSection label="initial-letter:[2_1]" note="A two-line cap that sinks one line.">
+        <p style={{ ...frame, maxWidth: 280 }}>
+          <span className="initial-letter:[2_1]" style={{ fontWeight: 700, paddingRight: 6 }}>
+            O
+          </span>
+          nce the size and sink are both given, the cap aligns to the first line.
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

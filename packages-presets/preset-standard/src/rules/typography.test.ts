@@ -165,3 +165,100 @@ describe("direction", () => {
   assertRule("direction:inherit", ".direction\\:inherit{direction:inherit;}");
   assertRule("direction:foo", "");
 });
+
+describe("line-break", () => {
+  assertRule("line-break:auto", ".line-break\\:auto{line-break:auto;}");
+  assertRule("line-break:loose", ".line-break\\:loose{line-break:loose;}");
+  assertRule("line-break:normal", ".line-break\\:normal{line-break:normal;}");
+  assertRule("line-break:strict", ".line-break\\:strict{line-break:strict;}");
+  assertRule("line-break:anywhere", ".line-break\\:anywhere{line-break:anywhere;}");
+  // globals
+  assertRule("line-break:inherit", ".line-break\\:inherit{line-break:inherit;}");
+  assertRule("line-break:initial", ".line-break\\:initial{line-break:initial;}");
+  assertRule("line-break:revert", ".line-break\\:revert{line-break:revert;}");
+  assertRule("line-break:revert-layer", ".line-break\\:revert-layer{line-break:revert-layer;}");
+  assertRule("line-break:unset", ".line-break\\:unset{line-break:unset;}");
+  // arbitrary / var
+  assertRule("line-break:[strict]", ".line-break\\:\\[strict\\]{line-break:strict;}");
+  assertRule("line-break:$x", ".line-break\\:\\$x{line-break:var(--x);}");
+});
+
+describe("white-space-collapse", () => {
+  assertRule("white-space-collapse:collapse", ".white-space-collapse\\:collapse{white-space-collapse:collapse;}");
+  assertRule("white-space-collapse:preserve", ".white-space-collapse\\:preserve{white-space-collapse:preserve;}");
+  assertRule("white-space-collapse:preserve-breaks", ".white-space-collapse\\:preserve-breaks{white-space-collapse:preserve-breaks;}");
+  assertRule("white-space-collapse:preserve-spaces", ".white-space-collapse\\:preserve-spaces{white-space-collapse:preserve-spaces;}");
+  assertRule("white-space-collapse:break-spaces", ".white-space-collapse\\:break-spaces{white-space-collapse:break-spaces;}");
+  // globals
+  assertRule("white-space-collapse:inherit", ".white-space-collapse\\:inherit{white-space-collapse:inherit;}");
+  assertRule("white-space-collapse:initial", ".white-space-collapse\\:initial{white-space-collapse:initial;}");
+  assertRule("white-space-collapse:revert", ".white-space-collapse\\:revert{white-space-collapse:revert;}");
+  assertRule("white-space-collapse:revert-layer", ".white-space-collapse\\:revert-layer{white-space-collapse:revert-layer;}");
+  assertRule("white-space-collapse:unset", ".white-space-collapse\\:unset{white-space-collapse:unset;}");
+  // arbitrary / var
+  assertRule("white-space-collapse:[preserve]", ".white-space-collapse\\:\\[preserve\\]{white-space-collapse:preserve;}");
+  assertRule("white-space-collapse:$x", ".white-space-collapse\\:\\$x{white-space-collapse:var(--x);}");
+});
+
+describe("hyphenate-character", () => {
+  assertRule("hyphenate-character:auto", ".hyphenate-character\\:auto{hyphenate-character:auto;}");
+  // custom hyphen glyph must come through a $var (CSS string quotes unsupported in `[…]`)
+  assertRule("hyphenate-character:$hy", ".hyphenate-character\\:\\$hy{hyphenate-character:var(--hy);}");
+  // globals
+  assertRule("hyphenate-character:inherit", ".hyphenate-character\\:inherit{hyphenate-character:inherit;}");
+  assertRule("hyphenate-character:initial", ".hyphenate-character\\:initial{hyphenate-character:initial;}");
+  assertRule("hyphenate-character:revert", ".hyphenate-character\\:revert{hyphenate-character:revert;}");
+  assertRule("hyphenate-character:revert-layer", ".hyphenate-character\\:revert-layer{hyphenate-character:revert-layer;}");
+  assertRule("hyphenate-character:unset", ".hyphenate-character\\:unset{hyphenate-character:unset;}");
+});
+
+describe("text-combine-upright", () => {
+  assertRule("text-combine-upright:none", ".text-combine-upright\\:none{text-combine-upright:none;}");
+  assertRule("text-combine-upright:all", ".text-combine-upright\\:all{text-combine-upright:all;}");
+  // `digits <n>` via arbitrary
+  assertRule("text-combine-upright:[digits_2]", ".text-combine-upright\\:\\[digits_2\\]{text-combine-upright:digits 2;}");
+  // globals
+  assertRule("text-combine-upright:inherit", ".text-combine-upright\\:inherit{text-combine-upright:inherit;}");
+  assertRule("text-combine-upright:initial", ".text-combine-upright\\:initial{text-combine-upright:initial;}");
+  assertRule("text-combine-upright:revert", ".text-combine-upright\\:revert{text-combine-upright:revert;}");
+  assertRule("text-combine-upright:revert-layer", ".text-combine-upright\\:revert-layer{text-combine-upright:revert-layer;}");
+  assertRule("text-combine-upright:unset", ".text-combine-upright\\:unset{text-combine-upright:unset;}");
+  // var
+  assertRule("text-combine-upright:$x", ".text-combine-upright\\:\\$x{text-combine-upright:var(--x);}");
+});
+
+describe("hanging-punctuation", () => {
+  assertRule("hanging-punctuation:none", ".hanging-punctuation\\:none{hanging-punctuation:none;}");
+  assertRule("hanging-punctuation:first", ".hanging-punctuation\\:first{hanging-punctuation:first;}");
+  assertRule("hanging-punctuation:last", ".hanging-punctuation\\:last{hanging-punctuation:last;}");
+  assertRule("hanging-punctuation:force-end", ".hanging-punctuation\\:force-end{hanging-punctuation:force-end;}");
+  assertRule("hanging-punctuation:allow-end", ".hanging-punctuation\\:allow-end{hanging-punctuation:allow-end;}");
+  // combination via arbitrary
+  assertRule("hanging-punctuation:[first_force-end]", ".hanging-punctuation\\:\\[first_force-end\\]{hanging-punctuation:first force-end;}");
+  // globals
+  assertRule("hanging-punctuation:inherit", ".hanging-punctuation\\:inherit{hanging-punctuation:inherit;}");
+  assertRule("hanging-punctuation:initial", ".hanging-punctuation\\:initial{hanging-punctuation:initial;}");
+  assertRule("hanging-punctuation:revert", ".hanging-punctuation\\:revert{hanging-punctuation:revert;}");
+  assertRule("hanging-punctuation:revert-layer", ".hanging-punctuation\\:revert-layer{hanging-punctuation:revert-layer;}");
+  assertRule("hanging-punctuation:unset", ".hanging-punctuation\\:unset{hanging-punctuation:unset;}");
+  // var
+  assertRule("hanging-punctuation:$x", ".hanging-punctuation\\:\\$x{hanging-punctuation:var(--x);}");
+});
+
+describe("initial-letter", () => {
+  assertRule("initial-letter:normal", ".initial-letter\\:normal{initial-letter:normal;}");
+  // bare number (size)
+  assertRule("initial-letter:1", ".initial-letter\\:1{initial-letter:1;}");
+  assertRule("initial-letter:2", ".initial-letter\\:2{initial-letter:2;}");
+  assertRule("initial-letter:3", ".initial-letter\\:3{initial-letter:3;}");
+  // size + sink via arbitrary
+  assertRule("initial-letter:[2_1]", ".initial-letter\\:\\[2_1\\]{initial-letter:2 1;}");
+  // var
+  assertRule("initial-letter:$x", ".initial-letter\\:\\$x{initial-letter:var(--x);}");
+  // globals
+  assertRule("initial-letter:inherit", ".initial-letter\\:inherit{initial-letter:inherit;}");
+  assertRule("initial-letter:initial", ".initial-letter\\:initial{initial-letter:initial;}");
+  assertRule("initial-letter:revert", ".initial-letter\\:revert{initial-letter:revert;}");
+  assertRule("initial-letter:revert-layer", ".initial-letter\\:revert-layer{initial-letter:revert-layer;}");
+  assertRule("initial-letter:unset", ".initial-letter\\:unset{initial-letter:unset;}");
+});

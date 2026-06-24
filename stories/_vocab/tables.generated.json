@@ -6022,6 +6022,48 @@
         "css": "white-space:break-spaces;"
       }
     ],
+    "white-space-collapse": [
+      {
+        "class": "white-space-collapse:collapse",
+        "css": "white-space-collapse:collapse;"
+      },
+      {
+        "class": "white-space-collapse:preserve",
+        "css": "white-space-collapse:preserve;"
+      },
+      {
+        "class": "white-space-collapse:preserve-breaks",
+        "css": "white-space-collapse:preserve-breaks;"
+      },
+      {
+        "class": "white-space-collapse:preserve-spaces",
+        "css": "white-space-collapse:preserve-spaces;"
+      },
+      {
+        "class": "white-space-collapse:break-spaces",
+        "css": "white-space-collapse:break-spaces;"
+      },
+      {
+        "class": "white-space-collapse:inherit",
+        "css": "white-space-collapse:inherit;"
+      },
+      {
+        "class": "white-space-collapse:initial",
+        "css": "white-space-collapse:initial;"
+      },
+      {
+        "class": "white-space-collapse:revert",
+        "css": "white-space-collapse:revert;"
+      },
+      {
+        "class": "white-space-collapse:revert-layer",
+        "css": "white-space-collapse:revert-layer;"
+      },
+      {
+        "class": "white-space-collapse:unset",
+        "css": "white-space-collapse:unset;"
+      }
+    ],
     "word-break": [
       {
         "class": "word-break:normal",
@@ -6050,6 +6092,48 @@
       {
         "class": "word-break:keep",
         "css": "word-break:keep-all;"
+      }
+    ],
+    "line-break": [
+      {
+        "class": "line-break:auto",
+        "css": "line-break:auto;"
+      },
+      {
+        "class": "line-break:loose",
+        "css": "line-break:loose;"
+      },
+      {
+        "class": "line-break:normal",
+        "css": "line-break:normal;"
+      },
+      {
+        "class": "line-break:strict",
+        "css": "line-break:strict;"
+      },
+      {
+        "class": "line-break:anywhere",
+        "css": "line-break:anywhere;"
+      },
+      {
+        "class": "line-break:inherit",
+        "css": "line-break:inherit;"
+      },
+      {
+        "class": "line-break:initial",
+        "css": "line-break:initial;"
+      },
+      {
+        "class": "line-break:revert",
+        "css": "line-break:revert;"
+      },
+      {
+        "class": "line-break:revert-layer",
+        "css": "line-break:revert-layer;"
+      },
+      {
+        "class": "line-break:unset",
+        "css": "line-break:unset;"
       }
     ],
     "overflow-wrap": [
@@ -6082,6 +6166,16 @@
       {
         "class": "hyphens:auto",
         "css": "hyphens:auto;"
+      }
+    ],
+    "hyphenate-character": [
+      {
+        "class": "hyphenate-character:auto",
+        "css": "hyphenate-character:auto;"
+      },
+      {
+        "class": "hyphenate-character:$hy",
+        "css": "hyphenate-character:var(--hy);"
       }
     ],
     "tab-size": [
@@ -6274,6 +6368,28 @@
         "css": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
       }
     ],
+    "initial-letter": [
+      {
+        "class": "initial-letter:normal",
+        "css": "initial-letter:normal;"
+      },
+      {
+        "class": "initial-letter:1",
+        "css": "initial-letter:1;"
+      },
+      {
+        "class": "initial-letter:2",
+        "css": "initial-letter:2;"
+      },
+      {
+        "class": "initial-letter:3",
+        "css": "initial-letter:3;"
+      },
+      {
+        "class": "initial-letter:[2_1]",
+        "css": "initial-letter:2 1;"
+      }
+    ],
     "vertical-align": [
       {
         "class": "vertical-align:baseline",
@@ -6362,6 +6478,82 @@
       {
         "class": "writing-mode:normal",
         "css": "writing-mode:horizontal-tb;"
+      }
+    ],
+    "text-combine-upright": [
+      {
+        "class": "text-combine-upright:none",
+        "css": "text-combine-upright:none;"
+      },
+      {
+        "class": "text-combine-upright:all",
+        "css": "text-combine-upright:all;"
+      },
+      {
+        "class": "text-combine-upright:inherit",
+        "css": "text-combine-upright:inherit;"
+      },
+      {
+        "class": "text-combine-upright:initial",
+        "css": "text-combine-upright:initial;"
+      },
+      {
+        "class": "text-combine-upright:revert",
+        "css": "text-combine-upright:revert;"
+      },
+      {
+        "class": "text-combine-upright:revert-layer",
+        "css": "text-combine-upright:revert-layer;"
+      },
+      {
+        "class": "text-combine-upright:unset",
+        "css": "text-combine-upright:unset;"
+      }
+    ],
+    "hanging-punctuation": [
+      {
+        "class": "hanging-punctuation:none",
+        "css": "hanging-punctuation:none;"
+      },
+      {
+        "class": "hanging-punctuation:first",
+        "css": "hanging-punctuation:first;"
+      },
+      {
+        "class": "hanging-punctuation:last",
+        "css": "hanging-punctuation:last;"
+      },
+      {
+        "class": "hanging-punctuation:force-end",
+        "css": "hanging-punctuation:force-end;"
+      },
+      {
+        "class": "hanging-punctuation:allow-end",
+        "css": "hanging-punctuation:allow-end;"
+      },
+      {
+        "class": "hanging-punctuation:inherit",
+        "css": "hanging-punctuation:inherit;"
+      },
+      {
+        "class": "hanging-punctuation:initial",
+        "css": "hanging-punctuation:initial;"
+      },
+      {
+        "class": "hanging-punctuation:revert",
+        "css": "hanging-punctuation:revert;"
+      },
+      {
+        "class": "hanging-punctuation:revert-layer",
+        "css": "hanging-punctuation:revert-layer;"
+      },
+      {
+        "class": "hanging-punctuation:unset",
+        "css": "hanging-punctuation:unset;"
+      },
+      {
+        "class": "hanging-punctuation:[first_force-end]",
+        "css": "hanging-punctuation:first force-end;"
       }
     ]
   },
@@ -6612,6 +6804,74 @@
         "css": "text-wrap:stable;"
       }
     ],
+    "text-wrap-mode": [
+      {
+        "class": "text-wrap-mode:wrap",
+        "css": "text-wrap-mode:wrap;"
+      },
+      {
+        "class": "text-wrap-mode:nowrap",
+        "css": "text-wrap-mode:nowrap;"
+      },
+      {
+        "class": "text-wrap-mode:inherit",
+        "css": "text-wrap-mode:inherit;"
+      },
+      {
+        "class": "text-wrap-mode:initial",
+        "css": "text-wrap-mode:initial;"
+      },
+      {
+        "class": "text-wrap-mode:revert",
+        "css": "text-wrap-mode:revert;"
+      },
+      {
+        "class": "text-wrap-mode:revert-layer",
+        "css": "text-wrap-mode:revert-layer;"
+      },
+      {
+        "class": "text-wrap-mode:unset",
+        "css": "text-wrap-mode:unset;"
+      }
+    ],
+    "text-wrap-style": [
+      {
+        "class": "text-wrap-style:auto",
+        "css": "text-wrap-style:auto;"
+      },
+      {
+        "class": "text-wrap-style:balance",
+        "css": "text-wrap-style:balance;"
+      },
+      {
+        "class": "text-wrap-style:stable",
+        "css": "text-wrap-style:stable;"
+      },
+      {
+        "class": "text-wrap-style:pretty",
+        "css": "text-wrap-style:pretty;"
+      },
+      {
+        "class": "text-wrap-style:inherit",
+        "css": "text-wrap-style:inherit;"
+      },
+      {
+        "class": "text-wrap-style:initial",
+        "css": "text-wrap-style:initial;"
+      },
+      {
+        "class": "text-wrap-style:revert",
+        "css": "text-wrap-style:revert;"
+      },
+      {
+        "class": "text-wrap-style:revert-layer",
+        "css": "text-wrap-style:revert-layer;"
+      },
+      {
+        "class": "text-wrap-style:unset",
+        "css": "text-wrap-style:unset;"
+      }
+    ],
     "text-orientation": [
       {
         "class": "text-orientation:mixed",
@@ -6696,6 +6956,44 @@
       {
         "class": "text-align-last:unset",
         "css": "text-align-last:unset;"
+      }
+    ],
+    "text-justify": [
+      {
+        "class": "text-justify:auto",
+        "css": "text-justify:auto;"
+      },
+      {
+        "class": "text-justify:none",
+        "css": "text-justify:none;"
+      },
+      {
+        "class": "text-justify:inter-word",
+        "css": "text-justify:inter-word;"
+      },
+      {
+        "class": "text-justify:inter-character",
+        "css": "text-justify:inter-character;"
+      },
+      {
+        "class": "text-justify:inherit",
+        "css": "text-justify:inherit;"
+      },
+      {
+        "class": "text-justify:initial",
+        "css": "text-justify:initial;"
+      },
+      {
+        "class": "text-justify:revert",
+        "css": "text-justify:revert;"
+      },
+      {
+        "class": "text-justify:revert-layer",
+        "css": "text-justify:revert-layer;"
+      },
+      {
+        "class": "text-justify:unset",
+        "css": "text-justify:unset;"
       }
     ],
     "text-color": [
@@ -9794,6 +10092,40 @@
       {
         "class": "underline-offset:auto",
         "css": "text-underline-offset:auto;"
+      }
+    ],
+    "text-decoration-skip-ink": [
+      {
+        "class": "text-decoration-skip-ink:auto",
+        "css": "text-decoration-skip-ink:auto;"
+      },
+      {
+        "class": "text-decoration-skip-ink:none",
+        "css": "text-decoration-skip-ink:none;"
+      },
+      {
+        "class": "text-decoration-skip-ink:all",
+        "css": "text-decoration-skip-ink:all;"
+      },
+      {
+        "class": "text-decoration-skip-ink:inherit",
+        "css": "text-decoration-skip-ink:inherit;"
+      },
+      {
+        "class": "text-decoration-skip-ink:initial",
+        "css": "text-decoration-skip-ink:initial;"
+      },
+      {
+        "class": "text-decoration-skip-ink:revert",
+        "css": "text-decoration-skip-ink:revert;"
+      },
+      {
+        "class": "text-decoration-skip-ink:revert-layer",
+        "css": "text-decoration-skip-ink:revert-layer;"
+      },
+      {
+        "class": "text-decoration-skip-ink:unset",
+        "css": "text-decoration-skip-ink:unset;"
       }
     ],
     "text-emphasis-style": [
