@@ -1,19 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import {
-  BoxShadowDemo,
-  InsetRingColorDemo,
-  InsetRingWidthDemo,
-  InsetShadowColorDemo,
-  InsetShadowDemo,
-  RingColorDemo,
-  RingOffsetColorDemo,
-  RingOffsetDemo,
-  RingWidthDemo,
-  ShadowColorDemo,
-  TextShadowColorDemo,
-  TextShadowDemo,
-} from "./ShadowDemo";
+import { BoxShadowDemo, InsetRingColorDemo, InsetRingWidthDemo, InsetShadowColorDemo, InsetShadowDemo, RingColorDemo, RingOffsetColorDemo, RingOffsetDemo, RingWidthDemo, ShadowColorDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
 
 const meta = {
   title: "rules/shadows",

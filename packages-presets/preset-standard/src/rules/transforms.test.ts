@@ -108,10 +108,7 @@ describe("translate", () => {
   assertRule("translate-x:$x", `.translate-x\\:\\$x{--T-translate-x:var(--x);translate:${TR};}`);
   assertRule("translate:[10px]", `.translate\\:\\[10px\\]{--T-translate-x:10px;--T-translate-y:10px;translate:${TR};}`);
   // the whole point: x and y compose instead of overwriting each other.
-  assertRule(
-    ["translate-x:4", "translate-y:8"],
-    `.translate-x\\:4{--T-translate-x:calc(var(--spacing) * 4);translate:${TR};}.translate-y\\:8{--T-translate-y:calc(var(--spacing) * 8);translate:${TR};}`,
-  );
+  assertRule(["translate-x:4", "translate-y:8"], `.translate-x\\:4{--T-translate-x:calc(var(--spacing) * 4);translate:${TR};}.translate-y\\:8{--T-translate-y:calc(var(--spacing) * 8);translate:${TR};}`);
   // `none` is single-valued (not composed); unknown bare value → nothing.
   assertRule("translate:none", ".translate\\:none{translate:none;}");
   assertRule("translate:foo", "");
@@ -134,10 +131,7 @@ describe("rotate", () => {
   // a global keyword on an axis rotation applies to the composed `transform` property.
   assertRule("rotate-x:inherit", ".rotate-x\\:inherit{transform:inherit;}");
   // the fix: rotate-x and rotate-y compose instead of overwriting each other.
-  assertRule(
-    ["rotate-x:45", "rotate-y:30"],
-    `.rotate-x\\:45{--T-rotate-x:rotateX(45deg);transform:${TF};}.rotate-y\\:30{--T-rotate-y:rotateY(30deg);transform:${TF};}`,
-  );
+  assertRule(["rotate-x:45", "rotate-y:30"], `.rotate-x\\:45{--T-rotate-x:rotateX(45deg);transform:${TF};}.rotate-y\\:30{--T-rotate-y:rotateY(30deg);transform:${TF};}`);
 });
 
 describe("scale", () => {
@@ -153,10 +147,7 @@ describe("scale", () => {
   assertRule("scale-x:[1.25]", `.scale-x\\:\\[1\\.25\\]{--T-scale-x:1.25;scale:${SC};}`);
   assertRule("scale:$x", `.scale\\:\\$x{--T-scale-x:var(--x);--T-scale-y:var(--x);scale:${SC};}`);
   // the whole point: x and y compose instead of overwriting each other.
-  assertRule(
-    ["scale-x:50", "scale-y:75"],
-    `.scale-x\\:50{--T-scale-x:50%;scale:${SC};}.scale-y\\:75{--T-scale-y:75%;scale:${SC};}`,
-  );
+  assertRule(["scale-x:50", "scale-y:75"], `.scale-x\\:50{--T-scale-x:50%;scale:${SC};}.scale-y\\:75{--T-scale-y:75%;scale:${SC};}`);
   // `none` and global keywords are single-valued (not composed); axis is ignored for globals.
   assertRule("scale:none", ".scale\\:none{scale:none;}");
   assertRule("scale:inherit", ".scale\\:inherit{scale:inherit;}");
@@ -175,10 +166,7 @@ describe("skew", () => {
   assertRule("skew-x:-6", `.skew-x\\:-6{--T-skew-x:skewX(-6deg);transform:${TF};}`);
   assertRule("skew-x:[0.5turn]", `.skew-x\\:\\[0\\.5turn\\]{--T-skew-x:skewX(0.5turn);transform:${TF};}`);
   // rotate axis + skew compose (shared chain) instead of overwriting.
-  assertRule(
-    ["rotate-z:90", "skew-x:6"],
-    `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`,
-  );
+  assertRule(["rotate-z:90", "skew-x:6"], `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`);
 });
 
 describe("transform-box", () => {

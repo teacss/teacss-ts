@@ -34,7 +34,10 @@ export const animations: Rule<Theme>[] = [
       const a = theme.animation;
       // bracket list → every item must be a bare theme keyframe name; otherwise nothing (use `animation:`).
       if (v[0] === "[" && v.endsWith("]")) {
-        const names = v.slice(1, -1).split(",").map((s) => s.trim());
+        const names = v
+          .slice(1, -1)
+          .split(",")
+          .map((s) => s.trim());
         if (names.length === 0 || !names.every((n) => THEME_NAME_RE.test(n) && a?.keyframes?.[n] != null)) return;
         const resolved = names.map((n) => resolveAnimation(a, n)!);
         const extra = Object.assign({}, ...resolved.map((r) => r.extra ?? {}));

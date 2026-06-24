@@ -129,7 +129,10 @@ describe("ring-offset (width) / ring-offset-color", () => {
 
 describe("box-shadow composition — layers stack, no overwrite", () => {
   // shadow + inset-shadow + ring each write a distinct var; all compose into one box-shadow
-  assertRule(["box-shadow:2x", "ring-width:2", "inset-shadow:1x"], `.box-shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.inset-shadow\\:1x{--T-inset-shadow:var(--inset-shadow-1x);${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
+  assertRule(
+    ["box-shadow:2x", "ring-width:2", "inset-shadow:1x"],
+    `.box-shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.inset-shadow\\:1x{--T-inset-shadow:var(--inset-shadow-1x);${BOX}}.ring-width\\:2{--T-ring-shadow:${OFFSET}, 0 0 0 calc(2px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`,
+  );
 });
 
 describe("shadow/ring color vars are @property inherits:false (no bleed to children)", () => {

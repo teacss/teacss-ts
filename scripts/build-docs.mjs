@@ -71,7 +71,7 @@ watch(child.stdout, process.stdout);
 watch(child.stderr, process.stderr);
 
 // If the build exits on its own, trust the artifact for the status.
-child.on("exit", (code) => finish(complete() ? 0 : code ?? 1));
+child.on("exit", (code) => finish(complete() ? 0 : (code ?? 1)));
 child.on("error", () => finish(1));
 
 // Absolute safety net: never hang forever if the success line never appears.

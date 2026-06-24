@@ -1,7 +1,7 @@
 import { describe, it } from "bun:test";
 import { escapeSelector } from "@teacss/core";
-import { PseudoClasses, PseudoClassesColon, PseudoClassesMulti, PseudoClassFunctions } from "../helpers";
 import { tester } from "../../tests/testers";
+import { PseudoClasses, PseudoClassesColon, PseudoClassesMulti, PseudoClassFunctions } from "../helpers";
 
 const utility = "cursor:pointer";
 const declaration = "{cursor:pointer;}";

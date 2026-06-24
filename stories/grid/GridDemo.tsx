@@ -86,7 +86,9 @@ export function GridAreaDemo() {
     <DemoCanvas title="grid-area" intro="Places an item by its row/column start and end lines.">
       <DemoSection label="grid-area:[1/1/2/3]" note="The first item spans both columns of the top row.">
         <div className="grid grid-columns:2 gap:2" style={frame}>
-          <span className="grid-area:[1/1/2/3]" style={box}>area</span>
+          <span className="grid-area:[1/1/2/3]" style={box}>
+            area
+          </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
         </div>
@@ -100,7 +102,9 @@ export function GridColumnDemo() {
     <DemoCanvas title="grid-column" intro="Sets which column lines an item spans.">
       <DemoSection label="grid-column:[1/3]" note="The first item stretches from column line 1 to 3.">
         <div className="grid grid-columns:2 gap:2" style={frame}>
-          <span className="grid-column:[1/3]" style={box}>1 / 3</span>
+          <span className="grid-column:[1/3]" style={box}>
+            1 / 3
+          </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
         </div>
@@ -114,7 +118,9 @@ export function GridRowDemo() {
     <DemoCanvas title="grid-row" intro="Sets which row lines an item spans.">
       <DemoSection label="grid-row:[1/3]" note="The first item stretches down from row line 1 to 3.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2" style={frame}>
-          <span className="grid-row:[1/3]" style={{ ...box, height: "100%" }}>1 / 3</span>
+          <span className="grid-row:[1/3]" style={{ ...box, height: "100%" }}>
+            1 / 3
+          </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
         </div>
@@ -128,7 +134,9 @@ export function GridColumnSpanDemo() {
     <DemoCanvas title="grid-column-span" intro="Spans an item across a number of column tracks.">
       <DemoSection label="grid-column-span:2" note="The first item spans two columns.">
         <div className="grid grid-columns:3 gap:2" style={frame}>
-          <span className="grid-column-span:2" style={box}>span 2</span>
+          <span className="grid-column-span:2" style={box}>
+            span 2
+          </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
           <span style={box}>d</span>
@@ -143,7 +151,9 @@ export function GridRowSpanDemo() {
     <DemoCanvas title="grid-row-span" intro="Spans an item across a number of row tracks.">
       <DemoSection label="grid-row-span:2" note="The first item spans two rows.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2" style={frame}>
-          <span className="grid-row-span:2" style={{ ...box, height: "100%" }}>span 2</span>
+          <span className="grid-row-span:2" style={{ ...box, height: "100%" }}>
+            span 2
+          </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
         </div>

@@ -159,7 +159,6 @@ describe("overflow-wrap (full name only — no abbrev)", () => {
   assertRule("wrap:normal", "");
 });
 
-
 describe("direction", () => {
   assertRule("direction:ltr", ".direction\\:ltr{direction:ltr;}");
   assertRule("direction:rtl", ".direction\\:rtl{direction:rtl;}");

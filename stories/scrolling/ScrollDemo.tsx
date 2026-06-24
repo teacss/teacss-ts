@@ -12,7 +12,9 @@ export function ScrollSnapTypeDemo() {
       <DemoSection label="snap-type:x-mandatory + snap-align:start" note="Horizontal scroller that snaps each card's start edge to the viewport. Scroll sideways.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="snap-align:start" style={card}>{t}</div>
+            <div key={t} className="snap-align:start" style={card}>
+              {t}
+            </div>
           ))}
         </div>
       </DemoSection>
@@ -26,7 +28,9 @@ export function ScrollSnapAlignDemo() {
       <DemoSection label="snap-align:center" note="Same snap container, but each card centers itself in the viewport when scrolling stops.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["a", "b", "c", "d", "e"].map((t) => (
-            <div key={t} className="snap-align:center" style={card}>{t}</div>
+            <div key={t} className="snap-align:center" style={card}>
+              {t}
+            </div>
           ))}
         </div>
       </DemoSection>
@@ -40,7 +44,9 @@ export function ScrollPaddingDemo() {
       <DemoSection label="scroll-p:8 (scroll-padding on the container)" note="Reserves padding inside the snap viewport so snapped cards stop short of the edge.">
         <div className="snap-type:x-mandatory scroll-p:8" style={scroller}>
           {["1", "2", "3", "4", "5"].map((t) => (
-            <div key={t} className="snap-align:start" style={card}>{t}</div>
+            <div key={t} className="snap-align:start" style={card}>
+              {t}
+            </div>
           ))}
         </div>
       </DemoSection>
@@ -54,7 +60,9 @@ export function ScrollMarginDemo() {
       <DemoSection label="scroll-ml:8 (scroll-margin on a snap child)" note="Adds margin to a child's snap area so it snaps with an offset from the container start.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["w", "x", "y", "z"].map((t, i) => (
-            <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8" : "snap-align:start"} style={card}>{t}</div>
+            <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8" : "snap-align:start"} style={card}>
+              {t}
+            </div>
           ))}
         </div>
       </DemoSection>
@@ -67,7 +75,9 @@ export function ScrollBehaviorDemo() {
     <DemoCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping.">
       <DemoSection label="scroll-behavior:smooth" note="Anchor jumps inside this box animate smoothly instead of snapping instantly.">
         <div className="scroll-behavior:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
-          <a href="#scroll-bottom" style={{ color: "#7c3aed" }}>jump to bottom ↓</a>
+          <a href="#scroll-bottom" style={{ color: "#7c3aed" }}>
+            jump to bottom ↓
+          </a>
           <div style={{ height: 220 }} />
           <div id="scroll-bottom">↑ smoothly scrolled here</div>
         </div>
@@ -140,7 +150,9 @@ export function ScrollSnapStopDemo() {
       <DemoSection label="snap-stop:always" note="With snap-stop:always a fast fling can't skip a snap point — scrolling stops at each one.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="snap-align:start snap-stop:always" style={card}>{t}</div>
+            <div key={t} className="snap-align:start snap-stop:always" style={card}>
+              {t}
+            </div>
           ))}
         </div>
       </DemoSection>
@@ -164,7 +176,9 @@ export function ViewTimelineAxisDemo() {
   return (
     <DemoCanvas title="view-timeline-axis" intro="Picks which scroll axis a named view-timeline tracks as the element enters the viewport.">
       <DemoSection label="view-timeline-axis:block" note="Sets the axis (block = vertical) for a view-timeline on this element. No static visual change.">
-        <div className="view-timeline-axis:block" style={box}>view-timeline tracks the block axis</div>
+        <div className="view-timeline-axis:block" style={box}>
+          view-timeline tracks the block axis
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -198,7 +212,9 @@ export function ViewTimelineNameDemo() {
   return (
     <DemoCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport.">
       <DemoSection label="view-timeline-name:--reveal" note="Declares a named view-timeline (--reveal) animations can reference. No static visual change.">
-        <div className="view-timeline-name:--reveal" style={box}>names a --reveal view-timeline</div>
+        <div className="view-timeline-name:--reveal" style={box}>
+          names a --reveal view-timeline
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -208,7 +224,9 @@ export function ViewTimelineDemo() {
   return (
     <DemoCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once.">
       <DemoSection label="view-timeline:[--reveal_block]" note="Shorthand: names the --reveal view-timeline and sets its block axis together. No static visual change.">
-        <div className="view-timeline:[--reveal_block]" style={box}>view-timeline shorthand</div>
+        <div className="view-timeline:[--reveal_block]" style={box}>
+          view-timeline shorthand
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -218,7 +236,9 @@ export function ViewTimelineInsetDemo() {
   return (
     <DemoCanvas title="view-timeline-inset" intro="Insets the view-timeline's scrollport so the element's range starts/ends short of the edges.">
       <DemoSection label="view-timeline-inset:[10%]" note="Insets the view-timeline's active range by 10% from each edge. No static visual change.">
-        <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>view-timeline inset by 10%</div>
+        <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>
+          view-timeline inset by 10%
+        </div>
       </DemoSection>
     </DemoCanvas>
   );

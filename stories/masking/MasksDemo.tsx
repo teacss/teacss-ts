@@ -51,10 +51,7 @@ export function MaskModeDemo() {
 export function MaskCompositeDemo() {
   return (
     <DemoCanvas title="mask-composite" intro="Controls how stacked mask layers combine.">
-      <DemoSection
-        label="mask-composite:exclude mask-image:[radial-gradient(circle,black_50%,transparent_55%)] mask-image:[linear-gradient(black,black)]"
-        note="Composite controls how stacked mask layers combine (here, exclude punches a hole)."
-      >
+      <DemoSection label="mask-composite:exclude mask-image:[radial-gradient(circle,black_50%,transparent_55%)] mask-image:[linear-gradient(black,black)]" note="Composite controls how stacked mask layers combine (here, exclude punches a hole).">
         <div className="mask-composite:exclude mask-image:[radial-gradient(circle,black_50%,transparent_55%)]" style={filled} />
       </DemoSection>
     </DemoCanvas>

@@ -1,18 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
 import { MaskConicAtDemo, MaskGradientDemo, MaskRadialAtDemo, MaskStopsDemo } from "./MaskGradientsDemo";
-import {
-  ClipPathDemo,
-  MaskClipDemo,
-  MaskCompositeDemo,
-  MaskImageDemo,
-  MaskModeDemo,
-  MaskOriginDemo,
-  MaskPositionDemo,
-  MaskRepeatDemo,
-  MaskSizeDemo,
-  MaskTypeDemo,
-} from "./MasksDemo";
+import { ClipPathDemo, MaskClipDemo, MaskCompositeDemo, MaskImageDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskRepeatDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
 
 const meta = {
   title: "rules/masking",

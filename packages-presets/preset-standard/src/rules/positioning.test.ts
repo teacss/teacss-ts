@@ -104,7 +104,6 @@ describe("v00.02 layouts 规范名(留短/中间名)", () => {
   assertRule("z:[5]", ".z\\:\\[5\\]{z-index:5;}");
 });
 
-
 describe("box-decoration-break", () => {
   // neither the full CSS name `box-decoration-break:` nor the old `box:` shorthand
   // is a prefix — only `box-decoration:` is (see the v00.02 block). Both removed

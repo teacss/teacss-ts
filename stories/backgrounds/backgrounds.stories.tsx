@@ -1,25 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import {
-  BgConicAtDemo,
-  BgFromPositionDemo,
-  BgLinearToDemo,
-  BgRadialAtDemo,
-  BgToPositionDemo,
-  BgViaPositionDemo,
-  GradientDemo,
-  GradientStopsDemo,
-} from "./BackgroundGradientsDemo";
-import {
-  BackgroundAttachmentDemo,
-  BackgroundClipDemo,
-  BackgroundColorDemo,
-  BackgroundImageDemo,
-  BackgroundOriginDemo,
-  BackgroundPositionDemo,
-  BackgroundRepeatDemo,
-  BackgroundSizeDemo,
-} from "./BackgroundsDemo";
+import { BgConicAtDemo, BgFromPositionDemo, BgLinearToDemo, BgRadialAtDemo, BgToPositionDemo, BgViaPositionDemo, GradientDemo, GradientStopsDemo } from "./BackgroundGradientsDemo";
+import { BackgroundAttachmentDemo, BackgroundClipDemo, BackgroundColorDemo, BackgroundImageDemo, BackgroundOriginDemo, BackgroundPositionDemo, BackgroundRepeatDemo, BackgroundSizeDemo } from "./BackgroundsDemo";
 
 const meta = {
   title: "rules/backgrounds",

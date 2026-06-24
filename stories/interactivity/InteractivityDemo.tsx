@@ -10,11 +10,21 @@ export function CursorDemo() {
     <DemoCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
       <DemoSection label="cursor:pointer" note="Hover each chip to see its cursor: pointer, grab, not-allowed, wait, zoom-in.">
         <div style={{ ...frame, display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <span className="cursor:pointer" style={chip}>pointer</span>
-          <span className="cursor:grab" style={chip}>grab</span>
-          <span className="cursor:not-allowed" style={chip}>not-allowed</span>
-          <span className="cursor:wait" style={chip}>wait</span>
-          <span className="cursor:zoom-in" style={chip}>zoom-in</span>
+          <span className="cursor:pointer" style={chip}>
+            pointer
+          </span>
+          <span className="cursor:grab" style={chip}>
+            grab
+          </span>
+          <span className="cursor:not-allowed" style={chip}>
+            not-allowed
+          </span>
+          <span className="cursor:wait" style={chip}>
+            wait
+          </span>
+          <span className="cursor:zoom-in" style={chip}>
+            zoom-in
+          </span>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -63,7 +73,9 @@ export function UserSelectDemo() {
   return (
     <DemoCanvas title="user-select" intro="Controls whether text can be selected with the mouse or keyboard.">
       <DemoSection label="user-select:none" note="Text cannot be selected with the mouse.">
-        <p className="user-select:none" style={{ ...frame, margin: 0 }}>try to select this text — you can't</p>
+        <p className="user-select:none" style={{ ...frame, margin: 0 }}>
+          try to select this text — you can't
+        </p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -73,12 +85,7 @@ export function PointerEventsDemo() {
   return (
     <DemoCanvas title="pointer-events" intro="Controls whether an element responds to mouse and pointer input.">
       <DemoSection label="pointer-events:none" note="The element ignores all mouse events — hover and clicks pass through.">
-        <button
-          type="button"
-          className="pointer-events:none"
-          onClick={() => alert("never fires")}
-          style={{ ...frame, opacity: 0.6, cursor: "default" }}
-        >
+        <button type="button" className="pointer-events:none" onClick={() => alert("never fires")} style={{ ...frame, opacity: 0.6, cursor: "default" }}>
           un-clickable button
         </button>
       </DemoSection>
@@ -117,7 +124,9 @@ export function TouchActionDemo() {
   return (
     <DemoCanvas title="touch-action" intro="Declares which touch gestures the browser may handle on the element.">
       <DemoSection label="touch-action:none" note="Disables browser touch gestures (pan/zoom) on the element — used for custom drag/gesture surfaces. No visible change on desktop.">
-        <div className="touch-action:none" style={{ ...frame }}>custom-gesture surface</div>
+        <div className="touch-action:none" style={{ ...frame }}>
+          custom-gesture surface
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -151,7 +160,9 @@ export function UserDragDemo() {
       <DemoSection label="user-drag:none" note="Stops the element from being dragged as a draggable item. Try to drag each chip — the second resists.">
         <div style={{ ...frame, display: "flex", gap: 8 }}>
           <span style={chip}>draggable (default)</span>
-          <span className="user-drag:none" style={chip}>user-drag:none</span>
+          <span className="user-drag:none" style={chip}>
+            user-drag:none
+          </span>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -162,7 +173,9 @@ export function PrintColorAdjustDemo() {
   return (
     <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing.">
       <DemoSection label="print-color-adjust:exact" note="exact forces backgrounds and colors to print as-shown instead of being optimized away. Only affects the printed page.">
-        <div className="print-color-adjust:exact bg-color:violet-06" style={{ ...frame, color: "#fff" }}>prints its background exactly</div>
+        <div className="print-color-adjust:exact bg-color:violet-06" style={{ ...frame, color: "#fff" }}>
+          prints its background exactly
+        </div>
       </DemoSection>
     </DemoCanvas>
   );

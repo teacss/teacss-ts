@@ -1,22 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import {
-  BlockSizeDemo,
-  HeightDemo,
-  InlineSizeDemo,
-  MaxBlockSizeDemo,
-  MaxHeightDemo,
-  MaxInlineSizeDemo,
-  MaxSquareDemo,
-  MaxWidthDemo,
-  MinBlockSizeDemo,
-  MinHeightDemo,
-  MinInlineSizeDemo,
-  MinSquareDemo,
-  MinWidthDemo,
-  SquareDemo,
-  WidthDemo,
-} from "./SizingDemo";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
 
 const meta = {
   title: "rules/sizing",
