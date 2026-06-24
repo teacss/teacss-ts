@@ -67,6 +67,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
     { property: "box-decoration-break", prefixes: ["box-decoration"], values: c.boxDecorationValues },
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
+    { property: "visibility", bare: true, prefixes: [], values: ["visible", "invisible", "collapse"] },
     // positioned layout
     { property: "position", prefixes: ["position"], values: c.positionValues },
     { property: "position", bare: true, prefixes: [], values: c.positionValues },
