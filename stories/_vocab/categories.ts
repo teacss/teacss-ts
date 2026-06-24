@@ -51,12 +51,12 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "square", prefixes: ["square"], values: c.sizingValues },
     { property: "min-square", prefixes: ["min-square"], values: c.sizingValues },
     { property: "max-square", prefixes: ["max-square"], values: c.sizingValues },
-    { property: "inline-size", prefixes: ["inline"], values: c.sizingValues },
-    { property: "block-size", prefixes: ["block"], values: c.sizingValues },
-    { property: "min-inline-size", prefixes: ["min-inline"], values: c.sizingValues },
-    { property: "max-inline-size", prefixes: ["max-inline"], values: c.sizingValues },
-    { property: "min-block-size", prefixes: ["min-block"], values: c.sizingValues },
-    { property: "max-block-size", prefixes: ["max-block"], values: c.sizingValues },
+    { property: "inline-size", prefixes: ["inline-size"], values: c.sizingValues },
+    { property: "block-size", prefixes: ["block-size"], values: c.sizingValues },
+    { property: "min-inline-size", prefixes: ["min-inline-size"], values: c.sizingValues },
+    { property: "max-inline-size", prefixes: ["max-inline-size"], values: c.sizingValues },
+    { property: "min-block-size", prefixes: ["min-block-size"], values: c.sizingValues },
+    { property: "max-block-size", prefixes: ["max-block-size"], values: c.sizingValues },
   ],
 
   layouts: [

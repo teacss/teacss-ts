@@ -243,7 +243,7 @@
 
 ## Sizing
 
-`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline:` `block:`(逻辑轴,前缀去 `-size`,输出仍为 `inline-size`/`block-size`)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
+`w:` `h:` `min-w:` `max-w:` `min-h:` `max-h:` `square:`(同设宽高)及其 `min-`/`max-` 变体、`inline-size:` `block-size:`(逻辑轴,用 W3C 全名)与各自 `min-`/`max-` 变体共用同一套取值解析。下表以 `w:` 为代表,其余前缀仅改写目标属性。
 
 ### `w:` → `width`
 
@@ -283,16 +283,16 @@
 | `min-square:4` / `max-square:9c` | `min-width`+`min-height` / `max-width`+`max-height` | 加 `min-`/`max-` 前缀到两轴 |
 | `max-square:none` | `max-width: none` + `max-height: none` | `none` 仅 `max-square` 有效 |
 
-### `inline:` / `block:` 及 `min-`/`max-` 变体 → 逻辑尺寸
+### `inline-size:` / `block-size:` 及 `min-`/`max-` 变体 → 逻辑尺寸
 
-> 前缀去掉 `-size`(裸 `inline`/`block` 仍是 `display`,靠"有无冒号+值"区分,同 `flex`);输出仍为 W3C 全名 `inline-size`/`block-size`。
+> 用 W3C 全名前缀(不缩成 `inline:`/`block:`——那会与 `display: block`/`inline` 的裸值双关,降低可预测性)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `inline:4` | `inline-size: calc(var(--spacing) * 4)` | 逻辑行向轴(按 `w` 轴解析,如 `screen`→`100vw`) |
-| `block:1c` | `block-size: var(--container-1c)` | 逻辑块向轴(按 `h` 轴解析) |
-| `min-inline:full` / `max-block:none` | `min-inline-size: 100%` / `max-block-size: none` | `min-`/`max-` 前缀;`none` 仅 `max-*` |
-| `inline:$x` / `block:[20vh]` | `inline-size: var(--x)` / `block-size: 20vh` | css-var / 任意值 |
+| `inline-size:4` | `inline-size: calc(var(--spacing) * 4)` | 逻辑行向轴(按 `w` 轴解析,如 `screen`→`100vw`) |
+| `block-size:1c` | `block-size: var(--container-1c)` | 逻辑块向轴(按 `h` 轴解析) |
+| `min-inline-size:full` / `max-block-size:none` | `min-inline-size: 100%` / `max-block-size: none` | `min-`/`max-` 前缀;`none` 仅 `max-*` |
+| `inline-size:$x` / `block-size:[20vh]` | `inline-size: var(--x)` / `block-size: 20vh` | css-var / 任意值 |
 
 ## Spacing
 
