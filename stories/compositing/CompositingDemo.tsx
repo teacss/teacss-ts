@@ -1,6 +1,9 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const box = { width: 120, height: 56, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
+const chip = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
+const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
+const swatch = { width: 220, height: 64, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 
 // Per-property demos: each renders above its property's reference table.
 
@@ -61,6 +64,38 @@ export function MixBlendModeDemo() {
           <div className="mix-blend:overlay" style={{ ...box, position: "absolute", left: 40, top: 16, background: "#7c3aed" }}>
             overlay
           </div>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function IsolationDemo() {
+  return (
+    <DemoCanvas title="isolation" intro="Creates a new stacking context so blend modes and z-index stay scoped.">
+      <DemoSection label="isolation:isolate" note="Creates a new stacking context so blend/z-index stay scoped.">
+        <div className="isolation:isolate relative" style={{ ...frame, height: 48 }}>
+          <span className="absolute top:2 left:2" style={chip}>
+            isolated
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BackgroundBlendModeDemo() {
+  return (
+    <DemoCanvas title="background-blend-mode" intro="Blends background layers with the background color.">
+      <DemoSection label="bg-blend:multiply" note="Blends the background image with the background color.">
+        <div className="bg-blend:multiply bg-color:emerald-06 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>
+          multiply
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-blend:overlay" note="Overlay blend between image layers and color.">
+        <div className="bg-blend:overlay bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
+          overlay
         </div>
       </DemoSection>
     </DemoCanvas>

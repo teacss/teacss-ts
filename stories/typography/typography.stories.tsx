@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { DirectionDemo } from "../layout/LayoutsDemo";
-import { HyphensDemo, LetterSpacingDemo, LineClampDemo, LineHeightDemo, OverflowWrapDemo, TabSizeDemo, VerticalAlignDemo, WhiteSpaceDemo, WordBreakDemo, WordSpacingDemo, WritingModeDemo } from "./TypographyDemo";
+import { DirectionDemo, HyphensDemo, LetterSpacingDemo, LineClampDemo, LineHeightDemo, OverflowWrapDemo, TabSizeDemo, VerticalAlignDemo, WhiteSpaceDemo, WordBreakDemo, WordSpacingDemo, WritingModeDemo } from "./TypographyDemo";
 
 const meta = {
   title: "rules/typography",

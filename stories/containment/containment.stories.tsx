@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { ContainerNameDemo, ContainerTypeDemo } from "../layout/LayoutsDemo";
-import { ContainDemo } from "../rendering/RenderingDemo";
-import { ContentVisibilityDemo } from "../typography/TypographyDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
 
 const meta = {
   title: "rules/containment",

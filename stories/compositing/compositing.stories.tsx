@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { BackgroundBlendModeDemo } from "../backgrounds/BackgroundsDemo";
-import { IsolationDemo } from "../layout/LayoutsDemo";
-import { MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
+import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
 
 const meta = {
   title: "rules/compositing",

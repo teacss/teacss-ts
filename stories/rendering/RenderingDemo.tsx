@@ -33,36 +33,6 @@ export function WillChangeDemo() {
   );
 }
 
-export function ContainDemo() {
-  return (
-    <DemoCanvas title="contain" intro="Promises a subtree is independent so the engine can skip work elsewhere — layout, paint, content, and content-visibility. No visible change.">
-      <DemoSection label="contain:layout" note="Promises the subtree's layout is independent of the rest of the page, so the browser can skip re-laying-out siblings. No visible change.">
-        <div className="contain:layout" style={frame}>
-          layout-contained subtree
-        </div>
-      </DemoSection>
-
-      <DemoSection label="contain:paint" note="Clips painting to the element's box and skips painting it when fully off-screen. No visible change here.">
-        <div className="contain:paint" style={frame}>
-          paint-contained subtree
-        </div>
-      </DemoSection>
-
-      <DemoSection label="contain:content" note="Shorthand for layout + paint + style containment — a self-contained rendering boundary. No visible change.">
-        <div className="contain:content" style={frame}>
-          content-contained subtree
-        </div>
-      </DemoSection>
-
-      <DemoSection label="content-vis:auto" note="Skips rendering work for off-screen content until it scrolls near the viewport — a big win for long pages. No visible change.">
-        <div className="content-vis:auto" style={frame}>
-          visibility-optimized block
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
 export function TextRenderingDemo() {
   return (
     <DemoCanvas title="text-rendering" intro="Hints whether to optimize text for speed, legibility, or geometric precision. Subtle at best.">
