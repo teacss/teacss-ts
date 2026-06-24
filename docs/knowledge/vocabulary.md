@@ -11,10 +11,10 @@
 ## 目录
 
 - [Colors](#colors)
-- [Variables](#variables) · [Spacing](#spacing) · [Sizing](#sizing) · [Display](#display)
+- [Variable](#variable) · [Spacing](#spacing) · [Sizing](#sizing) · [Display](#display)
 - [Positioning](#positioning) · [Flexbox](#flexbox) · [Grid](#grid) · [Alignments](#alignments)
 - [Layout](#layout) · [Containment](#containment) · [Fonts](#fonts) · [Typography](#typography)
-- [Text](#text) · [Lists and counters](#lists-and-counters) · [Backgrounds](#backgrounds) · [Borders](#borders)
+- [Text](#text) · [Counters](#counters) · [Backgrounds](#backgrounds) · [Borders](#borders)
 - [Shadows](#shadows) · [Filters](#filters) · [Compositing](#compositing) · [Masking](#masking)
 - [Transforms](#transforms) · [Transitions](#transitions) · [Animations](#animations) · [Scrolling](#scrolling)
 - [Tables](#tables) · [Interactivity](#interactivity) · [SVG](#svg) · [Rendering](#rendering)
@@ -38,7 +38,7 @@
 
 ---
 
-## Variables
+## Variable
 
 ### `$name:value` → `--name: value`(定义) · 值侧 `$name` → `var(--name)`(引用)
 
@@ -971,7 +971,7 @@
 
 ---
 
-## Lists and counters
+## Counters
 
 ### `list-style-position:` → `list-style-position`
 

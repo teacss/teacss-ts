@@ -228,7 +228,7 @@ rules: [
 - 后定义的规则优先级更高;CSS body 相同的 token 自动合并;动态规则组内按字母序排列。**固定枚举 → 属性**的规则用静态 map(O(1)),不写成正则。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在规则 / preset 里定义**,不属于语法本身。
 
-> **v00.31 分组(已实现)**:`rules/*.ts` 源码与 Storybook 画廊统一按 **29 个对齐 CSS 规范模块的分组**组织——一组一文件,`rules/index.ts` 按分组顺序聚合,画廊侧边栏同序。纯组织重排:**类名 / 生成的 CSS / 公共 API 均不变**,每条 class 的输出逐条等价(`gallery-parity` 逐 class 校验 + 排序后规则集合与重排前完全一致)。分组顺序:variables · spacing · sizing · display · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · lists-and-counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊内各属性页另按 CSS 亲和度成组排序(非字母序),控制权落在各 `*.stories.tsx` 的 export 顺序。
+> **v00.31 分组(已实现)**:`rules/*.ts` 源码与 Storybook 画廊统一按 **29 个对齐 CSS 规范模块的分组**组织——一组一文件,`rules/index.ts` 按分组顺序聚合,画廊侧边栏同序。纯组织重排:**类名 / 生成的 CSS / 公共 API 均不变**,每条 class 的输出逐条等价(`gallery-parity` 逐 class 校验 + 排序后规则集合与重排前完全一致)。分组顺序:variable · spacing · sizing · display · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊内各属性页另按 CSS 亲和度成组排序(非字母序),控制权落在各 `*.stories.tsx` 的 export 顺序。
 
 ## 简写属性策略:走 longhand,不做 CSS 简写
 

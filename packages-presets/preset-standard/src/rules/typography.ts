@@ -11,7 +11,7 @@ import type { Theme } from "../types";
  * theme preflight (#15).
  *
  * The `font:`/`font-*` rules live in `fonts.ts`; every `text-*` longhand and the
- * overloaded `text:` prefix live in `text.ts`; lists & counters in `lists-and-counters.ts`.
+ * overloaded `text:` prefix live in `text.ts`; lists & counters in `counters.ts`.
  */
 export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────

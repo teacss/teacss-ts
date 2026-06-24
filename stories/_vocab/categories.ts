@@ -155,7 +155,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "writing-mode", prefixes: ["writing-mode"], values: c.writingModeValues },
   ],
 
-  "lists-and-counters": [
+  counters: [
     { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
     { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
     { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
@@ -464,5 +464,5 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   // `$name:value` defines a custom property; a value-side `$name` references it.
-  variables: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
+  variable: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
 };

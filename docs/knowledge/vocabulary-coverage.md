@@ -4,7 +4,7 @@
 
 按 `packages-presets/preset-standard/src/rules/` 的 29 组结构分组,每个属性条目算一项。明细见 [vocabulary.md](./vocabulary.md)。打勾表示该条目已审阅并确认。
 
-## variables.ts
+## variable.ts
 
 - [x] `$name:value` (custom property definition / value-side reference)
 
@@ -175,7 +175,7 @@
 - [x] `text-emphasis-position` (`emphasis-position`)
 - [x] `text-emphasis` (`emphasis`)
 
-## lists-and-counters.ts
+## counters.ts
 
 - [x] `list-style-position`
 - [x] `list-style-type`
