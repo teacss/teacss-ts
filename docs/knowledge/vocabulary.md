@@ -665,6 +665,44 @@
 | `font-variant-numeric:normal-nums` / `ordinal-nums` | `font-variant-numeric: normal` / `ordinal` | 别名:`normal-nums`→`normal`、`ordinal-nums`→`ordinal`(避开与他属性同名 token) |
 | `font-variant-numeric:[lining-nums_tabular-nums]` / `$x` / `inherit` | `font-variant-numeric: <值>` | 多值组合走任意值(下划线→空格);`$var` / 全局兜底 |
 
+### `font-variant-caps:` → `font-variant-caps`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant-caps:small-caps` / `all-small-caps` / `petite-caps` / `all-petite-caps` / `unicase` / `titling-caps` / `normal` | `font-variant-caps: <值>` | 大写族 longhand,单值枚举直透 |
+| `font-variant-caps:[…]` / `$x` / 全局关键字 | `font-variant-caps: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-variant-ligatures:` → `font-variant-ligatures`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant-ligatures:common-ligatures` / `no-common-ligatures` / `discretionary-ligatures` / `historical-ligatures` / `contextual` / `no-contextual` / `none` / `normal` … | `font-variant-ligatures: <值>` | 连字开关枚举,单值直透 |
+| `font-variant-ligatures:[common-ligatures_no-contextual]` | `font-variant-ligatures: common-ligatures no-contextual` | 多值组合走任意值(下划线→空格) |
+| `font-variant-ligatures:$x` / 全局关键字 | `font-variant-ligatures: …` | `$var` / 全局兜底 |
+
+### `font-variant-east-asian:` → `font-variant-east-asian`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant-east-asian:jis78` / `jis83` / `jis90` / `jis04` / `simplified` / `traditional` / `full-width` / `proportional-width` / `ruby` / `normal` | `font-variant-east-asian: <值>` | CJK 字形/字宽枚举,单值直透 |
+| `font-variant-east-asian:[jis83_full-width]` | `font-variant-east-asian: jis83 full-width` | 多值组合走任意值(下划线→空格) |
+| `font-variant-east-asian:$x` / 全局关键字 | `font-variant-east-asian: …` | `$var` / 全局兜底 |
+
+### `font-variant-alternates:` → `font-variant-alternates`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant-alternates:normal` / `historical-forms` | `font-variant-alternates: <值>` | 单值枚举直透 |
+| `font-variant-alternates:[styleset(my-set)]` | `font-variant-alternates: styleset(my-set)` | 函数式取值(`stylistic()` / `styleset()` / …)走任意值 |
+| `font-variant-alternates:$x` / 全局关键字 | `font-variant-alternates: …` | `$var` / 全局兜底 |
+
+### `font-variant-position:` → `font-variant-position`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant-position:normal` / `sub` / `super` | `font-variant-position: <值>` | 单值枚举直透(真上/下标字形) |
+| `font-variant-position:[…]` / `$x` / 全局关键字 | `font-variant-position: …` | 任意值 / `$var` / 全局兜底 |
+
 ### `font-smoothing:` → `-webkit-font-smoothing` + `-moz-osx-font-smoothing`
 
 | 名称 | 结果 | 说明 |
@@ -690,6 +728,40 @@
 | `font-feature:[smcp]` | `font-feature-settings: smcp` | 特性标签经 `[…]` 透传 |
 | `font-feature:[liga_1]` | `font-feature-settings: liga 1` | 标签 + 值(`_`→空格) |
 | `font-feature-settings:[…]` / `$x` / 全局关键字 | `font-feature-settings: …` | 任意值 / css-var / 全局兜底 |
+
+### `font-variation:` → `font-variation-settings`
+
+> 前缀去掉 `-settings`,与 `font-feature:` 对称;输出仍为 W3C 全名。轴标签在 `[…]` 内不带引号,如 `[wght_700]`(与 `font-feature:[liga_1]` 一致)。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variation:normal` | `font-variation-settings: normal` | 字面关键字 |
+| `font-variation:[wght_700]` | `font-variation-settings: wght 700` | 轴标签 + 值(`_`→空格) |
+| `font-variation:$x` / 全局关键字 | `font-variation-settings: …` | `$var` / 全局兜底 |
+
+### `font-kerning:` → `font-kerning`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-kerning:auto` / `normal` / `none` | `font-kerning: <值>` | 单值枚举直透 |
+| `font-kerning:[…]` / `$x` / 全局关键字 | `font-kerning: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-optical-sizing:` → `font-optical-sizing`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-optical-sizing:auto` / `none` | `font-optical-sizing: <值>` | 单值枚举直透(可变字体 `opsz` 轴) |
+| `font-optical-sizing:[…]` / `$x` / 全局关键字 | `font-optical-sizing: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-size-adjust:` → `font-size-adjust`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-size-adjust:none` | `font-size-adjust: none` | 关闭调整 |
+| `font-size-adjust:0.5` | `font-size-adjust: 0.5` | 裸数字 = aspect 比例 |
+| `font-size-adjust:from-font` | `font-size-adjust: from-font` | 关键字直透 |
+| `font-size-adjust:[ex-height_0.5]` | `font-size-adjust: ex-height 0.5` | `<metric> <number>` 走任意值(下划线→空格) |
+| `font-size-adjust:$x` / 全局关键字 | `font-size-adjust: …` | `$var` / 全局兜底 |
 
 ---
 

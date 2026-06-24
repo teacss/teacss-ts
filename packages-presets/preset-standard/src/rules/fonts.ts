@@ -27,6 +27,21 @@ export const fonts: Rule<Theme>[] = [
   // `font-variant-numeric:` longhand (keeps its full W3C name) — enum; combinations via `[…]`.
   ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
   [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:[lining-nums_tabular-nums]"] }],
+  // `font-variant-caps:` longhand — small-caps family keyword; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("font-variant-caps", constants.fontVariantCapsValues),
+  [/^font-variant-caps:(.+)$/, ([, s]) => ({ "font-variant-caps": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-caps:(normal|small-caps|all-small-caps|petite-caps|all-petite-caps|unicase|titling-caps)"] }],
+  // `font-variant-ligatures:` longhand — ligature toggle keyword; combinations via `[common-ligatures_no-contextual]`; `$var`/globals.
+  ...makeStaticRules("font-variant-ligatures", constants.fontVariantLigaturesValues),
+  [/^font-variant-ligatures:(.+)$/, ([, s]) => ({ "font-variant-ligatures": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-ligatures:(normal|none|common-ligatures|no-common-ligatures|discretionary-ligatures|historical-ligatures|contextual)", "font-variant-ligatures:[common-ligatures_no-contextual]"] }],
+  // `font-variant-east-asian:` longhand — CJK form/width keyword; combinations via `[jis83_full-width]`; `$var`/globals.
+  ...makeStaticRules("font-variant-east-asian", constants.fontVariantEastAsianValues),
+  [/^font-variant-east-asian:(.+)$/, ([, s]) => ({ "font-variant-east-asian": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-east-asian:(normal|jis78|jis83|jis90|jis04|simplified|traditional|full-width|proportional-width|ruby)", "font-variant-east-asian:[jis83_full-width]"] }],
+  // `font-variant-alternates:` longhand — `normal | historical-forms`; functional values (`stylistic()` / `styleset()` / …) via `[…]`; `$var`/globals.
+  ...makeStaticRules("font-variant-alternates", constants.fontVariantAlternatesValues),
+  [/^font-variant-alternates:(.+)$/, ([, s]) => ({ "font-variant-alternates": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-alternates:(normal|historical-forms)", "font-variant-alternates:[styleset(my-set)]"] }],
+  // `font-variant-position:` longhand — `normal | sub | super`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("font-variant-position", constants.fontVariantPositionValues),
+  [/^font-variant-position:(.+)$/, ([, s]) => ({ "font-variant-position": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-position:(normal|sub|super)"] }],
   // `font-variant:` shorthand — single keyword (caps / ligatures / numeric / east-asian / …);
   // combinations via `[small-caps_tabular-nums]`; `$var`/global. Distinct prefix from the
   // `font-variant-numeric:` longhand (anchored regexes never overlap).
@@ -60,4 +75,14 @@ export const fonts: Rule<Theme>[] = [
   }),
   // `font-synthesis:` — keyword (none | weight | style | small-caps | position), combinations via `[weight_style]`. (删 fsn)
   [/^font-synthesis:(.+)$/, ([, s]) => ({ "font-synthesis": fontSynthesisKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis:(none|weight|style|small-caps|position)"] }],
+  // `font-kerning:` — `auto | normal | none`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("font-kerning", constants.fontKerningValues),
+  [/^font-kerning:(.+)$/, ([, s]) => ({ "font-kerning": h.bracket.cssvar.global(s) }), { autocomplete: ["font-kerning:(auto|normal|none)"] }],
+  // `font-optical-sizing:` — `auto | none` (variable-font optical sizing); `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("font-optical-sizing", constants.fontOpticalSizingValues),
+  [/^font-optical-sizing:(.+)$/, ([, s]) => ({ "font-optical-sizing": h.bracket.cssvar.global(s) }), { autocomplete: ["font-optical-sizing:(auto|none)"] }],
+  // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name) — `normal`, or axis-tag list via `["wght"_700]`; `$var`/global. Mirrors `font-feature:`.
+  [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", "font-variation:[wght_700]"] }],
+  // `font-size-adjust:` — `none | <number> | [<metric> <number>|from-font]`; none/global direct, number passes through, metric pairs via `[ex-height_0.5]`; `$var`. (`from-font` keyword passes through.)
+  [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
 ];

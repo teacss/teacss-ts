@@ -212,3 +212,155 @@ describe("font-synthesis (font-synthesis / fsn)", () => {
   assertRule("font-synthesis:inherit", ".font-synthesis\\:inherit{font-synthesis:inherit;}");
   assertRule("font-synthesis:unset", ".font-synthesis\\:unset{font-synthesis:unset;}");
 });
+
+describe("font-kerning", () => {
+  assertRule("font-kerning:auto", ".font-kerning\\:auto{font-kerning:auto;}");
+  assertRule("font-kerning:normal", ".font-kerning\\:normal{font-kerning:normal;}");
+  assertRule("font-kerning:none", ".font-kerning\\:none{font-kerning:none;}");
+  // globals
+  assertRule("font-kerning:inherit", ".font-kerning\\:inherit{font-kerning:inherit;}");
+  assertRule("font-kerning:initial", ".font-kerning\\:initial{font-kerning:initial;}");
+  assertRule("font-kerning:revert", ".font-kerning\\:revert{font-kerning:revert;}");
+  assertRule("font-kerning:revert-layer", ".font-kerning\\:revert-layer{font-kerning:revert-layer;}");
+  assertRule("font-kerning:unset", ".font-kerning\\:unset{font-kerning:unset;}");
+  // arbitrary / var
+  assertRule("font-kerning:[auto]", ".font-kerning\\:\\[auto\\]{font-kerning:auto;}");
+  assertRule("font-kerning:$x", ".font-kerning\\:\\$x{font-kerning:var(--x);}");
+});
+
+describe("font-optical-sizing", () => {
+  assertRule("font-optical-sizing:auto", ".font-optical-sizing\\:auto{font-optical-sizing:auto;}");
+  assertRule("font-optical-sizing:none", ".font-optical-sizing\\:none{font-optical-sizing:none;}");
+  // globals
+  assertRule("font-optical-sizing:inherit", ".font-optical-sizing\\:inherit{font-optical-sizing:inherit;}");
+  assertRule("font-optical-sizing:initial", ".font-optical-sizing\\:initial{font-optical-sizing:initial;}");
+  assertRule("font-optical-sizing:revert", ".font-optical-sizing\\:revert{font-optical-sizing:revert;}");
+  assertRule("font-optical-sizing:revert-layer", ".font-optical-sizing\\:revert-layer{font-optical-sizing:revert-layer;}");
+  assertRule("font-optical-sizing:unset", ".font-optical-sizing\\:unset{font-optical-sizing:unset;}");
+  // arbitrary / var
+  assertRule("font-optical-sizing:[none]", ".font-optical-sizing\\:\\[none\\]{font-optical-sizing:none;}");
+  assertRule("font-optical-sizing:$x", ".font-optical-sizing\\:\\$x{font-optical-sizing:var(--x);}");
+});
+
+describe("font-variant-caps", () => {
+  assertRule("font-variant-caps:normal", ".font-variant-caps\\:normal{font-variant-caps:normal;}");
+  assertRule("font-variant-caps:small-caps", ".font-variant-caps\\:small-caps{font-variant-caps:small-caps;}");
+  assertRule("font-variant-caps:all-small-caps", ".font-variant-caps\\:all-small-caps{font-variant-caps:all-small-caps;}");
+  assertRule("font-variant-caps:petite-caps", ".font-variant-caps\\:petite-caps{font-variant-caps:petite-caps;}");
+  assertRule("font-variant-caps:all-petite-caps", ".font-variant-caps\\:all-petite-caps{font-variant-caps:all-petite-caps;}");
+  assertRule("font-variant-caps:unicase", ".font-variant-caps\\:unicase{font-variant-caps:unicase;}");
+  assertRule("font-variant-caps:titling-caps", ".font-variant-caps\\:titling-caps{font-variant-caps:titling-caps;}");
+  // globals
+  assertRule("font-variant-caps:inherit", ".font-variant-caps\\:inherit{font-variant-caps:inherit;}");
+  assertRule("font-variant-caps:initial", ".font-variant-caps\\:initial{font-variant-caps:initial;}");
+  assertRule("font-variant-caps:revert", ".font-variant-caps\\:revert{font-variant-caps:revert;}");
+  assertRule("font-variant-caps:revert-layer", ".font-variant-caps\\:revert-layer{font-variant-caps:revert-layer;}");
+  assertRule("font-variant-caps:unset", ".font-variant-caps\\:unset{font-variant-caps:unset;}");
+  // arbitrary / var
+  assertRule("font-variant-caps:[all-small-caps]", ".font-variant-caps\\:\\[all-small-caps\\]{font-variant-caps:all-small-caps;}");
+  assertRule("font-variant-caps:$x", ".font-variant-caps\\:\\$x{font-variant-caps:var(--x);}");
+});
+
+describe("font-variant-ligatures", () => {
+  assertRule("font-variant-ligatures:normal", ".font-variant-ligatures\\:normal{font-variant-ligatures:normal;}");
+  assertRule("font-variant-ligatures:none", ".font-variant-ligatures\\:none{font-variant-ligatures:none;}");
+  assertRule("font-variant-ligatures:common-ligatures", ".font-variant-ligatures\\:common-ligatures{font-variant-ligatures:common-ligatures;}");
+  assertRule("font-variant-ligatures:no-common-ligatures", ".font-variant-ligatures\\:no-common-ligatures{font-variant-ligatures:no-common-ligatures;}");
+  assertRule("font-variant-ligatures:discretionary-ligatures", ".font-variant-ligatures\\:discretionary-ligatures{font-variant-ligatures:discretionary-ligatures;}");
+  assertRule("font-variant-ligatures:no-discretionary-ligatures", ".font-variant-ligatures\\:no-discretionary-ligatures{font-variant-ligatures:no-discretionary-ligatures;}");
+  assertRule("font-variant-ligatures:historical-ligatures", ".font-variant-ligatures\\:historical-ligatures{font-variant-ligatures:historical-ligatures;}");
+  assertRule("font-variant-ligatures:no-historical-ligatures", ".font-variant-ligatures\\:no-historical-ligatures{font-variant-ligatures:no-historical-ligatures;}");
+  assertRule("font-variant-ligatures:contextual", ".font-variant-ligatures\\:contextual{font-variant-ligatures:contextual;}");
+  assertRule("font-variant-ligatures:no-contextual", ".font-variant-ligatures\\:no-contextual{font-variant-ligatures:no-contextual;}");
+  // globals
+  assertRule("font-variant-ligatures:inherit", ".font-variant-ligatures\\:inherit{font-variant-ligatures:inherit;}");
+  assertRule("font-variant-ligatures:initial", ".font-variant-ligatures\\:initial{font-variant-ligatures:initial;}");
+  assertRule("font-variant-ligatures:revert", ".font-variant-ligatures\\:revert{font-variant-ligatures:revert;}");
+  assertRule("font-variant-ligatures:revert-layer", ".font-variant-ligatures\\:revert-layer{font-variant-ligatures:revert-layer;}");
+  assertRule("font-variant-ligatures:unset", ".font-variant-ligatures\\:unset{font-variant-ligatures:unset;}");
+  // combination via arbitrary / var
+  assertRule("font-variant-ligatures:[common-ligatures_no-contextual]", ".font-variant-ligatures\\:\\[common-ligatures_no-contextual\\]{font-variant-ligatures:common-ligatures no-contextual;}");
+  assertRule("font-variant-ligatures:$x", ".font-variant-ligatures\\:\\$x{font-variant-ligatures:var(--x);}");
+});
+
+describe("font-variant-east-asian", () => {
+  assertRule("font-variant-east-asian:normal", ".font-variant-east-asian\\:normal{font-variant-east-asian:normal;}");
+  assertRule("font-variant-east-asian:jis78", ".font-variant-east-asian\\:jis78{font-variant-east-asian:jis78;}");
+  assertRule("font-variant-east-asian:jis83", ".font-variant-east-asian\\:jis83{font-variant-east-asian:jis83;}");
+  assertRule("font-variant-east-asian:jis90", ".font-variant-east-asian\\:jis90{font-variant-east-asian:jis90;}");
+  assertRule("font-variant-east-asian:jis04", ".font-variant-east-asian\\:jis04{font-variant-east-asian:jis04;}");
+  assertRule("font-variant-east-asian:simplified", ".font-variant-east-asian\\:simplified{font-variant-east-asian:simplified;}");
+  assertRule("font-variant-east-asian:traditional", ".font-variant-east-asian\\:traditional{font-variant-east-asian:traditional;}");
+  assertRule("font-variant-east-asian:full-width", ".font-variant-east-asian\\:full-width{font-variant-east-asian:full-width;}");
+  assertRule("font-variant-east-asian:proportional-width", ".font-variant-east-asian\\:proportional-width{font-variant-east-asian:proportional-width;}");
+  assertRule("font-variant-east-asian:ruby", ".font-variant-east-asian\\:ruby{font-variant-east-asian:ruby;}");
+  // globals
+  assertRule("font-variant-east-asian:inherit", ".font-variant-east-asian\\:inherit{font-variant-east-asian:inherit;}");
+  assertRule("font-variant-east-asian:initial", ".font-variant-east-asian\\:initial{font-variant-east-asian:initial;}");
+  assertRule("font-variant-east-asian:revert", ".font-variant-east-asian\\:revert{font-variant-east-asian:revert;}");
+  assertRule("font-variant-east-asian:revert-layer", ".font-variant-east-asian\\:revert-layer{font-variant-east-asian:revert-layer;}");
+  assertRule("font-variant-east-asian:unset", ".font-variant-east-asian\\:unset{font-variant-east-asian:unset;}");
+  // combination via arbitrary / var
+  assertRule("font-variant-east-asian:[jis83_full-width]", ".font-variant-east-asian\\:\\[jis83_full-width\\]{font-variant-east-asian:jis83 full-width;}");
+  assertRule("font-variant-east-asian:$x", ".font-variant-east-asian\\:\\$x{font-variant-east-asian:var(--x);}");
+});
+
+describe("font-variant-alternates", () => {
+  assertRule("font-variant-alternates:normal", ".font-variant-alternates\\:normal{font-variant-alternates:normal;}");
+  assertRule("font-variant-alternates:historical-forms", ".font-variant-alternates\\:historical-forms{font-variant-alternates:historical-forms;}");
+  // globals
+  assertRule("font-variant-alternates:inherit", ".font-variant-alternates\\:inherit{font-variant-alternates:inherit;}");
+  assertRule("font-variant-alternates:initial", ".font-variant-alternates\\:initial{font-variant-alternates:initial;}");
+  assertRule("font-variant-alternates:revert", ".font-variant-alternates\\:revert{font-variant-alternates:revert;}");
+  assertRule("font-variant-alternates:revert-layer", ".font-variant-alternates\\:revert-layer{font-variant-alternates:revert-layer;}");
+  assertRule("font-variant-alternates:unset", ".font-variant-alternates\\:unset{font-variant-alternates:unset;}");
+  // functional values via arbitrary / var
+  assertRule("font-variant-alternates:[styleset(my-set)]", ".font-variant-alternates\\:\\[styleset\\(my-set\\)\\]{font-variant-alternates:styleset(my-set);}");
+  assertRule("font-variant-alternates:$x", ".font-variant-alternates\\:\\$x{font-variant-alternates:var(--x);}");
+});
+
+describe("font-variant-position", () => {
+  assertRule("font-variant-position:normal", ".font-variant-position\\:normal{font-variant-position:normal;}");
+  assertRule("font-variant-position:sub", ".font-variant-position\\:sub{font-variant-position:sub;}");
+  assertRule("font-variant-position:super", ".font-variant-position\\:super{font-variant-position:super;}");
+  // globals
+  assertRule("font-variant-position:inherit", ".font-variant-position\\:inherit{font-variant-position:inherit;}");
+  assertRule("font-variant-position:initial", ".font-variant-position\\:initial{font-variant-position:initial;}");
+  assertRule("font-variant-position:revert", ".font-variant-position\\:revert{font-variant-position:revert;}");
+  assertRule("font-variant-position:revert-layer", ".font-variant-position\\:revert-layer{font-variant-position:revert-layer;}");
+  assertRule("font-variant-position:unset", ".font-variant-position\\:unset{font-variant-position:unset;}");
+  // arbitrary / var
+  assertRule("font-variant-position:[sub]", ".font-variant-position\\:\\[sub\\]{font-variant-position:sub;}");
+  assertRule("font-variant-position:$x", ".font-variant-position\\:\\$x{font-variant-position:var(--x);}");
+});
+
+describe("font-variation (font-variation-settings)", () => {
+  // `font-variation:` prefix → `font-variation-settings` (output keeps the full W3C name). Mirrors `font-feature:`.
+  assertRule("font-variation:normal", ".font-variation\\:normal{font-variation-settings:normal;}");
+  // axis-tag list via arbitrary (unquoted, like `font-feature:[liga_1]`)
+  assertRule("font-variation:[wght_700]", ".font-variation\\:\\[wght_700\\]{font-variation-settings:wght 700;}");
+  assertRule("font-variation:$x", ".font-variation\\:\\$x{font-variation-settings:var(--x);}");
+  // globals
+  assertRule("font-variation:inherit", ".font-variation\\:inherit{font-variation-settings:inherit;}");
+  assertRule("font-variation:initial", ".font-variation\\:initial{font-variation-settings:initial;}");
+  assertRule("font-variation:revert", ".font-variation\\:revert{font-variation-settings:revert;}");
+  assertRule("font-variation:revert-layer", ".font-variation\\:revert-layer{font-variation-settings:revert-layer;}");
+  assertRule("font-variation:unset", ".font-variation\\:unset{font-variation-settings:unset;}");
+});
+
+describe("font-size-adjust", () => {
+  assertRule("font-size-adjust:none", ".font-size-adjust\\:none{font-size-adjust:none;}");
+  // bare <number>
+  assertRule("font-size-adjust:0.5", ".font-size-adjust\\:0\\.5{font-size-adjust:0.5;}");
+  // `from-font` keyword passes through
+  assertRule("font-size-adjust:from-font", ".font-size-adjust\\:from-font{font-size-adjust:from-font;}");
+  // `<metric> <number>` pair via arbitrary
+  assertRule("font-size-adjust:[ex-height_0.5]", ".font-size-adjust\\:\\[ex-height_0\\.5\\]{font-size-adjust:ex-height 0.5;}");
+  assertRule("font-size-adjust:$x", ".font-size-adjust\\:\\$x{font-size-adjust:var(--x);}");
+  // globals
+  assertRule("font-size-adjust:inherit", ".font-size-adjust\\:inherit{font-size-adjust:inherit;}");
+  assertRule("font-size-adjust:initial", ".font-size-adjust\\:initial{font-size-adjust:initial;}");
+  assertRule("font-size-adjust:revert", ".font-size-adjust\\:revert{font-size-adjust:revert;}");
+  assertRule("font-size-adjust:revert-layer", ".font-size-adjust\\:revert-layer{font-size-adjust:revert-layer;}");
+  assertRule("font-size-adjust:unset", ".font-size-adjust\\:unset{font-size-adjust:unset;}");
+});

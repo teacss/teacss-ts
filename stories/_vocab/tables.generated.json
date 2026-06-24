@@ -13308,6 +13308,248 @@
         "css": "font-variant-numeric:unset;"
       }
     ],
+    "font-variant-caps": [
+      {
+        "class": "font-variant-caps:normal",
+        "css": "font-variant-caps:normal;"
+      },
+      {
+        "class": "font-variant-caps:small-caps",
+        "css": "font-variant-caps:small-caps;"
+      },
+      {
+        "class": "font-variant-caps:all-small-caps",
+        "css": "font-variant-caps:all-small-caps;"
+      },
+      {
+        "class": "font-variant-caps:petite-caps",
+        "css": "font-variant-caps:petite-caps;"
+      },
+      {
+        "class": "font-variant-caps:all-petite-caps",
+        "css": "font-variant-caps:all-petite-caps;"
+      },
+      {
+        "class": "font-variant-caps:unicase",
+        "css": "font-variant-caps:unicase;"
+      },
+      {
+        "class": "font-variant-caps:titling-caps",
+        "css": "font-variant-caps:titling-caps;"
+      },
+      {
+        "class": "font-variant-caps:inherit",
+        "css": "font-variant-caps:inherit;"
+      },
+      {
+        "class": "font-variant-caps:initial",
+        "css": "font-variant-caps:initial;"
+      },
+      {
+        "class": "font-variant-caps:revert",
+        "css": "font-variant-caps:revert;"
+      },
+      {
+        "class": "font-variant-caps:revert-layer",
+        "css": "font-variant-caps:revert-layer;"
+      },
+      {
+        "class": "font-variant-caps:unset",
+        "css": "font-variant-caps:unset;"
+      }
+    ],
+    "font-variant-ligatures": [
+      {
+        "class": "font-variant-ligatures:normal",
+        "css": "font-variant-ligatures:normal;"
+      },
+      {
+        "class": "font-variant-ligatures:none",
+        "css": "font-variant-ligatures:none;"
+      },
+      {
+        "class": "font-variant-ligatures:common-ligatures",
+        "css": "font-variant-ligatures:common-ligatures;"
+      },
+      {
+        "class": "font-variant-ligatures:no-common-ligatures",
+        "css": "font-variant-ligatures:no-common-ligatures;"
+      },
+      {
+        "class": "font-variant-ligatures:discretionary-ligatures",
+        "css": "font-variant-ligatures:discretionary-ligatures;"
+      },
+      {
+        "class": "font-variant-ligatures:no-discretionary-ligatures",
+        "css": "font-variant-ligatures:no-discretionary-ligatures;"
+      },
+      {
+        "class": "font-variant-ligatures:historical-ligatures",
+        "css": "font-variant-ligatures:historical-ligatures;"
+      },
+      {
+        "class": "font-variant-ligatures:no-historical-ligatures",
+        "css": "font-variant-ligatures:no-historical-ligatures;"
+      },
+      {
+        "class": "font-variant-ligatures:contextual",
+        "css": "font-variant-ligatures:contextual;"
+      },
+      {
+        "class": "font-variant-ligatures:no-contextual",
+        "css": "font-variant-ligatures:no-contextual;"
+      },
+      {
+        "class": "font-variant-ligatures:inherit",
+        "css": "font-variant-ligatures:inherit;"
+      },
+      {
+        "class": "font-variant-ligatures:initial",
+        "css": "font-variant-ligatures:initial;"
+      },
+      {
+        "class": "font-variant-ligatures:revert",
+        "css": "font-variant-ligatures:revert;"
+      },
+      {
+        "class": "font-variant-ligatures:revert-layer",
+        "css": "font-variant-ligatures:revert-layer;"
+      },
+      {
+        "class": "font-variant-ligatures:unset",
+        "css": "font-variant-ligatures:unset;"
+      }
+    ],
+    "font-variant-east-asian": [
+      {
+        "class": "font-variant-east-asian:normal",
+        "css": "font-variant-east-asian:normal;"
+      },
+      {
+        "class": "font-variant-east-asian:jis78",
+        "css": "font-variant-east-asian:jis78;"
+      },
+      {
+        "class": "font-variant-east-asian:jis83",
+        "css": "font-variant-east-asian:jis83;"
+      },
+      {
+        "class": "font-variant-east-asian:jis90",
+        "css": "font-variant-east-asian:jis90;"
+      },
+      {
+        "class": "font-variant-east-asian:jis04",
+        "css": "font-variant-east-asian:jis04;"
+      },
+      {
+        "class": "font-variant-east-asian:simplified",
+        "css": "font-variant-east-asian:simplified;"
+      },
+      {
+        "class": "font-variant-east-asian:traditional",
+        "css": "font-variant-east-asian:traditional;"
+      },
+      {
+        "class": "font-variant-east-asian:full-width",
+        "css": "font-variant-east-asian:full-width;"
+      },
+      {
+        "class": "font-variant-east-asian:proportional-width",
+        "css": "font-variant-east-asian:proportional-width;"
+      },
+      {
+        "class": "font-variant-east-asian:ruby",
+        "css": "font-variant-east-asian:ruby;"
+      },
+      {
+        "class": "font-variant-east-asian:inherit",
+        "css": "font-variant-east-asian:inherit;"
+      },
+      {
+        "class": "font-variant-east-asian:initial",
+        "css": "font-variant-east-asian:initial;"
+      },
+      {
+        "class": "font-variant-east-asian:revert",
+        "css": "font-variant-east-asian:revert;"
+      },
+      {
+        "class": "font-variant-east-asian:revert-layer",
+        "css": "font-variant-east-asian:revert-layer;"
+      },
+      {
+        "class": "font-variant-east-asian:unset",
+        "css": "font-variant-east-asian:unset;"
+      }
+    ],
+    "font-variant-alternates": [
+      {
+        "class": "font-variant-alternates:normal",
+        "css": "font-variant-alternates:normal;"
+      },
+      {
+        "class": "font-variant-alternates:historical-forms",
+        "css": "font-variant-alternates:historical-forms;"
+      },
+      {
+        "class": "font-variant-alternates:inherit",
+        "css": "font-variant-alternates:inherit;"
+      },
+      {
+        "class": "font-variant-alternates:initial",
+        "css": "font-variant-alternates:initial;"
+      },
+      {
+        "class": "font-variant-alternates:revert",
+        "css": "font-variant-alternates:revert;"
+      },
+      {
+        "class": "font-variant-alternates:revert-layer",
+        "css": "font-variant-alternates:revert-layer;"
+      },
+      {
+        "class": "font-variant-alternates:unset",
+        "css": "font-variant-alternates:unset;"
+      },
+      {
+        "class": "font-variant-alternates:[styleset(my-set)]",
+        "css": "font-variant-alternates:styleset(my-set);"
+      }
+    ],
+    "font-variant-position": [
+      {
+        "class": "font-variant-position:normal",
+        "css": "font-variant-position:normal;"
+      },
+      {
+        "class": "font-variant-position:sub",
+        "css": "font-variant-position:sub;"
+      },
+      {
+        "class": "font-variant-position:super",
+        "css": "font-variant-position:super;"
+      },
+      {
+        "class": "font-variant-position:inherit",
+        "css": "font-variant-position:inherit;"
+      },
+      {
+        "class": "font-variant-position:initial",
+        "css": "font-variant-position:initial;"
+      },
+      {
+        "class": "font-variant-position:revert",
+        "css": "font-variant-position:revert;"
+      },
+      {
+        "class": "font-variant-position:revert-layer",
+        "css": "font-variant-position:revert-layer;"
+      },
+      {
+        "class": "font-variant-position:unset",
+        "css": "font-variant-position:unset;"
+      }
+    ],
     "font-variant": [
       {
         "class": "font-variant:normal",
@@ -13406,6 +13648,110 @@
       {
         "class": "font-feature:[tnum]",
         "css": "font-feature-settings:tnum;"
+      }
+    ],
+    "font-variation-settings": [
+      {
+        "class": "font-variation:normal",
+        "css": "font-variation-settings:normal;"
+      },
+      {
+        "class": "font-variation:[wght_700]",
+        "css": "font-variation-settings:wght 700;"
+      },
+      {
+        "class": "font-variation:[wght_300]",
+        "css": "font-variation-settings:wght 300;"
+      },
+      {
+        "class": "font-variation:[opsz_48]",
+        "css": "font-variation-settings:opsz 48;"
+      }
+    ],
+    "font-kerning": [
+      {
+        "class": "font-kerning:auto",
+        "css": "font-kerning:auto;"
+      },
+      {
+        "class": "font-kerning:normal",
+        "css": "font-kerning:normal;"
+      },
+      {
+        "class": "font-kerning:none",
+        "css": "font-kerning:none;"
+      },
+      {
+        "class": "font-kerning:inherit",
+        "css": "font-kerning:inherit;"
+      },
+      {
+        "class": "font-kerning:initial",
+        "css": "font-kerning:initial;"
+      },
+      {
+        "class": "font-kerning:revert",
+        "css": "font-kerning:revert;"
+      },
+      {
+        "class": "font-kerning:revert-layer",
+        "css": "font-kerning:revert-layer;"
+      },
+      {
+        "class": "font-kerning:unset",
+        "css": "font-kerning:unset;"
+      }
+    ],
+    "font-optical-sizing": [
+      {
+        "class": "font-optical-sizing:auto",
+        "css": "font-optical-sizing:auto;"
+      },
+      {
+        "class": "font-optical-sizing:none",
+        "css": "font-optical-sizing:none;"
+      },
+      {
+        "class": "font-optical-sizing:inherit",
+        "css": "font-optical-sizing:inherit;"
+      },
+      {
+        "class": "font-optical-sizing:initial",
+        "css": "font-optical-sizing:initial;"
+      },
+      {
+        "class": "font-optical-sizing:revert",
+        "css": "font-optical-sizing:revert;"
+      },
+      {
+        "class": "font-optical-sizing:revert-layer",
+        "css": "font-optical-sizing:revert-layer;"
+      },
+      {
+        "class": "font-optical-sizing:unset",
+        "css": "font-optical-sizing:unset;"
+      }
+    ],
+    "font-size-adjust": [
+      {
+        "class": "font-size-adjust:none",
+        "css": "font-size-adjust:none;"
+      },
+      {
+        "class": "font-size-adjust:0.5",
+        "css": "font-size-adjust:0.5;"
+      },
+      {
+        "class": "font-size-adjust:0.6",
+        "css": "font-size-adjust:0.6;"
+      },
+      {
+        "class": "font-size-adjust:from-font",
+        "css": "font-size-adjust:from-font;"
+      },
+      {
+        "class": "font-size-adjust:[ex-height_0.5]",
+        "css": "font-size-adjust:ex-height 0.5;"
       }
     ]
   },
