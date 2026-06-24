@@ -1,54 +1,64 @@
 import type { Rule } from "@teacss/core";
 import type { Theme } from "../types";
+import { a11y } from "./a11y";
+import { alignments } from "./alignments";
 import { animations } from "./animations";
-import { gradients } from "./background-gradients";
 import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
-import { effects } from "./effects";
+import { compositing } from "./compositing";
+import { containment } from "./containment";
+import { display } from "./display";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
+import { grid } from "./grid";
 import { interactivity } from "./interactivity";
-import { layouts } from "./layouts";
-import { maskGradients } from "./mask-gradients";
-import { masks } from "./masks";
-import { optimization } from "./optimization";
-import { scroll } from "./scroll";
-import { shadows } from "./shadow";
+import { layout } from "./layout";
+import { listsAndCounters } from "./lists-and-counters";
+import { masking } from "./masking";
+import { positioning } from "./positioning";
+import { rendering } from "./rendering";
+import { scrolling } from "./scrolling";
+import { shadows } from "./shadows";
 import { sizing } from "./sizing";
-import { spacings } from "./spacings";
+import { spacing } from "./spacing";
 import { svg } from "./svg";
 import { tables } from "./tables";
-import { texts } from "./texts";
+import { text } from "./text";
 import { transforms } from "./transforms";
 import { transitions } from "./transitions";
 import { typography } from "./typography";
-import { variableRules } from "./variable";
+import { variables } from "./variables";
 
+// Aggregated in the v00.31 29-group order (mirrors the Storybook gallery).
 export const rules: Rule<Theme>[] = [
-  //
-  spacings,
-  animations,
+  variables,
+  spacing,
+  sizing,
+  display,
+  positioning,
+  flexbox,
+  grid,
+  alignments,
+  layout,
+  containment,
+  fonts,
+  typography,
+  text,
+  listsAndCounters,
   backgrounds,
   borders,
-  effects,
-  filters,
-  flexbox,
-  fonts,
-  gradients,
-  interactivity,
-  layouts,
-  maskGradients,
-  masks,
-  optimization,
-  scroll,
   shadows,
-  sizing,
-  svg,
-  tables,
-  texts,
+  filters,
+  compositing,
+  masking,
   transforms,
   transitions,
-  typography,
-  variableRules,
+  animations,
+  scrolling,
+  tables,
+  interactivity,
+  svg,
+  rendering,
+  a11y,
 ].flat(1);

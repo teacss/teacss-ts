@@ -46,7 +46,7 @@ function createSpacingRule(prefix: "p" | "m", property: "padding" | "margin", au
   return [new RegExp(`^${prefix}(${directionPattern}):(.+)$`), directionSize(property), { autocomplete }];
 }
 
-export const spacings: Rule<Theme>[] = [
+export const spacing: Rule<Theme>[] = [
   createSpacingRule("p", "padding", ["p:<multiplier>", "p(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "p:0", "p(x|y|t|r|b|l|s|e|bs|be):0", "p:<num>", "p(x|y|t|r|b|l|s|e|bs|be):<num>"]),
   createSpacingRule("m", "margin", ["m:<multiplier>", "m(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "m:auto", "m(x|y|t|r|b|l|s|e|bs|be):auto", "m:0", "m(x|y|t|r|b|l|s|e|bs|be):0", "m:<num>", "m(x|y|t|r|b|l|s|e|bs|be):<num>"]),
 

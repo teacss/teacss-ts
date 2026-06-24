@@ -1,0 +1,31 @@
+import type { Rule } from "@teacss/core";
+import * as constants from "../constants";
+import { h, makeStaticRules } from "../helpers";
+import type { Theme } from "../types";
+
+/**
+ * List & counter utilities (CSS Lists module): the `list-style-*` longhands
+ * (position / type / image — no `list-style:` shorthand, v00.01), the
+ * `counter-reset` / `counter-increment` / `counter-set` properties, and `content`.
+ */
+export const listsAndCounters: Rule<Theme>[] = [
+  // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
+  //   Set position / type / image via their explicit `list-style-*:` prefixes.
+  // list-style-position — W3C `inside | outside`.
+  ...makeStaticRules("list-style-position", constants.listStylePositionValues),
+  [/^list-style-position:(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
+  // list-style-type — W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
+  ...makeStaticRules("list-style-type", constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
+  [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
+  // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
+  [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
+
+  // counter-reset / counter-increment / counter-set: `none | [<name> <int>?]+`. name+int pairs via `[…]`
+  // (`counter-reset:[section_1]` → `section 1`); a bare name passes through; `none`/`$var`/globals direct.
+  [/^counter-reset:(.+)$/, ([, s]) => ({ "counter-reset": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-reset:none", "counter-reset:[]"] }],
+  [/^counter-increment:(.+)$/, ([, s]) => ({ "counter-increment": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-increment:none", "counter-increment:[]"] }],
+  [/^counter-set:(.+)$/, ([, s]) => ({ "counter-set": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-set:none", "counter-set:[]"] }],
+  // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
+  ...makeStaticRules("content", constants.contentValues),
+  [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],
+];

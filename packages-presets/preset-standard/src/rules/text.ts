@@ -16,7 +16,7 @@ const decorationColor = colorHandler("text-decoration-color");
  * globals / arbitrary), and the decoration family additionally provides the
  * `decoration:` / `decoration-{line,style,color,thickness}:` abbreviations.
  */
-export const texts: Rule<Theme>[] = [
+export const text: Rule<Theme>[] = [
   // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
