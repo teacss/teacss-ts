@@ -463,7 +463,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
 - **A. 拆解 `@teacss/core` 的 god-object** —— `generator.ts`(~945 行)和 `types.ts`(~1126 行)沿管线接缝(parse → resolve → match → layer → emit)拆成内聚模块,公共导出面不变。
-- **B. 强化测试门禁** —— `check-tests.mjs` 目前只检查"有没有测试文件";进一步检出"全部 skip / 空断言"的包,并决定是否加一个轻量覆盖率信号。这是 v08「绿色应证明工作区可用」的收尾。
+- **B. 强化测试门禁** —— **「全部 skip / 空断言」检测已实现**:`check-tests.mjs` 现按包检出"无测试文件 / 无断言(无 `expect(` 与 `assert*(`)/ 全 skip/todo / 误提交 `.only`",而非只查文件存在。剩余可选项:是否再加一个轻量覆盖率信号。这是 v08「绿色应证明工作区可用」的收尾。
 - **C. 打包正确性检查** —— CI 校验每个包"运行期 external 的 import 都已在依赖里声明",且 `types`/`exports` 的目标文件存在,把一类潜在发布 bug 变成显式失败。
 - **D. typed core seam** —— 用 core 的一个小型 typed 访问器,替换 `@teacss/language-service` 对 generator 私有解析缓存的 `@ts-expect-error` 访问,让工具消费契约而非私有字段。
 - **E.(较轻)收敛 `export *` 的公共面泄漏** —— 为每个包显式定义 public entrypoint。
