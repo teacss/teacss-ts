@@ -1,0 +1,21 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { propRender } from "../_vocab/vocabRender";
+import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowDemo, GridRowSpanDemo, GridRowsDemo } from "./GridDemo";
+
+const meta = {
+  title: "rules/grid",
+} satisfies Meta;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const GridColumns: Story = { name: "grid-columns", render: propRender("grid", "grid-columns", GridColumnsDemo) };
+export const GridRows: Story = { name: "grid-rows", render: propRender("grid", "grid-rows", GridRowsDemo) };
+export const GridAutoFlow: Story = { name: "grid-auto-flow", render: propRender("grid", "grid-auto-flow", GridAutoFlowDemo) };
+export const GridAutoColumns: Story = { name: "grid-auto-columns", render: propRender("grid", "grid-auto-columns", GridAutoColumnsDemo) };
+export const GridAutoRows: Story = { name: "grid-auto-rows", render: propRender("grid", "grid-auto-rows", GridAutoRowsDemo) };
+export const GridArea: Story = { name: "grid-area", render: propRender("grid", "grid-area", GridAreaDemo) };
+export const GridColumn: Story = { name: "grid-column", render: propRender("grid", "grid-column", GridColumnDemo) };
+export const GridRow: Story = { name: "grid-row", render: propRender("grid", "grid-row", GridRowDemo) };
+export const GridColumnSpan: Story = { name: "grid-column-span", render: propRender("grid", "grid-column-span", GridColumnSpanDemo) };
+export const GridRowSpan: Story = { name: "grid-row-span", render: propRender("grid", "grid-row-span", GridRowSpanDemo) };

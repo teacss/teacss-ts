@@ -5131,7 +5131,9 @@
         "class": "gap-y:9x",
         "css": "row-gap:var(--spacing-9x);"
       }
-    ],
+    ]
+  },
+  "grid": {
     "grid-columns": [
       {
         "class": "grid-columns:none",
@@ -5387,7 +5389,9 @@
         "class": "grid-row-span:full",
         "css": "grid-row:1/-1;"
       }
-    ],
+    ]
+  },
+  "alignments": {
     "justify-content": [
       {
         "class": "justify-content:center",

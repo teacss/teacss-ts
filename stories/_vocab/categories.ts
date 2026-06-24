@@ -103,6 +103,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "flex-shrink", prefixes: ["flex-shrink"], values: c.flexShrinkValues },
     { property: "order", prefixes: ["order"], values: c.orderValues },
     { property: "gap", prefixes: ["gap", "gap-x", "gap-y"], values: c.gapValues },
+  ],
+
+  grid: [
     { property: "grid-columns", prefixes: ["grid-columns"], values: c.gridTemplateRowsColumnsValues },
     { property: "grid-rows", prefixes: ["grid-rows"], values: c.gridTemplateRowsColumnsValues },
     { property: "grid-auto-flow", prefixes: ["grid-auto-flow"], values: c.gridAutoFlowValues },
@@ -113,6 +116,9 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-row", prefixes: ["grid-row"], values: ["[1/3]", "[span_2/auto]", "auto"] },
     { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3", "full"] },
     { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
+  ],
+
+  alignments: [
     { property: "justify-content", prefixes: ["justify-content"], values: c.justifyContentValues },
     { property: "justify-items", prefixes: ["justify-items"], values: c.justifyItemsValues },
     { property: "justify-self", prefixes: ["justify-self"], values: c.justifySelfValues },
