@@ -58442,6 +58442,3018 @@
         "css": "scrollbar-color:white;"
       }
     ],
+    "scrollbar-thumb": [
+      {
+        "class": "scrollbar-thumb:gray-10",
+        "css": "--T-scrollbar-thumb:var(--color-gray-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-11",
+        "css": "--T-scrollbar-thumb:var(--color-gray-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-12",
+        "css": "--T-scrollbar-thumb:var(--color-gray-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-01",
+        "css": "--T-scrollbar-thumb:var(--color-gray-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-02",
+        "css": "--T-scrollbar-thumb:var(--color-gray-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-03",
+        "css": "--T-scrollbar-thumb:var(--color-gray-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-04",
+        "css": "--T-scrollbar-thumb:var(--color-gray-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-05",
+        "css": "--T-scrollbar-thumb:var(--color-gray-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-06",
+        "css": "--T-scrollbar-thumb:var(--color-gray-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-07",
+        "css": "--T-scrollbar-thumb:var(--color-gray-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-08",
+        "css": "--T-scrollbar-thumb:var(--color-gray-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gray-09",
+        "css": "--T-scrollbar-thumb:var(--color-gray-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-10",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-11",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-12",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-01",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-02",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-03",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-04",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-05",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-06",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-07",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-08",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mauve-09",
+        "css": "--T-scrollbar-thumb:var(--color-mauve-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-10",
+        "css": "--T-scrollbar-thumb:var(--color-slate-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-11",
+        "css": "--T-scrollbar-thumb:var(--color-slate-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-12",
+        "css": "--T-scrollbar-thumb:var(--color-slate-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-01",
+        "css": "--T-scrollbar-thumb:var(--color-slate-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-02",
+        "css": "--T-scrollbar-thumb:var(--color-slate-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-03",
+        "css": "--T-scrollbar-thumb:var(--color-slate-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-04",
+        "css": "--T-scrollbar-thumb:var(--color-slate-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-05",
+        "css": "--T-scrollbar-thumb:var(--color-slate-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-06",
+        "css": "--T-scrollbar-thumb:var(--color-slate-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-07",
+        "css": "--T-scrollbar-thumb:var(--color-slate-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-08",
+        "css": "--T-scrollbar-thumb:var(--color-slate-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:slate-09",
+        "css": "--T-scrollbar-thumb:var(--color-slate-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-10",
+        "css": "--T-scrollbar-thumb:var(--color-sage-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-11",
+        "css": "--T-scrollbar-thumb:var(--color-sage-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-12",
+        "css": "--T-scrollbar-thumb:var(--color-sage-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-01",
+        "css": "--T-scrollbar-thumb:var(--color-sage-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-02",
+        "css": "--T-scrollbar-thumb:var(--color-sage-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-03",
+        "css": "--T-scrollbar-thumb:var(--color-sage-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-04",
+        "css": "--T-scrollbar-thumb:var(--color-sage-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-05",
+        "css": "--T-scrollbar-thumb:var(--color-sage-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-06",
+        "css": "--T-scrollbar-thumb:var(--color-sage-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-07",
+        "css": "--T-scrollbar-thumb:var(--color-sage-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-08",
+        "css": "--T-scrollbar-thumb:var(--color-sage-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sage-09",
+        "css": "--T-scrollbar-thumb:var(--color-sage-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-10",
+        "css": "--T-scrollbar-thumb:var(--color-olive-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-11",
+        "css": "--T-scrollbar-thumb:var(--color-olive-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-12",
+        "css": "--T-scrollbar-thumb:var(--color-olive-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-01",
+        "css": "--T-scrollbar-thumb:var(--color-olive-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-02",
+        "css": "--T-scrollbar-thumb:var(--color-olive-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-03",
+        "css": "--T-scrollbar-thumb:var(--color-olive-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-04",
+        "css": "--T-scrollbar-thumb:var(--color-olive-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-05",
+        "css": "--T-scrollbar-thumb:var(--color-olive-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-06",
+        "css": "--T-scrollbar-thumb:var(--color-olive-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-07",
+        "css": "--T-scrollbar-thumb:var(--color-olive-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-08",
+        "css": "--T-scrollbar-thumb:var(--color-olive-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:olive-09",
+        "css": "--T-scrollbar-thumb:var(--color-olive-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-10",
+        "css": "--T-scrollbar-thumb:var(--color-sand-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-11",
+        "css": "--T-scrollbar-thumb:var(--color-sand-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-12",
+        "css": "--T-scrollbar-thumb:var(--color-sand-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-01",
+        "css": "--T-scrollbar-thumb:var(--color-sand-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-02",
+        "css": "--T-scrollbar-thumb:var(--color-sand-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-03",
+        "css": "--T-scrollbar-thumb:var(--color-sand-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-04",
+        "css": "--T-scrollbar-thumb:var(--color-sand-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-05",
+        "css": "--T-scrollbar-thumb:var(--color-sand-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-06",
+        "css": "--T-scrollbar-thumb:var(--color-sand-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-07",
+        "css": "--T-scrollbar-thumb:var(--color-sand-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-08",
+        "css": "--T-scrollbar-thumb:var(--color-sand-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sand-09",
+        "css": "--T-scrollbar-thumb:var(--color-sand-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-10",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-11",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-12",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-01",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-02",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-03",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-04",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-05",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-06",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-07",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-08",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:tomato-09",
+        "css": "--T-scrollbar-thumb:var(--color-tomato-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-10",
+        "css": "--T-scrollbar-thumb:var(--color-red-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-11",
+        "css": "--T-scrollbar-thumb:var(--color-red-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-12",
+        "css": "--T-scrollbar-thumb:var(--color-red-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-01",
+        "css": "--T-scrollbar-thumb:var(--color-red-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-02",
+        "css": "--T-scrollbar-thumb:var(--color-red-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-03",
+        "css": "--T-scrollbar-thumb:var(--color-red-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-04",
+        "css": "--T-scrollbar-thumb:var(--color-red-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-05",
+        "css": "--T-scrollbar-thumb:var(--color-red-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-06",
+        "css": "--T-scrollbar-thumb:var(--color-red-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-07",
+        "css": "--T-scrollbar-thumb:var(--color-red-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-08",
+        "css": "--T-scrollbar-thumb:var(--color-red-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:red-09",
+        "css": "--T-scrollbar-thumb:var(--color-red-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-10",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-11",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-12",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-01",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-02",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-03",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-04",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-05",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-06",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-07",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-08",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:ruby-09",
+        "css": "--T-scrollbar-thumb:var(--color-ruby-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-10",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-11",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-12",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-01",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-02",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-03",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-04",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-05",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-06",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-07",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-08",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:crimson-09",
+        "css": "--T-scrollbar-thumb:var(--color-crimson-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-10",
+        "css": "--T-scrollbar-thumb:var(--color-pink-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-11",
+        "css": "--T-scrollbar-thumb:var(--color-pink-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-12",
+        "css": "--T-scrollbar-thumb:var(--color-pink-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-01",
+        "css": "--T-scrollbar-thumb:var(--color-pink-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-02",
+        "css": "--T-scrollbar-thumb:var(--color-pink-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-03",
+        "css": "--T-scrollbar-thumb:var(--color-pink-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-04",
+        "css": "--T-scrollbar-thumb:var(--color-pink-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-05",
+        "css": "--T-scrollbar-thumb:var(--color-pink-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-06",
+        "css": "--T-scrollbar-thumb:var(--color-pink-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-07",
+        "css": "--T-scrollbar-thumb:var(--color-pink-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-08",
+        "css": "--T-scrollbar-thumb:var(--color-pink-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:pink-09",
+        "css": "--T-scrollbar-thumb:var(--color-pink-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-10",
+        "css": "--T-scrollbar-thumb:var(--color-plum-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-11",
+        "css": "--T-scrollbar-thumb:var(--color-plum-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-12",
+        "css": "--T-scrollbar-thumb:var(--color-plum-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-01",
+        "css": "--T-scrollbar-thumb:var(--color-plum-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-02",
+        "css": "--T-scrollbar-thumb:var(--color-plum-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-03",
+        "css": "--T-scrollbar-thumb:var(--color-plum-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-04",
+        "css": "--T-scrollbar-thumb:var(--color-plum-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-05",
+        "css": "--T-scrollbar-thumb:var(--color-plum-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-06",
+        "css": "--T-scrollbar-thumb:var(--color-plum-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-07",
+        "css": "--T-scrollbar-thumb:var(--color-plum-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-08",
+        "css": "--T-scrollbar-thumb:var(--color-plum-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:plum-09",
+        "css": "--T-scrollbar-thumb:var(--color-plum-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-10",
+        "css": "--T-scrollbar-thumb:var(--color-purple-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-11",
+        "css": "--T-scrollbar-thumb:var(--color-purple-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-12",
+        "css": "--T-scrollbar-thumb:var(--color-purple-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-01",
+        "css": "--T-scrollbar-thumb:var(--color-purple-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-02",
+        "css": "--T-scrollbar-thumb:var(--color-purple-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-03",
+        "css": "--T-scrollbar-thumb:var(--color-purple-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-04",
+        "css": "--T-scrollbar-thumb:var(--color-purple-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-05",
+        "css": "--T-scrollbar-thumb:var(--color-purple-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-06",
+        "css": "--T-scrollbar-thumb:var(--color-purple-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-07",
+        "css": "--T-scrollbar-thumb:var(--color-purple-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-08",
+        "css": "--T-scrollbar-thumb:var(--color-purple-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:purple-09",
+        "css": "--T-scrollbar-thumb:var(--color-purple-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-10",
+        "css": "--T-scrollbar-thumb:var(--color-violet-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-11",
+        "css": "--T-scrollbar-thumb:var(--color-violet-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-12",
+        "css": "--T-scrollbar-thumb:var(--color-violet-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-01",
+        "css": "--T-scrollbar-thumb:var(--color-violet-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-02",
+        "css": "--T-scrollbar-thumb:var(--color-violet-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-03",
+        "css": "--T-scrollbar-thumb:var(--color-violet-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-04",
+        "css": "--T-scrollbar-thumb:var(--color-violet-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-05",
+        "css": "--T-scrollbar-thumb:var(--color-violet-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-06",
+        "css": "--T-scrollbar-thumb:var(--color-violet-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-07",
+        "css": "--T-scrollbar-thumb:var(--color-violet-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-08",
+        "css": "--T-scrollbar-thumb:var(--color-violet-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:violet-09",
+        "css": "--T-scrollbar-thumb:var(--color-violet-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-10",
+        "css": "--T-scrollbar-thumb:var(--color-iris-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-11",
+        "css": "--T-scrollbar-thumb:var(--color-iris-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-12",
+        "css": "--T-scrollbar-thumb:var(--color-iris-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-01",
+        "css": "--T-scrollbar-thumb:var(--color-iris-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-02",
+        "css": "--T-scrollbar-thumb:var(--color-iris-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-03",
+        "css": "--T-scrollbar-thumb:var(--color-iris-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-04",
+        "css": "--T-scrollbar-thumb:var(--color-iris-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-05",
+        "css": "--T-scrollbar-thumb:var(--color-iris-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-06",
+        "css": "--T-scrollbar-thumb:var(--color-iris-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-07",
+        "css": "--T-scrollbar-thumb:var(--color-iris-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-08",
+        "css": "--T-scrollbar-thumb:var(--color-iris-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:iris-09",
+        "css": "--T-scrollbar-thumb:var(--color-iris-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-10",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-11",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-12",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-01",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-02",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-03",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-04",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-05",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-06",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-07",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-08",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:indigo-09",
+        "css": "--T-scrollbar-thumb:var(--color-indigo-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-10",
+        "css": "--T-scrollbar-thumb:var(--color-blue-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-11",
+        "css": "--T-scrollbar-thumb:var(--color-blue-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-12",
+        "css": "--T-scrollbar-thumb:var(--color-blue-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-01",
+        "css": "--T-scrollbar-thumb:var(--color-blue-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-02",
+        "css": "--T-scrollbar-thumb:var(--color-blue-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-03",
+        "css": "--T-scrollbar-thumb:var(--color-blue-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-04",
+        "css": "--T-scrollbar-thumb:var(--color-blue-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-05",
+        "css": "--T-scrollbar-thumb:var(--color-blue-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-06",
+        "css": "--T-scrollbar-thumb:var(--color-blue-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-07",
+        "css": "--T-scrollbar-thumb:var(--color-blue-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-08",
+        "css": "--T-scrollbar-thumb:var(--color-blue-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:blue-09",
+        "css": "--T-scrollbar-thumb:var(--color-blue-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-10",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-11",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-12",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-01",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-02",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-03",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-04",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-05",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-06",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-07",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-08",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:cyan-09",
+        "css": "--T-scrollbar-thumb:var(--color-cyan-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-10",
+        "css": "--T-scrollbar-thumb:var(--color-teal-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-11",
+        "css": "--T-scrollbar-thumb:var(--color-teal-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-12",
+        "css": "--T-scrollbar-thumb:var(--color-teal-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-01",
+        "css": "--T-scrollbar-thumb:var(--color-teal-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-02",
+        "css": "--T-scrollbar-thumb:var(--color-teal-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-03",
+        "css": "--T-scrollbar-thumb:var(--color-teal-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-04",
+        "css": "--T-scrollbar-thumb:var(--color-teal-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-05",
+        "css": "--T-scrollbar-thumb:var(--color-teal-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-06",
+        "css": "--T-scrollbar-thumb:var(--color-teal-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-07",
+        "css": "--T-scrollbar-thumb:var(--color-teal-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-08",
+        "css": "--T-scrollbar-thumb:var(--color-teal-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:teal-09",
+        "css": "--T-scrollbar-thumb:var(--color-teal-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-10",
+        "css": "--T-scrollbar-thumb:var(--color-jade-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-11",
+        "css": "--T-scrollbar-thumb:var(--color-jade-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-12",
+        "css": "--T-scrollbar-thumb:var(--color-jade-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-01",
+        "css": "--T-scrollbar-thumb:var(--color-jade-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-02",
+        "css": "--T-scrollbar-thumb:var(--color-jade-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-03",
+        "css": "--T-scrollbar-thumb:var(--color-jade-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-04",
+        "css": "--T-scrollbar-thumb:var(--color-jade-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-05",
+        "css": "--T-scrollbar-thumb:var(--color-jade-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-06",
+        "css": "--T-scrollbar-thumb:var(--color-jade-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-07",
+        "css": "--T-scrollbar-thumb:var(--color-jade-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-08",
+        "css": "--T-scrollbar-thumb:var(--color-jade-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:jade-09",
+        "css": "--T-scrollbar-thumb:var(--color-jade-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-10",
+        "css": "--T-scrollbar-thumb:var(--color-green-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-11",
+        "css": "--T-scrollbar-thumb:var(--color-green-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-12",
+        "css": "--T-scrollbar-thumb:var(--color-green-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-01",
+        "css": "--T-scrollbar-thumb:var(--color-green-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-02",
+        "css": "--T-scrollbar-thumb:var(--color-green-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-03",
+        "css": "--T-scrollbar-thumb:var(--color-green-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-04",
+        "css": "--T-scrollbar-thumb:var(--color-green-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-05",
+        "css": "--T-scrollbar-thumb:var(--color-green-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-06",
+        "css": "--T-scrollbar-thumb:var(--color-green-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-07",
+        "css": "--T-scrollbar-thumb:var(--color-green-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-08",
+        "css": "--T-scrollbar-thumb:var(--color-green-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:green-09",
+        "css": "--T-scrollbar-thumb:var(--color-green-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-10",
+        "css": "--T-scrollbar-thumb:var(--color-grass-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-11",
+        "css": "--T-scrollbar-thumb:var(--color-grass-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-12",
+        "css": "--T-scrollbar-thumb:var(--color-grass-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-01",
+        "css": "--T-scrollbar-thumb:var(--color-grass-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-02",
+        "css": "--T-scrollbar-thumb:var(--color-grass-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-03",
+        "css": "--T-scrollbar-thumb:var(--color-grass-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-04",
+        "css": "--T-scrollbar-thumb:var(--color-grass-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-05",
+        "css": "--T-scrollbar-thumb:var(--color-grass-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-06",
+        "css": "--T-scrollbar-thumb:var(--color-grass-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-07",
+        "css": "--T-scrollbar-thumb:var(--color-grass-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-08",
+        "css": "--T-scrollbar-thumb:var(--color-grass-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:grass-09",
+        "css": "--T-scrollbar-thumb:var(--color-grass-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-10",
+        "css": "--T-scrollbar-thumb:var(--color-brown-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-11",
+        "css": "--T-scrollbar-thumb:var(--color-brown-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-12",
+        "css": "--T-scrollbar-thumb:var(--color-brown-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-01",
+        "css": "--T-scrollbar-thumb:var(--color-brown-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-02",
+        "css": "--T-scrollbar-thumb:var(--color-brown-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-03",
+        "css": "--T-scrollbar-thumb:var(--color-brown-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-04",
+        "css": "--T-scrollbar-thumb:var(--color-brown-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-05",
+        "css": "--T-scrollbar-thumb:var(--color-brown-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-06",
+        "css": "--T-scrollbar-thumb:var(--color-brown-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-07",
+        "css": "--T-scrollbar-thumb:var(--color-brown-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-08",
+        "css": "--T-scrollbar-thumb:var(--color-brown-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:brown-09",
+        "css": "--T-scrollbar-thumb:var(--color-brown-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-10",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-11",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-12",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-01",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-02",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-03",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-04",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-05",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-06",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-07",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-08",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:bronze-09",
+        "css": "--T-scrollbar-thumb:var(--color-bronze-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-10",
+        "css": "--T-scrollbar-thumb:var(--color-gold-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-11",
+        "css": "--T-scrollbar-thumb:var(--color-gold-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-12",
+        "css": "--T-scrollbar-thumb:var(--color-gold-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-01",
+        "css": "--T-scrollbar-thumb:var(--color-gold-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-02",
+        "css": "--T-scrollbar-thumb:var(--color-gold-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-03",
+        "css": "--T-scrollbar-thumb:var(--color-gold-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-04",
+        "css": "--T-scrollbar-thumb:var(--color-gold-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-05",
+        "css": "--T-scrollbar-thumb:var(--color-gold-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-06",
+        "css": "--T-scrollbar-thumb:var(--color-gold-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-07",
+        "css": "--T-scrollbar-thumb:var(--color-gold-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-08",
+        "css": "--T-scrollbar-thumb:var(--color-gold-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:gold-09",
+        "css": "--T-scrollbar-thumb:var(--color-gold-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-10",
+        "css": "--T-scrollbar-thumb:var(--color-sky-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-11",
+        "css": "--T-scrollbar-thumb:var(--color-sky-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-12",
+        "css": "--T-scrollbar-thumb:var(--color-sky-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-01",
+        "css": "--T-scrollbar-thumb:var(--color-sky-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-02",
+        "css": "--T-scrollbar-thumb:var(--color-sky-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-03",
+        "css": "--T-scrollbar-thumb:var(--color-sky-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-04",
+        "css": "--T-scrollbar-thumb:var(--color-sky-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-05",
+        "css": "--T-scrollbar-thumb:var(--color-sky-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-06",
+        "css": "--T-scrollbar-thumb:var(--color-sky-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-07",
+        "css": "--T-scrollbar-thumb:var(--color-sky-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-08",
+        "css": "--T-scrollbar-thumb:var(--color-sky-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:sky-09",
+        "css": "--T-scrollbar-thumb:var(--color-sky-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-10",
+        "css": "--T-scrollbar-thumb:var(--color-mint-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-11",
+        "css": "--T-scrollbar-thumb:var(--color-mint-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-12",
+        "css": "--T-scrollbar-thumb:var(--color-mint-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-01",
+        "css": "--T-scrollbar-thumb:var(--color-mint-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-02",
+        "css": "--T-scrollbar-thumb:var(--color-mint-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-03",
+        "css": "--T-scrollbar-thumb:var(--color-mint-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-04",
+        "css": "--T-scrollbar-thumb:var(--color-mint-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-05",
+        "css": "--T-scrollbar-thumb:var(--color-mint-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-06",
+        "css": "--T-scrollbar-thumb:var(--color-mint-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-07",
+        "css": "--T-scrollbar-thumb:var(--color-mint-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-08",
+        "css": "--T-scrollbar-thumb:var(--color-mint-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:mint-09",
+        "css": "--T-scrollbar-thumb:var(--color-mint-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-10",
+        "css": "--T-scrollbar-thumb:var(--color-lime-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-11",
+        "css": "--T-scrollbar-thumb:var(--color-lime-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-12",
+        "css": "--T-scrollbar-thumb:var(--color-lime-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-01",
+        "css": "--T-scrollbar-thumb:var(--color-lime-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-02",
+        "css": "--T-scrollbar-thumb:var(--color-lime-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-03",
+        "css": "--T-scrollbar-thumb:var(--color-lime-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-04",
+        "css": "--T-scrollbar-thumb:var(--color-lime-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-05",
+        "css": "--T-scrollbar-thumb:var(--color-lime-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-06",
+        "css": "--T-scrollbar-thumb:var(--color-lime-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-07",
+        "css": "--T-scrollbar-thumb:var(--color-lime-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-08",
+        "css": "--T-scrollbar-thumb:var(--color-lime-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:lime-09",
+        "css": "--T-scrollbar-thumb:var(--color-lime-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-10",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-11",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-12",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-01",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-02",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-03",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-04",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-05",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-06",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-07",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-08",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:yellow-09",
+        "css": "--T-scrollbar-thumb:var(--color-yellow-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-10",
+        "css": "--T-scrollbar-thumb:var(--color-amber-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-11",
+        "css": "--T-scrollbar-thumb:var(--color-amber-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-12",
+        "css": "--T-scrollbar-thumb:var(--color-amber-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-01",
+        "css": "--T-scrollbar-thumb:var(--color-amber-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-02",
+        "css": "--T-scrollbar-thumb:var(--color-amber-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-03",
+        "css": "--T-scrollbar-thumb:var(--color-amber-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-04",
+        "css": "--T-scrollbar-thumb:var(--color-amber-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-05",
+        "css": "--T-scrollbar-thumb:var(--color-amber-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-06",
+        "css": "--T-scrollbar-thumb:var(--color-amber-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-07",
+        "css": "--T-scrollbar-thumb:var(--color-amber-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-08",
+        "css": "--T-scrollbar-thumb:var(--color-amber-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:amber-09",
+        "css": "--T-scrollbar-thumb:var(--color-amber-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-10",
+        "css": "--T-scrollbar-thumb:var(--color-orange-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-11",
+        "css": "--T-scrollbar-thumb:var(--color-orange-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-12",
+        "css": "--T-scrollbar-thumb:var(--color-orange-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-01",
+        "css": "--T-scrollbar-thumb:var(--color-orange-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-02",
+        "css": "--T-scrollbar-thumb:var(--color-orange-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-03",
+        "css": "--T-scrollbar-thumb:var(--color-orange-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-04",
+        "css": "--T-scrollbar-thumb:var(--color-orange-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-05",
+        "css": "--T-scrollbar-thumb:var(--color-orange-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-06",
+        "css": "--T-scrollbar-thumb:var(--color-orange-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-07",
+        "css": "--T-scrollbar-thumb:var(--color-orange-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-08",
+        "css": "--T-scrollbar-thumb:var(--color-orange-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:orange-09",
+        "css": "--T-scrollbar-thumb:var(--color-orange-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:transparent",
+        "css": "--T-scrollbar-thumb:transparent;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:current",
+        "css": "--T-scrollbar-thumb:currentColor;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:black",
+        "css": "--T-scrollbar-thumb:black;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-thumb:white",
+        "css": "--T-scrollbar-thumb:white;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      }
+    ],
+    "scrollbar-track": [
+      {
+        "class": "scrollbar-track:gray-10",
+        "css": "--T-scrollbar-track:var(--color-gray-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-11",
+        "css": "--T-scrollbar-track:var(--color-gray-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-12",
+        "css": "--T-scrollbar-track:var(--color-gray-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-01",
+        "css": "--T-scrollbar-track:var(--color-gray-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-02",
+        "css": "--T-scrollbar-track:var(--color-gray-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-03",
+        "css": "--T-scrollbar-track:var(--color-gray-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-04",
+        "css": "--T-scrollbar-track:var(--color-gray-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-05",
+        "css": "--T-scrollbar-track:var(--color-gray-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-06",
+        "css": "--T-scrollbar-track:var(--color-gray-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-07",
+        "css": "--T-scrollbar-track:var(--color-gray-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-08",
+        "css": "--T-scrollbar-track:var(--color-gray-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gray-09",
+        "css": "--T-scrollbar-track:var(--color-gray-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-10",
+        "css": "--T-scrollbar-track:var(--color-mauve-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-11",
+        "css": "--T-scrollbar-track:var(--color-mauve-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-12",
+        "css": "--T-scrollbar-track:var(--color-mauve-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-01",
+        "css": "--T-scrollbar-track:var(--color-mauve-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-02",
+        "css": "--T-scrollbar-track:var(--color-mauve-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-03",
+        "css": "--T-scrollbar-track:var(--color-mauve-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-04",
+        "css": "--T-scrollbar-track:var(--color-mauve-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-05",
+        "css": "--T-scrollbar-track:var(--color-mauve-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-06",
+        "css": "--T-scrollbar-track:var(--color-mauve-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-07",
+        "css": "--T-scrollbar-track:var(--color-mauve-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-08",
+        "css": "--T-scrollbar-track:var(--color-mauve-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mauve-09",
+        "css": "--T-scrollbar-track:var(--color-mauve-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-10",
+        "css": "--T-scrollbar-track:var(--color-slate-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-11",
+        "css": "--T-scrollbar-track:var(--color-slate-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-12",
+        "css": "--T-scrollbar-track:var(--color-slate-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-01",
+        "css": "--T-scrollbar-track:var(--color-slate-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-02",
+        "css": "--T-scrollbar-track:var(--color-slate-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-03",
+        "css": "--T-scrollbar-track:var(--color-slate-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-04",
+        "css": "--T-scrollbar-track:var(--color-slate-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-05",
+        "css": "--T-scrollbar-track:var(--color-slate-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-06",
+        "css": "--T-scrollbar-track:var(--color-slate-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-07",
+        "css": "--T-scrollbar-track:var(--color-slate-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-08",
+        "css": "--T-scrollbar-track:var(--color-slate-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:slate-09",
+        "css": "--T-scrollbar-track:var(--color-slate-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-10",
+        "css": "--T-scrollbar-track:var(--color-sage-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-11",
+        "css": "--T-scrollbar-track:var(--color-sage-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-12",
+        "css": "--T-scrollbar-track:var(--color-sage-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-01",
+        "css": "--T-scrollbar-track:var(--color-sage-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-02",
+        "css": "--T-scrollbar-track:var(--color-sage-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-03",
+        "css": "--T-scrollbar-track:var(--color-sage-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-04",
+        "css": "--T-scrollbar-track:var(--color-sage-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-05",
+        "css": "--T-scrollbar-track:var(--color-sage-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-06",
+        "css": "--T-scrollbar-track:var(--color-sage-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-07",
+        "css": "--T-scrollbar-track:var(--color-sage-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-08",
+        "css": "--T-scrollbar-track:var(--color-sage-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sage-09",
+        "css": "--T-scrollbar-track:var(--color-sage-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-10",
+        "css": "--T-scrollbar-track:var(--color-olive-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-11",
+        "css": "--T-scrollbar-track:var(--color-olive-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-12",
+        "css": "--T-scrollbar-track:var(--color-olive-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-01",
+        "css": "--T-scrollbar-track:var(--color-olive-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-02",
+        "css": "--T-scrollbar-track:var(--color-olive-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-03",
+        "css": "--T-scrollbar-track:var(--color-olive-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-04",
+        "css": "--T-scrollbar-track:var(--color-olive-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-05",
+        "css": "--T-scrollbar-track:var(--color-olive-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-06",
+        "css": "--T-scrollbar-track:var(--color-olive-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-07",
+        "css": "--T-scrollbar-track:var(--color-olive-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-08",
+        "css": "--T-scrollbar-track:var(--color-olive-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:olive-09",
+        "css": "--T-scrollbar-track:var(--color-olive-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-10",
+        "css": "--T-scrollbar-track:var(--color-sand-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-11",
+        "css": "--T-scrollbar-track:var(--color-sand-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-12",
+        "css": "--T-scrollbar-track:var(--color-sand-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-01",
+        "css": "--T-scrollbar-track:var(--color-sand-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-02",
+        "css": "--T-scrollbar-track:var(--color-sand-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-03",
+        "css": "--T-scrollbar-track:var(--color-sand-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-04",
+        "css": "--T-scrollbar-track:var(--color-sand-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-05",
+        "css": "--T-scrollbar-track:var(--color-sand-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-06",
+        "css": "--T-scrollbar-track:var(--color-sand-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-07",
+        "css": "--T-scrollbar-track:var(--color-sand-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-08",
+        "css": "--T-scrollbar-track:var(--color-sand-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sand-09",
+        "css": "--T-scrollbar-track:var(--color-sand-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-10",
+        "css": "--T-scrollbar-track:var(--color-tomato-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-11",
+        "css": "--T-scrollbar-track:var(--color-tomato-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-12",
+        "css": "--T-scrollbar-track:var(--color-tomato-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-01",
+        "css": "--T-scrollbar-track:var(--color-tomato-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-02",
+        "css": "--T-scrollbar-track:var(--color-tomato-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-03",
+        "css": "--T-scrollbar-track:var(--color-tomato-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-04",
+        "css": "--T-scrollbar-track:var(--color-tomato-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-05",
+        "css": "--T-scrollbar-track:var(--color-tomato-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-06",
+        "css": "--T-scrollbar-track:var(--color-tomato-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-07",
+        "css": "--T-scrollbar-track:var(--color-tomato-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-08",
+        "css": "--T-scrollbar-track:var(--color-tomato-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:tomato-09",
+        "css": "--T-scrollbar-track:var(--color-tomato-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-10",
+        "css": "--T-scrollbar-track:var(--color-red-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-11",
+        "css": "--T-scrollbar-track:var(--color-red-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-12",
+        "css": "--T-scrollbar-track:var(--color-red-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-01",
+        "css": "--T-scrollbar-track:var(--color-red-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-02",
+        "css": "--T-scrollbar-track:var(--color-red-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-03",
+        "css": "--T-scrollbar-track:var(--color-red-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-04",
+        "css": "--T-scrollbar-track:var(--color-red-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-05",
+        "css": "--T-scrollbar-track:var(--color-red-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-06",
+        "css": "--T-scrollbar-track:var(--color-red-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-07",
+        "css": "--T-scrollbar-track:var(--color-red-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-08",
+        "css": "--T-scrollbar-track:var(--color-red-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:red-09",
+        "css": "--T-scrollbar-track:var(--color-red-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-10",
+        "css": "--T-scrollbar-track:var(--color-ruby-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-11",
+        "css": "--T-scrollbar-track:var(--color-ruby-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-12",
+        "css": "--T-scrollbar-track:var(--color-ruby-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-01",
+        "css": "--T-scrollbar-track:var(--color-ruby-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-02",
+        "css": "--T-scrollbar-track:var(--color-ruby-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-03",
+        "css": "--T-scrollbar-track:var(--color-ruby-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-04",
+        "css": "--T-scrollbar-track:var(--color-ruby-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-05",
+        "css": "--T-scrollbar-track:var(--color-ruby-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-06",
+        "css": "--T-scrollbar-track:var(--color-ruby-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-07",
+        "css": "--T-scrollbar-track:var(--color-ruby-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-08",
+        "css": "--T-scrollbar-track:var(--color-ruby-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:ruby-09",
+        "css": "--T-scrollbar-track:var(--color-ruby-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-10",
+        "css": "--T-scrollbar-track:var(--color-crimson-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-11",
+        "css": "--T-scrollbar-track:var(--color-crimson-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-12",
+        "css": "--T-scrollbar-track:var(--color-crimson-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-01",
+        "css": "--T-scrollbar-track:var(--color-crimson-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-02",
+        "css": "--T-scrollbar-track:var(--color-crimson-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-03",
+        "css": "--T-scrollbar-track:var(--color-crimson-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-04",
+        "css": "--T-scrollbar-track:var(--color-crimson-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-05",
+        "css": "--T-scrollbar-track:var(--color-crimson-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-06",
+        "css": "--T-scrollbar-track:var(--color-crimson-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-07",
+        "css": "--T-scrollbar-track:var(--color-crimson-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-08",
+        "css": "--T-scrollbar-track:var(--color-crimson-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:crimson-09",
+        "css": "--T-scrollbar-track:var(--color-crimson-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-10",
+        "css": "--T-scrollbar-track:var(--color-pink-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-11",
+        "css": "--T-scrollbar-track:var(--color-pink-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-12",
+        "css": "--T-scrollbar-track:var(--color-pink-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-01",
+        "css": "--T-scrollbar-track:var(--color-pink-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-02",
+        "css": "--T-scrollbar-track:var(--color-pink-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-03",
+        "css": "--T-scrollbar-track:var(--color-pink-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-04",
+        "css": "--T-scrollbar-track:var(--color-pink-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-05",
+        "css": "--T-scrollbar-track:var(--color-pink-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-06",
+        "css": "--T-scrollbar-track:var(--color-pink-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-07",
+        "css": "--T-scrollbar-track:var(--color-pink-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-08",
+        "css": "--T-scrollbar-track:var(--color-pink-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:pink-09",
+        "css": "--T-scrollbar-track:var(--color-pink-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-10",
+        "css": "--T-scrollbar-track:var(--color-plum-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-11",
+        "css": "--T-scrollbar-track:var(--color-plum-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-12",
+        "css": "--T-scrollbar-track:var(--color-plum-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-01",
+        "css": "--T-scrollbar-track:var(--color-plum-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-02",
+        "css": "--T-scrollbar-track:var(--color-plum-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-03",
+        "css": "--T-scrollbar-track:var(--color-plum-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-04",
+        "css": "--T-scrollbar-track:var(--color-plum-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-05",
+        "css": "--T-scrollbar-track:var(--color-plum-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-06",
+        "css": "--T-scrollbar-track:var(--color-plum-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-07",
+        "css": "--T-scrollbar-track:var(--color-plum-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-08",
+        "css": "--T-scrollbar-track:var(--color-plum-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:plum-09",
+        "css": "--T-scrollbar-track:var(--color-plum-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-10",
+        "css": "--T-scrollbar-track:var(--color-purple-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-11",
+        "css": "--T-scrollbar-track:var(--color-purple-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-12",
+        "css": "--T-scrollbar-track:var(--color-purple-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-01",
+        "css": "--T-scrollbar-track:var(--color-purple-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-02",
+        "css": "--T-scrollbar-track:var(--color-purple-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-03",
+        "css": "--T-scrollbar-track:var(--color-purple-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-04",
+        "css": "--T-scrollbar-track:var(--color-purple-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-05",
+        "css": "--T-scrollbar-track:var(--color-purple-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-06",
+        "css": "--T-scrollbar-track:var(--color-purple-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-07",
+        "css": "--T-scrollbar-track:var(--color-purple-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-08",
+        "css": "--T-scrollbar-track:var(--color-purple-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:purple-09",
+        "css": "--T-scrollbar-track:var(--color-purple-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-10",
+        "css": "--T-scrollbar-track:var(--color-violet-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-11",
+        "css": "--T-scrollbar-track:var(--color-violet-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-12",
+        "css": "--T-scrollbar-track:var(--color-violet-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-01",
+        "css": "--T-scrollbar-track:var(--color-violet-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-02",
+        "css": "--T-scrollbar-track:var(--color-violet-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-03",
+        "css": "--T-scrollbar-track:var(--color-violet-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-04",
+        "css": "--T-scrollbar-track:var(--color-violet-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-05",
+        "css": "--T-scrollbar-track:var(--color-violet-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-06",
+        "css": "--T-scrollbar-track:var(--color-violet-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-07",
+        "css": "--T-scrollbar-track:var(--color-violet-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-08",
+        "css": "--T-scrollbar-track:var(--color-violet-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:violet-09",
+        "css": "--T-scrollbar-track:var(--color-violet-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-10",
+        "css": "--T-scrollbar-track:var(--color-iris-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-11",
+        "css": "--T-scrollbar-track:var(--color-iris-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-12",
+        "css": "--T-scrollbar-track:var(--color-iris-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-01",
+        "css": "--T-scrollbar-track:var(--color-iris-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-02",
+        "css": "--T-scrollbar-track:var(--color-iris-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-03",
+        "css": "--T-scrollbar-track:var(--color-iris-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-04",
+        "css": "--T-scrollbar-track:var(--color-iris-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-05",
+        "css": "--T-scrollbar-track:var(--color-iris-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-06",
+        "css": "--T-scrollbar-track:var(--color-iris-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-07",
+        "css": "--T-scrollbar-track:var(--color-iris-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-08",
+        "css": "--T-scrollbar-track:var(--color-iris-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:iris-09",
+        "css": "--T-scrollbar-track:var(--color-iris-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-10",
+        "css": "--T-scrollbar-track:var(--color-indigo-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-11",
+        "css": "--T-scrollbar-track:var(--color-indigo-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-12",
+        "css": "--T-scrollbar-track:var(--color-indigo-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-01",
+        "css": "--T-scrollbar-track:var(--color-indigo-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-02",
+        "css": "--T-scrollbar-track:var(--color-indigo-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-03",
+        "css": "--T-scrollbar-track:var(--color-indigo-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-04",
+        "css": "--T-scrollbar-track:var(--color-indigo-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-05",
+        "css": "--T-scrollbar-track:var(--color-indigo-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-06",
+        "css": "--T-scrollbar-track:var(--color-indigo-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-07",
+        "css": "--T-scrollbar-track:var(--color-indigo-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-08",
+        "css": "--T-scrollbar-track:var(--color-indigo-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:indigo-09",
+        "css": "--T-scrollbar-track:var(--color-indigo-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-10",
+        "css": "--T-scrollbar-track:var(--color-blue-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-11",
+        "css": "--T-scrollbar-track:var(--color-blue-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-12",
+        "css": "--T-scrollbar-track:var(--color-blue-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-01",
+        "css": "--T-scrollbar-track:var(--color-blue-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-02",
+        "css": "--T-scrollbar-track:var(--color-blue-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-03",
+        "css": "--T-scrollbar-track:var(--color-blue-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-04",
+        "css": "--T-scrollbar-track:var(--color-blue-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-05",
+        "css": "--T-scrollbar-track:var(--color-blue-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-06",
+        "css": "--T-scrollbar-track:var(--color-blue-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-07",
+        "css": "--T-scrollbar-track:var(--color-blue-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-08",
+        "css": "--T-scrollbar-track:var(--color-blue-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:blue-09",
+        "css": "--T-scrollbar-track:var(--color-blue-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-10",
+        "css": "--T-scrollbar-track:var(--color-cyan-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-11",
+        "css": "--T-scrollbar-track:var(--color-cyan-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-12",
+        "css": "--T-scrollbar-track:var(--color-cyan-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-01",
+        "css": "--T-scrollbar-track:var(--color-cyan-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-02",
+        "css": "--T-scrollbar-track:var(--color-cyan-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-03",
+        "css": "--T-scrollbar-track:var(--color-cyan-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-04",
+        "css": "--T-scrollbar-track:var(--color-cyan-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-05",
+        "css": "--T-scrollbar-track:var(--color-cyan-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-06",
+        "css": "--T-scrollbar-track:var(--color-cyan-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-07",
+        "css": "--T-scrollbar-track:var(--color-cyan-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-08",
+        "css": "--T-scrollbar-track:var(--color-cyan-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:cyan-09",
+        "css": "--T-scrollbar-track:var(--color-cyan-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-10",
+        "css": "--T-scrollbar-track:var(--color-teal-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-11",
+        "css": "--T-scrollbar-track:var(--color-teal-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-12",
+        "css": "--T-scrollbar-track:var(--color-teal-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-01",
+        "css": "--T-scrollbar-track:var(--color-teal-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-02",
+        "css": "--T-scrollbar-track:var(--color-teal-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-03",
+        "css": "--T-scrollbar-track:var(--color-teal-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-04",
+        "css": "--T-scrollbar-track:var(--color-teal-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-05",
+        "css": "--T-scrollbar-track:var(--color-teal-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-06",
+        "css": "--T-scrollbar-track:var(--color-teal-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-07",
+        "css": "--T-scrollbar-track:var(--color-teal-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-08",
+        "css": "--T-scrollbar-track:var(--color-teal-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:teal-09",
+        "css": "--T-scrollbar-track:var(--color-teal-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-10",
+        "css": "--T-scrollbar-track:var(--color-jade-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-11",
+        "css": "--T-scrollbar-track:var(--color-jade-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-12",
+        "css": "--T-scrollbar-track:var(--color-jade-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-01",
+        "css": "--T-scrollbar-track:var(--color-jade-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-02",
+        "css": "--T-scrollbar-track:var(--color-jade-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-03",
+        "css": "--T-scrollbar-track:var(--color-jade-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-04",
+        "css": "--T-scrollbar-track:var(--color-jade-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-05",
+        "css": "--T-scrollbar-track:var(--color-jade-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-06",
+        "css": "--T-scrollbar-track:var(--color-jade-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-07",
+        "css": "--T-scrollbar-track:var(--color-jade-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-08",
+        "css": "--T-scrollbar-track:var(--color-jade-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:jade-09",
+        "css": "--T-scrollbar-track:var(--color-jade-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-10",
+        "css": "--T-scrollbar-track:var(--color-green-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-11",
+        "css": "--T-scrollbar-track:var(--color-green-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-12",
+        "css": "--T-scrollbar-track:var(--color-green-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-01",
+        "css": "--T-scrollbar-track:var(--color-green-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-02",
+        "css": "--T-scrollbar-track:var(--color-green-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-03",
+        "css": "--T-scrollbar-track:var(--color-green-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-04",
+        "css": "--T-scrollbar-track:var(--color-green-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-05",
+        "css": "--T-scrollbar-track:var(--color-green-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-06",
+        "css": "--T-scrollbar-track:var(--color-green-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-07",
+        "css": "--T-scrollbar-track:var(--color-green-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-08",
+        "css": "--T-scrollbar-track:var(--color-green-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:green-09",
+        "css": "--T-scrollbar-track:var(--color-green-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-10",
+        "css": "--T-scrollbar-track:var(--color-grass-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-11",
+        "css": "--T-scrollbar-track:var(--color-grass-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-12",
+        "css": "--T-scrollbar-track:var(--color-grass-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-01",
+        "css": "--T-scrollbar-track:var(--color-grass-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-02",
+        "css": "--T-scrollbar-track:var(--color-grass-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-03",
+        "css": "--T-scrollbar-track:var(--color-grass-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-04",
+        "css": "--T-scrollbar-track:var(--color-grass-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-05",
+        "css": "--T-scrollbar-track:var(--color-grass-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-06",
+        "css": "--T-scrollbar-track:var(--color-grass-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-07",
+        "css": "--T-scrollbar-track:var(--color-grass-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-08",
+        "css": "--T-scrollbar-track:var(--color-grass-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:grass-09",
+        "css": "--T-scrollbar-track:var(--color-grass-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-10",
+        "css": "--T-scrollbar-track:var(--color-brown-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-11",
+        "css": "--T-scrollbar-track:var(--color-brown-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-12",
+        "css": "--T-scrollbar-track:var(--color-brown-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-01",
+        "css": "--T-scrollbar-track:var(--color-brown-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-02",
+        "css": "--T-scrollbar-track:var(--color-brown-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-03",
+        "css": "--T-scrollbar-track:var(--color-brown-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-04",
+        "css": "--T-scrollbar-track:var(--color-brown-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-05",
+        "css": "--T-scrollbar-track:var(--color-brown-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-06",
+        "css": "--T-scrollbar-track:var(--color-brown-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-07",
+        "css": "--T-scrollbar-track:var(--color-brown-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-08",
+        "css": "--T-scrollbar-track:var(--color-brown-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:brown-09",
+        "css": "--T-scrollbar-track:var(--color-brown-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-10",
+        "css": "--T-scrollbar-track:var(--color-bronze-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-11",
+        "css": "--T-scrollbar-track:var(--color-bronze-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-12",
+        "css": "--T-scrollbar-track:var(--color-bronze-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-01",
+        "css": "--T-scrollbar-track:var(--color-bronze-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-02",
+        "css": "--T-scrollbar-track:var(--color-bronze-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-03",
+        "css": "--T-scrollbar-track:var(--color-bronze-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-04",
+        "css": "--T-scrollbar-track:var(--color-bronze-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-05",
+        "css": "--T-scrollbar-track:var(--color-bronze-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-06",
+        "css": "--T-scrollbar-track:var(--color-bronze-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-07",
+        "css": "--T-scrollbar-track:var(--color-bronze-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-08",
+        "css": "--T-scrollbar-track:var(--color-bronze-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:bronze-09",
+        "css": "--T-scrollbar-track:var(--color-bronze-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-10",
+        "css": "--T-scrollbar-track:var(--color-gold-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-11",
+        "css": "--T-scrollbar-track:var(--color-gold-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-12",
+        "css": "--T-scrollbar-track:var(--color-gold-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-01",
+        "css": "--T-scrollbar-track:var(--color-gold-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-02",
+        "css": "--T-scrollbar-track:var(--color-gold-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-03",
+        "css": "--T-scrollbar-track:var(--color-gold-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-04",
+        "css": "--T-scrollbar-track:var(--color-gold-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-05",
+        "css": "--T-scrollbar-track:var(--color-gold-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-06",
+        "css": "--T-scrollbar-track:var(--color-gold-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-07",
+        "css": "--T-scrollbar-track:var(--color-gold-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-08",
+        "css": "--T-scrollbar-track:var(--color-gold-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:gold-09",
+        "css": "--T-scrollbar-track:var(--color-gold-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-10",
+        "css": "--T-scrollbar-track:var(--color-sky-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-11",
+        "css": "--T-scrollbar-track:var(--color-sky-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-12",
+        "css": "--T-scrollbar-track:var(--color-sky-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-01",
+        "css": "--T-scrollbar-track:var(--color-sky-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-02",
+        "css": "--T-scrollbar-track:var(--color-sky-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-03",
+        "css": "--T-scrollbar-track:var(--color-sky-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-04",
+        "css": "--T-scrollbar-track:var(--color-sky-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-05",
+        "css": "--T-scrollbar-track:var(--color-sky-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-06",
+        "css": "--T-scrollbar-track:var(--color-sky-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-07",
+        "css": "--T-scrollbar-track:var(--color-sky-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-08",
+        "css": "--T-scrollbar-track:var(--color-sky-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:sky-09",
+        "css": "--T-scrollbar-track:var(--color-sky-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-10",
+        "css": "--T-scrollbar-track:var(--color-mint-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-11",
+        "css": "--T-scrollbar-track:var(--color-mint-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-12",
+        "css": "--T-scrollbar-track:var(--color-mint-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-01",
+        "css": "--T-scrollbar-track:var(--color-mint-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-02",
+        "css": "--T-scrollbar-track:var(--color-mint-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-03",
+        "css": "--T-scrollbar-track:var(--color-mint-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-04",
+        "css": "--T-scrollbar-track:var(--color-mint-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-05",
+        "css": "--T-scrollbar-track:var(--color-mint-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-06",
+        "css": "--T-scrollbar-track:var(--color-mint-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-07",
+        "css": "--T-scrollbar-track:var(--color-mint-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-08",
+        "css": "--T-scrollbar-track:var(--color-mint-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:mint-09",
+        "css": "--T-scrollbar-track:var(--color-mint-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-10",
+        "css": "--T-scrollbar-track:var(--color-lime-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-11",
+        "css": "--T-scrollbar-track:var(--color-lime-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-12",
+        "css": "--T-scrollbar-track:var(--color-lime-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-01",
+        "css": "--T-scrollbar-track:var(--color-lime-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-02",
+        "css": "--T-scrollbar-track:var(--color-lime-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-03",
+        "css": "--T-scrollbar-track:var(--color-lime-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-04",
+        "css": "--T-scrollbar-track:var(--color-lime-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-05",
+        "css": "--T-scrollbar-track:var(--color-lime-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-06",
+        "css": "--T-scrollbar-track:var(--color-lime-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-07",
+        "css": "--T-scrollbar-track:var(--color-lime-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-08",
+        "css": "--T-scrollbar-track:var(--color-lime-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:lime-09",
+        "css": "--T-scrollbar-track:var(--color-lime-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-10",
+        "css": "--T-scrollbar-track:var(--color-yellow-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-11",
+        "css": "--T-scrollbar-track:var(--color-yellow-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-12",
+        "css": "--T-scrollbar-track:var(--color-yellow-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-01",
+        "css": "--T-scrollbar-track:var(--color-yellow-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-02",
+        "css": "--T-scrollbar-track:var(--color-yellow-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-03",
+        "css": "--T-scrollbar-track:var(--color-yellow-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-04",
+        "css": "--T-scrollbar-track:var(--color-yellow-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-05",
+        "css": "--T-scrollbar-track:var(--color-yellow-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-06",
+        "css": "--T-scrollbar-track:var(--color-yellow-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-07",
+        "css": "--T-scrollbar-track:var(--color-yellow-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-08",
+        "css": "--T-scrollbar-track:var(--color-yellow-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:yellow-09",
+        "css": "--T-scrollbar-track:var(--color-yellow-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-10",
+        "css": "--T-scrollbar-track:var(--color-amber-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-11",
+        "css": "--T-scrollbar-track:var(--color-amber-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-12",
+        "css": "--T-scrollbar-track:var(--color-amber-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-01",
+        "css": "--T-scrollbar-track:var(--color-amber-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-02",
+        "css": "--T-scrollbar-track:var(--color-amber-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-03",
+        "css": "--T-scrollbar-track:var(--color-amber-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-04",
+        "css": "--T-scrollbar-track:var(--color-amber-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-05",
+        "css": "--T-scrollbar-track:var(--color-amber-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-06",
+        "css": "--T-scrollbar-track:var(--color-amber-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-07",
+        "css": "--T-scrollbar-track:var(--color-amber-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-08",
+        "css": "--T-scrollbar-track:var(--color-amber-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:amber-09",
+        "css": "--T-scrollbar-track:var(--color-amber-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-10",
+        "css": "--T-scrollbar-track:var(--color-orange-10);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-11",
+        "css": "--T-scrollbar-track:var(--color-orange-11);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-12",
+        "css": "--T-scrollbar-track:var(--color-orange-12);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-01",
+        "css": "--T-scrollbar-track:var(--color-orange-01);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-02",
+        "css": "--T-scrollbar-track:var(--color-orange-02);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-03",
+        "css": "--T-scrollbar-track:var(--color-orange-03);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-04",
+        "css": "--T-scrollbar-track:var(--color-orange-04);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-05",
+        "css": "--T-scrollbar-track:var(--color-orange-05);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-06",
+        "css": "--T-scrollbar-track:var(--color-orange-06);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-07",
+        "css": "--T-scrollbar-track:var(--color-orange-07);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-08",
+        "css": "--T-scrollbar-track:var(--color-orange-08);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:orange-09",
+        "css": "--T-scrollbar-track:var(--color-orange-09);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:transparent",
+        "css": "--T-scrollbar-track:transparent;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:current",
+        "css": "--T-scrollbar-track:currentColor;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:black",
+        "css": "--T-scrollbar-track:black;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      },
+      {
+        "class": "scrollbar-track:white",
+        "css": "--T-scrollbar-track:white;scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);"
+      }
+    ],
     "scrollbar-gutter": [
       {
         "class": "scrollbar-gutter:auto",

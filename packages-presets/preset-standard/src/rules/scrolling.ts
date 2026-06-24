@@ -1,7 +1,7 @@
-import type { Rule } from "@teacss/core";
+import type { Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, directionSize, h, makeStaticRules } from "../helpers";
+import { colorHandler, directionSize, h, makeStaticRules, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -14,11 +14,26 @@ import type { Theme } from "../types";
  * suffixes (`scroll-mt`, `scroll-mx`, …) and arbitrary values, all via the
  * shared `directionSize` handler. Enum rules carry an `[…]` / `$x` fallback.
  *
- * Also the scrollbar utilities: `scrollbar-width`, `scrollbar-gutter`, and
- * `scrollbar-color` (thumb color, reusing the shared color grammar).
+ * Also the scrollbar utilities: `scrollbar-width`, `scrollbar-gutter`,
+ * `scrollbar-color` (the two-value shorthand), and the composable halves
+ * `scrollbar-thumb` / `scrollbar-track` (each sets one component var of
+ * `scrollbar-color`, reusing the shared color grammar — they stack).
  */
 
 const directionPattern = "(?:bs|be|x|y|r|l|t|b|s|e)?";
+
+// `scrollbar-color` is `<thumb> <track>`. `scrollbar-thumb:` / `scrollbar-track:` set one half each
+// through a component var; the unused half falls back to `transparent`, so the two compose when used
+// together (`scrollbar-thumb:X scrollbar-track:Y` → `scrollbar-color: X Y`).
+const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";
+const scrollbarHalf =
+  (part: "thumb" | "track") =>
+  ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
+    const color = resolveStopColor(value, theme);
+    // Invalid palette reference (e.g. `red-20`) — emit no declaration.
+    if (color == null) return undefined;
+    return { [`--T-scrollbar-${part}`]: color, "scrollbar-color": SCROLLBAR_COLOR_COMPOSITE };
+  };
 
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
@@ -42,7 +57,10 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
   [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
-  // No `scrollbar:` overload (v00.01): set width via `scrollbar-width:`, thumb color via `scrollbar-color:`.
+  // Composable halves of `scrollbar-color: <thumb> <track>` — each sets one component var; unused half → transparent.
+  [/^scrollbar-thumb:(.+)$/, scrollbarHalf("thumb"), { autocomplete: "scrollbar-thumb:$colors" }],
+  [/^scrollbar-track:(.+)$/, scrollbarHalf("track"), { autocomplete: "scrollbar-track:$colors" }],
+  // No `scrollbar:` overload (v00.01): set width via `scrollbar-width:`, thumb/track color via `scrollbar-color:` or the `scrollbar-thumb:`/`scrollbar-track:` halves.
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
   [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "scroll-m:<num>"] }],

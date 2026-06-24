@@ -5,6 +5,8 @@ import {
   ScrollBehaviorDemo,
   ScrollbarColorDemo,
   ScrollbarGutterDemo,
+  ScrollbarThumbDemo,
+  ScrollbarTrackDemo,
   ScrollbarWidthDemo,
   ScrollMarginDemo,
   ScrollPaddingDemo,
@@ -29,6 +31,8 @@ type Story = StoryObj<typeof meta>;
 
 export const ScrollbarWidth: Story = { name: "scrollbar-width", render: propRender("scrolling", "scrollbar-width", ScrollbarWidthDemo) };
 export const ScrollbarColor: Story = { name: "scrollbar-color", render: propRender("scrolling", "scrollbar-color", ScrollbarColorDemo) };
+export const ScrollbarThumb: Story = { name: "scrollbar-thumb", render: propRender("scrolling", "scrollbar-thumb", ScrollbarThumbDemo) };
+export const ScrollbarTrack: Story = { name: "scrollbar-track", render: propRender("scrolling", "scrollbar-track", ScrollbarTrackDemo) };
 export const ScrollbarGutter: Story = { name: "scrollbar-gutter", render: propRender("scrolling", "scrollbar-gutter", ScrollbarGutterDemo) };
 
 export const OverscrollBehavior: Story = { name: "overscroll-behavior", render: propRender("scrolling", "overscroll-behavior", OverscrollBehaviorDemo) };
