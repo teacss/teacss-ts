@@ -1,5 +1,8 @@
 {
   "extends": ["@devjskit/biome-config"],
+  "files": {
+    "includes": ["!**/node_modules/**/*", "!**/dist/**/*", "!**/build/**/*", "!**/.codex/**/*", "!**/.github/**/*", "!**/.vscode/**/*", "!**/.next/**/*", "!**/.nx/**/*", "!stories/_vocab/tables.generated.json"]
+  },
   "linter": {
     "rules": {
       "suspicious": {

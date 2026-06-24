@@ -1,17 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import {
-  FontFamilyDemo,
-  FontFeatureSettingsDemo,
-  FontSizeDemo,
-  FontSmoothingDemo,
-  FontStretchDemo,
-  FontStyleDemo,
-  FontSynthesisDemo,
-  FontVariantDemo,
-  FontVariantNumericDemo,
-  FontWeightDemo,
-} from "./FontsDemo";
+import { FontFamilyDemo, FontFeatureSettingsDemo, FontSizeDemo, FontSmoothingDemo, FontStretchDemo, FontStyleDemo, FontSynthesisDemo, FontVariantDemo, FontVariantNumericDemo, FontWeightDemo } from "./FontsDemo";
 
 const meta = {
   title: "rules/fonts",

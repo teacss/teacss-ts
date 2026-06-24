@@ -73,7 +73,14 @@ export const borders: Rule<Theme>[] = [
   [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|t|r|b|l)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
-  [/^border:(.+)$/, ([, v]) => { const out = h.bracket.cssvar.global(v); return out == null ? undefined : { border: out }; }, { autocomplete: "border:[]" }],
+  [
+    /^border:(.+)$/,
+    ([, v]) => {
+      const out = h.bracket.cssvar.global(v);
+      return out == null ? undefined : { border: out };
+    },
+    { autocomplete: "border:[]" },
+  ],
   [
     new RegExp(`^border-(${reqDirPattern}):(.+)$`),
     (([, d, v]: string[]) => {
@@ -132,7 +139,14 @@ export const borders: Rule<Theme>[] = [
   [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],
   [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
   // `outline:` is the raw `outline` shorthand escape — only `[…]` / `$var` / globals resolve (others → use the longhands).
-  [/^outline:(.+)$/, ([, v]) => { const out = h.bracket.cssvar.global(v); return out == null ? undefined : { outline: out }; }, { autocomplete: "outline:[]" }],
+  [
+    /^outline:(.+)$/,
+    ([, v]) => {
+      const out = h.bracket.cssvar.global(v);
+      return out == null ? undefined : { outline: out };
+    },
+    { autocomplete: "outline:[]" },
+  ],
 
   // ── divide (child borders, x/y) — `divide-x:`/`divide-y:` overloaded like border-<dir>: ───────
   // all-edges escapes: divide-color: / divide-style: (apply to every edge of the non-last children).

@@ -6,6 +6,6 @@ export * from "./helpers";
 export * from "./layer";
 export * from "./map";
 export * from "./object";
+export * from "./source";
 export * from "./variant-group";
 export * from "./warn";
-export * from "./source";

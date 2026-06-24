@@ -38,7 +38,9 @@ export function LetterSpacingDemo() {
   return (
     <DemoCanvas title="letter-spacing" intro="Widens (or tightens) the space between letters.">
       <DemoSection label="letter-spacing:2" note="Widens the space between letters.">
-        <p className="letter-spacing:2" style={{ ...frame, margin: 0 }}>SPACED OUT</p>
+        <p className="letter-spacing:2" style={{ ...frame, margin: 0 }}>
+          SPACED OUT
+        </p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -48,7 +50,9 @@ export function WordSpacingDemo() {
   return (
     <DemoCanvas title="word-spacing" intro="Widens (or tightens) the space between words.">
       <DemoSection label="word-spacing:8px" note="Widens the space between words.">
-        <p className="word-spacing:8px" style={{ ...frame, margin: 0 }}>extra room between every word</p>
+        <p className="word-spacing:8px" style={{ ...frame, margin: 0 }}>
+          extra room between every word
+        </p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -120,7 +124,9 @@ export function ContentDemo() {
   return (
     <DemoCanvas title="content" intro="Sets generated content; takes effect on pseudo-elements such as ::before and ::after.">
       <DemoSection label="content:open-quote" note="Generates an opening quotation mark on the matching pseudo-element (no visible change on a plain block).">
-        <p className="content:open-quote" style={{ ...frame, margin: 0 }}>generated content value</p>
+        <p className="content:open-quote" style={{ ...frame, margin: 0 }}>
+          generated content value
+        </p>
       </DemoSection>
     </DemoCanvas>
   );
@@ -130,7 +136,9 @@ export function TabSizeDemo() {
   return (
     <DemoCanvas title="tab-size" intro="Sets how many spaces a tab character occupies in preformatted text.">
       <DemoSection label="tab-size:4" note="Renders each tab as four character widths.">
-        <pre className="tab-size:4" style={{ ...frame, margin: 0 }}>{"name\tvalue\nfoo\tbar"}</pre>
+        <pre className="tab-size:4" style={{ ...frame, margin: 0 }}>
+          {"name\tvalue\nfoo\tbar"}
+        </pre>
       </DemoSection>
     </DemoCanvas>
   );
@@ -140,7 +148,9 @@ export function ContentVisibilityDemo() {
   return (
     <DemoCanvas title="content-visibility" intro="Lets the browser skip rendering off-screen content until it is needed.">
       <DemoSection label="content-vis:auto" note="Defers rendering of off-screen content for performance; no visible change here.">
-        <div className="content-vis:auto" style={frame}>deferred-render region</div>
+        <div className="content-vis:auto" style={frame}>
+          deferred-render region
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -150,7 +160,9 @@ export function CounterIncrementDemo() {
   return (
     <DemoCanvas title="counter-increment" intro="Advances a named CSS counter, typically used with generated content.">
       <DemoSection label="counter-increment:[section]" note="Increments the 'section' counter; surfaces through a counter()-based marker.">
-        <div className="counter-increment:[section]" style={frame}>increments section counter</div>
+        <div className="counter-increment:[section]" style={frame}>
+          increments section counter
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -160,7 +172,9 @@ export function CounterResetDemo() {
   return (
     <DemoCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element.">
       <DemoSection label="counter-reset:[section]" note="Initializes the 'section' counter to zero for descendants.">
-        <div className="counter-reset:[section]" style={frame}>resets section counter</div>
+        <div className="counter-reset:[section]" style={frame}>
+          resets section counter
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -170,7 +184,9 @@ export function CounterSetDemo() {
   return (
     <DemoCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating nesting scope.">
       <DemoSection label="counter-set:[section]" note="Sets the 'section' counter to a fixed value.">
-        <div className="counter-set:[section]" style={frame}>sets section counter</div>
+        <div className="counter-set:[section]" style={frame}>
+          sets section counter
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -194,7 +210,10 @@ export function VerticalAlignDemo() {
     <DemoCanvas title="vertical-align" intro="Aligns inline content against the line box.">
       <DemoSection label="vertical-align:super" note="Raises inline text to the superscript position.">
         <p style={{ ...frame, margin: 0 }}>
-          E = mc<span className="vertical-align:super" style={{ fontSize: 11 }}>2</span>
+          E = mc
+          <span className="vertical-align:super" style={{ fontSize: 11 }}>
+            2
+          </span>
         </p>
       </DemoSection>
     </DemoCanvas>

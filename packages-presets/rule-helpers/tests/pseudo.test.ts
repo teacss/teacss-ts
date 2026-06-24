@@ -1,19 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import {
-  createPartClasses,
-  createPseudoClassesAndElements,
-  createPseudoClassFunctions,
-  createTaggedPseudoClasses,
-  createTaggedPseudoClassMatcher,
-  excludedPseudo,
-  getBracket,
-  PseudoClasses,
-  PseudoClassesColon,
-  PseudoClassFunctions,
-  PseudoClassesMulti,
-  PseudoClassesStr,
-  variantGetBracket,
-} from "@teacss/rule-helpers";
+import { createPartClasses, createPseudoClassesAndElements, createPseudoClassFunctions, createTaggedPseudoClasses, createTaggedPseudoClassMatcher, excludedPseudo, getBracket, PseudoClasses, PseudoClassesColon, PseudoClassesMulti, PseudoClassesStr, PseudoClassFunctions, variantGetBracket } from "@teacss/rule-helpers";
 
 describe("pseudo word tables", () => {
   it("maps pseudo-classes to selectors", () => {

@@ -36,7 +36,9 @@ export function JustifySelfDemo() {
     <DemoCanvas title="justify-self" intro="Aligns a single grid item within its cell on the inline axis.">
       <DemoSection label="justify-self:end" note="One item overrides the row and sits at the inline end.">
         <div className="grid grid-columns:2 gap:2" style={frame}>
-          <span className="justify-self:end" style={box}>self:end</span>
+          <span className="justify-self:end" style={box}>
+            self:end
+          </span>
           <span style={box}>b</span>
         </div>
       </DemoSection>
@@ -78,7 +80,9 @@ export function AlignSelfDemo() {
       <DemoSection label="align-self:end" note="One item drops to the cross-axis end of the row.">
         <div className="flex gap:2" style={{ ...frame, height: 96 }}>
           <span style={box}>top</span>
-          <span className="align-self:end" style={box}>self:end</span>
+          <span className="align-self:end" style={box}>
+            self:end
+          </span>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -120,7 +124,9 @@ export function PlaceSelfDemo() {
     <DemoCanvas title="place-self" intro="Aligns a single item within its cell on both axes at once.">
       <DemoSection label="place-self:center" note="One item centers itself on both axes of its cell.">
         <div className="grid grid-columns:2 gap:2" style={{ ...frame, height: 96 }}>
-          <span className="place-self:center" style={box}>self</span>
+          <span className="place-self:center" style={box}>
+            self
+          </span>
           <span style={box}>b</span>
         </div>
       </DemoSection>

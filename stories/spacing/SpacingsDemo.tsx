@@ -46,19 +46,25 @@ export function MarginDemo() {
     <DemoCanvas title="margin" intro="All-sides, axis, and negative margin (the minus is written on the value side).">
       <DemoSection label="m:4" note="Margin on all sides (shown via the outlined frame's offset).">
         <div style={frame}>
-          <div className="m:4" style={inner}>margin</div>
+          <div className="m:4" style={inner}>
+            margin
+          </div>
         </div>
       </DemoSection>
 
       <DemoSection label="mx:8" note="Horizontal margin pushes the box in from both inline edges.">
         <div style={frame}>
-          <div className="mx:8" style={inner}>mx</div>
+          <div className="mx:8" style={inner}>
+            mx
+          </div>
         </div>
       </DemoSection>
 
       <DemoSection label="m:-4" note="Negative margin — the minus is written on the value side.">
         <div style={{ ...frame, paddingTop: 24 }}>
-          <div className="m:-4" style={inner}>pulled up</div>
+          <div className="m:-4" style={inner}>
+            pulled up
+          </div>
         </div>
       </DemoSection>
     </DemoCanvas>

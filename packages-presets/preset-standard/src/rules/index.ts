@@ -7,13 +7,13 @@ import { backgrounds } from "./backgrounds";
 import { borders } from "./borders";
 import { compositing } from "./compositing";
 import { containment } from "./containment";
+import { counters } from "./counters";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
 import { grid } from "./grid";
 import { interactivity } from "./interactivity";
 import { layout } from "./layout";
-import { counters } from "./counters";
 import { masking } from "./masking";
 import { positioning } from "./positioning";
 import { rendering } from "./rendering";
@@ -30,33 +30,6 @@ import { typography } from "./typography";
 import { variable } from "./variable";
 
 // Aggregated in the v00.31 29-group order (mirrors the Storybook gallery).
-export const rules: Rule<Theme>[] = [
-  variable,
-  spacing,
-  sizing,
-  positioning,
-  flexbox,
-  grid,
-  alignments,
-  layout,
-  containment,
-  fonts,
-  typography,
-  text,
-  counters,
-  backgrounds,
-  borders,
-  shadows,
-  filters,
-  compositing,
-  masking,
-  transforms,
-  transitions,
-  animations,
-  scrolling,
-  tables,
-  interactivity,
-  svg,
-  rendering,
-  a11y,
-].flat(1);
+export const rules: Rule<Theme>[] = [variable, spacing, sizing, positioning, flexbox, grid, alignments, layout, containment, fonts, typography, text, counters, backgrounds, borders, shadows, filters, compositing, masking, transforms, transitions, animations, scrolling, tables, interactivity, svg, rendering, a11y].flat(
+  1,
+);

@@ -14,10 +14,7 @@ describe("animate (named theme animations, on-demand @keyframes)", () => {
   // a name with no theme duration defaults to `1s` (so the animation actually runs).
   assertRule("animate:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animate\\:flash{animation:flash 1s;}");
   // `animate:[a,b,…]` — all bare theme names → expand each + merge into a comma list + emit every @keyframes.
-  assertRule(
-    "animate:[spin,pulse]",
-    "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}",
-  );
+  assertRule("animate:[spin,pulse]", "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}");
   // `animate:` is theme-names only — a non-theme-name item (underscore/unit, unknown), `none`
   // (use `animation:none`), and unknown names all emit nothing (use `animation:` for raw).
   assertRule("animate:none", "");
