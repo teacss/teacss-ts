@@ -14,7 +14,7 @@ import { fonts } from "./fonts";
 import { grid } from "./grid";
 import { interactivity } from "./interactivity";
 import { layout } from "./layout";
-import { listsAndCounters } from "./lists-and-counters";
+import { counters } from "./counters";
 import { masking } from "./masking";
 import { positioning } from "./positioning";
 import { rendering } from "./rendering";
@@ -28,11 +28,11 @@ import { text } from "./text";
 import { transforms } from "./transforms";
 import { transitions } from "./transitions";
 import { typography } from "./typography";
-import { variables } from "./variables";
+import { variable } from "./variable";
 
 // Aggregated in the v00.31 29-group order (mirrors the Storybook gallery).
 export const rules: Rule<Theme>[] = [
-  variables,
+  variable,
   spacing,
   sizing,
   display,
@@ -45,7 +45,7 @@ export const rules: Rule<Theme>[] = [
   fonts,
   typography,
   text,
-  listsAndCounters,
+  counters,
   backgrounds,
   borders,
   shadows,

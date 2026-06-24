@@ -6267,7 +6267,7 @@
       }
     ]
   },
-  "lists-and-counters": {
+  "counters": {
     "list-style-position": [
       {
         "class": "list-style-position:inside",
@@ -88521,7 +88521,7 @@
       }
     ]
   },
-  "variables": {
+  "variable": {
     "variable": [
       {
         "class": "$gap:1rem",

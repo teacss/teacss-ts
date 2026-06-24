@@ -8,7 +8,7 @@ import type { Theme } from "../types";
  * (position / type / image — no `list-style:` shorthand, v00.01), the
  * `counter-reset` / `counter-increment` / `counter-set` properties, and `content`.
  */
-export const listsAndCounters: Rule<Theme>[] = [
+export const counters: Rule<Theme>[] = [
   // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
   //   Set position / type / image via their explicit `list-style-*:` prefixes.
   // list-style-position — W3C `inside | outside`.
