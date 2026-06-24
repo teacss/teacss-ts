@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { ImageRenderingDemo, TextRenderingDemo, WillChangeDemo } from "./OptimizationDemo";
+import { ImageRenderingDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
 
 const meta = {
   title: "rules/rendering",
