@@ -5413,6 +5413,94 @@
         "class": "grid-row-span:full",
         "css": "grid-row:1/-1;"
       }
+    ],
+    "grid-column-start": [
+      {
+        "class": "grid-column-start:1",
+        "css": "grid-column-start:1;"
+      },
+      {
+        "class": "grid-column-start:2",
+        "css": "grid-column-start:2;"
+      },
+      {
+        "class": "grid-column-start:-1",
+        "css": "grid-column-start:-1;"
+      },
+      {
+        "class": "grid-column-start:auto",
+        "css": "grid-column-start:auto;"
+      },
+      {
+        "class": "grid-column-start:[span_2]",
+        "css": "grid-column-start:span 2;"
+      }
+    ],
+    "grid-column-end": [
+      {
+        "class": "grid-column-end:1",
+        "css": "grid-column-end:1;"
+      },
+      {
+        "class": "grid-column-end:3",
+        "css": "grid-column-end:3;"
+      },
+      {
+        "class": "grid-column-end:-1",
+        "css": "grid-column-end:-1;"
+      },
+      {
+        "class": "grid-column-end:auto",
+        "css": "grid-column-end:auto;"
+      },
+      {
+        "class": "grid-column-end:[span_2]",
+        "css": "grid-column-end:span 2;"
+      }
+    ],
+    "grid-row-start": [
+      {
+        "class": "grid-row-start:1",
+        "css": "grid-row-start:1;"
+      },
+      {
+        "class": "grid-row-start:2",
+        "css": "grid-row-start:2;"
+      },
+      {
+        "class": "grid-row-start:-1",
+        "css": "grid-row-start:-1;"
+      },
+      {
+        "class": "grid-row-start:auto",
+        "css": "grid-row-start:auto;"
+      },
+      {
+        "class": "grid-row-start:[span_2]",
+        "css": "grid-row-start:span 2;"
+      }
+    ],
+    "grid-row-end": [
+      {
+        "class": "grid-row-end:1",
+        "css": "grid-row-end:1;"
+      },
+      {
+        "class": "grid-row-end:3",
+        "css": "grid-row-end:3;"
+      },
+      {
+        "class": "grid-row-end:-1",
+        "css": "grid-row-end:-1;"
+      },
+      {
+        "class": "grid-row-end:auto",
+        "css": "grid-row-end:auto;"
+      },
+      {
+        "class": "grid-row-end:[span_2]",
+        "css": "grid-row-end:span 2;"
+      }
     ]
   },
   "alignments": {

@@ -125,6 +125,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "grid-row", prefixes: ["grid-row"], values: ["[1/3]", "[span_2/auto]", "auto"] },
     { property: "grid-column-span", prefixes: ["grid-column-span"], values: ["1", "2", "3", "full"] },
     { property: "grid-row-span", prefixes: ["grid-row-span"], values: ["1", "2", "3", "full"] },
+    { property: "grid-column-start", prefixes: ["grid-column-start"], values: ["1", "2", "-1", "auto", "[span_2]"] },
+    { property: "grid-column-end", prefixes: ["grid-column-end"], values: ["1", "3", "-1", "auto", "[span_2]"] },
+    { property: "grid-row-start", prefixes: ["grid-row-start"], values: ["1", "2", "-1", "auto", "[span_2]"] },
+    { property: "grid-row-end", prefixes: ["grid-row-end"], values: ["1", "3", "-1", "auto", "[span_2]"] },
   ],
 
   alignments: [
