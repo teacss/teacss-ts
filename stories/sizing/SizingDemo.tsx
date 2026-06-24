@@ -112,9 +112,9 @@ export function MaxSquareDemo() {
 export function InlineSizeDemo() {
   return (
     <DemoCanvas title="inline-size" intro="Sets the size along the inline (text) axis — width in horizontal writing.">
-      <DemoSection label="inline:2c" note="Sets the inline-axis size (width in horizontal writing).">
+      <DemoSection label="inline-size:2c" note="Sets the inline-axis size (width in horizontal writing).">
         <div style={track}>
-          <div className="inline:2c" style={box}>inline:2c</div>
+          <div className="inline-size:2c" style={box}>inline-size:2c</div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -124,9 +124,9 @@ export function InlineSizeDemo() {
 export function BlockSizeDemo() {
   return (
     <DemoCanvas title="block-size" intro="Sets the size along the block axis — height in horizontal writing.">
-      <DemoSection label="block:4x" note="Sets the block-axis size (height in horizontal writing).">
+      <DemoSection label="block-size:4x" note="Sets the block-axis size (height in horizontal writing).">
         <div style={track}>
-          <div className="block:4x" style={{ ...box, width: 120 }}>block:4x</div>
+          <div className="block-size:4x" style={{ ...box, width: 120 }}>block-size:4x</div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -136,9 +136,9 @@ export function BlockSizeDemo() {
 export function MinInlineSizeDemo() {
   return (
     <DemoCanvas title="min-inline-size" intro="Floors the inline-axis size even when content is small.">
-      <DemoSection label="min-inline:2c" note="Floors inline-axis size even when content is small.">
+      <DemoSection label="min-inline-size:2c" note="Floors inline-axis size even when content is small.">
         <div style={track}>
-          <div className="min-inline:2c" style={{ ...box, display: "inline-grid" }}>x</div>
+          <div className="min-inline-size:2c" style={{ ...box, display: "inline-grid" }}>x</div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -148,9 +148,9 @@ export function MinInlineSizeDemo() {
 export function MaxInlineSizeDemo() {
   return (
     <DemoCanvas title="max-inline-size" intro="Caps the inline-axis size; the box never grows past the max.">
-      <DemoSection label="max-inline:3c" note="Caps inline-axis size; the box never grows past the max.">
+      <DemoSection label="max-inline-size:3c" note="Caps inline-axis size; the box never grows past the max.">
         <div style={track}>
-          <div className="max-inline:3c" style={{ ...box, width: "100%" }}>max-inline:3c</div>
+          <div className="max-inline-size:3c" style={{ ...box, width: "100%" }}>max-inline-size:3c</div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -160,9 +160,9 @@ export function MaxInlineSizeDemo() {
 export function MinBlockSizeDemo() {
   return (
     <DemoCanvas title="min-block-size" intro="Floors the block-axis size even when content is short.">
-      <DemoSection label="min-block:4x" note="Floors block-axis size even when content is short.">
+      <DemoSection label="min-block-size:4x" note="Floors block-axis size even when content is short.">
         <div style={track}>
-          <div className="min-block:4x" style={{ ...box, width: 120 }}>min-block:4x</div>
+          <div className="min-block-size:4x" style={{ ...box, width: 120 }}>min-block-size:4x</div>
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -172,8 +172,8 @@ export function MinBlockSizeDemo() {
 export function MaxBlockSizeDemo() {
   return (
     <DemoCanvas title="max-block-size" intro="Caps the block-axis size; taller content overflows past the limit.">
-      <DemoSection label="max-block:4x" note="Caps block-axis size; taller content overflows past the limit.">
-        <div className="max-block:4x overflow:hidden" style={{ ...box, width: 160 }}>line one line two line three line four line five</div>
+      <DemoSection label="max-block-size:4x" note="Caps block-axis size; taller content overflows past the limit.">
+        <div className="max-block-size:4x overflow:hidden" style={{ ...box, width: 160 }}>line one line two line three line four line five</div>
       </DemoSection>
     </DemoCanvas>
   );

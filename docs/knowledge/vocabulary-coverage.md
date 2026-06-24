@@ -22,12 +22,12 @@
 - [x] `square`
 - [x] `min-square`
 - [x] `max-square`
-- [x] `inline-size` (`inline`)
-- [x] `block-size` (`block`)
-- [x] `min-inline-size` (`min-inline`)
-- [x] `max-inline-size` (`max-inline`)
-- [x] `min-block-size` (`min-block`)
-- [x] `max-block-size` (`max-block`)
+- [x] `inline-size`
+- [x] `block-size`
+- [x] `min-inline-size`
+- [x] `max-inline-size`
+- [x] `min-block-size`
+- [x] `max-block-size`
 
 ## accessibility.ts
 
