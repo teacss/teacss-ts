@@ -279,6 +279,6 @@ export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as
 
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
-// `edge` is an alias for the standard `crisp-edges` (see accessibility.ts valueMap).
+// `edge` is an alias for the standard `crisp-edges` (see optimization.ts valueMap).
 export const imageRenderingValues = ["auto", "edge", "crisp-edges", "pixelated", "smooth", "high-quality", ...globalKeywords] as const;
 export const screenReadersValues = ["only", "visible"] as const;

@@ -418,9 +418,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "contain", prefixes: ["contain"], values: c.containValues },
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
     { property: "image-rendering", prefixes: ["image-rendering"], values: c.imageRenderingValues },
-  ],
-
-  accessibility: [
+    // accessibility (merged in from the former accessibility category)
     { property: "forced-color-adjust", prefixes: ["forced-color-adjust"], values: c.forcedColorAdjustValues },
     { property: "screen-reader", prefixes: ["sr"], values: c.screenReadersValues },
   ],
