@@ -4,13 +4,14 @@ import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpe
 import type { Theme } from "../types";
 
 /**
- * Typography utilities (line-height, line-clamp, list, letter/word spacing,
- * wrapping, and misc text-flow), in TeaCSS colon syntax. Consumes the
- * typography theme scales (`line-height`, `letter-spacing`, `word-spacing`)
- * emitted as CSS variables by the theme preflight (#15).
+ * Typography text-flow utilities, in TeaCSS colon syntax: line-height, line-clamp,
+ * letter/word spacing, word-break, white-space, vertical-align, writing-mode,
+ * direction, hyphens, tab-size, overflow-wrap. Consumes the typography theme scales
+ * (`line-height`, `letter-spacing`, `word-spacing`) emitted as CSS variables by the
+ * theme preflight (#15).
  *
  * The `font:`/`font-*` rules live in `fonts.ts`; every `text-*` longhand and the
- * overloaded `text:` prefix live in `texts.ts`.
+ * overloaded `text:` prefix live in `text.ts`; lists & counters in `lists-and-counters.ts`.
  */
 export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────
@@ -20,17 +21,6 @@ export const typography: Rule<Theme>[] = [
   // line-clamp: W3C `none | <integer>`. `none` resets the clamp; an integer (or `[n]`/`$var`) sets the -webkit-box clamp group.
   [/^line-clamp:none$/, () => ({ "-webkit-line-clamp": "unset", overflow: "visible", display: "block", "-webkit-box-orient": "horizontal" })],
   [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
-
-  // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
-  //   Set position / type / image via their explicit `list-style-*:` prefixes.
-  // list-style-position — W3C `inside | outside`.
-  ...makeStaticRules("list-style-position", constants.listStylePositionValues),
-  [/^list-style-position:(.+)$/, ([, s]) => ({ "list-style-position": h.bracket.cssvar.global(s) }), { autocomplete: "list-style-position:[]" }],
-  // list-style-type — W3C `<counter-style> | <string> | none`; `zero`→`decimal-leading-zero`.
-  ...makeStaticRules("list-style-type", constants.listStyleTypeValues, { valueMap: { zero: "decimal-leading-zero" } }),
-  [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
-  // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
-  [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:` (full) + `lsp:` (abbrev). W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
@@ -55,14 +45,6 @@ export const typography: Rule<Theme>[] = [
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
   [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],
-  // counter-reset / counter-increment / counter-set: `none | [<name> <int>?]+`. name+int pairs via `[…]`
-  // (`counter-reset:[section_1]` → `section 1`); a bare name passes through; `none`/`$var`/globals direct.
-  [/^counter-reset:(.+)$/, ([, s]) => ({ "counter-reset": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-reset:none", "counter-reset:[]"] }],
-  [/^counter-increment:(.+)$/, ([, s]) => ({ "counter-increment": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-increment:none", "counter-increment:[]"] }],
-  [/^counter-set:(.+)$/, ([, s]) => ({ "counter-set": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["counter-set:none", "counter-set:[]"] }],
-  // content: W3C keywords (normal/none/quote keywords) static; `empty`→`""`, `[…]` (string/image/counter/attr)/`$var`/globals via the dynamic rule.
-  ...makeStaticRules("content", constants.contentValues),
-  [/^content:(.+)$/, ([, v]) => ({ content: h.bracket.none.empty.cssvar.global(v) }), { autocomplete: "content:[]" }],
   // tab-size: `tab-size:` (full) + `tab:` (abbrev). W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
   [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number.rem(s) }), { autocomplete: "tab-size:<num>" }],
   // overflow-wrap: `overflow-wrap:` (full name only). W3C `normal | break-word | anywhere`; `break`→`break-word` value abbrev; `[…]`/`$var`/globals via fallback.
