@@ -6,36 +6,124 @@ const swatch = { width: 280, height: 72, borderRadius: 8, display: "grid", place
 // gradient utilities compose from independent direction, color-stop, and
 // stop-position classes that stack instead of overwriting.
 
-export function GradientDemo() {
+// Every gradient needs at least two color stops (`bg-from:` / `bg-to:`, optional
+// `bg-via:`) to be visible — see the gradient-stops page. These type pages pair
+// each geometry variant with stops so the effect actually shows.
+
+export function BgLinearDemo() {
   return (
-    <DemoCanvas title="gradient" intro="The gradient engine: linear, radial, and conic background images, plus sizing and interpolation variants.">
-      <DemoSection label="bg-linear:45 bg-from:amber-05 bg-to:pink-06" note="A linear gradient at a numeric angle (degrees) instead of a side keyword.">
+    <DemoCanvas title="bg-linear" intro="Linear gradient — colors blend along a straight line. The direction is a side/corner keyword (`bg-linear-to:`) or a numeric angle (`bg-linear:<deg>`); pair with `bg-from:`/`bg-to:` color stops.">
+      <DemoSection label="bg-linear  bg-from:violet-06 bg-to:pink-06" note="Bare `bg-linear` defaults to top → bottom.">
+        <div className="bg-linear bg-from:violet-06 bg-to:pink-06" style={swatch}>
+          default ↓
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-linear-to:right  …" note="`bg-linear-to:` aims the line at a side — here, left → right.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" style={swatch}>
+          to right →
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-linear-to:bottom-right  …" note="The direction can be a corner, not just a side.">
+        <div className="bg-linear-to:bottom-right bg-from:cyan-06 bg-to:indigo-09" style={swatch}>
+          to bottom-right ↘
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-linear:45  …" note="A numeric angle (degrees) sets the exact direction — 45° points up-and-to-the-right.">
         <div className="bg-linear:45 bg-from:amber-05 bg-to:pink-06" style={swatch}>
-          linear · angle 45
+          angle 45°
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-radial bg-from:violet-06 bg-to:indigo-09" note="A radial gradient radiating outward from the center.">
-        <div className="bg-radial bg-from:violet-06 bg-to:indigo-09" style={swatch}>
-          radial
+      <DemoSection label="bg-linear:135  …" note="135° points down-and-to-the-right.">
+        <div className="bg-linear:135 bg-from:cyan-06 bg-to:violet-07" style={swatch}>
+          angle 135°
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-conic bg-from:violet-06 bg-to:pink-06" note="A conic gradient sweeping around the center.">
-        <div className="bg-conic bg-from:violet-06 bg-to:pink-06" style={swatch}>
-          conic
+      <DemoSection label="bg-linear-to:right  bg-via:cyan-06  …" note="A `bg-via:` middle stop blends through a third color.">
+        <div className="bg-linear-to:right bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
+          from → via → to
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-radial:closest-side bg-from:cyan-06 bg-to:indigo-09" note="A sizing keyword controls how far a radial gradient reaches.">
-        <div className="bg-radial:closest-side bg-from:cyan-06 bg-to:indigo-09" style={swatch}>
-          radial · closest-side
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear:45 bg-linear:oklch bg-from:cyan-06 bg-to:pink-06" note="An interpolation keyword: oklch gives a more even color path than the sRGB default.">
-        <div className="bg-linear:45 bg-linear:oklch bg-from:cyan-06 bg-to:pink-06" style={swatch}>
+      <DemoSection label="bg-linear:oklch  …" note="An interpolation keyword (`bg-linear:oklch`) blends in a wider gamut for a more even color path than the sRGB default.">
+        <div className="bg-linear-to:right bg-linear:oklch bg-from:cyan-06 bg-to:pink-06" style={swatch}>
           oklch interpolation
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BgRadialDemo() {
+  return (
+    <DemoCanvas title="bg-radial" intro="Radial gradient — colors blend outward from a center point. `bg-radial:` sets the shape (circle/ellipse) or size (closest-side, farthest-corner, …); `bg-radial-at:` anchors the center.">
+      <DemoSection label="bg-radial  bg-from:violet-06 bg-to:indigo-09" note="Bare `bg-radial` is an ellipse reaching the farthest corner, centered.">
+        <div className="bg-radial bg-from:violet-06 bg-to:indigo-09" style={swatch}>
+          default ellipse
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-radial:circle  …" note="`circle` forces a perfectly round gradient instead of stretching to the box.">
+        <div className="bg-radial:circle bg-from:amber-05 bg-to:pink-07" style={swatch}>
+          circle
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-radial:closest-side  …" note="A size keyword controls how far the gradient reaches — `closest-side` ends at the nearest edge.">
+        <div className="bg-radial:closest-side bg-from:cyan-06 bg-to:indigo-09" style={swatch}>
+          closest-side
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-radial:circle  bg-radial-at:top-left  …" note="`bg-radial-at:` moves the center — here to the top-left corner.">
+        <div className="bg-radial:circle bg-radial-at:top-left bg-from:amber-05 bg-to:pink-07" style={swatch}>
+          at top-left
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-radial:circle  bg-radial-at:bottom-right  …" note="The same circle anchored at the opposite corner.">
+        <div className="bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-06 bg-to:indigo-09" style={swatch}>
+          at bottom-right
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-from:amber-04 bg-to:transparent" note="Fading to `transparent` makes a soft spotlight over whatever is behind.">
+        <div className="bg-radial:circle bg-radial-at:center bg-from:amber-04 bg-to:transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+          spotlight
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BgConicDemo() {
+  return (
+    <DemoCanvas title="bg-conic" intro="Conic gradient — colors sweep around a center point like a clock. `bg-conic:<deg>` rotates where the sweep starts; `bg-conic-at:` anchors the center.">
+      <DemoSection label="bg-conic  bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" note="Bare `bg-conic` sweeps clockwise starting from the top (0°), centered.">
+        <div className="bg-conic bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
+          default sweep
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-conic:90  …" note="A numeric start angle rotates where the sweep begins — 90° starts from the right.">
+        <div className="bg-conic:90 bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
+          start 90°
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-conic-at:top-left  …" note="`bg-conic-at:` moves the pivot off-center, here to the top-left.">
+        <div className="bg-conic bg-conic-at:top-left bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
+          at top-left
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" note="Different palette — the from color reappears at the end of the sweep, so a seam shows unless the first and last colors match.">
+        <div className="bg-conic bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" style={swatch}>
+          warm sweep
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -64,92 +152,8 @@ export function GradientStopsDemo() {
       </DemoSection>
 
       <DemoSection label="bg-linear-to:right bg-from:transparent bg-to:violet-06" note="A from-transparent stop fades the gradient in from nothing.">
-        <div className="bg-linear-to:right bg-from:transparent bg-to:violet-06" style={{ ...swatch, background: "#1e1b4b" }}>
+        <div className="bg-linear-to:right bg-from:transparent bg-to:violet-06" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
           transparent → solid
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function BgLinearToDemo() {
-  return (
-    <DemoCanvas title="bg-linear-to" intro="Direction of a linear gradient — a side or corner keyword.">
-      <DemoSection label="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" note="Flows toward the right edge.">
-        <div className="bg-linear-to:right bg-from:violet-06 bg-to:pink-06" style={swatch}>
-          to:right
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:bottom bg-from:violet-06 bg-to:pink-06" note="Flows toward the bottom edge.">
-        <div className="bg-linear-to:bottom bg-from:violet-06 bg-to:pink-06" style={swatch}>
-          to:bottom
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:top-right bg-from:cyan-06 bg-to:indigo-09" note="Direction can be a corner, not just a side.">
-        <div className="bg-linear-to:top-right bg-from:cyan-06 bg-to:indigo-09" style={swatch}>
-          to:top-right
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:bottom-left bg-from:amber-05 bg-to:pink-07" note="The opposite corner direction.">
-        <div className="bg-linear-to:bottom-left bg-from:amber-05 bg-to:pink-07" style={swatch}>
-          to:bottom-left
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function BgRadialAtDemo() {
-  return (
-    <DemoCanvas title="bg-radial-at" intro="Anchors the center of a radial gradient at a named position.">
-      <DemoSection label="bg-radial bg-radial-at:center bg-from:amber-05 bg-to:pink-07" note="Centered — the gradient radiates from the middle of the box.">
-        <div className="bg-radial bg-radial-at:center bg-from:amber-05 bg-to:pink-07" style={swatch}>
-          at center
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial:circle bg-radial-at:top-left bg-from:amber-05 bg-to:pink-07" note="A circle shape anchored at the top-left corner.">
-        <div className="bg-radial:circle bg-radial-at:top-left bg-from:amber-05 bg-to:pink-07" style={swatch}>
-          circle @ top-left
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-06 bg-to:indigo-09" note="The same circle anchored at the opposite corner.">
-        <div className="bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-06 bg-to:indigo-09" style={swatch}>
-          circle @ bottom-right
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial bg-radial-at:top bg-from:violet-06 bg-to:indigo-09" note="Anchored to a side keyword rather than a corner.">
-        <div className="bg-radial bg-radial-at:top bg-from:violet-06 bg-to:indigo-09" style={swatch}>
-          at top
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function BgConicAtDemo() {
-  return (
-    <DemoCanvas title="bg-conic-at" intro="Anchors the center of a conic gradient at a named position.">
-      <DemoSection label="bg-conic bg-conic-at:center bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" note="Centered — the sweep pivots around the middle of the box.">
-        <div className="bg-conic bg-conic-at:center bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" style={swatch}>
-          at center
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-conic:90 bg-conic-at:center bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" note="A numeric start angle rotates where the sweep begins.">
-        <div className="bg-conic:90 bg-conic-at:center bg-from:amber-05 bg-via:pink-06 bg-to:indigo-09" style={swatch}>
-          start 90deg
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-conic bg-conic-at:top-left bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" note="Anchored at the top-left corner so the sweep pivots off-center.">
-        <div className="bg-conic bg-conic-at:top-left bg-from:violet-06 bg-via:cyan-06 bg-to:pink-06" style={swatch}>
-          at top-left
         </div>
       </DemoSection>
     </DemoCanvas>
