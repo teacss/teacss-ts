@@ -150,12 +150,18 @@
 - [x] `letter-spacing`
 - [x] `word-spacing`
 - [x] `word-break`
+- [x] `line-break`
 - [x] `overflow-wrap`
 - [x] `white-space`
+- [x] `white-space-collapse`
 - [x] `vertical-align` (`align`)
 - [x] `direction`
 - [x] `writing-mode`
+- [x] `text-combine-upright`
+- [x] `hanging-punctuation`
 - [x] `hyphens`
+- [x] `hyphenate-character`
+- [x] `initial-letter`
 - [x] `tab-size`
 
 ## text.ts
@@ -163,6 +169,9 @@
 - [x] `text-align`
 - [x] `text-transform`
 - [x] `text-wrap`
+- [x] `text-wrap-mode`
+- [x] `text-wrap-style`
+- [x] `text-justify`
 - [x] `text-overflow`
 - [x] `text-orientation`
 - [x] `text-color`
@@ -172,6 +181,7 @@
 - [x] `text-decoration-color` (`decoration-color`)
 - [x] `text-decoration-thickness` (`decoration-thickness`)
 - [x] `text-underline-offset` (`underline-offset`)
+- [x] `text-decoration-skip-ink`
 - [x] `text-stroke`
 - [x] `text-stroke-width`
 - [x] `text-stroke-color`

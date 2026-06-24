@@ -24,12 +24,21 @@ export const text: Rule<Theme>[] = [
   // text-align-last: W3C `auto | start | end | left | right | center | justify`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("text-align-last", constants.textAlignLastValues),
   [/^text-align-last:(.+)$/, ([, s]) => ({ "text-align-last": h.bracket.cssvar.global(s) }), { autocomplete: "text-align-last:[]" }],
+  // text-justify: `text-justify:` — `auto | none | inter-word | inter-character`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("text-justify", constants.textJustifyValues),
+  [/^text-justify:(.+)$/, ([, s]) => ({ "text-justify": h.bracket.cssvar.global(s) }), { autocomplete: ["text-justify:(auto|none|inter-word|inter-character)"] }],
   // text-transform: `text-transform:` (`normalcase`→`none`).
   ...makeStaticRules("text-transform", constants.textTransformValues, { valueMap: { normalcase: "none" } }),
   [/^text-transform:(.+)$/, ([, s]) => ({ "text-transform": h.bracket.cssvar.global(s) }), { autocomplete: "text-transform:[]" }],
   // text-wrap: `text-wrap:`.
   ...makeStaticRules("text-wrap", constants.textWrapValues),
   [/^text-wrap:(.+)$/, ([, s]) => ({ "text-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "text-wrap:[]" }],
+  // text-wrap-mode: `text-wrap-mode:` — `wrap | nowrap`; `[…]`/`$var`/globals via fallback. Distinct anchored prefix from `text-wrap:`.
+  ...makeStaticRules("text-wrap-mode", constants.textWrapModeValues),
+  [/^text-wrap-mode:(.+)$/, ([, s]) => ({ "text-wrap-mode": h.bracket.cssvar.global(s) }), { autocomplete: ["text-wrap-mode:(wrap|nowrap)"] }],
+  // text-wrap-style: `text-wrap-style:` — `auto | balance | stable | pretty`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("text-wrap-style", constants.textWrapStyleValues),
+  [/^text-wrap-style:(.+)$/, ([, s]) => ({ "text-wrap-style": h.bracket.cssvar.global(s) }), { autocomplete: ["text-wrap-style:(auto|balance|stable|pretty)"] }],
   // text-orientation: `text-orientation:`.
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
   [/^text-orientation:(.+)$/, ([, s]) => ({ "text-orientation": h.bracket.cssvar.global(s) }), { autocomplete: "text-orientation:[]" }],
@@ -56,6 +65,9 @@ export const text: Rule<Theme>[] = [
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
+  // text-decoration-skip-ink: `text-decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
+  ...makeStaticRules("text-decoration-skip-ink", constants.textDecorationSkipInkValues),
+  [/^text-decoration-skip-ink:(.+)$/, ([, s]) => ({ "text-decoration-skip-ink": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-ink:(auto|none|all)"] }],
 
   // ── text-stroke (non-standard `-webkit-text-stroke-*`) ───────────────────────
   // longhands: `text-stroke-width:` (bare→px) and `text-stroke-color:` (color grammar).

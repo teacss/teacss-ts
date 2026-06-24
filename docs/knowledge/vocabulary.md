@@ -785,6 +785,15 @@
 | `line-clamp:none` | `-webkit-line-clamp: unset; overflow: visible; display: block; -webkit-box-orient: horizontal` | `none` 复位截断 |
 | `line-clamp:[5]` / `line-clamp:$n` | `-webkit-line-clamp: 5` / `$n`(+box 组) | 任意值 / css-var |
 
+### `initial-letter:` → `initial-letter`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `initial-letter:normal` | `initial-letter: normal` | 关闭首字下沉 |
+| `initial-letter:2` | `initial-letter: 2` | 裸数字 = 首字高度(行数) |
+| `initial-letter:[2_1]` | `initial-letter: 2 1` | `<size> <sink>` 走任意值(下划线→空格) |
+| `initial-letter:$x` / 全局 | `initial-letter: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
 ### `letter-spacing:` → `letter-spacing`
 
 | 名称 | 结果 | 说明 |
@@ -812,6 +821,13 @@
 | `word-break:keep` | `word-break: keep-all` | `keep` 缩写 |
 | `word-break:[…]` / `$x` / 全局 | `word-break: <值>` | 任意值/css-var/全局兜底 |
 
+### `line-break:` → `line-break`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `line-break:auto` / `loose` / `normal` / `strict` / `anywhere` | `line-break: <值>` | W3C 全量关键字(主要影响 CJK 标点换行) |
+| `line-break:[…]` / `$x` / 全局 | `line-break: <值>` | 任意值/css-var/全局兜底 |
+
 ### `overflow-wrap:` → `overflow-wrap`
 
 | 名称 | 结果 | 说明 |
@@ -827,6 +843,13 @@
 |---|---|---|
 | `white-space:normal` / `nowrap` / `pre` / `pre-line` / `pre-wrap` / `break-spaces` | `white-space: <值>` | W3C 全量关键字(仅全称前缀) |
 | `white-space:[…]` / `$x` / 全局 | `white-space: <值>` | 任意值/css-var/全局兜底 |
+
+### `white-space-collapse:` → `white-space-collapse`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `white-space-collapse:collapse` / `preserve` / `preserve-breaks` / `preserve-spaces` / `break-spaces` | `white-space-collapse: <值>` | W3C 全量关键字(`white-space` 的折叠 longhand) |
+| `white-space-collapse:[…]` / `$x` / 全局 | `white-space-collapse: <值>` | 任意值/css-var/全局兜底 |
 
 ### `vertical-align:` → `vertical-align`
 
@@ -844,12 +867,37 @@
 | `writing-mode:normal` | `writing-mode: horizontal-tb` | `normal` 别名 |
 | `writing-mode:[…]` / `$x` / 全局 | `writing-mode: <值>` | 任意值/css-var/全局兜底 |
 
+### `text-combine-upright:` → `text-combine-upright`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-combine-upright:none` / `all` | `text-combine-upright: <值>` | 单值枚举直透(纵排中的横中竖) |
+| `text-combine-upright:[digits_2]` | `text-combine-upright: digits 2` | `digits <n>` 走任意值(下划线→空格) |
+| `text-combine-upright:$x` / 全局 | `text-combine-upright: <值>` | css-var / 全局兜底 |
+
+### `hanging-punctuation:` → `hanging-punctuation`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `hanging-punctuation:none` / `first` / `last` / `force-end` / `allow-end` | `hanging-punctuation: <值>` | 单值枚举直透 |
+| `hanging-punctuation:[first_force-end]` | `hanging-punctuation: first force-end` | 多值组合走任意值(下划线→空格) |
+| `hanging-punctuation:$x` / 全局 | `hanging-punctuation: <值>` | css-var / 全局兜底 |
+
 ### `hyphens:` → `hyphens`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `hyphens:none` / `manual` / `auto` | `hyphens: <值>` | W3C 全量关键字(仅全称前缀) |
 | `hyphens:[…]` / `$x` / 全局 | `hyphens: <值>` | 任意值/css-var/全局兜底 |
+
+### `hyphenate-character:` → `hyphenate-character`
+
+> CSS 字符串值需要引号,而 `[…]` 任意值不支持引号(同 `font-feature:` 限制),故自定义连字符字形须经 `$var` 传入。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `hyphenate-character:auto` | `hyphenate-character: auto` | UA 默认连字符字形 |
+| `hyphenate-character:$hy` / 全局 | `hyphenate-character: var(--hy)` / `<全局>` | css-var(自定义字形)/ 全局兜底 |
 
 ### `tab-size:` → `tab-size`
 
@@ -894,6 +942,20 @@
 | `text-wrap:wrap` / `nowrap` / `balance` / `pretty` / `stable` | `text-wrap: <值>` | W3C 关键字 |
 | `text-wrap:[…]` / `$x` / 全局 | `text-wrap: <值>` | 任意值/css-var/全局 |
 
+### `text-wrap-mode:` → `text-wrap-mode`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-wrap-mode:wrap` / `nowrap` | `text-wrap-mode: <值>` | 是否允许软换行(独立前缀,与 `text-wrap:` 不冲突) |
+| `text-wrap-mode:[…]` / `$x` / 全局 | `text-wrap-mode: <值>` | 任意值/css-var/全局兜底 |
+
+### `text-wrap-style:` → `text-wrap-style`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-wrap-style:auto` / `balance` / `stable` / `pretty` | `text-wrap-style: <值>` | 换行平衡策略 |
+| `text-wrap-style:[…]` / `$x` / 全局 | `text-wrap-style: <值>` | 任意值/css-var/全局兜底 |
+
 ### `text-orientation:` → `text-orientation`
 
 | 名称 | 结果 | 说明 |
@@ -916,6 +978,13 @@
 |---|---|---|
 | `text-align-last:auto` / `start` / `end` / `left` / `right` / `center` / `justify` | `text-align-last: <值>` | W3C 全量关键字(仅全称前缀) |
 | `text-align-last:[…]` / `$x` / 全局 | `text-align-last: <值>` | 任意值/css-var/全局兜底 |
+
+### `text-justify:` → `text-justify`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-justify:auto` / `none` / `inter-word` / `inter-character` | `text-justify: <值>` | `text-align:justify` 时的两端对齐算法 |
+| `text-justify:[…]` / `$x` / 全局 | `text-justify: <值>` | 任意值/css-var/全局兜底 |
 
 ### `text-color:` → `color`
 
@@ -988,6 +1057,13 @@
 | `underline-offset:auto` | `underline-offset: auto` | `auto` 关键字 |
 | `underline-offset:[0.2em]` / `50%` | `underline-offset: 0.2em` / `50%` | 任意值 / 百分比 |
 | `underline-offset:$x` / 全局 | `underline-offset: var(--x)` / `<全局>` | css-var / 全局 |
+
+### `text-decoration-skip-ink:` → `text-decoration-skip-ink`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-decoration-skip-ink:auto` / `none` / `all` | `text-decoration-skip-ink: <值>` | 下划线/上划线是否避让字形下伸笔画 |
+| `text-decoration-skip-ink:[…]` / `$x` / 全局 | `text-decoration-skip-ink: <值>` | 任意值/css-var/全局兜底 |
 
 > text-emphasis 系列前缀去掉 `text-`(`emphasis-style:` / `emphasis-color:` / `emphasis-position:` / `emphasis:`);输出仍为 W3C 全名 `text-emphasis-*`。
 

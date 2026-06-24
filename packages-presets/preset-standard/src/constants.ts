@@ -126,6 +126,10 @@ export const fontVariantAlternatesValues = ["normal", "historical-forms", ...glo
 export const fontVariantPositionValues = ["normal", "sub", "super", ...globalKeywords] as const;
 export const textAlignValues = ["left", "center", "right", "justify", "start", "end", "match-parent", "justify-all"] as const;
 export const textWrapValues = ["wrap", "nowrap", "balance", "pretty", "stable"] as const;
+export const textWrapModeValues = ["wrap", "nowrap", ...globalKeywords] as const;
+export const textWrapStyleValues = ["auto", "balance", "stable", "pretty", ...globalKeywords] as const;
+export const textJustifyValues = ["auto", "none", "inter-word", "inter-character", ...globalKeywords] as const;
+export const textDecorationSkipInkValues = ["auto", "none", "all", ...globalKeywords] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
 export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right", "use-glyph-orientation"] as const;
 export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "normalcase", "full-width", "full-size-kana"] as const;
@@ -147,10 +151,14 @@ export const listStylePositionValues = ["inside", "outside"] as const;
 export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom"] as const;
 // W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal` is a convenience alias for `horizontal-tb` (see valueMap). Globals handled by the dynamic fallback.
 export const writingModeValues = ["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", "normal"] as const;
+export const textCombineUprightValues = ["none", "all", ...globalKeywords] as const;
+export const hangingPunctuationValues = ["none", "first", "last", "force-end", "allow-end", ...globalKeywords] as const;
 // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`. Globals handled by the dynamic fallback.
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
+export const whiteSpaceCollapseValues = ["collapse", "preserve", "preserve-breaks", "preserve-spaces", "break-spaces", ...globalKeywords] as const;
 // W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`/`keep` are abbrevs (see wordBreakMap). Globals handled by the dynamic fallback.
 export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "all", "keep"] as const;
+export const lineBreakValues = ["auto", "loose", "normal", "strict", "anywhere", ...globalKeywords] as const;
 export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 // W3C `none | manual | auto`. Globals handled by the dynamic fallback.
 export const hyphensValues = ["none", "manual", "auto"] as const;
