@@ -2,9 +2,13 @@
 
 跟踪 `@teacss/preset-standard` 已审阅的工具覆盖情况。
 
-按 `packages-presets/preset-standard/src/rules/` 的结构分组,每个属性条目算一项。明细见 [vocabulary.md](./vocabulary.md)。打勾表示该条目已审阅并确认。
+按 `packages-presets/preset-standard/src/rules/` 的 29 组结构分组,每个属性条目算一项。明细见 [vocabulary.md](./vocabulary.md)。打勾表示该条目已审阅并确认。
 
-## spacings.ts
+## variables.ts
+
+- [x] `$name:value` (custom property definition / value-side reference)
+
+## spacing.ts
 
 - [x] `padding` (`p*`)
 - [x] `margin` (`m*`)
@@ -29,41 +33,22 @@
 - [x] `min-block-size`
 - [x] `max-block-size`
 
-## accessibility.ts
+## display.ts
 
-- [x] `forced-color-adjust`
-- [x] `screen-reader` (`sr`)
-
-## layouts.ts
-
-- [x] `columns`
-- [x] `column-span`
-- [x] `direction`
-- [x] `break-before`
-- [x] `break-after`
-- [x] `break-inside`
 - [x] `box-decoration-break` (`box-decoration`)
 - [x] `box-sizing` (bare `border-box` / `content-box`)
 - [x] `display` (bare `flex` / `block` / `grid` …)
+- [x] `visibility` (`vis`)
+
+## positioning.ts
+
 - [x] `float`
 - [x] `clear`
-- [x] `isolation`
-- [x] `object-fit`
-- [x] `object-position`
-- [x] `overflow`
-- [x] `overflow-x`
-- [x] `overflow-y`
 - [x] `position` (bare `static` / `relative` / `absolute` / `fixed` / `sticky`)
-- [x] `visibility` (`vis`)
 - [x] `z-index` (`z`)
-- [x] `container-type`
-- [x] `container-name`
-- [x] `overflow-anchor`
-- [x] `overflow-clip-margin`
 - [x] `anchor-name`
 - [x] `position-anchor`
 - [x] `position-area`
-- [x] `aspect-ratio`
 - [x] `inset`
 - [x] `inset-x`
 - [x] `inset-y`
@@ -86,6 +71,9 @@
 - [x] `gap`
 - [x] `gap-x`
 - [x] `gap-y`
+
+## grid.ts
+
 - [x] `grid-template-columns` (`grid-columns`)
 - [x] `grid-template-rows` (`grid-rows`)
 - [x] `grid-column`
@@ -100,6 +88,9 @@
 - [x] `grid-auto-columns`
 - [x] `grid-auto-rows`
 - [x] `grid-area`
+
+## alignments.ts
+
 - [x] `justify-content`
 - [x] `justify-items`
 - [x] `justify-self`
@@ -109,6 +100,29 @@
 - [x] `place-content`
 - [x] `place-items`
 - [x] `place-self`
+
+## layout.ts
+
+- [x] `columns`
+- [x] `column-span`
+- [x] `break-before`
+- [x] `break-after`
+- [x] `break-inside`
+- [x] `object-fit`
+- [x] `object-position`
+- [x] `overflow`
+- [x] `overflow-x`
+- [x] `overflow-y`
+- [x] `overflow-anchor`
+- [x] `overflow-clip-margin`
+- [x] `aspect-ratio`
+
+## containment.ts
+
+- [x] `container-type`
+- [x] `container-name`
+- [x] `content-visibility` (`content-vis`)
+- [x] `contain`
 
 ## fonts.ts
 
@@ -123,7 +137,22 @@
 - [x] `font-smoothing`
 - [x] `font-synthesis`
 
-## texts.ts
+## typography.ts
+
+- [x] `line-height`
+- [x] `line-clamp`
+- [x] `letter-spacing`
+- [x] `word-spacing`
+- [x] `word-break`
+- [x] `overflow-wrap`
+- [x] `white-space`
+- [x] `vertical-align` (`align`)
+- [x] `direction`
+- [x] `writing-mode`
+- [x] `hyphens`
+- [x] `tab-size`
+
+## text.ts
 
 - [x] `text-align`
 - [x] `text-transform`
@@ -146,27 +175,15 @@
 - [x] `text-emphasis-position` (`emphasis-position`)
 - [x] `text-emphasis` (`emphasis`)
 
-## typography.ts
+## lists-and-counters.ts
 
-- [x] `line-height`
-- [x] `line-clamp`
 - [x] `list-style-position`
 - [x] `list-style-type`
 - [x] `list-style-image`
-- [x] `letter-spacing`
-- [x] `word-spacing`
-- [x] `word-break`
-- [x] `overflow-wrap`
-- [x] `white-space`
-- [x] `vertical-align` (`align`)
-- [x] `writing-mode`
-- [x] `hyphens`
 - [x] `counter-reset`
 - [x] `counter-increment`
 - [x] `counter-set`
-- [x] `content-visibility` (`content-vis`)
 - [x] `content`
-- [x] `tab-size`
 
 ## backgrounds.ts
 
@@ -177,11 +194,7 @@
 - [x] `bg-repeat`
 - [x] `bg-image`
 - [x] `bg-attachment`
-- [x] `bg-blend`
 - [x] `bg-size`
-
-## background-gradients.ts
-
 - [x] `bg-linear`
 - [x] `bg-linear-to`
 - [x] `bg-radial`
@@ -217,12 +230,7 @@
 - [x] `border-image-repeat` (前缀 `border-repeat:`)
 - [x] `border-image`
 
-## effects.ts
-
-- [x] `opacity`
-- [x] `mix-blend-mode` (`mix-blend`)
-
-## shadow.ts
+## shadows.ts
 
 - [x] `box-shadow`
 - [x] `shadow-color`
@@ -237,7 +245,29 @@
 - [x] `ring-offset`
 - [x] `ring-offset-color`
 
-## masks.ts
+## filters.ts
+
+- [x] `filter` (compound)
+- [x] `backdrop-filter` (compound)
+- [x] `blur`
+- [x] `brightness`
+- [x] `contrast`
+- [x] `grayscale`
+- [x] `hue-rotate`
+- [x] `invert`
+- [x] `saturate`
+- [x] `sepia`
+- [x] `drop-shadow`
+- [x] `backdrop-opacity`
+
+## compositing.ts
+
+- [x] `opacity`
+- [x] `mix-blend-mode` (`mix-blend`)
+- [x] `isolation`
+- [x] `bg-blend`
+
+## masking.ts
 
 - [x] `clip-path`
 - [x] `mask-clip`
@@ -249,9 +279,6 @@
 - [x] `mask-position`
 - [x] `mask-composite`
 - [x] `mask-image`
-
-## mask-gradients.ts
-
 - [x] `mask-linear`
 - [x] `mask-linear-from`
 - [x] `mask-linear-to`
@@ -272,21 +299,6 @@
 - [x] `mask-l`
 - [x] `mask-x`
 - [x] `mask-y`
-
-## filters.ts
-
-- [x] `filter` (compound)
-- [x] `backdrop-filter` (compound)
-- [x] `blur`
-- [x] `brightness`
-- [x] `contrast`
-- [x] `grayscale`
-- [x] `hue-rotate`
-- [x] `invert`
-- [x] `saturate`
-- [x] `sepia`
-- [x] `drop-shadow`
-- [x] `backdrop-opacity`
 
 ## transforms.ts
 
@@ -329,56 +341,7 @@
 - [x] `animation-range-start`
 - [x] `animation-range-end`
 
-## tables.ts
-
-- [x] `border-collapse` (bare `border-collapse` / `border-separate`)
-- [x] `table-layout`
-- [x] `caption-side`
-- [x] `empty-cells` (prefix `cells-empty`)
-- [x] `border-spacing`
-- [x] `border-spacing-x`
-- [x] `border-spacing-y`
-
-## svg.ts
-
-- [x] `fill-color`
-- [x] `stroke-width`
-- [x] `stroke-color`
-- [x] `stroke-dasharray`
-- [x] `stroke-dashoffset`
-- [x] `stroke-linecap`
-- [x] `stroke-linejoin`
-- [x] `stroke-miterlimit`
-- [x] `fill-opacity`
-- [x] `stroke-opacity`
-- [x] `fill-rule`
-- [x] `clip-rule`
-- [x] `paint-order`
-
-## interactivity.ts
-
-- [x] `appearance`
-- [x] `accent-color`
-- [x] `caret-color`
-- [x] `color-scheme`
-- [x] `cursor`
-- [x] `field-sizing`
-- [x] `pointer-events`
-- [x] `resize`
-- [x] `touch-action`
-- [x] `user-select`
-- [x] `user-drag`
-- [x] `caret-shape`
-- [x] `print-color-adjust`
-
-## optimization.ts
-
-- [x] `will-change`
-- [x] `contain`
-- [x] `text-rendering`
-- [x] `image-rendering`
-
-## scroll.ts
+## scrolling.ts
 
 - [x] `scroll-behavior`
 - [x] `overscroll-behavior`
@@ -400,6 +363,57 @@
 - [x] `view-timeline-inset`
 - [x] `view-timeline`
 
-## variable.ts
+## tables.ts
 
-- [x] `$name:value` (custom property definition / value-side reference)
+- [x] `border-collapse` (bare `border-collapse` / `border-separate`)
+- [x] `table-layout`
+- [x] `caption-side`
+- [x] `empty-cells` (prefix `cells-empty`)
+- [x] `border-spacing`
+- [x] `border-spacing-x`
+- [x] `border-spacing-y`
+
+## interactivity.ts
+
+- [x] `appearance`
+- [x] `accent-color`
+- [x] `caret-color`
+- [x] `color-scheme`
+- [x] `cursor`
+- [x] `field-sizing`
+- [x] `pointer-events`
+- [x] `resize`
+- [x] `touch-action`
+- [x] `user-select`
+- [x] `user-drag`
+- [x] `caret-shape`
+- [x] `print-color-adjust`
+
+## svg.ts
+
+- [x] `fill-color`
+- [x] `stroke-width`
+- [x] `stroke-color`
+- [x] `stroke-dasharray`
+- [x] `stroke-dashoffset`
+- [x] `stroke-linecap`
+- [x] `stroke-linejoin`
+- [x] `stroke-miterlimit`
+- [x] `fill-opacity`
+- [x] `stroke-opacity`
+- [x] `fill-rule`
+- [x] `clip-rule`
+- [x] `paint-order`
+
+## rendering.ts
+
+- [x] `will-change`
+- [x] `text-rendering`
+- [x] `image-rendering`
+
+## a11y.ts
+
+- [x] `forced-color-adjust`
+- [x] `screen-reader` (`sr`)
+</content>
+</invoke>
