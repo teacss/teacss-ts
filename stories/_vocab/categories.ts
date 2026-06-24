@@ -95,6 +95,7 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   containment: [
+    { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
     { property: "container-type", prefixes: ["container-type"], values: c.containerTypeValues },
     { property: "container-name", prefixes: ["container-name"], values: ["none", "sidebar", "main", "card"] },
   ],
@@ -138,29 +139,32 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   typography: [
+    { property: "white-space", prefixes: ["white-space"], values: c.whiteSpaceValues },
+    { property: "word-break", prefixes: ["word-break"], values: c.wordBreakValues },
+    { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: c.overflowWrapValues },
+    { property: "hyphens", prefixes: ["hyphens"], values: c.hyphensValues },
+    { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
+    { property: "letter-spacing", prefixes: ["letter-spacing"], values: c.letterSpacingValues },
+    { property: "word-spacing", prefixes: ["word-spacing"], values: c.wordSpacingValues },
     { property: "line-height", prefixes: ["line-height"], values: c.lineHeightValues },
     { property: "line-clamp", prefixes: ["line-clamp"], values: c.lineClampValues },
     { property: "line-clamp", bare: true, prefixes: [], values: ["text-truncate"] },
+    { property: "vertical-align", prefixes: ["vertical-align"], values: c.verticalAlignValues },
+    { property: "direction", prefixes: ["direction"], values: c.directionValues },
+    { property: "writing-mode", prefixes: ["writing-mode"], values: c.writingModeValues },
+  ],
+
+  "lists-and-counters": [
     { property: "list-style-position", prefixes: ["list-style-position"], values: c.listStylePositionValues },
     { property: "list-style-type", prefixes: ["list-style-type"], values: c.listStyleTypeValues },
-    { property: "letter-spacing", prefixes: ["letter-spacing"], values: c.letterSpacingValues },
-    { property: "word-spacing", prefixes: ["word-spacing"], values: c.wordSpacingValues },
-    { property: "word-break", prefixes: ["word-break"], values: c.wordBreakValues },
-    { property: "overflow-wrap", prefixes: ["overflow-wrap"], values: c.overflowWrapValues },
-    { property: "white-space", prefixes: ["white-space"], values: c.whiteSpaceValues },
-    { property: "vertical-align", prefixes: ["vertical-align"], values: c.verticalAlignValues },
-    { property: "writing-mode", prefixes: ["writing-mode"], values: c.writingModeValues },
-    { property: "hyphens", prefixes: ["hyphens"], values: c.hyphensValues },
-    { property: "content", prefixes: ["content"], values: c.contentValues },
-    { property: "tab-size", prefixes: ["tab-size"], values: c.tabSizeValues },
-    { property: "content-visibility", prefixes: ["content-vis"], values: c.contentVisibilityValues },
+    { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
     { property: "counter-increment", prefixes: ["counter-increment"], values: ["[section]", "[section_2]", "none"] },
     { property: "counter-reset", prefixes: ["counter-reset"], values: ["[section]", "[section_0]", "none"] },
     { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
-    { property: "list-style-image", prefixes: ["list-style-image"], values: ["[url(checkmark.png)]", "none"] },
+    { property: "content", prefixes: ["content"], values: c.contentValues },
   ],
 
-  texts: [
+  text: [
     { property: "text-align", prefixes: ["text-align"], values: c.textAlignValues },
     { property: "text-transform", prefixes: ["text-transform"], values: c.textTransformValues },
     { property: "text-wrap", prefixes: ["text-wrap"], values: c.textWrapValues },
