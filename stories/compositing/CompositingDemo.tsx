@@ -9,8 +9,8 @@ const swatch = { width: 220, height: 64, borderRadius: 6, display: "grid", place
 
 export function OpacityDemo() {
   return (
-    <DemoCanvas title="opacity" intro="Opacity levels, including opacity combined with a palette background.">
-      <DemoSection label="opacity:25" note="25% opacity.">
+    <DemoCanvas title="opacity" intro="Opacity as a percentage, from fully transparent (0) to opaque (100). A checkered backdrop shows the see-through.">
+      <DemoSection label="opacity:25" note="25% opacity — mostly transparent.">
         <div className="opacity:25" style={box}>
           opacity:25
         </div>
@@ -22,14 +22,14 @@ export function OpacityDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="opacity:75" note="75% opacity.">
+      <DemoSection label="opacity:75" note="75% opacity — mostly solid.">
         <div className="opacity:75" style={box}>
           opacity:75
         </div>
       </DemoSection>
 
-      <DemoSection label="opacity:50 bg-color:emerald-06" note="Opacity combined with a palette background.">
-        <div className="opacity:50 bg-color:emerald-06" style={{ ...box, background: undefined }}>
+      <DemoSection label="opacity:50 bg-color:jade-06" note="Opacity combined with a palette background.">
+        <div className="opacity:50 bg-color:jade-06" style={{ ...box, background: undefined }}>
           combo
         </div>
       </DemoSection>
@@ -66,13 +66,22 @@ export function MixBlendModeDemo() {
           </div>
         </div>
       </DemoSection>
+
+      <DemoSection label="mix-blend:difference" note="Difference subtracts colors — overlaps invert toward their complements.">
+        <div style={{ position: "relative", width: 160, height: 80 }}>
+          <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
+          <div className="mix-blend:difference" style={{ ...box, position: "absolute", left: 40, top: 16, background: "#22d3ee" }}>
+            difference
+          </div>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
 
 export function IsolationDemo() {
   return (
-    <DemoCanvas title="isolation" intro="Creates a new stacking context so blend modes and z-index stay scoped.">
+    <DemoCanvas title="isolation" intro="Creates a new stacking context so blend modes and z-index stay scoped. It has no standalone visual effect — it only changes how descendants composite.">
       <DemoSection label="isolation:isolate" note="Creates a new stacking context so blend/z-index stay scoped.">
         <div className="isolation:isolate relative" style={{ ...frame, height: 48 }}>
           <span className="absolute top:2 left:2" style={chip}>
@@ -86,14 +95,20 @@ export function IsolationDemo() {
 
 export function BackgroundBlendModeDemo() {
   return (
-    <DemoCanvas title="background-blend-mode" intro="Blends background layers with the background color.">
-      <DemoSection label="bg-blend:multiply" note="Blends the background image with the background color.">
-        <div className="bg-blend:multiply bg-color:emerald-06 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>
+    <DemoCanvas title="background-blend-mode" intro="Blends background layers (image over color) with each other on a single element.">
+      <DemoSection label="bg-blend:multiply" note="Multiply darkens where the image and color overlap.">
+        <div className="bg-blend:multiply bg-color:jade-06 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>
           multiply
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-blend:overlay" note="Overlay blend between image layers and color.">
+      <DemoSection label="bg-blend:screen" note="Screen lightens where the layers overlap.">
+        <div className="bg-blend:screen bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
+          screen
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-blend:overlay" note="Overlay mixes multiply and screen by the color layer's luminance.">
         <div className="bg-blend:overlay bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
           overlay
         </div>

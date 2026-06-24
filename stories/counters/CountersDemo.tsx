@@ -2,16 +2,48 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, maxWidth: 360 } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Per-property demos: each renders above its property's reference table,
+// illustrating a few representative values side by side.
 
 export function ListStyleTypeDemo() {
   return (
-    <DemoCanvas title="list-style-type" intro="Sets the marker shown on list items.">
-      <DemoSection label="list-style-type:disc" note="Shows bullet markers on list items.">
+    <DemoCanvas title="list-style-type" intro="Sets the marker shown on list items — bullets or numbering systems.">
+      <DemoSection label="list-style-type:disc" note="Filled round bullets.">
         <ul className="list-style-type:disc" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
           <li>one</li>
           <li>two</li>
         </ul>
+      </DemoSection>
+      <DemoSection label="list-style-type:circle" note="Hollow round bullets.">
+        <ul className="list-style-type:circle" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>one</li>
+          <li>two</li>
+        </ul>
+      </DemoSection>
+      <DemoSection label="list-style-type:square" note="Square bullets.">
+        <ul className="list-style-type:square" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>one</li>
+          <li>two</li>
+        </ul>
+      </DemoSection>
+      <DemoSection label="list-style-type:decimal" note="Arabic numerals.">
+        <ol className="list-style-type:decimal" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>one</li>
+          <li>two</li>
+        </ol>
+      </DemoSection>
+      <DemoSection label="list-style-type:lower-roman" note="Lowercase Roman numerals.">
+        <ol className="list-style-type:lower-roman" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>one</li>
+          <li>two</li>
+          <li>three</li>
+        </ol>
+      </DemoSection>
+      <DemoSection label="list-style-type:upper-alpha" note="Uppercase letters.">
+        <ol className="list-style-type:upper-alpha" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>one</li>
+          <li>two</li>
+        </ol>
       </DemoSection>
     </DemoCanvas>
   );
@@ -20,9 +52,15 @@ export function ListStyleTypeDemo() {
 export function ListStylePositionDemo() {
   return (
     <DemoCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box.">
-      <DemoSection label="list-style-position:inside" note="Pulls the marker inside the content flow.">
-        <ul className="list-style-position:inside" style={{ ...frame, margin: 0 }}>
-          <li>inside marker one</li>
+      <DemoSection label="list-style-position:outside" note="Marker sits in the gutter, outside the text block (the default).">
+        <ul className="list-style-position:outside list-style-type:disc" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+          <li>An item long enough to wrap so the hanging marker is clear.</li>
+          <li>outside marker two</li>
+        </ul>
+      </DemoSection>
+      <DemoSection label="list-style-position:inside" note="Marker flows inline with the first line of text.">
+        <ul className="list-style-position:inside list-style-type:disc" style={{ ...frame, margin: 0 }}>
+          <li>An item long enough to wrap so the inline marker is clear.</li>
           <li>inside marker two</li>
         </ul>
       </DemoSection>
@@ -32,8 +70,18 @@ export function ListStylePositionDemo() {
 
 export function ContentDemo() {
   return (
-    <DemoCanvas title="content" intro="Sets generated content; takes effect on pseudo-elements such as ::before and ::after.">
-      <DemoSection label="content:open-quote" note="Generates an opening quotation mark on the matching pseudo-element (no visible change on a plain block).">
+    <DemoCanvas title="content" intro="Sets generated content on a pseudo-element such as ::before or ::after.">
+      <DemoSection label="before:content:['→_']" note="Prepends an arrow before the text via ::before.">
+        <p className="before:content:['→_']" style={{ ...frame, margin: 0 }}>
+          generated prefix
+        </p>
+      </DemoSection>
+      <DemoSection label="after:content:['_↩']" note="Appends a glyph after the text via ::after.">
+        <p className="after:content:['_↩']" style={{ ...frame, margin: 0 }}>
+          generated suffix
+        </p>
+      </DemoSection>
+      <DemoSection label="content:open-quote" note="On a bare block content:open-quote has no visible effect; it takes hold on a pseudo-element.">
         <p className="content:open-quote" style={{ ...frame, margin: 0 }}>
           generated content value
         </p>
@@ -44,11 +92,13 @@ export function ContentDemo() {
 
 export function CounterIncrementDemo() {
   return (
-    <DemoCanvas title="counter-increment" intro="Advances a named CSS counter, typically used with generated content.">
-      <DemoSection label="counter-increment:[section]" note="Increments the 'section' counter; surfaces through a counter()-based marker.">
-        <div className="counter-increment:[section]" style={frame}>
-          increments section counter
-        </div>
+    <DemoCanvas title="counter-increment" intro="Advances a named CSS counter on each element. Paired with counter-reset and content:counter() it numbers items without an <ol>.">
+      <DemoSection label="counter-increment:[item]" note="Each row advances 'item'; a ::before marker surfaces its value via content:counter().">
+        <ul className="counter-reset:[item] list-style-type:none" style={{ ...frame, margin: 0, paddingLeft: 0 }}>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">first row</li>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">second row</li>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">third row</li>
+        </ul>
       </DemoSection>
     </DemoCanvas>
   );
@@ -56,11 +106,12 @@ export function CounterIncrementDemo() {
 
 export function CounterResetDemo() {
   return (
-    <DemoCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element.">
-      <DemoSection label="counter-reset:[section]" note="Initializes the 'section' counter to zero for descendants.">
-        <div className="counter-reset:[section]" style={frame}>
-          resets section counter
-        </div>
+    <DemoCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element, establishing the scope its descendants count within.">
+      <DemoSection label="counter-reset:[item]" note="The list resets 'item' to zero, so numbering restarts here independent of any outer counter.">
+        <ul className="counter-reset:[item] list-style-type:none" style={{ ...frame, margin: 0, paddingLeft: 0 }}>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">restarts at one</li>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">then two</li>
+        </ul>
       </DemoSection>
     </DemoCanvas>
   );
@@ -68,11 +119,12 @@ export function CounterResetDemo() {
 
 export function CounterSetDemo() {
   return (
-    <DemoCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating nesting scope.">
-      <DemoSection label="counter-set:[section]" note="Sets the 'section' counter to a fixed value.">
-        <div className="counter-set:[section]" style={frame}>
-          sets section counter
-        </div>
+    <DemoCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating a new nesting scope.">
+      <DemoSection label="counter-set:[item_4]" note="Seeds 'item' at 4, so the following increment surfaces as 5.">
+        <ul className="counter-set:[item_4] list-style-type:none" style={{ ...frame, margin: 0, paddingLeft: 0 }}>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">starts from five</li>
+          <li className="counter-increment:[item] before:content:[counter(item)_'._']">then six</li>
+        </ul>
       </DemoSection>
     </DemoCanvas>
   );
@@ -80,9 +132,9 @@ export function CounterSetDemo() {
 
 export function ListImageDemo() {
   return (
-    <DemoCanvas title="list-style-image" intro="Sets list-style-image — an image marker for list items. `none` clears it; a real image is supplied via an arbitrary bracket value (an image URL), omitted here so no asset is bundled.">
+    <DemoCanvas title="list-style-image" intro="Sets an image marker for list items. `none` clears it; a real marker is supplied via an arbitrary bracket value holding an image URL (omitted here so no asset is bundled).">
       <DemoSection label="list-style-image:none" note="No image marker (the default); a custom marker takes an arbitrary image-URL value.">
-        <ul className="list-style-image:none" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
+        <ul className="list-style-image:none list-style-type:disc" style={{ ...frame, margin: 0, paddingLeft: 24 }}>
           <li>item one</li>
           <li>item two</li>
         </ul>

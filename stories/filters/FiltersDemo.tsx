@@ -1,15 +1,37 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
+// Every filter swatch shares the same colorful base so the effect of each value
+// is easy to read across a ramp. A monospace label sits centered on the fill.
 const swatch = { width: 160, height: 64, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)", fontFamily: "ui-monospace, monospace" } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Brightness/contrast/saturate/grayscale read best over a fill with a full range
+// of hues and tones, so these use a multi-stop gradient rather than the flat one.
+const tonal = { ...swatch, background: "linear-gradient(135deg,#1e1b4b 0%,#7c3aed 35%,#ec4899 65%,#fde047 100%)" } as const;
+
+// Per-property demos: each renders above its property's reference table,
+// illustrating representative values as an intensity ramp.
 
 export function BlurDemo() {
   return (
-    <DemoCanvas title="blur" intro="Gaussian blur from the blur scale (1x–6x).">
-      <DemoSection label="blur:2x" note="Gaussian blur from the blur scale (1x–6x).">
-        <div className="blur:2x" style={swatch}>
-          blur
+    <DemoCanvas title="blur" intro="Gaussian blur from the blur scale (none, 1x–6x). Larger steps soften the element more.">
+      <DemoSection label="blur:none" note="No blur — the baseline.">
+        <div className="blur:none" style={swatch}>
+          none
+        </div>
+      </DemoSection>
+      <DemoSection label="blur:1x" note="A faint softening.">
+        <div className="blur:1x" style={swatch}>
+          1x
+        </div>
+      </DemoSection>
+      <DemoSection label="blur:3x" note="A moderate blur.">
+        <div className="blur:3x" style={swatch}>
+          3x
+        </div>
+      </DemoSection>
+      <DemoSection label="blur:6x" note="The strongest step on the scale.">
+        <div className="blur:6x" style={swatch}>
+          6x
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -18,10 +40,20 @@ export function BlurDemo() {
 
 export function BrightnessDemo() {
   return (
-    <DemoCanvas title="brightness" intro="Scales the element's brightness as a percentage.">
+    <DemoCanvas title="brightness" intro="Scales luminance as a percentage. Below 100 darkens, above 100 brightens; 100 is unchanged.">
+      <DemoSection label="brightness:50" note="Darkens the element to half brightness.">
+        <div className="brightness:50" style={tonal}>
+          50
+        </div>
+      </DemoSection>
+      <DemoSection label="brightness:100" note="Unchanged — the baseline.">
+        <div className="brightness:100" style={tonal}>
+          100
+        </div>
+      </DemoSection>
       <DemoSection label="brightness:150" note="Brightens the element to 150%.">
-        <div className="brightness:150" style={swatch}>
-          bright
+        <div className="brightness:150" style={tonal}>
+          150
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -30,10 +62,20 @@ export function BrightnessDemo() {
 
 export function ContrastDemo() {
   return (
-    <DemoCanvas title="contrast" intro="Scales the element's contrast as a percentage.">
+    <DemoCanvas title="contrast" intro="Scales contrast as a percentage. Below 100 flattens tones toward gray, above 100 deepens them.">
+      <DemoSection label="contrast:50" note="Flattens tones — lower contrast.">
+        <div className="contrast:50" style={tonal}>
+          50
+        </div>
+      </DemoSection>
+      <DemoSection label="contrast:100" note="Unchanged — the baseline.">
+        <div className="contrast:100" style={tonal}>
+          100
+        </div>
+      </DemoSection>
       <DemoSection label="contrast:200" note="Doubles the contrast.">
-        <div className="contrast:200" style={swatch}>
-          contrast
+        <div className="contrast:200" style={tonal}>
+          200
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -42,10 +84,20 @@ export function ContrastDemo() {
 
 export function SaturateDemo() {
   return (
-    <DemoCanvas title="saturate" intro="Scales color saturation as a percentage.">
-      <DemoSection label="saturate:200" note="Boosts color saturation.">
-        <div className="saturate:200" style={swatch}>
-          saturate
+    <DemoCanvas title="saturate" intro="Scales color saturation as a percentage. 0 is fully gray, 100 is unchanged, above 100 over-saturates.">
+      <DemoSection label="saturate:0" note="Fully desaturated — no color.">
+        <div className="saturate:0" style={tonal}>
+          0
+        </div>
+      </DemoSection>
+      <DemoSection label="saturate:100" note="Unchanged — the baseline.">
+        <div className="saturate:100" style={tonal}>
+          100
+        </div>
+      </DemoSection>
+      <DemoSection label="saturate:200" note="Doubles the color intensity.">
+        <div className="saturate:200" style={tonal}>
+          200
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -54,10 +106,20 @@ export function SaturateDemo() {
 
 export function GrayscaleDemo() {
   return (
-    <DemoCanvas title="grayscale" intro="Desaturates the element toward gray.">
+    <DemoCanvas title="grayscale" intro="Desaturates toward gray as a percentage: 0 keeps full color, 100 removes it entirely.">
+      <DemoSection label="grayscale:0" note="Full color — the baseline.">
+        <div className="grayscale:0" style={tonal}>
+          0
+        </div>
+      </DemoSection>
+      <DemoSection label="grayscale:50" note="Half desaturated.">
+        <div className="grayscale:50" style={tonal}>
+          50
+        </div>
+      </DemoSection>
       <DemoSection label="grayscale:100" note="Removes all color.">
-        <div className="grayscale:100" style={swatch}>
-          gray
+        <div className="grayscale:100" style={tonal}>
+          100
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -66,10 +128,20 @@ export function GrayscaleDemo() {
 
 export function SepiaDemo() {
   return (
-    <DemoCanvas title="sepia" intro="Applies a warm sepia tone.">
-      <DemoSection label="sepia:100" note="Warm sepia tone.">
-        <div className="sepia:100" style={swatch}>
-          sepia
+    <DemoCanvas title="sepia" intro="Applies a warm sepia tone as a percentage, from none (0) to a full vintage cast (100).">
+      <DemoSection label="sepia:0" note="No tone — the baseline.">
+        <div className="sepia:0" style={tonal}>
+          0
+        </div>
+      </DemoSection>
+      <DemoSection label="sepia:50" note="A partial warm tint.">
+        <div className="sepia:50" style={tonal}>
+          50
+        </div>
+      </DemoSection>
+      <DemoSection label="sepia:100" note="A full warm sepia tone.">
+        <div className="sepia:100" style={tonal}>
+          100
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -78,10 +150,20 @@ export function SepiaDemo() {
 
 export function InvertDemo() {
   return (
-    <DemoCanvas title="invert" intro="Inverts every color channel.">
-      <DemoSection label="invert:100" note="Inverts every channel.">
+    <DemoCanvas title="invert" intro="Inverts color channels as a percentage: 0 is the original, 100 is a full photographic negative.">
+      <DemoSection label="invert:0" note="Original colors — the baseline.">
+        <div className="invert:0" style={swatch}>
+          0
+        </div>
+      </DemoSection>
+      <DemoSection label="invert:50" note="Halfway inverted — washes toward mid-gray.">
+        <div className="invert:50" style={swatch}>
+          50
+        </div>
+      </DemoSection>
+      <DemoSection label="invert:100" note="A full negative — every channel flipped.">
         <div className="invert:100" style={swatch}>
-          invert
+          100
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -90,10 +172,20 @@ export function InvertDemo() {
 
 export function HueRotateDemo() {
   return (
-    <DemoCanvas title="hue-rotate" intro="Rotates hues around the color wheel by the given angle.">
-      <DemoSection label="hue-rotate:90" note="Rotates hues by 90 degrees.">
+    <DemoCanvas title="hue-rotate" intro="Rotates every hue around the color wheel by the given angle.">
+      <DemoSection label="hue-rotate:45" note="A small shift around the wheel.">
+        <div className="hue-rotate:45" style={swatch}>
+          45
+        </div>
+      </DemoSection>
+      <DemoSection label="hue-rotate:90" note="A quarter turn of the wheel.">
         <div className="hue-rotate:90" style={swatch}>
-          hue
+          90
+        </div>
+      </DemoSection>
+      <DemoSection label="hue-rotate:180" note="Opposite hues — a half turn.">
+        <div className="hue-rotate:180" style={swatch}>
+          180
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -104,7 +196,7 @@ export function FilterDemo() {
   return (
     <DemoCanvas title="filter" intro="Each sub-filter writes its own var into a composed filter, so several stack on one element.">
       <DemoSection label="brightness:150 contrast:200 saturate:150" note="Filters compose — three at once.">
-        <div className="brightness:150 contrast:200 saturate:150" style={swatch}>
+        <div className="brightness:150 contrast:200 saturate:150" style={tonal}>
           stacked
         </div>
       </DemoSection>
@@ -114,10 +206,20 @@ export function FilterDemo() {
 
 export function DropShadowDemo() {
   return (
-    <DemoCanvas title="drop-shadow" intro="Shadow that follows the rendered alpha shape (a filter, not box-shadow).">
-      <DemoSection label="drop-shadow:2x" note="Shadow that follows the rendered alpha shape (filter, not box-shadow).">
-        <div className="drop-shadow:2x" style={swatch}>
-          drop
+    <DemoCanvas title="drop-shadow" intro="Shadow that follows the rendered alpha shape (a filter, not box-shadow), from the drop-shadow scale.">
+      <DemoSection label="drop-shadow:1x" note="A subtle shape-aware shadow.">
+        <div className="drop-shadow:1x" style={swatch}>
+          1x
+        </div>
+      </DemoSection>
+      <DemoSection label="drop-shadow:3x" note="A deeper lift off the page.">
+        <div className="drop-shadow:3x" style={swatch}>
+          3x
+        </div>
+      </DemoSection>
+      <DemoSection label="drop-shadow:5x" note="The strongest step — shadow hugs the alpha shape, not the box.">
+        <div className="drop-shadow:5x" style={{ ...swatch, clipPath: "polygon(50% 0,100% 100%,0 100%)" }}>
+          5x
         </div>
       </DemoSection>
     </DemoCanvas>

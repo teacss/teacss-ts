@@ -8,7 +8,7 @@ const chip = { padding: "6px 10px", background: "#fff", borderRadius: 6 } as con
 export function CursorDemo() {
   return (
     <DemoCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
-      <DemoSection label="cursor:pointer" note="Hover each chip to see its cursor: pointer, grab, not-allowed, wait, zoom-in.">
+      <DemoSection label="cursor:* (representative values)" note="Hover each chip to see its cursor shape.">
         <div style={{ ...frame, display: "flex", gap: 8, flexWrap: "wrap" }}>
           <span className="cursor:pointer" style={chip}>
             pointer
@@ -16,14 +16,35 @@ export function CursorDemo() {
           <span className="cursor:grab" style={chip}>
             grab
           </span>
+          <span className="cursor:move" style={chip}>
+            move
+          </span>
+          <span className="cursor:text" style={chip}>
+            text
+          </span>
+          <span className="cursor:crosshair" style={chip}>
+            crosshair
+          </span>
+          <span className="cursor:help" style={chip}>
+            help
+          </span>
           <span className="cursor:not-allowed" style={chip}>
             not-allowed
           </span>
           <span className="cursor:wait" style={chip}>
             wait
           </span>
+          <span className="cursor:progress" style={chip}>
+            progress
+          </span>
           <span className="cursor:zoom-in" style={chip}>
             zoom-in
+          </span>
+          <span className="cursor:col-resize" style={chip}>
+            col-resize
+          </span>
+          <span className="cursor:ns-resize" style={chip}>
+            ns-resize
           </span>
         </div>
       </DemoSection>
@@ -34,7 +55,7 @@ export function CursorDemo() {
 export function AccentColorDemo() {
   return (
     <DemoCanvas title="accent-color" intro="Tints native form controls without restyling them from scratch.">
-      <DemoSection label="accent-color:violet-06" note="Tints native form controls (checkbox, radio, range).">
+      <DemoSection label="accent-color:violet-06" note="Tints native form controls (checkbox, radio, range) violet.">
         <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
           <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
             <input className="accent-color:violet-06" type="checkbox" defaultChecked /> checkbox
@@ -43,6 +64,18 @@ export function AccentColorDemo() {
             <input className="accent-color:violet-06" type="radio" defaultChecked /> radio
           </label>
           <input className="accent-color:violet-06" type="range" defaultValue={60} />
+        </div>
+      </DemoSection>
+
+      <DemoSection label="accent-color:teal-06" note="The same controls tinted a different palette color.">
+        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input className="accent-color:teal-06" type="checkbox" defaultChecked /> checkbox
+          </label>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input className="accent-color:teal-06" type="radio" defaultChecked /> radio
+          </label>
+          <input className="accent-color:teal-06" type="range" defaultValue={40} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -72,9 +105,21 @@ export function CaretShapeDemo() {
 export function UserSelectDemo() {
   return (
     <DemoCanvas title="user-select" intro="Controls whether text can be selected with the mouse or keyboard.">
-      <DemoSection label="user-select:none" note="Text cannot be selected with the mouse.">
+      <DemoSection label="user-select:none" note="Text cannot be selected with the mouse or keyboard.">
         <p className="user-select:none" style={{ ...frame, margin: 0 }}>
           try to select this text — you can't
+        </p>
+      </DemoSection>
+
+      <DemoSection label="user-select:all" note="A single click selects the whole block at once, not just a word.">
+        <p className="user-select:all" style={{ ...frame, margin: 0 }}>
+          click once anywhere — the entire line selects
+        </p>
+      </DemoSection>
+
+      <DemoSection label="user-select:text" note="Normal text selection (the default for text content).">
+        <p className="user-select:text" style={{ ...frame, margin: 0 }}>
+          select any part of this text freely
         </p>
       </DemoSection>
     </DemoCanvas>
@@ -96,12 +141,20 @@ export function PointerEventsDemo() {
 export function ResizeDemo() {
   return (
     <DemoCanvas title="resize" intro="Lets the user drag-resize an element, in one or both axes.">
-      <DemoSection label="resize:both" note="Drag the bottom-right corner to resize freely.">
+      <DemoSection label="resize:both" note="Drag the bottom-right corner to resize freely on both axes.">
         <textarea className="resize:both" defaultValue="resizable: both" style={{ ...frame, width: 200, height: 60 }} />
+      </DemoSection>
+
+      <DemoSection label="resize:horizontal" note="Drag the right edge — only horizontal resizing is allowed.">
+        <textarea className="resize:horizontal" defaultValue="resizable: horizontal only" style={{ ...frame, width: 200, height: 60 }} />
       </DemoSection>
 
       <DemoSection label="resize:vertical" note="Drag the bottom edge — only vertical resizing is allowed.">
         <textarea className="resize:vertical" defaultValue="resizable: vertical only" style={{ ...frame, width: 200, height: 60 }} />
+      </DemoSection>
+
+      <DemoSection label="resize:none" note="The resize grip is removed — the textarea can't be dragged at all.">
+        <textarea className="resize:none" defaultValue="not resizable" style={{ ...frame, width: 200, height: 60 }} />
       </DemoSection>
     </DemoCanvas>
   );
