@@ -396,6 +396,8 @@
 - [x] `scroll-padding` (`scroll-p*`)
 - [x] `scrollbar-width`
 - [x] `scrollbar-color`
+- [x] `scrollbar-thumb` (TeaCSS: `scrollbar-color` thumb 半,可组合)
+- [x] `scrollbar-track` (TeaCSS: `scrollbar-color` track 半,可组合)
 - [x] `scrollbar-gutter`
 - [x] `scroll-timeline-name`
 - [x] `scroll-timeline-axis`

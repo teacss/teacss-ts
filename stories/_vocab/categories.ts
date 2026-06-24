@@ -469,6 +469,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "scroll-timeline-axis", prefixes: ["scroll-timeline-axis"], values: c.timelineAxisValues },
     { property: "view-timeline-axis", prefixes: ["view-timeline-axis"], values: c.timelineAxisValues },
     { property: "scrollbar-color", prefixes: ["scrollbar-color"], values: colorValues },
+    { property: "scrollbar-thumb", prefixes: ["scrollbar-thumb"], values: colorValues },
+    { property: "scrollbar-track", prefixes: ["scrollbar-track"], values: colorValues },
     { property: "scrollbar-gutter", prefixes: ["scrollbar-gutter"], values: ["auto", "stable", "both-edges"] },
     { property: "scroll-timeline-name", prefixes: ["scroll-timeline-name"], values: ["none", "--reveal", "--page"] },
     { property: "scroll-timeline", prefixes: ["scroll-timeline"], values: ["none", "--reveal", "[--reveal_block]", "[--reveal_inline]"] },

@@ -2171,6 +2171,17 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `scrollbar-color:slate-10` | `scrollbar-color: var(--color-slate-10)` | thumb 颜色,走整套调色板 |
 | `scrollbar-color:[…]` / `$x` / 全局关键字 | `scrollbar-color: …` | 完整颜色语法(含 `auto` / 双色 `[thumb_track]`) / css-var / 全局兜底 |
 
+### `scrollbar-thumb:` / `scrollbar-track:` → `scrollbar-color` 的可组合两半
+
+> `scrollbar-color` 是 `<thumb> <track>` 两值。`scrollbar-thumb:` / `scrollbar-track:` 各设一个分量变量(`--T-scrollbar-thumb` / `--T-scrollbar-track`)并发射同一条 `scrollbar-color: var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)`,未设的一半回退 `transparent`,所以两者**可叠加**:同时写 `scrollbar-thumb:X scrollbar-track:Y` → `scrollbar-color: X Y`。两侧都走整套颜色语法(调色板 `red-06`、`current`、`/NN` 透明度、`[#abc]`、`$var`);非法调色板引用(如 `red-20`)不发射。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scrollbar-thumb:red-06` | `--T-scrollbar-thumb: var(--color-red-06)` + 组合 | 仅设 thumb,track 回退 transparent |
+| `scrollbar-track:gray-02` | `--T-scrollbar-track: var(--color-gray-02)` + 组合 | 仅设 track |
+| `scrollbar-thumb:red-06 scrollbar-track:gray-02` | `scrollbar-color: <red> <gray>` | 两半叠加成完整两值 |
+| `scrollbar-thumb:current` / `red-06/50` / `[#abc]` / `$x` | `--T-scrollbar-thumb: …` + 组合 | currentColor / `/NN` 透明度 / 任意值 / css-var |
+
 ### `scrollbar-gutter:` → `scrollbar-gutter`
 
 | 名称 | 结果 | 说明 |
