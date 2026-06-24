@@ -229,3 +229,166 @@ export function FontSynthesisDemo() {
     </DemoCanvas>
   );
 }
+
+export function FontVariantCapsDemo() {
+  return (
+    <DemoCanvas title="font-variant-caps" intro="The capitals longhand of font-variant — small-caps, petite-caps, unicase, titling-caps (font support required).">
+      <DemoSection label="font-variant-caps:small-caps" note="Lowercase letters render as small capitals.">
+        <p className="font-variant-caps:small-caps" style={frame}>
+          Small Caps Heading
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-caps:all-small-caps" note="Both upper- and lowercase render as small capitals.">
+        <p className="font-variant-caps:all-small-caps" style={frame}>
+          All Small Caps
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-caps:titling-caps" note="Capital forms designed for all-caps titling.">
+        <p className="font-variant-caps:titling-caps" style={frame}>
+          TITLING CAPS
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontVariantLigaturesDemo() {
+  return (
+    <DemoCanvas title="font-variant-ligatures" intro="The ligatures longhand of font-variant — toggle common / discretionary / historical / contextual ligatures.">
+      <DemoSection label="font-variant-ligatures:none" note="Disables all ligatures — fi / fl render as separate glyphs.">
+        <p className="font-variant-ligatures:none" style={frame}>
+          office film waffle
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-ligatures:common-ligatures" note="Enables the standard ligatures (fi, fl, ffi…).">
+        <p className="font-variant-ligatures:common-ligatures" style={frame}>
+          office film waffle
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-ligatures:[common-ligatures_no-contextual]" note="Combine toggles via [a_b].">
+        <p className="font-variant-ligatures:[common-ligatures_no-contextual]" style={frame}>
+          office film waffle
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontVariantEastAsianDemo() {
+  return (
+    <DemoCanvas title="font-variant-east-asian" intro="The CJK longhand of font-variant — glyph forms (jis78…jis04, simplified, traditional) and widths (full-width, proportional-width). CJK font required.">
+      <DemoSection label="font-variant-east-asian:traditional" note="Requests traditional CJK glyph forms.">
+        <p className="font-variant-east-asian:traditional" style={frame}>
+          化 国 図 — 伝統字形
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-east-asian:full-width" note="Requests full-width forms for Latin glyphs.">
+        <p className="font-variant-east-asian:full-width" style={frame}>
+          ABC 123 full-width
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontVariantAlternatesDemo() {
+  return (
+    <DemoCanvas title="font-variant-alternates" intro="The alternates longhand of font-variant — historical-forms, plus functional values (stylistic(), styleset(), …) via [ ]. Font support required.">
+      <DemoSection label="font-variant-alternates:historical-forms" note="Requests historical glyph forms where the font provides them.">
+        <p className="font-variant-alternates:historical-forms" style={frame}>
+          historical forms
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-alternates:[styleset(my-set)]" note="A functional value selecting a named stylistic set.">
+        <p className="font-variant-alternates:[styleset(my-set)]" style={frame}>
+          styleset alternates
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontVariantPositionDemo() {
+  return (
+    <DemoCanvas title="font-variant-position" intro="The position longhand of font-variant — sub / super render real subscript/superscript glyphs (no size or baseline hack).">
+      <DemoSection label="font-variant-position:sub" note="Subscript glyphs from the font, kept on the line.">
+        <p className="font-variant-position:sub" style={frame}>
+          H2O (subscript)
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variant-position:super" note="Superscript glyphs from the font.">
+        <p className="font-variant-position:super" style={frame}>
+          x2 (superscript)
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontVariationSettingsDemo() {
+  return (
+    <DemoCanvas title="font-variation-settings" intro="Low-level variable-font axis control via four-letter axis tags. `font-variation:` → font-variation-settings (mirrors font-feature). Axis tags written unquoted in [ ], e.g. [wght_700].">
+      <DemoSection label="font-variation:[wght_300]" note="Sets the weight axis low (thin) on a variable font.">
+        <p className="font-variation:[wght_300]" style={frame}>
+          variable weight 300
+        </p>
+      </DemoSection>
+      <DemoSection label="font-variation:[wght_700]" note="Sets the weight axis high (bold) on a variable font.">
+        <p className="font-variation:[wght_700]" style={frame}>
+          variable weight 700
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontKerningDemo() {
+  return (
+    <DemoCanvas title="font-kerning" intro="Whether to apply the font's kerning pairs — auto (UA decides), normal (on), none (off).">
+      <DemoSection label="font-kerning:none" note="Kerning pairs disabled — wider gaps between pairs like AV / To.">
+        <p className="font-kerning:none" style={{ ...frame, fontSize: 28 }}>
+          AVATAR To Wave
+        </p>
+      </DemoSection>
+      <DemoSection label="font-kerning:normal" note="Kerning pairs applied — tighter, designed spacing.">
+        <p className="font-kerning:normal" style={{ ...frame, fontSize: 28 }}>
+          AVATAR To Wave
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontOpticalSizingDemo() {
+  return (
+    <DemoCanvas title="font-optical-sizing" intro="Whether a variable font with an `opsz` axis adjusts its design for the rendered size — auto (on) or none (off).">
+      <DemoSection label="font-optical-sizing:auto" note="Lets the font adapt its optical design to the size (default).">
+        <p className="font-optical-sizing:auto" style={{ ...frame, fontSize: 32 }}>
+          Optical sizing auto
+        </p>
+      </DemoSection>
+      <DemoSection label="font-optical-sizing:none" note="Disables optical-size adaptation.">
+        <p className="font-optical-sizing:none" style={{ ...frame, fontSize: 32 }}>
+          Optical sizing none
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FontSizeAdjustDemo() {
+  return (
+    <DemoCanvas title="font-size-adjust" intro="Preserves the apparent x-height across font fallbacks: a bare number sets the aspect ratio; a metric pair via [ ] picks the metric. none disables it.">
+      <DemoSection label="font-size-adjust:0.5" note="Holds the x-height to 0.5× the font-size even if the family falls back.">
+        <p className="font-size-adjust:0.5" style={{ ...frame, fontFamily: "Times, serif" }}>
+          x-height held at 0.5
+        </p>
+      </DemoSection>
+      <DemoSection label="font-size-adjust:none" note="No adjustment — fallbacks keep their own x-height.">
+        <p className="font-size-adjust:none" style={{ ...frame, fontFamily: "Times, serif" }}>
+          unadjusted fallback
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}

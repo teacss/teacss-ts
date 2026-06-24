@@ -130,9 +130,18 @@
 - [x] `font-stretch`
 - [x] `font-variant` (简写)
 - [x] `font-variant-numeric`
+- [x] `font-variant-caps`
+- [x] `font-variant-ligatures`
+- [x] `font-variant-east-asian`
+- [x] `font-variant-alternates`
+- [x] `font-variant-position`
 - [x] `font-feature-settings` (`font-feature`)
+- [x] `font-variation-settings` (`font-variation`)
 - [x] `font-smoothing`
 - [x] `font-synthesis`
+- [x] `font-kerning`
+- [x] `font-optical-sizing`
+- [x] `font-size-adjust`
 
 ## typography.ts
 

@@ -117,6 +117,13 @@ export const fontVariantValues = [
   "ruby",
   "historical-forms",
 ] as const;
+export const fontKerningValues = ["auto", "normal", "none", ...globalKeywords] as const;
+export const fontOpticalSizingValues = ["auto", "none", ...globalKeywords] as const;
+export const fontVariantCapsValues = ["normal", "small-caps", "all-small-caps", "petite-caps", "all-petite-caps", "unicase", "titling-caps", ...globalKeywords] as const;
+export const fontVariantLigaturesValues = ["normal", "none", "common-ligatures", "no-common-ligatures", "discretionary-ligatures", "no-discretionary-ligatures", "historical-ligatures", "no-historical-ligatures", "contextual", "no-contextual", ...globalKeywords] as const;
+export const fontVariantEastAsianValues = ["normal", "jis78", "jis83", "jis90", "jis04", "simplified", "traditional", "full-width", "proportional-width", "ruby", ...globalKeywords] as const;
+export const fontVariantAlternatesValues = ["normal", "historical-forms", ...globalKeywords] as const;
+export const fontVariantPositionValues = ["normal", "sub", "super", ...globalKeywords] as const;
 export const textAlignValues = ["left", "center", "right", "justify", "start", "end", "match-parent", "justify-all"] as const;
 export const textWrapValues = ["wrap", "nowrap", "balance", "pretty", "stable"] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
