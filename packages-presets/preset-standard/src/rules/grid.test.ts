@@ -50,11 +50,17 @@ describe("grid-column", () => {
   // span
   assertRule("grid-column-span:2", ".grid-column-span\\:2{grid-column:span 2/span 2;}");
   assertRule("grid-column-span:full", ".grid-column-span\\:full{grid-column:1/-1;}");
-  // start / end
+  // start / end (separate longhand properties; line number / auto / span / arbitrary / css-var / global)
   assertRule("grid-column-start:2", ".grid-column-start\\:2{grid-column-start:2;}");
   assertRule("grid-column-start:auto", ".grid-column-start\\:auto{grid-column-start:auto;}");
+  assertRule("grid-column-start:[span_2]", ".grid-column-start\\:\\[span_2\\]{grid-column-start:span 2;}");
+  assertRule("grid-column-start:$x", ".grid-column-start\\:\\$x{grid-column-start:var(--x);}");
+  assertRule("grid-column-start:inherit", ".grid-column-start\\:inherit{grid-column-start:inherit;}");
   assertRule("grid-column-end:3", ".grid-column-end\\:3{grid-column-end:3;}");
   assertRule("grid-column-end:-1", ".grid-column-end\\:-1{grid-column-end:-1;}");
+  assertRule("grid-column-end:auto", ".grid-column-end\\:auto{grid-column-end:auto;}");
+  assertRule("grid-column-end:[span_3]", ".grid-column-end\\:\\[span_3\\]{grid-column-end:span 3;}");
+  assertRule("grid-column-end:inherit", ".grid-column-end\\:inherit{grid-column-end:inherit;}");
   // old `grid-col` abbreviation removed (column is no longer shortened to col)
   assertRule("grid-col:2", "");
   assertRule("grid-col-span:2", "");
@@ -71,11 +77,17 @@ describe("grid-row (grid-row)", () => {
   // span
   assertRule("grid-row-span:2", ".grid-row-span\\:2{grid-row:span 2/span 2;}");
   assertRule("grid-row-span:full", ".grid-row-span\\:full{grid-row:1/-1;}");
-  // start / end
+  // start / end (separate longhand properties; line number / auto / span / arbitrary / css-var / global)
   assertRule("grid-row-start:2", ".grid-row-start\\:2{grid-row-start:2;}");
   assertRule("grid-row-start:auto", ".grid-row-start\\:auto{grid-row-start:auto;}");
+  assertRule("grid-row-start:[span_2]", ".grid-row-start\\:\\[span_2\\]{grid-row-start:span 2;}");
+  assertRule("grid-row-start:$x", ".grid-row-start\\:\\$x{grid-row-start:var(--x);}");
+  assertRule("grid-row-start:inherit", ".grid-row-start\\:inherit{grid-row-start:inherit;}");
   assertRule("grid-row-end:3", ".grid-row-end\\:3{grid-row-end:3;}");
   assertRule("grid-row-end:-1", ".grid-row-end\\:-1{grid-row-end:-1;}");
+  assertRule("grid-row-end:auto", ".grid-row-end\\:auto{grid-row-end:auto;}");
+  assertRule("grid-row-end:[span_3]", ".grid-row-end\\:\\[span_3\\]{grid-row-end:span 3;}");
+  assertRule("grid-row-end:inherit", ".grid-row-end\\:inherit{grid-row-end:inherit;}");
 });
 
 describe("grid-auto-flow (grid-auto-flow)", () => {

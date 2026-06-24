@@ -383,6 +383,17 @@
 | `grid-row-span:full` | `grid-row: 1/-1` | `full` 跨满整列 |
 | `grid-row-span:<num>` | `grid-row: span <num>/span <num>` | 仅接受数字或 `full`,无 `[…]`/`$x`/全局兜底 |
 
+### `grid-column-start:` / `grid-column-end:` / `grid-row-start:` / `grid-row-end:` → 单条网格线
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `grid-column-start:2` / `grid-column-end:-1` | `grid-column-start: 2` / `grid-column-end: -1` | 单条起/止网格线(整数,含负数)。row 轴同理 |
+| `grid-column-start:auto` | `grid-column-start: auto` | 自动定位 |
+| `grid-row-start:[span_2]` | `grid-row-start: span 2`(`_`→空格) | 任意值(如 `span N` / 具名线) |
+| `grid-column-end:$x` / 全局关键字 | `grid-column-end: …` | css-var / 全局兜底 |
+
+> 这四个是 `grid-column` / `grid-row` 简写的 longhand 分量;要一次写起止两条线用简写(`grid-column:[1/3]`)。
+
 ---
 
 ## Alignments
