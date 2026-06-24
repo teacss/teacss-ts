@@ -84582,7 +84582,7 @@
     ]
   },
   "svg": {
-    "fill": [
+    "fill-color": [
       {
         "class": "fill-color:gray-10",
         "css": "fill:var(--color-gray-10);"
@@ -86088,7 +86088,7 @@
         "css": "fill:white;"
       }
     ],
-    "stroke": [
+    "stroke-color": [
       {
         "class": "stroke-color:gray-10",
         "css": "stroke:var(--color-gray-10);"

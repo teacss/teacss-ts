@@ -328,8 +328,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
-
-
   masks: [
     { property: "mask-clip", prefixes: ["mask-clip"], values: c.maskClipValues },
     { property: "mask-origin", prefixes: ["mask-origin"], values: c.maskOriginValues },
@@ -345,7 +343,29 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mask-gradient", bare: true, prefixes: [], values: ["mask-linear", "mask-radial", "mask-conic"] },
     {
       property: "mask-stops",
-      prefixes: ["mask-linear-from", "mask-linear-to", "mask-linear-via", "mask-radial-from", "mask-radial-to", "mask-radial-via", "mask-conic-from", "mask-conic-to", "mask-conic-via", "mask-x-from", "mask-x-to", "mask-y-from", "mask-y-to", "mask-t-from", "mask-t-to", "mask-b-from", "mask-b-to", "mask-l-from", "mask-l-to", "mask-r-from", "mask-r-to"],
+      prefixes: [
+        "mask-linear-from",
+        "mask-linear-to",
+        "mask-linear-via",
+        "mask-radial-from",
+        "mask-radial-to",
+        "mask-radial-via",
+        "mask-conic-from",
+        "mask-conic-to",
+        "mask-conic-via",
+        "mask-x-from",
+        "mask-x-to",
+        "mask-y-from",
+        "mask-y-to",
+        "mask-t-from",
+        "mask-t-to",
+        "mask-b-from",
+        "mask-b-to",
+        "mask-l-from",
+        "mask-l-to",
+        "mask-r-from",
+        "mask-r-to",
+      ],
       values: colorValues,
     },
     { property: "mask-radial-at", prefixes: ["mask-radial-at"], values: [...c.placementKeywords] },
@@ -389,8 +409,8 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   svg: [
-    { property: "fill", prefixes: ["fill-color"], values: colorValues },
-    { property: "stroke", prefixes: ["stroke-color"], values: colorValues },
+    { property: "fill-color", prefixes: ["fill-color"], values: colorValues },
+    { property: "stroke-color", prefixes: ["stroke-color"], values: colorValues },
     { property: "stroke-width", prefixes: ["stroke-width"], values: c.strokeWidthValues },
     { property: "stroke-dasharray", prefixes: ["stroke-dasharray"], values: c.strokeArrayValues },
     { property: "stroke-dashoffset", prefixes: ["stroke-dashoffset"], values: c.strokeOffsetValues },
@@ -424,7 +444,5 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   // `$name:value` defines a custom property; a value-side `$name` references it.
-  variable: [
-    { property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
-  ],
+  variable: [{ property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] }],
 };
