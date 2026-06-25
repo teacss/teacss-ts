@@ -16,6 +16,7 @@
     "release": "NX_DAEMON=false bunx nx release -y",
     "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
+    "gen:syntax": "bun run scripts/gen-syntax.mjs",
     "docs:build": "node scripts/build-docs.mjs",
     "test": "node scripts/check-tests.mjs && bun run scripts/check-demo-classes.mjs && bun test",
     "test:rules": "bun test packages-presets/preset-standard"
