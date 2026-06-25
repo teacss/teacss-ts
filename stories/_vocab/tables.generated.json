@@ -51834,6 +51834,24 @@
         "css": "animation:bounce 1s infinite;"
       }
     ],
+    "animation-name": [
+      {
+        "class": "animation-name:none",
+        "css": "animation-name:none;"
+      },
+      {
+        "class": "animation-name:spin",
+        "css": "animation-name:spin;"
+      },
+      {
+        "class": "animation-name:pulse",
+        "css": "animation-name:pulse;"
+      },
+      {
+        "class": "animation-name:fade-in",
+        "css": "animation-name:fade-in;"
+      }
+    ],
     "animation-timing-function": [
       {
         "class": "animation-timing:linear",
