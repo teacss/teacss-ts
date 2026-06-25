@@ -21,7 +21,7 @@
 ## 值
 
 - **scale 值由规则驱动**:`p:4` 可生成 `padding: calc(var(--spacing) * 4)`。负值写在值里(`m:-4`),没有 `-m:4` 这种写法。
-- **调色板颜色要带色阶 `01`–`12`**:`bg-color:red-500` → `var(--color-red-500)`。不带色阶的裸名当作 CSS 原始值:`text-color:red`、`text-color:transparent`、`text-color:#fff`。
+- **调色板颜色要带色阶 `100…950`**(语义编号:100/150 背景、200/300/400 交互、500/600/700 边框、800/850 实底、900/950 文字;`150`/`850` 为半档):`bg-color:red-500` → `var(--color-red-500)`。不带色阶的裸名当作 CSS 原始值:`text-color:red`、`text-color:transparent`、`text-color:#fff`。
 - **透明度**接在颜色后,用 `/NN`:`bg-color:red-500/50` → `color-mix(… 50%, transparent)`。
 - **主题变量**用 `$`:值侧是引用(`m:$gap` → `var(--gap)`),属性侧是定义(`$size:2.5rem` → `--size:2.5rem`)。
 - **任意值**用 `[]`,空格写成 `_`:`m:[1rem_2rem]`、`border:[1px_solid_red]`;`\_` 表示字面下划线。
@@ -62,7 +62,7 @@
 ```ts
 theme: {
   colors: { red: { "01": "…", /* … */ "12": "…" } },
-  modes: { dark: { colors: { slate: { /* 01–12 */ } } } },
+  modes: { dark: { colors: { slate: { /* 100…950 */ } } } },
   modeTrigger: "class", // ".dark …";或用 "media" 走 prefers-color-scheme
 }
 ```

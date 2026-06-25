@@ -195,7 +195,7 @@ defineConfig({
     containers: { sm: '24rem', md: '28rem' },    // 容器独立尺度
     radius: { sm: '…', md: '…' }, font: { sans: '…', mono: '…' }, shadow: { md: '…' },
   },
-  modes: {                                       // 非默认模式覆盖:同样带 01–12 色阶
+  modes: {                                       // 非默认模式覆盖:同样带 100…950 色阶
     dark: { colors: { slate: { '01': '…', /* … */ '12': '…' } } },
   },
   modeTrigger: 'media',   // 'media' | 'class'
@@ -207,7 +207,7 @@ defineConfig({
 
 - **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性规则驱动工具(`bg-color:red-500` → `var(--color-red-500)`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
 - **与默认主题深合并,所有类别一致**:你写的 `theme` 与默认主题**深合并**(包括 breakpoints);要整类替换用显式重置(`{ $reset: true, … }`)。
-- **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 01–12 色阶)。编译成 `:root` 加 `@media (prefers-color-scheme)` 或 `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发方式。
+- **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 100…950 色阶)。编译成 `:root` 加 `@media (prefers-color-scheme)` 或 `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发方式。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `01`–`12` 色阶。
 
 ## 规则(Rules)
