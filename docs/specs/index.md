@@ -25,3 +25,4 @@ The record of what the current version **already implements** lives in [`docs/pr
 - **v00.30** — 词汇微调批次:emphasis-* / `font-feature` / `bg-attachment` 前缀改名、`position-area` 枚举收紧、`text-decoration-line` 裸值族、新增 `font-variant` 简写。
 - **v00.31** — 画廊与 `rules/` 源码按 CSS 规范模块重排为 29 组(纯组织,输出不变)。
 - **v00.32** — 调色板档位编号 `01`–`12` → `100…950`(Radix 语义编号,硬切替换;`150`/`850` 为半档)。
+- **v00.33** — 常用 conditions 补全(`@os-dark/os-light`、`@transparency-*`、`@pointer-*`、`@touch/@stylus`、裸 `@supports` 的 `@grid`),定义在 conditions/,不走 theme。

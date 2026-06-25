@@ -92,6 +92,43 @@ describe("#06 media features", () => {
   });
 });
 
+describe("#06 media features — v00.33 common additions", () => {
+  test("@os-dark / @os-light (always OS media, distinct from @dark/@light)", () => {
+    expect(build("x@os-dark", ".x").parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+    expect(build("x@os-light", ".x").parents).toEqual(["@media (prefers-color-scheme: light)"]);
+    // unaffected by the class trigger that retargets @dark/@light
+    expect(build("x@os-dark", ".x", { dark: "class" }).parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+  });
+  test("@transparency-safe / @transparency-reduce", () => {
+    expect(build("x@transparency-safe", ".x").parents).toEqual(["@media (prefers-reduced-transparency: no-preference)"]);
+    expect(build("x@transparency-reduce", ".x").parents).toEqual(["@media (prefers-reduced-transparency: reduce)"]);
+  });
+  test("@pointer-coarse / @pointer-fine / @touch / @stylus", () => {
+    expect(build("x@pointer-coarse", ".x").parents).toEqual(["@media (pointer: coarse)"]);
+    expect(build("x@pointer-fine", ".x").parents).toEqual(["@media (pointer: fine)"]);
+    expect(build("x@touch", ".x").parents).toEqual(["@media (hover: none) and (pointer: coarse)"]);
+    expect(build("x@stylus", ".x").parents).toEqual(["@media (hover: none) and (pointer: fine)"]);
+  });
+  test("NOT negates a media feature into :not(...)? no — media has no suffix, so @!touch keeps the parent", () => {
+    // media features are at-rule parents (no suffix), so withNot leaves the parent intact.
+    expect(build("x@!touch", ".x").parents).toEqual(["@media (hover: none) and (pointer: coarse)"]);
+  });
+  test("stacks with a pseudo suffix (media parent + :hover)", () => {
+    const b = build("x@os-dark@hover", ".x");
+    expect(b.parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+    expect(b.selector).toBe(".x:hover");
+  });
+});
+
+describe("#10 bare @supports feature (v00.33)", () => {
+  test("@grid -> @supports (display: grid)", () => {
+    expect(build("x@grid", ".x").parents).toEqual(["@supports (display: grid)"]);
+  });
+  test("functional @supports(...) still works alongside the bare shortcut", () => {
+    expect(build("x@supports(display:flex)", ".x").parents).toEqual(["@supports (display:flex)"]);
+  });
+});
+
 describe("#06 stacking with #05 (selector-first normalization)", () => {
   test("relation prefix + pseudo suffix + media parent compose regardless of order", () => {
     const a = build("x@group-hover@hover@dark", ".x");
