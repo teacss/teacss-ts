@@ -4,7 +4,7 @@ import { assertRule } from "../../tests/testers";
 describe("fill (<paint>: none / color / url / global)", () => {
   // `none` + full color grammar (palette / named / current / hex / $var / /NN opacity)
   assertRule("fill-color:none", ".fill-color\\:none{fill:none;}");
-  assertRule("fill-color:red-09", ".fill-color\\:red-09{fill:var(--color-red-09);}");
+  assertRule("fill-color:red-800", ".fill-color\\:red-800{fill:var(--color-red-800);}");
   assertRule("fill-color:red", ".fill-color\\:red{fill:red;}");
   assertRule("fill-color:transparent", ".fill-color\\:transparent{fill:transparent;}");
   assertRule("fill-color:current", ".fill-color\\:current{fill:currentColor;}");
@@ -20,7 +20,7 @@ describe("fill (<paint>: none / color / url / global)", () => {
   // bracketed hex (equivalent)
   assertRule("fill-color:[#abc]", ".fill-color\\:\\[\\#abc\\]{fill:#abc;}");
   assertRule("fill-color:$x", ".fill-color\\:\\$x{fill:var(--x);}");
-  assertRule("fill-color:red-09/50", ".fill-color\\:red-09\\/50{fill:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("fill-color:red-800/50", ".fill-color\\:red-800\\/50{fill:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   // arbitrary paint: url, and url with a color fallback (`<url> [none | <color>]?`)
   assertRule("fill-color:[url(#g)]", ".fill-color\\:\\[url\\(\\#g\\)\\]{fill:url(#g);}");
   assertRule("fill-color:[url(#g)_red]", ".fill-color\\:\\[url\\(\\#g\\)_red\\]{fill:url(#g) red;}");
@@ -34,13 +34,13 @@ describe("fill (<paint>: none / color / url / global)", () => {
 describe("stroke (paint only — no width overload, v00.01)", () => {
   // `stroke:` maps 1:1 to the `stroke` paint property (mirrors `fill:`)
   assertRule("stroke-color:none", ".stroke-color\\:none{stroke:none;}");
-  assertRule("stroke-color:blue-09", ".stroke-color\\:blue-09{stroke:var(--color-blue-09);}");
+  assertRule("stroke-color:blue-800", ".stroke-color\\:blue-800{stroke:var(--color-blue-800);}");
   assertRule("stroke-color:red", ".stroke-color\\:red{stroke:red;}");
   assertRule("stroke-color:transparent", ".stroke-color\\:transparent{stroke:transparent;}");
   assertRule("stroke-color:current", ".stroke-color\\:current{stroke:currentColor;}");
   assertRule("stroke-color:#abc", ".stroke-color\\:\\#abc{stroke:#abc;}");
   assertRule("stroke-color:#abc/50", ".stroke-color\\:\\#abc\\/50{stroke:color-mix(in oklab, #abc 50%, transparent);}");
-  assertRule("stroke-color:blue-09/50", ".stroke-color\\:blue-09\\/50{stroke:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  assertRule("stroke-color:blue-800/50", ".stroke-color\\:blue-800\\/50{stroke:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("stroke-color:rgb(0,0,0)", ".stroke-color\\:rgb\\(0\\,0\\,0\\){stroke:rgb(0,0,0);}");
   assertRule("stroke-color:context-stroke", ".stroke-color\\:context-stroke{stroke:context-stroke;}");
   assertRule("stroke-color:context-fill", ".stroke-color\\:context-fill{stroke:context-fill;}");
@@ -60,7 +60,7 @@ describe("stroke-width (explicit) / stroke-color (explicit paint escape)", () =>
   assertRule("stroke-width:1/2", ".stroke-width\\:1\\/2{stroke-width:50%;}"); // fraction → %
   assertRule("stroke-width:[2px]", ".stroke-width\\:\\[2px\\]{stroke-width:2px;}");
   assertRule("stroke-width:$x", ".stroke-width\\:\\$x{stroke-width:var(--x);}");
-  assertRule("stroke-color:red-09", ".stroke-color\\:red-09{stroke:var(--color-red-09);}");
+  assertRule("stroke-color:red-800", ".stroke-color\\:red-800{stroke:var(--color-red-800);}");
   assertRule("stroke-color:$x", ".stroke-color\\:\\$x{stroke:var(--x);}");
   assertRule("stroke-color:[#abc]", ".stroke-color\\:\\[\\#abc\\]{stroke:#abc;}");
   assertRule("stroke-color:[url(#g)]", ".stroke-color\\:\\[url\\(\\#g\\)\\]{stroke:url(#g);}");
@@ -138,6 +138,6 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
 
 describe("v00.02: 裸 fill/stroke 删除(改名为 fill-color/stroke-color)", () => {
   // bare `fill:` / `stroke:` prefixes removed → emit nothing for any value (one per removed prefix)
-  assertRule("fill:red-09", "");
-  assertRule("stroke:red-09", "");
+  assertRule("fill:red-800", "");
+  assertRule("stroke:red-800", "");
 });

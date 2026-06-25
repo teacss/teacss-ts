@@ -12,12 +12,12 @@ describe("!important suffix (v00 §结构规则 2)", () => {
     expect(await css("p:4!")).toBe(".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   });
 
-  test("palette color: bg-color:red-06! → resolves var + !important", async () => {
-    expect(await css("bg-color:red-06!")).toBe(".bg-color\\:red-06\\!{background-color:var(--color-red-06) !important;}");
+  test("palette color: bg-color:red-500! → resolves var + !important", async () => {
+    expect(await css("bg-color:red-500!")).toBe(".bg-color\\:red-500\\!{background-color:var(--color-red-500) !important;}");
   });
 
-  test("with a condition: text-color:red-06!@hover → !important under :hover", async () => {
-    expect(await css("text-color:red-06!@hover")).toBe(".text-color\\:red-06\\!\\@hover:hover{color:var(--color-red-06) !important;}");
+  test("with a condition: text-color:red-500!@hover → !important under :hover", async () => {
+    expect(await css("text-color:red-500!@hover")).toBe(".text-color\\:red-500\\!\\@hover:hover{color:var(--color-red-500) !important;}");
   });
 
   test("with a breakpoint: p:4!@md → !important inside the media query", async () => {

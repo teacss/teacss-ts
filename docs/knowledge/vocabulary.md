@@ -26,12 +26,12 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-color:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量;`text-color:` 是 color 的唯一前缀(无 `text:` 重载,v00.01) |
-| `bg-color:blue-09` | `background-color: var(--color-blue-09)` | `bg-color:` 是 background-color 的唯一前缀(无 `bg:` 重载、无 `background` 简写,v00.01);位置走 `bg-position:` |
+| `text-color:red-800` | `color: var(--color-red-800)` | 调色板 `name-NN` → CSS 变量;`text-color:` 是 color 的唯一前缀(无 `text:` 重载,v00.01) |
+| `bg-color:blue-800` | `background-color: var(--color-blue-800)` | `bg-color:` 是 background-color 的唯一前缀(无 `bg:` 重载、无 `background` 简写,v00.01);位置走 `bg-position:` |
 | `text-color:#fff` / `bg-color:rgb(...)` / `text-color:transparent` | 原值 | 裸值透传 |
 | `text-color:current` | `color: currentColor` | `current` 简写 |
 | `text-color:[var(--x)]` / `text-color:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
-| `text-color:red-09/50` | `color: color-mix(in oklab, var(--color-red-09) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
+| `text-color:red-800/50` | `color: color-mix(in oklab, var(--color-red-800) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
 | `text-color:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
 
 所有颜色规则(`bg-color` `accent` `caret` `text-color` `decoration-color` `fill` `stroke` `border-color` …)共用此语法。下文各颜色属性只给代表行并回指本节。
@@ -1022,7 +1022,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-color:red-09` | `color: var(--color-red-09)` | 调色板 `name-NN` → CSS 变量 |
+| `text-color:red-800` | `color: var(--color-red-800)` | 调色板 `name-NN` → CSS 变量 |
 | `text-color:current` / `text-color:#fff` | `color: currentColor` / `#fff` | `current` 简写 / 裸值透传 |
 | `text-color:[var(--x)]` / `text-color:$x` | `color: var(--x)` | 任意值 / css-var |
 
@@ -1067,7 +1067,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `decoration-color:red-05` | `decoration-color: var(--color-red-05)` | 调色板 |
+| `decoration-color:red-400` | `decoration-color: var(--color-red-400)` | 调色板 |
 | `decoration-color:#fff` / `current` | `decoration-color: #fff` / `currentColor` | 裸值透传 / `current` 简写 |
 | `decoration-color:$x` | `decoration-color: var(--x)` | css-var |
 
@@ -1119,9 +1119,9 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `emphasis-color:red-09` | `text-emphasis-color: var(--color-red-09)` | 色板 token |
+| `emphasis-color:red-800` | `text-emphasis-color: var(--color-red-800)` | 色板 token |
 | `emphasis-color:current` | `text-emphasis-color: currentColor` | `current` 简写 |
-| `emphasis-color:red-09/50` | `text-emphasis-color: color-mix(in oklab, … 50%, transparent)` | `/NN` 透明度 |
+| `emphasis-color:red-800/50` | `text-emphasis-color: color-mix(in oklab, … 50%, transparent)` | `/NN` 透明度 |
 | `emphasis-color:[#abc]` / `$x` / 全局关键字 | `text-emphasis-color: …` | 任意值 / css-var / 全局兜底 |
 
 ### `emphasis:` → `text-emphasis`(简写)
@@ -1144,7 +1144,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `text-stroke-color:red-09` | `-webkit-text-stroke-color: var(--color-red-09)` | 色板 token |
+| `text-stroke-color:red-800` | `-webkit-text-stroke-color: var(--color-red-800)` | 色板 token |
 | `text-stroke-color:current` | `-webkit-text-stroke-color: currentColor` | `current` 简写 |
 | `text-stroke-color:[#abc]` / `$x` / 全局关键字 | `-webkit-text-stroke-color: …` | 任意值 / css-var / 全局兜底 |
 
@@ -1232,7 +1232,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-color:red-09` / `red` / `#abc` / `current` | `background-color: <色>` | 整套颜色语法(调色板/命名/hex/`current`) |
+| `bg-color:red-800` / `red` / `#abc` / `current` | `background-color: <色>` | 整套颜色语法(调色板/命名/hex/`current`) |
 | `bg-color:[oklch(…)]` / `$x` / 全局关键字 | `background-color: <值>` | 任意值 / `$var` / 全局 |
 
 共用颜色语法,详见 ## Colors。
@@ -1312,8 +1312,8 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-from:red-09` | `--T-bg-gradient-from: var(--color-red-09)`;装配 `--T-bg-gradient-stops` 链 | 色标;复用全套颜色语法 |
-| `bg-via:blue-05/50` | `--T-bg-gradient-via: color-mix(in oklab, …)`;`--T-bg-gradient-stops: var(--T-bg-gradient-via-stops)` | `via` 触发三段链;`/NN` 透明度 |
+| `bg-from:red-800` | `--T-bg-gradient-from: var(--color-red-800)`;装配 `--T-bg-gradient-stops` 链 | 色标;复用全套颜色语法 |
+| `bg-via:blue-400/50` | `--T-bg-gradient-via: color-mix(in oklab, …)`;`--T-bg-gradient-stops: var(--T-bg-gradient-via-stops)` | `via` 触发三段链;`/NN` 透明度 |
 | `bg-to:transparent` / `bg-to:current` | `--T-bg-gradient-to: transparent` / `currentColor` | 终点色标 |
 | `bg-from:50%` | `--T-bg-gradient-from-position: 50%` | 裸百分比 → 该段位置,而非颜色 |
 | `bg-from-position:[10px]` / `bg-via-position:$x` | `--T-bg-gradient-from-position: 10px` | 显式位置词条;`percent`/`[]`/`$var` |
@@ -1337,7 +1337,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border-color:red-09` / `border-t-color:blue-09` / `#abc` / `current` / `[#abc]` / `$x` | `border*-color: <值>` | 全名 + 方向,整套颜色语法 |
+| `border-color:red-800` / `border-t-color:blue-800` / `#abc` / `current` / `[#abc]` / `$x` | `border*-color: <值>` | 全名 + 方向,整套颜色语法 |
 
 共用颜色语法,详见 ## Colors。
 
@@ -1390,7 +1390,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `outline-color:red-09` / `#abc` / `auto` / `invert` | `outline-color: <值>` | 整套颜色语法 + `auto`/`invert` |
+| `outline-color:red-800` / `#abc` / `auto` / `invert` | `outline-color: <值>` | 整套颜色语法 + `auto`/`invert` |
 
 ### `outline-offset:` → `outline-offset`
 
@@ -1419,7 +1419,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `divide-color:red-09` / `current` / `[#abc]` / `$x` | 子元素 `> :not(:last-child)` `border-color: <色>`(全边) | 全边着色 |
+| `divide-color:red-800` / `current` / `[#abc]` / `$x` | 子元素 `> :not(:last-child)` `border-color: <色>`(全边) | 全边着色 |
 
 共用颜色语法,详见 ## Colors。
 
@@ -1471,11 +1471,11 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `border-width:4 border-linear border-from:red-06 border-to:blue-06` | `border-image-source: linear-gradient(…); border-image-slice: 1`(+ 宽度来自 `border-width:4`) | 最小可见组合:宽度 + 类型 + 起止色标 |
+| `border-width:4 border-linear border-from:red-500 border-to:blue-500` | `border-image-source: linear-gradient(…); border-image-slice: 1`(+ 宽度来自 `border-width:4`) | 最小可见组合:宽度 + 类型 + 起止色标 |
 | `border-linear:45` / `border-linear:[0.5turn]` | `--T-border-gradient-position: 45deg`;`border-image-source: linear-gradient(var(--T-border-gradient-stops))` | 数字 → `deg`;方向用 `border-linear-to:right` |
 | `border-radial:circle` / `border-radial-at:center` | `--T-border-gradient-shape: circle` / `--T-border-gradient-at: at center` | shape/size/position 各落分量变量 |
 | `border-conic:90` / `border-conic-at:center` | `--T-border-gradient-position: from 90deg` / `--T-border-gradient-at: at center` | conic 角度前缀 `from` |
-| `border-from:red-06` / `border-via:blue-05/50` / `border-to:transparent` | `--T-border-gradient-from/via/to: …`;装配 stops 链 | 复用全套颜色语法(`/NN` 透明度);`via` 触发三段链 |
+| `border-from:red-500` / `border-via:blue-400/50` / `border-to:transparent` | `--T-border-gradient-from/via/to: …`;装配 stops 链 | 复用全套颜色语法(`/NN` 透明度);`via` 触发三段链 |
 | `border-from:50%` / `border-to-position:75%` | `--T-border-gradient-from-position: 50%` / `--T-border-gradient-to-position: 75%` | 裸百分比 → 该段位置;显式位置词条 |
 | `border-linear:oklch` / `border-linear/longer` | `--T-border-gradient-interp: in oklch` / `in oklch longer hue` | 插值;`/<interp>` 是几何→插值分隔 |
 
@@ -1493,7 +1493,7 @@
 | `box-shadow:1x/50` | `--T-shadow: …; --T-shadow-color: …#000 50%…` | `<key>/NN`:主题尺寸 + 把默认黑色阴影调暗到 NN% |
 | `box-shadow:[0_2px_4px_#0003]` / `$x` | `--T-shadow: <值>; box-shadow: <composed>` | 任意值 / `$var` |
 | `box-shadow:none` | `--T-shadow: none; box-shadow: <composed>` | 清除本层 |
-| `box-shadow:red-09` | (空) | 裸颜色不再分派 → 用 `shadow-color:` |
+| `box-shadow:red-800` | (空) | 裸颜色不再分派 → 用 `shadow-color:` |
 
 层变量组合:`box-shadow` 始终写成 `var(--T-inset-shadow,…), var(--T-inset-ring-shadow,…), var(--T-ring-shadow,…), var(--T-shadow,…)`,inset-shadow / ring / inset-ring 各写自己的层变量,因此可叠加而非互相覆盖;色变量以 `@property`(`inherits:false`)注册,父级阴影色不渗入子级。
 
@@ -1501,7 +1501,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `shadow-color:red-09` / `current` / `$x` / `red-09/50` | `--T-shadow-color: <色>` | 主题阴影层引用此色变量;`/NN` 透明度 |
+| `shadow-color:red-800` / `current` / `$x` / `red-800/50` | `--T-shadow-color: <色>` | 主题阴影层引用此色变量;`/NN` 透明度 |
 
 ### `inset-shadow:` → `box-shadow`(inset 层) / `inset-shadow-color:`
 
@@ -1511,8 +1511,8 @@
 | `inset-shadow:1x/20` | `--T-inset-shadow: …; --T-inset-shadow-color: …#000 20%…` | `<key>/NN` 调暗 |
 | `inset-shadow:[inset_0_2px_4px_#0003]` / `$x` | `--T-inset-shadow: <值>; …` | 任意值 / `$var` |
 | `inset-shadow:none` | `--T-inset-shadow: none; …` | 清除本层 |
-| `inset-shadow:red-09` | (空) | 裸颜色不再分派 → 用 `inset-shadow-color:` |
-| `inset-shadow-color:red-09` / `current` / `$x` / `red-09/50` | `--T-inset-shadow-color: <色>` | 独立 inset 阴影色(v00.01 新增) |
+| `inset-shadow:red-800` | (空) | 裸颜色不再分派 → 用 `inset-shadow-color:` |
+| `inset-shadow-color:red-800` / `current` / `$x` / `red-800/50` | `--T-inset-shadow-color: <色>` | 独立 inset 阴影色(v00.01 新增) |
 
 ### `text-shadow:` → `text-shadow` / `text-shadow-color:`
 
@@ -1522,8 +1522,8 @@
 | `text-shadow:2x/30` | `text-shadow: …; --T-text-shadow-color: …#000 30%…` | `<key>/NN` 调暗 |
 | `text-shadow:[0_1px_2px_#0006]` / `$x` | `text-shadow: <值>` | 任意值,直接写属性 |
 | `text-shadow:inherit` | `text-shadow: inherit` | 全局关键字直接落在属性上 |
-| `text-shadow:red-09` | (空) | 裸颜色不再分派 → 用 `text-shadow-color:` |
-| `text-shadow-color:red-09` / `current` / `$x` / `red-09/50` | `--T-text-shadow-color: <色>` | 独立文字阴影色(v00.01 新增) |
+| `text-shadow:red-800` | (空) | 裸颜色不再分派 → 用 `text-shadow-color:` |
+| `text-shadow-color:red-800` / `current` / `$x` / `red-800/50` | `--T-text-shadow-color: <色>` | 独立文字阴影色(v00.01 新增) |
 
 ### `ring` / `ring-width:` → `box-shadow`(ring 层)
 
@@ -1542,9 +1542,9 @@ ring / inset-ring 各写一个层变量进同一条 box-shadow 组合链,与 box
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `ring-color:blue-09` | `--T-ring-color: var(--color-blue-09)` | 写环色变量;`inset-ring-color:` / `ring-offset-color:` / `shadow-color:` 平行 |
+| `ring-color:blue-800` | `--T-ring-color: var(--color-blue-800)` | 写环色变量;`inset-ring-color:` / `ring-offset-color:` / `shadow-color:` 平行 |
 | `ring-color:current` | `--T-ring-color: currentColor` | `current` 简写 |
-| `ring-color:blue-09/50` | `--T-ring-color: color-mix(in oklab, …)` | `/NN` 透明度 |
+| `ring-color:blue-800/50` | `--T-ring-color: color-mix(in oklab, …)` | `/NN` 透明度 |
 
 颜色属性,共用颜色语法,详见 ## Colors。
 
@@ -2168,19 +2168,19 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scrollbar-color:slate-10` | `scrollbar-color: var(--color-slate-10)` | thumb 颜色,走整套调色板 |
+| `scrollbar-color:slate-850` | `scrollbar-color: var(--color-slate-850)` | thumb 颜色,走整套调色板 |
 | `scrollbar-color:[…]` / `$x` / 全局关键字 | `scrollbar-color: …` | 完整颜色语法(含 `auto` / 双色 `[thumb_track]`) / css-var / 全局兜底 |
 
 ### `scrollbar-thumb:` / `scrollbar-track:` → `scrollbar-color` 的可组合两半
 
-> `scrollbar-color` 是 `<thumb> <track>` 两值。`scrollbar-thumb:` / `scrollbar-track:` 各设一个分量变量(`--T-scrollbar-thumb` / `--T-scrollbar-track`)并发射同一条 `scrollbar-color: var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)`,未设的一半回退 `transparent`,所以两者**可叠加**:同时写 `scrollbar-thumb:X scrollbar-track:Y` → `scrollbar-color: X Y`。两侧都走整套颜色语法(调色板 `red-06`、`current`、`/NN` 透明度、`[#abc]`、`$var`);非法调色板引用(如 `red-20`)不发射。
+> `scrollbar-color` 是 `<thumb> <track>` 两值。`scrollbar-thumb:` / `scrollbar-track:` 各设一个分量变量(`--T-scrollbar-thumb` / `--T-scrollbar-track`)并发射同一条 `scrollbar-color: var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)`,未设的一半回退 `transparent`,所以两者**可叠加**:同时写 `scrollbar-thumb:X scrollbar-track:Y` → `scrollbar-color: X Y`。两侧都走整套颜色语法(调色板 `red-500`、`current`、`/NN` 透明度、`[#abc]`、`$var`);非法调色板引用(如 `red-20`)不发射。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `scrollbar-thumb:red-06` | `--T-scrollbar-thumb: var(--color-red-06)` + 组合 | 仅设 thumb,track 回退 transparent |
-| `scrollbar-track:gray-02` | `--T-scrollbar-track: var(--color-gray-02)` + 组合 | 仅设 track |
-| `scrollbar-thumb:red-06 scrollbar-track:gray-02` | `scrollbar-color: <red> <gray>` | 两半叠加成完整两值 |
-| `scrollbar-thumb:current` / `red-06/50` / `[#abc]` / `$x` | `--T-scrollbar-thumb: …` + 组合 | currentColor / `/NN` 透明度 / 任意值 / css-var |
+| `scrollbar-thumb:red-500` | `--T-scrollbar-thumb: var(--color-red-500)` + 组合 | 仅设 thumb,track 回退 transparent |
+| `scrollbar-track:gray-150` | `--T-scrollbar-track: var(--color-gray-150)` + 组合 | 仅设 track |
+| `scrollbar-thumb:red-500 scrollbar-track:gray-150` | `scrollbar-color: <red> <gray>` | 两半叠加成完整两值 |
+| `scrollbar-thumb:current` / `red-500/50` / `[#abc]` / `$x` | `--T-scrollbar-thumb: …` + 组合 | currentColor / `/NN` 透明度 / 任意值 / css-var |
 
 ### `scrollbar-gutter:` → `scrollbar-gutter`
 
@@ -2361,9 +2361,9 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `accent-color:blue-09` | `accent-color: var(--color-blue-09)` | 调色板;`accent-color:` 是简写 |
+| `accent-color:blue-800` | `accent-color: var(--color-blue-800)` | 调色板;`accent-color:` 是简写 |
 | `accent-color:auto` / `#fff` / `current` | `accent-color: auto` / `#fff` / `currentColor` | CSS 关键字裸值透传 / `current` 别名 |
-| `accent-color:blue-09/50` | `accent-color: color-mix(in oklab, var(--color-blue-09) 50%, transparent)` | `/NN` 透明度 |
+| `accent-color:blue-800/50` | `accent-color: color-mix(in oklab, var(--color-blue-800) 50%, transparent)` | `/NN` 透明度 |
 
 复用 `colorHandler`,共用颜色语法,详见 ## Colors。
 
@@ -2371,9 +2371,9 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `caret-color:blue-09` | `caret-color: var(--color-blue-09)` | 调色板;`caret-color:` 是简写 |
+| `caret-color:blue-800` | `caret-color: var(--color-blue-800)` | 调色板;`caret-color:` 是简写 |
 | `caret-color:auto` / `transparent` / `current` | `caret-color: auto` / `transparent` / `currentColor` | CSS 关键字裸值 / `current` 别名 |
-| `caret-color:blue-09/50` | `caret-color: color-mix(in oklab, …)` | `/NN` 透明度 |
+| `caret-color:blue-800/50` | `caret-color: color-mix(in oklab, …)` | `/NN` 透明度 |
 
 与 `accent-color` 完全平行,共用颜色语法,详见 ## Colors。
 
@@ -2386,7 +2386,7 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `fill-color:none` | `fill-color: none` | 优先匹配的字面规则 |
-| `fill-color:red-09` / `current` / `[#abc]` / `$x` / `red-09/50` / `[url(#g)]` / `context-fill` | `fill-color: <paint>` | W3C `<paint>` 全集:整套颜色语法 + `url` + SVG2 `context-fill`/`context-stroke`;非数值 ident 宽松透传 |
+| `fill-color:red-800` / `current` / `[#abc]` / `$x` / `red-800/50` / `[url(#g)]` / `context-fill` | `fill-color: <paint>` | W3C `<paint>` 全集:整套颜色语法 + `url` + SVG2 `context-fill`/`context-stroke`;非数值 ident 宽松透传 |
 
 复用 `colorHandler`,共用颜色语法,详见 ## Colors。
 
@@ -2397,8 +2397,8 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `stroke-color:none` | `stroke-color: none` | 字面规则 |
-| `stroke-color:blue-09` / `current` / `#abc` / `context-stroke` | `stroke-color: <paint>` | 整套颜色语法 + paint 关键字 + `url`(`url(#g)` / `[url(#g)]`)|
-| `stroke-color:blue-09/50` | `stroke-color: color-mix(…)` | `/NN` 透明度 |
+| `stroke-color:blue-800` / `current` / `#abc` / `context-stroke` | `stroke-color: <paint>` | 整套颜色语法 + paint 关键字 + `url`(`url(#g)` / `[url(#g)]`)|
+| `stroke-color:blue-800/50` | `stroke-color: color-mix(…)` | `/NN` 透明度 |
 | `stroke-color:$x` / `[…]` / 全局 | `stroke-color: <值>` | css-var / 任意值 / 全局是显式转义口,正常产出 |
 | `stroke-color:2` / `stroke-color:foobar` | (空) | 非 paint(裸宽度 / 未知 ident)不产出;要宽度写 `stroke-width:2` |
 

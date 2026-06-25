@@ -12,7 +12,7 @@ import { TextDocument } from "vscode-languageserver-textdocument";
 const service = new TeacssLanguageService({ rootPath: process.cwd() });
 await service.ready;
 
-const doc = TextDocument.create("file:///App.tsx", "typescriptreact", 1, '<div class="bg:red-06 p:4" />');
+const doc = TextDocument.create("file:///App.tsx", "typescriptreact", 1, '<div class="bg:red-500 p:4" />');
 const tokens = await service.getSemanticTokens(doc);
 const hover = await service.getHover(doc, { line: 0, character: 13 });
 ```

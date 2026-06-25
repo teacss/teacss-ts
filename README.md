@@ -4,14 +4,14 @@ TeaCSS is a colon-syntax atomic CSS toolkit built around one unified `@` conditi
 
 ```txt
 p:4                    padding from the spacing scale
-bg-color:red-06        background color from the palette
+bg-color:red-500        background color from the palette
 m:-2                   value-side negative spacing
-bg-color:red-06@hover  condition relative to the styled element
+bg-color:red-500@hover  condition relative to the styled element
 p:4@md                 responsive condition
-{p:4;text-color:red-06}@hover   local grouping
+{p:4;text-color:red-500}@hover   local grouping
 ```
 
-Utilities read like declarations (`p:4`, `bg-color:red-06`), and every condition — pseudo-classes, media/container queries, relations, arbitrary selectors — attaches through `@cond`. The boundary: **core owns the mechanism, presets own the vocabulary.**
+Utilities read like declarations (`p:4`, `bg-color:red-500`), and every condition — pseudo-classes, media/container queries, relations, arbitrary selectors — attaches through `@cond`. The boundary: **core owns the mechanism, presets own the vocabulary.**
 
 ## Packages
 

@@ -6,11 +6,11 @@
 resolves variants and conditions, runs rules, and assembles layered CSS. It is
 designed around two ideas:
 
-- **Colon syntax** — utilities read as declarations: `p:4`, `bg:red-06`, `m:-2`
+- **Colon syntax** — utilities read as declarations: `p:4`, `bg:red-500`, `m:-2`
   (not `p-4`).
 - **The `@` condition axis** — one unified operator for every selector/condition
   relative to the styled element: pseudo-classes, pseudo-elements, combinators,
-  relations, media, container queries, and arbitrary selectors. `bg:red-06@hover`,
+  relations, media, container queries, and arbitrary selectors. `bg:red-500@hover`,
   `p:4@md`, `c:white-12@group-hover`.
 
 The guiding principle is a strict split of responsibility:
@@ -62,15 +62,15 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 
 const gen = await createGenerator({ presets: [presetStandard()] });
-const { css } = await gen.generate("p:4 bg:red-06@hover", { minify: true });
+const { css } = await gen.generate("p:4 bg:red-500@hover", { minify: true });
 // .p\:4{padding:calc(var(--spacing) * 4);}
-// .bg\:red-06\@hover:hover{background-color:var(--color-red-06);}
+// .bg\:red-500\@hover:hover{background-color:var(--color-red-500);}
 ```
 
 ### The generate result
 
 ```ts
-const result = await gen.generate("p:4 bg:red-06");
+const result = await gen.generate("p:4 bg:red-500");
 
 result.css;                    // full stylesheet (all layers, in cascade order)
 result.layers;                 // active layer names, ordered
@@ -117,8 +117,8 @@ building tooling, editor integrations, or your own preset:
 ```ts
 import { parseClassToken } from "@teacss/core";
 
-parseClassToken("bg:red-06!@hover");
-// { body: "bg:red-06", property: "bg", value: "red-06",
+parseClassToken("bg:red-500!@hover");
+// { body: "bg:red-500", property: "bg", value: "red-500",
 //   important: true, conditions: ["hover"], keyword: false, ... }
 ```
 

@@ -63,7 +63,7 @@ maybe(
     const dir = mkdtempSync(join(tmpdir(), "teacss-server-"));
     writeFileSync(join(dir, "teacss.config.mjs"), "export default {}\n");
     const file = join(dir, "index.html");
-    const code = '<div class="p:4 bg-color:red-06"></div>\n';
+    const code = '<div class="p:4 bg-color:red-500"></div>\n';
     writeFileSync(file, code);
     const uri = pathToFileURL(file).href;
     const rootUri = pathToFileURL(dir).href;

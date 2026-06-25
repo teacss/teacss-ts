@@ -23,8 +23,8 @@ describe("toEscapedSelector — complete class-name escaping (spec acceptance)",
     expect(toEscapedSelector("bg:red@hover")).toBe(".bg\\:red\\@hover");
   });
 
-  test("bg:red-06/50 -> / escaped in the class name", () => {
-    expect(toEscapedSelector("bg:red-06/50")).toBe(".bg\\:red-06\\/50");
+  test("bg:red-500/50 -> / escaped in the class name", () => {
+    expect(toEscapedSelector("bg:red-500/50")).toBe(".bg\\:red-500\\/50");
   });
 
   test('content:[""] -> [ ] and " escaped', () => {

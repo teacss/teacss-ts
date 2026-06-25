@@ -68,20 +68,20 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
   assertRule("border-bs-style:dotted", ".border-bs-style\\:dotted{--T-border-style:dotted;border-block-start-style:dotted;}");
   // border-{dir}-color:
-  assertRule("border-t-color:blue-09", ".border-t-color\\:blue-09{border-top-color:var(--color-blue-09);}");
+  assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
   assertRule("border-be-color:[#abc]", ".border-be-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
 });
 
 describe("border-color (full + directional, full color grammar)", () => {
-  assertRule("border-color:red-09", ".border-color\\:red-09{border-color:var(--color-red-09);}");
+  assertRule("border-color:red-800", ".border-color\\:red-800{border-color:var(--color-red-800);}");
   assertRule("border-color:red", ".border-color\\:red{border-color:red;}");
   assertRule("border-color:current", ".border-color\\:current{border-color:currentColor;}");
   assertRule("border-color:[#abc]", ".border-color\\:\\[\\#abc\\]{border-color:#abc;}");
   assertRule("border-color:$x", ".border-color\\:\\$x{border-color:var(--x);}");
-  assertRule("border-color:red-09/50", ".border-color\\:red-09\\/50{border-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("border-color:red-800/50", ".border-color\\:red-800\\/50{border-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   // directional
-  assertRule("border-t-color:blue-09", ".border-t-color\\:blue-09{border-top-color:var(--color-blue-09);}");
+  assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
 });
 
@@ -142,7 +142,7 @@ describe("outline-width / -offset / -color / -style longhands (--T-outline-style
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
   assertRule("outline-offset:[2px]", ".outline-offset\\:\\[2px\\]{outline-offset:2px;}");
   // outline-color (plain color grammar + auto / invert)
-  assertRule("outline-color:red-09", ".outline-color\\:red-09{outline-color:var(--color-red-09);}");
+  assertRule("outline-color:red-800", ".outline-color\\:red-800{outline-color:var(--color-red-800);}");
   assertRule("outline-color:current", ".outline-color\\:current{outline-color:currentColor;}");
   assertRule("outline-color:$x", ".outline-color\\:\\$x{outline-color:var(--x);}");
   assertRule("outline-color:auto", ".outline-color\\:auto{outline-color:auto;}");
@@ -175,7 +175,7 @@ describe("divide escapes: axis width + all-edges color / style", () => {
   // `0` is normalized to `0px` (the px helper would emit a bare `0`).
   assertRule("divide-x-width:0", ":where(.divide-x-width\\:0>:not(:last-child)){border-left-width:0px;border-right-width:0px;}");
   // divide-color / divide-style — all edges
-  assertRule("divide-color:red-09", ":where(.divide-color\\:red-09>:not(:last-child)){border-color:var(--color-red-09);}");
+  assertRule("divide-color:red-800", ":where(.divide-color\\:red-800>:not(:last-child)){border-color:var(--color-red-800);}");
   assertRule("divide-color:current", ":where(.divide-color\\:current>:not(:last-child)){border-color:currentColor;}");
   assertRule("divide-color:$x", ":where(.divide-color\\:\\$x>:not(:last-child)){border-color:var(--x);}");
   assertRule("divide-style:dashed", ":where(.divide-style\\:dashed>:not(:last-child)){border-style:dashed;}");
@@ -382,8 +382,8 @@ describe("border-gradient composability — independent component vars stack (no
 describe("border-from — every scenario", () => {
   // ── color stop: full color grammar (sets --T-border-gradient-from + the stops chain) ──
   // palette name-NN → var
-  assertRule("border-from:red-09", `.border-from\\:red-09{--T-border-gradient-from:var(--color-red-09);--T-border-gradient-stops:${STOPS};}`);
-  assertRule("border-from:slate-12", `.border-from\\:slate-12{--T-border-gradient-from:var(--color-slate-12);--T-border-gradient-stops:${STOPS};}`);
+  assertRule("border-from:red-800", `.border-from\\:red-800{--T-border-gradient-from:var(--color-red-800);--T-border-gradient-stops:${STOPS};}`);
+  assertRule("border-from:slate-950", `.border-from\\:slate-950{--T-border-gradient-from:var(--color-slate-950);--T-border-gradient-stops:${STOPS};}`);
   // named / keyword / hex / current / css-var
   assertRule("border-from:red", `.border-from\\:red{--T-border-gradient-from:red;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:transparent", `.border-from\\:transparent{--T-border-gradient-from:transparent;--T-border-gradient-stops:${STOPS};}`);
@@ -391,7 +391,7 @@ describe("border-from — every scenario", () => {
   assertRule("border-from:[#abc]", `.border-from\\:\\[\\#abc\\]{--T-border-gradient-from:#abc;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:$x", `.border-from\\:\\$x{--T-border-gradient-from:var(--x);--T-border-gradient-stops:${STOPS};}`);
   // `/NN` opacity → color-mix
-  assertRule("border-from:red-09/50", `.border-from\\:red-09\\/50{--T-border-gradient-from:color-mix(in oklab, var(--color-red-09) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
+  assertRule("border-from:red-800/50", `.border-from\\:red-800\\/50{--T-border-gradient-from:color-mix(in oklab, var(--color-red-800) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:current/50", `.border-from\\:current\\/50{--T-border-gradient-from:color-mix(in oklab, currentColor 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:[#abc]/30", `.border-from\\:\\[\\#abc\\]\\/30{--T-border-gradient-from:color-mix(in oklab, #abc 30%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:$x/50", `.border-from\\:\\$x\\/50{--T-border-gradient-from:color-mix(in oklab, var(--x) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
@@ -406,8 +406,8 @@ describe("border-from — every scenario", () => {
 describe("border-via — every scenario", () => {
   // ── color stop: sets --T-border-gradient-via, switches the stops chain to the 3-stop via chain ──
   // palette name-NN → var
-  assertRule("border-via:blue-09", `.border-via\\:blue-09{--T-border-gradient-via:var(--color-blue-09);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
-  assertRule("border-via:slate-12", `.border-via\\:slate-12{--T-border-gradient-via:var(--color-slate-12);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
+  assertRule("border-via:blue-800", `.border-via\\:blue-800{--T-border-gradient-via:var(--color-blue-800);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
+  assertRule("border-via:slate-950", `.border-via\\:slate-950{--T-border-gradient-via:var(--color-slate-950);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   // named / keyword / hex / current / css-var
   assertRule("border-via:red", `.border-via\\:red{--T-border-gradient-via:red;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:transparent", `.border-via\\:transparent{--T-border-gradient-via:transparent;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
@@ -415,7 +415,7 @@ describe("border-via — every scenario", () => {
   assertRule("border-via:[#abc]", `.border-via\\:\\[\\#abc\\]{--T-border-gradient-via:#abc;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:$x", `.border-via\\:\\$x{--T-border-gradient-via:var(--x);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   // `/NN` opacity → color-mix
-  assertRule("border-via:blue-09/50", `.border-via\\:blue-09\\/50{--T-border-gradient-via:color-mix(in oklab, var(--color-blue-09) 50%, transparent);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
+  assertRule("border-via:blue-800/50", `.border-via\\:blue-800\\/50{--T-border-gradient-via:color-mix(in oklab, var(--color-blue-800) 50%, transparent);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:$x/50", `.border-via\\:\\$x\\/50{--T-border-gradient-via:color-mix(in oklab, var(--x) 50%, transparent);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   // invalid palette reference → no output
   assertRule("border-via:blue-99", "");
@@ -429,8 +429,8 @@ describe("border-via — every scenario", () => {
 describe("border-to — every scenario", () => {
   // ── color stop: full color grammar (sets --T-border-gradient-to + the stops chain) ──
   // palette name-NN → var
-  assertRule("border-to:blue-09", `.border-to\\:blue-09{--T-border-gradient-to:var(--color-blue-09);--T-border-gradient-stops:${STOPS};}`);
-  assertRule("border-to:slate-12", `.border-to\\:slate-12{--T-border-gradient-to:var(--color-slate-12);--T-border-gradient-stops:${STOPS};}`);
+  assertRule("border-to:blue-800", `.border-to\\:blue-800{--T-border-gradient-to:var(--color-blue-800);--T-border-gradient-stops:${STOPS};}`);
+  assertRule("border-to:slate-950", `.border-to\\:slate-950{--T-border-gradient-to:var(--color-slate-950);--T-border-gradient-stops:${STOPS};}`);
   // named / keyword / hex / current / css-var
   assertRule("border-to:red", `.border-to\\:red{--T-border-gradient-to:red;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:transparent", `.border-to\\:transparent{--T-border-gradient-to:transparent;--T-border-gradient-stops:${STOPS};}`);
@@ -438,7 +438,7 @@ describe("border-to — every scenario", () => {
   assertRule("border-to:[#abc]", `.border-to\\:\\[\\#abc\\]{--T-border-gradient-to:#abc;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:$x", `.border-to\\:\\$x{--T-border-gradient-to:var(--x);--T-border-gradient-stops:${STOPS};}`);
   // `/NN` opacity → color-mix
-  assertRule("border-to:blue-09/50", `.border-to\\:blue-09\\/50{--T-border-gradient-to:color-mix(in oklab, var(--color-blue-09) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
+  assertRule("border-to:blue-800/50", `.border-to\\:blue-800\\/50{--T-border-gradient-to:color-mix(in oklab, var(--color-blue-800) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:$x/50", `.border-to\\:\\$x\\/50{--T-border-gradient-to:color-mix(in oklab, var(--x) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   // invalid palette reference → no output
   assertRule("border-to:blue-99", "");

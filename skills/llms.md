@@ -20,18 +20,18 @@ Examples:
 
 ```txt
 p:4
-bg:red-06
+bg:red-500
 m:-2
-bg:red-06@hover
+bg:red-500@hover
 p:4@md
-{p:4;c:red-06}@hover
+{p:4;c:red-500}@hover
 ```
 
 Generation rules:
 
 - Use colon syntax, not dash syntax: `p:4`, not `p-4`.
 - Put negative values on the value side: `m:-4`, not `-m:4`.
-- Use `!` after the value for important output: `bg:red-06!`.
+- Use `!` after the value for important output: `bg:red-500!`.
 - Use `@!disabled` for condition negation.
 - Treat multiple `@cond` segments as AND conditions.
 - Treat `{…}` grouping as local expansion only; it does not emit CSS itself.

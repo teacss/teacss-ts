@@ -143,7 +143,7 @@ describe("scrollbar", () => {
   assertRule("scrollbar-gutter:auto", ".scrollbar-gutter\\:auto{scrollbar-gutter:auto;}");
   assertRule("scrollbar-gutter:stable", ".scrollbar-gutter\\:stable{scrollbar-gutter:stable;}");
   assertRule("scrollbar-gutter:both-edges", ".scrollbar-gutter\\:both-edges{scrollbar-gutter:stable both-edges;}");
-  assertRule("scrollbar-color:red-09", ".scrollbar-color\\:red-09{scrollbar-color:var(--color-red-09);}");
+  assertRule("scrollbar-color:red-800", ".scrollbar-color\\:red-800{scrollbar-color:var(--color-red-800);}");
   // scrollbar-color: auto + two-color (thumb track) via arbitrary, + $var
   assertRule("scrollbar-color:auto", ".scrollbar-color\\:auto{scrollbar-color:auto;}");
   assertRule("scrollbar-color:[red_blue]", ".scrollbar-color\\:\\[red_blue\\]{scrollbar-color:red blue;}");
@@ -157,21 +157,21 @@ describe("scrollbar-thumb / scrollbar-track (composable halves of scrollbar-colo
   // Each half sets its component var + the shared composite; the unused half falls back to `transparent`.
   const COMPOSITE = "scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);";
   // thumb — palette / named / current / hex-arbitrary / $var / opacity
-  assertRule("scrollbar-thumb:red-06", `.scrollbar-thumb\\:red-06{--T-scrollbar-thumb:var(--color-red-06);${COMPOSITE}}`);
+  assertRule("scrollbar-thumb:red-500", `.scrollbar-thumb\\:red-500{--T-scrollbar-thumb:var(--color-red-500);${COMPOSITE}}`);
   assertRule("scrollbar-thumb:black", `.scrollbar-thumb\\:black{--T-scrollbar-thumb:black;${COMPOSITE}}`);
   assertRule("scrollbar-thumb:current", `.scrollbar-thumb\\:current{--T-scrollbar-thumb:currentColor;${COMPOSITE}}`);
   assertRule("scrollbar-thumb:[#abc]", `.scrollbar-thumb\\:\\[\\#abc\\]{--T-scrollbar-thumb:#abc;${COMPOSITE}}`);
   assertRule("scrollbar-thumb:$x", `.scrollbar-thumb\\:\\$x{--T-scrollbar-thumb:var(--x);${COMPOSITE}}`);
-  assertRule("scrollbar-thumb:red-06/50", `.scrollbar-thumb\\:red-06\\/50{--T-scrollbar-thumb:color-mix(in oklab, var(--color-red-06) 50%, transparent);${COMPOSITE}}`);
+  assertRule("scrollbar-thumb:red-500/50", `.scrollbar-thumb\\:red-500\\/50{--T-scrollbar-thumb:color-mix(in oklab, var(--color-red-500) 50%, transparent);${COMPOSITE}}`);
   // track — palette / transparent / $var
-  assertRule("scrollbar-track:gray-02", `.scrollbar-track\\:gray-02{--T-scrollbar-track:var(--color-gray-02);${COMPOSITE}}`);
+  assertRule("scrollbar-track:gray-150", `.scrollbar-track\\:gray-150{--T-scrollbar-track:var(--color-gray-150);${COMPOSITE}}`);
   assertRule("scrollbar-track:transparent", `.scrollbar-track\\:transparent{--T-scrollbar-track:transparent;${COMPOSITE}}`);
   assertRule("scrollbar-track:$x", `.scrollbar-track\\:\\$x{--T-scrollbar-track:var(--x);${COMPOSITE}}`);
   // invalid palette reference → no declaration
   assertRule("scrollbar-thumb:red-20", "");
   assertRule("scrollbar-track:blue-77", "");
   // composed: thumb + track stack into one `scrollbar-color: <thumb> <track>`
-  assertRule(["scrollbar-thumb:red-06", "scrollbar-track:gray-02"], `.scrollbar-thumb\\:red-06{--T-scrollbar-thumb:var(--color-red-06);${COMPOSITE}}.scrollbar-track\\:gray-02{--T-scrollbar-track:var(--color-gray-02);${COMPOSITE}}`);
+  assertRule(["scrollbar-thumb:red-500", "scrollbar-track:gray-150"], `.scrollbar-thumb\\:red-500{--T-scrollbar-thumb:var(--color-red-500);${COMPOSITE}}.scrollbar-track\\:gray-150{--T-scrollbar-track:var(--color-gray-150);${COMPOSITE}}`);
 });
 
 describe("scrollbar: overload removed (v00.01) — every value now emits nothing", () => {

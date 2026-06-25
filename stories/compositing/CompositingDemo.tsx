@@ -28,8 +28,8 @@ export function OpacityDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="opacity:50 bg-color:jade-06" note="Opacity combined with a palette background.">
-        <div className="opacity:50 bg-color:jade-06" style={{ ...box, background: undefined }}>
+      <DemoSection label="opacity:50 bg-color:jade-500" note="Opacity combined with a palette background.">
+        <div className="opacity:50 bg-color:jade-500" style={{ ...box, background: undefined }}>
           combo
         </div>
       </DemoSection>
@@ -97,19 +97,19 @@ export function BackgroundBlendModeDemo() {
   return (
     <DemoCanvas title="background-blend-mode" intro="Blends background layers (image over color) with each other on a single element.">
       <DemoSection label="bg-blend:multiply" note="Multiply darkens where the image and color overlap.">
-        <div className="bg-blend:multiply bg-color:jade-06 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>
+        <div className="bg-blend:multiply bg-color:jade-500 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={swatch}>
           multiply
         </div>
       </DemoSection>
 
       <DemoSection label="bg-blend:screen" note="Screen lightens where the layers overlap.">
-        <div className="bg-blend:screen bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
+        <div className="bg-blend:screen bg-color:blue-500 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
           screen
         </div>
       </DemoSection>
 
       <DemoSection label="bg-blend:overlay" note="Overlay mixes multiply and screen by the color layer's luminance.">
-        <div className="bg-blend:overlay bg-color:blue-06 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
+        <div className="bg-blend:overlay bg-color:blue-500 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={swatch}>
           overlay
         </div>
       </DemoSection>

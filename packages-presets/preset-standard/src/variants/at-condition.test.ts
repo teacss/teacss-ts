@@ -8,37 +8,37 @@ import { assertRule } from "../../tests/testers";
  */
 describe("@ condition axis — live generator integration", () => {
   // pseudo-class (#05)
-  assertRule("text-color:red-06@hover", ".text-color\\:red-06\\@hover:hover{color:var(--color-red-06);}");
+  assertRule("text-color:red-500@hover", ".text-color\\:red-500\\@hover:hover{color:var(--color-red-500);}");
   assertRule("p:4@hover", ".p\\:4\\@hover:hover{padding:calc(var(--spacing) * 4);}");
 
   // NOT prefix (#07)
-  assertRule("text-color:red-06@!disabled", ".text-color\\:red-06\\@\\!disabled:not(:disabled){color:var(--color-red-06);}");
+  assertRule("text-color:red-500@!disabled", ".text-color\\:red-500\\@\\!disabled:not(:disabled){color:var(--color-red-500);}");
 
   // relational (#06)
-  assertRule("text-color:red-06@group-hover", ".group:hover .text-color\\:red-06\\@group-hover{color:var(--color-red-06);}");
+  assertRule("text-color:red-500@group-hover", ".group:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
 
   // attribute (#06)
-  assertRule("text-color:red-06@data-[state=open]", '.text-color\\:red-06\\@data-\\[state\\=open\\][data-state="open"]{color:var(--color-red-06);}');
+  assertRule("text-color:red-500@data-[state=open]", '.text-color\\:red-500\\@data-\\[state\\=open\\][data-state="open"]{color:var(--color-red-500);}');
 
   // direction (#06)
-  assertRule("text-color:red-06@rtl", '[dir="rtl"] .text-color\\:red-06\\@rtl{color:var(--color-red-06);}');
+  assertRule("text-color:red-500@rtl", '[dir="rtl"] .text-color\\:red-500\\@rtl{color:var(--color-red-500);}');
 
   // target combinator (#02)
-  assertRule("text-color:red-06@>li", ".text-color\\:red-06\\@\\>li > li{color:var(--color-red-06);}");
+  assertRule("text-color:red-500@>li", ".text-color\\:red-500\\@\\>li > li{color:var(--color-red-500);}");
 
   // breakpoint at-rule (#08)
-  assertRule("text-color:red-06@md", "@media (min-width: 48rem){.text-color\\:red-06\\@md{color:var(--color-red-06);}}");
+  assertRule("text-color:red-500@md", "@media (min-width: 48rem){.text-color\\:red-500\\@md{color:var(--color-red-500);}}");
 
   // container query (#11)
-  assertRule("text-color:red-06@container-sm", "@container (min-width: 24rem){.text-color\\:red-06\\@container-sm{color:var(--color-red-06);}}");
+  assertRule("text-color:red-500@container-sm", "@container (min-width: 24rem){.text-color\\:red-500\\@container-sm{color:var(--color-red-500);}}");
 
   // arbitrary at-rule (#10)
-  assertRule("text-color:red-06@supports(display:grid)", "@supports (display:grid){.text-color\\:red-06\\@supports\\(display\\:grid\\){color:var(--color-red-06);}}");
+  assertRule("text-color:red-500@supports(display:grid)", "@supports (display:grid){.text-color\\:red-500\\@supports\\(display\\:grid\\){color:var(--color-red-500);}}");
 
   // mode dark (#16) — default class trigger
-  assertRule("text-color:red-06@dark", ".dark .text-color\\:red-06\\@dark{color:var(--color-red-06);}");
+  assertRule("text-color:red-500@dark", ".dark .text-color\\:red-500\\@dark{color:var(--color-red-500);}");
 
   // stacked, selector-first normalization (#02): write order does not change output
-  assertRule("text-color:red-06@hover@group-hover", ".group:hover .text-color\\:red-06\\@hover\\@group-hover:hover{color:var(--color-red-06);}");
-  assertRule("text-color:red-06@group-hover@hover", ".group:hover .text-color\\:red-06\\@group-hover\\@hover:hover{color:var(--color-red-06);}");
+  assertRule("text-color:red-500@hover@group-hover", ".group:hover .text-color\\:red-500\\@hover\\@group-hover:hover{color:var(--color-red-500);}");
+  assertRule("text-color:red-500@group-hover@hover", ".group:hover .text-color\\:red-500\\@group-hover\\@hover:hover{color:var(--color-red-500);}");
 });

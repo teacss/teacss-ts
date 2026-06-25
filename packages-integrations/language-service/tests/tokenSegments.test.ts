@@ -26,13 +26,13 @@ describe("getTokenSegments", () => {
   });
 
   it("classifies a color value as enumMember via the preset classifier", () => {
-    // `bg:red-06` → value is a theme color
-    expect(getTokenSegments("bg:red-06", 0, classify).at(-1)).toEqual({ start: 3, length: 6, type: "enumMember", modifiers: [] });
+    // `bg:red-500` → value is a theme color
+    expect(getTokenSegments("bg:red-500", 0, classify).at(-1)).toEqual({ start: 3, length: 7, type: "enumMember", modifiers: [] });
   });
 
   it("treats a color-looking value as a plain keyword without a classifier", () => {
     // No classifier → no preset knowledge → named value is just a keyword
-    expect(getTokenSegments("bg:red-06", 0).at(-1)).toEqual({ start: 3, length: 6, type: "keyword", modifiers: [] });
+    expect(getTokenSegments("bg:red-500", 0).at(-1)).toEqual({ start: 3, length: 7, type: "keyword", modifiers: [] });
   });
 
   it("classifies arbitrary values as string", () => {
@@ -44,12 +44,12 @@ describe("getTokenSegments", () => {
   });
 
   it("marks the trailing important flag as an operator with the important modifier", () => {
-    expect(getTokenSegments("bg:red-06!", 0, classify).at(-1)).toEqual({ start: 9, length: 1, type: "operator", modifiers: ["important"] });
+    expect(getTokenSegments("bg:red-500!", 0, classify).at(-1)).toEqual({ start: 10, length: 1, type: "operator", modifiers: ["important"] });
   });
 
   it("classifies a pseudo-class condition as keyword + pseudoClass", () => {
-    const decorators = getTokenSegments("bg:blue-05@hover", 0, classify).filter((s) => s.modifiers.includes("pseudoClass"));
-    expect(decorators).toEqual([{ start: 10, length: 6, type: "keyword", modifiers: ["pseudoClass"] }]);
+    const decorators = getTokenSegments("bg:blue-400@hover", 0, classify).filter((s) => s.modifiers.includes("pseudoClass"));
+    expect(decorators).toEqual([{ start: 11, length: 6, type: "keyword", modifiers: ["pseudoClass"] }]);
   });
 
   it("classifies a breakpoint condition as keyword + query via the preset classifier", () => {
@@ -58,8 +58,8 @@ describe("getTokenSegments", () => {
   });
 
   it("classifies a pseudo-element condition as type + pseudoElement", () => {
-    const seg = getTokenSegments("bg:red-06@::before", 0, classify).at(-1);
-    expect(seg).toEqual({ start: 9, length: 9, type: "type", modifiers: ["pseudoElement"] });
+    const seg = getTokenSegments("bg:red-500@::before", 0, classify).at(-1);
+    expect(seg).toEqual({ start: 10, length: 9, type: "type", modifiers: ["pseudoElement"] });
   });
 
   it("classifies a combinator/selector condition as type + selector", () => {
@@ -82,7 +82,7 @@ describe("getTokenSegments", () => {
   });
 
   it("produces contiguous segments that cover the whole token", () => {
-    const token = "text:blue-05!@hover@md";
+    const token = "text:blue-400!@hover@md";
     let cursor = 0;
     for (const segment of getTokenSegments(token, 0, classify)) {
       expect(segment.start).toBe(cursor);

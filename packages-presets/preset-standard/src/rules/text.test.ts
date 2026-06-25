@@ -89,14 +89,14 @@ describe("text-orientation (text-orientation)", () => {
 describe("text-color (text-color)", () => {
   // color via the full `text-color:` prefix + the overloaded `text:` abbrev (color is the last fallback after the text-* enums)
   assertRule("text-color:red", ".text-color\\:red{color:red;}");
-  assertRule("text-color:red-09", ".text-color\\:red-09{color:var(--color-red-09);}");
+  assertRule("text-color:red-800", ".text-color\\:red-800{color:var(--color-red-800);}");
   assertRule("text-color:current", ".text-color\\:current{color:currentColor;}");
   assertRule("text-color:[#abc]", ".text-color\\:\\[\\#abc\\]{color:#abc;}");
   assertRule("text-color:$x", ".text-color\\:\\$x{color:var(--x);}");
-  assertRule("text-color:blue-09/50", ".text-color\\:blue-09\\/50{color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
+  assertRule("text-color:blue-800/50", ".text-color\\:blue-800\\/50{color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   // `text:` color overload removed (v00.01) → emits nothing for any color form
   // (palette / opacity-modifier shown); use the explicit `text-color:` / `text-align:`.
-  assertRule("text:red-09", "");
+  assertRule("text:red-800", "");
 });
 
 describe("text-truncate (single-line ellipsis helper)", () => {
@@ -164,14 +164,14 @@ describe("text-decoration-style (text-decoration-style / decoration-style)", () 
 
 describe("text-decoration-color (text-decoration-color / decoration-color)", () => {
   // full color grammar (colorHandler) via the `decoration-color:` abbrev
-  assertRule("decoration-color:red-09", ".decoration-color\\:red-09{text-decoration-color:var(--color-red-09);}");
+  assertRule("decoration-color:red-800", ".decoration-color\\:red-800{text-decoration-color:var(--color-red-800);}");
   assertRule("decoration-color:current", ".decoration-color\\:current{text-decoration-color:currentColor;}");
   assertRule("decoration-color:[#abc]", ".decoration-color\\:\\[\\#abc\\]{text-decoration-color:#abc;}");
   assertRule("decoration-color:$x", ".decoration-color\\:\\$x{text-decoration-color:var(--x);}");
-  assertRule("decoration-color:red-09/50", ".decoration-color\\:red-09\\/50{text-decoration-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("decoration-color:red-800/50", ".decoration-color\\:red-800\\/50{text-decoration-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   // full `text-decoration-color:` and family `decoration:` prefixes removed (v00.01) → nothing
-  assertRule("text-decoration-color:red-09", "");
-  assertRule("decoration:red-09", "");
+  assertRule("text-decoration-color:red-800", "");
+  assertRule("decoration:red-800", "");
 });
 
 describe("text-decoration-thickness (decoration-thickness / text-decoration-thickness)", () => {
@@ -215,7 +215,7 @@ describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
   assertRule("text-stroke-width:$x", ".text-stroke-width\\:\\$x{-webkit-text-stroke-width:var(--x);}");
   assertRule("text-stroke-width:inherit", ".text-stroke-width\\:inherit{-webkit-text-stroke-width:inherit;}");
   // color longhand (full color grammar via colorHandler)
-  assertRule("text-stroke-color:red-09", ".text-stroke-color\\:red-09{-webkit-text-stroke-color:var(--color-red-09);}");
+  assertRule("text-stroke-color:red-800", ".text-stroke-color\\:red-800{-webkit-text-stroke-color:var(--color-red-800);}");
   assertRule("text-stroke-color:current", ".text-stroke-color\\:current{-webkit-text-stroke-color:currentColor;}");
   assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
   assertRule("text-stroke-color:inherit", ".text-stroke-color\\:inherit{-webkit-text-stroke-color:inherit;}");
@@ -238,7 +238,7 @@ describe("text-emphasis (style / color / position + shorthand)", () => {
   assertRule("emphasis-style:[filled_dot]", ".emphasis-style\\:\\[filled_dot\\]{text-emphasis-style:filled dot;}");
   assertRule("emphasis-style:foo", "");
   // color reuses the palette/color grammar.
-  assertRule("emphasis-color:red-06", ".emphasis-color\\:red-06{text-emphasis-color:var(--color-red-06);}");
+  assertRule("emphasis-color:red-500", ".emphasis-color\\:red-500{text-emphasis-color:var(--color-red-500);}");
   // position: over | under; combos via `[…]`.
   assertRule("emphasis-position:over", ".emphasis-position\\:over{text-emphasis-position:over;}");
   assertRule("emphasis-position:[over_right]", ".emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
@@ -247,7 +247,7 @@ describe("text-emphasis (style / color / position + shorthand)", () => {
   assertRule("emphasis:[filled_red]", ".emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
   // old `text-emphasis*:` prefixes no longer dispatch.
   assertRule("text-emphasis-style:filled", "");
-  assertRule("text-emphasis-color:red-06", "");
+  assertRule("text-emphasis-color:red-500", "");
   assertRule("text-emphasis-position:over", "");
   assertRule("text-emphasis:none", "");
 });

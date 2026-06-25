@@ -11,11 +11,11 @@ TeaCSS uses **colon syntax** and an **`@` condition axis**:
 
 ```
 p:4              padding via the spacing scale
-bg:red-06        a palette color
+bg:red-500        a palette color
 m:-2             a value-side negative
-bg:red-06@hover  the @ axis: a condition relative to the element
+bg:red-500@hover  the @ axis: a condition relative to the element
 p:4@md           a breakpoint
-{p:4;c:red-06}@hover   grouping — distributes @hover to each
+{p:4;c:red-500}@hover   grouping — distributes @hover to each
 ```
 
 ## Installation
@@ -36,9 +36,9 @@ import { presetStandard } from "@teacss/preset-standard";
 
 const gen = await createGenerator({ presets: [presetStandard()] });
 
-const { css } = await gen.generate("p:4 bg:red-06@hover", { minify: true });
+const { css } = await gen.generate("p:4 bg:red-500@hover", { minify: true });
 // .p\:4{padding:calc(var(--spacing) * 4);}
-// .bg\:red-06\@hover:hover{background-color:var(--color-red-06);}
+// .bg\:red-500\@hover:hover{background-color:var(--color-red-500);}
 ```
 
 The preset also re-exports a `defineConfig` helper for config files:
@@ -81,10 +81,10 @@ space-x:4 / space-y:4                              (gaps between children)
 a 12-step scale `01`–`12`:
 
 ```
-bg:red-06      → background-color:var(--color-red-06)
-c:slate-12     → color:var(--color-slate-12)
+bg:red-500      → background-color:var(--color-red-500)
+c:slate-950     → color:var(--color-slate-950)
 c:red          → color:red                         (bare name = raw CSS value)
-bg:red-06/50   → background-color:color-mix(in srgb, var(--color-red-06) 50%, transparent)
+bg:red-500/50   → background-color:color-mix(in srgb, var(--color-red-500) 50%, transparent)
 bg:[#fff]      → background-color:#fff             (arbitrary value)
 ```
 
@@ -112,23 +112,23 @@ Stack as many as you like — they always AND:
 
 | Written | Resolves to |
 | --- | --- |
-| `bg:red-06@hover` | `…:hover` (pseudo-class) |
-| `c:red-06@::after` | `…::after` (pseudo-element) |
-| `c:red-06@!disabled` | `…:not(:disabled)` (NOT prefix `!`) |
-| `bg:red-06@.is-open` | `….is-open` (self class) |
-| `c:red-06@>li` | `… > li` (combinator + target) |
-| `c:slate-12@group-hover` | `.group:hover …` (relation) |
+| `bg:red-500@hover` | `…:hover` (pseudo-class) |
+| `c:red-500@::after` | `…::after` (pseudo-element) |
+| `c:red-500@!disabled` | `…:not(:disabled)` (NOT prefix `!`) |
+| `bg:red-500@.is-open` | `….is-open` (self class) |
+| `c:red-500@>li` | `… > li` (combinator + target) |
+| `c:slate-950@group-hover` | `.group:hover …` (relation) |
 | `p:4@md` | `@media (min-width: 48rem){ … }` (breakpoint) |
 | `p:4@dark` | `.dark …` (mode; class trigger by default) |
-| `bg:red-06@container-sm` | `@container (min-width: 24rem){ … }` (container query) |
-| `c:red-06@[…]` | an arbitrary selector |
+| `bg:red-500@container-sm` | `@container (min-width: 24rem){ … }` (container query) |
+| `c:red-500@[…]` | an arbitrary selector |
 
 ### Grouping & `!important`
 
 ```
-{p:4;c:red-06}@hover   →   p:4@hover c:red-06@hover   (group, distributes @hover)
+{p:4;c:red-500}@hover   →   p:4@hover c:red-500@hover   (group, distributes @hover)
 p:4!                   →   padding:… !important
-bg:red-06!@hover       →   …:hover{ …!important }
+bg:red-500!@hover       →   …:hover{ …!important }
 ```
 
 ## Shortcuts & Recipes
@@ -139,17 +139,17 @@ The engine's composition features work with the standard vocabulary:
 // Shortcut — a named class compiled from utilities
 const gen = await createGenerator({
   presets: [presetStandard()],
-  shortcuts: { card: "p:4 bg:red-06" },
+  shortcuts: { card: "p:4 bg:red-500" },
 });
-// .card{padding:calc(var(--spacing) * 4);background-color:var(--color-red-06);}
+// .card{padding:calc(var(--spacing) * 4);background-color:var(--color-red-500);}
 
 // Recipe — a config-driven, full-emit component style (specificity-0 :where())
 const gen2 = await createGenerator({
   presets: [presetStandard()],
-  recipes: [{ name: "badge", part: "px:2 py:1", variant: { tone: { red: "c:red-11" } } }],
+  recipes: [{ name: "badge", part: "px:2 py:1", variant: { tone: { red: "c:red-900" } } }],
 });
 // :where([data-scope="badge"][data-part="root"]){ … }
-// :where([data-scope="badge"][data-part="root"][data-tone="red"]){color:var(--color-red-11);}
+// :where([data-scope="badge"][data-part="root"][data-tone="red"]){color:var(--color-red-900);}
 ```
 
 See [`@teacss/core`](https://www.npmjs.com/package/@teacss/core) for the recipe

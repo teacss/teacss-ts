@@ -24,26 +24,26 @@ const imgSource = "linear-gradient(45deg,#7c3aed,#ec4899)";
 export function BorderWidthDemo() {
   return (
     <DemoCanvas title="border-width" intro="Uniform, per-edge, and per-axis border width (paired with a color so it is visible).">
-      <DemoSection label="border-width:1 border-color:violet-06" note="A thin hairline border on all edges.">
-        <div className="border-width:1 border-color:violet-06" style={box}>
+      <DemoSection label="border-width:1 border-color:violet-500" note="A thin hairline border on all edges.">
+        <div className="border-width:1 border-color:violet-500" style={box}>
           width 1
         </div>
       </DemoSection>
 
-      <DemoSection label="border-width:4 border-color:violet-06" note="A thicker uniform border from the scale.">
-        <div className="border-width:4 border-color:violet-06" style={box}>
+      <DemoSection label="border-width:4 border-color:violet-500" note="A thicker uniform border from the scale.">
+        <div className="border-width:4 border-color:violet-500" style={box}>
           width 4
         </div>
       </DemoSection>
 
-      <DemoSection label="border-t-width:3 border-t-color:blue-06" note="A single edge — only the top is drawn.">
-        <div className="border-t-width:3 border-t-color:blue-06" style={box}>
+      <DemoSection label="border-t-width:3 border-t-color:blue-500" note="A single edge — only the top is drawn.">
+        <div className="border-t-width:3 border-t-color:blue-500" style={box}>
           top only
         </div>
       </DemoSection>
 
-      <DemoSection label="border-x-width:3 border-color:pink-06" note="An axis pair — left and right edges together.">
-        <div className="border-x-width:3 border-color:pink-06" style={box}>
+      <DemoSection label="border-x-width:3 border-color:pink-500" note="An axis pair — left and right edges together.">
+        <div className="border-x-width:3 border-color:pink-500" style={box}>
           left + right
         </div>
       </DemoSection>
@@ -54,20 +54,20 @@ export function BorderWidthDemo() {
 export function BorderColorDemo() {
   return (
     <DemoCanvas title="border-color" intro="Sets the border line color from the palette (paired with a width so it is visible).">
-      <DemoSection label="border-color:violet-06 border-width:2" note="Colors every edge.">
-        <div className="border-color:violet-06 border-width:2" style={box}>
+      <DemoSection label="border-color:violet-500 border-width:2" note="Colors every edge.">
+        <div className="border-color:violet-500 border-width:2" style={box}>
           violet
         </div>
       </DemoSection>
 
-      <DemoSection label="border-color:blue-06 border-width:2" note="A different hue from the same scale.">
-        <div className="border-color:blue-06 border-width:2" style={box}>
+      <DemoSection label="border-color:blue-500 border-width:2" note="A different hue from the same scale.">
+        <div className="border-color:blue-500 border-width:2" style={box}>
           blue
         </div>
       </DemoSection>
 
-      <DemoSection label="border-t-color:pink-06 border-width:2 border-color:violet-06" note="A per-edge color overrides one side of a uniform border.">
-        <div className="border-t-color:pink-06 border-width:2 border-color:violet-06" style={box}>
+      <DemoSection label="border-t-color:pink-500 border-width:2 border-color:violet-500" note="A per-edge color overrides one side of a uniform border.">
+        <div className="border-t-color:pink-500 border-width:2 border-color:violet-500" style={box}>
           pink top edge
         </div>
       </DemoSection>
@@ -79,25 +79,25 @@ export function BorderStyleDemo() {
   return (
     <DemoCanvas title="border-style" intro="Switches the border line style.">
       <DemoSection label="border-style:solid" note="A continuous line (the common default).">
-        <div className="border-width:2 border-color:violet-06 border-style:solid" style={box}>
+        <div className="border-width:2 border-color:violet-500 border-style:solid" style={box}>
           solid
         </div>
       </DemoSection>
 
       <DemoSection label="border-style:dashed" note="A line of short dashes.">
-        <div className="border-width:2 border-color:violet-06 border-style:dashed" style={box}>
+        <div className="border-width:2 border-color:violet-500 border-style:dashed" style={box}>
           dashed
         </div>
       </DemoSection>
 
       <DemoSection label="border-style:dotted" note="A line of round dots.">
-        <div className="border-width:2 border-color:violet-06 border-style:dotted" style={box}>
+        <div className="border-width:2 border-color:violet-500 border-style:dotted" style={box}>
           dotted
         </div>
       </DemoSection>
 
       <DemoSection label="border-style:double" note="Two parallel lines (needs a width of at least 3).">
-        <div className="border-width:4 border-color:violet-06 border-style:double" style={box}>
+        <div className="border-width:4 border-color:violet-500 border-style:double" style={box}>
           double
         </div>
       </DemoSection>
@@ -109,37 +109,37 @@ export function BorderRadiusDemo() {
   return (
     <DemoCanvas title="border-radius" intro="Corner rounding from the scale, per-corner, and the full pill / circle.">
       <DemoSection label="rounded:none" note="Square corners — no rounding.">
-        <div className="rounded:none border-width:2 border-color:violet-06" style={box}>
+        <div className="rounded:none border-width:2 border-color:violet-500" style={box}>
           none
         </div>
       </DemoSection>
 
       <DemoSection label="rounded:1x" note="A small radius from the scale.">
-        <div className="rounded:1x border-width:2 border-color:violet-06" style={box}>
+        <div className="rounded:1x border-width:2 border-color:violet-500" style={box}>
           1x
         </div>
       </DemoSection>
 
       <DemoSection label="rounded:3x" note="A larger radius from the scale.">
-        <div className="rounded:3x border-width:2 border-color:violet-06" style={box}>
+        <div className="rounded:3x border-width:2 border-color:violet-500" style={box}>
           3x
         </div>
       </DemoSection>
 
       <DemoSection label="rounded-t:3x" note="Rounds only the top two corners.">
-        <div className="rounded-t:3x border-width:2 border-color:violet-06" style={box}>
+        <div className="rounded-t:3x border-width:2 border-color:violet-500" style={box}>
           top corners
         </div>
       </DemoSection>
 
       <DemoSection label="rounded-tl:4x rounded-br:4x" note="Per-corner radii on opposite corners.">
-        <div className="rounded-tl:4x rounded-br:4x border-width:2 border-color:violet-06" style={box}>
+        <div className="rounded-tl:4x rounded-br:4x border-width:2 border-color:violet-500" style={box}>
           diagonal corners
         </div>
       </DemoSection>
 
       <DemoSection label="rounded:full" note="A full radius rounds the ends into a pill (or a circle when square).">
-        <div className="rounded:full border-width:2 border-color:violet-06" style={box}>
+        <div className="rounded:full border-width:2 border-color:violet-500" style={box}>
           pill
         </div>
       </DemoSection>
@@ -150,14 +150,14 @@ export function BorderRadiusDemo() {
 export function OutlineWidthDemo() {
   return (
     <DemoCanvas title="outline-width" intro="Outline thickness — sits outside the box, off the layout.">
-      <DemoSection label="outline-width:1 outline-color:pink-06" note="A thin outline.">
-        <div className="outline-width:1 outline-color:pink-06" style={{ ...box, margin: 4 }}>
+      <DemoSection label="outline-width:1 outline-color:pink-500" note="A thin outline.">
+        <div className="outline-width:1 outline-color:pink-500" style={{ ...box, margin: 4 }}>
           width 1
         </div>
       </DemoSection>
 
-      <DemoSection label="outline-width:4 outline-color:pink-06" note="A thicker outline; it never shifts the surrounding layout.">
-        <div className="outline-width:4 outline-color:pink-06" style={{ ...box, margin: 6 }}>
+      <DemoSection label="outline-width:4 outline-color:pink-500" note="A thicker outline; it never shifts the surrounding layout.">
+        <div className="outline-width:4 outline-color:pink-500" style={{ ...box, margin: 6 }}>
           width 4
         </div>
       </DemoSection>
@@ -168,20 +168,20 @@ export function OutlineWidthDemo() {
 export function OutlineStyleDemo() {
   return (
     <DemoCanvas title="outline-style" intro="Switches the outline line style (sits outside the box, off the layout).">
-      <DemoSection label="outline-style:solid outline-color:pink-06 outline-width:2" note="A continuous outline.">
-        <div className="outline-style:solid outline-color:pink-06 outline-width:2" style={{ ...box, margin: 4 }}>
+      <DemoSection label="outline-style:solid outline-color:pink-500 outline-width:2" note="A continuous outline.">
+        <div className="outline-style:solid outline-color:pink-500 outline-width:2" style={{ ...box, margin: 4 }}>
           solid
         </div>
       </DemoSection>
 
-      <DemoSection label="outline-style:dashed outline-color:pink-06 outline-width:2" note="A dashed outline.">
-        <div className="outline-style:dashed outline-color:pink-06 outline-width:2" style={{ ...box, margin: 4 }}>
+      <DemoSection label="outline-style:dashed outline-color:pink-500 outline-width:2" note="A dashed outline.">
+        <div className="outline-style:dashed outline-color:pink-500 outline-width:2" style={{ ...box, margin: 4 }}>
           dashed
         </div>
       </DemoSection>
 
-      <DemoSection label="outline-style:dotted outline-color:pink-06 outline-width:2" note="A dotted outline.">
-        <div className="outline-style:dotted outline-color:pink-06 outline-width:2" style={{ ...box, margin: 4 }}>
+      <DemoSection label="outline-style:dotted outline-color:pink-500 outline-width:2" note="A dotted outline.">
+        <div className="outline-style:dotted outline-color:pink-500 outline-width:2" style={{ ...box, margin: 4 }}>
           dotted
         </div>
       </DemoSection>
@@ -192,14 +192,14 @@ export function OutlineStyleDemo() {
 export function OutlineColorDemo() {
   return (
     <DemoCanvas title="outline-color" intro="Sets the outline line color (sits outside the box, off the layout).">
-      <DemoSection label="outline-color:pink-06 outline-width:2" note="Colors the outline line.">
-        <div className="outline-color:pink-06 outline-width:2" style={{ ...box, margin: 4 }}>
+      <DemoSection label="outline-color:pink-500 outline-width:2" note="Colors the outline line.">
+        <div className="outline-color:pink-500 outline-width:2" style={{ ...box, margin: 4 }}>
           pink
         </div>
       </DemoSection>
 
-      <DemoSection label="outline-color:violet-06 outline-width:2" note="A different hue from the same scale.">
-        <div className="outline-color:violet-06 outline-width:2" style={{ ...box, margin: 4 }}>
+      <DemoSection label="outline-color:violet-500 outline-width:2" note="A different hue from the same scale.">
+        <div className="outline-color:violet-500 outline-width:2" style={{ ...box, margin: 4 }}>
           violet
         </div>
       </DemoSection>
@@ -210,20 +210,20 @@ export function OutlineColorDemo() {
 export function OutlineOffsetDemo() {
   return (
     <DemoCanvas title="outline-offset" intro="Distances the outline from the border edge.">
-      <DemoSection label="outline-offset:0 outline-width:2 outline-color:pink-06" note="The outline hugs the border edge.">
-        <div className="outline-offset:0 outline-width:2 outline-color:pink-06" style={{ ...box, margin: 6 }}>
+      <DemoSection label="outline-offset:0 outline-width:2 outline-color:pink-500" note="The outline hugs the border edge.">
+        <div className="outline-offset:0 outline-width:2 outline-color:pink-500" style={{ ...box, margin: 6 }}>
           offset 0
         </div>
       </DemoSection>
 
-      <DemoSection label="outline-offset:2 outline-width:2 outline-color:pink-06" note="A small gap opens between the box and the outline.">
-        <div className="outline-offset:2 outline-width:2 outline-color:pink-06" style={{ ...box, margin: 6 }}>
+      <DemoSection label="outline-offset:2 outline-width:2 outline-color:pink-500" note="A small gap opens between the box and the outline.">
+        <div className="outline-offset:2 outline-width:2 outline-color:pink-500" style={{ ...box, margin: 6 }}>
           offset 2
         </div>
       </DemoSection>
 
-      <DemoSection label="outline-offset:4 outline-width:2 outline-color:pink-06" note="A wider gap pushes the outline further out.">
-        <div className="outline-offset:4 outline-width:2 outline-color:pink-06" style={{ ...box, margin: 8 }}>
+      <DemoSection label="outline-offset:4 outline-width:2 outline-color:pink-500" note="A wider gap pushes the outline further out.">
+        <div className="outline-offset:4 outline-width:2 outline-color:pink-500" style={{ ...box, margin: 8 }}>
           offset 4
         </div>
       </DemoSection>
@@ -234,14 +234,14 @@ export function OutlineOffsetDemo() {
 export function DivideWidthDemo() {
   return (
     <DemoCanvas title="divide-width" intro="Borders inserted between stacked children, along an axis.">
-      <DemoSection label="divide-y-width:2 divide-color:violet-06" note="Horizontal dividers between vertically stacked children.">
-        <div className="divide-y-width:2 divide-color:violet-06" style={surface}>
+      <DemoSection label="divide-y-width:2 divide-color:violet-500" note="Horizontal dividers between vertically stacked children.">
+        <div className="divide-y-width:2 divide-color:violet-500" style={surface}>
           <Rows />
         </div>
       </DemoSection>
 
-      <DemoSection label="divide-x-width:2 divide-color:violet-06 flex" note="Vertical dividers between children laid out in a row.">
-        <div className="divide-x-width:2 divide-color:violet-06 flex" style={surface}>
+      <DemoSection label="divide-x-width:2 divide-color:violet-500 flex" note="Vertical dividers between children laid out in a row.">
+        <div className="divide-x-width:2 divide-color:violet-500 flex" style={surface}>
           <div style={{ padding: 8 }}>col one</div>
           <div style={{ padding: 8 }}>col two</div>
           <div style={{ padding: 8 }}>col three</div>
@@ -254,20 +254,20 @@ export function DivideWidthDemo() {
 export function DivideStyleDemo() {
   return (
     <DemoCanvas title="divide-style" intro="Switches the line style of borders inserted between stacked children.">
-      <DemoSection label="divide-style:solid divide-y-width:2 divide-color:violet-06" note="Solid divider lines.">
-        <div className="divide-style:solid divide-y-width:2 divide-color:violet-06" style={surface}>
+      <DemoSection label="divide-style:solid divide-y-width:2 divide-color:violet-500" note="Solid divider lines.">
+        <div className="divide-style:solid divide-y-width:2 divide-color:violet-500" style={surface}>
           <Rows />
         </div>
       </DemoSection>
 
-      <DemoSection label="divide-style:dashed divide-y-width:2 divide-color:violet-06" note="Dashed divider lines.">
-        <div className="divide-style:dashed divide-y-width:2 divide-color:violet-06" style={surface}>
+      <DemoSection label="divide-style:dashed divide-y-width:2 divide-color:violet-500" note="Dashed divider lines.">
+        <div className="divide-style:dashed divide-y-width:2 divide-color:violet-500" style={surface}>
           <Rows />
         </div>
       </DemoSection>
 
-      <DemoSection label="divide-style:dotted divide-y-width:2 divide-color:violet-06" note="Dotted divider lines.">
-        <div className="divide-style:dotted divide-y-width:2 divide-color:violet-06" style={surface}>
+      <DemoSection label="divide-style:dotted divide-y-width:2 divide-color:violet-500" note="Dotted divider lines.">
+        <div className="divide-style:dotted divide-y-width:2 divide-color:violet-500" style={surface}>
           <Rows />
         </div>
       </DemoSection>
@@ -278,14 +278,14 @@ export function DivideStyleDemo() {
 export function DivideColorDemo() {
   return (
     <DemoCanvas title="divide-color" intro="Colors the borders inserted between stacked children.">
-      <DemoSection label="divide-color:violet-06 divide-y-width:2" note="Colors the divider lines between children.">
-        <div className="divide-color:violet-06 divide-y-width:2" style={surface}>
+      <DemoSection label="divide-color:violet-500 divide-y-width:2" note="Colors the divider lines between children.">
+        <div className="divide-color:violet-500 divide-y-width:2" style={surface}>
           <Rows />
         </div>
       </DemoSection>
 
-      <DemoSection label="divide-color:pink-06 divide-y-width:2" note="A different hue from the same scale.">
-        <div className="divide-color:pink-06 divide-y-width:2" style={surface}>
+      <DemoSection label="divide-color:pink-500 divide-y-width:2" note="A different hue from the same scale.">
+        <div className="divide-color:pink-500 divide-y-width:2" style={surface}>
           <Rows />
         </div>
       </DemoSection>

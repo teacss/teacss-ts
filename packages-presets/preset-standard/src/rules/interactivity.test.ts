@@ -33,32 +33,32 @@ describe("appearance", () => {
 
 describe("accent-color", () => {
   // palette name-NN -> var(--color-name-NN)
-  assertRule("accent-color:blue-09", ".accent-color\\:blue-09{accent-color:var(--color-blue-09);}");
+  assertRule("accent-color:blue-800", ".accent-color\\:blue-800{accent-color:var(--color-blue-800);}");
   // `accent:` shorthand is not provided → emits nothing for any value
-  assertRule("accent:blue-09", "");
+  assertRule("accent:blue-800", "");
   // full `accent-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
   assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
   assertRule("accent-color:[#abc]", ".accent-color\\:\\[\\#abc\\]{accent-color:#abc;}");
   assertRule("accent-color:$x", ".accent-color\\:\\$x{accent-color:var(--x);}");
-  assertRule("accent-color:blue-09/50", ".accent-color\\:blue-09\\/50{accent-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
-  assertRule("accent-color:blue-09!", ".accent-color\\:blue-09\\!{accent-color:var(--color-blue-09) !important;}");
+  assertRule("accent-color:blue-800/50", ".accent-color\\:blue-800\\/50{accent-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
+  assertRule("accent-color:blue-800!", ".accent-color\\:blue-800\\!{accent-color:var(--color-blue-800) !important;}");
   // out-of-range palette step → nothing
   assertRule("accent-color:red-13", "");
 });
 
 describe("caret-color", () => {
   // palette name-NN -> var(--color-name-NN)
-  assertRule("caret-color:blue-09", ".caret-color\\:blue-09{caret-color:var(--color-blue-09);}");
+  assertRule("caret-color:blue-800", ".caret-color\\:blue-800{caret-color:var(--color-blue-800);}");
   // `caret:` shorthand is not provided → emits nothing for any value
-  assertRule("caret:blue-09", "");
+  assertRule("caret:blue-800", "");
   // full `caret-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
   assertRule("caret-color:auto", ".caret-color\\:auto{caret-color:auto;}");
   assertRule("caret-color:current", ".caret-color\\:current{caret-color:currentColor;}");
   assertRule("caret-color:[#abc]", ".caret-color\\:\\[\\#abc\\]{caret-color:#abc;}");
   assertRule("caret-color:$x", ".caret-color\\:\\$x{caret-color:var(--x);}");
-  assertRule("caret-color:blue-09/50", ".caret-color\\:blue-09\\/50{caret-color:color-mix(in oklab, var(--color-blue-09) 50%, transparent);}");
-  assertRule("caret-color:red-09!", ".caret-color\\:red-09\\!{caret-color:var(--color-red-09) !important;}");
+  assertRule("caret-color:blue-800/50", ".caret-color\\:blue-800\\/50{caret-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
+  assertRule("caret-color:red-800!", ".caret-color\\:red-800\\!{caret-color:var(--color-red-800) !important;}");
   // invalid palette reference: known family, absent step → no output
   assertRule("caret-color:red-20", "");
 });
@@ -239,5 +239,5 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("print-color-adjust:economy", ".print-color-adjust\\:economy{print-color-adjust:economy;}");
   assertRule("print-color-adjust:foo", "");
   // caret-color shorthand not shadowed by caret-shape.
-  assertRule("caret:red-06", "");
+  assertRule("caret:red-500", "");
 });

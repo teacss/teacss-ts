@@ -16,7 +16,7 @@ Open `index.html`, `Component.tsx`, and `App.vue` and verify:
 | bare utility (`class`) | `flex`, `grid`, `hidden` | cyan |
 | named value (`keyword`) | `center`, `bold`, `relative` | purple |
 | number | `4`, `-4`, `16px` | orange |
-| color value (`enumMember`) | `red-06`, `blue-05`, `#3b82f6` | green + swatch |
+| color value (`enumMember`) | `red-500`, `blue-400`, `#3b82f6` | green + swatch |
 | arbitrary (`string`) | `[calc(100%-1rem)]` | lime |
 | `:` / `!` (`operator`) | separator / important | gray / red |
 | pseudo-class | `@hover`, `@focus`, `@disabled` | pink |
@@ -27,7 +27,7 @@ Open `index.html`, `Component.tsx`, and `App.vue` and verify:
 ### Language features
 
 - **Hover** any class → generated CSS (with rem→px).
-- **Color swatch** before color classes (`bg:red-06`, `bg:#3b82f6`, `fill:current`).
+- **Color swatch** before color classes (`bg:red-500`, `bg:#3b82f6`, `fill:current`).
 - **Completion**: inside `class="…"` type `bg:` → suggestions (color items show swatches).
 - **References**: right-click `flex` → Find All References (it appears in several files/places).
 - **Languages**: confirm all of the above work in `.html`, `.tsx` (`className`), and `.vue` (`class`).

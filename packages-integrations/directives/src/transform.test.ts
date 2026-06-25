@@ -9,7 +9,7 @@ const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v
 
 it("expands @apply into the utilities' declarations", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
-  const code = new MagicString(".btn{ @apply p:4 bg-color:red-06; }");
+  const code = new MagicString(".btn{ @apply p:4 bg-color:red-500; }");
 
   await transformDirectives(code, generator, {}, "test.css");
   const out = code.toString();

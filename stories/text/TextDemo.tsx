@@ -96,8 +96,8 @@ export function TextOverflowDemo() {
 export function TextColorDemo() {
   return (
     <DemoCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale.">
-      <DemoSection label="text-color:red-06" note="A palette token as the text color.">
-        <p className="text-color:red-06" style={frame}>
+      <DemoSection label="text-color:red-500" note="A palette token as the text color.">
+        <p className="text-color:red-500" style={frame}>
           red text
         </p>
       </DemoSection>
@@ -161,7 +161,7 @@ export function TextDecorationStyleDemo() {
         </p>
       </DemoSection>
       <DemoSection label="decoration-style:wavy" note="A wavy line, often used for spell-check style emphasis.">
-        <p className="decoration-line:underline decoration-style:wavy decoration-color:pink-06" style={frame}>
+        <p className="decoration-line:underline decoration-style:wavy decoration-color:pink-500" style={frame}>
           wavy underline
         </p>
       </DemoSection>
@@ -217,22 +217,22 @@ export function TextEmphasisStyleDemo() {
   return (
     <DemoCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography.">
       <DemoSection label="emphasis-style:filled" note="A solid filled mark over each character.">
-        <p className="emphasis-style:filled emphasis-color:red-06" style={frame}>
+        <p className="emphasis-style:filled emphasis-color:red-500" style={frame}>
           filled marks
         </p>
       </DemoSection>
       <DemoSection label="emphasis-style:open" note="A hollow mark over each character.">
-        <p className="emphasis-style:open emphasis-color:red-06" style={frame}>
+        <p className="emphasis-style:open emphasis-color:red-500" style={frame}>
           open marks
         </p>
       </DemoSection>
       <DemoSection label="emphasis-style:circle" note="A circle-shaped mark over each character.">
-        <p className="emphasis-style:circle emphasis-color:red-06" style={frame}>
+        <p className="emphasis-style:circle emphasis-color:red-500" style={frame}>
           circle marks
         </p>
       </DemoSection>
       <DemoSection label="emphasis-style:sesame" note="A sesame-dot mark over each character.">
-        <p className="emphasis-style:sesame emphasis-color:red-06" style={frame}>
+        <p className="emphasis-style:sesame emphasis-color:red-500" style={frame}>
           sesame marks
         </p>
       </DemoSection>
@@ -282,13 +282,13 @@ export function TextAlignLastDemo() {
 export function TextDecorationColorDemo() {
   return (
     <DemoCanvas title="text-decoration-color" intro="Tints the decoration line independently of the text color.">
-      <DemoSection label="decoration-color:violet-06" note="A palette token colors the underline.">
-        <p className="decoration-line:underline decoration-color:violet-06" style={frame}>
+      <DemoSection label="decoration-color:violet-500" note="A palette token colors the underline.">
+        <p className="decoration-line:underline decoration-color:violet-500" style={frame}>
           violet underline
         </p>
       </DemoSection>
-      <DemoSection label="decoration-color:red-06" note="Any palette token works.">
-        <p className="decoration-line:underline decoration-color:red-06" style={frame}>
+      <DemoSection label="decoration-color:red-500" note="Any palette token works.">
+        <p className="decoration-line:underline decoration-color:red-500" style={frame}>
           red underline
         </p>
       </DemoSection>
@@ -327,12 +327,12 @@ export function TextEmphasisPositionDemo() {
   return (
     <DemoCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on.">
       <DemoSection label="emphasis-position:over" note="Places the emphasis marks above the text (the default).">
-        <p className="emphasis-style:filled emphasis-color:red-06 emphasis-position:over" style={frame}>
+        <p className="emphasis-style:filled emphasis-color:red-500 emphasis-position:over" style={frame}>
           marks above
         </p>
       </DemoSection>
       <DemoSection label="emphasis-position:under" note="Places the emphasis marks below the text.">
-        <p className="emphasis-style:filled emphasis-color:red-06 emphasis-position:under" style={frame}>
+        <p className="emphasis-style:filled emphasis-color:red-500 emphasis-position:under" style={frame}>
           marks below
         </p>
       </DemoSection>
@@ -343,13 +343,13 @@ export function TextEmphasisPositionDemo() {
 export function TextEmphasisColorDemo() {
   return (
     <DemoCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color.">
-      <DemoSection label="emphasis-color:red-06" note="A palette token colors the marks.">
-        <p className="emphasis-style:filled emphasis-color:red-06" style={frame}>
+      <DemoSection label="emphasis-color:red-500" note="A palette token colors the marks.">
+        <p className="emphasis-style:filled emphasis-color:red-500" style={frame}>
           red marks
         </p>
       </DemoSection>
-      <DemoSection label="emphasis-color:blue-06" note="Any palette token works.">
-        <p className="emphasis-style:filled emphasis-color:blue-06" style={frame}>
+      <DemoSection label="emphasis-color:blue-500" note="Any palette token works.">
+        <p className="emphasis-style:filled emphasis-color:blue-500" style={frame}>
           blue marks
         </p>
       </DemoSection>
@@ -378,17 +378,17 @@ export function TextStrokeWidthDemo() {
   return (
     <DemoCanvas title="text-stroke-width" intro="Sets how thick the outline drawn around each glyph is.">
       <DemoSection label="text-stroke-width:1" note="A thin 1px glyph outline.">
-        <p className="text-stroke-width:1 text-stroke-color:violet-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+        <p className="text-stroke-width:1 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           THIN
         </p>
       </DemoSection>
       <DemoSection label="text-stroke-width:2" note="A 2px glyph outline.">
-        <p className="text-stroke-width:2 text-stroke-color:violet-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+        <p className="text-stroke-width:2 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           BOLD
         </p>
       </DemoSection>
       <DemoSection label="text-stroke-width:4" note="A heavy 4px glyph outline.">
-        <p className="text-stroke-width:4 text-stroke-color:violet-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+        <p className="text-stroke-width:4 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           HEAVY
         </p>
       </DemoSection>
@@ -399,13 +399,13 @@ export function TextStrokeWidthDemo() {
 export function TextStrokeColorDemo() {
   return (
     <DemoCanvas title="text-stroke-color" intro="Tints the outline drawn around each glyph.">
-      <DemoSection label="text-stroke-color:violet-06" note="A palette token colors the glyph outline.">
-        <p className="text-stroke-width:2 text-stroke-color:violet-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+      <DemoSection label="text-stroke-color:violet-500" note="A palette token colors the glyph outline.">
+        <p className="text-stroke-width:2 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           VIOLET
         </p>
       </DemoSection>
-      <DemoSection label="text-stroke-color:red-06" note="Any palette token works.">
-        <p className="text-stroke-width:2 text-stroke-color:red-06" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+      <DemoSection label="text-stroke-color:red-500" note="Any palette token works.">
+        <p className="text-stroke-width:2 text-stroke-color:red-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           RED
         </p>
       </DemoSection>
