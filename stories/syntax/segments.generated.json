@@ -1,0 +1,2892 @@
+[
+  {
+    "label": "Declarations & values",
+    "tokens": [
+      {
+        "text": "p:4",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "m:-2",
+        "segments": [
+          {
+            "text": "m",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "-2",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "text-align:center",
+        "segments": [
+          {
+            "text": "text-align",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "center",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "font-weight:bold",
+        "segments": [
+          {
+            "text": "font-weight",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "bold",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "z:10",
+        "segments": [
+          {
+            "text": "z",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "10",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "w:1.5",
+        "segments": [
+          {
+            "text": "w",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "1.5",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "text-color:#fff",
+        "segments": [
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "#fff",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500/50",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500/50",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "opacity:50",
+        "segments": [
+          {
+            "text": "opacity",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "50",
+            "role": "value"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Arbitrary values  [ ]",
+    "tokens": [
+      {
+        "text": "m:[10px]",
+        "segments": [
+          {
+            "text": "m",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "[",
+            "role": "bracket"
+          },
+          {
+            "text": "10px",
+            "role": "value"
+          },
+          {
+            "text": "]",
+            "role": "bracket"
+          }
+        ]
+      },
+      {
+        "text": "m:[1rem_2rem]",
+        "segments": [
+          {
+            "text": "m",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "[",
+            "role": "bracket"
+          },
+          {
+            "text": "1rem",
+            "role": "value"
+          },
+          {
+            "text": "_",
+            "role": "bracket"
+          },
+          {
+            "text": "2rem",
+            "role": "value"
+          },
+          {
+            "text": "]",
+            "role": "bracket"
+          }
+        ]
+      },
+      {
+        "text": "border:[1px_solid_red]",
+        "segments": [
+          {
+            "text": "border",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "[",
+            "role": "bracket"
+          },
+          {
+            "text": "1px",
+            "role": "value"
+          },
+          {
+            "text": "_",
+            "role": "bracket"
+          },
+          {
+            "text": "solid",
+            "role": "value"
+          },
+          {
+            "text": "_",
+            "role": "bracket"
+          },
+          {
+            "text": "red",
+            "role": "value"
+          },
+          {
+            "text": "]",
+            "role": "bracket"
+          }
+        ]
+      },
+      {
+        "text": "grid-cols:[1fr_2fr]",
+        "segments": [
+          {
+            "text": "grid-cols",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "[",
+            "role": "bracket"
+          },
+          {
+            "text": "1fr",
+            "role": "value"
+          },
+          {
+            "text": "_",
+            "role": "bracket"
+          },
+          {
+            "text": "2fr",
+            "role": "value"
+          },
+          {
+            "text": "]",
+            "role": "bracket"
+          }
+        ]
+      },
+      {
+        "text": "text:[var(--x)]",
+        "segments": [
+          {
+            "text": "text",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "[",
+            "role": "bracket"
+          },
+          {
+            "text": "var(--x)",
+            "role": "value"
+          },
+          {
+            "text": "]",
+            "role": "bracket"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Important & variables",
+    "tokens": [
+      {
+        "text": "bg-color:red-500!",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          }
+        ]
+      },
+      {
+        "text": "p:4!",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          }
+        ]
+      },
+      {
+        "text": "m:$gap",
+        "segments": [
+          {
+            "text": "m",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "gap",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "text-color:$brand",
+        "segments": [
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "brand",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "$size:2.5rem",
+        "segments": [
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "size",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "2.5rem",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "$brand:#7c3aed",
+        "segments": [
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "brand",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "#7c3aed",
+            "role": "value"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Bare-value utilities",
+    "tokens": [
+      {
+        "text": "flex",
+        "segments": [
+          {
+            "text": "flex",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "block",
+        "segments": [
+          {
+            "text": "block",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "grid",
+        "segments": [
+          {
+            "text": "grid",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "truncate",
+        "segments": [
+          {
+            "text": "truncate",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "italic",
+        "segments": [
+          {
+            "text": "italic",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "underline",
+        "segments": [
+          {
+            "text": "underline",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "hidden",
+        "segments": [
+          {
+            "text": "hidden",
+            "role": "bare"
+          }
+        ]
+      },
+      {
+        "text": "relative",
+        "segments": [
+          {
+            "text": "relative",
+            "role": "bare"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Pseudo-classes",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@hover",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@focus",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "focus",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@active",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "active",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@checked",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "checked",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@disabled",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "disabled",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@first",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "first",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@last",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "last",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@odd",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "odd",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@empty",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "empty",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@required",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "required",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@focus-visible",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "focus-visible",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Pseudo-class functions  ( )",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@nth-[2n+1]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "nth-[2n+1]",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@nth-of-type-[odd]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "nth-of-type-[odd]",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@nth-last-[3]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "nth-last-[3]",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Element state",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@open",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "open",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@inert",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "inert",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Pseudo-elements  ::",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@::before",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::before",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@::after",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::after",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@::placeholder",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::placeholder",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@::selection",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::selection",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@::marker",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::marker",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Own class / id & combinators",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@.is-active",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": ".",
+            "role": "combinator"
+          },
+          {
+            "text": "is-active",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@#main",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "#",
+            "role": "combinator"
+          },
+          {
+            "text": "main",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@>li",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": ">",
+            "role": "combinator"
+          },
+          {
+            "text": "li",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@+span",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "+",
+            "role": "combinator"
+          },
+          {
+            "text": "span",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@~p",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "~",
+            "role": "combinator"
+          },
+          {
+            "text": "p",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@_p",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "_",
+            "role": "combinator"
+          },
+          {
+            "text": "p",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@>*",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": ">",
+            "role": "combinator"
+          },
+          {
+            "text": "*",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@_*",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "_",
+            "role": "combinator"
+          },
+          {
+            "text": "*",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Relations: group / peer / in",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@group-hover",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "group-hover",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@group-hover/card",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "group-hover/card",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@group-has-[a]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "group-has-[a]",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@peer-checked",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "peer-checked",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@peer-aria-[expanded=true]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "peer-aria-[expanded=true]",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@in-focus",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "in-focus",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Attributes: aria / data",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@aria-checked",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "aria-checked",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@aria-[expanded=true]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "aria-[expanded=true]",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@data-active",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "data-active",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@data-[size=large]",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "data-[size=large]",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Direction & media / mode",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@rtl",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "rtl",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@ltr",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "ltr",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@dark",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "dark",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@light",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "light",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@motion-reduce",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "motion-reduce",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@print",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "print",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@portrait",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "portrait",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Responsive breakpoints",
+    "tokens": [
+      {
+        "text": "p:4@xs",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "xs",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@sm",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "sm",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@md",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "md",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@lg",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "lg",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@xl",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "xl",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@max-md",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "max-md",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@min-[600px]",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "min-[600px]",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Container queries",
+    "tokens": [
+      {
+        "text": "p:4@container-sm",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-sm",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@container-lg",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-lg",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@container-max-sm",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-max-sm",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@container-sm/sidebar",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-sm/sidebar",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@container-min-[475px]",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-min-[475px]",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "At-rules (pass-through)",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@media(min-width:600px)",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "media(min-width:600px)",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@supports(display:grid)",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "supports(display:grid)",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@container(min-width:30rem)",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container(min-width:30rem)",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Negation  @!",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@!disabled",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "disabled",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@!hover",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@!forced-colors",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "forced-colors",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@!supports(display:grid)",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "supports(display:grid)",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Stacked conditions (AND)",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@hover@md",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "md",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "text-color:blue-600!@active@disabled@lg",
+        "segments": [
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "blue-600",
+            "role": "value"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "active",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "disabled",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "lg",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@dark@hover@lg",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "dark",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "lg",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "p:4@md@hover@::before",
+        "segments": [
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "md",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::before",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "text-color:$brand@group-hover@container-sm",
+        "segments": [
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "brand",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "group-hover",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-sm",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@!disabled@md",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "disabled",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "md",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Multiple relations",
+    "tokens": [
+      {
+        "text": "bg-color:red-500@>li@+span@~p",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": ">",
+            "role": "combinator"
+          },
+          {
+            "text": "li",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "+",
+            "role": "combinator"
+          },
+          {
+            "text": "span",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "~",
+            "role": "combinator"
+          },
+          {
+            "text": "p",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "text-color:red-500@.active@#main@::before",
+        "segments": [
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": ".",
+            "role": "combinator"
+          },
+          {
+            "text": "active",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "#",
+            "role": "combinator"
+          },
+          {
+            "text": "main",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "::before",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "bg-color:red-500@group-hover@peer-checked@hover",
+        "segments": [
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "group-hover",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "peer-checked",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "label": "Variant groups  { ; }",
+    "tokens": [
+      {
+        "text": "{p:4;text-color:red-500}@hover",
+        "segments": [
+          {
+            "text": "{",
+            "role": "group"
+          },
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": ";",
+            "role": "group"
+          },
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "}",
+            "role": "group"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "{gap:2;flex}@container-sm",
+        "segments": [
+          {
+            "text": "{",
+            "role": "group"
+          },
+          {
+            "text": "gap",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "2",
+            "role": "value"
+          },
+          {
+            "text": ";",
+            "role": "group"
+          },
+          {
+            "text": "flex",
+            "role": "bare"
+          },
+          {
+            "text": "}",
+            "role": "group"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "container-sm",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "{m:$gap;bg-color:red-500!}@dark@lg",
+        "segments": [
+          {
+            "text": "{",
+            "role": "group"
+          },
+          {
+            "text": "m",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "gap",
+            "role": "value"
+          },
+          {
+            "text": ";",
+            "role": "group"
+          },
+          {
+            "text": "bg-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": "!",
+            "role": "important"
+          },
+          {
+            "text": "}",
+            "role": "group"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "dark",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "lg",
+            "role": "condition"
+          }
+        ]
+      },
+      {
+        "text": "{p:4;text-color:red-500;flex}@hover@md",
+        "segments": [
+          {
+            "text": "{",
+            "role": "group"
+          },
+          {
+            "text": "p",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "4",
+            "role": "value"
+          },
+          {
+            "text": ";",
+            "role": "group"
+          },
+          {
+            "text": "text-color",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "red-500",
+            "role": "value"
+          },
+          {
+            "text": ";",
+            "role": "group"
+          },
+          {
+            "text": "flex",
+            "role": "bare"
+          },
+          {
+            "text": "}",
+            "role": "group"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "hover",
+            "role": "condition"
+          },
+          {
+            "text": "@",
+            "role": "separator"
+          },
+          {
+            "text": "md",
+            "role": "condition"
+          }
+        ]
+      }
+    ]
+  }
+]
