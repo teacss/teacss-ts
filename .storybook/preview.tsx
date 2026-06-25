@@ -33,8 +33,9 @@ const preview: Preview = {
       panelPosition: "right",
       storySort: {
         order: [
+          "colors",
           "bases",
-          ["colors", "preflights"],
+          ["preflights"],
           "rules",
           [
             "variable",
