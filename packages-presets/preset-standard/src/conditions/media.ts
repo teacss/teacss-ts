@@ -16,7 +16,7 @@
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 
 /** Static media-feature names → their at-rule parent. */
-const MEDIA_FEATURES: Record<string, string> = {
+export const MEDIA_FEATURES: Record<string, string> = {
   "motion-reduce": "@media (prefers-reduced-motion: reduce)",
   "motion-safe": "@media (prefers-reduced-motion: no-preference)",
   "contrast-more": "@media (prefers-contrast: more)",
@@ -49,7 +49,7 @@ const MEDIA_FEATURES: Record<string, string> = {
 };
 
 /** Direction conditions → ancestor `[dir=…]` prefix. */
-const DIRECTIONS: Record<string, string> = {
+export const DIRECTIONS: Record<string, string> = {
   rtl: '[dir="rtl"] ',
   ltr: '[dir="ltr"] ',
 };
