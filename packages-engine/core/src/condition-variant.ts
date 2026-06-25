@@ -58,22 +58,16 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
       // The declaration to hand to rule matching: body + optional important `!`.
       const declaration = `${parsed.body}${parsed.important ? "!" : ""}`;
 
-      const prefix = resolved
-        .map((r) => r.prefix)
-        .filter(Boolean)
-        .join("");
-      const suffix = resolved
-        .map((r) => r.suffix)
-        .filter(Boolean)
-        .join("");
-      const combinator = resolved
-        .map((r) => r.combinator)
-        .filter(Boolean)
-        .join("");
-      const pseudoElement = resolved
-        .map((r) => r.pseudoElement)
-        .filter(Boolean)
-        .join("");
+      // Concatenate one role's contributions across all resolved conditions (source order).
+      const join = (role: "prefix" | "suffix" | "combinator" | "pseudoElement") =>
+        resolved
+          .map((r) => r[role])
+          .filter(Boolean)
+          .join("");
+      const prefix = join("prefix");
+      const suffix = join("suffix");
+      const combinator = join("combinator");
+      const pseudoElement = join("pseudoElement");
       // All at-rule parents (media / supports / container / starting-style), joined
       // with the generator's ` $$ ` separator so multiple wrap as nested at-rules
       // (`@os-dark@md` → `@media(…dark){@media(…48rem){…}}`), not just the first.
