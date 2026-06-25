@@ -3,7 +3,7 @@ import { ColorsPalette } from "./ColorsPalette";
 
 // Standalone top-level group (not a rules page): the named-palette reference.
 const meta = {
-  title: "colors",
+  title: "bases/palette",
 } satisfies Meta;
 
 export default meta;

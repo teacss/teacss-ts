@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { colors } from "../../packages-presets/preset-standard/src/themes/colors";
 import { modes } from "../../packages-presets/preset-standard/src/themes/modes";
 
 // A Radix-style color reference (radix-ui.com/colors): every named family as a
-// 12-step row, rendered from the palette source so light and dark show side by
-// side. Steps are the semantic numbers (v00.32): the column header spells out
-// what each band is for. Click a swatch to copy its `bg-color:<family>-<step>`.
+// 12-step row, rendered from the palette source. Light/dark follows the Storybook
+// toolbar theme toggle (addon-themes). Steps are the semantic numbers (v00.32):
+// the column header spells out each band. Click a swatch to copy its `bg-color:<family>-<step>`.
 
 const STEPS = ["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"] as const;
 
@@ -38,6 +38,21 @@ const copy = (text: string) => () => {
     navigator.clipboard?.writeText(text);
   } catch {}
 };
+
+// Follow the Storybook theme toggle (@storybook/addon-themes `withThemeByClassName`,
+// which sets `class="dark"` / `"light"` on <html>). Reactive via a class observer.
+function useDarkTheme(): boolean {
+  const [dark, setDark] = useState(() => typeof document !== "undefined" && document.documentElement.classList.contains("dark"));
+  useEffect(() => {
+    const el = document.documentElement;
+    const update = () => setDark(el.classList.contains("dark"));
+    update();
+    const obs = new MutationObserver(update);
+    obs.observe(el, { attributes: true, attributeFilter: ["class"] });
+    return () => obs.disconnect();
+  }, []);
+  return dark;
+}
 
 function Grid({ dark }: { dark: boolean }) {
   const fg = dark ? "#e9e9ea" : "#1a1a1a";
@@ -91,17 +106,19 @@ function Grid({ dark }: { dark: boolean }) {
 }
 
 export function ColorsPalette() {
+  // Light/dark follows the Storybook toolbar theme toggle (addon-themes).
+  const dark = useDarkTheme();
   return (
-    <section style={{ display: "grid", gap: 20, fontFamily: sans, color: "var(--color-foreground, #18181b)", maxWidth: 980 }}>
+    <section style={{ display: "grid", gap: 18, fontFamily: sans, color: dark ? "#e9e9ea" : "#18181b", maxWidth: 980, background: dark ? "#0a0a0b" : "#fcfcfc", padding: 22, borderRadius: 14, border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)"}` }}>
       <header style={{ display: "grid", gap: 6 }}>
         <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>Colors</h2>
         <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "color-mix(in oklab, currentColor 55%, transparent)", maxWidth: "64ch" }}>
           The named palette (Radix UI ramps, OKLCH). Each family is a 12-step scale whose number encodes its role — <code style={{ fontFamily: mono }}>100/150</code> backgrounds, <code style={{ fontFamily: mono }}>200/300/400</code> interactive, <code style={{ fontFamily: mono }}>500/600/700</code> borders,{" "}
-          <code style={{ fontFamily: mono }}>800/850</code> solid, <code style={{ fontFamily: mono }}>900/950</code> text. Use via <code style={{ fontFamily: mono }}>bg-color:red-500</code> / <code style={{ fontFamily: mono }}>text-color:slate-950</code>. Click a swatch to copy its class.
+          <code style={{ fontFamily: mono }}>800/850</code> solid, <code style={{ fontFamily: mono }}>900/950</code> text. Use via <code style={{ fontFamily: mono }}>bg-color:red-500</code> / <code style={{ fontFamily: mono }}>text-color:slate-950</code>. Click a swatch to copy its class. Toggle the toolbar theme to
+          switch light / dark.
         </p>
       </header>
-      <Grid dark={false} />
-      <Grid dark />
+      <Grid dark={dark} />
     </section>
   );
 }
