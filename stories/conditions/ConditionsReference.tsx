@@ -2,7 +2,6 @@ import type { CSSProperties, ReactNode } from "react";
 // Import the vocab maps from their individual files (not the conditions index) —
 // the index re-exports resolvers that pull in core runtime (node:crypto via hash),
 // which can't bundle for the browser. These files carry only type-only core imports.
-import { SUPPORTS_FEATURES } from "../../packages-presets/preset-standard/src/conditions/at-rule";
 import { DEFAULT_BREAKPOINTS } from "../../packages-presets/preset-standard/src/conditions/breakpoint";
 import { DEFAULT_CONTAINERS } from "../../packages-presets/preset-standard/src/conditions/container";
 import { DIRECTIONS, MEDIA_FEATURES } from "../../packages-presets/preset-standard/src/conditions/media";
@@ -45,11 +44,6 @@ const directionRows = entriesToRows(
   DIRECTIONS,
   (k) => `@${k}`,
   (v) => `${v.trim()} &`,
-);
-const supportsRows = entriesToRows(
-  SUPPORTS_FEATURES,
-  (k) => `@${k}`,
-  (v) => `@supports ${v}`,
 );
 const mediaRows: Row[] = [
   { token: "@dark", out: ".dark &  /  @media (prefers-color-scheme: dark)", note: "follows modeTrigger (class / media)" },
@@ -108,7 +102,11 @@ const selectorRows: Row[] = [
   { token: "@_*", out: "& *", note: "all descendants" },
   { token: "@[.parent_&]", out: ".parent &", note: "arbitrary selector (& implicit at front)" },
 ];
-const atRuleRows: Row[] = [...supportsRows, { token: "@media(min-width:600px)", out: "@media (min-width:600px)", note: "arbitrary at-rule" }, { token: "@supports(display:grid)", out: "@supports (display:grid)" }, { token: "@container(min-width:30rem)", out: "@container (min-width:30rem)" }];
+const atRuleRows: Row[] = [
+  { token: "@media(min-width:600px)", out: "@media (min-width:600px)", note: "query passed through verbatim" },
+  { token: "@supports(display:grid)", out: "@supports (display:grid)" },
+  { token: "@container(min-width:30rem)", out: "@container (min-width:30rem)" },
+];
 
 const SECTIONS: { title: string; intro: string; rows: Row[] }[] = [
   { title: "Pseudo-classes", intro: "Interaction / form / structural state on the element itself.", rows: pseudoRows },
