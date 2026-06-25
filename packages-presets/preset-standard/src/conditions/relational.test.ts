@@ -117,11 +117,8 @@ describe("#06 media features — v00.33 common additions", () => {
   });
 });
 
-describe("#10 bare @supports feature (v00.33)", () => {
-  test("@grid -> @supports (display: grid)", () => {
-    expect(build("x@grid", ".x").parents).toEqual(["@supports (display: grid)"]);
-  });
-  test("functional @supports(...) still works alongside the bare shortcut", () => {
+describe("#10 functional @supports / @media / @container", () => {
+  test("@supports(...) passes the query through verbatim", () => {
     expect(build("x@supports(display:flex)", ".x").parents).toEqual(["@supports (display:flex)"]);
   });
 });
@@ -131,9 +128,8 @@ describe("#07 NOT negates at-rule parents (v00.34, Tailwind not-* parity)", () =
     expect(build("x@!forced-colors", ".x").parents).toEqual(["@media not (forced-colors: active)"]);
     expect(build("x@!motion-reduce", ".x").parents).toEqual(["@media not (prefers-reduced-motion: reduce)"]);
   });
-  test("@!supports(...) / @!grid -> @supports not (…)", () => {
+  test("@!supports(...) -> @supports not (…)", () => {
     expect(build("x@!supports(display:grid)", ".x").parents).toEqual(["@supports not (display:grid)"]);
-    expect(build("x@!grid", ".x").parents).toEqual(["@supports not (display: grid)"]);
   });
   test("compound query is wrapped so `not` binds the whole condition", () => {
     expect(build("x@!touch", ".x").parents).toEqual(["@media not ((hover: none) and (pointer: coarse))"]);

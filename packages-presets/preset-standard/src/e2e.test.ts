@@ -76,11 +76,11 @@ describe("v0 — @ condition axis", () => {
   test("two media parents nest: p:4@os-dark@md", async () => {
     expect(await css("p:4@os-dark@md")).toBe("@media (prefers-color-scheme: dark){@media (min-width: 48rem){.p\\:4\\@os-dark\\@md{padding:calc(var(--spacing) * 4);}}}");
   });
-  test("media + supports parents nest: p:4@md@grid", async () => {
-    expect(await css("p:4@md@grid")).toBe("@media (min-width: 48rem){@supports (display: grid){.p\\:4\\@md\\@grid{padding:calc(var(--spacing) * 4);}}}");
+  test("media + supports parents nest: p:4@md@supports(display:grid)", async () => {
+    expect(await css("p:4@md@supports(display:grid)")).toBe("@media (min-width: 48rem){@supports (display:grid){.p\\:4\\@md\\@supports\\(display\\:grid\\){padding:calc(var(--spacing) * 4);}}}");
   });
-  test("at-rule parents + pseudo suffix compose: p:4@grid@md@hover", async () => {
-    expect(await css("p:4@grid@md@hover")).toBe("@supports (display: grid){@media (min-width: 48rem){.p\\:4\\@grid\\@md\\@hover:hover{padding:calc(var(--spacing) * 4);}}}");
+  test("at-rule parents + pseudo suffix compose: p:4@supports(display:grid)@md@hover", async () => {
+    expect(await css("p:4@supports(display:grid)@md@hover")).toBe("@supports (display:grid){@media (min-width: 48rem){.p\\:4\\@supports\\(display\\:grid\\)\\@md\\@hover:hover{padding:calc(var(--spacing) * 4);}}}");
   });
 });
 
