@@ -98,10 +98,12 @@ export interface ResolvedCondition {
   parent?: string;
 }
 
-/** Context handed to resolver hooks (kept minimal for now; theme/generator can be added later). */
+/** Context handed to resolver hooks. */
 export interface ConditionResolveContext {
   /** The full parsed condition list, for hooks that need siblings (e.g. named container). */
   conditions: ParsedCondition[];
+  /** The resolved theme, for hooks whose vocabulary is theme-driven (e.g. breakpoints). */
+  theme?: object;
 }
 
 /**
@@ -149,8 +151,8 @@ export interface ResolveConditionsResult {
  *
  * Enforces "at most one pseudo-element per token" (v00 §Structure Rules 3).
  */
-export function resolveConditions(conditions: ParsedCondition[], resolvers: ConditionResolver[] = []): ResolveConditionsResult {
-  const ctx: ConditionResolveContext = { conditions };
+export function resolveConditions(conditions: ParsedCondition[], resolvers: ConditionResolver[] = [], theme?: object): ResolveConditionsResult {
+  const ctx: ConditionResolveContext = { conditions, theme };
   const resolved: ResolvedCondition[] = [];
   const unresolved: ParsedCondition[] = [];
 

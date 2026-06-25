@@ -27,7 +27,7 @@ describe("@ condition axis — live generator integration", () => {
   assertRule("text-color:red-500@>li", ".text-color\\:red-500\\@\\>li > li{color:var(--color-red-500);}");
 
   // breakpoint at-rule (#08)
-  assertRule("text-color:red-500@md", "@media (min-width: 48rem){.text-color\\:red-500\\@md{color:var(--color-red-500);}}");
+  assertRule("text-color:red-500@md", "@media (min-width: 1024px){.text-color\\:red-500\\@md{color:var(--color-red-500);}}");
 
   // container query (#11)
   assertRule("text-color:red-500@container-sm", "@container (min-width: 24rem){.text-color\\:red-500\\@container-sm{color:var(--color-red-500);}}");

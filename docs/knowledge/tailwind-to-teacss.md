@@ -243,7 +243,7 @@ Tailwind 前缀 `xxx:` → TeaCSS **后缀 `@xxx`**;多个**重复 `@`**(恒 AND
 | `motion-reduce:` `motion-safe:` `contrast-more:` `forced-colors:` `inverted-colors:` | `@motion-reduce` `@motion-safe` `@contrast-more` `@forced-colors` `@inverted-colors` |
 | `pointer-coarse:` `pointer-fine:` `any-pointer-*:` | `@pointer-coarse` `@pointer-fine` `@any-pointer-*` |
 | `portrait:` `landscape:` `print:` `noscript:` `starting:` | `@portrait` `@landscape` `@print` `@noscript` `@starting` |
-| `sm:` `md:` `lg:` `xl:` `2xl:` | `@sm` `@md` `@lg` `@xl` `@2xl` |
+| `sm:` `md:` `lg:` `xl:` `2xl:` | `@xs` `@sm` `@md` `@lg` `@xl`(断点名/值来自 `theme.breakpoint`,非 Tailwind 同值) |
 | `max-sm:` `max-md:` | `@max-sm` `@max-md` |
 | `min-[600px]:` `max-[960px]:` | `@min-[600px]` `@max-[960px]` |
 | `@sm:`(容器) `@max-md:` `@md/name:` | `@container-sm` `@container-max-md` `@container-sm/name` |

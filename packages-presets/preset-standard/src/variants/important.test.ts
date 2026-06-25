@@ -21,7 +21,7 @@ describe("!important suffix (v00 §结构规则 2)", () => {
   });
 
   test("with a breakpoint: p:4!@md → !important inside the media query", async () => {
-    expect(await css("p:4!@md")).toBe("@media (min-width: 48rem){.p\\:4\\!\\@md{padding:calc(var(--spacing) * 4) !important;}}");
+    expect(await css("p:4!@md")).toBe("@media (min-width: 1024px){.p\\:4\\!\\@md{padding:calc(var(--spacing) * 4) !important;}}");
   });
 
   test("without `!`, output is unchanged (no regression)", async () => {

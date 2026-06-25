@@ -135,7 +135,7 @@ describe("#07 NOT negates at-rule parents (v00.34, Tailwind not-* parity)", () =
     expect(build("x@!touch", ".x").parents).toEqual(["@media not ((hover: none) and (pointer: coarse))"]);
   });
   test("breakpoint negates too: @!md -> @media not (min-width)", () => {
-    expect(build("x@!md", ".x").parents).toEqual(["@media not (min-width: 48rem)"]);
+    expect(build("x@!md", ".x").parents).toEqual(["@media not (min-width: 1024px)"]);
   });
   test("@!starting (no query) passes through unchanged", () => {
     expect(build("x@!starting", ".x").parents).toEqual(["@starting-style"]);

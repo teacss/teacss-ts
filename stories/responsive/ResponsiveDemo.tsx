@@ -48,7 +48,7 @@ export function ResponsiveDemo(): ReactNode {
       <header style={{ display: "grid", gap: 6 }}>
         <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Responsive design</h2>
         <p style={{ margin: 0, fontSize: 13.5, color: muted, lineHeight: 1.6, maxWidth: "68ch" }}>
-          TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> <Chip>@2xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code style={{ fontFamily: mono }}>@</code>{" "}
+          TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@xs</Chip> <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code style={{ fontFamily: mono }}>@</code>{" "}
           condition axis: <Chip>square:16 square:32@md</Chip>. Resize the window to watch the demos change.
         </p>
       </header>
@@ -58,9 +58,7 @@ export function ResponsiveDemo(): ReactNode {
           {Object.entries(DEFAULT_BREAKPOINTS).map(([k, v]) => (
             <div key={k} style={{ display: "contents" }}>
               <span style={{ color: accent }}>@{k}</span>
-              <span style={{ color: muted }}>
-                {v} / {Number.parseFloat(v) * 16}px
-              </span>
+              <span style={{ color: muted }}>{v}</span>
               <span style={{ color: muted }}>@media (min-width: {v})</span>
             </div>
           ))}
@@ -68,8 +66,11 @@ export function ResponsiveDemo(): ReactNode {
         {/* Live "current breakpoint": exactly one pill is shown via display toggles. */}
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 4 }}>
           <span style={{ fontSize: 13, color: muted }}>Active now:</span>
-          <span className="display:inline-block display:none@sm" style={pill}>
-            base &lt; sm
+          <span className="display:inline-block display:none@xs" style={pill}>
+            base &lt; xs
+          </span>
+          <span className="display:none display:inline-block@xs display:none@sm" style={pill}>
+            @xs
           </span>
           <span className="display:none display:inline-block@sm display:none@md" style={pill}>
             @sm
@@ -80,11 +81,8 @@ export function ResponsiveDemo(): ReactNode {
           <span className="display:none display:inline-block@lg display:none@xl" style={pill}>
             @lg
           </span>
-          <span className="display:none display:inline-block@xl display:none@2xl" style={pill}>
+          <span className="display:none display:inline-block@xl" style={pill}>
             @xl
-          </span>
-          <span className="display:none display:inline-block@2xl" style={pill}>
-            @2xl
           </span>
         </div>
       </Section>
@@ -137,13 +135,15 @@ export function ResponsiveDemo(): ReactNode {
         </Example>
       </Section>
 
-      <Section title="Customizing breakpoints" intro="Breakpoints come from theme.breakpoint — override or extend in your config; the @sm…@2xl names follow it.">
+      <Section title="Customizing breakpoints" intro="Breakpoints come from theme.breakpoint — override or extend in your config and every @name (incl. your own) follows it live.">
         <pre style={{ margin: 0, fontFamily: mono, fontSize: 12.5, background: chipBg, padding: 14, borderRadius: 8, overflowX: "auto", lineHeight: 1.6 }}>
           {`defineConfig({
   theme: {
-    breakpoint: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
+    // the default scale — override values or add your own names
+    breakpoint: { xs: '520px', sm: '768px', md: '1024px', lg: '1280px', xl: '1640px' },
   },
-})`}
+})
+// then: bg-color:red-500@xs   class:w-full@tablet  …`}
         </pre>
       </Section>
 

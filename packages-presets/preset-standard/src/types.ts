@@ -13,8 +13,6 @@ export interface ThemeAnimation {
 }
 
 export interface Theme {
-  aria?: Record<string, string>;
-  data?: Record<string, string>;
   /** Named color palette; each color is a 12-step scale `100…950` (#13, v00.32). */
   colors?: ColorPalette;
   breakpoint?: Record<string, string>;
