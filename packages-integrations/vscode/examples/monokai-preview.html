@@ -16,43 +16,43 @@
 
   Regenerate:  bun run /tmp/gen-preview.mjs   (script kept under /tmp)
 
-  TeaCSS palette (dark) — two families, distinct from Monokai Pro's warm code.
+  TeaCSS palette (dark) — two families, color-blind tuned, distinct from Monokai Pro's warm code.
   Content · cool jewels + bare value:
-    property    #7eb3ff  cornflower   value      #b89dff  violet
-    bare value  #cf9bf0  magenta-violet (value's sibling)   cond body  #42cccf  teal
+    property    #afcef6  cornflower   value      #9d7ed6  violet
+    bare value  #be87c8  magenta-violet (value's sibling)   cond body  #67c7c9  teal
   Syntax:
-    separator   #ff84b0  rose  (':' '@' and selector symbols '. # > _ + ~')
-    marker      #efb24e  amber ('!' important/negation, '$' variable)
-    [] brackets #cbb892  warm sand ('[ ] _')      {} group   #94a2c2  cool slate ('{ } ;')
+    separator   #f390b3  rose  (':' and '@')          marker     #dfae5e  amber ('!' important/negation)
+    combinator  #bdbdc2  gray  ('. # > _ + ~')        variable   #9a93b8  violet-gray ('$')
+    [] brackets #c5b698  warm sand ('[ ] _')      {} group   #a1a1a7  neutral slate ('{ } ;')
 -->
 <!doctype html>
 <html lang="en">
   <body>
     <!-- ── token-kind color check (one example per highlight category) ── -->
-    <!-- property #7eb3ff · operator ':' #ff84b0 · number/value #b89dff -->
+    <!-- property #afcef6 · operator ':' #f390b3 · number/value #9d7ed6 -->
       <div class="p:4 m:2 bg-color:red-500 text-color:blue-600"></div>
-    <!-- bare keyword (bare value) => class #cf9bf0 magenta-violet (value's sibling) -->
+    <!-- bare keyword (bare value) => class #be87c8 magenta-violet (value's sibling) -->
       <div class="flex block truncate italic"></div>
-    <!-- named value => keyword #b89dff -->
+    <!-- named value => keyword #9d7ed6 -->
       <div class="text-align:center font-weight:bold position:absolute"></div>
-    <!-- color value => enumMember #b89dff -->
+    <!-- color value => enumMember #9d7ed6 -->
       <div class="bg-color:red-500 text-color:#fff border-color:red bg-color:red-500/50"></div>
-    <!-- arbitrary value: brackets + inner '_' => operator.bracket #cbb892 warm sand; content => string #b89dff -->
+    <!-- arbitrary value: brackets + inner '_' => operator.bracket #c5b698 warm sand; content => string #9d7ed6 -->
       <div class="m:[10px] m:[1rem_2rem] border:[1px_solid_red]"></div>
-    <!-- important '!' => operator.important #efb24e -->
+    <!-- important '!' => operator.important #dfae5e -->
       <div class="bg-color:red-500! p:4! text-color:blue-600!"></div>
-    <!-- '$' variable sigil => operator.variable #efb24e (same amber as '!'); name keeps its color -->
+    <!-- '$' variable sigil => operator.variable #9a93b8 (calm violet-gray, not amber); name keeps its color -->
       <div class="m:$gap text-color:$brand $size:2.5rem $x:$y"></div>
-    <!-- conditions: '@' marker and selector symbols '. # > _ + ~' rose #ff84b0; negation '!' amber #efb24e; body teal -->
-    <!-- pseudo-class body => keyword.pseudoClass #42cccf ('!' negation is amber) -->
+    <!-- conditions: ':'/'@' rose #f390b3; selector symbols '. # > _ + ~' gray #bdbdc2; negation '!' amber #dfae5e; body teal -->
+    <!-- pseudo-class body => keyword.pseudoClass #67c7c9 ('!' negation is amber) -->
       <div class="text-color:red-500@hover bg-color:red-500@focus text-color:red-500@!disabled text-color:red-500@dark"></div>
-    <!-- breakpoint body => keyword.query #42cccf teal (same as other condition bodies) -->
+    <!-- breakpoint body => keyword.query #67c7c9 teal (same as other condition bodies) -->
       <div class="p:4@xs p:4@sm p:4@md p:4@lg p:4@xl"></div>
     <!-- selector symbol rose (like @) + body teal; pseudo-element kept whole -->
       <div class="text-color:red-500@::before text-color:red-500@>li text-color:red-500@.active text-color:red-500@#main text-color:red-500@+div text-color:red-500@~p"></div>
     <!-- full chain -->
       <div class="bg-color:red-500!@hover@md text-color:blue-600@>li@lg"></div>
-    <!-- variant group: '{ } ;' => operator.group #94a2c2 cool slate; inner declarations keep their colors -->
+    <!-- variant group: '{ } ;' => operator.group #a1a1a7 neutral slate; inner declarations keep their colors -->
       <div class="{p:4;text-color:red-500;flex}@hover {m:$gap;bg-color:red-500!}@md"></div>
 
     <!-- ════════════ every property, once (performance corpus) ════════════ -->
