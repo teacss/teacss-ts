@@ -4,7 +4,7 @@ import { SyntaxReference } from "./SyntaxReference";
 // Standalone reference (under bases/): the editor token-highlighting design,
 // every token kind colored by the real language-service tokenizer.
 const meta = {
-  title: "bases/Syntax",
+  title: "bases/syntax",
 } satisfies Meta;
 
 export default meta;
