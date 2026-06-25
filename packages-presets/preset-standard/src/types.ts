@@ -20,17 +20,17 @@ export interface Theme {
   spacing?: Record<string, string>;
   radius?: Record<string, string>;
   animation?: ThemeAnimation;
-  /** Typography scales (#15) — hyphenated keys so vars read as `--font-weight-5x`, etc. */
-  "font-family"?: Record<string, string>;
-  "font-weight"?: Record<string, string>;
-  "font-size"?: Record<string, string>;
-  "line-height"?: Record<string, string>;
-  "letter-spacing"?: Record<string, string>;
-  "word-spacing"?: Record<string, string>;
+  /** Typography scales (#15) — camelCase keys; emitted vars kebab-case (`fontWeight` → `--font-weight-5x`). */
+  fontFamily?: Record<string, string>;
+  fontWeight?: Record<string, string>;
+  fontSize?: Record<string, string>;
+  lineHeight?: Record<string, string>;
+  letterSpacing?: Record<string, string>;
+  wordSpacing?: Record<string, string>;
   /** Shadow scales (#15): each entry is a list of shadow layers, emitted as `--shadow-*` / `--inset-shadow-*` / `--text-shadow-*` vars. */
   shadow?: Record<string, string[]>;
-  "inset-shadow"?: Record<string, string[]>;
-  "text-shadow"?: Record<string, string[]>;
+  insetShadow?: Record<string, string[]>;
+  textShadow?: Record<string, string[]>;
   /** Filter scales (#15). */
   blur?: Record<string, string>;
   dropShadow?: Record<string, string[]>;
