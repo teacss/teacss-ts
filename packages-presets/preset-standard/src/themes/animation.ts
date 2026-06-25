@@ -163,7 +163,7 @@ export const animation = {
     "zoom-out-right": { "transform-origin": "right center" },
     "zoom-out-up": { "transform-origin": "center bottom" },
   },
-  counts: {
+  iterations: {
     spin: "infinite",
     ping: "infinite",
     pulse: "infinite",
