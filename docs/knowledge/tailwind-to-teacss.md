@@ -6,7 +6,7 @@
 
 - **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**值-only 关键字**(`flex`/`block`/`italic`)两边同名。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
-- **颜色**:Tailwind 色阶 `50–950` → TeaCSS **`01–12`**(非 1:1;`500 ≈ 06`、`950 ≈ 12`)。`bg-red-500` → `bg-color:red-500`。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
+- **颜色**:TeaCSS 用 Radix 12 档,语义编号 **`100…950`**(含半档 `150`/`850`)。号段与 Tailwind 的 `50–950` 大致对齐,常见值同号直译:`bg-red-500` → `bg-color:red-500`。但底层是 Radix ramp(不是 Tailwind 同一条曲线,且无 `50`、多 `150`/`850`),颜色值会有差异。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
 - **负值**:`-mt-4` → `mt:-4`。
 - **important**:`!p-4` / `p-4!` → `p:4!`。
@@ -267,7 +267,7 @@ TeaCSS:    rotate:90@_svg@group-hover          # selector-first:目标 @_svg 在
 
 ## 说明
 
-- 颜色色阶 `50–950 → 01–12` 非线性 1:1,需在 preset 的调色板里给出对应值。
+- 颜色色阶:TeaCSS `100…950`(Radix 12 档,含半档 `150`/`850`)号段与 Tailwind `50–950` 相近但非同一 ramp,迁移时按号段对应,色值以 preset 调色板为准。
 - 凡 Tailwind 用"自定义属性协调"的族(渐变 `from/via/to`、`ring`、`shadow` 叠加、`filter`/`backdrop`、`transform`),TeaCSS 都靠 **rule** 实现(token 写法已给出),输出多声明 / 协调变量;语法层无障碍。
 - 别名(`p`/`bg`/`c`/`r`/`text`/`font`…)与是否启用 scale、`/` 是否解析分数,均由 preset 的 rule 决定;本表用常用约定。
 - 完整语法规则见 `../proposals/v00-teacss.md`。
