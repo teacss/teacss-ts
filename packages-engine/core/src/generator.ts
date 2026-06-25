@@ -55,6 +55,25 @@ export const symbols: ControlSymbols = {
 
 type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
 
+/**
+ * Numeric sort key for a width media query, so at-rule blocks cascade mobile-first
+ * regardless of unit/digit count: `min-width` ascending (larger overrides), `max-width`
+ * descending (smaller, more specific, last). `rem`/`em` normalized to px-equivalent.
+ * Returns `null` for anything that isn't a width media query, so non-media parents
+ * keep their existing (lexicographic) ordering.
+ */
+function mediaWidthSortKey(parent: string): number | null {
+  const min = parent.match(/\(min-width:\s*([\d.]+)(px|rem|em)?\s*\)/);
+  if (min) return mediaLengthToPx(min[1], min[2]);
+  const max = parent.match(/\(max-width:\s*([\d.]+)(px|rem|em)?\s*\)/);
+  if (max) return -mediaLengthToPx(max[1], max[2]);
+  return null;
+}
+function mediaLengthToPx(value: string, unit?: string): number {
+  const n = Number.parseFloat(value);
+  return unit === "rem" || unit === "em" ? n * 16 : n;
+}
+
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
   public readonly events = createNanoEvents<{
@@ -285,7 +304,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (layerCache[layer]) return layerCache[layer];
 
       let css = Array.from(sheet)
-        .sort((a, b) => (this.parentOrders.get(a[0]) ?? 0) - (this.parentOrders.get(b[0]) ?? 0) || a[0]?.localeCompare(b[0] || "") || 0)
+        .sort((a, b) => {
+          const explicit = (this.parentOrders.get(a[0]) ?? 0) - (this.parentOrders.get(b[0]) ?? 0);
+          if (explicit) return explicit;
+          // Width media queries cascade numerically (min asc / max desc); others stay lexicographic.
+          const ka = mediaWidthSortKey(a[0] || "");
+          const kb = mediaWidthSortKey(b[0] || "");
+          if (ka != null && kb != null && ka !== kb) return ka - kb;
+          return a[0]?.localeCompare(b[0] || "") || 0;
+        })
         .map(([parent, items]) => {
           const size = items.length;
           const sorted: PreparedRule[] = items

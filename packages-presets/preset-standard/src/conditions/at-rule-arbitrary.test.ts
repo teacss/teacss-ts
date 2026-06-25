@@ -2,24 +2,24 @@ import { describe, expect, test } from "bun:test";
 import { buildConditionSelector, parseClassToken, parseConditions, resolveConditions } from "@teacss/core";
 import { conditionResolvers } from "./index";
 
-function build(token: string, subject: string, options = {}) {
+function build(token: string, subject: string, theme?: object) {
   const parsed = parseClassToken(token);
-  const { resolved, unresolved } = resolveConditions(parseConditions(parsed.conditions), conditionResolvers(options));
+  const { resolved, unresolved } = resolveConditions(parseConditions(parsed.conditions), conditionResolvers(), theme);
   const built = buildConditionSelector(subject, resolved);
   return { ...built, unresolved };
 }
 
-describe("#08 breakpoints", () => {
-  test("flex@md -> @media (min-width: 48rem)", () => {
-    expect(build("flex@md", ".flex").parents).toEqual(["@media (min-width: 48rem)"]);
+describe("#08 breakpoints (theme.breakpoint: sm 768px · md 1024px · lg 1280px · xl 1640px · xs 520px)", () => {
+  test("flex@md -> @media (min-width: 1024px)", () => {
+    expect(build("flex@md", ".flex").parents).toEqual(["@media (min-width: 1024px)"]);
   });
 
-  test("hidden@max-sm -> @media (max-width: 40rem)", () => {
-    expect(build("hidden@max-sm", ".hidden").parents).toEqual(["@media (max-width: 40rem)"]);
+  test("hidden@max-sm -> @media (max-width: 768px)", () => {
+    expect(build("hidden@max-sm", ".hidden").parents).toEqual(["@media (max-width: 768px)"]);
   });
 
   test("range block@sm@max-lg -> two AND parents", () => {
-    expect(build("block@sm@max-lg", ".block").parents).toEqual(["@media (min-width: 40rem)", "@media (max-width: 64rem)"]);
+    expect(build("block@sm@max-lg", ".block").parents).toEqual(["@media (min-width: 768px)", "@media (max-width: 1280px)"]);
   });
 
   test("arbitrary @min-[600px] / @max-[600px]", () => {
@@ -27,14 +27,16 @@ describe("#08 breakpoints", () => {
     expect(build("w:full@max-[600px]", ".w\\:full").parents).toEqual(["@media (max-width: 600px)"]);
   });
 
-  test("breakpoint values come from theme (override)", () => {
-    expect(build("x@md", ".x", { breakpoints: { md: "50em" } }).parents).toEqual(["@media (min-width: 50em)"]);
+  test("breakpoint values come from theme.breakpoint (override flows via resolve context)", () => {
+    expect(build("x@md", ".x", { breakpoint: { md: "50em" } }).parents).toEqual(["@media (min-width: 50em)"]);
+    // a custom name works too
+    expect(build("x@tablet", ".x", { breakpoint: { tablet: "55rem" } }).parents).toEqual(["@media (min-width: 55rem)"]);
   });
 
   test("at-rule sits outside the selector (subject unchanged)", () => {
     const { selector, parents } = build("flex@md", ".flex");
     expect(selector).toBe(".flex");
-    expect(parents).toEqual(["@media (min-width: 48rem)"]);
+    expect(parents).toEqual(["@media (min-width: 1024px)"]);
   });
 });
 
@@ -56,7 +58,7 @@ describe("#11 container queries", () => {
   });
 
   test("bare @sm is still the viewport, not a container", () => {
-    expect(build("x@sm", ".x").parents).toEqual(["@media (min-width: 40rem)"]);
+    expect(build("x@sm", ".x").parents).toEqual(["@media (min-width: 768px)"]);
   });
 });
 

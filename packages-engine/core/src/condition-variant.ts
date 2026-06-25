@@ -45,13 +45,14 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
 
   return {
     name,
-    match(matcher) {
+    match(matcher, context) {
       // Fast path: no depth-0 `@` → not our concern.
       const parsed = parseClassToken(matcher);
       if (parsed.conditions.length === 0) return;
 
       const conditions = parseConditions(parsed.conditions);
-      const { resolved, unresolved } = resolveConditions(conditions, resolvers);
+      // Thread the (merged) theme through so theme-driven resolvers (breakpoints) can read it.
+      const { resolved, unresolved } = resolveConditions(conditions, resolvers, context?.theme);
       // If any condition is unrecognized, don't claim the token.
       if (unresolved.length > 0 || resolved.length === 0) return;
 

@@ -113,7 +113,7 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 - **多个 `@` 恒为 AND**;**不提供 OR** —— "或"的语义请拆成多个 token。
 - **书写顺序遵循 selector-first**:① 先写目标/元素选择器(`@>li` `@_svg` `@.cls` `@[…]` `@::after`)→ ② 再写状态/关系(`@hover` `@checked` `@group-hover`)→ ③ 最后写媒体/环境(`@md` `@dark` `@supports(…)` `@container-*`)。例如 `rotate:90@_svg@group-hover@md`。这个顺序约等于 CSS 嵌套(**选择器在里、at-rule 在外**),读作"改谁 → 何种状态 → 何种环境"。
 - **被样式化的永远是选择器最右端**:`@>li` 落在 li 上,`@hover` / `@.is-dragging` 落在自己身上。要表达"目标自身的状态",把状态写进同一段:`@>li:hover` 是 li 自己 hover,而 `@>li@hover` 则是"我 hover 时的子 li"。跨元素(父态驱动子)用 `@group-*` / `@peer-*`。
-- **断点是 mobile-first**:`@sm`…`@2xl` 是 min-width(≥),`@max-sm`…`@max-2xl` 是 max-width(<),区间叠两条(`@sm@max-lg`),任意值用 `@min-[600px]` / `@max-[600px]`。不使用 `<` / `>`。
+- **断点是 mobile-first**:`@xs`…`@xl` 是 min-width(≥),`@max-xs`…`@max-xl` 是 max-width(<),区间叠两条(`@sm@max-lg`),任意值用 `@min-[600px]` / `@max-[600px]`。断点名/值来自 `theme.breakpoint`(可改可加),不使用 `<` / `>`。
 - **容器查询**加 `container-` 前缀:`@container-sm`、`@container-max-sm`、`@container-min-[475px]`、命名 `@container-sm/sidebar`。换言之**裸 `@sm` 指视口,`@container-*` 指容器**。
 - **任意 at-rule**:`@media(...)` / `@supports(...)`,括号内原文照搬,读起来就是 CSS。
 - 每个 token 至多一个伪元素;层级由引擎规范化(媒体类归入 `@media`,选择器拼接)。
@@ -193,7 +193,7 @@ defineConfig({
       slate: { '100': '…', /* … */ '950': '…' },
     },
     spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
-    breakpoints: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
+    breakpoint: { xs: '520px', sm: '768px', md: '1024px', lg: '1280px', xl: '1640px' },  // @sm…@xl 读这里(可加自定义名)
     containers: { sm: '24rem', md: '28rem' },    // 容器独立尺度
     radius: { sm: '…', md: '…' }, font: { sans: '…', mono: '…' }, shadow: { md: '…' },
   },

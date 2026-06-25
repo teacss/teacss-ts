@@ -14,7 +14,7 @@ import type { ConditionResolver } from "@teacss/core";
 import { arbitraryConditionResolver } from "./arbitrary";
 import { atRuleConditionResolver } from "./at-rule";
 import { attributeConditionResolver } from "./attribute";
-import { type BreakpointMap, createBreakpointConditionResolver } from "./breakpoint";
+import { breakpointConditionResolver } from "./breakpoint";
 import { type ContainerMap, createContainerConditionResolver } from "./container";
 import { createMediaConditionResolver, type MediaConditionOptions } from "./media";
 import { withNot } from "./not";
@@ -32,8 +32,6 @@ export * from "./pseudo";
 export * from "./relational";
 
 export interface ConditionResolverOptions extends MediaConditionOptions {
-  /** Viewport breakpoints for `@sm`…`@2xl` / `@max-*` (defaults to the standard scale). */
-  breakpoints?: BreakpointMap;
   /** Container sizes for `@container-*` (defaults to the standard scale). */
   containers?: ContainerMap;
 }
@@ -47,5 +45,5 @@ export interface ConditionResolverOptions extends MediaConditionOptions {
  * suffix-producing conditions.
  */
 export function conditionResolvers(options: ConditionResolverOptions = {}): ConditionResolver[] {
-  return [pseudoConditionResolver, relationalConditionResolver, attributeConditionResolver, createMediaConditionResolver(options), atRuleConditionResolver, createContainerConditionResolver(options.containers), createBreakpointConditionResolver(options.breakpoints), arbitraryConditionResolver].map(withNot);
+  return [pseudoConditionResolver, relationalConditionResolver, attributeConditionResolver, createMediaConditionResolver(options), atRuleConditionResolver, createContainerConditionResolver(options.containers), breakpointConditionResolver, arbitraryConditionResolver].map(withNot);
 }

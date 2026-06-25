@@ -64,7 +64,7 @@ describe("v0 — @ condition axis", () => {
     expect(await css("text-color:red-500@hover")).toBe(".text-color\\:red-500\\@hover:hover{color:var(--color-red-500);}");
   });
   test("breakpoint at-rule: p:4@md", async () => {
-    expect(await css("p:4@md")).toBe("@media (min-width: 48rem){.p\\:4\\@md{padding:calc(var(--spacing) * 4);}}");
+    expect(await css("p:4@md")).toBe("@media (min-width: 1024px){.p\\:4\\@md{padding:calc(var(--spacing) * 4);}}");
   });
   test("relational: text-color:red-500@group-hover", async () => {
     expect(await css("text-color:red-500@group-hover")).toBe(".group:hover .text-color\\:red-500\\@group-hover{color:var(--color-red-500);}");
@@ -74,13 +74,13 @@ describe("v0 — @ condition axis", () => {
   });
   // multiple at-rule parents nest (previously only the first survived)
   test("two media parents nest: p:4@os-dark@md", async () => {
-    expect(await css("p:4@os-dark@md")).toBe("@media (prefers-color-scheme: dark){@media (min-width: 48rem){.p\\:4\\@os-dark\\@md{padding:calc(var(--spacing) * 4);}}}");
+    expect(await css("p:4@os-dark@md")).toBe("@media (prefers-color-scheme: dark){@media (min-width: 1024px){.p\\:4\\@os-dark\\@md{padding:calc(var(--spacing) * 4);}}}");
   });
   test("media + supports parents nest: p:4@md@supports(display:grid)", async () => {
-    expect(await css("p:4@md@supports(display:grid)")).toBe("@media (min-width: 48rem){@supports (display:grid){.p\\:4\\@md\\@supports\\(display\\:grid\\){padding:calc(var(--spacing) * 4);}}}");
+    expect(await css("p:4@md@supports(display:grid)")).toBe("@media (min-width: 1024px){@supports (display:grid){.p\\:4\\@md\\@supports\\(display\\:grid\\){padding:calc(var(--spacing) * 4);}}}");
   });
   test("at-rule parents + pseudo suffix compose: p:4@supports(display:grid)@md@hover", async () => {
-    expect(await css("p:4@supports(display:grid)@md@hover")).toBe("@supports (display:grid){@media (min-width: 48rem){.p\\:4\\@supports\\(display\\:grid\\)\\@md\\@hover:hover{padding:calc(var(--spacing) * 4);}}}");
+    expect(await css("p:4@supports(display:grid)@md@hover")).toBe("@supports (display:grid){@media (min-width: 1024px){.p\\:4\\@supports\\(display\\:grid\\)\\@md\\@hover:hover{padding:calc(var(--spacing) * 4);}}}");
   });
 });
 
