@@ -74,7 +74,10 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
         .map((r) => r.pseudoElement)
         .filter(Boolean)
         .join("");
-      const parent = resolved.map((r) => r.parent).filter(Boolean)[0];
+      // All at-rule parents (media / supports / container / starting-style), joined
+      // with the generator's ` $$ ` separator so multiple wrap as nested at-rules
+      // (`@os-dark@md` → `@media(…dark){@media(…48rem){…}}`), not just the first.
+      const parents = resolved.map((r) => r.parent).filter(Boolean) as string[];
 
       return {
         matcher: declaration,
@@ -84,7 +87,7 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
             prefix: `${prefix}${input.prefix}`,
             selector: `${input.selector}${suffix}${combinator}`,
             pseudo: `${pseudoElement}${input.pseudo}`,
-            parent: parent ?? input.parent,
+            parent: [...parents, input.parent].filter(Boolean).join(" $$ ") || input.parent,
           }),
       };
     },
