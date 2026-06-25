@@ -34,7 +34,7 @@ const preview: Preview = {
       storySort: {
         order: [
           "bases",
-          ["palette", "conditions", "preflights"],
+          ["palette", "conditions", "responsive", "preflights"],
           "rules",
           [
             "variable",

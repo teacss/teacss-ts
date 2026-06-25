@@ -1,0 +1,162 @@
+import type { CSSProperties, ReactNode } from "react";
+import { DEFAULT_BREAKPOINTS } from "../../packages-presets/preset-standard/src/conditions/breakpoint";
+
+// How to do responsive design in TeaCSS (mirrors tailwindcss.com/docs/responsive-design,
+// TeaCSS syntax). The demos use real TeaCSS classes — the PostCSS plugin scans this
+// file and emits their CSS — so they actually respond as you resize the window.
+// `@breakpoint` is just the condition axis: append it to any utility.
+
+const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
+const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+const muted = "color-mix(in oklab, currentColor 56%, transparent)";
+const hairline = "color-mix(in oklab, currentColor 12%, transparent)";
+const chipBg = "color-mix(in oklab, currentColor 7%, transparent)";
+const accent = "#7c3aed";
+
+function Chip({ children }: { children: ReactNode }) {
+  return <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", borderRadius: 5, whiteSpace: "nowrap" }}>{children}</code>;
+}
+
+/** A worked example: a mono class string above the live element it's applied to. */
+function Example({ code, children, note }: { code: ReactNode; children: ReactNode; note?: ReactNode }) {
+  return (
+    <div style={{ display: "grid", gap: 8 }}>
+      <code style={{ fontFamily: mono, fontSize: 12.5, color: accent, background: chipBg, padding: "6px 9px", borderRadius: 6, justifySelf: "start" }}>{code}</code>
+      <div style={{ border: `1px solid ${hairline}`, borderRadius: 10, padding: 16, background: "color-mix(in oklab, currentColor 2.5%, transparent)" }}>{children}</div>
+      {note ? <p style={{ margin: 0, fontSize: 12.5, color: muted, lineHeight: 1.5 }}>{note}</p> : null}
+    </div>
+  );
+}
+
+function Section({ title, intro, children }: { title: string; intro?: ReactNode; children: ReactNode }) {
+  return (
+    <section style={{ display: "grid", gap: 14 }}>
+      <div style={{ display: "grid", gap: 3, paddingBottom: 8, borderBottom: `1px solid ${hairline}` }}>
+        <h3 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>{title}</h3>
+        {intro ? <p style={{ margin: 0, fontSize: 13, color: muted, lineHeight: 1.6, maxWidth: "66ch" }}>{intro}</p> : null}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+const pill: CSSProperties = { fontFamily: mono, fontSize: 12, fontWeight: 600, color: "#fff", background: accent, padding: "4px 10px", borderRadius: 999 };
+
+export function ResponsiveDemo(): ReactNode {
+  return (
+    <section style={{ display: "grid", gap: 30, fontFamily: sans, fontSize: 14, lineHeight: 1.5, maxWidth: 860 }}>
+      <header style={{ display: "grid", gap: 6 }}>
+        <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Responsive design</h2>
+        <p style={{ margin: 0, fontSize: 13.5, color: muted, lineHeight: 1.6, maxWidth: "68ch" }}>
+          TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> <Chip>@2xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code style={{ fontFamily: mono }}>@</code>{" "}
+          condition axis: <Chip>square:16 square:32@md</Chip>. Resize the window to watch the demos change.
+        </p>
+      </header>
+
+      <Section title="Breakpoints" intro="Each breakpoint is a min-width media query. Bare @sm targets the viewport; component-level sizing uses @container-* (last section).">
+        <div style={{ display: "grid", gridTemplateColumns: "auto auto 1fr", gap: "4px 16px", fontFamily: mono, fontSize: 12.5, alignItems: "baseline" }}>
+          {Object.entries(DEFAULT_BREAKPOINTS).map(([k, v]) => (
+            <div key={k} style={{ display: "contents" }}>
+              <span style={{ color: accent }}>@{k}</span>
+              <span style={{ color: muted }}>
+                {v} / {Number.parseFloat(v) * 16}px
+              </span>
+              <span style={{ color: muted }}>@media (min-width: {v})</span>
+            </div>
+          ))}
+        </div>
+        {/* Live "current breakpoint": exactly one pill is shown via display toggles. */}
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 4 }}>
+          <span style={{ fontSize: 13, color: muted }}>Active now:</span>
+          <span className="display:inline-block display:none@sm" style={pill}>
+            base &lt; sm
+          </span>
+          <span className="display:none display:inline-block@sm display:none@md" style={pill}>
+            @sm
+          </span>
+          <span className="display:none display:inline-block@md display:none@lg" style={pill}>
+            @md
+          </span>
+          <span className="display:none display:inline-block@lg display:none@xl" style={pill}>
+            @lg
+          </span>
+          <span className="display:none display:inline-block@xl display:none@2xl" style={pill}>
+            @xl
+          </span>
+          <span className="display:none display:inline-block@2xl" style={pill}>
+            @2xl
+          </span>
+        </div>
+      </Section>
+
+      <Section title="Mobile-first" intro="Start with the base (smallest) style, then layer enhancements upward. The bare utility is the foundation; each @breakpoint overrides from that width up.">
+        <Example code="square:16 square:32@md square:48@lg" note="16 (4rem) by default, 32 at @md, 48 at @lg. Grows as the viewport widens.">
+          <div className="square:16 square:32@md square:48@lg" style={{ background: accent, borderRadius: 8 }} />
+        </Example>
+      </Section>
+
+      <Section title="The gotcha: @sm is not “small screens”" intro="A breakpoint means “at this width and up”, not “only on small screens”. To style mobile, use the bare utility; override upward.">
+        <Example code="text-align:center text-align:left@sm" note="✓ Centered on mobile, left-aligned at @sm and up.">
+          <p className="text-align:center text-align:left@sm" style={{ margin: 0 }}>
+            This text is centered by default and left-aligns from @sm.
+          </p>
+        </Example>
+        <p style={{ margin: 0, fontSize: 12.5, color: muted }}>
+          ✗ <Chip>text-align:center@sm</Chip> would only center at @sm and up — leaving mobile at the default. Don't reach for a breakpoint to target mobile.
+        </p>
+      </Section>
+
+      <Section title="A responsive component" intro="Stacked on small screens, side-by-side from @md — the classic card. Flip flex-direction at the breakpoint.">
+        <Example code="flex flex-column flex-row@md" note="Resize across @md (768px) to see the layout switch.">
+          <div className="flex flex-column flex-row@md" style={{ gap: 14, border: `1px solid ${hairline}`, borderRadius: 10, overflow: "hidden" }}>
+            <div className="square:24 square:full@md" style={{ background: accent, flexShrink: 0, minHeight: 96, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
+              media
+            </div>
+            <div className="p:5" style={{ display: "grid", gap: 4, alignContent: "center" }}>
+              <strong>Responsive card</strong>
+              <span style={{ fontSize: 12.5, color: muted }}>Column on mobile → row at @md, with the media block fixed-width.</span>
+            </div>
+          </div>
+        </Example>
+      </Section>
+
+      <Section title="Ranges & a single breakpoint" intro="Conditions stack with AND — write a min and a max together to target a band. @md@max-lg = from md up to lg only.">
+        <Example code="display:none flex@md@max-lg" note="This bar appears only between @md and @lg. Two stacked media conditions nest.">
+          <div className="display:none flex@md@max-lg" style={{ background: "color-mix(in oklab, #16a34a 85%, transparent)", color: "#fff", padding: "8px 12px", borderRadius: 8, fontFamily: mono, fontSize: 12 }}>
+            visible only @md–@lg
+          </div>
+          <p style={{ margin: "8px 0 0", fontSize: 12.5, color: muted }}>(Hidden below @md and at @lg and up.)</p>
+        </Example>
+      </Section>
+
+      <Section title="Arbitrary breakpoints" intro="One-off widths without touching the theme: @min-[…] / @max-[…].">
+        <Example code="bg-color:slate-200 bg-color:sky-500@min-[600px]" note="Swaps colour at exactly 600px.">
+          <div className="bg-color:slate-200 bg-color:sky-500@min-[600px]" style={{ padding: "10px 12px", borderRadius: 8, fontFamily: mono, fontSize: 12 }}>
+            slate-200 below 600px · sky-500 at ≥ 600px
+          </div>
+        </Example>
+      </Section>
+
+      <Section title="Customizing breakpoints" intro="Breakpoints come from theme.breakpoint — override or extend in your config; the @sm…@2xl names follow it.">
+        <pre style={{ margin: 0, fontFamily: mono, fontSize: 12.5, background: chipBg, padding: 14, borderRadius: 8, overflowX: "auto", lineHeight: 1.6 }}>
+          {`defineConfig({
+  theme: {
+    breakpoint: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
+  },
+})`}
+        </pre>
+      </Section>
+
+      <Section title="Container queries" intro="Respond to a parent's size instead of the viewport — component-level responsiveness. Mark a container with container-type, then use @container-* inside (sizes: sm 24rem … 2xl 42rem).">
+        <Example code="container-type:inline-size  +  flex-column flex-row@container-sm" note="Drag the bottom-right corner to resize the container — the inner card flips at @container-sm (24rem), independent of the viewport.">
+          <div className="container-type:inline-size" style={{ resize: "horizontal", overflow: "auto", border: `1px dashed ${hairline}`, borderRadius: 10, padding: 12, minWidth: 180, maxWidth: "100%", width: 320 }}>
+            <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
+              <div className="square:14" style={{ background: accent, borderRadius: 6, flexShrink: 0 }} />
+              <div style={{ fontSize: 12.5, color: muted }}>Stacks while the container is narrow; rows once it passes @container-sm.</div>
+            </div>
+          </div>
+        </Example>
+      </Section>
+    </section>
+  );
+}
