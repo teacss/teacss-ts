@@ -8,6 +8,7 @@ import {
   AnimationDurationDemo,
   AnimationFillModeDemo,
   AnimationIterationCountDemo,
+  AnimationNameDemo,
   AnimationPlayStateDemo,
   AnimationRangeDemo,
   AnimationRangeEndDemo,
@@ -24,6 +25,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Animation: Story = { name: "animation", render: propRender("animations", "animation", AnimationDemo) };
+export const AnimationName: Story = { name: "animation-name", render: propRender("animations", "animation-name", AnimationNameDemo) };
 export const AnimationTimingFunction: Story = { name: "animation-timing-function", render: propRender("animations", "animation-timing-function", AnimationTimingFunctionDemo) };
 export const AnimationDirection: Story = { name: "animation-direction", render: propRender("animations", "animation-direction", AnimationDirectionDemo) };
 export const AnimationFillMode: Story = { name: "animation-fill-mode", render: propRender("animations", "animation-fill-mode", AnimationFillModeDemo) };

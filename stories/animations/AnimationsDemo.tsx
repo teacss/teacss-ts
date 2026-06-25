@@ -47,6 +47,24 @@ export function AnimationDemo() {
   );
 }
 
+export function AnimationNameDemo() {
+  return (
+    <DemoCanvas title="animation-name" intro="animation-name is the longhand that names which @keyframes to play. Pair it with keyframes:<name> and your own timing longhands when you want full control, instead of the all-in-one animate:<name>.">
+      <DemoSection label="keyframes:spin animation-name:spin animation-duration:1.5s animation-timing:linear animation-iteration:infinite" note="Names an on-demand keyframes:spin block; the timing longhands supply duration, easing, and count.">
+        <div style={stage}>
+          <div className="keyframes:spin animation-name:spin animation-duration:1.5s animation-timing:linear animation-iteration:infinite" style={box} />
+        </div>
+      </DemoSection>
+
+      <DemoSection label="animation-name:none" note="none detaches the animation — the box sits still.">
+        <div style={stage}>
+          <div className="animation-name:none" style={box} />
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function AnimationDurationDemo() {
   return (
     <DemoCanvas title="animation-duration" intro="animation-duration overrides a named animation's default speed.">
