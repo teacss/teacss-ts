@@ -9,15 +9,16 @@
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
 import { escapeSelector } from "@teacss/core";
+import { resolveAttrSuffix } from "./attribute";
 import { PSEUDO_CLASSES } from "./pseudo";
 
-/** Resolve a `<pseudo>` or `has-[…]` state segment to its CSS selector suffix. */
+/** Resolve a `<pseudo>` / `has-[…]` / `aria-*` / `data-*` state segment to its CSS selector suffix. */
 function resolveStateSegment(state: string): string | undefined {
   // group-has-[…] / peer-has-[…]
   const has = state.match(/^has-\[([^\]]*)\]$/);
   if (has) return `:has(${has[1]})`;
-  const suffix = PSEUDO_CLASSES[state];
-  return suffix;
+  // group-hover / peer-checked (pseudo) → group-aria-checked / peer-data-active (attribute)
+  return PSEUDO_CLASSES[state] ?? resolveAttrSuffix(state);
 }
 
 /**

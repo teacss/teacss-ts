@@ -27,27 +27,32 @@ function bracketToAttr(prefix: string, body: string): string {
   return `[${prefix}-${key}="${val}"]`;
 }
 
-export const attributeConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
-  if (cond.kind !== "named") return undefined;
-  const value = cond.value;
-
+/**
+ * Resolve an `aria-*` / `data-*` condition value to its attribute-selector suffix
+ * (e.g. `aria-checked` → `[aria-checked="true"]`, `data-active` → `[data-active]`),
+ * or `undefined` when it isn't an attribute condition. Shared by the attribute
+ * resolver and the relational resolver (`group-aria-*` / `peer-data-*` / `in-*`).
+ */
+export function resolveAttrSuffix(value: string): string | undefined {
   for (const prefix of ["data", "aria"] as const) {
     if (!value.startsWith(`${prefix}-`)) continue;
     const rest = value.slice(prefix.length + 1);
 
     // arbitrary: data-[size=large] / aria-[expanded=true]
     const arb = rest.match(/^\[([^\]]*)\]$/);
-    if (arb) return { suffix: bracketToAttr(prefix, arb[1]) };
+    if (arb) return bracketToAttr(prefix, arb[1]);
 
-    if (prefix === "aria") {
-      // known aria boolean -> [aria-x="true"]; otherwise leave for arbitrary form
-      if (ARIA_BOOLEANS.has(rest)) return { suffix: `[aria-${rest}="true"]` };
-      return undefined;
-    }
+    // known aria boolean -> [aria-x="true"]; unknown aria leaves it for the arbitrary form
+    if (prefix === "aria") return ARIA_BOOLEANS.has(rest) ? `[aria-${rest}="true"]` : undefined;
 
     // data-active -> [data-active] (boolean presence)
-    return { suffix: `[data-${rest}]` };
+    return `[data-${rest}]`;
   }
-
   return undefined;
+}
+
+export const attributeConditionResolver: ConditionResolver = (cond: ParsedCondition): ResolvedCondition | undefined => {
+  if (cond.kind !== "named") return undefined;
+  const suffix = resolveAttrSuffix(cond.value);
+  return suffix != null ? { suffix } : undefined;
 };

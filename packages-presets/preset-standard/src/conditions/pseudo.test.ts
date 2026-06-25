@@ -42,6 +42,10 @@ describe("pseudo conditions — forms", () => {
     expect(build("x@in-range", ".x").selector).toBe(".x:in-range");
     expect(build("x@read-only", ".x").selector).toBe(".x:read-only");
   });
+  test("user-valid / user-invalid (v00.34)", () => {
+    expect(build("x@user-valid", ".x").selector).toBe(".x:user-valid");
+    expect(build("x@user-invalid", ".x").selector).toBe(".x:user-invalid");
+  });
 });
 
 describe("pseudo conditions — structural", () => {

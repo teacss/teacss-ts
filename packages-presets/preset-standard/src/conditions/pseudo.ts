@@ -32,6 +32,8 @@ export const PSEUDO_CLASSES: Record<string, string> = {
   optional: ":optional",
   valid: ":valid",
   invalid: ":invalid",
+  "user-valid": ":user-valid",
+  "user-invalid": ":user-invalid",
   "in-range": ":in-range",
   "out-of-range": ":out-of-range",
   "read-only": ":read-only",
