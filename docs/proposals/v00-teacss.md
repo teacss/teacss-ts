@@ -152,8 +152,9 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 | 关系 | `@group-hover` `@group-hover/card` `@peer-checked` `@group-has-[…]` `@in-focus` |
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
-| 媒体·特性 | `@dark` `@light` `@motion-reduce` `@contrast-more` `@forced-colors` `@portrait` `@print` `@starting` |
-| at-rule | `@media(...)` `@supports(...)` |
+| 媒体·特性 | `@dark` `@light` `@motion-reduce` `@motion-safe` `@contrast-more` `@contrast-less` `@forced-colors` `@portrait` `@landscape` `@print` `@starting` |
+| 媒体·特性(v00.33) | `@os-dark` `@os-light`(永远 OS 媒体查询,区别于随 modeTrigger 的 `@dark`/`@light`) · `@transparency-safe` `@transparency-reduce` · `@pointer-coarse` `@pointer-fine` `@touch` `@stylus` |
+| at-rule | `@media(...)` `@supports(...)` · 裸 `@grid` → `@supports (display: grid)` |
 | 任意选择器 | `@[>li.active]`、`@[.parent_&]`(`&` 隐含前导,非开头才写) |
 
 几个与常见框架不同的约定:**否定**用条件前缀 `!`(`@!disabled`),不另造 `not-*`;**通配目标**写 `@>*` / `@_*`;**伪元素**写 `@::after`;**容器查询**用 `@container-*` 前缀,以区别于指代视口的裸 `@sm`。

@@ -26,6 +26,19 @@ const MEDIA_FEATURES: Record<string, string> = {
   landscape: "@media (orientation: landscape)",
   print: "@media print",
   starting: "@starting-style",
+
+  // OS color scheme as an always-media query (distinct from `dark`/`light`, which
+  // follow the `modeTrigger` class/media strategy).
+  "os-dark": "@media (prefers-color-scheme: dark)",
+  "os-light": "@media (prefers-color-scheme: light)",
+  // reduced transparency
+  "transparency-safe": "@media (prefers-reduced-transparency: no-preference)",
+  "transparency-reduce": "@media (prefers-reduced-transparency: reduce)",
+  // pointer / hover capabilities — atomic features, compose freely (e.g. `@pointer-fine`)
+  "pointer-coarse": "@media (pointer: coarse)",
+  "pointer-fine": "@media (pointer: fine)",
+  touch: "@media (hover: none) and (pointer: coarse)",
+  stylus: "@media (hover: none) and (pointer: fine)",
 };
 
 /** Direction conditions → ancestor `[dir=…]` prefix. */
