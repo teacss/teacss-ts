@@ -1,0 +1,680 @@
+<!--
+  TeaCSS semantic-token highlight + vocabulary preview.
+
+  Three purposes:
+    1. Color check — the first block exercises every highlight category once,
+       so you can eyeball the TeaCSS palette against a Monokai Pro background.
+    2. Property corpus — every preset-standard property listed once
+       (393 utilities across 28 categories),
+       from stories/_vocab/categories.ts.
+    3. Condition / responsive corpus — the full @ condition axis: every
+       pseudo-class, function, state, direction, media feature, breakpoint,
+       container query, relation, attribute, negation, selector piece and
+       at-rule, plus stacked / responsive / grouped scenarios
+       (135 conditioned utilities). Use 2+3 to profile the language
+       server / generator on a broad, real workload.
+
+  Regenerate:  bun run /tmp/gen-preview.mjs   (script kept under /tmp)
+
+  TeaCSS palette (dark) — two families, distinct from Monokai Pro's warm code.
+  Content · cool jewels + bare value:
+    property    #7eb3ff  cornflower   value      #b89dff  violet
+    bare value  #cf9bf0  magenta-violet (value's sibling)   cond body  #42cccf  teal
+  Syntax:
+    separator   #ff84b0  rose  (':' '@' and selector symbols '. # > _ + ~')
+    marker      #efb24e  amber ('!' important/negation, '$' variable)
+    [] brackets #cbb892  warm sand ('[ ] _')      {} group   #94a2c2  cool slate ('{ } ;')
+-->
+<!doctype html>
+<html lang="en">
+  <body>
+    <!-- ── token-kind color check (one example per highlight category) ── -->
+    <!-- property #7eb3ff · operator ':' #ff84b0 · number/value #b89dff -->
+      <div class="p:4 m:2 bg-color:red-500 text-color:blue-600"></div>
+    <!-- bare keyword (bare value) => class #cf9bf0 magenta-violet (value's sibling) -->
+      <div class="flex block truncate italic"></div>
+    <!-- named value => keyword #b89dff -->
+      <div class="text-align:center font-weight:bold position:absolute"></div>
+    <!-- color value => enumMember #b89dff -->
+      <div class="bg-color:red-500 text-color:#fff border-color:red bg-color:red-500/50"></div>
+    <!-- arbitrary value: brackets + inner '_' => operator.bracket #cbb892 warm sand; content => string #b89dff -->
+      <div class="m:[10px] m:[1rem_2rem] border:[1px_solid_red]"></div>
+    <!-- important '!' => operator.important #efb24e -->
+      <div class="bg-color:red-500! p:4! text-color:blue-600!"></div>
+    <!-- '$' variable sigil => operator.variable #efb24e (same amber as '!'); name keeps its color -->
+      <div class="m:$gap text-color:$brand $size:2.5rem $x:$y"></div>
+    <!-- conditions: '@' marker and selector symbols '. # > _ + ~' rose #ff84b0; negation '!' amber #efb24e; body teal -->
+    <!-- pseudo-class body => keyword.pseudoClass #42cccf ('!' negation is amber) -->
+      <div class="text-color:red-500@hover bg-color:red-500@focus text-color:red-500@!disabled text-color:red-500@dark"></div>
+    <!-- breakpoint body => keyword.query #42cccf teal (same as other condition bodies) -->
+      <div class="p:4@xs p:4@sm p:4@md p:4@lg p:4@xl"></div>
+    <!-- selector symbol rose (like @) + body teal; pseudo-element kept whole -->
+      <div class="text-color:red-500@::before text-color:red-500@>li text-color:red-500@.active text-color:red-500@#main text-color:red-500@+div text-color:red-500@~p"></div>
+    <!-- full chain -->
+      <div class="bg-color:red-500!@hover@md text-color:blue-600@>li@lg"></div>
+    <!-- variant group: '{ } ;' => operator.group #94a2c2 cool slate; inner declarations keep their colors -->
+      <div class="{p:4;text-color:red-500;flex}@hover {m:$gap;bg-color:red-500!}@md"></div>
+
+    <!-- ════════════ every property, once (performance corpus) ════════════ -->
+    <!-- spacing (3) -->
+      <div class="p:1x"></div>  <!-- padding -->
+      <div class="m:1x"></div>  <!-- margin -->
+      <div class="space-x:1x"></div>  <!-- space -->
+
+    <!-- sizing (15) -->
+      <div class="w:auto"></div>  <!-- width -->
+      <div class="min-w:auto"></div>  <!-- min-width -->
+      <div class="max-w:auto"></div>  <!-- max-width -->
+      <div class="h:auto"></div>  <!-- height -->
+      <div class="min-h:auto"></div>  <!-- min-height -->
+      <div class="max-h:auto"></div>  <!-- max-height -->
+      <div class="square:auto"></div>  <!-- square -->
+      <div class="min-square:auto"></div>  <!-- min-square -->
+      <div class="max-square:auto"></div>  <!-- max-square -->
+      <div class="inline-size:auto"></div>  <!-- inline-size -->
+      <div class="block-size:auto"></div>  <!-- block-size -->
+      <div class="min-inline-size:auto"></div>  <!-- min-inline-size -->
+      <div class="max-inline-size:auto"></div>  <!-- max-inline-size -->
+      <div class="min-block-size:auto"></div>  <!-- min-block-size -->
+      <div class="max-block-size:auto"></div>  <!-- max-block-size -->
+
+    <!-- positioning (16) -->
+      <div class="display:block"></div>  <!-- display -->
+      <div class="block"></div>  <!-- display -->
+      <div class="box-sizing:border"></div>  <!-- box-sizing -->
+      <div class="border-box"></div>  <!-- box-sizing -->
+      <div class="box-decoration:slice"></div>  <!-- box-decoration-break -->
+      <div class="vis:visible"></div>  <!-- visibility -->
+      <div class="visible"></div>  <!-- visibility -->
+      <div class="position:static"></div>  <!-- position -->
+      <div class="static"></div>  <!-- position -->
+      <div class="inset:auto"></div>  <!-- inset -->
+      <div class="z:auto"></div>  <!-- z-index -->
+      <div class="float:left"></div>  <!-- float -->
+      <div class="clear:left"></div>  <!-- clear -->
+      <div class="anchor-name:none"></div>  <!-- anchor-name -->
+      <div class="position-anchor:auto"></div>  <!-- position-anchor -->
+      <div class="position-area:top"></div>  <!-- position-area -->
+
+    <!-- layout (14) -->
+      <div class="columns:auto"></div>  <!-- columns -->
+      <div class="column-span:none"></div>  <!-- column-span -->
+      <div class="break-before:auto"></div>  <!-- break-before -->
+      <div class="break-after:auto"></div>  <!-- break-after -->
+      <div class="break-inside:auto"></div>  <!-- break-inside -->
+      <div class="overflow:auto"></div>  <!-- overflow -->
+      <div class="overflow-anchor:auto"></div>  <!-- overflow-anchor -->
+      <div class="overflow-clip-margin:0"></div>  <!-- overflow-clip-margin -->
+      <div class="object-fit:contain"></div>  <!-- object-fit -->
+      <div class="object-position:top"></div>  <!-- object-position -->
+      <div class="aspect-ratio:auto"></div>  <!-- aspect-ratio -->
+      <div class="shape-outside:none"></div>  <!-- shape-outside -->
+      <div class="shape-margin:8"></div>  <!-- shape-margin -->
+      <div class="shape-image-threshold:0"></div>  <!-- shape-image-threshold -->
+
+    <!-- containment (9) -->
+      <div class="contain:none"></div>  <!-- contain -->
+      <div class="content-vis:visible"></div>  <!-- content-visibility -->
+      <div class="container-type:normal"></div>  <!-- container-type -->
+      <div class="container-name:none"></div>  <!-- container-name -->
+      <div class="contain-intrinsic-size:none"></div>  <!-- contain-intrinsic-size -->
+      <div class="contain-intrinsic-width:none"></div>  <!-- contain-intrinsic-width -->
+      <div class="contain-intrinsic-height:none"></div>  <!-- contain-intrinsic-height -->
+      <div class="contain-intrinsic-block-size:none"></div>  <!-- contain-intrinsic-block-size -->
+      <div class="contain-intrinsic-inline-size:none"></div>  <!-- contain-intrinsic-inline-size -->
+
+    <!-- flexbox (10) -->
+      <div class="flex-direction:row"></div>  <!-- flex-direction -->
+      <div class="flex-row"></div>  <!-- flex-direction -->
+      <div class="flex-wrap:wrap"></div>  <!-- flex-wrap -->
+      <div class="flex-wrap"></div>  <!-- flex-wrap -->
+      <div class="flex:none"></div>  <!-- flex -->
+      <div class="flex-basis:auto"></div>  <!-- flex-basis -->
+      <div class="flex-grow:0"></div>  <!-- flex-grow -->
+      <div class="flex-shrink:0"></div>  <!-- flex-shrink -->
+      <div class="order:first"></div>  <!-- order -->
+      <div class="gap:0"></div>  <!-- gap -->
+
+    <!-- grid (15) -->
+      <div class="grid-columns:none"></div>  <!-- grid-columns -->
+      <div class="grid-rows:none"></div>  <!-- grid-rows -->
+      <div class="grid-auto-flow:row"></div>  <!-- grid-auto-flow -->
+      <div class="grid-auto-columns:auto"></div>  <!-- grid-auto-columns -->
+      <div class="grid-auto-rows:auto"></div>  <!-- grid-auto-rows -->
+      <div class="grid-area:[1/1/2/3]"></div>  <!-- grid-area -->
+      <div class="grid-column:[1/3]"></div>  <!-- grid-column -->
+      <div class="grid-row:[1/3]"></div>  <!-- grid-row -->
+      <div class="grid-column-span:1"></div>  <!-- grid-column-span -->
+      <div class="grid-row-span:1"></div>  <!-- grid-row-span -->
+      <div class="grid-column-start:1"></div>  <!-- grid-column-start -->
+      <div class="grid-column-end:1"></div>  <!-- grid-column-end -->
+      <div class="grid-row-start:1"></div>  <!-- grid-row-start -->
+      <div class="grid-row-end:1"></div>  <!-- grid-row-end -->
+      <div class="grid-template-areas:none"></div>  <!-- grid-template-areas -->
+
+    <!-- alignments (9) -->
+      <div class="justify-content:center"></div>  <!-- justify-content -->
+      <div class="justify-items:center"></div>  <!-- justify-items -->
+      <div class="justify-self:auto"></div>  <!-- justify-self -->
+      <div class="align-content:center"></div>  <!-- align-content -->
+      <div class="align-items:center"></div>  <!-- align-items -->
+      <div class="align-self:auto"></div>  <!-- align-self -->
+      <div class="place-content:center"></div>  <!-- place-content -->
+      <div class="place-items:center"></div>  <!-- place-items -->
+      <div class="place-self:auto"></div>  <!-- place-self -->
+
+    <!-- typography (19) -->
+      <div class="white-space:normal"></div>  <!-- white-space -->
+      <div class="white-space-collapse:collapse"></div>  <!-- white-space-collapse -->
+      <div class="word-break:normal"></div>  <!-- word-break -->
+      <div class="line-break:auto"></div>  <!-- line-break -->
+      <div class="overflow-wrap:normal"></div>  <!-- overflow-wrap -->
+      <div class="hyphens:none"></div>  <!-- hyphens -->
+      <div class="hyphenate-character:auto"></div>  <!-- hyphenate-character -->
+      <div class="tab-size:0"></div>  <!-- tab-size -->
+      <div class="letter-spacing:1x"></div>  <!-- letter-spacing -->
+      <div class="word-spacing:1x"></div>  <!-- word-spacing -->
+      <div class="line-height:none"></div>  <!-- line-height -->
+      <div class="line-clamp:none"></div>  <!-- line-clamp -->
+      <div class="text-truncate"></div>  <!-- line-clamp -->
+      <div class="initial-letter:normal"></div>  <!-- initial-letter -->
+      <div class="vertical-align:baseline"></div>  <!-- vertical-align -->
+      <div class="direction:ltr"></div>  <!-- direction -->
+      <div class="writing-mode:horizontal-tb"></div>  <!-- writing-mode -->
+      <div class="text-combine-upright:none"></div>  <!-- text-combine-upright -->
+      <div class="hanging-punctuation:none"></div>  <!-- hanging-punctuation -->
+
+    <!-- counters (8) -->
+      <div class="list-style-position:inside"></div>  <!-- list-style-position -->
+      <div class="list-style-type:none"></div>  <!-- list-style-type -->
+      <div class="list-style-image:[url(checkmark.png)]"></div>  <!-- list-style-image -->
+      <div class="counter-increment:[section]"></div>  <!-- counter-increment -->
+      <div class="counter-reset:[section]"></div>  <!-- counter-reset -->
+      <div class="counter-set:[section]"></div>  <!-- counter-set -->
+      <div class="content:normal"></div>  <!-- content -->
+      <div class="quotes:none"></div>  <!-- quotes -->
+
+    <!-- text (25) -->
+      <div class="text-align:left"></div>  <!-- text-align -->
+      <div class="text-transform:none"></div>  <!-- text-transform -->
+      <div class="text-wrap:wrap"></div>  <!-- text-wrap -->
+      <div class="text-wrap-mode:wrap"></div>  <!-- text-wrap-mode -->
+      <div class="text-wrap-style:auto"></div>  <!-- text-wrap-style -->
+      <div class="text-orientation:mixed"></div>  <!-- text-orientation -->
+      <div class="text-overflow:clip"></div>  <!-- text-overflow -->
+      <div class="text-align-last:auto"></div>  <!-- text-align-last -->
+      <div class="text-justify:auto"></div>  <!-- text-justify -->
+      <div class="text-color:gray-100"></div>  <!-- text-color -->
+      <div class="text-indent:px"></div>  <!-- text-indent -->
+      <div class="decoration-line:underline"></div>  <!-- text-decoration-line -->
+      <div class="underline"></div>  <!-- text-decoration-line -->
+      <div class="decoration-style:solid"></div>  <!-- text-decoration-style -->
+      <div class="decoration-color:gray-100"></div>  <!-- text-decoration-color -->
+      <div class="decoration-thickness:auto"></div>  <!-- text-decoration-thickness -->
+      <div class="underline-offset:auto"></div>  <!-- text-underline-offset -->
+      <div class="text-decoration-skip-ink:auto"></div>  <!-- text-decoration-skip-ink -->
+      <div class="emphasis-style:none"></div>  <!-- text-emphasis-style -->
+      <div class="emphasis-position:over"></div>  <!-- text-emphasis-position -->
+      <div class="emphasis-color:gray-100"></div>  <!-- text-emphasis-color -->
+      <div class="emphasis:none"></div>  <!-- text-emphasis -->
+      <div class="text-stroke-width:px"></div>  <!-- text-stroke-width -->
+      <div class="text-stroke-color:gray-100"></div>  <!-- text-stroke-color -->
+      <div class="text-stroke:0"></div>  <!-- text-stroke -->
+
+    <!-- fonts (19) -->
+      <div class="font-style:normal"></div>  <!-- font-style -->
+      <div class="font-weight:1x"></div>  <!-- font-weight -->
+      <div class="font-family:sans"></div>  <!-- font-family -->
+      <div class="font-stretch:normal"></div>  <!-- font-stretch -->
+      <div class="font-size:1x"></div>  <!-- font-size -->
+      <div class="font-variant-numeric:normal-nums"></div>  <!-- font-variant-numeric -->
+      <div class="font-variant-caps:normal"></div>  <!-- font-variant-caps -->
+      <div class="font-variant-ligatures:normal"></div>  <!-- font-variant-ligatures -->
+      <div class="font-variant-east-asian:normal"></div>  <!-- font-variant-east-asian -->
+      <div class="font-variant-alternates:normal"></div>  <!-- font-variant-alternates -->
+      <div class="font-variant-position:normal"></div>  <!-- font-variant-position -->
+      <div class="font-variant:normal"></div>  <!-- font-variant -->
+      <div class="font-smoothing:antialiased"></div>  <!-- font-smoothing -->
+      <div class="font-synthesis:weight"></div>  <!-- font-synthesis -->
+      <div class="font-feature:normal"></div>  <!-- font-feature-settings -->
+      <div class="font-variation:normal"></div>  <!-- font-variation-settings -->
+      <div class="font-kerning:auto"></div>  <!-- font-kerning -->
+      <div class="font-optical-sizing:auto"></div>  <!-- font-optical-sizing -->
+      <div class="font-size-adjust:none"></div>  <!-- font-size-adjust -->
+
+    <!-- backgrounds (23) -->
+      <div class="bg-color:gray-100"></div>  <!-- background-color -->
+      <div class="bg-position:top"></div>  <!-- background-position -->
+      <div class="bg-origin:border-box"></div>  <!-- background-origin -->
+      <div class="bg-repeat:repeat"></div>  <!-- background-repeat -->
+      <div class="bg-clip:border-box"></div>  <!-- background-clip -->
+      <div class="bg-image:none"></div>  <!-- background-image -->
+      <div class="bg-attachment:fixed"></div>  <!-- background-attachment -->
+      <div class="bg-size:auto"></div>  <!-- background-size -->
+      <div class="bg-linear"></div>  <!-- bg-linear -->
+      <div class="bg-linear:45"></div>  <!-- bg-linear -->
+      <div class="bg-linear-to:top"></div>  <!-- bg-linear -->
+      <div class="bg-radial"></div>  <!-- bg-radial -->
+      <div class="bg-radial:circle"></div>  <!-- bg-radial -->
+      <div class="bg-radial-at:top"></div>  <!-- bg-radial -->
+      <div class="bg-conic"></div>  <!-- bg-conic -->
+      <div class="bg-conic:45"></div>  <!-- bg-conic -->
+      <div class="bg-conic-at:top"></div>  <!-- bg-conic -->
+      <div class="bg-from:gray-100"></div>  <!-- bg-from -->
+      <div class="bg-from-position:0%"></div>  <!-- bg-from -->
+      <div class="bg-via:gray-100"></div>  <!-- bg-via -->
+      <div class="bg-via-position:25%"></div>  <!-- bg-via -->
+      <div class="bg-to:gray-100"></div>  <!-- bg-to -->
+      <div class="bg-to-position:50%"></div>  <!-- bg-to -->
+
+    <!-- borders (34) -->
+      <div class="border-width:px"></div>  <!-- border-width -->
+      <div class="border"></div>  <!-- border-width -->
+      <div class="border-color:gray-100"></div>  <!-- border-color -->
+      <div class="border-style:solid"></div>  <!-- border-style -->
+      <div class="border-radius:none"></div>  <!-- border-radius -->
+      <div class="outline-width:px"></div>  <!-- outline-width -->
+      <div class="outline"></div>  <!-- outline-width -->
+      <div class="outline-style:auto"></div>  <!-- outline-style -->
+      <div class="outline-color:gray-100"></div>  <!-- outline-color -->
+      <div class="divide-x-width:px"></div>  <!-- divide-width -->
+      <div class="divide-style:solid"></div>  <!-- divide-style -->
+      <div class="divide-color:gray-100"></div>  <!-- divide-color -->
+      <div class="border-repeat:stretch"></div>  <!-- border-repeat -->
+      <div class="outline-offset:px"></div>  <!-- outline-offset -->
+      <div class="border-image-source:none"></div>  <!-- border-image-source -->
+      <div class="border-image-slice:0"></div>  <!-- border-image-slice -->
+      <div class="border-image-width:0"></div>  <!-- border-image-width -->
+      <div class="border-image-outset:0"></div>  <!-- border-image-outset -->
+      <div class="border-image:[url(star.png)_30_round]"></div>  <!-- border-image -->
+      <div class="border-linear"></div>  <!-- border-linear -->
+      <div class="border-linear:45"></div>  <!-- border-linear -->
+      <div class="border-linear-to:top"></div>  <!-- border-linear -->
+      <div class="border-radial"></div>  <!-- border-radial -->
+      <div class="border-radial:circle"></div>  <!-- border-radial -->
+      <div class="border-radial-at:top"></div>  <!-- border-radial -->
+      <div class="border-conic"></div>  <!-- border-conic -->
+      <div class="border-conic:45"></div>  <!-- border-conic -->
+      <div class="border-conic-at:top"></div>  <!-- border-conic -->
+      <div class="border-from:gray-100"></div>  <!-- border-from -->
+      <div class="border-from-position:0%"></div>  <!-- border-from -->
+      <div class="border-via:gray-100"></div>  <!-- border-via -->
+      <div class="border-via-position:25%"></div>  <!-- border-via -->
+      <div class="border-to:gray-100"></div>  <!-- border-to -->
+      <div class="border-to-position:50%"></div>  <!-- border-to -->
+
+    <!-- compositing (4) -->
+      <div class="isolation:auto"></div>  <!-- isolation -->
+      <div class="mix-blend:normal"></div>  <!-- mix-blend-mode -->
+      <div class="bg-blend:normal"></div>  <!-- background-blend-mode -->
+      <div class="opacity:0"></div>  <!-- opacity -->
+
+    <!-- shadows (14) -->
+      <div class="box-shadow:none"></div>  <!-- box-shadow -->
+      <div class="inset-shadow:none"></div>  <!-- inset-shadow -->
+      <div class="text-shadow:none"></div>  <!-- text-shadow -->
+      <div class="ring-width:px"></div>  <!-- ring-width -->
+      <div class="ring"></div>  <!-- ring-width -->
+      <div class="inset-ring-width:px"></div>  <!-- inset-ring-width -->
+      <div class="inset-ring"></div>  <!-- inset-ring-width -->
+      <div class="ring-offset:px"></div>  <!-- ring-offset -->
+      <div class="shadow-color:gray-100"></div>  <!-- shadow-color -->
+      <div class="inset-shadow-color:gray-100"></div>  <!-- inset-shadow-color -->
+      <div class="text-shadow-color:gray-100"></div>  <!-- text-shadow-color -->
+      <div class="ring-color:gray-100"></div>  <!-- ring-color -->
+      <div class="inset-ring-color:gray-100"></div>  <!-- inset-ring-color -->
+      <div class="ring-offset-color:gray-100"></div>  <!-- ring-offset-color -->
+
+    <!-- filters (22) -->
+      <div class="blur:none"></div>  <!-- blur -->
+      <div class="brightness:0"></div>  <!-- brightness -->
+      <div class="contrast:0"></div>  <!-- contrast -->
+      <div class="drop-shadow:none"></div>  <!-- drop-shadow -->
+      <div class="grayscale:0"></div>  <!-- grayscale -->
+      <div class="hue-rotate:0"></div>  <!-- hue-rotate -->
+      <div class="invert:0"></div>  <!-- invert -->
+      <div class="saturate:0"></div>  <!-- saturate -->
+      <div class="sepia:0"></div>  <!-- sepia -->
+      <div class="filter:none"></div>  <!-- filter -->
+      <div class="filter"></div>  <!-- filter -->
+      <div class="backdrop-blur:none"></div>  <!-- backdrop-blur -->
+      <div class="backdrop-brightness:0"></div>  <!-- backdrop-brightness -->
+      <div class="backdrop-contrast:0"></div>  <!-- backdrop-contrast -->
+      <div class="backdrop-grayscale:0"></div>  <!-- backdrop-grayscale -->
+      <div class="backdrop-hue-rotate:0"></div>  <!-- backdrop-hue-rotate -->
+      <div class="backdrop-invert:0"></div>  <!-- backdrop-invert -->
+      <div class="backdrop-opacity:0"></div>  <!-- backdrop-opacity -->
+      <div class="backdrop-saturate:0"></div>  <!-- backdrop-saturate -->
+      <div class="backdrop-sepia:0"></div>  <!-- backdrop-sepia -->
+      <div class="backdrop-filter:none"></div>  <!-- backdrop-filter -->
+      <div class="backdrop-filter"></div>  <!-- backdrop-filter -->
+
+    <!-- transforms (28) -->
+      <div class="rotate:none"></div>  <!-- rotate -->
+      <div class="scale:none"></div>  <!-- scale -->
+      <div class="translate:full"></div>  <!-- translate -->
+      <div class="transform:none"></div>  <!-- transform -->
+      <div class="transform-box:border"></div>  <!-- transform-box -->
+      <div class="transform-style:flat"></div>  <!-- transform-style -->
+      <div class="transform-origin:top"></div>  <!-- transform-origin -->
+      <div class="perspective:dramatic"></div>  <!-- perspective -->
+      <div class="perspective-origin:top"></div>  <!-- perspective-origin -->
+      <div class="backface-vis:visible"></div>  <!-- backface-visibility -->
+      <div class="skew:3"></div>  <!-- skew -->
+      <div class="skew-x:3"></div>  <!-- skew-x -->
+      <div class="skew-y:3"></div>  <!-- skew-y -->
+      <div class="rotate-x:45"></div>  <!-- rotate-x -->
+      <div class="rotate-y:45"></div>  <!-- rotate-y -->
+      <div class="rotate-z:45"></div>  <!-- rotate-z -->
+      <div class="scale-x:50"></div>  <!-- scale-x -->
+      <div class="scale-y:50"></div>  <!-- scale-y -->
+      <div class="scale-z:50"></div>  <!-- scale-z -->
+      <div class="translate-x:1"></div>  <!-- translate-x -->
+      <div class="translate-y:1"></div>  <!-- translate-y -->
+      <div class="translate-z:1"></div>  <!-- translate-z -->
+      <div class="zoom:50"></div>  <!-- zoom -->
+      <div class="offset-path:none"></div>  <!-- offset-path -->
+      <div class="offset-distance:0"></div>  <!-- offset-distance -->
+      <div class="offset-rotate:auto"></div>  <!-- offset-rotate -->
+      <div class="offset-anchor:auto"></div>  <!-- offset-anchor -->
+      <div class="offset-position:normal"></div>  <!-- offset-position -->
+
+    <!-- transitions (6) -->
+      <div class="transition"></div>  <!-- transition -->
+      <div class="transition-property:none"></div>  <!-- transition-property -->
+      <div class="transition-behavior:normal"></div>  <!-- transition-behavior -->
+      <div class="transition-timing:linear"></div>  <!-- transition-timing-function -->
+      <div class="transition-duration:75"></div>  <!-- transition-duration -->
+      <div class="transition-delay:75"></div>  <!-- transition-delay -->
+
+    <!-- animations (13) -->
+      <div class="animate:none"></div>  <!-- animation -->
+      <div class="animation-timing:linear"></div>  <!-- animation-timing-function -->
+      <div class="animation-direction:normal"></div>  <!-- animation-direction -->
+      <div class="animation-fill:none"></div>  <!-- animation-fill-mode -->
+      <div class="animation-play:paused"></div>  <!-- animation-play-state -->
+      <div class="animation-iteration:infinite"></div>  <!-- animation-iteration-count -->
+      <div class="animation-composition:replace"></div>  <!-- animation-composition -->
+      <div class="animation-delay:0"></div>  <!-- animation-delay -->
+      <div class="animation-duration:200"></div>  <!-- animation-duration -->
+      <div class="animation-timeline:auto"></div>  <!-- animation-timeline -->
+      <div class="animation-range:normal"></div>  <!-- animation-range -->
+      <div class="animation-range-start:normal"></div>  <!-- animation-range-start -->
+      <div class="animation-range-end:normal"></div>  <!-- animation-range-end -->
+
+    <!-- masking (28) -->
+      <div class="mask-clip:border-box"></div>  <!-- mask-clip -->
+      <div class="mask-origin:border-box"></div>  <!-- mask-origin -->
+      <div class="mask-repeat:repeat"></div>  <!-- mask-repeat -->
+      <div class="mask-type:luminance"></div>  <!-- mask-type -->
+      <div class="mask-mode:alpha"></div>  <!-- mask-mode -->
+      <div class="mask-composite:add"></div>  <!-- mask-composite -->
+      <div class="mask-size:auto"></div>  <!-- mask-size -->
+      <div class="mask-position:top"></div>  <!-- mask-position -->
+      <div class="mask-image:none"></div>  <!-- mask-image -->
+      <div class="mask-border-source:none"></div>  <!-- mask-border-source -->
+      <div class="mask-border-slice:30"></div>  <!-- mask-border-slice -->
+      <div class="mask-border-width:auto"></div>  <!-- mask-border-width -->
+      <div class="mask-border-outset:0"></div>  <!-- mask-border-outset -->
+      <div class="mask-border-repeat:stretch"></div>  <!-- mask-border-repeat -->
+      <div class="mask-border-mode:luminance"></div>  <!-- mask-border-mode -->
+      <div class="clip-path:none"></div>  <!-- clip-path -->
+      <div class="mask-linear"></div>  <!-- mask-linear -->
+      <div class="mask-linear:0"></div>  <!-- mask-linear -->
+      <div class="mask-linear-from:black"></div>  <!-- mask-linear -->
+      <div class="mask-radial"></div>  <!-- mask-radial -->
+      <div class="mask-radial:circle"></div>  <!-- mask-radial -->
+      <div class="mask-radial-at:top"></div>  <!-- mask-radial -->
+      <div class="mask-radial-from:black"></div>  <!-- mask-radial -->
+      <div class="mask-conic"></div>  <!-- mask-conic -->
+      <div class="mask-conic:0"></div>  <!-- mask-conic -->
+      <div class="mask-conic-at:top"></div>  <!-- mask-conic -->
+      <div class="mask-conic-from:black"></div>  <!-- mask-conic -->
+      <div class="mask-t-from:black"></div>  <!-- mask-edges -->
+
+    <!-- interactivity (13) -->
+      <div class="appearance:none"></div>  <!-- appearance -->
+      <div class="color-scheme:normal"></div>  <!-- color-scheme -->
+      <div class="cursor:auto"></div>  <!-- cursor -->
+      <div class="field-sizing:fixed"></div>  <!-- field-sizing -->
+      <div class="pointer-events:auto"></div>  <!-- pointer-events -->
+      <div class="resize:none"></div>  <!-- resize -->
+      <div class="touch-action:auto"></div>  <!-- touch-action -->
+      <div class="user-select:auto"></div>  <!-- user-select -->
+      <div class="user-drag:auto"></div>  <!-- user-drag -->
+      <div class="caret-shape:auto"></div>  <!-- caret-shape -->
+      <div class="print-color-adjust:economy"></div>  <!-- print-color-adjust -->
+      <div class="accent-color:gray-100"></div>  <!-- accent-color -->
+      <div class="caret-color:gray-100"></div>  <!-- caret-color -->
+
+    <!-- scrolling (19) -->
+      <div class="scroll-behavior:auto"></div>  <!-- scroll-behavior -->
+      <div class="overscroll-behavior:auto"></div>  <!-- overscroll-behavior -->
+      <div class="snap-type:none"></div>  <!-- scroll-snap-type -->
+      <div class="snap-align:none"></div>  <!-- scroll-snap-align -->
+      <div class="snap-stop:normal"></div>  <!-- scroll-snap-stop -->
+      <div class="scroll-timeline-axis:block"></div>  <!-- scroll-timeline-axis -->
+      <div class="view-timeline-axis:block"></div>  <!-- view-timeline-axis -->
+      <div class="scrollbar-color:gray-100"></div>  <!-- scrollbar-color -->
+      <div class="scrollbar-thumb:gray-100"></div>  <!-- scrollbar-thumb -->
+      <div class="scrollbar-track:gray-100"></div>  <!-- scrollbar-track -->
+      <div class="scrollbar-gutter:auto"></div>  <!-- scrollbar-gutter -->
+      <div class="scroll-timeline-name:none"></div>  <!-- scroll-timeline-name -->
+      <div class="scroll-timeline:none"></div>  <!-- scroll-timeline -->
+      <div class="view-timeline-name:none"></div>  <!-- view-timeline-name -->
+      <div class="view-timeline:none"></div>  <!-- view-timeline -->
+      <div class="view-timeline-inset:auto"></div>  <!-- view-timeline-inset -->
+      <div class="scrollbar-width:auto"></div>  <!-- scrollbar-width -->
+      <div class="scroll-m:1x"></div>  <!-- scroll-margin -->
+      <div class="scroll-p:1x"></div>  <!-- scroll-padding -->
+
+    <!-- svg (13) -->
+      <div class="fill-color:gray-100"></div>  <!-- fill-color -->
+      <div class="stroke-color:gray-100"></div>  <!-- stroke-color -->
+      <div class="stroke-width:1"></div>  <!-- stroke-width -->
+      <div class="stroke-dasharray:1"></div>  <!-- stroke-dasharray -->
+      <div class="stroke-dashoffset:1"></div>  <!-- stroke-dashoffset -->
+      <div class="stroke-linecap:butt"></div>  <!-- stroke-linecap -->
+      <div class="stroke-linejoin:miter"></div>  <!-- stroke-linejoin -->
+      <div class="fill-rule:nonzero"></div>  <!-- fill-rule -->
+      <div class="clip-rule:nonzero"></div>  <!-- clip-rule -->
+      <div class="paint-order:normal"></div>  <!-- paint-order -->
+      <div class="fill-opacity:0"></div>  <!-- fill-opacity -->
+      <div class="stroke-opacity:0"></div>  <!-- stroke-opacity -->
+      <div class="stroke-miterlimit:1"></div>  <!-- stroke-miterlimit -->
+
+    <!-- tables (6) -->
+      <div class="border-collapse:collapse"></div>  <!-- border-collapse -->
+      <div class="border-collapse"></div>  <!-- border-collapse -->
+      <div class="table-layout:auto"></div>  <!-- table-layout -->
+      <div class="caption-side:top"></div>  <!-- caption-side -->
+      <div class="cells-empty:show"></div>  <!-- empty-cells -->
+      <div class="border-spacing:1x"></div>  <!-- border-spacing -->
+
+    <!-- rendering (5) -->
+      <div class="will-change:auto"></div>  <!-- will-change -->
+      <div class="text-rendering:auto"></div>  <!-- text-rendering -->
+      <div class="image-rendering:auto"></div>  <!-- image-rendering -->
+      <div class="image-orientation:from-image"></div>  <!-- image-orientation -->
+      <div class="view-transition-name:none"></div>  <!-- view-transition-name -->
+
+    <!-- a11y (2) -->
+      <div class="sr:only"></div>  <!-- screen-reader -->
+      <div class="forced-color-adjust:auto"></div>  <!-- forced-color-adjust -->
+
+    <!-- variable (1) -->
+      <div class="$gap:1rem"></div>  <!-- variable -->
+
+    <!-- ════════════ full @ condition axis + responsive + grouping ════════════ -->
+    <!-- pseudo-classes (34) -->
+      <div class="bg-color:red-500@hover"></div>
+      <div class="bg-color:red-500@focus"></div>
+      <div class="bg-color:red-500@focus-visible"></div>
+      <div class="bg-color:red-500@focus-within"></div>
+      <div class="bg-color:red-500@active"></div>
+      <div class="bg-color:red-500@visited"></div>
+      <div class="bg-color:red-500@target"></div>
+      <div class="bg-color:red-500@checked"></div>
+      <div class="bg-color:red-500@disabled"></div>
+      <div class="bg-color:red-500@enabled"></div>
+      <div class="bg-color:red-500@required"></div>
+      <div class="bg-color:red-500@optional"></div>
+      <div class="bg-color:red-500@valid"></div>
+      <div class="bg-color:red-500@invalid"></div>
+      <div class="bg-color:red-500@user-valid"></div>
+      <div class="bg-color:red-500@user-invalid"></div>
+      <div class="bg-color:red-500@in-range"></div>
+      <div class="bg-color:red-500@out-of-range"></div>
+      <div class="bg-color:red-500@read-only"></div>
+      <div class="bg-color:red-500@read-write"></div>
+      <div class="bg-color:red-500@default"></div>
+      <div class="bg-color:red-500@indeterminate"></div>
+      <div class="bg-color:red-500@placeholder-shown"></div>
+      <div class="bg-color:red-500@autofill"></div>
+      <div class="bg-color:red-500@empty"></div>
+      <div class="bg-color:red-500@root"></div>
+      <div class="bg-color:red-500@first"></div>
+      <div class="bg-color:red-500@last"></div>
+      <div class="bg-color:red-500@only"></div>
+      <div class="bg-color:red-500@odd"></div>
+      <div class="bg-color:red-500@even"></div>
+      <div class="bg-color:red-500@first-of-type"></div>
+      <div class="bg-color:red-500@last-of-type"></div>
+      <div class="bg-color:red-500@only-of-type"></div>
+
+    <!-- pseudo-class functions (arg in []) (4) -->
+      <div class="bg-color:red-500@nth-[2n+1]"></div>
+      <div class="bg-color:red-500@nth-last-[2]"></div>
+      <div class="bg-color:red-500@nth-of-type-[odd]"></div>
+      <div class="bg-color:red-500@nth-last-of-type-[3]"></div>
+
+    <!-- element state (attribute presence) (2) -->
+      <div class="bg-color:red-500@open"></div>
+      <div class="bg-color:red-500@inert"></div>
+
+    <!-- direction (ancestor [dir]) (2) -->
+      <div class="bg-color:red-500@rtl"></div>
+      <div class="bg-color:red-500@ltr"></div>
+
+    <!-- media features (25) -->
+      <div class="bg-color:red-500@dark"></div>
+      <div class="bg-color:red-500@light"></div>
+      <div class="bg-color:red-500@motion-reduce"></div>
+      <div class="bg-color:red-500@motion-safe"></div>
+      <div class="bg-color:red-500@contrast-more"></div>
+      <div class="bg-color:red-500@contrast-less"></div>
+      <div class="bg-color:red-500@forced-colors"></div>
+      <div class="bg-color:red-500@portrait"></div>
+      <div class="bg-color:red-500@landscape"></div>
+      <div class="bg-color:red-500@print"></div>
+      <div class="bg-color:red-500@starting"></div>
+      <div class="bg-color:red-500@os-dark"></div>
+      <div class="bg-color:red-500@os-light"></div>
+      <div class="bg-color:red-500@transparency-safe"></div>
+      <div class="bg-color:red-500@transparency-reduce"></div>
+      <div class="bg-color:red-500@pointer-coarse"></div>
+      <div class="bg-color:red-500@pointer-fine"></div>
+      <div class="bg-color:red-500@pointer-none"></div>
+      <div class="bg-color:red-500@any-pointer-coarse"></div>
+      <div class="bg-color:red-500@any-pointer-fine"></div>
+      <div class="bg-color:red-500@any-pointer-none"></div>
+      <div class="bg-color:red-500@touch"></div>
+      <div class="bg-color:red-500@stylus"></div>
+      <div class="bg-color:red-500@inverted-colors"></div>
+      <div class="bg-color:red-500@noscript"></div>
+
+    <!-- responsive breakpoints (min / max / arbitrary) (12) -->
+      <div class="bg-color:red-500@xs"></div>
+      <div class="bg-color:red-500@sm"></div>
+      <div class="bg-color:red-500@md"></div>
+      <div class="bg-color:red-500@lg"></div>
+      <div class="bg-color:red-500@xl"></div>
+      <div class="bg-color:red-500@max-xs"></div>
+      <div class="bg-color:red-500@max-sm"></div>
+      <div class="bg-color:red-500@max-md"></div>
+      <div class="bg-color:red-500@max-lg"></div>
+      <div class="bg-color:red-500@max-xl"></div>
+      <div class="bg-color:red-500@min-[600px]"></div>
+      <div class="bg-color:red-500@max-[600px]"></div>
+
+    <!-- container queries (size / named / arbitrary) (8) -->
+      <div class="bg-color:red-500@container-sm"></div>
+      <div class="bg-color:red-500@container-md"></div>
+      <div class="bg-color:red-500@container-lg"></div>
+      <div class="bg-color:red-500@container-xl"></div>
+      <div class="bg-color:red-500@container-2xl"></div>
+      <div class="bg-color:red-500@container-max-sm"></div>
+      <div class="bg-color:red-500@container-sm/sidebar"></div>
+      <div class="bg-color:red-500@container-min-[475px]"></div>
+
+    <!-- relations (group / peer / in) (9) -->
+      <div class="bg-color:red-500@group-hover"></div>
+      <div class="bg-color:red-500@group-hover/card"></div>
+      <div class="bg-color:red-500@group-has-[a]"></div>
+      <div class="bg-color:red-500@group-aria-checked"></div>
+      <div class="bg-color:red-500@group-data-active"></div>
+      <div class="bg-color:red-500@peer-checked"></div>
+      <div class="bg-color:red-500@peer-aria-[expanded=true]"></div>
+      <div class="bg-color:red-500@in-focus"></div>
+      <div class="bg-color:red-500@in-aria-checked"></div>
+
+    <!-- attributes (aria / data) (4) -->
+      <div class="bg-color:red-500@aria-checked"></div>
+      <div class="bg-color:red-500@aria-[expanded=true]"></div>
+      <div class="bg-color:red-500@data-active"></div>
+      <div class="bg-color:red-500@data-[size=large]"></div>
+
+    <!-- negation (@!) (3) -->
+      <div class="bg-color:red-500@!disabled"></div>
+      <div class="bg-color:red-500@!forced-colors"></div>
+      <div class="bg-color:red-500@!supports(display:grid)"></div>
+
+    <!-- selector pieces (own / pseudo-element / combinator / arbitrary) (11) -->
+      <div class="bg-color:red-500@.is-active"></div>
+      <div class="bg-color:red-500@#main"></div>
+      <div class="bg-color:red-500@::before"></div>
+      <div class="bg-color:red-500@::after"></div>
+      <div class="bg-color:red-500@>li"></div>
+      <div class="bg-color:red-500@_p"></div>
+      <div class="bg-color:red-500@+span"></div>
+      <div class="bg-color:red-500@~span"></div>
+      <div class="bg-color:red-500@>*"></div>
+      <div class="bg-color:red-500@_*"></div>
+      <div class="bg-color:red-500@[.parent_&]"></div>
+
+    <!-- at-rules (functional pass-through) (3) -->
+      <div class="bg-color:red-500@media(min-width:600px)"></div>
+      <div class="bg-color:red-500@supports(display:grid)"></div>
+      <div class="bg-color:red-500@container(min-width:30rem)"></div>
+
+    <!-- stacked: state + responsive (AND) (3) -->
+      <div class="bg-color:red-500@hover@md"></div>
+      <div class="bg-color:red-500@dark@lg"></div>
+      <div class="text-color:blue-600@focus-visible@xl"></div>
+
+    <!-- stacked: important + multi-state + responsive (3) -->
+      <div class="bg-color:red-500!@hover@focus@md"></div>
+      <div class="p:4!@active@lg"></div>
+      <div class="text-color:blue-600!@disabled@max-md"></div>
+
+    <!-- stacked: variable + relation + container (3) -->
+      <div class="text-color:$brand@group-hover@container-sm"></div>
+      <div class="m:$gap@xl"></div>
+      <div class="bg-color:$surface@dark@hover@lg"></div>
+
+    <!-- stacked: responsive + state + pseudo-element (2) -->
+      <div class="p:4@md@hover@::before"></div>
+      <div class="text-color:red-500@lg@focus@::after"></div>
+
+    <!-- stacked: negation + responsive (2) -->
+      <div class="bg-color:red-500@!disabled@md"></div>
+      <div class="text-color:blue-600@!hover@lg"></div>
+
+    <!-- grouping {…}@cond (local grouping, stacked / responsive) (5) -->
+      <div class="{p:4;text-color:red-500}@hover"></div>
+      <div class="{p:4;bg-color:red-500}@md"></div>
+      <div class="{p:4;bg-color:red-500}@dark@lg"></div>
+      <div class="{gap:2;flex}@container-sm"></div>
+      <div class="{m:$gap;bg-color:$surface}@hover@xl"></div>
+  </body>
+</html>

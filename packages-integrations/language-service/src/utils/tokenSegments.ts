@@ -32,16 +32,21 @@ export const tokenSegmentTypes = [
   "enumMember",
   /** An arbitrary/string value (e.g. `[10px]`, `["…"]`). */
   "string",
-  /** The `:` separator and the trailing `!` important flag. */
+  /**
+   * Punctuation: the `:` / `@` separators, the `!` flag (important or negation)
+   * and the `$` variable sigil, the selector/combinator symbols (`. # > _ + ~`),
+   * the arbitrary-value brackets and inner `_` (`[ ] _`), and the variant-group
+   * delimiters (`{ } ;`). The modifier picks the color within this category.
+   */
   "operator",
-  /** A selector/combinator or pseudo-element condition (e.g. `@>li`, `@::before`). */
+  /** A selector/combinator or pseudo-element condition body (e.g. `@>li` → `li`, `@::before`). */
   "type",
 ] as const;
 
 export type TokenSegmentType = (typeof tokenSegmentTypes)[number];
 
-/** Role modifiers applied on top of a type. Index order is the legend order. */
-export const tokenSegmentModifiers = ["important", "pseudoClass", "pseudoElement", "query", "selector"] as const;
+/** Role modifiers applied on top of a type. Index order is the legend order — append only. */
+export const tokenSegmentModifiers = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group"] as const;
 
 export type TokenSegmentModifier = (typeof tokenSegmentModifiers)[number];
 
@@ -70,7 +75,9 @@ export interface SegmentClassifier {
 }
 
 const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
-const selectorLeadRE = /^[!]?[>+~_[&.#*: ]/;
+const selectorLeadRE = /^[>+~_[&.#*: ]/;
+/** Relational lead symbols that get their own marker color: `. # > _ + ~`. */
+const combinatorLeadRE = /^[>+~_.#]/;
 
 /** Classify the value side of a declaration into a highlight category. */
 function classifyValue(value: string, classify?: SegmentClassifier): TokenSegmentType {
@@ -80,13 +87,90 @@ function classifyValue(value: string, classify?: SegmentClassifier): TokenSegmen
   return "keyword";
 }
 
-/** Classify a single `@cond` segment (without its leading `@`). */
-function classifyCondition(condition: string, classify?: SegmentClassifier): { type: TokenSegmentType; modifier: TokenSegmentModifier } {
-  const body = condition.startsWith("!") ? condition.slice(1) : condition;
-  if (body.startsWith("::")) return { type: "type", modifier: "pseudoElement" };
-  if (selectorLeadRE.test(condition)) return { type: "type", modifier: "selector" };
-  if (classify?.isBreakpoint?.(body)) return { type: "keyword", modifier: "query" };
-  return { type: "keyword", modifier: "pseudoClass" };
+/**
+ * Classify a condition body (no leading `@`, no leading negation `!`). Reports
+ * `symbolLen`: how many leading chars are a relational/combinator symbol that
+ * should be split into its own marker segment (0 = no split).
+ */
+function classifyConditionBody(body: string, classify?: SegmentClassifier): { type: TokenSegmentType; modifier: TokenSegmentModifier; symbolLen: number } {
+  if (body.startsWith("::")) return { type: "type", modifier: "pseudoElement", symbolLen: 0 };
+  if (combinatorLeadRE.test(body)) return { type: "type", modifier: "selector", symbolLen: 1 };
+  if (selectorLeadRE.test(body)) return { type: "type", modifier: "selector", symbolLen: 0 };
+  if (classify?.isBreakpoint?.(body)) return { type: "keyword", modifier: "query", symbolLen: 0 };
+  return { type: "keyword", modifier: "pseudoClass", symbolLen: 0 };
+}
+
+/**
+ * Emit one `@cond` as segments and return the cursor after it. Splits the fixed
+ * `@` marker (`operator`) and any relational symbol (`. # > _ + ~`,
+ * `operator.combinator`, colored like the `@` marker) from the condition body.
+ * A leading negation `!` is an `operator.important` marker (amber, like the `!`
+ * flag and `$` sigil). `condition` excludes the `@`.
+ */
+function pushCondition(segments: TokenSegment[], condition: string, cursor: number, classify?: SegmentClassifier): number {
+  segments.push({ start: cursor, length: 1, type: "operator", modifiers: [] });
+  let p = cursor + 1;
+  let body = condition;
+  if (body.startsWith("!")) {
+    segments.push({ start: p, length: 1, type: "operator", modifiers: ["important"] });
+    p += 1;
+    body = body.slice(1);
+  }
+  if (body.length) {
+    const { type, modifier, symbolLen } = classifyConditionBody(body, classify);
+    if (symbolLen) {
+      segments.push({ start: p, length: symbolLen, type: "operator", modifiers: ["combinator"] });
+      p += symbolLen;
+      body = body.slice(symbolLen);
+    }
+    if (body.length) segments.push({ start: p, length: body.length, type, modifiers: [modifier] });
+  }
+  return cursor + condition.length + 1;
+}
+
+/**
+ * Push an arbitrary value `[…]` as its own group: the `[ ]` brackets and every
+ * inner `_` (the space escape) are `operator.bracket` markers, while the runs
+ * between them stay `string`. Lets a theme color the bracket group distinctly.
+ */
+function pushArbitrary(segments: TokenSegment[], text: string, start: number): void {
+  let runStart = -1;
+  const flush = (end: number) => {
+    if (runStart >= 0) {
+      segments.push({ start: start + runStart, length: end - runStart, type: "string", modifiers: [] });
+      runStart = -1;
+    }
+  };
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "[" || ch === "]" || ch === "_") {
+      flush(i);
+      segments.push({ start: start + i, length: 1, type: "operator", modifiers: ["bracket"] });
+    } else if (runStart < 0) {
+      runStart = i;
+    }
+  }
+  flush(text.length);
+}
+
+/**
+ * Push a property- or value-side segment, splitting a leading `$` theme-variable
+ * sigil into its own marker. The marker reuses the `operator` type with the
+ * `variable` modifier so a theme can color it like the `!` flag; the name keeps
+ * its own category (`property`, or the classified value type). Arbitrary `[…]`
+ * values are decomposed into their bracket group via {@link pushArbitrary}.
+ */
+function pushSigilSplit(segments: TokenSegment[], text: string, start: number, side: "property" | "value", classify?: SegmentClassifier): void {
+  const sigil = text.startsWith("$") ? 1 : 0;
+  if (sigil) segments.push({ start, length: 1, type: "operator", modifiers: ["variable"] });
+  const name = text.slice(sigil);
+  if (!name.length) return;
+  if (side === "value" && name.startsWith("[")) {
+    pushArbitrary(segments, name, start + sigil);
+    return;
+  }
+  const type = side === "property" ? "property" : classifyValue(name, classify);
+  segments.push({ start: start + sigil, length: name.length, type, modifiers: [] });
 }
 
 /**
@@ -98,24 +182,26 @@ function classifyCondition(condition: string, classify?: SegmentClassifier): { t
  */
 export function getTokenSegments(token: string, tokenStart: number, classify?: SegmentClassifier): TokenSegment[] {
   if (!token) return [];
+  if (token.startsWith("{") && token.includes("}")) return getGroupSegments(token, tokenStart, classify);
 
   const parsed = parseClassToken(token);
   const segments: TokenSegment[] = [];
 
   if (parsed.keyword) {
-    // Bare keyword utility (no depth-0 `:`).
+    // Bare keyword utility (no depth-0 `:`), or an arbitrary `[…]` property.
     if (parsed.body.length) {
-      segments.push({ start: tokenStart, length: parsed.body.length, type: "class", modifiers: [] });
+      if (parsed.body.startsWith("[")) pushArbitrary(segments, parsed.body, tokenStart);
+      else segments.push({ start: tokenStart, length: parsed.body.length, type: "class", modifiers: [] });
     }
   } else {
     const property = parsed.property ?? "";
     const value = parsed.value ?? "";
     if (property.length) {
-      segments.push({ start: tokenStart, length: property.length, type: "property", modifiers: [] });
+      pushSigilSplit(segments, property, tokenStart, "property", classify);
     }
     segments.push({ start: tokenStart + property.length, length: 1, type: "operator", modifiers: [] });
     if (value.length) {
-      segments.push({ start: tokenStart + property.length + 1, length: value.length, type: classifyValue(value, classify), modifiers: [] });
+      pushSigilSplit(segments, value, tokenStart + property.length + 1, "value", classify);
     }
   }
 
@@ -126,12 +212,47 @@ export function getTokenSegments(token: string, tokenStart: number, classify?: S
     cursor += 1;
   }
 
-  // Each `@cond` segment, highlighted whole (including the leading `@`).
   for (const condition of parsed.conditions) {
-    const { type, modifier } = classifyCondition(condition, classify);
-    segments.push({ start: cursor, length: condition.length + 1, type, modifiers: [modifier] });
-    cursor += condition.length + 1;
+    cursor = pushCondition(segments, condition, cursor, classify);
   }
 
+  return segments;
+}
+
+/**
+ * Decompose a `{decl;decl;…}[!](@cond)*` variant group. The core parser does not
+ * model groups, so we split here: `{` `;` `}` are punctuation, each inner
+ * declaration is decomposed recursively, and the trailing `!` / `@cond`s reuse
+ * the shared condition logic. Offsets stay absolute and contiguous.
+ */
+function getGroupSegments(token: string, tokenStart: number, classify?: SegmentClassifier): TokenSegment[] {
+  const segments: TokenSegment[] = [];
+  const close = token.indexOf("}");
+
+  segments.push({ start: tokenStart, length: 1, type: "operator", modifiers: ["group"] }); // `{`
+  let p = tokenStart + 1;
+  const inner = token.slice(1, close);
+  inner.split(";").forEach((part, i) => {
+    if (i > 0) {
+      segments.push({ start: p, length: 1, type: "operator", modifiers: ["group"] }); // `;`
+      p += 1;
+    }
+    if (part.length) {
+      for (const seg of getTokenSegments(part, p, classify)) segments.push(seg);
+      p += part.length;
+    }
+  });
+  segments.push({ start: tokenStart + close, length: 1, type: "operator", modifiers: ["group"] }); // `}`
+
+  let cursor = tokenStart + close + 1;
+  let rest = token.slice(close + 1);
+  if (rest.startsWith("!")) {
+    segments.push({ start: cursor, length: 1, type: "operator", modifiers: ["important"] });
+    cursor += 1;
+    rest = rest.slice(1);
+  }
+  if (rest.startsWith("@")) {
+    for (const cond of rest.slice(1).split("@")) cursor = pushCondition(segments, cond, cursor, classify);
+  }
   return segments;
 }

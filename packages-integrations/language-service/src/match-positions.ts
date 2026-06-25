@@ -102,9 +102,12 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
     }
   });
 
-  // highlight classes that includes `><`
+  // Highlight tokens the variant-group splitter would break apart: those with
+  // `> <` combinators or `()` at-rule conditions (e.g. `@media(min-width:600px)`).
+  // The split discards their boundary punctuation, so the whole-token match never
+  // lands — scan the source for the literal token instead.
   function highlightLessGreaterThanSign(str: string) {
-    if (/[><]/.test(str)) {
+    if (/[><()]/.test(str)) {
       for (const match of code.matchAll(new RegExp(escapeRegExp(str), "g"))) {
         const start = match.index!;
         const end = start + match[0].length;
@@ -157,6 +160,15 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
       result.push([start, end, `[${name}="${value}"]`]);
     });
   });
+
+  // Variant groups `{decl;decl}[!](@cond)*`: the generator expands these, so the
+  // source span never appears in `matched`. Scan for the group span directly
+  // (the editor decomposes it); restrict to brace bodies that hold a declaration.
+  for (const match of code.matchAll(/\{[^{}]*:[^{}]*\}[^\s"'`<>]*/g)) {
+    const start = match.index!;
+    const end = start + match[0].length;
+    if (!result.some(([s, e]) => s === start && e === end)) result.push([start, end, match[0]]);
+  }
 
   result.push(...extraAnnotations.map((i) => [i.offset, i.offset + i.length, i.className] as const));
 
