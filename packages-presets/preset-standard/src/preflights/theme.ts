@@ -1,5 +1,6 @@
 import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
+import { camelToKebab } from "../helpers/camelToKebab";
 import type { PresetStandardOptions, Theme } from "../types";
 
 /** Flatten a color palette to `--color-<name>-<step>` entries. */
@@ -17,7 +18,7 @@ function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, 
 
 // shadow scales whose layers get their trailing color wired to a color var, so `shadow:<color>` /
 // `inset-shadow:<color>` / `text-shadow:<color>` can recolor them.
-const SHADOW_COLOR_VARS: Partial<Record<string, string>> = { shadow: "--T-shadow-color", "inset-shadow": "--T-inset-shadow-color", "text-shadow": "--T-text-shadow-color" };
+const SHADOW_COLOR_VARS: Partial<Record<string, string>> = { shadow: "--T-shadow-color", insetShadow: "--T-inset-shadow-color", textShadow: "--T-text-shadow-color" };
 
 /** Wrap a box-shadow layer's trailing color in `var(<colorVar>, <color>)` so `shadow:<color>` can recolor it. */
 function wrapShadowColor(layer: string, colorVar: string): string {
@@ -27,7 +28,7 @@ function wrapShadowColor(layer: string, colorVar: string): string {
 function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> {
   const base: NonNullable<Theme["preflightBase"]> = {};
 
-  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "font-family", "font-weight", "font-size", "line-height", "letter-spacing", "word-spacing", "shadow", "inset-shadow", "text-shadow", "blur", "timing"] as const) {
+  for (const themeKey of ["breakpoint", "container", "radius", "spacing", "fontFamily", "fontWeight", "fontSize", "lineHeight", "letterSpacing", "wordSpacing", "shadow", "insetShadow", "textShadow", "blur", "timing"] as const) {
     const values = theme[themeKey];
     if (!values) continue;
 
@@ -39,7 +40,8 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
       const v = Array.isArray(value) ? (colorVar ? value.map((l) => wrapShadowColor(l, colorVar)) : value).join(",") : value;
       // `DEFAULT` is the un-suffixed base, compiled to the bare `--<group>`
       // variable (e.g. `--spacing`), not `--<group>-DEFAULT`.
-      base[name === "DEFAULT" ? `--${themeKey}` : `--${themeKey}-${name}`] = v;
+      const cssKey = camelToKebab(themeKey);
+      base[name === "DEFAULT" ? `--${cssKey}` : `--${cssKey}-${name}`] = v;
     }
   }
 

@@ -1,5 +1,6 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import { applyOpacity, colorHandler, defineProperty, h } from "../helpers";
+import { camelToKebab } from "../helpers/camelToKebab";
 import type { Theme } from "../types";
 
 /**
@@ -55,18 +56,19 @@ function ring(): Rule<Theme>[] {
 // Value prefix (`box-shadow:` / `inset-shadow:` / `text-shadow:`) — themed key, arbitrary `[…]`, `$var`,
 // globals, and the `<key>/NN` opacity modifier. NOT a color: a bare color value returns nothing (v00.01) —
 // use the explicit `shadow-color:` / `inset-shadow-color:` / `text-shadow-color:` prefixes instead.
-function shadowRule(scaleKey: "shadow" | "inset-shadow" | "text-shadow", prop: string, layerVar: string | null, colorVar: string | null) {
+function shadowRule(scaleKey: "shadow" | "insetShadow" | "textShadow", prop: string, layerVar: string | null, colorVar: string | null) {
   const colorProp = colorVar ? defineProperty(colorVar) : null;
+  const cssScale = camelToKebab(scaleKey);
   return ([, d]: string[], { theme }: RuleContext<Theme>): CSSObject | (CSSObject | CSSValueInput)[] | undefined => {
     const scale = theme[scaleKey] as Record<string, string[]> | undefined;
     // `shadow:<key>/<NN>` — themed size + opacity modifier: dims the default (black) shadow to NN%.
     const op = colorVar ? d.match(/^(.+)\/(\d{1,3})$/) : null;
     if (op && colorVar && colorProp && scale?.[op[1]]) {
-      const themedOp = `var(--${scaleKey}-${op[1]})`;
+      const themedOp = `var(--${cssScale}-${op[1]})`;
       const base = layerVar ? { [layerVar]: themedOp, "box-shadow": BOX_SHADOW } : { [prop]: themedOp };
       return [{ ...base, [colorVar]: applyOpacity("#000", op[2]) }, colorProp];
     }
-    const themed = scale?.[d] ? `var(--${scaleKey}-${d})` : undefined;
+    const themed = scale?.[d] ? `var(--${cssScale}-${d})` : undefined;
     let css: CSSObject | undefined;
     if (themed != null) css = layerVar ? { [layerVar]: themed, "box-shadow": BOX_SHADOW } : { [prop]: themed };
     // a CSS-wide keyword applies to the property itself, not through a layer var (var() can't carry `inherit` etc.)
@@ -88,11 +90,11 @@ export const shadows: Rule<Theme>[] = [
   // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
   [/^box-shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["box-shadow:$shadow", "box-shadow:[]"] }],
   [/^shadow-color:(.+)$/, colorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
-  [/^inset-shadow:(.+)$/, shadowRule("inset-shadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
+  [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
   [/^inset-shadow-color:(.+)$/, colorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 
   // ── text-shadow (own property, not composed; own --T-text-shadow-color) ────
-  [/^text-shadow:(.+)$/, shadowRule("text-shadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],
+  [/^text-shadow:(.+)$/, shadowRule("textShadow", "text-shadow", null, "--T-text-shadow-color"), { autocomplete: ["text-shadow:$text-shadow", "text-shadow:[]"] }],
   [/^text-shadow-color:(.+)$/, colorHandler("--T-text-shadow-color"), { autocomplete: "text-shadow-color:$colors" }],
 
   // ── ring / inset-ring / ring-offset (box-shadow composition) ───────────────

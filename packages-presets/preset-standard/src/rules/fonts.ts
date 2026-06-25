@@ -47,17 +47,13 @@ export const fonts: Rule<Theme>[] = [
   // `font-variant-numeric:` longhand (anchored regexes never overlap).
   [/^font-variant:(.+)$/, ([, s]) => ({ "font-variant": fontVariantKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant:(normal|none|small-caps|all-small-caps)", "font-variant:[small-caps_tabular-nums]"] }],
   // `font-size:` — theme font-size key, W3C size keyword, else raw length. (删 fsz)
-  [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "font-size", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
+  [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "fontSize", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global. (删 fwt)
-  [
-    /^font-weight:(.+)$/,
-    ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "font-weight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }),
-    { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] },
-  ],
+  [/^font-weight:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-weight": resolveThemeVariable(theme, "fontWeight", s) ?? (fontWeightKeywordSet.has(s) ? s : h.bracket.global.number.cssvar(s)) }), { autocomplete: ["font-weight:$font-weight", "font-weight:<num>", "font-weight:(normal|bold|bolder|lighter)"] }],
   // `font-family:` — theme family key, W3C generic-family keyword, else arbitrary/var/global. (删 ffm)
   [
     /^font-family:(.+)$/,
-    ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveThemeVariable(theme, "font-family", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }),
+    ([, s], { theme }: RuleContext<Theme>) => ({ "font-family": resolveThemeVariable(theme, "fontFamily", s) ?? (fontFamilyKeywordSet.has(s) ? s : h.bracket.cssvar.global(s)) }),
     { autocomplete: ["font-family:$font-family", "font-family:(serif|sans-serif|monospace|system-ui)", "font-family:[<name>]"] },
   ],
   // `font-style:` — normal/italic/oblique keyword, `oblique <angle>` via arbitrary, else var/global. (删 fsy)
