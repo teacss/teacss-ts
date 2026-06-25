@@ -267,17 +267,17 @@
             "number.teacss": "#6a45cf",
             "enumMember.teacss": "#6a45cf",
             "string.teacss": "#6a45cf",
-            "operator.teacss": "#cf3f7e",
-            "operator.important.teacss": "#b07816",
-            "operator.variable.teacss": "#b07816",
-            "operator.combinator.teacss": "#cf3f7e",
+            "operator.teacss": "#c5396f",
+            "operator.important.teacss": "#946313",
+            "operator.variable.teacss": "#946313",
+            "operator.combinator.teacss": "#c5396f",
             "operator.bracket.teacss": "#8a7338",
             "operator.group.teacss": "#51618a",
-            "keyword.pseudoClass.teacss": "#0f8f8f",
-            "keyword.query.teacss": "#0f8f8f",
-            "type.teacss": "#0f8f8f",
-            "type.pseudoElement.teacss": "#0f8f8f",
-            "type.selector.teacss": "#0f8f8f"
+            "keyword.pseudoClass.teacss": "#0c7a7a",
+            "keyword.query.teacss": "#0c7a7a",
+            "type.teacss": "#0c7a7a",
+            "type.pseudoElement.teacss": "#0c7a7a",
+            "type.selector.teacss": "#0c7a7a"
           }
         }
       }
