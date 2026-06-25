@@ -119,8 +119,8 @@ export function ScrollbarWidthDemo() {
 export function ScrollbarColorDemo() {
   return (
     <DemoCanvas title="scrollbar-color" intro="Sets the scrollbar thumb (and track) color where supported.">
-      <DemoSection label="scrollbar-color:violet-06" note="Sets the scrollbar thumb color (and track) where supported.">
-        <div className="scrollbar-color:violet-06" style={{ ...box, height: 80, overflowY: "auto" }}>
+      <DemoSection label="scrollbar-color:violet-500" note="Sets the scrollbar thumb color (and track) where supported.">
+        <div className="scrollbar-color:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>colored scrollbar thumb</div>
         </div>
       </DemoSection>
@@ -131,13 +131,13 @@ export function ScrollbarColorDemo() {
 export function ScrollbarThumbDemo() {
   return (
     <DemoCanvas title="scrollbar-thumb" intro="The thumb half of the two-value `scrollbar-color`. Composable: pair with `scrollbar-track:` to set both; the unused half stays transparent. Firefox / Chromium.">
-      <DemoSection label="scrollbar-thumb:violet-06" note="Thumb color only — the track falls back to transparent.">
-        <div className="scrollbar-thumb:violet-06" style={{ ...box, height: 80, overflowY: "auto" }}>
+      <DemoSection label="scrollbar-thumb:violet-500" note="Thumb color only — the track falls back to transparent.">
+        <div className="scrollbar-thumb:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>violet thumb, transparent track</div>
         </div>
       </DemoSection>
-      <DemoSection label="scrollbar-thumb:violet-06  scrollbar-track:violet-01" note="Thumb + track compose into a single scrollbar-color.">
-        <div className="scrollbar-thumb:violet-06 scrollbar-track:violet-01" style={{ ...box, height: 80, overflowY: "auto" }}>
+      <DemoSection label="scrollbar-thumb:violet-500  scrollbar-track:violet-100" note="Thumb + track compose into a single scrollbar-color.">
+        <div className="scrollbar-thumb:violet-500 scrollbar-track:violet-100" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>thumb + track together</div>
         </div>
       </DemoSection>
@@ -148,8 +148,8 @@ export function ScrollbarThumbDemo() {
 export function ScrollbarTrackDemo() {
   return (
     <DemoCanvas title="scrollbar-track" intro="The track half of the two-value `scrollbar-color`. Composable with `scrollbar-thumb:`; the unused half stays transparent. Firefox / Chromium.">
-      <DemoSection label="scrollbar-thumb:jade-07  scrollbar-track:jade-01" note="The track tints the scrollbar groove behind the thumb.">
-        <div className="scrollbar-thumb:jade-07 scrollbar-track:jade-01" style={{ ...box, height: 80, overflowY: "auto" }}>
+      <DemoSection label="scrollbar-thumb:jade-600  scrollbar-track:jade-100" note="The track tints the scrollbar groove behind the thumb.">
+        <div className="scrollbar-thumb:jade-600 scrollbar-track:jade-100" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>jade thumb on a pale track</div>
         </div>
       </DemoSection>

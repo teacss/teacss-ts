@@ -3,14 +3,14 @@ import { assertRule } from "../../tests/testers";
 
 describe("background-color (bg-color)", () => {
   // `bg-color:` is the only background-color prefix (no `bg:` overload, no `background` shorthand — v00.01)
-  assertRule("bg-color:red-06", ".bg-color\\:red-06{background-color:var(--color-red-06);}");
-  assertRule("bg-color:slate-12", ".bg-color\\:slate-12{background-color:var(--color-slate-12);}");
+  assertRule("bg-color:red-500", ".bg-color\\:red-500{background-color:var(--color-red-500);}");
+  assertRule("bg-color:slate-950", ".bg-color\\:slate-950{background-color:var(--color-slate-950);}");
   assertRule("bg-color:red", ".bg-color\\:red{background-color:red;}");
   assertRule("bg-color:transparent", ".bg-color\\:transparent{background-color:transparent;}");
   assertRule("bg-color:current", ".bg-color\\:current{background-color:currentColor;}");
   assertRule("bg-color:#fff", ".bg-color\\:\\#fff{background-color:#fff;}");
   assertRule("bg-color:[#abc]", ".bg-color\\:\\[\\#abc\\]{background-color:#abc;}");
-  assertRule("bg-color:red-06/50", ".bg-color\\:red-06\\/50{background-color:color-mix(in oklab, var(--color-red-06) 50%, transparent);}");
+  assertRule("bg-color:red-500/50", ".bg-color\\:red-500\\/50{background-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);}");
   assertRule("bg-color:current/50", ".bg-color\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
   assertRule("bg-color:$x", ".bg-color\\:\\$x{background-color:var(--x);}");
   assertRule("bg-color:$x,red", ".bg-color\\:\\$x\\,red{background-color:var(--x, red);}");
@@ -25,7 +25,7 @@ describe("background-color (bg-color)", () => {
   // invalid palette step → no output
   assertRule("bg-color:red-13", "");
   // the spelled-out `background-color:` is not a prefix
-  assertRule("background-color:red-06", "");
+  assertRule("background-color:red-500", "");
 });
 
 describe("background-position (bg-position)", () => {
@@ -43,7 +43,7 @@ describe("background-position (bg-position)", () => {
 
 describe("bg: overload removed (v00.01) — no `background` shorthand; every bg:<value> emits nothing", () => {
   // The `bg:` prefix is gone, so ANY value emits nothing.
-  assertRule("bg:red-06", "");
+  assertRule("bg:red-500", "");
 });
 
 describe("background-origin (bg-origin)", () => {
@@ -300,8 +300,8 @@ describe("composability — independent component vars stack (no overwrite)", ()
 describe("bg-from — every scenario", () => {
   // ── color stop: full color grammar (sets --T-bg-gradient-from + the stops chain) ──
   // palette name-NN → var
-  assertRule("bg-from:red-09", `.bg-from\\:red-09{--T-bg-gradient-from:var(--color-red-09);--T-bg-gradient-stops:${STOPS};}`);
-  assertRule("bg-from:slate-12", `.bg-from\\:slate-12{--T-bg-gradient-from:var(--color-slate-12);--T-bg-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:red-800", `.bg-from\\:red-800{--T-bg-gradient-from:var(--color-red-800);--T-bg-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:slate-950", `.bg-from\\:slate-950{--T-bg-gradient-from:var(--color-slate-950);--T-bg-gradient-stops:${STOPS};}`);
   // named / keyword / hex / current / css-var
   assertRule("bg-from:red", `.bg-from\\:red{--T-bg-gradient-from:red;--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-from:transparent", `.bg-from\\:transparent{--T-bg-gradient-from:transparent;--T-bg-gradient-stops:${STOPS};}`);
@@ -309,7 +309,7 @@ describe("bg-from — every scenario", () => {
   assertRule("bg-from:[#abc]", `.bg-from\\:\\[\\#abc\\]{--T-bg-gradient-from:#abc;--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-from:$x", `.bg-from\\:\\$x{--T-bg-gradient-from:var(--x);--T-bg-gradient-stops:${STOPS};}`);
   // `/NN` opacity → color-mix
-  assertRule("bg-from:red-09/50", `.bg-from\\:red-09\\/50{--T-bg-gradient-from:color-mix(in oklab, var(--color-red-09) 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
+  assertRule("bg-from:red-800/50", `.bg-from\\:red-800\\/50{--T-bg-gradient-from:color-mix(in oklab, var(--color-red-800) 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-from:current/50", `.bg-from\\:current\\/50{--T-bg-gradient-from:color-mix(in oklab, currentColor 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-from:[#abc]/30", `.bg-from\\:\\[\\#abc\\]\\/30{--T-bg-gradient-from:color-mix(in oklab, #abc 30%, transparent);--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-from:$x/50", `.bg-from\\:\\$x\\/50{--T-bg-gradient-from:color-mix(in oklab, var(--x) 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
@@ -324,8 +324,8 @@ describe("bg-from — every scenario", () => {
 describe("bg-via — every scenario", () => {
   // ── color stop: sets --T-bg-gradient-via, switches the stops chain to the 3-stop via chain ──
   // palette name-NN → var
-  assertRule("bg-via:blue-09", `.bg-via\\:blue-09{--T-bg-gradient-via:var(--color-blue-09);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
-  assertRule("bg-via:slate-12", `.bg-via\\:slate-12{--T-bg-gradient-via:var(--color-slate-12);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
+  assertRule("bg-via:blue-800", `.bg-via\\:blue-800{--T-bg-gradient-via:var(--color-blue-800);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
+  assertRule("bg-via:slate-950", `.bg-via\\:slate-950{--T-bg-gradient-via:var(--color-slate-950);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
   // named / keyword / hex / current / css-var
   assertRule("bg-via:red", `.bg-via\\:red{--T-bg-gradient-via:red;--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
   assertRule("bg-via:transparent", `.bg-via\\:transparent{--T-bg-gradient-via:transparent;--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
@@ -333,7 +333,7 @@ describe("bg-via — every scenario", () => {
   assertRule("bg-via:[#abc]", `.bg-via\\:\\[\\#abc\\]{--T-bg-gradient-via:#abc;--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
   assertRule("bg-via:$x", `.bg-via\\:\\$x{--T-bg-gradient-via:var(--x);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
   // `/NN` opacity → color-mix
-  assertRule("bg-via:blue-09/50", `.bg-via\\:blue-09\\/50{--T-bg-gradient-via:color-mix(in oklab, var(--color-blue-09) 50%, transparent);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
+  assertRule("bg-via:blue-800/50", `.bg-via\\:blue-800\\/50{--T-bg-gradient-via:color-mix(in oklab, var(--color-blue-800) 50%, transparent);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
   assertRule("bg-via:$x/50", `.bg-via\\:\\$x\\/50{--T-bg-gradient-via:color-mix(in oklab, var(--x) 50%, transparent);--T-bg-gradient-via-stops:${VIA_STOPS};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);}`);
   // invalid palette reference → no output
   assertRule("bg-via:blue-99", "");
@@ -347,8 +347,8 @@ describe("bg-via — every scenario", () => {
 describe("bg-to — every scenario", () => {
   // ── color stop: full color grammar (sets --T-bg-gradient-to + the stops chain) ──
   // palette name-NN → var
-  assertRule("bg-to:blue-09", `.bg-to\\:blue-09{--T-bg-gradient-to:var(--color-blue-09);--T-bg-gradient-stops:${STOPS};}`);
-  assertRule("bg-to:slate-12", `.bg-to\\:slate-12{--T-bg-gradient-to:var(--color-slate-12);--T-bg-gradient-stops:${STOPS};}`);
+  assertRule("bg-to:blue-800", `.bg-to\\:blue-800{--T-bg-gradient-to:var(--color-blue-800);--T-bg-gradient-stops:${STOPS};}`);
+  assertRule("bg-to:slate-950", `.bg-to\\:slate-950{--T-bg-gradient-to:var(--color-slate-950);--T-bg-gradient-stops:${STOPS};}`);
   // named / keyword / hex / current / css-var
   assertRule("bg-to:red", `.bg-to\\:red{--T-bg-gradient-to:red;--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-to:transparent", `.bg-to\\:transparent{--T-bg-gradient-to:transparent;--T-bg-gradient-stops:${STOPS};}`);
@@ -356,7 +356,7 @@ describe("bg-to — every scenario", () => {
   assertRule("bg-to:[#abc]", `.bg-to\\:\\[\\#abc\\]{--T-bg-gradient-to:#abc;--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-to:$x", `.bg-to\\:\\$x{--T-bg-gradient-to:var(--x);--T-bg-gradient-stops:${STOPS};}`);
   // `/NN` opacity → color-mix
-  assertRule("bg-to:blue-09/50", `.bg-to\\:blue-09\\/50{--T-bg-gradient-to:color-mix(in oklab, var(--color-blue-09) 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
+  assertRule("bg-to:blue-800/50", `.bg-to\\:blue-800\\/50{--T-bg-gradient-to:color-mix(in oklab, var(--color-blue-800) 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
   assertRule("bg-to:$x/50", `.bg-to\\:\\$x\\/50{--T-bg-gradient-to:color-mix(in oklab, var(--x) 50%, transparent);--T-bg-gradient-stops:${STOPS};}`);
   // invalid palette reference → no output
   assertRule("bg-to:blue-99", "");

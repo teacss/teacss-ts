@@ -8,7 +8,7 @@ const button = normalizeRecipe({
   part: { root: "inline-flex p:4", icon: "size:4", label: "" },
   variant: {
     size: { sm: { root: "h:8", icon: "size:3" }, md: { root: "h:10" } },
-    tone: { primary: "bg:blue-06", neutral: { root: "bg:slate-03" } },
+    tone: { primary: "bg:blue-500", neutral: { root: "bg:slate-200" } },
   },
   compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
 });
@@ -64,7 +64,7 @@ describe("recipeBlockSelector (#21)", () => {
 });
 
 describe("single-part badge (string shorthand)", () => {
-  const badge = normalizeRecipe({ name: "badge", part: "inline-flex px:2", variant: { tone: { red: "bg:red-03" } } });
+  const badge = normalizeRecipe({ name: "badge", part: "inline-flex px:2", variant: { tone: { red: "bg:red-200" } } });
   const blocks = expandRecipeBlocks(badge);
   test("root base + tone variant", () => {
     expect(blocks.map((b) => `${b.stage}:${b.part}`)).toEqual(["base:root", "variant:root"]);

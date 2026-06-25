@@ -6,7 +6,7 @@
 
 - **声明**:Tailwind 的 `prop-value` → TeaCSS `prop:value`;**值-only 关键字**(`flex`/`block`/`italic`)两边同名。
 - **`<n>`**:间距/尺寸 scale,`p-4` → `p:4`(`4 = 1rem`,由 rule 启用 scale)。
-- **颜色**:Tailwind 色阶 `50–950` → TeaCSS **`01–12`**(非 1:1;`500 ≈ 06`、`950 ≈ 12`)。`bg-red-500` → `bg-color:red-06`。透明度 `/n`:`bg-red-500/50` → `bg-color:red-06/50`。
+- **颜色**:Tailwind 色阶 `50–950` → TeaCSS **`01–12`**(非 1:1;`500 ≈ 06`、`950 ≈ 12`)。`bg-red-500` → `bg-color:red-500`。透明度 `/n`:`bg-red-500/50` → `bg-color:red-500/50`。
 - **任意值**:`[...]` → `:[...]`(`w-[50%]` → `w:[50%]`,空格用 `_`)。
 - **负值**:`-mt-4` → `mt:-4`。
 - **important**:`!p-4` / `p-4!` → `p:4!`。
@@ -86,9 +86,9 @@
 | `leading-tight` / `leading-[1.4]` | `line-height:tight` / `line-height:[1.4]` |
 | `line-clamp-3` / `line-clamp-none` | `line-clamp:3` / `line-clamp:none` |
 | `text-left` `text-center` `text-justify` | `text-left` `text-center` `text-justify`(关键字) |
-| `text-red-500` `text-[#333]` | `text-color:red-06` `text-color:[#333]` |
+| `text-red-500` `text-[#333]` | `text-color:red-500` `text-color:[#333]` |
 | `underline` `line-through` `no-underline` `overline` | 同名关键字 |
-| `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration-color:red-06` / `decoration-thickness:2` / `decoration-style:wavy` |
+| `decoration-red-500` / `decoration-2` / `decoration-wavy` | `decoration-color:red-500` / `decoration-thickness:2` / `decoration-style:wavy` |
 | `underline-offset-4` | `underline-offset:4` |
 | `uppercase` `lowercase` `capitalize` `normal-case` | 同名关键字 |
 | `truncate` / `text-ellipsis` / `text-clip` | `truncate`(关键字,多声明) / `text-ellipsis` / `text-clip` |
@@ -106,7 +106,7 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `bg-red-500` `bg-[#fff]` `bg-red-500/40` | `bg-color:red-06` `bg-color:[#fff]` `bg-color:red-06/40` |
+| `bg-red-500` `bg-[#fff]` `bg-red-500/40` | `bg-color:red-500` `bg-color:[#fff]` `bg-color:red-500/40` |
 | `bg-transparent` `bg-current` `bg-white` | `bg-color:transparent` `bg-color:current` `bg-color:white`(裸名 = CSS 原值) |
 | `bg-fixed` `bg-local` `bg-scroll` | `bg-attach:fixed` …(或关键字) |
 | `bg-clip-text` `bg-clip-border` | `bg-clip:text` `bg-clip:border` |
@@ -115,7 +115,7 @@
 | `bg-cover` `bg-contain` `bg-[length:200px]` | `bg-size:cover` `bg-size:contain` `bg-size:[200px]` |
 | `bg-[url(/x.png)]` | `bg-image:[url(/x.png)]` |
 | `bg-linear-to-r` / `bg-linear-45` / `bg-radial` / `bg-conic` | `bg-linear-to:right` / `bg-linear:45` / `bg-radial` / `bg-conic` |
-| `from-blue-500` `via-50%` `to-red-500` | `from:blue-06` `via:50%` `to:red-06`(rule 协调渐变变量) |
+| `from-blue-500` `via-50%` `to-red-500` | `from:blue-500` `via:50%` `to:red-500`(rule 协调渐变变量) |
 
 ## Borders
 
@@ -123,20 +123,20 @@
 | --- | --- |
 | `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | `r:DEFAULT` `r:md` `rt:lg` `r:[6px]` |
 | `border` `border-2` `border-x` `border-[3px]` | `border` `border-width:2` `border-x` `border:[3px]` |
-| `border-red-500` `border-[#333]` | `border-color:red-06` `border:[#333]` |
+| `border-red-500` `border-[#333]` | `border-color:red-500` `border:[#333]` |
 | `border-solid` `border-dashed` `border-none` | `border-style:solid` `border-style:dashed` `border-style:none` |
 | `outline` `outline-2` `outline-hidden` | `outline` `outline-width:2` `outline-style:none` |
-| `outline-red-500` `outline-offset-2` `outline-dashed` | `outline-color:red-06` `outline-offset:2` `outline-style:dashed` |
-| `divide-x` `divide-y-2` `divide-red-500` `divide-dashed` | `divide-x` `divide-y-width:2` `divide-color:red-06` `divide-style:dashed`(rule 输出子选择器) |
+| `outline-red-500` `outline-offset-2` `outline-dashed` | `outline-color:red-500` `outline-offset:2` `outline-style:dashed` |
+| `divide-x` `divide-y-2` `divide-red-500` `divide-dashed` | `divide-x` `divide-y-width:2` `divide-color:red-500` `divide-style:dashed`(rule 输出子选择器) |
 
 ## Effects
 
 | Tailwind | TeaCSS |
 | --- | --- |
 | `shadow` `shadow-md` `shadow-none` `shadow-[...]` | `box-shadow:DEFAULT` `box-shadow:md` `box-shadow:none` `box-shadow:[...]` |
-| `shadow-red-500/50` (彩色阴影) | `shadow-color:red-06/50` |
-| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring` `ring-width:2` `ring-color:red-06` `inset-ring`(rule 协调变量) |
-| `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:sm` / `text-shadow-color:red-06` |
+| `shadow-red-500/50` (彩色阴影) | `shadow-color:red-500/50` |
+| `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring` `ring-width:2` `ring-color:red-500` `inset-ring`(rule 协调变量) |
+| `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:sm` / `text-shadow-color:red-500` |
 | `opacity-50` `opacity-[.67]` | `opacity:50` `opacity:[.67]` |
 | `mix-blend-multiply` `bg-blend-overlay` | `mix-blend:multiply` `bg-blend:overlay` |
 | `mask-...`(v4.1) | `mask-*:...`(rule) |
@@ -187,7 +187,7 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `accent-red-500` `caret-blue-500` | `accent-color:red-06` `caret-color:blue-06` |
+| `accent-red-500` `caret-blue-500` | `accent-color:red-500` `caret-color:blue-500` |
 | `appearance-none` | `appearance:none` |
 | `color-scheme-dark`(若有) / `scheme-*` | `color-scheme:dark` |
 | `cursor-pointer` `cursor-[grab]` | `cursor:pointer` `cursor:[grab]` |
@@ -205,8 +205,8 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `fill-red-500` `fill-none` | `fill-color:red-06` `fill-color:none` |
-| `stroke-blue-500` `stroke-2` | `stroke-color:blue-06` `stroke-width:2` |
+| `fill-red-500` `fill-none` | `fill-color:red-500` `fill-color:none` |
+| `stroke-blue-500` `stroke-2` | `stroke-color:blue-500` `stroke-width:2` |
 
 ## Accessibility
 
@@ -254,7 +254,7 @@ Tailwind 前缀 `xxx:` → TeaCSS **后缀 `@xxx`**;多个**重复 `@`**(恒 AND
 **对应示例**:
 ```txt
 Tailwind:  md:hover:bg-red-500/50
-TeaCSS:    bg-color:red-06/50@hover@md
+TeaCSS:    bg-color:red-500/50@hover@md
 
 Tailwind:  dark:lg:grid-cols-4
 TeaCSS:    grid-columns:4@lg@dark

@@ -26,16 +26,16 @@ describe("box-shadow: (value prefix) — themed key → var(--shadow-<key>), com
   assertRule("box-shadow:$x", `.box-shadow\\:\\$x{--T-shadow:var(--x);${BOX}}`);
   assertRule("box-shadow:inherit", ".box-shadow\\:inherit{box-shadow:inherit;}");
   // a bare color no longer dispatches — use shadow-color:
-  assertRule("box-shadow:red-09", "");
+  assertRule("box-shadow:red-800", "");
 });
 
 describe("shadow-color: (color escape)", () => {
-  assertRule("shadow-color:red-09", ".shadow-color\\:red-09{--T-shadow-color:var(--color-red-09);}");
+  assertRule("shadow-color:red-800", ".shadow-color\\:red-800{--T-shadow-color:var(--color-red-800);}");
   assertRule("shadow-color:current", ".shadow-color\\:current{--T-shadow-color:currentColor;}");
   assertRule("shadow-color:$x", ".shadow-color\\:\\$x{--T-shadow-color:var(--x);}");
-  assertRule("shadow-color:red-09/50", ".shadow-color\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("shadow-color:red-800/50", ".shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   // a scale + a color → the (theme-var) scale layers are recolored via --T-shadow-color
-  assertRule(["box-shadow:2x", "shadow-color:red-09/50"], `.box-shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.shadow-color\\:red-09\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}`);
+  assertRule(["box-shadow:2x", "shadow-color:red-800/50"], `.box-shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
 });
 
 describe("inset-shadow: (value prefix) — themed key → var(--inset-shadow-<key>), composed; color via inset-shadow-color:", () => {
@@ -49,14 +49,14 @@ describe("inset-shadow: (value prefix) — themed key → var(--inset-shadow-<ke
   assertRule("inset-shadow:inherit", ".inset-shadow\\:inherit{box-shadow:inherit;}");
   assertRule("inset-shadow:1x/20", `.inset-shadow\\:1x\\/20{--T-inset-shadow:var(--inset-shadow-1x);${BOX}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
   // a bare color no longer dispatches — use inset-shadow-color:
-  assertRule("inset-shadow:red-09", "");
+  assertRule("inset-shadow:red-800", "");
 });
 
 describe("inset-shadow-color: (new color prefix) → --T-inset-shadow-color", () => {
-  assertRule("inset-shadow-color:red-09", ".inset-shadow-color\\:red-09{--T-inset-shadow-color:var(--color-red-09);}");
+  assertRule("inset-shadow-color:red-800", ".inset-shadow-color\\:red-800{--T-inset-shadow-color:var(--color-red-800);}");
   assertRule("inset-shadow-color:current", ".inset-shadow-color\\:current{--T-inset-shadow-color:currentColor;}");
   assertRule("inset-shadow-color:$x", ".inset-shadow-color\\:\\$x{--T-inset-shadow-color:var(--x);}");
-  assertRule("inset-shadow-color:red-09/50", ".inset-shadow-color\\:red-09\\/50{--T-inset-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("inset-shadow-color:red-800/50", ".inset-shadow-color\\:red-800\\/50{--T-inset-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
 });
 
 describe("text-shadow: (own property, not composed) — themed key → var(--text-shadow-<key>); color via text-shadow-color:", () => {
@@ -69,14 +69,14 @@ describe("text-shadow: (own property, not composed) — themed key → var(--tex
   assertRule("text-shadow:inherit", ".text-shadow\\:inherit{text-shadow:inherit;}");
   assertRule("text-shadow:2x/30", ".text-shadow\\:2x\\/30{text-shadow:var(--text-shadow-2x);--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);}");
   // a bare color no longer dispatches — use text-shadow-color:
-  assertRule("text-shadow:red-09", "");
+  assertRule("text-shadow:red-800", "");
 });
 
 describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () => {
-  assertRule("text-shadow-color:red-09", ".text-shadow-color\\:red-09{--T-text-shadow-color:var(--color-red-09);}");
+  assertRule("text-shadow-color:red-800", ".text-shadow-color\\:red-800{--T-text-shadow-color:var(--color-red-800);}");
   assertRule("text-shadow-color:current", ".text-shadow-color\\:current{--T-text-shadow-color:currentColor;}");
   assertRule("text-shadow-color:$x", ".text-shadow-color\\:\\$x{--T-text-shadow-color:var(--x);}");
-  assertRule("text-shadow-color:red-09/50", ".text-shadow-color\\:red-09\\/50{--T-text-shadow-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("text-shadow-color:red-800/50", ".text-shadow-color\\:red-800\\/50{--T-text-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
 });
 
 describe("ring — bare 1px kept; ring: width form removed (v00.01, use ring-width:)", () => {
@@ -102,18 +102,18 @@ describe("inset-ring — bare 1px kept; inset-ring: removed (use inset-ring-widt
   assertRule("inset-ring-width:[3px]", `.inset-ring-width\\:\\[3px\\]{--T-inset-ring-shadow:inset 0 0 0 3px var(--T-inset-ring-color, currentColor);${BOX}}`);
   assertRule("inset-ring-width:$x", `.inset-ring-width\\:\\$x{--T-inset-ring-shadow:inset 0 0 0 var(--x) var(--T-inset-ring-color, currentColor);${BOX}}`);
   // inset-ring-color → its own var, independent of ring-color
-  assertRule("inset-ring-color:red-09", ".inset-ring-color\\:red-09{--T-inset-ring-color:var(--color-red-09);}");
+  assertRule("inset-ring-color:red-800", ".inset-ring-color\\:red-800{--T-inset-ring-color:var(--color-red-800);}");
   assertRule("inset-ring-color:current", ".inset-ring-color\\:current{--T-inset-ring-color:currentColor;}");
   assertRule("inset-ring-color:$x", ".inset-ring-color\\:\\$x{--T-inset-ring-color:var(--x);}");
 });
 
 describe("ring-color — full color grammar (--T-ring-color)", () => {
-  assertRule("ring-color:blue-09", ".ring-color\\:blue-09{--T-ring-color:var(--color-blue-09);}");
+  assertRule("ring-color:blue-800", ".ring-color\\:blue-800{--T-ring-color:var(--color-blue-800);}");
   assertRule("ring-color:red", ".ring-color\\:red{--T-ring-color:red;}");
   assertRule("ring-color:current", ".ring-color\\:current{--T-ring-color:currentColor;}");
   assertRule("ring-color:[#abc]", ".ring-color\\:\\[\\#abc\\]{--T-ring-color:#abc;}");
   assertRule("ring-color:$x", ".ring-color\\:\\$x{--T-ring-color:var(--x);}");
-  assertRule("ring-color:red-09/50", ".ring-color\\:red-09\\/50{--T-ring-color:color-mix(in oklab, var(--color-red-09) 50%, transparent);}");
+  assertRule("ring-color:red-800/50", ".ring-color\\:red-800\\/50{--T-ring-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
 });
 
 describe("ring-offset (width) / ring-offset-color", () => {
@@ -122,7 +122,7 @@ describe("ring-offset (width) / ring-offset-color", () => {
   assertRule("ring-offset:[3px]", ".ring-offset\\:\\[3px\\]{--T-ring-offset-width:3px;}");
   assertRule("ring-offset:$x", ".ring-offset\\:\\$x{--T-ring-offset-width:var(--x);}");
   // ring-offset-color: full color grammar
-  assertRule("ring-offset-color:red-09", ".ring-offset-color\\:red-09{--T-ring-offset-color:var(--color-red-09);}");
+  assertRule("ring-offset-color:red-800", ".ring-offset-color\\:red-800{--T-ring-offset-color:var(--color-red-800);}");
   assertRule("ring-offset-color:current", ".ring-offset-color\\:current{--T-ring-offset-color:currentColor;}");
   assertRule("ring-offset-color:$x", ".ring-offset-color\\:\\$x{--T-ring-offset-color:var(--x);}");
 });

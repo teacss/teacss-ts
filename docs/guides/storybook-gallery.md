@@ -47,7 +47,7 @@ stories/
 
 ## Rules
 
-- TeaCSS colon syntax (`p:4`, `bg-color:red-06`, `flex`) — never dash-style.
+- TeaCSS colon syntax (`p:4`, `bg-color:red-500`, `flex`) — never dash-style.
 - Adding or removing a rule means updating its `categories.ts` mapping and re-running `gen:vocab` (also runs inside `docs:build`).
 - These are TeaCSS utilities — no source attribution. Canonical list: [`../knowledge/vocabulary.md`](../knowledge/vocabulary.md).
 

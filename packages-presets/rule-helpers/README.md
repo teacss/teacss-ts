@@ -69,7 +69,7 @@ CSS 颜色值的解析、归一化与序列化。
 | `themeFnRE` | `RegExp` | 匹配 `theme(...)` 调用的全局正则。 |
 | `hasThemeFn` | `(str: string) => boolean` | 快速判断字符串中是否包含 `theme()`。 |
 | `transformThemeFn` | `(code, theme, throwOnMissing=true) => string` | 把 `code` 中所有 `theme(path)` 替换成主题里对应的值;`throwOnMissing` 为 `true` 时缺失即抛错,否则保留原样。 |
-| `transformThemeString` | `(code, theme, throwOnMissing=true) => string \| undefined` | 解析单个 `theme()` 参数(如 `colors.red-06/50`,支持 `/alpha`),返回最终值;缺失时按 `throwOnMissing` 抛错或返回 `undefined`。 |
+| `transformThemeString` | `(code, theme, throwOnMissing=true) => string \| undefined` | 解析单个 `theme()` 参数(如 `colors.red-500/50`,支持 `/alpha`),返回最终值;缺失时按 `throwOnMissing` 抛错或返回 `undefined`。 |
 | `calcMaxWidthBySize` | `(size: string) => string` | 由断点尺寸算出 `max-width`(对 `px` 减 `0.1px`,其余用 `calc(... - 0.1px)`),供 `@screen` 的 `lt`/`at` 区间使用。 |
 | `hasIconFn` | `(str: string) => boolean` | 快速判断字符串中是否包含 `icon()`。 |
 

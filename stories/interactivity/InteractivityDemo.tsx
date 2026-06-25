@@ -55,27 +55,27 @@ export function CursorDemo() {
 export function AccentColorDemo() {
   return (
     <DemoCanvas title="accent-color" intro="Tints native form controls without restyling them from scratch.">
-      <DemoSection label="accent-color:violet-06" note="Tints native form controls (checkbox, radio, range) violet.">
+      <DemoSection label="accent-color:violet-500" note="Tints native form controls (checkbox, radio, range) violet.">
         <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
           <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:violet-06" type="checkbox" defaultChecked /> checkbox
+            <input className="accent-color:violet-500" type="checkbox" defaultChecked /> checkbox
           </label>
           <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:violet-06" type="radio" defaultChecked /> radio
+            <input className="accent-color:violet-500" type="radio" defaultChecked /> radio
           </label>
-          <input className="accent-color:violet-06" type="range" defaultValue={60} />
+          <input className="accent-color:violet-500" type="range" defaultValue={60} />
         </div>
       </DemoSection>
 
-      <DemoSection label="accent-color:teal-06" note="The same controls tinted a different palette color.">
+      <DemoSection label="accent-color:teal-500" note="The same controls tinted a different palette color.">
         <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
           <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:teal-06" type="checkbox" defaultChecked /> checkbox
+            <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
           </label>
           <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:teal-06" type="radio" defaultChecked /> radio
+            <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
           </label>
-          <input className="accent-color:teal-06" type="range" defaultValue={40} />
+          <input className="accent-color:teal-500" type="range" defaultValue={40} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -85,8 +85,8 @@ export function AccentColorDemo() {
 export function CaretColorDemo() {
   return (
     <DemoCanvas title="caret-color" intro="Colors the text-insertion caret in editable fields.">
-      <DemoSection label="caret-color:pink-06" note="Colors the text-insertion caret. Click into the field.">
-        <input className="caret-color:pink-06" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
+      <DemoSection label="caret-color:pink-500" note="Colors the text-insertion caret. Click into the field.">
+        <input className="caret-color:pink-500" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -96,7 +96,7 @@ export function CaretShapeDemo() {
   return (
     <DemoCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
       <DemoSection label="caret-shape:block" note="Renders the caret as a block instead of a thin bar. Click into the field.">
-        <input className="caret-shape:block caret-color:violet-06" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
+        <input className="caret-shape:block caret-color:violet-500" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -226,7 +226,7 @@ export function PrintColorAdjustDemo() {
   return (
     <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing.">
       <DemoSection label="print-color-adjust:exact" note="exact forces backgrounds and colors to print as-shown instead of being optimized away. Only affects the printed page.">
-        <div className="print-color-adjust:exact bg-color:violet-06" style={{ ...frame, color: "#fff" }}>
+        <div className="print-color-adjust:exact bg-color:violet-500" style={{ ...frame, color: "#fff" }}>
           prints its background exactly
         </div>
       </DemoSection>

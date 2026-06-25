@@ -8,6 +8,6 @@ editor autocomplete in [`@teacss/language-service`](../../packages-integrations/
 import { createAutocomplete } from "@teacss/autocomplete";
 
 const ac = createAutocomplete(generator, { matchType: "prefix" });
-const suggestions = await ac.suggest("bg:re"); // -> ["bg:red-06", ...]
+const suggestions = await ac.suggest("bg:re"); // -> ["bg:red-500", ...]
 const inFile = await ac.suggestInFile(code, offset);
 ```

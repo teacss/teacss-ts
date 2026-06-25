@@ -19,10 +19,10 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 
 ## Language Rules
 
-- Use colon syntax: `p:4`, `bg:red-06`, `m:-2`.
+- Use colon syntax: `p:4`, `bg:red-500`, `m:-2`.
 - A token shape is `(property:value | keyword)[!](@cond)*`.
 - Put negative values on the value side, such as `m:-4`.
-- Use `!` after the value for important output, such as `bg:red-06!`.
+- Use `!` after the value for important output, such as `bg:red-500!`.
 - Use `@!disabled` for condition negation.
 - Treat multiple `@cond` segments as AND conditions.
 - Treat grouping `{decl;decl}@cond` as local expansion that emits no CSS by itself.

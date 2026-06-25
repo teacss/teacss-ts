@@ -67,8 +67,8 @@ export function TransitionTimingFunctionDemo() {
 export function TransitionDurationDemo() {
   return (
     <DemoCanvas title="transition-duration" intro="transition-duration sets how long a property change takes to play out. Runtime-only; hover the box.">
-      <DemoSection label="transition transition-duration:300 bg-color:pink-06@hover" note="The property change takes 300ms — on hover the background colour fades over that window rather than switching instantly.">
-        <div className="transition transition-duration:300 bg-color:pink-06@hover" style={box}>
+      <DemoSection label="transition transition-duration:300 bg-color:pink-500@hover" note="The property change takes 300ms — on hover the background colour fades over that window rather than switching instantly.">
+        <div className="transition transition-duration:300 bg-color:pink-500@hover" style={box}>
           hover me
         </div>
       </DemoSection>

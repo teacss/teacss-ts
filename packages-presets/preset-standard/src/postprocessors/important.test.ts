@@ -10,7 +10,7 @@ async function css(input: string, important?: boolean) {
 describe("preset important option (force-all)", () => {
   test("important: true → every declaration gets !important", async () => {
     expect(await css("p:4", true)).toBe(".p\\:4{padding:calc(var(--spacing) * 4) !important;}");
-    expect(await css("bg-color:red-06", true)).toBe(".bg-color\\:red-06{background-color:var(--color-red-06) !important;}");
+    expect(await css("bg-color:red-500", true)).toBe(".bg-color\\:red-500{background-color:var(--color-red-500) !important;}");
   });
 
   test("important: true → multi-declaration rule marks each declaration", async () => {
@@ -21,7 +21,7 @@ describe("preset important option (force-all)", () => {
   });
 
   test("important: true → applies through the @ condition axis", async () => {
-    expect(await css("text-color:red-06@hover", true)).toBe(".text-color\\:red-06\\@hover:hover{color:var(--color-red-06) !important;}");
+    expect(await css("text-color:red-500@hover", true)).toBe(".text-color\\:red-500\\@hover:hover{color:var(--color-red-500) !important;}");
   });
 
   test("important: false / unset → no !important added", async () => {

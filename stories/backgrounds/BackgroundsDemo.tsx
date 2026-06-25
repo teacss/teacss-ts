@@ -18,20 +18,20 @@ const dark = { background: "#1e1b4b" } as const;
 export function BackgroundColorDemo() {
   return (
     <DemoCanvas title="background-color" intro="Solid fill from the palette, plus per-color alpha. The full palette lives in the shared Colors section.">
-      <DemoSection label="bg-color:blue-06" note="Any palette token works as a fill.">
-        <div className="bg-color:blue-06" style={swatch}>
-          blue-06
+      <DemoSection label="bg-color:blue-500" note="Any palette token works as a fill.">
+        <div className="bg-color:blue-500" style={swatch}>
+          blue-500
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-color:violet-06" note="A different hue from the same scale.">
-        <div className="bg-color:violet-06" style={swatch}>
-          violet-06
+      <DemoSection label="bg-color:violet-500" note="A different hue from the same scale.">
+        <div className="bg-color:violet-500" style={swatch}>
+          violet-500
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-color:blue-06/50" note="A trailing /NN applies that percent alpha to the fill.">
-        <div className="bg-color:blue-06/50" style={{ ...swatch, color: "#1e1b4b" }}>
+      <DemoSection label="bg-color:blue-500/50" note="A trailing /NN applies that percent alpha to the fill.">
+        <div className="bg-color:blue-500/50" style={{ ...swatch, color: "#1e1b4b" }}>
           50% alpha
         </div>
       </DemoSection>
@@ -218,7 +218,7 @@ export function BackgroundImageDemo() {
       </DemoSection>
 
       <DemoSection label="bg-image:none" note="Clears any image layer, leaving only the background color.">
-        <div className="bg-image:none bg-color:violet-06" style={swatch}>
+        <div className="bg-image:none bg-color:violet-500" style={swatch}>
           none
         </div>
       </DemoSection>

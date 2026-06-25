@@ -11,7 +11,7 @@
 具体表现为:
 
 - **前缀 ↔ 属性一一对应(双射)**:既不做"按值的书写格式变身成多个属性"的重载分派(已取消所有按值分派的重载前缀),也不让同一属性并存多个缩写别名(已取消并存缩写)。见下文「前缀一一对应属性」与「一个属性一个前缀」两节。
-- **显式优于隐式、确定优于聪明**:宁可写长一点的全称(`text-color:`),也不要让模型去猜 `text:red-09` 命中的是颜色还是别的。
+- **显式优于隐式、确定优于聪明**:宁可写长一点的全称(`text-color:`),也不要让模型去猜 `text:red-800` 命中的是颜色还是别的。
 - **可从源码文本预测**:输出能仅凭 token 文本推断,不依赖"背哪条规则有特例"。
 
 后续每次设计决策,都应先回到这一准则再判断怎么调整。
@@ -22,16 +22,16 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 
 > **一个 class = 一条声明 + 可选的 `!important` + 一串 `@` 条件。**
 
-拿一个完整例子拆开看:`bg-color:red-06@hover@md`
+拿一个完整例子拆开看:`bg-color:red-500@hover@md`
 
 | 片段 | 角色 | 含义 |
 | --- | --- | --- |
 | `bg-color` | 属性 | 别名,展开为 `background-color` |
-| `red-06` | 值 | 调色板 `red` 的第 `06` 档 |
+| `red-500` | 值 | 调色板 `red` 的第 `500` 档(语义编号,见 §值 2) |
 | `@hover` | 条件 | 悬停状态 |
 | `@md` | 条件 | 视口 ≥ `md` 断点 |
 
-读作:**"视口在 md 以上、且悬停时,背景色取 red-06。"** 整套语言就是这一个形态的展开。
+读作:**"视口在 md 以上、且悬停时,背景色取 red-500。"** 整套语言就是这一个形态的展开。
 
 本文分四部分:
 
@@ -164,15 +164,15 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 
 **1. 数字默认原样输出,scale 由规则按需启用。** 默认情况下值原样输出、**不自动补单位**(`w:50` → `width:50`)。如果某个属性规则启用了 scale,则 `4` = `1rem`(每步 `0.25rem`,即 `n × 0.25rem`):`p:4` → `padding:1rem`、`m:2` → `margin:0.5rem`。哪些属性走 scale,由各自的规则声明。
 
-**2. 调色板颜色必须带色阶 `01`–`12`(两位零填充)。** 只提供 `red` / `blue` / `slate` 这类**具名色**(每色 12 档),**不内置语义色**(`primary`/`surface` 等由使用者用 shortcut 或变量自行组织)。`bg-color:red-06`、`text-color:slate-12` 会去查调色板(`var(--color-red-06)`)。**不带色阶的裸名当作 CSS 原始值**:`text-color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量用 `$` 逐字引用(`text-color:$color-card`,见规则 5)。
+**2. 调色板颜色必须带色阶 `100…950`(语义编号,v00.32)。** 只提供 `red` / `blue` / `slate` 这类**具名色**(每色 12 档:`100 150 200 300 400 500 600 700 800 850 900 950`,号段直接编码用途——100/150 背景、200/300/400 交互、500/600/700 边框、800/850 实底、900/950 文字;`150`/`850` 为两个半档),**不内置语义色**(`primary`/`surface` 等由使用者用 shortcut 或变量自行组织)。`bg-color:red-500`、`text-color:slate-950` 会去查调色板(`var(--color-red-500)`)。**不带色阶的裸名当作 CSS 原始值**:`text-color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量用 `$` 逐字引用(`text-color:$color-card`,见规则 5)。
 
-**3. `/` 在颜色后表示透明度,其余位置原样保留。** 颜色后接 `/`(0–100)是透明度:`bg-color:red-06/50` 即 50% 不透明度。其他位置的 `/` 默认作为 CSS 字面原样保留(`aspect:16/9`、`grid-row:1/3`、`16px/1.5`)—— 也就是说 **`/` 不是全局的分数操作符**。不过**属性规则可以自行解释它**:比如 `w` 规则把 `w:1/2` 解析为 `width:50%`(分数是 preset/规则的行为,不是语法符号)。
+**3. `/` 在颜色后表示透明度,其余位置原样保留。** 颜色后接 `/`(0–100)是透明度:`bg-color:red-500/50` 即 50% 不透明度。其他位置的 `/` 默认作为 CSS 字面原样保留(`aspect:16/9`、`grid-row:1/3`、`16px/1.5`)—— 也就是说 **`/` 不是全局的分数操作符**。不过**属性规则可以自行解释它**:比如 `w` 规则把 `w:1/2` 解析为 `width:50%`(分数是 preset/规则的行为,不是语法符号)。
 
 **4. 负值写在值里:`m:-4`**(= `margin:-1rem`)。负号属于值;**不支持** `-m:4`(属性侧不带符号)。
 
 **5. 主题变量用 `$`,引用与定义靠位置区分。**
 
-- **值侧 = 引用**(写变量全名):`m:$gap` → `margin:var(--gap)`、`text-color:$color-card-red` → `color:var(--color-card-red)`。`$` **不做命名空间映射**;要用调色板色请走短写 `bg-color:red-06`(规则 2),两条路径互相独立。
+- **值侧 = 引用**(写变量全名):`m:$gap` → `margin:var(--gap)`、`text-color:$color-card-red` → `color:var(--color-card-red)`。`$` **不做命名空间映射**;要用调色板色请走短写 `bg-color:red-500`(规则 2),两条路径互相独立。
 - **属性侧 = 定义**:`$size:2.5rem` → `--size:2.5rem`,也可带条件,如 `$size:2.5rem@dark`。
 - 配合模式条件即得"该模式下的变量值":`m:$gap@dark`、`m:$gap@light`。CSS 变量按模式级联。
 
@@ -185,10 +185,10 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 ```ts
 defineConfig({
   theme: {
-    colors: {                                    // 具名色(red/blue/slate…),每色含 01–12 色阶;不内置语义色
-      red:   { '01': '…', /* … */ '12': '…' },
-      blue:  { '01': '…', /* … */ '12': '…' },
-      slate: { '01': '…', /* … */ '12': '…' },
+    colors: {                                    // 具名色(red/blue/slate…),每色含 100…950 色阶;不内置语义色
+      red:   { '100': '…', /* … */ '950': '…' },
+      blue:  { '100': '…', /* … */ '950': '…' },
+      slate: { '100': '…', /* … */ '950': '…' },
     },
     spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
     breakpoints: { sm: '40rem', md: '48rem', lg: '64rem', xl: '80rem', '2xl': '96rem' },
@@ -205,7 +205,7 @@ defineConfig({
 
 几条要点:
 
-- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-06`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性规则驱动工具(`bg-color:red-06` → `var(--color-red-06)`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
+- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性规则驱动工具(`bg-color:red-500` → `var(--color-red-500)`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
 - **与默认主题深合并,所有类别一致**:你写的 `theme` 与默认主题**深合并**(包括 breakpoints);要整类替换用显式重置(`{ $reset: true, … }`)。
 - **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 01–12 色阶)。编译成 `:root` 加 `@media (prefers-color-scheme)` 或 `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发方式。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `01`–`12` 色阶。
@@ -244,7 +244,7 @@ rules: [
 
 ## 前缀一一对应属性(无按值分派重载)
 
-> **已实现。** 早期版本有一批**重载前缀**:同一个前缀按值的书写格式分派到不同 CSS 属性(如 `text:red-09` 当颜色、`text:center` 当对齐;`bg:` 按值分到 position / color)。它们已**全部移除** —— 每个前缀现在只对应一个属性,模型零推理即可预测输出(第一准则:可预测性优先)。
+> **已实现。** 早期版本有一批**重载前缀**:同一个前缀按值的书写格式分派到不同 CSS 属性(如 `text:red-800` 当颜色、`text:center` 当对齐;`bg:` 按值分到 position / color)。它们已**全部移除** —— 每个前缀现在只对应一个属性,模型零推理即可预测输出(第一准则:可预测性优先)。
 
 具体替换(均已落地):
 
@@ -337,7 +337,7 @@ layers: {
 ```ts
 shortcuts: {
   btn: 'inline-flex align-items:center p:4 rounded:md',
-  'btn-green': 'text-color:white bg-color:green-06',
+  'btn-green': 'text-color:white bg-color:green-500',
 }
 // 或动态
 shortcuts: [
@@ -348,7 +348,7 @@ shortcuts: [
 
 要点:
 
-- **编译成同名 class**(不是在元素上展开成原子类,也不是内联):`btn` → `.btn { … }`;其中带条件的工具(如 `bg-color:blue-07@hover`)会生成附加规则 `.btn:hover { … }`。
+- **编译成同名 class**(不是在元素上展开成原子类,也不是内联):`btn` → `.btn { … }`;其中带条件的工具(如 `bg-color:blue-600@hover`)会生成附加规则 `.btn:hover { … }`。
 - **构建时解析**,输出到 `shortcuts` 层(-10);后定义优先;可以引用其他 shortcut。
 - **`@cond` 作用于整个 shortcut class**:`btn@hover` → `.btn\@hover:hover { … }`,**而不是**分配到每条工具上。
 - 和**分组 `{}`** 的区别:`{}` 是内联、无名、展开成单声明原子类;Shortcut 是命名 class、编译合并样式。
@@ -373,8 +373,8 @@ defineRecipe({
       md: { root: 'h:10 px:4 font-size:base', icon: 'square:4' },
     },
     tone: {                                // 只动 root → 字符串(= { root })
-      primary: 'bg-color:blue-06 text-color:white bg-color:blue-07@hover',
-      neutral: 'bg-color:slate-03 text-color:slate-12 bg-color:slate-04@hover',
+      primary: 'bg-color:blue-500 text-color:white bg-color:blue-600@hover',
+      neutral: 'bg-color:slate-200 text-color:slate-950 bg-color:slate-300@hover',
     },
   },
   compoundVariants: [                       // { when 匹配, then 样式 }
@@ -408,7 +408,7 @@ defineRecipe({
 判断标准很简单:**这个值是不是组件以 prop 形式传进来的?**
 
 - **是 → 设计 variant**(prop 驱动、封闭集合、需要类型)→ 放进 `variant` 字段。
-- **否 → 运行时 state**(浏览器或库设置的,如 hover、`data-state=open`)→ **不进字段**,在 part 的 token 里用 `@` 条件写(`bg-color:slate-02@hover`、`bg-color:slate-03@data-[state=open]`)。
+- **否 → 运行时 state**(浏览器或库设置的,如 hover、`data-state=open`)→ **不进字段**,在 part 的 token 里用 `@` 条件写(`bg-color:slate-150@hover`、`bg-color:slate-200@data-[state=open]`)。
 
 这样 `VariantProps` 只包含真正的 prop,不被库的运行时状态污染。
 

@@ -36,8 +36,8 @@ export function BoxShadowDemo() {
         </div>
       </DemoSection>
 
-      <DemoSection label="box-shadow:4x shadow-color:violet-08" note="A colored shadow — shadow-color tints the themed layer.">
-        <div className="box-shadow:4x shadow-color:violet-08" style={box}>
+      <DemoSection label="box-shadow:4x shadow-color:violet-700" note="A colored shadow — shadow-color tints the themed layer.">
+        <div className="box-shadow:4x shadow-color:violet-700" style={box}>
           tinted
         </div>
       </DemoSection>
@@ -96,20 +96,20 @@ export function TextShadowDemo() {
 export function RingWidthDemo() {
   return (
     <DemoCanvas title="ring-width" intro="A ring drawn outside the box via the shadow stack (paired here with ring-color). Width grows with the value.">
-      <DemoSection label="ring-width:1 ring-color:violet-06" note="A thin hairline ring.">
-        <div className="ring-width:1 ring-color:violet-06" style={ringBox}>
+      <DemoSection label="ring-width:1 ring-color:violet-500" note="A thin hairline ring.">
+        <div className="ring-width:1 ring-color:violet-500" style={ringBox}>
           1
         </div>
       </DemoSection>
 
-      <DemoSection label="ring-width:2 ring-color:violet-06" note="A standard focus-style ring.">
-        <div className="ring-width:2 ring-color:violet-06" style={ringBox}>
+      <DemoSection label="ring-width:2 ring-color:violet-500" note="A standard focus-style ring.">
+        <div className="ring-width:2 ring-color:violet-500" style={ringBox}>
           2
         </div>
       </DemoSection>
 
-      <DemoSection label="ring-width:4 ring-color:violet-06" note="A bold, heavy ring.">
-        <div className="ring-width:4 ring-color:violet-06" style={ringBox}>
+      <DemoSection label="ring-width:4 ring-color:violet-500" note="A bold, heavy ring.">
+        <div className="ring-width:4 ring-color:violet-500" style={ringBox}>
           4
         </div>
       </DemoSection>
@@ -120,14 +120,14 @@ export function RingWidthDemo() {
 export function InsetRingWidthDemo() {
   return (
     <DemoCanvas title="inset-ring-width" intro="A ring drawn inside the edge (paired here with inset-ring-color). Width grows with the value.">
-      <DemoSection label="inset-ring-width:1 inset-ring-color:pink-06" note="A thin inner outline.">
-        <div className="inset-ring-width:1 inset-ring-color:pink-06" style={box}>
+      <DemoSection label="inset-ring-width:1 inset-ring-color:pink-500" note="A thin inner outline.">
+        <div className="inset-ring-width:1 inset-ring-color:pink-500" style={box}>
           1
         </div>
       </DemoSection>
 
-      <DemoSection label="inset-ring-width:3 inset-ring-color:pink-06" note="A bolder inset ring drawn inside the edge.">
-        <div className="inset-ring-width:3 inset-ring-color:pink-06" style={box}>
+      <DemoSection label="inset-ring-width:3 inset-ring-color:pink-500" note="A bolder inset ring drawn inside the edge.">
+        <div className="inset-ring-width:3 inset-ring-color:pink-500" style={box}>
           3
         </div>
       </DemoSection>
@@ -138,14 +138,14 @@ export function InsetRingWidthDemo() {
 export function RingOffsetDemo() {
   return (
     <DemoCanvas title="ring-offset" intro="Ring offset pushes a gap (in the offset color) between the box and its ring. Larger offsets widen the gap.">
-      <DemoSection label="ring-width:2 ring-color:jade-06 ring-offset:2 ring-offset-color:amber-05" note="A small gap between box and ring.">
-        <div className="ring-width:2 ring-color:jade-06 ring-offset:2 ring-offset-color:amber-05" style={{ ...ringBox, margin: 10 }}>
+      <DemoSection label="ring-width:2 ring-color:jade-500 ring-offset:2 ring-offset-color:amber-400" note="A small gap between box and ring.">
+        <div className="ring-width:2 ring-color:jade-500 ring-offset:2 ring-offset-color:amber-400" style={{ ...ringBox, margin: 10 }}>
           2
         </div>
       </DemoSection>
 
-      <DemoSection label="ring-width:2 ring-color:jade-06 ring-offset:4 ring-offset-color:amber-05" note="A wider offset gap.">
-        <div className="ring-width:2 ring-color:jade-06 ring-offset:4 ring-offset-color:amber-05" style={{ ...ringBox, margin: 12 }}>
+      <DemoSection label="ring-width:2 ring-color:jade-500 ring-offset:4 ring-offset-color:amber-400" note="A wider offset gap.">
+        <div className="ring-width:2 ring-color:jade-500 ring-offset:4 ring-offset-color:amber-400" style={{ ...ringBox, margin: 12 }}>
           4
         </div>
       </DemoSection>
@@ -156,20 +156,20 @@ export function RingOffsetDemo() {
 export function RingColorDemo() {
   return (
     <DemoCanvas title="ring-color" intro="ring-color tints the ring layer — and shadow layers compose, so a drop shadow and a colored ring can render at once.">
-      <DemoSection label="ring-width:2 ring-color:violet-06" note="A violet ring.">
-        <div className="ring-width:2 ring-color:violet-06" style={ringBox}>
+      <DemoSection label="ring-width:2 ring-color:violet-500" note="A violet ring.">
+        <div className="ring-width:2 ring-color:violet-500" style={ringBox}>
           violet
         </div>
       </DemoSection>
 
-      <DemoSection label="ring-width:2 ring-color:sky-06" note="A sky-blue ring.">
-        <div className="ring-width:2 ring-color:sky-06" style={ringBox}>
+      <DemoSection label="ring-width:2 ring-color:sky-500" note="A sky-blue ring.">
+        <div className="ring-width:2 ring-color:sky-500" style={ringBox}>
           sky
         </div>
       </DemoSection>
 
-      <DemoSection label="box-shadow:4x ring-width:2 ring-color:violet-06" note="Layers compose: a drop shadow and a ring at once.">
-        <div className="box-shadow:4x ring-width:2 ring-color:violet-06" style={{ ...ringBox, margin: 10 }}>
+      <DemoSection label="box-shadow:4x ring-width:2 ring-color:violet-500" note="Layers compose: a drop shadow and a ring at once.">
+        <div className="box-shadow:4x ring-width:2 ring-color:violet-500" style={{ ...ringBox, margin: 10 }}>
           shadow + ring
         </div>
       </DemoSection>
@@ -180,14 +180,14 @@ export function RingColorDemo() {
 export function ShadowColorDemo() {
   return (
     <DemoCanvas title="shadow-color" intro="shadow-color recolors the themed box-shadow layer.">
-      <DemoSection label="box-shadow:4x shadow-color:violet-08" note="A violet-tinted drop shadow.">
-        <div className="box-shadow:4x shadow-color:violet-08" style={box}>
+      <DemoSection label="box-shadow:4x shadow-color:violet-700" note="A violet-tinted drop shadow.">
+        <div className="box-shadow:4x shadow-color:violet-700" style={box}>
           violet
         </div>
       </DemoSection>
 
-      <DemoSection label="box-shadow:4x shadow-color:sky-07" note="A sky-tinted drop shadow.">
-        <div className="box-shadow:4x shadow-color:sky-07" style={box}>
+      <DemoSection label="box-shadow:4x shadow-color:sky-600" note="A sky-tinted drop shadow.">
+        <div className="box-shadow:4x shadow-color:sky-600" style={box}>
           sky
         </div>
       </DemoSection>
@@ -198,14 +198,14 @@ export function ShadowColorDemo() {
 export function InsetShadowColorDemo() {
   return (
     <DemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer.">
-      <DemoSection label="inset-shadow:3x inset-shadow-color:violet-06" note="A violet inset shadow cast inward.">
-        <div className="inset-shadow:3x inset-shadow-color:violet-06" style={wellBox}>
+      <DemoSection label="inset-shadow:3x inset-shadow-color:violet-500" note="A violet inset shadow cast inward.">
+        <div className="inset-shadow:3x inset-shadow-color:violet-500" style={wellBox}>
           violet
         </div>
       </DemoSection>
 
-      <DemoSection label="inset-shadow:3x inset-shadow-color:pink-06" note="A pink inset shadow.">
-        <div className="inset-shadow:3x inset-shadow-color:pink-06" style={wellBox}>
+      <DemoSection label="inset-shadow:3x inset-shadow-color:pink-500" note="A pink inset shadow.">
+        <div className="inset-shadow:3x inset-shadow-color:pink-500" style={wellBox}>
           pink
         </div>
       </DemoSection>
@@ -216,14 +216,14 @@ export function InsetShadowColorDemo() {
 export function TextShadowColorDemo() {
   return (
     <DemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs.">
-      <DemoSection label="text-shadow:4x text-shadow-color:pink-06" note="A pink shadow behind the text glyphs.">
-        <div className="text-shadow:4x text-shadow-color:pink-06" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>
+      <DemoSection label="text-shadow:4x text-shadow-color:pink-500" note="A pink shadow behind the text glyphs.">
+        <div className="text-shadow:4x text-shadow-color:pink-500" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>
           pink
         </div>
       </DemoSection>
 
-      <DemoSection label="text-shadow:4x text-shadow-color:violet-06" note="A violet glow behind the glyphs.">
-        <div className="text-shadow:4x text-shadow-color:violet-06" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>
+      <DemoSection label="text-shadow:4x text-shadow-color:violet-500" note="A violet glow behind the glyphs.">
+        <div className="text-shadow:4x text-shadow-color:violet-500" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>
           violet
         </div>
       </DemoSection>
@@ -234,14 +234,14 @@ export function TextShadowColorDemo() {
 export function InsetRingColorDemo() {
   return (
     <DemoCanvas title="inset-ring-color" intro="inset-ring-color tints the inset-ring layer drawn inside the edge.">
-      <DemoSection label="inset-ring-width:3 inset-ring-color:violet-06" note="A violet ring drawn inside the box edge.">
-        <div className="inset-ring-width:3 inset-ring-color:violet-06" style={box}>
+      <DemoSection label="inset-ring-width:3 inset-ring-color:violet-500" note="A violet ring drawn inside the box edge.">
+        <div className="inset-ring-width:3 inset-ring-color:violet-500" style={box}>
           violet
         </div>
       </DemoSection>
 
-      <DemoSection label="inset-ring-width:3 inset-ring-color:jade-06" note="A jade inset ring.">
-        <div className="inset-ring-width:3 inset-ring-color:jade-06" style={box}>
+      <DemoSection label="inset-ring-width:3 inset-ring-color:jade-500" note="A jade inset ring.">
+        <div className="inset-ring-width:3 inset-ring-color:jade-500" style={box}>
           jade
         </div>
       </DemoSection>
@@ -252,14 +252,14 @@ export function InsetRingColorDemo() {
 export function RingOffsetColorDemo() {
   return (
     <DemoCanvas title="ring-offset-color" intro="ring-offset-color fills the offset gap between the box and its ring.">
-      <DemoSection label="ring-width:2 ring-color:jade-06 ring-offset:3 ring-offset-color:amber-05" note="An amber gap between box and ring.">
-        <div className="ring-width:2 ring-color:jade-06 ring-offset:3 ring-offset-color:amber-05" style={{ ...ringBox, margin: 10 }}>
+      <DemoSection label="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400" note="An amber gap between box and ring.">
+        <div className="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400" style={{ ...ringBox, margin: 10 }}>
           amber gap
         </div>
       </DemoSection>
 
-      <DemoSection label="ring-width:2 ring-color:jade-06 ring-offset:3 ring-offset-color:sky-04" note="A sky-filled offset gap.">
-        <div className="ring-width:2 ring-color:jade-06 ring-offset:3 ring-offset-color:sky-04" style={{ ...ringBox, margin: 10 }}>
+      <DemoSection label="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300" note="A sky-filled offset gap.">
+        <div className="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300" style={{ ...ringBox, margin: 10 }}>
           sky gap
         </div>
       </DemoSection>

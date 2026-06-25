@@ -62,7 +62,7 @@ function getClassifier(generator: TeacssGenerator): SegmentClassifier {
       if (!v) return false;
       if (v === "current" || v === "transparent") return true;
       if (colorLiteralRE.test(v) || colorFunctionRE.test(v)) return true;
-      // Theme palette value, e.g. `red-06`, `gray-08/50`.
+      // Theme palette value, e.g. `red-500`, `gray-700/50`.
       const family = v.split("/")[0].split("-")[0];
       return colorFamilies.has(family);
     },

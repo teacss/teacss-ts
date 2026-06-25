@@ -10,7 +10,7 @@
 
       • Token syntax highlighting — each part of a class is colored by category
       • Hover a class                → shows the generated CSS
-      • Color values (bg:red-06 …)   → a color swatch appears before the class
+      • Color values (bg:red-500 …)   → a color swatch appears before the class
       • Type `bg:` inside class=""    → completion popup
       • `flex` repeats below         → Find All References / highlight
   -->
@@ -19,7 +19,7 @@
     <div class="p:4 m:-4 px:8 py:2 gap:4 w:100 h:32 top:4 inset:0 z:10 opacity:50"></div>
 
     <!-- 2. Colors — value=green, with a color swatch (theme palette + literals) -->
-    <div class="bg:red-06 text:blue-05 border:gray-07 bg:#3b82f6 bg:white text:black fill:current"></div>
+    <div class="bg:red-500 text:blue-400 border:gray-600 bg:#3b82f6 bg:white text:black fill:current"></div>
 
     <!-- 3. Named value keywords (value=purple) -->
     <div class="text:center font-weight:bold position:relative display:block overflow:hidden"></div>
@@ -31,17 +31,17 @@
     <div class="text:16px text:sm text:lg w:full h:screen rounded:4 shadow:md cursor:pointer"></div>
 
     <!-- 6. Important (! = red operator) -->
-    <div class="bg:red-06! p:4! flex!"></div>
+    <div class="bg:red-500! p:4! flex!"></div>
 
     <!-- 7. Conditions -->
     <!-- 7a. pseudo-class @hover/@focus/@active/@disabled (pink) -->
-    <div class="bg:blue-06@hover text:white@focus bg:red-05@active opacity:50@disabled"></div>
+    <div class="bg:blue-500@hover text:white@focus bg:red-400@active opacity:50@disabled"></div>
     <!-- 7b. breakpoints @sm/@md/@lg/@xl (light purple), incl. @max-md (max-width) -->
-    <div class="text:lg@md p:8@lg flex@sm bg:red-06@xl text:sm@max-md"></div>
+    <div class="text:lg@md p:8@lg flex@sm bg:red-500@xl text:sm@max-md"></div>
     <!-- 7c. pseudo-element @::before / @::placeholder (pink type) -->
-    <input class="bg:red-06@::before text:white@::placeholder" />
+    <input class="bg:red-500@::before text:white@::placeholder" />
     <!-- 7d. selectors & combinators @>li @_svg @+span @~span @[&:hover] (pink type) -->
-    <ul class="m:0@>li p:2@_svg gap:2@+span text:blue-05@~span bg:red-06@[&:hover]"></ul>
+    <ul class="m:0@>li p:2@_svg gap:2@+span text:blue-400@~span bg:red-500@[&:hover]"></ul>
     <!-- 7e. negation @!disabled -->
     <button type="button" class="flex@!disabled">Submit</button>
 

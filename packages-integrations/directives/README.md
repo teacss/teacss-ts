@@ -11,7 +11,7 @@ your stylesheets at build time:
 ```css
 .btn {
   @apply px:4 py:2 rounded:2;
-  color: theme(colors.red-06);
+  color: theme(colors.red-500);
 }
 @screen md {
   .btn { padding: theme(spacing.6); }

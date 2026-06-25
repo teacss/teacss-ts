@@ -1,6 +1,6 @@
 import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } from "@teacss/core";
 
-/** A named color palette: each color name → a step scale (`01`–`12`). */
+/** A named color palette: each color name → a step scale (`100…950`, see `themes/colors.ts`). */
 export type ColorPalette = Record<string, Record<string, string>>;
 
 export interface ThemeAnimation {
@@ -15,7 +15,7 @@ export interface ThemeAnimation {
 export interface Theme {
   aria?: Record<string, string>;
   data?: Record<string, string>;
-  /** Named color palette; each color is a 12-step scale `01`–`12` (#13). */
+  /** Named color palette; each color is a 12-step scale `100…950` (#13, v00.32). */
   colors?: ColorPalette;
   breakpoint?: Record<string, string>;
   container?: Record<string, string>;

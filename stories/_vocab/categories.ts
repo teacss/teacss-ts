@@ -22,7 +22,7 @@ export type VocabGroup = {
   bare?: boolean;
 };
 
-// Full palette: every family × every step (`red-06`, `blue-09`, …).
+// Full palette: every family × every step (`red-500`, `blue-800`, …).
 const palette = Object.entries(colors).flatMap(([family, steps]) => Object.keys(steps).map((step) => `${family}-${step}`));
 const colorValues = [...palette, "transparent", "current", "black", "white"];
 
