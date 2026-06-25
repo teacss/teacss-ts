@@ -8,7 +8,7 @@ export interface ThemeAnimation {
   durations?: Record<string, string>;
   timingFns?: Record<string, string>;
   properties?: Record<string, object>;
-  counts?: Record<string, string | number>;
+  iterations?: Record<string, string | number>;
   category?: Record<string, string>;
 }
 

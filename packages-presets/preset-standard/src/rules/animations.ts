@@ -16,8 +16,8 @@ import type { Theme } from "../types";
 function resolveAnimation(a: Theme["animation"], name: string) {
   const body = a?.keyframes?.[name];
   if (body == null) return undefined;
-  // `<name> <duration> <timing> <count>`. Duration defaults to `1s` (so it actually runs); timing/count omitted if unset.
-  const shorthand = [name, a?.durations?.[name] ?? "1s", a?.timingFns?.[name], a?.counts?.[name]].filter(Boolean).join(" ");
+  // `<name> <duration> <timing> <iteration-count>`. Duration defaults to `1s` (so it actually runs); timing/iterations omitted if unset.
+  const shorthand = [name, a?.durations?.[name] ?? "1s", a?.timingFns?.[name], a?.iterations?.[name]].filter(Boolean).join(" ");
   return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: a?.properties?.[name] as Record<string, string> | undefined };
 }
 
