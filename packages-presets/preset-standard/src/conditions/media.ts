@@ -37,8 +37,15 @@ const MEDIA_FEATURES: Record<string, string> = {
   // pointer / hover capabilities — atomic features, compose freely (e.g. `@pointer-fine`)
   "pointer-coarse": "@media (pointer: coarse)",
   "pointer-fine": "@media (pointer: fine)",
+  "pointer-none": "@media (pointer: none)",
+  "any-pointer-coarse": "@media (any-pointer: coarse)",
+  "any-pointer-fine": "@media (any-pointer: fine)",
+  "any-pointer-none": "@media (any-pointer: none)",
   touch: "@media (hover: none) and (pointer: coarse)",
   stylus: "@media (hover: none) and (pointer: fine)",
+  // misc environment
+  "inverted-colors": "@media (inverted-colors: inverted)",
+  noscript: "@media (scripting: none)",
 };
 
 /** Direction conditions → ancestor `[dir=…]` prefix. */

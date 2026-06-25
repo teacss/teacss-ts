@@ -109,10 +109,7 @@ describe("#06 media features — v00.33 common additions", () => {
     expect(build("x@touch", ".x").parents).toEqual(["@media (hover: none) and (pointer: coarse)"]);
     expect(build("x@stylus", ".x").parents).toEqual(["@media (hover: none) and (pointer: fine)"]);
   });
-  test("NOT negates a media feature into :not(...)? no — media has no suffix, so @!touch keeps the parent", () => {
-    // media features are at-rule parents (no suffix), so withNot leaves the parent intact.
-    expect(build("x@!touch", ".x").parents).toEqual(["@media (hover: none) and (pointer: coarse)"]);
-  });
+  // (NOT-negation of media features now works — covered in the v00.34 "#07 NOT" block.)
   test("stacks with a pseudo suffix (media parent + :hover)", () => {
     const b = build("x@os-dark@hover", ".x");
     expect(b.parents).toEqual(["@media (prefers-color-scheme: dark)"]);
@@ -126,6 +123,53 @@ describe("#10 bare @supports feature (v00.33)", () => {
   });
   test("functional @supports(...) still works alongside the bare shortcut", () => {
     expect(build("x@supports(display:flex)", ".x").parents).toEqual(["@supports (display:flex)"]);
+  });
+});
+
+describe("#07 NOT negates at-rule parents (v00.34, Tailwind not-* parity)", () => {
+  test("@!forced-colors / @!motion-reduce -> @media not (…)", () => {
+    expect(build("x@!forced-colors", ".x").parents).toEqual(["@media not (forced-colors: active)"]);
+    expect(build("x@!motion-reduce", ".x").parents).toEqual(["@media not (prefers-reduced-motion: reduce)"]);
+  });
+  test("@!supports(...) / @!grid -> @supports not (…)", () => {
+    expect(build("x@!supports(display:grid)", ".x").parents).toEqual(["@supports not (display:grid)"]);
+    expect(build("x@!grid", ".x").parents).toEqual(["@supports not (display: grid)"]);
+  });
+  test("compound query is wrapped so `not` binds the whole condition", () => {
+    expect(build("x@!touch", ".x").parents).toEqual(["@media not ((hover: none) and (pointer: coarse))"]);
+  });
+  test("breakpoint negates too: @!md -> @media not (min-width)", () => {
+    expect(build("x@!md", ".x").parents).toEqual(["@media not (min-width: 48rem)"]);
+  });
+  test("@!starting (no query) passes through unchanged", () => {
+    expect(build("x@!starting", ".x").parents).toEqual(["@starting-style"]);
+  });
+  test("suffix negation (@!disabled) is unaffected", () => {
+    expect(build("x@!disabled", ".x").selector).toBe(".x:not(:disabled)");
+  });
+});
+
+describe("#06 media features — v00.34 additions", () => {
+  test("inverted-colors / noscript", () => {
+    expect(build("x@inverted-colors", ".x").parents).toEqual(["@media (inverted-colors: inverted)"]);
+    expect(build("x@noscript", ".x").parents).toEqual(["@media (scripting: none)"]);
+  });
+  test("pointer-none / any-pointer-{fine,coarse,none}", () => {
+    expect(build("x@pointer-none", ".x").parents).toEqual(["@media (pointer: none)"]);
+    expect(build("x@any-pointer-fine", ".x").parents).toEqual(["@media (any-pointer: fine)"]);
+    expect(build("x@any-pointer-coarse", ".x").parents).toEqual(["@media (any-pointer: coarse)"]);
+    expect(build("x@any-pointer-none", ".x").parents).toEqual(["@media (any-pointer: none)"]);
+  });
+});
+
+describe("#06 group/peer/in + aria & data (v00.34)", () => {
+  test("group-aria-* / peer-aria-* compose the attribute onto the marker", () => {
+    expect(build("x@group-aria-checked", ".x").selector).toBe('.group[aria-checked="true"] .x');
+    expect(build("x@peer-aria-[expanded=true]", ".x").selector).toBe('.peer[aria-expanded="true"] ~ .x');
+  });
+  test("group-data-* and marker-less in-aria-*", () => {
+    expect(build("x@group-data-active", ".x").selector).toBe(".group[data-active] .x");
+    expect(build("x@in-aria-checked", ".x").selector).toBe(':where([aria-checked="true"]) .x');
   });
 });
 
