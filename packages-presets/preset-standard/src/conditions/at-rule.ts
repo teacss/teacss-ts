@@ -19,7 +19,7 @@ import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@tea
 const AT_RULES = new Set(["media", "supports", "container"]);
 
 /** Bare `@supports` feature shortcuts → their query. */
-const SUPPORTS_FEATURES: Record<string, string> = {
+export const SUPPORTS_FEATURES: Record<string, string> = {
   grid: "(display: grid)",
 };
 
