@@ -1,8 +1,11 @@
-import { afterEach, expect, it } from "bun:test";
+import { afterEach, describe, expect, it } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { createGenerator } from "@teacss/core";
+import { transformDirectives } from "@teacss/directives";
 import { presetStandard } from "@teacss/preset-standard";
+import MagicString from "magic-string";
 import postcss from "postcss";
 import teacss from "./index";
 
@@ -48,4 +51,33 @@ it("scans the filesystem for utilities and injects them at @teacss", async () =>
 
   expect(result.css).toContain("padding"); // p:8 from the scanned index.html
   expect(result.css).not.toContain("@teacss");
+});
+
+// Conformance: the two parallel `@apply` implementations — `@teacss/directives`
+// (css-tree on a MagicString, used by rsbuild/vite/cli) and this PostCSS plugin
+// — must agree on output so they don't drift. They share `generator.parseToken`,
+// so declarations are identical; PostCSS just leaves a cosmetic empty host rule
+// when every applied token is conditioned (the directives transformer prunes it).
+describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
+  const norm = (s: string) => s.replace(/\s+/g, "");
+  const stripEmpty = (s: string) => s.replace(/[^{}]+\{\}/g, "");
+
+  async function viaDirectives(css: string): Promise<string> {
+    const generator = await createGenerator({ presets: [presetStandard()] });
+    const s = new MagicString(css);
+    await transformDirectives(s, generator, {}, "input.css");
+    return s.toString();
+  }
+  const viaPostcss = (css: string) =>
+    postcss([teacss({ configOrPath: { presets: [presetStandard()], content: { filesystem: [] } } as any })])
+      .process(css, { from: "input.css" })
+      .then((r) => r.css);
+
+  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover rounded:md; }"]) {
+    it(`agrees on: ${input}`, async () => {
+      const [a, b] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
+      expect(stripEmpty(norm(b))).toBe(stripEmpty(norm(a)));
+      expect(norm(a)).not.toContain("@apply");
+    });
+  }
 });
