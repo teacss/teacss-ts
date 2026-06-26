@@ -1,5 +1,6 @@
 import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
+import { resolveDarkSelectors } from "../conditions/media";
 import { camelToKebab } from "../helpers/camelToKebab";
 import type { PresetStandardOptions, Theme } from "../types";
 
@@ -64,13 +65,13 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
 
 /**
  * Mode override CSS (#16). `theme.colors` is the default mode (emitted into the
- * base `:root`); each entry in `theme.modes` overrides palette variables under a
- * media query (`modeTrigger: "media"`) or a class (`modeTrigger: "class"`,
- * default). The default mode itself is skipped (it is already the base).
+ * base `:root`); each entry in `theme.modes` overrides palette variables under the
+ * mode's class ancestor (`dark`/`light` use the configured selectors). The default
+ * mode itself is skipped (it is already the base). OS preference uses `@os-dark` /
+ * `@os-light` on utilities, not here.
  */
-function createModeCSS(theme: Theme): string {
+function createModeCSS(theme: Theme, selectors: { light: string; dark: string }): string {
   if (!theme.modes) return "";
-  const trigger = theme.modeTrigger ?? "class";
   const defaultMode = theme.defaultMode ?? "light";
 
   const blocks: string[] = [];
@@ -78,11 +79,8 @@ function createModeCSS(theme: Theme): string {
     if (mode === defaultMode || !def?.colors) continue;
     const body = entriesToCss(Object.entries(paletteToEntries(def.colors)));
     if (!body) continue;
-    if (trigger === "media") {
-      blocks.push(`@media (prefers-color-scheme: ${mode}){:where(:root){${body}}}`);
-    } else {
-      blocks.push(`:where(.${mode}){${body}}`);
-    }
+    const selector = mode === "dark" ? selectors.dark : mode === "light" ? selectors.light : `.${mode}`;
+    blocks.push(`:where(${selector}){${body}}`);
   }
   return blocks.join("");
 }
@@ -106,7 +104,7 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
       const applyPrefix = (input: string) => (options.variablePrefix && options.variablePrefix !== "T-" ? input.replace(/--T-/g, `--${options.variablePrefix}`) : input);
 
       // Mode overrides (#16) are independent of on-demand filtering of the base.
-      const modeCSS = applyPrefix(createModeCSS(theme));
+      const modeCSS = applyPrefix(createModeCSS(theme, resolveDarkSelectors(options.dark)));
 
       if (entries.length > 0) {
         const css = applyPrefix(entriesToCss(entries));

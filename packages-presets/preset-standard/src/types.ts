@@ -38,16 +38,11 @@ export interface Theme {
   timing?: Record<string, string>;
   /**
    * Non-default mode color overrides (#16). `theme.colors` is the default mode;
-   * each entry here (e.g. `dark`) overrides palette variables under a media query
-   * or a class, per `modeTrigger`. Only declare colors that differ.
+   * each entry here (e.g. `dark`) overrides palette variables under the mode's
+   * class ancestor (`.<mode>`, or the configured `dark`/`light` selector). Only
+   * declare colors that differ. OS preference uses `@os-dark` / `@os-light`.
    */
   modes?: Record<string, { colors?: ColorPalette }>;
-  /**
-   * How non-default modes are triggered (#16).
-   * - `class` (default): `.<mode>` ancestor overrides the variables.
-   * - `media`: `@media (prefers-color-scheme: <mode>)` overrides them.
-   */
-  modeTrigger?: "class" | "media";
   /** The mode whose palette is `theme.colors` (need not appear in `modes`). @default "light" */
   defaultMode?: string;
   /** Root selector(s) used when emitting preflight CSS custom properties */
@@ -59,13 +54,15 @@ export interface Theme {
 export type CustomRule = Rule<Theme>;
 export type CustomShortcut = StaticShortcut | DynamicShortcut<Theme>;
 
+/** Ancestor selectors for the class-triggered `@dark` / `@light` mode. @default `.light` / `.dark` */
 export interface DarkModeSelectors {
   light?: string;
   dark?: string;
 }
 
 export interface PresetStandardOptions extends PresetOptions {
-  dark?: "class" | "media" | DarkModeSelectors;
+  /** Custom `@dark` / `@light` ancestor selectors (always class-triggered). @default `.light` / `.dark` */
+  dark?: DarkModeSelectors;
   prefix?: string | string[];
   preflight?: boolean | "on-demand";
   important?: boolean;

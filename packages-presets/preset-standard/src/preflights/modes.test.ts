@@ -3,9 +3,9 @@ import { createGenerator } from "@teacss/core";
 import { presetStandard } from "../index";
 
 /** Generate just the preflights layer for a token. */
-async function preflightCss(themeOverride?: object) {
+async function preflightCss(themeOverride?: object, options?: object) {
   const gen = await createGenerator({
-    presets: [presetStandard()],
+    presets: [presetStandard(options)],
     ...(themeOverride ? { theme: themeOverride } : {}),
   });
   const res = await gen.generate("bg:slate-950", { preflights: true, minify: true });
@@ -27,9 +27,9 @@ describe("modes (#16)", () => {
     expect(darkBlock).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
   });
 
-  test("media trigger: @media (prefers-color-scheme: dark) overrides", async () => {
-    const css = await preflightCss({ modeTrigger: "media" });
-    expect(css).toContain("@media (prefers-color-scheme: dark)");
+  test("custom dark selector retargets the mode override", async () => {
+    const css = await preflightCss(undefined, { dark: { dark: "[data-theme=dark]" } });
+    expect(css).toContain(":where([data-theme=dark])");
     expect(css).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(css).not.toContain(":where(.dark)");
   });

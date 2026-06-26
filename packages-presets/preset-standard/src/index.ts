@@ -12,7 +12,6 @@ import { variants } from "./variants";
 export type { CustomRule, CustomShortcut, Theme } from "./types";
 
 export const presetStandard = definePreset<object, PresetStandardOptions>((options: PresetStandardOptions = {}) => {
-  options.dark = options.dark ?? "class";
   options.preflight = options.preflight ?? true;
   options.important = options.important ?? false;
   options.variablePrefix = options.variablePrefix ?? "T-";
