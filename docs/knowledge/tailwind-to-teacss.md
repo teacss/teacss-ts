@@ -168,7 +168,7 @@
 | `duration-200` `duration-[120ms]` | `transition-duration:200` `transition-duration:[120ms]` |
 | `ease-in-out` `ease-[...]` | `ease:in-out` `ease:[...]` |
 | `delay-150` | `transition-delay:150` |
-| `animate-spin` `animate-pulse` `animate-none` `animate-[...]` | `animation:spin` `animation:pulse` `animation:none` `animation:[spin,pulse]`(rule 发 `@keyframes`) |
+| `animate-spin` `animate-pulse` `animate-none` `animate-[...]` | `animation:spin` `animation:pulse` `animation:none`(裸名按需发 `@keyframes`)· `animation:[...]`(raw,逐字) |
 
 ## Transforms
 

@@ -238,13 +238,13 @@ rules: [
 
 > **例外:** 只有 `border` / `outline` 保留为前缀,且**常用路径不发简写** —— 用 `--T` 默认变量 + longhand 组合,原始 `border:[…]` 简写仅作显式逃生口。其它简写(`background`、`list-style`)一律走 longhand(`bg-color:`/`bg-position:`、`list-style-type:`/`list-style-position:` …):这些 CSS 简写会**重置兄弟 longhand**、又无组合收益,留着违反可预测性。
 
-> **`animation:` 同此规则(无 raw 逃生口)。** `animation:<name>` 是主题具名动画引擎(解析 shorthand + 按需发 `@keyframes`,见下文动画段),`animation:[a,b]` 合并多个主题动画,`animation:none` 复位 —— 但**不提供** raw `animation` shorthand 逐字入口。理由同 `background:`/`list-style:`:`animation` 简写会重置全部 `animation-*` longhand,且自定义/一次性动画用 `animation-*` longhand + `keyframes:<name>` 覆盖即可,留 raw 入口只会让"`animation:foo` 是具名还是逐字"变得要按值猜。曾经的动词前缀 `animate:` 已并入 `animation:`(删 raw 后动词不再需要把自己和"raw CSS animation"区分开)。
+> **`animation:` 是具名动画引擎,裸值取主题、`[…]` 走 raw(同其它前缀)。** `animation:<name>`(裸值)从 `theme.animation` 解析 shorthand + 按需发 `@keyframes`(见下文动画段),`animation:none` 复位;`animation:[…]` / `$var` 是 raw shorthand 逃生口(逐字,不展开主题、不发 keyframes)。分派纯按词法:裸值 = 主题 keyframe 名,`[…]` = 任意值 —— 和 `p:4`(scale)对 `p:[16px]`(任意)同构,不按值猜。曾经的动词前缀 `animate:` 已并入 `animation:`:既然裸值/`[…]` 已经把"具名 vs 逐字"分清,动词没必要再单独存在。**不另发** bare raw shorthand(不写 `animation:spin_2s` 这种裸逐字),自定义动画走 `[…]` 或 `animation-*` longhand + `keyframes:<name>`。
 
 **为什么**:longhand 拆开后天然**可组合** —— 响应式 / 状态 / 条件能分别作用在每个子属性上,语义更清晰;而一个整段简写值无法这样拆,再加上 `_`→空格 的拼接,可读性差、易出错。
 
 **真要写整段时的出路**:用对应 longhand 的任意值(`grid-template-columns:[repeat(3,1fr)]`),或者干脆在自定义 CSS / `@apply` 里写。
 
-**注意**:已实现的「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎、`animation:[a,b]` 等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。**背景**(`bg-linear`/`bg-from`…→ `background-image`)、**遮罩**(`mask-linear`…→ `mask-image`)、**边框**(`border-linear`/`border-from`…→ `border-image-source`,各用独立的 `--T-bg-gradient-*` / `--T-mask-*` / `--T-border-gradient-*` 分量变量,互不干扰、可同元素共存)三套渐变引擎同构。
+**注意**:已实现的「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。**背景**(`bg-linear`/`bg-from`…→ `background-image`)、**遮罩**(`mask-linear`…→ `mask-image`)、**边框**(`border-linear`/`border-from`…→ `border-image-source`,各用独立的 `--T-bg-gradient-*` / `--T-mask-*` / `--T-border-gradient-*` 分量变量,互不干扰、可同元素共存)三套渐变引擎同构。
 
 ## 前缀一一对应属性(无按值分派重载)
 

@@ -15,15 +15,14 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:flash 1s;}");
   // `none` resets the animation.
   assertRule("animation:none", ".animation\\:none{animation:none;}");
-  // `animation:[a,b,…]` — all bare theme names → expand each + merge into a comma list + emit every @keyframes.
-  assertRule("animation:[spin,pulse]", "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}");
-  // theme keyframe names only — there is NO raw shorthand escape hatch. Unknown names, bracketed raw
-  // values (underscores/units), `$var`, and mixed lists all emit nothing → use the `animation-*`
-  // longhands + `keyframes:<name>` for custom/one-off animations.
+  // an unknown bare name (not in theme) emits nothing — use `[…]` for a raw shorthand.
   assertRule("animation:bogus", "");
-  assertRule("animation:[spin_1s_linear_infinite]", "");
-  assertRule("animation:[spin_1s_linear,pulse_2s]", "");
-  assertRule("animation:$x", "");
+  // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes; you supply timing &
+  // keyframes yourself). `_`→space, commas survive a comma list of animations.
+  assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");
+  assertRule("animation:[spin,pulse]", ".animation\\:\\[spin\\,pulse\\]{animation:spin,pulse;}");
+  assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
+  assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
 });
 
 describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {

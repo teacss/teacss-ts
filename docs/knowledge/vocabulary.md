@@ -1999,13 +1999,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 
 ### `animation:<name>` / `keyframes:` / `animation-name:` → `animation` (具名动画)
 
+裸值 = 主题 keyframe 名(解析 + 按需发 `@keyframes`);`[…]` / `$var` = raw shorthand 逃生口(逐字,不展开主题、不发 keyframes,自己提供时序与 keyframes)。结构同其它前缀的"裸值取词表、`[…]` 任意值"。
+
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `animation:spin` | `animation: spin 1s linear infinite` + 按需 `@keyframes spin{…}` | 主题具名动画:从 `theme.animation` 解析 shorthand(duration 默认 `1s`,timing/count 取主题),并按需注入对应 `@keyframes`,附带每名的额外声明(`properties`) |
 | `animation:none` | `animation: none` | 复位 |
-| `animation:[fade,slide]` | `animation: fade …, slide …` + 各自 `@keyframes` | bracket 列表合并多个主题动画为一条逗号列表,逐个展开并都注入 keyframes;列表项必须全是主题 keyframe 名,否则不产出(用 `animation-*` longhand) |
+| `animation:[spin_2s_linear]` / `[a,b]` / `$x` | `animation: spin 2s linear` | raw shorthand 逃生口(逐字,`_`→空格,逗号保留);不展开主题、不发 keyframes |
 | `keyframes:spin` | 仅 `@keyframes spin{…}` | 只按需注入 keyframes 块,不发 shorthand;配合 `animation-name:` + 时序 longhand 控时使用 |
-| `animation-name:foo` / `$x` | `animation-name: foo` | 原始 custom-ident。无 raw `animation` shorthand 逃生口(已删,理由同 `background:`/`list-style:`):自定义/一次性动画用 `animation-*` longhand + `keyframes:<name>` |
+| `animation-name:foo` / `$x` | `animation-name: foo` | 原始 custom-ident(指定播放哪个 keyframes 名) |
 
 ### `animation-timing:` → `animation-timing-function`
 
