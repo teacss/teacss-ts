@@ -54,14 +54,14 @@ export interface Theme {
 export type CustomRule = Rule<Theme>;
 export type CustomShortcut = StaticShortcut | DynamicShortcut<Theme>;
 
-/**
- * Per-mode ancestor selectors: mode name → selector. Any mode defaults to `.<mode>`
- * (so `dark` → `.dark`); override here, e.g. `{ dark: "[data-theme=dark]" }`.
- */
-export type ModeSelectors = Record<string, string>;
+/** Ancestor selectors for the class-triggered `dark` / `light` modes. @default `.dark` / `.light` */
+export interface ModeSelectors {
+  dark?: string;
+  light?: string;
+}
 
 export interface PresetStandardOptions extends PresetOptions {
-  /** Override a mode's class-triggered ancestor selector (default `.<mode>`). */
+  /** Override the `dark` / `light` ancestor selectors, e.g. `{ dark: "[data-theme=dark]" }`. */
   modeSelectors?: ModeSelectors;
   /** Emit the theme/reset preflight. `"on-demand"` emits only referenced theme vars. @default true */
   preflight?: boolean | "on-demand";
