@@ -15,5 +15,4 @@
 - [语言架构](language-architecture.md):TeaCSS 的机制/词汇分层、token 管线、包边界与语法方向。
 - [使用指南](usage.md):已实现语法的实用上手指南。
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
-- [词汇覆盖](vocabulary-coverage.md):标准 preset 的覆盖跟踪。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。

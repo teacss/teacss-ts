@@ -3,7 +3,6 @@
 - Keep `README.md` as the short workspace entry point.
 - Put implemented syntax guidance in `docs/knowledge/usage.md`.
 - Put standard preset utility details in `docs/knowledge/vocabulary.md`.
-- Put standard preset coverage tracking in `docs/knowledge/vocabulary-coverage.md`.
 - Put language direction, tradeoffs, and the implemented-feature record in `docs/proposals/`.
 - Put executable behavior contracts and acceptance criteria for future behavior in `docs/specs/`.
 - Put reusable project knowledge in `docs/knowledge/`.

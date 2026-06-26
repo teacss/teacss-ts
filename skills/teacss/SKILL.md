@@ -64,7 +64,6 @@ For documentation-only changes, inspect affected links, file paths, command name
 - `AGENTS.md`: repository rules for AI agents.
 - `docs/knowledge/usage.md`: practical implemented syntax guide.
 - `docs/knowledge/vocabulary.md`: standard preset vocabulary reference.
-- `docs/knowledge/vocabulary-coverage.md`: standard preset coverage tracking.
 - `docs/proposals/`: proposals, tradeoffs, and the implemented-feature record.
 - `docs/knowledge/`: reusable project knowledge.
 - `docs/memory/`: durable project decisions.
