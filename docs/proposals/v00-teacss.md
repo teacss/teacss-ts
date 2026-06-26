@@ -35,7 +35,7 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 
 本文分四部分:
 
-1. [原子语言核心](#一原子语言核心) —— token 形态、条件、值、主题、规则、层级。
+1. [原子语言核心](#一原子语言核心) —— token 形态、条件、值、配置(CSS 入口)、主题、规则、层级。
 2. [Shortcuts](#二shortcuts复用层) —— 编译成同名 class 的复用层。
 3. [编辑器智能](#三编辑器智能language-service--language-server) —— 语言服务与 LSP。
 4. [测试与验证](#四测试与验证) —— 测试门禁。
@@ -173,40 +173,50 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 
 **6. 多值只能走 `[]`,没有裸多值。** 多值 shorthand 用 `[]` 配合 `_`(原文区):`m:[1rem_2rem]`、`border:[1px_solid_red]`;**不支持裸多值**(如 `m:4 8`)。`[]` 内按原文处理,scale 不生效,需写明单位。
 
+## 配置:CSS 入口
+
+app 的全部配置在 CSS 入口文件(构建工具处理的那个 `index.css`),不再有 `teacss.config.ts`:
+
+```css
+@preset "@teacss/preset-standard";          /* 选 preset(JS);缺省隐含 */
+@source "./src/**/*.{ts,tsx}";              /* 扫描内容(! 前缀排除) */
+@custom { --color-brand-500: #7c3aed; }     /* 主题:原生 CSS 自定义属性,见下 */
+@recipe btn { @apply inline-flex p:4; }     /* 具名复用 → .btn{} */
+@teacss;                                     /* 占位符 → 生成的工具类 */
+```
+
+**app 层不可加 rule** —— 规则 / 变体 / preset 选项是 preset 作者的事(JS);app 只写 CSS(数据层)。`defineConfig` / `createGenerator` 保留给 preset 包内部与编程式使用。
+
 ## 主题(Theme)
 
-设计 token 在 `teacss.config.ts` 的 `theme` 里定义(就是一个 TS 对象),规则通过 `ctx.theme` 读取。
+app 在 CSS 入口用 **`@custom {}`** 定义 / 覆盖主题——块内是**原生 CSS 自定义属性**,变量名即引擎内部 token 名,按前缀注册进对应命名空间(`--color-brand-500` → 调色板 `brand`,使 `bg-color:brand-500` 命中 `var(--color-brand-500)`):
+
+```css
+@custom {
+  --color-brand-500: #7c3aed;             /* 新增 / 覆盖调色板档位(step ∈ 100…950) */
+  --spacing: 0.25rem;                     /* 覆盖间距基数(裸前缀 = DEFAULT) */
+  --radius-1x: 0.5rem;
+  --font-family-sans: "Inter", sans-serif;
+}
+@custom dark { --color-slate-500: #94a3b8; }   /* 模式覆盖 → .dark(class 触发) */
+```
+
+preset 的**默认** theme 仍是 JS 对象(preset 作者维护),`@custom` 与之深合并:
 
 ```ts
-defineConfig({
-  theme: {
-    colors: {                                    // 具名色(red/blue/slate…),每色含 100…950 色阶;不内置语义色
-      red:   { '100': '…', /* … */ '950': '…' },
-      blue:  { '100': '…', /* … */ '950': '…' },
-      slate: { '100': '…', /* … */ '950': '…' },
-    },
-    spacing:    { DEFAULT: '0.25rem' },          // 基数:n × 0.25rem(4 = 1rem)
-    breakpoint: { xs: '520px', sm: '768px', md: '1024px', lg: '1280px', xl: '1640px' },  // @sm…@xl 读这里(可加自定义名)
-    container:  { '1c': '16rem', '2c': '20rem' },  // 容器独立尺度(@container-*)
-    radius:     { '1x': '…', '2x': '…' },
-    fontFamily: { sans: '…', mono: '…' },        // 排版 scale 键用 camelCase:fontFamily / fontSize / fontWeight …
-    shadow:     { '1x': ['…'] },                 // 阴影值是层列表(string[])
-  },
-  modes: {                                       // 非默认模式覆盖:挂在 .dark 下;同样带 100…950 色阶
-    dark: { colors: { slate: { '100': '…', /* … */ '950': '…' } } },
-  },
-  defaultMode: 'light',   // 默认模式 = theme.colors,无需在 modes 里重复
-})
+{ colors: { red: { '100': '…', '950': '…' } }, spacing: { DEFAULT: '0.25rem' }, modes: { dark: { … } }, … }
 ```
 
 几条要点:
 
-- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--breakpoint-sm`、`--font-family-sans` …),由属性规则驱动工具(`bg-color:red-500` → `var(--color-red-500)`)。theme 键的 camelCase 在生成时转 kebab(`fontFamily` → `--font-family-*`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
-- **与默认主题深合并,所有类别一致**:你写的 `theme` 与默认主题**深合并**(包括 breakpoints);要整类替换用显式重置(`{ $reset: true, … }`)。
-- **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 100…950 色阶)。编译成 `:root` + `.<mode>` 类祖先(`dark`/`light` 用配置的选择器,默认 `.dark`/`.light`)覆盖对应 CSS 变量。**始终 class 触发**;跟随系统偏好用 `@os-dark`/`@os-light`。
+- **token 即 CSS 变量**:每个 token 是带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--font-family-sans` …),`bg-color:red-500` → `var(--color-red-500)`。`@custom` 写的名字**就是**这个变量名(方案 Y,不做映射);theme 键的 camelCase 在 JS 侧生成时转 kebab(`fontFamily` → `--font-family-*`)。
+- **模式**:默认值无模式(`:root`);`@custom <mode> {}` 把覆盖发到模式选择器(`dark` / `light` → preset 固定的 `.dark` / `.light`,class 触发)。OS 跟随用原生 `@media (prefers-color-scheme)`。
+- **未注册 / 非法**:`@custom` 里前缀不属任何命名空间(或 color 非法档)→ 照发 `:root` var 但**不注册** + LSP 提示。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `100…950` 语义色阶。
 
 ## 规则(Rules)
+
+> **规则是 preset 作者的机制(JS)** —— **app 层不可加 rule**(app 配置在 CSS 入口,见上)。下面的 `rules` 形态供 preset / 编程式使用。
 
 规则就是"token → CSS"的映射,分静态和动态两种:
 
