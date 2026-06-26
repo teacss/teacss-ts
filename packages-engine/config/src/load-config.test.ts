@@ -16,30 +16,43 @@ afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-it("loads teacss.config and merges defaults", async () => {
+it("resolves config from the index.css entry and merges defaults", async () => {
   const dir = tempDir();
-  writeFileSync(join(dir, "teacss.config.mjs"), "export default { theme: { colors: { brand: '#fff' } } }\n");
+  // No @preset → implicit default preset-standard; @custom registers a palette step.
+  writeFileSync(join(dir, "index.css"), "@custom { --color-brand-500: #abcabc }\n@teacss;\n");
 
   const result = await loadConfig(dir, dir, [], { details: true } as any);
   const config = result.config as any;
 
   expect(result.sources.length).toBe(1);
-  expect(result.sources[0]).toContain("teacss.config");
-  expect(config.theme?.colors?.brand).toBe("#fff");
-  // value present only via defaults survives the merge
-  expect(config.details).toBe(true);
+  expect(result.sources[0]).toContain("index.css");
+  expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc"); // @custom registered
+  expect(config.details).toBe(true); // defaults survive the merge
 });
 
-it("recovery loader returns the last good config when a reload throws", async () => {
+it("discovers src/index.css too; no entry → empty config", async () => {
+  const withSrc = tempDir();
+  writeFileSync(join(withSrc, "package.json"), "{}\n");
+  const { mkdirSync } = await import("node:fs");
+  mkdirSync(join(withSrc, "src"));
+  writeFileSync(join(withSrc, "src", "index.css"), "@teacss;\n");
+  expect((await loadConfig(withSrc, withSrc)).sources[0]).toContain("src/index.css");
+
+  const empty = tempDir();
+  expect((await loadConfig(empty, empty)).sources).toEqual([]);
+});
+
+it("recovery loader returns the last good config when resolution throws", async () => {
   const dir = tempDir();
-  writeFileSync(join(dir, "teacss.config.mjs"), "export default { theme: { colors: { brand: 'ok' } } }\n");
+  writeFileSync(join(dir, "index.css"), "@custom { --color-brand-500: #abcabc }\n@teacss;\n");
 
   const load = createRecoveryConfigLoader();
   const good = await load(dir, dir);
-  expect((good.config as any).theme?.colors?.brand).toBe("ok");
+  expect((good.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
 
-  // A missing custom .ts path makes loadConfig throw; the recovery loader
-  // should fall back to the last successfully loaded config.
-  const recovered = await load(dir, join(dir, "missing.config.ts"));
-  expect((recovered.config as any).theme?.colors?.brand).toBe("ok");
+  // A @preset pointing at a missing module makes resolution throw; the recovery
+  // loader falls back to the last successfully loaded config.
+  writeFileSync(join(dir, "index.css"), '@preset "./missing-preset.ts";\n@teacss;\n');
+  const recovered = await load(dir, dir);
+  expect((recovered.config as any).theme?.colors?.brand?.["500"]).toBe("#abcabc");
 });

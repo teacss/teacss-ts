@@ -23,7 +23,7 @@ async function createWorkspace(settings = defaultSettings) {
   const root = await mkdtemp(path.join(base, "svc-"));
   tempDirs.push(root);
 
-  await writeFile(path.join(root, "teacss.config.ts"), 'import { defineConfig, presetStandard } from "@teacss/preset-standard";\nexport default defineConfig({ presets: [presetStandard()] });\n');
+  await writeFile(path.join(root, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n');
 
   const service = new TeacssLanguageService({ rootPath: root, logger, getSettings: () => settings });
   await service.ready;

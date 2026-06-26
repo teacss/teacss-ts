@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
+import { findEntry } from "@teacss/config";
 import type { TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacss/core";
 import { createNanoEvents, isCssId, notNull } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
@@ -16,8 +17,7 @@ export interface ContextLogger {
 
 const noopLogger: ContextLogger = { log() {}, warn() {} };
 
-const frameworkConfigRE = /^(?:vite|svelte|astro|iles|teacss)\.config/;
-const teaConfigRE = /\bteacss\.config\./;
+const frameworkConfigRE = /^(?:vite|svelte|astro|iles)\.config/;
 const excludeFileRE = /[\\/](?:node_modules|dist|\.temp|\.cache)[\\/]/;
 
 type UnoContext = TeacssPluginContext<UserConfig<any>> | null | undefined;
@@ -248,10 +248,6 @@ export class ContextManager {
     const sourcesStr = sources.length === 1 ? sources[0] : `\n${sources.map((s) => `  - ${s}`).join("\n")}`;
     this.log(`🛠 New configuration loaded from ${sourcesStr}`);
     this.log(`ℹ️ ${uno.config.presets.length} presets, ${uno.config.rulesSize} rules, ${uno.config.shortcuts.length} shortcuts, ${uno.config.variants.length} variants, ${uno.config.transformers?.length || 0} transformers loaded`);
-
-    if (!sources.some((i) => teaConfigRE.test(i))) {
-      this.log("💡 To have the best IDE experience, it's recommended to move TeaCSS configuration into a standalone `teacss.config.ts` file at the root of your project.");
-    }
   }
 
   private finishLoading(dir: string, context: UnoContext) {
@@ -364,9 +360,12 @@ export class ContextManager {
   }
 
   private async hasConfigFiles(dir: string): Promise<boolean> {
+    // A TeaCSS config root = a dir with a CSS entry (index.css / src/index.css /
+    // a .css hosting @teacss), or a framework config (project-root marker).
+    if (findEntry(dir)) return true;
     try {
       const files = await readdir(dir);
-      return files.some((file) => teaConfigRE.test(file) || frameworkConfigRE.test(file));
+      return files.some((file) => frameworkConfigRE.test(file));
     } catch {
       return false;
     }
