@@ -18,7 +18,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 **未落地(accepted,决策已定、待实现):**
 
 - **[v00.40](v00.40-css-config.md)** — CSS 入口配置(`@source`/`@preset`/`@teacss`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;扩展性下沉到 preset/JS。〔P1,accepted,分期实现〕
-- **[v00.41](v00.41-native-theme.md)** — 原生 theme 定义:`$varname:value@theme` 注册主题变量(值已原生,补上 token 注册),**只在入口文件生效**;取代 JS theme 与 CSS `@theme {}` 块;模式覆盖走 `$X@theme@<mode>`,`modes`/`defaultMode` 退役。〔P1,accepted,决策已定〕
+- **[v00.41](v00.41-native-theme.md)** — 主题定义:入口里 `@tokens {}` 块(原生 CSS 自定义属性)注册主题变量,**只在入口文件生效**;取代 JS theme;模式覆盖走 `@tokens <mode> {}`,`modes`/`defaultMode` 退役。〔P1,accepted,决策已定〕
 
 实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
 
