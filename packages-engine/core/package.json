@@ -24,7 +24,6 @@
     "dev": "tsdown --watch"
   },
   "dependencies": {
-    "magic-string": "catalog:",
-    "unconfig": "catalog:"
+    "magic-string": "catalog:"
   }
 }

@@ -1,7 +1,12 @@
 import type MagicString from "magic-string";
-import type { LoadConfigResult } from "unconfig";
 import type { TeacssGenerator } from "./generator";
 import type { BetterMap, CountableSet } from "./utils";
+
+/** The result of resolving config from the CSS entry: the config + its source file(s). */
+export interface LoadConfigResult<Config = any> {
+  config: Config;
+  sources: string[];
+}
 
 export type Awaitable<T> = T | Promise<T>;
 export type Arrayable<T> = T | T[];

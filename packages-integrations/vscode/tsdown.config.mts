@@ -22,15 +22,13 @@ export default defineConfig([
     entry: { server: "src/server.ts" },
     format: ["esm"],
     platform: "node",
-    // `jiti` (the TS-config loader, pulled in via unconfig) lazy-requires its own
-    // `dist/babel.cjs` by a relative path that breaks once inlined. Keep it
-    // external and copy the real, dependency-free package into dist/node_modules
-    // (see scripts/copy-jiti.mjs) so the forked server resolves it normally.
-    deps: { neverBundle: ["vscode", "jiti"] },
+    // Only `vscode` is external (provided by the host). Config now resolves from
+    // the CSS entry, so the server bundle has no unconfig/jiti and no css-tree —
+    // nothing with lazy-required data files that break once inlined.
+    deps: { neverBundle: ["vscode"] },
     // The server entry is a side-effect-only import; the language-server package
     // declares `sideEffects: false`, so tree-shaking would drop it. Keep it off —
-    // this is an application bundle, not a library. (The @custom diagnostics avoid
-    // pulling css-tree by deep-importing `@teacss/directives/diagnose`.)
+    // this is an application bundle, not a library.
     treeshake: false,
     sourcemap: false,
     clean: false,

@@ -285,7 +285,7 @@
   },
   "scripts": {
     "dev": "tsdown --config tsdown.config.mts --watch",
-    "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts && node scripts/copy-jiti.mjs",
+    "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts",
     "package": "bun run build && bunx @vscode/vsce package --no-dependencies --out teacss.vsix",
     "vscode:prepublish": "bun run build"
   },
@@ -294,7 +294,6 @@
     "@types/node": "^22.10.0",
     "@types/vscode": "^1.85.0",
     "@vscode/vsce": "^3.2.0",
-    "jiti": "2.6.1",
     "vscode-languageclient": "^9.0.1"
   }
 }

@@ -61,7 +61,7 @@ maybe(
   "the bundled server speaks LSP: capabilities + semantic tokens",
   async () => {
     const dir = mkdtempSync(join(tmpdir(), "teacss-server-"));
-    writeFileSync(join(dir, "teacss.config.mjs"), "export default {}\n");
+    writeFileSync(join(dir, "index.css"), "@teacss;\n"); // CSS entry; implicit default preset-standard
     const file = join(dir, "index.html");
     const code = '<div class="p:4 bg-color:red-500"></div>\n';
     writeFileSync(file, code);

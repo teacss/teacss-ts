@@ -34,9 +34,7 @@
   "dependencies": {
     "@teacss/runtime": "workspace:*",
     "@colordx/core": "catalog:",
-    "jiti": "catalog:",
     "prettier": "catalog:",
-    "unconfig": "catalog:",
     "vscode-languageserver": "catalog:",
     "vscode-languageserver-textdocument": "catalog:",
     "vscode-languageserver-types": "catalog:",

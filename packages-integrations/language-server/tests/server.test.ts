@@ -59,10 +59,10 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
 }
 
 maybe(
-  "loads a .ts config and emits semantic tokens (jiti resolves)",
+  "resolves config from the index.css entry and emits semantic tokens",
   async () => {
     const dir = mkdtempSync(join(tmpdir(), "teacss-ls-"));
-    writeFileSync(join(dir, "teacss.config.ts"), "export default {}\n"); // .ts exercises jiti
+    writeFileSync(join(dir, "index.css"), "@teacss;\n"); // CSS entry; implicit default preset-standard
     const file = join(dir, "index.html");
     const code = '<div class="p:4 bg-color:red-500"></div>\n';
     writeFileSync(file, code);
