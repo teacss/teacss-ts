@@ -1,6 +1,3 @@
-import type { Atrule, CssNode } from "css-tree";
-import { parse, walk } from "css-tree";
-
 interface Edit {
   start: number;
   end: number;
@@ -8,52 +5,63 @@ interface Edit {
 }
 
 /**
+ * Replace `/* … *\/` comment regions with equal-length spaces (strings skipped),
+ * so directive matching never fires inside a comment, while offsets stay aligned
+ * with the original — edits found here apply 1:1 to the source.
+ */
+function blankComments(css: string): string {
+  let out = "";
+  let quote: string | null = null;
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i];
+    if (quote) {
+      out += c;
+      if (c === "\\") out += css[++i] ?? "";
+      else if (c === quote) quote = null;
+    } else if (c === '"' || c === "'") {
+      quote = c;
+      out += c;
+    } else if (c === "/" && css[i + 1] === "*") {
+      const end = css.indexOf("*/", i + 2);
+      const stop = end < 0 ? css.length : end + 2;
+      out += " ".repeat(stop - i);
+      i = stop - 1;
+    } else {
+      out += c;
+    }
+  }
+  return out;
+}
+
+/**
  * Produce the final stylesheet from an entry CSS file and the generated layers:
  *
  * - `@teacss;` → replaced by `layers`
- * - `@preset` / `@source` / `@custom {}` → stripped (consumed by generation)
+ * - `@preset` / `@source` / `@custom {}` / `@recipe {}` → stripped (consumed)
  * - native `@import` → hoisted to the top (CSS requires `@import` first)
- * - everything else (plain rules, `@media`, …) → kept in place
+ * - everything else (plain rules, comments, `@media`, …) → kept in place
  *
- * Pure string transform driven by css-tree positions. If `@teacss` is absent the
- * directives are still stripped but `layers` is not injected (caller decides).
+ * Pure, css-tree-free: directive ranges are found on a comment-blanked copy
+ * (offsets aligned) and spliced out of the original.
  */
 export function spliceEntry(entryCss: string, layers: string): string {
-  let ast: CssNode;
-  try {
-    ast = parse(entryCss, { parseAtrulePrelude: false, positions: true });
-  } catch {
-    return entryCss;
-  }
-
+  const search = blankComments(entryCss);
   const imports: string[] = [];
   const edits: Edit[] = [];
 
-  // A statement at-rule's css-tree range may stop before its `;` — consume it.
-  const consumeSemi = (end: number): number => (entryCss[end] === ";" ? end + 1 : end);
-
-  walk(ast, (node) => {
-    if (node.type !== "Atrule" || !node.loc) return;
-    const atrule = node as Atrule;
-    const start = node.loc.start.offset;
-    const end = node.loc.end.offset;
-
-    switch (atrule.name) {
-      case "preset":
-      case "source":
-      case "custom":
-      case "recipe":
-        edits.push({ start, end: consumeSemi(end), replacement: "" });
-        break;
-      case "teacss":
-        edits.push({ start, end: consumeSemi(end), replacement: layers });
-        break;
-      case "import":
-        imports.push(entryCss.slice(start, consumeSemi(end)));
-        edits.push({ start, end: consumeSemi(end), replacement: "" });
-        break;
+  const collect = (re: RegExp, replacement: string, hoistImport = false) => {
+    for (const m of search.matchAll(re)) {
+      const start = m.index ?? 0;
+      const end = start + m[0].length;
+      if (hoistImport) imports.push(entryCss.slice(start, end));
+      edits.push({ start, end, replacement });
     }
-  });
+  };
+
+  collect(/@import\b[^;]*;/g, "", true);
+  collect(/@(?:preset|source)\b[^;]*;/g, "");
+  collect(/@(?:custom|recipe)(?![\w-])[^{]*\{[^}]*\}/g, "");
+  collect(/@teacss\b\s*;?/g, layers);
 
   edits.sort((a, b) => a.start - b.start);
 
@@ -65,6 +73,5 @@ export function spliceEntry(entryCss: string, layers: string): string {
   }
   body += entryCss.slice(cursor);
 
-  const head = imports.length ? `${imports.join("\n")}\n` : "";
-  return head + body;
+  return (imports.length ? `${imports.join("\n")}\n` : "") + body;
 }

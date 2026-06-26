@@ -1,6 +1,3 @@
-import type { Atrule, CssNode } from "css-tree";
-import { parse, walk } from "css-tree";
-
 export interface EntrySource {
   /** The glob pattern (with any leading `!` stripped). */
   glob: string;
@@ -41,111 +38,86 @@ export interface EntryConfig {
   hasTeacss: boolean;
 }
 
-function unquote(value: string): string {
-  return value.trim().replace(/^(['"])([\s\S]*)\1$/, "$2");
-}
+const PRESET_RE = /@preset\s+(['"])([^'"]*)\1/g;
+const SOURCE_RE = /@source\s+(['"])([^'"]*)\1/g;
+// `(?![\w-])` so `@custom`/`@recipe` don't match `@custom-media` / `@recipe-x`.
+// Custom-property values and @apply tokens never contain `{`/`}`, so `[^}]*`
+// safely captures the block body without a CSS parser.
+const CUSTOM_RE = /@custom(?![\w-])([^{]*)\{([^}]*)\}/g;
+const RECIPE_RE = /@recipe(?![\w-])([^{]*)\{([^}]*)\}/g;
+const DECL_RE = /(--[A-Za-z0-9-]+)\s*:\s*([^;]*)/g;
+const APPLY_RE = /@apply\s+([^;]*)/g;
 
-/** The raw text inside an at-rule's `{ … }` block, or null when it has none. */
-function blockInner(css: string, atrule: Atrule): string | null {
-  const loc = atrule.block?.loc;
-  return loc ? css.slice(loc.start.offset + 1, loc.end.offset - 1) : null;
+/**
+ * Replace `/* … *\/` comments with a space, but never inside a string — so a
+ * `@preset`/`@source` mentioned in a comment is dropped, while a glob like
+ * `"./src/**\/*.{ts,tsx}"` (whose `/**\/` looks like a comment) is preserved.
+ */
+function stripComments(css: string): string {
+  let out = "";
+  let quote: string | null = null;
+  for (let i = 0; i < css.length; i++) {
+    const c = css[i];
+    if (quote) {
+      out += c;
+      if (c === "\\") out += css[++i] ?? "";
+      else if (c === quote) quote = null;
+    } else if (c === '"' || c === "'") {
+      quote = c;
+      out += c;
+    } else if (c === "/" && css[i + 1] === "*") {
+      const end = css.indexOf("*/", i + 2);
+      out += " ";
+      i = end < 0 ? css.length : end + 1;
+    } else {
+      out += c;
+    }
+  }
+  return out;
 }
 
 /**
- * Parse the TeaCSS entry directives out of an entry CSS file. Pure — no
- * resolution (no module import, no filesystem, no async). Native `@import` and
- * any other CSS are ignored. Resolving the returned data (loading presets,
- * scanning sources, registering `@custom` into the theme) lives in the
- * integration layer.
+ * Parse the TeaCSS entry directives out of an entry CSS file. Pure, css-tree-free
+ * (regex-based — the entry directives are simple). Comments are stripped first so
+ * a `@preset`/`@source` mentioned in a comment isn't picked up. Native `@import`
+ * and other CSS are ignored. Resolving the returned data (loading presets,
+ * scanning sources, registering `@custom`) lives in the config/integration layer.
  */
 export function parseEntry(css: string): EntryConfig {
+  const clean = stripComments(css);
+
   const presets: string[] = [];
+  for (const m of clean.matchAll(PRESET_RE)) {
+    const spec = m[2].trim();
+    if (spec) presets.push(spec);
+  }
+
   const sources: EntrySource[] = [];
+  for (const m of clean.matchAll(SOURCE_RE)) {
+    let glob = m[2].trim();
+    const exclude = glob.startsWith("!");
+    if (exclude) glob = glob.slice(1);
+    if (glob) sources.push({ glob, exclude });
+  }
+
   const custom: EntryCustomBlock[] = [];
+  for (const m of clean.matchAll(CUSTOM_RE)) {
+    const declarations: EntryCustomDecl[] = [];
+    for (const d of m[2].matchAll(DECL_RE)) declarations.push({ property: d[1], value: d[2].trim() });
+    custom.push({ mode: m[1].trim() || undefined, declarations });
+  }
+
   const recipes: EntryRecipe[] = [];
-  let hasTeacss = false;
-
-  let ast: CssNode;
-  try {
-    ast = parse(css, { parseAtrulePrelude: false, positions: true });
-  } catch {
-    return { presets, sources, custom, recipes, hasTeacss };
-  }
-
-  walk(ast, (node) => {
-    if (node.type !== "Atrule") return;
-    const atrule = node as Atrule;
-    const prelude = atrule.prelude && atrule.prelude.type === "Raw" ? atrule.prelude.value.trim() : "";
-
-    switch (atrule.name) {
-      case "preset": {
-        const spec = unquote(prelude);
-        if (spec) presets.push(spec);
-        break;
-      }
-      case "source": {
-        let glob = unquote(prelude);
-        const exclude = glob.startsWith("!");
-        if (exclude) glob = glob.slice(1);
-        if (glob) sources.push({ glob, exclude });
-        break;
-      }
-      case "teacss":
-        hasTeacss = true;
-        break;
-      case "custom": {
-        custom.push({ mode: prelude || undefined, declarations: parseCustomBlock(css, atrule) });
-        break;
-      }
-      case "recipe": {
-        if (prelude) recipes.push({ name: prelude, tokens: parseRecipeTokens(css, atrule) });
-        break;
-      }
+  for (const m of clean.matchAll(RECIPE_RE)) {
+    const name = m[1].trim();
+    if (!name) continue;
+    const tokens: string[] = [];
+    for (const a of m[2].matchAll(APPLY_RE)) {
+      const t = a[1].trim();
+      if (t) tokens.push(t);
     }
-  });
-
-  return { presets, sources, custom, recipes, hasTeacss };
-}
-
-/** Collect the `@apply` tokens inside a `@recipe {}` block, space-joined. */
-function parseRecipeTokens(css: string, atrule: Atrule): string {
-  const inner = blockInner(css, atrule);
-  if (inner == null) return "";
-
-  const tokens: string[] = [];
-  try {
-    const ast = parse(inner, { context: "stylesheet", parseAtrulePrelude: false, positions: true });
-    walk(ast, (node) => {
-      if (node.type === "Atrule" && node.name === "apply" && node.prelude?.type === "Raw") {
-        const value = unquote(node.prelude.value.trim());
-        if (value) tokens.push(value);
-      }
-    });
-  } catch {
-    // Malformed block — surface nothing rather than throwing.
+    recipes.push({ name, tokens: tokens.join(" ") });
   }
-  return tokens.join(" ").trim();
-}
 
-/**
- * Pull the `--x: v` declarations out of a `@custom {}` block. The block body is
- * re-parsed as a declaration list so the result is robust regardless of how
- * css-tree treats the unknown at-rule's block.
- */
-function parseCustomBlock(css: string, atrule: Atrule): EntryCustomDecl[] {
-  const inner = blockInner(css, atrule);
-  if (inner == null) return [];
-
-  const declarations: EntryCustomDecl[] = [];
-  try {
-    const declAst = parse(inner, { context: "declarationList", positions: true });
-    walk(declAst, (node) => {
-      if (node.type !== "Declaration") return;
-      const value = node.value.loc ? inner.slice(node.value.loc.start.offset, node.value.loc.end.offset).trim() : "";
-      declarations.push({ property: node.property, value });
-    });
-  } catch {
-    // Malformed block — surface nothing rather than throwing.
-  }
-  return declarations;
+  return { presets, sources, custom, recipes, hasTeacss: /@teacss\b/.test(clean) };
 }
