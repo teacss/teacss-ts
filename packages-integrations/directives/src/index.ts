@@ -7,6 +7,7 @@ export * from "./customToTheme";
 export * from "./generateEntry";
 export * from "./parseEntry";
 export * from "./resolvePresets";
+export * from "./spliceEntry";
 export * from "./types";
 
 export default function transformerDirectives(options: TransformerDirectivesOptions = {}): SourceCodeTransformer {
