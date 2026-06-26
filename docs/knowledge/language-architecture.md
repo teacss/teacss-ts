@@ -54,16 +54,16 @@ TeaCSS 是一套围绕统一 `@` 条件轴的冒号语法原子 CSS 工具。最
 TeaCSS 按有序的层(layer)输出 CSS:
 
 ```txt
-imports(-200) properties(-150) preflights(-100) shortcuts(-10) recipes(-5) dynamic(-1) default(0)
+imports(-200) properties(-150) preflights(-100) shortcuts(-10) dynamic(-1) default(0)
 ```
 
-数字越大,在正常源序里越靠后输出。`default` 层的工具应当能覆盖 recipe 的默认值;recipe 的选择器用 `:where()` 把特异性保持为 0。
+数字越大,在正常源序里越靠后输出;`default` 层在最后,优先级最高。
 
 ## 包边界
 
 | 包 | 边界 |
 | --- | --- |
-| `@teacss/core` | 机制:解析、条件求值、生成器、层级、配置、shortcuts、recipes。 |
+| `@teacss/core` | 机制:解析、条件求值、生成器、层级、配置、shortcuts。 |
 | `@teacss/preset-standard` | 词汇:工具、值、调色板、主题、条件别名、默认模式。 |
 | `@teacss/cli` | 源码扫描、CSS 文件输出、watch 模式与命令行体验。 |
 | `@teacss/postcss` | PostCSS 插件集成与 CSS 占位符注入。 |

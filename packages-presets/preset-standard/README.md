@@ -131,9 +131,9 @@ p:4!                   →   padding:… !important
 bg:red-500!@hover       →   …:hover{ …!important }
 ```
 
-## Shortcuts & Recipes
+## Shortcuts
 
-The engine's composition features work with the standard vocabulary:
+The engine's composition feature works with the standard vocabulary:
 
 ```ts
 // Shortcut — a named class compiled from utilities
@@ -142,18 +142,7 @@ const gen = await createGenerator({
   shortcuts: { card: "p:4 bg:red-500" },
 });
 // .card{padding:calc(var(--spacing) * 4);background-color:var(--color-red-500);}
-
-// Recipe — a config-driven, full-emit component style (specificity-0 :where())
-const gen2 = await createGenerator({
-  presets: [presetStandard()],
-  recipes: [{ name: "badge", part: "px:2 py:1", variant: { tone: { red: "c:red-900" } } }],
-});
-// :where([data-scope="badge"][data-part="root"]){ … }
-// :where([data-scope="badge"][data-part="root"][data-tone="red"]){color:var(--color-red-900);}
 ```
-
-See [`@teacss/core`](https://www.npmjs.com/package/@teacss/core) for the recipe
-data-attribute contract.
 
 ## Theme & modes
 

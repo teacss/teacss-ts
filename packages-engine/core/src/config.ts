@@ -1,6 +1,6 @@
 import { DEFAULT_LAYERS } from "./constants";
 import { extractorSplit } from "./extractors";
-import type { ContentOptions, DynamicRule, FilterPattern, NormalizedRecipe, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, RecipeDefinition, RecipePartInput, RecipePartMap, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
+import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
 import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
 
 export function resolveShortcuts<Theme extends object = object>(shortcuts: UserShortcuts<Theme>): Shortcut<Theme>[] {
@@ -8,65 +8,6 @@ export function resolveShortcuts<Theme extends object = object>(shortcuts: UserS
     if (Array.isArray(s)) return [s];
     return Object.entries(s);
   });
-}
-
-/** Variant group names reserved for structural / runtime data attributes. */
-export const RESERVED_RECIPE_VARIANT_GROUPS = new Set(["scope", "part", "state"]);
-
-/** The implicit primary part a bare-string shorthand expands to. */
-export const RECIPE_ROOT_PART = "root";
-
-/** Expand a part-input slot (`string | tokens[] | { part: tokens }`) to a full part map. */
-function normalizeRecipePartInput(input: RecipePartInput): RecipePartMap {
-  // A bare string or token array is shorthand for `{ root: <value> }`.
-  if (typeof input === "string" || Array.isArray(input)) return { [RECIPE_ROOT_PART]: input };
-  return input;
-}
-
-/** Normalize + validate a single recipe definition (config-time only; no CSS emitted). */
-export function normalizeRecipe(recipe: RecipeDefinition): NormalizedRecipe {
-  if (!recipe?.name) throw new Error("[Teacss] recipe is missing a `name`");
-  const { name } = recipe;
-
-  const part = normalizeRecipePartInput(recipe.part);
-  const partKeys = Object.keys(part);
-  if (partKeys.length === 0) throw new Error(`[Teacss] recipe "${name}" must define at least one part`);
-  const knownParts = new Set(partKeys);
-
-  const assertParts = (map: RecipePartMap, where: string) => {
-    for (const key of Object.keys(map)) {
-      if (!knownParts.has(key)) throw new Error(`[Teacss] recipe "${name}" ${where} references unknown part "${key}" (known parts: ${partKeys.join(", ")})`);
-    }
-  };
-
-  const variant: NormalizedRecipe["variant"] = {};
-  for (const [group, values] of Object.entries(recipe.variant ?? {})) {
-    if (RESERVED_RECIPE_VARIANT_GROUPS.has(group)) throw new Error(`[Teacss] recipe "${name}" uses reserved variant group name "${group}" (reserved: scope, part, state)`);
-    const normalizedValues: Record<string, RecipePartMap> = {};
-    for (const [value, partInput] of Object.entries(values)) {
-      const map = normalizeRecipePartInput(partInput);
-      assertParts(map, `variant "${group}.${value}"`);
-      normalizedValues[value] = map;
-    }
-    variant[group] = normalizedValues;
-  }
-
-  const compoundVariants: NormalizedRecipe["compoundVariants"] = (recipe.compoundVariants ?? []).map((cv, i) => {
-    for (const [group, value] of Object.entries(cv.when)) {
-      if (!variant[group]) throw new Error(`[Teacss] recipe "${name}" compoundVariants[${i}].when references unknown variant group "${group}"`);
-      if (!variant[group][value]) throw new Error(`[Teacss] recipe "${name}" compoundVariants[${i}].when references unknown value "${value}" for variant group "${group}"`);
-    }
-    const then = normalizeRecipePartInput(cv.then);
-    assertParts(then, `compoundVariants[${i}].then`);
-    return { when: cv.when, then };
-  });
-
-  return { name, part, variant, compoundVariants };
-}
-
-/** Normalize + validate a list of recipe definitions. */
-export function resolveRecipes(recipes: RecipeDefinition[]): NormalizedRecipe[] {
-  return recipes.map(normalizeRecipe);
 }
 
 const __RESOLVED = "_tea_resolved";
@@ -174,7 +115,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
 
   const layers = Object.assign({}, DEFAULT_LAYERS, ...sources.map((i) => i.layers));
 
-  function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "recipes" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
+  function getMerged<T extends "rules" | "blocklist" | "variants" | "extractors" | "shortcuts" | "preflights" | "preprocess" | "postprocess" | "extendTheme" | "safelist" | "separators" | "content" | "transformers">(key: T): ToArray<Required<UserConfig<Theme>>[T]> {
     return uniq(sources.flatMap((p) => toArray(p[key] || []) as any[])) as any;
   }
 
@@ -240,7 +181,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
       .map(normalizeVariant)
       .sort((a, b) => (a.order || 0) - (b.order || 0)),
     shortcuts: resolveShortcuts(getMerged("shortcuts")).reverse(),
-    recipes: resolveRecipes(getMerged("recipes")),
     extractors,
     safelist: getMerged("safelist"),
     separators,
@@ -261,7 +201,7 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
  * Merge multiple configs into one, later ones have higher priority
  */
 export function mergeConfigs<Theme extends object = object>(configs: UserConfig<Theme>[]): UserConfig<Theme> {
-  const maybeArrays = ["shortcuts", "recipes", "preprocess", "postprocess"];
+  const maybeArrays = ["shortcuts", "preprocess", "postprocess"];
   const config = configs
     .map((config) =>
       Object.entries(config).reduce<UserConfig<Theme>>(
@@ -316,14 +256,4 @@ export function definePreset<Options extends object | undefined = undefined, The
 export function definePreset<Theme extends object = object>(preset: Preset<Theme>): Preset<Theme>;
 export function definePreset(preset: any) {
   return preset;
-}
-
-/**
- * Typed identity helper for authoring a recipe.
- *
- * Uses a `const` type parameter so literal part / variant keys are preserved,
- * letting consumers derive types like `keyof typeof recipe.part`.
- */
-export function defineRecipe<const T extends RecipeDefinition>(recipe: T): T {
-  return recipe;
 }

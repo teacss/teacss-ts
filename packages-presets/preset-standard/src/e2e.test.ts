@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { createGenerator, type RecipeDefinition } from "@teacss/core";
+import { createGenerator } from "@teacss/core";
 import { presetStandard } from "./index";
 
 /**
@@ -8,8 +8,8 @@ import { presetStandard } from "./index";
  * layers) so a regression anywhere surfaces here.
  */
 
-async function css(input: string, recipes?: RecipeDefinition[]) {
-  const gen = await createGenerator({ presets: [presetStandard()], ...(recipes ? { recipes } : {}) });
+async function css(input: string) {
+  const gen = await createGenerator({ presets: [presetStandard()] });
   return (await gen.generate(input, { preflights: false, minify: true })).css;
 }
 
@@ -97,33 +97,6 @@ describe("v1 — shortcuts (#18)", () => {
     const gen = await createGenerator({ presets: [presetStandard()], shortcuts: { card: "p:4 bg-color:red-500" } });
     const res = await gen.generate("card", { preflights: false, minify: true });
     expect(res.getLayer("shortcuts")).toBe(".card{padding:calc(var(--spacing) * 4);background-color:var(--color-red-500);}");
-  });
-});
-
-describe("v1 — recipes (#20–#23)", () => {
-  const badge = [{ name: "badge", part: "p:4", variant: { tone: { red: "text-color:red-900" } } }];
-
-  test("full-emit: base + variant blocks with :where selectors (no source tokens)", async () => {
-    const out = await css("", badge);
-    expect(out).toContain(':where([data-scope="badge"][data-part="root"]){padding:calc(var(--spacing) * 4);}');
-    expect(out).toContain(':where([data-scope="badge"][data-part="root"][data-tone="red"]){color:var(--color-red-900);}');
-  });
-
-  test("recipe selectors are :where() (specificity 0 — override contract #23)", async () => {
-    const out = await css("", badge);
-    expect(out).toContain(":where(");
-  });
-});
-
-describe("v1 — layer cascade (#17/#23)", () => {
-  test("recipes (-5) emit before default (0); utility can override a recipe default", async () => {
-    const gen = await createGenerator({
-      presets: [presetStandard()],
-      recipes: [{ name: "badge", part: "text-color:red-900" }],
-    });
-    const out = (await gen.generate("text-color:red-500", { preflights: false, minify: true })).css;
-    // recipe block appears before the default-layer utility
-    expect(out.indexOf("data-scope")).toBeLessThan(out.indexOf(".text-color\\:red-500"));
   });
 });
 

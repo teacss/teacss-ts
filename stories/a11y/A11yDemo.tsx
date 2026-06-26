@@ -13,7 +13,7 @@ export function ScreenReaderDemo() {
       </DemoSection>
 
       <DemoSection label="sr:only (in a control)" note="A hidden prefix gives an icon button a meaningful label for screen readers.">
-        <button data-recipe="button" type="button" style={{ justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", borderRadius: 6, background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" }}>
+        <button type="button" style={{ justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", borderRadius: 6, background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" }}>
           <span className="sr:only">Open account settings: </span>
           Edit profile
         </button>

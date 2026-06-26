@@ -67,7 +67,6 @@ const preview: Preview = {
             "a11y",
           ],
           "shortcuts",
-          "recipes",
           "*",
         ],
         // No `method` → within each category, stories keep their CSF export order,

@@ -41,7 +41,7 @@ Generation rules:
 
 | Package | Role |
 | --- | --- |
-| `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, shortcuts, and recipes. |
+| `@teacss/core` | Mechanism: token parsing, condition resolution, generator, layers, config, and shortcuts. |
 | `@teacss/preset-standard` | Vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior. |
 | `@teacss/cli` | Source scanning, CSS output, watch mode, and command-line UX. |
 | `@teacss/postcss` | PostCSS integration and placeholder injection. |
