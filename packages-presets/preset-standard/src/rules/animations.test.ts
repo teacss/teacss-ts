@@ -1,44 +1,41 @@
 import { describe } from "bun:test";
 import { assertRule } from "../../tests/testers";
 
-describe("animate (named theme animations, on-demand @keyframes)", () => {
+describe("animation (named theme animations, on-demand @keyframes)", () => {
   // resolves theme keyframes → full shorthand (duration/timing/count) + sibling @keyframes (emitted only when used).
-  assertRule("animate:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate\\:spin{animation:spin 1s infinite;}");
+  assertRule("animation:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}");
   // a name whose theme entry carries a timing-function folds it into the shorthand.
-  assertRule("animate:ping", "@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animate\\:ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite;}");
+  assertRule("animation:ping", "@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animation\\:ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite;}");
   // a name with per-name extra declarations applies them alongside the shorthand.
   assertRule(
-    "animate:bounce-alt",
-    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animate\\:bounce-alt{animation:bounce-alt 1s infinite;transform-origin:center bottom;}",
+    "animation:bounce-alt",
+    "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animation\\:bounce-alt{animation:bounce-alt 1s infinite;transform-origin:center bottom;}",
   );
   // a name with no theme duration defaults to `1s` (so the animation actually runs).
-  assertRule("animate:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animate\\:flash{animation:flash 1s;}");
-  // `animate:[a,b,…]` — all bare theme names → expand each + merge into a comma list + emit every @keyframes.
-  assertRule("animate:[spin,pulse]", "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animate\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}");
-  // `animate:` is theme-names only — a non-theme-name item (underscore/unit, unknown), `none`
-  // (use `animation:none`), and unknown names all emit nothing (use `animation:` for raw).
-  assertRule("animate:none", "");
+  assertRule("animation:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:flash 1s;}");
+  // `none` resets the animation.
+  assertRule("animation:none", ".animation\\:none{animation:none;}");
+  // `animation:[a,b,…]` — all bare theme names → expand each + merge into a comma list + emit every @keyframes.
+  assertRule("animation:[spin,pulse]", "@keyframes pulse{0%, 100% {opacity:1} 50% {opacity:.5}}@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:\\[spin\\,pulse\\]{animation:spin 1s infinite,pulse 2s cubic-bezier(0.4,0,.6,1) infinite;}");
+  // theme keyframe names only — there is NO raw shorthand escape hatch. Unknown names, bracketed raw
+  // values (underscores/units), `$var`, and mixed lists all emit nothing → use the `animation-*`
+  // longhands + `keyframes:<name>` for custom/one-off animations.
+  assertRule("animation:bogus", "");
+  assertRule("animation:[spin_1s_linear_infinite]", "");
+  assertRule("animation:[spin_1s_linear,pulse_2s]", "");
+  assertRule("animation:$x", "");
 });
 
 describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {
-  // emits ONLY the @keyframes block (no animation shorthand) — pairs with a custom `animation:[…]`.
+  // emits ONLY the @keyframes block (no animation shorthand) — pairs with `animation-name:` + the timing longhands.
   assertRule("keyframes:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}");
   assertRule("keyframes:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}");
   // unknown name emits nothing.
   assertRule("keyframes:bogus", "");
 });
 
-describe("animation (shorthand) / animation-name", () => {
-  // shorthand: `none` keyword, a bare keyframes name, arbitrary shorthand, `$var`.
-  assertRule("animation:none", ".animation\\:none{animation:none;}");
-  assertRule("animation:spin", ".animation\\:spin{animation:spin;}");
-  assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");
-  assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
-  // `animation:` is purely raw/verbatim (no theme expansion, no @keyframes) — even a comma list of
-  // theme names passes through as-is (use `animate:[…]` for theme expansion). cubic-bezier commas survive.
-  assertRule("animation:[spin,pulse]", ".animation\\:\\[spin\\,pulse\\]{animation:spin,pulse;}");
-  assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
-  // animation-name: any custom-ident passes through (names are open-ended); list / `$var`.
+describe("animation-name", () => {
+  // the longhand naming which @keyframes to play — any custom-ident passes through (names are open-ended); list / `$var`.
   assertRule("animation-name:spin", ".animation-name\\:spin{animation-name:spin;}");
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
