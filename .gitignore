@@ -47,5 +47,5 @@ uploads/
 webstorm.config.js
 
 
-# language-service test scratch workspaces
-packages-integrations/language-service/tests/.tmp/
+# test scratch workspaces (repo-internal so workspace package resolution works)
+**/.tmp/
