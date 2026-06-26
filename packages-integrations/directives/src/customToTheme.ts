@@ -1,0 +1,76 @@
+import type { EntryCustomBlock } from "./parseEntry";
+
+export interface CustomToThemeResult {
+  /**
+   * Theme patch to deep-merge over the preset theme (pass as `createGenerator`'s
+   * `theme`). Base blocks land at `theme.<ns>…`; mode blocks at
+   * `theme.modes.<mode>.<ns>…`. The theme preflight emits the `:root` / `.<mode>`
+   * CSS from this, so no separate emission is needed.
+   */
+  theme: Record<string, any>;
+  /** Var names whose prefix matched no namespace, or an illegal color step — decision 11: diagnose, don't register. */
+  unknown: string[];
+}
+
+/** The 12 canonical palette steps (v00.32). A color step outside this set is treated as unknown. */
+const COLOR_STEPS = new Set(["100", "150", "200", "300", "400", "500", "600", "700", "800", "850", "900", "950"]);
+
+/** camelCase theme key → its kebab-case var prefix. */
+function kebab(s: string): string {
+  return s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+}
+
+interface Namespace {
+  /** Var-name prefix, e.g. `color`, `font-family`, `spacing`. */
+  prefix: string;
+  /** Theme object key, e.g. `colors`, `fontFamily`, `spacing`. */
+  key: string;
+  /** Colors are 2-level (`name` + `step`); every other scale is 1-level. */
+  twoLevel: boolean;
+}
+
+/** Build the var-prefix → theme-key table, longest prefix first (so `inset-shadow` beats `shadow`). */
+function buildNamespaces(themeKeys: string[]): Namespace[] {
+  return themeKeys.map((key) => ({ key, prefix: key === "colors" ? "color" : kebab(key), twoLevel: key === "colors" })).sort((a, b) => b.prefix.length - a.prefix.length);
+}
+
+/**
+ * Turn parsed `@custom {}` / `@custom <mode> {}` blocks into a theme patch.
+ * `themeKeys` are the scale-namespace keys of the resolved preset theme (e.g.
+ * `colors`, `spacing`, `radius`, `fontFamily`, …) — they drive the closed
+ * var-prefix → namespace mapping. Pure: no generator, no I/O.
+ */
+export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): CustomToThemeResult {
+  const namespaces = buildNamespaces(themeKeys);
+  const theme: Record<string, any> = {};
+  const unknown: string[] = [];
+
+  for (const block of blocks) {
+    const target = block.mode ? ((theme.modes ??= {})[block.mode] ??= {}) : theme;
+
+    for (const { property, value } of block.declarations) {
+      const name = property.startsWith("--") ? property.slice(2) : property;
+      const ns = namespaces.find((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
+      if (!ns) {
+        unknown.push(property);
+        continue;
+      }
+      const rest = name === ns.prefix ? "" : name.slice(ns.prefix.length + 1);
+
+      if (ns.twoLevel) {
+        const dash = rest.lastIndexOf("-");
+        const colorName = dash > 0 ? rest.slice(0, dash) : "";
+        const step = dash > 0 ? rest.slice(dash + 1) : "";
+        if (!colorName || !COLOR_STEPS.has(step)) {
+          unknown.push(property);
+          continue;
+        }
+        ((target[ns.key] ??= {})[colorName] ??= {})[step] = value;
+      } else {
+        (target[ns.key] ??= {})[rest || "DEFAULT"] = value;
+      }
+    }
+  }
+
+  return { theme, unknown };
+}
