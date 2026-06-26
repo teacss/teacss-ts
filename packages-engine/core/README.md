@@ -99,7 +99,7 @@ source ──▶ extract ──▶ variants / @-axis ──▶ rules ──▶ l
 4. **Match rules** — the remaining declaration is matched against the config's rules
    to produce CSS entries.
 5. **Layer & cascade** — output is placed into ordered layers (`imports`,
-   `properties`, `preflights`, `shortcuts`, `recipes`, `dynamic`, `default`) and
+   `properties`, `preflights`, `shortcuts`, `dynamic`, `default`) and
    emitted in cascade order, optionally as native `@layer` blocks.
 
 ### Pure primitives
@@ -128,17 +128,16 @@ parseClassToken("bg:red-500!@hover");
 | --- | --- |
 | Generator | `createGenerator`, `symbols`, `toEscapedSelector` |
 | Config & presets | `resolveConfig`, `mergeConfigs`, `definePreset` |
-| Recipes | `defineRecipe`, `normalizeRecipe`, `expandRecipeBlocks`, `defaultRecipeSelector` |
 | Layers | `DEFAULT_LAYERS`, `LAYER_DEFAULT`, `LAYER_PREFLIGHTS`, `LAYER_SHORTCUTS`, … |
 | Extraction | `extractorSplit`, `splitCode` |
 
 All public types (`UserConfig`, `ResolvedConfig`, `Rule`, `Variant`,
-`ConditionResolver`, `RecipeDefinition`, …) are exported from the package root.
+`ConditionResolver`, …) are exported from the package root.
 
 ## Extending the engine
 
 Core is configured the same way a preset configures it — through `rules`,
-`variants`, `shortcuts`, `recipes`, `theme`, and `extractors`. A rule maps a token
+`variants`, `shortcuts`, `theme`, and `extractors`. A rule maps a token
 to CSS, statically or via a matcher:
 
 ```ts

@@ -7,6 +7,6 @@
 - Multiple `@` segments are AND conditions.
 - Use `@!disabled` for condition negation and `bg-color:red-500!` for important declarations.
 - Use `{decl;decl}@cond` only as local grouping; grouping expands to atomic tokens and emits no CSS by itself.
-- `@teacss/core` owns mechanism: parsing, condition resolution, generation, layers, config, shortcuts, and recipes.
+- `@teacss/core` owns mechanism: parsing, condition resolution, generation, layers, config, and shortcuts.
 - `@teacss/preset-standard` owns vocabulary: utility names, value scales, palette, theme, condition aliases, and preset-specific behavior.
 - Keep implemented behavior separate from proposals and pending decisions.

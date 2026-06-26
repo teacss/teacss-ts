@@ -30,7 +30,7 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 
 ## Package Boundaries
 
-- `@teacss/core` owns mechanism: parsing, condition resolution, generator, layers, config, shortcuts, and recipes.
+- `@teacss/core` owns mechanism: parsing, condition resolution, generator, layers, config, and shortcuts.
 - `@teacss/preset-standard` owns vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior.
 - `@teacss/cli` owns source scanning, CSS output, watch mode, and command-line UX.
 - `@teacss/postcss` owns PostCSS plugin integration and placeholder injection.

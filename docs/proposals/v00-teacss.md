@@ -36,7 +36,7 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 本文分四部分:
 
 1. [原子语言核心](#一原子语言核心) —— token 形态、条件、值、主题、规则、层级。
-2. [复用与组件层](#二复用与组件层shortcuts--recipes) —— Shortcuts 与 Recipes。
+2. [复用层](#二复用层shortcuts) —— Shortcuts。
 3. [编辑器智能](#三编辑器智能language-service--language-server) —— 语言服务与 LSP。
 4. [测试与验证](#四测试与验证) —— 测试门禁。
 
@@ -55,7 +55,7 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 - **声明** = `property:value`(如 `p:4`),或一个没有 `:` 的**裸关键字**(只有值、没有属性,由静态规则解析,如 `flex`、`hidden`、`truncate`)。冒号只做一件事:分隔属性和值。一条规则可输出多条声明、甚至整段机制 CSS(`truncate`、`sr-only`)。
 - **`!` = `!important`**,紧跟值后(`bg-color:red!`)。
 - **`@` 统管一切"相对当前元素的选择器与条件"** —— 伪类、伪元素、目标子/后代/兄弟、关系、媒体查询、任意选择器,语法上都是同一回事;可叠加**多个**,语义恒为 AND,**最右边的元素就是被样式化的那个**。
-- **跨声明的复用**:同一元素上的多条声明可用**分组 `{}`** 就地合并(局部 DRY)。更高层的复用(**Shortcuts**、**Recipes**)见第二部分。
+- **跨声明的复用**:同一元素上的多条声明可用**分组 `{}`** 就地合并(局部 DRY)。更高层的复用(**Shortcuts**)见第二部分。
 
 一组真实例子:
 
@@ -281,14 +281,12 @@ layers: {
   properties: -150,  // @property
   preflights: -100,  // reset / base
   shortcuts: -10,
-  recipes: -5,
   dynamic: -1,       // 动态 rule
   default: 0,        // 静态 / 默认工具
 }
 ```
 
-- 输出按 layer 升序;覆盖优先级因此是 **default > dynamic > recipes > shortcuts > preflights**。
-- 所以**工具类(`default` 层)能覆盖 recipe(`recipes` 层)的默认值**;recipe 另外用 `:where()` 把特异性降到 0,作为双保险。
+- 输出按 layer 升序;覆盖优先级因此是 **default > dynamic > shortcuts > preflights**。
 - 同一层内:覆盖靠源序加排序(更靠后者胜);`!`(important)优先级最高。
 - 可选输出为原生 CSS `@layer`(`outputToCssLayers`)。
 
@@ -307,9 +305,9 @@ layers: {
 
 ---
 
-# 二、复用与组件层(Shortcuts / Recipes)
+# 二、复用层(Shortcuts)
 
-> 这是原子语言核心之上的扩展层;它不影响核心独立表达全部工具类。两层解决不同问题:**Shortcuts** 是扁平的工具串复用,**Recipes** 是结构化的组件样式。
+> 这是原子语言核心之上的扩展层;它不影响核心独立表达全部工具类。**Shortcuts** 是扁平的工具串复用。
 
 ## Shortcuts
 
@@ -335,81 +333,6 @@ shortcuts: [
 - **构建时解析**,输出到 `shortcuts` 层(-10);后定义优先;可以引用其他 shortcut。
 - **`@cond` 作用于整个 shortcut class**:`btn@hover` → `.btn\@hover:hover { … }`,**而不是**分配到每条工具上。
 - 和**分组 `{}`** 的区别:`{}` 是内联、无名、展开成单声明原子类;Shortcut 是命名 class、编译合并样式。
-
-## Recipes
-
-用于结构化组件样式(Button / Card / Tabs / Dialog …)。Recipe 是 **config-driven full-emit**:只要配置里定义了某个 recipe,就完整生成它的 `part` / `variant` / `compoundVariants` 全部 CSS,**不依赖源码扫描、不做按需裁剪**。理由是组件样式基本都会被用到,按需裁剪省下的体积有限,却要引入扫描和误裁兜底的复杂度,不划算;全量输出简单可预测,体积靠 gzip + HTTP 缓存摊薄。
-
-### 定义
-
-```ts
-defineRecipe({
-  name: 'button',
-  part: {                                  // 部件 → 基础样式的映射;key 即 part
-    root: 'inline-flex align-items:center justify-content:center gap:2 rounded:md',
-    icon: 'flex-shrink:0 square:4',
-    label: 'truncate',
-  },
-  variant: {                               // 对象映射 → 单数
-    size: {                                // 跨多 part → 对象
-      sm: { root: 'h:8 px:3 font-size:sm', icon: 'square:3' },
-      md: { root: 'h:10 px:4 font-size:base', icon: 'square:4' },
-    },
-    tone: {                                // 只动 root → 字符串(= { root })
-      primary: 'bg-color:blue-500 text-color:white bg-color:blue-600@hover',
-      neutral: 'bg-color:slate-200 text-color:slate-950 bg-color:slate-300@hover',
-    },
-  },
-  compoundVariants: [                       // { when 匹配, then 样式 }
-    { when: { size: 'sm', tone: 'primary' }, then: 'gap:1.5' },
-  ],
-})
-```
-
-- **字符串简写**:凡是需要"`{ part: tokens }` 映射"的地方,**裸字符串等于 `{ root: <string> }`**;只动 root 时免写 `root:`;单 part 的 recipe 可整体省掉 part 键(`part: 'inline-flex px:2 …'`)。
-- **命名反映形态**:单数是对象映射(`part` / `variant`),复数是数组(`compoundVariants`)。
-- **不设 `defaultVariant`**:默认值由组件自身的 prop 默认值决定,recipe 只描述样式。
-- **部件从 `part` 的 key 推断**,不单独列出;`compoundVariants` 每项形如 `{ when: 匹配, then: { part: tokens } }`。
-- **variant 组名编译成 `data-<name>`**,但**禁用 `scope` / `part` / `state`** 三个名(会与结构属性 `data-scope`/`data-part` 及库的运行时 `data-state` 撞名)。
-
-### CSS 产出:selector 与覆盖契约
-
-每个 part 一组,采用**三段 selector** = `data-scope` + `data-part` + `data-*`,整体用 `:where()` 包裹(特异性归 0):
-
-```css
-:where([data-scope="button"][data-part="root"]) { … }                              /* base */
-:where([data-scope="button"][data-part="root"][data-size="md"]) { … }              /* variant */
-:where([data-scope="button"][data-part="root"][data-size="sm"][data-tone="primary"]) { … }  /* compound */
-```
-
-- **覆盖契约**:recipe 规则裹在 `:where()` 里(**特异性 0**),其默认值**让位于任何 class** —— utility、shortcut、用户传的 `className` 都能盖过它。
-- **层级**:recipe 进 `recipes` 层(-5,低于 `default`);该层序只在开启原生 `@layer`(`outputToCssLayers`)时额外生效,否则一切以特异性为准。
-- **排序**:既然都裹 `:where()`、特异性恒为 0,就只看源序;发射顺序固定为 **base → variant → compoundVariants**,因此得到 **compound > variant > base**。
-
-### variant 与运行时 state 的分界
-
-判断标准很简单:**这个值是不是组件以 prop 形式传进来的?**
-
-- **是 → 设计 variant**(prop 驱动、封闭集合、需要类型)→ 放进 `variant` 字段。
-- **否 → 运行时 state**(浏览器或库设置的,如 hover、`data-state=open`)→ **不进字段**,在 part 的 token 里用 `@` 条件写(`bg-color:slate-150@hover`、`bg-color:slate-200@data-[state=open]`)。
-
-这样 `VariantProps` 只包含真正的 prop,不被库的运行时状态污染。
-
-**复合组件**(如 Tabs)不需要新字段:多部件 → `part` 写成扁平 map;一个 variant 跨多部件 → 该 variant 的值写成 `{ part: tokens }`;嵌套不同组件靠各自的 `data-scope` 命名空间隔离;跨部件 / 父态驱动这个逃生口,可在某 part 的 token 用 `@[…]` 引用兄弟 `[data-part=…][data-state=…]`。
-
-**响应式 variant 不做**:variant 值不随断点切换(否则 CSS 组合会爆炸);响应式请放进 token 内的 `@md`,或在组件层按条件切 prop。
-
-### 消费契约:DOM 与命名
-
-recipe 编译出的 CSS 靠下面这套 data 属性命中(**生成 `data-*` 的运行时 helper 不在当前范围**):
-
-```txt
-data-scope = 组件范围(button / card / tabs)
-data-part  = 组件部件(root / icon / label / trigger / content)
-data-*     = variant 或 state(data-size / data-tone / data-state)
-```
-
-用户覆盖样式:用 `className`(作用于 root)加每部件的 `classPart`。
 
 ---
 
@@ -454,6 +377,5 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 - **`@apply` / CSS 文件内用法** —— 在 `.css` 或 CSS-in-JS 里组合 token。
 - **自定义条件 / 变体** —— 让使用者定义自己的 `@xxx`。
-- **Recipes 运行时** —— `defineRecipe` 衍生出 props → `data-*` 的 helper 与 `VariantProps` 类型(目前只定义了 CSS 产出 + DOM 数据属性契约)。
 
 > 性能优化暂不在列:目前没有性能预算或测量基线,无基线就提性能工作为时过早。若确实感到慢(大项目、watch 模式、编辑器延迟),应另起一个 measurement-first 的提案。

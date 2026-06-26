@@ -2,7 +2,7 @@
 
 已实现 TeaCSS 语法的实用上手指南。
 
-权威的语言定义见 [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) —— 已实现的原子语言、shortcuts、recipes 的单一记录。本文是它的快速实用版。
+权威的语言定义见 [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) —— 已实现的原子语言、shortcuts 的单一记录。本文是它的快速实用版。
 
 > 语法用冒号、不用连字符:写 `p:4`、`bg-color:red-500`,而不是 `p-4`。
 
@@ -87,40 +87,10 @@ shortcuts: [
 ]
 ```
 
-## Recipes
-
-Recipes 是结构化、config-driven 的组件样式。它一律全量生成,不依赖源码扫描。
-
-```ts
-recipes: [
-  defineRecipe({
-    name: "button",
-    part: { root: "inline-flex p:4 rounded:md", icon: "square:4", label: "" },
-    variant: {
-      size: { sm: { root: "h:8" }, md: { root: "h:10" } },
-      tone: { primary: "bg-color:blue-500 text-color:white", neutral: { root: "bg-color:slate-200" } },
-    },
-    compoundVariants: [{ when: { size: "sm", tone: "primary" }, then: "gap:1.5" }],
-  }),
-]
-```
-
-每个 `(part, stage)` 编译成一个基于 `data-scope`、`data-part`、`data-*` 的 `:where()` 选择器:
-
-```css
-:where([data-scope="button"][data-part="root"]) { … }                         /* base */
-:where([data-scope="button"][data-part="root"][data-size="md"]) { … }         /* variant */
-:where([data-scope="button"][data-part="root"][data-size="sm"][data-tone="primary"]) { … } /* compound */
-```
-
-**覆盖契约**:recipe 选择器是特异性为 `0` 的 `:where()`,位于 `recipes` 层,因此任何 utility、shortcut 或用户的 `className` 都能盖过 recipe 的默认值。
-
-DOM 契约是给元素设置 `data-scope`、`data-part` 和相关的 `data-*` 属性。把 props 转成 `data-*` 的运行时 helper 不在当前语言契约范围内。
-
 ## 层级
 
 ```txt
-imports(-200) properties(-150) preflights(-100) shortcuts(-10) recipes(-5) dynamic(-1) default(0)
+imports(-200) properties(-150) preflights(-100) shortcuts(-10) dynamic(-1) default(0)
 ```
 
-数字越大,输出越靠后,在正常源序里优先级越高。`default` 层的工具能覆盖 recipe;`!important` 永远最高。设 `outputToCssLayers: true` 可把输出包进原生 `@layer` 块。
+数字越大,输出越靠后,在正常源序里优先级越高。`default` 层在最后,优先级最高;`!important` 永远最高。设 `outputToCssLayers: true` 可把输出包进原生 `@layer` 块。
