@@ -9,6 +9,7 @@
 // runtime, where they resolve. Type-only imports below are erased, so they never
 // hit jiti.
 import { readFile } from "node:fs/promises";
+import { dirname } from "node:path";
 import process from "node:process";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { UserConfig } from "@teacss/core";
@@ -77,6 +78,39 @@ export async function generate(options: TeacssGenerateOptions = {}): Promise<{ c
   return { css: result.getLayers() || "", utilities: result.matched.size, files };
 }
 
+/** Build a `readSources` that scans `@source` include/exclude globs relative to the entry dir. */
+export function makeReadSources(base: string, ignore: string[] = DEFAULT_IGNORE) {
+  return async (includes: string[], excludes: string[]): Promise<{ files: string[]; sources: string[] }> => {
+    const { glob } = await import("tinyglobby");
+    const files = await glob(includes, { cwd: base, absolute: true, ignore: [...excludes, ...ignore] });
+    const sources = await Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
+    return { files, sources };
+  };
+}
+
+export interface GenerateEntryCssOptions {
+  /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
+  base: string;
+  /** Read scanned content for include/exclude globs. Omit when `contents` is given. */
+  readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
+  /** Inline content (tests / programmatic use) — skips `readSources`. */
+  contents?: string[];
+  /** Implicit-default preset specifier when the entry has no `@preset`. */
+  defaultPreset?: string;
+}
+
+/**
+ * The entry-CSS-driven build: parse the entry's directives, generate, and splice
+ * the layers back in (replace `@teacss`, strip consumed directives, hoist
+ * `@import`). Returns the final (unoptimized) CSS, the scanned files, and the
+ * utility count. Optimization (lightningcss) is the caller's step.
+ */
+export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number }> {
+  const { generateEntry, spliceEntry } = await import("@teacss/directives");
+  const { layers, files, matched } = await generateEntry(entryCss, options);
+  return { css: spliceEntry(entryCss, layers), files, matched };
+}
+
 /**
  * Optimize CSS with lightningcss: minify + vendor prefixing. Targets come from
  * `targets`, else the given `browserslist`, else a sensible default. `errorRecovery`
@@ -109,14 +143,28 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
   return {
     name: "teacss",
     setup(api) {
-      api.transform({ test }, async ({ code, environment, addDependency }) => {
+      api.transform({ test }, async ({ code, environment, addDependency, resourcePath }) => {
         if (!code.includes("@teacss")) return code;
 
-        const { css: layers, utilities, files } = await generate(generateOptions);
+        let replaced: string;
+        let utilities: number;
+        let files: string[];
+
+        // Entry-CSS-driven (v00.40) when the entry carries config directives;
+        // otherwise the legacy config-file path (teacss.config.ts).
+        if (/@(?:preset|source|custom)\b/.test(code)) {
+          const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
+          ({ css: replaced, files, matched: utilities } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
+        } else {
+          const out = await generate(generateOptions);
+          replaced = code.replace(/@teacss;?/g, out.css);
+          utilities = out.utilities;
+          files = out.files;
+        }
+
         // Watch the scanned content — editing any of it re-runs this transform.
         for (const file of files) addDependency(file);
 
-        const replaced = code.replace(/@teacss;?/g, layers);
         const isProd = (environment.config.mode ?? process.env.NODE_ENV) === "production";
 
         // Default: optimize in prod, skip in dev. Skipping emits the raw layers (fast,

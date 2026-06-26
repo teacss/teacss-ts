@@ -7,16 +7,17 @@ import { pluginTeacss } from "@teacss/rsbuild";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
-// TeaCSS is applied via the postcss-free path: pluginTeacss scans content,
-// generates utilities through @teacss/core, and optimizes with lightningcss
-// (minify + vendor prefixing). No PostCSS in this build.
+// TeaCSS is applied via the postcss-free path: pluginTeacss reads the entry
+// directives from `index.css` (@preset / @source / @teacss), generates utilities
+// through @teacss/core, and optimizes with lightningcss (minify + vendor
+// prefixing). No PostCSS, no teacss.config.ts. `cwd` is the base for @source globs.
 export default defineConfig({
   tools: {
     rspack: {
       resolve: { fallback: { crypto: false, fs: false } },
     },
   },
-  plugins: [pluginSvgr(), pluginReact(), pluginTeacss({ cwd: root, configPath: `${root}/teacss.config.ts` })],
+  plugins: [pluginSvgr(), pluginReact(), pluginTeacss({ cwd: root })],
   output: {
     charset: "utf8",
     distPath: { root: "build" },

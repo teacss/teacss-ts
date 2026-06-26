@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { presetStandard } from "@teacss/preset-standard";
-import { generate, optimize, resolveMinify } from "./index";
+import { generate, generateEntryCss, optimize, resolveMinify } from "./index";
 
 describe("@teacss/rsbuild generate", () => {
   it("extracts + generates the utilities used in inline content (no PostCSS)", async () => {
@@ -22,6 +22,26 @@ describe("@teacss/rsbuild generate", () => {
     });
     expect(css).toContain(".flex");
     expect(css).not.toContain(".grid{");
+  });
+});
+
+describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
+  const here = import.meta.dir;
+  const PRESET = "../../../packages-presets/preset-standard/src/index.ts";
+
+  it("parses the entry, registers @custom, generates, and splices back", async () => {
+    const entry = `@preset "${PRESET}";\n@source "./x/**";\n@custom { --color-brand-500: #7c3aed; }\n@teacss;`;
+    const readSources = async () => ({ files: ["/abs/a.tsx"], sources: [`<div class="bg-color:brand-500 p:4"></div>`] });
+    const { css, files, matched } = await generateEntryCss(entry, { base: here, readSources });
+
+    expect(matched).toBeGreaterThan(0);
+    expect(css).toContain("var(--color-brand-500)"); // @custom-registered color resolves
+    expect(css).toContain(".p\\:4");
+    expect(css).not.toContain("@preset"); // directives stripped
+    expect(css).not.toContain("@source");
+    expect(css).not.toContain("@custom");
+    expect(css).not.toContain("@teacss");
+    expect(files).toEqual(["/abs/a.tsx"]); // scanned files surfaced for watch
   });
 });
 

@@ -1,2 +1,5 @@
-/* biome-ignore lint/suspicious/noUnknownAtRules: @teacss is TeaCSS's own directive, processed by the postcss plugin */
+/* TeaCSS entry — @preset / @source / @teacss are TeaCSS directives, consumed by the @teacss/rsbuild plugin (excluded from biome in biome.json). */
+@preset "@teacss/preset-standard";
+@source "./stories/**/*.{js,ts,jsx,tsx}";
+@source "!./stories/**/*.stories.tsx";
 @teacss;
