@@ -23,7 +23,7 @@
     "test": "bun test",
     "dev": "tsdown --watch"
   },
-  "dependencies": {
+  "devDependencies": {
     "magic-string": "catalog:"
   }
 }
