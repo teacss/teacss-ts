@@ -18,6 +18,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 **未实现(draft):**
 
 - **[v00.40](v00.40-css-config.md)** — CSS 入口配置(`@theme`/`@source`),删 `teacss.config.ts`,app 层不可加 custom rule;扩展性下沉到 preset/JS。〔P1,分期实现,决策 6 待设计〕
+- **[v00.41](v00.41-native-theme.md)** — 原生 theme 定义:`@theme` 解析注册 token,取代 JS theme(值已原生,补上 token 注册)。细化 v00.40 的 `@theme` 决策。〔P1,讨论中〕
 
 实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
 
