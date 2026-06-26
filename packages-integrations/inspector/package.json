@@ -1,0 +1,46 @@
+{
+  "name": "@teacss/inspector",
+  "version": "0.1.0-alpha.0",
+  "license": "MIT",
+  "description": "The inspector UI for TeaCSS — browse generated CSS, modules, and a live REPL.",
+  "author": "Billgo <hi@billgo.me>",
+  "funding": "https://github.com/sponsors/billgo",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts && bunx vite build",
+    "test": "bun test",
+    "dev": "tsdown --watch",
+    "dev:client": "vite"
+  },
+  "dependencies": {
+    "@teacss/core": "workspace:*",
+    "@teacss/runtime": "workspace:*",
+    "sirv": "^3.0.0"
+  },
+  "devDependencies": {
+    "@teacss/preset-standard": "workspace:*",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "vite": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": ">=5.0.0"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}
