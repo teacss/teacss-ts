@@ -8,6 +8,7 @@ import type { TransformerDirectivesOptions } from "./types";
 export { customToTheme, diagnoseCustom, parseEntry, resolvePresets } from "@teacss/config";
 export * from "./generateEntry";
 export * from "./spliceEntry";
+export { transformDirectives } from "./transform";
 export * from "./types";
 
 export default function transformerDirectives(options: TransformerDirectivesOptions = {}): SourceCodeTransformer {

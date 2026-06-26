@@ -29,6 +29,7 @@
     "@teacss/directives": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "lightningcss": "catalog:",
+    "magic-string": "catalog:",
     "tinyglobby": "catalog:"
   },
   "devDependencies": {

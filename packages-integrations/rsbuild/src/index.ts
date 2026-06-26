@@ -12,8 +12,13 @@ import { readFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import process from "node:process";
 import type { Minify, RsbuildPlugin } from "@rsbuild/core";
-import type { UserConfig } from "@teacss/core";
+import type { TeacssGenerator, UserConfig } from "@teacss/core";
 import type { Targets } from "lightningcss";
+
+// Matches any file the bundler treats as CSS (incl. `.module.css`, `x.css?inline`)
+// — the default scope for the `@apply` pass. Mirrors core's `cssIdRE` (kept local
+// so the rsbuild config loader, which runs under jiti, needs no engine import).
+const CSS_FILE_RE = /\.(css|postcss|sass|scss|less|stylus|styl)(\?|$)/;
 
 // lightningcss encodes a browser version as major<<16 | minor<<8. Fallback when
 // the environment has no browserslist.
@@ -46,6 +51,15 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   targets?: Targets;
   /** Which CSS entry carries the `@teacss` directive. @default /index\.css$/ */
   test?: RegExp;
+  /**
+   * Inline `@apply` (plus `@screen` / `theme()` / `icon()`) in `.css` files —
+   * `@apply p:4 rounded:md;` inside a rule becomes the resolved declarations,
+   * conditioned tokens (`@apply p:4@hover`) become host-scoped rules. The
+   * transformer fast-bails on files with none of these, so scanning every `.css`
+   * is cheap. `false` disables it; `{ test }` narrows the scope (default: all CSS).
+   * @default enabled, scope = all `.css`
+   */
+  apply?: boolean | { test?: RegExp };
 }
 
 /** Read the text of every file matched by `globs` (missing/unreadable → ""). */
@@ -127,22 +141,75 @@ export function resolveMinify(minify: Minify | undefined, isProd: boolean): bool
   return minify.css !== false && (minify.css === "always" || isProd);
 }
 
+/** Build a generator from the resolved config — used by the `@apply` pass. */
+async function buildApplyGenerator(options: TeacssGenerateOptions): Promise<TeacssGenerator> {
+  const { cwd = process.cwd(), configPath, config } = options;
+  const [{ createRecoveryConfigLoader }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
+  const resolved = config ?? (await createRecoveryConfigLoader()(cwd, configPath)).config;
+  return createGenerator(resolved);
+}
+
+/**
+ * Inline `@apply` / `@screen` / `theme()` / `icon()` in one CSS file via the
+ * directives transformer. Fast-bails internally when none are present, so the
+ * returned string is byte-identical for ordinary CSS.
+ */
+async function applyDirectives(code: string, id: string | undefined, generator: TeacssGenerator): Promise<string> {
+  const [{ transformDirectives }, { default: MagicString }] = await Promise.all([import("@teacss/directives"), import("magic-string")]);
+  const s = new MagicString(code);
+  await transformDirectives(s, generator, {}, id);
+  return s.toString();
+}
+
+/**
+ * Inline `@apply` (+ `@screen` / `theme()` / `icon()`) in a CSS string, resolving
+ * tokens against the config (inline `config`, or discovered from `cwd`/`configPath`).
+ * The programmatic form of the plugin's per-`.css` pass; fast-bails to a
+ * byte-identical string when the input has none of those directives.
+ */
+export async function transformCss(code: string, options: TeacssGenerateOptions = {}, id?: string): Promise<string> {
+  return applyDirectives(code, id, await buildApplyGenerator(options));
+}
+
 /**
  * Rsbuild plugin: replace the `@teacss` directive in a CSS entry with generated
- * utilities, optimized with lightningcss. PostCSS-free.
+ * utilities, optimized with lightningcss, and inline `@apply` in any `.css`.
+ * PostCSS-free.
  *
  * - Optimizes (minify + prefix) in production, skips it in development for fast
  *   rebuilds — overridable via `optimize`.
  * - Registers scanned files as build dependencies, so editing content re-runs
  *   generation in watch/dev mode.
+ * - `@apply` (+ `@screen`/`theme()`/`icon()`) is inlined in every `.css`
+ *   (fast-bailed), configurable via `apply`.
  */
 export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
-  const { optimize: optimizeOption, targets: targetsOption, test = /index\.css$/, ...generateOptions } = options;
+  const { optimize: optimizeOption, targets: targetsOption, test = /index\.css$/, apply: applyOption, ...generateOptions } = options;
+  const applyEnabled = applyOption !== false;
+  const applyTest = (typeof applyOption === "object" && applyOption.test) || CSS_FILE_RE;
+
+  // The `@apply` pass shares one generator across the whole build (built lazily
+  // from the resolved config the first time a file needs inlining).
+  let applyGenerator: Promise<TeacssGenerator> | undefined;
+  const getApplyGenerator = () => (applyGenerator ??= buildApplyGenerator(generateOptions));
+
   return {
     name: "teacss",
     setup(api) {
+      // Inline `@apply` in non-entry `.css` (the entry is handled below, where the
+      // @apply pass runs before the `@teacss` splice). Fast-bail keeps it cheap.
+      if (applyEnabled) {
+        api.transform({ test: applyTest }, async ({ code, resourcePath }) => {
+          if (code.includes("@teacss")) return code; // entry — handled by the splice transform
+          return await applyDirectives(code, resourcePath, await getApplyGenerator());
+        });
+      }
+
       api.transform({ test }, async ({ code, environment, addDependency, resourcePath }) => {
         if (!code.includes("@teacss")) return code;
+
+        // Inline any `@apply` authored in the entry before the `@teacss` splice.
+        const entryCss = applyEnabled ? await applyDirectives(code, resourcePath, await getApplyGenerator()) : code;
 
         let replaced: string;
         let utilities: number;
@@ -152,12 +219,12 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // Inline path when the entry carries config directives (@preset/@source/
         // @custom); otherwise resolve config via @teacss/config entry discovery.
-        if (/@(?:preset|source|custom)\b/.test(code)) {
+        if (/@(?:preset|source|custom)\b/.test(entryCss)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
-          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
+          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(entryCss, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
         } else {
           const out = await generate(generateOptions);
-          replaced = code.replace(/@teacss;?/g, out.css);
+          replaced = entryCss.replace(/@teacss;?/g, out.css);
           utilities = out.utilities;
           files = out.files;
         }
