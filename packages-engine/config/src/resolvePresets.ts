@@ -21,10 +21,8 @@ function resolveSpecifier(spec: string, base: string): string {
  * file's directory; bare names via Node resolution). The module's **default
  * export** must be a `Preset` or a preset factory — a function is called with no
  * args, an object is used as-is (mirrors core's `resolvePreset`). Presets are
- * returned in source order.
- *
- * The implicit-default preset (when there are zero `@preset` directives) is the
- * caller's concern — pass `["@teacss/preset-standard"]` there, not here.
+ * returned in source order. There is no implicit default: an entry with zero
+ * `@preset` directives resolves to no presets (the caller warns the user).
  */
 export async function resolvePresets<Theme extends object = object>(specifiers: string[], base: string): Promise<Preset<Theme>[]> {
   const presets: Preset<Theme>[] = [];

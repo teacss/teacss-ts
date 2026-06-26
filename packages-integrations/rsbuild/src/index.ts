@@ -95,8 +95,6 @@ export interface GenerateEntryCssOptions {
   readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
   /** Inline content (tests / programmatic use) — skips `readSources`. */
   contents?: string[];
-  /** Implicit-default preset specifier when the entry has no `@preset`. */
-  defaultPreset?: string;
 }
 
 /**
@@ -105,10 +103,10 @@ export interface GenerateEntryCssOptions {
  * `@import`). Returns the final (unoptimized) CSS, the scanned files, and the
  * utility count. Optimization (lightningcss) is the caller's step.
  */
-export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[] }> {
+export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[]; hasPreset: boolean }> {
   const { generateEntry, spliceEntry } = await import("@teacss/directives");
-  const { layers, files, matched, unknown } = await generateEntry(entryCss, options);
-  return { css: spliceEntry(entryCss, layers), files, matched, unknown };
+  const { layers, files, matched, unknown, hasPreset } = await generateEntry(entryCss, options);
+  return { css: spliceEntry(entryCss, layers), files, matched, unknown, hasPreset };
 }
 
 /**
@@ -150,18 +148,23 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let utilities: number;
         let files: string[];
         let unknown: string[] = [];
+        let hasPreset = true;
 
         // Entry-CSS-driven (v00.40) when the entry carries config directives;
         // otherwise the legacy config-file path (teacss.config.ts).
         if (/@(?:preset|source|custom)\b/.test(code)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
-          ({ css: replaced, files, matched: utilities, unknown } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
+          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
         } else {
           const out = await generate(generateOptions);
           replaced = code.replace(/@teacss;?/g, out.css);
           utilities = out.utilities;
           files = out.files;
         }
+
+        // No implicit default preset: an entry with no `@preset` generates nothing.
+        // Prompt the user to declare one rather than silently emitting empty CSS.
+        if (!hasPreset) api.logger.warn(`@teacss/rsbuild: ${resourcePath || "entry"} declares no @preset — no utilities generated. Add one, e.g. \`@preset "@teacss/preset-standard";\``);
 
         // @custom vars whose prefix matched no namespace (or an illegal color step)
         // were emitted to :root but not registered — surface them at build time.

@@ -34,9 +34,10 @@ describe("generateEntry (e2e)", () => {
     expect(layers).toContain("--spacing:0.5rem");
   });
 
-  test("implicit default preset (built-in preset-standard) when no @preset", async () => {
-    const { matched } = await generateEntry(`@teacss;`, { base: here, contents: ["flex"] });
-    expect(matched).toBeGreaterThan(0); // preset-standard injected → `flex` resolves
+  test("no @preset → no implicit default; nothing generated, hasPreset:false", async () => {
+    const { matched, hasPreset } = await generateEntry(`@teacss;`, { base: here, contents: ["flex"] });
+    expect(hasPreset).toBe(false); // entry declared no preset — caller warns
+    expect(matched).toBe(0); // no preset → `flex` resolves to nothing
   });
 
   test("@recipe → named class compiled, emitted on-demand when used", async () => {

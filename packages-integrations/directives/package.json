@@ -27,13 +27,13 @@
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
-    "@teacss/preset-standard": "workspace:*",
     "@iconify/utils": "catalog:",
     "css-tree": "catalog:",
     "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {
     "@iconify/types": "catalog:",
+    "@teacss/preset-standard": "workspace:*",
     "@types/css-tree": "catalog:",
     "magic-string": "catalog:"
   },

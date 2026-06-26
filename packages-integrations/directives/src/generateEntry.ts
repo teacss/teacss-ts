@@ -1,5 +1,5 @@
 import { customToTheme, parseEntry, resolvePresets } from "@teacss/config";
-import { createGenerator, type Preset } from "@teacss/core";
+import { createGenerator } from "@teacss/core";
 
 export interface GenerateEntryOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */
@@ -8,8 +8,6 @@ export interface GenerateEntryOptions {
   readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
   /** Inline content to extract utilities from — skips `readSources` (tests / programmatic use). */
   contents?: string[];
-  /** Override for the implicit-default preset (built-in: preset-standard) when the entry has no `@preset`. */
-  defaultPreset?: string;
 }
 
 export interface GenerateEntryResult {
@@ -23,6 +21,8 @@ export interface GenerateEntryResult {
   matched: number;
   /** Whether the entry has a `@teacss;` placeholder. */
   hasTeacss: boolean;
+  /** Whether the entry declared at least one `@preset` (false → nothing to generate; caller warns). */
+  hasPreset: boolean;
 }
 
 /** The theme's scale-namespace keys (drops `modes` / `defaultMode` and any non-object). */
@@ -31,32 +31,21 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
 }
 
 /**
- * Resolve the entry's presets: explicit `@preset` wins; else an optional
- * `defaultPreset` specifier; else the built-in implicit default (preset-standard,
- * a declared dependency — imported lazily so consumers that only touch other
- * exports, e.g. diagnoseCustom, don't load the whole preset).
- */
-async function resolveEntryPresets(specifiers: string[], defaultPreset: string | undefined, base: string): Promise<Preset[]> {
-  if (specifiers.length) return resolvePresets(specifiers, base);
-  if (defaultPreset) return resolvePresets([defaultPreset], base);
-  const { presetStandard } = await import("@teacss/preset-standard");
-  return [presetStandard()];
-}
-
-/**
- * Drive generation from a CSS entry: parse its directives, resolve `@preset`
- * (implicit default when none), register `@custom` into the theme, scan
- * `@source` content, and generate. Returns the generated layers (the theme
- * preflight emits `:root`/mode vars from the registered `@custom`) plus the
- * scanned files and `@custom` diagnostics. Splicing the layers into the entry
- * file (replacing `@teacss`, stripping the consumed directives) is the caller's
- * job. The core engine is untouched — this is integration-layer orchestration.
+ * Drive generation from a CSS entry: parse its directives, resolve `@preset`,
+ * register `@custom` into the theme, scan `@source` content, and generate.
+ * There's no implicit default preset — an entry with no `@preset` yields no
+ * utilities and reports `hasPreset: false` for the caller to warn. Returns the
+ * generated layers (the theme preflight emits `:root`/mode vars from the
+ * registered `@custom`) plus the scanned files and `@custom` diagnostics.
+ * Splicing the layers into the entry file (replacing `@teacss`, stripping the
+ * consumed directives) is the caller's job. The core engine is untouched — this
+ * is integration-layer orchestration.
  */
 export async function generateEntry(entryCss: string, options: GenerateEntryOptions): Promise<GenerateEntryResult> {
-  const { base, readSources, contents, defaultPreset } = options;
+  const { base, readSources, contents } = options;
   const entry = parseEntry(entryCss);
 
-  const presets = await resolveEntryPresets(entry.presets, defaultPreset, base);
+  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : [];
 
   // Discover the theme's scale namespaces from the resolved presets, map @custom
   // into a theme patch, then re-create the generator with it deep-merged.
@@ -74,5 +63,5 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
   const { files, sources } = contents ? { files: [], sources: contents } : readSources ? await readSources(includes, excludes) : { files: [], sources: [] };
 
   const result = await generator.generate(sources.join("\n"));
-  return { layers: result.getLayers() || "", files, unknown, matched: result.matched.size, hasTeacss: entry.hasTeacss };
+  return { layers: result.getLayers() || "", files, unknown, matched: result.matched.size, hasTeacss: entry.hasTeacss, hasPreset: presets.length > 0 };
 }

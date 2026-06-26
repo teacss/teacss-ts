@@ -72,7 +72,8 @@ export function findEntry(root: string): string | undefined {
  * inline `UserConfig` (used as-is — programmatic / preset authors) or a root
  * directory (or entry file) to discover the entry from. There is no
  * `teacss.config.ts` — the CSS entry is the only config source. No entry found →
- * empty config (the implicit default preset still applies at generation time).
+ * empty config (just the caller's `defaults`). An entry that declares no
+ * `@preset` warns: config never reaches for a specific preset itself.
  */
 export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, _legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
   if (typeof configOrPath !== "string") {
@@ -85,7 +86,17 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
   if (!entry) return { config: { ...defaults } as U, sources: [] };
 
   const { config } = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
-  return { config: Object.assign({}, defaults, config) as U, sources: [entry] };
+  const merged = Object.assign({}, defaults, config) as U;
+
+  // No implicit default preset: an entry that declares no `@preset` produces no
+  // utilities. Honor a caller-supplied default (e.g. the editor's), else prompt
+  // the user to declare one — config never reaches for a specific preset itself.
+  if (!config.presets?.length) {
+    if (defaults.presets?.length) merged.presets = defaults.presets;
+    else consola.warn(`[@teacss/config] "${entry}" declares no @preset — no utilities will be generated. Add one, e.g. \`@preset "@teacss/preset-standard";\``);
+  }
+
+  return { config: merged, sources: [entry] };
 }
 
 /**
