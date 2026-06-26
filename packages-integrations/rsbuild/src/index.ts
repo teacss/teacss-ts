@@ -10,12 +10,12 @@
 // hit jiti.
 import { readFile } from "node:fs/promises";
 import process from "node:process";
-import type { RsbuildPlugin } from "@rsbuild/core";
+import type { Minify, RsbuildPlugin } from "@rsbuild/core";
 import type { UserConfig } from "@teacss/core";
 import type { Targets } from "lightningcss";
 
-// lightningcss encodes a browser version as major<<16 | minor<<8. Older targets
-// produce more vendor prefixing.
+// lightningcss encodes a browser version as major<<16 | minor<<8. Fallback when
+// the environment has no browserslist.
 const v = (maj: number, min = 0): number => (maj << 16) | (min << 8);
 export const DEFAULT_TARGETS: Targets = { safari: v(14), chrome: v(90), firefox: v(88), edge: v(90) };
 
@@ -35,68 +35,99 @@ export interface TeacssGenerateOptions {
 }
 
 export interface TeacssPluginOptions extends TeacssGenerateOptions {
-  /** lightningcss targets controlling vendor prefixing. @default DEFAULT_TARGETS */
+  /**
+   * Optimize the output with lightningcss (minify + vendor prefixing).
+   * `true`/`false` toggles it; `{ minify }` overrides just minification.
+   * @default optimize in production, skip in development.
+   */
+  optimize?: boolean | { minify?: boolean };
+  /** lightningcss targets override. @default derived from the environment's browserslist. */
   targets?: Targets;
-  /** Minify the output. @default true */
-  minify?: boolean;
   /** Which CSS entry carries the `@teacss` directive. @default /index\.css$/ */
   test?: RegExp;
 }
 
 /** Read the text of every file matched by `globs` (missing/unreadable → ""). */
-async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<string[]> {
+async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<{ files: string[]; sources: string[] }> {
   const { glob } = await import("tinyglobby");
   const files = await glob(globs, { cwd, absolute: true, ignore });
-  return Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
+  const sources = await Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
+  return { files, sources };
 }
 
 /**
- * Scan content (or use inline `contents`) and generate the utilities used,
- * returning the raw layered CSS (preflight vars + utilities). No optimization.
+ * Scan content (or use inline `contents`) and generate the utilities used.
+ * Returns the raw layered CSS (preflight vars + utilities, no optimization),
+ * the match count, and the absolute paths scanned (for watch registration).
  */
-export async function generate(options: TeacssGenerateOptions = {}): Promise<{ css: string; utilities: number }> {
+export async function generate(options: TeacssGenerateOptions = {}): Promise<{ css: string; utilities: number; files: string[] }> {
   const { cwd = process.cwd(), configPath, config, contents, ignore = DEFAULT_IGNORE } = options;
   const [{ createRecoveryConfigLoader }, { createGenerator }, { defaultFilesystemGlobs }] = await Promise.all([import("@teacss/config"), import("@teacss/core"), import("@teacss/runtime")]);
 
   const resolved = config ?? (await createRecoveryConfigLoader()(cwd, configPath)).config;
   const generator = await createGenerator(resolved);
 
-  const sources = contents ?? (await readContent(cwd, generator.config.content?.filesystem ?? defaultFilesystemGlobs, ignore));
+  const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
+  const { files, sources } = contents ? { files: [], sources: contents } : await readContent(cwd, globs, ignore);
 
   // One generation pass over all content. The generator extracts + dedupes
   // candidates internally, so a single pass over the joined sources matches the
-  // exact same utility set as scanning file-by-file — but avoids re-running
-  // generation once per file plus a final union pass (byte-identical output, ~25% faster).
+  // exact same utility set as scanning file-by-file in one shot.
   const result = await generator.generate(sources.join("\n"));
-  return { css: result.getLayers() || "", utilities: result.matched.size };
+  return { css: result.getLayers() || "", utilities: result.matched.size, files };
 }
 
 /**
- * Optimize CSS with lightningcss: minify + vendor prefixing per `targets`.
- * `errorRecovery` skips any single malformed rule instead of failing the build.
+ * Optimize CSS with lightningcss: minify + vendor prefixing. Targets come from
+ * `targets`, else the given `browserslist`, else a sensible default. `errorRecovery`
+ * skips any single malformed rule instead of failing the build.
  */
-export async function optimize(css: string, { minify = true, targets = DEFAULT_TARGETS }: { minify?: boolean; targets?: Targets } = {}): Promise<{ css: string; skipped: number }> {
-  const { transform } = await import("lightningcss");
-  const out = transform({ filename: "teacss.css", code: Buffer.from(css), minify, errorRecovery: true, targets });
+export async function optimize(css: string, { minify = true, targets, browserslist }: { minify?: boolean; targets?: Targets; browserslist?: string[] } = {}): Promise<{ css: string; skipped: number }> {
+  const { transform, browserslistToTargets } = await import("lightningcss");
+  const resolvedTargets = targets ?? (browserslist?.length ? browserslistToTargets(browserslist) : DEFAULT_TARGETS);
+  const out = transform({ filename: "teacss.css", code: Buffer.from(css), minify, errorRecovery: true, targets: resolvedTargets });
   return { css: out.code.toString(), skipped: out.warnings?.length ?? 0 };
 }
 
+/** Whether to minify, from Rsbuild's `output.minify` config + build mode. */
+export function resolveMinify(minify: Minify | undefined, isProd: boolean): boolean {
+  if (typeof minify === "boolean" || minify == null) return (minify ?? true) && isProd;
+  return minify.css !== false && (minify.css === "always" || isProd);
+}
+
 /**
- * Rsbuild plugin: replace the `@teacss` directive in a CSS entry with generated +
- * lightningcss-optimized utilities. PostCSS-free.
+ * Rsbuild plugin: replace the `@teacss` directive in a CSS entry with generated
+ * utilities, optimized with lightningcss. PostCSS-free.
  *
- * Scope: generates once per CSS-entry transform — right for `build`. Live dev HMR
- * on newly-typed classes needs a content watcher (not yet implemented).
+ * - Optimizes (minify + prefix) in production, skips it in development for fast
+ *   rebuilds — overridable via `optimize`.
+ * - Registers scanned files as build dependencies, so editing content re-runs
+ *   generation in watch/dev mode.
  */
 export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
-  const { targets, minify, test = /index\.css$/, ...generateOptions } = options;
+  const { optimize: optimizeOption, targets: targetsOption, test = /index\.css$/, ...generateOptions } = options;
   return {
     name: "teacss",
     setup(api) {
-      api.transform({ test }, async ({ code }) => {
+      api.transform({ test }, async ({ code, environment, addDependency }) => {
         if (!code.includes("@teacss")) return code;
-        const { css: layers, utilities } = await generate(generateOptions);
-        const { css, skipped } = await optimize(code.replace(/@teacss;?/g, layers), { minify, targets });
+
+        const { css: layers, utilities, files } = await generate(generateOptions);
+        // Watch the scanned content — editing any of it re-runs this transform.
+        for (const file of files) addDependency(file);
+
+        const replaced = code.replace(/@teacss;?/g, layers);
+        const isProd = (environment.config.mode ?? process.env.NODE_ENV) === "production";
+
+        // Default: optimize in prod, skip in dev. Skipping emits the raw layers (fast,
+        // and tolerant of demo CSS lightningcss would reject — the browser ignores it).
+        if (!(optimizeOption ?? isProd)) {
+          api.logger.info(`@teacss/rsbuild: ${utilities} utilities (dev, unoptimized) → ${(replaced.length / 1024).toFixed(1)}KB`);
+          return { code: replaced };
+        }
+
+        const minify = typeof optimizeOption === "object" && optimizeOption.minify !== undefined ? optimizeOption.minify : resolveMinify(environment.config.output.minify, isProd);
+        const { css, skipped } = await optimize(replaced, { minify, targets: targetsOption, browserslist: environment.browserslist });
         api.logger.info(`@teacss/rsbuild: ${utilities} utilities${skipped ? `, ${skipped} skipped` : ""} → ${(css.length / 1024).toFixed(1)}KB`);
         return { code: css };
       });
