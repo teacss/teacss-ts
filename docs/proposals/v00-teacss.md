@@ -151,7 +151,7 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 | at-rule | `@media(...)` `@supports(...)` `@container(...)` |
 | 任意选择器 | `@[>li.active]`、`@[.parent_&]`(`&` 隐含前导,非开头才写) |
 
-几个与常见框架不同的约定:**否定**用条件前缀 `!`(`@!disabled` → `:not(:disabled)`;**也否定 at-rule**:`@!forced-colors` → `@media not (…)`、`@!supports(…)`/`@!grid` → `@supports not (…)`,等价于 Tailwind 的 `not-*`),不另造 `not-*` 前缀;**通配目标**写 `@>*` / `@_*`;**伪元素**写 `@::after`;**容器查询**用 `@container-*` 前缀,以区别于指代视口的裸 `@sm`。
+几条约定:**否定**用条件前缀 `!`(`@!disabled` → `:not(:disabled)`;**也否定 at-rule**:`@!forced-colors` → `@media not (…)`、`@!supports(…)`/`@!grid` → `@supports not (…)`),不另造 `not-*` 前缀;**通配目标**写 `@>*` / `@_*`;**伪元素**写 `@::after`;**容器查询**用 `@container-*` 前缀,以区别于指代视口的裸 `@sm`。
 
 ## 值
 
@@ -423,8 +423,8 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 实现要点:
 
-- **UnoCSS 式智能**重新落到 TeaCSS core/preset 与 TeaCSS 配置上(退掉 `unocss` 命名);配置命名空间用 `teacss`(`teacss.config` 文件、`teacss/*` 请求),`unocss` 仅作 fallback 别名。
-- **Master-CSS 式 token 高亮**:用 LSP semantic tokens(`full`),把每个 token 按文法分解成 property、`:` 分隔、value(数值 vs 字符串)、`!` important、以及每个 `@cond`(整体作为一个 `decorator`)。高亮复用 core 的 `parseClassToken`,offset 始终对齐;只给 generator 确认过的 token 着色。
+- **智能建立在 TeaCSS core/preset 与 TeaCSS 配置之上**;配置命名空间用 `teacss`(`teacss.config` 文件、`teacss/*` 请求)。
+- **token 高亮**:用 LSP semantic tokens(`full`),把每个 token 按文法分解成 property、`:` 分隔、value(数值 vs 字符串)、`!` important、以及每个 `@cond`(整体作为一个 `decorator`)。高亮复用 core 的 `parseClassToken`,offset 始终对齐;只给 generator 确认过的 token 着色。
 - 补全能力消费 `@teacss/autocomplete`(suggestion 引擎)。
 
 ---
