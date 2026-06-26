@@ -7,6 +7,12 @@ import { consola } from "consola";
 import type { LoadConfigResult, LoadConfigSource } from "unconfig";
 import { createConfigLoader as createLoader } from "unconfig";
 
+// Entry-config resolution primitives (css-tree-free) — config owns these so every
+// consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
+export * from "./customToTheme";
+export * from "./diagnoseCustom";
+export * from "./parseEntry";
+export * from "./resolvePresets";
 export type { LoadConfigResult, LoadConfigSource };
 
 export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, extraConfigSources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
