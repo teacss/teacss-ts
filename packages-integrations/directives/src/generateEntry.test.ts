@@ -2,8 +2,8 @@ import { describe, expect, test } from "bun:test";
 import { generateEntry } from "./generateEntry";
 
 const here = import.meta.dir;
-// Resolve preset-standard via its source (no dependency on a built dist/).
-const PRESET = "../../../packages-presets/preset-standard/src/index.ts";
+// preset-standard is a declared dependency now → resolve it by package name.
+const PRESET = "@teacss/preset-standard";
 
 const ENTRY = `
 @preset "${PRESET}";
@@ -34,9 +34,9 @@ describe("generateEntry (e2e)", () => {
     expect(layers).toContain("--spacing:0.5rem");
   });
 
-  test("implicit default preset when no @preset", async () => {
-    const { matched } = await generateEntry(`@teacss;`, { base: here, contents: ["flex"], defaultPreset: PRESET });
-    expect(matched).toBeGreaterThan(0); // preset injected → `flex` resolves
+  test("implicit default preset (built-in preset-standard) when no @preset", async () => {
+    const { matched } = await generateEntry(`@teacss;`, { base: here, contents: ["flex"] });
+    expect(matched).toBeGreaterThan(0); // preset-standard injected → `flex` resolves
   });
 
   test("@recipe → named class compiled, emitted on-demand when used", async () => {

@@ -29,7 +29,8 @@ export default defineConfig([
     deps: { neverBundle: ["vscode", "jiti"] },
     // The server entry is a side-effect-only import; the language-server package
     // declares `sideEffects: false`, so tree-shaking would drop it. Keep it off —
-    // this is an application bundle, not a library.
+    // this is an application bundle, not a library. (The @custom diagnostics avoid
+    // pulling css-tree by deep-importing `@teacss/directives/diagnose`.)
     treeshake: false,
     sourcemap: false,
     clean: false,

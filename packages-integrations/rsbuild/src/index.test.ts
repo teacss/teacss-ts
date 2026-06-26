@@ -27,7 +27,7 @@ describe("@teacss/rsbuild generate", () => {
 
 describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
   const here = import.meta.dir;
-  const PRESET = "../../../packages-presets/preset-standard/src/index.ts";
+  const PRESET = "@teacss/preset-standard";
 
   it("parses the entry, registers @custom, generates, and splices back", async () => {
     const entry = `@preset "${PRESET}";\n@source "./x/**";\n@custom { --color-brand-500: #7c3aed; }\n@teacss;`;
