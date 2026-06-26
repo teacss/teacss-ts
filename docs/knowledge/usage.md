@@ -53,39 +53,43 @@
 {bg-color:red-500;text-color:white;p:4}@hover  →  bg-color:red-500@hover text-color:white@hover p:4@hover
 ```
 
+## 配置:CSS 入口
+
+app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
+
+```css
+@preset "@teacss/preset-standard";       /* 选 preset(缺省隐含) */
+@source "./src/**/*.{ts,tsx}";           /* 扫描内容(! 前缀排除) */
+@custom { --color-brand-500: #7c3aed; }  /* 主题,见下 */
+@recipe btn { @apply p:4 rounded:md; }   /* 具名复用 → .btn{} */
+@teacss;                                  /* 占位符 → 生成的工具类 */
+```
+
+**app 不可加 rule** —— 规则 / 变体是 preset 作者的事(JS)。
+
 ## 主题与模式
 
-`teacss.config.ts` 的 `theme` 定义设计 token。你写的主题值与默认值**深合并**;要替换整个类别(而不是合并),用 `{ $reset: true, … }`。
+主题在入口用 `@custom {}` 定义 —— 原生 CSS 自定义属性,变量名即 token 名,与 preset 默认 theme 深合并:
 
-`theme.colors` 是默认模式,`theme.modes` 声明各模式的覆盖。
-
-```ts
-theme: {
-  colors: { red: { "100": "…", /* … */ "950": "…" } },
-  modes: { dark: { colors: { slate: { /* 100…950 */ } } } },  // 覆盖挂在 .dark 下
+```css
+@custom {
+  --color-brand-500: #7c3aed;   /* 新增/覆盖调色板档(bg-color:brand-500 → var(--color-brand-500)) */
+  --spacing: 0.25rem;           /* 裸前缀 = DEFAULT */
 }
+@custom dark { --color-slate-500: #94a3b8; }   /* 模式覆盖 → .dark(class 触发) */
 ```
 
-token 编译成 `:root` 下带命名空间的 CSS 变量。模式会覆盖这些变量,所以 `bg-color:red-500` 和 `$var` 引用都会随模式自动切换。
+模式覆盖发到模式选择器(`dark` / `light` → `.dark` / `.light`);OS 跟随用原生 `@media (prefers-color-scheme)`。token 编译成 `:root` 下带命名空间的 CSS 变量,随选择器自动切换。
 
-## Shortcuts
+## 具名复用(@recipe)
 
-Shortcuts 是命名的 token 复用,编译成同名 class,输出到 `shortcuts` 层。
+`@recipe name { @apply tokens }` 编译成同名 class,输出到 `shortcuts` 层,**按需生成**(`name` 出现在扫描内容里才发):
 
-```ts
-shortcuts: {
-  btn: "inline-flex align-items:center p:4 rounded:md",
-  "btn-green": "text-color:white bg-color:green-500",
-}
+```css
+@recipe btn { @apply inline-flex align-items:center p:4 rounded:md; }
 ```
 
-动态写法:
-
-```ts
-shortcuts: [
-  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2`],
-]
-```
+→ `.btn { … }`。动态(正则 + 函数)复用已删除。
 
 ## 层级
 

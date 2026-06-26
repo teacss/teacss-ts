@@ -11,12 +11,13 @@ afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-// Inline config (object, not a file) so the test needs no on-disk teacss.config
-// and no filesystem scanning — classes come from `content.inline`.
+// Inline config (object, not a file) so the test needs no on-disk teacss.config.
+// `filesystem: []` keeps it hermetic — classes come only from `content.inline`
+// (and the CSS input itself), never from scanning the repo.
 function run(css: string) {
   return postcss([
     teacss({
-      configOrPath: { presets: [presetStandard()], content: { inline: ["bg-color:red-500"] } } as any,
+      configOrPath: { presets: [presetStandard()], content: { inline: ["bg-color:red-500"], filesystem: [] } } as any,
     }),
   ]).process(css, { from: "input.css" });
 }
