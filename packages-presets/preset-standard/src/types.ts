@@ -63,10 +63,8 @@ export interface DarkModeSelectors {
 export interface PresetStandardOptions extends PresetOptions {
   /** Custom `@dark` / `@light` ancestor selectors (always class-triggered). @default `.light` / `.dark` */
   dark?: DarkModeSelectors;
-  prefix?: string | string[];
+  /** Emit the theme/reset preflight. `"on-demand"` emits only referenced theme vars. @default true */
   preflight?: boolean | "on-demand";
-  important?: boolean;
+  /** Namespace for the engine's internal CSS variables. @default "T-" */
   variablePrefix?: string;
-  arbitraryVariants?: boolean;
-  shortcuts?: CustomShortcut[];
 }

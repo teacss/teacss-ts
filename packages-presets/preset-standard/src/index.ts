@@ -13,9 +13,7 @@ export type { CustomRule, CustomShortcut, Theme } from "./types";
 
 export const presetStandard = definePreset<object, PresetStandardOptions>((options: PresetStandardOptions = {}) => {
   options.preflight = options.preflight ?? true;
-  options.important = options.important ?? false;
   options.variablePrefix = options.variablePrefix ?? "T-";
-  options.attributifyPseudo = options.attributifyPseudo ?? false;
 
   const preset: Preset<object> = {
     name: "@teacss/preset-standard",
