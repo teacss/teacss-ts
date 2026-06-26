@@ -10,7 +10,7 @@
 
 具体表现为:
 
-- **前缀 ↔ 属性一一对应(双射)**:既不做"按值的书写格式变身成多个属性"的重载分派(已取消所有按值分派的重载前缀),也不让同一属性并存多个缩写别名(已取消并存缩写)。见下文「前缀一一对应属性」与「一个属性一个前缀」两节。
+- **前缀 ↔ 属性一一对应(双射)**:既不做"按值的书写格式变身成多个属性"的重载分派(已取消所有按值分派的重载前缀),也不让同一属性并存多个缩写别名(已取消并存缩写)。见下文「前缀 ↔ 属性双射」一节。
 - **显式优于隐式、确定优于聪明**:宁可写长一点的全称(`text-color:`),也不要让模型去猜 `text:red-800` 命中的是颜色还是别的。
 - **可从源码文本预测**:输出能仅凭 token 文本推断,不依赖"背哪条规则有特例"。
 
@@ -44,24 +44,18 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 
 # 一、原子语言核心
 
-## 核心思想
-
-一个 class token 由三部分组成:**一条声明、一个可选的 `!`、一串 `@` 条件**。
-
-- **声明**是 `property:value`(如 `p:4`),或一个没有 `:` 的**裸关键字**(只有值、没有属性,如 `flex`、`hidden`)。冒号只做一件事:分隔属性和值。
-- **`@` 统管一切"相对当前元素的选择器与条件"** —— 伪类、伪元素、目标子/后代/兄弟、关系、媒体查询、任意选择器,在语法上都是同一回事。可以叠加多个,语义恒为 AND,**最右边的元素就是被样式化的那个**。
-- **跨声明的复用**:同一元素上的多条声明可用**分组 `{}`** 就地合并(局部 DRY)。更高层的复用(**Shortcuts**、**Recipes**)见第二部分。
-
 ## Token 形态
 
-整体形态:
+整体形态 ——从左到右是**"主体 → 修饰"**,token 内部**不含空格**,`[]`/`()` 不嵌套:
 
 ```txt
 (property:value | keyword)[!](@cond)*
 ```
 
-- 声明有**两种写法**:`property:value`(如 `p:4`),或**裸关键字**(没有 `:`,只有值,由静态规则解析,如 `flex`、`hidden`、`truncate`)。
-- 从左到右是**"主体 → 修饰"**:一个 token 可以尾随**多个** `@cond`。token 内部**不含空格**,且 `[]`、`()` 不嵌套。
+- **声明** = `property:value`(如 `p:4`),或一个没有 `:` 的**裸关键字**(只有值、没有属性,由静态规则解析,如 `flex`、`hidden`、`truncate`)。冒号只做一件事:分隔属性和值。一条规则可输出多条声明、甚至整段机制 CSS(`truncate`、`sr-only`)。
+- **`!` = `!important`**,紧跟值后(`bg-color:red!`)。
+- **`@` 统管一切"相对当前元素的选择器与条件"** —— 伪类、伪元素、目标子/后代/兄弟、关系、媒体查询、任意选择器,语法上都是同一回事;可叠加**多个**,语义恒为 AND,**最右边的元素就是被样式化的那个**。
+- **跨声明的复用**:同一元素上的多条声明可用**分组 `{}`** 就地合并(局部 DRY)。更高层的复用(**Shortcuts**、**Recipes**)见第二部分。
 
 一组真实例子:
 
@@ -192,13 +186,15 @@ defineConfig({
       blue:  { '100': '…', /* … */ '950': '…' },
       slate: { '100': '…', /* … */ '950': '…' },
     },
-    spacing: '0.25rem',                          // 单基数:n × spacing(4 = 1rem)
+    spacing:    { DEFAULT: '0.25rem' },          // 基数:n × 0.25rem(4 = 1rem)
     breakpoint: { xs: '520px', sm: '768px', md: '1024px', lg: '1280px', xl: '1640px' },  // @sm…@xl 读这里(可加自定义名)
-    containers: { sm: '24rem', md: '28rem' },    // 容器独立尺度
-    radius: { sm: '…', md: '…' }, font: { sans: '…', mono: '…' }, shadow: { md: '…' },
+    container:  { '1c': '16rem', '2c': '20rem' },  // 容器独立尺度(@container-*)
+    radius:     { '1x': '…', '2x': '…' },
+    fontFamily: { sans: '…', mono: '…' },        // 排版 scale 键用 camelCase:fontFamily / fontSize / fontWeight …
+    shadow:     { '1x': ['…'] },                 // 阴影值是层列表(string[])
   },
   modes: {                                       // 非默认模式覆盖:同样带 100…950 色阶
-    dark: { colors: { slate: { '01': '…', /* … */ '12': '…' } } },
+    dark: { colors: { slate: { '100': '…', /* … */ '950': '…' } } },
   },
   modeTrigger: 'media',   // 'media' | 'class'
   defaultMode: 'light',   // 默认模式 = theme.colors,无需在 modes 里重复
@@ -207,10 +203,10 @@ defineConfig({
 
 几条要点:
 
-- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-md`、`--breakpoint-sm` …),由属性规则驱动工具(`bg-color:red-500` → `var(--color-red-500)`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
+- **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--breakpoint-sm`、`--font-family-sans` …),由属性规则驱动工具(`bg-color:red-500` → `var(--color-red-500)`)。theme 键的 camelCase 在生成时转 kebab(`fontFamily` → `--font-family-*`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
 - **与默认主题深合并,所有类别一致**:你写的 `theme` 与默认主题**深合并**(包括 breakpoints);要整类替换用显式重置(`{ $reset: true, … }`)。
 - **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 100…950 色阶)。编译成 `:root` 加 `@media (prefers-color-scheme)` 或 `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发方式。
-- **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `01`–`12` 色阶。
+- **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `100…950` 语义色阶(v00.32)。
 
 ## 规则(Rules)
 
@@ -238,7 +234,7 @@ rules: [
 
 > **例外:** 只有 `border` / `outline` 保留为前缀,且**常用路径不发简写** —— 用 `--T` 默认变量 + longhand 组合,原始 `border:[…]` 简写仅作显式逃生口。其它简写(`background`、`list-style`)一律走 longhand(`bg-color:`/`bg-position:`、`list-style-type:`/`list-style-position:` …):这些 CSS 简写会**重置兄弟 longhand**、又无组合收益,留着违反可预测性。
 
-> **`animation:` 是具名动画引擎,裸值取主题、`[…]` 走 raw(同其它前缀)。** `animation:<name>`(裸值)从 `theme.animation` 解析 shorthand + 按需发 `@keyframes`(见下文动画段),`animation:none` 复位;`animation:[…]` / `$var` 是 raw shorthand 逃生口(逐字,不展开主题、不发 keyframes)。分派纯按词法:裸值 = 主题 keyframe 名,`[…]` = 任意值 —— 和 `p:4`(scale)对 `p:[16px]`(任意)同构,不按值猜。曾经的动词前缀 `animate:` 已并入 `animation:`:既然裸值/`[…]` 已经把"具名 vs 逐字"分清,动词没必要再单独存在。**不另发** bare raw shorthand(不写 `animation:spin_2s` 这种裸逐字),自定义动画走 `[…]` 或 `animation-*` longhand + `keyframes:<name>`。
+> **`animation:` 同此模型(裸值取主题、`[…]` 走 raw)。** `animation:<name>` 从 `theme.animation` 解析 shorthand + 按需发 `@keyframes`,`animation:none` 复位,`animation:[…]` / `$var` 是 raw shorthand 逃生口(逐字,不展开主题/不发 keyframes)—— 和 `p:4`(scale)对 `p:[16px]`(任意)同构,纯按词法分派、不按值猜。早期的动词前缀 `animate:` 已并入 `animation:`(裸值/`[…]` 已把"具名 vs 逐字"分清,动词无需独立存在);无裸 raw shorthand,自定义动画走 `[…]` 或 `animation-*` longhand + `keyframes:<name>`。
 
 **为什么**:longhand 拆开后天然**可组合** —— 响应式 / 状态 / 条件能分别作用在每个子属性上,语义更清晰;而一个整段简写值无法这样拆,再加上 `_`→空格 的拼接,可读性差、易出错。
 
@@ -246,9 +242,13 @@ rules: [
 
 **注意**:已实现的「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。**背景**(`bg-linear`/`bg-from`…→ `background-image`)、**遮罩**(`mask-linear`…→ `mask-image`)、**边框**(`border-linear`/`border-from`…→ `border-image-source`,各用独立的 `--T-bg-gradient-*` / `--T-mask-*` / `--T-border-gradient-*` 分量变量,互不干扰、可同元素共存)三套渐变引擎同构。
 
-## 前缀一一对应属性(无按值分派重载)
+## 前缀 ↔ 属性双射
 
-> **已实现。** 早期版本有一批**重载前缀**:同一个前缀按值的书写格式分派到不同 CSS 属性(如 `text:red-800` 当颜色、`text:center` 当对齐;`bg:` 按值分到 position / color)。它们已**全部移除** —— 每个前缀现在只对应一个属性,模型零推理即可预测输出(第一准则:可预测性优先)。
+> **已实现。** 第一准则的核心落地,两条对偶规则:每个前缀只对应一个属性(**无按值重载**),每个属性只有一个前缀(**无并存缩写**)。结果是模型对任一属性只有一种写法、零推理即可预测输出。
+
+### 无按值分派重载
+
+早期版本有一批**重载前缀**:同一前缀按值的书写格式分派到不同 CSS 属性(`text:red-800` 当颜色、`text:center` 当对齐;`bg:` 按值分到 position / color)。它们已**全部移除** —— 每个前缀只对应一个属性。
 
 具体替换(均已落地):
 
@@ -267,9 +267,9 @@ rules: [
 
 副作用是**正向**的:`bg-color:$x`、`bg-color:[…]` 这类带变量/任意值的写法现在能正常输出(过去会被重载的"歧义不分派"静默吞掉)。颜色检测仍复用 `helpers/color.ts` 的 `cssNamedColors` + `isDefiniteColor`。
 
-## 一个属性一个前缀(无并存缩写)
+### 无并存缩写
 
-> **已实现。** 上一节让"一个前缀 → 一个属性";这一节是其对偶:取消"一个属性 → 多个前缀"的并存缩写别名,使**前缀 ↔ 属性真正双射** —— 模型对任一属性只有一种写法,既不在多个同义前缀间选,也不必知道它们等价。
+取消"一个属性 → 多个前缀"的并存缩写别名 —— 对任一属性只有一种写法,既不在多个同义前缀间选,也不必知道它们等价。
 
 **命名策略:curated「最清晰好记者胜」**(逐属性挑最清晰、最可预测的那个,删另一个;不机械取最长):
 
@@ -277,20 +277,16 @@ rules: [
 - **清晰短名可作规范名、删较长同义名**:`vis`(visibility)、`z`(z-index)、`mix-blend`(mix-blend-mode)、`snap-*`(scroll-snap-*)、`backface-vis`、`content-vis`、`animation-fill`/`-play`/`-timing`/`-iteration` …(`display` / `isolation` 等本身已够短、且无歧义短名的属性,直接用全名前缀 `display:` / `isolation:`,不在此列)
 - **取中间名**(比真实全称短、比裸名明确):`transition-timing`(← transition-timing-function)、`animation-iteration`(← animation-iteration-count)、`box-decoration`(← box-decoration-break)。
 - **颜色族统一 `-color` 后缀**(连 SVG paint):`accent-color` / `caret-color` / `fill-color` / `stroke-color`,与 `text-color:` / `bg-color:` / `fill-opacity:` 一致。
-- **font 半名规范化到真实 CSS 名**:`font-variant-numeric:`、`font-feature-settings:`。
+- **font 半名规范化到真实 CSS 名**:`font-variant-numeric:`、`font-variant-east-asian:` 等 longhand 保留全称(`font-feature-settings` 后于 v00.30 缩为 `font-feature:`,见下)。
 - **归属判据**:去掉家族前缀后裸短名是否仍独特?泛词(`grow`/`duration`/`auto-columns`)留家族全称(`flex-grow`/`transition-duration`/`grid-auto-columns`);仍独特的(如 `snap`)可留短。
 
 **保留**:单一形态、本就无并存别名的短前缀(`p`/`m`/`w`/`h`/`gap`/`square`/`inset`/`order` …)作为该属性的唯一规范名保留,不改全称。完整逐对清单见 `vocabulary.md`。
 
-**v00.03 微调(已实现)**:复盘后把三处短名改得更明确——① `overscroll`/`-x`/`-y` → 全称 `overscroll-behavior`/`-x`/`-y`;② 语义重命名 `size`/`min-size`/`max-size` → `square`/`min-square`/`max-square`(设的是等宽高的正方形);③ `border-image-repeat` → `border-repeat`(对齐 `bg-repeat`/`mask-repeat` 的 `-repeat` 族,属性仍是 border-image-repeat)。旧前缀一律不再产出。
+**微调批次(已实现)** —— 几轮词汇复盘的净结果(旧前缀一律不再产出):
 
-**inline 逻辑方向去重(已实现)**:逻辑 inline 轴此前有两套等价后缀——单字母 `s`/`e` 与三字母 `is`/`ie`(均 → `*-inline-start`/`-end`)。按"一个属性一个前缀",删三字母 `is`/`ie`、留单字母 `s`/`e`(与 block 轴只有 `bs`/`be`、无单字母形对称)。涉及 `p`/`m`/`scroll-m`/`scroll-p`/`border-<dir>` 各族;`mis`/`pis`/`border-is` 等不再产出。(border-radius 角的 `is`/`ie` 是另一套逻辑角映射,不受影响。)
-
-**v00.30 批次(已实现)**:一轮词汇微调与新增,沿用「短前缀但输出属性保持 W3C 全名」的既有惯例——
-
-- **前缀改名**:text-emphasis 四前缀去 `text-`(`emphasis-style:` / `emphasis-color:` / `emphasis-position:` / `emphasis:`,输出仍 `text-emphasis-*`);`font-feature-settings:` 缩为 `font-feature:`;`bg-attach:` 加长为 `bg-attachment:`。旧前缀一律不再产出。
-- **收紧枚举**:`position-area` 改为枚举单关键字(`position-area:top`)并去掉盲透传——未枚举的裸 ident(拼写错误)不再放行,组合仍用 `[…]`(贴「no blind pass-through」)。
-- **新增**:`text-decoration-line` 补裸值族 `underline` / `overline` / `strikeline`(→ line-through) / `blinkline`(→ blink) / `noneline`(→ none),`blink`/`none` 仅作前缀值不出裸形;新增 `font-variant` **简写**属性(`font-variant:`),与 `font-variant-numeric:` longhand 并存。
+- **v00.03**:`overscroll*` → 全称 `overscroll-behavior*`;`size`/`min-size`/`max-size` → `square`/`min-square`/`max-square`(等宽高正方形);`border-image-repeat` → `border-repeat`(对齐 `bg-repeat`/`mask-repeat`,属性名不变)。
+- **inline 逻辑方向去重**:删三字母 `is`/`ie`、留单字母 `s`/`e`(与 block 轴只有 `bs`/`be` 对称),涉及 `p`/`m`/`scroll-m`/`scroll-p`/`border-<dir>`;`mis`/`pis`/`border-is` 不再产出。(border-radius 角的 `is`/`ie` 是另一套逻辑角映射,不受影响。)
+- **v00.30**(短前缀、输出属性保持 W3C 全名):text-emphasis 四前缀去 `text-`(`emphasis-*`,输出仍 `text-emphasis-*`);`font-feature-settings:` → `font-feature:`;`bg-attach:` → `bg-attachment:`;`position-area` 收紧为枚举单关键字 + 去盲透传(组合仍用 `[…]`);`text-decoration-line` 补裸值族 `underline`/`overline`/`strikeline`/`blinkline`/`noneline`;新增 `font-variant:` 简写(与 `font-variant-numeric:` longhand 并存)。
 
 ## 层级与覆盖
 
@@ -462,7 +458,7 @@ data-*     = variant 或 state(data-size / data-tone / data-state)
 
 # 未来 / 未实现
 
-以下方向尚未实现(原 v10 codebase-health 草案 + v1 待定项),保留为后续工作。前缀双射的两条语言方向决策(取消按值分派的重载前缀、取消并存的缩写别名)**已实现**,详见上文「前缀一一对应属性」与「一个属性一个前缀」两节。
+以下方向尚未实现(原 v10 codebase-health 草案 + v1 待定项),保留为后续工作。前缀双射的两条语言方向决策(取消按值分派的重载前缀、取消并存的缩写别名)**已实现**,详见上文「前缀 ↔ 属性双射」一节。
 
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
