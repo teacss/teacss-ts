@@ -19,7 +19,6 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 - **[v00.40](v00.40-css-config.md)** — CSS 入口配置(`@theme`/`@source`),删 `teacss.config.ts`,app 层不可加 custom rule;扩展性下沉到 preset/JS。〔P1,分期实现,决策 6 待设计〕
 - **[v00.41](v00.41-native-theme.md)** — 原生 theme 定义:`$varname:value@theme` class token 注册主题变量(值已原生,补上 token 注册),取代 JS theme 与 CSS `@theme {}` 块。〔P1,机制已定,细节待拍〕
-- **[v00.42](v00.42-remove-recipes.md)** — 删除 Recipes(结构化组件样式 `defineRecipe`):JS app 配置、未完工、属组件层职责;变体组件下沉到 cva 风格的组件层。保留 Shortcuts。〔P1〕
 
 实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
 
@@ -34,3 +33,4 @@ The record of what the current version **already implements** lives in [`docs/pr
 - **v00.33** — 常用 conditions 补全(`@os-dark/os-light`、`@transparency-*`、`@pointer-*`、`@touch/@stylus`),定义在 conditions/,不走 theme。(裸 `@grid` 后撤回,见下)
 - **撤回** — 裸 `@grid`(`@supports (display: grid)` 简写):只是更短、要背、与 `grid` 工具类同名易误读;改用函数式 `@supports(...)`。
 - **v00.34** — conditions 对照 Tailwind 补齐:`@!` 否定 at-rule(`not-forced-colors`/`not-supports-*` 等价)、`@user-valid/-invalid`、`@inverted-colors/@noscript/@pointer-none/@any-pointer-*`、`@group-aria-*`/`@peer-aria-*`。
+- **v00.42** — 删除结构化 Recipes(`defineRecipe`):属 app 层 JS 配置、未完工、组件变体本属组件层;变体需求下沉到 cva 风格组件层,保留 Shortcuts。释放 `@recipe` 名给 v00.40 的 compile-to-class 复用指令。
