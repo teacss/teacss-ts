@@ -235,7 +235,7 @@ export const imageOrientationValues = ["from-image", "none", ...globalKeywords] 
 export const filterValues = ["none", ...globalKeywords] as const;
 export const blurValues = ["none", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 export const dropShadowValues = ["none", "1x", "2x", "3x", "4x", "5x"] as const;
-export const animateValues = ["none", "spin", "ping", "pulse", "bounce"] as const;
+export const animationValues = ["none", "spin", "ping", "pulse", "bounce"] as const;
 
 // transforms
 export const backfaceVisibilityValues = ["visible", "hidden", ...globalKeywords] as const;

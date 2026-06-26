@@ -5,12 +5,13 @@ import { h, makeStaticRules, resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Animation utilities. `animate:<name>` is the named-animation helper — it resolves
+ * Animation utilities. `animation:<name>` is the named-animation helper — it resolves
  * a `theme.animation` keyframes entry into the full `animation` shorthand (duration /
  * timing / count from the theme) plus any per-name extra declarations, and emits the
- * matching `@keyframes` ON DEMAND (only for names actually used). `animation:` / `animation-name:`
- * are the raw escape hatches (any custom-ident). Duration/delay use the time handler;
- * timing-function shares the `--timing-*` theme easings with transitions.
+ * matching `@keyframes` ON DEMAND (only for names actually used). There is no raw `animation`
+ * shorthand escape hatch: custom/one-off animations use the `animation-*` longhands +
+ * `keyframes:<name>`. Duration/delay use the time handler; timing-function shares the
+ * `--timing-*` theme easings with transitions.
  */
 /** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
 function resolveAnimation(a: Theme["animation"], name: string) {
@@ -24,15 +25,18 @@ function resolveAnimation(a: Theme["animation"], name: string) {
 const THEME_NAME_RE = /^[a-z][a-z0-9-]*$/i;
 
 export const animations: Rule<Theme>[] = [
-  // animate:<name> — named theme animation(s) → shorthand + extra props + on-demand @keyframes.
-  // `animate:[a,b,…]` merges multiple theme animations into one comma list (each expanded from the
-  // theme), emitting every @keyframes on-demand. Theme-names only — anything else (incl. `none`,
-  // raw shorthands, $var) uses `animation:`.
+  // animation:<name> — named theme animation(s) → full shorthand (duration/timing/count from the
+  // theme) + per-name extra declarations + on-demand @keyframes (emitted only for names used).
+  // `animation:none` resets; `animation:[a,b,…]` merges multiple theme animations into one comma
+  // list, emitting every @keyframes. Theme keyframe names only — there is no raw-shorthand escape
+  // hatch (dropped, like `background:`/`list-style:`): for custom/one-off animations use the
+  // `animation-*` longhands + `keyframes:<name>`.
   [
-    /^animate:(.+)$/,
+    /^animation:(.+)$/,
     ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
+      if (v === "none") return { animation: "none" };
       const a = theme.animation;
-      // bracket list → every item must be a bare theme keyframe name; otherwise nothing (use `animation:`).
+      // bracket list → every item must be a bare theme keyframe name; otherwise nothing (use the longhands).
       if (v[0] === "[" && v.endsWith("]")) {
         const names = v
           .slice(1, -1)
@@ -48,11 +52,11 @@ export const animations: Rule<Theme>[] = [
       // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
       return [{ animation: r.shorthand, ...r.extra }, r.keyframes];
     },
-    { autocomplete: "animate:$animation.keyframes" },
+    { autocomplete: "animation:$animation.keyframes" },
   ],
   // keyframes:<name> — emit ONLY the `@keyframes <name>{…}` block (no animation shorthand),
-  // on-demand from the theme. Pairs with a custom `animation:[…]` shorthand when you want to
-  // control the timing yourself but still have the named keyframes generated.
+  // on-demand from the theme. Pairs with `animation-name:<name>` + the timing longhands when you
+  // want to control the timing yourself but still have the named keyframes generated.
   [
     /^keyframes:(.+)$/,
     ([, name], { theme }: RuleContext<Theme>): string | undefined => {
@@ -62,9 +66,7 @@ export const animations: Rule<Theme>[] = [
     { autocomplete: "keyframes:$animation.keyframes" },
   ],
 
-  // animation:<value> — raw shorthand escape hatch (verbatim; you supply timing & @keyframes yourself).
-  ["animation:none", { animation: "none" }],
-  [/^animation:(.+)$/, ([, v]) => ({ animation: h.bracket.cssvar(v) ?? v })],
+  // animation-name:<value> — the longhand naming which @keyframes to play (any custom-ident; `[…]`/$var).
   [/^animation-name:(.+)$/, ([, v]) => ({ "animation-name": h.bracket.cssvar(v) ?? v })],
 
   [/^animation-duration:(.+)$/, ([, d]) => ({ "animation-duration": h.bracket.cssvar.global.time(d) }), { autocomplete: "animation-duration:<time>" }],

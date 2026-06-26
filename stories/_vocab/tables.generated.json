@@ -51818,19 +51818,23 @@
   "animations": {
     "animation": [
       {
-        "class": "animate:spin",
+        "class": "animation:none",
+        "css": "animation:none;"
+      },
+      {
+        "class": "animation:spin",
         "css": "animation:spin 1s infinite;"
       },
       {
-        "class": "animate:ping",
+        "class": "animation:ping",
         "css": "animation:ping 1s cubic-bezier(0,0,.2,1) infinite;"
       },
       {
-        "class": "animate:pulse",
+        "class": "animation:pulse",
         "css": "animation:pulse 2s cubic-bezier(0.4,0,.6,1) infinite;"
       },
       {
-        "class": "animate:bounce",
+        "class": "animation:bounce",
         "css": "animation:bounce 1s infinite;"
       }
     ],
