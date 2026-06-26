@@ -2,9 +2,10 @@ import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
+import { diagnoseCustom } from "@teacss/directives";
 import type { TextDocument } from "vscode-languageserver-textdocument";
-import type { ColorInformation, ColorPresentation, CompletionItem, CompletionList, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
-import { CompletionItemKind } from "vscode-languageserver-types";
+import type { ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
+import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
 import { getMatchedPositionsFromDoc } from "./core/cache";
 import type { ContextLogger } from "./core/context";
 import { ContextManager } from "./core/context";
@@ -205,6 +206,35 @@ export class TeacssLanguageService {
       return encodeSemanticTokens(tokens);
     } catch {
       return empty;
+    }
+  }
+
+  /**
+   * Diagnostics for a CSS entry: flag `@custom` vars that won't register —
+   * unknown namespace prefix or an illegal color step (v00.40 decision 11). The
+   * registry comes from the resolved preset theme, so the editor agrees with the
+   * build. Non-CSS documents yield nothing.
+   */
+  async getDiagnostics(doc: TextDocument): Promise<Diagnostic[]> {
+    const target = await this.resolveTargetContext(doc);
+    if (!target) return [];
+
+    const { ctx, id, code } = target;
+    if (!isCssId(id)) return [];
+
+    try {
+      const theme = (ctx.generator.config?.theme ?? {}) as Record<string, unknown>;
+      const themeKeys = Object.keys(theme).filter((k) => k !== "modes" && k !== "defaultMode" && theme[k] != null && typeof theme[k] === "object");
+
+      return diagnoseCustom(code, themeKeys).map((d) => ({
+        range: { start: doc.positionAt(d.start), end: doc.positionAt(d.end) },
+        message: d.message,
+        severity: DiagnosticSeverity.Warning,
+        source: "teacss",
+        code: d.reason,
+      }));
+    } catch {
+      return [];
     }
   }
 

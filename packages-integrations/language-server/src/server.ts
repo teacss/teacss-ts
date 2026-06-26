@@ -258,12 +258,27 @@ connection.onRequest("teacss/reloadConfig", handleReloadConfig);
 connection.onRequest("teacss/getMatchedCount", handleGetMatchedCount);
 connection.onRequest("teacss/getMatchedPositions", handleGetMatchedPositions);
 
+/** Compute + push diagnostics (e.g. unregistered `@custom` vars) for a document. */
+async function publishDiagnostics(doc: TextDocument) {
+  if (!service) return;
+  try {
+    const diagnostics = await service.getDiagnostics(doc);
+    // `as never` bridges a vscode-languageserver-types version skew between
+    // language-service (3.18) and the server connection (3.17) — same shape.
+    connection.sendDiagnostics({ uri: doc.uri, diagnostics: diagnostics as never });
+  } catch {
+    // Never let a diagnostics failure break document handling.
+  }
+}
+
 documents.onDidChangeContent((change) => {
   clearDocumentCache(uriToFsPath(change.document.uri));
+  void publishDiagnostics(change.document);
 });
 
 documents.onDidClose((event) => {
   clearDocumentCache(uriToFsPath(event.document.uri));
+  connection.sendDiagnostics({ uri: event.document.uri, diagnostics: [] });
 });
 
 documents.listen(connection);
