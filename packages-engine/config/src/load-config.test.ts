@@ -1,13 +1,16 @@
 import { afterEach, expect, it } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRecoveryConfigLoader, loadConfig } from "./index";
 
 const dirs: string[] = [];
 
 function tempDir() {
-  const dir = mkdtempSync(join(tmpdir(), "teacss-config-"));
+  // Inside the repo tree so the entry's implicit default preset-standard resolves
+  // via the hoisted node_modules (an os tmpdir has no @teacss packages).
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, "config-"));
   dirs.push(dir);
   return dir;
 }
@@ -33,7 +36,6 @@ it("resolves config from the index.css entry and merges defaults", async () => {
 it("discovers src/index.css too; no entry → empty config", async () => {
   const withSrc = tempDir();
   writeFileSync(join(withSrc, "package.json"), "{}\n");
-  const { mkdirSync } = await import("node:fs");
   mkdirSync(join(withSrc, "src"));
   writeFileSync(join(withSrc, "src", "index.css"), "@teacss;\n");
   expect((await loadConfig(withSrc, withSrc)).sources[0]).toContain("src/index.css");

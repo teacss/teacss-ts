@@ -1,7 +1,6 @@
 import { expect, it } from "bun:test";
 import { type ChildProcess, spawn } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -60,7 +59,11 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
 maybe(
   "the bundled server speaks LSP: capabilities + semantic tokens",
   async () => {
-    const dir = mkdtempSync(join(tmpdir(), "teacss-server-"));
+    // Inside the repo tree so the entry's implicit default preset-standard resolves
+    // from the hoisted node_modules (the bundled server no longer ships it).
+    const tmpBase = join(dirname(fileURLToPath(import.meta.url)), ".tmp");
+    mkdirSync(tmpBase, { recursive: true });
+    const dir = mkdtempSync(join(tmpBase, "server-"));
     writeFileSync(join(dir, "index.css"), "@teacss;\n"); // CSS entry; implicit default preset-standard
     const file = join(dir, "index.html");
     const code = '<div class="p:4 bg-color:red-500"></div>\n';
