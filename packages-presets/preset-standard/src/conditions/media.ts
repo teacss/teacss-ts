@@ -63,9 +63,11 @@ export interface MediaConditionOptions {
   modeSelectors?: ModeSelectors;
 }
 
-/** Resolve a mode's ancestor selector, defaulting to `.<mode>`. */
+/** Resolve a mode's ancestor selector. `dark`/`light` honor the configured selector; any other mode uses `.<mode>`. */
 export function modeSelector(mode: string, selectors?: ModeSelectors): string {
-  return selectors?.[mode] ?? `.${mode}`;
+  if (mode === "dark") return selectors?.dark ?? ".dark";
+  if (mode === "light") return selectors?.light ?? ".light";
+  return `.${mode}`;
 }
 
 /** Create the media-feature + direction resolver. `@dark`/`@light` are always class-triggered. */
