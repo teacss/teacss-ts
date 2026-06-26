@@ -151,19 +151,19 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 | at-rule | `@media(...)` `@supports(...)` `@container(...)` |
 | 任意选择器 | `@[>li.active]`、`@[.parent_&]`(`&` 隐含前导,非开头才写) |
 
-几条约定:**否定**用条件前缀 `!`(`@!disabled` → `:not(:disabled)`;**也否定 at-rule**:`@!forced-colors` → `@media not (…)`、`@!supports(…)`/`@!grid` → `@supports not (…)`),不另造 `not-*` 前缀;**通配目标**写 `@>*` / `@_*`;**伪元素**写 `@::after`;**容器查询**用 `@container-*` 前缀,以区别于指代视口的裸 `@sm`。
+几条约定:**否定**用条件前缀 `!`(`@!disabled` → `:not(:disabled)`;**也否定 at-rule**:`@!forced-colors` → `@media not (…)`、`@!supports(…)` → `@supports not (…)`),不另造 `not-*` 前缀;**通配目标**写 `@>*` / `@_*`;**伪元素**写 `@::after`;**容器查询**用 `@container-*` 前缀,以区别于指代视口的裸 `@sm`。
 
 ## 值
 
 值侧有六条规则,决定数字、颜色、变量等如何被解释。
 
-**1. 数字默认原样输出,scale 由规则按需启用。** 默认情况下值原样输出、**不自动补单位**(`w:50` → `width:50`)。如果某个属性规则启用了 scale,则 `4` = `1rem`(每步 `0.25rem`,即 `n × 0.25rem`):`p:4` → `padding:1rem`、`m:2` → `margin:0.5rem`。哪些属性走 scale,由各自的规则声明。
+**1. 数字默认原样输出,scale 由规则按需启用。** 默认情况下值原样输出、**不自动补单位**(`w:50` → `width:50`)。如果某个属性规则启用了 scale,则 scale 值展开为 `calc(var(--spacing) * n)`(`--spacing` 默认 `0.25rem`,故 `4` 即 `1rem`):`p:4` → `padding:calc(var(--spacing) * 4)`、`m:2` → `margin:calc(var(--spacing) * 2)`;改 `--spacing`(`@custom`)即整体缩放。哪些属性走 scale,由各自的规则声明。
 
 **2. 调色板颜色必须带色阶 `100…950`(语义编号)。** 只提供 `red` / `blue` / `slate` 这类**具名色**(每色 12 档:`100 150 200 300 400 500 600 700 800 850 900 950`,号段直接编码用途——100/150 背景、200/300/400 交互、500/600/700 边框、800/850 实底、900/950 文字;`150`/`850` 为两个半档),**不内置语义色**(`primary`/`surface` 等由使用者用 shortcut 或变量自行组织)。`bg-color:red-500`、`text-color:slate-950` 会去查调色板(`var(--color-red-500)`)。**不带色阶的裸名当作 CSS 原始值**:`text-color:red`、`currentColor`、`transparent`、`#fff` 原样输出。任意自定义 CSS 变量用 `$` 逐字引用(`text-color:$color-card`,见规则 5)。
 
-**3. `/` 在颜色后表示透明度,其余位置原样保留。** 颜色后接 `/`(0–100)是透明度:`bg-color:red-500/50` 即 50% 不透明度。其他位置的 `/` 默认作为 CSS 字面原样保留(`aspect:16/9`、`grid-row:1/3`、`16px/1.5`)—— 也就是说 **`/` 不是全局的分数操作符**。不过**属性规则可以自行解释它**:比如 `w` 规则把 `w:1/2` 解析为 `width:50%`(分数是 preset/规则的行为,不是语法符号)。
+**3. `/` 在颜色后表示透明度,其余位置原样保留。** 颜色后接 `/`(0–100)是透明度:`bg-color:red-500/50` 即 50% 不透明度。其他位置的 `/` 不是特殊符号:规则的值处理器接受时字面保留(`aspect-ratio:16/9` → `aspect-ratio:16/9`),不接受裸 `/` 的走任意值 `[]`(`grid-row:[1/3]`)—— 也就是说 **`/` 不是全局的分数操作符**。不过**属性规则可以自行解释它**:比如 `w` 规则把 `w:1/2` 解析为 `width:50%`(分数是 preset/规则的行为,不是语法符号)。
 
-**4. 负值写在值里:`m:-4`**(= `margin:-1rem`)。负号属于值;**不支持** `-m:4`(属性侧不带符号)。
+**4. 负值写在值里:`m:-4`**(→ `margin:calc(var(--spacing) * -4)`,即 `-1rem`)。负号属于值;**不支持** `-m:4`(属性侧不带符号)。
 
 **5. 主题变量用 `$`,引用与定义靠位置区分。**
 
@@ -215,7 +215,7 @@ preset 的**默认** theme 仍是 JS 对象(preset 作者维护),`@custom` 与�
 几条要点:
 
 - **token 即 CSS 变量**:每个 token 是带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--font-family-sans` …),`bg-color:red-500` → `var(--color-red-500)`。`@custom` 写的名字**就是**这个变量名(方案 Y,不做映射);theme 键的 camelCase 在 JS 侧生成时转 kebab(`fontFamily` → `--font-family-*`)。
-- **模式**:默认值无模式(`:root`);`@custom <mode> {}` 把覆盖发到模式选择器(`dark` / `light` → preset 固定的 `.dark` / `.light`,class 触发)。OS 跟随用原生 `@media (prefers-color-scheme)`。
+- **模式**:默认值无模式(`:root`);`@custom <mode> {}` 把覆盖发到模式选择器(`dark` / `light` → preset 默认 `.dark` / `.light`,可经 preset 的 `modeSelectors` 改,class 触发)。OS 跟随用原生 `@media (prefers-color-scheme)`。
 - **未注册 / 非法**:`@custom` 里前缀不属任何命名空间(或 color 非法档)→ 照发 `:root` var 但**不注册** + LSP 提示。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `100…950` 语义色阶。
 
@@ -239,7 +239,7 @@ rules: [
 - 后定义的规则优先级更高;CSS body 相同的 token 自动合并;动态规则组内按字母序排列。**固定枚举 → 属性**的规则用静态 map(O(1)),不写成正则。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在规则 / preset 里定义**,不属于语法本身。
 
-> **分组**:`rules/*.ts` 源码与 Storybook 画廊按 **29 个对齐 CSS 规范模块的分组**组织——一组一文件,`rules/index.ts` 按分组顺序聚合,画廊侧边栏同序;`gallery-parity` 测试逐 class 校验两侧一致。分组顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊内各属性页另按 CSS 亲和度成组排序(非字母序),由各 `*.stories.tsx` 的 export 顺序控制。
+> **分组**:`rules/*.ts` 源码与 Storybook 画廊按 **28 个对齐 CSS 规范模块的分组**组织——一组一文件,`rules/index.ts` 按分组顺序聚合,画廊侧边栏同序;`gallery-parity` 测试逐 class 校验两侧一致。分组顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊内各属性页另按 CSS 亲和度成组排序(非字母序),由各 `*.stories.tsx` 的 export 顺序控制。
 
 ## 简写属性策略:走 longhand,不做 CSS 简写
 
@@ -359,7 +359,7 @@ shortcuts: [
 实现要点:
 
 - **智能建立在 TeaCSS core/preset 与 TeaCSS 配置之上**:配置经 `@teacss/config` 从 CSS 入口(`index.css` 的 `@preset` / `@custom` …)解析,编辑器设置 / 请求命名空间用 `teacss`(`teacss/*`)。
-- **token 高亮**:用 LSP semantic tokens(`full`),把每个 token 按文法分解成 property、`:` 分隔、value(数值 vs 字符串)、`!` important、以及每个 `@cond`(整体作为一个 `decorator`)。高亮复用 core 的 `parseClassToken`,offset 始终对齐;只给 generator 确认过的 token 着色。
+- **token 高亮**:用 LSP semantic tokens(`full`),把每个 token 按文法分解成带类型的片段:property、bare keyword(`class`)、`:`/`@`/`!`/`$` 等标点(`operator`)、value(数值 `number`、颜色 `enumMember`、任意值 `string`、具名值与伪类 `keyword`)、以及 `@cond` 里的选择器/组合子/伪元素体(`type`)。高亮复用 core 的 `parseClassToken`,offset 始终对齐;只给 generator 确认过的 token 着色。
 - 补全能力消费 `@teacss/autocomplete`(suggestion 引擎)。
 
 ---
@@ -370,7 +370,7 @@ shortcuts: [
 
 - 每个 `packages-engine/*`、`packages-presets/*`、`packages-integrations/*` 包都有至少一个**行为测试** —— 构造真实的公共入口、断言真实输出(生成的 CSS、转换后的源、CLI 退出码/输出、LSP token),不允许 `expect(true)` 这类占位。
 - **门禁 `scripts/check-tests.mjs`** 在 `bun test` 之前扫描所有包,任何包没有 `*.test.ts` 就失败并指名 —— 缺口不会再悄悄出现,绿色即证明整个工作区可用。
-- `cli` / `vscode` 的冒烟测试针对构建产物(`bun run build` 之后才跑,缺 `dist/` 时跳过而非失败);`preset-icons` 用内联自定义集合离线测试,不引入 `@iconify-json`。
+- `cli` / `vscode` / `language-server` 的冒烟测试针对构建产物(`bun run build` 之后才跑;本地缺 `dist/` 时跳过,CI 里直接失败,逼着先 build);`preset-icons` 用内联自定义集合离线测试,不引入 `@iconify-json`。
 - 测试一律用 `bun:test`(从 `"bun:test"` import,`expect().toEqual()`),不用 vitest。
 
 ---
