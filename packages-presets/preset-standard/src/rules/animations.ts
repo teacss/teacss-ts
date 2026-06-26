@@ -8,10 +8,10 @@ import type { Theme } from "../types";
  * Animation utilities. `animation:<name>` is the named-animation helper — it resolves
  * a `theme.animation` keyframes entry into the full `animation` shorthand (duration /
  * timing / count from the theme) plus any per-name extra declarations, and emits the
- * matching `@keyframes` ON DEMAND (only for names actually used). There is no raw `animation`
- * shorthand escape hatch: custom/one-off animations use the `animation-*` longhands +
- * `keyframes:<name>`. Duration/delay use the time handler; timing-function shares the
- * `--timing-*` theme easings with transitions.
+ * matching `@keyframes` ON DEMAND (only for names actually used). `animation:[…]` / `$var` are the
+ * raw shorthand escape hatch (verbatim, no theme expansion / @keyframes — bring your own keyframes).
+ * Duration/delay use the time handler; timing-function shares the `--timing-*` theme easings with
+ * transitions.
  */
 /** Resolve a theme animation name → its shorthand, @keyframes block, and extra declarations. */
 function resolveAnimation(a: Theme["animation"], name: string) {
@@ -22,32 +22,20 @@ function resolveAnimation(a: Theme["animation"], name: string) {
   return { shorthand, keyframes: `@keyframes ${name}${body}`, extra: a?.properties?.[name] as Record<string, string> | undefined };
 }
 
-const THEME_NAME_RE = /^[a-z][a-z0-9-]*$/i;
-
 export const animations: Rule<Theme>[] = [
-  // animation:<name> — named theme animation(s) → full shorthand (duration/timing/count from the
-  // theme) + per-name extra declarations + on-demand @keyframes (emitted only for names used).
-  // `animation:none` resets; `animation:[a,b,…]` merges multiple theme animations into one comma
-  // list, emitting every @keyframes. Theme keyframe names only — there is no raw-shorthand escape
-  // hatch (dropped, like `background:`/`list-style:`): for custom/one-off animations use the
-  // `animation-*` longhands + `keyframes:<name>`.
+  // animation:<name> — named theme animation → full shorthand (duration/timing/count from the theme)
+  // + per-name extra declarations + on-demand @keyframes (emitted only for names used). `animation:none`
+  // resets. `animation:[…]` / `animation:$var` are the raw shorthand escape hatch — verbatim, no theme
+  // expansion or @keyframes (you supply timing & keyframes yourself) — consistent with `[…]` elsewhere.
   [
     /^animation:(.+)$/,
     ([, v], { theme }: RuleContext<Theme>): (CSSObject | string)[] | CSSObject | undefined => {
       if (v === "none") return { animation: "none" };
-      const a = theme.animation;
-      // bracket list → every item must be a bare theme keyframe name; otherwise nothing (use the longhands).
-      if (v[0] === "[" && v.endsWith("]")) {
-        const names = v
-          .slice(1, -1)
-          .split(",")
-          .map((s) => s.trim());
-        if (names.length === 0 || !names.every((n) => THEME_NAME_RE.test(n) && a?.keyframes?.[n] != null)) return;
-        const resolved = names.map((n) => resolveAnimation(a, n)!);
-        const extra = Object.assign({}, ...resolved.map((r) => r.extra ?? {}));
-        return [{ animation: resolved.map((r) => r.shorthand).join(","), ...extra }, ...resolved.map((r) => r.keyframes)];
-      }
-      const r = resolveAnimation(a, v);
+      // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes).
+      const raw = h.bracket.cssvar(v);
+      if (raw != null) return { animation: raw };
+      // bare → theme keyframe name → shorthand + on-demand @keyframes.
+      const r = resolveAnimation(theme.animation, v);
       if (!r) return;
       // the trailing raw string is emitted verbatim (a sibling @keyframes block), keyed to this token.
       return [{ animation: r.shorthand, ...r.extra }, r.keyframes];
