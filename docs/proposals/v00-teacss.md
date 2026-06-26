@@ -175,17 +175,22 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 
 ## 配置:CSS 入口
 
-app 的全部配置在 CSS 入口文件(构建工具处理的那个 `index.css`),不再有 `teacss.config.ts`:
+app 的全部配置在 CSS 入口文件(构建工具处理的那个 `index.css`),**没有 `teacss.config.ts`** —— CSS 入口是唯一配置源,所有集成(rsbuild / LSP / cli / postcss / vite / astro)都经 `@teacss/config` 从它解析:
 
 ```css
-@preset "@teacss/preset-standard";          /* 选 preset(JS);缺省隐含 */
+@preset "@teacss/preset-standard";          /* 选 preset(JS);必须显式声明,无隐含默认 */
 @source "./src/**/*.{ts,tsx}";              /* 扫描内容(! 前缀排除) */
 @custom { --color-brand-500: #7c3aed; }     /* 主题:原生 CSS 自定义属性,见下 */
 @recipe btn { @apply inline-flex p:4; }     /* 具名复用 → .btn{} */
 @teacss;                                     /* 占位符 → 生成的工具类 */
 ```
 
-**app 层不可加 rule** —— 规则 / 变体 / preset 选项是 preset 作者的事(JS);app 只写 CSS(数据层)。`defineConfig` / `createGenerator` 保留给 preset 包内部与编程式使用。
+几条要点:
+
+- **入口必须声明 `@preset`** —— 没有隐含默认 preset。缺 `@preset` 时不生成任何工具类,构建 / 加载期告警提示补上。`@teacss/config`(引擎层解析器)只认 preset 的**包名**、按项目 `node_modules` 解析,本身不依赖任何具体 preset(engine 不反向依赖 presets)。
+- **入口发现 = 约定 + 可覆盖**:按序找 `./index.css` → `./src/index.css` → root 下第一个含 `@teacss` 的 `.css`;`package.json` 的 `"teacss": { "entry": "…" }` 可覆盖。都没命中 → 空配置。
+- **指令职责**:`@preset` 选 preset(裸包名 / 相对路径,基准 = 入口目录)、`@source` 配扫描内容(`!` 前缀排除)、`@custom {}` 写主题(见下)、`@recipe` 定具名复用(→ shortcut)、`@teacss;` 是生成产物的占位符;原生 `@import` 保持 CSS 语义透传。
+- **app 层不可加 rule** —— 规则 / 变体 / preset 选项是 preset 作者的事(JS);app 只写 CSS(数据层)。`defineConfig` / `createGenerator` 保留给 preset 包内部与编程式使用。
 
 ## 主题(Theme)
 
@@ -353,7 +358,7 @@ shortcuts: [
 
 实现要点:
 
-- **智能建立在 TeaCSS core/preset 与 TeaCSS 配置之上**;配置命名空间用 `teacss`(`teacss.config` 文件、`teacss/*` 请求)。
+- **智能建立在 TeaCSS core/preset 与 TeaCSS 配置之上**:配置经 `@teacss/config` 从 CSS 入口(`index.css` 的 `@preset` / `@custom` …)解析,编辑器设置 / 请求命名空间用 `teacss`(`teacss/*`)。
 - **token 高亮**:用 LSP semantic tokens(`full`),把每个 token 按文法分解成 property、`:` 分隔、value(数值 vs 字符串)、`!` important、以及每个 `@cond`(整体作为一个 `decorator`)。高亮复用 core 的 `parseClassToken`,offset 始终对齐;只给 generator 确认过的 token 着色。
 - 补全能力消费 `@teacss/autocomplete`(suggestion 引擎)。
 
