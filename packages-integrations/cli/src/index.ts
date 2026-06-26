@@ -2,6 +2,7 @@ import { existsSync, promises as fs } from "node:fs";
 import process from "node:process";
 import type { ResolvedConfig, SourceCodeTransformerEnforce, UserConfig } from "@teacss/core";
 import { hash, SKIP_COMMENT_RE, toArray } from "@teacss/core";
+import transformerDirectives from "@teacss/directives";
 import { applyTransformers, createContext } from "@teacss/runtime";
 import { cyan, dim, green, yellow } from "colorette";
 import { consola } from "consola";
@@ -52,7 +53,9 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): 
 
 async function initializeConfig(options: CliOptions) {
   const { cwd = process.cwd(), config: configPath, preset } = options;
-  const ctx = createContext<UserConfig>(configPath);
+  // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
+  // `icon()`) is inlined in `.css` — not only the no-config fallback path.
+  const ctx = createContext<UserConfig>(configPath, { transformers: [transformerDirectives()] });
   const configSources = (await ctx.updateRoot(cwd)).sources.map(normalize);
 
   if (!configSources.length) {
@@ -63,7 +66,7 @@ async function initializeConfig(options: CliOptions) {
     if (preset && preset in defaultPresets) {
       await ctx.generator.setConfig({
         presets: [await defaultPresets[preset]()],
-        transformers: [(await import("@teacss/directives").then((m) => m.default))()],
+        transformers: [transformerDirectives()],
       });
     }
   }

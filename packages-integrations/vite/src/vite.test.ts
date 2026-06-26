@@ -32,6 +32,22 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   expect(css).toContain("background-color");
 });
 
+it("inlines @apply (incl. conditions) in .css via the directives transformer", async () => {
+  const plugins = teacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+
+  await main.configResolved({ command: "serve", root: root });
+
+  const res = await main.transform(".btn{ @apply p:4 m:2@hover; }", join(root, "x.css"));
+  expect(res?.code).toContain("padding:"); // unconditioned → inlined
+  expect(res?.code).toContain(".btn:hover{"); // @hover → host-scoped rule
+  expect(res?.code).not.toContain("@apply");
+
+  // Fast-bail: CSS without directives is left untouched (no transform result).
+  const plain = await main.transform(".y{ color: red; }", join(root, "y.css"));
+  expect(plain).toBeNull();
+});
+
 it("emits a build placeholder and replaces it in generateBundle", async () => {
   const plugins = teacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
