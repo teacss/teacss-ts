@@ -21,7 +21,7 @@ export function variants(options: PresetStandardOptions): Variant<Theme>[] {
     variantAtCondition(conditionOptions),
     ...variantPseudoClassesAndElements(),
     variantPseudoClassFunctions(),
-    ...variantTaggedPseudoClasses(options),
+    ...variantTaggedPseudoClasses(),
     variantPartClasses,
   ].flat();
 }

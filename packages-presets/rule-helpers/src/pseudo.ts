@@ -121,12 +121,6 @@ export const PseudoClassesAndElementsColonStr = Object.entries(PseudoClassesColo
 
 export interface PseudoVariantOptions {
   /**
-   * Generate tagged pseudo selector as `[group=""]` instead of `.group`
-   *
-   * @default false
-   */
-  attributifyPseudo?: boolean;
-  /**
    * Utils prefix
    */
   prefix?: string | string[];
@@ -334,10 +328,9 @@ export function createPseudoClassFunctions<T extends object = object>(utils: Pse
 }
 
 export function createTaggedPseudoClasses<T extends object = object>(options: PseudoVariantOptions, utils: PseudoVariantUtilities): VariantObject<T>[] {
-  const attributify = !!options?.attributifyPseudo;
   let firstPrefix = options?.prefix ?? "";
   firstPrefix = escapeSelector((Array.isArray(firstPrefix) ? firstPrefix : [firstPrefix]).filter(Boolean)[0] ?? "");
-  const tagWithPrefix = (tag: string, combinator: string) => createTaggedPseudoClassMatcher<T>(tag, attributify ? `[${firstPrefix}${tag}=""]` : `.${firstPrefix}${tag}`, combinator, utils);
+  const tagWithPrefix = (tag: string, combinator: string) => createTaggedPseudoClassMatcher<T>(tag, `.${firstPrefix}${tag}`, combinator, utils);
 
   return [tagWithPrefix("group", " "), tagWithPrefix("peer", "~"), tagWithPrefix("parent", ">"), tagWithPrefix("previous", "+")];
 }
