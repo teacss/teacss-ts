@@ -15,8 +15,12 @@ Re-capture the committed baseline with `bun run bench.mjs > RESULTS.md` (then ad
 
 ## What it measures
 
-- **Performance** — cold build (fresh engine instance + generate N utilities), median of 7, swept over N. Plus the one-time setup (config/theme parse) so you can read setup vs generation.
-- **Output size** — raw, minified, and gzipped bytes for the full validated utility set.
+Two corpora, same protocol:
+
+- **SIMPLE** — common utilities (spacing, sizing, color, display, flex, radius, opacity, z) — the bulk of real usage.
+- **EXTREME** — deep variant stacks (depth 2–6: `dark:lg:group-hover:focus-within:hover:before:…`), complex arbitrary values (`calc`, `clamp`, `repeat(…)`, `oklch`, multi-token shadows), and uncommon variants (arbitrary selectors `[&>li]:`, `supports-[…]`, `aria-*`, `data-[…]`, named group/peer `group-hover/card:`, `!important`, opacity modifiers, structural pseudo-classes).
+
+For each: **performance** — cold build (fresh engine + generate N utilities), median of 7, swept over N; and **output size** — raw / minified / gzipped bytes for the full validated set. Plus one-time setup (config/theme parse) so you can read setup vs generation.
 
 ## Fairness protocol
 
@@ -29,9 +33,15 @@ The hard part of a cross-tool benchmark is comparing like for like. The decision
 - **Validated pairs only.** Every `(tailwind, teacss)` pair is checked to emit a rule on *both* engines; unmatched guesses are dropped and counted. We only compare utilities both tools actually support.
 - **Cold, not warm.** Both engines cache within an instance, so repeating a build of the same set measures cache hits, not work. We report cold (fresh instance) builds.
 
+## What the EXTREME corpus reveals
+
+- **The perf gap collapses under complexity.** TeaCSS is ~2× slower than Tailwind on SIMPLE utilities, but ~1.0–1.1× (near parity) on deep stacks / arbitrary values — most of TeaCSS's relative cost is fixed per-utility overhead, not variant/selector parsing.
+- **TeaCSS's complex-combo output is much smaller** (~0.4× minified). This is *not* a small-N artifact — Tailwind's fixed overhead is negligible (~66 bytes for zero utilities). It's real per-variant machinery: every pseudo-element variant pulls `content` + an `@property --tw-content` block (`before:flex` alone is ~390 minified bytes), and deep stacks wrap in nested at-rules. TeaCSS's composable `--T-*` vars carry no per-utility `@property` boilerplate.
+
 ## Caveats — read before quoting a number
 
 - **Absolute ms are machine-specific.** The portable signal is the *ratio*. Re-run on your hardware.
+- **EXTREME drops more pairs** (~14%): uncommon variant syntaxes that one engine spells differently or doesn't support are pruned and counted — an honest signal of where the vocabularies diverge.
 - **Color values come from different ramps.** TeaCSS's `100…950` is a different curve than Tailwind's `50…950` (different oklch values, plus `150`/`850` half-steps). Color-utility bytes therefore reflect value strings, not only the engine.
 - **Vocabulary differs.** Some pairs map a short Tailwind class (`justify-start`) to a longer TeaCSS form (`justify-content:start`); size partly reflects each tool's vocabulary, not just codegen.
 - **Corpus is template-generated**, weighted toward spacing/sizing/color utilities (the bulk of real usage). It is not the full vocabulary of either tool.
