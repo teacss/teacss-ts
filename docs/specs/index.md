@@ -18,7 +18,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 **未落地(accepted,决策已定、待实现):**
 
 - **[v00.40](v00.40-css-config.md)** — CSS 入口配置 + 主题(`@source`/`@preset`/`@teacss` + `@custom {}`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;主题用入口里 `@custom {}` 块(原生 CSS 自定义属性)、只在入口生效,模式走 `@custom dark/light {}`,`modes`/`defaultMode` 退役;扩展性下沉到 preset/JS。〔P1,accepted,决策已定〕
-- **[v00.43](v00.43-unify-config.md)** — 配置解析统一到 CSS 入口:所有集成(LSP/cli/postcss/vite/astro)都从 `index.css` 解析配置,不再只 rsbuild;`@teacss/runtime` context 接 CSS 入口,`@teacss/config`(`teacss.config.ts` 加载)降为 fallback。补 v00.40 只覆盖 rsbuild 的缺口(删 config 后 LSP 退化)。〔P1,draft,决策待定〕
+- **[v00.43](v00.43-unify-config.md)** — 配置解析统一到 CSS 入口:**`@teacss/config` 成为唯一解析器**(从 `index.css` 解析配置、`teacss.config.ts` 降 fallback),解析原语(parseEntry/resolvePresets/customToTheme)下沉到 config 且去 css-tree;所有集成(LSP/cli/postcss、rsbuild)经 config 自动 entry-driven。补 v00.40 只覆盖 rsbuild 的缺口(删 config 后 LSP 退化)。〔P1,draft,决策 1 已定、2–3 待定〕
 
 实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
 
