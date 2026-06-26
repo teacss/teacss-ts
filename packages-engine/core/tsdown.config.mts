@@ -5,7 +5,7 @@ export default defineConfig({
     index: "src/index.ts",
   },
   deps: {
-    neverBundle: ["unconfig", "magic-string"],
+    neverBundle: ["magic-string"],
   },
   format: ["esm"],
   sourcemap: false,
