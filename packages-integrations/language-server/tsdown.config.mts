@@ -6,9 +6,8 @@ export default defineConfig({
     server: "src/server.ts",
   },
   format: ["esm"],
-  // `jiti` (via @teacss/config → unconfig) lazy-requires its own data files;
-  // keep it external so the standalone server resolves it from node_modules.
-  deps: { neverBundle: ["jiti"] },
+  // Application bundle: inline everything (config now resolves from the CSS
+  // entry — no unconfig/jiti, no css-tree, nothing with lazy-required data files).
   sourcemap: false,
   treeshake: true,
   exports: true,

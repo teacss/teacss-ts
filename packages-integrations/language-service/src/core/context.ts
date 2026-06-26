@@ -6,7 +6,6 @@ import type { TeacssPluginContext, UserConfig, UserConfigDefaults } from "@teacs
 import { createNanoEvents, isCssId, notNull } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { createContext } from "@teacss/runtime";
-import { sourcePluginFactory } from "unconfig/presets";
 import { isSubdir } from "../utils/position";
 
 /** Transport-agnostic logger so the context manager has no LSP dependency. */
@@ -167,24 +166,9 @@ export class ContextManager {
 
     if (!this.discoveredConfigs.has(dir)) this.log(`🛠 Resolving config for ${dir}`);
 
-    const context = createContext(
-      dir,
-      this.defaultConfig,
-      [
-        sourcePluginFactory({
-          files: ["vite.config", "svelte.config", "iles.config"],
-          targetModule: "@teacss/vite",
-          parameters: [{ command: "serve", mode: "development" }],
-        }),
-        sourcePluginFactory({
-          files: ["astro.config"],
-          targetModule: "@teacss/astro",
-        }),
-      ],
-      (result) => {
-        result.config.details = true;
-      },
-    );
+    const context = createContext(dir, this.defaultConfig, [], (result) => {
+      result.config.details = true;
+    });
 
     let sources: string[] = [];
     try {
