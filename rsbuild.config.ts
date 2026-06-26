@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { pluginSvgr } from "@rsbuild/plugin-svgr";
-import { pluginTeacss } from "./scripts/rsbuild-plugin-teacss.mjs";
+import { pluginTeacss } from "@teacss/rsbuild";
 
 const root = dirname(fileURLToPath(import.meta.url));
 
