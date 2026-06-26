@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { presetStandard } from "@teacss/preset-standard";
-import { generate, optimize } from "./index";
+import { generate, optimize, resolveMinify } from "./index";
 
 describe("@teacss/rsbuild generate", () => {
   it("extracts + generates the utilities used in inline content (no PostCSS)", async () => {
-    const { css, utilities } = await generate({
+    const { css, utilities, files } = await generate({
       config: { presets: [presetStandard()] },
       contents: [`<div class="p:4 bg-color:red-500 flex"></div>`],
     });
@@ -12,6 +12,7 @@ describe("@teacss/rsbuild generate", () => {
     expect(css).toContain(".p\\:4");
     expect(css).toContain(".bg-color\\:red-500");
     expect(css).toContain("--spacing"); // preflight theme var emitted alongside
+    expect(files).toEqual([]); // inline content scans no files
   });
 
   it("only emits utilities that appear in content", async () => {
@@ -31,8 +32,8 @@ describe("@teacss/rsbuild optimize", () => {
     expect(css).toContain("color:red");
   });
 
-  it("adds vendor prefixes per targets (the autoprefixing PostCSS never did)", async () => {
-    const { css } = await optimize(".a{user-select:none}", { targets: { safari: 11 << 16, chrome: 50 << 16 } });
+  it("adds vendor prefixes from a browserslist (the autoprefixing PostCSS never did)", async () => {
+    const { css } = await optimize(".a{user-select:none}", { browserslist: ["safari 11", "chrome 50"] });
     expect(css).toContain("-webkit-user-select");
   });
 
@@ -40,5 +41,20 @@ describe("@teacss/rsbuild optimize", () => {
     const { css, skipped } = await optimize(".ok{color:red}.bad{width:var(--a b)}", {});
     expect(css).toContain(".ok");
     expect(skipped).toBeGreaterThan(0);
+  });
+});
+
+describe("@teacss/rsbuild resolveMinify", () => {
+  it("defaults to minify in prod only", () => {
+    expect(resolveMinify(undefined, true)).toBe(true);
+    expect(resolveMinify(undefined, false)).toBe(false);
+  });
+  it("respects an explicit boolean", () => {
+    expect(resolveMinify(false, true)).toBe(false);
+    expect(resolveMinify(true, false)).toBe(false); // boolean true still gated on prod
+  });
+  it("respects the object form's css field", () => {
+    expect(resolveMinify({ css: false }, true)).toBe(false);
+    expect(resolveMinify({ css: "always" }, false)).toBe(true);
   });
 });
