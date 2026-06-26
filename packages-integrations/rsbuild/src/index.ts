@@ -105,10 +105,10 @@ export interface GenerateEntryCssOptions {
  * `@import`). Returns the final (unoptimized) CSS, the scanned files, and the
  * utility count. Optimization (lightningcss) is the caller's step.
  */
-export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number }> {
+export async function generateEntryCss(entryCss: string, options: GenerateEntryCssOptions): Promise<{ css: string; files: string[]; matched: number; unknown: string[] }> {
   const { generateEntry, spliceEntry } = await import("@teacss/directives");
-  const { layers, files, matched } = await generateEntry(entryCss, options);
-  return { css: spliceEntry(entryCss, layers), files, matched };
+  const { layers, files, matched, unknown } = await generateEntry(entryCss, options);
+  return { css: spliceEntry(entryCss, layers), files, matched, unknown };
 }
 
 /**
@@ -149,18 +149,23 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let replaced: string;
         let utilities: number;
         let files: string[];
+        let unknown: string[] = [];
 
         // Entry-CSS-driven (v00.40) when the entry carries config directives;
         // otherwise the legacy config-file path (teacss.config.ts).
         if (/@(?:preset|source|custom)\b/.test(code)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
-          ({ css: replaced, files, matched: utilities } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
+          ({ css: replaced, files, matched: utilities, unknown } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
         } else {
           const out = await generate(generateOptions);
           replaced = code.replace(/@teacss;?/g, out.css);
           utilities = out.utilities;
           files = out.files;
         }
+
+        // @custom vars whose prefix matched no namespace (or an illegal color step)
+        // were emitted to :root but not registered — surface them at build time.
+        if (unknown.length) api.logger.warn(`@teacss/rsbuild: ${unknown.length} @custom var(s) not registered (unknown namespace / illegal color step): ${unknown.join(", ")}`);
 
         // Watch the scanned content — editing any of it re-runs this transform.
         for (const file of files) addDependency(file);
