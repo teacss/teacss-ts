@@ -15,7 +15,11 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-当前没有未实现的 spec。新 spec 在这里登记;实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
+**未实现(draft):**
+
+- **[v00.40](v00.40-css-config.md)** — CSS 入口配置(`@theme`/`@source`),删 `teacss.config.ts`,app 层不可加 custom rule;扩展性下沉到 preset/JS。〔P1,分期实现,决策 6 待设计〕
+
+实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
