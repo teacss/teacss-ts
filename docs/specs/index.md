@@ -17,7 +17,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 **未落地(accepted,决策已定、待实现):**
 
-- **[v00.40](v00.40-css-config.md)** — CSS 入口配置 + 主题(`@source`/`@preset`/`@teacss` + `@tokens {}`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;主题用入口里 `@tokens {}` 块(原生 CSS 自定义属性)、只在入口生效,模式走 `@tokens dark/light {}`,`modes`/`defaultMode` 退役;扩展性下沉到 preset/JS。〔P1,accepted,决策已定〕
+- **[v00.40](v00.40-css-config.md)** — CSS 入口配置 + 主题(`@source`/`@preset`/`@teacss` + `@custom {}`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;主题用入口里 `@custom {}` 块(原生 CSS 自定义属性)、只在入口生效,模式走 `@custom dark/light {}`,`modes`/`defaultMode` 退役;扩展性下沉到 preset/JS。〔P1,accepted,决策已定〕
 
 实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
 
