@@ -39,6 +39,19 @@ describe("generateEntry (e2e)", () => {
     expect(matched).toBeGreaterThan(0); // preset injected → `flex` resolves
   });
 
+  test("@recipe → named class compiled, emitted on-demand when used", async () => {
+    const entry = `@preset "${PRESET}";\n@recipe btn { @apply inline-flex p:4 rounded:md; }\n@teacss;`;
+    const { layers } = await generateEntry(entry, { base: here, contents: [`<button class="btn">`] });
+    expect(layers).toContain(".btn"); // shortcut compiled to a same-named class
+    expect(layers).toContain("padding:"); // p:4 expanded inside it
+  });
+
+  test("@recipe not referenced in content → not emitted (on-demand)", async () => {
+    const entry = `@preset "${PRESET}";\n@recipe btn { @apply p:4; }\n@teacss;`;
+    const { layers } = await generateEntry(entry, { base: here, contents: ["flex"] });
+    expect(layers).not.toContain(".btn");
+  });
+
   test("unknown @custom var → reported, not registered", async () => {
     const { unknown } = await generateEntry(`@preset "${PRESET}"; @custom { --totally-random: 1 } @teacss;`, { base: here, contents: [] });
     expect(unknown).toEqual(["--totally-random"]);

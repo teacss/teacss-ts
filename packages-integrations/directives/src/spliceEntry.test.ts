@@ -6,11 +6,12 @@ describe("spliceEntry", () => {
     expect(spliceEntry(`@teacss;`, `.a{color:red}`)).toBe(`.a{color:red}`);
   });
 
-  test("@preset / @source / @custom are stripped", () => {
-    const out = spliceEntry(`@preset "@teacss/preset-standard";\n@source "./src/**";\n@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@teacss;`, `LAYERS`);
+  test("@preset / @source / @custom / @recipe are stripped", () => {
+    const out = spliceEntry(`@preset "@teacss/preset-standard";\n@source "./src/**";\n@custom { --c: #fff; }\n@custom dark { --c: #111; }\n@recipe btn { @apply p:4; }\n@teacss;`, `LAYERS`);
     expect(out).not.toContain("@preset");
     expect(out).not.toContain("@source");
     expect(out).not.toContain("@custom");
+    expect(out).not.toContain("@recipe");
     expect(out).toContain("LAYERS");
   });
 

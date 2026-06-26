@@ -42,6 +42,7 @@ export function spliceEntry(entryCss: string, layers: string): string {
       case "preset":
       case "source":
       case "custom":
+      case "recipe":
         edits.push({ start, end: consumeSemi(end), replacement: "" });
         break;
       case "teacss":
