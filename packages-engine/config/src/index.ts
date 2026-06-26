@@ -12,6 +12,7 @@ import { createConfigLoader as createLoader } from "unconfig";
 export * from "./customToTheme";
 export * from "./diagnoseCustom";
 export * from "./parseEntry";
+export * from "./resolveEntryConfig";
 export * from "./resolvePresets";
 export type { LoadConfigResult, LoadConfigSource };
 

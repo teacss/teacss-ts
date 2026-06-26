@@ -25,6 +25,7 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
+    "@teacss/preset-standard": "workspace:*",
     "colorette": "catalog:",
     "consola": "catalog:",
     "unconfig": "catalog:"
