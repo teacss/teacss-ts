@@ -45,6 +45,12 @@ function unquote(value: string): string {
   return value.trim().replace(/^(['"])([\s\S]*)\1$/, "$2");
 }
 
+/** The raw text inside an at-rule's `{ … }` block, or null when it has none. */
+function blockInner(css: string, atrule: Atrule): string | null {
+  const loc = atrule.block?.loc;
+  return loc ? css.slice(loc.start.offset + 1, loc.end.offset - 1) : null;
+}
+
 /**
  * Parse the TeaCSS entry directives out of an entry CSS file. Pure — no
  * resolution (no module import, no filesystem, no async). Native `@import` and
@@ -103,10 +109,9 @@ export function parseEntry(css: string): EntryConfig {
 
 /** Collect the `@apply` tokens inside a `@recipe {}` block, space-joined. */
 function parseRecipeTokens(css: string, atrule: Atrule): string {
-  const block = atrule.block;
-  if (!block?.loc) return "";
+  const inner = blockInner(css, atrule);
+  if (inner == null) return "";
 
-  const inner = css.slice(block.loc.start.offset + 1, block.loc.end.offset - 1);
   const tokens: string[] = [];
   try {
     const ast = parse(inner, { context: "stylesheet", parseAtrulePrelude: false, positions: true });
@@ -128,11 +133,10 @@ function parseRecipeTokens(css: string, atrule: Atrule): string {
  * css-tree treats the unknown at-rule's block.
  */
 function parseCustomBlock(css: string, atrule: Atrule): EntryCustomDecl[] {
-  const declarations: EntryCustomDecl[] = [];
-  const block = atrule.block;
-  if (!block?.loc) return declarations;
+  const inner = blockInner(css, atrule);
+  if (inner == null) return [];
 
-  const inner = css.slice(block.loc.start.offset + 1, block.loc.end.offset - 1);
+  const declarations: EntryCustomDecl[] = [];
   try {
     const declAst = parse(inner, { context: "declarationList", positions: true });
     walk(declAst, (node) => {

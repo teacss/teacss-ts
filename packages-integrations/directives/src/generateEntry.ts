@@ -1,4 +1,4 @@
-import { createGenerator } from "@teacss/core";
+import { createGenerator, type Preset } from "@teacss/core";
 import { customToTheme } from "./customToTheme";
 import { parseEntry } from "./parseEntry";
 import { resolvePresets } from "./resolvePresets";
@@ -33,6 +33,19 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
 }
 
 /**
+ * Resolve the entry's presets: explicit `@preset` wins; else an optional
+ * `defaultPreset` specifier; else the built-in implicit default (preset-standard,
+ * a declared dependency — imported lazily so consumers that only touch other
+ * exports, e.g. diagnoseCustom, don't load the whole preset).
+ */
+async function resolveEntryPresets(specifiers: string[], defaultPreset: string | undefined, base: string): Promise<Preset[]> {
+  if (specifiers.length) return resolvePresets(specifiers, base);
+  if (defaultPreset) return resolvePresets([defaultPreset], base);
+  const { presetStandard } = await import("@teacss/preset-standard");
+  return [presetStandard()];
+}
+
+/**
  * Drive generation from a CSS entry: parse its directives, resolve `@preset`
  * (implicit default when none), register `@custom` into the theme, scan
  * `@source` content, and generate. Returns the generated layers (the theme
@@ -45,11 +58,7 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
   const { base, readSources, contents, defaultPreset } = options;
   const entry = parseEntry(entryCss);
 
-  // Explicit @preset wins; else an optional defaultPreset specifier; else the
-  // built-in implicit default (preset-standard, a declared dependency —
-  // imported lazily so consumers that only touch other exports, e.g.
-  // diagnoseCustom, don't eagerly load the whole preset).
-  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : defaultPreset ? await resolvePresets([defaultPreset], base) : [(await import("@teacss/preset-standard")).presetStandard()];
+  const presets = await resolveEntryPresets(entry.presets, defaultPreset, base);
 
   // Discover the theme's scale namespaces from the resolved presets, map @custom
   // into a theme patch, then re-create the generator with it deep-merged.
