@@ -3,7 +3,9 @@ import { cssIdRE } from "@teacss/core";
 import { transformDirectives } from "./transform";
 import type { TransformerDirectivesOptions } from "./types";
 
+export * from "./customToTheme";
 export * from "./parseEntry";
+export * from "./resolvePresets";
 export * from "./types";
 
 export default function transformerDirectives(options: TransformerDirectivesOptions = {}): SourceCodeTransformer {
