@@ -15,12 +15,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-**未落地(accepted,决策已定、待实现):**
-
-- **[v00.40](v00.40-css-config.md)** — CSS 入口配置 + 主题(`@source`/`@preset`/`@teacss` + `@custom {}`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;主题用入口里 `@custom {}` 块(原生 CSS 自定义属性)、只在入口生效,模式走 `@custom dark/light {}`,`modes`/`defaultMode` 退役;扩展性下沉到 preset/JS。〔P1,accepted,决策已定〕
-- **[v00.43](v00.43-unify-config.md)** — 配置解析统一到 CSS 入口:**`@teacss/config` 成为唯一解析器、只读 CSS 入口**(`teacss.config.ts` 彻底取消、无 fallback、去 unconfig/jiti),解析原语(parseEntry/resolvePresets/customToTheme)下沉到 config 且去 css-tree;所有集成(LSP/cli/postcss、rsbuild)经 config 自动 entry-driven;入口发现按 `index.css`→`src/index.css`→扫描,可 package.json 覆盖。补 v00.40 只覆盖 rsbuild 的缺口(删 config 后 LSP 退化)。〔P1,accepted,决策已定〕
-
-实现并验证通过后关闭、把现状并入提案、删除契约文档(git 历史保留原文)。
+> 当前无未落地契约。实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
@@ -34,3 +29,5 @@ The record of what the current version **already implements** lives in [`docs/pr
 - **撤回** — 裸 `@grid`(`@supports (display: grid)` 简写):只是更短、要背、与 `grid` 工具类同名易误读;改用函数式 `@supports(...)`。
 - **v00.34** — conditions 对照 Tailwind 补齐:`@!` 否定 at-rule(`not-forced-colors`/`not-supports-*` 等价)、`@user-valid/-invalid`、`@inverted-colors/@noscript/@pointer-none/@any-pointer-*`、`@group-aria-*`/`@peer-aria-*`。
 - **v00.42** — 删除结构化 Recipes(`defineRecipe`):属 app 层 JS 配置、未完工、组件变体本属组件层;变体需求下沉到 cva 风格组件层,保留 Shortcuts。释放 `@recipe` 名给 v00.40 的 compile-to-class 复用指令。
+- **v00.40** — CSS 入口配置 + 主题(`@source`/`@preset`/`@teacss` + `@custom {}`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;主题用入口 `@custom {}` 块(原生 CSS 自定义属性)、模式走 `@custom dark/light {}`,`modes`/`defaultMode` 退役;扩展性下沉到 preset/JS。
+- **v00.43** — 配置解析统一到 CSS 入口:`@teacss/config` 成为唯一解析器、只读 CSS 入口(`teacss.config.ts` 彻底取消、无 fallback、去 unconfig/jiti),解析原语(parseEntry/resolvePresets/customToTheme)下沉到 config 且去 css-tree;所有集成经 config 自动 entry-driven;入口发现 `index.css`→`src/index.css`→扫描,可 package.json 覆盖。后续修订:取消隐含默认 preset,入口必须显式声明 `@preset`(engine 层 config 不依赖任何 preset)。
