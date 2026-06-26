@@ -1,7 +1,5 @@
+import { customToTheme, parseEntry, resolvePresets } from "@teacss/config";
 import { createGenerator, type Preset } from "@teacss/core";
-import { customToTheme } from "./customToTheme";
-import { parseEntry } from "./parseEntry";
-import { resolvePresets } from "./resolvePresets";
 
 export interface GenerateEntryOptions {
   /** Entry file directory — base for `@preset` relative specifiers and `@source` globs. */

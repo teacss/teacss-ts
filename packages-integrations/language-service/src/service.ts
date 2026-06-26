@@ -1,8 +1,8 @@
 import type { TeacssAutocomplete } from "@teacss/autocomplete";
 import { createAutocomplete } from "@teacss/autocomplete";
+import { diagnoseCustom } from "@teacss/config";
 import type { SuggestResult, TeacssGenerator, TeacssPluginContext, UserConfig } from "@teacss/core";
 import { INCLUDE_COMMENT_IDE, isCssId } from "@teacss/core";
-import { diagnoseCustom } from "@teacss/directives/diagnose";
 import type { TextDocument } from "vscode-languageserver-textdocument";
 import type { ColorInformation, ColorPresentation, CompletionItem, CompletionList, Diagnostic, Hover, Location, Position, SemanticTokens, SemanticTokensLegend } from "vscode-languageserver-types";
 import { CompletionItemKind, DiagnosticSeverity } from "vscode-languageserver-types";
