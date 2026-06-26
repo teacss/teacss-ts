@@ -1,8 +1,8 @@
 import type { Preflight } from "@teacss/core";
 import { entriesToCss, toArray } from "@teacss/core";
-import { resolveDarkSelectors } from "../conditions/media";
+import { modeSelector } from "../conditions/media";
 import { camelToKebab } from "../helpers/camelToKebab";
-import type { PresetStandardOptions, Theme } from "../types";
+import type { ModeSelectors, PresetStandardOptions, Theme } from "../types";
 
 /** Flatten a color palette to `--color-<name>-<step>` entries. */
 function paletteToEntries(colors: NonNullable<Theme["colors"]>): Record<string, string> {
@@ -70,7 +70,7 @@ function createPreflightBase(theme: Theme): NonNullable<Theme["preflightBase"]> 
  * mode itself is skipped (it is already the base). OS preference uses `@os-dark` /
  * `@os-light` on utilities, not here.
  */
-function createModeCSS(theme: Theme, selectors: { light: string; dark: string }): string {
+function createModeCSS(theme: Theme, selectors?: ModeSelectors): string {
   if (!theme.modes) return "";
   const defaultMode = theme.defaultMode ?? "light";
 
@@ -79,8 +79,7 @@ function createModeCSS(theme: Theme, selectors: { light: string; dark: string })
     if (mode === defaultMode || !def?.colors) continue;
     const body = entriesToCss(Object.entries(paletteToEntries(def.colors)));
     if (!body) continue;
-    const selector = mode === "dark" ? selectors.dark : mode === "light" ? selectors.light : `.${mode}`;
-    blocks.push(`:where(${selector}){${body}}`);
+    blocks.push(`:where(${modeSelector(mode, selectors)}){${body}}`);
   }
   return blocks.join("");
 }
@@ -104,7 +103,7 @@ export function preflightTheme(options: PresetStandardOptions): Preflight<Theme>
       const applyPrefix = (input: string) => (options.variablePrefix && options.variablePrefix !== "T-" ? input.replace(/--T-/g, `--${options.variablePrefix}`) : input);
 
       // Mode overrides (#16) are independent of on-demand filtering of the base.
-      const modeCSS = applyPrefix(createModeCSS(theme, resolveDarkSelectors(options.dark)));
+      const modeCSS = applyPrefix(createModeCSS(theme, options.modeSelectors));
 
       if (entries.length > 0) {
         const css = applyPrefix(entriesToCss(entries));

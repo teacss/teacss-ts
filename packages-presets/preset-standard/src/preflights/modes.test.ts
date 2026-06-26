@@ -28,10 +28,18 @@ describe("modes (#16)", () => {
   });
 
   test("custom dark selector retargets the mode override", async () => {
-    const css = await preflightCss(undefined, { dark: { dark: "[data-theme=dark]" } });
+    const css = await preflightCss(undefined, { modeSelectors: { dark: "[data-theme=dark]" } });
     expect(css).toContain(":where([data-theme=dark])");
     expect(css).toContain("--color-slate-950:oklch(0.949 0.003 264.572)");
     expect(css).not.toContain(":where(.dark)");
+  });
+
+  test("arbitrary mode names generalize: a `spring` mode → :where(.spring)", async () => {
+    const css = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } });
+    expect(css).toContain(":where(.spring){--color-slate-500:#0f0");
+    // ...and its own selector can be overridden too
+    const css2 = await preflightCss({ modes: { spring: { colors: { slate: { "500": "#0f0" } } } } }, { modeSelectors: { spring: "[data-season=spring]" } });
+    expect(css2).toContain(":where([data-season=spring])");
   });
 
   test("default mode is not duplicated as a mode override", async () => {
