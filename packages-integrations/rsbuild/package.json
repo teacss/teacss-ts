@@ -26,6 +26,7 @@
   "dependencies": {
     "@teacss/config": "workspace:*",
     "@teacss/core": "workspace:*",
+    "@teacss/directives": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "lightningcss": "catalog:",
     "tinyglobby": "catalog:"
