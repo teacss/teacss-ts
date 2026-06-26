@@ -21,6 +21,13 @@ export interface EntryCustomBlock {
   declarations: EntryCustomDecl[];
 }
 
+export interface EntryRecipe {
+  /** Class name from the prelude (`@recipe btn` → `btn`), compiled to `.btn`. */
+  name: string;
+  /** The `@apply` tokens inside the block, space-joined (`@apply p:4 bg:red` → `p:4 bg:red`). */
+  tokens: string;
+}
+
 export interface EntryConfig {
   /** `@preset "<spec>"` specifiers, in source order. */
   presets: string[];
@@ -28,6 +35,8 @@ export interface EntryConfig {
   sources: EntrySource[];
   /** `@custom {}` / `@custom <mode> {}` blocks, in source order. */
   custom: EntryCustomBlock[];
+  /** `@recipe <name> { @apply … }` named-reuse blocks, in source order. */
+  recipes: EntryRecipe[];
   /** Whether a `@teacss;` placeholder is present. */
   hasTeacss: boolean;
 }
@@ -47,13 +56,14 @@ export function parseEntry(css: string): EntryConfig {
   const presets: string[] = [];
   const sources: EntrySource[] = [];
   const custom: EntryCustomBlock[] = [];
+  const recipes: EntryRecipe[] = [];
   let hasTeacss = false;
 
   let ast: CssNode;
   try {
     ast = parse(css, { parseAtrulePrelude: false, positions: true });
   } catch {
-    return { presets, sources, custom, hasTeacss };
+    return { presets, sources, custom, recipes, hasTeacss };
   }
 
   walk(ast, (node) => {
@@ -81,10 +91,35 @@ export function parseEntry(css: string): EntryConfig {
         custom.push({ mode: prelude || undefined, declarations: parseCustomBlock(css, atrule) });
         break;
       }
+      case "recipe": {
+        if (prelude) recipes.push({ name: prelude, tokens: parseRecipeTokens(css, atrule) });
+        break;
+      }
     }
   });
 
-  return { presets, sources, custom, hasTeacss };
+  return { presets, sources, custom, recipes, hasTeacss };
+}
+
+/** Collect the `@apply` tokens inside a `@recipe {}` block, space-joined. */
+function parseRecipeTokens(css: string, atrule: Atrule): string {
+  const block = atrule.block;
+  if (!block?.loc) return "";
+
+  const inner = css.slice(block.loc.start.offset + 1, block.loc.end.offset - 1);
+  const tokens: string[] = [];
+  try {
+    const ast = parse(inner, { context: "stylesheet", parseAtrulePrelude: false, positions: true });
+    walk(ast, (node) => {
+      if (node.type === "Atrule" && node.name === "apply" && node.prelude?.type === "Raw") {
+        const value = unquote(node.prelude.value.trim());
+        if (value) tokens.push(value);
+      }
+    });
+  } catch {
+    // Malformed block — surface nothing rather than throwing.
+  }
+  return tokens.join(" ").trim();
 }
 
 /**

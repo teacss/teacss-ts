@@ -78,10 +78,31 @@ describe("parseEntry — @teacss", () => {
 describe("parseEntry — ignores non-TeaCSS CSS", () => {
   test("native @import and plain rules are ignored", () => {
     const out = parseEntry(`@import "./reset.css";\n.foo { color: red }\n@media (min-width: 600px) { .bar { display: flex } }`);
-    expect(out).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(out).toEqual({ presets: [], sources: [], custom: [], recipes: [], hasTeacss: false });
   });
   test("garbage input → empty result, no throw", () => {
-    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], hasTeacss: false });
+    expect(parseEntry(`@@@ not css {{{`)).toEqual({ presets: [], sources: [], custom: [], recipes: [], hasTeacss: false });
+  });
+});
+
+describe("parseEntry — @recipe", () => {
+  test("name + @apply tokens", () => {
+    const out = parseEntry(`@recipe btn { @apply inline-flex p:4 rounded:md; }`);
+    expect(out.recipes).toEqual([{ name: "btn", tokens: "inline-flex p:4 rounded:md" }]);
+  });
+  test("multiple @apply in one block are joined", () => {
+    const out = parseEntry(`@recipe btn { @apply p:4; @apply bg-color:red-500; }`);
+    expect(out.recipes).toEqual([{ name: "btn", tokens: "p:4 bg-color:red-500" }]);
+  });
+  test("multiple recipes, in source order", () => {
+    const out = parseEntry(`@recipe a { @apply p:4; }\n@recipe b { @apply m:2; }`);
+    expect(out.recipes).toEqual([
+      { name: "a", tokens: "p:4" },
+      { name: "b", tokens: "m:2" },
+    ]);
+  });
+  test("empty / no-@apply block → empty tokens", () => {
+    expect(parseEntry(`@recipe x {}`).recipes).toEqual([{ name: "x", tokens: "" }]);
   });
 });
 
