@@ -795,10 +795,6 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async stringifyShortcuts(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta: RuleMeta = { layer: this.config.shortcutsLayer }): Promise<StringifiedUtil<Theme>[] | undefined> {
-    return this.stringifyExpandedUtilities(parent, context, expanded, meta, "shortcut");
-  }
-
-  async stringifyExpandedUtilities(parent: VariantMatchedResult<Theme>, context: RuleContext<Theme>, expanded: (string | ExpansionInlineValue)[], meta: RuleMeta, label: "shortcut", outputSelector?: string): Promise<StringifiedUtil<Theme>[] | undefined> {
     const layerMap = new BetterMap<string | undefined, TwoKeyMap<string, string | undefined, [[CSSEntries, boolean, number][], number]>>();
 
     const parsed = (
@@ -810,7 +806,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
             : // inline CSS value from an expansion
               [[Number.POSITIVE_INFINITY, "{inline}", normalizeCSSEntries(i.value), undefined, i.handles] as ParsedUtil];
 
-          if (!result && this.config.warn) warnOnce(`unmatched utility "${i}" in ${label} "${parent[1]}"`);
+          if (!result && this.config.warn) warnOnce(`unmatched utility "${i}" in shortcut "${parent[1]}"`);
           return result || [];
         }),
       )
@@ -829,7 +825,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       const isNoMerge = Object.fromEntries(item[2])[symbols.shortcutsNoMerge];
       const variants = [...item[4], ...(!isNoMerge ? parentVariants : [])];
-      for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw, outputSelector)) {
+      for (const { selector, entries, parent, sort, noMerge, layer } of this.applyVariants(item, variants, raw)) {
         // find existing layer and merge
         const selectorMap = layerMap.getFallback(layer ?? meta.layer, new TwoKeyMap());
         // find existing selector/mediaQuery pair and merge
