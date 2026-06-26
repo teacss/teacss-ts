@@ -388,6 +388,6 @@ shortcuts: [
 
 **语言 / 复用层待定**:
 
-- **`@apply` / CSS 文件内用法** —— 在 `.css` 或 CSS-in-JS 里组合 token。
+- **`@apply` / CSS 文件内用法** —— 在 `.css` 里组合 token(就地内联),见 [`docs/specs/v00.44-apply-in-css.md`](specs/v00.44-apply-in-css.md);CSS-in-JS 暂列非目标。
 
 > 性能优化暂不在列:目前没有性能预算或测量基线,无基线就提性能工作为时过早。若确实感到慢(大项目、watch 模式、编辑器延迟),应另起一个 measurement-first 的提案。

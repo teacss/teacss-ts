@@ -15,7 +15,11 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-> 当前无未落地契约。实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
+**未落地(draft / accepted,待实现):**
+
+- **[v00.44](v00.44-apply-in-css.md)** — `@apply` 任意 `.css` 文件内组合 token:把已有但未接线的 `@teacss/directives` `transformDirectives`(css-tree,完整有测试)接进旗舰 rsbuild / vite 路径,作为 `@apply`/`@screen`/`theme()`/`icon()` 的唯一权威引擎;`@teacss/postcss` 收为适配器 + 一致性测试;CSS-in-JS 暂不做。区别于 `@recipe { @apply }`(编译成 class)。〔P2,draft〕
+
+实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
