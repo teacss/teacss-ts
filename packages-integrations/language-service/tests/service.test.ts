@@ -2,6 +2,7 @@ import { afterEach, expect, it } from "bun:test";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
+import { DiagnosticSeverity } from "vscode-languageserver-types";
 import { defaultSettings, TeacssLanguageService } from "../src/index";
 
 function noop() {}
@@ -32,6 +33,11 @@ async function createWorkspace(settings = defaultSettings) {
 function makeDoc(root: string, code: string) {
   const uri = `file://${path.join(root, "src", "App.tsx")}`;
   return TextDocument.create(uri, "typescriptreact", 1, code);
+}
+
+function makeCssDoc(root: string, code: string) {
+  const uri = `file://${path.join(root, "index.css")}`;
+  return TextDocument.create(uri, "css", 1, code);
 }
 
 it("matches TeaCSS tokens in a document", async () => {
@@ -95,4 +101,23 @@ it("suggests completions for a partial token", async () => {
   expect(result).not.toBeNull();
   expect(Array.isArray(result?.items)).toBe(true);
   expect(result?.items.length).toBeGreaterThan(0);
+});
+
+it("flags an unregistered @custom var in a CSS entry", async () => {
+  const { root, service } = await createWorkspace();
+  const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #7c3aed;\n  --totally-random: 1;\n}\n@teacss;\n");
+
+  const diags = await service.getDiagnostics(doc);
+  expect(diags).toHaveLength(1);
+  expect(diags[0].severity).toBe(DiagnosticSeverity.Warning);
+  expect(diags[0].message).toContain("--totally-random");
+  // range points at the property name
+  const { start, end } = diags[0].range;
+  expect(doc.getText().slice(doc.offsetAt(start), doc.offsetAt(end))).toBe("--totally-random");
+});
+
+it("no diagnostics for valid @custom, or for a non-CSS document", async () => {
+  const { root, service } = await createWorkspace();
+  expect(await service.getDiagnostics(makeCssDoc(root, "@custom { --color-brand-500: #fff; }\n"))).toEqual([]);
+  expect(await service.getDiagnostics(makeDoc(root, '<div class="p:4" />\n'))).toEqual([]);
 });

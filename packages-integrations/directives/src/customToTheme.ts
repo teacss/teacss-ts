@@ -20,7 +20,7 @@ function kebab(s: string): string {
   return s.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
 }
 
-interface Namespace {
+export interface Namespace {
   /** Var-name prefix, e.g. `color`, `font-family`, `spacing`. */
   prefix: string;
   /** Theme object key, e.g. `colors`, `fontFamily`, `spacing`. */
@@ -30,8 +30,30 @@ interface Namespace {
 }
 
 /** Build the var-prefix → theme-key table, longest prefix first (so `inset-shadow` beats `shadow`). */
-function buildNamespaces(themeKeys: string[]): Namespace[] {
+export function buildNamespaces(themeKeys: string[]): Namespace[] {
   return themeKeys.map((key) => ({ key, prefix: key === "colors" ? "color" : kebab(key), twoLevel: key === "colors" })).sort((a, b) => b.prefix.length - a.prefix.length);
+}
+
+export type CustomClassification = { ok: true; nsKey: string; twoLevel: boolean; rest: string; colorName?: string; step?: string } | { ok: false; reason: "unknown-prefix" | "illegal-color-step" };
+
+/**
+ * Classify a `@custom` var name (without the leading `--`) against the namespace
+ * table: which theme key it registers into, or why it can't. Shared by the
+ * theme-patch builder and the LSP/build diagnostics so they never drift.
+ */
+export function classifyCustomVar(name: string, namespaces: Namespace[]): CustomClassification {
+  const ns = namespaces.find((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
+  if (!ns) return { ok: false, reason: "unknown-prefix" };
+
+  const rest = name === ns.prefix ? "" : name.slice(ns.prefix.length + 1);
+  if (ns.twoLevel) {
+    const dash = rest.lastIndexOf("-");
+    const colorName = dash > 0 ? rest.slice(0, dash) : "";
+    const step = dash > 0 ? rest.slice(dash + 1) : "";
+    if (!colorName || !COLOR_STEPS.has(step)) return { ok: false, reason: "illegal-color-step" };
+    return { ok: true, nsKey: ns.key, twoLevel: true, rest, colorName, step };
+  }
+  return { ok: true, nsKey: ns.key, twoLevel: false, rest };
 }
 
 /**
@@ -50,25 +72,13 @@ export function customToTheme(blocks: EntryCustomBlock[], themeKeys: string[]): 
 
     for (const { property, value } of block.declarations) {
       const name = property.startsWith("--") ? property.slice(2) : property;
-      const ns = namespaces.find((n) => name === n.prefix || name.startsWith(`${n.prefix}-`));
-      if (!ns) {
+      const c = classifyCustomVar(name, namespaces);
+      if (!c.ok) {
         unknown.push(property);
         continue;
       }
-      const rest = name === ns.prefix ? "" : name.slice(ns.prefix.length + 1);
-
-      if (ns.twoLevel) {
-        const dash = rest.lastIndexOf("-");
-        const colorName = dash > 0 ? rest.slice(0, dash) : "";
-        const step = dash > 0 ? rest.slice(dash + 1) : "";
-        if (!colorName || !COLOR_STEPS.has(step)) {
-          unknown.push(property);
-          continue;
-        }
-        ((target[ns.key] ??= {})[colorName] ??= {})[step] = value;
-      } else {
-        (target[ns.key] ??= {})[rest || "DEFAULT"] = value;
-      }
+      if (c.twoLevel) ((target[c.nsKey] ??= {})[c.colorName!] ??= {})[c.step!] = value;
+      else (target[c.nsKey] ??= {})[c.rest || "DEFAULT"] = value;
     }
   }
 
