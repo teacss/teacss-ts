@@ -6,8 +6,8 @@ import { createRecoveryConfigLoader, loadConfig } from "./index";
 const dirs: string[] = [];
 
 function tempDir() {
-  // Inside the repo tree so the entry's implicit default preset-standard resolves
-  // via the hoisted node_modules (an os tmpdir has no @teacss packages).
+  // Inside the repo tree so the entry's `@preset "@teacss/preset-standard"`
+  // resolves via the hoisted node_modules (an os tmpdir has no @teacss packages).
   const base = join(import.meta.dir, ".tmp");
   mkdirSync(base, { recursive: true });
   const dir = mkdtempSync(join(base, "config-"));
@@ -21,8 +21,8 @@ afterEach(() => {
 
 it("resolves config from the index.css entry and merges defaults", async () => {
   const dir = tempDir();
-  // No @preset → implicit default preset-standard; @custom registers a palette step.
-  writeFileSync(join(dir, "index.css"), "@custom { --color-brand-500: #abcabc }\n@teacss;\n");
+  // @preset provides the theme namespaces; @custom registers a palette step.
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const result = await loadConfig(dir, dir, [], { details: true } as any);
   const config = result.config as any;
@@ -46,7 +46,7 @@ it("discovers src/index.css too; no entry → empty config", async () => {
 
 it("recovery loader returns the last good config when resolution throws", async () => {
   const dir = tempDir();
-  writeFileSync(join(dir, "index.css"), "@custom { --color-brand-500: #abcabc }\n@teacss;\n");
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc }\n@teacss;\n');
 
   const load = createRecoveryConfigLoader();
   const good = await load(dir, dir);

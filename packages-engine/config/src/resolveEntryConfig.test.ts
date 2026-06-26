@@ -35,10 +35,11 @@ describe("resolveEntryConfig", () => {
     expect(css).toContain("var(--color-brand-500)");
   });
 
-  test("no @preset → implicit default preset-standard", async () => {
+  test("no @preset → no implicit default; resolves to zero presets", async () => {
     const { config } = await resolveEntryConfig("@teacss;", here);
+    expect(config.presets?.length ?? 0).toBe(0);
     const { createGenerator } = await import("@teacss/core");
     const gen = await createGenerator(config);
-    expect((await gen.generate("flex", { preflights: false })).matched.size).toBeGreaterThan(0);
+    expect((await gen.generate("flex", { preflights: false })).matched.size).toBe(0);
   });
 });

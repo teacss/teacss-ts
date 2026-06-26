@@ -58,12 +58,14 @@
 app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 
 ```css
-@preset "@teacss/preset-standard";       /* 选 preset(缺省隐含) */
+@preset "@teacss/preset-standard";       /* 选 preset(必须显式声明,无隐含默认) */
 @source "./src/**/*.{ts,tsx}";           /* 扫描内容(! 前缀排除) */
 @custom { --color-brand-500: #7c3aed; }  /* 主题,见下 */
 @recipe btn { @apply p:4 rounded:md; }   /* 具名复用 → .btn{} */
 @teacss;                                  /* 占位符 → 生成的工具类 */
 ```
+
+入口**必须**声明至少一个 `@preset` —— 没有隐含默认。缺 `@preset` 时不生成任何工具类,构建/加载期会告警提示补上(`@teacss/config` 是引擎层,不依赖任何具体 preset)。
 
 **app 不可加 rule** —— 规则 / 变体是 preset 作者的事(JS)。
 

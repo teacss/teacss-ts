@@ -64,7 +64,7 @@ maybe(
     const tmpBase = join(dirname(fileURLToPath(import.meta.url)), ".tmp");
     mkdirSync(tmpBase, { recursive: true });
     const dir = mkdtempSync(join(tmpBase, "server-"));
-    writeFileSync(join(dir, "index.css"), "@teacss;\n"); // CSS entry; implicit default preset-standard
+    writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
     const file = join(dir, "index.html");
     const code = '<div class="p:4 bg-color:red-500"></div>\n';
     writeFileSync(file, code);

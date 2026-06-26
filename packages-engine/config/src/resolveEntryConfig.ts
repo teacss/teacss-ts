@@ -1,24 +1,7 @@
-import { createGenerator, type Preset, type UserConfig } from "@teacss/core";
+import { createGenerator, type UserConfig } from "@teacss/core";
 import { customToTheme } from "./customToTheme";
 import { parseEntry } from "./parseEntry";
 import { resolvePresets } from "./resolvePresets";
-
-/** The implicit default preset's package name — resolved from the project, not a code dependency. */
-const DEFAULT_PRESET = "@teacss/preset-standard";
-
-/**
- * Resolve the implicit default preset (preset-standard) from the project's
- * node_modules. config doesn't *depend* on preset-standard — it only knows the
- * name and resolves whatever the project installed; degrades to no preset if it
- * isn't there (zero-config with nothing installed → empty, not a crash).
- */
-async function resolveDefaultPreset(base: string): Promise<Preset[]> {
-  try {
-    return await resolvePresets([DEFAULT_PRESET], base);
-  } catch {
-    return [];
-  }
-}
 
 export interface ResolveEntryResult {
   /** UserConfig assembled from the entry — feed straight to `createGenerator`. */
@@ -36,15 +19,16 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
 
 /**
  * Resolve a CSS entry into a `UserConfig` — the single source every integration
- * uses. `@preset` → presets (implicit default preset-standard when none, imported
- * lazily); `@source` → `content.filesystem` (`!`-prefixed = exclude); `@custom` →
- * a theme patch; `@recipe` → shortcuts. Pure config, no generation. `base` is the
- * entry file's directory (for `@preset` relative specifiers).
+ * uses. `@preset` → presets (no implicit default — an entry with no `@preset`
+ * gets no presets, and the caller warns); `@source` → `content.filesystem`
+ * (`!`-prefixed = exclude); `@custom` → a theme patch; `@recipe` → shortcuts.
+ * Pure config, no generation. `base` is the entry file's directory (for `@preset`
+ * relative specifiers).
  */
 export async function resolveEntryConfig(entryCss: string, base: string): Promise<ResolveEntryResult> {
   const entry = parseEntry(entryCss);
 
-  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : await resolveDefaultPreset(base);
+  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : [];
 
   // Discover the theme's scale namespaces from the resolved presets, then map
   // @custom into a theme patch (deep-merged by the generator).
