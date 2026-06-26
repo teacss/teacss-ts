@@ -43,18 +43,25 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   test?: RegExp;
 }
 
+/** Read the text of every file matched by `globs` (missing/unreadable → ""). */
+async function readContent(cwd: string, globs: string[], ignore: string[]): Promise<string[]> {
+  const { glob } = await import("tinyglobby");
+  const files = await glob(globs, { cwd, absolute: true, ignore });
+  return Promise.all(files.map((file) => readFile(file, "utf8").catch(() => "")));
+}
+
 /**
  * Scan content (or use inline `contents`) and generate the utilities used,
  * returning the raw layered CSS (preflight vars + utilities). No optimization.
  */
 export async function generate(options: TeacssGenerateOptions = {}): Promise<{ css: string; utilities: number }> {
   const { cwd = process.cwd(), configPath, config, contents, ignore = DEFAULT_IGNORE } = options;
-  const [{ createRecoveryConfigLoader }, { createGenerator }, { defaultFilesystemGlobs }, { glob }] = await Promise.all([import("@teacss/config"), import("@teacss/core"), import("@teacss/runtime"), import("tinyglobby")]);
+  const [{ createRecoveryConfigLoader }, { createGenerator }, { defaultFilesystemGlobs }] = await Promise.all([import("@teacss/config"), import("@teacss/core"), import("@teacss/runtime")]);
 
   const resolved = config ?? (await createRecoveryConfigLoader()(cwd, configPath)).config;
   const generator = await createGenerator(resolved);
 
-  const sources = contents ?? (await Promise.all((await glob(generator.config.content?.filesystem ?? defaultFilesystemGlobs, { cwd, absolute: true, ignore })).map((file) => readFile(file, "utf8").catch(() => ""))));
+  const sources = contents ?? (await readContent(cwd, generator.config.content?.filesystem ?? defaultFilesystemGlobs, ignore));
 
   const classes = new Set<string>();
   for (const src of sources) {
