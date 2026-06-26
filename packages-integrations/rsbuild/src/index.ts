@@ -76,11 +76,8 @@ async function readContent(cwd: string, globs: string[], ignore: string[]): Prom
  * the match count, and the absolute paths scanned (for watch registration).
  */
 export async function generate(options: TeacssGenerateOptions = {}): Promise<{ css: string; utilities: number; files: string[] }> {
-  const { cwd = process.cwd(), configPath, config, contents, ignore = DEFAULT_IGNORE } = options;
-  const [{ createRecoveryConfigLoader }, { createGenerator }, { defaultFilesystemGlobs }] = await Promise.all([import("@teacss/config"), import("@teacss/core"), import("@teacss/runtime")]);
-
-  const resolved = config ?? (await createRecoveryConfigLoader()(cwd, configPath)).config;
-  const generator = await createGenerator(resolved);
+  const { cwd = process.cwd(), contents, ignore = DEFAULT_IGNORE } = options;
+  const [{ defaultFilesystemGlobs }, generator] = await Promise.all([import("@teacss/runtime"), resolveGenerator(options)]);
 
   const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
   const { files, sources } = contents ? { files: [], sources: contents } : await readContent(cwd, globs, ignore);
@@ -141,8 +138,8 @@ export function resolveMinify(minify: Minify | undefined, isProd: boolean): bool
   return minify.css !== false && (minify.css === "always" || isProd);
 }
 
-/** Build a generator from the resolved config — used by the `@apply` pass. */
-async function buildApplyGenerator(options: TeacssGenerateOptions): Promise<TeacssGenerator> {
+/** Resolve the config (inline `config`, or discovered from `cwd`/`configPath`) and build a generator. */
+async function resolveGenerator(options: TeacssGenerateOptions): Promise<TeacssGenerator> {
   const { cwd = process.cwd(), configPath, config } = options;
   const [{ createRecoveryConfigLoader }, { createGenerator }] = await Promise.all([import("@teacss/config"), import("@teacss/core")]);
   const resolved = config ?? (await createRecoveryConfigLoader()(cwd, configPath)).config;
@@ -168,7 +165,7 @@ async function applyDirectives(code: string, id: string | undefined, generator: 
  * byte-identical string when the input has none of those directives.
  */
 export async function transformCss(code: string, options: TeacssGenerateOptions = {}, id?: string): Promise<string> {
-  return applyDirectives(code, id, await buildApplyGenerator(options));
+  return applyDirectives(code, id, await resolveGenerator(options));
 }
 
 /**
@@ -191,7 +188,7 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
   // The `@apply` pass shares one generator across the whole build (built lazily
   // from the resolved config the first time a file needs inlining).
   let applyGenerator: Promise<TeacssGenerator> | undefined;
-  const getApplyGenerator = () => (applyGenerator ??= buildApplyGenerator(generateOptions));
+  const getApplyGenerator = () => (applyGenerator ??= resolveGenerator(generateOptions));
 
   return {
     name: "teacss",

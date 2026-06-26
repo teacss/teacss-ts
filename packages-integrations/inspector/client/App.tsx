@@ -1,9 +1,21 @@
 import type { ReactNode } from "react";
 import { fetchProject } from "./api";
-import { useAsync, useHashRoute } from "./hooks";
+import { type Route, useAsync, useHashRoute } from "./hooks";
 import { Module } from "./views/Module";
 import { Overview } from "./views/Overview";
 import { Repl } from "./views/Repl";
+
+/** Map the current route to its view (Overview is the default). */
+function viewFor(route: Route): ReactNode {
+  switch (route.path) {
+    case "/repl":
+      return <Repl />;
+    case "/module":
+      return <Module id={route.params.get("id") ?? ""} />;
+    default:
+      return <Overview />;
+  }
+}
 
 export function App() {
   const route = useHashRoute();
@@ -62,7 +74,7 @@ export function App() {
         )}
       </aside>
 
-      <main className="content">{route.path === "/repl" ? <Repl /> : route.path === "/module" ? <Module id={route.params.get("id") ?? ""} /> : <Overview />}</main>
+      <main className="content">{viewFor(route)}</main>
     </div>
   );
 }
