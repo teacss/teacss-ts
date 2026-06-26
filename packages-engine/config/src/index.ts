@@ -1,11 +1,9 @@
 import fs from "node:fs";
-import { dirname, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import process from "node:process";
 import type { UserConfig, UserConfigDefaults } from "@teacss/core";
-import { cyan } from "colorette";
 import { consola } from "consola";
-import type { LoadConfigResult, LoadConfigSource } from "unconfig";
-import { createConfigLoader as createLoader } from "unconfig";
+import { resolveEntryConfig } from "./resolveEntryConfig";
 
 // Entry-config resolution primitives (css-tree-free) — config owns these so every
 // consumer (rsbuild, runtime→LSP/cli/postcss) resolves config from the CSS entry.
@@ -14,81 +12,96 @@ export * from "./diagnoseCustom";
 export * from "./parseEntry";
 export * from "./resolveEntryConfig";
 export * from "./resolvePresets";
-export type { LoadConfigResult, LoadConfigSource };
 
-export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, extraConfigSources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
-  let inlineConfig = {} as U;
-  let hasUserCustomConfig = false;
+/** Legacy parameter shape, kept for call-site compatibility — ignored. */
+export type LoadConfigSource = unknown;
 
-  if (typeof configOrPath !== "string") {
-    hasUserCustomConfig = true;
-    inlineConfig = configOrPath;
-    if (inlineConfig.configFile === false) {
-      return {
-        config: inlineConfig as U,
-        sources: [],
-      };
-    } else {
-      configOrPath = inlineConfig.configFile || process.cwd();
+export interface LoadConfigResult<U> {
+  config: U;
+  /** Files that drive the config (the CSS entry) — for watch invalidation. */
+  sources: string[];
+}
+
+const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
+
+function hasTeacssDirective(file: string): boolean {
+  try {
+    return /@teacss\b/.test(fs.readFileSync(file, "utf8"));
+  } catch {
+    return false;
+  }
+}
+
+/** A `package.json` `"teacss": { "entry": "…" }` override, if present. */
+function entryOverride(root: string): string | undefined {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(join(root, "package.json"), "utf8"));
+    const entry = pkg?.teacss?.entry;
+    return typeof entry === "string" ? entry : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Find the CSS entry (the file hosting `@teacss`): override → index.css → src/index.css → first root `.css`. */
+export function findEntry(root: string): string | undefined {
+  const override = entryOverride(root);
+  if (override) {
+    const p = resolve(root, override);
+    if (fs.existsSync(p)) return p;
+  }
+  for (const rel of ENTRY_CANDIDATES) {
+    const p = join(root, rel);
+    if (fs.existsSync(p) && hasTeacssDirective(p)) return p;
+  }
+  try {
+    for (const f of fs.readdirSync(root)) {
+      if (f.endsWith(".css")) {
+        const p = join(root, f);
+        if (hasTeacssDirective(p)) return p;
+      }
     }
+  } catch {
+    // Unreadable directory — fall through to "no entry".
   }
-
-  const resolved = resolve(configOrPath);
-
-  let isFile = false;
-  if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) {
-    isFile = true;
-    cwd = dirname(resolved);
-  } else {
-    if (/\.(?:ts|js|mjs|cjs|mts)$/.test(configOrPath) && resolve(configOrPath) !== resolve(cwd)) {
-      throw new Error(`[@teacss/config] Custom config file not found: ${cyan(configOrPath)}. Please check the path and try again.`);
-    }
-  }
-
-  const loader = createLoader<U>({
-    sources: isFile
-      ? [
-          {
-            files: resolved,
-            extensions: [],
-          },
-        ]
-      : [{ files: ["teacss.config"] }, ...extraConfigSources],
-    cwd,
-  });
-
-  const result = await loader.load();
-
-  if (!hasUserCustomConfig && !isFile && !result.config) {
-    consola.error(`[@teacss/config] Config file not found in ${cyan(configOrPath)} - loading default config.`);
-  }
-
-  result.config = Object.assign(defaults, inlineConfig, result.config ?? {});
-
-  if (result.config.configDeps) {
-    result.sources = [...result.sources, ...result.config.configDeps.map((configDep: string) => resolve(cwd, configDep))];
-  }
-
-  return result;
+  return undefined;
 }
 
 /**
- * Create a factory function that returns a config loader that recovers from errors.
- *
- * When it fails to load the config, it will return the last successfully loaded config.
- *
- * Mainly used for dev-time where users might have a broken config in between changes.
+ * Resolve the TeaCSS config from the CSS entry. `configOrPath` is either an
+ * inline `UserConfig` (used as-is — programmatic / preset authors) or a root
+ * directory (or entry file) to discover the entry from. There is no
+ * `teacss.config.ts` — the CSS entry is the only config source. No entry found →
+ * empty config (the implicit default preset still applies at generation time).
+ */
+export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), configOrPath: string | U = cwd, _legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}): Promise<LoadConfigResult<U>> {
+  if (typeof configOrPath !== "string") {
+    return { config: Object.assign({}, defaults, configOrPath) as U, sources: [] };
+  }
+
+  const target = resolve(configOrPath);
+  const entry = fs.existsSync(target) && fs.statSync(target).isFile() ? target : findEntry(target);
+
+  if (!entry) return { config: { ...defaults } as U, sources: [] };
+
+  const { config } = await resolveEntryConfig(fs.readFileSync(entry, "utf8"), dirname(entry));
+  return { config: Object.assign({}, defaults, config) as U, sources: [entry] };
+}
+
+/**
+ * A config loader that recovers from errors by returning the last good result —
+ * useful in dev where the entry CSS may be momentarily broken between edits.
  */
 export function createRecoveryConfigLoader<U extends UserConfig>() {
   let lastResolved: LoadConfigResult<U> | undefined;
-  return async (cwd = process.cwd(), configOrPath: string | U = cwd, extraConfigSources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
+  return async (cwd = process.cwd(), configOrPath: string | U = cwd, legacySources: LoadConfigSource[] = [], defaults: UserConfigDefaults = {}) => {
     try {
-      const config = await loadConfig(cwd, configOrPath, extraConfigSources, defaults);
-      lastResolved = config;
-      return config;
+      const result = await loadConfig<U>(cwd, configOrPath, legacySources, defaults);
+      lastResolved = result;
+      return result;
     } catch (e) {
       if (lastResolved) {
-        consola.error(`[@teacss/config] Error loading config:`, e);
+        consola.error("[@teacss/config] Error resolving config from the CSS entry:", e);
         return lastResolved;
       }
       throw e;

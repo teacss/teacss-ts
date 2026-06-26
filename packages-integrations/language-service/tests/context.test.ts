@@ -35,7 +35,7 @@ it("loads configured roots outside the default workspace root", async () => {
   const sourceCode = await writeSourceFile(sourceFile);
 
   await mkdir(workspaceRoot, { recursive: true });
-  await writeFile(path.join(configuredRoot, "teacss.config.mjs"), "export default {}\n");
+  await writeFile(path.join(configuredRoot, "index.css"), "@teacss;\n");
 
   const manager = new ContextManager(workspaceRoot, logger);
   await manager.ready;
@@ -59,7 +59,7 @@ it("discovers nested config within a configured root set after initialization", 
   const sourceCode = await writeSourceFile(sourceFile);
 
   await mkdir(workspaceRoot, { recursive: true });
-  await writeFile(path.join(configDir, "teacss.config.mjs"), "export default {}\n");
+  await writeFile(path.join(configDir, "index.css"), "@teacss;\n");
 
   const manager = new ContextManager(workspaceRoot, logger);
   await manager.ready;
@@ -79,7 +79,7 @@ it("discovers nested config inside a secondary workspace folder by default", asy
   const sourceCode = await writeSourceFile(sourceFile);
 
   await mkdir(workspaceA, { recursive: true });
-  await writeFile(path.join(configDir, "teacss.config.mjs"), "export default {}\n");
+  await writeFile(path.join(configDir, "index.css"), "@teacss;\n");
 
   const manager = new ContextManager(workspaceA, logger, [workspaceA, workspaceB]);
   await manager.ready;
