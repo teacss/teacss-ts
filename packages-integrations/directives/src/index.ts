@@ -4,6 +4,7 @@ import { transformDirectives } from "./transform";
 import type { TransformerDirectivesOptions } from "./types";
 
 export * from "./customToTheme";
+export * from "./generateEntry";
 export * from "./parseEntry";
 export * from "./resolvePresets";
 export * from "./types";
