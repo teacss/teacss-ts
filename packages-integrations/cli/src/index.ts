@@ -30,7 +30,8 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): 
     });
   }
 
-  // Add entries from teacss.config cli option
+  // Add entries from the resolved config's `cli.entry` (programmatic config only —
+  // the CSS entry doesn't express CLI entries).
   const configEntries = toArray(userConfig.cli?.entry || []).map((entry) => ({
     ...entry,
     rewrite: entry.rewrite !== undefined ? entry.rewrite : ((options.rewrite || options.writeTransformed) ?? false),
@@ -39,7 +40,7 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): 
   resolvedOptions.entries.push(...configEntries);
 
   if (!resolvedOptions.entries.length) {
-    throw new PrettyError(`No glob patterns provided. Try ${cyan("teacss <path/to/**/*>")} or configure entries in ${cyan("teacss.config")} file. See ${cyan("https://teacss.dev/integrations/cli#configurations")}`);
+    throw new PrettyError(`No glob patterns provided. Pass them directly, e.g. ${cyan("teacss <path/to/**/*>")}.`);
   }
 
   if (resolvedOptions.writeTransformed) {

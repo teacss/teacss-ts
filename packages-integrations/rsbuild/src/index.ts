@@ -25,7 +25,7 @@ const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**", "**/s
 export interface TeacssGenerateOptions {
   /** Project root to scan + resolve config from. @default process.cwd() */
   cwd?: string;
-  /** Path to a teacss config file. Ignored when `config` is given. */
+  /** Path to the CSS entry, or a directory to discover it from. Ignored when `config` is given. */
   configPath?: string;
   /** Inline config — skips file loading (useful for tests / programmatic use). */
   config?: UserConfig;
@@ -150,8 +150,8 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
         let unknown: string[] = [];
         let hasPreset = true;
 
-        // Entry-CSS-driven (v00.40) when the entry carries config directives;
-        // otherwise the legacy config-file path (teacss.config.ts).
+        // Inline path when the entry carries config directives (@preset/@source/
+        // @custom); otherwise resolve config via @teacss/config entry discovery.
         if (/@(?:preset|source|custom)\b/.test(code)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
           ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(code, { base, readSources: makeReadSources(base, generateOptions.ignore) }));

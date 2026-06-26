@@ -71,7 +71,7 @@ export interface CliOptions extends CliGenericOptions {
   splitCss?: boolean | "multi" | "single";
 
   /**
-   * Built-in preset to use when no teacss.config file is found.
+   * Built-in preset to use as a fallback when the resolved config supplies none.
    */
   preset?: "standard";
 }
