@@ -10,7 +10,7 @@ export interface GenerateEntryOptions {
   readSources?: (includes: string[], excludes: string[]) => Promise<{ files: string[]; sources: string[] }>;
   /** Inline content to extract utilities from — skips `readSources` (tests / programmatic use). */
   contents?: string[];
-  /** Implicit-default preset specifier used when the entry has no `@preset`. */
+  /** Override for the implicit-default preset (built-in: preset-standard) when the entry has no `@preset`. */
   defaultPreset?: string;
 }
 
@@ -42,11 +42,14 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
  * job. The core engine is untouched — this is integration-layer orchestration.
  */
 export async function generateEntry(entryCss: string, options: GenerateEntryOptions): Promise<GenerateEntryResult> {
-  const { base, readSources, contents, defaultPreset = "@teacss/preset-standard" } = options;
+  const { base, readSources, contents, defaultPreset } = options;
   const entry = parseEntry(entryCss);
 
-  const specifiers = entry.presets.length ? entry.presets : [defaultPreset];
-  const presets = await resolvePresets(specifiers, base);
+  // Explicit @preset wins; else an optional defaultPreset specifier; else the
+  // built-in implicit default (preset-standard, a declared dependency —
+  // imported lazily so consumers that only touch other exports, e.g.
+  // diagnoseCustom, don't eagerly load the whole preset).
+  const presets = entry.presets.length ? await resolvePresets(entry.presets, base) : defaultPreset ? await resolvePresets([defaultPreset], base) : [(await import("@teacss/preset-standard")).presetStandard()];
 
   // Discover the theme's scale namespaces from the resolved presets, map @custom
   // into a theme patch, then re-create the generator with it deep-merged.

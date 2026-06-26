@@ -16,6 +16,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./dist/index.js",
+    "./diagnose": "./dist/diagnose.js",
     "./package.json": "./package.json"
   },
   "scripts": {
@@ -26,6 +27,7 @@
   "dependencies": {
     "@teacss/core": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
+    "@teacss/preset-standard": "workspace:*",
     "@iconify/utils": "catalog:",
     "css-tree": "catalog:",
     "@teacss/rule-helpers": "workspace:*"

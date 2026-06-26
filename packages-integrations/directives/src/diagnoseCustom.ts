@@ -1,5 +1,3 @@
-import type { CssNode } from "css-tree";
-import { parse, walk } from "css-tree";
 import { buildNamespaces, classifyCustomVar } from "./customToTheme";
 
 export interface CustomDiagnostic {
@@ -18,6 +16,13 @@ function messageFor(property: string, reason: CustomDiagnostic["reason"]): strin
   return reason === "unknown-prefix" ? `@custom var "${property}" matches no theme namespace — not registered (emitted as a plain :root var).` : `@custom var "${property}" has an illegal color step — palette steps are ${PALETTE_STEPS}.`;
 }
 
+// `@custom` / `@custom <mode>` blocks. The negative lookahead avoids matching
+// `@custom-media` / `@custom-selector`. Custom-property values never contain `}`,
+// so `[^}]*` safely captures the block body without a CSS parser — keeping this
+// (and thus the LSP) free of css-tree, which doesn't bundle cleanly.
+const BLOCK_RE = /@custom(?![\w-])[^{]*\{([^}]*)\}/g;
+const DECL_RE = /(--[A-Za-z0-9-]+)\s*:/g;
+
 /**
  * Position-aware `@custom` diagnostics: for every `--x` declaration inside a
  * `@custom {}` block that won't register (unknown namespace prefix, or an
@@ -32,35 +37,19 @@ export function diagnoseCustom(css: string, themeKeys: string[]): CustomDiagnost
   const namespaces = buildNamespaces(themeKeys);
   const out: CustomDiagnostic[] = [];
 
-  let ast: CssNode;
-  try {
-    ast = parse(css, { parseAtrulePrelude: false, positions: true });
-  } catch {
-    return out;
-  }
+  for (const block of css.matchAll(BLOCK_RE)) {
+    const body = block[1];
+    const bodyStart = (block.index ?? 0) + block[0].indexOf("{") + 1;
 
-  walk(ast, (node) => {
-    if (node.type !== "Atrule" || node.name !== "custom" || !node.block?.loc) return;
+    for (const decl of body.matchAll(DECL_RE)) {
+      const property = decl[1];
+      const c = classifyCustomVar(property.slice(2), namespaces);
+      if (c.ok) continue;
 
-    const innerBase = node.block.loc.start.offset + 1;
-    const inner = css.slice(innerBase, node.block.loc.end.offset - 1);
-    let declAst: CssNode;
-    try {
-      declAst = parse(inner, { context: "declarationList", positions: true });
-    } catch {
-      return;
+      const start = bodyStart + (decl.index ?? 0);
+      out.push({ property, start, end: start + property.length, reason: c.reason, message: messageFor(property, c.reason) });
     }
-
-    walk(declAst, (decl) => {
-      if (decl.type !== "Declaration" || !decl.loc) return;
-      const name = decl.property.startsWith("--") ? decl.property.slice(2) : decl.property;
-      const c = classifyCustomVar(name, namespaces);
-      if (c.ok) return;
-
-      const start = innerBase + decl.loc.start.offset;
-      out.push({ property: decl.property, start, end: start + decl.property.length, reason: c.reason, message: messageFor(decl.property, c.reason) });
-    });
-  });
+  }
 
   return out;
 }
