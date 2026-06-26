@@ -19,6 +19,45 @@ it("expands @apply into the utilities' declarations", async () => {
   expect(out).not.toContain("@apply");
 });
 
+it("expands a conditioned @apply token into a host-scoped pseudo rule", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply p:4@hover; }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  // @hover can't live on a declaration → emitted as `.btn:hover{ … }`.
+  expect(out).toContain(".btn:hover{");
+  expect(out).toContain("padding:");
+  expect(out).not.toContain("@apply");
+});
+
+it("wraps a breakpoint-conditioned @apply token in a media query under the host", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply m:2@md; }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("@media (min-width: 1024px)");
+  expect(out).toContain(".btn{");
+  expect(out).toContain("margin:");
+  expect(out).not.toContain("@apply");
+});
+
+it("splits a mixed @apply: plain decls inline, conditioned token to a sibling rule", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply p:4 bg-color:red-500@hover; }");
+
+  await transformDirectives(code, generator, {}, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("padding:"); // unconditioned → stays in `.btn`
+  expect(out).toContain(".btn:hover{"); // conditioned → sibling rule
+  expect(out).toContain("background-color:");
+  expect(out).not.toContain("@apply");
+});
+
 it("rewrites @screen into a min-width media query from the theme breakpoints", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".a{ @screen md { color: red; } }");

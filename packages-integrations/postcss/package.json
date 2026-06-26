@@ -34,7 +34,10 @@
     "@teacss/rule-helpers": "workspace:*"
   },
   "devDependencies": {
-    "@types/css-tree": "catalog:"
+    "@teacss/directives": "workspace:*",
+    "@teacss/preset-standard": "workspace:*",
+    "@types/css-tree": "catalog:",
+    "magic-string": "catalog:"
   },
   "peerDependencies": {
     "postcss": "^8.4.21"

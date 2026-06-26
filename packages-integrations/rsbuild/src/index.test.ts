@@ -1,6 +1,36 @@
 import { describe, expect, it } from "bun:test";
 import { presetStandard } from "@teacss/preset-standard";
-import { generate, generateEntryCss, optimize, resolveMinify } from "./index";
+import { generate, generateEntryCss, optimize, resolveMinify, transformCss } from "./index";
+
+const CONFIG = { config: { presets: [presetStandard()] } };
+
+describe("@teacss/rsbuild transformCss (@apply in .css)", () => {
+  it("inlines @apply tokens into the rule's declarations", async () => {
+    const out = await transformCss(".btn{ @apply p:4 bg-color:red-500; }", CONFIG);
+    expect(out).toContain("padding:");
+    expect(out).toContain("background-color:");
+    expect(out).not.toContain("@apply");
+  });
+
+  it("emits a host-scoped rule for a conditioned @apply token", async () => {
+    const out = await transformCss(".btn{ @apply p:4@hover; }", CONFIG);
+    expect(out).toContain(".btn:hover{");
+    expect(out).toContain("padding:");
+    expect(out).not.toContain("@apply");
+  });
+
+  it("rewrites @screen and resolves theme() in the same pass", async () => {
+    const screen = await transformCss(".a{ @screen md { color: red; } }", CONFIG);
+    expect(screen).toContain("@media (min-width: 1024px)");
+    const theme = await transformCss(".x{ color: theme('colors.red.500'); }", CONFIG);
+    expect(theme).not.toContain("theme(");
+  });
+
+  it("fast-bails: CSS without @apply/@screen/theme()/icon() is byte-identical", async () => {
+    const css = ".x{ color: red; margin: 0; }";
+    expect(await transformCss(css, CONFIG)).toBe(css);
+  });
+});
 
 describe("@teacss/rsbuild generate", () => {
   it("extracts + generates the utilities used in inline content (no PostCSS)", async () => {

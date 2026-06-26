@@ -1,7 +1,8 @@
 import process from "node:process";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
-import { createContext } from "@teacss/runtime";
+import transformerDirectives from "@teacss/directives";
+import { applyTransformers, createContext } from "@teacss/runtime";
 import type { Plugin, ViteDevServer } from "vite";
 import type { TeacssVitePluginConfig } from "./types";
 
@@ -26,6 +27,10 @@ export default function teacss<Theme extends object>(configOrPath?: TeacssVitePl
   const ctx = createContext<TeacssVitePluginConfig>(configOrPath as any, {
     envMode: process.env.NODE_ENV === "development" ? "dev" : "build",
     ...defaults,
+    // Register the directives transformer so `@apply` (+ `@screen`/`theme()`/
+    // `icon()`) is inlined in `.css` files. The transformer's idFilter gates it
+    // to CSS and it fast-bails when none are present; build-only, never the LSP.
+    transformers: [...(defaults.transformers ?? []), transformerDirectives()],
   });
 
   let resolvedEntry = "/__tea.css";
@@ -90,11 +95,15 @@ export default function teacss<Theme extends object>(configOrPath?: TeacssVitePl
 
     async transform(code, id) {
       if (id === resolvedEntry) return null;
-      if (!ctx.filter(code, id)) return null;
-      const before = ctx.tokens.size;
-      await ctx.extract(code, id);
-      if (isDev && ctx.tokens.size > before) invalidateEntry();
-      return null;
+      // Inline `@apply` etc. in `.css` (the transformer's idFilter gates to CSS,
+      // independent of the token-extraction filter below).
+      const transformed = await applyTransformers(ctx, code, id);
+      if (ctx.filter(code, id)) {
+        const before = ctx.tokens.size;
+        await ctx.extract(transformed?.code ?? code, id);
+        if (isDev && ctx.tokens.size > before) invalidateEntry();
+      }
+      return transformed ?? null;
     },
 
     // Build: replace the marker in any emitted CSS asset with the final CSS.

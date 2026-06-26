@@ -347,6 +347,20 @@ shortcuts: [
 - **`@cond` 作用于整个 shortcut class**:`btn@hover` → `.btn\@hover:hover { … }`,**而不是**分配到每条工具上。
 - 和**分组 `{}`** 的区别:`{}` 是内联、无名、展开成单声明原子类;Shortcut 是命名 class、编译合并样式。
 
+## `@apply` —— 在任意 `.css` 里就地内联
+
+在**任意 `.css`** 规则里写 `@apply <tokens>;`,把这些 token 解析出的声明**就地内联**进该规则(区别于 `@recipe`/Shortcut 的「编译成具名 class」):
+
+```css
+.btn { @apply inline-flex p:4 rounded:md bg-color:red-500; }
+/* → .btn{ display:inline-flex; padding:calc(var(--spacing)*4); border-radius:…; background-color:var(--color-red-500); } */
+```
+
+- **带条件**:条件 token 改发宿主作用域的兄弟规则 —— `@apply p:4@hover` → `.btn:hover{…}`,`@apply m:2@md` → `@media{ .btn{…} }`;同一 `@apply` 里普通 token 内联、条件 token 拆出。同遍处理 `@screen` / `theme()` / `icon()`。
+- **作用范围**:默认每个 `.css`(含 `.module.css`、`?inline`),无相关指令的文件快速跳过、零改动;rsbuild 可 `apply:false` / `apply:{test}` 调,vite/cli 默认开。
+- **约定入口先生成**:内联只产声明,引用的主题 var 由入口 preflight 提供。
+- 机制层在 `@teacss/directives`(css-tree,build-only,排除出 LSP bundle),各构建集成(rsbuild/vite/cli;astro 经 vite)默认接入;与 `@teacss/postcss` 输出一致(一致性测试兜底)。**CSS-in-JS 暂不支持**。
+
 ---
 
 # 三、编辑器智能(language-service / language-server)
@@ -388,6 +402,6 @@ shortcuts: [
 
 **语言 / 复用层待定**:
 
-- **`@apply` / CSS 文件内用法** —— 在 `.css` 里组合 token(就地内联),见 [`docs/specs/v00.44-apply-in-css.md`](specs/v00.44-apply-in-css.md);CSS-in-JS 暂列非目标。
+- **`@apply` 的 CSS-in-JS 形态** —— `.css` 文件内的 `@apply` 已实现(见第二部分),但 CSS-in-JS(tagged-template / 对象样式)里的 `@apply` 仍未做:目前没有集成把 CSS-in-JS 源喂给变换器。
 
 > 性能优化暂不在列:目前没有性能预算或测量基线,无基线就提性能工作为时过早。若确实感到慢(大项目、watch 模式、编辑器延迟),应另起一个 measurement-first 的提案。

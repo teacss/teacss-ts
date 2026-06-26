@@ -15,11 +15,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-**未落地(draft / accepted,待实现):**
-
-- **[v00.44](v00.44-apply-in-css.md)** — `@apply` 任意 `.css` 文件内组合 token:把已有但未接线的 `@teacss/directives` `transformDirectives`(css-tree,完整有测试)接进旗舰 rsbuild / vite 路径,作为 `@apply`/`@screen`/`theme()`/`icon()` 的唯一权威引擎;`@teacss/postcss` 收为适配器 + 一致性测试;CSS-in-JS 暂不做。区别于 `@recipe { @apply }`(编译成 class)。〔P2,draft〕
-
-实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
+> 当前无未落地契约。实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
@@ -35,3 +31,4 @@ The record of what the current version **already implements** lives in [`docs/pr
 - **v00.42** — 删除结构化 Recipes(`defineRecipe`):属 app 层 JS 配置、未完工、组件变体本属组件层;变体需求下沉到 cva 风格组件层,保留 Shortcuts。释放 `@recipe` 名给 v00.40 的 compile-to-class 复用指令。
 - **v00.40** — CSS 入口配置 + 主题(`@source`/`@preset`/`@teacss` + `@custom {}`,`@import` 仍是原生 CSS),删 `teacss.config.ts`,app 层不可加 custom rule;主题用入口 `@custom {}` 块(原生 CSS 自定义属性)、模式走 `@custom dark/light {}`,`modes`/`defaultMode` 退役;扩展性下沉到 preset/JS。
 - **v00.43** — 配置解析统一到 CSS 入口:`@teacss/config` 成为唯一解析器、只读 CSS 入口(`teacss.config.ts` 彻底取消、无 fallback、去 unconfig/jiti),解析原语(parseEntry/resolvePresets/customToTheme)下沉到 config 且去 css-tree;所有集成经 config 自动 entry-driven;入口发现 `index.css`→`src/index.css`→扫描,可 package.json 覆盖。后续修订:取消隐含默认 preset,入口必须显式声明 `@preset`(engine 层 config 不依赖任何 preset)。
+- **v00.44** — `@apply` 任意 `.css` 文件内就地内联(区别于 `@recipe` 的编译成 class):把 `@teacss/directives` `transformDirectives`(css-tree,build-only)接进 rsbuild/vite/cli(astro 经 vite),默认对每个 `.css` 生效 + fast-bail,作用范围可配;`@apply` 带条件发宿主作用域兄弟规则;同遍处理 `@screen`/`theme()`/`icon()`;入口先生成约定;`@teacss/postcss` 保留为平行实现 + 一致性测试;CSS-in-JS 暂不做。

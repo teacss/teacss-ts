@@ -93,6 +93,25 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 
 → `.btn { … }`。动态(正则 + 函数)复用已删除。
 
+## `@apply` —— 在任意 `.css` 里就地组合
+
+在**任意 `.css`** 文件的规则里写 `@apply <tokens>;`,这些 token 解析出的声明被**就地内联**进该规则(区别于 `@recipe` —— 那是编译成一个具名 class):
+
+```css
+.btn {
+  @apply inline-flex p:4 rounded:md bg-color:red-500;
+  /* → display:inline-flex; padding:calc(var(--spacing)*4); border-radius:…; background-color:var(--color-red-500); */
+}
+```
+
+- **带条件**:条件 token 不能落在声明上,改发**宿主作用域的兄弟规则** —— `@apply p:4@hover` → `.btn:hover{ padding:… }`,`@apply m:2@md` → `@media(min-width:1024px){ .btn{ margin:… } }`。一条 `@apply` 里普通 token 内联、条件 token 拆出。
+- **同一遍**也处理 `@screen md { … }`(→ 媒体查询)、`theme('colors.red.500')`、`icon('i-…')`。
+- **作用范围**:默认对**每个 `.css`** 生效(含 `.module.css`、`x.css?inline` 等 bundler 视作 CSS 的模块);不含 `@apply`/`@screen`/`theme(`/`icon(` 的文件**快速跳过**、零改动。rsbuild 可用 `apply: false` 关闭或 `apply: { test }` 收窄;vite/cli 默认开启。
+- **入口先生成**(约定):`@apply` 内联只产声明,引用的 `var(--spacing)`、调色板 var 等由**入口** theme preflight 生成 —— 确保入口(带 `@teacss` 的 `index.css`)被构建,这些变量才在场。
+- **CSS-in-JS 暂不支持**(无集成把 CSS-in-JS 喂给变换器)。
+
+各构建集成(rsbuild / vite / cli;astro 经 vite)默认启用;底层用 `@teacss/directives` 变换器,与 `@teacss/postcss` 的 `@apply` 输出一致(有一致性测试兜底)。
+
 ## 层级
 
 ```txt
