@@ -68,15 +68,15 @@ describe("#06 direction", () => {
 });
 
 describe("#06 media features", () => {
-  test("@dark (default media trigger) -> @media (prefers-color-scheme: dark)", () => {
-    const { parents } = build("x@dark", ".x");
-    expect(parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+  test("@dark / @light -> class ancestor (.dark / .light); OS preference is @os-dark", () => {
+    const dark = build("x@dark", ".x");
+    expect(dark.selector).toBe(".dark .x");
+    expect(dark.parents).toEqual([]);
+    expect(build("x@light", ".x").selector).toBe(".light .x");
   });
 
-  test("@dark with class trigger -> .dark ancestor (soft dep #16)", () => {
-    const { selector, parents } = build("x@dark", ".x", { dark: "class" });
-    expect(selector).toBe(".dark .x");
-    expect(parents).toEqual([]);
+  test("@dark honors a custom ancestor selector", () => {
+    expect(build("x@dark", ".x", { dark: { dark: "[data-theme=dark]" } }).selector).toBe("[data-theme=dark] .x");
   });
 
   test("@motion-reduce / @contrast-more / @forced-colors", () => {
@@ -96,8 +96,8 @@ describe("#06 media features — v00.33 common additions", () => {
   test("@os-dark / @os-light (always OS media, distinct from @dark/@light)", () => {
     expect(build("x@os-dark", ".x").parents).toEqual(["@media (prefers-color-scheme: dark)"]);
     expect(build("x@os-light", ".x").parents).toEqual(["@media (prefers-color-scheme: light)"]);
-    // unaffected by the class trigger that retargets @dark/@light
-    expect(build("x@os-dark", ".x", { dark: "class" }).parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+    // always OS media, regardless of the @dark selector config
+    expect(build("x@os-dark", ".x", { dark: { dark: "[data-theme=dark]" } }).parents).toEqual(["@media (prefers-color-scheme: dark)"]);
   });
   test("@transparency-safe / @transparency-reduce", () => {
     expect(build("x@transparency-safe", ".x").parents).toEqual(["@media (prefers-reduced-transparency: no-preference)"]);
@@ -171,8 +171,8 @@ describe("#06 group/peer/in + aria & data (v00.34)", () => {
 
 describe("#06 stacking with #05 (selector-first normalization)", () => {
   test("relation prefix + pseudo suffix + media parent compose regardless of order", () => {
-    const a = build("x@group-hover@hover@dark", ".x");
-    const b = build("x@dark@hover@group-hover", ".x");
+    const a = build("x@group-hover@hover@os-dark", ".x");
+    const b = build("x@os-dark@hover@group-hover", ".x");
     expect(a.selector).toBe(b.selector);
     expect(a.parents).toEqual(b.parents);
     expect(a.selector).toBe(".group:hover .x:hover");

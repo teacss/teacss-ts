@@ -46,8 +46,8 @@ const directionRows = entriesToRows(
   (v) => `${v.trim()} &`,
 );
 const mediaRows: Row[] = [
-  { token: "@dark", out: ".dark &  /  @media (prefers-color-scheme: dark)", note: "follows modeTrigger (class / media)" },
-  { token: "@light", out: ".light &  /  @media (prefers-color-scheme: light)" },
+  { token: "@dark", out: ".dark &", note: "class-triggered; OS preference via @os-dark" },
+  { token: "@light", out: ".light &" },
   ...entriesToRows(
     MEDIA_FEATURES,
     (k) => `@${k}`,

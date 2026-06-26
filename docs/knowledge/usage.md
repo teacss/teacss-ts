@@ -61,9 +61,8 @@
 
 ```ts
 theme: {
-  colors: { red: { "01": "…", /* … */ "12": "…" } },
-  modes: { dark: { colors: { slate: { /* 100…950 */ } } } },
-  modeTrigger: "class", // ".dark …";或用 "media" 走 prefers-color-scheme
+  colors: { red: { "100": "…", /* … */ "950": "…" } },
+  modes: { dark: { colors: { slate: { /* 100…950 */ } } } },  // 覆盖挂在 .dark 下
 }
 ```
 

@@ -6,10 +6,9 @@ import { importantVariant } from "./important";
 import { variantPartClasses, variantPseudoClassesAndElements, variantPseudoClassFunctions, variantTaggedPseudoClasses } from "./pseudo";
 
 export function variants(options: PresetStandardOptions): Variant<Theme>[] {
-  // Map the preset's dark option to the condition-resolver shape (drop the
-  // object form; only "class" | "media" affect @dark / @light).
+  // `@dark` / `@light` are always class-triggered; pass through any custom selectors.
   const conditionOptions: ConditionResolverOptions = {
-    dark: options.dark === "media" ? "media" : "class",
+    dark: options.dark,
   };
 
   // Note: there is no property-side negative variant (`-m:4`). Negatives are

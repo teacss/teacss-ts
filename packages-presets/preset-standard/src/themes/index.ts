@@ -13,7 +13,6 @@ import { fontFamily, fontSize, fontWeight, letterSpacing, lineHeight, wordSpacin
 export const theme = {
   colors,
   modes,
-  modeTrigger: "class" as const,
   defaultMode: "light" as const,
   breakpoint,
   container,

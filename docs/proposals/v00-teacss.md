@@ -147,7 +147,7 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 | 属性 | `@aria-checked` `@aria-[…]` `@data-active` `@data-[size=large]` |
 | 方向 | `@rtl` `@ltr` |
 | 媒体·特性 | `@dark` `@light` `@motion-reduce` `@motion-safe` `@contrast-more` `@contrast-less` `@forced-colors` `@portrait` `@landscape` `@print` `@starting` |
-| 媒体·OS / 输入 / 其它 | `@os-dark` `@os-light`(永远 OS 媒体查询,区别于随 modeTrigger 的 `@dark`/`@light`) · `@transparency-safe` `@transparency-reduce` · `@pointer-coarse` `@pointer-fine` `@pointer-none` `@any-pointer-fine` `@any-pointer-coarse` `@any-pointer-none` · `@touch` `@stylus` · `@inverted-colors` `@noscript`(`scripting: none`) |
+| 媒体·OS / 输入 / 其它 | `@os-dark` `@os-light`(永远 OS 媒体查询,区别于 class 触发的 `@dark`/`@light`) · `@transparency-safe` `@transparency-reduce` · `@pointer-coarse` `@pointer-fine` `@pointer-none` `@any-pointer-fine` `@any-pointer-coarse` `@any-pointer-none` · `@touch` `@stylus` · `@inverted-colors` `@noscript`(`scripting: none`) |
 | at-rule | `@media(...)` `@supports(...)` `@container(...)` |
 | 任意选择器 | `@[>li.active]`、`@[.parent_&]`(`&` 隐含前导,非开头才写) |
 
@@ -192,10 +192,9 @@ defineConfig({
     fontFamily: { sans: '…', mono: '…' },        // 排版 scale 键用 camelCase:fontFamily / fontSize / fontWeight …
     shadow:     { '1x': ['…'] },                 // 阴影值是层列表(string[])
   },
-  modes: {                                       // 非默认模式覆盖:同样带 100…950 色阶
+  modes: {                                       // 非默认模式覆盖:挂在 .dark 下;同样带 100…950 色阶
     dark: { colors: { slate: { '100': '…', /* … */ '950': '…' } } },
   },
-  modeTrigger: 'media',   // 'media' | 'class'
   defaultMode: 'light',   // 默认模式 = theme.colors,无需在 modes 里重复
 })
 ```
@@ -204,7 +203,7 @@ defineConfig({
 
 - **token 即 CSS 变量**:每个 token 编译成带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--breakpoint-sm`、`--font-family-sans` …),由属性规则驱动工具(`bg-color:red-500` → `var(--color-red-500)`)。theme 键的 camelCase 在生成时转 kebab(`fontFamily` → `--font-family-*`)。`$` 是逐字引用,与调色板短写 `name-NN` 是两条独立路径,互不映射。
 - **与默认主题深合并,所有类别一致**:你写的 `theme` 与默认主题**深合并**(包括 breakpoints);要整类替换用显式重置(`{ $reset: true, … }`)。
-- **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 100…950 色阶)。编译成 `:root` 加 `@media (prefers-color-scheme)` 或 `.类名` 覆盖对应 CSS 变量;`modeTrigger: 'media' | 'class'` 控制触发方式。
+- **模式**:`theme.colors` 是**默认模式**(`defaultMode`)的色板;`modes` 只声明**非默认模式**的颜色覆盖(同样带 100…950 色阶)。编译成 `:root` + `.<mode>` 类祖先(`dark`/`light` 用配置的选择器,默认 `.dark`/`.light`)覆盖对应 CSS 变量。**始终 class 触发**;跟随系统偏好用 `@os-dark`/`@os-light`。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `100…950` 语义色阶。
 
 ## 规则(Rules)

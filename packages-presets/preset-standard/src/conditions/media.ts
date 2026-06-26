@@ -3,7 +3,7 @@
  *
  * Media features wrap the rule in an at-rule (`parent`); direction is an ancestor
  * attribute (`prefix`), per v00 §条件词汇:
- *   dark / light       -> @media (prefers-color-scheme: …)   [or .dark / .light when class-triggered]
+ *   dark / light       -> .dark / .light ancestor (class)   [OS preference: @os-dark / @os-light]
  *   motion-reduce      -> @media (prefers-reduced-motion: reduce)
  *   contrast-more      -> @media (prefers-contrast: more)
  *   forced-colors      -> @media (forced-colors: active)
@@ -14,6 +14,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
+import type { DarkModeSelectors } from "../types";
 
 /** Static media-feature names → their at-rule parent. */
 export const MEDIA_FEATURES: Record<string, string> = {
@@ -27,8 +28,7 @@ export const MEDIA_FEATURES: Record<string, string> = {
   print: "@media print",
   starting: "@starting-style",
 
-  // OS color scheme as an always-media query (distinct from `dark`/`light`, which
-  // follow the `modeTrigger` class/media strategy).
+  // OS color scheme as an always-media query (distinct from the class-triggered `dark`/`light`).
   "os-dark": "@media (prefers-color-scheme: dark)",
   "os-light": "@media (prefers-color-scheme: light)",
   // reduced transparency
@@ -56,25 +56,27 @@ export const DIRECTIONS: Record<string, string> = {
 
 export interface MediaConditionOptions {
   /**
-   * How `@dark` / `@light` are triggered.
-   * - `media` (default): `@media (prefers-color-scheme: …)` — independently verifiable.
-   * - `class`: `.dark` / `.light` ancestor — aligns with the mode system (#16).
+   * Ancestor selectors for the class-triggered `@dark` / `@light` (and the matching
+   * mode color overrides). OS preference uses `@os-dark` / `@os-light` instead.
+   * @default `.light` / `.dark`
    */
-  dark?: "media" | "class";
+  dark?: DarkModeSelectors;
 }
 
-/** Create the media-feature + direction resolver, honoring the dark-mode strategy. */
+/** Resolve the `@dark` / `@light` ancestor selectors, applying defaults. */
+export function resolveDarkSelectors(dark?: DarkModeSelectors): { light: string; dark: string } {
+  return { light: dark?.light ?? ".light", dark: dark?.dark ?? ".dark" };
+}
+
+/** Create the media-feature + direction resolver. `@dark`/`@light` are always class-triggered. */
 export function createMediaConditionResolver(options: MediaConditionOptions = {}): ConditionResolver {
-  const darkStrategy = options.dark ?? "media";
+  const selectors = resolveDarkSelectors(options.dark);
 
   return (cond: ParsedCondition): ResolvedCondition | undefined => {
     if (cond.kind !== "named") return undefined;
     const value = cond.value;
 
-    if (value === "dark" || value === "light") {
-      if (darkStrategy === "class") return { prefix: `.${value} ` };
-      return { parent: `@media (prefers-color-scheme: ${value})` };
-    }
+    if (value === "dark" || value === "light") return { prefix: `${selectors[value]} ` };
 
     const feature = MEDIA_FEATURES[value];
     if (feature) return { parent: feature };
@@ -86,5 +88,5 @@ export function createMediaConditionResolver(options: MediaConditionOptions = {}
   };
 }
 
-/** Default media resolver (media-triggered dark). */
+/** Default media resolver (`@dark`/`@light` → `.dark`/`.light`). */
 export const mediaConditionResolver: ConditionResolver = createMediaConditionResolver();
