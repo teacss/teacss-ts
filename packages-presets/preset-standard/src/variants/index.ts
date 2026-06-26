@@ -6,9 +6,9 @@ import { importantVariant } from "./important";
 import { variantPartClasses, variantPseudoClassesAndElements, variantPseudoClassFunctions, variantTaggedPseudoClasses } from "./pseudo";
 
 export function variants(options: PresetStandardOptions): Variant<Theme>[] {
-  // `@dark` / `@light` are always class-triggered; pass through any custom selectors.
+  // `@dark` / `@light` are always class-triggered; pass through any custom mode selectors.
   const conditionOptions: ConditionResolverOptions = {
-    dark: options.dark,
+    modeSelectors: options.modeSelectors,
   };
 
   // Note: there is no property-side negative variant (`-m:4`). Negatives are

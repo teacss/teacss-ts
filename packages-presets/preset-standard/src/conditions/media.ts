@@ -14,7 +14,7 @@
  */
 
 import type { ConditionResolver, ParsedCondition, ResolvedCondition } from "@teacss/core";
-import type { DarkModeSelectors } from "../types";
+import type { ModeSelectors } from "../types";
 
 /** Static media-feature names → their at-rule parent. */
 export const MEDIA_FEATURES: Record<string, string> = {
@@ -56,27 +56,25 @@ export const DIRECTIONS: Record<string, string> = {
 
 export interface MediaConditionOptions {
   /**
-   * Ancestor selectors for the class-triggered `@dark` / `@light` (and the matching
-   * mode color overrides). OS preference uses `@os-dark` / `@os-light` instead.
-   * @default `.light` / `.dark`
+   * Per-mode ancestor selectors for the class-triggered `@dark` / `@light` (and the
+   * matching mode color overrides). OS preference uses `@os-dark` / `@os-light` instead.
+   * Any mode defaults to `.<mode>`.
    */
-  dark?: DarkModeSelectors;
+  modeSelectors?: ModeSelectors;
 }
 
-/** Resolve the `@dark` / `@light` ancestor selectors, applying defaults. */
-export function resolveDarkSelectors(dark?: DarkModeSelectors): { light: string; dark: string } {
-  return { light: dark?.light ?? ".light", dark: dark?.dark ?? ".dark" };
+/** Resolve a mode's ancestor selector, defaulting to `.<mode>`. */
+export function modeSelector(mode: string, selectors?: ModeSelectors): string {
+  return selectors?.[mode] ?? `.${mode}`;
 }
 
 /** Create the media-feature + direction resolver. `@dark`/`@light` are always class-triggered. */
 export function createMediaConditionResolver(options: MediaConditionOptions = {}): ConditionResolver {
-  const selectors = resolveDarkSelectors(options.dark);
-
   return (cond: ParsedCondition): ResolvedCondition | undefined => {
     if (cond.kind !== "named") return undefined;
     const value = cond.value;
 
-    if (value === "dark" || value === "light") return { prefix: `${selectors[value]} ` };
+    if (value === "dark" || value === "light") return { prefix: `${modeSelector(value, options.modeSelectors)} ` };
 
     const feature = MEDIA_FEATURES[value];
     if (feature) return { parent: feature };

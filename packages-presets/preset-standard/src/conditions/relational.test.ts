@@ -76,7 +76,7 @@ describe("#06 media features", () => {
   });
 
   test("@dark honors a custom ancestor selector", () => {
-    expect(build("x@dark", ".x", { dark: { dark: "[data-theme=dark]" } }).selector).toBe("[data-theme=dark] .x");
+    expect(build("x@dark", ".x", { modeSelectors: { dark: "[data-theme=dark]" } }).selector).toBe("[data-theme=dark] .x");
   });
 
   test("@motion-reduce / @contrast-more / @forced-colors", () => {
@@ -97,7 +97,7 @@ describe("#06 media features — v00.33 common additions", () => {
     expect(build("x@os-dark", ".x").parents).toEqual(["@media (prefers-color-scheme: dark)"]);
     expect(build("x@os-light", ".x").parents).toEqual(["@media (prefers-color-scheme: light)"]);
     // always OS media, regardless of the @dark selector config
-    expect(build("x@os-dark", ".x", { dark: { dark: "[data-theme=dark]" } }).parents).toEqual(["@media (prefers-color-scheme: dark)"]);
+    expect(build("x@os-dark", ".x", { modeSelectors: { dark: "[data-theme=dark]" } }).parents).toEqual(["@media (prefers-color-scheme: dark)"]);
   });
   test("@transparency-safe / @transparency-reduce", () => {
     expect(build("x@transparency-safe", ".x").parents).toEqual(["@media (prefers-reduced-transparency: no-preference)"]);
