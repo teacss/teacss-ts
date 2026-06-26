@@ -19,7 +19,8 @@
     "gen:syntax": "bun run scripts/gen-syntax.mjs",
     "docs:build": "node scripts/build-docs.mjs",
     "test": "node scripts/check-tests.mjs && bun run scripts/check-demo-classes.mjs && bun test",
-    "test:rules": "bun test packages-presets/preset-standard"
+    "test:rules": "bun test packages-presets/preset-standard",
+    "bench": "bun run build && cd bench && bun install && bun run bench.mjs"
   },
   "workspaces": [
     "packages-engine/*",

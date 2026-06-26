@@ -1,0 +1,14 @@
+{
+  "name": "teacss-bench",
+  "private": true,
+  "description": "Performance + output-size benchmark: TeaCSS vs Tailwind v4. Standalone (not a workspace member); imports TeaCSS from ../packages-* source.",
+  "type": "module",
+  "scripts": {
+    "bench": "bun run bench.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/node": "^4",
+    "lightningcss": "^1",
+    "tailwindcss": "^4"
+  }
+}
