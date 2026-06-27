@@ -175,6 +175,65 @@ function extremeCorpus() {
   return pairs;
 }
 
+// ── corpus 3: HEAVY — SIMPLE bases × variant stacks, ~20× scale ──────────────────
+// Crosses every SIMPLE utility with ~20 variant recipes (plain → depth-4 stacks).
+// Amplifies the per-token variant/condition pipeline so the bottleneck dominates
+// and scaling (linear vs super-linear) is visible. ~20× the SIMPLE corpus.
+const HEAVY_RECIPES = [
+  [],
+  ["hover"],
+  ["focus"],
+  ["active"],
+  ["md"],
+  ["lg"],
+  ["xl"],
+  ["dark"],
+  ["group-hover"],
+  ["disabled"],
+  ["checked"],
+  ["md", "hover"],
+  ["lg", "focus"],
+  ["dark", "hover"],
+  ["xl", "active"],
+  ["dark", "md", "hover"],
+  ["lg", "group-hover", "focus"],
+  ["before", "hover"],
+  ["after", "group-hover", "md"],
+  ["dark", "lg", "md", "hover"],
+];
+function heavyCorpus() {
+  // [teaCond, orderBucket] — 0 pseudo-element, 1 state/group, 2 media (tea order).
+  const V = {
+    hover: ["@hover", 1],
+    focus: ["@focus", 1],
+    active: ["@active", 1],
+    "group-hover": ["@group-hover", 1],
+    disabled: ["@disabled", 1],
+    checked: ["@checked", 1],
+    dark: ["@dark", 2],
+    sm: ["@sm", 2],
+    md: ["@md", 2],
+    lg: ["@lg", 2],
+    xl: ["@xl", 2],
+    before: ["@::before", 0],
+    after: ["@::after", 0],
+  };
+  const condsFor = (recipe) =>
+    recipe
+      .map((k) => V[k])
+      .sort((a, b) => a[1] - b[1])
+      .map((x) => x[0])
+      .join("");
+  const pairs = [];
+  for (const p of simpleCorpus()) {
+    for (const recipe of HEAVY_RECIPES) {
+      const tw = recipe.length ? `${recipe.join(":")}:${p.tw}` : p.tw;
+      pairs.push({ tw, tea: `${p.tea}${condsFor(recipe)}` });
+    }
+  }
+  return pairs;
+}
+
 // ── helpers ──────────────────────────────────────────────────────────────────────
 function minBytes(css) {
   const { code } = transform({ filename: "x.css", code: Buffer.from(css), minify: true });
@@ -195,7 +254,7 @@ const kb = (n) => `${(n / 1024).toFixed(1)}KB`;
 const pad = (s, n) => String(s).padEnd(n);
 
 // ── suite: validate → perf sweep → size ──────────────────────────────────────────
-async function runSuite(title, pairs) {
+async function runSuite(title, pairs, { runs = 7, warmup = 2, caps = [200] } = {}) {
   const g = await newTea();
   const teaAll = (
     await g.generate(
@@ -209,15 +268,15 @@ async function runSuite(title, pairs) {
   console.log(`\n══ ${title} ══`);
   console.log(`corpus ${pairs.length} pairs → ${valid.length} emit on BOTH (dropped ${pairs.length - valid.length})\n`);
 
-  const Ns = [...new Set([Math.min(200, valid.length), valid.length])].filter((n) => n > 0);
-  console.log(`  perf (cold: fresh engine + generate N, median 7)`);
-  console.log(`    ${pad("N", 7)}${pad("TeaCSS", 11)}${pad("Tailwind", 11)}ratio`);
+  const Ns = [...new Set([...caps.filter((n) => n < valid.length), valid.length])].filter((n) => n > 0).sort((a, b) => a - b);
+  console.log(`  perf (cold: fresh engine + generate N, median ${runs})`);
+  console.log(`    ${pad("N", 8)}${pad("TeaCSS", 11)}${pad("Tailwind", 11)}ratio`);
   for (const N of Ns) {
     const tea = valid.slice(0, N).map((p) => p.tea);
     const tw = valid.slice(0, N).map((p) => p.tw);
-    const tTea = await timeMedianAsync(async () => await (await newTea()).generate(tea, { preflights: false }));
-    const tTw = await timeMedianAsync(async () => (await newTw()).build(tw));
-    console.log(`    ${pad(N, 7)}${pad(ms(tTea), 11)}${pad(ms(tTw), 11)}${(tTea / tTw).toFixed(2)}x`);
+    const tTea = await timeMedianAsync(async () => await (await newTea()).generate(tea, { preflights: false }), { runs, warmup });
+    const tTw = await timeMedianAsync(async () => (await newTw()).build(tw), { runs, warmup });
+    console.log(`    ${pad(N, 8)}${pad(ms(tTea), 11)}${pad(ms(tTw), 11)}${(tTea / tTw).toFixed(2)}x`);
   }
 
   const teaCss = (
@@ -246,3 +305,5 @@ console.log(`(generation ≈ cold-total − setup. ratio <1 = TeaCSS smaller/fas
 
 await runSuite("SIMPLE — common utilities", simpleCorpus());
 await runSuite("EXTREME — deep stacks · arbitrary values · uncommon variants", extremeCorpus());
+// HEAVY is ~20× larger — fewer runs, with an intermediate N to show scaling.
+await runSuite("HEAVY — SIMPLE × variant stacks (~20× scale)", heavyCorpus(), { runs: 3, warmup: 1, caps: [200, 2000, 10000] });

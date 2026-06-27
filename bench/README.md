@@ -15,10 +15,24 @@ Re-capture the committed baseline with `bun run bench.mjs > RESULTS.md` (then ad
 
 ## What it measures
 
-Two corpora, same protocol:
+Three corpora, same protocol:
 
 - **SIMPLE** — common utilities (spacing, sizing, color, display, flex, radius, opacity, z) — the bulk of real usage.
 - **EXTREME** — deep variant stacks (depth 2–6: `dark:lg:group-hover:focus-within:hover:before:…`), complex arbitrary values (`calc`, `clamp`, `repeat(…)`, `oklch`, multi-token shadows), and uncommon variants (arbitrary selectors `[&>li]:`, `supports-[…]`, `aria-*`, `data-[…]`, named group/peer `group-hover/card:`, `!important`, opacity modifiers, structural pseudo-classes).
+- **HEAVY** — every SIMPLE utility crossed with ~20 variant recipes (plain → depth-4 stacks), ~20× scale (~21k utilities). Stress-tests scaling and amplifies the per-token pipeline so the bottleneck dominates; the N-sweep (200 → full) shows whether generation stays linear.
+
+## Profiling (where the time goes)
+
+```sh
+bun run build         # at repo root
+cd bench && bun run profile
+```
+
+`profile.mjs` runs TeaCSS generation over the HEAVY corpus under node's sampling
+CPU profiler; `analyze-prof.mjs` summarizes the `.cpuprofile` by self-time, per
+area and per function. For readable function names, do a one-off unminified build
+first (`cd packages-engine/core && bunx tsdown --no-minify`, same for
+`preset-standard` / `rule-helpers`), then `bun run build` to restore.
 
 For each: **performance** — cold build (fresh engine + generate N utilities), median of 7, swept over N; and **output size** — raw / minified / gzipped bytes for the full validated set. Plus one-time setup (config/theme parse) so you can read setup vs generation.
 

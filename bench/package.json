@@ -4,7 +4,8 @@
   "description": "Performance + output-size benchmark: TeaCSS vs Tailwind v4. Standalone (not a workspace member); imports TeaCSS from ../packages-* source.",
   "type": "module",
   "scripts": {
-    "bench": "bun run bench.mjs"
+    "bench": "bun run bench.mjs",
+    "profile": "node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs && node analyze-prof.mjs tea.cpuprofile"
   },
   "dependencies": {
     "@tailwindcss/node": "^4",
