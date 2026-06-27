@@ -6,6 +6,7 @@ import { rules } from "./rules";
 import { shortcuts } from "./shortcuts";
 import { shorthands } from "./shorthands";
 import { theme } from "./themes";
+import transformerCompileClass from "./transformers/compile-class";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 
@@ -17,6 +18,11 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
   options.preflight = options.preflight ?? true;
   options.variablePrefix = options.variablePrefix ?? "T-";
 
+  // `:css: …` → hashed shortcut class, on by default (configurable / disable with
+  // `compileClass: false`). Runs in vite & cli; rsbuild's direct-transform path
+  // doesn't run source transformers.
+  const compileClass = options.compileClass ?? true;
+
   const preset: Preset<object> = {
     name: "@teacss/preset-standard",
     rules,
@@ -26,6 +32,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
     preflights: preflights(options),
     postprocess: postprocessors(options),
     autocomplete: { shorthands },
+    ...(compileClass ? { transformers: [transformerCompileClass(typeof compileClass === "object" ? compileClass : {})] } : {}),
   };
   return preset;
 });

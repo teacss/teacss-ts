@@ -95,9 +95,15 @@ export default function teacss<Theme extends object>(configOrPath?: TeacssVitePl
 
     async transform(code, id) {
       if (id === resolvedEntry) return null;
-      // Inline `@apply` etc. in `.css` (the transformer's idFilter gates to CSS,
-      // independent of the token-extraction filter below).
-      const transformed = await applyTransformers(ctx, code, id);
+      // Run the source transformers in enforce order so `pre` transformers
+      // (e.g. `transformerCompileClass`, which rewrites `:css: …` before
+      // extraction) and `default` ones (e.g. `@apply` in `.css`) both fire. Each
+      // phase threads its output forward; a given file is normally changed by at
+      // most one phase, so the last phase's sourcemap maps back to the original.
+      const pre = await applyTransformers(ctx, code, id, "pre");
+      const def = await applyTransformers(ctx, pre?.code ?? code, id, "default");
+      const post = await applyTransformers(ctx, def?.code ?? pre?.code ?? code, id, "post");
+      const transformed = post ?? def ?? pre;
       if (ctx.filter(code, id)) {
         const before = ctx.tokens.size;
         await ctx.extract(transformed?.code ?? code, id);
