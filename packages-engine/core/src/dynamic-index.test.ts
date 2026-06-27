@@ -1,24 +1,55 @@
 import { expect, test } from "bun:test";
-import { buildDynamicIndex } from "./dynamic-index";
+import { buildDynamicIndex, dynamicRuleKeys } from "./dynamic-index";
 import { createGenerator } from "./index";
 
 type Rule = Parameters<typeof buildDynamicIndex>[0][number];
 
 test("buildDynamicIndex keeps per-token scan depth bounded (perf invariant)", () => {
-  // 60 prefixed rules across 3 properties + 4 prefix-less (alternation) rules.
   const rules: Rule[] = [];
   for (const prop of ["p", "m", "w"]) for (let i = 0; i < 20; i++) rules.push([new RegExp(`^${prop}:(${i})$`), () => ({})]);
-  for (let i = 0; i < 4; i++) rules.push([new RegExp(`^(?:a|b)-x${i}:(.+)$`), () => ({})]); // alternation → fallback
+  // Mandatory-colon alternation IS enumerable → buckets `a-x`/`b-x`, not fallback.
+  rules.push([/^(?:a|b)-x:(.+)$/, () => ({})]);
+  // Optional-colon rule can match a colon-less bare token → must stay in fallback.
+  rules.push([/^blur(?::(.+))?$/, () => ({})]);
 
   const index = buildDynamicIndex(rules);
 
   // The optimization's guarantee: a `prop:value` token scans only its own prefix
   // rules + the prefix-less fallback — never the other properties' rules. If this
   // regresses toward the full count, the linear-scan perf cliff has returned.
-  expect(index.fallback.length).toBe(4); // only the alternation rules
-  expect(index.map.get("p")?.length).toBe(24); // 20 `p` + 4 fallback, not 64
-  expect(index.map.get("m")?.length).toBe(24);
-  expect(index.map.get("w")?.length).toBe(24);
+  expect(index.fallback.length).toBe(1); // only the optional-colon (bare-matchable) rule
+  expect(index.map.get("p")?.length).toBe(21); // 20 `p` + 1 fallback, not 82
+  expect(index.map.get("m")?.length).toBe(21);
+  expect(index.map.get("a-x")?.length).toBe(2); // the alternation rule + 1 fallback
+  expect(index.map.get("b-x")?.length).toBe(2); // its other branch buckets too
+});
+
+test("dynamicRuleKeys enumerates the literal prefix set, or returns null for the fallback", () => {
+  const keys = (source: string) => dynamicRuleKeys([new RegExp(source), () => ({})]);
+
+  // plain literal
+  expect(keys("^bg-color:(.+)$")).toEqual(["bg-color"]);
+  // optional concatenated group (directional shorthand)
+  expect(keys("^p((?:x|y|t)?):(.+)$")).toEqual(["p", "px", "py", "pt"]);
+  // optional dashed group + char class
+  expect(keys("^scale(?:-([xyz]))?:(.+)$")).toEqual(["scale", "scale-x", "scale-y", "scale-z"]);
+  // leading alternation
+  expect(keys("^(gap|gap-x|gap-y):(.+)$")).toEqual(["gap", "gap-x", "gap-y"]);
+  // literal + alternation
+  expect(keys("^border-(from|via|to):(.+)$")).toEqual(["border-from", "border-via", "border-to"]);
+  // two groups → cartesian product
+  expect(keys("^grid-(column|row)-(start|end):(.+)$")).toEqual(["grid-column-start", "grid-column-end", "grid-row-start", "grid-row-end"]);
+  // optional leading group + char class → cartesian
+  expect(keys("^(?:(min|max)-)?([wh]):(.+)$")).toEqual(["w", "h", "min-w", "min-h", "max-w", "max-h"]);
+
+  // fallback cases (null):
+  expect(keys("^blur(?::(.+))?$")).toBeNull(); // optional colon → bare-matchable
+  expect(keys("^divide-([xy])$")).toBeNull(); // no colon at all → bare-matchable
+  expect(keys("^\\$([\\w-]+):(.+)$")).toBeNull(); // variable `$…` prefix
+  expect(keys("^w(\\d+):(.+)$")).toBeNull(); // `\d` in the prefix → not enumerable
+  expect(keys("^a+:(.+)$")).toBeNull(); // repetition → unbounded
+  // meta.prefix rules stay in the fallback regardless of shape
+  expect(dynamicRuleKeys([/^p:(.+)$/, () => ({}), { prefix: "x-" }])).toBeNull();
 });
 
 const body = (utils: { [2]: string }[] | undefined | null) => (utils ?? []).map((u) => u[2]).join("");
@@ -31,14 +62,14 @@ test("dynamic-rule index resolves both the prefix bucket and the alternation fal
   const gen = await createGenerator({
     rules: [
       [/^myprop:(.+)$/, ([, v]) => ({ color: v })], // clean `^prop:` → prefix bucket
-      [/^(?:a|b)-thing:(.+)$/, ([, v]) => ({ width: v })], // alternation → fallback bucket
+      [/^(?:a|b)-thing:(.+)$/, ([, v]) => ({ width: v })], // mandatory-colon alternation → enumerated buckets
     ],
   });
 
   expect(body(await gen.parseToken("myprop:red"))).toContain("color:red"); // bucket
-  expect(body(await gen.parseToken("a-thing:5px"))).toContain("width:5px"); // fallback (alternation)
-  expect(body(await gen.parseToken("b-thing:9px"))).toContain("width:9px"); // fallback, other branch
-  expect(await gen.parseToken("nomatch:x")).toBeFalsy(); // unknown prefix → fallback only → no match
+  expect(body(await gen.parseToken("a-thing:5px"))).toContain("width:5px"); // bucket `a-thing`
+  expect(body(await gen.parseToken("b-thing:9px"))).toContain("width:9px"); // bucket `b-thing`, other branch
+  expect(await gen.parseToken("nomatch:x")).toBeFalsy(); // unknown prefix → empty bucket/fallback → no match
 });
 
 test("dynamic-rule index preserves first-match priority (later-defined rule wins)", async () => {

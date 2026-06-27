@@ -2,50 +2,146 @@ import type { DynamicRule } from "./types";
 
 // Internal (not re-exported from the package barrel): the match-time dispatch
 // index for dynamic rules. A `prop:value` token scans only the rules that could
-// match it — its property-prefix bucket plus the prefix-less fallback — instead
-// of linearly scanning all ~300 dynamic rules. This is the engine's hottest path
-// (see the generator), so the index is kept pure + independently testable here.
+// match it — its property-prefix bucket(s) plus the prefix-less fallback —
+// instead of linearly scanning all ~300 dynamic rules. This is the engine's
+// hottest path (see the generator), so the index is kept pure + independently
+// testable here.
 
 /** A dynamic rule's prefix bucket map plus the fallback (prefix-less) bucket. */
 export interface DynamicRuleIndex<Theme extends object> {
   /** Property prefix → the rules that can match a `prefix:…` token, in scan order. */
   map: Map<string, DynamicRule<Theme>[]>;
-  /** Rules without a clean literal prefix — scanned for every token. */
+  /** Rules without an enumerable literal prefix — scanned for every token. */
   fallback: DynamicRule<Theme>[];
 }
 
+const LITERAL_RE = /[a-zA-Z0-9_-]/;
+
+/** Cartesian append: every prefix in `a` concatenated with every suffix in `b`. */
+function cross(a: readonly string[], b: readonly string[]): string[] {
+  const out: string[] = [];
+  for (const x of a) for (const y of b) out.push(x + y);
+  return out;
+}
+
 /**
- * A dynamic rule's literal property prefix: the literal `<prop>` of a `^<prop>:…`
- * matcher (e.g. `^p:` → `p`, `^bg-color:` → `bg-color`). Returns `null` for rules
- * without a clean literal-then-`:` anchor (alternations like `^(?:backdrop-)?filter…`,
- * optional segments like `^rounded(?:-…)?:`) or rules carrying a `meta.prefix` —
- * those go to the fallback bucket. Conservative by design: only bucket when the
- * anchor is unambiguous.
+ * Enumerate the literal prefixes a regex matches up to a **mandatory top-level
+ * `:`**, as a cartesian product over a small grammar of atoms — literal runs,
+ * `(a|b|…)` / `(?:a|b|…)` groups, `[abc]` char classes, and their optional `?`
+ * forms. Returns `null` (→ fallback) for anything outside that grammar, or when
+ * the `:` is optional / absent (a colon-less bare token must stay reachable via
+ * the fallback bucket). Conservative by design: only bucket when the full prefix
+ * set is provably exhaustive.
  */
-export function dynamicRuleKey<Theme extends object>(rule: DynamicRule<Theme>): string | null {
+function enumeratePrefix(source: string): string[] | null {
+  if (!source.startsWith("^")) return null;
+  const seq = parseSequence(source, 1, ":");
+  // Must have stopped at a real, top-level, mandatory `:`.
+  if (!seq || source[seq.end] !== ":") return null;
+  const keys = [...new Set(seq.combos.filter((k) => k.length > 0))];
+  return keys.length ? keys : null;
+}
+
+/** Parse a sequence of atoms from `i` until a top-level char in `stops` (or end). */
+function parseSequence(src: string, i: number, stops: string): { combos: string[]; end: number } | null {
+  let combos = [""];
+  while (i < src.length) {
+    const c = src[i];
+    if (stops.includes(c)) break;
+
+    if (LITERAL_RE.test(c)) {
+      let lit = "";
+      while (i < src.length && LITERAL_RE.test(src[i])) lit += src[i++];
+      combos = combos.map((p) => p + lit);
+      continue;
+    }
+
+    let atom: { combos: string[]; end: number } | null = null;
+    if (c === "(") atom = parseGroup(src, i);
+    else if (c === "[") atom = parseClass(src, i);
+    else return null; // `.` \ + * { | $ … → not enumerable
+
+    if (!atom) return null;
+    i = atom.end;
+    let options = atom.combos;
+    if (src[i] === "?") {
+      options = ["", ...options]; // optional → may contribute nothing
+      i++;
+    } else if (src[i] === "*" || src[i] === "+" || src[i] === "{") {
+      return null; // repetition → unbounded, not enumerable
+    }
+    combos = cross(combos, options);
+  }
+  return { combos, end: i };
+}
+
+/** Parse `(…)` / `(?:…)` at `i` (a `(`) into its alternative strings. */
+function parseGroup(src: string, i: number): { combos: string[]; end: number } | null {
+  i++; // past "("
+  if (src.startsWith("?:", i)) i += 2;
+  else if (src[i] === "?") return null; // lookarounds / named groups → bail
+  const combos: string[] = [];
+  for (;;) {
+    const alt = parseSequence(src, i, "|)");
+    if (!alt) return null;
+    combos.push(...alt.combos);
+    i = alt.end;
+    if (src[i] === "|") {
+      i++;
+      continue;
+    }
+    if (src[i] === ")") return { combos, end: i + 1 };
+    return null; // ran off the end without closing
+  }
+}
+
+/** Parse a simple `[abc]` char class at `i` (a `[`) — single literal chars only. */
+function parseClass(src: string, i: number): { combos: string[]; end: number } | null {
+  i++; // past "["
+  if (src[i] === "^") return null; // negated class
+  const chars: string[] = [];
+  while (i < src.length && src[i] !== "]") {
+    const c = src[i];
+    if (c === "\\" || c === "-") return null; // escapes / ranges → not a plain enumeration
+    chars.push(c);
+    i++;
+  }
+  if (src[i] !== "]") return null;
+  return { combos: chars, end: i + 1 };
+}
+
+/**
+ * The literal property prefixes a dynamic rule can match (e.g. `^p((?:x|y)?):` →
+ * `["p","px","py"]`, `^bg-color:…` → `["bg-color"]`). Returns `null` for rules
+ * that carry a `meta.prefix` or whose matcher isn't a fully-enumerable
+ * `^<prefix>:` shape — those go to the prefix-less fallback bucket.
+ */
+export function dynamicRuleKeys<Theme extends object>(rule: DynamicRule<Theme>): string[] | null {
   if (rule[2]?.prefix) return null; // prefix-stripping rules: keep in the fallback
   const [matcher] = rule;
   if (!(matcher instanceof RegExp)) return null;
-  const m = /^\^([a-z0-9-]+):/i.exec(matcher.source);
-  return m ? m[1] : null;
+  return enumeratePrefix(matcher.source);
 }
 
 /**
  * Index dynamic rules by their property prefix. Each bucket is an order-preserving
- * subsequence of `rulesDynamic`, so first-match-wins priority is identical to a
- * full linear scan.
+ * subsequence of `rulesDynamic` (its own-prefix rules + the fallback), so
+ * first-match-wins priority is identical to a full linear scan.
  */
 export function buildDynamicIndex<Theme extends object>(rulesDynamic: readonly DynamicRule<Theme>[]): DynamicRuleIndex<Theme> {
-  const keyed = rulesDynamic.map((rule) => [rule, dynamicRuleKey(rule)] as const);
-  const fallback = keyed.filter(([, k]) => k === null).map(([rule]) => rule);
+  const keyed = rulesDynamic.map((rule) => [rule, dynamicRuleKeys(rule)] as const);
+  const fallback = keyed.filter(([, keys]) => keys === null).map(([rule]) => rule);
+
+  const allKeys = new Set<string>();
+  for (const [, keys] of keyed) if (keys) for (const k of keys) allKeys.add(k);
+
   const map = new Map<string, DynamicRule<Theme>[]>();
-  for (const key of new Set(keyed.map(([, k]) => k))) {
-    if (key === null) continue;
-    // A bucket holds every rule that could match a `key:…` token — its own prefix
-    // rules plus the fallback — in the original scan order.
+  for (const key of allKeys) {
+    // A bucket holds every rule that could match a `key:…` token — the rules whose
+    // prefix set includes `key`, plus the fallback — in the original scan order.
     map.set(
       key,
-      keyed.filter(([, k]) => k === null || k === key).map(([rule]) => rule),
+      keyed.filter(([, keys]) => keys === null || keys.includes(key)).map(([rule]) => rule),
     );
   }
   return { map, fallback };
