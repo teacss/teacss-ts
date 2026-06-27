@@ -15,7 +15,7 @@ bun add -d teacss
 
 | Import | Re-exports |
 | --- | --- |
-| `teacss` | `presetStandard`, `defineConfig`, `transformerCompileClass`, `createGenerator`, core types |
+| `teacss` | `createGenerator` + core types (the engine essentials) |
 | `teacss/vite` | the [Vite](../vite) plugin (`pluginTeacss`) |
 | `teacss/postcss` | the [PostCSS](../postcss) plugin (`pluginTeacss`) |
 | `teacss/astro` | the [Astro](../astro) integration (`pluginTeacss`) |
@@ -41,7 +41,8 @@ export default defineConfig({
 Programmatic generation:
 
 ```ts
-import { createGenerator, presetStandard } from "teacss";
+import { createGenerator } from "teacss";
+import { presetStandard } from "teacss/preset-standard";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
 const { css } = await generator.generate('p:4 bg-color:red-500@hover');

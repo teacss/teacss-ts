@@ -1,7 +1,5 @@
-// The default surface: the standard preset + config-authoring API.
+// Engine essentials for programmatic use. The standard preset (with its
+// `presetStandard` / `defineConfig`) is a separate import: `teacss/preset-standard`.
 
 export type { Preset, Rule, UserConfig, Variant } from "@teacss/core";
-
-// Engine essentials for programmatic use.
 export { createGenerator } from "@teacss/core";
-export * from "@teacss/preset-standard";
