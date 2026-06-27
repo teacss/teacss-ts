@@ -61,17 +61,17 @@ it("runs the pre-phase transformer: `:css:` compiles to a hashed class (default-
   expect(res?.code).not.toContain(":css:");
 });
 
-it("does not touch the CSS pipeline by default (PostCSS + esbuild stay in place)", () => {
+it("routes Vite's CSS pipeline through lightningcss by default (replacing PostCSS + esbuild)", () => {
   const main = teacss({ presets: [presetStandard()] })[0] as any;
-  expect(main.config?.({}, { command: "serve" })).toBeUndefined();
-});
-
-it("`lightningcss: true` routes Vite's CSS pipeline through lightningcss (replacing PostCSS + esbuild)", () => {
-  const main = teacss({ presets: [presetStandard()], lightningcss: true })[0] as any;
   const patch = main.config({}, { command: "build" });
   expect(patch.css.transformer).toBe("lightningcss"); // replaces PostCSS
   expect(patch.build.cssMinify).toBe("lightningcss"); // replaces esbuild
-  expect(patch.css.lightningcss).toBeUndefined(); // no options forwarded for the boolean form
+  expect(patch.css.lightningcss).toBeUndefined(); // no options forwarded by default
+});
+
+it("`lightningcss: false` keeps Vite's PostCSS + esbuild pipeline", () => {
+  const main = teacss({ presets: [presetStandard()], lightningcss: false })[0] as any;
+  expect(main.config({}, { command: "build" })).toBeUndefined();
 });
 
 it("forwards lightningcss options (object form)", () => {
