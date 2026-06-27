@@ -35,10 +35,14 @@ The plugin also registers a **TeaCSS** tab in [Vite DevTools](https://github.com
 - **REPL** — type tokens and see the generated CSS live (with a `safelist`
   toggle).
 
+The inspector reflects what the dev server has **scanned so far** — open your app
+(so its modules load) and the Overview/Modules fill in. If they stay empty, your
+classes are probably in files the dev server doesn't scan: plain `.ts`/`.js` are
+skipped by default (see [@teacss/vite — Which files are scanned](../vite#which-files-are-scanned)).
+
 ## API
 
-The middleware (`createInspectorApi(ctx, moduleTokens)`) serves, under
-`/__teacss_api`:
+The middleware (`createInspectorApi(ctx, store)`) serves, under `/__teacss_api`:
 
 | Route | Returns |
 | --- | --- |

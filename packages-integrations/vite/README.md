@@ -24,6 +24,22 @@ asset in build. Configuration comes from the CSS entry (`index.css` with
 `@preset`/`@source`/`@custom`/`@teacss`) or inline options — there is no
 `teacss.config.ts`.
 
+## Which files are scanned
+
+In **dev**, the plugin extracts utilities from the modules Vite transforms,
+filtered to where class strings normally live: `.tsx` · `.jsx` · `.vue` ·
+`.svelte` · `.astro` · `.html` · `.md`/`.mdx` · `.php`/`.phtml` · `.marko` · `.elm`.
+**Plain `.ts` / `.js` files are not scanned** (they rarely hold class strings), so
+`<div class="p:4">` in a `.tsx` file is picked up but the same string in a `.ts`
+file is not. Classes in `index.html` are always scanned.
+
+To scan other extensions, set `content.pipeline.include` programmatically (the CSS
+entry's `@source` controls the **build-time filesystem** scan, which is separate):
+
+```ts
+teacss({ content: { pipeline: { include: [/\.ts($|\?)/] } } });
+```
+
 ## `@apply` in `.css`
 
 `@apply <tokens>;` (plus `@screen` / `theme()` / `icon()`) is inlined in every
