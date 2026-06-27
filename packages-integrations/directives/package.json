@@ -38,6 +38,6 @@
     "magic-string": "catalog:"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=22.12.0"
   }
 }
