@@ -16,8 +16,8 @@ const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**"];
  * Bun plugin for TeaCSS. Use it with `Bun.build` (or a `bunfig.toml` preload):
  *
  * ```ts
- * import teacss from "@teacss/bun";
- * await Bun.build({ entrypoints: ["./src/index.ts"], plugins: [teacss()] });
+ * import { pluginTeacss } from "@teacss/bun";
+ * await Bun.build({ entrypoints: ["./src/index.ts"], plugins: [pluginTeacss()] });
  * ```
  *
  * - `import "virtual:teacss.css"` (or `"teacss.css"`) resolves to the generated
@@ -31,7 +31,7 @@ const DEFAULT_IGNORE = ["**/node_modules/**", "**/dist/**", "**/build/**"];
  * Like `@teacss/rsbuild`, this path does not run source transformers (so the
  * `:css:` compile-class transform is not applied here).
  */
-export default function teacss(configOrPath?: UserConfig<object> | string, defaults: UserConfigDefaults = {}): BunPlugin {
+export function pluginTeacss(configOrPath?: UserConfig<object> | string, defaults: UserConfigDefaults = {}): BunPlugin {
   const ctx = createContext<UserConfig<object>>(configOrPath, {
     ...defaults,
     // Inline `@apply` (+ `@screen` / `theme()` / `icon()`) in `.css` files.

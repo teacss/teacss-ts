@@ -11,12 +11,12 @@ bun add -d @teacss/bun
 
 ```ts
 // build.ts
-import teacss from "@teacss/bun";
+import { pluginTeacss } from "@teacss/bun";
 
 await Bun.build({
   entrypoints: ["./src/index.ts"],
   outdir: "./dist",
-  plugins: [teacss()],
+  plugins: [pluginTeacss()],
 });
 ```
 
@@ -42,7 +42,7 @@ Configuration comes from the **CSS entry** (`index.css` with `@preset` /
 
 ```ts
 import { presetStandard } from "@teacss/preset-standard";
-teacss({ presets: [presetStandard()] });
+pluginTeacss({ presets: [presetStandard()] });
 ```
 
 The content scan roots at `Bun.build`'s `root` option (default: the working
