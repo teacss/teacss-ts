@@ -45,6 +45,15 @@ it("teacssInspector is a serve-only Vite plugin", () => {
   expect(plugin.apply).toBe("serve");
 });
 
+it("registers a TeaCSS iframe dock in Vite DevTools", () => {
+  const plugin = teacssInspector() as { devtools?: { setup: (d: unknown) => void } };
+  expect(typeof plugin.devtools?.setup).toBe("function");
+
+  let entry: { id?: string; type?: string; url?: string } | undefined;
+  plugin.devtools?.setup({ docks: { register: (e: typeof entry) => (entry = e) } });
+  expect(entry).toMatchObject({ id: "teacss", type: "iframe", url: "/__teacss/" });
+});
+
 function fakeCtx(generator: Awaited<ReturnType<typeof createGenerator>>): TeacssPluginContext {
   return { ready: Promise.resolve(), generator, tokens: new Set<string>(["p:4"]), root: "/proj", getConfigFileList: () => [] } as unknown as TeacssPluginContext;
 }
