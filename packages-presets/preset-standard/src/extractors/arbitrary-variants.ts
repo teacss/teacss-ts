@@ -1,6 +1,12 @@
 import type { Extractor } from "@teacss/core";
 import { defaultSplitRE, expandGroups, isValidSelector, restoreSkipCode, transformSkipCode } from "@teacss/core";
-import { removeSourceMap } from "./source-map";
+
+const sourceMapRE = /\/\/#\s*sourceMappingURL=.*\n?/g;
+
+export function removeSourceMap(code: string) {
+  if (code.includes("sourceMappingURL=")) return code.replace(sourceMapRE, "");
+  return code;
+}
 
 export const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{1,64}?['"]\]\]?[\w:-]{0,64}/g;
 
