@@ -2,7 +2,7 @@
   "name": "@teacss/cli",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "CLI package for TeaCSS.",
+  "description": "Command-line interface for TeaCSS — scan content and generate CSS, with watch mode.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",

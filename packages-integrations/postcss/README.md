@@ -34,22 +34,19 @@ Without a placeholder, generated CSS is appended after the input CSS.
 
 ## Configuration
 
-TeaCSS configuration should live in the project config file, such as `teacss.config.ts`.
+Configuration comes from the **CSS entry** (`index.css` with `@preset` / `@source` / `@custom` / `@teacss`), resolved via `@teacss/config` — there is no `teacss.config.*` file:
 
-```ts
-import { defineConfig, presetStandard } from "@teacss/preset-standard";
-
-export default defineConfig({
-  presets: [presetStandard()],
-  content: { filesystem: ["./src/**/*.{ts,tsx,html}"] },
-});
+```css
+@preset "@teacss/preset-standard";
+@source "./src/**/*.{ts,tsx,html}";
+@teacss;
 ```
+
+You can also pass inline options to `teacss(options)` in your PostCSS config.
 
 ## Package Boundary
 
-`@teacss/postcss` owns PostCSS integration and CSS placeholder behavior. Token parsing, condition resolution, rule matching, and CSS generation belong to `@teacss/core` and configured presets.
-
-Keep this README aligned with root `README.md`, `docs/knowledge/usage.md`, `skills/llms.md`, and `skills/teacss/SKILL.md` when PostCSS-facing behavior changes.
+`@teacss/postcss` owns PostCSS integration and CSS placeholder behavior. Token parsing, condition resolution, rule matching, and CSS generation belong to `@teacss/core` and the configured presets.
 
 ## License
 

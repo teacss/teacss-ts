@@ -2,7 +2,7 @@
   "name": "@teacss/postcss",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "PostCSS integration for TeaCSS.",
+  "description": "PostCSS plugin for TeaCSS — generate utilities within a PostCSS pipeline.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",

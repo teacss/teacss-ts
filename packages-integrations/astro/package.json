@@ -2,7 +2,7 @@
   "name": "@teacss/astro",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Astro integration for TeaCSS.",
+  "description": "Astro integration for TeaCSS — registers the Vite plugin and injects the generated stylesheet.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",

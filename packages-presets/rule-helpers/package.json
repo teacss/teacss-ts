@@ -2,7 +2,7 @@
   "name": "@teacss/rule-helpers",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Rule helper utilities for TeaCSS.",
+  "description": "Helpers for authoring TeaCSS preset rules — static/dynamic rule builders and value resolvers.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",

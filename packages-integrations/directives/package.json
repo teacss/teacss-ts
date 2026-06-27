@@ -2,7 +2,7 @@
   "name": "@teacss/directives",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Directive transformer for TeaCSS.",
+  "description": "Build-time CSS directive transformer for TeaCSS — @apply, theme(), icon(), and @screen.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",

@@ -32,21 +32,22 @@ teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 
 ## Configuration
 
-The CLI reads TeaCSS config from the current working directory unless `--config` points to a specific file.
+By default the CLI resolves config from the project's **CSS entry** (`index.css` with `@preset` / `@source` / `@custom`) via `@teacss/config` — there is no `teacss.config.*` file. Point `--config <file>` at a specific entry, or use `--preset standard` to apply the standard preset without an entry:
 
 ```bash
-teacss "src/**/*.{ts,tsx}" --config teacss.config.ts
+# config from the discovered CSS entry
+teacss "src/**/*.{ts,tsx}" -o tea.css
+
+# or apply the standard preset directly, no entry needed
+teacss "src/**/*.{ts,tsx}" --preset standard -o tea.css
 ```
 
-A typical config composes `@teacss/preset-standard`:
+A CSS entry composes presets and scan globs:
 
-```ts
-import { defineConfig, presetStandard } from "@teacss/preset-standard";
-
-export default defineConfig({
-  presets: [presetStandard()],
-  content: { filesystem: ["./src/**/*.{ts,tsx}"] },
-});
+```css
+@preset "@teacss/preset-standard";
+@source "./src/**/*.{ts,tsx}";
+@teacss;
 ```
 
 ## Options
