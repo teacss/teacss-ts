@@ -17,12 +17,10 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 > 当前无未落地契约。实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
 
-近期已完成(保留作性能记录):
-
-- **v00.45** — [生成热路径去异步税(sync fast-path)](v00.45-perf-sync-fast-path.md):每词条流水线 async-over-sync 导致 ~22% GC;改三处同步快路径后生成 CPU −23%、变体匹配自身 −67%,输出字节级不变、4226 测试 0 fail。`status: done`(含 before/after A/B 记录)。
-- **v00.46** — [动态规则 fallback 前缀分桶](v00.46-fallback-prefix-bucketing.md):索引枚举 `^前缀:` 笛卡尔积,fallback 50→11、高频 token 候选正则 ~50→~12,生成 CPU 再降 ~10–20%,2304 token 同一 SHA、4227 测试 0 fail。`status: done`。
-
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
+
+- **v00.45** — 生成热路径去异步税(sync fast-path):每词条 async-over-sync → ~22% GC;三处同步快路径后生成 CPU −23%、变体匹配自身 −67%,输出字节级不变。现状并入提案 §五。
+- **v00.46** — 动态规则 fallback 前缀分桶:索引枚举 `^前缀:` 笛卡尔积,fallback 50→11、生成 CPU 再 −11%,2304 token 同一 SHA。现状并入提案 §五。
 
 - **v00.01** — 取消按值分派的重载前缀。
 - **v00.02** — 取消并存的缩写别名。
