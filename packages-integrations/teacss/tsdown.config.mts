@@ -1,0 +1,29 @@
+import { defineConfig } from "tsdown";
+
+export default defineConfig({
+  // One entry per subpath export. The files are pure re-exports of the workspace
+  // packages, so those are never bundled — `teacss/vite` resolves to `@teacss/vite`
+  // at runtime, etc.
+  entry: {
+    index: "src/index.ts",
+    vite: "src/vite.ts",
+    postcss: "src/postcss.ts",
+    astro: "src/astro.ts",
+    rsbuild: "src/rsbuild.ts",
+    "preset-standard": "src/preset-standard.ts",
+    "preset-icons": "src/preset-icons.ts",
+  },
+  format: ["esm"],
+  platform: "node",
+  deps: {
+    neverBundle: ["@teacss/core", "@teacss/preset-standard", "@teacss/preset-icons", "@teacss/vite", "@teacss/postcss", "@teacss/astro", "@teacss/rsbuild"],
+  },
+  sourcemap: false,
+  treeshake: true,
+  exports: true,
+  minify: true,
+  clean: true,
+  dts: true,
+  fixedExtension: false,
+  outExtensions: () => ({ js: ".js", dts: ".d.ts" }),
+});

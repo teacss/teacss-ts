@@ -21,11 +21,21 @@ p:4@md                  响应式条件
 
 ## 包
 
-按职责分组,各包 API 见各自 README:
+最省事的方式是装一个 **[`teacss`](./packages-integrations/teacss)** 元包——它把引擎、标准 preset 和各构建集成都聚到一处,用子路径取用:
+
+```ts
+// vite.config.ts
+import teacss from "teacss/vite";          // ← 一个依赖搞定
+export default { plugins: [teacss()] };
+```
+
+`teacss` · `teacss/vite` · `teacss/postcss` · `teacss/astro` · `teacss/rsbuild` · `teacss/preset-standard` · `teacss/preset-icons`。
+
+也可以按需单独装。各包按职责分组,API 见各自 README:
 
 - **`packages-engine/*`**(机制)—— `core`、`runtime`、`config`、`autocomplete`。
 - **`packages-presets/*`**(词汇)—— `preset-standard`、`preset-icons`、`rule-helpers`。
-- **`packages-integrations/*`**(工具链)—— `cli`、`postcss`、`vite`、`rsbuild`、`astro`、`directives`、`language-service`、`language-server`、`vscode`、`inspector`。
+- **`packages-integrations/*`**(工具链)—— `teacss`(元包)、`cli`、`postcss`、`vite`、`rsbuild`、`astro`、`directives`、`language-service`、`language-server`、`vscode`、`inspector`。
 
 ## 命令
 
