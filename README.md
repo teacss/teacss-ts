@@ -1,43 +1,50 @@
 # TeaCSS
 
-TeaCSS is a colon-syntax atomic CSS toolkit built around one unified `@` condition axis, organized as a Bun workspace.
+TeaCSS 是一套**冒号语法**的原子化 CSS 工具集:每个 class 读起来就是一条 CSS 声明,所有状态、响应式、关系、任意选择器都挂在同一根 `@` 条件轴上。以 Bun workspace 组织。
 
 ```txt
-p:4                    padding from the spacing scale
-bg-color:red-500        background color from the palette
-m:-2                   value-side negative spacing
-bg-color:red-500@hover  condition relative to the styled element
-p:4@md                 responsive condition
-{p:4;text-color:red-500}@hover   local grouping
+p:4                     间距 scale 的 padding
+bg-color:red-500        调色板取色的背景色
+m:-2                    值侧负向间距
+bg-color:red-500@hover  相对当前元素的条件
+p:4@md                  响应式条件
+{p:4;text-color:red-500}@hover   局部分组
 ```
 
-Utilities read like declarations (`p:4`, `bg-color:red-500`), and every condition — pseudo-classes, media/container queries, relations, arbitrary selectors — attaches through `@cond`. The boundary: **core owns the mechanism, presets own the vocabulary.**
+一句话记住整套语法:**一个 class = 一条声明 + 可选的 `!important` + 一串 `@` 条件。**
 
-## Packages
+## 为什么是 TeaCSS
 
-Grouped by role; see each package's own README for API details.
+它的第一受众是**大模型**:一切语言取舍以「对 LLM 友好」为准——**可预测性优先于简短**。前缀与属性一一对应(不按值重载、不设并存缩写),输出能仅凭 token 文本推断,模型零推理即可预测。边界很清楚:**core 负责机制,preset 负责词汇。**
 
-- **`packages-engine/*`** (mechanism) — `core`, `runtime`, `config`, `autocomplete`.
-- **`packages-presets/*`** (vocabulary) — `preset-standard`, `preset-icons`, `rule-helpers`.
-- **`packages-integrations/*`** (tooling) — `cli`, `postcss`, `vite`, `astro`, `directives`, `language-service`, `language-server`, `vscode`.
+真实量级(≤2 万工具类)生成性能与 Tailwind 持平或更快,输出体积在复杂场景**不到一半**(见 [bench/RESULTS.md](./bench/RESULTS.md))。
 
-## Commands
+## 包
 
-| Command | Description |
+按职责分组,各包 API 见各自 README:
+
+- **`packages-engine/*`**(机制)—— `core`、`runtime`、`config`、`autocomplete`。
+- **`packages-presets/*`**(词汇)—— `preset-standard`、`preset-icons`、`rule-helpers`。
+- **`packages-integrations/*`**(工具链)—— `cli`、`postcss`、`vite`、`rsbuild`、`astro`、`directives`、`language-service`、`language-server`、`vscode`、`inspector`。
+
+## 命令
+
+| 命令 | 说明 |
 | --- | --- |
-| `bun test` | Run the workspace test suite (gate + suite). |
-| `bun run test:rules` | Run the `preset-standard` rule tests. |
-| `bun run build` | Build all packages. |
-| `bun run typecheck` | Type-check from the root. |
-| `bun run docs:start` / `docs:build` | Storybook gallery — dev on `:3000` / static build. |
-| `bun run release` | Nx release (fixed version; runs test + build first). |
+| `bun test` | 跑工作区测试(门禁 + 用例)。 |
+| `bun run test:rules` | 跑 `preset-standard` 的规则测试。 |
+| `bun run build` | 构建所有包。 |
+| `bun run typecheck` | 从根做类型检查。 |
+| `bun run docs:start` / `docs:build` | Storybook 画廊——`:3000` 开发 / 静态构建。 |
+| `bun run release` | Nx release(固定版本;先跑 test + build)。 |
 
-## Documentation
+## 文档
 
-- **Humans** — [usage](./docs/knowledge/usage.md), [vocabulary](./docs/knowledge/vocabulary.md), [knowledge index](./docs/knowledge/index.md).
-- **Agents** — [AGENTS.md](./AGENTS.md), [skills/llms.md](./skills/llms.md).
-- **Direction** — [docs/proposals/](./docs/proposals/index.md) (language direction and the implemented-feature record).
+- **上手** —— [usage](./docs/knowledge/usage.md)、[词表 vocabulary](./docs/knowledge/vocabulary.md)、[knowledge 索引](./docs/knowledge/index.md)。
+- **设计总览** —— [docs/proposals/v00-teacss.md](./docs/proposals/v00-teacss.md)(语言与设计的对外文章)。
+- **从 Tailwind 迁移** —— [tailwind-to-teacss](./docs/knowledge/tailwind-to-teacss.md)。
+- **贡献 / AI 协作** —— [AGENTS.md](./AGENTS.md)。
 
-## Status
+## 状态
 
-Pre-1.0 and under active development — syntax and APIs may change. MIT © Billgo ([LICENSE](./LICENSE)).
+Pre-1.0、积极开发中——语法与 API 仍可能调整。MIT © Billgo([LICENSE](./LICENSE))。
