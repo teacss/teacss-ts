@@ -1,6 +1,6 @@
 import { join } from "node:path";
 import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
-import VitePlugin, { type TeacssVitePluginAPI, type TeacssVitePluginConfig } from "@teacss/vite";
+import { type TeacssVitePluginAPI, type TeacssVitePluginConfig, pluginTeacss as VitePlugin } from "@teacss/vite";
 import type { AstroIntegration } from "astro";
 import type { Plugin } from "vite";
 import { normalizePath } from "vite";
@@ -49,7 +49,7 @@ function AstroInjectPlugin(injects: string[]): Plugin {
   };
 }
 
-export default function teacssAstro<Theme extends object>(options: AstroIntegrationConfig<Theme> = {}, defaults: UserConfigDefaults = {}): AstroIntegration {
+export function pluginTeacss<Theme extends object>(options: AstroIntegrationConfig<Theme> = {}, defaults: UserConfigDefaults = {}): AstroIntegration {
   const { injectEntry = true, injectExtra = [], ...config } = options;
 
   const injects: string[] = [];

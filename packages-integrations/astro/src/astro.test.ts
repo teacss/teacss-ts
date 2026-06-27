@@ -3,12 +3,12 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import teacssAstro from "./index";
+import { pluginTeacss } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-astro-"));
 
 it("returns an Astro integration that registers the Vite plugin", () => {
-  const integration = teacssAstro({ presets: [presetStandard()] });
+  const integration = pluginTeacss({ presets: [presetStandard()] });
 
   expect(integration.name).toBe("@teacss/astro");
   const setup = integration.hooks["astro:config:setup"];
@@ -32,7 +32,7 @@ it("returns an Astro integration that registers the Vite plugin", () => {
 });
 
 it("serves the injected entry via the teacss:astro plugin", async () => {
-  const integration = teacssAstro({ presets: [presetStandard()] });
+  const integration = pluginTeacss({ presets: [presetStandard()] });
   let viteConfig: any;
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
 
@@ -45,7 +45,7 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
 });
 
 it("injects nothing when injectEntry is false", () => {
-  const integration = teacssAstro({ injectEntry: false, presets: [presetStandard()] } as any);
+  const integration = pluginTeacss({ injectEntry: false, presets: [presetStandard()] } as any);
   let viteConfig: any;
   const injected: Array<[string, string]> = [];
   integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: (s: string, c: string) => injected.push([s, c]) } as any);

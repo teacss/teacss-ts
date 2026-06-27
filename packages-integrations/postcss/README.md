@@ -15,10 +15,10 @@ bun add -d @teacss/postcss postcss
 ## Usage
 
 ```js
-import teacss from "@teacss/postcss";
+import { pluginTeacss } from "@teacss/postcss";
 
 export default {
-  plugins: [teacss()],
+  plugins: [pluginTeacss()],
 };
 ```
 
@@ -42,7 +42,7 @@ Configuration comes from the **CSS entry** (`index.css` with `@preset` / `@sourc
 @teacss;
 ```
 
-You can also pass inline options to `teacss(options)` in your PostCSS config.
+You can also pass inline options to `pluginTeacss(options)` in your PostCSS config.
 
 ## Package Boundary
 

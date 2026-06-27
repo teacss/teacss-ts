@@ -5,7 +5,7 @@ import type { TeacssPostcssPluginOptions } from "./types";
 
 export * from "./types";
 
-function teacss(options: TeacssPostcssPluginOptions = {}) {
+export function pluginTeacss(options: TeacssPostcssPluginOptions = {}) {
   let promise: Promise<(root: Root, result: Result) => Promise<void>> | undefined;
 
   return {
@@ -19,7 +19,5 @@ function teacss(options: TeacssPostcssPluginOptions = {}) {
   };
 }
 
-teacss.postcss = true;
-teacss.default = teacss;
-
-export default teacss;
+// PostCSS recognizes a plugin by this marker.
+pluginTeacss.postcss = true;

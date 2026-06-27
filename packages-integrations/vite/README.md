@@ -5,10 +5,10 @@ Vite plugin for TeaCSS (global mode).
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import teacss from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 
 export default defineConfig({
-  plugins: [teacss()],
+  plugins: [pluginTeacss()],
 });
 ```
 
@@ -37,7 +37,7 @@ To scan other extensions, set `content.pipeline.include` programmatically (the C
 entry's `@source` controls the **build-time filesystem** scan, which is separate):
 
 ```ts
-teacss({ content: { pipeline: { include: [/\.ts($|\?)/] } } });
+pluginTeacss({ content: { pipeline: { include: [/\.ts($|\?)/] } } });
 ```
 
 ## CSS pipeline: lightningcss (default)
@@ -52,13 +52,13 @@ whole project, not just TeaCSS's output.
 Forward lightningcss options by passing an object:
 
 ```ts
-teacss({ lightningcss: { targets: { safari: 14 << 16 }, drafts: { customMedia: true } } });
+pluginTeacss({ lightningcss: { targets: { safari: 14 << 16 }, drafts: { customMedia: true } } });
 ```
 
 To keep Vite's PostCSS + esbuild pipeline instead, opt out:
 
 ```ts
-teacss({ lightningcss: false });
+pluginTeacss({ lightningcss: false });
 ```
 
 Only fields you haven't set yourself are touched: an explicit `css.transformer`
