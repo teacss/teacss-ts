@@ -49,3 +49,6 @@ webstorm.config.js
 
 # test scratch workspaces (repo-internal so workspace package resolution works)
 **/.tmp/
+
+# VS Code extension package
+*.vsix
