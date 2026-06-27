@@ -175,38 +175,57 @@ function extremeCorpus() {
   return pairs;
 }
 
-// ── corpus 3: HEAVY — SIMPLE bases × variant stacks, ~20× scale ──────────────────
-// Crosses every SIMPLE utility with ~20 variant recipes (plain → depth-4 stacks).
-// Amplifies the per-token variant/condition pipeline so the bottleneck dominates
-// and scaling (linear vs super-linear) is visible. ~20× the SIMPLE corpus.
+// ── corpus 3: HEAVY — (SIMPLE + arbitrary values) × variant stacks, ~100k ─────────
+// A large base (named utilities + thousands of arbitrary `[…]` values) crossed
+// with 20 variant recipes that run plain → depth-6 stacks. Stresses the full
+// per-token pipeline at scale (variant resolution + arbitrary-value parsing) and
+// makes scaling visible across the N-sweep up to 100k.
 const HEAVY_RECIPES = [
   [],
   ["hover"],
   ["focus"],
-  ["active"],
   ["md"],
   ["lg"],
-  ["xl"],
   ["dark"],
   ["group-hover"],
   ["disabled"],
-  ["checked"],
   ["md", "hover"],
-  ["lg", "focus"],
   ["dark", "hover"],
+  ["lg", "focus"],
   ["xl", "active"],
-  ["dark", "md", "hover"],
-  ["lg", "group-hover", "focus"],
   ["before", "hover"],
   ["after", "group-hover", "md"],
-  ["dark", "lg", "md", "hover"],
+  ["dark", "md", "hover"],
+  ["lg", "group-hover", "focus"],
+  ["dark", "lg", "md", "hover"], // depth 4
+  ["dark", "xl", "lg", "md", "hover"], // depth 5 — multi-breakpoint stack
+  ["focus-within", "active", "hover", "md", "dark"], // depth 5 — interaction stack
+  ["after", "dark", "xl", "focus-within", "group-hover", "hover"], // depth 6
 ];
+
+// Arbitrary-value base: thousands of `[…]` utilities both tools emit — spacing/
+// inset in px, sizing in % and px, and a deterministic hex color grid. This is
+// where most of the ~100k comes from, and it exercises arbitrary-value parsing.
+function arbitraryBase() {
+  const pairs = [];
+  const add = (tw, tea) => pairs.push({ tw, tea });
+  for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-x", "gap-y"]) for (let n = 1; n <= 120; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
+  for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) for (let n = 1; n <= 100; n++) (add(`${p}-[${n}%]`, `${p}:[${n}%]`), add(`${p}-[${n * 4}px]`, `${p}:[${n * 4}px]`));
+  for (const p of ["top", "left", "right", "bottom", "inset"]) for (let n = 1; n <= 60; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
+  for (const [tw, tea] of [["bg", "bg-color"], ["text", "text-color"], ["border", "border-color"]]) for (let r = 0; r < 6; r++) for (let g = 0; g < 6; g++) for (let b = 0; b < 7; b++) {
+    const hex = ((r * 51 * 65536 + g * 51 * 256 + b * 42) >>> 0).toString(16).padStart(6, "0");
+    add(`${tw}-[#${hex}]`, `${tea}:[#${hex}]`);
+  }
+  return pairs;
+}
+
 function heavyCorpus() {
   // [teaCond, orderBucket] — 0 pseudo-element, 1 state/group, 2 media (tea order).
   const V = {
     hover: ["@hover", 1],
     focus: ["@focus", 1],
     active: ["@active", 1],
+    "focus-within": ["@focus-within", 1],
     "group-hover": ["@group-hover", 1],
     disabled: ["@disabled", 1],
     checked: ["@checked", 1],
@@ -225,7 +244,7 @@ function heavyCorpus() {
       .map((x) => x[0])
       .join("");
   const pairs = [];
-  for (const p of simpleCorpus()) {
+  for (const p of [...simpleCorpus(), ...arbitraryBase()]) {
     for (const recipe of HEAVY_RECIPES) {
       const tw = recipe.length ? `${recipe.join(":")}:${p.tw}` : p.tw;
       pairs.push({ tw, tea: `${p.tea}${condsFor(recipe)}` });
@@ -305,5 +324,5 @@ console.log(`(generation ≈ cold-total − setup. ratio <1 = TeaCSS smaller/fas
 
 await runSuite("SIMPLE — common utilities", simpleCorpus());
 await runSuite("EXTREME — deep stacks · arbitrary values · uncommon variants", extremeCorpus());
-// HEAVY is ~20× larger — fewer runs, with an intermediate N to show scaling.
-await runSuite("HEAVY — SIMPLE × variant stacks (~20× scale)", heavyCorpus(), { runs: 3, warmup: 1, caps: [200, 2000, 10000] });
+// HEAVY is ~100k — fewer runs, an N-sweep up to 100k to show scaling.
+await runSuite("HEAVY — (SIMPLE + arbitrary values) × variant stacks (~100k)", heavyCorpus(), { runs: 2, warmup: 1, caps: [200, 2000, 20000, 50000, 100000] });
