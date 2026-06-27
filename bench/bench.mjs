@@ -210,12 +210,24 @@ function arbitraryBase() {
   const pairs = [];
   const add = (tw, tea) => pairs.push({ tw, tea });
   for (const p of ["p", "px", "py", "pt", "pr", "pb", "pl", "m", "mx", "my", "mt", "mr", "mb", "ml", "gap", "gap-x", "gap-y"]) for (let n = 1; n <= 120; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
-  for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) for (let n = 1; n <= 100; n++) (add(`${p}-[${n}%]`, `${p}:[${n}%]`), add(`${p}-[${n * 4}px]`, `${p}:[${n * 4}px]`));
-  for (const p of ["top", "left", "right", "bottom", "inset"]) for (let n = 1; n <= 60; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
-  for (const [tw, tea] of [["bg", "bg-color"], ["text", "text-color"], ["border", "border-color"]]) for (let r = 0; r < 6; r++) for (let g = 0; g < 6; g++) for (let b = 0; b < 7; b++) {
-    const hex = ((r * 51 * 65536 + g * 51 * 256 + b * 42) >>> 0).toString(16).padStart(6, "0");
-    add(`${tw}-[#${hex}]`, `${tea}:[#${hex}]`);
+  for (const p of ["w", "h", "min-w", "max-w", "min-h", "max-h"]) {
+    for (let n = 1; n <= 100; n++) {
+      add(`${p}-[${n}%]`, `${p}:[${n}%]`);
+      add(`${p}-[${n * 4}px]`, `${p}:[${n * 4}px]`);
+    }
   }
+  for (const p of ["top", "left", "right", "bottom", "inset"]) for (let n = 1; n <= 60; n++) add(`${p}-[${n}px]`, `${p}:[${n}px]`);
+  for (const [tw, tea] of [
+    ["bg", "bg-color"],
+    ["text", "text-color"],
+    ["border", "border-color"],
+  ])
+    for (let r = 0; r < 6; r++)
+      for (let g = 0; g < 6; g++)
+        for (let b = 0; b < 7; b++) {
+          const hex = ((r * 51 * 65536 + g * 51 * 256 + b * 42) >>> 0).toString(16).padStart(6, "0");
+          add(`${tw}-[#${hex}]`, `${tea}:[#${hex}]`);
+        }
   return pairs;
 }
 

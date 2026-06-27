@@ -27,8 +27,34 @@ function heavyTeaTokens() {
   for (const v of [0, 10, 20, 30, 40, 50]) add(`z:${v}`);
 
   const V = { hover: ["@hover", 1], focus: ["@focus", 1], active: ["@active", 1], "group-hover": ["@group-hover", 1], disabled: ["@disabled", 1], checked: ["@checked", 1], dark: ["@dark", 2], md: ["@md", 2], lg: ["@lg", 2], xl: ["@xl", 2], before: ["@::before", 0], after: ["@::after", 0] };
-  const condsFor = (r) => r.map((k) => V[k]).sort((a, b) => a[1] - b[1]).map((x) => x[0]).join("");
-  const RECIPES = [[], ["hover"], ["focus"], ["active"], ["md"], ["lg"], ["xl"], ["dark"], ["group-hover"], ["disabled"], ["checked"], ["md", "hover"], ["lg", "focus"], ["dark", "hover"], ["xl", "active"], ["dark", "md", "hover"], ["lg", "group-hover", "focus"], ["before", "hover"], ["after", "group-hover", "md"], ["dark", "lg", "md", "hover"]];
+  const condsFor = (r) =>
+    r
+      .map((k) => V[k])
+      .sort((a, b) => a[1] - b[1])
+      .map((x) => x[0])
+      .join("");
+  const RECIPES = [
+    [],
+    ["hover"],
+    ["focus"],
+    ["active"],
+    ["md"],
+    ["lg"],
+    ["xl"],
+    ["dark"],
+    ["group-hover"],
+    ["disabled"],
+    ["checked"],
+    ["md", "hover"],
+    ["lg", "focus"],
+    ["dark", "hover"],
+    ["xl", "active"],
+    ["dark", "md", "hover"],
+    ["lg", "group-hover", "focus"],
+    ["before", "hover"],
+    ["after", "group-hover", "md"],
+    ["dark", "lg", "md", "hover"],
+  ];
   const tokens = [];
   for (const b of base) for (const r of RECIPES) tokens.push(`${b}${condsFor(r)}`);
   return tokens;
