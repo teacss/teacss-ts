@@ -1,6 +1,6 @@
 {
   "name": "@teacss/astro",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0",
   "license": "MIT",
   "description": "Astro integration for TeaCSS.",
   "author": "Billgo <hi@billgo.me>",

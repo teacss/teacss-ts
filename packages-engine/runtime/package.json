@@ -1,6 +1,6 @@
 {
   "name": "@teacss/runtime",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0",
   "license": "MIT",
   "description": "Build-pipeline runtime for TeaCSS (context, content extraction, transformers, layers).",
   "author": "Billgo <hi@billgo.me>",
