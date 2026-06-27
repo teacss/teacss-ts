@@ -87,8 +87,8 @@ describe("parseEntry — ignores non-TeaCSS CSS", () => {
 
 describe("parseEntry — @recipe", () => {
   test("name + @apply tokens", () => {
-    const out = parseEntry(`@recipe btn { @apply inline-flex p:4 rounded:md; }`);
-    expect(out.recipes).toEqual([{ name: "btn", tokens: "inline-flex p:4 rounded:md" }]);
+    const out = parseEntry(`@recipe btn { @apply inline-flex p:4 rounded:2x; }`);
+    expect(out.recipes).toEqual([{ name: "btn", tokens: "inline-flex p:4 rounded:2x" }]);
   });
   test("multiple @apply in one block are joined", () => {
     const out = parseEntry(`@recipe btn { @apply p:4; @apply bg-color:red-500; }`);

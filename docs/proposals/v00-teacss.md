@@ -330,13 +330,13 @@ layers: {
 
 ```ts
 shortcuts: {
-  btn: 'inline-flex align-items:center p:4 rounded:md',
+  btn: 'inline-flex align-items:center p:4 rounded:2x',
   'btn-green': 'text-color:white bg-color:green-500',
 }
 // 或动态
 shortcuts: [
-  { btn: 'inline-flex align-items:center p:4 rounded:md' },
-  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2 rounded:md`],
+  { btn: 'inline-flex align-items:center p:4 rounded:2x' },
+  [/^btn-(.*)$/, ([, c]) => `bg-color:${c}-04 text-color:${c}-12 p:2 rounded:2x`],
 ]
 ```
 
@@ -352,7 +352,7 @@ shortcuts: [
 在**任意 `.css`** 规则里写 `@apply <tokens>;`,把这些 token 解析出的声明**就地内联**进该规则(区别于 `@recipe`/Shortcut 的「编译成具名 class」):
 
 ```css
-.btn { @apply inline-flex p:4 rounded:md bg-color:red-500; }
+.btn { @apply inline-flex p:4 rounded:2x bg-color:red-500; }
 /* → .btn{ display:inline-flex; padding:calc(var(--spacing)*4); border-radius:…; background-color:var(--color-red-500); } */
 ```
 

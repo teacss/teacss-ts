@@ -53,7 +53,7 @@ export interface TeacssPluginOptions extends TeacssGenerateOptions {
   test?: RegExp;
   /**
    * Inline `@apply` (plus `@screen` / `theme()` / `icon()`) in `.css` files —
-   * `@apply p:4 rounded:md;` inside a rule becomes the resolved declarations,
+   * `@apply p:4 rounded:2x;` inside a rule becomes the resolved declarations,
    * conditioned tokens (`@apply p:4@hover`) become host-scoped rules. The
    * transformer fast-bails on files with none of these, so scanning every `.css`
    * is cheap. `false` disables it; `{ test }` narrows the scope (default: all CSS).
@@ -193,20 +193,26 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
   return {
     name: "teacss",
     setup(api) {
-      // Inline `@apply` in non-entry `.css` (the entry is handled below, where the
-      // @apply pass runs before the `@teacss` splice). Fast-bail keeps it cheap.
-      if (applyEnabled) {
-        api.transform({ test: applyTest }, async ({ code, resourcePath }) => {
-          if (code.includes("@teacss")) return code; // entry — handled by the splice transform
-          return await applyDirectives(code, resourcePath, await getApplyGenerator());
-        });
-      }
+      // One transform over CSS: all `.css` when @apply is on (a superset that still
+      // covers the entry even if `apply.test` narrows the scope), else just the
+      // entry. Every matched file gets the @apply pass (fast-bailed); the entry
+      // additionally gets its `@teacss` spliced with generated utilities.
+      api.transform({ test: applyEnabled ? CSS_FILE_RE : test }, async ({ code, environment, addDependency, resourcePath }) => {
+        const path = resourcePath || "";
+        // Entry = the configured entry file carrying a real `@teacss` directive
+        // (a directive boundary, not a `@teacss` substring in a comment/value).
+        const isEntry = test.test(path) && /(^|[\s;}])@teacss\b/.test(code);
+        // The entry is (re)processed whenever its config (the entry CSS) changes —
+        // drop the memoized @apply generator so this and subsequent non-entry files
+        // resolve tokens against the fresh config (avoids stale theme in watch/dev).
+        if (isEntry) applyGenerator = undefined;
 
-      api.transform({ test }, async ({ code, environment, addDependency, resourcePath }) => {
-        if (!code.includes("@teacss")) return code;
+        // Inline `@apply` (+ `@screen`/`theme()`/`icon()`) — every in-scope file,
+        // plus the entry itself before its splice. Fast-bail keeps it cheap.
+        const working = applyEnabled && (isEntry || applyTest.test(path)) ? await applyDirectives(code, path, await getApplyGenerator()) : code;
 
-        // Inline any `@apply` authored in the entry before the `@teacss` splice.
-        const entryCss = applyEnabled ? await applyDirectives(code, resourcePath, await getApplyGenerator()) : code;
+        // Non-entry `.css`: done after the @apply pass.
+        if (!isEntry) return working === code ? code : { code: working };
 
         let replaced: string;
         let utilities: number;
@@ -216,12 +222,12 @@ export function pluginTeacss(options: TeacssPluginOptions = {}): RsbuildPlugin {
 
         // Inline path when the entry carries config directives (@preset/@source/
         // @custom); otherwise resolve config via @teacss/config entry discovery.
-        if (/@(?:preset|source|custom)\b/.test(entryCss)) {
+        if (/@(?:preset|source|custom)\b/.test(working)) {
           const base = dirname(resourcePath || `${generateOptions.cwd ?? process.cwd()}/index.css`);
-          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(entryCss, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
+          ({ css: replaced, files, matched: utilities, unknown, hasPreset } = await generateEntryCss(working, { base, readSources: makeReadSources(base, generateOptions.ignore) }));
         } else {
           const out = await generate(generateOptions);
-          replaced = entryCss.replace(/@teacss;?/g, out.css);
+          replaced = working.replace(/@teacss;?/g, out.css);
           utilities = out.utilities;
           files = out.files;
         }

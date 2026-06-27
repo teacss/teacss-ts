@@ -61,7 +61,7 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 @preset "@teacss/preset-standard";       /* 选 preset(必须显式声明,无隐含默认) */
 @source "./src/**/*.{ts,tsx}";           /* 扫描内容(! 前缀排除) */
 @custom { --color-brand-500: #7c3aed; }  /* 主题,见下 */
-@recipe btn { @apply p:4 rounded:md; }   /* 具名复用 → .btn{} */
+@recipe btn { @apply p:4 rounded:2x; }   /* 具名复用 → .btn{} */
 @teacss;                                  /* 占位符 → 生成的工具类 */
 ```
 
@@ -88,7 +88,7 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 `@recipe name { @apply tokens }` 编译成同名 class,输出到 `shortcuts` 层,**按需生成**(`name` 出现在扫描内容里才发):
 
 ```css
-@recipe btn { @apply inline-flex align-items:center p:4 rounded:md; }
+@recipe btn { @apply inline-flex align-items:center p:4 rounded:2x; }
 ```
 
 → `.btn { … }`。动态(正则 + 函数)复用已删除。
@@ -99,7 +99,7 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 
 ```css
 .btn {
-  @apply inline-flex p:4 rounded:md bg-color:red-500;
+  @apply inline-flex p:4 rounded:2x bg-color:red-500;
   /* → display:inline-flex; padding:calc(var(--spacing)*4); border-radius:…; background-color:var(--color-red-500); */
 }
 ```

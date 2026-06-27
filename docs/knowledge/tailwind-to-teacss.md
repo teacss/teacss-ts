@@ -121,7 +121,7 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | `r:DEFAULT` `r:md` `rt:lg` `r:[6px]` |
+| `rounded` `rounded-md` `rounded-t-lg` `rounded-[6px]` | `rounded` `rounded:3x` `rounded-t:4x` `rounded:[6px]` |
 | `border` `border-2` `border-x` `border-[3px]` | `border` `border-width:2` `border-x` `border:[3px]` |
 | `border-red-500` `border-[#333]` | `border-color:red-500` `border:[#333]` |
 | `border-solid` `border-dashed` `border-none` | `border-style:solid` `border-style:dashed` `border-style:none` |

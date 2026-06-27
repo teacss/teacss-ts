@@ -41,7 +41,7 @@ describe("generateEntry (e2e)", () => {
   });
 
   test("@recipe → named class compiled, emitted on-demand when used", async () => {
-    const entry = `@preset "${PRESET}";\n@recipe btn { @apply inline-flex p:4 rounded:md; }\n@teacss;`;
+    const entry = `@preset "${PRESET}";\n@recipe btn { @apply inline-flex p:4 rounded:2x; }\n@teacss;`;
     const { layers } = await generateEntry(entry, { base: here, contents: [`<button class="btn">`] });
     expect(layers).toContain(".btn"); // shortcut compiled to a same-named class
     expect(layers).toContain("padding:"); // p:4 expanded inside it
