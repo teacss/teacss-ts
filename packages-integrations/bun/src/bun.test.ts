@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import teacss from "./index";
+import { pluginTeacss } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-bun-"));
 // A component using TeaCSS classes, an entry that pulls in the virtual stylesheet
@@ -21,7 +21,7 @@ describe("@teacss/bun plugin", () => {
     const out = await Bun.build({
       entrypoints: [join(root, "entry.ts")],
       root,
-      plugins: [teacss({ presets: [presetStandard()] })],
+      plugins: [pluginTeacss({ presets: [presetStandard()] })],
     });
     expect(out.success).toBe(true);
 
@@ -34,7 +34,7 @@ describe("@teacss/bun plugin", () => {
     const out = await Bun.build({
       entrypoints: [join(root, "entry.ts")],
       root,
-      plugins: [teacss({ presets: [presetStandard()] })],
+      plugins: [pluginTeacss({ presets: [presetStandard()] })],
     });
     const css = await cssFrom(out);
     expect(css).not.toContain("@apply"); // styles.css `.btn { @apply … }` was expanded
