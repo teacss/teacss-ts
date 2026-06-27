@@ -1,4 +1,5 @@
 import { expect, it } from "bun:test";
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { createGenerator, type TeacssPluginContext } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { allTokens, categoryOf, generateDTO } from "./analyzer";
@@ -44,20 +45,12 @@ it("teacssInspector is a serve-only Vite plugin", () => {
   expect(plugin.apply).toBe("serve");
 });
 
-it("createInspectorApi routes /, /overview, /repl and 404s missing modules", async () => {
-  const generator = await createGenerator({ presets: [presetStandard()] });
-  const moduleTokens = new Map([["a.tsx", new Set(["p:4"])]]);
-  const ctx = {
-    ready: Promise.resolve(),
-    generator,
-    modules: new Map([["a.tsx", '<div class="p:4" />']]),
-    tokens: new Set(["p:4"]),
-    root: "/proj",
-    getConfigFileList: () => [],
-  } as unknown as TeacssPluginContext;
+function fakeCtx(generator: Awaited<ReturnType<typeof createGenerator>>): TeacssPluginContext {
+  return { ready: Promise.resolve(), generator, tokens: new Set<string>(["p:4"]), root: "/proj", getConfigFileList: () => [] } as unknown as TeacssPluginContext;
+}
 
-  const handler = createInspectorApi(ctx, moduleTokens);
-  const call = async (url: string) => {
+function caller(handler: ReturnType<typeof createInspectorApi>) {
+  return async (url: string, headers: Record<string, string> = {}) => {
     let body = "";
     const res = {
       statusCode: 200,
@@ -65,32 +58,49 @@ it("createInspectorApi routes /, /overview, /repl and 404s missing modules", asy
       end(s: string) {
         body = s;
       },
-    } as unknown as Parameters<typeof handler>[1];
+    } as unknown as ServerResponse;
     let nexted = false;
-    await handler({ url } as Parameters<typeof handler>[0], res, () => {
+    await handler({ url, headers } as unknown as IncomingMessage, res, () => {
       nexted = true;
     });
     return { status: (res as { statusCode: number }).statusCode, body: body ? JSON.parse(body) : undefined, nexted };
   };
+}
+
+it("createInspectorApi routes /, /overview, /repl, /module; 404 + host/size guards", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const store = { modules: new Map([["a.tsx", { code: '<div class="p:4" />', tokens: new Set(["p:4"]) }]]), version: () => 1 };
+  const call = caller(createInspectorApi(fakeCtx(generator), store));
 
   const root = await call("/");
-  expect(root.body.version).toBeTruthy();
   expect(root.body.modules).toEqual(["a.tsx"]);
   expect(root.body.config.presets.length).toBeGreaterThan(0);
+  expect((await call("/overview")).body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true);
+  expect((await call("/repl?token=flex")).body.matched[0].token).toBe("flex");
+  expect((await call("/module?id=a.tsx")).body.code).toContain("p:4");
+  expect((await call("/module?id=nope.tsx")).status).toBe(404);
+  expect((await call("/nope")).nexted).toBe(true);
 
-  const overview = await call("/overview");
-  expect(overview.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true);
-  expect(typeof overview.body.gzipSize).toBe("number");
+  // Dev-only hardening: non-loopback Host rejected; oversized REPL input rejected.
+  expect((await call("/", { host: "evil.com" })).status).toBe(403);
+  expect((await call("/", { host: "localhost:5173" })).status).toBe(200);
+  expect((await call(`/repl?token=${"x".repeat(50_001)}`)).status).toBe(413);
+});
 
-  const repl = await call("/repl?token=flex");
-  expect(repl.body.matched[0].token).toBe("flex");
+it("/overview is recomputed only when the store version changes (cache)", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  let version = 1;
+  const modules = new Map([["a.tsx", { code: "", tokens: new Set(["p:4"]) }]]);
+  const call = caller(createInspectorApi(fakeCtx(generator), { modules, version: () => version }));
 
-  const module = await call("/module?id=a.tsx");
-  expect(module.body.code).toContain("p:4");
-
-  const missing = await call("/module?id=nope.tsx");
-  expect(missing.status).toBe(404);
-
-  const unknown = await call("/nope");
-  expect(unknown.nexted).toBe(true);
+  expect((await call("/overview")).body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true);
+  // Mutate the modules WITHOUT bumping the version → the cache serves the old result.
+  modules.set("a.tsx", { code: "", tokens: new Set(["flex"]) });
+  const cached = await call("/overview");
+  expect(cached.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(true); // stale (cached)
+  // Bump the version → recompute reflects the change.
+  version = 2;
+  const fresh = await call("/overview");
+  expect(fresh.body.matched.some((m: { token: string }) => m.token === "flex")).toBe(true);
+  expect(fresh.body.matched.some((m: { token: string }) => m.token === "p:4")).toBe(false);
 });
