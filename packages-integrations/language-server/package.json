@@ -29,7 +29,7 @@
     "dev": "tsdown --watch"
   },
   "engines": {
-    "node": ">=14"
+    "node": ">=22.12.0"
   },
   "dependencies": {
     "@teacss/runtime": "workspace:*",
