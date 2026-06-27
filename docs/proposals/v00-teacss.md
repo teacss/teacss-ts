@@ -389,13 +389,38 @@ shortcuts: [
 
 ---
 
+# 五、性能:生成热路径与基线
+
+**测量优先**。`bench/`(独立目录,非 workspace 成员)对 TeaCSS vs Tailwind v4 做生成性能 + 输出体积基准,三语料同一 fairness protocol:**SIMPLE**(常用工具类)、**EXTREME**(深变体栈 / 复杂任意值 / 冷门变体)、**HEAVY**((SIMPLE + 数千任意 `[…]` 值)× depth-≤6 变体栈,≈107k,N-sweep 到 100k)。基线见 [`bench/RESULTS.md`](../../bench/RESULTS.md);CPU profiler 见 `bench/profile.mjs`。
+
+**结论(交叉点)**:真实量级(**≤20k 工具类**)TeaCSS 与 Tailwind **持平或更快**(0.72–0.92×),且输出 **~0.4–0.6× 体积**(组合式 `--T-*` 变量无每词条 `@property` 样板);**≥40k** 时 Tailwind 反超(50k–100k 约 1.2–1.3×)。TeaCSS 生成 ~线性、Tailwind 极端 N 下次线性,差距是每词条 GC 天花板,非算法悬崖。
+
+**生成热路径**(每词条):`parseToken → matchVariants → parseUtil(规则派发)→ applyVariants → stringifyUtil`。
+
+**规则派发分三层,性能差一个量级**(规则写法直接决定落到哪层):
+
+1. **静态规则** `rulesStaticMap[token]` —— **O(1)** 对象查找,最先命中,连正则/handler 都不调。固定枚举→属性请用 `makeStaticRules`。
+2. **分桶动态规则** —— 按**字面前缀**分桶。`buildDynamicIndex` 的 `dynamicRuleKeys` 枚举 `^前缀:` 的笛卡尔积(字面串 / `(a|b)` 组 / `[abc]` 类 / 可选 `?`,如 `^p((?:x|y)?):`→`{p,px,py}`),**仅当冒号强制**才分桶(可选冒号/裸 token 留 fallback,否则无冒号 token 路由不到)。每个桶是 `rulesDynamic` 的有序子序列,首个命中优先级 == 全量线性扫描。
+3. **fallback 动态规则** —— 无可枚举前缀(`.`/`\d`/`$([\w-])`/可选冒号),被并入**每个桶** → **每个带冒号 token 都要扫**。已从 50 条压到 11 条(剩的都是真正 bare-matchable 或变量前缀)。
+
+> **同步快路径**:全系统变体只有约 10 个且多数同步,rule handler 多数同步;`matchVariants` / `parseUtil` 仅当 `match()` / handler 返回 thenable 才 `await`(`isThenable`),单变体结果免 `Promise.all` —— 去掉「为同步工作付异步税」的每词条 Promise 分配。
+
+**已落地的两轮优化**(均 measurement-first、输出**字节级不变**、全量测试为 oracle):
+
+- **去异步税(#698)** —— 同步快路径。受控 profile:生成 CPU **−23%**、变体匹配自身 −67%、GC −25%。
+- **前缀枚举分桶(#699)** —— fallback **50→11**、高频 token 候选正则 ~50→~12,生成 CPU 再 **−11%**;2304 token 优化前后同一 SHA。
+
+**剩余瓶颈 = 每词条 GC(极端规模约 20%)**:`parseUtil` 里 `scopeContext = {...context}` 展开等 async-安全分配。这是 50k–100k 反超的主因,也是下一项性能工作的目标。
+
+---
+
 # 未实现
 
 以下方向尚未实现,保留为后续工作。
 
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
-- **A. 拆解 `@teacss/core` 的 god-object** —— **已评估、判定不做**(2026-06):审计后结论是这一项约七成是 churn。`types.ts` 是扁平的类型目录(非 god-object),拆分只会把紧耦合的类型散落 + 反而要再建 barrel,零收益。`generator.ts` 唯一的「god-method」是 `generate()` 的 layer/emit 段(`getLayer`/`getLayers`/`setLayer`,~115 行闭包),但这些闭包深度依赖 `generate()` 的局部状态(sheet/layers/cache/config…),抽成模块只是把耦合搬家、且在最被依赖的热路径上有回归风险,收益仅止于可读性。其中**唯一干净可抽**的纯函数 —— 父选择器排序比较器(`parentOrders` + 媒体宽度 + 字典序)—— 已抽成 `compareParents`。性能动因另由属性前缀分发索引解决(见 §性能)。其余维持现状。
+- **A. 拆解 `@teacss/core` 的 god-object** —— **已评估、判定不做**(2026-06):审计后结论是这一项约七成是 churn。`types.ts` 是扁平的类型目录(非 god-object),拆分只会把紧耦合的类型散落 + 反而要再建 barrel,零收益。`generator.ts` 唯一的「god-method」是 `generate()` 的 layer/emit 段(`getLayer`/`getLayers`/`setLayer`,~115 行闭包),但这些闭包深度依赖 `generate()` 的局部状态(sheet/layers/cache/config…),抽成模块只是把耦合搬家、且在最被依赖的热路径上有回归风险,收益仅止于可读性。其中**唯一干净可抽**的纯函数 —— 父选择器排序比较器(`parentOrders` + 媒体宽度 + 字典序)—— 已抽成 `compareParents`。性能动因另由属性前缀分发索引解决(见 §五·性能)。其余维持现状。
 - **B. 覆盖率信号(可选)** —— 测试门禁 `check-tests.mjs` 已检出"无测试文件 / 无断言 / 全 skip·todo / 误提交 `.only`";是否再加一个轻量覆盖率信号待定。
 - **C. 打包正确性检查** —— **已落地**:`scripts/check-packaging.mjs` 校验每个包的发布 `.d.ts` 引用都在运行期依赖里声明、且 `types`/`exports` 目标文件存在,接进 CI(Build 之后)。落地时即抓出 `magic-string`(core)、`@iconify/types`(preset-icons)两处真实的「本地过、发布炸」类型面泄漏。
 - **D.(较轻)收敛 `export *` 的公共面泄漏** —— 评估后**暂不做**(低价值):core 的 `export *`(含 `utils`)实际是一方包共用的内部 SDK,`package.json` 只暴露单一 `.` 入口、无子路径泄漏;为外部受众做 curated entrypoint + `./internal` 子路径属 churn,价值最低,机会性再说。
@@ -404,4 +429,7 @@ shortcuts: [
 
 - **`@apply` 的 CSS-in-JS 形态** —— `.css` 文件内的 `@apply` 已实现(见第二部分),但 CSS-in-JS(tagged-template / 对象样式)里的 `@apply` 仍未做:目前没有集成把 CSS-in-JS 源喂给变换器。
 
-> 性能优化暂不在列:目前没有性能预算或测量基线,无基线就提性能工作为时过早。若确实感到慢(大项目、watch 模式、编辑器延迟),应另起一个 measurement-first 的提案。
+**性能**(measurement-first,基线已建,见 §五):
+
+- **下一项:每词条 GC** —— 50k–100k 反超的主因是 `parseUtil` 的 `scopeContext = {...context}` 等 async-安全分配。目标是在保持字节级一致与异步安全的前提下削减每词条分配。
+- 已落地的两轮(去异步税 #698、前缀枚举分桶 #699)已并入 §五;契约 v00.45 / v00.46 验证通过后归档。
