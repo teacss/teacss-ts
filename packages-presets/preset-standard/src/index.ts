@@ -9,6 +9,8 @@ import { theme } from "./themes";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 
+export type { CompileClassOptions } from "./transformers/compile-class";
+export { default as transformerCompileClass } from "./transformers/compile-class";
 export type { CustomRule, CustomShortcut, Theme } from "./types";
 
 export const presetStandard = definePreset<object, PresetStandardOptions>((options: PresetStandardOptions = {}) => {
