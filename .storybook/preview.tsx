@@ -33,8 +33,9 @@ const preview: Preview = {
       panelPosition: "right",
       storySort: {
         order: [
+          "using",
           "bases",
-          ["using", "syntax", "palette", "conditions", "responsive", "preflights"],
+          ["syntax", "palette", "conditions", "responsive", "preflights"],
           "rules",
           [
             "variable",

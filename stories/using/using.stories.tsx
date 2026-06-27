@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Using } from "./Using";
 
-// Standalone getting-started page (first under bases/): install, configure, use,
-// and the caveats that catch people first.
+// Top-level "using" group: a getting-started guide — install, configure, use.
 const meta = {
-  title: "bases/using",
+  title: "using",
 } satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const UsingTeaCSS: Story = { name: "using", render: () => <Using /> };
+export const GettingStarted: Story = { name: "getting-started", render: () => <Using /> };
