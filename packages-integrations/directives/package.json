@@ -1,6 +1,7 @@
 {
   "name": "@teacss/directives",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "Build-time CSS directive transformer for TeaCSS — @apply, theme(), icon(), and @screen.",
   "author": "Billgo <hi@billgo.me>",

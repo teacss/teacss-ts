@@ -1,6 +1,7 @@
 {
   "name": "@teacss/rule-helpers",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "Helpers for authoring TeaCSS preset rules — static/dynamic rule builders and value resolvers.",
   "author": "Billgo <hi@billgo.me>",

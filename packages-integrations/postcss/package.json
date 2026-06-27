@@ -1,6 +1,7 @@
 {
   "name": "@teacss/postcss",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "PostCSS plugin for TeaCSS — generate utilities within a PostCSS pipeline.",
   "author": "Billgo <hi@billgo.me>",
