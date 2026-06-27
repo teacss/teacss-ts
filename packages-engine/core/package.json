@@ -22,8 +22,5 @@
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
     "test": "bun test",
     "dev": "tsdown --watch"
-  },
-  "devDependencies": {
-    "magic-string": "catalog:"
   }
 }

@@ -1,15 +1,14 @@
-import type { TeacssGenerator } from "@teacss/core";
+import type { MagicStringLike, TeacssGenerator } from "@teacss/core";
 import { toArray } from "@teacss/core";
 import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import type { CssNode, List, ListItem } from "css-tree";
 import { parse, walk } from "css-tree";
-import type MagicString from "magic-string";
 import { handleApply } from "./apply";
 import { handleFunction } from "./functions";
 import { handleScreen } from "./screen";
 import type { TransformerDirectivesContext, TransformerDirectivesOptions } from "./types";
 
-export async function transformDirectives(code: MagicString, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
+export async function transformDirectives(code: MagicStringLike, generator: TeacssGenerator, options: TransformerDirectivesOptions, filename?: string, originalCode?: string, offset?: number) {
   let { applyVariable } = options;
   const varStyle = options.varStyle;
   if (applyVariable === undefined) {

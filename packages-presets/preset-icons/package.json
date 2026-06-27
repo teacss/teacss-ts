@@ -29,12 +29,10 @@
     "dev": "tsdown --config-loader unrun --watch"
   },
   "dependencies": {
+    "@iconify/types": "catalog:",
     "@iconify/utils": "catalog:",
     "@teacss/core": "workspace:*",
     "ofetch": "catalog:"
-  },
-  "devDependencies": {
-    "@iconify/types": "catalog:"
   },
   "engines": {
     "node": ">=14"
