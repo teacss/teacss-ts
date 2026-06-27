@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator, defineConfig, presetStandard } from "./index";
 import { presetIcons } from "./preset-icons";
-import viteTeacss from "./vite";
+import { pluginTeacss as viteTeacss } from "./vite";
 
 // The meta-package is a re-export aggregator; these lock that each subpath
 // surfaces the right thing from the workspace package it points at.

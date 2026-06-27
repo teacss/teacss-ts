@@ -7,7 +7,7 @@ import { transformDirectives } from "@teacss/directives";
 import { presetStandard } from "@teacss/preset-standard";
 import MagicString from "magic-string";
 import postcss from "postcss";
-import teacss from "./index";
+import { pluginTeacss } from "./index";
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -19,7 +19,7 @@ afterEach(() => {
 // (and the CSS input itself), never from scanning the repo.
 function run(css: string) {
   return postcss([
-    teacss({
+    pluginTeacss({
       configOrPath: { presets: [presetStandard()], content: { inline: ["bg-color:red-500"], filesystem: [] } } as any,
     }),
   ]).process(css, { from: "input.css" });
@@ -47,7 +47,7 @@ it("scans the filesystem for utilities and injects them at @teacss", async () =>
   // A source file (not content.inline) that the plugin must discover via its glob.
   writeFileSync(join(dir, "index.html"), '<div class="p:8"></div>\n');
 
-  const result = await postcss([teacss({ cwd: dir, configOrPath: { presets: [presetStandard()] } as any })]).process("a{color:red}\n@teacss;", { from: join(dir, "input.css") });
+  const result = await postcss([pluginTeacss({ cwd: dir, configOrPath: { presets: [presetStandard()] } as any })]).process("a{color:red}\n@teacss;", { from: join(dir, "input.css") });
 
   expect(result.css).toContain("padding"); // p:8 from the scanned index.html
   expect(result.css).not.toContain("@teacss");
@@ -69,7 +69,7 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
     return s.toString();
   }
   const viaPostcss = (css: string) =>
-    postcss([teacss({ configOrPath: { presets: [presetStandard()], content: { filesystem: [] } } as any })])
+    postcss([pluginTeacss({ configOrPath: { presets: [presetStandard()], content: { filesystem: [] } } as any })])
       .process(css, { from: "input.css" })
       .then((r) => r.css);
 

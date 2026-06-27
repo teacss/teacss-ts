@@ -12,11 +12,11 @@ React SPA at `/__teacss` backed by a small JSON API at `/__teacss_api`. Dev-only
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import teacss from "@teacss/vite";
+import { pluginTeacss } from "@teacss/vite";
 import teacssInspector from "@teacss/inspector";
 
 export default defineConfig({
-  plugins: [teacss(), teacssInspector()],
+  plugins: [pluginTeacss(), teacssInspector()],
 });
 ```
 

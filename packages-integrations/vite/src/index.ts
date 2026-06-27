@@ -23,7 +23,7 @@ export interface TeacssVitePluginAPI {
   getMode: () => "global";
 }
 
-export default function teacss<Theme extends object>(configOrPath?: TeacssVitePluginConfig<Theme> | string, defaults: UserConfigDefaults = {}): Plugin[] {
+export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePluginConfig<Theme> | string, defaults: UserConfigDefaults = {}): Plugin[] {
   // Pull the vite-only `lightningcss` switch off the config so it never reaches
   // the engine; the rest is the TeaCSS `UserConfig` createContext expects.
   let lightningcss: boolean | LightningCSSOptions | undefined;

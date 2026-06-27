@@ -31,10 +31,10 @@ Vite:
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
-import teacss from "teacss/vite";
+import { pluginTeacss } from "teacss/vite";
 
 export default defineConfig({
-  plugins: [teacss()],
+  plugins: [pluginTeacss()],
 });
 ```
 

@@ -3,12 +3,12 @@ import { mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
-import teacss from "./index";
+import { pluginTeacss } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-vite-"));
 
 it("exposes the plugin pair with a global-mode api", () => {
-  const plugins = teacss({ presets: [presetStandard()] });
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
   expect(plugins.map((p) => p.name)).toEqual(["teacss", "teacss:api"]);
 
   const api = (plugins[1] as any).api;
@@ -17,7 +17,7 @@ it("exposes the plugin pair with a global-mode api", () => {
 });
 
 it("scans source and serves generated CSS from the virtual entry", async () => {
-  const plugins = teacss({ presets: [presetStandard()] });
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
   await main.configResolved({ command: "serve", root: root });
@@ -33,7 +33,7 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
 });
 
 it("inlines @apply (incl. conditions) in .css via the directives transformer", async () => {
-  const plugins = teacss({ presets: [presetStandard()] });
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
   await main.configResolved({ command: "serve", root: root });
@@ -49,7 +49,7 @@ it("inlines @apply (incl. conditions) in .css via the directives transformer", a
 });
 
 it("runs the pre-phase transformer: `:css:` compiles to a hashed class (default-on)", async () => {
-  const plugins = teacss({ presets: [presetStandard()] });
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
   await main.configResolved({ command: "serve", root: root });
@@ -62,7 +62,7 @@ it("runs the pre-phase transformer: `:css:` compiles to a hashed class (default-
 });
 
 it("routes Vite's CSS pipeline through lightningcss by default (replacing PostCSS + esbuild)", () => {
-  const main = teacss({ presets: [presetStandard()] })[0] as any;
+  const main = pluginTeacss({ presets: [presetStandard()] })[0] as any;
   const patch = main.config({}, { command: "build" });
   expect(patch.css.transformer).toBe("lightningcss"); // replaces PostCSS
   expect(patch.build.cssMinify).toBe("lightningcss"); // replaces esbuild
@@ -70,18 +70,18 @@ it("routes Vite's CSS pipeline through lightningcss by default (replacing PostCS
 });
 
 it("`lightningcss: false` keeps Vite's PostCSS + esbuild pipeline", () => {
-  const main = teacss({ presets: [presetStandard()], lightningcss: false })[0] as any;
+  const main = pluginTeacss({ presets: [presetStandard()], lightningcss: false })[0] as any;
   expect(main.config({}, { command: "build" })).toBeUndefined();
 });
 
 it("forwards lightningcss options (object form)", () => {
   const opts = { drafts: { customMedia: true } };
-  const main = teacss({ presets: [presetStandard()], lightningcss: opts })[0] as any;
+  const main = pluginTeacss({ presets: [presetStandard()], lightningcss: opts })[0] as any;
   expect(main.config({}, { command: "build" }).css.lightningcss).toEqual(opts);
 });
 
 it("never overrides a CSS pipeline the user configured explicitly", () => {
-  const main = teacss({ presets: [presetStandard()], lightningcss: true })[0] as any;
+  const main = pluginTeacss({ presets: [presetStandard()], lightningcss: true })[0] as any;
   // User pinned PostCSS + esbuild — both must be left untouched.
   const patch = main.config({ css: { transformer: "postcss" }, build: { cssMinify: "esbuild" } }, { command: "build" });
   expect(patch.css).toBeUndefined();
@@ -90,14 +90,14 @@ it("never overrides a CSS pipeline the user configured explicitly", () => {
 
 it("keeps the `lightningcss` switch out of the engine config", async () => {
   // It's a vite-only flag; the generator must never see it.
-  const api = (teacss({ presets: [presetStandard()], lightningcss: true })[1] as any).api;
+  const api = (pluginTeacss({ presets: [presetStandard()], lightningcss: true })[1] as any).api;
   const ctx = api.getContext();
   await ctx.ready;
   expect((await ctx.getConfig()).lightningcss).toBeUndefined();
 });
 
 it("emits a build placeholder and replaces it in generateBundle", async () => {
-  const plugins = teacss({ presets: [presetStandard()] });
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
 
   await main.configResolved({ command: "build", root: root });

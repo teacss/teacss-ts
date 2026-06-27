@@ -25,8 +25,8 @@ p:4@md                  响应式条件
 
 ```ts
 // vite.config.ts
-import teacss from "teacss/vite";          // ← 一个依赖搞定
-export default { plugins: [teacss()] };
+import { pluginTeacss } from "teacss/vite";          // ← 一个依赖搞定
+export default { plugins: [pluginTeacss()] };
 ```
 
 `teacss` · `teacss/vite` · `teacss/postcss` · `teacss/astro` · `teacss/rsbuild` · `teacss/bun` · `teacss/preset-standard` · `teacss/preset-icons`。
