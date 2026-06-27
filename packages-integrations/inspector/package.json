@@ -26,7 +26,6 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "@teacss/runtime": "workspace:*",
     "sirv": "^3.0.0"
   },
   "devDependencies": {

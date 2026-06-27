@@ -2,10 +2,11 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import type { TeacssGenerator, TeacssPluginContext } from "@teacss/core";
+import { SKIP_COMMENT_RE } from "@teacss/core";
 import sirv from "sirv";
 import type { Plugin } from "vite";
 import { allTokens, generateDTO, type ModuleTokens } from "./analyzer";
-import { API_BASE, CLIENT_BASE, type ConfigSummary, type ProjectInfo } from "./types";
+import { API_BASE, CLIENT_BASE, type ConfigSummary, type OverviewInfo, type ProjectInfo } from "./types";
 
 export type { ModuleTokens } from "./analyzer";
 export { categoryOf, generateDTO } from "./analyzer";
@@ -15,6 +16,29 @@ export * from "./types";
 interface TeacssApi {
   getContext: () => TeacssPluginContext;
 }
+
+/** One scanned module the inspector tracks: its source + the tokens it used. */
+interface ModuleEntry {
+  code: string;
+  tokens: Set<string>;
+}
+
+/** The inspector's per-module state, shared between the plugin and the API. */
+export interface InspectorStore {
+  /** Clean id (no `?query`) → entry. */
+  modules: Map<string, ModuleEntry>;
+  /** Bumped whenever `modules` or the config changes — keys the overview cache. */
+  version: () => number;
+}
+
+/** Strip a Vite id's `?query` (e.g. `?v=hash`, `?inline`) for a stable key. */
+const cleanId = (id: string) => id.split("?")[0];
+
+/** `id → tokens` view of the store, for the analyzer's module attribution. */
+const tokenView = (modules: Map<string, ModuleEntry>): ModuleTokens => new Map([...modules].map(([id, m]) => [id, m.tokens]));
+
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+const MAX_REPL_INPUT = 50_000;
 
 function configSummary(generator: TeacssGenerator): ConfigSummary {
   const config = generator.config as unknown as {
@@ -33,11 +57,11 @@ function configSummary(generator: TeacssGenerator): ConfigSummary {
   };
 }
 
-function projectInfo(ctx: TeacssPluginContext, generator: TeacssGenerator, moduleTokens: ModuleTokens): ProjectInfo {
+function projectInfo(ctx: TeacssPluginContext, generator: TeacssGenerator, modules: Map<string, ModuleEntry>): ProjectInfo {
   return {
     version: generator.version,
     root: ctx.root,
-    modules: [...moduleTokens.keys()].sort(),
+    modules: [...modules.keys()].sort(),
     configSources: ctx.getConfigFileList?.() ?? [],
     config: configSummary(generator),
   };
@@ -47,10 +71,12 @@ const gzipLen = (css: string) => gzipSync(Buffer.from(css)).length;
 
 /**
  * A connect-style request handler serving the inspector's JSON API. Reads the
- * live generator/context — no engine state is duplicated beyond the per-module
- * token map the plugin tracks. Mount it under `/${API_BASE}`.
+ * live generator/context plus the per-module `store` the plugin tracks. Mount it
+ * under `/${API_BASE}`. The `/overview` response is cached on the store version.
  */
-export function createInspectorApi(ctx: TeacssPluginContext, moduleTokens: ModuleTokens) {
+export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorStore) {
+  let overviewCache: { version: number; data: OverviewInfo } | undefined;
+
   return async (req: IncomingMessage, res: ServerResponse, next: () => void): Promise<void> => {
     const url = new URL(req.url ?? "/", "http://localhost");
     const send = (data: unknown, status = 200) => {
@@ -58,33 +84,44 @@ export function createInspectorApi(ctx: TeacssPluginContext, moduleTokens: Modul
       res.setHeader("Content-Type", "application/json");
       res.end(JSON.stringify(data));
     };
+
+    // DNS-rebinding guard (mirrors Vite's own posture): only loopback hosts may
+    // read source/CSS. An absent Host header (tests, HTTP/1.0) is allowed.
+    const host = (req.headers.host ?? "").split(":")[0];
+    if (host && !LOOPBACK_HOSTS.has(host)) return send({ error: "forbidden host" }, 403);
+
     try {
       await ctx.ready;
       const generator = ctx.generator;
+      const { modules } = store;
 
       switch (url.pathname) {
         case "/":
         case "": {
-          return send(projectInfo(ctx, generator, moduleTokens));
+          return send(projectInfo(ctx, generator, modules));
         }
         case "/overview": {
-          const tokens = allTokens(moduleTokens);
+          const v = store.version();
+          if (overviewCache?.version === v) return send(overviewCache.data);
+          const tokens = allTokens(tokenView(modules));
           const input = tokens.size ? tokens : ctx.tokens;
-          const dto = await generateDTO(generator, input, { moduleTokens });
-          return send({ ...dto, gzipSize: gzipLen(dto.css) });
+          const dto = await generateDTO(generator, input, { moduleTokens: tokenView(modules) });
+          const data: OverviewInfo = { ...dto, gzipSize: gzipLen(dto.css) };
+          overviewCache = { version: v, data };
+          return send(data);
         }
         case "/repl": {
           const token = url.searchParams.get("token") ?? "";
+          if (token.length > MAX_REPL_INPUT) return send({ error: "input too large" }, 413);
           const safelist = url.searchParams.get("safelist") === "true";
           return send(await generateDTO(generator, token, { safelist }));
         }
         case "/module": {
+          const entry = modules.get(url.searchParams.get("id") ?? "");
+          if (!entry) return send({ error: "module not found" }, 404);
           const id = url.searchParams.get("id") ?? "";
-          const code = ctx.modules.get(id);
-          if (code == null) return send({ error: "module not found", id }, 404);
-          const tokens = moduleTokens.get(id) ?? new Set<string>();
-          const dto = await generateDTO(generator, tokens, { id, moduleTokens });
-          return send({ ...dto, id, code, gzipSize: gzipLen(dto.css) });
+          const dto = await generateDTO(generator, entry.tokens, { id, moduleTokens: tokenView(modules) });
+          return send({ ...dto, id, code: entry.code, gzipSize: gzipLen(dto.css) });
         }
         default:
           return next();
@@ -102,7 +139,12 @@ export function createInspectorApi(ctx: TeacssPluginContext, moduleTokens: Modul
  * Dev-only (`apply: "serve"`).
  */
 export default function teacssInspector(): Plugin {
-  const moduleTokens: ModuleTokens = new Map();
+  const modules = new Map<string, ModuleEntry>();
+  let version = 0;
+  const bump = () => {
+    version++;
+  };
+  const store: InspectorStore = { modules, version: () => version };
   let ctx: TeacssPluginContext | undefined;
 
   return {
@@ -113,23 +155,35 @@ export default function teacssInspector(): Plugin {
       const api = config.plugins.find((p) => p.name === "teacss:api")?.api as TeacssApi | undefined;
       ctx = api?.getContext?.();
       if (!ctx) config.logger.warn("[teacss:inspector] no teacss() plugin found — the inspector is disabled.");
+      else ctx.onInvalidate(bump); // config/regeneration → invalidate the overview cache
     },
 
     async transform(code, id) {
       if (!ctx) return null;
       if (!ctx.filter(code, id)) return null;
       await ctx.ready;
-      const tokens = (await ctx.generator.applyExtractors(code, id, new Set<string>())) as Set<string>;
-      if (tokens.size) moduleTokens.set(id, tokens);
+      // Mirror the engine's extraction: strip `@teacss-skip` regions so the
+      // inspector counts the same tokens the real stylesheet contains.
+      const tokens = (await ctx.generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, new Set<string>())) as Set<string>;
+      const key = cleanId(id);
+      // Store under a query-free key (dedupes HMR `?v=` variants); drop the module
+      // when it no longer uses any token so the sidebar/overview don't go stale.
+      if (tokens.size) modules.set(key, { code, tokens });
+      else modules.delete(key);
+      bump();
       return null;
     },
 
     async configureServer(server) {
       if (!ctx) return;
       await ctx.ready;
+      // Evict deleted/renamed files so they leave the sidebar and overview.
+      server.watcher.on("unlink", (file) => {
+        if (modules.delete(cleanId(file))) bump();
+      });
       const clientDir = fileURLToPath(new URL("./client", import.meta.url));
       server.middlewares.use(`/${CLIENT_BASE}`, sirv(clientDir, { single: true, dev: true }));
-      server.middlewares.use(`/${API_BASE}`, createInspectorApi(ctx, moduleTokens));
+      server.middlewares.use(`/${API_BASE}`, createInspectorApi(ctx, store));
       server.config.logger.info(`\n  \x1b[32m➜\x1b[0m  \x1b[36mTeaCSS Inspector\x1b[0m: \x1b[2mhttp://localhost:${server.config.server.port ?? 5173}/${CLIENT_BASE}/\x1b[0m\n`);
     },
   };
