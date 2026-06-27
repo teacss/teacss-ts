@@ -12,12 +12,13 @@ export interface TeacssVitePluginConfig<Theme extends object = object> extends U
   /**
    * Drive Vite's CSS pipeline with **lightningcss** instead of PostCSS + esbuild:
    * sets `css.transformer: "lightningcss"` (replaces PostCSS) and
-   * `build.cssMinify: "lightningcss"` (replaces esbuild's CSS minifier). Pass an
-   * object to forward lightningcss options (e.g. `targets`, `drafts`). Requires
-   * `lightningcss` to be installed. Only fields you haven't set yourself are
-   * touched, so an explicit `css.transformer` / `build.cssMinify` always wins.
+   * `build.cssMinify: "lightningcss"` (replaces esbuild's CSS minifier). On by
+   * default — pass `false` to keep Vite's PostCSS + esbuild pipeline, or an
+   * object to forward lightningcss options (e.g. `targets`, `drafts`). Only
+   * fields you haven't set yourself are touched, so an explicit
+   * `css.transformer` / `build.cssMinify` always wins.
    *
-   * @default false
+   * @default true
    */
   lightningcss?: boolean | LightningCSSOptions;
 }

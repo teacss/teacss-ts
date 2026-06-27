@@ -69,14 +69,16 @@ export default function teacss<Theme extends object>(configOrPath?: TeacssVitePl
     name: "teacss",
     enforce: "pre",
 
-    // Opt-in: route Vite's CSS pipeline through lightningcss (transform + minify)
-    // in place of PostCSS + esbuild. Only set fields the user left unset, so an
-    // explicit `css.transformer` / `build.cssMinify` is never overridden.
+    // Default-on: route Vite's CSS pipeline through lightningcss (transform +
+    // minify) in place of PostCSS + esbuild. Disable with `lightningcss: false`.
+    // Only set fields the user left unset, so an explicit `css.transformer` /
+    // `build.cssMinify` is never overridden.
     config(userConfig) {
-      if (!lightningcss) return;
+      if (lightningcss === false) return;
+      const options = typeof lightningcss === "object" ? lightningcss : undefined;
       const patch: ViteUserConfig = {};
       if (userConfig.css?.transformer === undefined) {
-        patch.css = { transformer: "lightningcss", ...(typeof lightningcss === "object" ? { lightningcss } : {}) };
+        patch.css = { transformer: "lightningcss", ...(options ? { lightningcss: options } : {}) };
       }
       if (userConfig.build?.cssMinify === undefined) {
         patch.build = { cssMinify: "lightningcss" };
