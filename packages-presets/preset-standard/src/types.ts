@@ -1,4 +1,5 @@
 import type { Arrayable, DynamicShortcut, PresetOptions, Rule, StaticShortcut } from "@teacss/core";
+import type { CompileClassOptions } from "./transformers/compile-class";
 
 /** A named color palette: each color name → a step scale (`100…950`, see `themes/colors.ts`). */
 export type ColorPalette = Record<string, Record<string, string>>;
@@ -67,4 +68,11 @@ export interface PresetStandardOptions extends PresetOptions {
   preflight?: boolean | "on-demand";
   /** Namespace for the engine's internal CSS variables. @default "T-" */
   variablePrefix?: string;
+  /**
+   * Compile `:css: tok…` strings into a single hashed shortcut class
+   * (`transformerCompileClass`). `false` disables it; an object passes options.
+   * Runs in the vite & cli pipelines (not rsbuild's direct-transform path).
+   * @default true
+   */
+  compileClass?: boolean | CompileClassOptions;
 }

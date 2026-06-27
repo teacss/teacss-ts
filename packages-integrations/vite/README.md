@@ -47,3 +47,19 @@ teacss({ content: { pipeline: { include: [/\.ts($|\?)/] } } });
 conditioned tokens (`@apply p:4@hover`) become host-scoped rules. The transformer
 fast-bails on files without these, so it's always on (unlike `@teacss/rsbuild`,
 which exposes an `apply` option to disable/scope it). An unresolved token throws.
+
+## Compile classes (`:css:`)
+
+`@teacss/preset-standard` ships `transformerCompileClass` **on by default**, so a
+`:css: tok…` string in your source compiles to one hashed shortcut class:
+
+```html
+<div class=":css: flex p:4 bg-color:red-500">  →  <div class="css-1a2b3c">
+```
+
+Name it (`:css-card: …` → `css-card`); unknown classes are kept inline. Disable or
+configure it on the preset: `presetStandard({ compileClass: false })` or
+`compileClass: { classPrefix, hashFn, alwaysHash, keepUnknown, layer, trigger }`.
+Runs in the **vite & cli** pipelines (which run source transformers in
+`pre`/`default`/`post` order); `@teacss/rsbuild`'s direct-transform path does not
+run source transformers, so `:css:` is not compiled there.

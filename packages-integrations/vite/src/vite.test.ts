@@ -48,6 +48,19 @@ it("inlines @apply (incl. conditions) in .css via the directives transformer", a
   expect(plain).toBeNull();
 });
 
+it("runs the pre-phase transformer: `:css:` compiles to a hashed class (default-on)", async () => {
+  const plugins = teacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+
+  await main.configResolved({ command: "serve", root: root });
+
+  // preset-standard ships transformerCompileClass (enforce: "pre") on by default;
+  // the vite hook must run the pre phase for `:css:` to be rewritten.
+  const res = await main.transform('<div class=":css: flex p:4" />', join(root, "demo.tsx"));
+  expect(res?.code).toMatch(/class="css-[0-9a-z]{6}"/);
+  expect(res?.code).not.toContain(":css:");
+});
+
 it("emits a build placeholder and replaces it in generateBundle", async () => {
   const plugins = teacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;

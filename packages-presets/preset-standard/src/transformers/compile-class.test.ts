@@ -175,3 +175,23 @@ describe("transformerCompileClass — shared state across files", () => {
     expect(b.out).toBe('<div class="css-card">');
   });
 });
+
+describe("transformerCompileClass — enabled by default in presetStandard", () => {
+  const findCompile = (preset: ReturnType<typeof presetStandard>) => preset.transformers?.find((t) => t.name === "@teacss/transformer-compile-class");
+
+  it("the preset registers the transformer by default", () => {
+    expect(findCompile(presetStandard())).toBeTruthy();
+  });
+
+  it("`compileClass: false` disables it", () => {
+    expect(findCompile(presetStandard({ compileClass: false }))).toBeUndefined();
+  });
+
+  it("`compileClass` options flow through the preset (classPrefix)", async () => {
+    const transformer = findCompile(presetStandard({ compileClass: { classPrefix: "uno-" } }))!;
+    const generator = await makeGen();
+    const s = new MagicString('<div class=":css: flex">');
+    await transformer.transform(s, "x.tsx", { generator, tokens: new Set<string>(), invalidate: () => {} } as unknown as TeacssPluginContext);
+    expect(s.toString()).toMatch(/^<div class="uno-[0-9a-z]{6}">$/);
+  });
+});
