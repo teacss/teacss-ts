@@ -1,6 +1,6 @@
 {
   "name": "@teacss/language-service",
-  "version": "0.1.0-alpha.0",
+  "version": "0.1.0",
   "license": "MIT",
   "description": "Framework-agnostic editor intelligence for TeaCSS (completion, hover, color, token highlighting).",
   "author": "Billgo <hi@billgo.me>",
