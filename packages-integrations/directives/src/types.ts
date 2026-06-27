@@ -1,5 +1,4 @@
-import type { SourceCodeTransformer, TeacssGenerator } from "@teacss/core";
-import type MagicString from "magic-string";
+import type { MagicStringLike, SourceCodeTransformer, TeacssGenerator } from "@teacss/core";
 
 export interface TransformerDirectivesOptions {
   enforce?: SourceCodeTransformer["enforce"];
@@ -32,7 +31,7 @@ export interface TransformerDirectivesOptions {
 }
 
 export interface TransformerDirectivesContext {
-  code: MagicString;
+  code: MagicStringLike;
   generator: TeacssGenerator;
   options: TransformerDirectivesOptions;
   applyVariable: string[];

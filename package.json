@@ -13,6 +13,7 @@
     "typecheck": "bunx tsc -p tsconfig.json --noEmit",
     "lint": "bunx biome check --write .",
     "lint:check": "bunx biome check .",
+    "check:packaging": "node scripts/check-packaging.mjs",
     "release": "NX_DAEMON=false bunx nx release -y",
     "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 storybook dev -p 3000 --no-version-updates",
     "gen:vocab": "bun run scripts/gen-vocab.mjs",

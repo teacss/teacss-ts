@@ -1,5 +1,4 @@
-import type MagicString from "magic-string";
-import type { HighlightAnnotation } from "../types";
+import type { HighlightAnnotation, MagicStringLike } from "../types";
 import { notNull } from ".";
 
 const regexCache: Record<string, RegExp> = {};
@@ -16,7 +15,7 @@ interface VariantGroup {
   items: HighlightAnnotation[];
 }
 
-export function parseVariantGroup(str: string | MagicString, separators = ["-", ":"], depth = 5) {
+export function parseVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
   const regexClassGroup = makeRegexClassGroup(separators);
   let hasChanged;
   let content = str.toString();
@@ -64,7 +63,7 @@ export function parseVariantGroup(str: string | MagicString, separators = ["-", 
     depth -= 1;
   } while (hasChanged && depth);
 
-  let expanded: MagicString | string;
+  let expanded: MagicStringLike | string;
 
   if (typeof str === "string") {
     expanded = "";
@@ -86,7 +85,7 @@ export function parseVariantGroup(str: string | MagicString, separators = ["-", 
     prefixes: Array.from(prefixes),
     hasChanged,
     groupsByOffset,
-    // Computed lazily because MagicString's toString does a lot of work
+    // Computed lazily because MagicStringLike's toString does a lot of work
     get expanded() {
       return expanded.toString();
     },
@@ -126,8 +125,8 @@ export function collapseVariantGroup(str: string, prefixes: string[]): string {
 }
 
 export function expandVariantGroup(str: string, separators?: string[], depth?: number): string;
-export function expandVariantGroup(str: MagicString, separators?: string[], depth?: number): MagicString;
-export function expandVariantGroup(str: string | MagicString, separators = ["-", ":"], depth = 5) {
+export function expandVariantGroup(str: MagicStringLike, separators?: string[], depth?: number): MagicStringLike;
+export function expandVariantGroup(str: string | MagicStringLike, separators = ["-", ":"], depth = 5) {
   const res = parseVariantGroup(str, separators, depth);
   return typeof str === "string" ? res.expanded : str;
 }

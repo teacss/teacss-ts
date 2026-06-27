@@ -1,6 +1,23 @@
-import type MagicString from "magic-string";
 import type { TeacssGenerator } from "./generator";
 import type { BetterMap, CountableSet } from "./utils";
+
+/**
+ * The subset of `magic-string`'s API that the transformer contract and variant-group
+ * expansion actually use. Typing against this keeps `magic-string` out of
+ * `@teacss/core`'s public types — a real `MagicString` satisfies it structurally,
+ * so the integration layer (which constructs one) still passes it directly, but
+ * consumers of `@teacss/core` don't inherit a dependency on `magic-string`.
+ */
+export interface MagicStringLike {
+  readonly original: string;
+  slice(start?: number, end?: number): string;
+  toString(): string;
+  overwrite(start: number, end: number, content: string): MagicStringLike;
+  update(start: number, end: number, content: string): MagicStringLike;
+  remove(start: number, end: number): MagicStringLike;
+  appendLeft(index: number, content: string): MagicStringLike;
+  appendRight(index: number, content: string): MagicStringLike;
+}
 
 /** The result of resolving config from the CSS entry: the config + its source file(s). */
 export interface LoadConfigResult<Config = any> {
@@ -817,7 +834,7 @@ export interface SourceCodeTransformer {
   /**
    * The transform function
    */
-  transform: (code: MagicString, id: string, ctx: TeacssPluginContext) => Awaitable<{ highlightAnnotations?: HighlightAnnotation[] } | void>;
+  transform: (code: MagicStringLike, id: string, ctx: TeacssPluginContext) => Awaitable<{ highlightAnnotations?: HighlightAnnotation[] } | void>;
 }
 
 export interface ContentOptions {

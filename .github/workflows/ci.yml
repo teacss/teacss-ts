@@ -38,6 +38,11 @@ jobs:
       - name: Build
         run: bun run build
 
+      # Validate the built artifacts: every published `.d.ts` import is a declared
+      # runtime dependency, and exports/types targets exist (catches publish-only bugs).
+      - name: Packaging
+        run: bun run check:packaging
+
       # `bun run test` (not raw `bun test`) so the gates run too:
       # check-tests.mjs (every package has real, asserting tests) and
       # check-demo-classes.mjs (every demo className emits CSS).
