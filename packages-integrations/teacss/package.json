@@ -12,6 +12,7 @@
   "exports": {
     ".": "./dist/index.js",
     "./astro": "./dist/astro.js",
+    "./bun": "./dist/bun.js",
     "./postcss": "./dist/postcss.js",
     "./preset-icons": "./dist/preset-icons.js",
     "./preset-standard": "./dist/preset-standard.js",
@@ -31,6 +32,7 @@
   },
   "dependencies": {
     "@teacss/astro": "workspace:*",
+    "@teacss/bun": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/postcss": "workspace:*",
     "@teacss/preset-icons": "workspace:*",

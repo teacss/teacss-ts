@@ -20,6 +20,7 @@ bun add -d teacss
 | `teacss/postcss` | the [PostCSS](../postcss) plugin (default export) |
 | `teacss/astro` | the [Astro](../astro) integration (default export) |
 | `teacss/rsbuild` | the [Rsbuild](../rsbuild) integration |
+| `teacss/bun` | the [Bun](../bun) plugin (default export) |
 | `teacss/preset-standard` | the [standard preset](../../packages-presets/preset-standard) |
 | `teacss/preset-icons` | the [icons preset](../../packages-presets/preset-icons) |
 

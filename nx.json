@@ -12,6 +12,7 @@
     "projects": [
       "@teacss/astro",
       "@teacss/autocomplete",
+      "@teacss/bun",
       "@teacss/cli",
       "@teacss/config",
       "@teacss/core",
