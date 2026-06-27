@@ -12,6 +12,7 @@ import type {
   CSSObject,
   CSSValueInput,
   DynamicExpansionMatcher,
+  DynamicRule,
   ExpansionInlineValue,
   ExpansionValue,
   ExtendedTokenInfo,
@@ -55,6 +56,45 @@ export const symbols: ControlSymbols = {
 type ExpansionEntry<Theme extends object = object> = Shortcut<Theme>;
 
 /**
+ * A dynamic rule's literal property prefix, for the match-time dispatch index:
+ * the literal `<prop>` of a `^<prop>:…` matcher (e.g. `^p:` → `p`, `^bg-color:` →
+ * `bg-color`). Returns `null` for rules without a clean literal-then-`:` anchor
+ * (alternations like `^(?:backdrop-)?filter…`, optional segments like
+ * `^rounded(?:-…)?:`) or rules carrying a `meta.prefix` — those go to the fallback
+ * bucket, scanned for every token. Conservative by design: only bucket when the
+ * anchor is unambiguous.
+ */
+function dynamicRuleKey<Theme extends object>(rule: DynamicRule<Theme>): string | null {
+  if (rule[2]?.prefix) return null; // prefix-stripping rules: keep in the fallback
+  const [matcher] = rule;
+  if (!(matcher instanceof RegExp)) return null;
+  const m = /^\^([a-z0-9-]+):/i.exec(matcher.source);
+  return m ? m[1] : null;
+}
+
+/**
+ * Index dynamic rules by their property prefix so a `prop:value` token scans only
+ * the rules that could match it (its prefix bucket + the prefix-less fallback)
+ * instead of all ~300. Each bucket is an order-preserving subsequence of
+ * `rulesDynamic`, so first-match-wins priority is identical to a full linear scan.
+ */
+function buildDynamicIndex<Theme extends object>(rulesDynamic: readonly DynamicRule<Theme>[]): { map: Map<string, DynamicRule<Theme>[]>; fallback: DynamicRule<Theme>[] } {
+  const keyed = rulesDynamic.map((rule) => [rule, dynamicRuleKey(rule)] as const);
+  const fallback = keyed.filter(([, k]) => k === null).map(([rule]) => rule);
+  const map = new Map<string, DynamicRule<Theme>[]>();
+  for (const key of new Set(keyed.map(([, k]) => k))) {
+    if (key === null) continue;
+    // A bucket holds every rule that could match a `key:…` token — its own
+    // prefix rules plus the fallback — in the original scan order.
+    map.set(
+      key,
+      keyed.filter(([, k]) => k === null || k === key).map(([rule]) => rule),
+    );
+  }
+  return { map, fallback };
+}
+
+/**
  * Numeric sort key for a width media query, so at-rule blocks cascade mobile-first
  * regardless of unit/digit count: `min-width` ascending (larger overrides), `max-width`
  * descending (smaller, more specific, last). `rem`/`em` normalized to px-equivalent.
@@ -84,6 +124,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   public blocked = new Set<string>();
   public parentOrders = new Map<string, number>();
   public activatedRules = new Set<Rule<Theme>>();
+
+  /** Property-prefix dispatch index for `config.rulesDynamic`, rebuilt when the config changes. */
+  private _dynamicIndex?: { config: ResolvedConfig<Theme>; map: Map<string, DynamicRule<Theme>[]>; fallback: DynamicRule<Theme>[] };
+  private get dynamicIndex() {
+    if (this._dynamicIndex?.config !== this.config) {
+      this._dynamicIndex = { config: this.config, ...buildDynamicIndex(this.config.rulesDynamic) };
+    }
+    return this._dynamicIndex;
+  }
 
   protected constructor(
     public userConfig: UserConfig<Theme> = {},
@@ -560,8 +609,14 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         }
       }
 
+      // Dispatch by property prefix: a `prop:value` token only scans its prefix
+      // bucket (+ the prefix-less fallback) instead of all ~300 dynamic rules.
+      // Each bucket preserves scan order, so priority is identical to a full scan.
+      const colon = processed.indexOf(":");
+      const candidates = (colon > 0 && this.dynamicIndex.map.get(processed.slice(0, colon))) || this.dynamicIndex.fallback;
+
       // match rules
-      for (const rule of this.config.rulesDynamic) {
+      for (const rule of candidates) {
         const [matcher, handler, meta] = rule;
         // ignore internal rules
         if (meta?.internal && !internal) continue;
