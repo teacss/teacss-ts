@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 import type { TeacssGenerator, TeacssPluginContext } from "@teacss/core";
 import { SKIP_COMMENT_RE } from "@teacss/core";
+import type {} from "@vitejs/devtools-kit"; // type-only: augments vite's Plugin with `devtools` (erased at runtime)
 import sirv from "sirv";
 import type { Plugin } from "vite";
 import { allTokens, generateDTO, type ModuleTokens } from "./analyzer";
@@ -185,6 +186,21 @@ export default function teacssInspector(): Plugin {
       server.middlewares.use(`/${CLIENT_BASE}`, sirv(clientDir, { single: true, dev: true }));
       server.middlewares.use(`/${API_BASE}`, createInspectorApi(ctx, store));
       server.config.logger.info(`\n  \x1b[32m➜\x1b[0m  \x1b[36mTeaCSS Inspector\x1b[0m: \x1b[2mhttp://localhost:${server.config.server.port ?? 5173}/${CLIENT_BASE}/\x1b[0m\n`);
+    },
+
+    // Register the inspector as an iframe dock in Vite DevTools (when present) —
+    // points at the SPA already served at `/${CLIENT_BASE}`. `ctx` is typed loosely
+    // to avoid a hard dependency on the experimental kit's evolving shape.
+    devtools: {
+      setup(devtools) {
+        devtools.docks.register({
+          id: "teacss",
+          title: "TeaCSS",
+          icon: "mdi:tea",
+          type: "iframe",
+          url: `/${CLIENT_BASE}/`,
+        });
+      },
     },
   };
 }

@@ -22,6 +22,10 @@ export default defineConfig({
 
 Run the dev server and open `http://localhost:5173/__teacss/`.
 
+### Vite DevTools
+
+The plugin also registers a **TeaCSS** tab in [Vite DevTools](https://github.com/vitejs/devtools) (via `@vitejs/devtools-kit`), embedding the inspector as an iframe dock. If you have the Vite DevTools surface enabled, the inspector shows up there automatically — no extra setup. The integration is type-only at runtime, so the kit is a devDependency and nothing is required when DevTools isn't present.
+
 ## Views
 
 - **Overview** — total CSS / gzip size, layer breakdown, and the matched
