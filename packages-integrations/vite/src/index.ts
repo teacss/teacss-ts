@@ -3,7 +3,7 @@ import type { TeacssPluginContext, UserConfigDefaults } from "@teacss/core";
 import { CSS_PLACEHOLDER } from "@teacss/core";
 import transformerDirectives from "@teacss/directives";
 import { applyTransformers, createContext } from "@teacss/runtime";
-import type { Plugin, ViteDevServer } from "vite";
+import type { LightningCSSOptions, Plugin, ViteDevServer, UserConfig as ViteUserConfig } from "vite";
 import type { TeacssVitePluginConfig } from "./types";
 
 export * from "./types";
@@ -24,7 +24,15 @@ export interface TeacssVitePluginAPI {
 }
 
 export default function teacss<Theme extends object>(configOrPath?: TeacssVitePluginConfig<Theme> | string, defaults: UserConfigDefaults = {}): Plugin[] {
-  const ctx = createContext<TeacssVitePluginConfig>(configOrPath as any, {
+  // Pull the vite-only `lightningcss` switch off the config so it never reaches
+  // the engine; the rest is the TeaCSS `UserConfig` createContext expects.
+  let lightningcss: boolean | LightningCSSOptions | undefined;
+  let engineConfig: TeacssVitePluginConfig<Theme> | string | undefined = configOrPath;
+  if (configOrPath && typeof configOrPath === "object") {
+    ({ lightningcss, ...engineConfig } = configOrPath);
+  }
+
+  const ctx = createContext<TeacssVitePluginConfig>(engineConfig as any, {
     envMode: process.env.NODE_ENV === "development" ? "dev" : "build",
     ...defaults,
     // Register the directives transformer so `@apply` (+ `@screen`/`theme()`/
@@ -60,6 +68,21 @@ export default function teacss<Theme extends object>(configOrPath?: TeacssVitePl
   const main: Plugin = {
     name: "teacss",
     enforce: "pre",
+
+    // Opt-in: route Vite's CSS pipeline through lightningcss (transform + minify)
+    // in place of PostCSS + esbuild. Only set fields the user left unset, so an
+    // explicit `css.transformer` / `build.cssMinify` is never overridden.
+    config(userConfig) {
+      if (!lightningcss) return;
+      const patch: ViteUserConfig = {};
+      if (userConfig.css?.transformer === undefined) {
+        patch.css = { transformer: "lightningcss", ...(typeof lightningcss === "object" ? { lightningcss } : {}) };
+      }
+      if (userConfig.build?.cssMinify === undefined) {
+        patch.build = { cssMinify: "lightningcss" };
+      }
+      return patch;
+    },
 
     async configResolved(config) {
       isDev = config.command === "serve";

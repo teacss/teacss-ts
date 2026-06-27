@@ -40,6 +40,29 @@ entry's `@source` controls the **build-time filesystem** scan, which is separate
 teacss({ content: { pipeline: { include: [/\.ts($|\?)/] } } });
 ```
 
+## lightningcss instead of PostCSS + esbuild
+
+The TeaCSS engine emits plain CSS (no PostCSS needed). If you'd rather not run
+PostCSS + esbuild over it either, flip Vite's whole CSS pipeline to
+[lightningcss](https://lightningcss.dev):
+
+```ts
+teacss({ lightningcss: true });
+```
+
+This sets `css.transformer: "lightningcss"` (replaces PostCSS) and
+`build.cssMinify: "lightningcss"` (replaces esbuild's CSS minifier) — so
+minification and vendor-prefixing run through lightningcss for the whole project,
+not just TeaCSS's output. Pass an object to forward lightningcss options:
+
+```ts
+teacss({ lightningcss: { targets: { safari: 14 << 16 }, drafts: { customMedia: true } } });
+```
+
+Requires `lightningcss` to be installed (`npm i -D lightningcss`). Only fields you
+haven't set yourself are touched: an explicit `css.transformer` or
+`build.cssMinify` in your Vite config always wins. Off by default.
+
 ## `@apply` in `.css`
 
 `@apply <tokens>;` (plus `@screen` / `theme()` / `icon()`) is inlined in every

@@ -29,10 +29,17 @@
     "@teacss/runtime": "workspace:*"
   },
   "devDependencies": {
+    "lightningcss": "catalog:",
     "vite": "catalog:"
   },
   "peerDependencies": {
+    "lightningcss": "*",
     "vite": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "lightningcss": {
+      "optional": true
+    }
   },
   "engines": {
     "node": ">=14"

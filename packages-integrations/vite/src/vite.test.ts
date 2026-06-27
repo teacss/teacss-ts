@@ -61,6 +61,41 @@ it("runs the pre-phase transformer: `:css:` compiles to a hashed class (default-
   expect(res?.code).not.toContain(":css:");
 });
 
+it("does not touch the CSS pipeline by default (PostCSS + esbuild stay in place)", () => {
+  const main = teacss({ presets: [presetStandard()] })[0] as any;
+  expect(main.config?.({}, { command: "serve" })).toBeUndefined();
+});
+
+it("`lightningcss: true` routes Vite's CSS pipeline through lightningcss (replacing PostCSS + esbuild)", () => {
+  const main = teacss({ presets: [presetStandard()], lightningcss: true })[0] as any;
+  const patch = main.config({}, { command: "build" });
+  expect(patch.css.transformer).toBe("lightningcss"); // replaces PostCSS
+  expect(patch.build.cssMinify).toBe("lightningcss"); // replaces esbuild
+  expect(patch.css.lightningcss).toBeUndefined(); // no options forwarded for the boolean form
+});
+
+it("forwards lightningcss options (object form)", () => {
+  const opts = { drafts: { customMedia: true } };
+  const main = teacss({ presets: [presetStandard()], lightningcss: opts })[0] as any;
+  expect(main.config({}, { command: "build" }).css.lightningcss).toEqual(opts);
+});
+
+it("never overrides a CSS pipeline the user configured explicitly", () => {
+  const main = teacss({ presets: [presetStandard()], lightningcss: true })[0] as any;
+  // User pinned PostCSS + esbuild — both must be left untouched.
+  const patch = main.config({ css: { transformer: "postcss" }, build: { cssMinify: "esbuild" } }, { command: "build" });
+  expect(patch.css).toBeUndefined();
+  expect(patch.build).toBeUndefined();
+});
+
+it("keeps the `lightningcss` switch out of the engine config", async () => {
+  // It's a vite-only flag; the generator must never see it.
+  const api = (teacss({ presets: [presetStandard()], lightningcss: true })[1] as any).api;
+  const ctx = api.getContext();
+  await ctx.ready;
+  expect((await ctx.getConfig()).lightningcss).toBeUndefined();
+});
+
 it("emits a build placeholder and replaces it in generateBundle", async () => {
   const plugins = teacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
