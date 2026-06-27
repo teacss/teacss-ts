@@ -1,8 +1,33 @@
 import { describe, expect, it } from "bun:test";
 import { presetStandard } from "@teacss/preset-standard";
-import { generate, generateEntryCss, optimize, resolveMinify, transformCss } from "./index";
+import { generate, generateEntryCss, optimize, pluginTeacss, resolveMinify, transformCss } from "./index";
 
 const CONFIG = { config: { presets: [presetStandard()] } };
+
+/** Capture the single `api.transform` handler so it can be invoked directly. */
+function harness(plugin: ReturnType<typeof pluginTeacss>) {
+  let handler!: (d: { code: string; resourcePath: string; environment: any; addDependency: () => void }) => Promise<string | { code: string }>;
+  plugin.setup({ transform: (_opts: unknown, fn: typeof handler) => (handler = fn), logger: { warn() {}, info() {} } } as any);
+  return (code: string, resourcePath: string) => handler({ code, resourcePath, environment: { config: { mode: "development", output: {} } }, addDependency() {} });
+}
+const text = (r: string | { code: string }) => (typeof r === "string" ? r : r.code);
+
+describe("@teacss/rsbuild plugin @apply transform", () => {
+  it("inlines @apply in a non-entry .css that merely mentions @teacss in a comment", async () => {
+    const run = harness(pluginTeacss(CONFIG));
+    // The substring `@teacss` in a comment must NOT mark this as the entry.
+    const out = text(await run("/* see @teacss docs */\n.btn{ @apply p:4; }", "/proj/src/button.css"));
+    expect(out).toContain("padding:");
+    expect(out).not.toContain("@apply");
+  });
+
+  it("splices the entry (index.css with a real @teacss directive)", async () => {
+    const run = harness(pluginTeacss(CONFIG));
+    const out = text(await run('<div class="p:4" />\n@teacss;', "/proj/index.css"));
+    expect(out).not.toContain("@teacss;");
+    expect(out).toContain("padding"); // generated utility spliced in
+  });
+});
 
 describe("@teacss/rsbuild transformCss (@apply in .css)", () => {
   it("inlines @apply tokens into the rule's declarations", async () => {

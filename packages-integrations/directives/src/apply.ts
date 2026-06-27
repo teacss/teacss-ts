@@ -20,7 +20,7 @@ export async function handleApply(ctx: TransformerDirectivesContext, node: Rule)
   );
 }
 
-export async function parseApply({ code, generator, applyVariable }: TransformerDirectivesContext, node: Rule, childNode: CssNode) {
+export async function parseApply({ code, generator, applyVariable, options, filename }: TransformerDirectivesContext, node: Rule, childNode: CssNode) {
   const original = code.original;
 
   let body: string | undefined;
@@ -46,9 +46,17 @@ export async function parseApply({ code, generator, applyVariable }: Transformer
     .split(/\s+/g)
     .map((className) => className.trim().replace(/\\/, ""));
 
-  const utils = (await Promise.all(classNames.map((i) => generator.parseToken(i, "-"))))
+  // Resolve each token; track the ones that matched no rule (typo / undefined
+  // token) so unknown @apply fails loudly instead of silently shipping raw.
+  const parsed = await Promise.all(classNames.map(async (name) => [name, await generator.parseToken(name, "-")] as const));
+  const missing = parsed.filter(([, u]) => u == null).map(([name]) => name);
+  if (missing.length && (options.throwOnMissing ?? true)) {
+    throw new Error(`[@teacss] @apply: no rule matched ${missing.map((m) => `"${m}"`).join(", ")}${filename ? ` in ${filename}` : ""}`);
+  }
+
+  const utils = parsed
+    .flatMap(([, u]) => u ?? [])
     .filter(notNull)
-    .flat()
     .sort((a, b) => a[0] - b[0])
     .sort((a, b) => (a[3] ? (generator.parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (generator.parentOrders.get(b[3]) ?? 0) : 0))
     .reduce<Writeable<StringifiedUtil>[]>((acc, item) => {
@@ -59,9 +67,14 @@ export async function parseApply({ code, generator, applyVariable }: Transformer
       return acc;
     }, []);
 
-  if (!utils.length) return;
-
   let semicolonOffset = original[childNode.loc!.end.offset] === ";" ? 1 : original[childNode.loc!.end.offset] === "@" ? -1 : 0;
+
+  // Nothing resolved (and not throwing) — strip the directive so raw `@apply`
+  // never ships to the browser.
+  if (!utils.length) {
+    code.remove(childNode!.loc!.start.offset, childNode!.loc!.end.offset + semicolonOffset);
+    return;
+  }
 
   for (const i of utils) {
     const [, _selector, body, parent, meta] = i;

@@ -58,6 +58,23 @@ it("splits a mixed @apply: plain decls inline, conditioned token to a sibling ru
   expect(out).not.toContain("@apply");
 });
 
+it("throws on an unresolved @apply token by default (throwOnMissing)", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply p:4 not-a-real-token:x; }");
+
+  await expect(transformDirectives(code, generator, {}, "test.css")).rejects.toThrow(/no rule matched/);
+});
+
+it("with throwOnMissing:false, strips an unresolved @apply instead of shipping it raw", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ @apply not-a-real-token:x; }");
+
+  await transformDirectives(code, generator, { throwOnMissing: false }, "test.css");
+  const out = code.toString();
+
+  expect(out).not.toContain("@apply"); // directive stripped, not emitted raw
+});
+
 it("rewrites @screen into a min-width media query from the theme breakpoints", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".a{ @screen md { color: red; } }");
