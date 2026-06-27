@@ -1,6 +1,7 @@
 {
   "name": "@teacss/config",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "TeaCSS config loader — discovers the CSS entry and resolves its directives into a config (no teacss.config file).",
   "author": "Billgo <hi@billgo.me>",

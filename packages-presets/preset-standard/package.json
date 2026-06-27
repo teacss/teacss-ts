@@ -1,6 +1,7 @@
 {
   "name": "@teacss/preset-standard",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "The standard utility vocabulary for TeaCSS — spacing, sizing, color, layout, typography, and more.",
   "author": "Billgo <hi@billgo.me>",

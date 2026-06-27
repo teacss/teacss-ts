@@ -1,6 +1,7 @@
 {
   "name": "@teacss/autocomplete",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "TeaCSS suggestion engine — utility-class completions for a partial token or a position in a file.",
   "author": "Billgo <hi@billgo.me>",

@@ -1,6 +1,7 @@
 {
   "name": "@teacss/inspector",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "The inspector UI for TeaCSS — browse generated CSS, modules, and a live REPL.",
   "author": "Billgo <hi@billgo.me>",

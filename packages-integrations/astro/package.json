@@ -1,6 +1,7 @@
 {
   "name": "@teacss/astro",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "Astro integration for TeaCSS — registers the Vite plugin and injects the generated stylesheet.",
   "author": "Billgo <hi@billgo.me>",

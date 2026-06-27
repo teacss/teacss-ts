@@ -1,6 +1,7 @@
 {
   "name": "@teacss/rsbuild",
   "version": "0.1.0",
+  "publishConfig": { "access": "public" },
   "license": "MIT",
   "description": "Rsbuild integration for TeaCSS — generate utilities and optimize with lightningcss, no PostCSS.",
   "author": "Billgo <hi@billgo.me>",
