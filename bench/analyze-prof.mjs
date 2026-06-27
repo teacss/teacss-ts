@@ -30,7 +30,6 @@ for (const node of prof.nodes) {
 const byArea = new Map();
 for (const [key, hits] of byFn) {
   let area = "(node/native/other)";
-  const m = key.match(/packages-[^/]+\/[^/]+\/[^/]+\/([^/]+\/)?([\w.-]+)/);
   if (key.includes("packages-engine/core")) area = `core/${(key.match(/core\/dist\/([\w.-]+)/) || [])[1] || "?"}`;
   else if (key.includes("packages-presets")) area = "preset-standard";
   else if (/\/(native)/.test(key) || key.includes("(native)")) area = "(native)";
