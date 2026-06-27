@@ -1,6 +1,18 @@
-# TeaCSS v0 — 语言与设计总览
+# TeaCSS — 语言与设计总览
 
-> 本文描述 TeaCSS v0 的当前语言与设计——单一的现状记录。文末「未实现」一节列出尚未落地的方向。
+TeaCSS 是一套**冒号语法**的原子化 CSS 工具集:每个 class 读起来就是一条 CSS 声明,所有状态、响应式、关系、任意选择器都挂在同一根 `@` 条件轴上。
+
+```txt
+p:4                     间距 scale 的 padding
+bg-color:red-500        调色板取色的背景色
+bg-color:red-500@hover  相对当前元素的条件
+p:4@md                  响应式条件
+{p:4;text-color:red-500}@hover   局部分组
+```
+
+它和 Tailwind 这类工具最大的不同,是一条贯穿始终的设计准则——下面先讲这条准则,再展开整套语言。
+
+> 本文是 TeaCSS 当前语言与设计的总览(对应内部 `v0` 记录)。还在 1.0 之前、语法仍可能调整;文末「路线图」列出在做和待做的方向。
 
 ## 第一准则:LLM 友好
 
@@ -33,12 +45,13 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 
 读作:**"视口在 md 以上、且悬停时,背景色取 red-500。"** 整套语言就是这一个形态的展开。
 
-本文分四部分:
+本文分五部分:
 
 1. [原子语言核心](#一原子语言核心) —— token 形态、条件、值、配置(CSS 入口)、主题、规则、层级。
 2. [Shortcuts](#二shortcuts复用层) —— 编译成同名 class 的复用层。
 3. [编辑器智能](#三编辑器智能language-service--language-server) —— 语言服务与 LSP。
-4. [测试与验证](#四测试与验证) —— 测试门禁。
+4. [性能与体积](#四性能与体积) —— 与 Tailwind 的实测对比。
+5. [路线图](#五路线图) —— 在做与待做的方向。
 
 ---
 
@@ -378,58 +391,53 @@ shortcuts: [
 
 ---
 
-# 四、测试与验证
+# 四、性能与体积
 
-"每个包都被有意义地测过"是仓库的一条**强制属性**:
+TeaCSS 引擎直接产出 CSS、不挂 PostCSS,生成性能与输出体积都以**测量优先**为准:`bench/` 目录对 TeaCSS vs Tailwind v4 做同一套公平基准(只比两边都支持的工具类、同一个 lightningcss 压缩、冷启动)。完整数据见 [`bench/RESULTS.md`](../../bench/RESULTS.md),复跑见 [`bench/README.md`](../../bench/README.md)。
 
-- 每个 `packages-engine/*`、`packages-presets/*`、`packages-integrations/*` 包都有至少一个**行为测试** —— 构造真实的公共入口、断言真实输出(生成的 CSS、转换后的源、CLI 退出码/输出、LSP token),不允许 `expect(true)` 这类占位。
-- **门禁 `scripts/check-tests.mjs`** 在 `bun test` 之前扫描所有包,任何包没有 `*.test.ts` 就失败并指名 —— 缺口不会再悄悄出现,绿色即证明整个工作区可用。
-- `cli` / `vscode` / `language-server` 的冒烟测试针对构建产物(`bun run build` 之后才跑;本地缺 `dist/` 时跳过,CI 里直接失败,逼着先 build);`preset-icons` 用内联自定义集合离线测试,不引入 `@iconify-json`。
-- 测试一律用 `bun:test`(从 `"bun:test"` import,`expect().toEqual()`),不用 vitest。
+**生成速度——真实量级追平/反超,只有极端规模落后。**
 
----
+| 工具类数量 | TeaCSS vs Tailwind |
+| --- | --- |
+| ~1k(SIMPLE) | **0.89×**(略快) |
+| 2k / 20k | **0.94× / 0.89×**(更快) |
+| 50k | 1.23×(略慢) |
+| 100k | 1.31×(略慢) |
 
-# 五、性能:生成热路径与基线
+- **≤20k 工具类——几乎所有真实项目的区间——TeaCSS 与 Tailwind 持平或更快**;只有到 5 万–10 万(压测规模,没有真实项目会到)Tailwind 才反超约 1.2–1.3×。
+- 原因是两边的扩展曲线相交:Tailwind 在极大规模下**次线性**(大量缓存/interning 摊销),TeaCSS **~线性**(每词条 GC 随规模缓涨)。差距是 GC 天花板,不是算法悬崖。
 
-**测量优先**。`bench/`(独立目录,非 workspace 成员)对 TeaCSS vs Tailwind v4 做生成性能 + 输出体积基准,三语料同一 fairness protocol:**SIMPLE**(常用工具类)、**EXTREME**(深变体栈 / 复杂任意值 / 冷门变体)、**HEAVY**((SIMPLE + 数千任意 `[…]` 值)× depth-≤6 变体栈,≈107k,N-sweep 到 100k)。基线见 [`bench/RESULTS.md`](../../bench/RESULTS.md);CPU profiler 见 `bench/profile.mjs`。
+**输出体积——每个规模都明显更小。**
 
-**结论(交叉点)**:真实量级(**≤20k 工具类**)TeaCSS 与 Tailwind **持平或更快**(0.72–0.92×),且输出 **~0.4–0.6× 体积**(组合式 `--T-*` 变量无每词条 `@property` 样板);**≥40k** 时 Tailwind 反超(50k–100k 约 1.2–1.3×)。TeaCSS 生成 ~线性、Tailwind 极端 N 下次线性,差距是每词条 GC 天花板,非算法悬崖。
+| 语料 | 压缩后 | gzip |
+| --- | --- | --- |
+| 常用工具类 | 0.95× | 0.75× |
+| 复杂组合(深变体 / 任意值) | **0.41×** | 0.60× |
+| 100k 工具类 | **0.44×** | 0.57× |
 
-**生成热路径**(每词条):`parseToken → matchVariants → parseUtil(规则派发)→ applyVariants → stringifyUtil`。
+复杂场景 TeaCSS 输出**不到一半**:组合式 `--T-*` 变量没有每条工具类的 `@property` 样板,深变体栈也不重复展开。
 
-**规则派发分三层,性能差一个量级**(规则写法直接决定落到哪层):
-
-1. **静态规则** `rulesStaticMap[token]` —— **O(1)** 对象查找,最先命中,连正则/handler 都不调。固定枚举→属性请用 `makeStaticRules`。
-2. **分桶动态规则** —— 按**字面前缀**分桶。`buildDynamicIndex` 的 `dynamicRuleKeys` 枚举 `^前缀:` 的笛卡尔积(字面串 / `(a|b)` 组 / `[abc]` 类 / 可选 `?`,如 `^p((?:x|y)?):`→`{p,px,py}`),**仅当冒号强制**才分桶(可选冒号/裸 token 留 fallback,否则无冒号 token 路由不到)。每个桶是 `rulesDynamic` 的有序子序列,首个命中优先级 == 全量线性扫描。
-3. **fallback 动态规则** —— 无可枚举前缀(`.`/`\d`/`$([\w-])`/可选冒号),被并入**每个桶** → **每个带冒号 token 都要扫**。已从 50 条压到 11 条(剩的都是真正 bare-matchable 或变量前缀)。
-
-> **同步快路径**:全系统变体只有约 10 个且多数同步,rule handler 多数同步;`matchVariants` / `parseUtil` 仅当 `match()` / handler 返回 thenable 才 `await`(`isThenable`),单变体结果免 `Promise.all` —— 去掉「为同步工作付异步税」的每词条 Promise 分配。
-
-**已落地的两轮优化**(均 measurement-first、输出**字节级不变**、全量测试为 oracle):
-
-- **去异步税(#698)** —— 同步快路径。受控 profile:生成 CPU **−23%**、变体匹配自身 −67%、GC −25%。
-- **前缀枚举分桶(#699)** —— fallback **50→11**、高频 token 候选正则 ~50→~12,生成 CPU 再 **−11%**;2304 token 优化前后同一 SHA。
-
-**剩余瓶颈 = 每词条 GC(极端规模约 20%)**。堆采样定位到主分配在 util **输出构造**:`stringifyUtil`、`parseToken`、`applyVariants`(非早先猜的 `scopeContext`)。第一轮安全微减(v00.47:免重建 ruleMeta、≤1 变体省 slice/sort)把 stringifyUtil/applyVariants 堆分配降 43%/27%、生成 CPU ~−4%,字节级不变。诚实结论:GC 时间主要被**必需的输出**(10 万条规则的 selector/body 字符串 + 元组)占据,安全空间已近下限;更激进的 `applyVariants` continuation 重写收益个位数、风险更高,按第一准则默认不做。这是 50k–100k 反超 Tailwind 的主因。
+> **怎么写规则更快**:规则派发分三层——**静态规则**(`O(1)` map 查找)> **字面前缀分桶的动态规则**(只扫本前缀那几条)> **fallback 动态规则**(每个带冒号 token 都要扫)。固定枚举请用 `makeStaticRules` 走静态;动态规则用字面 `^prop:` 锚定即可进桶。这是 preset 作者的性能须知。
 
 ---
 
-# 未实现
+# 五、路线图
 
-以下方向尚未实现,保留为后续工作。
+TeaCSS 还在 1.0 之前、积极开发中——语法与 API 仍可能调整。下面是当前在做与待做的方向。
 
-**代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
+**语言 / 复用层**
 
-- **A. 拆解 `@teacss/core` 的 god-object** —— **已评估、判定不做**(2026-06):审计后结论是这一项约七成是 churn。`types.ts` 是扁平的类型目录(非 god-object),拆分只会把紧耦合的类型散落 + 反而要再建 barrel,零收益。`generator.ts` 唯一的「god-method」是 `generate()` 的 layer/emit 段(`getLayer`/`getLayers`/`setLayer`,~115 行闭包),但这些闭包深度依赖 `generate()` 的局部状态(sheet/layers/cache/config…),抽成模块只是把耦合搬家、且在最被依赖的热路径上有回归风险,收益仅止于可读性。其中**唯一干净可抽**的纯函数 —— 父选择器排序比较器(`parentOrders` + 媒体宽度 + 字典序)—— 已抽成 `compareParents`。性能动因另由属性前缀分发索引解决(见 §五·性能)。其余维持现状。
-- **B. 覆盖率信号(可选)** —— 测试门禁 `check-tests.mjs` 已检出"无测试文件 / 无断言 / 全 skip·todo / 误提交 `.only`";是否再加一个轻量覆盖率信号待定。
-- **C. 打包正确性检查** —— **已落地**:`scripts/check-packaging.mjs` 校验每个包的发布 `.d.ts` 引用都在运行期依赖里声明、且 `types`/`exports` 目标文件存在,接进 CI(Build 之后)。落地时即抓出 `magic-string`(core)、`@iconify/types`(preset-icons)两处真实的「本地过、发布炸」类型面泄漏。
-- **D.(较轻)收敛 `export *` 的公共面泄漏** —— 评估后**暂不做**(低价值):core 的 `export *`(含 `utils`)实际是一方包共用的内部 SDK,`package.json` 只暴露单一 `.` 入口、无子路径泄漏;为外部受众做 curated entrypoint + `./internal` 子路径属 churn,价值最低,机会性再说。
+- **CSS-in-JS 里的 `@apply`** —— `.css` 文件内的 `@apply` 已实现(见第二部分);tagged-template / 对象样式形态的 CSS-in-JS 还没接,需要一个把 CSS-in-JS 源喂给变换器的集成。
 
-**语言 / 复用层待定**:
+**性能(V1 优化路线)**
 
-- **`@apply` 的 CSS-in-JS 形态** —— `.css` 文件内的 `@apply` 已实现(见第二部分),但 CSS-in-JS(tagged-template / 对象样式)里的 `@apply` 仍未做:目前没有集成把 CSS-in-JS 源喂给变换器。
+生成热路径已做过三轮 measurement-first 的优化(同步快路径、规则前缀分桶、第一轮 GC 微减),都**输出字节级不变**;真实量级已追平/反超 Tailwind(见第四部分)。仅剩的较大杠杆面向 5 万–10 万的极端规模:
 
-**性能**(measurement-first,基线已建,见 §五):
+- **跨 token 复用编译产物** —— 镜像 Tailwind 次线性扩展的机制:按变体签名缓存编译好的变体链,让 `@hover@md` 这类组合在不同 base token 间复用,摊销极端规模的每词条成本。
+- **增量 emit** —— watch 模式下当前每次都重排/重拼整张样式表;缓存已组装的层结构、只打增量补丁,可让重建只跟变化的 token 成正比(真实开发体验的提升,比冷启动吞吐更值得)。
 
-- **每词条 GC** —— 第一轮安全微减已落地(v00.47:免重建 ruleMeta、省 slice/sort,堆 −43%/−27%、CPU ~−4%,字节级不变)。堆采样确认主分配是必需的输出构造(stringify/parseToken/applyVariants),安全空间已近下限;**更激进的 `applyVariants` continuation 重写**(命令式取代 reduceRight 闭包链 + `{...input}` 展开)是仅剩的较大杠杆,但收益个位数、回归风险高,**待显式决策**。
-- 已落地的三轮(去异步税 #698、前缀枚举分桶 #699、GC 第一轮)已并入 §五;契约 v00.45–v00.47 归档。
+这些列入 V1,当前版本不阻塞发布。
+
+---
+
+> **状态**:Pre-1.0,MIT 许可。语言总览即本文;上手见 [usage](../knowledge/usage.md),完整词表见 [vocabulary](../knowledge/vocabulary.md),从 Tailwind 迁移见 [tailwind-to-teacss](../knowledge/tailwind-to-teacss.md)。
