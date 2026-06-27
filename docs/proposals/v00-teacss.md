@@ -410,7 +410,7 @@ shortcuts: [
 - **去异步税(#698)** —— 同步快路径。受控 profile:生成 CPU **−23%**、变体匹配自身 −67%、GC −25%。
 - **前缀枚举分桶(#699)** —— fallback **50→11**、高频 token 候选正则 ~50→~12,生成 CPU 再 **−11%**;2304 token 优化前后同一 SHA。
 
-**剩余瓶颈 = 每词条 GC(极端规模约 20%)**:`parseUtil` 里 `scopeContext = {...context}` 展开等 async-安全分配。这是 50k–100k 反超的主因,也是下一项性能工作的目标。
+**剩余瓶颈 = 每词条 GC(极端规模约 20%)**。堆采样定位到主分配在 util **输出构造**:`stringifyUtil`、`parseToken`、`applyVariants`(非早先猜的 `scopeContext`)。第一轮安全微减(v00.47:免重建 ruleMeta、≤1 变体省 slice/sort)把 stringifyUtil/applyVariants 堆分配降 43%/27%、生成 CPU ~−4%,字节级不变。诚实结论:GC 时间主要被**必需的输出**(10 万条规则的 selector/body 字符串 + 元组)占据,安全空间已近下限;更激进的 `applyVariants` continuation 重写收益个位数、风险更高,按第一准则默认不做。这是 50k–100k 反超 Tailwind 的主因。
 
 ---
 
@@ -431,5 +431,5 @@ shortcuts: [
 
 **性能**(measurement-first,基线已建,见 §五):
 
-- **下一项:每词条 GC** —— 50k–100k 反超的主因是 `parseUtil` 的 `scopeContext = {...context}` 等 async-安全分配。目标是在保持字节级一致与异步安全的前提下削减每词条分配。
-- 已落地的两轮(去异步税 #698、前缀枚举分桶 #699)已并入 §五;契约 v00.45 / v00.46 验证通过后归档。
+- **每词条 GC** —— 第一轮安全微减已落地(v00.47:免重建 ruleMeta、省 slice/sort,堆 −43%/−27%、CPU ~−4%,字节级不变)。堆采样确认主分配是必需的输出构造(stringify/parseToken/applyVariants),安全空间已近下限;**更激进的 `applyVariants` continuation 重写**(命令式取代 reduceRight 闭包链 + `{...input}` 展开)是仅剩的较大杠杆,但收益个位数、回归风险高,**待显式决策**。
+- 已落地的三轮(去异步税 #698、前缀枚举分桶 #699、GC 第一轮)已并入 §五;契约 v00.45–v00.47 归档。

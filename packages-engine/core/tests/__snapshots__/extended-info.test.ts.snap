@@ -13,7 +13,6 @@ Map {
         {
           "__index": 0,
           "layer": "a",
-          "sort": undefined,
         },
         {
           "currentSelector": "a",
@@ -66,7 +65,6 @@ Map {
         {
           "__index": 1,
           "layer": "b",
-          "sort": undefined,
         },
         {
           "currentSelector": "b",
@@ -119,7 +117,6 @@ Map {
         {
           "__index": 2,
           "layer": "c",
-          "sort": undefined,
         },
         {
           "currentSelector": "c1",
