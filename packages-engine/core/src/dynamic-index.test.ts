@@ -1,5 +1,25 @@
 import { expect, test } from "bun:test";
+import { buildDynamicIndex } from "./dynamic-index";
 import { createGenerator } from "./index";
+
+type Rule = Parameters<typeof buildDynamicIndex>[0][number];
+
+test("buildDynamicIndex keeps per-token scan depth bounded (perf invariant)", () => {
+  // 60 prefixed rules across 3 properties + 4 prefix-less (alternation) rules.
+  const rules: Rule[] = [];
+  for (const prop of ["p", "m", "w"]) for (let i = 0; i < 20; i++) rules.push([new RegExp(`^${prop}:(${i})$`), () => ({})]);
+  for (let i = 0; i < 4; i++) rules.push([new RegExp(`^(?:a|b)-x${i}:(.+)$`), () => ({})]); // alternation → fallback
+
+  const index = buildDynamicIndex(rules);
+
+  // The optimization's guarantee: a `prop:value` token scans only its own prefix
+  // rules + the prefix-less fallback — never the other properties' rules. If this
+  // regresses toward the full count, the linear-scan perf cliff has returned.
+  expect(index.fallback.length).toBe(4); // only the alternation rules
+  expect(index.map.get("p")?.length).toBe(24); // 20 `p` + 4 fallback, not 64
+  expect(index.map.get("m")?.length).toBe(24);
+  expect(index.map.get("w")?.length).toBe(24);
+});
 
 const body = (utils: { [2]: string }[] | undefined | null) => (utils ?? []).map((u) => u[2]).join("");
 
