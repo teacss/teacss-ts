@@ -486,31 +486,31 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   private applyVariants(parsed: ParsedUtil, variantHandlers = parsed[4], raw = parsed[1], selector = toEscapedSelector(raw)): UtilObject[] {
-    const handler = variantHandlers
-      .slice()
-      .sort((a, b) => (a.order || 0) - (b.order || 0))
-      .reduceRight(
-        (previous, v) => (input: VariantHandlerContext) => {
-          const entries = v.body?.(input.entries) || input.entries;
-          const parents: [string | undefined, number | undefined] = Array.isArray(v.parent) ? v.parent : [v.parent, undefined];
+    // Order by `order` only when there's more than one — a 0/1-length list is
+    // already sorted, so skip the slice + sort allocations (the common case).
+    const ordered = variantHandlers.length > 1 ? variantHandlers.slice().sort((a, b) => (a.order || 0) - (b.order || 0)) : variantHandlers;
+    const handler = ordered.reduceRight(
+      (previous, v) => (input: VariantHandlerContext) => {
+        const entries = v.body?.(input.entries) || input.entries;
+        const parents: [string | undefined, number | undefined] = Array.isArray(v.parent) ? v.parent : [v.parent, undefined];
 
-          const selector = v.selector?.(input.selector, entries);
+        const selector = v.selector?.(input.selector, entries);
 
-          return (v.handle ?? defaultVariantHandler)(
-            {
-              ...input,
-              entries,
-              selector: selector || input.selector,
-              parent: parents[0] || input.parent,
-              parentOrder: parents[1] || input.parentOrder,
-              layer: v.layer || input.layer,
-              sort: v.sort || input.sort,
-            },
-            previous,
-          );
-        },
-        (input: VariantHandlerContext) => input,
-      );
+        return (v.handle ?? defaultVariantHandler)(
+          {
+            ...input,
+            entries,
+            selector: selector || input.selector,
+            parent: parents[0] || input.parent,
+            parentOrder: parents[1] || input.parentOrder,
+            layer: v.layer || input.layer,
+            sort: v.sort || input.sort,
+          },
+          previous,
+        );
+      },
+      (input: VariantHandlerContext) => input,
+    );
 
     const variantContextResult = handler({
       prefix: "",
@@ -717,12 +717,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
       if (!body) continue;
 
-      const { layer: metaLayer, sort: metaSort, ...meta } = parsed[3] ?? {};
-      const ruleMeta = {
-        ...meta,
-        layer: variantLayer ?? metaLayer,
-        sort: variantSort ?? metaSort,
-      };
+      // Reuse the rule's own meta when the variant chain contributes no layer/sort
+      // override — the common case. `StringifiedUtil.meta` is read-only downstream,
+      // so this avoids allocating a fresh meta object per util. Only rebuild (and
+      // split out layer/sort) when a variant actually overrides one of them.
+      let ruleMeta = parsed[3];
+      if (variantLayer !== undefined || variantSort !== undefined) {
+        const { layer: metaLayer, sort: metaSort, ...meta } = parsed[3] ?? {};
+        ruleMeta = { ...meta, layer: variantLayer ?? metaLayer, sort: variantSort ?? metaSort };
+      }
       result.push([parsed[0], selector, body, parent, ruleMeta, this.config.details ? context : undefined, noMerge]);
     }
     return result;
