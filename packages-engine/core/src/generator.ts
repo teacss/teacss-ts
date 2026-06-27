@@ -113,6 +113,21 @@ function mediaLengthToPx(value: string, unit?: string): number {
   return unit === "rem" || unit === "em" ? n * 16 : n;
 }
 
+/**
+ * Order two parent (at-rule) selectors for the emitted sheet: an explicit
+ * `parentOrders` delta wins; otherwise width media queries cascade numerically
+ * (`min-width` ascending, `max-width` descending, via {@link mediaWidthSortKey}),
+ * and everything else falls back to lexicographic order.
+ */
+function compareParents(parentOrders: Map<string, number>, a: string, b: string): number {
+  const explicit = (parentOrders.get(a) ?? 0) - (parentOrders.get(b) ?? 0);
+  if (explicit) return explicit;
+  const ka = mediaWidthSortKey(a);
+  const kb = mediaWidthSortKey(b);
+  if (ka != null && kb != null && ka !== kb) return ka - kb;
+  return a.localeCompare(b) || 0;
+}
+
 class TeacssGeneratorInternal<Theme extends object = object> {
   public readonly version = version;
   public readonly events = createNanoEvents<{
@@ -147,6 +162,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   async setConfig(userConfig?: UserConfig<Theme>, defaults?: UserConfigDefaults<Theme>): Promise<void> {
+    // No-op on a falsy config (HMR/reload convenience): keep the current config
+    // rather than resetting to an empty one.
     if (!userConfig) return;
     if (defaults) this.defaults = defaults;
     this.userConfig = userConfig;
@@ -341,15 +358,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       if (layerCache[layer]) return layerCache[layer];
 
       let css = Array.from(sheet)
-        .sort((a, b) => {
-          const explicit = (this.parentOrders.get(a[0]) ?? 0) - (this.parentOrders.get(b[0]) ?? 0);
-          if (explicit) return explicit;
-          // Width media queries cascade numerically (min asc / max desc); others stay lexicographic.
-          const ka = mediaWidthSortKey(a[0] || "");
-          const kb = mediaWidthSortKey(b[0] || "");
-          if (ka != null && kb != null && ka !== kb) return ka - kb;
-          return a[0]?.localeCompare(b[0] || "") || 0;
-        })
+        .sort((a, b) => compareParents(this.parentOrders, a[0] || "", b[0] || ""))
         .map(([parent, items]) => {
           const size = items.length;
           const sorted: PreparedRule[] = items
@@ -948,7 +957,8 @@ export class TeacssGenerator<Theme extends object = object> extends TeacssGenera
    */
   constructor(userConfig: UserConfig<Theme> = {}, defaults: UserConfigDefaults<Theme> = {}) {
     super(userConfig, defaults);
-    console.warn("`new TeacssGenerator()` is deprecated, please use `createGenerator()` instead");
+    // Route through `warnOnce` for the `[Teacss]` prefix + dedup, like every other core warning.
+    warnOnce("`new TeacssGenerator()` is deprecated, please use `createGenerator()` instead");
   }
 }
 

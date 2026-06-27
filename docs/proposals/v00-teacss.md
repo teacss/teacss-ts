@@ -395,10 +395,10 @@ shortcuts: [
 
 **代码健康**(均为 behavior-preserving,各自独立、可单独发布与回退):
 
-- **A. 拆解 `@teacss/core` 的 god-object** —— `generator.ts`(~945 行)和 `types.ts`(~1126 行)沿管线接缝(parse → resolve → match → layer → emit)拆成内聚模块,公共导出面不变。
+- **A. 拆解 `@teacss/core` 的 god-object** —— **已评估、判定不做**(2026-06):审计后结论是这一项约七成是 churn。`types.ts` 是扁平的类型目录(非 god-object),拆分只会把紧耦合的类型散落 + 反而要再建 barrel,零收益。`generator.ts` 唯一的「god-method」是 `generate()` 的 layer/emit 段(`getLayer`/`getLayers`/`setLayer`,~115 行闭包),但这些闭包深度依赖 `generate()` 的局部状态(sheet/layers/cache/config…),抽成模块只是把耦合搬家、且在最被依赖的热路径上有回归风险,收益仅止于可读性。其中**唯一干净可抽**的纯函数 —— 父选择器排序比较器(`parentOrders` + 媒体宽度 + 字典序)—— 已抽成 `compareParents`。性能动因另由属性前缀分发索引解决(见 §性能)。其余维持现状。
 - **B. 覆盖率信号(可选)** —— 测试门禁 `check-tests.mjs` 已检出"无测试文件 / 无断言 / 全 skip·todo / 误提交 `.only`";是否再加一个轻量覆盖率信号待定。
-- **C. 打包正确性检查** —— CI 校验每个包"运行期 external 的 import 都已在依赖里声明",且 `types`/`exports` 的目标文件存在,把一类潜在发布 bug 变成显式失败。
-- **D.(较轻)收敛 `export *` 的公共面泄漏** —— 为每个包显式定义 public entrypoint。
+- **C. 打包正确性检查** —— **已落地**:`scripts/check-packaging.mjs` 校验每个包的发布 `.d.ts` 引用都在运行期依赖里声明、且 `types`/`exports` 目标文件存在,接进 CI(Build 之后)。落地时即抓出 `magic-string`(core)、`@iconify/types`(preset-icons)两处真实的「本地过、发布炸」类型面泄漏。
+- **D.(较轻)收敛 `export *` 的公共面泄漏** —— 评估后**暂不做**(低价值):core 的 `export *`(含 `utils`)实际是一方包共用的内部 SDK,`package.json` 只暴露单一 `.` 入口、无子路径泄漏;为外部受众做 curated entrypoint + `./internal` 子路径属 churn,价值最低,机会性再说。
 
 **语言 / 复用层待定**:
 
