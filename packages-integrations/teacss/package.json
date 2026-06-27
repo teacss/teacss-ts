@@ -1,0 +1,67 @@
+{
+  "name": "teacss",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "license": "MIT",
+  "description": "The all-in-one entry for TeaCSS — bundles the engine, the standard preset, and the build integrations (Vite, PostCSS, Astro, Rsbuild) under one install.",
+  "author": "Billgo <hi@billgo.me>",
+  "funding": "https://github.com/sponsors/billgo",
+  "bugs": "https://github.com/teacss/teacss/issues",
+  "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./astro": "./dist/astro.js",
+    "./postcss": "./dist/postcss.js",
+    "./preset-icons": "./dist/preset-icons.js",
+    "./preset-standard": "./dist/preset-standard.js",
+    "./rsbuild": "./dist/rsbuild.js",
+    "./vite": "./dist/vite.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
+    "test": "bun test",
+    "dev": "tsdown --watch"
+  },
+  "dependencies": {
+    "@teacss/astro": "workspace:*",
+    "@teacss/core": "workspace:*",
+    "@teacss/postcss": "workspace:*",
+    "@teacss/preset-icons": "workspace:*",
+    "@teacss/preset-standard": "workspace:*",
+    "@teacss/rsbuild": "workspace:*",
+    "@teacss/vite": "workspace:*"
+  },
+  "peerDependencies": {
+    "@rsbuild/core": ">=1.0.0",
+    "astro": ">=4.0.0",
+    "postcss": ">=8.0.0",
+    "vite": ">=8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@rsbuild/core": {
+      "optional": true
+    },
+    "astro": {
+      "optional": true
+    },
+    "postcss": {
+      "optional": true
+    },
+    "vite": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
