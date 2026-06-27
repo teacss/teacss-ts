@@ -1,7 +1,7 @@
 {
   "name": "teacss",
   "version": "0.1.0",
-  "description": "The all-in-one entry for TeaCSS — bundles the engine, the standard preset, and the build integrations (Vite, PostCSS, Astro, Rsbuild) under one install.",
+  "description": "The all-in-one entry for TeaCSS — bundles the engine, the standard preset, the build integrations (Vite, PostCSS, Astro, Rsbuild, Bun), and the `teacss` CLI under one install.",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",
@@ -33,6 +33,7 @@
   "dependencies": {
     "@teacss/astro": "workspace:*",
     "@teacss/bun": "workspace:*",
+    "@teacss/cli": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/postcss": "workspace:*",
     "@teacss/preset-icons": "workspace:*",
