@@ -38,7 +38,7 @@ import type {
   VariantHandlerContext,
   VariantMatchedResult,
 } from "./types";
-import { BetterMap, CountableSet, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isString, noop, normalizeCSSEntries, normalizeCSSValues, notNull, TwoKeyMap, toArray, uniq, VirtualKey, warnOnce } from "./utils";
+import { BetterMap, CountableSet, e, entriesToCss, expandVariantGroup, isCountableSet, isRawUtil, isString, isThenable, noop, normalizeCSSEntries, normalizeCSSValues, notNull, TwoKeyMap, toArray, uniq, VirtualKey, warnOnce } from "./utils";
 import { createNanoEvents } from "./utils/events";
 
 export const symbols: ControlSymbols = {
@@ -439,7 +439,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const processed = result[1];
         for (const v of this.config.variants) {
           if (!v.multiPass && variants.has(v)) continue;
-          let handler = await v.match(processed, context);
+          // Sync fast path: only await variants that actually return a thenable.
+          const matched = v.match(processed, context);
+          let handler = isThenable(matched) ? await matched : matched;
           if (!handler) continue;
           if (isString(handler)) {
             if (handler === processed) continue;
@@ -609,7 +611,9 @@ class TeacssGeneratorInternal<Theme extends object = object> {
         const match = unprefixed.match(matcher);
         if (!match) continue;
 
-        let result = await handler(match, scopeContext);
+        // Sync fast path: only await handlers that actually return a thenable.
+        const handled = handler(match, scopeContext);
+        let result = isThenable(handled) ? await handled : handled;
         if (!result) continue;
 
         // Handle generator result
@@ -632,7 +636,8 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       }
     };
 
-    const parsed = (await Promise.all(variantResults.map((i) => parse(i)))).flat().filter((x) => !!x);
+    // Common case is a single variant result — skip the Promise.all/flat alloc.
+    const parsed = variantResults.length === 1 ? ((await parse(variantResults[0])) ?? []).filter((x) => !!x) : (await Promise.all(variantResults.map((i) => parse(i)))).flat().filter((x) => !!x);
     if (!parsed.length) return undefined;
 
     return parsed;
