@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator, defineConfig, presetStandard } from "./index";
 import { presetIcons } from "./preset-icons";
-import { pluginTeacss as viteTeacss } from "./vite";
+import { pluginTeacss } from "./vite";
 
 // The meta-package is a re-export aggregator; these lock that each subpath
 // surfaces the right thing from the workspace package it points at.
@@ -22,8 +22,8 @@ describe("teacss meta-package", () => {
   });
 
   it("teacss/vite re-exports the Vite plugin pair", () => {
-    expect(typeof viteTeacss).toBe("function");
-    const plugins = viteTeacss({ presets: [presetStandard()] });
+    expect(typeof pluginTeacss).toBe("function");
+    const plugins = pluginTeacss({ presets: [presetStandard()] });
     expect(plugins.map((p) => p.name)).toEqual(["teacss", "teacss:api"]);
   });
 
