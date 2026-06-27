@@ -76,6 +76,8 @@ When a matched file ends with `.css`, the CLI can include that CSS in the output
 | `single` | Merge scanned CSS into a single `*-merged.css` output. |
 | `multi` | Write separate hashed CSS outputs when multiple CSS files are matched. |
 
+`@apply <tokens>;` (plus `@screen` / `theme()` / `icon()`) in any scanned `.css` is inlined — the tokens' declarations replace the directive, conditioned tokens (`@apply p:4@hover`) become host-scoped rules. Always on (unlike `@teacss/rsbuild`, which exposes an `apply` option); an unresolved token throws.
+
 ## Current Public Surface
 
 The public command is:

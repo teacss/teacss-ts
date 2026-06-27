@@ -1,4 +1,4 @@
-import { fetchOverview, prettyBytes } from "../api";
+import { byteLength, fetchOverview, prettyBytes } from "../api";
 import { useAsync } from "../hooks";
 import { MatchedTable } from "./MatchedTable";
 
@@ -20,7 +20,7 @@ export function Overview() {
 
       <div className="stats">
         <Stat label="Utilities" value={String(data.matched.length)} />
-        <Stat label="CSS size" value={prettyBytes(data.css.length)} />
+        <Stat label="CSS size" value={prettyBytes(byteLength(data.css))} />
         <Stat label="Gzipped" value={prettyBytes(data.gzipSize)} />
         <Stat label="Layers" value={String(data.layers.length)} />
       </div>
@@ -31,7 +31,7 @@ export function Overview() {
           {data.layers.map((l) => (
             <li key={l.name}>
               <code>{l.name}</code>
-              <span className="muted">{prettyBytes(l.css.length)}</span>
+              <span className="muted">{prettyBytes(byteLength(l.css))}</span>
             </li>
           ))}
         </ul>
