@@ -1,20 +1,24 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator, defineConfig, presetStandard } from "./index";
+import { createGenerator } from "./index";
 import { presetIcons } from "./preset-icons";
+import { defineConfig, presetStandard } from "./preset-standard";
 import { pluginTeacss } from "./vite";
 
 // The meta-package is a re-export aggregator; these lock that each subpath
 // surfaces the right thing from the workspace package it points at.
 
 describe("teacss meta-package", () => {
-  it("the main entry re-exports the standard preset + engine API", () => {
+  it("the main entry exposes the engine API", () => {
+    expect(typeof createGenerator).toBe("function");
+  });
+
+  it("teacss/preset-standard re-exports the standard preset + config API", () => {
     expect(typeof presetStandard).toBe("function");
     expect(typeof defineConfig).toBe("function");
-    expect(typeof createGenerator).toBe("function");
     expect(presetStandard().name).toBe("@teacss/preset-standard");
   });
 
-  it("generates CSS end-to-end through the bundled engine + preset", async () => {
+  it("generates CSS end-to-end through the engine + preset", async () => {
     const generator = await createGenerator({ presets: [presetStandard()] });
     const css = (await generator.generate("p:4 bg-color:red-500", { preflights: false })).css;
     expect(css).toContain("padding");
