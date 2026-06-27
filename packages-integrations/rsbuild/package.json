@@ -1,28 +1,27 @@
 {
   "name": "@teacss/rsbuild",
   "version": "0.1.0",
-  "publishConfig": { "access": "public" },
-  "license": "MIT",
   "description": "Rsbuild integration for TeaCSS — generate utilities and optimize with lightningcss, no PostCSS.",
-  "author": "Billgo <hi@billgo.me>",
-  "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
   "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md"
   ],
-  "sideEffects": false,
-  "exports": {
-    ".": "./dist/index.js",
-    "./package.json": "./package.json"
-  },
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
-    "test": "bun test",
-    "dev": "tsdown --watch"
+    "dev": "tsdown --watch",
+    "test": "bun test"
   },
   "dependencies": {
     "@teacss/config": "workspace:*",
@@ -42,5 +41,8 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

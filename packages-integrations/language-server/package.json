@@ -1,14 +1,19 @@
 {
   "name": "@teacss/language-server",
   "version": "0.1.0",
-  "publishConfig": { "access": "public" },
-  "license": "MIT",
   "description": "Standalone LSP server for TeaCSS — completion, hover, color, and token highlighting over stdio.",
-  "author": "Billgo <hi@billgo.me>",
-  "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
   "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./server": "./dist/server.js",
+    "./package.json": "./package.json"
+  },
   "types": "./dist/index.d.ts",
   "bin": {
     "teacss-language-server": "./bin/teacss-language-server.js"
@@ -18,34 +23,31 @@
     "dist",
     "README.md"
   ],
-  "sideEffects": false,
-  "exports": {
-    ".": "./dist/index.js",
-    "./server": "./dist/server.js",
-    "./package.json": "./package.json"
-  },
   "scripts": {
     "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts",
-    "test": "bun test",
-    "dev": "tsdown --watch"
-  },
-  "engines": {
-    "node": ">=22.12.0"
+    "dev": "tsdown --watch",
+    "test": "bun test"
   },
   "dependencies": {
-    "@teacss/runtime": "workspace:*",
     "@colordx/core": "catalog:",
+    "@teacss/runtime": "workspace:*",
+    "magic-string": "catalog:",
     "prettier": "catalog:",
     "vscode-languageserver": "catalog:",
     "vscode-languageserver-textdocument": "catalog:",
-    "vscode-languageserver-types": "catalog:",
-    "magic-string": "catalog:"
+    "vscode-languageserver-types": "catalog:"
   },
   "devDependencies": {
     "@teacss/autocomplete": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/language-service": "workspace:*",
     "@teacss/preset-standard": "workspace:*"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "inlinedDependencies": {
     "consola": "3.4.2",
