@@ -1,9 +1,9 @@
 # teacss
 
 The all-in-one entry for [TeaCSS](https://github.com/teacss/teacss). Install one
-package and reach the engine, the standard preset, and every build integration
-through subpath imports — no need to add `@teacss/core`, `@teacss/preset-standard`,
-`@teacss/vite`, … separately.
+package and reach the engine, the standard preset, every build integration
+(through subpath imports), and the `teacss` CLI — no need to add `@teacss/core`,
+`@teacss/preset-standard`, `@teacss/vite`, `@teacss/cli`, … separately.
 
 ```bash
 npm i -D teacss
@@ -16,10 +16,10 @@ bun add -d teacss
 | Import | Re-exports |
 | --- | --- |
 | `teacss` | `presetStandard`, `defineConfig`, `transformerCompileClass`, `createGenerator`, core types |
-| `teacss/vite` | the [Vite](../vite) plugin (default export) |
-| `teacss/postcss` | the [PostCSS](../postcss) plugin (default export) |
-| `teacss/astro` | the [Astro](../astro) integration (default export) |
-| `teacss/rsbuild` | the [Rsbuild](../rsbuild) integration |
+| `teacss/vite` | the [Vite](../vite) plugin (`pluginTeacss`) |
+| `teacss/postcss` | the [PostCSS](../postcss) plugin (`pluginTeacss`) |
+| `teacss/astro` | the [Astro](../astro) integration (`pluginTeacss`) |
+| `teacss/rsbuild` | the [Rsbuild](../rsbuild) integration (`pluginTeacss`) |
 | `teacss/bun` | the [Bun](../bun) plugin (`pluginTeacss`) |
 | `teacss/preset-standard` | the [standard preset](../../packages-presets/preset-standard) |
 | `teacss/preset-icons` | the [icons preset](../../packages-presets/preset-icons) |
@@ -52,8 +52,14 @@ Configuration still lives in the **CSS entry** (`index.css` with `@preset` /
 [design overview](../../docs/proposals/v00-teacss.md) and the
 [usage guide](../../docs/knowledge/usage.md).
 
-> Need the `teacss` command-line tool? Install [`@teacss/cli`](../cli), which
-> ships the `teacss` binary.
+## CLI
+
+The `teacss` binary ships with this package (via [`@teacss/cli`](../cli)) — no
+separate install:
+
+```bash
+npx teacss "src/**/*.{ts,tsx}" -o tea.css --watch
+```
 
 ## License
 
