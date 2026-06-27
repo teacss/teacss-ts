@@ -17,7 +17,8 @@ import { builtinModules } from "node:module";
 import { join, relative } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
-const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`)]);
+// Node builtins + `bun` (the Bun runtime's own built-in module, like `node:*`).
+const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun"]);
 
 // Bare import / dynamic-import / require / side-effect-import specifiers.
 const SPEC_RE = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s*)["']([^"']+)["']/g;

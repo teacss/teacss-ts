@@ -29,13 +29,13 @@ import teacss from "teacss/vite";          // ← 一个依赖搞定
 export default { plugins: [teacss()] };
 ```
 
-`teacss` · `teacss/vite` · `teacss/postcss` · `teacss/astro` · `teacss/rsbuild` · `teacss/preset-standard` · `teacss/preset-icons`。
+`teacss` · `teacss/vite` · `teacss/postcss` · `teacss/astro` · `teacss/rsbuild` · `teacss/bun` · `teacss/preset-standard` · `teacss/preset-icons`。
 
 也可以按需单独装。各包按职责分组,API 见各自 README:
 
 - **`packages-engine/*`**(机制)—— `core`、`runtime`、`config`、`autocomplete`。
 - **`packages-presets/*`**(词汇)—— `preset-standard`、`preset-icons`、`rule-helpers`。
-- **`packages-integrations/*`**(工具链)—— `teacss`(元包)、`cli`、`postcss`、`vite`、`rsbuild`、`astro`、`directives`、`language-service`、`language-server`、`vscode`、`inspector`。
+- **`packages-integrations/*`**(工具链)—— `teacss`(元包)、`cli`、`postcss`、`vite`、`rsbuild`、`astro`、`bun`、`directives`、`language-service`、`language-server`、`vscode`、`inspector`。
 
 ## 命令
 
