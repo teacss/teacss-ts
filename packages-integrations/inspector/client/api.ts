@@ -14,6 +14,9 @@ export const fetchOverview = () => get<OverviewInfo>("/overview");
 export const fetchModule = (id: string) => get<ModuleInfo>(`/module?id=${encodeURIComponent(id)}`);
 export const fetchRepl = (token: string, safelist: boolean) => get<ReplResult>(`/repl?token=${encodeURIComponent(token)}&safelist=${safelist}`);
 
+/** UTF-8 byte length of a string (so sizes match the server's gzip byte count). */
+export const byteLength = (s: string): number => new TextEncoder().encode(s).length;
+
 /** Human-readable byte size. */
 export function prettyBytes(n: number): string {
   if (n < 1024) return `${n} B`;

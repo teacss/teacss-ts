@@ -5,7 +5,7 @@ import type { MatchedToken } from "../../src/types";
 export function MatchedTable({ rows, showModules = false }: { rows: MatchedToken[]; showModules?: boolean }) {
   const [filter, setFilter] = useState("");
   const needle = filter.trim().toLowerCase();
-  const visible = needle ? rows.filter((r) => r.token.toLowerCase().includes(needle) || r.category.includes(needle)) : rows;
+  const visible = needle ? rows.filter((r) => r.token.toLowerCase().includes(needle) || r.category.toLowerCase().includes(needle)) : rows;
 
   if (!rows.length) return <p className="muted">No utilities matched.</p>;
 
@@ -40,7 +40,7 @@ export function MatchedTable({ rows, showModules = false }: { rows: MatchedToken
                   {r.modules.length ? (
                     r.modules.map((m) => (
                       <a key={m} href={`#/module?id=${encodeURIComponent(m)}`} className="modlink">
-                        {shorten(m)}
+                        {tailPath(m)}
                       </a>
                     ))
                   ) : (
@@ -56,7 +56,7 @@ export function MatchedTable({ rows, showModules = false }: { rows: MatchedToken
   );
 }
 
-function shorten(id: string): string {
+function tailPath(id: string): string {
   const parts = id.split(/[\\/]/);
   return parts.slice(-2).join("/");
 }

@@ -64,7 +64,7 @@ export function App() {
                 {project.data.modules.map((m) => (
                   <li key={m}>
                     <a href={`#/module?id=${encodeURIComponent(m)}`} className={route.params.get("id") === m ? "active" : ""} title={m}>
-                      {shorten(m, project.data!.root)}
+                      {shortenUnderRoot(m, project.data!.root)}
                     </a>
                   </li>
                 ))}
@@ -87,7 +87,7 @@ function NavLink({ href, current, match, children }: { href: string; current: st
   );
 }
 
-function shorten(id: string, root: string): string {
+function shortenUnderRoot(id: string, root: string): string {
   const rel = id.startsWith(root) ? id.slice(root.length).replace(/^[\\/]/, "") : id;
   return rel.length > 38 ? `…${rel.slice(-37)}` : rel;
 }
