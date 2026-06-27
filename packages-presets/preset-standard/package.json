@@ -2,7 +2,7 @@
   "name": "@teacss/preset-standard",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Standard preset for TeaCSS.",
+  "description": "The standard utility vocabulary for TeaCSS — spacing, sizing, color, layout, typography, and more.",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",

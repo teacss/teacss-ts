@@ -21,8 +21,8 @@ The package ships a standalone server binary that speaks LSP over stdio:
 teacss-language-server --stdio
 ```
 
-Point your editor's LSP client at it for files in a workspace that has a
-`teacss.config.ts`. Framework config files
+Point your editor's LSP client at it for files in a workspace that has a TeaCSS
+CSS entry (`index.css` with `@preset` / `@custom` …). Framework config files
 (`vite`, `svelte`, `astro`, …) are also discovered.
 
 ## Capabilities

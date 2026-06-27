@@ -14,9 +14,9 @@ Features:
   (property, value, `:` separator, `!` important, `@conditions`) via LSP semantic
   tokens.
 
-The project needs a `teacss.config` file (`.ts`, `.js`, or `.mjs`) — an empty
-`export default {}` is enough to activate the standard preset vocabulary. The
-TeaCSS engine itself is bundled, so nothing needs to be installed in the project.
+The project needs a TeaCSS **CSS entry** (`index.css` with `@preset
+"@teacss/preset-standard";`) to activate the vocabulary. The TeaCSS engine itself
+is bundled, so nothing needs to be installed in the project.
 
 ## Architecture
 

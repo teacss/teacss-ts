@@ -2,7 +2,7 @@
   "name": "@teacss/config",
   "version": "0.1.0",
   "license": "MIT",
-  "description": "Config helpers for TeaCSS.",
+  "description": "TeaCSS config loader — discovers the CSS entry and resolves its directives into a config (no teacss.config file).",
   "author": "Billgo <hi@billgo.me>",
   "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
