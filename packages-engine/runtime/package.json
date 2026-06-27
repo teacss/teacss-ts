@@ -1,37 +1,39 @@
 {
   "name": "@teacss/runtime",
   "version": "0.1.0",
-  "publishConfig": { "access": "public" },
-  "license": "MIT",
   "description": "Build-pipeline runtime for TeaCSS (context, content extraction, transformers, layers).",
-  "author": "Billgo <hi@billgo.me>",
-  "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
   "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md"
   ],
-  "sideEffects": false,
-  "exports": {
-    ".": "./dist/index.js",
-    "./package.json": "./package.json"
-  },
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
-    "test": "bun test",
-    "dev": "tsdown --watch"
+    "dev": "tsdown --watch",
+    "test": "bun test"
   },
   "dependencies": {
-    "@teacss/core": "workspace:*",
-    "@teacss/config": "workspace:*",
     "@jridgewell/remapping": "catalog:",
+    "@teacss/config": "workspace:*",
+    "@teacss/core": "workspace:*",
     "magic-string": "catalog:",
     "unplugin-utils": "catalog:"
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

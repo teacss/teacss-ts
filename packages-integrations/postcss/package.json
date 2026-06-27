@@ -1,38 +1,37 @@
 {
   "name": "@teacss/postcss",
   "version": "0.1.0",
-  "publishConfig": { "access": "public" },
-  "license": "MIT",
   "description": "PostCSS plugin for TeaCSS — generate utilities within a PostCSS pipeline.",
-  "author": "Billgo <hi@billgo.me>",
-  "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist",
-    "README.md"
-  ],
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
   "sideEffects": false,
+  "type": "module",
   "exports": {
     ".": "./dist/index.js",
     "./esm": "./dist/esm.mjs",
     "./package.json": "./package.json"
   },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
-    "test": "bun test",
-    "dev": "tsdown --watch"
+    "dev": "tsdown --watch",
+    "test": "bun test"
   },
   "dependencies": {
-    "@teacss/core": "workspace:*",
     "@teacss/config": "workspace:*",
+    "@teacss/core": "workspace:*",
+    "@teacss/rule-helpers": "workspace:*",
     "@teacss/runtime": "workspace:*",
     "css-tree": "catalog:",
     "postcss": "catalog:",
-    "tinyglobby": "catalog:",
-    "@teacss/rule-helpers": "workspace:*"
+    "tinyglobby": "catalog:"
   },
   "devDependencies": {
     "@teacss/directives": "workspace:*",
@@ -45,5 +44,8 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

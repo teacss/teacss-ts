@@ -1,20 +1,14 @@
 {
   "name": "@teacss/preset-icons",
   "version": "0.1.0",
-  "publishConfig": { "access": "public" },
-  "license": "MIT",
   "description": "Pure-CSS Iconify icon utilities for TeaCSS — one class per icon, no runtime.",
-  "author": "Billgo <hi@billgo.me>",
-  "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
-  "type": "module",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist",
-    "README.md"
-  ],
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
   "sideEffects": false,
+  "type": "module",
   "exports": {
     ".": {
       "browser": "./dist/browser.js",
@@ -24,10 +18,15 @@
     "./core": "./dist/core.js",
     "./package.json": "./package.json"
   },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
   "scripts": {
     "build": "bunx rimraf dist && bunx tsdown --config tsdown.config.mts",
-    "test": "bun test",
-    "dev": "tsdown --config-loader unrun --watch"
+    "dev": "tsdown --config-loader unrun --watch",
+    "test": "bun test"
   },
   "dependencies": {
     "@iconify/types": "catalog:",
@@ -37,5 +36,8 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

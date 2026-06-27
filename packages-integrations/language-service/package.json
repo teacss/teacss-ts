@@ -1,37 +1,36 @@
 {
   "name": "@teacss/language-service",
   "version": "0.1.0",
-  "publishConfig": { "access": "public" },
-  "license": "MIT",
   "description": "Framework-agnostic editor intelligence for TeaCSS (completion, hover, color, token highlighting).",
-  "author": "Billgo <hi@billgo.me>",
-  "funding": "https://github.com/sponsors/billgo",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
+  "funding": "https://github.com/sponsors/billgo",
+  "license": "MIT",
+  "author": "Billgo <hi@billgo.me>",
+  "sideEffects": false,
   "type": "module",
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
+  },
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
     "README.md"
   ],
-  "sideEffects": false,
-  "exports": {
-    ".": "./dist/index.js",
-    "./package.json": "./package.json"
-  },
   "scripts": {
     "build": "bunx rimraf dist && NODE_OPTIONS=--max-old-space-size=8192 bunx tsdown --config tsdown.config.mts",
-    "test": "bun test",
-    "dev": "tsdown --watch"
+    "dev": "tsdown --watch",
+    "test": "bun test"
   },
   "dependencies": {
+    "@colordx/core": "catalog:",
     "@teacss/config": "workspace:*",
     "@teacss/runtime": "workspace:*",
-    "@colordx/core": "catalog:",
+    "magic-string": "catalog:",
     "prettier": "catalog:",
     "vscode-languageserver-textdocument": "catalog:",
-    "vscode-languageserver-types": "catalog:",
-    "magic-string": "catalog:"
+    "vscode-languageserver-types": "catalog:"
   },
   "devDependencies": {
     "@teacss/autocomplete": "workspace:*",
@@ -40,6 +39,9 @@
   },
   "engines": {
     "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "inlinedDependencies": {
     "fzf": "0.5.2",
