@@ -1,11 +1,11 @@
 # Baseline results
 
-_Captured 2026-06-27 · Apple M2 Max (12 cores) · bun 1.3.14 / node v26.3.0 / darwin arm64 · tailwindcss 4.3.1 · lightningcss 1.32.0_
+_Captured 2026-06-27 · Apple M2 Max (12 cores) · bun 1.3.14 / node v26.3.0 / darwin arm64 · tailwindcss 4.3.1 · lightningcss 1.32.0 · after the generation-hot-path optimizations (#698 sync fast-path · #699 prefix bucketing · #702 GC round 1)_
 
 Three corpora: SIMPLE (common utilities), EXTREME (deep variant stacks, complex arbitrary values, uncommon variants), and HEAVY (SIMPLE + thousands of arbitrary values × depth-≤6 variant stacks, ≈107k utilities, swept to 100k). Methodology + interpretation: see [README.md](README.md). Absolute ms are machine-specific — the ratio is the portable signal. HEAVY uses median-2, so its large-N rows carry run-to-run noise (±~10%); the trend is stable across runs.
 
 ```
-setup-only (one-time config/theme parse): TeaCSS 0.7ms · Tailwind 1.3ms
+setup-only (one-time config/theme parse): TeaCSS 0.7ms · Tailwind 1.4ms
 (generation ≈ cold-total − setup. ratio <1 = TeaCSS smaller/faster.)
 
 ══ SIMPLE — common utilities ══
@@ -13,8 +13,8 @@ corpus 1074 pairs → 1062 emit on BOTH (dropped 12)
 
   perf (cold: fresh engine + generate N, median 7)
     N       TeaCSS     Tailwind   ratio
-    200     3.5ms      2.7ms      1.31x
-    1062    8.4ms      9.1ms      0.92x
+    200     3.6ms      2.4ms      1.47x
+    1062    8.4ms      9.4ms      0.89x
 
   size (1062 utils, utilities-only, lightningcss-minified)
               raw       min       gzip
@@ -27,8 +27,8 @@ corpus 298 pairs → 257 emit on BOTH (dropped 41)
 
   perf (cold: fresh engine + generate N, median 7)
     N       TeaCSS     Tailwind   ratio
-    200     4.5ms      3.2ms      1.40x
-    257     5.0ms      3.6ms      1.41x
+    200     4.3ms      3.3ms      1.30x
+    257     4.2ms      3.5ms      1.20x
 
   size (257 utils, utilities-only, lightningcss-minified)
               raw       min       gzip
@@ -41,12 +41,12 @@ corpus 107400 pairs → 107160 emit on BOTH (dropped 240)
 
   perf (cold: fresh engine + generate N, median 2)
     N       TeaCSS     Tailwind   ratio
-    200     3.6ms      4.1ms      0.87x
-    2000    16.9ms     23.4ms     0.72x
-    20000   184.1ms    213.0ms    0.86x
-    50000   475.5ms    395.7ms    1.20x
-    100000  1007.1ms   803.4ms    1.25x
-    107160  1051.2ms   805.9ms    1.30x
+    200     3.9ms      4.9ms      0.80x
+    2000    18.2ms     19.3ms     0.94x
+    20000   192.1ms    216.1ms    0.89x
+    50000   504.8ms    409.2ms    1.23x
+    100000  1025.0ms   780.1ms    1.31x
+    107160  1036.5ms   767.1ms    1.35x
 
   size (107160 utils, utilities-only, lightningcss-minified)
               raw       min       gzip
@@ -57,8 +57,8 @@ corpus 107400 pairs → 107160 emit on BOTH (dropped 240)
 
 ## What the 100k sweep shows
 
-- **A clear crossover.** TeaCSS is **faster up to ~20k** utilities (0.72–0.92×) — the realistic range for almost any project. **Tailwind pulls ahead beyond ~40k** (1.2–1.3× at 50k–100k). At 100k it's ~1.0s vs ~0.8s.
-- **Why.** TeaCSS generation scales ~linearly (~10µs/util); Tailwind scales *sub*-linearly at extreme N (20k→100k: 5× tokens for ~3.8× time vs TeaCSS's ~5.5×), so its per-util cost keeps dropping. The remaining gap is the per-token GC pressure documented in [`docs/specs/v00.45-perf-sync-fast-path.md`](../docs/specs/v00.45-perf-sync-fast-path.md) — felt only at the very top end.
+- **A clear crossover.** TeaCSS is **faster up to ~20k** utilities (0.80–0.94×) — the realistic range for almost any project. **Tailwind pulls ahead beyond ~40k** (1.2–1.35× at 50k–100k). At 100k it's ~1.0s vs ~0.8s.
+- **Why.** TeaCSS generation scales ~linearly (~10µs/util); Tailwind scales *sub*-linearly at extreme N (20k→100k: 5× tokens for ~3.6× time vs TeaCSS's ~5.3×), so its per-util cost keeps dropping. The remaining gap is the per-token GC ceiling (proposal §五 / spec v00.47) — felt only at the very top end. The #702 GC trim is ~3–4% in a controlled profile, below the median-2 wall-clock noise at 100k, so it doesn't visibly move this table.
 - **Output stays far smaller at every scale.** At 100k utilities TeaCSS is **0.44× minified / 0.57× gzipped** (5.3MB vs 11.9MB min) — the composable `--T-*` variables carry no per-utility `@property` boilerplate.
 
 Net: for real-world utility counts TeaCSS is at parity-or-faster *and* roughly half the bytes; the speed gap only appears at the 50k–100k extreme, where it's a known per-token-GC ceiling rather than an algorithmic cliff.
