@@ -9,6 +9,7 @@ export * from "./group";
 export * from "./hash";
 export * from "./literal";
 export * from "./markers";
+export * from "./merge";
 export * from "./token";
 export * from "./types";
 export * from "./utils";

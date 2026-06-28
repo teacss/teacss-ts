@@ -25,6 +25,14 @@ describe("pre-bound cn (preset-standard/merge)", () => {
   });
 });
 
+describe("generator.merge (bound to resolved conflicts)", () => {
+  it("merges using the preset's conflicts", async () => {
+    const tea = await createGenerator({ presets: [presetStandard()] });
+    expect(tea.merge("p:4", "px:8")).toBe("p:4 px:8");
+    expect(tea.merge("flex", "hidden")).toBe("hidden");
+  });
+});
+
 describe("conformance — rules emit the CSS the table claims", () => {
   // For representative prefixes, the rule's output property must match the
   // table's footprint. If a rule drifts, this fails (replaces probe-derivation).

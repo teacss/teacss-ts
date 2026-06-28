@@ -1,4 +1,4 @@
-import type { ConflictMeta } from "@teacss/automerge";
+import type { ConflictMeta } from "@teacss/core";
 
 /**
  * This preset's class-conflict metadata for the built-in merger (`createMerge` /
