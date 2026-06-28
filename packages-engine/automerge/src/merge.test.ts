@@ -155,4 +155,17 @@ describe("cache", () => {
     expect(cached(input)).toBe(uncached(input));
     expect(cached(input)).toBe(cached(input));
   });
+
+  it("tagged-template call-site cache: same site + dyn values is stable & correct", () => {
+    const m = createMerger({ conflicts });
+    const noCache = createMerger({ conflicts, cache: false });
+    // simulate a re-rendered call-site: same `strings` reference reused
+    const render = (x: string | false) => m`p:4 ${x} flex`;
+    const renderRaw = (x: string | false) => noCache`p:4 ${x} flex`;
+    expect(render("p:8")).toBe("p:8 flex");
+    expect(render("p:8")).toBe("p:8 flex"); // 2nd hit
+    expect(render("p:8")).toBe(renderRaw("p:8")); // matches uncached
+    expect(render(false)).toBe("p:4 flex"); // different dyn value, same site
+    expect(render(false)).toBe(renderRaw(false));
+  });
 });
