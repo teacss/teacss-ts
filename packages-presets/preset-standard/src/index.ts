@@ -1,5 +1,6 @@
 import type { Preset, UserConfig } from "@teacss/core";
 import { definePreset } from "@teacss/core";
+import { conflicts } from "./conflicts";
 import { postprocessors } from "./postprocessors";
 import { preflights } from "./preflights";
 import { rules } from "./rules";
@@ -10,6 +11,7 @@ import transformerCompileClass from "./transformers/compile-class";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 
+export { conflicts } from "./conflicts";
 export type { CompileClassOptions } from "./transformers/compile-class";
 export { default as transformerCompileClass } from "./transformers/compile-class";
 export type { CustomRule, CustomShortcut, Theme } from "./types";
@@ -26,6 +28,7 @@ export const presetStandard = definePreset<object, PresetStandardOptions>((optio
   const preset: Preset<object> = {
     name: "@teacss/preset-standard",
     rules,
+    conflicts,
     shortcuts,
     theme,
     variants: variants(options),

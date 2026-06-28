@@ -1,4 +1,6 @@
 import { version } from "../package.json";
+import type { Cn } from "./cn";
+import { createCn } from "./cn";
 import { resolveConfig } from "./config";
 import { LAYER_DEFAULT, LAYER_PREFLIGHTS } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
@@ -108,6 +110,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       this._dynamicIndex = { config: this.config, ...buildDynamicIndex(this.config.rulesDynamic) };
     }
     return this._dynamicIndex;
+  }
+
+  /** Built-in class merger bound to this generator's resolved `conflicts`. */
+  private _cn?: { config: ResolvedConfig<Theme>; cn: Cn };
+  get cn(): Cn {
+    if (this._cn?.config !== this.config) {
+      this._cn = { config: this.config, cn: createCn({ conflicts: this.config.conflicts }) };
+    }
+    return this._cn.cn;
   }
 
   protected constructor(

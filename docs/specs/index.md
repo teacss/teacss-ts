@@ -17,7 +17,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 未落地契约(实现并验证通过后关闭:把现状并入提案、删除契约文档,git 历史保留原文):
 
-- **v00.48** — [内建类名解析 `cn`](v00.48-class-resolution.md):拆分拼接(clsx 风格)+ 语义合并(同前缀/条件后覆盖前);冲突分组由工具元数据导出(双射 → 前缀即冲突组,免维护冲突表),裸关键字/重叠组用小表补;**非对称精确**重叠为默认;LRU 缓存、插件钩子。参考 cnfast。**v1 已落地核心(`@teacss/cn`)**;tagged-template 调用点缓存、`resolve` 钩子、自动导出 `conflicts`、`bench/` 待补。`priority: P2`。
+- **v00.48** — [内建类名解析 `cn`](v00.48-class-resolution.md):拆分拼接(clsx 风格)+ 语义合并(同前缀/条件后覆盖前);**通用算法在 core**(`createCn`/`generator.cn`),**冲突规则在 preset**(`conflicts` 配置位)。双射 → 前缀即冲突组,免维护冲突表;裸关键字/重叠组用 preset 小表补;**非对称精确**重叠为默认;LRU 缓存、插件钩子。参考 cnfast。**v1 已落地核心**;tagged-template 调用点缓存、`resolve` 钩子、自动导出 `conflicts`、`bench/` 待补。`priority: P2`。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
