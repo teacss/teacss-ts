@@ -1,6 +1,7 @@
 {
   "name": "@teacss/biome",
   "version": "0.1.0",
+  "private": true,
   "description": "Sort TeaCSS class names into stylesheet order — a class sorter to run alongside Biome.",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
@@ -31,8 +32,5 @@
   },
   "engines": {
     "node": ">=22.12.0"
-  },
-  "publishConfig": {
-    "access": "public"
   }
 }
