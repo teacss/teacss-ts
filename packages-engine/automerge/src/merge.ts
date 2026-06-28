@@ -38,12 +38,21 @@ export interface MergerTokenView {
   important: boolean;
 }
 
+/** Verdict for a conflicting pair: drop the earlier / later token, keep both, or defer. */
+export type ResolveVerdict = "earlier" | "later" | "none";
+
 export interface MergerPlugin {
   name: string;
   /** Rewrite / filter the token list after `{}` expansion + split. */
   tokens?: (tokens: string[]) => string[];
   /** Override a token's conflict atom(s); return null to fall through to defaults. */
   group?: (token: MergerTokenView) => string | string[] | null;
+  /**
+   * Custom verdict for one conflicting pair (same condition set, footprints
+   * intersect). `earlier`/`later` drops that side; `none` keeps both; `null`
+   * falls through to the default (§5.2/§5.4). Pairwise comparator — see §14.3.
+   */
+  resolve?: (earlier: MergerTokenView, later: MergerTokenView, ctx: { covers: boolean; defaultDrop: ResolveVerdict }) => ResolveVerdict | null;
 }
 
 export interface MergerOptions {
@@ -95,6 +104,7 @@ interface Ranked {
   condKey: string;
   important: boolean;
   props: Set<string>;
+  view: MergerTokenView;
 }
 
 function view(raw: string): MergerTokenView {
@@ -125,10 +135,27 @@ function covers(a: Set<string>, b: Set<string>, overlap: OverlapMode): boolean {
   return true;
 }
 
-function overrides(tj: Ranked, ti: Ranked, j: number, i: number, overlap: OverlapMode): boolean {
-  if (!covers(tj.props, ti.props, overlap)) return false;
-  if (tj.important !== ti.important) return tj.important; // important wins regardless of order
-  return j > i; // same importance → later wins
+function intersects(a: Set<string>, b: Set<string>): boolean {
+  for (const x of b) if (a.has(x)) return true;
+  return false;
+}
+
+/** Does `x` override `y`? (covers y's footprint, and wins the cascade.) */
+function overridesPair(x: Ranked, y: Ranked, overlap: OverlapMode): boolean {
+  if (!covers(x.props, y.props, overlap)) return false;
+  if (x.important !== y.important) return x.important; // important wins regardless of order
+  return x.i > y.i; // same importance → later wins
+}
+
+/** Verdict for an ordered (earlier `p`, later `q`) conflicting pair, with plugin override. */
+function decide(p: Ranked, q: Ranked, overlap: OverlapMode, plugins: MergerPlugin[]): ResolveVerdict {
+  const def: ResolveVerdict = overridesPair(q, p, overlap) ? "earlier" : overridesPair(p, q, overlap) ? "later" : "none";
+  for (const plugin of plugins) {
+    if (!plugin.resolve) continue;
+    const r = plugin.resolve(p.view, q.view, { covers: covers(q.props, p.props, overlap), defaultDrop: def });
+    if (r != null) return r;
+  }
+  return def;
 }
 
 function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: MergerPlugin[]): string[] {
@@ -145,20 +172,20 @@ function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, over
       condKey: t.conditions.length ? [...t.conditions].sort().join(" ") : "",
       important: t.important,
       props: propsOf(t, conflicts, plugins),
+      view: t,
     };
   });
 
   const dropped = new Set<number>();
   for (let a = 0; a < ranked.length; a++) {
-    const ti = ranked[a];
-    for (let b = 0; b < ranked.length; b++) {
-      if (a === b) continue;
-      const tj = ranked[b];
-      if (tj.condKey !== ti.condKey) continue;
-      if (overrides(tj, ti, b, a, overlap)) {
-        dropped.add(a);
-        break;
-      }
+    const p = ranked[a];
+    for (let b = a + 1; b < ranked.length; b++) {
+      const q = ranked[b];
+      if (p.condKey !== q.condKey) continue;
+      if (!intersects(p.props, q.props)) continue; // disjoint → no conflict, plugins not consulted
+      const verdict = decide(p, q, overlap, plugins);
+      if (verdict === "earlier") dropped.add(p.i);
+      else if (verdict === "later") dropped.add(q.i);
     }
   }
 

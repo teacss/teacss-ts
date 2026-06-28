@@ -109,6 +109,44 @@ describe("plugins", () => {
   });
 });
 
+describe("resolve hook (pairwise)", () => {
+  it("'none' keeps both (union instead of override)", () => {
+    const m = createMerger({ conflicts, plugins: [{ name: "keep", resolve: () => "none" }] });
+    expect(m("p:4", "p:8")).toBe("p:4 p:8");
+  });
+  it("'important does not win' — override the cascade", () => {
+    const m = createMerger({
+      conflicts,
+      plugins: [{ name: "no-imp", resolve: (_e, _l, ctx) => (ctx.defaultDrop === "none" ? null : ctx.covers ? "earlier" : null) }],
+    });
+    // default would keep p:4! (important); plugin makes later cover → drop earlier
+    expect(m("p:4!", "p:8")).toBe("p:8");
+  });
+  it("ctx.covers / defaultDrop are passed; null defers to default", () => {
+    const seen: { covers: boolean; defaultDrop: string }[] = [];
+    const m = createMerger({
+      conflicts,
+      plugins: [
+        {
+          name: "spy",
+          resolve: (_e, _l, ctx) => {
+            seen.push({ ...ctx });
+            return null;
+          },
+        },
+      ],
+    });
+    expect(m("p:4", "p:8")).toBe("p:8"); // null → default
+    expect(seen).toEqual([{ covers: true, defaultDrop: "earlier" }]);
+  });
+  it("only called for intersecting pairs (disjoint never consulted)", () => {
+    let calls = 0;
+    const m = createMerger({ conflicts, plugins: [{ name: "count", resolve: () => (calls++, null) }] });
+    expect(m("px:4", "py:8")).toBe("px:4 py:8"); // disjoint axes
+    expect(calls).toBe(0);
+  });
+});
+
 describe("cache", () => {
   it("cached and uncached agree; repeats are stable", () => {
     const cached = createMerger({ conflicts });
