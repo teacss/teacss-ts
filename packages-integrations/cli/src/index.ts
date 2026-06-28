@@ -51,7 +51,7 @@ async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): 
   return resolvedOptions;
 }
 
-async function initializeConfig(options: CliOptions) {
+export async function initializeConfig(options: CliOptions) {
   const { cwd = process.cwd(), config: configPath, preset } = options;
   // Always register the directives transformer so `@apply` (+ `@screen`/`theme()`/
   // `icon()`) is inlined in `.css` — not only the no-config fallback path.

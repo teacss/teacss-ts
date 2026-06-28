@@ -1,6 +1,6 @@
 import { afterEach, expect, it } from "bun:test";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,6 +23,31 @@ maybe("`teacss --help` prints usage and exits 0", () => {
   const res = spawnSync("node", [bin, "--help"], { encoding: "utf8" });
   expect(res.status).toBe(0);
   expect(res.stdout).toContain("Usage:");
+});
+
+maybe("`teacss sort --write` reorders class names into stylesheet order", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  const file = join(dir, "index.html");
+  writeFileSync(file, '<div class="flex p:4 m:2"></div>\n');
+
+  const res = spawnSync("node", [bin, "sort", "index.html", "--write", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toBe(0);
+  expect(readFileSync(file, "utf8")).toBe('<div class="p:4 m:2 flex"></div>\n');
+});
+
+maybe("`teacss sort` (check mode) exits non-zero when a file would change", () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
+  dirs.push(dir);
+  const file = join(dir, "index.html");
+  writeFileSync(file, '<div class="flex p:4"></div>\n');
+
+  const res = spawnSync("node", [bin, "sort", "index.html", "--preset", "standard"], { cwd: dir, encoding: "utf8" });
+
+  expect(res.status).toBe(1);
+  // check mode must not touch the file
+  expect(readFileSync(file, "utf8")).toBe('<div class="flex p:4"></div>\n');
 });
 
 maybe("`teacss <glob> --stdout --preset standard` generates CSS with no config", () => {

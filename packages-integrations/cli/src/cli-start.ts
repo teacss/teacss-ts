@@ -4,6 +4,7 @@ import { green } from "colorette";
 import { resolve } from "pathe";
 import { version } from "../package.json";
 import { build } from "./index";
+import { sort } from "./sort";
 import type { CliOptions } from "./types";
 
 export async function startCli(cwd = process.cwd(), argv = process.argv, options: CliOptions = {}) {
@@ -40,6 +41,15 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
       if (patterns) options.patterns = patterns;
 
       await build(options);
+    });
+
+  cli
+    .command("sort [...patterns]", "Sort TeaCSS class names in source files into stylesheet order")
+    .option("--write", "Rewrite files in place (default: check only, exits non-zero if any would change)", { default: false })
+    .option("-c, --config [file]", "Config file")
+    .option("--preset [default-preset]", `Use the ${green("standard")} preset as a fallback when the config supplies none.`, { default: "standard" })
+    .action(async (patterns: Array<string>, flags) => {
+      await sort({ cwd, ...flags, patterns });
     });
 
   cli.help();
