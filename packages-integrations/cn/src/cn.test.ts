@@ -1,0 +1,105 @@
+import { describe, expect, it } from "bun:test";
+import { cn as bareCn, createCn } from "./cn";
+import { standardConflicts } from "./standard-conflicts";
+
+const cn = createCn({ conflicts: standardConflicts }); // precise overlap is the default
+const cnSym = createCn({ conflicts: standardConflicts, overlap: "symmetric" });
+
+describe("clsx input", () => {
+  it("strings / arrays / objects / falsy / numbers", () => {
+    expect(cn("a", ["b", false && "x"], { c: true, d: false })).toBe("a b c");
+    expect(cn("a", null, undefined, 0, "", false, true)).toBe("a");
+    expect(cn(1, "b")).toBe("1 b");
+  });
+
+  it("tagged template interleaves expressions", () => {
+    const on = true;
+    const off = false;
+    expect(cn`p:4 ${on && "p:8"} flex`).toBe("p:8 flex");
+    expect(cn`p:4 ${off && "p:8"} flex`).toBe("p:4 flex");
+  });
+
+  it("empty / single", () => {
+    expect(cn()).toBe("");
+    expect(cn("")).toBe("");
+    expect(cn("flex")).toBe("flex");
+  });
+});
+
+describe("semantic merge — precise (default)", () => {
+  it("same prefix, later wins", () => expect(cn("p:4", "p:8")).toBe("p:8"));
+  it("clsx filter + merge keeps input order", () => expect(cn("p:4 flex", false, "p:8")).toBe("flex p:8"));
+  it("different conditions coexist", () => expect(cn("p:4@hover", "p:8")).toBe("p:4@hover p:8"));
+  it("same condition merges", () => expect(cn("p:4@hover", "p:8@hover")).toBe("p:8@hover"));
+  it("condition set is order-insensitive", () => expect(cn("p:4@hover@md", "p:8@md@hover")).toBe("p:8@md@hover"));
+  it("color prefix bijection", () => expect(cn("bg-color:red-500", "bg-color:blue-500")).toBe("bg-color:blue-500"));
+  it("object / array inputs merge", () => expect(cn(["bg-color:red-500", { "bg-color:blue-500": true }])).toBe("bg-color:blue-500"));
+  it("keywords map to display", () => expect(cn("flex", "hidden")).toBe("hidden"));
+  it("[] arbitrary value is not split", () => expect(cn("grid-cols:[repeat(3,1fr)]", "p:4")).toBe("grid-cols:[repeat(3,1fr)] p:4"));
+});
+
+describe("!important cascade", () => {
+  it("important beats non-important regardless of order", () => {
+    expect(cn("p:4!", "p:8")).toBe("p:4!");
+    expect(cn("p:4", "p:8!")).toBe("p:8!");
+  });
+  it("among important, later wins", () => expect(cn("p:4!", "p:8!")).toBe("p:8!"));
+});
+
+describe("overlap §5.4 — precise (asymmetric containment)", () => {
+  it("later narrower keeps earlier broader", () => expect(cn("p:4", "px:8")).toBe("p:4 px:8"));
+  it("later broader drops earlier narrower", () => {
+    expect(cn("px:8", "p:4")).toBe("p:4");
+    expect(cn("pt:4", "p:8")).toBe("p:8");
+  });
+  it("earlier broader survives a later narrower", () => expect(cn("p:8", "pt:4")).toBe("p:8 pt:4"));
+  it("disjoint axes coexist", () => expect(cn("px:4", "py:8")).toBe("px:4 py:8"));
+  it("padding and margin never cross", () => expect(cn("pl:4", "ml:8")).toBe("pl:4 ml:8"));
+  it("logical side normalizes to physical (ps ≈ pl)", () => expect(cn("pl:4", "ps:8")).toBe("ps:8"));
+  it("inset family", () => {
+    expect(cn("top:0", "inset:2")).toBe("inset:2");
+    expect(cn("inset:2", "top:0")).toBe("inset:2 top:0");
+  });
+});
+
+describe("overlap — symmetric (opt-in, lossy)", () => {
+  it("last in group wins, drops earlier", () => {
+    expect(cnSym("p:4", "px:8")).toBe("px:8");
+    expect(cnSym("px:4", "p:8")).toBe("p:8");
+  });
+});
+
+describe("{} grouping expands then merges", () => {
+  it("distributes the condition and merges atoms", () => {
+    expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
+  });
+});
+
+describe("zero-config cn (no conflict tables)", () => {
+  it("merges same prefix only; keywords/overlaps left alone", () => {
+    expect(bareCn("p:4", "p:8")).toBe("p:8");
+    expect(bareCn("flex", "hidden")).toBe("flex hidden");
+    expect(bareCn("p:4", "px:8")).toBe("p:4 px:8");
+  });
+});
+
+describe("plugins", () => {
+  it("tokens hook rewrites the list", () => {
+    const c = createCn({ plugins: [{ name: "strip", tokens: (t) => t.filter((x) => x !== "drop-me") }] });
+    expect(c("a drop-me b")).toBe("a b");
+  });
+  it("group hook overrides the conflict atom", () => {
+    const c = createCn({ plugins: [{ name: "data", group: (t) => (t.prefix.startsWith("data-") ? "data" : null) }] });
+    expect(c("data-a:1 data-b:2")).toBe("data-b:2");
+  });
+});
+
+describe("cache", () => {
+  it("cached and uncached agree; repeat hits are stable", () => {
+    const cached = createCn({ conflicts: standardConflicts });
+    const uncached = createCn({ conflicts: standardConflicts, cache: false });
+    const input = "p:4 p:8 flex hidden";
+    expect(cached(input)).toBe(uncached(input));
+    expect(cached(input)).toBe(cached(input));
+  });
+});
