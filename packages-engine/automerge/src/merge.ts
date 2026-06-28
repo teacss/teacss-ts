@@ -1,26 +1,36 @@
 /**
- * Built-in class merger — the generic half of class-name resolution.
+ * Class merger — the generic class-name resolution algorithm.
  *
- * Core owns this algorithm (clsx-style join + semantic conflict merge); presets
- * own the vocabulary via `ConflictMeta` (see config `conflicts`). It reuses
- * core's own `parseClassToken` / `expandGroups`, so there is no duplicated parse
- * logic. Spec: docs/specs/v00.48-class-resolution.md.
+ * Pure algorithm (clsx-style join + semantic conflict merge); the conflict table
+ * (`ConflictMeta`) is supplied by the caller / preset. Reuses @teacss/core's pure
+ * `parseClassToken` / `expandGroups` (no copies); no generator, no rule engine —
+ * so the runtime bundle is engine-free. Spec: docs/specs/v00.48-class-resolution.md.
  *
  * Merge rule: among tokens sharing a condition set, a token is dropped when a
  * later token "covers" its property footprint and wins the cascade (important
  * beats non-important regardless of order; otherwise the later token wins).
  * Overlap coverage defaults to asymmetric-precise (set containment, §5.4).
  */
-import { expandGroups } from "./group";
-import { parseClassToken } from "./token";
-import type { ConflictMeta } from "./types";
+import { expandGroups, parseClassToken } from "@teacss/core";
 
 export type ClassDict = Record<string, unknown>;
 export type ClassValue = string | number | bigint | null | undefined | boolean | ClassValue[] | ClassDict;
 
 export type OverlapMode = "precise" | "symmetric";
 
-export interface MergeTokenView {
+/**
+ * The conflict table a preset supplies. Tiny by design — the prefix↔property
+ * bijection groups every `property:value` token by its prefix for free, so only
+ * bare keywords and shorthand/longhand overlaps need entries here. O(1) lookup.
+ */
+export interface ConflictMeta {
+  /** Bare keyword → the property it sets (`flex` → `"display"`). */
+  keywords: Record<string, string>;
+  /** Prefix → canonical longhand set (logical/physical normalized to one axis). */
+  overlaps: Record<string, string[]>;
+}
+
+export interface MergerTokenView {
   raw: string;
   prefix: string;
   keyword: boolean;
@@ -28,25 +38,25 @@ export interface MergeTokenView {
   important: boolean;
 }
 
-export interface MergePlugin {
+export interface MergerPlugin {
   name: string;
   /** Rewrite / filter the token list after `{}` expansion + split. */
   tokens?: (tokens: string[]) => string[];
   /** Override a token's conflict atom(s); return null to fall through to defaults. */
-  group?: (token: MergeTokenView) => string | string[] | null;
+  group?: (token: MergerTokenView) => string | string[] | null;
 }
 
-export interface MergeOptions {
+export interface MergerOptions {
   /** Keyword + overlap tables (a preset's `conflicts`). Absent → same-prefix merge only. */
   conflicts?: ConflictMeta;
   /** Overlap coverage rule. Default `"precise"` (asymmetric containment). */
   overlap?: OverlapMode;
-  plugins?: MergePlugin[];
+  plugins?: MergerPlugin[];
   /** LRU bound for the input→output cache. Default 1500; `false` disables. */
   cache?: { max?: number } | false;
 }
 
-export interface Merge {
+export interface Merger {
   (strings: TemplateStringsArray, ...exprs: ClassValue[]): string;
   (...inputs: ClassValue[]): string;
 }
@@ -87,12 +97,12 @@ interface Ranked {
   props: Set<string>;
 }
 
-function view(raw: string): MergeTokenView {
+function view(raw: string): MergerTokenView {
   const t = parseClassToken(raw);
   return { raw, prefix: t.property ?? t.body, keyword: t.keyword, conditions: t.conditions, important: t.important };
 }
 
-function propsOf(t: MergeTokenView, conflicts: ConflictMeta | undefined, plugins: MergePlugin[]): Set<string> {
+function propsOf(t: MergerTokenView, conflicts: ConflictMeta | undefined, plugins: MergerPlugin[]): Set<string> {
   for (const plugin of plugins) {
     if (!plugin.group) continue;
     const g = plugin.group(t);
@@ -121,7 +131,7 @@ function overrides(tj: Ranked, ti: Ranked, j: number, i: number, overlap: Overla
   return j > i; // same importance → later wins
 }
 
-function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: MergePlugin[]): string[] {
+function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: MergerPlugin[]): string[] {
   let list = tokens;
   for (const plugin of plugins) {
     if (plugin.tokens) list = plugin.tokens(list);
@@ -161,8 +171,8 @@ function isTemplateStringsArray(x: unknown): x is TemplateStringsArray {
   return Array.isArray(x) && Object.hasOwn(x, "raw");
 }
 
-/** Build a `merge` bound to a conflict table / overlap mode / plugins / cache. */
-export function createMerge(options: MergeOptions = {}): Merge {
+/** Build a merger bound to a conflict table / overlap mode / plugins / cache. */
+export function createMerger(options: MergerOptions = {}): Merger {
   const { conflicts, plugins = [] } = options;
   const overlap = options.overlap ?? "precise";
   const max = options.cache === false ? 0 : (options.cache?.max ?? 1500);
@@ -186,7 +196,7 @@ export function createMerge(options: MergeOptions = {}): Merge {
     return out;
   }
 
-  function merge(...args: unknown[]): string {
+  function merger(...args: unknown[]): string {
     const first = args[0];
     if (isTemplateStringsArray(first)) {
       const exprs = args.slice(1) as ClassValue[];
@@ -200,8 +210,5 @@ export function createMerge(options: MergeOptions = {}): Merge {
     return run(toClassString(args as ClassValue[]));
   }
 
-  return merge as Merge;
+  return merger as Merger;
 }
-
-/** Zero-config class merge (structural only — no keyword/overlap tables). */
-export const merge = createMerge();

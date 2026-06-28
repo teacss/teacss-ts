@@ -11,6 +11,8 @@
   "type": "module",
   "exports": {
     ".": "./dist/index.js",
+    "./conflicts": "./dist/conflicts.js",
+    "./merge": "./dist/merge.js",
     "./package.json": "./package.json"
   },
   "types": "./dist/index.d.ts",
@@ -24,6 +26,7 @@
     "test": "bun test"
   },
   "dependencies": {
+    "@teacss/automerge": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/rule-helpers": "workspace:*"
   },
