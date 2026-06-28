@@ -12,7 +12,6 @@
     "projects": [
       "@teacss/astro",
       "@teacss/autocomplete",
-      "@teacss/biome",
       "@teacss/bun",
       "@teacss/cli",
       "@teacss/config",
