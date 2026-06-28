@@ -6,12 +6,14 @@ They intentionally import from `teacss/*` instead of internal `@teacss/*` packag
 ## Projects
 
 - [`react-vite`](./react-vite): React app using `pluginTeacss` from `teacss/vite`, `virtual:teacss.css`, `@apply`, and runtime `cn`.
+- [`react-rsbuild`](./react-rsbuild): React app using `pluginTeacss` from `teacss/rsbuild`, a normal CSS entry with `@teacss`, `@apply`, and runtime `cn`.
 - [`astro-basic`](./astro-basic): Astro site using `pluginTeacss` from `teacss/astro`, automatic stylesheet injection, and `@apply`.
 
 ## Run
 
 ```sh
 bun install
-bun run --filter @teacss/example-react-vite build
-bun run --filter @teacss/example-astro-basic build
+bun run --filter @example/react-vite build
+bun run --filter @example/react-rsbuild build
+bun run --filter @example/astro-basic build
 ```

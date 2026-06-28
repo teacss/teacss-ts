@@ -23,7 +23,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
-- **v00.48** — 内建类名合并 `cn`:clsx 拆分拼接 + 语义合并(同前缀/条件后覆盖前);双射 → 前缀即冲突组,免维护冲突表,裸关键字(可映射单个或多个 atom)/重叠用 preset 的 **O(1)** 小表补;**非对称精确**重叠默认;保留输入序;`resolve` 成对钩子、tagged-template 调用点缓存。机制在 `@teacss/core`(`createMerger` + `conflicts` 配置位 + `generator.merge`),词汇在 preset(`/conflicts` + 预绑定 `cn` 的 `/merge`);运行期打包零引擎。参考 cnfast。现状并入提案 §二。
+- **v00.48** — 内建类名合并 `cn`:clsx 拆分拼接 + 语义合并(同前缀/条件后覆盖前);双射 → 前缀即冲突组,免维护冲突表,裸关键字(可映射单个或多个 atom)/重叠用 preset 的 **O(1)** 小表补;**非对称精确**重叠默认;保留输入序;`resolve` 成对钩子、tagged-template 调用点缓存。机制在 `@teacss/core`(`createMerger` + `conflicts` 配置位 + `generator.merge`),词汇在 preset(内部 conflicts 小表 + 预绑定 `cn` 的 `/merge`);运行期打包零引擎。参考 cnfast。现状并入提案 §二。
 
 - **v00.45** — 生成热路径去异步税(sync fast-path):每词条 async-over-sync → ~22% GC;三处同步快路径后生成 CPU −23%、变体匹配自身 −67%,输出字节级不变。现状并入提案 §五。
 - **v00.46** — 动态规则 fallback 前缀分桶:索引枚举 `^前缀:` 笛卡尔积,fallback 50→11、生成 CPU 再 −11%,2304 token 同一 SHA。现状并入提案 §五。

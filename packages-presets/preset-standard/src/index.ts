@@ -11,7 +11,6 @@ import transformerCompileClass from "./transformers/compile-class";
 import type { PresetStandardOptions, Theme } from "./types";
 import { variants } from "./variants";
 
-export { conflicts } from "./conflicts";
 export type { CompileClassOptions } from "./transformers/compile-class";
 export { default as transformerCompileClass } from "./transformers/compile-class";
 export type { CustomRule, CustomShortcut, Theme } from "./types";

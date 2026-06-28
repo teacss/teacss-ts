@@ -1,4 +1,4 @@
-import { createMerger } from "@teacss/core";
+import { createMerger } from "@teacss/core/merge";
 import { conflicts } from "./conflicts";
 
 /**
@@ -8,7 +8,7 @@ import { conflicts } from "./conflicts";
  *   cn("p:4", props.class);   // props overrides p:4
  *
  * The name `cn` is the public callable (the shadcn convention LLMs reach for);
- * the subpath stays `/merge` (descriptive). Custom presets build their own:
- * `createMerger({ conflicts })` from `@teacss/core`.
+ * the subpath stays `/merge` (descriptive). Custom presets build their own
+ * runtime mergers with `createMerger({ conflicts })` from `@teacss/core/merge`.
  */
 export const cn = createMerger({ conflicts });

@@ -2,6 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "./core";
 import { cn } from "./index";
 import { presetIcons } from "./preset-icons";
+import * as standardPresetEntry from "./preset-standard";
 import { defineConfig, presetStandard } from "./preset-standard";
 import { pluginTeacss } from "./vite";
 
@@ -22,6 +23,7 @@ describe("teacss meta-package", () => {
     expect(typeof presetStandard).toBe("function");
     expect(typeof defineConfig).toBe("function");
     expect(presetStandard().name).toBe("@teacss/preset-standard");
+    expect("conflicts" in standardPresetEntry).toBe(false);
   });
 
   it("generates CSS end-to-end through the engine + preset", async () => {

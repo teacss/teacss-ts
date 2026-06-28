@@ -1,5 +1,4 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
-import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "./constants";
 
 /**
@@ -23,7 +22,7 @@ import * as constants from "./constants";
 type Overlaps = Record<string, string[]>;
 type Side = "top" | "right" | "bottom" | "left";
 
-const cssWideKeywords = new Set<string>(globalKeywords);
+const cssWideKeywords = new Set<string>(constants.globalKeywords);
 const allSides = ["top", "right", "bottom", "left"] as const;
 const horizontalSides = ["left", "right"] as const;
 const verticalSides = ["top", "bottom"] as const;

@@ -3,9 +3,8 @@ import { defineConfig } from "tsdown";
 export default defineConfig({
   entry: {
     index: "src/index.ts",
-    // Light subpaths for the runtime merger — pull only the conflict table /
-    // pre-bound `cn`, not the preset's rules/theme/transformers.
-    conflicts: "src/conflicts.ts",
+    // Light subpath for the runtime merger — pull only the internal conflict
+    // table / pre-bound `cn`, not the preset's rules/theme/transformers.
     merge: "src/merge.ts",
   },
   format: ["esm"],
