@@ -6,6 +6,7 @@ export default defineConfig({
   // at runtime, etc.
   entry: {
     index: "src/index.ts",
+    core: "src/core.ts",
     vite: "src/vite.ts",
     postcss: "src/postcss.ts",
     astro: "src/astro.ts",
@@ -17,7 +18,7 @@ export default defineConfig({
   format: ["esm"],
   platform: "node",
   deps: {
-    neverBundle: ["@teacss/core", "@teacss/preset-standard", "@teacss/preset-icons", "@teacss/vite", "@teacss/postcss", "@teacss/astro", "@teacss/rsbuild", "@teacss/bun"],
+    neverBundle: ["@teacss/core", "@teacss/preset-standard", "@teacss/preset-standard/merge", "@teacss/preset-icons", "@teacss/vite", "@teacss/postcss", "@teacss/astro", "@teacss/rsbuild", "@teacss/bun"],
   },
   sourcemap: false,
   treeshake: true,
