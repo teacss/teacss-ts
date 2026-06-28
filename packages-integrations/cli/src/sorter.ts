@@ -2,7 +2,7 @@ import { e, escapeRegExp, replaceAsync } from "@teacss/core";
 
 /**
  * The minimal generator shape the sorter needs — any `createGenerator()` result
- * satisfies it. Kept structural so this package leans only on @teacss/core's
+ * satisfies it. Kept structural so the sorter leans only on @teacss/core's
  * helpers, not on the generator's concrete type.
  */
 export type ClassOrderSource = {

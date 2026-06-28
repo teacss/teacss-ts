@@ -41,9 +41,6 @@
     "tinyglobby": "catalog:",
     "unplugin-utils": "catalog:"
   },
-  "devDependencies": {
-    "@teacss/biome": "workspace:*"
-  },
   "engines": {
     "node": ">=22.12.0"
   },
