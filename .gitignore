@@ -23,6 +23,7 @@ pids/
 # Build and coverage output
 build/
 dist/
+.astro/
 coverage/
 .nyc_output/
 storybook-static/

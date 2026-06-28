@@ -19,10 +19,10 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 
 ## Language Rules
 
-- Use colon syntax: `p:4`, `bg:red-500`, `m:-2`.
+- Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`.
 - A token shape is `(property:value | keyword)[!](@cond)*`.
 - Put negative values on the value side, such as `m:-4`.
-- Use `!` after the value for important output, such as `bg:red-500!`.
+- Use `!` after the value for important output, such as `bg-color:red-500!`.
 - Use `@!disabled` for condition negation.
 - Treat multiple `@cond` segments as AND conditions.
 - Treat grouping `{decl;decl}@cond` as local expansion that emits no CSS by itself.
@@ -68,3 +68,14 @@ For documentation-only changes, inspect affected links, file paths, command name
 - `docs/knowledge/`: reusable project knowledge.
 - `docs/memory/`: durable project decisions.
 - `skills/llms.md`: compact TeaCSS contract.
+
+## Project Conclusions
+
+- Treat `docs/proposals/v00-teacss.md`, `docs/knowledge/usage.md`, and `docs/knowledge/vocabulary.md` as the current authority for implemented syntax; package READMEs are useful entry points, but verify examples against the current docs and tests before copying old shorthand.
+- Prefer the public `teacss` meta package for app examples and user-facing setup: `teacss/vite`, `teacss/astro`, `teacss/postcss`, `teacss/rsbuild`, `teacss/bun`, `teacss/preset-standard`, and root `teacss` for `cn`.
+- App configuration lives in the CSS entry. Use explicit `@preset`, `@source`, optional `@custom` / `@recipe`, and `@teacss`; do not introduce `teacss.config.*` or app-local JS rules.
+- Vite apps import `virtual:teacss.css`; Astro uses `teacss/astro`, which registers the Vite plugin and injects the virtual stylesheet unless configured otherwise.
+- Preserve the pipeline boundary: parse -> condition resolution -> normalization -> rule matching -> generation -> tooling. Keep core vocabulary-free, preset vocabulary-rich, and integrations focused on scanning/transforming/build output.
+- Runtime `cn` is a class merger, not a sorter. It preserves input order, merges by semantic conflict footprints, and relies on preset-owned keyword/overlap metadata for bare keywords and shorthand/longhand overlaps.
+- Performance work is measurement-first and byte-stability-first. Static rules are the fastest path, anchored `^prefix:` dynamic rules enter prefix buckets, and fallback dynamic rules are the expensive last resort.
+- Storybook vocabulary pages are generated from real rules; when adding or moving preset rules, update the story vocabulary mapping and run `bun run gen:vocab` / `bun test stories/_vocab` when relevant.

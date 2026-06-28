@@ -1,0 +1,3 @@
+.astro-status {
+  @apply rounded:3x p:4;
+}

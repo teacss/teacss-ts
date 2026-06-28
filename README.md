@@ -54,6 +54,7 @@ export default { plugins: [pluginTeacss()] };
 - **设计总览** —— [docs/proposals/v00-teacss.md](./docs/proposals/v00-teacss.md)(语言与设计的对外文章)。
 - **从 Tailwind 迁移** —— [tailwind-to-teacss](./docs/knowledge/tailwind-to-teacss.md)。
 - **贡献 / AI 协作** —— [AGENTS.md](./AGENTS.md)。
+- **示例项目** —— [React + Vite](./examples/react-vite)、[Astro](./examples/astro-basic)。
 
 ## 状态
 

@@ -1,0 +1,28 @@
+---
+import "../styles/panel.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>TeaCSS Astro Example</title>
+  </head>
+  <body class="min-h:screen bg-color:slate-100 text-color:slate-950 font-family:sans">
+    <main class="grid min-h:screen place-items:center p:6">
+      <section class="astro-card max-w:2c">
+        <p class="text:sm font-weight:6x text-color:brand-500">Astro</p>
+        <h1 class="mt:2 text:3xl font-weight:8x">TeaCSS Astro integration</h1>
+        <p class="mt:3 line-height:relaxed text-color:slate-850">
+          This page uses <code>pluginTeacss</code> from <code>teacss/astro</code>. The integration registers the
+          Vite plugin and injects <code>virtual:teacss.css</code> for each page.
+        </p>
+
+        <div class="astro-status mt:5 bg-color:brand-500 text-color:white">
+          <p class="font-weight:7x">CSS entry demo</p>
+          <p class="mt:1">The page resolves its preset through <code>teacss/preset-standard</code>.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

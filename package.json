@@ -9,6 +9,7 @@
   "author": "Billgo <hi@billgo.me>",
   "type": "module",
   "workspaces": [
+    "examples/*",
     "packages-engine/*",
     "packages-presets/*",
     "packages-integrations/*"
