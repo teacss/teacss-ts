@@ -1,7 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
-import { sortClasses, sortClassesInSource } from "./index";
+import { sortClasses, sortClassesInSource } from "./sorter";
 
 const generator = await createGenerator({ presets: [presetStandard()] });
 

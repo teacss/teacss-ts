@@ -1,6 +1,5 @@
 import { promises as fs } from "node:fs";
 import process from "node:process";
-import { sortClassesInSource } from "@teacss/biome";
 import { cyan, dim, green, yellow } from "colorette";
 import { consola } from "consola";
 import { relative } from "pathe";
@@ -8,6 +7,7 @@ import { glob } from "tinyglobby";
 import { version } from "../package.json";
 import { PrettyError } from "./errors";
 import { initializeConfig } from "./index";
+import { sortClassesInSource } from "./sorter";
 import type { CliOptions } from "./types";
 
 export interface SortOptions extends CliOptions {
