@@ -40,17 +40,11 @@ describe("generateEntry (e2e)", () => {
     expect(matched).toBe(0); // no preset → `flex` resolves to nothing
   });
 
-  test("@recipe → named class compiled, emitted on-demand when used", async () => {
+  test("@recipe is no longer compiled into a named class", async () => {
     const entry = `@preset "${PRESET}";\n@recipe btn { @apply inline-flex p:4 rounded:2x; }\n@teacss;`;
-    const { layers } = await generateEntry(entry, { base: here, contents: [`<button class="btn">`] });
-    expect(layers).toContain(".btn"); // shortcut compiled to a same-named class
-    expect(layers).toContain("padding:"); // p:4 expanded inside it
-  });
-
-  test("@recipe not referenced in content → not emitted (on-demand)", async () => {
-    const entry = `@preset "${PRESET}";\n@recipe btn { @apply p:4; }\n@teacss;`;
-    const { layers } = await generateEntry(entry, { base: here, contents: ["flex"] });
+    const { layers, matched } = await generateEntry(entry, { base: here, contents: [`<button class="btn">`] });
     expect(layers).not.toContain(".btn");
+    expect(matched).toBe(0);
   });
 
   test("unknown @custom var → reported, not registered", async () => {

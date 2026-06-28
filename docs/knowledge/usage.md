@@ -61,7 +61,6 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 @preset "@teacss/preset-standard";       /* 选 preset(必须显式声明,无隐含默认) */
 @source "./src/**/*.{ts,tsx}";           /* 扫描内容(! 前缀排除) */
 @custom { --color-brand-500: #7c3aed; }  /* 主题,见下 */
-@recipe btn { @apply p:4 rounded:2x; }   /* 具名复用 → .btn{} */
 @teacss;                                  /* 占位符 → 生成的工具类 */
 ```
 
@@ -83,19 +82,9 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 
 模式覆盖发到模式选择器(`dark` / `light` → `.dark` / `.light`);OS 跟随用原生 `@media (prefers-color-scheme)`。token 编译成 `:root` 下带命名空间的 CSS 变量,随选择器自动切换。
 
-## 具名复用(@recipe)
-
-`@recipe name { @apply tokens }` 编译成同名 class,输出到 `shortcuts` 层,**按需生成**(`name` 出现在扫描内容里才发):
-
-```css
-@recipe btn { @apply inline-flex align-items:center p:4 rounded:2x; }
-```
-
-→ `.btn { … }`。动态(正则 + 函数)复用已删除。
-
 ## `@apply` —— 在任意 `.css` 里就地组合
 
-在**任意 `.css`** 文件的规则里写 `@apply <tokens>;`,这些 token 解析出的声明被**就地内联**进该规则(区别于 `@recipe` —— 那是编译成一个具名 class):
+在**任意 `.css`** 文件的规则里写 `@apply <tokens>;`,这些 token 解析出的声明被**就地内联**进该规则。具名 class 复用直接写普通 CSS 规则:
 
 ```css
 .btn {

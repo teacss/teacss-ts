@@ -4,7 +4,4 @@
   --color-brand-500: #0f766e;
   --color-brand-850: #134e4a;
 }
-@recipe demo-shell {
-  @apply min-h:screen bg-color:slate-100 text-color:slate-950 font-family:sans;
-}
 @teacss;

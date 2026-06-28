@@ -1,3 +1,7 @@
+.rsbuild-shell {
+  @apply min-h:screen bg-color:slate-100 text-color:slate-950 font-family:sans;
+}
+
 .rsbuild-card {
   @apply rounded:4x border border-color:slate-500 bg-color:white p:6 box-shadow:2x;
 }

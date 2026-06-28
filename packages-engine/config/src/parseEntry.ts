@@ -18,13 +18,6 @@ export interface EntryCustomBlock {
   declarations: EntryCustomDecl[];
 }
 
-export interface EntryRecipe {
-  /** Class name from the prelude (`@recipe btn` → `btn`), compiled to `.btn`. */
-  name: string;
-  /** The `@apply` tokens inside the block, space-joined (`@apply p:4 bg:red` → `p:4 bg:red`). */
-  tokens: string;
-}
-
 export interface EntryConfig {
   /** `@preset "<spec>"` specifiers, in source order. */
   presets: string[];
@@ -32,21 +25,17 @@ export interface EntryConfig {
   sources: EntrySource[];
   /** `@custom {}` / `@custom <mode> {}` blocks, in source order. */
   custom: EntryCustomBlock[];
-  /** `@recipe <name> { @apply … }` named-reuse blocks, in source order. */
-  recipes: EntryRecipe[];
   /** Whether a `@teacss;` placeholder is present. */
   hasTeacss: boolean;
 }
 
 const PRESET_RE = /@preset\s+(['"])([^'"]*)\1/g;
 const SOURCE_RE = /@source\s+(['"])([^'"]*)\1/g;
-// `(?![\w-])` so `@custom`/`@recipe` don't match `@custom-media` / `@recipe-x`.
-// Custom-property values and @apply tokens never contain `{`/`}`, so `[^}]*`
-// safely captures the block body without a CSS parser.
+// `(?![\w-])` so `@custom` doesn't match `@custom-media`.
+// Custom-property values never contain `{`/`}`, so `[^}]*` safely captures the
+// block body without a CSS parser.
 const CUSTOM_RE = /@custom(?![\w-])([^{]*)\{([^}]*)\}/g;
-const RECIPE_RE = /@recipe(?![\w-])([^{]*)\{([^}]*)\}/g;
 const DECL_RE = /(--[A-Za-z0-9-]+)\s*:\s*([^;]*)/g;
-const APPLY_RE = /@apply\s+([^;]*)/g;
 
 /**
  * Replace `/* … *\/` comments with a space, but never inside a string — so a
@@ -107,17 +96,5 @@ export function parseEntry(css: string): EntryConfig {
     custom.push({ mode: m[1].trim() || undefined, declarations });
   }
 
-  const recipes: EntryRecipe[] = [];
-  for (const m of clean.matchAll(RECIPE_RE)) {
-    const name = m[1].trim();
-    if (!name) continue;
-    const tokens: string[] = [];
-    for (const a of m[2].matchAll(APPLY_RE)) {
-      const t = a[1].trim();
-      if (t) tokens.push(t);
-    }
-    recipes.push({ name, tokens: tokens.join(" ") });
-  }
-
-  return { presets, sources, custom, recipes, hasTeacss: /@teacss\b/.test(clean) };
+  return { presets, sources, custom, hasTeacss: /@teacss\b/.test(clean) };
 }

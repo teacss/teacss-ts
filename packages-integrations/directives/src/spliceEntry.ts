@@ -37,7 +37,7 @@ function blankComments(css: string): string {
  * Produce the final stylesheet from an entry CSS file and the generated layers:
  *
  * - `@teacss;` → replaced by `layers`
- * - `@preset` / `@source` / `@custom {}` / `@recipe {}` → stripped (consumed)
+ * - `@preset` / `@source` / `@custom {}` → stripped (consumed)
  * - native `@import` → hoisted to the top (CSS requires `@import` first)
  * - everything else (plain rules, comments, `@media`, …) → kept in place
  *
@@ -60,7 +60,7 @@ export function spliceEntry(entryCss: string, layers: string): string {
 
   collect(/@import\b[^;]*;/g, "", true);
   collect(/@(?:preset|source)\b[^;]*;/g, "");
-  collect(/@(?:custom|recipe)(?![\w-])[^{]*\{[^}]*\}/g, "");
+  collect(/@custom(?![\w-])[^{]*\{[^}]*\}/g, "");
   collect(/@teacss\b\s*;?/g, layers);
 
   edits.sort((a, b) => a.start - b.start);

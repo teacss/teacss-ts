@@ -194,7 +194,6 @@ app 的全部配置在 CSS 入口文件(构建工具处理的那个 `index.css`)
 @preset "@teacss/preset-standard";          /* 选 preset(JS);必须显式声明,无隐含默认 */
 @source "./src/**/*.{ts,tsx}";              /* 扫描内容(! 前缀排除) */
 @custom { --color-brand-500: #7c3aed; }     /* 主题:原生 CSS 自定义属性,见下 */
-@recipe btn { @apply inline-flex p:4; }     /* 具名复用 → .btn{} */
 @teacss;                                     /* 占位符 → 生成的工具类 */
 ```
 
@@ -202,7 +201,7 @@ app 的全部配置在 CSS 入口文件(构建工具处理的那个 `index.css`)
 
 - **入口必须声明 `@preset`** —— 没有隐含默认 preset。缺 `@preset` 时不生成任何工具类,构建 / 加载期告警提示补上。`@teacss/config`(引擎层解析器)只认 preset 的**包名**、按项目 `node_modules` 解析,本身不依赖任何具体 preset(engine 不反向依赖 presets)。
 - **入口发现 = 约定 + 可覆盖**:按序找 `./index.css` → `./src/index.css` → root 下第一个含 `@teacss` 的 `.css`;`package.json` 的 `"teacss": { "entry": "…" }` 可覆盖。都没命中 → 空配置。
-- **指令职责**:`@preset` 选 preset(裸包名 / 相对路径,基准 = 入口目录)、`@source` 配扫描内容(`!` 前缀排除)、`@custom {}` 写主题(见下)、`@recipe` 定具名复用(→ shortcut)、`@teacss;` 是生成产物的占位符;原生 `@import` 保持 CSS 语义透传。
+- **指令职责**:`@preset` 选 preset(裸包名 / 相对路径,基准 = 入口目录)、`@source` 配扫描内容(`!` 前缀排除)、`@custom {}` 写主题(见下)、`@teacss;` 是生成产物的占位符;原生 `@import` 保持 CSS 语义透传。
 - **app 层不可加 rule** —— 规则 / 变体 / preset 选项是 preset 作者的事(JS);app 只写 CSS(数据层)。`defineConfig` / `createGenerator` 保留给 preset 包内部与编程式使用。
 
 ## 主题(Theme)
@@ -362,7 +361,7 @@ shortcuts: [
 
 ## `@apply` —— 在任意 `.css` 里就地内联
 
-在**任意 `.css`** 规则里写 `@apply <tokens>;`,把这些 token 解析出的声明**就地内联**进该规则(区别于 `@recipe`/Shortcut 的「编译成具名 class」):
+在**任意 `.css`** 规则里写 `@apply <tokens>;`,把这些 token 解析出的声明**就地内联**进该规则(区别于 Shortcut 的「编译成具名 class」):
 
 ```css
 .btn { @apply inline-flex p:4 rounded:2x bg-color:red-500; }

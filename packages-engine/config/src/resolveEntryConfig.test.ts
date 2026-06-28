@@ -16,13 +16,13 @@ const ENTRY = `
 `;
 
 describe("resolveEntryConfig", () => {
-  test("entry → UserConfig (presets, content, theme, shortcuts) + diagnostics", async () => {
+  test("entry → UserConfig (presets, content, theme) + diagnostics", async () => {
     const { config, unknown, hasTeacss } = await resolveEntryConfig(ENTRY, here);
 
     expect(config.presets?.length).toBe(1);
     expect(config.content?.filesystem).toEqual(["./src/**/*.{ts,tsx}", "!./src/**/*.stories.tsx"]);
     expect((config.theme as any).colors.brand["500"]).toBe("#7c3aed"); // @custom registered
-    expect(config.shortcuts).toEqual({ btn: "inline-flex p:4" }); // @recipe → shortcut
+    expect(config.shortcuts).toBeUndefined();
     expect(unknown).toEqual(["--totally-random"]); // unregistered var surfaced
     expect(hasTeacss).toBe(true);
   });

@@ -21,7 +21,7 @@ function scaleKeys(theme: Record<string, unknown>): string[] {
  * Resolve a CSS entry into a `UserConfig` — the single source every integration
  * uses. `@preset` → presets (no implicit default — an entry with no `@preset`
  * gets no presets, and the caller warns); `@source` → `content.filesystem`
- * (`!`-prefixed = exclude); `@custom` → a theme patch; `@recipe` → shortcuts.
+ * (`!`-prefixed = exclude); `@custom` → a theme patch.
  * Pure config, no generation. `base` is the entry file's directory (for `@preset`
  * relative specifiers).
  */
@@ -36,11 +36,10 @@ export async function resolveEntryConfig(entryCss: string, base: string): Promis
   const themeKeys = scaleKeys(probe.config.theme as Record<string, unknown>);
   const { theme, unknown } = customToTheme(entry.custom, themeKeys);
 
-  const shortcuts = Object.fromEntries(entry.recipes.filter((r) => r.tokens).map((r) => [r.name, r.tokens]));
   const filesystem = [...entry.sources.filter((s) => !s.exclude).map((s) => s.glob), ...entry.sources.filter((s) => s.exclude).map((s) => `!${s.glob}`)];
 
   return {
-    config: { presets, theme, shortcuts, content: { filesystem } } as UserConfig,
+    config: { presets, theme, content: { filesystem } } as UserConfig,
     unknown,
     hasTeacss: entry.hasTeacss,
   };

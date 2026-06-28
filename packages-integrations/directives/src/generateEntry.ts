@@ -53,10 +53,7 @@ export async function generateEntry(entryCss: string, options: GenerateEntryOpti
   const themeKeys = scaleKeys(probe.config.theme as Record<string, unknown>);
   const { theme, unknown } = customToTheme(entry.custom, themeKeys);
 
-  // @recipe <name> { @apply tokens } → a named shortcut → `.name{}` in the
-  // shortcuts layer, emitted on-demand when `name` appears in scanned content.
-  const shortcuts = Object.fromEntries(entry.recipes.filter((r) => r.tokens).map((r) => [r.name, r.tokens]));
-  const generator = await createGenerator({ presets, theme, shortcuts });
+  const generator = await createGenerator({ presets, theme });
 
   const includes = entry.sources.filter((s) => !s.exclude).map((s) => s.glob);
   const excludes = entry.sources.filter((s) => s.exclude).map((s) => s.glob);

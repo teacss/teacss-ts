@@ -6,7 +6,4 @@
   --color-rs-500: #ea580c;
   --color-rs-850: #7c2d12;
 }
-@recipe rsbuild-shell {
-  @apply min-h:screen bg-color:slate-100 text-color:slate-950 font-family:sans;
-}
 @teacss;
