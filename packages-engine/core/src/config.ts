@@ -1,6 +1,6 @@
 import { DEFAULT_LAYERS } from "./constants";
 import { extractorSplit } from "./extractors";
-import type { ConflictMeta, ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
+import type { ConflictAtoms, ConflictMeta, ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
 import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
 
 export function resolveShortcuts<Theme extends object = object>(shortcuts: UserShortcuts<Theme>): Shortcut<Theme>[] {
@@ -235,7 +235,7 @@ function mergeThemes<Theme extends object = object>(themes: (Theme | undefined)[
 
 /** Merge each source's conflict metadata key-by-key; later sources win. */
 function mergeConflicts(metas: (ConflictMeta | undefined)[]): ConflictMeta {
-  const keywords: Record<string, string> = {};
+  const keywords: Record<string, ConflictAtoms> = {};
   const overlaps: Record<string, string[]> = {};
   for (const meta of metas) {
     if (!meta) continue;

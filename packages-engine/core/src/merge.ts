@@ -13,7 +13,7 @@
  */
 import { expandGroups } from "./group";
 import { parseClassToken } from "./token";
-import type { ConflictMeta } from "./types";
+import type { ConflictAtoms, ConflictMeta } from "./types";
 
 export type ClassDict = Record<string, unknown>;
 export type ClassValue = string | number | bigint | null | undefined | boolean | ClassValue[] | ClassDict;
@@ -102,6 +102,11 @@ function view(raw: string): MergerTokenView {
   return { raw, prefix: t.property ?? t.body, keyword: t.keyword, conditions: t.conditions, important: t.important };
 }
 
+function toProps(value: ConflictAtoms | undefined, fallback: string): Set<string> {
+  if (value == null) return new Set([fallback]);
+  return new Set(Array.isArray(value) ? value : [value]);
+}
+
 function propsOf(t: MergerTokenView, conflicts: ConflictMeta | undefined, plugins: MergerPlugin[]): Set<string> {
   for (const plugin of plugins) {
     if (!plugin.group) continue;
@@ -109,11 +114,9 @@ function propsOf(t: MergerTokenView, conflicts: ConflictMeta | undefined, plugin
     if (g != null) return new Set(Array.isArray(g) ? g : [g]);
   }
   if (t.keyword) {
-    const prop = conflicts?.keywords[t.prefix];
-    return new Set([prop ?? `kw:${t.prefix}`]);
+    return toProps(conflicts?.keywords[t.prefix], `kw:${t.prefix}`);
   }
-  const set = conflicts?.overlaps[t.prefix];
-  return new Set(set ?? [`g:${t.prefix}`]);
+  return toProps(conflicts?.overlaps[t.prefix], `g:${t.prefix}`);
 }
 
 function covers(a: Set<string>, b: Set<string>, overlap: OverlapMode): boolean {

@@ -436,9 +436,11 @@ export type ThemeExtender<Theme extends object = object> = (theme: Theme, config
  * tiny — `property:value` tokens group by prefix for free, so only bare keywords
  * and shorthand/longhand overlaps need entries. O(1) lookup.
  */
+export type ConflictAtoms = string | readonly string[];
+
 export interface ConflictMeta {
-  /** Bare keyword → the property it sets (`flex` → `"display"`). */
-  keywords: Record<string, string>;
+  /** Bare keyword → the conflict atom(s) it sets (`flex` → `"display"`). */
+  keywords: Record<string, ConflictAtoms>;
   /** Prefix → canonical longhand set (logical/physical normalized to one axis). */
   overlaps: Record<string, string[]>;
 }

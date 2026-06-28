@@ -12,6 +12,10 @@ const conflicts = {
     pt: ["pad-t"],
     pl: ["pad-l"],
     ps: ["pad-l"],
+    overflow: ["overflow-x", "overflow-y"],
+    "overflow-x": ["overflow-x"],
+    "text-overflow": ["text-overflow"],
+    "white-space": ["white-space"],
     m: ["mar-t", "mar-r", "mar-b", "mar-l"],
     ml: ["mar-l"],
     inset: ["top", "right", "bottom", "left"],
@@ -49,6 +53,16 @@ describe("semantic merge — precise (default)", () => {
   it("color prefix bijection", () => expect(cn("bg-color:red-500", "bg-color:blue-500")).toBe("bg-color:blue-500"));
   it("object / array inputs merge", () => expect(cn(["bg-color:red-500", { "bg-color:blue-500": true }])).toBe("bg-color:blue-500"));
   it("keywords map to display", () => expect(cn("flex", "hidden")).toBe("hidden"));
+  it("multi-atom keywords can cover several prefixed utilities", () => {
+    const m = createMerger({
+      conflicts: {
+        keywords: { truncate: ["overflow-x", "overflow-y", "text-overflow", "white-space"] },
+        overlaps: conflicts.overlaps,
+      },
+    });
+    expect(m("overflow-x:auto", "text-overflow:clip", "truncate")).toBe("truncate");
+    expect(m("truncate", "overflow-x:auto")).toBe("truncate overflow-x:auto");
+  });
   it("[] arbitrary value not split", () => expect(cn("grid-cols:[repeat(3,1fr)]", "p:4")).toBe("grid-cols:[repeat(3,1fr)] p:4"));
 });
 

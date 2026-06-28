@@ -383,7 +383,7 @@ import { cn } from "@teacss/preset-standard/merge";   // 预绑定标准词表,�
 <div className={cn("p:4 flex", props.class)} />        // props 里的 p:8 覆盖 p:4
 ```
 
-**为什么几乎不用维护冲突表**:靠[前缀↔属性双射](#前缀--属性双射),`property:value` 的冲突组**直接等于前缀**(`bg-color:red` 和 `bg-color:blue` 同组),零元数据。只有两类要补一张 **O(1) 小表**——裸关键字(`flex`/`hidden`→`display`)和 shorthand/longhand 重叠(`p` 与 `px`)。这张表由 **preset 声明**(词汇属 preset),一致性测试保证 rules 与表吻合;`tailwind-merge` 那种手维护的大冲突表在这里基本消失。
+**为什么几乎不用维护冲突表**:靠[前缀↔属性双射](#前缀--属性双射),`property:value` 的冲突组**直接等于前缀**(`bg-color:red` 和 `bg-color:blue` 同组),零元数据。只有两类要补一张 **O(1) 小表**——裸关键字(`flex`/`hidden`→`display`,`text-truncate`→多个 atom)和 shorthand/longhand 重叠(`p` 与 `px`)。这张表由 **preset 声明**(词汇属 preset),一致性测试保证 rules 与表吻合;`tailwind-merge` 那种手维护的大冲突表在这里基本消失。
 
 几条要点:
 
