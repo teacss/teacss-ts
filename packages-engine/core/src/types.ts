@@ -429,6 +429,20 @@ export type Preprocessor = (matcher: string) => string | undefined;
 export type Postprocessor = (util: UtilObject) => void | UtilObject | (UtilObject | null | undefined)[];
 export type ThemeExtender<Theme extends object = object> = (theme: Theme, config: Readonly<ResolvedConfig<Theme>>) => Theme | void;
 
+/**
+ * Class-conflict metadata for the built-in merger (`createMerger` / `generator.merge`).
+ *
+ * Each preset declares its own; thanks to the prefix↔property bijection it stays
+ * tiny — `property:value` tokens group by prefix for free, so only bare keywords
+ * and shorthand/longhand overlaps need entries. O(1) lookup.
+ */
+export interface ConflictMeta {
+  /** Bare keyword → the property it sets (`flex` → `"display"`). */
+  keywords: Record<string, string>;
+  /** Prefix → canonical longhand set (logical/physical normalized to one axis). */
+  overlaps: Record<string, string[]>;
+}
+
 export interface ConfigBase<Theme extends object = object> {
   /**
    * Rules to generate CSS utilities.
@@ -436,6 +450,12 @@ export interface ConfigBase<Theme extends object = object> {
    * Later entries have higher priority.
    */
   rules?: Rule<Theme>[];
+
+  /**
+   * Class-conflict metadata for the built-in class merger. Presets supply their
+   * own; sources are merged (later wins per key). See {@link ConflictMeta}.
+   */
+  conflicts?: ConflictMeta;
 
   /**
    * Variant separator
@@ -923,7 +943,7 @@ export interface PluginOptions {
 export interface UserConfig<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme>, GeneratorOptions, PluginOptions, CliOptions {}
 export interface UserConfigDefaults<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme> {}
 
-export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "sortLayers">, "rules" | "shortcuts" | "autocomplete" | "presets"> {
+export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "conflicts" | "sortLayers">, "rules" | "shortcuts" | "autocomplete" | "presets"> {
   presets: Preset<Theme>[];
   shortcuts: Shortcut<Theme>[];
   variants: VariantObject<Theme>[];

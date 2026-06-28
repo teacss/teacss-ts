@@ -26,7 +26,6 @@
     "test": "bun test"
   },
   "dependencies": {
-    "@teacss/automerge": "workspace:*",
     "@teacss/core": "workspace:*",
     "@teacss/rule-helpers": "workspace:*"
   },

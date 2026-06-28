@@ -2,33 +2,23 @@
  * Class merger — the generic class-name resolution algorithm.
  *
  * Pure algorithm (clsx-style join + semantic conflict merge); the conflict table
- * (`ConflictMeta`) is supplied by the caller / preset. Reuses @teacss/core's pure
- * `parseClassToken` / `expandGroups` (no copies); no generator, no rule engine —
- * so the runtime bundle is engine-free. Spec: docs/specs/v00.48-class-resolution.md.
+ * (`ConflictMeta`) is supplied by the caller / preset. Reuses core's own pure
+ * `parseClassToken` / `expandGroups` — no generator, no rule engine, so the
+ * runtime bundle tree-shakes engine-free. Spec: docs/specs/v00.48-class-resolution.md.
  *
  * Merge rule: among tokens sharing a condition set, a token is dropped when a
  * later token "covers" its property footprint and wins the cascade (important
  * beats non-important regardless of order; otherwise the later token wins).
  * Overlap coverage defaults to asymmetric-precise (set containment, §5.4).
  */
-import { expandGroups, parseClassToken } from "@teacss/core";
+import { expandGroups } from "./group";
+import { parseClassToken } from "./token";
+import type { ConflictMeta } from "./types";
 
 export type ClassDict = Record<string, unknown>;
 export type ClassValue = string | number | bigint | null | undefined | boolean | ClassValue[] | ClassDict;
 
 export type OverlapMode = "precise" | "symmetric";
-
-/**
- * The conflict table a preset supplies. Tiny by design — the prefix↔property
- * bijection groups every `property:value` token by its prefix for free, so only
- * bare keywords and shorthand/longhand overlaps need entries here. O(1) lookup.
- */
-export interface ConflictMeta {
-  /** Bare keyword → the property it sets (`flex` → `"display"`). */
-  keywords: Record<string, string>;
-  /** Prefix → canonical longhand set (logical/physical normalized to one axis). */
-  overlaps: Record<string, string[]>;
-}
 
 export interface MergerTokenView {
   raw: string;

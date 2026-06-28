@@ -6,7 +6,7 @@
 // Run: `bun run build` at repo root first (bench imports from dist), then
 // `cd bench && bun install && bun run merge-bench.mjs`.
 import clsx from "clsx";
-import { createMerger } from "../packages-engine/automerge/dist/index.js";
+import { createMerger } from "../packages-engine/core/dist/index.js";
 import { conflicts } from "../packages-presets/preset-standard/dist/conflicts.js";
 
 const cn = createMerger({ conflicts });

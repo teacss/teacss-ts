@@ -2,6 +2,8 @@ import { version } from "../package.json";
 import { resolveConfig } from "./config";
 import { LAYER_DEFAULT, LAYER_PREFLIGHTS } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
+import type { Merger } from "./merge";
+import { createMerger } from "./merge";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -108,6 +110,15 @@ class TeacssGeneratorInternal<Theme extends object = object> {
       this._dynamicIndex = { config: this.config, ...buildDynamicIndex(this.config.rulesDynamic) };
     }
     return this._dynamicIndex;
+  }
+
+  /** Built-in class merger bound to this generator's resolved `conflicts` (§14). */
+  private _merge?: { config: ResolvedConfig<Theme>; merge: Merger };
+  get merge(): Merger {
+    if (this._merge?.config !== this.config) {
+      this._merge = { config: this.config, merge: createMerger({ conflicts: this.config.conflicts }) };
+    }
+    return this._merge.merge;
   }
 
   protected constructor(
