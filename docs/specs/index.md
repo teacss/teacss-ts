@@ -15,7 +15,9 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-> 当前无未落地契约。实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
+未落地契约(实现并验证通过后关闭:把现状并入提案、删除契约文档,git 历史保留原文):
+
+- **v00.48** — [内建类名解析 `cn`](v00.48-class-resolution.md):拆分拼接(clsx 风格)+ 语义合并(同前缀/条件后覆盖前);冲突分组由工具元数据导出(双射 → 前缀即冲突组,免维护冲突表),裸关键字/重叠组用 preset 预导出的小表补;调用点 + LRU 缓存、插件钩子、`bench/` 基准。参考 cnfast。`status: draft`、`priority: P2`。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
