@@ -1,11 +1,24 @@
-import { expect, it } from "bun:test";
-import { mkdtempSync } from "node:fs";
+import { afterEach, expect, it } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { presetStandard } from "@teacss/preset-standard";
 import { pluginTeacss } from "./index";
 
 const root = mkdtempSync(join(tmpdir(), "teacss-astro-"));
+const dirs: string[] = [];
+
+function tempRoot() {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, "astro-"));
+  dirs.push(dir);
+  return dir;
+}
+
+afterEach(() => {
+  for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
+});
 
 it("returns an Astro integration that registers the Vite plugin", () => {
   const integration = pluginTeacss({ presets: [presetStandard()] });
@@ -42,6 +55,24 @@ it("serves the injected entry via the teacss:astro plugin", async () => {
 
   expect(await inject.resolveId.call({ resolve: () => {} }, "teacss-astro")).toBe("teacss-astro");
   expect(inject.load("teacss-astro")).toContain('import "virtual:teacss.css"');
+});
+
+it("loads the CSS entry by default when no inline TeaCSS config is passed", async () => {
+  const dir = tempRoot();
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcabc; }\n@teacss;\n');
+
+  const integration = pluginTeacss();
+  let viteConfig: any;
+  integration.hooks["astro:config:setup"]!({ updateConfig: (c: any) => (viteConfig = c), injectScript: () => {} } as any);
+
+  const plugins = viteConfig.vite.plugins.flat();
+  const main = plugins.find((p: any) => p.name === "teacss");
+  const api = plugins.find((p: any) => p.name === "teacss:api").api;
+
+  await main.configResolved({ command: "serve", root: dir, plugins } as any);
+
+  const config = await api.getContext().getConfig();
+  expect(config.theme?.colors?.brand?.["500"]).toBe("#abcabc");
 });
 
 it("injects nothing when injectEntry is false", () => {

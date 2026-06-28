@@ -51,6 +51,7 @@ function AstroInjectPlugin(injects: string[]): Plugin {
 
 export function pluginTeacss<Theme extends object>(options: AstroIntegrationConfig<Theme> = {}, defaults: UserConfigDefaults = {}): AstroIntegration {
   const { injectEntry = true, injectExtra = [], ...config } = options;
+  const viteConfig = Object.keys(config).length ? (config as TeacssVitePluginConfig<Theme>) : undefined;
 
   const injects: string[] = [];
   if (injectEntry) injects.push(typeof injectEntry === "string" ? injectEntry : 'import "virtual:teacss.css";');
@@ -64,7 +65,7 @@ export function pluginTeacss<Theme extends object>(options: AstroIntegrationConf
           vite: {
             // Cast at the boundary: Astro and @teacss/vite may resolve different
             // `vite` type instances, which are structurally but not nominally equal.
-            plugins: [...VitePlugin(config as TeacssVitePluginConfig<Theme>, defaults), AstroInjectPlugin(injects)] as any,
+            plugins: [...VitePlugin(viteConfig, defaults), AstroInjectPlugin(injects)] as any,
           },
         });
 
