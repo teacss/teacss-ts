@@ -11,6 +11,7 @@
   "release": {
     "projects": [
       "@teacss/astro",
+      "@teacss/automerge",
       "@teacss/autocomplete",
       "@teacss/bun",
       "@teacss/cli",

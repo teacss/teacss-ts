@@ -1,6 +1,6 @@
 import { DEFAULT_LAYERS } from "./constants";
 import { extractorSplit } from "./extractors";
-import type { ConflictMeta, ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
+import type { ContentOptions, DynamicRule, FilterPattern, Preset, PresetFactory, PresetFactoryAwaitable, PresetOrFactoryAwaitable, ResolvedConfig, Rule, Shortcut, ToArray, UserConfig, UserConfigDefaults, UserShortcuts } from "./types";
 import { clone, isStaticRule, mergeDeep, normalizeVariant, toArray, uniq, uniqueBy } from "./utils";
 
 export function resolveShortcuts<Theme extends object = object>(shortcuts: UserShortcuts<Theme>): Shortcut<Theme>[] {
@@ -158,10 +158,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
   const contents = getMerged("content");
   const content = mergeContentOptions(contents);
 
-  // Each source's conflict metadata is merged key-by-key, later sources winning
-  // (config overrides presets) — same precedence as the rest of the config.
-  const conflicts = mergeConflicts(sources.map((s) => s.conflicts));
-
   const resolved: ResolvedConfig<Theme> = {
     mergeSelectors: true,
     warn: true,
@@ -190,7 +186,6 @@ export async function resolveConfig<Theme extends object = object>(userConfig: U
     separators,
     details: config.details ?? config.envMode === "dev",
     content,
-    conflicts,
     transformers: uniqueBy(getMerged("transformers"), (a, b) => a.name === b.name),
   };
 
@@ -231,18 +226,6 @@ export function mergeConfigs<Theme extends object = object>(configs: UserConfig<
 
 function mergeThemes<Theme extends object = object>(themes: (Theme | undefined)[]): Theme {
   return themes.map((theme) => (theme ? clone(theme) : {})).reduce<Theme>((a, b) => mergeDeep(a, b), {} as Theme);
-}
-
-/** Merge each source's conflict metadata key-by-key; later sources win. */
-function mergeConflicts(metas: (ConflictMeta | undefined)[]): ConflictMeta {
-  const keywords: Record<string, string> = {};
-  const overlaps: Record<string, string[]> = {};
-  for (const meta of metas) {
-    if (!meta) continue;
-    Object.assign(keywords, meta.keywords);
-    Object.assign(overlaps, meta.overlaps);
-  }
-  return { keywords, overlaps };
 }
 
 function mergeAutocompleteShorthands(shorthands: Record<string, string | string[]>[]) {
