@@ -227,7 +227,7 @@ preset 的**默认** theme 仍是 JS 对象(preset 作者维护),`@custom` 与�
 
 几条要点:
 
-- **token 即 CSS 变量**:每个 token 是带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--font-family-sans` …),`bg-color:red-500` → `var(--color-red-500)`。`@custom` 写的名字**就是**这个变量名(方案 Y,不做映射);theme 键的 camelCase 在 JS 侧生成时转 kebab(`fontFamily` → `--font-family-*`)。
+- **token 即 CSS 变量**:每个 token 是带命名空间的 CSS 变量(`--color-red-500`、`--spacing`、`--radius-1x`、`--font-family-sans` …),`bg-color:red-500` → `var(--color-red-500)`。`@custom` 写的名字**就是**这个变量名(不做命名映射);theme 键的 camelCase 在 JS 侧生成时转 kebab(`fontFamily` → `--font-family-*`)。
 - **模式**:默认值无模式(`:root`);`@custom <mode> {}` 把覆盖发到模式选择器(`dark` / `light` → preset 默认 `.dark` / `.light`,可经 preset 的 `modeSelectors` 改,class 触发)。OS 跟随用原生 `@media (prefers-color-scheme)`。
 - **未注册 / 非法**:`@custom` 里前缀不属任何命名空间(或 color 非法档)→ 照发 `:root` var 但**不注册** + LSP 提示。
 - **scale**:`spacing` 单基数派生间距(`4 = 1rem`);颜色按 `100…950` 语义色阶。
@@ -252,7 +252,7 @@ rules: [
 - 后定义的规则优先级更高;CSS body 相同的 token 自动合并;动态规则组内按字母序排列。**固定枚举 → 属性**的规则用静态 map(O(1)),不写成正则。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在规则 / preset 里定义**,不属于语法本身。
 
-> **分组**:`rules/*.ts` 源码与 Storybook 画廊按 **28 个对齐 CSS 规范模块的分组**组织——一组一文件,`rules/index.ts` 按分组顺序聚合,画廊侧边栏同序;`gallery-parity` 测试逐 class 校验两侧一致。分组顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊内各属性页另按 CSS 亲和度成组排序(非字母序),由各 `*.stories.tsx` 的 export 顺序控制。
+> **分组**:`rules/*.ts` 源码与 Storybook 画廊都按 **28 个对齐 CSS 规范模块的分组**组织——一组一文件;`gallery-parity` 测试逐 class 校验两侧分组一致。`rules/index.ts` 的聚合顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊侧边栏与各属性页的排序独立维护(由 storySort 与各 `*.stories.tsx` 的 export 顺序控制,同样按 CSS 亲和度成组、非字母序),与聚合顺序未必逐项一致。
 
 ## 简写属性策略:走 longhand,不做 CSS 简写
 
@@ -266,7 +266,7 @@ rules: [
 
 **真要写整段时的出路**:用对应 longhand 的任意值(`grid-template-columns:[repeat(3,1fr)]`),或者干脆在自定义 CSS / `@apply` 里写。
 
-**注意**:「带轴/带向」复合**不属于** CSS 简写(它们是 longhand 的可叠加分量):`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`、渐变引擎等都是 TeaCSS 自有的可叠加机制。渐变/遮罩引擎用独立分量变量(可叠加)实现,而非单一首段变量。**背景**(`bg-linear`/`bg-from`…→ `background-image`)、**遮罩**(`mask-linear`…→ `mask-image`)、**边框**(`border-linear`/`border-from`…→ `border-image-source`,各用独立的 `--T-bg-gradient-*` / `--T-mask-*` / `--T-border-gradient-*` 分量变量,互不干扰、可同元素共存)三套渐变引擎同构。
+**注意**:「带轴/带向」复合**不属于** CSS 简写——它们是 longhand 的**可叠加分量**,属 TeaCSS 自有机制:`translate`/`scale`(`--T-*-x/y/z`)、`rotate`+`skew`(共享 transform 链)、`filter`/`backdrop-filter`、`box-shadow`/`ring`,以及三套同构的渐变引擎——**背景**(`bg-linear`/`bg-from`…→ `background-image`)、**遮罩**(`mask-linear`…→ `mask-image`)、**边框**(`border-linear`/`border-from`…→ `border-image-source`)。每套渐变引擎都用各自独立的分量变量(`--T-bg-gradient-*` / `--T-mask-*` / `--T-border-gradient-*`)而非单一首段变量,故可叠加、互不干扰、同元素共存。
 
 ## 前缀 ↔ 属性双射
 
