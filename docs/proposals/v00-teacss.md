@@ -48,7 +48,7 @@ TeaCSS 把"写一条 CSS"压缩成一个 class 名。读懂整套语法,先记�
 本文分五部分:
 
 1. [原子语言核心](#一原子语言核心) —— token 形态、条件、值、配置(CSS 入口)、主题、规则、层级。
-2. [Shortcuts](#二shortcuts复用层) —— 编译成同名 class 的复用层。
+2. [Shortcuts](#二shortcuts复用层) —— 复用层:Shortcuts(编译成同名 class)、`@apply`、运行期合并 `cn`。
 3. [编辑器智能](#三编辑器智能language-service--language-server) —— 语言服务与 LSP。
 4. [性能与体积](#四性能与体积) —— 与 Tailwind 的实测对比。
 5. [路线图](#五路线图) —— 在做与待做的方向。
@@ -373,6 +373,25 @@ shortcuts: [
 - **作用范围**:默认每个 `.css`(含 `.module.css`、`?inline`),无相关指令的文件快速跳过、零改动;rsbuild 可 `apply:false` / `apply:{test}` 调,vite/cli 默认开。
 - **约定入口先生成**:内联只产声明,引用的主题 var 由入口 preflight 提供。
 - 机制层在 `@teacss/directives`(css-tree,build-only,排除出 LSP bundle),各构建集成(rsbuild/vite/cli;astro 经 vite)默认接入;与 `@teacss/postcss` 输出一致(一致性测试兜底)。**CSS-in-JS 暂不支持**。
+
+## 类名合并:`cn`
+
+组件复用里常见的一幕:组件自带一组 class,调用方再传一组覆盖它。`cn` 像 `clsx` 一样**拆分拼接**条件式类名,再**语义合并**——同属性后写覆盖先写,这样"调用方覆盖组件默认"按调用序生效(纯 CSS 拿不到元素上 class 的书写顺序,所以这必须在运行期做):
+
+```tsx
+import { cn } from "@teacss/preset-standard/merge";   // 预绑定标准词表,零配置
+<div className={cn("p:4 flex", props.class)} />        // props 里的 p:8 覆盖 p:4
+```
+
+**为什么几乎不用维护冲突表**:靠[前缀↔属性双射](#前缀--属性双射),`property:value` 的冲突组**直接等于前缀**(`bg-color:red` 和 `bg-color:blue` 同组),零元数据。只有两类要补一张 **O(1) 小表**——裸关键字(`flex`/`hidden`→`display`)和 shorthand/longhand 重叠(`p` 与 `px`)。这张表由 **preset 声明**(词汇属 preset),一致性测试保证 rules 与表吻合;`tailwind-merge` 那种手维护的大冲突表在这里基本消失。
+
+几条要点:
+
+- **重叠默认非对称精确**:`p:4 px:8` → 两者都留(上下 4、左右 8),`px:8 p:4` → `p:4`(后写的 `p` 盖住 `px`)。
+- **条件/`!important` 参与裁决**:不同 `@` 条件并存;`!important` 压过非 important。
+- **保留输入序**,不做层叠重排(那是 [`teacss sort`](../../packages-integrations/cli) 的事);两者互不依赖。
+- **机制在 core**(`createMerger`),**词汇在 preset**:`createMerger(conflicts)` 自定义、`generator.merge` 给 build/SSR、预绑定 `cn` 给运行期。运行期 `cn` 只拉解析 + 合并(纯函数)+ 小表,**打包零引擎**。
+- 插件可改写 token 流、冲突分组、或成对裁决(`tokens`/`group`/`resolve`)。
 
 ---
 
