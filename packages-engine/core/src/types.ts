@@ -430,7 +430,7 @@ export type Postprocessor = (util: UtilObject) => void | UtilObject | (UtilObjec
 export type ThemeExtender<Theme extends object = object> = (theme: Theme, config: Readonly<ResolvedConfig<Theme>>) => Theme | void;
 
 /**
- * Class-conflict metadata for the built-in merger (`createCn` / `generator.cn`).
+ * Class-conflict metadata for the built-in merger (`createMerge` / `generator.merge`).
  *
  * Core owns the generic merge algorithm; each preset declares *its own* merge
  * rules here, since vocabularies differ. Thanks to the prefix↔property bijection
