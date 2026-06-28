@@ -14,7 +14,6 @@
       "@teacss/autocomplete",
       "@teacss/bun",
       "@teacss/cli",
-      "@teacss/cn",
       "@teacss/config",
       "@teacss/core",
       "@teacss/directives",
