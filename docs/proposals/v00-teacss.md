@@ -414,17 +414,17 @@ import { cn } from "@teacss/preset-standard/merge";   // 预绑定标准词表,�
 
 TeaCSS 引擎直接产出 CSS、不挂 PostCSS,生成性能与输出体积都以**测量优先**为准:`bench/` 目录对 TeaCSS vs Tailwind v4 做同一套公平基准(只比两边都支持的工具类、同一个 lightningcss 压缩、冷启动)。完整数据见 [`bench/RESULTS.md`](../../bench/RESULTS.md),复跑见 [`bench/README.md`](../../bench/README.md)。
 
-**生成速度——真实量级追平/反超,只有极端规模落后。**
+**生成速度——真实量级追平/反超,压测规模也已逼近/反超。**
 
 | 工具类数量 | TeaCSS vs Tailwind |
 | --- | --- |
-| ~1k(SIMPLE) | **0.89×**(略快) |
-| 2k / 20k | **0.94× / 0.89×**(更快) |
-| 50k | 1.23×(略慢) |
-| 100k | 1.31×(略慢) |
+| ~1k(SIMPLE) | **0.90×**(略快) |
+| 2k / 20k | **0.50× / 0.67×**(更快) |
+| 50k | **0.90×**(略快) |
+| 100k | **0.89×**(略快) |
 
-- **≤20k 工具类——几乎所有真实项目的区间——TeaCSS 与 Tailwind 持平或更快**;只有到 5 万–10 万(压测规模,没有真实项目会到)Tailwind 才反超约 1.2–1.3×。
-- 原因是两边的扩展曲线相交:Tailwind 在极大规模下**次线性**(大量缓存/interning 摊销),TeaCSS **~线性**(每词条 GC 随规模缓涨)。差距是 GC 天花板,不是算法悬崖。
+- **≤20k 工具类——几乎所有真实项目的区间——TeaCSS 明显快于或持平 Tailwind**;在 5 万–10 万压测规模,本基线也保持约 0.9×。
+- 原因是 v00.49 引入了 **condition descriptor cache**:大量唯一 token 仍会共享少量 `@hover` / `@md` / `@group-hover@dark` 条件组合,这些条件链只解析/编译一次,后续 base utility 复用 descriptor。它借鉴 cnfast 的"整串缓存之外,缓存 token 下层确定性描述符"思路,但仍保持 TeaCSS 的 parse → condition resolution → rule matching → generation 边界。
 
 **输出体积——每个规模都明显更小。**
 
@@ -450,9 +450,9 @@ TeaCSS 还在 1.0 之前、积极开发中——语法与 API 仍可能调整。
 
 **性能(V1 优化路线)**
 
-生成热路径已做过三轮 measurement-first 的优化(同步快路径、规则前缀分桶、第一轮 GC 微减),都**输出字节级不变**;真实量级已追平/反超 Tailwind(见第四部分)。仅剩的较大杠杆面向 5 万–10 万的极端规模:
+生成热路径已做过四轮 measurement-first 的优化(同步快路径、规则前缀分桶、第一轮 GC 微减、condition descriptor cache),都**输出字节级不变**;真实量级与压测规模都已追平/反超 Tailwind(见第四部分)。剩余候选优化不阻塞发布,只在 profile 再次指向对应瓶颈时推进:
 
-- **跨 token 复用编译产物** —— 镜像 Tailwind 次线性扩展的机制:按变体签名缓存编译好的变体链,让 `@hover@md` 这类组合在不同 base token 间复用,摊销极端规模的每词条成本。
+- **更深的跨 token 复用编译产物** —— condition descriptor cache 已落地;后续可继续按变体 handler 签名缓存 `applyVariants` 的 continuation,或只对可证明纯净的 base utility 做 descriptor cache。
 - **增量 emit** —— watch 模式下当前每次都重排/重拼整张样式表;缓存已组装的层结构、只打增量补丁,可让重建只跟变化的 token 成正比(真实开发体验的提升,比冷启动吞吐更值得)。
 
 这些列入 V1,当前版本不阻塞发布。

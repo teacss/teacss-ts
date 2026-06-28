@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import type { ConditionResolver } from "./condition";
 import { createConditionVariant } from "./condition-variant";
 import { createGenerator } from "./generator";
+import type { Rule } from "./types";
 
 /**
  * The `@` condition-axis bridge lives in core and carries no vocabulary. These
@@ -46,5 +47,42 @@ describe("createConditionVariant (core, vocabulary-free skeleton)", () => {
     // Pass an empty vocabulary: self/pseudo-element/combinator are resolved by core itself.
     expect(await css("p:4@::after", [])).toBe(".p\\:4\\@\\:\\:after::after{padding:4px;}");
     expect(await css("p:4@>li", [])).toBe(".p\\:4\\@\\>li > li{padding:4px;}");
+  });
+
+  test("reuses the resolved descriptor for the same condition stack across base tokens", async () => {
+    let calls = 0;
+    const resolvers: ConditionResolver[] = [
+      (cond) => {
+        calls++;
+        return cond.kind === "named" && cond.value === "hi" ? { suffix: ":hover" } : undefined;
+      },
+    ];
+    expect(await css("p:4@hi p:8@hi", resolvers)).toBe(".p\\:4\\@hi:hover{padding:4px;}.p\\:8\\@hi:hover{padding:8px;}");
+    expect(calls).toBe(1);
+  });
+
+  test("does not reuse a theme-driven descriptor after setConfig", async () => {
+    const variant = createConditionVariant<{ bp: string }>([
+      (cond, ctx) => {
+        if (cond.kind !== "named" || cond.value !== "bp") return undefined;
+        return { parent: `@media (min-width: ${(ctx.theme as { bp: string }).bp})` };
+      },
+    ]);
+    const rules: Rule<{ bp: string }>[] = [[/^p:(\d+)$/, ([, n]) => ({ padding: `${n}px` })]];
+    const gen = await createGenerator<{ bp: string }>({
+      theme: { bp: "10px" },
+      variants: [variant],
+      rules: [...rules],
+    });
+
+    expect((await gen.generate("p:4@bp", { preflights: false, minify: true })).css).toBe("@media (min-width: 10px){.p\\:4\\@bp{padding:4px;}}");
+
+    await gen.setConfig({
+      theme: { bp: "20px" },
+      variants: [variant],
+      rules: [...rules],
+    });
+
+    expect((await gen.generate("p:4@bp", { preflights: false, minify: true })).css).toBe("@media (min-width: 20px){.p\\:4\\@bp{padding:4px;}}");
   });
 });

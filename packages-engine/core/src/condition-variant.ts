@@ -18,7 +18,7 @@
 import type { ConditionResolver } from "./condition";
 import { parseConditions, resolveConditions } from "./condition";
 import { parseClassToken } from "./token";
-import type { VariantObject } from "./types";
+import type { VariantHandler, VariantObject } from "./types";
 
 export interface ConditionVariantOptions {
   /**
@@ -42,6 +42,61 @@ export interface ConditionVariantOptions {
  */
 export function createConditionVariant<Theme extends object = object>(resolvers: ConditionResolver[], options: ConditionVariantOptions = {}): VariantObject<Theme> {
   const { name = "at-condition" } = options;
+  const fallbackTheme = {};
+  const descriptorCache = new WeakMap<object, Map<string, ConditionDescriptor | null>>();
+
+  const cacheOf = (theme: object | undefined) => {
+    const key = theme ?? fallbackTheme;
+    let cache = descriptorCache.get(key);
+    if (!cache) {
+      cache = new Map();
+      descriptorCache.set(key, cache);
+    }
+    return cache;
+  };
+
+  const getDescriptor = (conditionsRaw: string[], theme?: object): ConditionDescriptor | null => {
+    const key = conditionsRaw.join("\0");
+    const cache = cacheOf(theme);
+    const hit = cache.get(key);
+    if (hit !== undefined) return hit;
+
+    const conditions = parseConditions(conditionsRaw);
+    // Thread the (merged) theme through so theme-driven resolvers (breakpoints) can read it.
+    const { resolved, unresolved } = resolveConditions(conditions, resolvers, theme);
+    // If any condition is unrecognized, don't claim the token.
+    if (unresolved.length > 0 || resolved.length === 0) {
+      cache.set(key, null);
+      return null;
+    }
+
+    // Concatenate one role's contributions across all resolved conditions (source order).
+    const join = (role: "prefix" | "suffix" | "combinator" | "pseudoElement") =>
+      resolved
+        .map((r) => r[role])
+        .filter(Boolean)
+        .join("");
+    const descriptor: ConditionDescriptor = {
+      prefix: join("prefix"),
+      suffix: join("suffix"),
+      combinator: join("combinator"),
+      pseudoElement: join("pseudoElement"),
+      // All at-rule parents (media / supports / container / starting-style), joined
+      // with the generator's ` $$ ` separator so multiple wrap as nested at-rules
+      // (`@os-dark@md` → `@media(…dark){@media(…48rem){…}}`), not just the first.
+      parent: (resolved.map((r) => r.parent).filter(Boolean) as string[]).join(" $$ ") || undefined,
+    };
+    descriptor.handle = (input, next) =>
+      next({
+        ...input,
+        prefix: `${descriptor.prefix}${input.prefix}`,
+        selector: `${input.selector}${descriptor.suffix}${descriptor.combinator}`,
+        pseudo: `${descriptor.pseudoElement}${input.pseudo}`,
+        parent: [descriptor.parent, input.parent].filter(Boolean).join(" $$ ") || input.parent,
+      });
+    cache.set(key, descriptor);
+    return descriptor;
+  };
 
   return {
     name,
@@ -50,42 +105,26 @@ export function createConditionVariant<Theme extends object = object>(resolvers:
       const parsed = parseClassToken(matcher);
       if (parsed.conditions.length === 0) return;
 
-      const conditions = parseConditions(parsed.conditions);
-      // Thread the (merged) theme through so theme-driven resolvers (breakpoints) can read it.
-      const { resolved, unresolved } = resolveConditions(conditions, resolvers, context?.theme);
-      // If any condition is unrecognized, don't claim the token.
-      if (unresolved.length > 0 || resolved.length === 0) return;
+      const descriptor = getDescriptor(parsed.conditions, context?.theme);
+      if (!descriptor) return;
 
       // The declaration to hand to rule matching: body + optional important `!`.
       const declaration = `${parsed.body}${parsed.important ? "!" : ""}`;
 
-      // Concatenate one role's contributions across all resolved conditions (source order).
-      const join = (role: "prefix" | "suffix" | "combinator" | "pseudoElement") =>
-        resolved
-          .map((r) => r[role])
-          .filter(Boolean)
-          .join("");
-      const prefix = join("prefix");
-      const suffix = join("suffix");
-      const combinator = join("combinator");
-      const pseudoElement = join("pseudoElement");
-      // All at-rule parents (media / supports / container / starting-style), joined
-      // with the generator's ` $$ ` separator so multiple wrap as nested at-rules
-      // (`@os-dark@md` → `@media(…dark){@media(…48rem){…}}`), not just the first.
-      const parents = resolved.map((r) => r.parent).filter(Boolean) as string[];
-
       return {
         matcher: declaration,
-        handle: (input, next) =>
-          next({
-            ...input,
-            prefix: `${prefix}${input.prefix}`,
-            selector: `${input.selector}${suffix}${combinator}`,
-            pseudo: `${pseudoElement}${input.pseudo}`,
-            parent: [...parents, input.parent].filter(Boolean).join(" $$ ") || input.parent,
-          }),
+        handle: descriptor.handle,
       };
     },
     multiPass: false,
   };
+}
+
+interface ConditionDescriptor {
+  prefix: string;
+  suffix: string;
+  combinator: string;
+  pseudoElement: string;
+  parent?: string;
+  handle?: VariantHandler["handle"];
 }

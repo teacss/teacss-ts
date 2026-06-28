@@ -15,7 +15,11 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 ## Index
 
-当前无未落地契约。实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
+未落地契约:
+
+- [**v00.49** — 生成热路径复用编译产物](v00.49-generation-reuse-cache.md):Accepted / P1. Phase A(condition descriptor cache)已落地并把 HEAVY 100k 推到 0.89× Tailwind;Phase B-E 作为后续 profile-driven 候选保留,要求输出字节级不变。
+
+实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
