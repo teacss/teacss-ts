@@ -21,7 +21,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 - **v00.45** — 生成热路径去异步税(sync fast-path):每词条 async-over-sync → ~22% GC;三处同步快路径后生成 CPU −23%、变体匹配自身 −67%,输出字节级不变。现状并入提案 §五。
 - **v00.46** — 动态规则 fallback 前缀分桶:索引枚举 `^前缀:` 笛卡尔积,fallback 50→11、生成 CPU 再 −11%,2304 token 同一 SHA。现状并入提案 §五。
-- **v00.47** — [削减每词条 GC 分配](v00.47-per-token-gc.md):堆采样定位到 stringifyUtil/applyVariants;第一轮安全微减(免重建 ruleMeta、省 slice/sort)→ 堆 −43%/−27%、生成 CPU ~−4%,字节级不变。诚实结论:GC 主要是必需的输出构造,安全空间已近下限;更激进的 continuation 重写 higher-risk、待决。`status: done`。
+- **v00.47** — 削减每词条 GC 分配:堆采样定位到 stringifyUtil/applyVariants;第一轮安全微减(免重建 ruleMeta、省 slice/sort)→ 堆 −43%/−27%、生成 CPU ~−4%,字节级不变。结论:GC 主要是必需的输出构造,安全空间已近下限,更激进的 continuation 重写列入 V1。现状并入提案 §四/§五。
 
 - **v00.01** — 取消按值分派的重载前缀。
 - **v00.02** — 取消并存的缩写别名。
