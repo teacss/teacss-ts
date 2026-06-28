@@ -1,6 +1,7 @@
+@import "./app.css";
+
 @preset "teacss/preset-standard";
-@source "./index.html";
-@source "./src/**/*.{ts,tsx,html,css}";
+@source "./**/*.{ts,tsx}";
 @custom {
   --color-rs-500: #ea580c;
   --color-rs-850: #7c2d12;

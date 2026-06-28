@@ -1,5 +1,5 @@
 @preset "teacss/preset-standard";
-@source "./src/**/*.{astro,ts,tsx,html,css}";
+@source "./**/*.{astro,ts,tsx}";
 @custom {
   --color-brand-500: #4f46e5;
   --color-brand-850: #312e81;

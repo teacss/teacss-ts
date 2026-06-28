@@ -1,8 +1,7 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { cn } from "teacss";
-import "../index.css";
-import "./app.css";
+import "./index.css";
 
 function App() {
   const [active, setActive] = useState(false);
