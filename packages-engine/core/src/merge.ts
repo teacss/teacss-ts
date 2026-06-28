@@ -20,7 +20,7 @@ export type ClassValue = string | number | bigint | null | undefined | boolean |
 
 export type OverlapMode = "precise" | "symmetric";
 
-export interface CnTokenView {
+export interface MergeTokenView {
   raw: string;
   prefix: string;
   keyword: boolean;
@@ -28,25 +28,25 @@ export interface CnTokenView {
   important: boolean;
 }
 
-export interface CnPlugin {
+export interface MergePlugin {
   name: string;
   /** Rewrite / filter the token list after `{}` expansion + split. */
   tokens?: (tokens: string[]) => string[];
   /** Override a token's conflict atom(s); return null to fall through to defaults. */
-  group?: (token: CnTokenView) => string | string[] | null;
+  group?: (token: MergeTokenView) => string | string[] | null;
 }
 
-export interface CnOptions {
+export interface MergeOptions {
   /** Keyword + overlap tables (a preset's `conflicts`). Absent → same-prefix merge only. */
   conflicts?: ConflictMeta;
   /** Overlap coverage rule. Default `"precise"` (asymmetric containment). */
   overlap?: OverlapMode;
-  plugins?: CnPlugin[];
+  plugins?: MergePlugin[];
   /** LRU bound for the input→output cache. Default 1500; `false` disables. */
   cache?: { max?: number } | false;
 }
 
-export interface Cn {
+export interface Merge {
   (strings: TemplateStringsArray, ...exprs: ClassValue[]): string;
   (...inputs: ClassValue[]): string;
 }
@@ -87,12 +87,12 @@ interface Ranked {
   props: Set<string>;
 }
 
-function view(raw: string): CnTokenView {
+function view(raw: string): MergeTokenView {
   const t = parseClassToken(raw);
   return { raw, prefix: t.property ?? t.body, keyword: t.keyword, conditions: t.conditions, important: t.important };
 }
 
-function propsOf(t: CnTokenView, conflicts: ConflictMeta | undefined, plugins: CnPlugin[]): Set<string> {
+function propsOf(t: MergeTokenView, conflicts: ConflictMeta | undefined, plugins: MergePlugin[]): Set<string> {
   for (const plugin of plugins) {
     if (!plugin.group) continue;
     const g = plugin.group(t);
@@ -121,7 +121,7 @@ function overrides(tj: Ranked, ti: Ranked, j: number, i: number, overlap: Overla
   return j > i; // same importance → later wins
 }
 
-function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: CnPlugin[]): string[] {
+function mergeTokens(tokens: string[], conflicts: ConflictMeta | undefined, overlap: OverlapMode, plugins: MergePlugin[]): string[] {
   let list = tokens;
   for (const plugin of plugins) {
     if (plugin.tokens) list = plugin.tokens(list);
@@ -161,8 +161,8 @@ function isTemplateStringsArray(x: unknown): x is TemplateStringsArray {
   return Array.isArray(x) && Object.hasOwn(x, "raw");
 }
 
-/** Build a `cn` bound to a conflict table / overlap mode / plugins / cache. */
-export function createCn(options: CnOptions = {}): Cn {
+/** Build a `merge` bound to a conflict table / overlap mode / plugins / cache. */
+export function createMerge(options: MergeOptions = {}): Merge {
   const { conflicts, plugins = [] } = options;
   const overlap = options.overlap ?? "precise";
   const max = options.cache === false ? 0 : (options.cache?.max ?? 1500);
@@ -186,7 +186,7 @@ export function createCn(options: CnOptions = {}): Cn {
     return out;
   }
 
-  function cn(...args: unknown[]): string {
+  function merge(...args: unknown[]): string {
     const first = args[0];
     if (isTemplateStringsArray(first)) {
       const exprs = args.slice(1) as ClassValue[];
@@ -200,5 +200,8 @@ export function createCn(options: CnOptions = {}): Cn {
     return run(toClassString(args as ClassValue[]));
   }
 
-  return cn as Cn;
+  return merge as Merge;
 }
+
+/** Zero-config class merge (structural only — no keyword/overlap tables). */
+export const merge = createMerge();

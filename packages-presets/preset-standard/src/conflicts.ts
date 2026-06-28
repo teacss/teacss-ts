@@ -1,8 +1,8 @@
 import type { ConflictMeta } from "@teacss/core";
 
 /**
- * This preset's class-conflict metadata for the built-in merger (`createCn` /
- * `generator.cn`). Core owns the merge algorithm; this is the standard
+ * This preset's class-conflict metadata for the built-in merger (`createMerge` /
+ * `generator.merge`). Core owns the merge algorithm; this is the standard
  * vocabulary's share of it.
  *
  * Thanks to the prefix↔property bijection, every `property:value` token already

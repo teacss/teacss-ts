@@ -1,9 +1,9 @@
 import { version } from "../package.json";
-import type { Cn } from "./cn";
-import { createCn } from "./cn";
 import { resolveConfig } from "./config";
 import { LAYER_DEFAULT, LAYER_PREFLIGHTS } from "./constants";
 import { buildDynamicIndex, type DynamicRuleIndex } from "./dynamic-index";
+import type { Merge } from "./merge";
+import { createMerge } from "./merge";
 import type {
   BlocklistMeta,
   BlocklistValue,
@@ -113,12 +113,12 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   }
 
   /** Built-in class merger bound to this generator's resolved `conflicts`. */
-  private _cn?: { config: ResolvedConfig<Theme>; cn: Cn };
-  get cn(): Cn {
-    if (this._cn?.config !== this.config) {
-      this._cn = { config: this.config, cn: createCn({ conflicts: this.config.conflicts }) };
+  private _merge?: { config: ResolvedConfig<Theme>; merge: Merge };
+  get merge(): Merge {
+    if (this._merge?.config !== this.config) {
+      this._merge = { config: this.config, merge: createMerge({ conflicts: this.config.conflicts }) };
     }
-    return this._cn.cn;
+    return this._merge.merge;
   }
 
   protected constructor(
