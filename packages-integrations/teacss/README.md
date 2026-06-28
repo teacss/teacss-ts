@@ -15,7 +15,8 @@ bun add -d teacss
 
 | Import | Re-exports |
 | --- | --- |
-| `teacss` | `createGenerator` + core types (the engine essentials) |
+| `teacss` | the runtime class merger `cn` (pre-bound, engine-free) |
+| `teacss/core` | the engine: `createGenerator` / `createMerger` + core types |
 | `teacss/vite` | the [Vite](../vite) plugin (`pluginTeacss`) |
 | `teacss/postcss` | the [PostCSS](../postcss) plugin (`pluginTeacss`) |
 | `teacss/astro` | the [Astro](../astro) integration (`pluginTeacss`) |
@@ -38,10 +39,18 @@ export default defineConfig({
 });
 ```
 
-Programmatic generation:
+Runtime class merging:
 
 ```ts
-import { createGenerator } from "teacss";
+import { cn } from "teacss";   // pre-bound to the standard vocabulary, engine-free
+
+cn("p:4 flex", props.class);   // props' p:8 overrides p:4
+```
+
+Programmatic generation (the engine lives under `teacss/core`):
+
+```ts
+import { createGenerator } from "teacss/core";
 import { presetStandard } from "teacss/preset-standard";
 
 const generator = await createGenerator({ presets: [presetStandard()] });

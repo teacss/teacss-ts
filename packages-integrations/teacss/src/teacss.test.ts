@@ -1,5 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import { createGenerator } from "./index";
+import { createGenerator } from "./core";
+import { cn } from "./index";
 import { presetIcons } from "./preset-icons";
 import { defineConfig, presetStandard } from "./preset-standard";
 import { pluginTeacss } from "./vite";
@@ -8,7 +9,12 @@ import { pluginTeacss } from "./vite";
 // surfaces the right thing from the workspace package it points at.
 
 describe("teacss meta-package", () => {
-  it("the main entry exposes the engine API", () => {
+  it("the default entry is the runtime `cn` merger (engine-free)", () => {
+    expect(typeof cn).toBe("function");
+    expect(cn("p:4 flex", "p:8")).toBe("flex p:8"); // pre-bound to the standard table
+  });
+
+  it("teacss/core exposes the engine API", () => {
     expect(typeof createGenerator).toBe("function");
   });
 
