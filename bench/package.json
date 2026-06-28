@@ -5,10 +5,12 @@
   "type": "module",
   "scripts": {
     "bench": "bun run bench.mjs",
+    "merge-bench": "bun run merge-bench.mjs",
     "profile": "node --cpu-prof --cpu-prof-dir . --cpu-prof-name tea.cpuprofile profile.mjs && node analyze-prof.mjs tea.cpuprofile"
   },
   "dependencies": {
     "@tailwindcss/node": "^4",
+    "clsx": "^2.1.1",
     "lightningcss": "^1",
     "tailwindcss": "^4"
   }

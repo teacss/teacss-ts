@@ -62,3 +62,25 @@ corpus 107400 pairs → 107160 emit on BOTH (dropped 240)
 - **Output stays far smaller at every scale.** At 100k utilities TeaCSS is **0.44× minified / 0.57× gzipped** (5.3MB vs 11.9MB min) — the composable `--T-*` variables carry no per-utility `@property` boilerplate.
 
 Net: for real-world utility counts TeaCSS is at parity-or-faster *and* roughly half the bytes; the speed gap only appears at the 50k–100k extreme, where it's a known per-token-GC ceiling rather than an algorithmic cliff.
+
+---
+
+## Class merge — `@teacss/automerge` `cn` (`merge-bench.mjs`)
+
+Component base + caller override (where conflicts live), N=20k distinct overrides.
+No tailwind-merge comparison (its conflict table is Tailwind's vocabulary, not
+comparable on TeaCSS syntax); `clsx` is the concat-only floor.
+
+```
+  clsx (concat only)          ~30 M ops/s     ~32 ns/op   ← floor, does no merging
+  cn cold (cache off)          ~0.2 M ops/s   ~5300 ns/op  ← full merge each call
+  cn hot (repeat, cache on)    ~5 M ops/s     ~196 ns/op   ← call-site/LRU hit
+```
+
+- **Cache amortizes ~27×** (cold ~5.3µs → hot ~196ns). Real components call `cn`
+  once per render with stable inputs → the hot path dominates.
+- **0-mismatch** over 20k inputs: cached vs uncached and repeated calls agree
+  (deterministic + cache-stable).
+- The cold path is `Set`-allocation-bound (per-token footprint sets + pairwise
+  containment); a faster cold path is possible (array/bitset footprints) but not
+  needed for runtime use — left as future work.
