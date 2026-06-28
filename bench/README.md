@@ -60,3 +60,17 @@ The hard part of a cross-tool benchmark is comparing like for like. The decision
 - **Color values come from different ramps.** TeaCSS's `100…950` is a different curve than Tailwind's `50…950` (different oklch values, plus `150`/`850` half-steps). Color-utility bytes therefore reflect value strings, not only the engine.
 - **Vocabulary differs.** Some pairs map a short Tailwind class (`justify-start`) to a longer TeaCSS form (`justify-content:start`); size partly reflects each tool's vocabulary, not just codegen.
 - **Corpus is template-generated**, weighted toward spacing/sizing/color utilities (the bulk of real usage). It is not the full vocabulary of either tool.
+
+## Class merge (`merge-bench.mjs`)
+
+Benchmarks the runtime `cn` from `@teacss/automerge` (base + caller override) vs
+`clsx` (concat-only floor) — cold (cache off) vs hot (cache on / call-site repeat),
+with a 0-mismatch determinism check.
+
+```sh
+bun run build          # at repo root — bench imports automerge/preset from dist
+cd bench && bun install
+bun run merge-bench
+```
+
+Results snapshot lives in `RESULTS.md` (§ Class merge).
