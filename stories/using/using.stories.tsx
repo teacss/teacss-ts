@@ -9,4 +9,4 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const GettingStarted: Story = { name: "getting-started", render: () => <Using /> };
+export const GettingStarted: Story = { name: "using", render: () => <Using /> };
