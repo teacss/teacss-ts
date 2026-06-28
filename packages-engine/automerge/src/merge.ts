@@ -198,12 +198,26 @@ function isTemplateStringsArray(x: unknown): x is TemplateStringsArray {
   return Array.isArray(x) && Object.hasOwn(x, "raw");
 }
 
+/** Interleave a tagged template's static strings with its expressions → class string. */
+function buildTemplateInput(strings: TemplateStringsArray, exprs: ClassValue[]): string {
+  const inputs: ClassValue[] = [];
+  for (let i = 0; i < strings.length; i++) {
+    inputs.push(strings[i]);
+    if (i < exprs.length) inputs.push(exprs[i]);
+  }
+  return toClassString(inputs);
+}
+
 /** Build a merger bound to a conflict table / overlap mode / plugins / cache. */
 export function createMerger(options: MergerOptions = {}): Merger {
   const { conflicts, plugins = [] } = options;
   const overlap = options.overlap ?? "precise";
   const max = options.cache === false ? 0 : (options.cache?.max ?? 1500);
   const cache = max > 0 ? new Map<string, string>() : null;
+  // Call-site cache: a tagged template at one source position yields the SAME
+  // `strings` reference every render, so we key on its identity (no join/hash)
+  // and only vary by the dynamic expressions. WeakMap → no leak (§14.2).
+  const callSites = cache ? new WeakMap<TemplateStringsArray, Map<string, string>>() : null;
 
   function run(input: string): string {
     if (cache) {
@@ -227,12 +241,20 @@ export function createMerger(options: MergerOptions = {}): Merger {
     const first = args[0];
     if (isTemplateStringsArray(first)) {
       const exprs = args.slice(1) as ClassValue[];
-      const inputs: ClassValue[] = [];
-      for (let i = 0; i < first.length; i++) {
-        inputs.push(first[i]);
-        if (i < exprs.length) inputs.push(exprs[i]);
+      // Static parts are fixed per call-site, so the result depends only on the
+      // dynamic expressions — key the site cache on their flattened form.
+      if (callSites) {
+        const dynKey = toClassString(exprs);
+        let site = callSites.get(first);
+        if (!site) callSites.set(first, (site = new Map()));
+        const hit = site.get(dynKey);
+        if (hit !== undefined) return hit;
+        const out = run(buildTemplateInput(first, exprs));
+        if (site.size >= 256) site.clear(); // bound per call-site growth
+        site.set(dynKey, out);
+        return out;
       }
-      return run(toClassString(inputs));
+      return run(buildTemplateInput(first, exprs));
     }
     return run(toClassString(args as ClassValue[]));
   }
