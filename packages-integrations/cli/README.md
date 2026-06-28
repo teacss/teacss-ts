@@ -30,6 +30,20 @@ Use `--watch` during development:
 teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
 ```
 
+## Sorting class names
+
+`teacss sort` reorders the classes in every `class` / `className` literal into stylesheet (cascade) order — recognized classes by where they emit in the generated CSS, unknown/custom classes kept at the front. It uses the project's own generator, so the order matches your build.
+
+```bash
+# check only — lists files that would change, exits non-zero if any do
+teacss sort "src/**/*.{ts,tsx,html}"
+
+# rewrite in place
+teacss sort "src/**/*.{ts,tsx,html}" --write
+```
+
+Only plain string literals are touched; expressions and template strings are left alone. The default (no `--write`) is check mode, suitable for a pre-commit hook or CI gate. `.css` files in the glob are skipped.
+
 ## Configuration
 
 By default the CLI resolves config from the project's **CSS entry** (`index.css` with `@preset` / `@source` / `@custom`) via `@teacss/config` — there is no `teacss.config.*` file. Point `--config <file>` at a specific entry, or use `--preset standard` to apply the standard preset without an entry:
@@ -65,6 +79,7 @@ A CSS entry composes presets and scan globs:
 | `--debug` | Enable debug output. |
 | `--split-css [mode]` | Control how scanned CSS files are included. Supported values: `true`, `false`, `multi`, `single`. |
 | `--preset [default-preset]` | Load a built-in preset when no config is found. Current source supports `standard`. |
+| `sort … --write` | `sort` subcommand: rewrite matched files in place. Omit `--write` for check mode (exits non-zero if any file would change). |
 
 ## CSS Input Handling
 
@@ -81,10 +96,11 @@ When a matched file ends with `.css`, the CLI can include that CSS in the output
 
 ## Current Public Surface
 
-The public command is:
+The public commands are:
 
 ```txt
 teacss [...patterns]
+teacss sort [...patterns]
 ```
 
 The CLI is pre-1.0. Keep this README, root `README.md`, `docs/knowledge/usage.md`, `skills/llms.md`, and `skills/teacss/SKILL.md` aligned when CLI behavior changes.
