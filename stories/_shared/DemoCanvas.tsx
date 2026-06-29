@@ -19,7 +19,7 @@ const headerStyle: CSSProperties = { display: "grid", gap: 5, paddingBottom: 16,
 const titleStyle: CSSProperties = { margin: 0, fontFamily: sans, fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em", color: fg };
 const introStyle: CSSProperties = { margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "62ch" };
 const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
-const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px", borderRadius: 5 };
+const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px" };
 const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
 
 // Hairline divider between examples so each reads as a distinct block (the first

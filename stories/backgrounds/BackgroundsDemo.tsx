@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const swatch = { width: 220, height: 64, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
+const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 
 // A small dotted source image, used to show how repeat / position / size / origin
 // reshape one tile. Transparent gaps let the box surface show through.
@@ -148,19 +148,19 @@ export function BackgroundClipDemo() {
   return (
     <DemoCanvas title="background-clip" intro="Limits how far the background paints toward the box edges.">
       <DemoSection label="bg-clip:border-box" note="Background fills out to the outer border edge (the default).">
-        <div className="bg-clip:border-box" style={{ ...swatch, ...fill, width: 220, border: "8px dashed rgba(255,255,255,0.5)", borderRadius: 6 }}>
+        <div className="bg-clip:border-box" style={{ ...swatch, ...fill, width: 220, border: "8px dashed rgba(255,255,255,0.5)" }}>
           border-box
         </div>
       </DemoSection>
 
       <DemoSection label="bg-clip:padding-box" note="Background stops at the inner edge of the border.">
-        <div className="bg-clip:padding-box" style={{ ...swatch, ...fill, width: 220, border: "8px dashed rgba(255,255,255,0.5)", borderRadius: 6 }}>
+        <div className="bg-clip:padding-box" style={{ ...swatch, ...fill, width: 220, border: "8px dashed rgba(255,255,255,0.5)" }}>
           padding-box
         </div>
       </DemoSection>
 
       <DemoSection label="bg-clip:content-box" note="Background paints only behind the content, inside the padding.">
-        <div className="bg-clip:content-box" style={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)", borderRadius: 6 }}>
+        <div className="bg-clip:content-box" style={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)" }}>
           content-box
         </div>
       </DemoSection>
@@ -177,7 +177,7 @@ export function BackgroundClipDemo() {
 export function BackgroundOriginDemo() {
   // A non-repeating image sized to one corner makes the positioning area visible.
   // The same dashed border frames each box so the shift in origin reads clearly.
-  const frame = { ...swatch, width: 220, padding: 16, border: "8px dashed rgba(255,255,255,0.45)", borderRadius: 6, backgroundClip: "border-box" } as const;
+  const frame = { ...swatch, width: 220, padding: 16, border: "8px dashed rgba(255,255,255,0.45)", backgroundClip: "border-box" } as const;
   const tile = { ...photo, backgroundRepeat: "no-repeat", backgroundSize: "64px 64px" } as const;
   return (
     <DemoCanvas title="background-origin" intro="Sets which box edge the background image is positioned from.">

@@ -4,15 +4,14 @@ import { formatCss } from "../_vocab/formatCss";
 
 const mdnPaddingUrl = "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/padding";
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const inner: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "4px 8px", borderRadius: 4 };
+const inner: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "4px 8px" };
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14, alignItems: "start" };
-const previewSurface: CSSProperties = { ...frame, borderRadius: 8, padding: 14, overflow: "auto" };
+const previewSurface: CSSProperties = { ...frame, padding: 14, overflow: "auto" };
 const previewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
-const previewStack: CSSProperties = { display: "grid", gap: 10, alignItems: "start" };
-const paddingTarget: CSSProperties = { ...frame, display: "inline-block", minWidth: 92, boxSizing: "border-box", borderRadius: 6 };
+const paddingTarget: CSSProperties = { ...frame, display: "inline-block", minWidth: 92, boxSizing: "border-box" };
 const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "vertical-rl" };
-const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, borderRadius: 4, background: "#7c3aed", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
+const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#7c3aed", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
 const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
 const scaleExampleStack: CSSProperties = { display: "grid", gap: 14 };
 const guidanceTableWrap: CSSProperties = { overflowX: "auto" };
@@ -21,12 +20,13 @@ const guidanceClassColumn: CSSProperties = { width: 196 };
 const guidanceHeadCell: CSSProperties = { padding: "8px 10px", textAlign: "left", color: "color-mix(in oklab, currentColor 58%, transparent)", borderBottom: "1px solid color-mix(in oklab, currentColor 12%, transparent)", fontWeight: 600 };
 const guidanceCell: CSSProperties = { padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, currentColor 8%, transparent)", verticalAlign: "top" };
 const guidanceClassCell: CSSProperties = { ...guidanceCell, width: 196, fontFamily: mono, color: "#7c3aed", whiteSpace: "nowrap" };
-const panelPaddingStyle = { ...paddingTarget, "--panel-padding": "18px" } as CSSProperties;
+const paddingScalePreviewValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+const paddingScaleProperties = { p: "padding", px: "padding-inline" } as const;
 const paddingGuidanceHoverCss = `
-.pg-token { position: relative; display: inline-flex; max-width: 100%; padding: 2px 5px; margin: -2px -5px; border: 0; border-radius: 5px; appearance: none; font: inherit; color: #7c3aed; background: transparent; cursor: default; outline: none; text-align: left; transition: color .1s ease, background .1s ease, box-shadow .1s ease; }
+.pg-token { position: relative; display: inline-flex; max-width: 100%; padding: 2px 5px; margin: -2px -5px; border: 0; appearance: none; font: inherit; color: #7c3aed; background: transparent; cursor: default; outline: none; text-align: left; transition: color .1s ease, background .1s ease, box-shadow .1s ease; }
 .pg-token:hover, .pg-token:focus, .pg-token:focus-visible { color: #6d28d9; background: color-mix(in oklab, #7c3aed 9%, transparent); }
 .pg-token:focus-visible { box-shadow: 0 0 0 2px color-mix(in oklab, #7c3aed 35%, transparent); }
-.pg-card { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; display: none; width: max-content; max-width: min(560px, calc(100vw - 32px)); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: 12.5px; color: var(--color-foreground, #18181b); background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 14%, transparent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 12px 32px color-mix(in oklab, currentColor 18%, transparent); }
+.pg-card { position: absolute; left: 0; top: calc(100% + 6px); z-index: 30; display: none; width: max-content; max-width: min(560px, calc(100vw - 32px)); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: 12.5px; color: var(--color-foreground, #18181b); background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 14%, transparent); padding: 10px 12px; box-shadow: 0 12px 32px color-mix(in oklab, currentColor 18%, transparent); }
 .pg-card code { font-family: ${mono}; white-space: pre-wrap; }
 @position-try --pg-shift { left: auto; right: 12px; top: calc(anchor(bottom) + 6px); bottom: auto; }
 @position-try --pg-shift-up { left: auto; right: 12px; bottom: calc(anchor(top) + 6px); top: auto; }
@@ -180,6 +180,8 @@ const paddingGuidanceCss = {
   "p:$x,2px": "padding:var(--x, 2px);",
 } satisfies Record<(typeof paddingScaleGuidance)[number][0], string>;
 
+type PaddingScalePrefix = keyof typeof paddingScaleProperties;
+
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
 
@@ -207,7 +209,25 @@ function PaddingGuidanceToken({ token, css, anchor, tooltipId }: { token: string
   );
 }
 
-function PaddingScaleGuidance() {
+function inlinePaddingGuidance(value: string, guidance: string) {
+  if (value === "0") return "Use to remove inline-axis padding while keeping block padding unchanged.";
+  if (value === "4!") return "Use the important suffix only when inline padding must override a competing declaration.";
+  if (value === "[--my-var]") return "Use a bracketed custom property reference when the variable name is already complete.";
+  if (value === "[2px_4px]") return "Use a bracketed shorthand when inline-start and inline-end padding need different custom values.";
+  if (value === "[calc(1rem_+_2px)]") return "Use a bracketed calculation when inline padding needs to combine tokens, units, or offsets.";
+  if (value === "$value") return "Use a value-side CSS variable when inline padding should come from runtime or theme-defined state.";
+  if (value === "$x,2px") return "Use a value-side CSS variable fallback when inline padding may be unset.";
+  return guidance.replaceAll("padding", "inline padding");
+}
+
+function paddingGuidanceRow(prefix: PaddingScalePrefix, sourceClassName: (typeof paddingScaleGuidance)[number][0], guidance: string) {
+  const value = sourceClassName.slice(2);
+  const className = `${prefix}:${value}`;
+  const css = paddingGuidanceCss[sourceClassName].replace(/^padding:/, `${paddingScaleProperties[prefix]}:`);
+  return { className, css, guidance: prefix === "p" ? guidance : inlinePaddingGuidance(value, guidance) };
+}
+
+function PaddingScaleGuidance({ prefix }: { prefix: PaddingScalePrefix }) {
   return (
     <div style={guidanceTableWrap}>
       <style>{paddingGuidanceHoverCss}</style>
@@ -223,16 +243,34 @@ function PaddingScaleGuidance() {
           </tr>
         </thead>
         <tbody>
-          {paddingScaleGuidance.map(([className, guidance], index) => (
-            <tr key={className}>
-              <td style={guidanceClassCell}>
-                <PaddingGuidanceToken token={className} css={paddingGuidanceCss[className]} anchor={`--pg-c${index}`} tooltipId={`pg-c${index}`} />
-              </td>
-              <td style={guidanceCell}>{guidance}</td>
-            </tr>
-          ))}
+          {paddingScaleGuidance.map(([sourceClassName, guidance], index) => {
+            const row = paddingGuidanceRow(prefix, sourceClassName, guidance);
+            return (
+              <tr key={row.className}>
+                <td style={guidanceClassCell}>
+                  <PaddingGuidanceToken token={row.className} css={row.css} anchor={`--pg-${prefix}-c${index}`} tooltipId={`pg-${prefix}-c${index}`} />
+                </td>
+                <td style={guidanceCell}>{row.guidance}</td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+function PaddingScalePreview({ prefix }: { prefix: PaddingScalePrefix }) {
+  return (
+    <div style={previewRow}>
+      {paddingScalePreviewValues.map((value) => {
+        const className = `${prefix}:${value}`;
+        return (
+          <div key={className} className={className} style={paddingTarget}>
+            <span style={paddingContent}>{className}</span>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -253,40 +291,12 @@ export function PaddingDemo() {
     >
       <PaddingExample label="p:" note="All-sides padding grows outward from the content box.">
         <div style={scaleExampleStack}>
-          <PaddingScaleGuidance />
-          <div style={previewRow}>
-            <div className="p:1x" style={paddingTarget}>
-              <span style={paddingContent}>p:1x</span>
-            </div>
-            <div className="p:2x" style={paddingTarget}>
-              <span style={paddingContent}>p:2x</span>
-            </div>
-            <div className="p:3x" style={paddingTarget}>
-              <span style={paddingContent}>p:3x</span>
-            </div>
-            <div className="p:4x" style={paddingTarget}>
-              <span style={paddingContent}>p:4x</span>
-            </div>
-            <div className="p:5x" style={paddingTarget}>
-              <span style={paddingContent}>p:5x</span>
-            </div>
-            <div className="p:6x" style={paddingTarget}>
-              <span style={paddingContent}>p:6x</span>
-            </div>
-            <div className="p:7x" style={paddingTarget}>
-              <span style={paddingContent}>p:7x</span>
-            </div>
-            <div className="p:8x" style={paddingTarget}>
-              <span style={paddingContent}>p:8x</span>
-            </div>
-            <div className="p:9x" style={paddingTarget}>
-              <span style={paddingContent}>p:9x</span>
-            </div>
-          </div>
+          <PaddingScaleGuidance prefix="p" />
+          <PaddingScalePreview prefix="p" />
         </div>
       </PaddingExample>
 
-      <PaddingExample label="pt:6 / pr:6 / pb:6 / pl:6" note="Physical edge padding targets top, right, bottom, or left directly.">
+      <PaddingExample label="pt: / pr: / pb: / pl:" note="Physical edge padding targets top, right, bottom, or left directly.">
         <div style={previewRow}>
           <div className="pt:6" style={paddingTarget}>
             <span style={paddingContent}>pt:6</span>
@@ -303,9 +313,10 @@ export function PaddingDemo() {
         </div>
       </PaddingExample>
 
-      <PaddingExample label="px:8" note="Inline-axis padding applies equally to inline start and inline end.">
-        <div className="px:8" style={paddingTarget}>
-          <span style={paddingContent}>px:8</span>
+      <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
+        <div style={scaleExampleStack}>
+          <PaddingScaleGuidance prefix="px" />
+          <PaddingScalePreview prefix="px" />
         </div>
       </PaddingExample>
 
@@ -315,7 +326,7 @@ export function PaddingDemo() {
         </div>
       </PaddingExample>
 
-      <PaddingExample label="pis:8 / pie:8" note="Logical inline padding follows the element direction.">
+      <PaddingExample label="pis: / pie:" note="Logical inline padding follows the element direction.">
         <div style={exampleGrid}>
           <div>
             <p style={directionLabel}>dir=ltr</p>
@@ -342,7 +353,7 @@ export function PaddingDemo() {
         </div>
       </PaddingExample>
 
-      <PaddingExample label="pbs:8 / pbe:8" note="Logical block padding follows the element writing mode.">
+      <PaddingExample label="pbs: / pbe:" note="Logical block padding follows the element writing mode.">
         <div style={exampleGrid}>
           <div>
             <p style={directionLabel}>writing-mode=horizontal-tb</p>
@@ -365,17 +376,6 @@ export function PaddingDemo() {
                 <span style={paddingContent}>pbe:8</span>
               </div>
             </div>
-          </div>
-        </div>
-      </PaddingExample>
-
-      <PaddingExample label="p:[calc(1rem_+_2px)] / p:$panel-padding" note="Custom values can be written as bracketed CSS or a value-side CSS variable.">
-        <div style={previewStack}>
-          <div className="p:[calc(1rem_+_2px)]" style={paddingTarget}>
-            <span style={paddingContent}>custom</span>
-          </div>
-          <div className="p:$panel-padding" style={panelPaddingStyle}>
-            <span style={paddingContent}>variable</span>
           </div>
         </div>
       </PaddingExample>

@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
+const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
 // Per-property demos: each renders above its property's reference table,
@@ -73,7 +73,7 @@ export function PositionDemo() {
 
       <DemoSection label="sticky" note="The header sticks to the top of the scroll container as the list scrolls under it.">
         <div style={{ ...frame, height: 120, overflow: "auto", padding: 0 }}>
-          <div className="sticky top:0" style={{ ...box, borderRadius: 0, position: "sticky" }}>
+          <div className="sticky top:0" style={{ ...box, position: "sticky" }}>
             sticky header
           </div>
           <div style={{ padding: 8, display: "grid", gap: 6 }}>
@@ -120,13 +120,13 @@ export function VisibilityDemo() {
         <table style={{ ...frame, borderCollapse: "collapse" }}>
           <tbody>
             <tr>
-              <td style={{ ...box, borderRadius: 0 }}>row 1</td>
+              <td style={{ ...box }}>row 1</td>
             </tr>
             <tr className="vis:collapse">
-              <td style={{ ...box, borderRadius: 0 }}>row 2 (collapsed)</td>
+              <td style={{ ...box }}>row 2 (collapsed)</td>
             </tr>
             <tr>
-              <td style={{ ...box, borderRadius: 0 }}>row 3</td>
+              <td style={{ ...box }}>row 3</td>
             </tr>
           </tbody>
         </table>

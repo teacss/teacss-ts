@@ -135,7 +135,7 @@ function Section({ title, intro, rows }: { title: string; intro: string; rows: R
       <div style={{ display: "grid", gap: 1 }}>
         {rows.map((r) => (
           <div key={r.token} style={{ display: "grid", gridTemplateColumns: "minmax(150px, 0.8fr) 1.5fr", gap: 12, alignItems: "baseline", padding: "3px 0" }}>
-            <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", borderRadius: 5, justifySelf: "start", whiteSpace: "nowrap" }}>{r.token}</code>
+            <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", justifySelf: "start", whiteSpace: "nowrap" }}>{r.token}</code>
             <div style={{ fontFamily: mono, fontSize: 12, lineHeight: 1.5, minWidth: 0 }}>
               <span style={{ wordBreak: "break-word" }}>{r.out}</span>
               {r.note ? <span style={{ display: "block", fontFamily: sans, color: muted, fontSize: 11.5 }}>{r.note}</span> : null}

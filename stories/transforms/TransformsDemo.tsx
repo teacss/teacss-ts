@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { width: 80, height: 56, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
+const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
 const stage = { display: "grid", placeItems: "center", height: 96, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
 
 // Per-property demos: each renders above its property's reference table.
@@ -15,7 +15,6 @@ const ghost: CSSProperties = {
   position: "absolute",
   width: 80,
   height: 56,
-  borderRadius: 6,
   border: "1px dashed color-mix(in oklab, currentColor 35%, transparent)",
 };
 const overlayStage: CSSProperties = { ...stage, position: "relative" };
@@ -588,7 +587,7 @@ export function TranslateZDemo() {
 // CSS Motion Path (offset-*): a dot rides along an offset-path. A small keyframe
 // animation drives offset-distance from 0% → 100% so the motion is actually visible.
 const motionStage = { display: "grid", placeItems: "center", height: 120, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
-const dot = { width: 16, height: 16, borderRadius: "50%", background: "#7c3aed" } as const;
+const dot = { width: 16, height: 16, background: "#7c3aed" } as const;
 const motionKeyframes = "@keyframes T-offset-ride{from{offset-distance:0%}to{offset-distance:100%}}";
 
 export function OffsetPathDemo() {
@@ -626,12 +625,12 @@ export function OffsetRotateDemo() {
     <DemoCanvas title="offset-rotate" intro="The element's rotation as it follows the path: auto (tangent), reverse, a fixed angle, or auto plus an angle offset.">
       <DemoSection label="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" note="Forces a fixed 90° rotation regardless of the path tangent.">
         <div style={motionStage}>
-          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" style={{ ...dot, width: 28, height: 12, borderRadius: 4 }} />
+          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:90deg" style={{ ...dot, width: 28, height: 12 }} />
         </div>
       </DemoSection>
       <DemoSection label="offset-rotate:[auto_90deg]" note="auto tangent plus a 90° offset, combined via [a_b].">
         <div style={motionStage}>
-          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:[auto_90deg]" style={{ ...dot, width: 28, height: 12, borderRadius: 4 }} />
+          <div className="offset-path:[ray(0deg)] offset-distance:50% offset-rotate:[auto_90deg]" style={{ ...dot, width: 28, height: 12 }} />
         </div>
       </DemoSection>
     </DemoCanvas>

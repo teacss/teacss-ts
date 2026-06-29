@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" } as const;
-const chip = { padding: "8px 12px", borderRadius: 6, color: "#fff" } as const;
+const chip = { padding: "8px 12px", color: "#fff" } as const;
 
 // Per-property demo: renders above the property's reference table.
 

@@ -11,18 +11,18 @@ const styles = `
 .using-root { font-family: ${sans}; color: var(--color-foreground); max-width: 880px; line-height: 1.6; }
 .using-title { margin: 0 0 4px; font-size: 22px; font-weight: 650; letter-spacing: -0.02em; }
 .using-lead { margin: 0 0 6px; font-size: 14px; color: color-mix(in oklab, currentColor 62%, transparent); max-width: 72ch; }
-.using-lead code { font-family: ${mono}; font-size: 12.5px; background: color-mix(in oklab, currentColor 8%, transparent); padding: 1px 5px; border-radius: 5px; }
+.using-lead code { font-family: ${mono}; font-size: 12.5px; background: color-mix(in oklab, currentColor 8%, transparent); padding: 1px 5px; }
 
 .using-step { display: grid; grid-template-columns: 30px 1fr; gap: 0 14px; padding: 18px 0; border-top: 1px solid color-mix(in oklab, currentColor 12%, transparent); }
-.using-num { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-family: ${mono}; font-size: 13px; font-weight: 600; color: var(--color-background); background: var(--color-foreground); }
+.using-num { width: 26px; height: 26px; display: grid; place-items: center; font-family: ${mono}; font-size: 13px; font-weight: 600; color: var(--color-background); background: var(--color-foreground); }
 .using-h { margin: 2px 0 8px; font-size: 16px; font-weight: 620; }
 .using-p { margin: 0 0 10px; font-size: 13.5px; color: color-mix(in oklab, currentColor 74%, transparent); }
-.using-p code { font-family: ${mono}; font-size: 12px; background: color-mix(in oklab, currentColor 9%, transparent); padding: 1px 5px; border-radius: 5px; white-space: nowrap; }
+.using-p code { font-family: ${mono}; font-size: 12px; background: color-mix(in oklab, currentColor 9%, transparent); padding: 1px 5px; white-space: nowrap; }
 
-.using-code { font-family: ${mono}; font-size: 12.5px; line-height: 1.65; background: #2d2a2e; color: #e7e4e8; border-radius: 10px; padding: 12px 15px; margin: 0 0 10px; overflow-x: auto; border: 1px solid color-mix(in oklab, currentColor 10%, transparent); white-space: pre; }
+.using-code { font-family: ${mono}; font-size: 12.5px; line-height: 1.65; background: #2d2a2e; color: #e7e4e8; padding: 12px 15px; margin: 0 0 10px; overflow-x: auto; border: 1px solid color-mix(in oklab, currentColor 10%, transparent); white-space: pre; }
 
 .using-tabs { display: flex; gap: 6px; margin: 0 0 8px; font-family: ${mono}; font-size: 12px; }
-.using-tab { padding: 3px 9px; border-radius: 6px; background: color-mix(in oklab, currentColor 8%, transparent); color: color-mix(in oklab, currentColor 70%, transparent); }
+.using-tab { padding: 3px 9px; background: color-mix(in oklab, currentColor 8%, transparent); color: color-mix(in oklab, currentColor 70%, transparent); }
 `;
 
 const Code = ({ children }: { children: string }) => <pre className="using-code">{children}</pre>;

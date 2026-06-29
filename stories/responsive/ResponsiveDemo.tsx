@@ -14,15 +14,15 @@ const chipBg = "color-mix(in oklab, currentColor 7%, transparent)";
 const accent = "#7c3aed";
 
 function Chip({ children }: { children: ReactNode }) {
-  return <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", borderRadius: 5, whiteSpace: "nowrap" }}>{children}</code>;
+  return <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", whiteSpace: "nowrap" }}>{children}</code>;
 }
 
 /** A worked example: a mono class string above the live element it's applied to. */
 function Example({ code, children, note }: { code: ReactNode; children: ReactNode; note?: ReactNode }) {
   return (
     <div style={{ display: "grid", gap: 8 }}>
-      <code style={{ fontFamily: mono, fontSize: 12.5, color: accent, background: chipBg, padding: "6px 9px", borderRadius: 6, justifySelf: "start" }}>{code}</code>
-      <div style={{ border: `1px solid ${hairline}`, borderRadius: 10, padding: 16, background: "color-mix(in oklab, currentColor 2.5%, transparent)" }}>{children}</div>
+      <code style={{ fontFamily: mono, fontSize: 12.5, color: accent, background: chipBg, padding: "6px 9px", justifySelf: "start" }}>{code}</code>
+      <div style={{ border: `1px solid ${hairline}`, padding: 16, background: "color-mix(in oklab, currentColor 2.5%, transparent)" }}>{children}</div>
       {note ? <p style={{ margin: 0, fontSize: 12.5, color: muted, lineHeight: 1.5 }}>{note}</p> : null}
     </div>
   );
@@ -40,7 +40,7 @@ function Section({ title, intro, children }: { title: string; intro?: ReactNode;
   );
 }
 
-const pill: CSSProperties = { fontFamily: mono, fontSize: 12, fontWeight: 600, color: "#fff", background: accent, padding: "4px 10px", borderRadius: 999 };
+const pill: CSSProperties = { fontFamily: mono, fontSize: 12, fontWeight: 600, color: "#fff", background: accent, padding: "4px 10px" };
 
 export function ResponsiveDemo(): ReactNode {
   return (
@@ -89,7 +89,7 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="Mobile-first" intro="Start with the base (smallest) style, then layer enhancements upward. The bare utility is the foundation; each @breakpoint overrides from that width up.">
         <Example code="square:16 square:32@md square:48@lg" note="16 (4rem) by default, 32 at @md, 48 at @lg. Grows as the viewport widens.">
-          <div className="square:16 square:32@md square:48@lg" style={{ background: accent, borderRadius: 8 }} />
+          <div className="square:16 square:32@md square:48@lg" style={{ background: accent }} />
         </Example>
       </Section>
 
@@ -106,7 +106,7 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="A responsive component" intro="Stacked on small screens, side-by-side from @md — the classic card. Flip flex-direction at the breakpoint.">
         <Example code="flex flex-column flex-row@md" note="Resize across @md (768px) to see the layout switch.">
-          <div className="flex flex-column flex-row@md" style={{ gap: 14, border: `1px solid ${hairline}`, borderRadius: 10, overflow: "hidden" }}>
+          <div className="flex flex-column flex-row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
             <div className="square:24 square:full@md" style={{ background: accent, flexShrink: 0, minHeight: 96, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
               media
             </div>
@@ -120,7 +120,7 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="Ranges & a single breakpoint" intro="Conditions stack with AND — write a min and a max together to target a band. @md@max-lg = from md up to lg only.">
         <Example code="display:none flex@md@max-lg" note="This bar appears only between @md and @lg. Two stacked media conditions nest.">
-          <div className="display:none flex@md@max-lg" style={{ background: "color-mix(in oklab, #16a34a 85%, transparent)", color: "#fff", padding: "8px 12px", borderRadius: 8, fontFamily: mono, fontSize: 12 }}>
+          <div className="display:none flex@md@max-lg" style={{ background: "color-mix(in oklab, #16a34a 85%, transparent)", color: "#fff", padding: "8px 12px", fontFamily: mono, fontSize: 12 }}>
             visible only @md–@lg
           </div>
           <p style={{ margin: "8px 0 0", fontSize: 12.5, color: muted }}>(Hidden below @md and at @lg and up.)</p>
@@ -129,14 +129,14 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="Arbitrary breakpoints" intro="One-off widths without touching the theme: @min-[…] / @max-[…].">
         <Example code="bg-color:slate-200 bg-color:sky-500@min-[600px]" note="Swaps colour at exactly 600px.">
-          <div className="bg-color:slate-200 bg-color:sky-500@min-[600px]" style={{ padding: "10px 12px", borderRadius: 8, fontFamily: mono, fontSize: 12 }}>
+          <div className="bg-color:slate-200 bg-color:sky-500@min-[600px]" style={{ padding: "10px 12px", fontFamily: mono, fontSize: 12 }}>
             slate-200 below 600px · sky-500 at ≥ 600px
           </div>
         </Example>
       </Section>
 
       <Section title="Customizing breakpoints" intro="Breakpoints come from theme.breakpoint — override or extend in your config and every @name (incl. your own) follows it live.">
-        <pre style={{ margin: 0, fontFamily: mono, fontSize: 12.5, background: chipBg, padding: 14, borderRadius: 8, overflowX: "auto", lineHeight: 1.6 }}>
+        <pre style={{ margin: 0, fontFamily: mono, fontSize: 12.5, background: chipBg, padding: 14, overflowX: "auto", lineHeight: 1.6 }}>
           {`defineConfig({
   theme: {
     // the default scale — override values or add your own names
@@ -149,9 +149,9 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="Container queries" intro="Respond to a parent's size instead of the viewport — component-level responsiveness. Mark a container with container-type, then use @container-* inside (sizes: sm 24rem … 2xl 42rem).">
         <Example code="container-type:inline-size  +  flex-column flex-row@container-sm" note="Drag the bottom-right corner to resize the container — the inner card flips at @container-sm (24rem), independent of the viewport.">
-          <div className="container-type:inline-size" style={{ resize: "horizontal", overflow: "auto", border: `1px dashed ${hairline}`, borderRadius: 10, padding: 12, minWidth: 180, maxWidth: "100%", width: 320 }}>
+          <div className="container-type:inline-size" style={{ resize: "horizontal", overflow: "auto", border: `1px dashed ${hairline}`, padding: 12, minWidth: 180, maxWidth: "100%", width: 320 }}>
             <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
-              <div className="square:14" style={{ background: accent, borderRadius: 6, flexShrink: 0 }} />
+              <div className="square:14" style={{ background: accent, flexShrink: 0 }} />
               <div style={{ fontSize: 12.5, color: muted }}>Stacks while the container is narrow; rows once it passes @container-sm.</div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12 } as const;
-const chip = { padding: "6px 10px", background: "#fff", borderRadius: 6 } as const;
+const chip = { padding: "6px 10px", background: "#fff" } as const;
 
 // Per-property demos: each renders above its property's reference table.
 
@@ -164,7 +164,7 @@ export function AppearanceDemo() {
   return (
     <DemoCanvas title="appearance" intro="Strips a control's native chrome so it can be styled from scratch.">
       <DemoSection label="appearance:none" note="Strips the browser's native styling so a control can be styled from scratch (here a stripped-down select).">
-        <select className="appearance:none" defaultValue="b" style={{ ...frame, width: 200, borderRadius: 6 }}>
+        <select className="appearance:none" defaultValue="b" style={{ ...frame, width: 200 }}>
           <option value="a">native chrome removed</option>
           <option value="b">appearance:none</option>
         </select>

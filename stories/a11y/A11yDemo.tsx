@@ -13,7 +13,7 @@ export function ScreenReaderDemo() {
       </DemoSection>
 
       <DemoSection label="sr:only (in a control)" note="A hidden prefix gives an icon button a meaningful label for screen readers.">
-        <button type="button" style={{ justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", borderRadius: 6, background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" }}>
+        <button type="button" style={{ justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" }}>
           <span className="sr:only">Open account settings: </span>
           Edit profile
         </button>
@@ -32,7 +32,7 @@ export function ForcedColorAdjustDemo() {
   return (
     <DemoCanvas title="forced-color-adjust" intro="Opt an element out of OS high-contrast / forced-colors overrides, keeping your chosen colors.">
       <DemoSection label="forced-color-adjust:none" note="Opts the element out of Windows High Contrast / forced-colors mode, keeping your chosen colors. No visible change unless forced colors are active.">
-        <div className="forced-color-adjust:none" style={{ padding: 12, borderRadius: 6, color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)" }}>
+        <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)" }}>
           keeps this gradient even in forced-colors mode
         </div>
       </DemoSection>

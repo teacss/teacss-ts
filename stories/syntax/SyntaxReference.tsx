@@ -35,8 +35,8 @@ const styles = `
 .syn-sub { margin: 0; font-size: 13px; line-height: 1.6; color: color-mix(in oklab, currentColor 56%, transparent); max-width: 70ch; }
 .syn-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-family: ${mono}; font-size: 11.5px; margin: 0 0 12px; }
 .syn-key { display: flex; align-items: center; gap: 7px; color: color-mix(in oklab, currentColor 60%, transparent); }
-.syn-swatch { width: 11px; height: 11px; border-radius: 3px; }
-.syn-panel { background: #2d2a2e; border-radius: 12px; padding: 2px 18px 14px; border: 1px solid color-mix(in oklab, currentColor 10%, transparent); }
+.syn-swatch { width: 11px; height: 11px; }
+.syn-panel { background: #2d2a2e; padding: 2px 18px 14px; border: 1px solid color-mix(in oklab, currentColor 10%, transparent); }
 .syn-sec { display: grid; gap: 7px; padding: 11px 0; border-top: 1px solid #3a373b; }
 .syn-sec:first-child { border-top: 0; }
 .syn-label { font-family: ${sans}; font-size: 11px; color: #939293; }

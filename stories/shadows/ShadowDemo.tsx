@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { width: 140, height: 56, borderRadius: 8, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
+const box = { width: 140, height: 56, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
 // Rings draw outside the box, so give them margin to keep the ring off neighbors.
 const ringBox = { ...box, margin: 6 } as const;
 // Inset shadows read best on a slightly recessed surface.

@@ -1,9 +1,9 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
+const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=240&q=60";
-const thumb = { width: 96, height: 64, borderRadius: 4, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" } as const;
+const thumb = { width: 96, height: 64, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" } as const;
 
 // Per-property demos: each renders above its property's reference table,
 // illustrating representative values side by side.
@@ -234,7 +234,7 @@ export function ShapeOutsideDemo() {
     <DemoCanvas title="shape-outside" intro="Wraps inline content around the geometry of a floated element — a basic-shape, image, or shape-box. Basic shapes go through [ ], e.g. [circle(50%)].">
       <DemoSection label="shape-outside:[circle(50%)]  (floated)" note="Text hugs the circular float instead of its square box.">
         <div style={{ ...frame }}>
-          <div className="shape-outside:[circle(50%)]" style={{ float: "left", width: 96, height: 96, borderRadius: "50%", background: "#7c3aed", marginRight: 12, shapeMargin: 8 }} />
+          <div className="shape-outside:[circle(50%)]" style={{ float: "left", width: 96, height: 96, clipPath: "circle(50%)", background: "#7c3aed", marginRight: 12, shapeMargin: 8 }} />
           <p style={{ margin: 0 }}>This paragraph flows around the floated circle. With shape-outside the text follows the circle's edge rather than the bounding box, so the line lengths curve in toward the middle and back out — a magazine-style wrap.</p>
         </div>
       </DemoSection>
@@ -253,7 +253,7 @@ export function ShapeMarginDemo() {
     <DemoCanvas title="shape-margin" intro="Adds a margin around a shape-outside contour, pushing wrapped text further from the float.">
       <DemoSection label="shape-margin:4  vs  shape-margin:16" note="A larger shape-margin opens more breathing room around the circular float.">
         <div style={{ ...frame }}>
-          <div className="shape-outside:[circle(50%)] shape-margin:16" style={{ float: "left", width: 96, height: 96, borderRadius: "50%", background: "#7c3aed", marginRight: 8 }} />
+          <div className="shape-outside:[circle(50%)] shape-margin:16" style={{ float: "left", width: 96, height: 96, clipPath: "circle(50%)", background: "#7c3aed", marginRight: 8 }} />
           <p style={{ margin: 0 }}>The wrapped text keeps a 16px gap from the circle's contour all the way around, so it never crowds the floated shape even where the curve bulges out.</p>
         </div>
       </DemoSection>

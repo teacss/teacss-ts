@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { background: "#7c3aed", color: "#fff", display: "grid", placeItems: "center", borderRadius: 4, minHeight: 32, padding: "0 8px" } as const;
+const box = { background: "#7c3aed", color: "#fff", display: "grid", placeItems: "center", minHeight: 32, padding: "0 8px" } as const;
 const track = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
 
 // Per-property demos: each renders above its property's reference table,

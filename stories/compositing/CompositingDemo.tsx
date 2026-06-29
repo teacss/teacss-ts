@@ -1,9 +1,9 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { width: 120, height: 56, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
-const chip = { background: "#7c3aed", color: "#fff", padding: "6px 10px", borderRadius: 4 } as const;
+const box = { width: 120, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
+const chip = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
-const swatch = { width: 220, height: 64, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
+const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 
 // Per-property demos: each renders above its property's reference table.
 

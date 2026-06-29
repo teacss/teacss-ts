@@ -11,11 +11,11 @@ export function ImageRenderingDemo() {
   return (
     <DemoCanvas title="image-rendering" intro="How the browser scales raster images — smoothing vs. preserving hard pixel edges.">
       <DemoSection label="image-rendering:pixelated" note="Upscaled image keeps hard pixel edges instead of smoothing them.">
-        <div className="image-rendering:pixelated" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }} />
+        <div className="image-rendering:pixelated" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%" }} />
       </DemoSection>
 
       <DemoSection label="image-rendering:edge" note="crisp-edges: preserves contrast and edges when scaling, without the strict nearest-neighbor of pixelated.">
-        <div className="image-rendering:edge" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }} />
+        <div className="image-rendering:edge" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%" }} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -49,10 +49,10 @@ export function ImageOrientationDemo() {
   return (
     <DemoCanvas title="image-orientation" intro="Controls how the engine rotates/flips an image. from-image honors the source's EXIF orientation; an angle or flip applies a manual rotation. The visible effect needs a rotated or EXIF-tagged source — the checker here has no orientation data, so this is illustrative.">
       <DemoSection label="image-orientation:from-image" note="Respects the orientation metadata baked into the image (EXIF).">
-        <div className="image-orientation:from-image" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }} />
+        <div className="image-orientation:from-image" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%" }} />
       </DemoSection>
       <DemoSection label="image-orientation:[90deg_flip]" note="A manual 90° rotation plus a horizontal flip, combined via [a_b].">
-        <div className="image-orientation:[90deg_flip]" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%", borderRadius: 6 }} />
+        <div className="image-orientation:[90deg_flip]" style={{ width: 96, height: 96, backgroundImage: tinyChecker, backgroundSize: "100% 100%" }} />
       </DemoSection>
     </DemoCanvas>
   );

@@ -15,17 +15,17 @@ const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const sans = "ui-sans-serif, system-ui, -apple-system, sans-serif";
 const accent = "#7c3aed";
 const styles = `
-.vt-root { color: var(--color-foreground); border-radius: 12px; padding: 18px 20px 20px; background: color-mix(in oklab, currentColor 3%, transparent); border: 1px solid color-mix(in oklab, currentColor 8%, transparent); }
+.vt-root { color: var(--color-foreground); padding: 18px 20px 20px; background: color-mix(in oklab, currentColor 3%, transparent); border: 1px solid color-mix(in oklab, currentColor 8%, transparent); }
 .vt-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-family: ${sans}; }
 .vt-eyebrow { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: color-mix(in oklab, currentColor 50%, transparent); }
 .vt-hint { margin: 0; font-size: 12px; color: color-mix(in oklab, currentColor 42%, transparent); }
 .vt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4px; font-family: ${mono}; }
 .vt-divider { height: 1px; margin: 12px 2px; background: color-mix(in oklab, currentColor 12%, transparent); }
-.vt-chip { position: relative; padding: 3px 7px; border-radius: 5px; font-size: 12px; line-height: 1.65; color: color-mix(in oklab, currentColor 72%, transparent); cursor: default; overflow-wrap: anywhere; transition: color .1s ease, background .1s ease; }
+.vt-chip { position: relative; padding: 3px 7px; font-size: 12px; line-height: 1.65; color: color-mix(in oklab, currentColor 72%, transparent); cursor: default; overflow-wrap: anywhere; transition: color .1s ease, background .1s ease; }
 .vt-chip:hover { color: ${accent}; background: color-mix(in oklab, ${accent} 9%, transparent); }
 /* Fallback (no CSS anchor positioning, e.g. Firefox): a plain chip-relative
    popover below the class. */
-.vt-pop { position: absolute; left: 0; top: calc(100% + 2px); z-index: 10; display: none; width: max-content; max-width: min(440px, calc(100vw - 24px)); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: 12.5px; color: var(--color-foreground); background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 14%, transparent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in oklab, currentColor 22%, transparent); }
+.vt-pop { position: absolute; left: 0; top: calc(100% + 2px); z-index: 10; display: none; width: max-content; max-width: min(440px, calc(100vw - 24px)); white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: 12.5px; color: var(--color-foreground); background: var(--color-background, #fff); border: 1px solid color-mix(in oklab, currentColor 14%, transparent); padding: 10px 12px; box-shadow: 0 10px 30px color-mix(in oklab, currentColor 22%, transparent); }
 /* Last-resort fallbacks: pin to the viewport's right edge (below, then above) so
    a popover wider than the room on either side of its chip — which can't be
    solved by flipping — still fits on screen at narrow viewports. */

@@ -50,7 +50,7 @@ function Grid({ dark }: { dark: boolean }) {
   const famLabel: CSSProperties = { fontFamily: mono, fontSize: 12, color: fg, display: "flex", alignItems: "center", justifyContent: "flex-end", padding: "0 8px 0 0", whiteSpace: "nowrap" };
 
   return (
-    <div style={{ background: surface, color: fg, borderRadius: 10, border: `1px solid ${hairline}`, padding: 16, display: "grid", gap: 8 }}>
+    <div style={{ background: surface, color: fg, border: `1px solid ${hairline}`, padding: 16, display: "grid", gap: 8 }}>
       <div style={grid}>
         {/* band header */}
         <div />
@@ -88,7 +88,7 @@ function Grid({ dark }: { dark: boolean }) {
 export function ColorsPalette({ dark = false }: { dark?: boolean }) {
   const fg = dark ? "#ededee" : "#18181b";
   return (
-    <section style={{ display: "grid", gap: 18, fontFamily: sans, color: fg, maxWidth: 980, background: dark ? "#0a0a0b" : "#fcfcfc", padding: 22, borderRadius: 14, border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)"}` }}>
+    <section style={{ display: "grid", gap: 18, fontFamily: sans, color: fg, maxWidth: 980, background: dark ? "#0a0a0b" : "#fcfcfc", padding: 22, border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)"}` }}>
       <header style={{ display: "grid", gap: 6 }}>
         <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", color: fg }}>Colors</h2>
         <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: dark ? "color-mix(in oklab, #fff 62%, transparent)" : "color-mix(in oklab, #000 55%, transparent)", maxWidth: "64ch" }}>

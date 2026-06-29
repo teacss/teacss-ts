@@ -2,7 +2,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 // Every filter swatch shares the same colorful base so the effect of each value
 // is easy to read across a ramp. A monospace label sits centered on the fill.
-const swatch = { width: 160, height: 64, borderRadius: 6, display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)", fontFamily: "ui-monospace, monospace" } as const;
+const swatch = { width: 160, height: 64, display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)", fontFamily: "ui-monospace, monospace" } as const;
 
 // Brightness/contrast/saturate/grayscale read best over a fill with a full range
 // of hues and tones, so these use a multi-stop gradient rather than the flat one.

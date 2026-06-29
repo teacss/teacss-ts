@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-const box = { padding: "10px 14px", borderRadius: 6, color: "#fff", background: "#7c3aed", cursor: "pointer", display: "inline-block" } as const;
+const box = { padding: "10px 14px", color: "#fff", background: "#7c3aed", cursor: "pointer", display: "inline-block" } as const;
 
 // Per-property demos: each renders above its property's reference table.
 //

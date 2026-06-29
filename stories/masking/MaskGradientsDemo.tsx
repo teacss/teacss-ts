@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 // A filled, photo-like backdrop so the mask's transparency reads against the page.
-const filled = { width: 280, height: 88, borderRadius: 8, background: "linear-gradient(135deg,#7c3aed,#ec4899)" } as const;
+const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#7c3aed,#ec4899)" } as const;
 
 // Gradient masks fade an element's own pixels to transparent: each box is a solid
 // fill, and the mask carves away the parts that reach the `…-to:transparent` stop.
