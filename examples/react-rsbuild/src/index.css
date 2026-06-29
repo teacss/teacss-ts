@@ -1,7 +1,10 @@
 @preset "teacss/preset-standard";
+
 @source "./**/*.{ts,tsx}";
+
 @custom {
   --color-rs-500: #ea580c;
   --color-rs-850: #7c2d12;
 }
+
 @teacss;
