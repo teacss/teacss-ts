@@ -1,16 +1,7 @@
 # @teacss/postcss
 
-PostCSS integration for TeaCSS.
-
-`@teacss/postcss` runs TeaCSS during a PostCSS pipeline, injects generated utilities, and lets a CSS file control the injection location with a placeholder comment.
-
-## Installation
-
-```bash
-npm i -D @teacss/postcss postcss
-# or
-bun add -d @teacss/postcss postcss
-```
+PostCSS integration for TeaCSS. It runs TeaCSS during the PostCSS pipeline and
+injects generated CSS into the current stylesheet.
 
 ## Usage
 
@@ -22,19 +13,17 @@ export default {
 };
 ```
 
-## Placeholder Injection
-
-Use this placeholder in your CSS to control where generated TeaCSS utilities are injected:
+Control the injection point with:
 
 ```css
 /* @teacss-placeholder */
 ```
 
-Without a placeholder, generated CSS is appended after the input CSS.
+Without the placeholder, generated CSS is appended after the input.
 
 ## Configuration
 
-Configuration comes from the **CSS entry** (`index.css` with `@preset` / `@source` / `@custom` / `@teacss`), resolved via `@teacss/config` — there is no `teacss.config.*` file:
+Configuration is resolved from the CSS entry:
 
 ```css
 @preset "@teacss/preset-standard";
@@ -42,12 +31,6 @@ Configuration comes from the **CSS entry** (`index.css` with `@preset` / `@sourc
 @teacss;
 ```
 
-You can also pass inline options to `pluginTeacss(options)` in your PostCSS config.
+Inline options may also be passed to `pluginTeacss(options)`.
 
-## Package Boundary
-
-`@teacss/postcss` owns PostCSS integration and CSS placeholder behavior. Token parsing, condition resolution, rule matching, and CSS generation belong to `@teacss/core` and the configured presets.
-
-## License
-
-MIT © Billgo.
+CSS files support `@apply`, `@screen`, `theme(...)`, and `icon(...)` transforms.

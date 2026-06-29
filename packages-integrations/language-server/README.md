@@ -1,70 +1,36 @@
 # @teacss/language-server
 
-Language server for TeaCSS. It gives editors two families of features over TeaCSS
-atomic classes:
+LSP server for TeaCSS editor features. It wraps `@teacss/language-service` and
+speaks over stdio.
 
-1. **Editor intelligence**: completion, hover with emitted CSS,
-   color swatches, rem→px preview, references, and matched-token annotations.
-2. **Token syntax highlighting**: each TeaCSS token is broken
-   into its grammatical parts — property, value, the `:` separator, the `!`
-   important flag, and each `@condition` — and surfaced as LSP semantic tokens so
-   an atomic class reads as structured code instead of one opaque identifier.
-
-Both are driven by `@teacss/core` + `@teacss/preset-standard` and your TeaCSS
-config, so what the editor shows always matches what the generator produces.
-
-## Run
-
-The package ships a standalone server binary that speaks LSP over stdio:
-
-```bash
+```sh
 teacss-language-server --stdio
 ```
 
-Point your editor's LSP client at it for files in a workspace that has a TeaCSS
-CSS entry (`index.css` with `@preset` / `@custom` …). Framework config files
-(`vite`, `svelte`, `astro`, …) are also discovered.
+## Features
 
-## Capabilities
+- Completion for TeaCSS utilities.
+- Hover previews with generated CSS.
+- Color swatches and color presentations.
+- References and matched-token annotations.
+- Semantic tokens for token-level syntax highlighting.
+- Config reload and matched-count custom requests.
 
-| Capability | What it does |
-| --- | --- |
-| Completion | Suggests utilities; color utilities show a swatch and emitted CSS. |
-| Hover | Shows the generated CSS for the token under the cursor. |
-| Document colors | Renders color swatches for color utilities. |
-| References | Finds other occurrences of the same (or alias-equivalent) utility. |
-| Semantic tokens | Token-level syntax highlighting (see below). |
-
-### Semantic token legend
-
-Each token is decomposed via the core parser (`parseClassToken`) following the
-token shape `(property:value | keyword)[!](@cond)*`, then categories are refined
-from the **resolved preset** (theme colors and breakpoints) — so meaning comes
-from the user's config rather than a hard-coded list.
-
-| Type | Applies to |
-| --- | --- |
-| `property` | property side of `property:value` (e.g. `bg`, `text`, `p`) |
-| `class` | a bare keyword utility (e.g. `flex`, `truncate`) |
-| `keyword` | a named value (e.g. `center`, `bold`) or a `@cond` (see modifiers) |
-| `number` | a numeric value (e.g. `4`, `-2`, `16px`) |
-| `enumMember` | a value that resolves to a color (theme palette or literal) |
-| `string` | an arbitrary value (e.g. `[10px]`) |
-| `operator` | the `:` separator and the trailing `!` important flag |
-| `type` | a selector/combinator or pseudo-element `@cond` (e.g. `@>li`, `@::before`) |
-
-Modifiers refine conditions and flags: `important` (the `!`), `pseudoClass`
-(`@hover`), `query` (breakpoint `@md`), `pseudoElement` (`@::before`), `selector`
-(`@>li`). In addition, **every** TeaCSS token carries a `teacss` marker modifier,
-so a client can color TeaCSS tokens via `*.teacss` rules without affecting the
-standard `property` / `keyword` / … colors of other languages.
+Semantic tokens are preset-aware. Values, breakpoints, pseudo-classes, selectors,
+and color utilities are classified from the resolved TeaCSS config rather than a
+hard-coded list.
 
 ## Settings
 
-Configuration is read from the `teacss` namespace. Notable keys include
-`colorPreview`, `remToPxPreview`, `strictAnnotationMatch`, `syntaxHighlight`
-(toggles semantic-token highlighting), and the `autocomplete` group (`matchType`,
-`strict`, `maxItems`).
+Settings are read from the `teacss` namespace. Common keys:
 
-Custom requests are exposed under `teacss/*` (`teacss/reloadConfig`,
-`teacss/getMatchedCount`, `teacss/getMatchedPositions`).
+- `teacss.syntaxHighlight`
+- `teacss.colorPreview`
+- `teacss.remToPxPreview`
+- `teacss.strictAnnotationMatch`
+- `teacss.autocomplete.matchType`
+- `teacss.autocomplete.strict`
+- `teacss.autocomplete.maxItems`
+
+Custom requests use the `teacss/*` namespace, including `teacss/reloadConfig`,
+`teacss/getMatchedCount`, and `teacss/getMatchedPositions`.

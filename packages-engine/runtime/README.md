@@ -1,8 +1,9 @@
 # @teacss/runtime
 
-Build-pipeline runtime for TeaCSS: context creation (config loading + generator)
-and source transformers. Used by the integrations (`@teacss/cli`, `@teacss/vite`,
-`@teacss/postcss`, `@teacss/language-service`).
+Shared build-pipeline runtime for TeaCSS integrations. It creates generator
+contexts, loads configuration through `@teacss/config`, tracks source modules,
+and runs source transformers.
 
-Holds the heavier build-pipeline concerns (config loading via `@teacss/config`)
-so they stay out of the lighter engine and preset packages.
+This package keeps heavier build concerns out of `@teacss/core` and preset
+packages. It is used by the CLI, Vite, PostCSS, language-service, and related
+tooling.

@@ -1,15 +1,24 @@
 # @teacss/config
 
-Config loading for TeaCSS. Discovers the CSS entry (`package.json` `"teacss":
-{ "entry": "…" }` override → `index.css` → `src/index.css`) and resolves its
-directives (`@preset` / `@source` / `@custom`) into a `UserConfig` — there is no
-`teacss.config.*` file. A recovery
-loader falls back to the last good config (or defaults) when resolution fails.
-Used by the build pipeline in [`@teacss/runtime`](../runtime) and the integrations.
+CSS-entry based configuration loading for TeaCSS.
+
+TeaCSS does not use `teacss.config.*`. Configuration is resolved from a CSS entry:
+the `package.json` `teacss.entry` override, then `index.css`, then
+`src/index.css`.
+
+```css
+@preset "@teacss/preset-standard";
+@source "./src/**/*.{ts,tsx}";
+@custom { --color-brand-500: #58a6ff; }
+@teacss;
+```
 
 ```ts
 import { createRecoveryConfigLoader } from "@teacss/config";
 
 const loadConfig = createRecoveryConfigLoader();
-const { config, sources } = await loadConfig(cwd);
+const { config, sources } = await loadConfig(process.cwd());
 ```
+
+The recovery loader keeps the last valid config when a file temporarily fails to
+resolve during watch mode.

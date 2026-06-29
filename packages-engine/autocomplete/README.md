@@ -1,13 +1,15 @@
 # @teacss/autocomplete
 
-Suggestion engine for TeaCSS. Given a generator, it produces utility-class
-completions for a partial token or a position in a file — the engine behind
-editor autocomplete in [`@teacss/language-service`](../../packages-integrations/language-service).
+Suggestion engine for TeaCSS editor integrations. Given a generator, it returns
+utility completions for partial tokens or positions inside a source file.
 
 ```ts
 import { createAutocomplete } from "@teacss/autocomplete";
 
-const ac = createAutocomplete(generator, { matchType: "prefix" });
-const suggestions = await ac.suggest("bg:re"); // -> ["bg:red-500", ...]
-const inFile = await ac.suggestInFile(code, offset);
+const autocomplete = createAutocomplete(generator, { matchType: "prefix" });
+
+await autocomplete.suggest("bg-color:r");
+await autocomplete.suggestInFile(code, offset);
 ```
+
+Used by `@teacss/language-service`.

@@ -1,27 +1,30 @@
 # @teacss/preset-icons
 
-Pure-CSS icon utilities for TeaCSS, powered by [Iconify](https://iconify.design)
-collections. Renders an icon as a single class (mask/background), no runtime.
+Pure-CSS icon utilities for TeaCSS, backed by Iconify collections. Icons render
+through CSS masks or backgrounds and require no runtime script.
 
-Register it in your CSS entry alongside the standard preset:
+## Usage
 
 ```css
 @preset "@teacss/preset-standard";
 @preset "@teacss/preset-icons";
+@teacss;
 ```
 
 ```html
 <span class="i:carbon-sun"></span>
 ```
 
-Pass options (scale, custom collections) when composing presets programmatically:
+Install the icon collections you use, for example `@iconify-json/carbon`.
+
+## Programmatic Setup
 
 ```ts
+import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { presetIcons } from "@teacss/preset-icons";
 
-createGenerator({ presets: [presetStandard(), presetIcons({ scale: 1.2 })] });
+const generator = await createGenerator({
+  presets: [presetStandard(), presetIcons({ scale: 1.2 })],
+});
 ```
-
-Install the icon sets you use (e.g. `@iconify-json/carbon`) so the collections
-can be resolved at build time.
