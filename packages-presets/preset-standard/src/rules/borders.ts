@@ -1,6 +1,24 @@
 import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { applyColor, colorHandler, cornerMap, defineProperty, directionMap, h, makeStaticRules, notLastChildSelector, placementMap, resolveStopColor, resolveThemeVariable } from "../helpers";
+import {
+  applyColor,
+  colorHandler,
+  cornerMap,
+  defineProperty,
+  directionMap,
+  gradientAnglePattern,
+  gradientRadialShapeSizes,
+  gradientRadialShapes,
+  h,
+  isGradientAngle,
+  makeStaticRules,
+  notLastChildSelector,
+  resolveGradientAngle,
+  resolveGradientDirective,
+  resolveGradientInterpolation,
+  resolveStopColor,
+  resolveThemeVariable,
+} from "../helpers";
 import type { Theme } from "../types";
 
 // outline default-style mechanism: width-only utilities emit `outline-style: var(--T-outline-style, solid)`
@@ -76,33 +94,8 @@ const BG_VIA_STOPS = `${BG_FIRST}, var(--T-border-gradient-from) var(--T-border-
 // The gradient image on the border. `slice: 1` makes the gradient fill the border box.
 const borderGradientImage = (type: string): Record<string, string> => ({ "border-image-source": `${type}-gradient(var(--T-border-gradient-stops))`, "border-image-slice": "1" });
 
-/** `/<interpolation>` → `<color-interpolation-method>`; `in` is always prepended. Default `in oklab`. */
-function resolveModifier(modifier?: string): string {
-  if (!modifier) return "in oklab";
-  if (modifier.startsWith("[") && modifier.endsWith("]")) return modifier.slice(1, -1).replace(/_/g, " ");
-  if (["longer", "shorter", "increasing", "decreasing"].includes(modifier)) return `in oklch ${modifier} hue`;
-  const hue = modifier.match(/^(.+)-(longer|shorter|increasing|decreasing)$/);
-  if (hue) return `in ${hue[1]} ${hue[2]} hue`;
-  return `in ${modifier}`;
-}
-
-const RADIAL_SHAPE = new Set(["circle", "ellipse"]);
-const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
-const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
-const isAnglePosition = (pos: string): boolean => pos[0] === "[" || ANGLE_RE.test(pos);
-const isRadialPosition = (pos: string): boolean => pos[0] === "[" || RADIAL_SHAPE_SIZE.has(pos);
-
-/** `border-linear-to:<side>` / `border-(radial|conic)-at:<pos>` → `<kw> <placement>`. */
-const resolveDirective = (kw: string, val: string): string => `${kw} ${h.bracket.cssvar(val) ?? placementMap[val] ?? val.replace(/-/g, " ")}`;
-
-/** angle geometry value: `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary. `from` prefixes the conic `from <angle>`. */
-function resolveAngle(pos: string, from: boolean): string {
-  if (pos[0] === "[") return h.bracket(pos) ?? "";
-  const angle = pos.match(ANGLE_RE);
-  if (!angle) return "";
-  const deg = angle[2] ? pos : `${pos}deg`;
-  return from ? `from ${deg}` : deg;
-}
+const isAnglePosition = (pos: string): boolean => isGradientAngle(pos);
+const isRadialPosition = (pos: string): boolean => pos[0] === "[" || gradientRadialShapeSizes.has(pos);
 
 function borderGradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
   const asPos = h.bracket.cssvar.percent(raw);
@@ -117,6 +110,8 @@ function borderGradientColor([, pos, raw]: string[], { theme }: RuleContext<Them
   }
   return [css, ...borderGradientProps];
 }
+
+const borderGradientMatcher = new RegExp(`^border-(linear|radial|conic):(${gradientAnglePattern}|\\[.+?\\]|[a-z][a-z0-9-]*)(?:\\/(.+))?$`);
 
 export const borders: Rule<Theme>[] = [
   // ── border width / style / color (1:1 prefixes + `--T-border-style` default-style mechanism; no value overload, v00.01) ──
@@ -263,11 +258,18 @@ export const borders: Rule<Theme>[] = [
   //   linear: border-linear · border-linear:45 · border-linear-to:right
   //   radial: border-radial:circle · border-radial:closest-side · border-radial-at:center
   //   conic:  border-conic:90 · border-conic-at:center      interpolation: border-linear:oklch
+  ...(["linear", "radial", "conic"] as const).map((type) => [`border-${type}`, borderGradientImage(type)] as Rule<Theme>),
   [
     /^border-linear-to:([^/]+)(?:\/(.+))?$/,
     (([, side, mod]: string[]) => {
-      const css: Record<string, string> = { "--T-border-gradient-position": resolveDirective("to", side), ...borderGradientImage("linear") };
-      if (mod != null) css["--T-border-gradient-interp"] = resolveModifier(mod);
+      const position = resolveGradientDirective("to", side);
+      if (position == null) return;
+      const css: Record<string, string> = { "--T-border-gradient-position": position, ...borderGradientImage("linear") };
+      if (mod != null) {
+        const interp = resolveGradientInterpolation(mod);
+        if (interp == null) return;
+        css["--T-border-gradient-interp"] = interp;
+      }
       return css;
     }) as never,
     { autocomplete: ["border-linear-to:(top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
@@ -275,29 +277,43 @@ export const borders: Rule<Theme>[] = [
   [
     /^border-(radial|conic)-at:([^/]+)(?:\/(.+))?$/,
     (([, type, pos, mod]: string[]) => {
-      const css: Record<string, string> = { "--T-border-gradient-at": resolveDirective("at", pos), ...borderGradientImage(type) };
-      if (mod != null) css["--T-border-gradient-interp"] = resolveModifier(mod);
+      const at = resolveGradientDirective("at", pos);
+      if (at == null) return;
+      const css: Record<string, string> = { "--T-border-gradient-at": at, ...borderGradientImage(type) };
+      if (mod != null) {
+        const interp = resolveGradientInterpolation(mod);
+        if (interp == null) return;
+        css["--T-border-gradient-interp"] = interp;
+      }
       return css;
     }) as never,
     { autocomplete: ["border-(radial|conic)-at:(center|top|bottom|left|right|top-left|top-right|bottom-left|bottom-right)"] },
   ],
   [
-    /^border-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?)?$/,
+    borderGradientMatcher,
     (([, type, pos, mod]: string[]) => {
       const css: Record<string, string> = {};
       if (pos != null) {
         const isPos = type === "radial" ? isRadialPosition : isAnglePosition;
         if (!isPos(pos)) {
-          css["--T-border-gradient-interp"] = resolveModifier(pos);
+          const interp = resolveGradientInterpolation(pos);
+          if (interp == null) return;
+          css["--T-border-gradient-interp"] = interp;
         } else if (type === "radial") {
           if (pos[0] === "[") css["--T-border-gradient-size"] = h.bracket(pos) ?? "";
-          else if (RADIAL_SHAPE.has(pos)) css["--T-border-gradient-shape"] = pos;
+          else if (gradientRadialShapes.has(pos)) css["--T-border-gradient-shape"] = pos;
           else css["--T-border-gradient-size"] = pos;
         } else {
-          css["--T-border-gradient-position"] = resolveAngle(pos, type === "conic");
+          const angle = resolveGradientAngle(pos, type === "conic");
+          if (angle == null) return;
+          css["--T-border-gradient-position"] = angle;
         }
       }
-      if (mod != null) css["--T-border-gradient-interp"] = resolveModifier(mod);
+      if (mod != null) {
+        const interp = resolveGradientInterpolation(mod);
+        if (interp == null) return;
+        css["--T-border-gradient-interp"] = interp;
+      }
       Object.assign(css, borderGradientImage(type));
       return css;
     }) as never,

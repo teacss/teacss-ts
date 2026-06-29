@@ -16,6 +16,7 @@ const filterCSS = filterKeys.map((i) => `var(--T-${i},)`).join(" ");
 const backdropKeys = ["backdrop-blur", "backdrop-brightness", "backdrop-contrast", "backdrop-grayscale", "backdrop-hue-rotate", "backdrop-invert", "backdrop-opacity", "backdrop-saturate", "backdrop-sepia"];
 const backdropProps = backdropKeys.map((i) => defineProperty(`--T-${i}`));
 const backdropCSS = backdropKeys.map((i) => `var(--T-${i},)`).join(" ");
+const percentDefaultFilterNames = ["grayscale", "invert", "sepia"] as const;
 
 function percentWithDefault(str?: string) {
   const v = h.bracket.cssvar(str || "");
@@ -34,23 +35,35 @@ function toFilter(name: string, resolve: (s: string, theme: Theme) => string | u
   };
 }
 
+function percentDefaultFilterValue(name: (typeof percentDefaultFilterNames)[number], backdrop = false): (CSSValueInput | string)[] {
+  if (backdrop) return [{ [`--T-backdrop-${name}`]: `${name}(100%)`, "-webkit-backdrop-filter": backdropCSS, "backdrop-filter": backdropCSS }, ...backdropProps];
+  return [{ [`--T-${name}`]: `${name}(100%)`, filter: filterCSS }, ...filterProps];
+}
+
+function percentDefaultFilterRules(name: (typeof percentDefaultFilterNames)[number]): Rule<Theme>[] {
+  return [
+    [name, percentDefaultFilterValue(name)],
+    [`filter-${name}`, percentDefaultFilterValue(name)],
+    [`backdrop-${name}`, percentDefaultFilterValue(name, true)],
+  ];
+}
+
 export const filters: Rule<Theme>[] = [
-  [/^(?:(backdrop-)|filter-)?blur(?::(.+))?$/, toFilter("blur", (s, theme) => (s && theme.blur?.[s] != null ? `var(--blur-${s})` : h.bracket.cssvar.px(s))) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
+  ...percentDefaultFilterNames.flatMap(percentDefaultFilterRules),
+  [/^(?:(backdrop-)|filter-)?blur:(.+)$/, toFilter("blur", (s, theme) => (s && theme.blur?.[s] != null ? `var(--blur-${s})` : h.bracket.cssvar.px(s))) as never, { autocomplete: ["blur:$blur", "backdrop-blur:$blur"] }],
   [/^(?:(backdrop-)|filter-)?brightness:(.+)$/, toFilter("brightness", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["brightness:<percent>"] }],
   [/^(?:(backdrop-)|filter-)?contrast:(.+)$/, toFilter("contrast", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["contrast:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?grayscale(?::(.+))?$/, toFilter("grayscale", percentWithDefault) as never, { autocomplete: ["grayscale", "grayscale:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?grayscale:(.+)$/, toFilter("grayscale", percentWithDefault) as never, { autocomplete: ["grayscale", "grayscale:<percent>"] }],
   [/^(?:(backdrop-)|filter-)?hue-rotate:(.+)$/, toFilter("hue-rotate", (s) => h.bracket.cssvar.degree(s)) as never, { autocomplete: ["hue-rotate:<degree>"] }],
-  [/^(?:(backdrop-)|filter-)?invert(?::(.+))?$/, toFilter("invert", percentWithDefault) as never, { autocomplete: ["invert", "invert:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?invert:(.+)$/, toFilter("invert", percentWithDefault) as never, { autocomplete: ["invert", "invert:<percent>"] }],
   [/^(backdrop-)opacity:(.+)$/, toFilter("opacity", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["backdrop-opacity:<percent>"] }],
   [/^(?:(backdrop-)|filter-)?saturate:(.+)$/, toFilter("saturate", (s) => h.bracket.cssvar.percent(s)) as never, { autocomplete: ["saturate:<percent>"] }],
-  [/^(?:(backdrop-)|filter-)?sepia(?::(.+))?$/, toFilter("sepia", percentWithDefault) as never, { autocomplete: ["sepia", "sepia:<percent>"] }],
+  [/^(?:(backdrop-)|filter-)?sepia:(.+)$/, toFilter("sepia", percentWithDefault) as never, { autocomplete: ["sepia", "sepia:<percent>"] }],
 
   // drop-shadow (filter only): theme scale (joined drop-shadow() layers) or arbitrary.
   [
-    /^(?:filter-)?drop-shadow(?::(.+))?$/,
+    /^(?:filter-)?drop-shadow:(.+)$/,
     (([, s]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined => {
-      // bare `drop-shadow` (no value) emits nothing — like box-shadow, there is no DEFAULT.
-      if (!s) return;
       let value: string | undefined;
       // themed key → reference the `--drop-shadow-<key>` var emitted by the preflight.
       if (theme.dropShadow?.[s] != null) value = `var(--drop-shadow-${s})`;

@@ -29,10 +29,13 @@ describe("mask-linear (angle)", () => {
   assertRule("mask-linear", `.mask-linear{${BASE}${LINEAR_SETUP}--T-mask-linear-position:;}`);
   assertRule("mask-linear:0", `.mask-linear\\:0{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * 0);}`);
   assertRule("mask-linear:45", `.mask-linear\\:45{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * 45);}`);
+  assertRule("mask-linear:-45", `.mask-linear\\:-45{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * -45);}`);
   assertRule("mask-linear:0.5", `.mask-linear\\:0\\.5{${BASE}${LINEAR_SETUP}--T-mask-linear-position:calc(1deg * 0.5);}`);
   // angle with an explicit unit (deg/grad/rad/turn) → as-is
   assertRule("mask-linear:30deg", `.mask-linear\\:30deg{${BASE}${LINEAR_SETUP}--T-mask-linear-position:30deg;}`);
+  assertRule("mask-linear:-30deg", `.mask-linear\\:-30deg{${BASE}${LINEAR_SETUP}--T-mask-linear-position:-30deg;}`);
   assertRule("mask-linear:0.5turn", `.mask-linear\\:0\\.5turn{${BASE}${LINEAR_SETUP}--T-mask-linear-position:0.5turn;}`);
+  assertRule("mask-linear:-0.5turn", `.mask-linear\\:-0\\.5turn{${BASE}${LINEAR_SETUP}--T-mask-linear-position:-0.5turn;}`);
   assertRule("mask-linear:1.5rad", `.mask-linear\\:1\\.5rad{${BASE}${LINEAR_SETUP}--T-mask-linear-position:1.5rad;}`);
   assertRule("mask-linear:[30deg]", `.mask-linear\\:\\[30deg\\]{${BASE}${LINEAR_SETUP}--T-mask-linear-position:30deg;}`);
   assertRule("mask-linear:[0.5turn]", `.mask-linear\\:\\[0\\.5turn\\]{${BASE}${LINEAR_SETUP}--T-mask-linear-position:0.5turn;}`);
@@ -78,8 +81,11 @@ describe("mask-radial (size) + mask-radial-at (position)", () => {
   // mask-radial-at:<position> — pure position value (placement keyword → spaced / arbitrary / $var)
   assertRule("mask-radial-at:center", ".mask-radial-at\\:center{--T-mask-radial-position:center;}");
   assertRule("mask-radial-at:top-left", ".mask-radial-at\\:top-left{--T-mask-radial-position:top left;}");
+  assertRule("mask-radial-at:left-top", ".mask-radial-at\\:left-top{--T-mask-radial-position:left top;}");
+  assertRule("mask-radial-at:left-10px-top-20px", ".mask-radial-at\\:left-10px-top-20px{--T-mask-radial-position:left 10px top 20px;}");
   assertRule("mask-radial-at:[10px_20px]", ".mask-radial-at\\:\\[10px_20px\\]{--T-mask-radial-position:10px 20px;}");
   assertRule("mask-radial-at:$x", ".mask-radial-at\\:\\$x{--T-mask-radial-position:var(--x);}");
+  assertRule("mask-radial-at:foo-bar", "");
 });
 
 describe("mask-radial-from (color / position stop)", () => {
@@ -106,9 +112,12 @@ describe("mask-radial-via (middle stop)", () => {
 describe("mask-conic (angle) + mask-conic-at (position)", () => {
   assertRule("mask-conic", `.mask-conic{${BASE}${CONIC_SETUP}--T-mask-conic-position:;}`);
   assertRule("mask-conic:90", `.mask-conic\\:90{${BASE}${CONIC_SETUP}--T-mask-conic-position:calc(1deg * 90);}`);
+  assertRule("mask-conic:-90", `.mask-conic\\:-90{${BASE}${CONIC_SETUP}--T-mask-conic-position:calc(1deg * -90);}`);
   assertRule("mask-conic:0.25", `.mask-conic\\:0\\.25{${BASE}${CONIC_SETUP}--T-mask-conic-position:calc(1deg * 0.25);}`);
   assertRule("mask-conic:90grad", `.mask-conic\\:90grad{${BASE}${CONIC_SETUP}--T-mask-conic-position:90grad;}`);
+  assertRule("mask-conic:-90grad", `.mask-conic\\:-90grad{${BASE}${CONIC_SETUP}--T-mask-conic-position:-90grad;}`);
   assertRule("mask-conic:0.25turn", `.mask-conic\\:0\\.25turn{${BASE}${CONIC_SETUP}--T-mask-conic-position:0.25turn;}`);
+  assertRule("mask-conic:-0.25turn", `.mask-conic\\:-0\\.25turn{${BASE}${CONIC_SETUP}--T-mask-conic-position:-0.25turn;}`);
   assertRule("mask-conic:[0.25turn]", `.mask-conic\\:\\[0\\.25turn\\]{${BASE}${CONIC_SETUP}--T-mask-conic-position:0.25turn;}`);
   // mask-conic-at:<position> — pure position value → --T-mask-conic-at (its own var; angle stays in -position)
   assertRule("mask-conic-at:center", ".mask-conic-at\\:center{--T-mask-conic-at:center;}");
@@ -117,11 +126,14 @@ describe("mask-conic (angle) + mask-conic-at (position)", () => {
   assertRule("mask-conic-at:left", ".mask-conic-at\\:left{--T-mask-conic-at:left;}");
   assertRule("mask-conic-at:right", ".mask-conic-at\\:right{--T-mask-conic-at:right;}");
   assertRule("mask-conic-at:top-left", ".mask-conic-at\\:top-left{--T-mask-conic-at:top left;}");
+  assertRule("mask-conic-at:left-top", ".mask-conic-at\\:left-top{--T-mask-conic-at:left top;}");
   assertRule("mask-conic-at:top-right", ".mask-conic-at\\:top-right{--T-mask-conic-at:top right;}");
   assertRule("mask-conic-at:bottom-left", ".mask-conic-at\\:bottom-left{--T-mask-conic-at:bottom left;}");
   assertRule("mask-conic-at:bottom-right", ".mask-conic-at\\:bottom-right{--T-mask-conic-at:bottom right;}");
   assertRule("mask-conic-at:[10px_20px]", ".mask-conic-at\\:\\[10px_20px\\]{--T-mask-conic-at:10px 20px;}");
+  assertRule("mask-conic-at:left-10px-top-20px", ".mask-conic-at\\:left-10px-top-20px{--T-mask-conic-at:left 10px top 20px;}");
   assertRule("mask-conic-at:$x", ".mask-conic-at\\:\\$x{--T-mask-conic-at:var(--x);}");
+  assertRule("mask-conic-at:foo-bar", "");
 });
 
 describe("mask-conic-from (color / position stop)", () => {

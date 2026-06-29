@@ -217,7 +217,9 @@ describe("border-conic — every scenario", () => {
   // ── angle: `from <angle>` (bare number → deg) → --T-border-gradient-position ──
   assertRule("border-conic:0", ".border-conic\\:0{--T-border-gradient-position:from 0deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:90", ".border-conic\\:90{--T-border-gradient-position:from 90deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-conic:-45", ".border-conic\\:-45{--T-border-gradient-position:from -45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:45deg", ".border-conic\\:45deg{--T-border-gradient-position:from 45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-conic:-45deg", ".border-conic\\:-45deg{--T-border-gradient-position:from -45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:0.5turn", ".border-conic\\:0\\.5turn{--T-border-gradient-position:from 0.5turn;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:1.5rad", ".border-conic\\:1\\.5rad{--T-border-gradient-position:from 1.5rad;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:100grad", ".border-conic\\:100grad{--T-border-gradient-position:from 100grad;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -233,7 +235,9 @@ describe("border-conic — every scenario", () => {
   assertRule("border-conic-at:bottom-left", ".border-conic-at\\:bottom-left{--T-border-gradient-at:at bottom left;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:bottom-right", ".border-conic-at\\:bottom-right{--T-border-gradient-at:at bottom right;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:[10px_20px]", ".border-conic-at\\:\\[10px_20px\\]{--T-border-gradient-at:at 10px 20px;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-conic-at:left-10px-top-20px", ".border-conic-at\\:left-10px-top-20px{--T-border-gradient-at:at left 10px top 20px;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:$x", ".border-conic-at\\:\\$x{--T-border-gradient-at:at var(--x);border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-conic-at:foo-bar", "");
 
   // ── arbitrary geometry (verbatim — write `from`/`at` yourself) → --T-border-gradient-position ──
   assertRule("border-conic:[from_45deg]", ".border-conic\\:\\[from_45deg\\]{--T-border-gradient-position:from 45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -262,9 +266,12 @@ describe("border-linear — every scenario", () => {
   assertRule("border-linear:0", ".border-linear\\:0{--T-border-gradient-position:0deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:45", ".border-linear\\:45{--T-border-gradient-position:45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:45.5", ".border-linear\\:45\\.5{--T-border-gradient-position:45.5deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-linear:-45", ".border-linear\\:-45{--T-border-gradient-position:-45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   // ── angle: explicit unit (deg/grad/rad/turn) → as-is ──
   assertRule("border-linear:30deg", ".border-linear\\:30deg{--T-border-gradient-position:30deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-linear:-30deg", ".border-linear\\:-30deg{--T-border-gradient-position:-30deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:0.5turn", ".border-linear\\:0\\.5turn{--T-border-gradient-position:0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-linear:-0.5turn", ".border-linear\\:-0\\.5turn{--T-border-gradient-position:-0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:1.5rad", ".border-linear\\:1\\.5rad{--T-border-gradient-position:1.5rad;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:100grad", ".border-linear\\:100grad{--T-border-gradient-position:100grad;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   // ── angle: arbitrary ──
@@ -280,8 +287,10 @@ describe("border-linear — every scenario", () => {
   assertRule("border-linear-to:top-left", ".border-linear-to\\:top-left{--T-border-gradient-position:to top left;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:bottom-right", ".border-linear-to\\:bottom-right{--T-border-gradient-position:to bottom right;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:bottom-left", ".border-linear-to\\:bottom-left{--T-border-gradient-position:to bottom left;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-linear-to:left-top", ".border-linear-to\\:left-top{--T-border-gradient-position:to left top;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:[10deg]", ".border-linear-to\\:\\[10deg\\]{--T-border-gradient-position:to 10deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:$x", ".border-linear-to\\:\\$x{--T-border-gradient-position:to var(--x);border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-linear-to:foo-bar", "");
 
   // ── interpolation only (bare; `in` auto-prepended) → --T-border-gradient-interp ──
   assertRule("border-linear:oklch", ".border-linear\\:oklch{--T-border-gradient-interp:in oklch;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -299,6 +308,7 @@ describe("border-linear — every scenario", () => {
   assertRule("border-linear:srgb-linear", ".border-linear\\:srgb-linear{--T-border-gradient-interp:in srgb-linear;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:display-p3", ".border-linear\\:display-p3{--T-border-gradient-interp:in display-p3;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:rec2020", ".border-linear\\:rec2020{--T-border-gradient-interp:in rec2020;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-linear:foo", "");
   // arbitrary interpolation goes after `/` (a bare `[…]` is an arbitrary angle/position)
   assertRule("border-linear-to:top/[in_oklch_longer_hue]", ".border-linear-to\\:top\\/\\[in_oklch_longer_hue\\]{--T-border-gradient-position:to top;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;--T-border-gradient-interp:in oklch longer hue;}");
 
@@ -338,7 +348,9 @@ describe("border-radial — every scenario", () => {
   assertRule("border-radial-at:bottom-left", ".border-radial-at\\:bottom-left{--T-border-gradient-at:at bottom left;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:bottom-right", ".border-radial-at\\:bottom-right{--T-border-gradient-at:at bottom right;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:[10px_20px]", ".border-radial-at\\:\\[10px_20px\\]{--T-border-gradient-at:at 10px 20px;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-radial-at:left-10px-top-20px", ".border-radial-at\\:left-10px-top-20px{--T-border-gradient-at:at left 10px top 20px;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:$x", ".border-radial-at\\:\\$x{--T-border-gradient-at:at var(--x);border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
+  assertRule("border-radial-at:foo-bar", "");
 
   // ── arbitrary: full geometry (shape/size/position combined) lands verbatim in --T-border-gradient-size ──
   assertRule("border-radial:[circle_at_top]", ".border-radial\\:\\[circle_at_top\\]{--T-border-gradient-size:circle at top;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");

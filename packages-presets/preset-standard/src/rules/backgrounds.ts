@@ -1,6 +1,6 @@
 import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { boxMap, colorHandler, defineProperty, h, makeStaticRules, placementMap, repeatMap, resolveStopColor } from "../helpers";
+import { boxMap, colorHandler, defineProperty, gradientAnglePattern, gradientRadialShapeSizes, gradientRadialShapes, h, isGradientAngle, makeStaticRules, placementMap, repeatMap, resolveGradientAngle, resolveGradientDirective, resolveGradientInterpolation, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 const bgColor = colorHandler("background-color");
@@ -41,48 +41,13 @@ const FIRST = "var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--
 const STOPS = `var(--T-bg-gradient-via-stops, ${FIRST}, var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position))`;
 const VIA_STOPS = `${FIRST}, var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position)`;
 
-/**
- * `/<interpolation>` → `<color-interpolation-method>`; `in` is always prepended. Default `in oklab`.
- *   oklch → in oklch · hsl → in hsl · longer → in oklch longer hue
- *   oklch-longer → in oklch longer hue · hsl-shorter → in hsl shorter hue
- *   srgb-linear / display-p3 → in srgb-linear / in display-p3 (hyphen kept — not a hue method)
- *   [in_oklch_longer_hue] → arbitrary (underscore → space)
- */
-function resolveModifier(modifier?: string): string {
-  if (!modifier) return "in oklab";
-  if (modifier.startsWith("[") && modifier.endsWith("]")) return modifier.slice(1, -1).replace(/_/g, " ");
-  if (["longer", "shorter", "increasing", "decreasing"].includes(modifier)) return `in oklch ${modifier} hue`;
-  const hue = modifier.match(/^(.+)-(longer|shorter|increasing|decreasing)$/);
-  if (hue) return `in ${hue[1]} ${hue[2]} hue`;
-  return `in ${modifier}`;
-}
-
-const RADIAL_SHAPE = new Set(["circle", "ellipse"]);
-const RADIAL_SHAPE_SIZE = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
-/** `<number>` (→ deg) or `<number><deg|grad|rad|turn>` (as-is). */
-const ANGLE_RE = /^([\d.]+)(deg|grad|rad|turn)?$/;
-
 /** An angle geometry (linear & conic) = `<angle>` (number, optional unit) or arbitrary `[…]`. Anything else is an interpolation keyword. (Direction uses `bg-linear-to:`; position uses `bg-(radial|conic)-at:`.) */
 function isAnglePosition(pos: string): boolean {
-  return pos[0] === "[" || ANGLE_RE.test(pos);
+  return isGradientAngle(pos);
 }
 /** A radial geometry = shape/size keyword or arbitrary `[…]`. Anything else is an interpolation keyword. (`at <position>` uses `bg-radial-at:`.) */
 function isRadialPosition(pos: string): boolean {
-  return pos[0] === "[" || RADIAL_SHAPE_SIZE.has(pos);
-}
-
-/** `bg-linear-to:<side>` / `bg-(radial|conic)-at:<pos>` → `<kw> <placement>` (placement keyword → spaced, arbitrary `[…]`, `$var`). */
-function resolveDirective(kw: string, val: string): string {
-  return `${kw} ${h.bracket.cssvar(val) ?? placementMap[val] ?? val.replace(/-/g, " ")}`;
-}
-
-/** angle geometry value (linear & conic): `45`→`45deg`, `30deg`/`0.5turn`→as-is, `[…]`→arbitrary (verbatim). `from` prefixes the conic `from <angle>`. */
-function resolveAngle(pos: string, from: boolean): string {
-  if (pos[0] === "[") return h.bracket(pos) ?? "";
-  const angle = pos.match(ANGLE_RE);
-  if (!angle) return "";
-  const deg = angle[2] ? pos : `${pos}deg`;
-  return from ? `from ${deg}` : deg;
+  return pos[0] === "[" || gradientRadialShapeSizes.has(pos);
 }
 
 function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (CSSValueInput | string)[] | undefined {
@@ -102,6 +67,8 @@ function gradientColor([, pos, raw]: string[], { theme }: RuleContext<Theme>): (
   }
   return [css, ...gradientProps];
 }
+
+const bgGradientMatcher = new RegExp(`^bg-(linear|radial|conic):(${gradientAnglePattern}|\\[.+?\\]|[a-z][a-z0-9-]*)(?:\\/(.+))?$`);
 
 export const backgrounds: Rule<Theme>[] = [
   // ── non-gradient longhands ───────────────────────────────────────────────────
@@ -126,12 +93,19 @@ export const backgrounds: Rule<Theme>[] = [
   [/^bg-attachment:(.+)$/, ([, s]) => ({ "background-attachment": h.bracket.cssvar.global(s) })],
 
   // ── gradient engine ───────────────────────────────────────────────────────────
+  ...(["linear", "radial", "conic"] as const).map((type) => [`bg-${type}`, { "background-image": `${type}-gradient(var(--T-bg-gradient-stops))` }] as Rule<Theme>),
   // `bg-linear-to:<side-or-corner>` → `--T-bg-gradient-position: to <side>` (its own var; pure direction value). Optional `/<interpolation>`.
   [
     /^bg-linear-to:([^/]+)(?:\/(.+))?$/,
     (([, side, mod]: string[]) => {
-      const css: Record<string, string> = { "--T-bg-gradient-position": resolveDirective("to", side) };
-      if (mod != null) css["--T-bg-gradient-interp"] = resolveModifier(mod);
+      const position = resolveGradientDirective("to", side);
+      if (position == null) return;
+      const css: Record<string, string> = { "--T-bg-gradient-position": position };
+      if (mod != null) {
+        const interp = resolveGradientInterpolation(mod);
+        if (interp == null) return;
+        css["--T-bg-gradient-interp"] = interp;
+      }
       css["background-image"] = "linear-gradient(var(--T-bg-gradient-stops))";
       return css;
     }) as never,
@@ -141,8 +115,14 @@ export const backgrounds: Rule<Theme>[] = [
   [
     /^bg-(radial|conic)-at:([^/]+)(?:\/(.+))?$/,
     (([, type, pos, mod]: string[]) => {
-      const css: Record<string, string> = { "--T-bg-gradient-at": resolveDirective("at", pos) };
-      if (mod != null) css["--T-bg-gradient-interp"] = resolveModifier(mod);
+      const at = resolveGradientDirective("at", pos);
+      if (at == null) return;
+      const css: Record<string, string> = { "--T-bg-gradient-at": at };
+      if (mod != null) {
+        const interp = resolveGradientInterpolation(mod);
+        if (interp == null) return;
+        css["--T-bg-gradient-interp"] = interp;
+      }
       css["background-image"] = `${type}-gradient(var(--T-bg-gradient-stops))`;
       return css;
     }) as never,
@@ -156,23 +136,31 @@ export const backgrounds: Rule<Theme>[] = [
   //   `/` is strictly a geometry→interpolation separator. Interpolation-only is written bare (the value is then an
   //   interpolation keyword by format): bg-linear:oklch · bg-linear:longer · bg-linear:srgb-linear. There is no leading-`/` form.
   [
-    /^bg-(linear|radial|conic)(?::([\d.]+(?:deg|grad|rad|turn)?|\[.+?\]|[a-z][a-z0-9-]*)(?:\/(.+))?)?$/,
+    bgGradientMatcher,
     (([, type, pos, mod]: string[]) => {
       const css: Record<string, string> = {};
       if (pos != null) {
         const isPos = type === "radial" ? isRadialPosition : isAnglePosition;
         if (!isPos(pos)) {
           // bare value that isn't a geometry token (e.g. `oklch`, `longer`) IS the interpolation
-          css["--T-bg-gradient-interp"] = resolveModifier(pos);
+          const interp = resolveGradientInterpolation(pos);
+          if (interp == null) return;
+          css["--T-bg-gradient-interp"] = interp;
         } else if (type === "radial") {
           if (pos[0] === "[") css["--T-bg-gradient-size"] = h.bracket(pos) ?? "";
-          else if (RADIAL_SHAPE.has(pos)) css["--T-bg-gradient-shape"] = pos;
+          else if (gradientRadialShapes.has(pos)) css["--T-bg-gradient-shape"] = pos;
           else css["--T-bg-gradient-size"] = pos; // size keyword
         } else {
-          css["--T-bg-gradient-position"] = resolveAngle(pos, type === "conic");
+          const angle = resolveGradientAngle(pos, type === "conic");
+          if (angle == null) return;
+          css["--T-bg-gradient-position"] = angle;
         }
       }
-      if (mod != null) css["--T-bg-gradient-interp"] = resolveModifier(mod);
+      if (mod != null) {
+        const interp = resolveGradientInterpolation(mod);
+        if (interp == null) return;
+        css["--T-bg-gradient-interp"] = interp;
+      }
       css["background-image"] = `${type}-gradient(var(--T-bg-gradient-stops))`;
       return css;
     }) as never,

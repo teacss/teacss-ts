@@ -1300,11 +1300,11 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-linear:45` / `bg-linear:[0.5turn]` | `--T-bg-gradient-position: 45deg`;`background-image: linear-gradient(var(--T-bg-gradient-stops))` | 裸数 → `deg`,带单位/`[]` 逐字 |
-| `bg-linear-to:top-right` | `--T-bg-gradient-position: to top right`;`background-image: linear-gradient(…)` | 纯方向写独立 `to <side>` 变量,可与角度分量并存 |
-| `bg-radial:circle` / `bg-radial:closest-side` / `bg-radial-at:center` | `--T-bg-gradient-shape: circle` / `--T-bg-gradient-size: closest-side` / `--T-bg-gradient-at: at center` | shape、size、position 各落不同分量变量;`bg-radial` 裸词条即 `radial-gradient(…)` |
+| `bg-linear:45` / `bg-linear:-45` / `bg-linear:[0.5turn]` | `--T-bg-gradient-position: 45deg`;`background-image: linear-gradient(var(--T-bg-gradient-stops))` | 裸数 → `deg`,带单位/`[]` 逐字;支持负角度 |
+| `bg-linear-to:top-right` / `bg-linear-to:left-top` | `--T-bg-gradient-position: to top right`;`background-image: linear-gradient(…)` | 纯方向写独立 `to <side>` 变量,可与角度分量并存;未知裸词不产出 |
+| `bg-radial:circle` / `bg-radial:closest-side` / `bg-radial-at:center` / `bg-radial-at:left-10px-top-20px` | `--T-bg-gradient-shape: circle` / `--T-bg-gradient-size: closest-side` / `--T-bg-gradient-at: at center` | shape、size、position 各落不同分量变量;position 支持明确方向/偏移 grammar;`bg-radial` 裸词条即 `radial-gradient(…)` |
 | `bg-conic:90` / `bg-conic-at:center` | `--T-bg-gradient-position: from 90deg` / `--T-bg-gradient-at: at center` | conic 角度前缀 `from`;位置用 `-at:` |
-| `bg-linear:oklch` / `bg-linear:longer` / `bg-linear/oklch-longer` | `--T-bg-gradient-interp: in oklch` / `in oklch longer hue` | 裸非几何 token 即插值;`/<interp>` 是几何→插值分隔;`srgb-linear`/`display-p3` 连字符保留,`[in_oklch_longer_hue]` 任意值 |
+| `bg-linear:oklch` / `bg-linear:longer` / `bg-linear:45/oklch-longer` | `--T-bg-gradient-interp: in oklch` / `in oklch longer hue` | 已知 CSS color interpolation token 才作为插值;`/<interp>` 是几何→插值分隔;`srgb-linear`/`display-p3` 连字符保留,`[in_oklch_longer_hue]` 任意值 |
 
 ### `bg-from:` / `bg-via:` / `bg-to:` — 渐变色标(+ 位置 `bg-from-position:` / `bg-via-position:` / `bg-to-position:`)→ 色标分量变量
 
@@ -1472,12 +1472,12 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `border-width:4 border-linear border-from:red-500 border-to:blue-500` | `border-image-source: linear-gradient(…); border-image-slice: 1`(+ 宽度来自 `border-width:4`) | 最小可见组合:宽度 + 类型 + 起止色标 |
-| `border-linear:45` / `border-linear:[0.5turn]` | `--T-border-gradient-position: 45deg`;`border-image-source: linear-gradient(var(--T-border-gradient-stops))` | 数字 → `deg`;方向用 `border-linear-to:right` |
-| `border-radial:circle` / `border-radial-at:center` | `--T-border-gradient-shape: circle` / `--T-border-gradient-at: at center` | shape/size/position 各落分量变量 |
+| `border-linear:45` / `border-linear:-45` / `border-linear:[0.5turn]` | `--T-border-gradient-position: 45deg`;`border-image-source: linear-gradient(var(--T-border-gradient-stops))` | 数字 → `deg`;支持负角度;方向用 `border-linear-to:right` |
+| `border-radial:circle` / `border-radial-at:center` / `border-radial-at:left-10px-top-20px` | `--T-border-gradient-shape: circle` / `--T-border-gradient-at: at center` | shape/size/position 各落分量变量;position 支持明确方向/偏移 grammar |
 | `border-conic:90` / `border-conic-at:center` | `--T-border-gradient-position: from 90deg` / `--T-border-gradient-at: at center` | conic 角度前缀 `from` |
 | `border-from:red-500` / `border-via:blue-400/50` / `border-to:transparent` | `--T-border-gradient-from/via/to: …`;装配 stops 链 | 复用全套颜色语法(`/NN` 透明度);`via` 触发三段链 |
 | `border-from:50%` / `border-to-position:75%` | `--T-border-gradient-from-position: 50%` / `--T-border-gradient-to-position: 75%` | 裸百分比 → 该段位置;显式位置词条 |
-| `border-linear:oklch` / `border-linear/longer` | `--T-border-gradient-interp: in oklch` / `in oklch longer hue` | 插值;`/<interp>` 是几何→插值分隔 |
+| `border-linear:oklch` / `border-linear:45/longer` | `--T-border-gradient-interp: in oklch` / `in oklch longer hue` | 已知 CSS color interpolation token 才作为插值;`/<interp>` 是几何→插值分隔 |
 
 ---
 
@@ -1777,9 +1777,9 @@ drop-shadow 仅在 `filter`(无 backdrop 对应),写入与 blur 等共用的同�
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `mask-linear:45` / `mask-conic:90` | `--T-mask-linear-position: calc(1deg * 45)`(`@property <angle>`,可补间)/ conic 同理 | 裸数 → `calc(1deg * n)`,带单位 `30deg`/`0.5turn` 逐字;角度变量类型化以便 transition/`@keyframes` 旋转遮罩 |
+| `mask-linear:45` / `mask-linear:-45` / `mask-conic:90` | `--T-mask-linear-position: calc(1deg * 45)`(`@property <angle>`,可补间)/ conic 同理 | 裸数 → `calc(1deg * n)`,带单位 `30deg`/`-0.5turn` 逐字;角度变量类型化以便 transition/`@keyframes` 旋转遮罩 |
 | `mask-radial:closest-side` | `--T-mask-radial-size: closest-side`;`--T-mask-radial: radial-gradient(…)` | radial 裸值设 ending-shape size;`shape` 默认 `ellipse`、`size` 默认 `farthest-corner` |
-| `mask-radial-at:center` / `mask-conic-at:top-right` | `--T-mask-radial-position: center` / `--T-mask-conic-at: top right` | 位置分量变量(placementMap,角点 → 空格);`mask-conic-at:` 为自有扩展 |
+| `mask-radial-at:center` / `mask-conic-at:top-right` / `mask-conic-at:left-10px-top-20px` | `--T-mask-radial-position: center` / `--T-mask-conic-at: top right` | 位置分量变量(placementMap/明确方向偏移 grammar);`mask-conic-at:` 为自有扩展 |
 | `mask-linear`(裸)| `mask-image: var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic)`;`mask-composite: intersect` | 默认装配,各分量初值透明 |
 
 ### `mask-stops` — `mask-<g>-from:` / `mask-<g>-to:` / `mask-<g>-via:`(`g` = linear/radial/conic 或边缘 t/r/b/l/x/y)→ 色标 / 位置分量变量
