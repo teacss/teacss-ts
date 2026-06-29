@@ -93,6 +93,18 @@ const borderImageAtoms = ["border-image-source", "border-image-slice", "border-i
 const fontVariantAtoms = ["font-variant-caps", "font-variant-ligatures", "font-variant-numeric", "font-variant-east-asian", "font-variant-alternates", "font-variant-position"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode"];
+const screenReaderAtoms = unique([
+  "position",
+  "width",
+  "height",
+  ...sideAtoms("padding", physicalDirectionMap[""]),
+  ...sideAtoms("margin", physicalDirectionMap[""]),
+  "overflow-x",
+  "overflow-y",
+  "clip",
+  ...whiteSpaceAtoms,
+  ...sideAtoms("border-width", physicalDirectionMap[""]),
+]);
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 
@@ -157,6 +169,19 @@ const overlaps: Overlaps = {
   "align-self": ["align-self"],
   "justify-self": ["justify-self"],
 
+  // Grid aliases and line shorthands.
+  ...aliases("grid-template-columns", ["grid-columns", "grid-template-columns"]),
+  ...aliases("grid-template-rows", ["grid-rows", "grid-template-rows"]),
+  "grid-column": ["grid-column-start", "grid-column-end"],
+  "grid-column-span": ["grid-column-start", "grid-column-end"],
+  "grid-column-start": ["grid-column-start"],
+  "grid-column-end": ["grid-column-end"],
+  "grid-row": ["grid-row-start", "grid-row-end"],
+  "grid-row-span": ["grid-row-start", "grid-row-end"],
+  "grid-row-start": ["grid-row-start"],
+  "grid-row-end": ["grid-row-end"],
+  "grid-area": ["grid-row-start", "grid-column-start", "grid-row-end", "grid-column-end"],
+
   // Layout shorthand axes.
   overflow: ["overflow-x", "overflow-y"],
   "overflow-x": ["overflow-x"],
@@ -167,6 +192,7 @@ const overlaps: Overlaps = {
 
   // Text flow shorthands and multi-property helpers.
   "line-clamp": ["-webkit-line-clamp", "overflow-x", "overflow-y", "display", "-webkit-box-orient"],
+  sr: screenReaderAtoms,
   "text-overflow": ["text-overflow"],
   "text-wrap": textWrapAtoms,
   "text-wrap-mode": ["text-wrap-mode"],
@@ -330,6 +356,9 @@ keyword("invert", filterComponentAtoms.invert);
 keyword("filter-invert", filterComponentAtoms.invert);
 keyword("sepia", filterComponentAtoms.sepia);
 keyword("filter-sepia", filterComponentAtoms.sepia);
+keyword("backdrop-grayscale", backdropComponentAtoms["backdrop-grayscale"]);
+keyword("backdrop-invert", backdropComponentAtoms["backdrop-invert"]);
+keyword("backdrop-sepia", backdropComponentAtoms["backdrop-sepia"]);
 keyword("ring", "ring-width");
 keyword("inset-ring", "inset-ring-width");
 keyword("transition", transitionAtoms);

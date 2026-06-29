@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 // translate composes per-axis vars; unset axes fall back to 0.
 const TR = "var(--T-translate-x, 0) var(--T-translate-y, 0) var(--T-translate-z, 0)";
@@ -112,6 +112,20 @@ describe("translate", () => {
   // `none` is single-valued (not composed); unknown bare value → nothing.
   assertRule("translate:none", ".translate\\:none{translate:none;}");
   assertRule("translate:foo", "");
+
+  for (const narrow of ["translate-x:8", "translate-y:8"]) {
+    assertMerge(["translate:4", narrow], `translate:4 ${narrow}`);
+    assertMerge([narrow, "translate:4"], "translate:4");
+  }
+  assertMerge(["translate-x:4", "translate-x:8"], "translate-x:8");
+  assertMerge(["translate-y:4", "translate-y:8"], "translate-y:8");
+  assertMerge(["translate-x:4", "translate-y:8"], "translate-x:4 translate-y:8");
+  assertMerge(["translate:4", "translate-z:2"], "translate:4 translate-z:2");
+  assertMerge(["translate-z:2", "translate:4"], "translate-z:2 translate:4");
+  assertMerge(["translate:4!", "translate-x:8"], "translate:4!");
+  assertMerge(["translate-x:8", "translate:4!"], "translate:4!");
+  assertMerge(["translate:4@hover", "translate-x:8"], "translate:4@hover translate-x:8");
+  assertMerge(["translate-x:8@hover", "translate:4@hover"], "translate:4@hover");
 });
 
 describe("rotate", () => {
@@ -154,6 +168,20 @@ describe("scale", () => {
   assertRule("scale-x:inherit", ".scale-x\\:inherit{scale:inherit;}");
   // unknown bare value → nothing.
   assertRule("scale:foo", "");
+
+  for (const narrow of ["scale-x:75", "scale-y:75"]) {
+    assertMerge(["scale:50", narrow], `scale:50 ${narrow}`);
+    assertMerge([narrow, "scale:50"], "scale:50");
+  }
+  assertMerge(["scale-x:50", "scale-x:75"], "scale-x:75");
+  assertMerge(["scale-y:50", "scale-y:75"], "scale-y:75");
+  assertMerge(["scale-x:50", "scale-y:75"], "scale-x:50 scale-y:75");
+  assertMerge(["scale:50", "scale-z:75"], "scale:50 scale-z:75");
+  assertMerge(["scale-z:75", "scale:50"], "scale-z:75 scale:50");
+  assertMerge(["scale:50!", "scale-y:75"], "scale:50!");
+  assertMerge(["scale-y:75", "scale:50!"], "scale:50!");
+  assertMerge(["scale:50@hover", "scale-y:75"], "scale:50@hover scale-y:75");
+  assertMerge(["scale-y:75@hover", "scale:50@hover"], "scale:50@hover");
 });
 
 describe("skew", () => {
@@ -167,6 +195,18 @@ describe("skew", () => {
   assertRule("skew-x:[0.5turn]", `.skew-x\\:\\[0\\.5turn\\]{--T-skew-x:skewX(0.5turn);transform:${TF};}`);
   // rotate axis + skew compose (shared chain) instead of overwriting.
   assertRule(["rotate-z:90", "skew-x:6"], `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`);
+
+  for (const narrow of ["skew-x:12", "skew-y:12"]) {
+    assertMerge(["skew:6", narrow], `skew:6 ${narrow}`);
+    assertMerge([narrow, "skew:6"], "skew:6");
+  }
+  assertMerge(["skew-x:6", "skew-x:12"], "skew-x:12");
+  assertMerge(["skew-y:6", "skew-y:12"], "skew-y:12");
+  assertMerge(["skew-x:6", "skew-y:12"], "skew-x:6 skew-y:12");
+  assertMerge(["skew:6!", "skew-x:12"], "skew:6!");
+  assertMerge(["skew-x:12", "skew:6!"], "skew:6!");
+  assertMerge(["skew:6@hover", "skew-x:12"], "skew:6@hover skew-x:12");
+  assertMerge(["skew-x:12@hover", "skew:6@hover"], "skew:6@hover");
 });
 
 describe("transform-box", () => {

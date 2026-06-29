@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 // `colors` list (includes outline-color); the bare-transition default extends it.
 const COMMON = "color, background-color, border-color, outline-color, text-decoration-color, fill, stroke";
@@ -24,6 +24,18 @@ describe("transition", () => {
   assertRule("transition:inherit", `.transition\\:inherit{${T("inherit")}}`);
   // an unknown bare keyword is rejected.
   assertRule("transition:foo", "");
+
+  for (const narrow of ["transition-property:opacity", "transition-duration:300", "transition-timing:linear"]) {
+    assertMerge(["transition", narrow], `transition ${narrow}`);
+    assertMerge([narrow, "transition"], "transition");
+  }
+  assertMerge(["transition:all", "transition:colors"], "transition:colors");
+  assertMerge(["transition", "transition-delay:100"], "transition transition-delay:100");
+  assertMerge(["transition-delay:100", "transition"], "transition-delay:100 transition");
+  assertMerge(["transition!", "transition-duration:300"], "transition!");
+  assertMerge(["transition-duration:300", "transition!"], "transition!");
+  assertMerge(["transition@hover", "transition-duration:300"], "transition@hover transition-duration:300");
+  assertMerge(["transition-duration:300@hover", "transition@hover"], "transition@hover");
 });
 
 describe("transition-behavior", () => {
@@ -62,6 +74,11 @@ describe("transition-property", () => {
   assertRule("transition-property:width", "");
   // the `property:` abbrev is removed.
   assertRule("property:transform", "");
+
+  assertMerge(["transition-property:opacity", "transition-property:transform"], "transition-property:transform");
+  assertMerge(["transition-property:opacity!", "transition-property:transform"], "transition-property:opacity!");
+  assertMerge(["transition-property:opacity@hover", "transition-property:transform"], "transition-property:opacity@hover transition-property:transform");
+  assertMerge(["transition-property:opacity@hover", "transition-property:transform@hover"], "transition-property:transform@hover");
 });
 
 describe("transition-duration", () => {
@@ -76,6 +93,11 @@ describe("transition-duration", () => {
   assertRule("transition-duration:foo", "");
   // removed `duration:` abbrev → nothing (one representative).
   assertRule("duration:150", "");
+
+  assertMerge(["transition-duration:150", "transition-duration:300"], "transition-duration:300");
+  assertMerge(["transition-duration:150!", "transition-duration:300"], "transition-duration:150!");
+  assertMerge(["transition-duration:150@hover", "transition-duration:300"], "transition-duration:150@hover transition-duration:300");
+  assertMerge(["transition-duration:150@hover", "transition-duration:300@hover"], "transition-duration:300@hover");
 });
 
 describe("transition-delay", () => {
@@ -89,6 +111,11 @@ describe("transition-delay", () => {
   assertRule("transition-delay:foo", "");
   // removed `delay:` abbrev → nothing (one representative).
   assertRule("delay:100", "");
+
+  assertMerge(["transition-delay:100", "transition-delay:200"], "transition-delay:200");
+  assertMerge(["transition-delay:100!", "transition-delay:200"], "transition-delay:100!");
+  assertMerge(["transition-delay:100@hover", "transition-delay:200"], "transition-delay:100@hover transition-delay:200");
+  assertMerge(["transition-delay:100@hover", "transition-delay:200@hover"], "transition-delay:200@hover");
 });
 
 describe("transition-timing (transition-timing-function)", () => {
@@ -107,4 +134,9 @@ describe("transition-timing (transition-timing-function)", () => {
   // removed aliases → nothing: the `timing:` abbrev and the long `transition-timing-function:` name (v00.02).
   assertRule("timing:linear", "");
   assertRule("transition-timing-function:linear", "");
+
+  assertMerge(["transition-timing:ease-in", "transition-timing:linear"], "transition-timing:linear");
+  assertMerge(["transition-timing:ease-in!", "transition-timing:linear"], "transition-timing:ease-in!");
+  assertMerge(["transition-timing:ease-in@hover", "transition-timing:linear"], "transition-timing:ease-in@hover transition-timing:linear");
+  assertMerge(["transition-timing:ease-in@hover", "transition-timing:linear@hover"], "transition-timing:linear@hover");
 });

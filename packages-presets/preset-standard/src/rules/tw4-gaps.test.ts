@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("logical sizing (inline-size / block-size)", () => {
   // inline-size: value forms + axis-dependent screen (→ 100vw)
@@ -41,6 +41,20 @@ describe("logical sizing (inline-size / block-size)", () => {
   assertRule("block:4", "");
   assertRule("is:4", "");
   assertRule("bs:1c", "");
+
+  assertMerge(["inline-size:4", "inline-size:8"], "inline-size:8");
+  assertMerge(["block-size:4", "block-size:8"], "block-size:8");
+  assertMerge(["inline-size:4", "w:8"], "w:8");
+  assertMerge(["w:8", "inline-size:4"], "inline-size:4");
+  assertMerge(["block-size:4", "h:8"], "h:8");
+  assertMerge(["h:8", "block-size:4"], "block-size:4");
+  assertMerge(["min-inline-size:4", "min-w:8"], "min-w:8");
+  assertMerge(["min-h:8", "min-block-size:4"], "min-block-size:4");
+  assertMerge(["max-inline-size:9c", "max-w:8"], "max-w:8");
+  assertMerge(["max-h:8", "max-block-size:full"], "max-block-size:full");
+  assertMerge(["inline-size:4!", "w:8"], "inline-size:4!");
+  assertMerge(["inline-size:4@hover", "w:8"], "inline-size:4@hover w:8");
+  assertMerge(["w:8@hover", "inline-size:4@hover"], "inline-size:4@hover");
 });
 
 // `zoom` has its own exhaustive block in transforms.test.ts.

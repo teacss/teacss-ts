@@ -1,6 +1,6 @@
 import { describe } from "bun:test";
 import { globalKeywords } from "@teacss/rule-helpers";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 import { displayValues } from "../constants";
 
 describe("float", () => {
@@ -46,6 +46,15 @@ describe("position", () => {
   assertRule("absolute", ".absolute{position:absolute;}");
   assertRule("relative", ".relative{position:relative;}");
   assertRule("sticky", ".sticky{position:sticky;}");
+
+  assertMerge(["position:static", "position:relative"], "position:relative");
+  assertMerge(["absolute", "relative"], "relative");
+  assertMerge(["position:static", "absolute"], "absolute");
+  assertMerge(["absolute", "position:relative"], "position:relative");
+  assertMerge(["absolute!", "relative"], "absolute!");
+  assertMerge(["absolute", "relative!"], "relative!");
+  assertMerge(["absolute@hover", "relative"], "absolute@hover relative");
+  assertMerge(["absolute@hover", "relative@hover"], "relative@hover");
 });
 
 describe("z-index", () => {
@@ -79,6 +88,20 @@ describe("inset edges", () => {
   assertRule("top:$x", ".top\\:\\$x{top:var(--x);}");
   assertRule("top:inherit", ".top\\:inherit{top:inherit;}");
   assertRule("top:foo", "");
+
+  for (const narrow of ["inset-x:8", "inset-y:8", "top:8", "right:8", "bottom:8", "left:8", "start:8", "end:8"]) {
+    assertMerge(["inset:4", narrow], `inset:4 ${narrow}`);
+    assertMerge([narrow, "inset:4"], "inset:4");
+  }
+  assertMerge(["inset-x:4", "left:8"], "inset-x:4 left:8");
+  assertMerge(["left:8", "inset-x:4"], "inset-x:4");
+  assertMerge(["inset-y:4", "top:8"], "inset-y:4 top:8");
+  assertMerge(["top:8", "inset-y:4"], "inset-y:4");
+  assertMerge(["inset:4", "inset:8"], "inset:8");
+  assertMerge(["inset:4!", "top:8"], "inset:4!");
+  assertMerge(["top:8", "inset:4!"], "inset:4!");
+  assertMerge(["inset:4@hover", "top:8"], "inset:4@hover top:8");
+  assertMerge(["top:8@hover", "inset:4@hover"], "inset:4@hover");
 });
 
 describe("anchor positioning (anchor-name / position-anchor / position-area)", () => {
@@ -126,6 +149,14 @@ describe("box-sizing", () => {
   // bare `border-box` / `content-box` set box-sizing directly (no prefix)
   assertRule("border-box", ".border-box{box-sizing:border-box;}");
   assertRule("content-box", ".content-box{box-sizing:content-box;}");
+
+  assertMerge(["box-sizing:border", "box-sizing:content"], "box-sizing:content");
+  assertMerge(["border-box", "content-box"], "content-box");
+  assertMerge(["border-box", "box-sizing:content"], "box-sizing:content");
+  assertMerge(["box-sizing:border", "content-box"], "content-box");
+  assertMerge(["border-box!", "content-box"], "border-box!");
+  assertMerge(["border-box@hover", "content-box"], "border-box@hover content-box");
+  assertMerge(["border-box@hover", "content-box@hover"], "content-box@hover");
 });
 
 describe("display", () => {
@@ -155,6 +186,15 @@ describe("display", () => {
   }
   // bare `none` is NOT a display utility (use `hidden`); `display:none` still works
   assertRule("none", "");
+
+  assertMerge(["display:flex", "display:grid"], "display:grid");
+  assertMerge(["flex", "hidden"], "hidden");
+  assertMerge(["display:block", "hidden"], "hidden");
+  assertMerge(["hidden", "display:flex"], "display:flex");
+  assertMerge(["flex!", "hidden"], "flex!");
+  assertMerge(["flex", "hidden!"], "hidden!");
+  assertMerge(["flex@hover", "hidden"], "flex@hover hidden");
+  assertMerge(["flex@hover", "hidden@hover"], "hidden@hover");
 });
 
 describe("visibility", () => {
@@ -175,6 +215,14 @@ describe("visibility", () => {
   assertRule("collapse", ".collapse{visibility:collapse;}");
   // no bare `hidden` for visibility — `hidden` stays `display:none`.
   assertRule("hidden", ".hidden{display:none;}");
+
+  assertMerge(["vis:visible", "vis:hidden"], "vis:hidden");
+  assertMerge(["visible", "invisible"], "invisible");
+  assertMerge(["visible", "vis:hidden"], "vis:hidden");
+  assertMerge(["vis:visible", "collapse"], "collapse");
+  assertMerge(["visible!", "invisible"], "visible!");
+  assertMerge(["visible@hover", "invisible"], "visible@hover invisible");
+  assertMerge(["visible@hover", "invisible@hover"], "invisible@hover");
 });
 
 describe("v00.02 layouts 规范名(留短/中间名)", () => {

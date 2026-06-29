@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("will-change", () => {
   assertRule("will-change:inherit", ".will-change\\:inherit{will-change:inherit;}");
@@ -74,4 +74,17 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:revert", ".view-transition-name\\:revert{view-transition-name:revert;}");
   assertRule("view-transition-name:revert-layer", ".view-transition-name\\:revert-layer{view-transition-name:revert-layer;}");
   assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
+});
+
+describe("merge behavior", () => {
+  assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
+  assertMerge(["text-rendering:auto", "text-rendering:legibility"], "text-rendering:legibility");
+  assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
+  assertMerge(["image-orientation:none", "image-orientation:[90deg]"], "image-orientation:[90deg]");
+  assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
+
+  assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
+  assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");
+  assertMerge(["will-change:auto@hover", "will-change:transform@hover"], "will-change:transform@hover");
+  assertMerge(["will-change:transform", "text-rendering:legibility", "image-rendering:pixelated"], "will-change:transform text-rendering:legibility image-rendering:pixelated");
 });

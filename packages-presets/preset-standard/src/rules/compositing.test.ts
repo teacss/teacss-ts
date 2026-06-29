@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("opacity (规范名,删 op)", () => {
   // W3C `<number> | <percentage>`. Integer → 0–100 percentage scale; decimal → number.
@@ -66,4 +66,16 @@ describe("background-blend-mode (bg-blend)", () => {
   assertRule("bg-blend:[multiply]", ".bg-blend\\:\\[multiply\\]{background-blend-mode:multiply;}");
   assertRule("bg-blend:$x", ".bg-blend\\:\\$x{background-blend-mode:var(--x);}");
   assertRule("bg-blend:inherit", ".bg-blend\\:inherit{background-blend-mode:inherit;}");
+});
+
+describe("merge behavior", () => {
+  assertMerge(["opacity:50", "opacity:75"], "opacity:75");
+  assertMerge(["opacity:50!", "opacity:75"], "opacity:50!");
+  assertMerge(["opacity:50@hover", "opacity:75"], "opacity:50@hover opacity:75");
+  assertMerge(["opacity:50@hover", "opacity:75@hover"], "opacity:75@hover");
+
+  assertMerge(["mix-blend:multiply", "mix-blend:screen"], "mix-blend:screen");
+  assertMerge(["isolation:isolate", "isolation:auto"], "isolation:auto");
+  assertMerge(["bg-blend:multiply", "bg-blend:screen"], "bg-blend:screen");
+  assertMerge(["mix-blend:multiply", "bg-blend:screen", "opacity:50"], "mix-blend:multiply bg-blend:screen opacity:50");
 });

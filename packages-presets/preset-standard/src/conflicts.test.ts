@@ -26,6 +26,19 @@ function overlapProbe(prefix: string): string {
     "flex-direction": "flex-direction:row",
     "flex-wrap": "flex-wrap:wrap",
     "border-collapse": "border-collapse:collapse",
+    "grid-columns": "grid-columns:3",
+    "grid-template-columns": "grid-template-columns:3",
+    "grid-rows": "grid-rows:2",
+    "grid-template-rows": "grid-template-rows:2",
+    "grid-column": "grid-column:2",
+    "grid-column-span": "grid-column-span:2",
+    "grid-column-start": "grid-column-start:2",
+    "grid-column-end": "grid-column-end:3",
+    "grid-row": "grid-row:2",
+    "grid-row-span": "grid-row-span:2",
+    "grid-row-start": "grid-row-start:2",
+    "grid-row-end": "grid-row-end:3",
+    "grid-area": "grid-area:auto",
     overflow: "overflow:hidden",
     "overflow-x": "overflow-x:hidden",
     "overflow-y": "overflow-y:hidden",
@@ -33,6 +46,7 @@ function overlapProbe(prefix: string): string {
     "overscroll-behavior-x": "overscroll-behavior-x:contain",
     "overscroll-behavior-y": "overscroll-behavior-y:contain",
     "line-clamp": "line-clamp:2",
+    sr: "sr:only",
     "text-overflow": "text-overflow:ellipsis",
     "text-wrap": "text-wrap:wrap",
     "text-wrap-mode": "text-wrap-mode:wrap",
@@ -127,56 +141,33 @@ function overlapProbe(prefix: string): string {
   throw new Error(`Missing overlap probe for ${prefix}`);
 }
 
-const mergeCases: [name: string, broad: string, narrow: string][] = [
-  ["padding", "p:4", "px:8"],
-  ["margin", "m:4", "mt:8"],
-  ["scroll margin", "scroll-m:4", "scroll-mx:8"],
-  ["scroll padding", "scroll-p:4", "scroll-pt:8"],
-  ["size", "square:4", "w:8"],
-  ["min size", "min-square:4", "min-h:8"],
-  ["max size", "max-square:4", "max-w:8"],
-  ["position edges", "inset:4", "start:8"],
-  ["gap", "gap:4", "gap-x:8"],
-  ["alignment", "place-content:center", "align-content:start"],
-  ["overflow", "overflow:hidden", "overflow-x:scroll"],
-  ["overscroll", "overscroll-behavior:contain", "overscroll-behavior-x:none"],
-  ["line clamp", "line-clamp:2", "overflow:visible"],
-  ["text truncate", "text-truncate", "text-overflow:clip"],
-  ["text wrap", "text-wrap:balance", "text-wrap-mode:nowrap"],
-  ["white space", "white-space:nowrap", "white-space-collapse:preserve"],
-  ["font variant", "font-variant:small-caps", "font-variant-caps:normal"],
-  ["text stroke", "text-stroke:1", "text-stroke-color:red-800"],
-  ["emphasis", "emphasis:none", "emphasis-color:red-800"],
-  ["border width keyword", "border", "border-t-width:2"],
-  ["border shorthand", "border:[1px_solid_red]", "border-t-color:blue-800"],
-  ["border radius", "rounded:2x", "rounded-t:4x"],
-  ["outline shorthand", "outline:[1px_solid_red]", "outline-color:red-800"],
-  ["border image", "border-image:[url(border.png)_30]", "border-image-source:none"],
-  ["border spacing", "border-spacing:4", "border-spacing-x:8"],
-  ["translate", "translate:4", "translate-x:8"],
-  ["scale", "scale:50", "scale-y:75"],
-  ["skew", "skew:6", "skew-x:12"],
-  ["transition", "transition", "transition-duration:300"],
-  ["animation", "animation:none", "animation-duration:300"],
-  ["animation range", "animation-range:normal", "animation-range-start:[entry_10%]"],
-  ["scroll timeline", "scroll-timeline:main", "scroll-timeline-axis:inline"],
-  ["view timeline", "view-timeline:main", "view-timeline-axis:inline"],
-  ["contain intrinsic", "contain-intrinsic-size:4", "contain-intrinsic-width:8"],
-];
-
-const exactCases: [name: string, first: string, second: string][] = [
-  ["outline default width", "outline", "outline-width:2"],
-  ["divide default width", "divide-x", "divide-x-width:2"],
-  ["filter alias", "grayscale", "filter-grayscale:50"],
-  ["ring default width", "ring", "ring-width:2"],
-  ["inset ring default width", "inset-ring", "inset-ring-width:2"],
-];
-
 describe("standard conflict table", () => {
   it("declares keyword + overlap footprints from the standard vocabulary", () => {
     expect(conflicts.keywords.flex).toBe("display");
     expect(conflicts.keywords.ruby).toBe("display");
     expect(conflicts.keywords.none).toBeUndefined();
+    expect(conflicts.overlaps.sr).toEqual([
+      "position",
+      "width",
+      "height",
+      "padding-top",
+      "padding-right",
+      "padding-bottom",
+      "padding-left",
+      "margin-top",
+      "margin-right",
+      "margin-bottom",
+      "margin-left",
+      "overflow-x",
+      "overflow-y",
+      "clip",
+      "white-space-collapse",
+      "text-wrap-mode",
+      "border-width-top",
+      "border-width-right",
+      "border-width-bottom",
+      "border-width-left",
+    ]);
     expect(conflicts.keywords["text-truncate"]).toContain("text-overflow");
     expect(conflicts.overlaps.p).toContain("padding-left");
     expect(conflicts.overlaps.px).toEqual(["padding-left", "padding-right"]);
@@ -202,30 +193,6 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
   });
 
-  for (const [name, broad, narrow] of mergeCases) {
-    it(`${name}: precise broad/narrow overlap`, () => {
-      expect(cn(broad, narrow)).toBe(`${broad} ${narrow}`);
-      expect(cn(narrow, broad)).toBe(broad);
-    });
-  }
-
-  for (const [name, first, second] of exactCases) {
-    it(`${name}: exact footprint aliases use later-wins`, () => {
-      expect(cn(first, second)).toBe(second);
-      expect(cn(second, first)).toBe(first);
-    });
-  }
-
-  it("does not delete declarations that width-only helpers intentionally inherit", () => {
-    expect(cn("border-style:dashed", "border")).toBe("border-style:dashed border");
-    expect(cn("border-t-color:red-800", "border")).toBe("border-t-color:red-800 border");
-    expect(cn("outline-color:red-800", "outline")).toBe("outline-color:red-800 outline");
-  });
-
-  it("does not merge screen-reader helpers against ordinary utilities", () => {
-    expect(cn("sr:only", "w:4")).toBe("sr:only w:4");
-    expect(cn("w:4", "sr:only")).toBe("w:4 sr:only");
-  });
 });
 
 describe("generator.merge (bound to resolved conflicts)", () => {

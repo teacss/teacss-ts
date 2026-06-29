@@ -1,6 +1,6 @@
 import { it } from "bun:test";
 import { presetStandard } from "../src/index";
-import { createTester } from "./tester";
+import { createTester, type RuleTesterMergeInput } from "./tester";
 
 export const tester = await createTester(presetStandard, {
   generate: { minify: true },
@@ -51,5 +51,11 @@ export function assertDefault(input: string, expected: string) {
 export function assertMatched(input: string, expected: string[]) {
   it(`${input}`, async () => {
     await tester.assertMatched(input, expected);
+  });
+}
+
+export function assertMerge(input: RuleTesterMergeInput, expected: string) {
+  it(Array.isArray(input) ? input.join(", ") : `${input}`, () => {
+    tester.assertMerge(input, expected);
   });
 }

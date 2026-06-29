@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("background-color (bg-color)", () => {
   // `bg-color:` is the only background-color prefix (no `bg:` overload, no `background` shorthand — v00.01)
@@ -417,4 +417,33 @@ describe("bg-to-position — every scenario", () => {
   assertRule("bg-to-position:[10px]", ".bg-to-position\\:\\[10px\\]{--T-bg-gradient-to-position:10px;}");
   assertRule("bg-to-position:[calc(50%-1rem)]", ".bg-to-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-bg-gradient-to-position:calc(50% - 1rem);}");
   assertRule("bg-to-position:$x", ".bg-to-position\\:\\$x{--T-bg-gradient-to-position:var(--x);}");
+});
+
+describe("merge behavior", () => {
+  assertMerge(["bg-color:red-500", "bg-color:blue-500"], "bg-color:blue-500");
+  assertMerge(["bg-position:center", "bg-position:top-left"], "bg-position:top-left");
+  assertMerge(["bg-origin:border", "bg-origin:content"], "bg-origin:content");
+  assertMerge(["bg-clip:border", "bg-clip:text"], "bg-clip:text");
+  assertMerge(["bg-repeat:repeat", "bg-repeat:no-repeat"], "bg-repeat:no-repeat");
+  assertMerge(["bg-image:none", "bg-image:[url(x.png)]"], "bg-image:[url(x.png)]");
+  assertMerge(["bg-attachment:scroll", "bg-attachment:fixed"], "bg-attachment:fixed");
+  assertMerge(["bg-size:cover", "bg-size:contain"], "bg-size:contain");
+
+  assertMerge(["bg-conic:45deg", "bg-conic:90deg"], "bg-conic:90deg");
+  assertMerge(["bg-conic-at:center", "bg-conic-at:top"], "bg-conic-at:top");
+  assertMerge(["bg-linear:45", "bg-linear:90"], "bg-linear:90");
+  assertMerge(["bg-linear-to:top", "bg-linear-to:right"], "bg-linear-to:right");
+  assertMerge(["bg-radial:closest-side", "bg-radial:farthest-side"], "bg-radial:farthest-side");
+  assertMerge(["bg-radial-at:center", "bg-radial-at:top-left"], "bg-radial-at:top-left");
+  assertMerge(["bg-from:red-800", "bg-from:blue-800"], "bg-from:blue-800");
+  assertMerge(["bg-via:red-800", "bg-via:blue-800"], "bg-via:blue-800");
+  assertMerge(["bg-to:red-800", "bg-to:blue-800"], "bg-to:blue-800");
+  assertMerge(["bg-from-position:20%", "bg-from-position:40%"], "bg-from-position:40%");
+  assertMerge(["bg-via-position:30%", "bg-via-position:50%"], "bg-via-position:50%");
+  assertMerge(["bg-to-position:80%", "bg-to-position:90%"], "bg-to-position:90%");
+
+  assertMerge(["bg-color:red-500!", "bg-color:blue-500"], "bg-color:red-500!");
+  assertMerge(["bg-color:red-500@hover", "bg-color:blue-500"], "bg-color:red-500@hover bg-color:blue-500");
+  assertMerge(["bg-color:red-500@hover", "bg-color:blue-500@hover"], "bg-color:blue-500@hover");
+  assertMerge(["bg-linear:45", "bg-from:red-800", "bg-to:blue-800"], "bg-linear:45 bg-from:red-800 bg-to:blue-800");
 });

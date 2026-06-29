@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("scroll-behavior (scroll)", () => {
   // W3C keywords: auto | smooth
@@ -53,6 +53,16 @@ describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` sh
   // invalid keyword → nothing
   assertRule("overscroll-behavior:foo", "");
   assertRule("overscroll-behavior-x:foo", "");
+
+  for (const narrow of ["overscroll-behavior-x:none", "overscroll-behavior-y:none"]) {
+    assertMerge(["overscroll-behavior:contain", narrow], `overscroll-behavior:contain ${narrow}`);
+    assertMerge([narrow, "overscroll-behavior:contain"], "overscroll-behavior:contain");
+  }
+  assertMerge(["overscroll-behavior:auto", "overscroll-behavior:none"], "overscroll-behavior:none");
+  assertMerge(["overscroll-behavior-x:auto", "overscroll-behavior-x:none"], "overscroll-behavior-x:none");
+  assertMerge(["overscroll-behavior:auto!", "overscroll-behavior:none"], "overscroll-behavior:auto!");
+  assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none"], "overscroll-behavior:auto@hover overscroll-behavior:none");
+  assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none@hover"], "overscroll-behavior:none@hover");
 });
 
 describe("scroll-snap-type (snap-type)", () => {
@@ -112,6 +122,15 @@ describe("scroll-margin", () => {
   assertRule("scroll-m:[10px]", ".scroll-m\\:\\[10px\\]{scroll-margin:10px;}");
   assertRule("scroll-m:[calc(1rem+2px)]", ".scroll-m\\:\\[calc\\(1rem\\+2px\\)\\]{scroll-margin:calc(1rem + 2px);}");
   assertRule("scroll-m:$x", ".scroll-m\\:\\$x{scroll-margin:var(--x);}");
+
+  for (const narrow of ["scroll-mx:8", "scroll-my:8", "scroll-mt:8", "scroll-mr:8", "scroll-mb:8", "scroll-ml:8", "scroll-ms:8", "scroll-me:8", "scroll-mbs:8", "scroll-mbe:8"]) {
+    assertMerge(["scroll-m:4", narrow], `scroll-m:4 ${narrow}`);
+    assertMerge([narrow, "scroll-m:4"], "scroll-m:4");
+  }
+  assertMerge(["scroll-m:4", "scroll-m:8"], "scroll-m:8");
+  assertMerge(["scroll-m:4!", "scroll-m:8"], "scroll-m:4!");
+  assertMerge(["scroll-m:4@hover", "scroll-m:8"], "scroll-m:4@hover scroll-m:8");
+  assertMerge(["scroll-m:4@hover", "scroll-m:8@hover"], "scroll-m:8@hover");
 });
 
 describe("scroll-padding", () => {
@@ -134,6 +153,15 @@ describe("scroll-padding", () => {
   assertRule("scroll-p:1/2", ".scroll-p\\:1\\/2{scroll-padding:calc(var(--spacing) * 0.5);}");
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");
   assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
+
+  for (const narrow of ["scroll-px:8", "scroll-py:8", "scroll-pt:8", "scroll-pr:8", "scroll-pb:8", "scroll-pl:8", "scroll-ps:8", "scroll-pe:8", "scroll-pbs:8", "scroll-pbe:8"]) {
+    assertMerge(["scroll-p:4", narrow], `scroll-p:4 ${narrow}`);
+    assertMerge([narrow, "scroll-p:4"], "scroll-p:4");
+  }
+  assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
+  assertMerge(["scroll-p:4!", "scroll-p:8"], "scroll-p:4!");
+  assertMerge(["scroll-p:4@hover", "scroll-p:8"], "scroll-p:4@hover scroll-p:8");
+  assertMerge(["scroll-p:4@hover", "scroll-p:8@hover"], "scroll-p:8@hover");
 });
 
 describe("scrollbar", () => {
@@ -209,4 +237,17 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("view-timeline:--v", ".view-timeline\\:--v{view-timeline:--v;}");
   // existing scroll-behavior abbrev not shadowed.
   assertRule("scroll:smooth", "");
+
+  assertMerge(["scroll-timeline:main", "scroll-timeline-axis:inline"], "scroll-timeline:main scroll-timeline-axis:inline");
+  assertMerge(["scroll-timeline-axis:inline", "scroll-timeline:main"], "scroll-timeline:main");
+  assertMerge(["scroll-timeline:main", "scroll-timeline-name:none"], "scroll-timeline:main scroll-timeline-name:none");
+  assertMerge(["scroll-timeline-name:none", "scroll-timeline:main"], "scroll-timeline:main");
+  assertMerge(["scroll-timeline:main", "scroll-timeline:other"], "scroll-timeline:other");
+  assertMerge(["view-timeline:main", "view-timeline-axis:inline"], "view-timeline:main view-timeline-axis:inline");
+  assertMerge(["view-timeline-axis:inline", "view-timeline:main"], "view-timeline:main");
+  assertMerge(["view-timeline:main", "view-timeline-name:none"], "view-timeline:main view-timeline-name:none");
+  assertMerge(["view-timeline-name:none", "view-timeline:main"], "view-timeline:main");
+  assertMerge(["view-timeline:main", "view-timeline:other"], "view-timeline:other");
+  assertMerge(["scroll-timeline:main!", "scroll-timeline-axis:inline"], "scroll-timeline:main!");
+  assertMerge(["scroll-timeline:main@hover", "scroll-timeline-axis:inline@hover"], "scroll-timeline:main@hover scroll-timeline-axis:inline@hover");
 });

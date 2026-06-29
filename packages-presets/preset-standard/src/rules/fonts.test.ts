@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("font: shorthand removed (use the longhands)", () => {
   // `font:` shorthand removed → emits nothing for any value (former style / size dispatch shown)
@@ -158,6 +158,11 @@ describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, n
   // bare values are NOT provided (prefix required)
   assertRule("tabular-nums", "");
   assertRule("slashed-zero", "");
+
+  assertMerge(["font-variant-numeric:normal-nums", "font-variant-numeric:tabular-nums"], "font-variant-numeric:tabular-nums");
+  assertMerge(["font-variant-numeric:tabular-nums!", "font-variant-numeric:normal-nums"], "font-variant-numeric:tabular-nums!");
+  assertMerge(["font-variant-numeric:normal-nums@hover", "font-variant-numeric:tabular-nums"], "font-variant-numeric:normal-nums@hover font-variant-numeric:tabular-nums");
+  assertMerge(["font-variant-numeric:normal-nums@hover", "font-variant-numeric:tabular-nums@hover"], "font-variant-numeric:tabular-nums@hover");
 });
 
 describe("font-feature (prefix → font-feature-settings)", () => {
@@ -186,6 +191,23 @@ describe("font-variant (shorthand)", () => {
   assertRule("font-variant:foo", "");
   // the numeric longhand prefix is a distinct prefix, unaffected
   assertRule("font-variant-numeric:tabular-nums", ".font-variant-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
+
+  for (const narrow of [
+    "font-variant-caps:normal",
+    "font-variant-ligatures:none",
+    "font-variant-numeric:tabular-nums",
+    "font-variant-east-asian:jis78",
+    "font-variant-alternates:normal",
+    "font-variant-position:sub",
+  ]) {
+    assertMerge(["font-variant:small-caps", narrow], `font-variant:small-caps ${narrow}`);
+    assertMerge([narrow, "font-variant:small-caps"], "font-variant:small-caps");
+  }
+  assertMerge(["font-variant:small-caps", "font-variant:none"], "font-variant:none");
+  assertMerge(["font-variant:small-caps!", "font-variant-numeric:tabular-nums"], "font-variant:small-caps!");
+  assertMerge(["font-variant-numeric:tabular-nums", "font-variant:small-caps!"], "font-variant:small-caps!");
+  assertMerge(["font-variant:small-caps@hover", "font-variant-numeric:tabular-nums"], "font-variant:small-caps@hover font-variant-numeric:tabular-nums");
+  assertMerge(["font-variant-numeric:tabular-nums@hover", "font-variant:small-caps@hover"], "font-variant:small-caps@hover");
 });
 
 describe("font-smoothing (font-smoothing / fsm)", () => {

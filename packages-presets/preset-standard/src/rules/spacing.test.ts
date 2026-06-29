@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertProperties, assertRule, tester } from "../../tests/testers";
+import { assertMerge, assertProperties, assertRule, tester } from "../../tests/testers";
 
 describe("padding spacing rules", () => {
   assertRule("p:4", ".p\\:4{padding:calc(var(--spacing) * 4);}");
@@ -34,6 +34,16 @@ describe("padding spacing rules", () => {
   assertRule("p:$x,2px", ".p\\:\\$x\\,2px{padding:var(--x, 2px);}");
   // invalid value → no output
   assertRule("p:foo", "");
+
+  for (const narrow of ["px:8", "py:8", "pt:8", "pr:8", "pb:8", "pl:8", "ps:8", "pe:8", "pbs:8", "pbe:8"]) {
+    assertMerge(["p:4", narrow], `p:4 ${narrow}`);
+    assertMerge([narrow, "p:4"], "p:4");
+  }
+  assertMerge(["p:4", "p:8"], "p:8");
+  assertMerge(["p:4!", "p:8"], "p:4!");
+  assertMerge(["p:4", "p:8!"], "p:8!");
+  assertMerge(["p:4@hover", "p:8"], "p:4@hover p:8");
+  assertMerge(["p:4@hover", "p:8@hover"], "p:8@hover");
 });
 
 describe("margin spacing rules", () => {
@@ -65,6 +75,16 @@ describe("margin spacing rules", () => {
   assertRule("m:$x,2px", ".m\\:\\$x\\,2px{margin:var(--x, 2px);}");
   // invalid value → no output
   assertRule("m:foo", "");
+
+  for (const narrow of ["mx:8", "my:8", "mt:8", "mr:8", "mb:8", "ml:8", "ms:8", "me:8", "mbs:8", "mbe:8"]) {
+    assertMerge(["m:4", narrow], `m:4 ${narrow}`);
+    assertMerge([narrow, "m:4"], "m:4");
+  }
+  assertMerge(["m:4", "m:8"], "m:8");
+  assertMerge(["m:4!", "m:8"], "m:4!");
+  assertMerge(["m:4", "m:8!"], "m:8!");
+  assertMerge(["m:4@hover", "m:8"], "m:4@hover m:8");
+  assertMerge(["m:4@hover", "m:8@hover"], "m:8@hover");
 });
 
 describe("spacing theme token keys", () => {

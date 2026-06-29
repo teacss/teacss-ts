@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("width", () => {
   // spacing scale
@@ -36,6 +36,12 @@ describe("width", () => {
   assertRule("w:4!", ".w\\:4\\!{width:calc(var(--spacing) * 4) !important;}");
   // `none` is invalid for width → no output (only max-* allows it)
   assertRule("w:none", "");
+
+  assertMerge(["w:4", "w:8"], "w:8");
+  assertMerge(["w:4!", "w:8"], "w:4!");
+  assertMerge(["w:4", "w:8!"], "w:8!");
+  assertMerge(["w:4@hover", "w:8"], "w:4@hover w:8");
+  assertMerge(["w:4@hover", "w:8@hover"], "w:8@hover");
 });
 
 describe("height", () => {
@@ -61,6 +67,12 @@ describe("height", () => {
   assertRule("h:4!", ".h\\:4\\!{height:calc(var(--spacing) * 4) !important;}");
   // `none` invalid for height → no output
   assertRule("h:none", "");
+
+  assertMerge(["h:4", "h:8"], "h:8");
+  assertMerge(["h:4!", "h:8"], "h:4!");
+  assertMerge(["h:4", "h:8!"], "h:8!");
+  assertMerge(["h:4@hover", "h:8"], "h:4@hover h:8");
+  assertMerge(["h:4@hover", "h:8@hover"], "h:8@hover");
 });
 
 describe("min/max width & height", () => {
@@ -91,6 +103,21 @@ describe("min/max width & height", () => {
   assertRule("max-h:4!", ".max-h\\:4\\!{max-height:calc(var(--spacing) * 4) !important;}");
   // invalid → no output
   assertRule("max-w:foo", "");
+
+  assertMerge(["min-w:4", "min-w:8"], "min-w:8");
+  assertMerge(["min-h:4", "min-h:8"], "min-h:8");
+  assertMerge(["min-square:4", "min-w:8"], "min-square:4 min-w:8");
+  assertMerge(["min-w:8", "min-square:4"], "min-square:4");
+  assertMerge(["min-square:4", "min-h:8"], "min-square:4 min-h:8");
+  assertMerge(["min-h:8", "min-square:4"], "min-square:4");
+  assertMerge(["max-w:4", "max-w:8"], "max-w:8");
+  assertMerge(["max-h:4", "max-h:8"], "max-h:8");
+  assertMerge(["max-square:4", "max-w:8"], "max-square:4 max-w:8");
+  assertMerge(["max-w:8", "max-square:4"], "max-square:4");
+  assertMerge(["max-square:4", "max-h:8"], "max-square:4 max-h:8");
+  assertMerge(["max-h:8", "max-square:4"], "max-square:4");
+  assertMerge(["min-w:4!", "min-w:8"], "min-w:4!");
+  assertMerge(["max-w:4", "max-w:8!"], "max-w:8!");
 });
 
 describe("square (both axes) (v00.03: renamed from `size`)", () => {
@@ -108,4 +135,15 @@ describe("square (both axes) (v00.03: renamed from `size`)", () => {
   assertRule("size:4", "");
   assertRule("min-size:4", "");
   assertRule("max-size:9c", "");
+
+  assertMerge(["square:4", "w:8"], "square:4 w:8");
+  assertMerge(["w:8", "square:4"], "square:4");
+  assertMerge(["square:4", "h:8"], "square:4 h:8");
+  assertMerge(["h:8", "square:4"], "square:4");
+  assertMerge(["square:4", "square:8"], "square:8");
+  assertMerge(["square:4!", "w:8"], "square:4!");
+  assertMerge(["w:8", "square:4!"], "square:4!");
+  assertMerge(["square:4@hover", "w:8"], "square:4@hover w:8");
+  assertMerge(["square:4@hover", "w:8@hover"], "square:4@hover w:8@hover");
+  assertMerge(["w:8@hover", "square:4@hover"], "square:4@hover");
 });

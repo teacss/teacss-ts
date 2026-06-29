@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("border bare width (1px + default-style var) — full + every direction", () => {
   // bare `border`/`border-<dir>` → 1px width + `border-style: var(--T-border-style, solid)` so it's visible.
@@ -22,6 +22,22 @@ describe("border bare width (1px + default-style var) — full + every direction
   // `b` / `b-*` is NOT a border abbrev (too ambiguous) → nothing
   assertRule("b", "");
   assertRule("b-y:2", "");
+
+  const narrowWidths = ["border-x-width:2", "border-y-width:2", "border-t-width:2", "border-r-width:2", "border-b-width:2", "border-l-width:2", "border-s-width:2", "border-e-width:2", "border-bs-width:2", "border-be-width:2"];
+  for (const narrow of narrowWidths) {
+    assertMerge(["border", narrow], `border ${narrow}`);
+    assertMerge([narrow, "border"], "border");
+  }
+  assertMerge(["border", "border-width:2"], "border-width:2");
+  assertMerge(["border-width:2", "border"], "border");
+  assertMerge(["border-t", "border-t-width:2"], "border-t-width:2");
+  assertMerge(["border-t-width:2", "border-t"], "border-t");
+  assertMerge(["border!", "border-t-width:2"], "border!");
+  assertMerge(["border-t-width:2", "border!"], "border!");
+  assertMerge(["border@hover", "border-t-width:2"], "border@hover border-t-width:2");
+  assertMerge(["border-t-width:2@hover", "border@hover"], "border@hover");
+  assertMerge(["border-style:dashed", "border"], "border-style:dashed border");
+  assertMerge(["border-t-color:red-800", "border"], "border-t-color:red-800 border");
 });
 
 describe("border: shorthand escape — only []/$var/global resolve (v00.01, no value overload)", () => {
@@ -33,6 +49,17 @@ describe("border: shorthand escape — only []/$var/global resolve (v00.01, no v
   // single values no longer dispatch — use border-width: / border-style: / border-color:
   // (the `border:` prefix only resolves [].../$var/global, so a bare value emits nothing).
   assertRule("border:2", "");
+
+  const narrowLonghands = ["border-t-width:2", "border-r-style:dashed", "border-b-color:blue-800", "border-x-color:blue", "border-y-style:dotted"];
+  for (const narrow of narrowLonghands) {
+    assertMerge(["border:[1px_solid_red]", narrow], `border:[1px_solid_red] ${narrow}`);
+    assertMerge([narrow, "border:[1px_solid_red]"], "border:[1px_solid_red]");
+  }
+  assertMerge(["border:[1px_solid_red]", "border:[2px_dashed_blue]"], "border:[2px_dashed_blue]");
+  assertMerge(["border:[1px_solid_red]!", "border-t-color:blue-800"], "border:[1px_solid_red]!");
+  assertMerge(["border-t-color:blue-800", "border:[1px_solid_red]!"], "border:[1px_solid_red]!");
+  assertMerge(["border:[1px_solid_red]@hover", "border-t-color:blue-800"], "border:[1px_solid_red]@hover border-t-color:blue-800");
+  assertMerge(["border-t-color:blue-800@hover", "border:[1px_solid_red]@hover"], "border:[1px_solid_red]@hover");
 });
 
 describe("border-<dir>: directional shorthand escape — only []/$var/global resolve (v00.01)", () => {
@@ -44,6 +71,13 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
   assertRule("border-bs:[2px]", ".border-bs\\:\\[2px\\]{border-block-start:2px;}");
   // single values no longer dispatch — use border-<dir>-width|style|color:.
   assertRule("border-t:2", "");
+
+  assertMerge(["border-t:[2px_solid_red]", "border-t-width:4"], "border-t:[2px_solid_red] border-t-width:4");
+  assertMerge(["border-t-width:4", "border-t:[2px_solid_red]"], "border-t:[2px_solid_red]");
+  assertMerge(["border-x:$x", "border-l-color:red-800"], "border-x:$x border-l-color:red-800");
+  assertMerge(["border-l-color:red-800", "border-x:$x"], "border-x:$x");
+  assertMerge(["border-y:inherit!", "border-t-style:dashed"], "border-y:inherit!");
+  assertMerge(["border-t-style:dashed@hover", "border-y:inherit@hover"], "border-y:inherit@hover");
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
@@ -71,6 +105,39 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
   assertRule("border-be-color:[#abc]", ".border-be-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
+
+  const directionalWidths = ["border-x-width:2", "border-y-width:2", "border-t-width:2", "border-r-width:2", "border-b-width:2", "border-l-width:2", "border-s-width:2", "border-e-width:2", "border-bs-width:2", "border-be-width:2"];
+  for (const narrow of directionalWidths) {
+    assertMerge(["border-width:1", narrow], `border-width:1 ${narrow}`);
+    assertMerge([narrow, "border-width:1"], "border-width:1");
+  }
+  assertMerge(["border-x-width:1", "border-l-width:2"], "border-x-width:1 border-l-width:2");
+  assertMerge(["border-l-width:2", "border-x-width:1"], "border-x-width:1");
+  assertMerge(["border-y-width:1", "border-t-width:2"], "border-y-width:1 border-t-width:2");
+  assertMerge(["border-t-width:2", "border-y-width:1"], "border-y-width:1");
+  assertMerge(["border-width:1", "border-width:2"], "border-width:2");
+  assertMerge(["border-width:1!", "border-t-width:2"], "border-width:1!");
+  assertMerge(["border-t-width:2", "border-width:1!"], "border-width:1!");
+  assertMerge(["border-width:1@hover", "border-t-width:2"], "border-width:1@hover border-t-width:2");
+  assertMerge(["border-t-width:2@hover", "border-width:1@hover"], "border-width:1@hover");
+
+  const directionalStyles = ["border-x-style:dashed", "border-y-style:dashed", "border-t-style:dashed", "border-r-style:dashed", "border-b-style:dashed", "border-l-style:dashed", "border-s-style:dashed", "border-e-style:dashed", "border-bs-style:dashed", "border-be-style:dashed"];
+  for (const narrow of directionalStyles) {
+    assertMerge(["border-style:solid", narrow], `border-style:solid ${narrow}`);
+    assertMerge([narrow, "border-style:solid"], "border-style:solid");
+  }
+  assertMerge(["border-style:solid", "border-style:dashed"], "border-style:dashed");
+  assertMerge(["border-style:solid!", "border-t-style:dashed"], "border-style:solid!");
+  assertMerge(["border-t-style:dashed@hover", "border-style:solid@hover"], "border-style:solid@hover");
+
+  const directionalColors = ["border-x-color:blue", "border-y-color:blue", "border-t-color:blue-800", "border-r-color:blue-800", "border-b-color:blue-800", "border-l-color:blue-800", "border-s-color:blue-800", "border-e-color:blue-800", "border-bs-color:blue-800", "border-be-color:blue-800"];
+  for (const narrow of directionalColors) {
+    assertMerge(["border-color:red-800", narrow], `border-color:red-800 ${narrow}`);
+    assertMerge([narrow, "border-color:red-800"], "border-color:red-800");
+  }
+  assertMerge(["border-color:red-800", "border-color:blue-800"], "border-color:blue-800");
+  assertMerge(["border-color:red-800!", "border-t-color:blue-800"], "border-color:red-800!");
+  assertMerge(["border-t-color:blue-800@hover", "border-color:red-800@hover"], "border-color:red-800@hover");
 });
 
 describe("border-color (full + directional, full color grammar)", () => {
@@ -115,6 +182,28 @@ describe("border-radius (rounded)", () => {
   assertRule("rounded:$x", ".rounded\\:\\$x{border-radius:var(--x);}");
   assertRule("rounded:1/2", ".rounded\\:1\\/2{border-radius:50%;}");
   assertRule("rounded:inherit", ".rounded\\:inherit{border-radius:inherit;}");
+
+  for (const narrow of ["rounded-x:4x", "rounded-y:4x"]) {
+    assertMerge(["rounded:2x", narrow], narrow);
+    assertMerge([narrow, "rounded:2x"], "rounded:2x");
+  }
+  const roundedPhysicalNarrow = ["rounded-t:4x", "rounded-r:4x", "rounded-b:4x", "rounded-l:4x", "rounded-tl:4x", "rounded-lt:4x", "rounded-tr:4x", "rounded-rt:4x", "rounded-br:4x", "rounded-rb:4x", "rounded-bl:4x", "rounded-lb:4x"];
+  for (const narrow of roundedPhysicalNarrow) {
+    assertMerge(["rounded:2x", narrow], `rounded:2x ${narrow}`);
+    assertMerge([narrow, "rounded:2x"], "rounded:2x");
+  }
+  const roundedLogicalNarrow = ["rounded-bs:4x", "rounded-be:4x", "rounded-s:4x", "rounded-is:4x", "rounded-e:4x", "rounded-ie:4x", "rounded-ss:4x", "rounded-se:4x", "rounded-es:4x", "rounded-ee:4x"];
+  for (const narrow of roundedLogicalNarrow) {
+    assertMerge(["rounded:2x", narrow], `rounded:2x ${narrow}`);
+    assertMerge([narrow, "rounded:2x"], `${narrow} rounded:2x`);
+  }
+  assertMerge(["rounded-t:2x", "rounded-tl:4x"], "rounded-t:2x rounded-tl:4x");
+  assertMerge(["rounded-tl:4x", "rounded-t:2x"], "rounded-t:2x");
+  assertMerge(["rounded:2x", "rounded:4x"], "rounded:4x");
+  assertMerge(["rounded:2x!", "rounded-t:4x"], "rounded:2x!");
+  assertMerge(["rounded-t:4x", "rounded:2x!"], "rounded:2x!");
+  assertMerge(["rounded:2x@hover", "rounded-t:4x"], "rounded:2x@hover rounded-t:4x");
+  assertMerge(["rounded-t:4x@hover", "rounded:2x@hover"], "rounded:2x@hover");
 });
 
 describe("outline (--T-outline-style mechanism, no value overload — v00.01)", () => {
@@ -127,6 +216,17 @@ describe("outline (--T-outline-style mechanism, no value overload — v00.01)", 
   assertRule("outline:inherit", ".outline\\:inherit{outline:inherit;}");
   // bare keyword/number/color no longer dispatch via `outline:` — use the longhands.
   assertRule("outline:2", "");
+
+  const outlineLonghands = ["outline-width:2", "outline-style:dashed", "outline-color:red-800"];
+  for (const narrow of outlineLonghands) {
+    assertMerge(["outline:[1px_solid_red]", narrow], `outline:[1px_solid_red] ${narrow}`);
+    assertMerge([narrow, "outline:[1px_solid_red]"], "outline:[1px_solid_red]");
+  }
+  assertMerge(["outline", "outline-width:2"], "outline-width:2");
+  assertMerge(["outline-width:2", "outline"], "outline");
+  assertMerge(["outline-color:red-800", "outline"], "outline-color:red-800 outline");
+  assertMerge(["outline:[1px_solid_red]!", "outline-color:red-800"], "outline:[1px_solid_red]!");
+  assertMerge(["outline-color:red-800@hover", "outline:[1px_solid_red]@hover"], "outline:[1px_solid_red]@hover");
 });
 
 describe("outline-width / -offset / -color / -style longhands (--T-outline-style)", () => {
@@ -156,6 +256,13 @@ describe("outline-width / -offset / -color / -style longhands (--T-outline-style
   assertRule("outline-style:inherit", ".outline-style\\:inherit{--T-outline-style:inherit;outline-style:inherit;}");
   // `hidden` is not a valid outline-style → nothing
   assertRule("outline-style:hidden", "");
+
+  assertMerge(["outline-width:1", "outline-width:2"], "outline-width:2");
+  assertMerge(["outline-style:solid", "outline-style:dashed"], "outline-style:dashed");
+  assertMerge(["outline-color:red-800", "outline-color:blue-800"], "outline-color:blue-800");
+  assertMerge(["outline-width:1!", "outline-width:2"], "outline-width:1!");
+  assertMerge(["outline-style:solid@hover", "outline-style:dashed"], "outline-style:solid@hover outline-style:dashed");
+  assertMerge(["outline-style:solid@hover", "outline-style:dashed@hover"], "outline-style:dashed@hover");
 });
 
 describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", () => {
@@ -164,6 +271,14 @@ describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", ()
   assertRule("divide-y", ":where(.divide-y>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
   // the colon form no longer dispatches — use divide-(x|y)-width: / divide-color: / divide-style:.
   assertRule("divide-x:2", "");
+
+  assertMerge(["divide-x", "divide-x-width:2"], "divide-x-width:2");
+  assertMerge(["divide-x-width:2", "divide-x"], "divide-x");
+  assertMerge(["divide-y", "divide-y-width:2"], "divide-y-width:2");
+  assertMerge(["divide-y-width:2", "divide-y"], "divide-y");
+  assertMerge(["divide-x!", "divide-x-width:2"], "divide-x!");
+  assertMerge(["divide-x@hover", "divide-x-width:2"], "divide-x@hover divide-x-width:2");
+  assertMerge(["divide-x-width:2@hover", "divide-x@hover"], "divide-x@hover");
 });
 
 describe("divide escapes: axis width + all-edges color / style", () => {
@@ -180,6 +295,13 @@ describe("divide escapes: axis width + all-edges color / style", () => {
   assertRule("divide-color:$x", ":where(.divide-color\\:\\$x>:not(:last-child)){border-color:var(--x);}");
   assertRule("divide-style:dashed", ":where(.divide-style\\:dashed>:not(:last-child)){border-style:dashed;}");
   assertRule("divide-style:dotted", ":where(.divide-style\\:dotted>:not(:last-child)){border-style:dotted;}");
+
+  assertMerge(["divide-x-width:1", "divide-x-width:2"], "divide-x-width:2");
+  assertMerge(["divide-y-width:1", "divide-y-width:2"], "divide-y-width:2");
+  assertMerge(["divide-x-width:1", "divide-y-width:2"], "divide-x-width:1 divide-y-width:2");
+  assertMerge(["divide-x-width:1!", "divide-x-width:2"], "divide-x-width:1!");
+  assertMerge(["divide-y-width:1@hover", "divide-y-width:2"], "divide-y-width:1@hover divide-y-width:2");
+  assertMerge(["divide-y-width:1@hover", "divide-y-width:2@hover"], "divide-y-width:2@hover");
 });
 
 describe("border-image (source / slice / width / outset / repeat + shorthand)", () => {
@@ -200,6 +322,17 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   // removed `border-image-repeat:` long prefix → nothing
   assertRule("border-image-repeat:round", "");
   assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
+
+  const borderImageLonghands = ["border-image-source:none", "border-image-slice:30", "border-image-width:3", "border-image-outset:[2]", "border-repeat:round"];
+  for (const narrow of borderImageLonghands) {
+    assertMerge(["border-image:[url(border.png)_30]", narrow], `border-image:[url(border.png)_30] ${narrow}`);
+    assertMerge([narrow, "border-image:[url(border.png)_30]"], "border-image:[url(border.png)_30]");
+  }
+  assertMerge(["border-image:[url(a.png)_20]", "border-image:[url(b.png)_30]"], "border-image:[url(b.png)_30]");
+  assertMerge(["border-image-source:none", "border-image-source:[url(b.png)]"], "border-image-source:[url(b.png)]");
+  assertMerge(["border-repeat:round", "border-repeat:stretch"], "border-repeat:stretch");
+  assertMerge(["border-image:[url(border.png)_30]!", "border-repeat:round"], "border-image:[url(border.png)_30]!");
+  assertMerge(["border-repeat:round@hover", "border-image:[url(border.png)_30]@hover"], "border-image:[url(border.png)_30]@hover");
 });
 
 // ── composable gradient-border engine ───────────────────────────────────────────

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 // ── Alignment ─────────────────────────────────────────────────────────────────
 // One block per property; every value is asserted for BOTH the short prefix and the
@@ -27,6 +27,11 @@ describe("justify-content (justify-content)", () => {
   assertRule("justify-content:revert", ".justify-content\\:revert{justify-content:revert;}");
   assertRule("justify-content:revert-layer", ".justify-content\\:revert-layer{justify-content:revert-layer;}");
   assertRule("justify-content:unset", ".justify-content\\:unset{justify-content:unset;}");
+
+  assertMerge(["justify-content:center", "justify-content:start"], "justify-content:start");
+  assertMerge(["justify-content:center!", "justify-content:start"], "justify-content:center!");
+  assertMerge(["justify-content:center@hover", "justify-content:start"], "justify-content:center@hover justify-content:start");
+  assertMerge(["justify-content:center@hover", "justify-content:start@hover"], "justify-content:start@hover");
 });
 
 describe("justify-items (justify-items)", () => {
@@ -45,6 +50,11 @@ describe("justify-items (justify-items)", () => {
   assertRule("justify-items:revert", ".justify-items\\:revert{justify-items:revert;}");
   assertRule("justify-items:revert-layer", ".justify-items\\:revert-layer{justify-items:revert-layer;}");
   assertRule("justify-items:unset", ".justify-items\\:unset{justify-items:unset;}");
+
+  assertMerge(["justify-items:center", "justify-items:start"], "justify-items:start");
+  assertMerge(["justify-items:center!", "justify-items:start"], "justify-items:center!");
+  assertMerge(["justify-items:center@hover", "justify-items:start"], "justify-items:center@hover justify-items:start");
+  assertMerge(["justify-items:center@hover", "justify-items:start@hover"], "justify-items:start@hover");
 });
 
 describe("justify-self (justify-self)", () => {
@@ -63,6 +73,11 @@ describe("justify-self (justify-self)", () => {
   assertRule("justify-self:revert", ".justify-self\\:revert{justify-self:revert;}");
   assertRule("justify-self:revert-layer", ".justify-self\\:revert-layer{justify-self:revert-layer;}");
   assertRule("justify-self:unset", ".justify-self\\:unset{justify-self:unset;}");
+
+  assertMerge(["justify-self:center", "justify-self:start"], "justify-self:start");
+  assertMerge(["justify-self:center!", "justify-self:start"], "justify-self:center!");
+  assertMerge(["justify-self:center@hover", "justify-self:start"], "justify-self:center@hover justify-self:start");
+  assertMerge(["justify-self:center@hover", "justify-self:start@hover"], "justify-self:start@hover");
 });
 
 describe("align-content (align-content)", () => {
@@ -83,6 +98,11 @@ describe("align-content (align-content)", () => {
   assertRule("align-content:revert", ".align-content\\:revert{align-content:revert;}");
   assertRule("align-content:revert-layer", ".align-content\\:revert-layer{align-content:revert-layer;}");
   assertRule("align-content:unset", ".align-content\\:unset{align-content:unset;}");
+
+  assertMerge(["align-content:center", "align-content:start"], "align-content:start");
+  assertMerge(["align-content:center!", "align-content:start"], "align-content:center!");
+  assertMerge(["align-content:center@hover", "align-content:start"], "align-content:center@hover align-content:start");
+  assertMerge(["align-content:center@hover", "align-content:start@hover"], "align-content:start@hover");
 });
 
 describe("align-items (align-items)", () => {
@@ -104,6 +124,11 @@ describe("align-items (align-items)", () => {
   assertRule("align-items:unset", ".align-items\\:unset{align-items:unset;}");
   // legacy `items:` prefix removed in favour of align-i:
   assertRule("items:center", "");
+
+  assertMerge(["align-items:center", "align-items:start"], "align-items:start");
+  assertMerge(["align-items:center!", "align-items:start"], "align-items:center!");
+  assertMerge(["align-items:center@hover", "align-items:start"], "align-items:center@hover align-items:start");
+  assertMerge(["align-items:center@hover", "align-items:start@hover"], "align-items:start@hover");
 });
 
 describe("align-self (align-self)", () => {
@@ -126,6 +151,11 @@ describe("align-self (align-self)", () => {
   assertRule("align-self:unset", ".align-self\\:unset{align-self:unset;}");
   // legacy `self:` prefix removed in favour of align-s:
   assertRule("self:end", "");
+
+  assertMerge(["align-self:center", "align-self:start"], "align-self:start");
+  assertMerge(["align-self:center!", "align-self:start"], "align-self:center!");
+  assertMerge(["align-self:center@hover", "align-self:start"], "align-self:center@hover align-self:start");
+  assertMerge(["align-self:center@hover", "align-self:start@hover"], "align-self:start@hover");
 });
 
 describe("place-content (place-content)", () => {
@@ -147,6 +177,16 @@ describe("place-content (place-content)", () => {
   assertRule("place-content:revert", ".place-content\\:revert{place-content:revert;}");
   assertRule("place-content:revert-layer", ".place-content\\:revert-layer{place-content:revert-layer;}");
   assertRule("place-content:unset", ".place-content\\:unset{place-content:unset;}");
+
+  for (const narrow of ["align-content:start", "justify-content:start"]) {
+    assertMerge(["place-content:center", narrow], `place-content:center ${narrow}`);
+    assertMerge([narrow, "place-content:center"], "place-content:center");
+  }
+  assertMerge(["place-content:center", "place-content:start"], "place-content:start");
+  assertMerge(["place-content:center!", "align-content:start"], "place-content:center!");
+  assertMerge(["align-content:start", "place-content:center!"], "place-content:center!");
+  assertMerge(["place-content:center@hover", "align-content:start"], "place-content:center@hover align-content:start");
+  assertMerge(["place-content:center@hover", "align-content:start@hover"], "place-content:center@hover align-content:start@hover");
 });
 
 describe("place-items (place-items)", () => {
@@ -165,6 +205,16 @@ describe("place-items (place-items)", () => {
   assertRule("place-items:revert", ".place-items\\:revert{place-items:revert;}");
   assertRule("place-items:revert-layer", ".place-items\\:revert-layer{place-items:revert-layer;}");
   assertRule("place-items:unset", ".place-items\\:unset{place-items:unset;}");
+
+  for (const narrow of ["align-items:start", "justify-items:start"]) {
+    assertMerge(["place-items:center", narrow], `place-items:center ${narrow}`);
+    assertMerge([narrow, "place-items:center"], "place-items:center");
+  }
+  assertMerge(["place-items:center", "place-items:start"], "place-items:start");
+  assertMerge(["place-items:center!", "align-items:start"], "place-items:center!");
+  assertMerge(["align-items:start", "place-items:center!"], "place-items:center!");
+  assertMerge(["place-items:center@hover", "align-items:start"], "place-items:center@hover align-items:start");
+  assertMerge(["place-items:center@hover", "align-items:start@hover"], "place-items:center@hover align-items:start@hover");
 });
 
 describe("place-self (place-self)", () => {
@@ -183,4 +233,14 @@ describe("place-self (place-self)", () => {
   assertRule("place-self:revert", ".place-self\\:revert{place-self:revert;}");
   assertRule("place-self:revert-layer", ".place-self\\:revert-layer{place-self:revert-layer;}");
   assertRule("place-self:unset", ".place-self\\:unset{place-self:unset;}");
+
+  for (const narrow of ["align-self:start", "justify-self:start"]) {
+    assertMerge(["place-self:center", narrow], `place-self:center ${narrow}`);
+    assertMerge([narrow, "place-self:center"], "place-self:center");
+  }
+  assertMerge(["place-self:center", "place-self:start"], "place-self:start");
+  assertMerge(["place-self:center!", "align-self:start"], "place-self:center!");
+  assertMerge(["align-self:start", "place-self:center!"], "place-self:center!");
+  assertMerge(["place-self:center@hover", "align-self:start"], "place-self:center@hover align-self:start");
+  assertMerge(["place-self:center@hover", "align-self:start@hover"], "place-self:center@hover align-self:start@hover");
 });

@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("aspect-ratio", () => {
   // `aspect:` shorthand removed → nothing for any value (use full `aspect-ratio:`)
@@ -153,6 +153,17 @@ describe("overflow", () => {
   assertRule("overflow-y:initial", ".overflow-y\\:initial{overflow-y:initial;}");
   // invalid → no output
   assertRule("overflow:foo", "");
+
+  for (const narrow of ["overflow-x:scroll", "overflow-y:auto"]) {
+    assertMerge(["overflow:hidden", narrow], `overflow:hidden ${narrow}`);
+    assertMerge([narrow, "overflow:hidden"], "overflow:hidden");
+  }
+  assertMerge(["overflow:hidden", "overflow:auto"], "overflow:auto");
+  assertMerge(["overflow-x:hidden", "overflow-x:scroll"], "overflow-x:scroll");
+  assertMerge(["overflow:hidden!", "overflow-x:scroll"], "overflow:hidden!");
+  assertMerge(["overflow-x:scroll", "overflow:hidden!"], "overflow:hidden!");
+  assertMerge(["overflow:hidden@hover", "overflow-x:scroll"], "overflow:hidden@hover overflow-x:scroll");
+  assertMerge(["overflow-x:scroll@hover", "overflow:hidden@hover"], "overflow:hidden@hover");
 });
 
 describe("overflow-anchor / overflow-clip-margin", () => {

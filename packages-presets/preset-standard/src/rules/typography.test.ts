@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("line-height (line-height / line-h)", () => {
   // theme key → var; none → 1; normal → normal; bare number unitless; length/%/[…]/$var/global — both prefixes
@@ -23,6 +23,16 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertRule("line-c:3", "");
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
+
+  for (const narrow of ["overflow:visible", "overflow-x:scroll", "display:block"]) {
+    assertMerge(["line-clamp:2", narrow], `line-clamp:2 ${narrow}`);
+    assertMerge([narrow, "line-clamp:2"], "line-clamp:2");
+  }
+  assertMerge(["line-clamp:2", "line-clamp:3"], "line-clamp:3");
+  assertMerge(["line-clamp:2!", "overflow:visible"], "line-clamp:2!");
+  assertMerge(["overflow:visible", "line-clamp:2!"], "line-clamp:2!");
+  assertMerge(["line-clamp:2@hover", "overflow:visible"], "line-clamp:2@hover overflow:visible");
+  assertMerge(["overflow:visible@hover", "line-clamp:2@hover"], "line-clamp:2@hover");
 });
 
 describe("letter-spacing (letter-spacing / lsp)", () => {
@@ -88,6 +98,16 @@ describe("white-space (full name only — no abbrev)", () => {
   assertRule("white-space:[pre]", ".white-space\\:\\[pre\\]{white-space:pre;}");
   assertRule("white-space:$x", ".white-space\\:\\$x{white-space:var(--x);}");
   assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
+
+  for (const narrow of ["white-space-collapse:preserve", "text-wrap-mode:nowrap"]) {
+    assertMerge(["white-space:nowrap", narrow], `white-space:nowrap ${narrow}`);
+    assertMerge([narrow, "white-space:nowrap"], "white-space:nowrap");
+  }
+  assertMerge(["white-space:normal", "white-space:nowrap"], "white-space:nowrap");
+  assertMerge(["white-space:nowrap!", "white-space-collapse:preserve"], "white-space:nowrap!");
+  assertMerge(["white-space-collapse:preserve", "white-space:nowrap!"], "white-space:nowrap!");
+  assertMerge(["white-space:nowrap@hover", "white-space-collapse:preserve"], "white-space:nowrap@hover white-space-collapse:preserve");
+  assertMerge(["white-space-collapse:preserve@hover", "white-space:nowrap@hover"], "white-space:nowrap@hover");
 });
 
 describe("vertical-align (vertical-align / align)", () => {
@@ -198,6 +218,11 @@ describe("white-space-collapse", () => {
   // arbitrary / var
   assertRule("white-space-collapse:[preserve]", ".white-space-collapse\\:\\[preserve\\]{white-space-collapse:preserve;}");
   assertRule("white-space-collapse:$x", ".white-space-collapse\\:\\$x{white-space-collapse:var(--x);}");
+
+  assertMerge(["white-space-collapse:collapse", "white-space-collapse:preserve"], "white-space-collapse:preserve");
+  assertMerge(["white-space-collapse:collapse!", "white-space-collapse:preserve"], "white-space-collapse:collapse!");
+  assertMerge(["white-space-collapse:collapse@hover", "white-space-collapse:preserve"], "white-space-collapse:collapse@hover white-space-collapse:preserve");
+  assertMerge(["white-space-collapse:collapse@hover", "white-space-collapse:preserve@hover"], "white-space-collapse:preserve@hover");
 });
 
 describe("hyphenate-character", () => {

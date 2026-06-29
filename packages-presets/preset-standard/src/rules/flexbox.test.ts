@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("flex shorthand", () => {
   assertRule("flex:1", ".flex\\:1{flex:1 1 0%;}");
@@ -28,6 +28,14 @@ describe("flex-direction", () => {
   assertRule("flex-column-reverse", ".flex-column-reverse{flex-direction:column-reverse;}");
   // old `flex:row` colon form removed
   assertRule("flex:row", "");
+
+  assertMerge(["flex-direction:row", "flex-direction:column"], "flex-direction:column");
+  assertMerge(["flex-row", "flex-column"], "flex-column");
+  assertMerge(["flex-row", "flex-direction:column"], "flex-direction:column");
+  assertMerge(["flex-direction:row", "flex-column"], "flex-column");
+  assertMerge(["flex-row!", "flex-column"], "flex-row!");
+  assertMerge(["flex-row@hover", "flex-column"], "flex-row@hover flex-column");
+  assertMerge(["flex-row@hover", "flex-column@hover"], "flex-column@hover");
 });
 
 describe("flex-wrap", () => {
@@ -41,6 +49,14 @@ describe("flex-wrap", () => {
   assertRule("flex-wrap-reverse", ".flex-wrap-reverse{flex-wrap:wrap-reverse;}");
   // old `flex:wrap` colon form removed
   assertRule("flex:wrap", "");
+
+  assertMerge(["flex-wrap:wrap", "flex-wrap:nowrap"], "flex-wrap:nowrap");
+  assertMerge(["flex-wrap", "flex-nowrap"], "flex-nowrap");
+  assertMerge(["flex-wrap", "flex-wrap:nowrap"], "flex-wrap:nowrap");
+  assertMerge(["flex-nowrap", "flex-wrap:wrap"], "flex-wrap:wrap");
+  assertMerge(["flex-wrap!", "flex-nowrap"], "flex-wrap!");
+  assertMerge(["flex-wrap@hover", "flex-nowrap"], "flex-wrap@hover flex-nowrap");
+  assertMerge(["flex-wrap@hover", "flex-nowrap@hover"], "flex-nowrap@hover");
 });
 
 describe("flex-basis (flex-basis)", () => {
@@ -124,6 +140,16 @@ describe("gap", () => {
   assertRule("gap:revert", ".gap\\:revert{gap:revert;}");
   assertRule("gap:revert-layer", ".gap\\:revert-layer{gap:revert-layer;}");
   assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
+
+  for (const narrow of ["gap-x:8", "gap-y:8"]) {
+    assertMerge(["gap:4", narrow], `gap:4 ${narrow}`);
+    assertMerge([narrow, "gap:4"], "gap:4");
+  }
+  assertMerge(["gap:4", "gap:8"], "gap:8");
+  assertMerge(["gap:4!", "gap-x:8"], "gap:4!");
+  assertMerge(["gap-x:8", "gap:4!"], "gap:4!");
+  assertMerge(["gap:4@hover", "gap-x:8"], "gap:4@hover gap-x:8");
+  assertMerge(["gap-x:8@hover", "gap:4@hover"], "gap:4@hover");
 });
 
 describe("column-gap (gap-x only)", () => {
@@ -136,6 +162,11 @@ describe("column-gap (gap-x only)", () => {
   assertRule("gap-x:unset", ".gap-x\\:unset{column-gap:unset;}");
   // the `column-gap:` full-name form was removed (the `column` prefix is reserved for grid).
   assertRule("column-gap:2", "");
+
+  assertMerge(["gap-x:2", "gap-x:4"], "gap-x:4");
+  assertMerge(["gap-x:2!", "gap-x:4"], "gap-x:2!");
+  assertMerge(["gap-x:2@hover", "gap-x:4"], "gap-x:2@hover gap-x:4");
+  assertMerge(["gap-x:2@hover", "gap-x:4@hover"], "gap-x:4@hover");
 });
 
 describe("row-gap (gap-y only)", () => {
@@ -148,4 +179,9 @@ describe("row-gap (gap-y only)", () => {
   assertRule("gap-y:unset", ".gap-y\\:unset{row-gap:unset;}");
   // the `row-gap:` full-name form was removed (the `row` prefix is reserved for grid).
   assertRule("row-gap:4", "");
+
+  assertMerge(["gap-y:2", "gap-y:4"], "gap-y:4");
+  assertMerge(["gap-y:2!", "gap-y:4"], "gap-y:2!");
+  assertMerge(["gap-y:2@hover", "gap-y:4"], "gap-y:2@hover gap-y:4");
+  assertMerge(["gap-y:2@hover", "gap-y:4@hover"], "gap-y:4@hover");
 });

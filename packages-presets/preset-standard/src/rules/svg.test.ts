@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("fill (<paint>: none / color / url / global)", () => {
   // `none` + full color grammar (palette / named / current / hex / $var / /NN opacity)
@@ -140,4 +140,25 @@ describe("v00.02: 裸 fill/stroke 删除(改名为 fill-color/stroke-color)", ()
   // bare `fill:` / `stroke:` prefixes removed → emit nothing for any value (one per removed prefix)
   assertRule("fill:red-800", "");
   assertRule("stroke:red-800", "");
+});
+
+describe("merge behavior", () => {
+  assertMerge(["fill-color:red-800", "fill-color:blue-800"], "fill-color:blue-800");
+  assertMerge(["stroke-color:red-800", "stroke-color:blue-800"], "stroke-color:blue-800");
+  assertMerge(["stroke-width:1", "stroke-width:2"], "stroke-width:2");
+  assertMerge(["stroke-dasharray:4", "stroke-dasharray:none"], "stroke-dasharray:none");
+  assertMerge(["stroke-dashoffset:2", "stroke-dashoffset:[4px]"], "stroke-dashoffset:[4px]");
+  assertMerge(["stroke-linecap:butt", "stroke-linecap:round"], "stroke-linecap:round");
+  assertMerge(["stroke-linejoin:miter", "stroke-linejoin:bevel"], "stroke-linejoin:bevel");
+  assertMerge(["fill-opacity:50", "fill-opacity:75"], "fill-opacity:75");
+  assertMerge(["stroke-opacity:0.25", "stroke-opacity:75"], "stroke-opacity:75");
+  assertMerge(["fill-rule:nonzero", "fill-rule:evenodd"], "fill-rule:evenodd");
+  assertMerge(["clip-rule:evenodd", "clip-rule:nonzero"], "clip-rule:nonzero");
+  assertMerge(["paint-order:normal", "paint-order:stroke"], "paint-order:stroke");
+  assertMerge(["stroke-miterlimit:4", "stroke-miterlimit:[2.5]"], "stroke-miterlimit:[2.5]");
+
+  assertMerge(["fill-color:red-800!", "fill-color:blue-800"], "fill-color:red-800!");
+  assertMerge(["fill-color:red-800@hover", "fill-color:blue-800"], "fill-color:red-800@hover fill-color:blue-800");
+  assertMerge(["fill-color:red-800@hover", "fill-color:blue-800@hover"], "fill-color:blue-800@hover");
+  assertMerge(["fill-color:red-800", "stroke-color:blue-800", "stroke-width:2"], "fill-color:red-800 stroke-color:blue-800 stroke-width:2");
 });

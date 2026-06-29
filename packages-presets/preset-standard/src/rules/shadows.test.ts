@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { assertRule, tester } from "../../tests/testers";
+import { assertMerge, assertRule, tester } from "../../tests/testers";
 
 // Composed box-shadow: each utility writes its own layer var into this fixed chain.
 const BOX = "box-shadow:var(--T-inset-shadow, 0 0 #0000), var(--T-inset-ring-shadow, 0 0 #0000), var(--T-ring-shadow, 0 0 #0000), var(--T-shadow, 0 0 #0000);";
@@ -27,6 +27,11 @@ describe("box-shadow: (value prefix) — themed key → var(--shadow-<key>), com
   assertRule("box-shadow:inherit", ".box-shadow\\:inherit{box-shadow:inherit;}");
   // a bare color no longer dispatches — use shadow-color:
   assertRule("box-shadow:red-800", "");
+
+  assertMerge(["box-shadow:1x", "box-shadow:2x"], "box-shadow:2x");
+  assertMerge(["box-shadow:1x!", "box-shadow:2x"], "box-shadow:1x!");
+  assertMerge(["box-shadow:1x@hover", "box-shadow:2x"], "box-shadow:1x@hover box-shadow:2x");
+  assertMerge(["box-shadow:1x@hover", "box-shadow:2x@hover"], "box-shadow:2x@hover");
 });
 
 describe("shadow-color: (color escape)", () => {
@@ -36,6 +41,9 @@ describe("shadow-color: (color escape)", () => {
   assertRule("shadow-color:red-800/50", ".shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
   // a scale + a color → the (theme-var) scale layers are recolored via --T-shadow-color
   assertRule(["box-shadow:2x", "shadow-color:red-800/50"], `.box-shadow\\:2x{--T-shadow:var(--shadow-2x);${BOX}}.shadow-color\\:red-800\\/50{--T-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}`);
+
+  assertMerge(["shadow-color:red-800", "shadow-color:blue-800"], "shadow-color:blue-800");
+  assertMerge(["box-shadow:2x", "shadow-color:red-800/50"], "box-shadow:2x shadow-color:red-800/50");
 });
 
 describe("inset-shadow: (value prefix) — themed key → var(--inset-shadow-<key>), composed; color via inset-shadow-color:", () => {
@@ -50,6 +58,10 @@ describe("inset-shadow: (value prefix) — themed key → var(--inset-shadow-<ke
   assertRule("inset-shadow:1x/20", `.inset-shadow\\:1x\\/20{--T-inset-shadow:var(--inset-shadow-1x);${BOX}--T-inset-shadow-color:color-mix(in oklab, #000 20%, transparent);}`);
   // a bare color no longer dispatches — use inset-shadow-color:
   assertRule("inset-shadow:red-800", "");
+
+  assertMerge(["inset-shadow:1x", "inset-shadow:2x"], "inset-shadow:2x");
+  assertMerge(["inset-shadow:1x!", "inset-shadow:2x"], "inset-shadow:1x!");
+  assertMerge(["inset-shadow:1x@hover", "inset-shadow:2x@hover"], "inset-shadow:2x@hover");
 });
 
 describe("inset-shadow-color: (new color prefix) → --T-inset-shadow-color", () => {
@@ -57,6 +69,9 @@ describe("inset-shadow-color: (new color prefix) → --T-inset-shadow-color", ()
   assertRule("inset-shadow-color:current", ".inset-shadow-color\\:current{--T-inset-shadow-color:currentColor;}");
   assertRule("inset-shadow-color:$x", ".inset-shadow-color\\:\\$x{--T-inset-shadow-color:var(--x);}");
   assertRule("inset-shadow-color:red-800/50", ".inset-shadow-color\\:red-800\\/50{--T-inset-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+
+  assertMerge(["inset-shadow-color:red-800", "inset-shadow-color:blue-800"], "inset-shadow-color:blue-800");
+  assertMerge(["inset-shadow:2x", "inset-shadow-color:red-800/50"], "inset-shadow:2x inset-shadow-color:red-800/50");
 });
 
 describe("text-shadow: (own property, not composed) — themed key → var(--text-shadow-<key>); color via text-shadow-color:", () => {
@@ -70,6 +85,10 @@ describe("text-shadow: (own property, not composed) — themed key → var(--tex
   assertRule("text-shadow:2x/30", ".text-shadow\\:2x\\/30{text-shadow:var(--text-shadow-2x);--T-text-shadow-color:color-mix(in oklab, #000 30%, transparent);}");
   // a bare color no longer dispatches — use text-shadow-color:
   assertRule("text-shadow:red-800", "");
+
+  assertMerge(["text-shadow:1x", "text-shadow:2x"], "text-shadow:2x");
+  assertMerge(["text-shadow:1x!", "text-shadow:2x"], "text-shadow:1x!");
+  assertMerge(["text-shadow:1x@hover", "text-shadow:2x@hover"], "text-shadow:2x@hover");
 });
 
 describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () => {
@@ -77,6 +96,9 @@ describe("text-shadow-color: (new color prefix) → --T-text-shadow-color", () =
   assertRule("text-shadow-color:current", ".text-shadow-color\\:current{--T-text-shadow-color:currentColor;}");
   assertRule("text-shadow-color:$x", ".text-shadow-color\\:\\$x{--T-text-shadow-color:var(--x);}");
   assertRule("text-shadow-color:red-800/50", ".text-shadow-color\\:red-800\\/50{--T-text-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+
+  assertMerge(["text-shadow-color:red-800", "text-shadow-color:blue-800"], "text-shadow-color:blue-800");
+  assertMerge(["text-shadow:2x", "text-shadow-color:red-800/50"], "text-shadow:2x text-shadow-color:red-800/50");
 });
 
 describe("ring — bare 1px kept; ring: width form removed (v00.01, use ring-width:)", () => {
@@ -84,6 +106,13 @@ describe("ring — bare 1px kept; ring: width form removed (v00.01, use ring-wid
   assertRule("ring", `.ring{--T-ring-shadow:${OFFSET}, 0 0 0 calc(1px + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   // the colon form no longer dispatches — use ring-width:.
   assertRule("ring:2", "");
+
+  assertMerge(["ring", "ring-width:2"], "ring-width:2");
+  assertMerge(["ring-width:2", "ring"], "ring");
+  assertMerge(["ring!", "ring-width:2"], "ring!");
+  assertMerge(["ring-width:2", "ring!"], "ring!");
+  assertMerge(["ring@hover", "ring-width:2"], "ring@hover ring-width:2");
+  assertMerge(["ring-width:2@hover", "ring@hover"], "ring@hover");
 });
 
 describe("ring-width (explicit ring width — handles [], $var)", () => {
@@ -92,6 +121,11 @@ describe("ring-width (explicit ring width — handles [], $var)", () => {
   assertRule("ring-width:$x", `.ring-width\\:\\$x{--T-ring-shadow:${OFFSET}, 0 0 0 calc(var(--x) + var(--T-ring-offset-width, 0px)) var(--T-ring-color, currentColor);${BOX}}`);
   // old `ring-length:` removed
   assertRule("ring-length:2", "");
+
+  assertMerge(["ring-width:1", "ring-width:2"], "ring-width:2");
+  assertMerge(["ring-width:1!", "ring-width:2"], "ring-width:1!");
+  assertMerge(["ring-width:1@hover", "ring-width:2"], "ring-width:1@hover ring-width:2");
+  assertMerge(["ring-width:1@hover", "ring-width:2@hover"], "ring-width:2@hover");
 });
 
 describe("inset-ring — bare 1px kept; inset-ring: removed (use inset-ring-width:)", () => {
@@ -105,6 +139,14 @@ describe("inset-ring — bare 1px kept; inset-ring: removed (use inset-ring-widt
   assertRule("inset-ring-color:red-800", ".inset-ring-color\\:red-800{--T-inset-ring-color:var(--color-red-800);}");
   assertRule("inset-ring-color:current", ".inset-ring-color\\:current{--T-inset-ring-color:currentColor;}");
   assertRule("inset-ring-color:$x", ".inset-ring-color\\:\\$x{--T-inset-ring-color:var(--x);}");
+
+  assertMerge(["inset-ring", "inset-ring-width:[3px]"], "inset-ring-width:[3px]");
+  assertMerge(["inset-ring-width:[3px]", "inset-ring"], "inset-ring");
+  assertMerge(["inset-ring-width:[3px]", "inset-ring-width:$x"], "inset-ring-width:$x");
+  assertMerge(["inset-ring-color:red-800", "inset-ring-color:blue-800"], "inset-ring-color:blue-800");
+  assertMerge(["inset-ring!", "inset-ring-width:[3px]"], "inset-ring!");
+  assertMerge(["inset-ring@hover", "inset-ring-width:[3px]"], "inset-ring@hover inset-ring-width:[3px]");
+  assertMerge(["inset-ring-width:[3px]@hover", "inset-ring@hover"], "inset-ring@hover");
 });
 
 describe("ring-color — full color grammar (--T-ring-color)", () => {
@@ -114,6 +156,9 @@ describe("ring-color — full color grammar (--T-ring-color)", () => {
   assertRule("ring-color:[#abc]", ".ring-color\\:\\[\\#abc\\]{--T-ring-color:#abc;}");
   assertRule("ring-color:$x", ".ring-color\\:\\$x{--T-ring-color:var(--x);}");
   assertRule("ring-color:red-800/50", ".ring-color\\:red-800\\/50{--T-ring-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+
+  assertMerge(["ring-color:red-800", "ring-color:blue-800"], "ring-color:blue-800");
+  assertMerge(["ring-width:2", "ring-color:blue-800"], "ring-width:2 ring-color:blue-800");
 });
 
 describe("ring-offset (width) / ring-offset-color", () => {
@@ -125,6 +170,10 @@ describe("ring-offset (width) / ring-offset-color", () => {
   assertRule("ring-offset-color:red-800", ".ring-offset-color\\:red-800{--T-ring-offset-color:var(--color-red-800);}");
   assertRule("ring-offset-color:current", ".ring-offset-color\\:current{--T-ring-offset-color:currentColor;}");
   assertRule("ring-offset-color:$x", ".ring-offset-color\\:\\$x{--T-ring-offset-color:var(--x);}");
+
+  assertMerge(["ring-offset:2", "ring-offset:[3px]"], "ring-offset:[3px]");
+  assertMerge(["ring-offset-color:red-800", "ring-offset-color:blue-800"], "ring-offset-color:blue-800");
+  assertMerge(["ring-offset:2", "ring-offset-color:red-800"], "ring-offset:2 ring-offset-color:red-800");
 });
 
 describe("box-shadow composition — layers stack, no overwrite", () => {

@@ -1,6 +1,7 @@
-import { createGenerator, type GenerateOptions, type GenerateResult, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PROPERTIES, LAYER_SHORTCUTS, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
+import { type ClassValue, createGenerator, type GenerateOptions, type GenerateResult, LAYER_DEFAULT, LAYER_DYNAMIC, LAYER_IMPORTS, LAYER_PREFLIGHTS, LAYER_PROPERTIES, LAYER_SHORTCUTS, type PresetOrFactoryAwaitable, type TeacssGenerator, type UserConfig, type UserConfigDefaults } from "@teacss/core";
 
 export type RuleTesterInput = string | string[] | Set<string>;
+export type RuleTesterMergeInput = ClassValue | ClassValue[];
 
 export type RuleTesterGenerateOptions = Omit<GenerateOptions<false>, "extendedInfo">;
 export type RuleTesterPresetInput<Theme extends object = object> = PresetOrFactoryAwaitable<Theme> | PresetOrFactoryAwaitable<Theme>[];
@@ -52,6 +53,7 @@ export interface RuleTester<Theme extends object = object> {
   rule: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
   shortcut: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<string | undefined>;
   matched: (input: RuleTesterInput, options?: RuleTesterGenerateOptions) => Promise<Set<string>>;
+  merge: (...input: ClassValue[]) => string;
   assertCss: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertLayer: (input: RuleTesterInput, layer: string | undefined, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertImports: RuleTesterLayerAssert;
@@ -63,6 +65,7 @@ export interface RuleTester<Theme extends object = object> {
   assertRule: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertShortcut: (input: RuleTesterInput, expected: string, options?: RuleTesterAssertOptions) => Promise<GenerateResult<Set<string>>>;
   assertMatched: (input: RuleTesterInput, expected: string[], options?: RuleTesterGenerateOptions) => Promise<GenerateResult<Set<string>>>;
+  assertMerge: (input: RuleTesterMergeInput, expected: string) => void;
 }
 
 export type CreateTesterConfigOptions<Theme extends object = object> = Omit<CreateTesterOptions<Theme>, "config">;
@@ -154,6 +157,10 @@ export async function createTester<Theme extends object = object>(input: CreateT
       return (await tester.generate(input, generate)).matched;
     },
 
+    merge(...input) {
+      return generator.merge(...input);
+    },
+
     async assertCss(input, expected, assertOptions = {}) {
       const result = await tester.generate(input, assertOptions.generate);
       assertCssEquals(result.css, expected, assertOptions);
@@ -202,6 +209,13 @@ export async function createTester<Theme extends object = object>(input: CreateT
       const result = await tester.generate(input, generate);
       assertStringArrayEquals([...result.matched].sort(), [...expected].sort(), "Matched token assertion failed");
       return result;
+    },
+
+    assertMerge(input, expected) {
+      const actual = tester.merge(...toMergeInputArray(input));
+      if (actual !== expected) {
+        throw new Error(formatAssertionError("Merge assertion failed", expected, actual));
+      }
     },
   };
 
@@ -266,6 +280,10 @@ function isRuleTesterPresetInput<Theme extends object>(input: CreateTesterInput<
   if (typeof input !== "object" || input === null) return false;
   if (typeof (input as Promise<unknown>).then === "function") return true;
   return typeof (input as { name?: unknown }).name === "string";
+}
+
+function toMergeInputArray(input: RuleTesterMergeInput): ClassValue[] {
+  return Array.isArray(input) ? input : [input];
 }
 
 function assertStringArrayEquals(actual: string[], expected: string[], label: string) {

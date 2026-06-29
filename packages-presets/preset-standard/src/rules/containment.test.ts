@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("container-type / container-name (container-query definition)", () => {
   // container-type — `normal | size | inline-size` + globals; junk rejected.
@@ -93,4 +93,20 @@ describe("contain-intrinsic-size / -width / -height / -block-size / -inline-size
   assertRule("contain-intrinsic-inline-size:[auto_50px]", ".contain-intrinsic-inline-size\\:\\[auto_50px\\]{contain-intrinsic-inline-size:auto 50px;}");
   assertRule("contain-intrinsic-inline-size:$x", ".contain-intrinsic-inline-size\\:\\$x{contain-intrinsic-inline-size:var(--x);}");
   assertRule("contain-intrinsic-inline-size:inherit", ".contain-intrinsic-inline-size\\:inherit{contain-intrinsic-inline-size:inherit;}");
+
+  for (const narrow of ["contain-intrinsic-width:8", "contain-intrinsic-height:8", "contain-intrinsic-inline-size:8", "contain-intrinsic-block-size:8"]) {
+    assertMerge(["contain-intrinsic-size:4", narrow], `contain-intrinsic-size:4 ${narrow}`);
+    assertMerge([narrow, "contain-intrinsic-size:4"], "contain-intrinsic-size:4");
+  }
+  assertMerge(["contain-intrinsic-width:4", "contain-intrinsic-width:8"], "contain-intrinsic-width:8");
+  assertMerge(["contain-intrinsic-height:4", "contain-intrinsic-height:8"], "contain-intrinsic-height:8");
+  assertMerge(["contain-intrinsic-inline-size:4", "contain-intrinsic-width:8"], "contain-intrinsic-width:8");
+  assertMerge(["contain-intrinsic-width:8", "contain-intrinsic-inline-size:4"], "contain-intrinsic-inline-size:4");
+  assertMerge(["contain-intrinsic-block-size:4", "contain-intrinsic-height:8"], "contain-intrinsic-height:8");
+  assertMerge(["contain-intrinsic-height:8", "contain-intrinsic-block-size:4"], "contain-intrinsic-block-size:4");
+  assertMerge(["contain-intrinsic-width:4", "contain-intrinsic-height:8"], "contain-intrinsic-width:4 contain-intrinsic-height:8");
+  assertMerge(["contain-intrinsic-size:4!", "contain-intrinsic-width:8"], "contain-intrinsic-size:4!");
+  assertMerge(["contain-intrinsic-width:8", "contain-intrinsic-size:4!"], "contain-intrinsic-size:4!");
+  assertMerge(["contain-intrinsic-size:4@hover", "contain-intrinsic-width:8"], "contain-intrinsic-size:4@hover contain-intrinsic-width:8");
+  assertMerge(["contain-intrinsic-width:8@hover", "contain-intrinsic-size:4@hover"], "contain-intrinsic-size:4@hover");
 });

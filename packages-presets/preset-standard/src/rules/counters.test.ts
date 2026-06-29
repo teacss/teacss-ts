@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("list-style-position", () => {
   // W3C `inside | outside` (no `list-style:` abbrev — v00.01)
@@ -92,4 +92,20 @@ describe("quotes", () => {
   assertRule("quotes:revert", ".quotes\\:revert{quotes:revert;}");
   assertRule("quotes:revert-layer", ".quotes\\:revert-layer{quotes:revert-layer;}");
   assertRule("quotes:unset", ".quotes\\:unset{quotes:unset;}");
+});
+
+describe("merge behavior", () => {
+  assertMerge(["list-style-position:inside", "list-style-position:outside"], "list-style-position:outside");
+  assertMerge(["list-style-type:disc", "list-style-type:decimal"], "list-style-type:decimal");
+  assertMerge(["list-style-image:none", "list-style-image:[url(x.png)]"], "list-style-image:[url(x.png)]");
+  assertMerge(["content:normal", "content:empty"], "content:empty");
+  assertMerge(["counter-reset:section", "counter-reset:[section_1]"], "counter-reset:[section_1]");
+  assertMerge(["counter-increment:[c_1]", "counter-increment:[c_2]"], "counter-increment:[c_2]");
+  assertMerge(["counter-set:[c_0]", "counter-set:[c_1]"], "counter-set:[c_1]");
+  assertMerge(["quotes:auto", "quotes:none"], "quotes:none");
+
+  assertMerge(["content:normal!", "content:empty"], "content:normal!");
+  assertMerge(["content:normal@hover", "content:empty"], "content:normal@hover content:empty");
+  assertMerge(["content:normal@hover", "content:empty@hover"], "content:empty@hover");
+  assertMerge(["list-style-position:inside", "list-style-type:disc", "list-style-image:none"], "list-style-position:inside list-style-type:disc list-style-image:none");
 });

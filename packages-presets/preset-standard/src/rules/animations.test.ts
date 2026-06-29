@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("animation (named theme animations, on-demand @keyframes)", () => {
   // resolves theme keyframes → full shorthand (duration/timing/count) + sibling @keyframes (emitted only when used).
@@ -23,6 +23,17 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:[spin,pulse]", ".animation\\:\\[spin\\,pulse\\]{animation:spin,pulse;}");
   assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
   assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
+
+  const animationLonghands = ["animation-name:spin", "animation-duration:300", "animation-timing:linear", "animation-delay:100", "animation-iteration:3", "animation-direction:reverse", "animation-fill:both", "animation-play:paused"];
+  for (const narrow of animationLonghands) {
+    assertMerge(["animation:none", narrow], `animation:none ${narrow}`);
+    assertMerge([narrow, "animation:none"], "animation:none");
+  }
+  assertMerge(["animation:none", "animation:[spin_1s_linear]"], "animation:[spin_1s_linear]");
+  assertMerge(["animation:none!", "animation-duration:300"], "animation:none!");
+  assertMerge(["animation-duration:300", "animation:none!"], "animation:none!");
+  assertMerge(["animation:none@hover", "animation-duration:300"], "animation:none@hover animation-duration:300");
+  assertMerge(["animation-duration:300@hover", "animation:none@hover"], "animation:none@hover");
 });
 
 describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {
@@ -39,6 +50,11 @@ describe("animation-name", () => {
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
   assertRule("animation-name:$x", ".animation-name\\:\\$x{animation-name:var(--x);}");
+
+  assertMerge(["animation-name:spin", "animation-name:none"], "animation-name:none");
+  assertMerge(["animation-name:spin!", "animation-name:none"], "animation-name:spin!");
+  assertMerge(["animation-name:spin@hover", "animation-name:none"], "animation-name:spin@hover animation-name:none");
+  assertMerge(["animation-name:spin@hover", "animation-name:none@hover"], "animation-name:none@hover");
 });
 
 describe("animation-duration", () => {
@@ -50,6 +66,11 @@ describe("animation-duration", () => {
   assertRule("animation-duration:$x", ".animation-duration\\:\\$x{animation-duration:var(--x);}");
   assertRule("animation-duration:inherit", ".animation-duration\\:inherit{animation-duration:inherit;}");
   assertRule("animation-duration:foo", "");
+
+  assertMerge(["animation-duration:150", "animation-duration:300"], "animation-duration:300");
+  assertMerge(["animation-duration:150!", "animation-duration:300"], "animation-duration:150!");
+  assertMerge(["animation-duration:150@hover", "animation-duration:300"], "animation-duration:150@hover animation-duration:300");
+  assertMerge(["animation-duration:150@hover", "animation-duration:300@hover"], "animation-duration:300@hover");
 });
 
 describe("animation-delay", () => {
@@ -59,6 +80,11 @@ describe("animation-delay", () => {
   assertRule("animation-delay:inherit", ".animation-delay\\:inherit{animation-delay:inherit;}");
   // no theme scale → `none` is not a value (use `animation-delay:0`).
   assertRule("animation-delay:none", "");
+
+  assertMerge(["animation-delay:100", "animation-delay:200"], "animation-delay:200");
+  assertMerge(["animation-delay:100!", "animation-delay:200"], "animation-delay:100!");
+  assertMerge(["animation-delay:100@hover", "animation-delay:200"], "animation-delay:100@hover animation-delay:200");
+  assertMerge(["animation-delay:100@hover", "animation-delay:200@hover"], "animation-delay:200@hover");
 });
 
 describe("animation-timing-function (animation-timing)", () => {
@@ -75,6 +101,11 @@ describe("animation-timing-function (animation-timing)", () => {
   assertRule("animation-timing:inherit", ".animation-timing\\:inherit{animation-timing-function:inherit;}");
   // a non-whitelisted bare token is rejected (no blind pass-through).
   assertRule("animation-timing:foo", "");
+
+  assertMerge(["animation-timing:ease-in", "animation-timing:linear"], "animation-timing:linear");
+  assertMerge(["animation-timing:ease-in!", "animation-timing:linear"], "animation-timing:ease-in!");
+  assertMerge(["animation-timing:ease-in@hover", "animation-timing:linear"], "animation-timing:ease-in@hover animation-timing:linear");
+  assertMerge(["animation-timing:ease-in@hover", "animation-timing:linear@hover"], "animation-timing:linear@hover");
 });
 
 describe("animation-iteration-count (animation-iteration)", () => {
@@ -89,6 +120,11 @@ describe("animation-iteration-count (animation-iteration)", () => {
   // 删除的别名 → 不再产出(v00.02)
   assertRule("animation-count:3", "");
   assertRule("animation-iteration-count:infinite", "");
+
+  assertMerge(["animation-iteration:1", "animation-iteration:3"], "animation-iteration:3");
+  assertMerge(["animation-iteration:1!", "animation-iteration:3"], "animation-iteration:1!");
+  assertMerge(["animation-iteration:1@hover", "animation-iteration:3"], "animation-iteration:1@hover animation-iteration:3");
+  assertMerge(["animation-iteration:1@hover", "animation-iteration:3@hover"], "animation-iteration:3@hover");
 });
 
 describe("animation-direction", () => {
@@ -100,6 +136,11 @@ describe("animation-direction", () => {
   assertRule("animation-direction:initial", ".animation-direction\\:initial{animation-direction:initial;}");
   // enum-only (no abbrev, no arbitrary/$var); junk emits nothing.
   assertRule("animation-direction:foo", "");
+
+  assertMerge(["animation-direction:normal", "animation-direction:reverse"], "animation-direction:reverse");
+  assertMerge(["animation-direction:normal!", "animation-direction:reverse"], "animation-direction:normal!");
+  assertMerge(["animation-direction:normal@hover", "animation-direction:reverse"], "animation-direction:normal@hover animation-direction:reverse");
+  assertMerge(["animation-direction:normal@hover", "animation-direction:reverse@hover"], "animation-direction:reverse@hover");
 });
 
 describe("animation-fill-mode (animation-fill)", () => {
@@ -111,6 +152,11 @@ describe("animation-fill-mode (animation-fill)", () => {
   assertRule("animation-fill:foo", "");
   // 删除的别名 → 不再产出(v00.02)
   assertRule("animation-fill-mode:both", "");
+
+  assertMerge(["animation-fill:none", "animation-fill:both"], "animation-fill:both");
+  assertMerge(["animation-fill:none!", "animation-fill:both"], "animation-fill:none!");
+  assertMerge(["animation-fill:none@hover", "animation-fill:both"], "animation-fill:none@hover animation-fill:both");
+  assertMerge(["animation-fill:none@hover", "animation-fill:both@hover"], "animation-fill:both@hover");
 });
 
 describe("animation-play-state (animation-play)", () => {
@@ -120,6 +166,11 @@ describe("animation-play-state (animation-play)", () => {
   assertRule("animation-play:foo", "");
   // 删除的别名 → 不再产出(v00.02)
   assertRule("animation-play-state:paused", "");
+
+  assertMerge(["animation-play:running", "animation-play:paused"], "animation-play:paused");
+  assertMerge(["animation-play:running!", "animation-play:paused"], "animation-play:running!");
+  assertMerge(["animation-play:running@hover", "animation-play:paused"], "animation-play:running@hover animation-play:paused");
+  assertMerge(["animation-play:running@hover", "animation-play:paused@hover"], "animation-play:paused@hover");
 });
 
 describe("scroll-driven animation props", () => {
@@ -137,4 +188,16 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-range:[entry_exit]", ".animation-range\\:\\[entry_exit\\]{animation-range:entry exit;}");
   assertRule("animation-range-start:[cover]", ".animation-range-start\\:\\[cover\\]{animation-range-start:cover;}");
   assertRule("animation-range-end:[100%]", ".animation-range-end\\:\\[100\\%\\]{animation-range-end:100%;}");
+
+  for (const narrow of ["animation-range-start:[entry_10%]", "animation-range-end:[exit_90%]"]) {
+    assertMerge(["animation-range:normal", narrow], `animation-range:normal ${narrow}`);
+    assertMerge([narrow, "animation-range:normal"], "animation-range:normal");
+  }
+  assertMerge(["animation-range:normal", "animation-range:[entry_exit]"], "animation-range:[entry_exit]");
+  assertMerge(["animation-range-start:[cover]", "animation-range-start:[entry_10%]"], "animation-range-start:[entry_10%]");
+  assertMerge(["animation-range-end:[100%]", "animation-range-end:[exit_90%]"], "animation-range-end:[exit_90%]");
+  assertMerge(["animation-range:normal!", "animation-range-start:[entry_10%]"], "animation-range:normal!");
+  assertMerge(["animation-range-start:[entry_10%]", "animation-range:normal!"], "animation-range:normal!");
+  assertMerge(["animation-range:normal@hover", "animation-range-start:[entry_10%]"], "animation-range:normal@hover animation-range-start:[entry_10%]");
+  assertMerge(["animation-range-start:[entry_10%]@hover", "animation-range:normal@hover"], "animation-range:normal@hover");
 });

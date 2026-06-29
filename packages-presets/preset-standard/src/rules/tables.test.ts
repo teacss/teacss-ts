@@ -1,5 +1,5 @@
 import { describe } from "bun:test";
-import { assertRule } from "../../tests/testers";
+import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("border-collapse", () => {
   // W3C keywords: collapse | separate
@@ -20,6 +20,14 @@ describe("border-collapse", () => {
   assertRule("border-collapse:unset", ".border-collapse\\:unset{border-collapse:unset;}");
   // invalid keyword → nothing
   assertRule("border-collapse:foo", "");
+
+  assertMerge(["border-collapse:collapse", "border-collapse:separate"], "border-collapse:separate");
+  assertMerge(["border-collapse", "border-separate"], "border-separate");
+  assertMerge(["border-collapse", "border-collapse:separate"], "border-collapse:separate");
+  assertMerge(["border-separate", "border-collapse:collapse"], "border-collapse:collapse");
+  assertMerge(["border-collapse!", "border-separate"], "border-collapse!");
+  assertMerge(["border-collapse@hover", "border-separate"], "border-collapse@hover border-separate");
+  assertMerge(["border-collapse@hover", "border-separate@hover"], "border-separate@hover");
 });
 
 describe("table-layout (full name only — no `table:` abbrev)", () => {
@@ -73,6 +81,18 @@ describe("border-spacing (bsp, x/y axes)", () => {
   // `bsp` abbrev is NOT a prefix — removed, so any value (uniform / per-axis / arbitrary) emits nothing.
   assertRule("bsp:2", "");
   assertRule("bsp-x:4", "");
+
+  for (const narrow of ["border-spacing-x:8", "border-spacing-y:8"]) {
+    assertMerge(["border-spacing:4", narrow], `border-spacing:4 ${narrow}`);
+    assertMerge([narrow, "border-spacing:4"], "border-spacing:4");
+  }
+  assertMerge(["border-spacing-x:4", "border-spacing-x:8"], "border-spacing-x:8");
+  assertMerge(["border-spacing-y:2", "border-spacing-y:4"], "border-spacing-y:4");
+  assertMerge(["border-spacing-x:4", "border-spacing-y:2"], "border-spacing-x:4 border-spacing-y:2");
+  assertMerge(["border-spacing:4!", "border-spacing-x:8"], "border-spacing:4!");
+  assertMerge(["border-spacing-x:8", "border-spacing:4!"], "border-spacing:4!");
+  assertMerge(["border-spacing:4@hover", "border-spacing-x:8"], "border-spacing:4@hover border-spacing-x:8");
+  assertMerge(["border-spacing-x:8@hover", "border-spacing:4@hover"], "border-spacing:4@hover");
 });
 
 describe("W3C: global keywords", () => {
