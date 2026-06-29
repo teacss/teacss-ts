@@ -3,7 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { TextDocument } from "vscode-languageserver-textdocument";
 import { DiagnosticSeverity } from "vscode-languageserver-types";
-import { defaultSettings, TeacssLanguageService } from "../src/index";
+import { defaultSettings, semanticTokensLegend, TeacssLanguageService } from "../src/index";
 
 function noop() {}
 const logger = { log: noop, warn: noop };
@@ -40,6 +40,37 @@ function makeCssDoc(root: string, code: string) {
   return TextDocument.create(uri, "css", 1, code);
 }
 
+function makeStyleDoc(root: string, code: string, languageId = "postcss") {
+  const uri = `file://${path.join(root, "src", "app.css")}`;
+  return TextDocument.create(uri, languageId, 1, code);
+}
+
+async function semanticSegments(service: TeacssLanguageService, doc: TextDocument) {
+  const tokens = await service.getSemanticTokens(doc);
+  const code = doc.getText();
+  let line = 0;
+  let character = 0;
+
+  return Array.from({ length: tokens.data.length / 5 }, (_, index) => {
+    const i = index * 5;
+    const deltaLine = tokens.data[i];
+    const deltaCharacter = tokens.data[i + 1];
+    const length = tokens.data[i + 2];
+    const typeIndex = tokens.data[i + 3];
+    const modifierMask = tokens.data[i + 4];
+
+    line += deltaLine;
+    character = deltaLine === 0 ? character + deltaCharacter : deltaCharacter;
+    const start = doc.offsetAt({ line, character });
+
+    return {
+      text: code.slice(start, start + length),
+      type: semanticTokensLegend.tokenTypes[typeIndex],
+      modifiers: semanticTokensLegend.tokenModifiers.filter((_, modifierIndex) => modifierMask & (1 << modifierIndex)),
+    };
+  });
+}
+
 it("matches TeaCSS tokens in a document", async () => {
   const { root, service } = await createWorkspace();
   const doc = makeDoc(root, '<div class="bg-color:red-500 p:4" />\n');
@@ -59,6 +90,73 @@ it("emits semantic tokens for confirmed tokens", async () => {
   expect(tokens.data.length % 5).toBe(0);
 });
 
+it("colors @custom declarations with TeaCSS semantic token roles", async () => {
+  const { root, service } = await createWorkspace();
+  const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #7c3aed;\n  --spacing: 0.25rem;\n}\n@teacss;\n");
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments).toContainEqual({ text: "--", type: "operator", modifiers: ["variable", "teacss"] });
+  expect(segments).toContainEqual({ text: "color-brand-500", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: ":", type: "operator", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "#7c3aed", type: "enumMember", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "spacing", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "0.25rem", type: "number", modifiers: ["teacss"] });
+  expect(segments.some((segment) => segment.text.includes("\n  --color-brand-500"))).toBe(false);
+});
+
+it("colors only TeaCSS utilities inside TSX class helper expressions", async () => {
+  const { root, service } = await createWorkspace();
+  const code = 'const node = <p className={cn("mt:1 text-color:slate-850", expanded && "text-color:white")} />;\n';
+  const doc = makeDoc(root, code);
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments.some((segment) => segment.text.includes("cn("))).toBe(false);
+  expect(segments.some((segment) => segment.text.includes("expanded"))).toBe(false);
+  expect(segments.some((segment) => segment.text.includes("&&"))).toBe(false);
+  expect(segments).toContainEqual({ text: "mt", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "1", type: "number", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "text-color", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "slate-850", type: "enumMember", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "white", type: "keyword", modifiers: ["teacss"] });
+});
+
+it("does not color TeaCSS-looking tokens inside JSX comments", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '<div>{/* p:4 {p:4;flex}@hover */}<span className="p:4" /></div>\n';
+  const doc = makeDoc(root, code);
+
+  const positions = await service.getMatchedPositions(doc);
+  expect(positions.map((position) => position.text)).toEqual(["p:4"]);
+  expect(positions[0].start).toBe(code.indexOf('className="p:4"') + 'className="'.length);
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments.some((segment) => segment.modifiers.includes("group"))).toBe(false);
+});
+
+it("colors adjacent variant groups by each inner token role", async () => {
+  const { root, service } = await createWorkspace();
+  const code = '<section className="{p:4;text-color:white;bg-color:red-500}@hover {flex;gap:4}@md" />\n';
+  const doc = makeDoc(root, code);
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments).toContainEqual({ text: "flex", type: "class", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "gap", type: "property", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "md", type: "keyword", modifiers: ["query", "teacss"] });
+  expect(segments.filter((segment) => segment.text === "{" || segment.text === ";" || segment.text === "}").every((segment) => segment.modifiers.includes("group"))).toBe(true);
+});
+
+it("does not reuse semantic tokens when a document changes without an explicit cache clear", async () => {
+  const { root, service } = await createWorkspace();
+  const uri = `file://${path.join(root, "src", "App.tsx")}`;
+  const first = TextDocument.create(uri, "typescriptreact", 1, 'const before = true;\n<div class="p:4" />\n');
+  const second = TextDocument.create(uri, "typescriptreact", 2, '<div class="m:2" />\n');
+
+  expect((await semanticSegments(service, first)).map((segment) => segment.text)).toContain("p");
+  const secondTexts = (await semanticSegments(service, second)).map((segment) => segment.text);
+  expect(secondTexts).toContain("m");
+  expect(secondTexts).not.toContain("p");
+});
+
 it("returns no semantic tokens when syntax highlighting is disabled", async () => {
   const { root, service } = await createWorkspace({ ...defaultSettings, syntaxHighlight: false });
   const doc = makeDoc(root, '<div class="bg-color:red-500" />\n');
@@ -76,6 +174,19 @@ it("renders hover CSS for the token under the cursor", async () => {
   const hover = await service.getHover(doc, doc.positionAt(offset));
   expect(hover).not.toBeNull();
   expect(String((hover?.contents as any).value)).toContain("background");
+});
+
+it("does not render hover cards in CSS-family files", async () => {
+  const { root, service } = await createWorkspace();
+  const code = ".btn { @apply bg-color:red-500; }\n";
+  const doc = makeStyleDoc(root, code);
+
+  const positions = await service.getMatchedPositions(doc);
+  expect(positions.map((p) => p.text)).toContain("bg-color:red-500");
+
+  const offset = code.indexOf("bg-color:red-500") + 2;
+  const hover = await service.getHover(doc, doc.positionAt(offset));
+  expect(hover).toBeNull();
 });
 
 it("provides document colors only when color preview is enabled", async () => {

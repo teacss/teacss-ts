@@ -18,8 +18,8 @@
 
   TeaCSS palette (dark) — two families, color-blind tuned, distinct from Monokai Pro's warm code.
   Content · cool jewels + bare value:
-    property    #afcef6  cornflower   value      #9d7ed6  violet
-    bare value  #be87c8  magenta-violet (value's sibling)   cond body  #67c7c9  teal
+    property    #afcef6  cornflower   value      #a6e22e  monokai green
+    bare value  #b0d83e  soft green (value's sibling)   cond body  #67c7c9  teal
   Syntax:
     separator   #f390b3  rose  (':' and '@')          marker     #dfae5e  amber ('!' important/negation)
     combinator  #bdbdc2  gray  ('. # > _ + ~')        variable   #9a93b8  violet-gray ('$')
@@ -29,15 +29,15 @@
 <html lang="en">
   <body>
     <!-- ── token-kind color check (one example per highlight category) ── -->
-    <!-- property #afcef6 · operator ':' #f390b3 · number/value #9d7ed6 -->
+    <!-- property #afcef6 · operator ':' #f390b3 · number/value #a6e22e -->
       <div class="p:4 m:2 bg-color:red-500 text-color:blue-600"></div>
-    <!-- bare keyword (bare value) => class #be87c8 magenta-violet (value's sibling) -->
+    <!-- bare keyword (bare value) => class #b0d83e soft green (value's sibling) -->
       <div class="flex block truncate italic"></div>
-    <!-- named value => keyword #9d7ed6 -->
+    <!-- named value => keyword #a6e22e -->
       <div class="text-align:center font-weight:bold position:absolute"></div>
-    <!-- color value => enumMember #9d7ed6 -->
+    <!-- color value => enumMember #a6e22e -->
       <div class="bg-color:red-500 text-color:#fff border-color:red bg-color:red-500/50"></div>
-    <!-- arbitrary value: brackets + inner '_' => operator.bracket #c5b698 warm sand; content => string #9d7ed6 -->
+    <!-- arbitrary value: brackets + inner '_' => operator.bracket #c5b698 warm sand; content => string #a6e22e -->
       <div class="m:[10px] m:[1rem_2rem] border:[1px_solid_red]"></div>
     <!-- important '!' => operator.important #dfae5e -->
       <div class="bg-color:red-500! p:4! text-color:blue-600!"></div>

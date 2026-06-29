@@ -36,10 +36,39 @@ describe("getMatchedPositions", () => {
     expect(result).toEqual([[0, 3, "p-4"]]);
   });
 
+  it("blanks out excludeRanges before matching", () => {
+    const code = `p-4 {p:4;flex}@hover`;
+    const result = getMatchedPositions(code, ["p-4", "p:4@hover", "flex@hover"], [], { excludeRanges: [[4, code.length]] });
+    expect(result).toEqual([[0, 3, "p-4"]]);
+  });
+
   it("appends extra annotations", () => {
     const code = `<div class="p-4"></div>`;
     const result = getMatchedPositions(code, ["p-4"], [{ offset: 0, length: 4, className: "extra" }]);
     expect(result).toContainEqual([0, 4, "extra"]);
+  });
+
+  it("does not treat JSX expression braces around string utilities as a variant group", () => {
+    const code = '<p className={cn("mt:1 text-color:slate-850", expanded && "text-color:white")} />';
+    const result = getMatchedPositions(code, ["mt:1", "text-color:slate-850", "text-color:white"]);
+
+    expect(result.map(([, , text]) => text)).toEqual(["mt:1", "text-color:slate-850", "text-color:white"]);
+  });
+
+  it("keeps highlighting real TeaCSS variant groups that expand to matched tokens", () => {
+    const code = '<div class="{p:4;flex}@hover" />';
+    const group = "{p:4;flex}@hover";
+    const start = code.indexOf(group);
+
+    expect(getMatchedPositions(code, ["p:4@hover", "flex@hover"])).toContainEqual([start, start + group.length, group]);
+  });
+
+  it("keeps highlighting TeaCSS variant groups with function values", () => {
+    const code = '<div class="{w:calc(100%-1rem);p:4}@md" />';
+    const group = "{w:calc(100%-1rem);p:4}@md";
+    const start = code.indexOf(group);
+
+    expect(getMatchedPositions(code, ["w:calc(100%-1rem)@md", "p:4@md"])).toContainEqual([start, start + group.length, group]);
   });
 });
 

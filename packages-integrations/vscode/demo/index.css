@@ -1,0 +1,3 @@
+@preset "@teacss/preset-standard";
+@source "./**/*.{html,ts,tsx,vue,css}";
+@teacss;

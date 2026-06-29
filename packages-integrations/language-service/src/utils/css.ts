@@ -4,6 +4,12 @@ import parserCSS from "prettier/parser-postcss";
 import prettier from "prettier/standalone";
 
 const remUnitRE = /(-?[\d.]+)rem(\s+!important)?;/;
+const CSS_CACHE_LIMIT = 1000;
+const cssCache = new WeakMap<TeacssGenerator, Map<string, Promise<string>>>();
+
+function cssCacheKey(utilName: string | string[], preflights: boolean) {
+  return `${preflights ? "1" : "0"}:${toArray(utilName).join("\u0000")}`;
+}
 
 /**
  * Credit to [@voorjaar](https://github.com/voorjaar)
@@ -32,8 +38,28 @@ export function addRemToPxComment(str?: string, remToPixel = 16) {
 }
 
 export async function getCSS(generator: TeacssGenerator, utilName: string | string[], preflights = false) {
-  const { css } = await generator.generate(new Set(toArray(utilName)), { preflights, safelist: false });
-  return css;
+  let generatorCache = cssCache.get(generator);
+  if (!generatorCache) {
+    generatorCache = new Map();
+    cssCache.set(generator, generatorCache);
+  }
+
+  const key = cssCacheKey(utilName, preflights);
+  const cached = generatorCache.get(key);
+  if (cached) return cached;
+
+  const result = generator.generate(new Set(toArray(utilName)), { preflights, safelist: false }).then(({ css }) => css);
+  if (generatorCache.size >= CSS_CACHE_LIMIT) {
+    const oldest = generatorCache.keys().next().value;
+    if (oldest) generatorCache.delete(oldest);
+  }
+  generatorCache.set(key, result);
+  try {
+    return await result;
+  } catch (error) {
+    generatorCache.delete(key);
+    throw error;
+  }
 }
 
 export async function getPrettiedCSS(generator: TeacssGenerator, util: string | string[], remToPxRatio: number) {

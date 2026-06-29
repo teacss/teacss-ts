@@ -13,7 +13,7 @@ import { defaultSettings, type MatchedPosition, type ServerSettings, type UnoCon
 import { getColorString, parseColorToRGBA } from "./utils/color";
 import { getCSS, getPrettiedCSS, getPrettiedMarkdown } from "./utils/css";
 import { isVueWithPug, shouldProvideAutocomplete, uriToFsPath } from "./utils/position";
-import { getTokenSegments, type SegmentClassifier, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
+import { getTokenSegments, type SegmentClassifier, type TokenSegmentType, tokenSegmentModifiers, tokenSegmentTypes } from "./utils/tokenSegments";
 
 /**
  * Marker modifier carried by *every* TeaCSS token. It lets editors color TeaCSS
@@ -37,7 +37,10 @@ const teacssBit = modifierBit.get(TEACSS_MODIFIER) ?? 0;
 
 const colorLiteralRE = /^#(?:[0-9a-f]{3,8})$/i;
 const colorFunctionRE = /^(?:rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color)\(/i;
+const numericValueRE = /^-?(?:\d+\.?\d*|\.\d+)[a-z%]*$/i;
 const atRuleConditionRE = /^(?:media|supports|container)\b/;
+const customBlockRE = /@custom(?![\w-])[^{}]*\{([^}]*)\}/g;
+const customDeclRE = /(--[A-Za-z0-9-]+)(\s*:\s*)([^;}]*)/g;
 
 // One classifier per generator; rebuilt automatically when the config reloads
 // (a reload produces a fresh generator instance).
@@ -94,6 +97,54 @@ function encodeSemanticTokens(tokens: { line: number; char: number; length: numb
   return { data };
 }
 
+function tokenAt(doc: TextDocument, start: number, length: number, type: TokenSegmentType, modifiers = teacssBit) {
+  const pos = doc.positionAt(start);
+  return { line: pos.line, char: pos.character, length, type: typeIndex.get(type) ?? 0, modifiers };
+}
+
+function customValueType(value: string, classify: SegmentClassifier): TokenSegmentType {
+  if (classify.isColorValue?.(value)) return "enumMember";
+  if (numericValueRE.test(value)) return "number";
+  return "string";
+}
+
+function isCustomBlockGroup(code: string, start: number, end: number) {
+  if (code[start] !== "{" || code[end - 1] !== "}") return false;
+  return /@custom(?![\w-])[^{}]*$/.test(code.slice(Math.max(0, start - 120), start));
+}
+
+function getCustomSemanticTokens(doc: TextDocument, code: string, classify: SegmentClassifier) {
+  const tokens: { line: number; char: number; length: number; type: number; modifiers: number }[] = [];
+
+  for (const block of code.matchAll(customBlockRE)) {
+    const body = block[1];
+    const bodyStart = (block.index ?? 0) + block[0].indexOf("{") + 1;
+    tokens.push(tokenAt(doc, bodyStart - 1, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
+
+    for (const decl of body.matchAll(customDeclRE)) {
+      const property = decl[1];
+      const separator = decl[2];
+      const rawValue = decl[3];
+      const declStart = bodyStart + (decl.index ?? 0);
+      const propertyNameStart = declStart + 2;
+      const colonStart = declStart + property.length + separator.indexOf(":");
+      const valueLeadingSpace = rawValue.length - rawValue.trimStart().length;
+      const value = rawValue.trim();
+      const valueStart = declStart + property.length + separator.length + valueLeadingSpace;
+
+      tokens.push(tokenAt(doc, declStart, 2, "operator", teacssBit | (modifierBit.get("variable") ?? 0)));
+      tokens.push(tokenAt(doc, propertyNameStart, property.length - 2, "property"));
+      tokens.push(tokenAt(doc, colonStart, 1, "operator"));
+      if (value) tokens.push(tokenAt(doc, valueStart, value.length, customValueType(value, classify)));
+    }
+
+    const closeOffset = (block.index ?? 0) + block[0].length - 1;
+    tokens.push(tokenAt(doc, closeOffset, 1, "operator", teacssBit | (modifierBit.get("group") ?? 0)));
+  }
+
+  return tokens;
+}
+
 export interface TeacssLanguageServiceOptions {
   /** Project root used to discover the TeaCSS config. */
   rootPath: string;
@@ -118,6 +169,7 @@ export class TeacssLanguageService {
   readonly contextManager: ContextManager;
   private readonly getSettings: () => ServerSettings;
   private readonly autoCompletes = new Map<TeacssPluginContext, TeacssAutocomplete>();
+  private readonly semanticTokensCache = new Map<string, { code: string; generator: TeacssGenerator; strictAnnotationMatch: boolean; result: SemanticTokens }>();
 
   constructor(options: TeacssLanguageServiceOptions) {
     this.getSettings = options.getSettings ?? (() => defaultSettings);
@@ -125,9 +177,9 @@ export class TeacssLanguageService {
     this.contextManager = new ContextManager(options.rootPath, options.logger, folderPaths);
 
     // A reloaded/unloaded context invalidates its cached autocomplete instance.
-    this.contextManager.events.on("contextReload", (ctx) => this.resetAutoCompleteCache(ctx));
-    this.contextManager.events.on("contextUnload", (ctx) => this.resetAutoCompleteCache(ctx));
-    this.contextManager.events.on("unload", (ctx) => this.resetAutoCompleteCache(ctx));
+    this.contextManager.events.on("contextReload", (ctx) => this.resetFeatureCaches(ctx));
+    this.contextManager.events.on("contextUnload", (ctx) => this.resetFeatureCaches(ctx));
+    this.contextManager.events.on("unload", (ctx) => this.resetFeatureCaches(ctx));
   }
 
   get events() {
@@ -141,6 +193,11 @@ export class TeacssLanguageService {
   resetAutoCompleteCache(ctx?: TeacssPluginContext<UserConfig<any>>) {
     if (ctx) this.autoCompletes.delete(ctx);
     else this.autoCompletes.clear();
+  }
+
+  private resetFeatureCaches(ctx?: TeacssPluginContext<UserConfig<any>>) {
+    this.resetAutoCompleteCache(ctx);
+    this.semanticTokensCache.clear();
   }
 
   private getAutocomplete(ctx: TeacssPluginContext, matchType: "prefix" | "fuzzy") {
@@ -183,19 +240,33 @@ export class TeacssLanguageService {
     if (!target) return empty;
 
     const { ctx, id, code } = target;
+    const strictAnnotationMatch = settings.strictAnnotationMatch;
+    const cached = this.semanticTokensCache.get(id);
+    if (cached && cached.code === code && cached.generator === ctx.generator && cached.strictAnnotationMatch === strictAnnotationMatch) {
+      return cached.result;
+    }
 
     try {
-      const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, settings.strictAnnotationMatch);
+      const positions = await getMatchedPositionsFromDoc(ctx.generator, code, id, strictAnnotationMatch);
       const classify = getClassifier(ctx.generator);
       const tokens: { line: number; char: number; length: number; type: number; modifiers: number }[] = [];
+      const segmentCache = new Map<string, ReturnType<typeof getTokenSegments>>();
 
       for (const [start, end] of positions) {
+        if (isCssId(id) && isCustomBlockGroup(code, start, end)) continue;
+
         // Decompose the original source slice so segment offsets always align
         // with the document, even for attributify/arbitrary tokens.
         const tokenText = code.slice(start, end);
+        let segments = segmentCache.get(tokenText);
+        if (!segments) {
+          segments = getTokenSegments(tokenText, 0, classify);
+          segmentCache.set(tokenText, segments);
+        }
 
-        for (const segment of getTokenSegments(tokenText, start, classify)) {
-          const pos = doc.positionAt(segment.start);
+        for (const segment of segments) {
+          const segmentStart = start + segment.start;
+          const pos = doc.positionAt(segmentStart);
           // Every TeaCSS token carries the `teacss` marker modifier.
           let modifiers = teacssBit;
           for (const modifier of segment.modifiers) modifiers |= modifierBit.get(modifier) ?? 0;
@@ -203,7 +274,11 @@ export class TeacssLanguageService {
         }
       }
 
-      return encodeSemanticTokens(tokens);
+      if (isCssId(id)) tokens.push(...getCustomSemanticTokens(doc, code, classify));
+
+      const result = encodeSemanticTokens(tokens);
+      this.semanticTokensCache.set(id, { code, generator: ctx.generator, strictAnnotationMatch, result });
+      return result;
     } catch {
       return empty;
     }
@@ -240,6 +315,8 @@ export class TeacssLanguageService {
 
   /** Hover documentation (rendered CSS) for the token under `position`. */
   async getHover(doc: TextDocument, position: Position): Promise<Hover | null> {
+    if (isCssId(uriToFsPath(doc.uri))) return null;
+
     const settings = this.getSettings();
     const target = await this.resolveTargetContext(doc);
     if (!target) return null;

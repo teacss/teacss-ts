@@ -2,53 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>TeaCSS extension — full demo</title>
+    <title>TeaCSS extension color cases</title>
   </head>
   <!--
-    What to look for (every class below is a real preset-standard utility, so it
-    is highlighted, hoverable, and completable):
-
-      • Token syntax highlighting — each part of a class is colored by category
-      • Hover a class                → shows the generated CSS
-      • Color values (bg:red-500 …)   → a color swatch appears before the class
-      • Type `bg:` inside class=""    → completion popup
-      • `flex` repeats below         → Find All References / highlight
+    Every class below is a real preset-standard utility. Use this file for the
+    HTML `class=""` surface; ColorCases.tsx and color-cases.css cover TSX helper
+    expressions and CSS-only @custom / @apply cases.
   -->
   <body>
-    <!-- 1. Property : value — numbers (property=blue, :=gray, number=orange) -->
-    <div class="p:4 m:-4 px:8 py:2 gap:4 w:100 h:32 top:4 inset:0 z:10 opacity:50"></div>
+    <!-- 1. Property, operator, and number -->
+    <div class="p:4 m:-4 px:8 py:2 gap:4 w:full h:32 top:4 inset:0 z:10 opacity:50"></div>
 
-    <!-- 2. Colors — value=green, with a color swatch (theme palette + literals) -->
-    <div class="bg:red-500 text:blue-400 border:gray-600 bg:#3b82f6 bg:white text:black fill:current"></div>
-
-    <!-- 3. Named value keywords (value=purple) -->
-    <div class="text:center font-weight:bold position:relative display:block overflow:hidden"></div>
-
-    <!-- 4. Bare utility keywords (class=cyan) -->
+    <!-- 2. Bare class utilities -->
     <div class="flex block hidden relative grid inline-flex"></div>
 
-    <!-- 5. Sizes: units & named values -->
-    <div class="text:16px text:sm text:lg w:full h:screen rounded:4 shadow:md cursor:pointer"></div>
+    <!-- 3. Named keywords and CSS named colors -->
+    <div class="text-align:center font-weight:bold position:relative display:block overflow:hidden cursor:pointer bg-color:white text-color:black"></div>
 
-    <!-- 6. Important (! = red operator) -->
-    <div class="bg:red-500! p:4! flex!"></div>
+    <!-- 4. Theme colors, literal colors, and color-like keywords -->
+    <div class="bg-color:red-500 text-color:blue-400 border-color:slate-600 bg-color:#3b82f6 fill-color:current stroke-color:transparent"></div>
 
-    <!-- 7. Conditions -->
-    <!-- 7a. pseudo-class @hover/@focus/@active/@disabled (pink) -->
-    <div class="bg:blue-500@hover text:white@focus bg:red-400@active opacity:50@disabled"></div>
-    <!-- 7b. breakpoints @sm/@md/@lg/@xl (light purple), incl. @max-md (max-width) -->
-    <div class="text:lg@md p:8@lg flex@sm bg:red-500@xl text:sm@max-md"></div>
-    <!-- 7c. pseudo-element @::before / @::placeholder (pink type) -->
-    <input class="bg:red-500@::before text:white@::placeholder" />
-    <!-- 7d. selectors & combinators @>li @_svg @+span @~span @[&:hover] (pink type) -->
-    <ul class="m:0@>li p:2@_svg gap:2@+span text:blue-400@~span bg:red-500@[&:hover]"></ul>
-    <!-- 7e. negation @!disabled -->
-    <button type="button" class="flex@!disabled">Submit</button>
+    <!-- 5. Numbers, preset scale keywords, and non-color strings -->
+    <div class="text-size:16px text-size:sm text-size:lg rounded:4 shadow:md"></div>
 
-    <!-- 8. Arbitrary value [...] (string = lime) -->
-    <div class="w:[calc(100%-1rem)]"></div>
+    <!-- 6. Important flag and CSS variable sigil -->
+    <div class="bg-color:red-500! p:4! flex! p:$space-4 text-color:$color-card"></div>
 
-    <!-- 9. References — `flex` here should link to every other `flex` above -->
-    <footer class="flex p:4"></footer>
+    <!-- 7. Arbitrary value brackets and escaped spaces -->
+    <div class="w:[calc(100%-1rem)] bg-position:[center_top] grid-columns:[repeat(2,_minmax(0,_1fr))] content:['Ready']"></div>
+
+    <!-- 8. Pseudo-class, negation, and responsive / at-rule conditions -->
+    <div class="bg-color:blue-500@hover text-color:white@focus bg-color:red-400@active opacity:50@disabled flex@!disabled text-size:lg@md p:8@lg flex@sm bg-color:red-500@xl text-size:sm@max-md bg-color:red-500@media(min-width:768px) bg-color:red-500@supports(display:grid)"></div>
+
+    <!-- 9. Pseudo-elements and selector / combinator conditions -->
+    <input class="content:['']@::before text-color:slate-900@::placeholder m:0@>li p:2@_svg gap:2@+span text-color:blue-400@~span bg-color:red-500@[&:hover] bg-color:red-500@.is-active" />
+
+    <!-- 10. Variant group delimiters and references -->
+    <footer class="{p:4;text-color:white;bg-color:red-500}@hover {flex;gap:4}@md flex p:4"></footer>
   </body>
 </html>

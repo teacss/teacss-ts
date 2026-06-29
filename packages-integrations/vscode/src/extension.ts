@@ -1,16 +1,18 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { commands, type ExtensionContext, type OutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
+import { commands, type Disposable, type ExtensionContext, type OutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
 import { LanguageClient, type LanguageClientOptions, type ServerOptions, TransportKind } from "vscode-languageclient/node";
+import { activateSyntaxHighlightDecorations } from "./highlight";
 
 /**
  * Languages where TeaCSS utilities can appear. The server decides per file
  * whether it actually has anything to offer; this only scopes which documents
  * the client forwards.
  */
-const DOCUMENT_SELECTOR = ["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "scss", "sass", "less", "markdown", "mdx"].map((language) => ({ scheme: "file", language }));
+const DOCUMENT_SELECTOR = ["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "postcss", "scss", "sass", "less", "markdown", "mdx"].map((language) => ({ scheme: "file", language }));
 
 let client: LanguageClient | undefined;
+let syntaxHighlightDecorations: Disposable | undefined;
 let output: OutputChannel | undefined;
 let status: StatusBarItem | undefined;
 
@@ -29,6 +31,8 @@ export async function activate(context: ExtensionContext): Promise<void> {
       if (!client) return;
       output?.appendLine("Reloading TeaCSS configuration…");
       await client.sendRequest("teacss/reloadConfig");
+      syntaxHighlightDecorations?.dispose();
+      syntaxHighlightDecorations = activateSyntaxHighlightDecorations(context, client);
       window.showInformationMessage("TeaCSS: configuration reloaded");
     }),
     commands.registerCommand("teacss.restart", async () => {
@@ -69,6 +73,8 @@ async function startClient(_context: ExtensionContext): Promise<void> {
 
   try {
     await client.start();
+    syntaxHighlightDecorations?.dispose();
+    syntaxHighlightDecorations = activateSyntaxHighlightDecorations(_context, client);
     if (status) {
       status.text = "$(check) TeaCSS";
       status.tooltip = "TeaCSS language server (running)";
@@ -85,6 +91,8 @@ async function startClient(_context: ExtensionContext): Promise<void> {
 }
 
 async function stopClient(): Promise<void> {
+  syntaxHighlightDecorations?.dispose();
+  syntaxHighlightDecorations = undefined;
   await client?.stop();
   client = undefined;
 }

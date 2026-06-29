@@ -1,36 +1,45 @@
 # TeaCSS extension demo
 
-Open this folder in the Extension Development Host (F5 from `packages/vscode`, or
-`code --extensionDevelopmentPath=… demo`). Every class here is a real
-`preset-standard` utility, so it highlights, hovers, and completes.
+Open this folder in the Extension Development Host (F5 from
+`packages-integrations/vscode`, or `code --extensionDevelopmentPath=… demo`).
+Every TeaCSS token here is a real `preset-standard` utility, so it highlights,
+hovers outside CSS files, and completes.
 
 ## Test checklist
 
-Open `index.html`, `Component.tsx`, and `App.vue` and verify:
+Open these files:
 
-### Token syntax highlighting (colors are theme-independent)
+- `ColorCases.tsx` — all TSX / `className` / `cn(...)` color cases.
+- `index.html` — the same token shapes in plain HTML `class=""`.
+- `color-cases.css` — `@custom` variables and `@apply` in CSS.
+- `Component.tsx` and `App.vue` — smaller smoke checks for TSX and Vue.
+
+### Token syntax highlighting (dark / Monokai palette)
 
 | Category | Example | Expected |
 | --- | --- | --- |
-| property | `bg`, `text`, `p` | blue |
-| bare utility (`class`) | `flex`, `grid`, `hidden` | cyan |
-| named value (`keyword`) | `center`, `bold`, `relative` | purple |
-| number | `4`, `-4`, `16px` | orange |
-| color value (`enumMember`) | `red-500`, `blue-400`, `#3b82f6` | green + swatch |
-| arbitrary (`string`) | `[calc(100%-1rem)]` | lime |
-| `:` / `!` (`operator`) | separator / important | gray / red |
-| pseudo-class | `@hover`, `@focus`, `@disabled` | pink |
-| breakpoint (`query`) | `@md`, `@lg`, `@max-md` | light purple |
-| pseudo-element | `@::before`, `@::placeholder` | pink |
-| selector/combinator | `@>li`, `@_svg`, `@[&:hover]` | pink |
+| property | `bg-color`, `text-color`, `p` | `#AFCEF6` soft blue |
+| value | `red-500`, `4`, `center`, `#3b82f6`, `calc(...)` | `#A6E22E` Monokai green |
+| bare utility (`class`) | `flex`, `grid`, `hidden` | `#B0D83E` soft green |
+| separator (`operator`) | `:`, `@` | `#F390B3` pink |
+| important / negation | `!` in `p:4!`, `@!disabled` | `#DFAE5E` gold |
+| variable sigil | `$` in `p:$space-4` | `#9A93B8` muted violet |
+| selector combinator symbol | `>`, `_`, `+`, `~`, `.` after `@` | `#BDBDC2` soft gray |
+| arbitrary brackets | `[`, `]`, `_` inside arbitrary values | `#C5B698` tan |
+| group delimiters | `{`, `;`, `}` | `#A1A1A7` gray |
+| condition body | `hover`, `md`, `media(...)`, `::before`, `li`, `svg` | `#67C7C9` teal |
+| `@custom` variable marker | `--` | `#9A93B8` muted violet |
+| `@custom` variable name | `color-brand-500`, `spacing` | `#AFCEF6` soft blue |
 
 ### Language features
 
-- **Hover** any class → generated CSS (with rem→px).
-- **Color swatch** before color classes (`bg:red-500`, `bg:#3b82f6`, `fill:current`).
-- **Completion**: inside `class="…"` type `bg:` → suggestions (color items show swatches).
+- **Hover** any class outside CSS files → generated CSS (with rem→px).
+- **No hover card in CSS**: hover `@apply bg-color:red-500` in `color-cases.css`.
+- **Color swatch** before color classes (`bg-color:red-500`, `bg-color:#3b82f6`, `fill-color:current`) when `teacss.colorPreview` is enabled.
+- **Completion**: inside `class="…"` type `bg-color:` → suggestions (color items show swatches).
 - **References**: right-click `flex` → Find All References (it appears in several files/places).
-- **Languages**: confirm all of the above work in `.html`, `.tsx` (`className`), and `.vue` (`class`).
+- **Host language colors**: in `ColorCases.tsx`, `cn`, `expanded`, `disabled`, and `&&` should keep the theme's normal TSX colors; only TeaCSS class tokens are recolored.
+- **Languages**: confirm all of the above work in `.html`, `.tsx` (`className`), `.vue` (`class`), and `.css`.
 
 ### Commands
 

@@ -11,8 +11,8 @@ Features:
 - Color preview / picker
 - References
 - **Token syntax highlighting** — each TeaCSS class is colored by its parts
-  (property, value, `:` separator, `!` important, `@conditions`) via LSP semantic
-  tokens.
+  (property, value, `:` separator, `!` important, `@conditions`) via editor
+  decorations backed by the same semantic-token data as the LSP server.
 
 The project needs a TeaCSS **CSS entry** (`index.css` with `@preset
 "@teacss/preset-standard";`) to activate the vocabulary. The TeaCSS engine itself
@@ -66,28 +66,33 @@ All settings live under the `teacss.*` namespace. Notable ones:
 
 ## Highlight colors
 
-The extension ships the same palette as [css.master.co](https://css.master.co)
-(dark by default, with a light-theme variant applied automatically to any
-`*Light*` theme):
+The extension ships TeaCSS's current semantic-token palette. The default dark
+palette follows the syntax story's role colors and is tuned to sit naturally in
+Monokai-style themes, with a light-theme variant applied automatically to any
+`*Light*` theme:
 
 | Part | Dark | Light |
 | --- | --- | --- |
-| property (`bg`, `text`) | `#81acf3` | `#175fe9` |
-| value / number / utility | `#a1a5ee` | `#5a5bd5` |
-| `:` separator, breakpoint `@md` | `#f388c0` | `#ca1473` |
-| selector / pseudo `@hover`, `@::before` | `#00bfb2` | `#00776f` |
-| `!` important | `#e89a00` | `#c08000` |
+| property (`bg-color`, `text-color`) | `#AFCEF6` | `#146de0` |
+| value (`red-500`, `4`, `center`, `#fff`, arbitrary text) | `#A6E22E` | `#835bce` |
+| bare utility (`flex`, `hidden`) | `#B0D83E` | `#a24eb1` |
+| condition body (`hover`, `md`, `::before`, `>li`) | `#67C7C9` | `#2a7d7f` |
+| `:` / `@` marker | `#F390B3` | `#de135a` |
+| `$` variable marker | `#9A93B8` | `#746a9d` |
+| combinator / group | `#BDBDC2` / `#A1A1A7` | `#71717b` / `#6f6f77` |
+| brackets | `#C5B698` | `#836f47` |
+| `!` important | `#DFAE5E` | `#96671a` |
 
 Categories are preset-aware (color values, breakpoints, pseudo-classes, etc. are
-recognized from your TeaCSS theme). Every TeaCSS token carries a `teacss`
-modifier, so the colors are applied via `*.teacss` rules — they never change other
-languages' colors. A `semanticTokenScopes` mapping is also provided as a
-theme-following fallback.
+recognized from your TeaCSS theme). The extension applies these colors as editor
+decorations only on ranges confirmed by the TeaCSS language server, so they never
+change ordinary CSS tokens or other languages' colors. A `semanticTokenScopes`
+mapping is also provided as a theme-following fallback.
+`@custom` declarations use the same palette for the `--` variable marker,
+variable name, separator, and value.
 
-Override any color via `editor.semanticTokenColorCustomizations`, e.g.:
+Turn the built-in TeaCSS token coloring off with:
 
 ```jsonc
-"editor.semanticTokenColorCustomizations": {
-  "rules": { "keyword.pseudoClass.teacss": "#ff00aa" }
-}
+"teacss.syntaxHighlight": false
 ```

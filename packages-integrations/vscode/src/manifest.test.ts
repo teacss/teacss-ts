@@ -1,0 +1,58 @@
+import { expect, test } from "bun:test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const manifest = JSON.parse(readFileSync(join(import.meta.dir, "..", "package.json"), "utf8"));
+const defaults = manifest.contributes.configurationDefaults;
+const colors = defaults["editor.semanticTokenColorCustomizations"];
+
+function colorDistance(a: string, b: string): number {
+  const left = Number.parseInt(a.slice(1), 16);
+  const right = Number.parseInt(b.slice(1), 16);
+  const dr = (left >> 16) - (right >> 16);
+  const dg = ((left >> 8) & 255) - ((right >> 8) & 255);
+  const db = (left & 255) - (right & 255);
+  return Math.sqrt(dr * dr + dg * dg + db * db);
+}
+
+test("semantic token colors are scoped to TeaCSS tokens", () => {
+  const defaultRules = Object.keys(colors.rules);
+  const lightRules = Object.keys(colors["[*Light*]"].rules);
+
+  expect(defaultRules.every((scope) => scope.endsWith(".teacss"))).toBe(true);
+  expect(lightRules.every((scope) => scope.endsWith(".teacss"))).toBe(true);
+});
+
+test("light palette covers the same TeaCSS scopes as the default palette", () => {
+  expect(Object.keys(colors["[*Light*]"].rules).sort()).toEqual(Object.keys(colors.rules).sort());
+});
+
+test("default palette follows the syntax story role colors", () => {
+  expect(colors.rules["property.teacss"]).toBe("#AFCEF6");
+  expect(colors.rules["class.teacss"]).toBe("#B0D83E");
+  expect(colors.rules["operator.teacss"]).toBe("#F390B3");
+  expect(colors.rules["operator.important.teacss"]).toBe("#DFAE5E");
+  expect(colors.rules["operator.variable.teacss"]).toBe("#9A93B8");
+  expect(colors.rules["operator.combinator.teacss"]).toBe("#BDBDC2");
+  expect(colors.rules["operator.bracket.teacss"]).toBe("#C5B698");
+  expect(colors.rules["operator.group.teacss"]).toBe("#A1A1A7");
+  expect(colors.rules["keyword.pseudoClass.teacss"]).toBe("#67C7C9");
+});
+
+test("default palette uses one color for all value token types", () => {
+  expect(colors.rules["keyword.teacss"]).toBe("#A6E22E");
+  expect(colors.rules["number.teacss"]).toBe("#A6E22E");
+  expect(colors.rules["enumMember.teacss"]).toBe("#A6E22E");
+  expect(colors.rules["string.teacss"]).toBe("#A6E22E");
+});
+
+test("default palette keeps bare utilities close to declaration values", () => {
+  const distance = colorDistance(colors.rules["class.teacss"], colors.rules["keyword.teacss"]);
+  expect(distance).toBeGreaterThan(10);
+  expect(distance).toBeLessThan(40);
+});
+
+test("default palette keeps values distinct from arbitrary brackets", () => {
+  const distance = colorDistance(colors.rules["keyword.teacss"], colors.rules["operator.bracket.teacss"]);
+  expect(distance).toBeGreaterThan(80);
+});

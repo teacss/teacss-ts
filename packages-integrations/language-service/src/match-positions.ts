@@ -56,6 +56,11 @@ export function getPlainClassMatchedPositionsForPug(codeSplit: string, matchedPl
 export interface GetMatchedPositionsOptions {
   isPug?: boolean;
   /**
+   * Absolute source ranges to blank before matching. Used for host-language
+   * comments, where a TeaCSS-looking token is documentation rather than syntax.
+   */
+  excludeRanges?: [number, number][];
+  /**
    * Regex to only limit the matched positions for certain code
    */
   includeRegex?: RegExp[];
@@ -65,12 +70,101 @@ export interface GetMatchedPositionsOptions {
   excludeRegex?: RegExp[];
 }
 
+function findGroupEnd(code: string, open: number): number {
+  let paren = 0;
+  let bracket = 0;
+  let sawGroupSyntax = false;
+  for (let i = open + 1; i < code.length; i++) {
+    const ch = code[i];
+    if (ch === "(") {
+      if (paren === 0 && bracket === 0 && !sawGroupSyntax) return -1;
+      paren++;
+    } else if (ch === ")") {
+      if (paren > 0) paren--;
+    } else if (ch === "[") bracket++;
+    else if (ch === "]") {
+      if (bracket > 0) bracket--;
+    } else if ((ch === ":" || ch === ";") && paren === 0 && bracket === 0) {
+      sawGroupSyntax = true;
+    } else if (ch === "}" && paren === 0 && bracket === 0) {
+      return i;
+    }
+  }
+  return -1;
+}
+
+function readGroupSuffix(code: string, from: number): { suffix: string; end: number } {
+  let i = from;
+  if (code[i] === "!") i++;
+
+  if (code[i] !== "@") return { suffix: code.slice(from, i), end: i };
+
+  let paren = 0;
+  let bracket = 0;
+  for (; i < code.length; i++) {
+    const ch = code[i];
+    if (ch === "(") paren++;
+    else if (ch === ")") {
+      if (paren > 0) paren--;
+    } else if (ch === "[") bracket++;
+    else if (ch === "]") {
+      if (bracket > 0) bracket--;
+    } else if ((/\s/.test(ch) || ch === '"' || ch === "'" || ch === "`" || ch === "{" || ch === "}") && paren === 0 && bracket === 0) {
+      break;
+    }
+  }
+  return { suffix: code.slice(from, i), end: i };
+}
+
+function splitGroupDeclarations(body: string): string[] {
+  const declarations: string[] = [];
+  let paren = 0;
+  let bracket = 0;
+  let start = 0;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch === "(") paren++;
+    else if (ch === ")") {
+      if (paren > 0) paren--;
+    } else if (ch === "[") bracket++;
+    else if (ch === "]") {
+      if (bracket > 0) bracket--;
+    } else if (ch === ";" && paren === 0 && bracket === 0) {
+      declarations.push(body.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  declarations.push(body.slice(start).trim());
+  return declarations.filter(Boolean);
+}
+
+function getMatchedVariantGroup(code: string, open: number, plain: ReadonlySet<string>): readonly [number, number, string] | null {
+  const close = findGroupEnd(code, open);
+  if (close < 0) return null;
+
+  const body = code.slice(open + 1, close);
+  const declarations = splitGroupDeclarations(body);
+  if (!declarations.length) return null;
+
+  const { suffix, end } = readGroupSuffix(code, close + 1);
+  const expanded = declarations.map((decl) => `${decl}${suffix}`);
+  if (!expanded.every((token) => plain.has(token))) return null;
+
+  return [open, end, code.slice(open, end)] as const;
+}
+
 export function getMatchedPositions(code: string, matched: string[], extraAnnotations: HighlightAnnotation[] = [], options: GetMatchedPositionsOptions = {}) {
   const result: (readonly [start: number, end: number, text: string])[] = [];
   const attributify: RegExpMatchArray[] = [];
   const plain = new Set<string>();
 
   const includeRanges: [number, number][] = [];
+
+  if (options.excludeRanges) {
+    for (const [start, end] of options.excludeRanges) {
+      code = code.slice(0, start) + " ".repeat(Math.max(0, end - start)) + code.slice(end);
+    }
+  }
 
   if (options.excludeRegex) {
     for (const regex of options.excludeRegex) {
@@ -163,11 +257,14 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
 
   // Variant groups `{decl;decl}[!](@cond)*`: the generator expands these, so the
   // source span never appears in `matched`. Scan for the group span directly
-  // (the editor decomposes it); restrict to brace bodies that hold a declaration.
-  for (const match of code.matchAll(/\{[^{}]*:[^{}]*\}[^\s"'`<>]*/g)) {
-    const start = match.index!;
-    const end = start + match[0].length;
-    if (!result.some(([s, e]) => s === start && e === end)) result.push([start, end, match[0]]);
+  // (the editor decomposes it), but only when the expanded pieces are confirmed
+  // TeaCSS tokens. TSX expression braces often contain quoted class strings and
+  // should keep their host-language highlighting around the real utilities.
+  for (let i = code.indexOf("{"); i >= 0; i = code.indexOf("{", i + 1)) {
+    const group = getMatchedVariantGroup(code, i, plain);
+    if (!group) continue;
+    const [start, end] = group;
+    if (!result.some(([s, e]) => s === start && e === end)) result.push(group);
   }
 
   result.push(...extraAnnotations.map((i) => [i.offset, i.offset + i.length, i.className] as const));
