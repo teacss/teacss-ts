@@ -1,6 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import { h, makeStaticRules, resolveSpacingValue } from "../helpers";
+import { h, insetEdgeMap, makeStaticRules, resolveSpacingValue } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -13,19 +13,6 @@ import type { Theme } from "../types";
  * Edge rules walk the spacing scale via the shared `resolveSpacingValue` (so
  * `top:4` mirrors `m:4`).
  */
-
-// Edge rules: token suffix → physical/logical inset properties.
-const insetEdgeMap: Record<string, string[]> = {
-  inset: ["inset"],
-  "inset-x": ["left", "right"],
-  "inset-y": ["top", "bottom"],
-  top: ["top"],
-  right: ["right"],
-  bottom: ["bottom"],
-  left: ["left"],
-  start: ["inset-inline-start"],
-  end: ["inset-inline-end"],
-};
 
 // Inset values mirror the spacing scale for integers/named keys, but — per
 // positioned-layout convention — fractions and `full` resolve to a percentage of

@@ -1,10 +1,11 @@
 import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
 import * as constants from "./constants";
+import { type PhysicalDirectionKey, type PhysicalSide, physicalDirectionKeys, physicalDirectionMap, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
 /**
  * The standard preset's class-conflict metadata for the built-in merger
- * (`createMerge` / `generator.merge`). Core owns the merge algorithm; this file
- * owns the standard vocabulary's semantic footprint table.
+ * (`createMerger` / `generator.merge`). Core owns the merge algorithm; this
+ * file owns the standard vocabulary's semantic footprint table.
  *
  * Most `property:value` utilities still merge by prefix for free. Entries here
  * cover only cases the prefix cannot express:
@@ -20,26 +21,9 @@ import * as constants from "./constants";
  */
 
 type Overlaps = Record<string, string[]>;
-type Side = "top" | "right" | "bottom" | "left";
 
 const cssWideKeywords = new Set<string>(constants.globalKeywords);
-const allSides = ["top", "right", "bottom", "left"] as const;
-const horizontalSides = ["left", "right"] as const;
-const verticalSides = ["top", "bottom"] as const;
-const directionSides: Record<string, readonly Side[]> = {
-  "": allSides,
-  x: horizontalSides,
-  y: verticalSides,
-  t: ["top"],
-  r: ["right"],
-  b: ["bottom"],
-  l: ["left"],
-  s: ["left"],
-  e: ["right"],
-  bs: ["top"],
-  be: ["bottom"],
-};
-const directionKeys = ["", "x", "y", "t", "r", "b", "l", "s", "e", "bs", "be"] as const;
+const allSides = physicalDirectionMap[""];
 
 function unique(items: readonly string[]): string[] {
   return [...new Set(items)];
@@ -53,19 +37,19 @@ function aliases(atom: string, prefixes: readonly string[]): Overlaps {
   return Object.fromEntries(prefixes.map((prefix) => [prefix, [atom]]));
 }
 
-function sideAtoms(family: string, sides: readonly Side[]): string[] {
+function sideAtoms(family: string, sides: readonly PhysicalSide[]): string[] {
   return sides.map((side) => `${family}-${side}`);
 }
 
 function box(prefix: string, family: string): Overlaps {
   const out: Overlaps = {};
-  for (const key of directionKeys) out[`${prefix}${key}`] = sideAtoms(family, directionSides[key]);
+  for (const key of physicalDirectionKeys) out[`${prefix}${key}`] = sideAtoms(family, physicalDirectionMap[key]);
   return out;
 }
 
 function directional(prefixFor: (direction: string) => string, family: string): Overlaps {
   const out: Overlaps = {};
-  for (const key of directionKeys) out[prefixFor(key)] = sideAtoms(family, directionSides[key]);
+  for (const key of physicalDirectionKeys) out[prefixFor(key)] = sideAtoms(family, physicalDirectionMap[key]);
   return out;
 }
 
@@ -75,53 +59,24 @@ function borderLonghand(kind: "width" | "style" | "color"): Overlaps {
 
 function borderShorthand(): Overlaps {
   const out: Overlaps = {};
-  for (const key of directionKeys) {
-    out[`border${key ? `-${key}` : ""}`] = unique([...sideAtoms("border-width", directionSides[key]), ...sideAtoms("border-style", directionSides[key]), ...sideAtoms("border-color", directionSides[key])]);
+  for (const key of physicalDirectionKeys) {
+    const sides = physicalDirectionMap[key];
+    out[`border${key ? `-${key}` : ""}`] = unique([...sideAtoms("border-width", sides), ...sideAtoms("border-style", sides), ...sideAtoms("border-color", sides)]);
   }
   return out;
 }
 
-function borderWidthKeywordAtoms(direction: string): string[] {
-  return sideAtoms("border-width", directionSides[direction]);
+function borderWidthKeywordAtoms(direction: PhysicalDirectionKey): string[] {
+  return sideAtoms("border-width", physicalDirectionMap[direction]);
 }
 
-const allRadiusCorners = ["top-left", "top-right", "bottom-right", "bottom-left"] as const;
-const radiusCornerMap: Record<string, readonly string[]> = {
-  "": allRadiusCorners,
-  x: allRadiusCorners,
-  y: allRadiusCorners,
-  t: ["top-left", "top-right"],
-  r: ["top-right", "bottom-right"],
-  b: ["bottom-right", "bottom-left"],
-  l: ["top-left", "bottom-left"],
-  tl: ["top-left"],
-  lt: ["top-left"],
-  tr: ["top-right"],
-  rt: ["top-right"],
-  br: ["bottom-right"],
-  rb: ["bottom-right"],
-  bl: ["bottom-left"],
-  lb: ["bottom-left"],
-  bs: ["start-start", "start-end"],
-  be: ["end-start", "end-end"],
-  s: ["start-start", "end-start"],
-  is: ["start-start", "end-start"],
-  e: ["start-end", "end-end"],
-  ie: ["start-end", "end-end"],
-  ss: ["start-start"],
-  se: ["start-end"],
-  es: ["end-start"],
-  ee: ["end-end"],
-};
-const radiusKeys = ["", "x", "y", "t", "r", "b", "l", "tl", "lt", "tr", "rt", "br", "rb", "bl", "lb", "bs", "be", "s", "is", "e", "ie", "ss", "se", "es", "ee"] as const;
-
 function radiusAtoms(key: string): string[] {
-  return (radiusCornerMap[key] ?? allRadiusCorners).map((corner) => `border-${corner}-radius`);
+  return radiusCornersForConflict(key).map((corner) => `border-${corner}-radius`);
 }
 
 function roundedOverlaps(): Overlaps {
   const out: Overlaps = {};
-  for (const key of radiusKeys) out[`rounded${key ? `-${key}` : ""}`] = radiusAtoms(key);
+  for (const key of radiusConflictKeys) out[`rounded${key ? `-${key}` : ""}`] = radiusAtoms(key);
   return out;
 }
 
@@ -187,15 +142,7 @@ const overlaps: Overlaps = {
   ...sizeFamily("max-", "max-"),
 
   // Positioning edges.
-  inset: ["inset-top", "inset-right", "inset-bottom", "inset-left"],
-  "inset-x": ["inset-left", "inset-right"],
-  "inset-y": ["inset-top", "inset-bottom"],
-  top: ["inset-top"],
-  right: ["inset-right"],
-  bottom: ["inset-bottom"],
-  left: ["inset-left"],
-  start: ["inset-left"],
-  end: ["inset-right"],
+  ...physicalInsetEdgeMap,
 
   // Flex/grid layout overlap.
   gap: ["column-gap", "row-gap"],
@@ -370,11 +317,11 @@ keyword("flex-wrap-reverse", "flex-wrap");
 keyword("border-collapse", "border-collapse");
 keyword("border-separate", "border-collapse");
 
-for (const key of directionKeys) {
+for (const key of physicalDirectionKeys) {
   keyword(`border${key ? `-${key}` : ""}`, borderWidthKeywordAtoms(key));
 }
 keyword("outline", "outline-width");
-for (const key of radiusKeys) keyword(`rounded${key ? `-${key}` : ""}`, radiusAtoms(key));
+for (const key of radiusConflictKeys) keyword(`rounded${key ? `-${key}` : ""}`, radiusAtoms(key));
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 

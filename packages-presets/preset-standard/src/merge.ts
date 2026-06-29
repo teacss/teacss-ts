@@ -1,3 +1,4 @@
+import type { Merger } from "@teacss/core/merge";
 import { createMerger } from "@teacss/core/merge";
 import { conflicts } from "./conflicts";
 
@@ -11,4 +12,9 @@ import { conflicts } from "./conflicts";
  * the subpath stays `/merge` (descriptive). Custom presets build their own
  * runtime mergers with `createMerger({ conflicts })` from `@teacss/core/merge`.
  */
-export const cn = createMerger({ conflicts });
+let standardMerger: Merger | undefined;
+
+export const cn = ((...inputs: unknown[]) => {
+  const merge = (standardMerger ??= createMerger({ conflicts }));
+  return merge(...(inputs as Parameters<Merger>));
+}) as Merger;

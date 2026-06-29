@@ -16,6 +16,52 @@ export const directionMap: Record<string, string[]> = {
   inline: ["-inline-start", "-inline-end"],
 };
 
+export type PhysicalSide = "top" | "right" | "bottom" | "left";
+
+export const physicalDirectionKeys = ["", "x", "y", "t", "r", "b", "l", "s", "e", "bs", "be"] as const;
+export type PhysicalDirectionKey = (typeof physicalDirectionKeys)[number];
+
+export const physicalDirectionMap: Record<PhysicalDirectionKey, readonly PhysicalSide[]> = {
+  "": ["top", "right", "bottom", "left"],
+  x: ["left", "right"],
+  y: ["top", "bottom"],
+  t: ["top"],
+  r: ["right"],
+  b: ["bottom"],
+  l: ["left"],
+  s: ["left"],
+  e: ["right"],
+  bs: ["top"],
+  be: ["bottom"],
+};
+
+export const insetEdgeKeys = ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left", "start", "end"] as const;
+export type InsetEdgeKey = (typeof insetEdgeKeys)[number];
+
+export const insetEdgeMap: Record<InsetEdgeKey, string[]> = {
+  inset: ["inset"],
+  "inset-x": ["left", "right"],
+  "inset-y": ["top", "bottom"],
+  top: ["top"],
+  right: ["right"],
+  bottom: ["bottom"],
+  left: ["left"],
+  start: ["inset-inline-start"],
+  end: ["inset-inline-end"],
+};
+
+export const physicalInsetEdgeMap: Record<InsetEdgeKey, string[]> = {
+  inset: ["inset-top", "inset-right", "inset-bottom", "inset-left"],
+  "inset-x": ["inset-left", "inset-right"],
+  "inset-y": ["inset-top", "inset-bottom"],
+  top: ["inset-top"],
+  right: ["inset-right"],
+  bottom: ["inset-bottom"],
+  left: ["inset-left"],
+  start: ["inset-left"],
+  end: ["inset-right"],
+};
+
 export const linearMap: Record<string, string[]> = {
   top: ["top"],
   bottom: ["bottom"],
@@ -64,6 +110,20 @@ export const cornerMap: Record<string, string[]> = {
   "be-ie": ["-end-end"],
   "ie-be": ["-end-end"],
 };
+
+export const radiusConflictKeys = ["", "x", "y", "t", "r", "b", "l", "tl", "lt", "tr", "rt", "br", "rb", "bl", "lb", "bs", "be", "s", "is", "e", "ie", "ss", "se", "es", "ee"] as const;
+
+const radiusConflictOrder = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
+
+export function radiusCornersForConflict(key: string): string[] {
+  if (key === "" || key === "x" || key === "y") return radiusConflictOrder.slice(0, 4);
+  const corners = cornerMap[key];
+  if (!corners) return radiusConflictOrder.slice(0, 4);
+  return corners
+    .map((corner) => corner.replace(/^-/, ""))
+    .filter(Boolean)
+    .sort((a, b) => radiusConflictOrder.indexOf(a) - radiusConflictOrder.indexOf(b));
+}
 
 export const placementMap: Record<string, string> = {
   top: "top",
