@@ -46,6 +46,19 @@ const customDeclRE = /(--[A-Za-z0-9-]+)(\s*:\s*)([^;}]*)/g;
 // (a reload produces a fresh generator instance).
 const classifierCache = new WeakMap<TeacssGenerator, SegmentClassifier>();
 
+async function mapLimit<T, R>(items: readonly T[], limit: number, fn: (item: T, index: number) => Promise<R>): Promise<R[]> {
+  const result = new Array<R>(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next++;
+      result[index] = await fn(items[index], index);
+    }
+  });
+  await Promise.all(workers);
+  return result;
+}
+
 /**
  * Build a preset-driven classifier from the resolved config — the same source of
  * truth the generator uses — so color values and breakpoints are recognized from
@@ -448,12 +461,12 @@ export class TeacssLanguageService {
       if (!result?.suggestions.length) return null;
 
       const suggestions = result.suggestions.slice(0, settings.autocompleteMaxItems);
+      const colorStrings = await mapLimit(suggestions, 32, async ([value]) => getColorString(await getCSS(ctx.generator, value)));
       const items: CompletionItem[] = [];
 
       for (let i = 0; i < suggestions.length; i++) {
         const [value, label] = suggestions[i];
-        const css = await getCSS(ctx.generator, value);
-        const colorString = getColorString(css);
+        const colorString = colorStrings[i];
         const resolved = result.resolveReplacement(value);
 
         const item: CompletionItem = {

@@ -439,10 +439,27 @@ export type ThemeExtender<Theme extends object = object> = (theme: Theme, config
 export type ConflictAtoms = string | readonly string[];
 
 export interface ConflictMeta {
-  /** Bare keyword → the conflict atom(s) it sets (`flex` → `"display"`). */
   keywords: Record<string, ConflictAtoms>;
-  /** Prefix → canonical longhand set (logical/physical normalized to one axis). */
   overlaps: Record<string, string[]>;
+}
+
+export interface MergerTokenView {
+  raw: string;
+  prefix: string;
+  body: string;
+  value?: string;
+  keyword: boolean;
+  conditions: string[];
+  important: boolean;
+}
+
+export type ResolveVerdict = "earlier" | "later" | "none";
+
+export interface MergerPlugin {
+  name: string;
+  tokens?: (tokens: string[]) => string[];
+  group?: (token: MergerTokenView) => string | string[] | null;
+  resolve?: (earlier: MergerTokenView, later: MergerTokenView, ctx: { covers: boolean; defaultDrop: ResolveVerdict }) => ResolveVerdict | null;
 }
 
 export interface ConfigBase<Theme extends object = object> {
@@ -458,6 +475,8 @@ export interface ConfigBase<Theme extends object = object> {
    * own; sources are merged (later wins per key). See {@link ConflictMeta}.
    */
   conflicts?: ConflictMeta;
+
+  mergePlugins?: MergerPlugin[];
 
   /**
    * Variant separator
@@ -945,7 +964,8 @@ export interface PluginOptions {
 export interface UserConfig<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme>, GeneratorOptions, PluginOptions, CliOptions {}
 export interface UserConfigDefaults<Theme extends object = object> extends ConfigBase<Theme>, UserOnlyOptions<Theme> {}
 
-export interface ResolvedConfig<Theme extends object = object> extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "conflicts" | "sortLayers">, "rules" | "shortcuts" | "autocomplete" | "presets"> {
+export interface ResolvedConfig<Theme extends object = object>
+  extends Omit<RequiredByKey<UserConfig<Theme>, "mergeSelectors" | "theme" | "rules" | "variants" | "layers" | "extractors" | "blocklist" | "safelist" | "preflights" | "conflicts" | "mergePlugins" | "sortLayers">, "rules" | "shortcuts" | "autocomplete" | "presets"> {
   presets: Preset<Theme>[];
   shortcuts: Shortcut<Theme>[];
   variants: VariantObject<Theme>[];

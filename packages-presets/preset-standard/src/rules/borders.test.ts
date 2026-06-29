@@ -547,3 +547,21 @@ describe("border-to-position — every scenario", () => {
   assertRule("border-to-position:[calc(50%-1rem)]", ".border-to-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-border-gradient-to-position:calc(50% - 1rem);}");
   assertRule("border-to-position:$x", ".border-to-position\\:\\$x{--T-border-gradient-to-position:var(--x);}");
 });
+
+describe("border-gradient merge behavior", () => {
+  assertMerge(["border-linear:45", "border-linear:90"], "border-linear:90");
+  assertMerge(["border-linear:45", "border-linear:oklch"], "border-linear:45 border-linear:oklch");
+  assertMerge(["border-conic:45deg", "border-conic:90deg"], "border-conic:90deg");
+  assertMerge(["border-conic:45deg", "border-conic:oklch"], "border-conic:45deg border-conic:oklch");
+  assertMerge(["border-radial:closest-side", "border-radial:farthest-side"], "border-radial:farthest-side");
+  assertMerge(["border-radial:circle", "border-radial:closest-side", "border-radial-at:center"], "border-radial:circle border-radial:closest-side border-radial-at:center");
+  assertMerge(["border-linear:45", "border-radial:circle"], "border-radial:circle");
+  assertMerge(["border-linear:45!", "border-radial:circle"], "border-linear:45!");
+  assertMerge(["border-image-source:none", "border-linear:45"], "border-linear:45");
+  assertMerge(["border-linear:45", "border-image-source:none"], "border-linear:45 border-image-source:none");
+  assertMerge(["border-from:red-800", "border-from:blue-800"], "border-from:blue-800");
+  assertMerge(["border-from:red-800", "border-from:50%"], "border-from:red-800 border-from:50%");
+  assertMerge(["border-via:red-800", "border-via:50%"], "border-via:red-800 border-via:50%");
+  assertMerge(["border-to:red-800", "border-to:50%"], "border-to:red-800 border-to:50%");
+  assertMerge(["border-from:40%", "border-from-position:50%"], "border-from-position:50%");
+});

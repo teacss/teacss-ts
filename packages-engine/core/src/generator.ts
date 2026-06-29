@@ -76,6 +76,12 @@ function mediaLengthToPx(value: string, unit?: string): number {
   return unit === "rem" || unit === "em" ? n * 16 : n;
 }
 
+function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
+  const copied = new CountableSet<T>();
+  for (const key of input) copied.setCount(key, input.getCount(key));
+  return copied;
+}
+
 /**
  * Order two parent (at-rule) selectors for the emitted sheet: an explicit
  * `parentOrders` delta wins; otherwise width media queries cascade numerically
@@ -116,7 +122,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   private _merge?: { config: ResolvedConfig<Theme>; merge: Merger };
   get merge(): Merger {
     if (this._merge?.config !== this.config) {
-      this._merge = { config: this.config, merge: createMerger({ conflicts: this.config.conflicts }) };
+      this._merge = { config: this.config, merge: createMerger({ conflicts: this.config.conflicts, plugins: this.config.mergePlugins }) };
     }
     return this._merge.merge;
   }
@@ -238,7 +244,7 @@ class TeacssGeneratorInternal<Theme extends object = object> {
   async generate(input: string | Set<string> | CountableSet<string> | string[], options: GenerateOptions<boolean> = {}): Promise<GenerateResult<unknown>> {
     const { id, scope, preflights = true, safelist = true, minify = false, extendedInfo = false } = options;
 
-    const tokens: Readonly<Set<string> | CountableSet<string>> = isString(input) ? await this.applyExtractors(input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(input) : input;
+    const tokens: Set<string> | CountableSet<string> = isString(input) ? await this.applyExtractors(input, id, extendedInfo ? new CountableSet<string>() : new Set<string>()) : Array.isArray(input) ? new Set<string>(input) : isCountableSet(input) ? copyCountableSet(input) : new Set(input);
 
     if (safelist) {
       const safelistContext: SafeListContext<Theme> = {

@@ -130,9 +130,7 @@ export function pluginTeacss<Theme extends object>(configOrPath?: TeacssVitePlug
       const post = await applyTransformers(ctx, def?.code ?? pre?.code ?? code, id, "post");
       const transformed = post ?? def ?? pre;
       if (ctx.filter(code, id)) {
-        const before = ctx.tokens.size;
         await ctx.extract(transformed?.code ?? code, id);
-        if (isDev && ctx.tokens.size > before) invalidateEntry();
       }
       return transformed ?? null;
     },

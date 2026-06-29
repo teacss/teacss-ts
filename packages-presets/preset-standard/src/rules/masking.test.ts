@@ -36,6 +36,7 @@ describe("mask-linear (angle)", () => {
   assertRule("mask-linear:1.5rad", `.mask-linear\\:1\\.5rad{${BASE}${LINEAR_SETUP}--T-mask-linear-position:1.5rad;}`);
   assertRule("mask-linear:[30deg]", `.mask-linear\\:\\[30deg\\]{${BASE}${LINEAR_SETUP}--T-mask-linear-position:30deg;}`);
   assertRule("mask-linear:[0.5turn]", `.mask-linear\\:\\[0\\.5turn\\]{${BASE}${LINEAR_SETUP}--T-mask-linear-position:0.5turn;}`);
+  assertRule("mask-linear:foo", "");
 });
 
 describe("mask-linear-from (color / position stop)", () => {
@@ -69,8 +70,13 @@ describe("mask-linear-via (middle stop)", () => {
 
 describe("mask-radial (size) + mask-radial-at (position)", () => {
   assertRule("mask-radial", `.mask-radial{${BASE}${RADIAL_SETUP}--T-mask-radial-size:;}`);
+  assertRule("mask-radial:circle", `.mask-radial\\:circle{${BASE}${RADIAL_SETUP}--T-mask-radial-shape:circle;}`);
+  assertRule("mask-radial:ellipse", `.mask-radial\\:ellipse{${BASE}${RADIAL_SETUP}--T-mask-radial-shape:ellipse;}`);
+  assertRule("mask-radial:closest-side", `.mask-radial\\:closest-side{${BASE}${RADIAL_SETUP}--T-mask-radial-size:closest-side;}`);
+  assertRule("mask-radial:farthest-corner", `.mask-radial\\:farthest-corner{${BASE}${RADIAL_SETUP}--T-mask-radial-size:farthest-corner;}`);
   assertRule("mask-radial:50%", `.mask-radial\\:50\\%{${BASE}${RADIAL_SETUP}--T-mask-radial-size:50%;}`);
   assertRule("mask-radial:[100px]", `.mask-radial\\:\\[100px\\]{${BASE}${RADIAL_SETUP}--T-mask-radial-size:100px;}`);
+  assertRule("mask-radial:foo-bar", "");
   assertRule("mask-radial-at:center", ".mask-radial-at\\:center{--T-mask-radial-position:center;}");
   assertRule("mask-radial-at:top-left", ".mask-radial-at\\:top-left{--T-mask-radial-position:top left;}");
   assertRule("mask-radial-at:left-top", ".mask-radial-at\\:left-top{--T-mask-radial-position:left top;}");
@@ -111,6 +117,7 @@ describe("mask-conic (angle) + mask-conic-at (position)", () => {
   assertRule("mask-conic:0.25turn", `.mask-conic\\:0\\.25turn{${BASE}${CONIC_SETUP}--T-mask-conic-position:0.25turn;}`);
   assertRule("mask-conic:-0.25turn", `.mask-conic\\:-0\\.25turn{${BASE}${CONIC_SETUP}--T-mask-conic-position:-0.25turn;}`);
   assertRule("mask-conic:[0.25turn]", `.mask-conic\\:\\[0\\.25turn\\]{${BASE}${CONIC_SETUP}--T-mask-conic-position:0.25turn;}`);
+  assertRule("mask-conic:foo", "");
   assertRule("mask-conic-at:center", ".mask-conic-at\\:center{--T-mask-conic-at:center;}");
   assertRule("mask-conic-at:top", ".mask-conic-at\\:top{--T-mask-conic-at:top;}");
   assertRule("mask-conic-at:bottom", ".mask-conic-at\\:bottom{--T-mask-conic-at:bottom;}");
@@ -347,15 +354,27 @@ describe("mask-border-mode", () => {
 
 describe("merge behavior", () => {
   assertMerge(["mask-linear:45", "mask-linear:90"], "mask-linear:90");
+  assertMerge(["mask-linear-from:red-800", "mask-linear-from:50%"], "mask-linear-from:red-800 mask-linear-from:50%");
   assertMerge(["mask-linear-from:red-800", "mask-linear-from:blue-800"], "mask-linear-from:blue-800");
   assertMerge(["mask-linear-to:transparent", "mask-linear-to:red-800"], "mask-linear-to:red-800");
   assertMerge(["mask-linear-via:red-800", "mask-linear-via:transparent"], "mask-linear-via:transparent");
   assertMerge(["mask-radial:50%", "mask-radial:[100px]"], "mask-radial:[100px]");
+  assertMerge(["mask-radial:circle", "mask-radial:closest-side"], "mask-radial:circle mask-radial:closest-side");
   assertMerge(["mask-radial-at:center", "mask-radial-at:top-left"], "mask-radial-at:top-left");
+  assertMerge(["mask-linear:45", "mask-radial:circle"], "mask-linear:45 mask-radial:circle");
+  assertMerge(["mask-image:none", "mask-linear-from:red"], "mask-linear-from:red");
+  assertMerge(["mask-linear-from:red", "mask-image:none"], "mask-image:none");
+  assertMerge(["mask-composite:exclude", "mask-linear:45"], "mask-linear:45");
+  assertMerge(["mask-linear:45", "mask-composite:exclude"], "mask-linear:45 mask-composite:exclude");
   assertMerge(["mask-conic:90", "mask-conic:-90"], "mask-conic:-90");
   assertMerge(["mask-conic-at:center", "mask-conic-at:top"], "mask-conic-at:top");
   assertMerge(["mask-t-from:red-800", "mask-t-from:blue-800"], "mask-t-from:blue-800");
   assertMerge(["mask-x-to:red", "mask-x-to:blue"], "mask-x-to:blue");
+  assertMerge(["mask-x-from:red", "mask-l-from:blue"], "mask-x-from:red mask-l-from:blue");
+  assertMerge(["mask-l-from:red", "mask-x-from:blue"], "mask-x-from:blue");
+  assertMerge(["mask-y-to:10%", "mask-t-to:20%"], "mask-y-to:10% mask-t-to:20%");
+  assertMerge(["mask-t-to:10%", "mask-y-to:20%"], "mask-y-to:20%");
+  assertMerge(["mask-x-from:red", "mask-l-from:20%"], "mask-x-from:red mask-l-from:20%");
 
   assertMerge(["clip-path:none", "clip-path:[circle(50%)]"], "clip-path:[circle(50%)]");
   assertMerge(["mask-clip:border", "mask-clip:content"], "mask-clip:content");
@@ -375,6 +394,7 @@ describe("merge behavior", () => {
   assertMerge(["mask-border-mode:luminance", "mask-border-mode:alpha"], "mask-border-mode:alpha");
 
   assertMerge(["mask-linear:45!", "mask-linear:90"], "mask-linear:45!");
+  assertMerge(["mask-x-from:red!", "mask-l-from:blue"], "mask-x-from:red!");
   assertMerge(["mask-linear:45@hover", "mask-linear:90"], "mask-linear:45@hover mask-linear:90");
   assertMerge(["mask-linear:45@hover", "mask-linear:90@hover"], "mask-linear:90@hover");
   assertMerge(["mask-linear:45", "mask-linear-from:red-800", "mask-linear-to:transparent"], "mask-linear:45 mask-linear-from:red-800 mask-linear-to:transparent");

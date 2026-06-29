@@ -14,25 +14,39 @@ import type { Theme } from "../types";
 const MASK_INITIAL = "linear-gradient(#fff, #fff)";
 const MASK_GRADIENTS = ["linear", "radial", "conic"] as const;
 type MaskGradient = (typeof MASK_GRADIENTS)[number];
+const MASK_RADIAL_SHAPES = new Set(["circle", "ellipse"]);
+const MASK_RADIAL_SIZES = new Set(["closest-side", "closest-corner", "farthest-side", "farthest-corner"]);
 const baseMaskImage: CSSObject = {
   "mask-image": "var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic)",
   "mask-composite": "intersect",
 };
 const EXPLICIT_ANGLE_RE = /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:deg|grad|rad|turn)$/;
 
-function maskGradientSetup(gradient: MaskGradient, val = ""): (CSSValueInput | string)[] {
+function maskGradientSetup(gradient: MaskGradient, val = ""): (CSSValueInput | string)[] | undefined {
   const css: CSSObject = { ...baseMaskImage };
   const props: (CSSValueInput | string)[] = [];
   props.push(...MASK_GRADIENTS.map((g) => defineProperty(`--T-mask-${g}`, { initialValue: MASK_INITIAL })));
 
   if (gradient === "radial") {
-    // `mask-radial:<size>` → ending-shape size (length). The `at <position>` uses the explicit `mask-radial-at:` prefix.
     css["--T-mask-radial"] = "radial-gradient(var(--T-mask-radial-stops, var(--T-mask-radial-size)))";
-    css["--T-mask-radial-size"] = h.bracket.cssvar.rem(val) ?? "";
+    if (val === "") css["--T-mask-radial-size"] = "";
+    else if (MASK_RADIAL_SHAPES.has(val)) css["--T-mask-radial-shape"] = val;
+    else if (MASK_RADIAL_SIZES.has(val)) css["--T-mask-radial-size"] = val;
+    else {
+      const size = h.bracket.cssvar.rem(val);
+      if (size == null) return;
+      css["--T-mask-radial-size"] = size;
+    }
   } else {
     css[`--T-mask-${gradient}`] = `${gradient}-gradient(var(--T-mask-${gradient}-stops, var(--T-mask-${gradient}-position)))`;
-    // bare number → calc(1deg * n); angle with explicit unit (30deg/0.5turn) → as-is; else fraction/arbitrary.
-    css[`--T-mask-${gradient}-position`] = numberResolver(val) != null ? `calc(1deg * ${h.bracket.cssvar.number(val)})` : EXPLICIT_ANGLE_RE.test(val) ? val : (h.bracket.cssvar.fraction(val) ?? "");
+    if (val === "") css[`--T-mask-${gradient}-position`] = "";
+    else if (numberResolver(val) != null) css[`--T-mask-${gradient}-position`] = `calc(1deg * ${h.bracket.cssvar.number(val)})`;
+    else if (EXPLICIT_ANGLE_RE.test(val)) css[`--T-mask-${gradient}-position`] = val;
+    else {
+      const position = h.bracket.cssvar.fraction(val);
+      if (position == null) return;
+      css[`--T-mask-${gradient}-position`] = position;
+    }
   }
 
   if (gradient === "radial") {
@@ -127,7 +141,7 @@ export const masking: Rule<Theme>[] = [
   //   via (3-stop middle): mask-(linear|radial|conic)-via:<color> — not on edge masks
   //   position: mask-radial-at:<pos> / mask-conic-at:<pos> (placement keyword → spaced)
   //   gradient setup (bare/default + value): mask-linear · mask-linear:45 · mask-radial:closest-side · mask-conic:90
-  ...MASK_GRADIENTS.map((gradient) => [`mask-${gradient}`, maskGradientSetup(gradient)] as Rule<Theme>),
+  ...MASK_GRADIENTS.map((gradient) => [`mask-${gradient}`, maskGradientSetup(gradient)!] as Rule<Theme>),
   [/^mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], m[2], m[3]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):$colors", "mask-(linear|radial|conic|x|y|t|b|l|r)-(from|to):<percent>"] }],
   // `via` (middle color stop): linear/radial/conic only (edge masks stay from/to).
   [/^mask-(linear|radial|conic)-via:(.+)$/, ((m: string[], ctx: RuleContext<Theme>) => handleMaskImage([m[0], m[1], "via", m[2]], ctx)) as never, { autocomplete: ["mask-(linear|radial|conic)-via:$colors", "mask-(linear|radial|conic)-via:<percent>"] }],

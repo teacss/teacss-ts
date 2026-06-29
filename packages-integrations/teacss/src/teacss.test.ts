@@ -23,6 +23,7 @@ function emitDeclaration(fileName: string): string {
     moduleResolution: ts.ModuleResolutionKind.Bundler,
     paths: {
       "@teacss/core": ["packages-engine/core/src/index.ts"],
+      "@teacss/core/merge": ["packages-engine/core/src/merge.ts"],
       "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
       "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
       "@teacss/rule-helpers": ["packages-presets/rule-helpers/src/index.ts"],
@@ -58,6 +59,14 @@ describe("teacss meta-package", () => {
 
   it("teacss/core exposes the engine API", () => {
     expect(typeof createGenerator).toBe("function");
+  });
+
+  it("teacss/core exposes merger extension types", () => {
+    const declaration = emitDeclaration(join(import.meta.dir, "core.ts"));
+
+    expect(declaration).toContain("MergerPlugin");
+    expect(declaration).toContain("MergerTokenView");
+    expect(declaration).toContain("ResolveVerdict");
   });
 
   it("teacss/preset-standard re-exports the standard preset + config API", () => {

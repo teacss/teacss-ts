@@ -76,6 +76,6 @@ For documentation-only changes, inspect affected links, file paths, command name
 - App configuration lives in the CSS entry. Use explicit `@preset`, `@source`, optional `@custom`, and `@teacss`; do not introduce `teacss.config.*` or app-local JS rules.
 - Vite apps import `virtual:teacss.css`; Astro uses `teacss/astro`, which registers the Vite plugin and injects the virtual stylesheet unless configured otherwise.
 - Preserve the pipeline boundary: parse -> condition resolution -> normalization -> rule matching -> generation -> tooling. Keep core vocabulary-free, preset vocabulary-rich, and integrations focused on scanning/transforming/build output.
-- Runtime `cn` is a class merger, not a sorter. It preserves input order, merges by semantic conflict footprints, and relies on preset-owned keyword/overlap metadata for bare keywords and shorthand/longhand overlaps.
+- Runtime `cn` is a class merger, not a sorter. It preserves input order, merges by semantic conflict footprints, and relies on preset-owned keyword/overlap metadata plus merge plugins for componentized utilities.
 - Performance work is measurement-first and byte-stability-first. Static rules are the fastest path, anchored `^prefix:` dynamic rules enter prefix buckets, and fallback dynamic rules are the expensive last resort.
 - Storybook vocabulary pages are generated from real rules; when adding or moving preset rules, update the story vocabulary mapping and run `bun run gen:vocab` / `bun test stories/_vocab` when relevant.

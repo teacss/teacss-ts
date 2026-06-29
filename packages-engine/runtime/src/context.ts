@@ -22,6 +22,7 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
   const reloadListeners: Array<() => void> = [];
 
   const modules = new BetterMap<string, string>();
+  const moduleTokens = new BetterMap<string, Set<string>>();
   const tokens = new Set<string>();
   const tasks: Promise<void>[] = [];
   const affectedModules = new Set<string>();
@@ -41,8 +42,16 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     await generator.setConfig(rawConfig);
     generator.config.envMode = "dev";
     rollupFilter = rawConfig.content?.pipeline === false ? () => false : createFilter(rawConfig.content?.pipeline?.include || defaultPipelineInclude, rawConfig.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : root });
+    moduleTokens.clear();
     tokens.clear();
-    await Promise.all(modules.map((code, id) => generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, tokens)));
+    await Promise.all(
+      modules.map(async (code, id) => {
+        const next = new Set<string>();
+        await generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, next);
+        moduleTokens.set(id, next);
+      }),
+    );
+    rebuildTokens();
     invalidate();
     dispatchReload();
 
@@ -65,12 +74,35 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     reloadListeners.forEach((cb) => cb());
   }
 
+  function rebuildTokens() {
+    tokens.clear();
+    for (const owned of moduleTokens.values()) {
+      for (const token of owned) tokens.add(token);
+    }
+  }
+
+  function sameSet(a: Set<string> | undefined, b: Set<string>) {
+    if (!a || a.size !== b.size) return false;
+    for (const token of b) if (!a.has(token)) return false;
+    return true;
+  }
+
   async function extract(code: string, id?: string) {
     const generator = await _generator;
-    if (id) modules.set(id, code);
-    const len = tokens.size;
-    await generator.applyExtractors(code.replace(SKIP_COMMENT_RE, ""), id, tokens);
-    if (tokens.size > len) invalidate();
+    const cleaned = code.replace(SKIP_COMMENT_RE, "");
+    if (id) {
+      modules.set(id, code);
+      const next = new Set<string>();
+      await generator.applyExtractors(cleaned, id, next);
+      if (sameSet(moduleTokens.get(id), next)) return;
+      moduleTokens.set(id, next);
+      rebuildTokens();
+      invalidate();
+      return;
+    }
+    const before = tokens.size;
+    await generator.applyExtractors(cleaned, id, tokens);
+    if (tokens.size > before) invalidate();
   }
 
   function filter(code: string, id: string) {

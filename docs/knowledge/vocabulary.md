@@ -1778,7 +1778,7 @@ drop-shadow 仅在 `filter`(无 backdrop 对应),写入与 blur 等共用的同�
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `mask-linear:45` / `mask-linear:-45` / `mask-conic:90` | `--T-mask-linear-position: calc(1deg * 45)`(`@property <angle>`,可补间)/ conic 同理 | 裸数 → `calc(1deg * n)`,带单位 `30deg`/`-0.5turn` 逐字;角度变量类型化以便 transition/`@keyframes` 旋转遮罩 |
-| `mask-radial:closest-side` | `--T-mask-radial-size: closest-side`;`--T-mask-radial: radial-gradient(…)` | radial 裸值设 ending-shape size;`shape` 默认 `ellipse`、`size` 默认 `farthest-corner` |
+| `mask-radial:circle` / `mask-radial:closest-side` | `--T-mask-radial-shape: circle` / `--T-mask-radial-size: closest-side`;`--T-mask-radial: radial-gradient(…)` | radial 值按 shape / size 分量分流;`shape` 默认 `ellipse`、`size` 默认 `farthest-corner` |
 | `mask-radial-at:center` / `mask-conic-at:top-right` / `mask-conic-at:left-10px-top-20px` | `--T-mask-radial-position: center` / `--T-mask-conic-at: top right` | 位置分量变量(placementMap/明确方向偏移 grammar);`mask-conic-at:` 为自有扩展 |
 | `mask-linear`(裸)| `mask-image: var(--T-mask-linear), var(--T-mask-radial), var(--T-mask-conic)`;`mask-composite: intersect` | 默认装配,各分量初值透明 |
 

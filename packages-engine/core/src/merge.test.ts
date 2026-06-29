@@ -1,4 +1,5 @@
 import { describe, expect, it } from "bun:test";
+import { createGenerator } from "./generator";
 import { createMerger } from "./merge";
 
 const conflicts = {
@@ -118,6 +119,12 @@ describe("plugins", () => {
   it("group hook overrides the conflict atom", () => {
     const m = createMerger({ plugins: [{ name: "data", group: (t) => (t.prefix.startsWith("data-") ? "data" : null) }] });
     expect(m("data-a:1 data-b:2")).toBe("data-b:2");
+  });
+  it("generator merge uses resolved merge plugins", async () => {
+    const uno = await createGenerator({
+      mergePlugins: [{ name: "data", group: (t) => (t.prefix.startsWith("data-") ? "data" : null) }],
+    });
+    expect(uno.merge("data-a:1 data-b:2")).toBe("data-b:2");
   });
 });
 

@@ -88,3 +88,15 @@ it("async function presets with async nested presets", async () => {
     .baz{name:bar4;}"
   `);
 });
+
+it("generate does not mutate a Set input when safelist entries are added", async () => {
+  const uno = await createGenerator({
+    safelist: ["foo"],
+    rules: [["foo", { color: "red" }]],
+  });
+  const tokens = new Set(["bar"]);
+
+  await uno.generate(tokens, { preflights: false });
+
+  expect([...tokens]).toEqual(["bar"]);
+});

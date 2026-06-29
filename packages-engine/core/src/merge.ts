@@ -13,37 +13,14 @@
  */
 import { expandGroups } from "./group";
 import { parseClassToken } from "./token";
-import type { ConflictAtoms, ConflictMeta } from "./types";
+import type { ConflictAtoms, ConflictMeta, MergerPlugin, MergerTokenView, ResolveVerdict } from "./types";
+
+export type { MergerPlugin, MergerTokenView, ResolveVerdict } from "./types";
 
 export type ClassDict = Record<string, unknown>;
 export type ClassValue = string | number | bigint | null | undefined | boolean | ClassValue[] | ClassDict;
 
 export type OverlapMode = "precise" | "symmetric";
-
-export interface MergerTokenView {
-  raw: string;
-  prefix: string;
-  keyword: boolean;
-  conditions: string[];
-  important: boolean;
-}
-
-/** Verdict for a conflicting pair: drop the earlier / later token, keep both, or defer. */
-export type ResolveVerdict = "earlier" | "later" | "none";
-
-export interface MergerPlugin {
-  name: string;
-  /** Rewrite / filter the token list after `{}` expansion + split. */
-  tokens?: (tokens: string[]) => string[];
-  /** Override a token's conflict atom(s); return null to fall through to defaults. */
-  group?: (token: MergerTokenView) => string | string[] | null;
-  /**
-   * Custom verdict for one conflicting pair (same condition set, footprints
-   * intersect). `earlier`/`later` drops that side; `none` keeps both; `null`
-   * falls through to the default (§5.2/§5.4). Pairwise comparator — see §14.3.
-   */
-  resolve?: (earlier: MergerTokenView, later: MergerTokenView, ctx: { covers: boolean; defaultDrop: ResolveVerdict }) => ResolveVerdict | null;
-}
 
 export interface MergerOptions {
   /** Keyword + overlap tables (a preset's `conflicts`). Absent → same-prefix merge only. */
@@ -99,7 +76,7 @@ interface Ranked {
 
 function view(raw: string): MergerTokenView {
   const t = parseClassToken(raw);
-  return { raw, prefix: t.property ?? t.body, keyword: t.keyword, conditions: t.conditions, important: t.important };
+  return { raw, prefix: t.property ?? t.body, body: t.body, value: t.value, keyword: t.keyword, conditions: t.conditions, important: t.important };
 }
 
 function toProps(value: ConflictAtoms | undefined, fallback: string): Set<string> {

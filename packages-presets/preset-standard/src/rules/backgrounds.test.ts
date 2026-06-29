@@ -367,15 +367,27 @@ describe("merge behavior", () => {
   assertMerge(["bg-size:cover", "bg-size:contain"], "bg-size:contain");
 
   assertMerge(["bg-conic:45deg", "bg-conic:90deg"], "bg-conic:90deg");
+  assertMerge(["bg-conic:45deg", "bg-conic:oklch"], "bg-conic:45deg bg-conic:oklch");
   assertMerge(["bg-conic-at:center", "bg-conic-at:top"], "bg-conic-at:top");
   assertMerge(["bg-linear:45", "bg-linear:90"], "bg-linear:90");
+  assertMerge(["bg-linear:45", "bg-linear:oklch"], "bg-linear:45 bg-linear:oklch");
   assertMerge(["bg-linear-to:top", "bg-linear-to:right"], "bg-linear-to:right");
   assertMerge(["bg-radial:closest-side", "bg-radial:farthest-side"], "bg-radial:farthest-side");
+  assertMerge(["bg-radial:circle", "bg-radial:closest-side", "bg-radial-at:center"], "bg-radial:circle bg-radial:closest-side bg-radial-at:center");
+  assertMerge(["bg-linear:45", "bg-radial:circle"], "bg-radial:circle");
+  assertMerge(["bg-linear:45!", "bg-radial:circle"], "bg-linear:45!");
+  assertMerge(["bg-image:none", "bg-linear:45"], "bg-linear:45");
+  assertMerge(["bg-linear:45", "bg-image:none"], "bg-image:none");
+  assertMerge(["bg-linear:45!", "bg-image:none"], "bg-linear:45!");
   assertMerge(["bg-radial-at:center", "bg-radial-at:top-left"], "bg-radial-at:top-left");
   assertMerge(["bg-from:red-800", "bg-from:blue-800"], "bg-from:blue-800");
+  assertMerge(["bg-from:red-800", "bg-from:50%"], "bg-from:red-800 bg-from:50%");
   assertMerge(["bg-via:red-800", "bg-via:blue-800"], "bg-via:blue-800");
+  assertMerge(["bg-via:red-800", "bg-via:50%"], "bg-via:red-800 bg-via:50%");
   assertMerge(["bg-to:red-800", "bg-to:blue-800"], "bg-to:blue-800");
+  assertMerge(["bg-to:red-800", "bg-to:50%"], "bg-to:red-800 bg-to:50%");
   assertMerge(["bg-from-position:20%", "bg-from-position:40%"], "bg-from-position:40%");
+  assertMerge(["bg-from:40%", "bg-from-position:50%"], "bg-from-position:50%");
   assertMerge(["bg-via-position:30%", "bg-via-position:50%"], "bg-via-position:50%");
   assertMerge(["bg-to-position:80%", "bg-to-position:90%"], "bg-to-position:90%");
 

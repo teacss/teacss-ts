@@ -32,6 +32,25 @@ it("scans source and serves generated CSS from the virtual entry", async () => {
   expect(css).toContain("background-color");
 });
 
+it("removes tokens when a served module no longer contains them", async () => {
+  const plugins = pluginTeacss({ presets: [presetStandard()] });
+  const main = plugins[0] as any;
+  const id = join(root, "hot.tsx");
+
+  await main.configResolved({ command: "serve", root: root });
+
+  const resolved = await main.resolveId("virtual:teacss.css");
+  await main.transform('<div class="p:4"></div>', id);
+
+  const before = await main.load(resolved);
+  expect(before).toContain(".p\\:4");
+
+  await main.transform("<div></div>", id);
+
+  const after = await main.load(resolved);
+  expect(after).not.toContain(".p\\:4");
+});
+
 it("inlines @apply (incl. conditions) in .css via the directives transformer", async () => {
   const plugins = pluginTeacss({ presets: [presetStandard()] });
   const main = plugins[0] as any;
