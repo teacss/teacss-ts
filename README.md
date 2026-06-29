@@ -1,26 +1,48 @@
 # TeaCSS
 
-TeaCSS is a colon-syntax atomic CSS toolkit. A class reads like one CSS
-declaration, and state, responsive behavior, relations, and arbitrary selectors
-all use the same `@` condition axis.
+**An LLM-friendly atomic CSS framework.**
 
-```txt
-p:4                     padding from the spacing scale
-bg-color:red-500        background color from the palette
-m:-2                    negative margin value
-bg-color:red-500@hover  conditional style on hover
-p:4@md                  responsive condition
-{p:4;text-color:red-500}@hover   local grouping
+Readable utilities for humans. Predictable syntax for AI agents.
+
+TeaCSS is an atomic CSS framework designed around a simple idea: utility classes should read like CSS declarations. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that is easy for developers to read and easy for AI agents to generate, validate, and reason about.
+
+## Goal
+
+TeaCSS aims to make atomic CSS more predictable.
+
+Modern utility-first CSS frameworks are powerful, but their syntax often relies on compact aliases, special cases, and framework-specific conventions. These shortcuts are efficient for experienced users, but they can be harder for humans to read and harder for AI agents to generate reliably.
+
+TeaCSS takes a different path.
+
+Its syntax is designed to be explicit, stable, and low-ambiguity. A class should reveal what CSS it produces with minimal guesswork.
+
+## Philosophy
+
+TeaCSS is LLM-friendly by design.
+
+The primary design principle is:
+
+**Predictability over brevity. Clarity over cleverness.**
+
+When compact syntax conflicts with predictable output, TeaCSS chooses predictable output.
+
+This means:
+
+* A utility should follow a readable `property:value` shape.
+* A prefix should map to one CSS property.
+* A CSS property should have one canonical prefix.
+* State, responsive behavior, relations, and arbitrary selectors should share one condition model.
+* Output should be inferable from the source token without relying on hidden exceptions.
+
+## Usage
+
+Install the all-in-one package:
+
+```sh
+bun add teacss
 ```
 
-The design goal is predictability. TeaCSS favors explicit, stable syntax over
-short aliases so both humans and language models can infer output with little
-guesswork. Core owns the mechanism; presets own the vocabulary.
-
-## Packages
-
-Most projects should install the all-in-one [`teacss`](./packages-integrations/teacss)
-package and use subpath imports:
+Use the Vite integration:
 
 ```ts
 import { pluginTeacss } from "teacss/vite";
@@ -30,35 +52,42 @@ export default {
 };
 ```
 
-Main package groups:
+Create a TeaCSS entry at `index.css` or `src/index.css`:
 
-- `packages-engine/*`: core engine, runtime, config loading, autocomplete.
-- `packages-presets/*`: standard vocabulary, icons, rule helpers.
-- `packages-integrations/*`: CLI, build plugins, editor tooling, inspector, and the `teacss` meta package.
+```css
+@preset "teacss/preset-standard";
+@source "./src/**/*.{ts,tsx}";
+@teacss;
+```
 
-## Commands
+Import the generated stylesheet once from your app entry:
 
-| Command | Purpose |
-| --- | --- |
-| `bun test` | Run workspace tests. |
-| `bun run test:rules` | Run `preset-standard` rule tests. |
-| `bun run build` | Build all packages. |
-| `bun run typecheck` | Type-check the workspace. |
-| `bun run docs:start` | Start the Storybook documentation gallery. |
-| `bun run release` | Run the Nx release flow. |
+```ts
+import "virtual:teacss.css";
+```
 
-## Documentation
+Then write TeaCSS utilities in your markup:
 
-- Usage: [docs/knowledge/usage.md](./docs/knowledge/usage.md)
-- Vocabulary: [docs/knowledge/vocabulary.md](./docs/knowledge/vocabulary.md)
-- Design record: [docs/proposals/v00-teacss.md](./docs/proposals/v00-teacss.md)
-- Benchmarks: [bench/RESULTS.md](./bench/RESULTS.md)
-- Examples: [examples](./examples)
-- Agent and contribution rules: [AGENTS.md](./AGENTS.md)
+```html
+<button class="p:4 bg-color:red-500 text-color:white bg-color:red-600@hover">
+  Submit
+</button>
+```
+
+Grouped utilities can share the same condition:
+
+```html
+<button class="{p:4;text-color:white;bg-color:red-500}@hover">
+  Submit
+</button>
+```
 
 ## Status
 
-TeaCSS is pre-1.0 and under active development. Syntax and public APIs may change
-before a stable release.
+TeaCSS is currently pre-1.0 and under active development.
+
+Syntax, configuration, package boundaries, and public APIs may change before the first stable release.
+
+## License
 
 MIT. See [LICENSE](./LICENSE).

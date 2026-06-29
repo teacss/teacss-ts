@@ -3,17 +3,6 @@
 Standard TeaCSS vocabulary: utility rules, theme tokens, condition resolvers,
 shortcuts, preflights, and class-merge metadata.
 
-TeaCSS uses colon syntax and the `@` condition axis:
-
-```txt
-p:4                         padding from the spacing scale
-bg-color:red-500             palette background color
-m:-2                         negative margin
-bg-color:red-500@hover       pseudo-class condition
-p:4@md                       breakpoint condition
-{p:4;text-color:red-500}@hover   grouped utilities
-```
-
 ## Install
 
 ```sh
