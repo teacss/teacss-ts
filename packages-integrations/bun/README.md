@@ -1,7 +1,9 @@
 # @teacss/bun
 
-Bun build plugin for TeaCSS. It emits the generated stylesheet through
-`virtual:teacss.css` and transforms TeaCSS CSS directives.
+**Bun build plugin for TeaCSS.**
+
+The plugin emits `virtual:teacss.css`, resolves CSS-entry configuration, and
+transforms TeaCSS CSS directives.
 
 ## Usage
 
@@ -15,15 +17,9 @@ await Bun.build({
 });
 ```
 
-Import the stylesheet once:
-
 ```ts
 import "virtual:teacss.css";
 ```
-
-## Configuration
-
-Configuration is resolved from the CSS entry:
 
 ```css
 @preset "@teacss/preset-standard";
@@ -31,13 +27,6 @@ Configuration is resolved from the CSS entry:
 @teacss;
 ```
 
-Inline config is also supported:
+## Status
 
-```ts
-import { presetStandard } from "@teacss/preset-standard";
-
-pluginTeacss({ presets: [presetStandard()] });
-```
-
-CSS files support `@apply`, `@screen`, `theme(...)`, and `icon(...)`. Source
-transformers such as `:css:` compile-class are not run in this integration.
+Pre-1.0. Source transformers such as `:css:` compile-class are not run here.

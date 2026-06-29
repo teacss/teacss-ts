@@ -1,14 +1,11 @@
 # @teacss/directives
 
-CSS directive transformer for TeaCSS. It expands authoring directives before CSS
-is emitted by integrations.
+**CSS directive transforms for TeaCSS.**
 
-Supported forms:
+This package expands authoring helpers such as `@apply`, `@screen`,
+`theme(...)`, and `icon(...)` before CSS is emitted by integrations.
 
-- `@apply`: inline TeaCSS utility declarations.
-- `@screen`: expand a configured breakpoint.
-- `theme(...)`: resolve a theme value.
-- `icon(...)`: inline an icon value.
+## Usage
 
 ```css
 .button {
@@ -24,3 +21,7 @@ Supported forms:
 ```
 
 Used automatically by the Vite, PostCSS, Rsbuild, Bun, and CLI pipelines.
+
+## Status
+
+Pre-1.0. This package is mainly for integration authors.

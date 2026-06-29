@@ -6,16 +6,6 @@ Readable utilities for humans. Predictable syntax for AI agents.
 
 TeaCSS is an atomic CSS framework designed around a simple idea: utility classes should read like CSS declarations. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that is easy for developers to read and easy for AI agents to generate, validate, and reason about.
 
-## Goal
-
-TeaCSS aims to make atomic CSS more predictable.
-
-Modern utility-first CSS frameworks are powerful, but their syntax often relies on compact aliases, special cases, and framework-specific conventions. These shortcuts are efficient for experienced users, but they can be harder for humans to read and harder for AI agents to generate reliably.
-
-TeaCSS takes a different path.
-
-Its syntax is designed to be explicit, stable, and low-ambiguity. A class should reveal what CSS it produces with minimal guesswork.
-
 ## Philosophy
 
 TeaCSS is LLM-friendly by design.

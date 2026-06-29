@@ -1,7 +1,9 @@
 # @teacss/vite
 
-Vite plugin for TeaCSS. It scans transformed modules, generates utilities, and
-serves them through `virtual:teacss.css`.
+**Vite plugin for TeaCSS.**
+
+The plugin scans Vite modules, generates utilities, transforms TeaCSS CSS
+directives, and serves the generated stylesheet as `virtual:teacss.css`.
 
 ## Usage
 
@@ -14,15 +16,11 @@ export default defineConfig({
 });
 ```
 
-Import the virtual stylesheet once:
-
 ```ts
 import "virtual:teacss.css";
 ```
 
-## Configuration
-
-Configuration comes from the CSS entry (`index.css` or `src/index.css`):
+Configure TeaCSS in `index.css` or `src/index.css`:
 
 ```css
 @preset "@teacss/preset-standard";
@@ -30,27 +28,6 @@ Configuration comes from the CSS entry (`index.css` or `src/index.css`):
 @teacss;
 ```
 
-Inline options may also be passed to `pluginTeacss(options)`.
+## Status
 
-## Scanning
-
-In development, the plugin scans files Vite transforms where class strings
-normally appear: `.tsx`, `.jsx`, `.vue`, `.svelte`, `.astro`, `.html`, `.md`,
-`.mdx`, `.php`, `.phtml`, `.marko`, and `.elm`. Plain `.ts` and `.js` files are
-not scanned by default.
-
-Extend the dev pipeline when needed:
-
-```ts
-pluginTeacss({
-  content: { pipeline: { include: [/\.ts($|\?)/] } },
-});
-```
-
-## CSS Handling
-
-- `@apply`, `@screen`, `theme(...)`, and `icon(...)` are transformed in CSS files.
-- `lightningcss` is used by default for CSS transform and minification unless
-  disabled with `lightningcss: false`.
-- `:css:` compile-class support is provided by `preset-standard` in Vite and CLI
-  pipelines.
+Pre-1.0. Use the all-in-one `teacss/vite` subpath for most apps.

@@ -1,8 +1,9 @@
 # @teacss/inspector
 
-Development inspector for TeaCSS projects using Vite. It mounts a small UI at
-`/__teacss` and exposes project, module, and REPL data from the live TeaCSS
-generator context.
+**Development inspector for TeaCSS Vite projects.**
+
+The inspector mounts a small UI at `/__teacss` and exposes project, module, and
+REPL data from the live TeaCSS generator context.
 
 ## Usage
 
@@ -16,28 +17,8 @@ export default defineConfig({
 });
 ```
 
-Start Vite and open:
+Start Vite and open `http://localhost:5173/__teacss/`.
 
-```txt
-http://localhost:5173/__teacss/
-```
+## Status
 
-## Views
-
-- Overview: total CSS size, layer breakdown, and matched utilities.
-- Module: source, matched tokens, and generated CSS for one module.
-- REPL: type utilities and inspect generated CSS.
-
-The inspector reflects modules the dev server has loaded. Open the app route you
-want to inspect before reading the Overview.
-
-## API
-
-Routes are served under `/__teacss_api`:
-
-| Route | Returns |
-| --- | --- |
-| `GET /` | Project metadata and module list. |
-| `GET /overview` | Full CSS, layers, matches, and gzip size. |
-| `GET /module?id=` | Source and generated CSS for one module. |
-| `GET /repl?token=&safelist=` | Generated CSS for ad hoc input. |
+Pre-1.0. The inspector reflects modules loaded by the current dev server.

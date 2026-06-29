@@ -1,7 +1,9 @@
 # @teacss/postcss
 
-PostCSS integration for TeaCSS. It runs TeaCSS during the PostCSS pipeline and
-injects generated CSS into the current stylesheet.
+**PostCSS integration for TeaCSS.**
+
+The plugin runs TeaCSS during the PostCSS pipeline, transforms TeaCSS CSS
+directives, and injects generated utilities into the current stylesheet.
 
 ## Usage
 
@@ -13,24 +15,14 @@ export default {
 };
 ```
 
-Control the injection point with:
-
-```css
-/* @teacss-placeholder */
-```
-
-Without the placeholder, generated CSS is appended after the input.
-
-## Configuration
-
-Configuration is resolved from the CSS entry:
-
 ```css
 @preset "@teacss/preset-standard";
 @source "./src/**/*.{ts,tsx,html}";
 @teacss;
 ```
 
-Inline options may also be passed to `pluginTeacss(options)`.
+Use `/* @teacss-placeholder */` when you need a fixed injection point.
 
-CSS files support `@apply`, `@screen`, `theme(...)`, and `icon(...)` transforms.
+## Status
+
+Pre-1.0. Use the all-in-one `teacss/postcss` subpath for most apps.

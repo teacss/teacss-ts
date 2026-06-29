@@ -1,41 +1,31 @@
 # teacss
 
-All-in-one public package for TeaCSS. It exposes the runtime `cn` merger from the
-root entry and build integrations through subpath imports.
+**The all-in-one public package for TeaCSS.**
 
-```sh
-bun add -d teacss
-```
-
-## Entry Points
-
-| Import | Purpose |
-| --- | --- |
-| `teacss` | Runtime `cn` merger, pre-bound to the standard vocabulary. |
-| `teacss/core` | Core engine and types. |
-| `teacss/preset-standard` | Standard preset and config helpers. |
-| `teacss/preset-icons` | Icon preset. |
-| `teacss/vite` | Vite plugin. |
-| `teacss/postcss` | PostCSS plugin. |
-| `teacss/astro` | Astro integration. |
-| `teacss/rsbuild` | Rsbuild integration. |
-| `teacss/bun` | Bun plugin. |
+The root entry exports the runtime `cn` merger. Build integrations and presets
+are available through subpath imports such as `teacss/vite`,
+`teacss/rsbuild`, and `teacss/preset-standard`.
 
 ## Usage
 
-```ts
-import { cn } from "teacss";
-
-cn("p:4 flex", props.className);
+```sh
+bun add teacss
 ```
 
 ```ts
+import { cn } from "teacss";
 import { pluginTeacss } from "teacss/vite";
+
+cn("p:4 flex", props.className);
 
 export default {
   plugins: [pluginTeacss()],
 };
 ```
 
-Configuration is resolved from the CSS entry (`index.css` or `src/index.css`)
-using `@preset`, `@source`, `@custom`, and `@teacss`.
+Configuration is resolved from `index.css` or `src/index.css` with `@preset`,
+`@source`, `@custom`, and `@teacss`.
+
+## Status
+
+Pre-1.0. Prefer this package for app-level installs.

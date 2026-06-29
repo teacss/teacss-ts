@@ -1,20 +1,23 @@
 # @teacss/cli
 
-Command-line interface for scanning sources and generating TeaCSS output.
+**Command-line tools for TeaCSS.**
+
+The CLI scans source files, generates CSS, watches for changes, and can sort
+class strings into stylesheet order.
+
+## Usage
 
 ```sh
 bun add -d @teacss/cli
 ```
 
-## Generate CSS
-
 ```sh
 teacss "src/**/*.{ts,tsx,html}" -o tea.css
-teacss "src/**/*.{ts,tsx,html}" --stdout
 teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+teacss sort "src/**/*.{ts,tsx,html}" --write
 ```
 
-Configuration is resolved from the CSS entry:
+Configuration is resolved from `index.css` or `src/index.css`:
 
 ```css
 @preset "@teacss/preset-standard";
@@ -22,33 +25,6 @@ Configuration is resolved from the CSS entry:
 @teacss;
 ```
 
-Use `--config <file>` to point at a specific entry or `--preset standard` for a
-zero-entry standard preset build.
+## Status
 
-## Sort Classes
-
-```sh
-teacss sort "src/**/*.{ts,tsx,html}"
-teacss sort "src/**/*.{ts,tsx,html}" --write
-```
-
-The sort command rewrites plain `class` and `className` string literals into
-stylesheet order. Without `--write`, it runs in check mode and exits non-zero if
-files would change.
-
-## Options
-
-| Option | Purpose |
-| --- | --- |
-| `-o, --out-file <file>` | Output file. |
-| `--stdout` | Print CSS to stdout. |
-| `-c, --config [file]` | Use a specific CSS entry. |
-| `-w, --watch` | Rebuild on file changes. |
-| `--rewrite` | Write transformed source files. |
-| `--preflights` | Enable preflights. |
-| `-m, --minify` | Minify output. |
-| `--split-css [mode]` | Include matched CSS files as `true`, `false`, `single`, or `multi`. |
-| `--preset [name]` | Load a built-in preset when no entry is present. |
-
-Matched `.css` files also support `@apply`, `@screen`, `theme(...)`, and
-`icon(...)` transforms.
+Pre-1.0. Run `teacss --help` for the full option list.

@@ -1,7 +1,9 @@
 # @teacss/astro
 
-Astro integration for TeaCSS. It registers the Vite plugin and injects the
-virtual TeaCSS stylesheet into Astro pages.
+**Astro integration for TeaCSS.**
+
+The integration registers the TeaCSS Vite plugin and injects the generated
+stylesheet into Astro pages.
 
 ## Usage
 
@@ -14,5 +16,8 @@ export default defineConfig({
 });
 ```
 
-Use `injectEntry: false` if you want to import `virtual:teacss.css` yourself.
-Use `injectExtra` for additional per-page imports.
+Use `injectEntry: false` when you want to import `virtual:teacss.css` yourself.
+
+## Status
+
+Pre-1.0. Use the all-in-one `teacss/astro` subpath for most apps.

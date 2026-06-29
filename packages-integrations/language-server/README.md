@@ -1,36 +1,21 @@
 # @teacss/language-server
 
-LSP server for TeaCSS editor features. It wraps `@teacss/language-service` and
-speaks over stdio.
+**LSP server for TeaCSS editor features.**
+
+The server wraps `@teacss/language-service` and speaks over stdio.
+
+## Usage
 
 ```sh
 teacss-language-server --stdio
 ```
 
-## Features
+It provides completion, hover previews, color support, references, diagnostics,
+and token-level semantic highlighting.
 
-- Completion for TeaCSS utilities.
-- Hover previews with generated CSS.
-- Color swatches and color presentations.
-- References and matched-token annotations.
-- Semantic tokens for token-level syntax highlighting.
-- Config reload and matched-count custom requests.
+Settings live under the `teacss` namespace, including `teacss.syntaxHighlight`,
+`teacss.colorPreview`, and `teacss.autocomplete.maxItems`.
 
-Semantic tokens are preset-aware. Values, breakpoints, pseudo-classes, selectors,
-and color utilities are classified from the resolved TeaCSS config rather than a
-hard-coded list.
+## Status
 
-## Settings
-
-Settings are read from the `teacss` namespace. Common keys:
-
-- `teacss.syntaxHighlight`
-- `teacss.colorPreview`
-- `teacss.remToPxPreview`
-- `teacss.strictAnnotationMatch`
-- `teacss.autocomplete.matchType`
-- `teacss.autocomplete.strict`
-- `teacss.autocomplete.maxItems`
-
-Custom requests use the `teacss/*` namespace, including `teacss/reloadConfig`,
-`teacss/getMatchedCount`, and `teacss/getMatchedPositions`.
+Pre-1.0. Used by the TeaCSS VS Code extension.

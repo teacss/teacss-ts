@@ -1,7 +1,11 @@
 # @teacss/autocomplete
 
-Suggestion engine for TeaCSS editor integrations. Given a generator, it returns
-utility completions for partial tokens or positions inside a source file.
+**Completion suggestions for TeaCSS tooling.**
+
+Given a configured generator, this package returns utility completions for
+partial tokens or positions inside a source file.
+
+## Usage
 
 ```ts
 import { createAutocomplete } from "@teacss/autocomplete";
@@ -13,3 +17,7 @@ await autocomplete.suggestInFile(code, offset);
 ```
 
 Used by `@teacss/language-service`.
+
+## Status
+
+Pre-1.0. Completion output follows the resolved TeaCSS config.

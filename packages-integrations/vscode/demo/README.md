@@ -1,27 +1,17 @@
 # TeaCSS VS Code Demo
 
-Fixture workspace for testing the TeaCSS VS Code extension in an Extension
-Development Host.
+**Fixture workspace for the TeaCSS VS Code extension.**
 
-Open this folder with the extension development path:
+Open this folder in an Extension Development Host:
 
 ```sh
 code --extensionDevelopmentPath=.. .
 ```
 
-## Files
+The fixture covers TSX, HTML, Vue, CSS custom variables, semantic highlighting,
+hover behavior, color previews, completion, references, reload, and server
+restart commands.
 
-- `ColorCases.tsx`: TSX, `className`, and `cn(...)` highlighting cases.
-- `index.html`: plain HTML class attributes.
-- `color-cases.css`: `@custom` variables and CSS directive behavior.
-- `Component.tsx` and `App.vue`: smaller TSX and Vue smoke checks.
+## Status
 
-## Checks
-
-- TeaCSS utilities are highlighted by token part.
-- Host-language identifiers such as `cn`, `expanded`, and `&&` keep theme colors.
-- CSS files do not show TeaCSS hover cards.
-- Color swatches appear when `teacss.colorPreview` is enabled.
-- Completion works inside class attributes.
-- References work for repeated utilities.
-- `TeaCSS: Reload` and `TeaCSS: Restart Language Server` run without errors.
+Keep this workspace small and focused on editor smoke cases.
