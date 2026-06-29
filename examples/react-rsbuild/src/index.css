@@ -1,5 +1,3 @@
-@import "./app.css";
-
 @preset "teacss/preset-standard";
 @source "./**/*.{ts,tsx}";
 @custom {
