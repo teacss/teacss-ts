@@ -43,13 +43,10 @@ const BORDER_STYLE_PROP = defineProperty("--T-border-style");
  * color `/NN` form instead).
  */
 
-// Border directions (longer logical pairs first so the regex alternation prefers them).
-// Inline axis uses single-letter `s`/`e` only (de-dup — no three-letter `is`/`ie`);
-// block axis keeps `bs`/`be` (no single-letter form).
-const BORDER_DIRS = ["bs", "be", "x", "y", "r", "l", "t", "b", "s", "e"] as const;
+const BORDER_DIRS = ["bs", "be", "is", "ie", "x", "y", "r", "l", "t", "b"] as const;
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
-const cornerPattern = "(?:bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|ss|se|es|ee|x|y|r|l|t|b|s|e)?";
+const cornerPattern = "(?:bs-is|bs-ie|be-is|be-ie|bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|x|y|r|l|t|b)?";
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
 function borderWidthStyleVar(dir: string, value: string | number): CSSEntries {
@@ -125,7 +122,7 @@ export const borders: Rule<Theme>[] = [
       const width = resolveThemeVariable(theme, "spacing", s) ?? h.bracket.cssvar.global.px(s);
       return width == null ? undefined : [Object.fromEntries(borderWidthStyleVar(d, width)), BORDER_STYLE_PROP];
     }) as never,
-    { autocomplete: ["border-width:<num>", "border-(x|y|t|r|b|l)-width:<num>"] },
+    { autocomplete: ["border-width:<num>", "border-(x|y|t|r|b|l|is|ie|bs|be)-width:<num>"] },
   ],
   // `border-style:`/`border-t-style:` etc — enum keyword / arbitrary / $var / global → set the shared
   // --T-border-style var AND the concrete style. The var is the default for every width-only side.
@@ -135,9 +132,9 @@ export const borders: Rule<Theme>[] = [
       const val = (constants.borderStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar.global(s);
       return val == null ? undefined : [Object.fromEntries(borderStyleVarSet(d, val)), BORDER_STYLE_PROP];
     }) as never,
-    { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|t|r|b|l)-style:(solid|dashed|dotted|double)"] },
+    { autocomplete: ["border-style:(solid|dashed|dotted|double)", "border-(x|y|t|r|b|l|is|ie|bs|be)-style:(solid|dashed|dotted|double)"] },
   ],
-  [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|t|r|b|l)-color:$colors"] }],
+  [new RegExp(`^border(?:-(${dirPattern}))?-color:(.+)$`), (([, d = "", v]: string[], ctx: RuleContext<Theme>) => colorHandlerForDirs(d, v, ctx)) as never, { autocomplete: ["border-color:$colors", "border-(x|y|t|r|b|l|is|ie|bs|be)-color:$colors"] }],
   // `border:` / `border-<dir>:` raw shorthand escape — only `[…]` / `$var` / globals resolve (single values
   // no longer dispatch; use `border-width:` / `border-style:` / `border-color:`).
   [
@@ -154,7 +151,7 @@ export const borders: Rule<Theme>[] = [
       const out = h.bracket.cssvar.global(v);
       return out == null ? undefined : Object.fromEntries(directionMap[d].map((i) => [`border${i}`, out]));
     }) as never,
-    { autocomplete: "border-(x|y|t|r|b|l):[]" },
+    { autocomplete: "border-(x|y|t|r|b|l|is|ie|bs|be):[]" },
   ],
 
   // ── radius (rounded) — no `rd` abbrev ───────────────────────────────────────
@@ -164,7 +161,7 @@ export const borders: Rule<Theme>[] = [
       const v = resolveThemeVariable(theme, "radius", "DEFAULT") ?? "0.25rem";
       return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
     }) as never,
-    { autocomplete: ["rounded", "rounded-(t|r|b|l|tl|tr|bl|br)"] },
+    { autocomplete: ["rounded", "rounded-(t|r|b|l|tl|tr|bl|br|bs|be|is|ie|bs-is|bs-ie|be-is|be-ie)"] },
   ],
   [
     new RegExp(`^rounded(?:-(${cornerPattern}))?:(.+)$`),

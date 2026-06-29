@@ -28,7 +28,7 @@ const colorValues = [...palette, "transparent", "current", "black", "white"];
 
 // 1x…9x. DEFAULT is a theme-internal passthrough key, not a user-facing value.
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
-const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "ps", "pe", "pbs", "pbe"];
+const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "pis", "pie", "pbs", "pbe"];
 const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
@@ -265,11 +265,15 @@ export const categories: Record<string, VocabGroup[]> = {
   ],
 
   borders: [
-    { property: "border-width", prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width"], values: c.borderWidthValues },
-    { property: "border-width", bare: true, prefixes: [], values: ["border", "border-x", "border-y", "border-t", "border-r", "border-b", "border-l", "border-s", "border-e", "border-bs", "border-be"] },
-    { property: "border-color", prefixes: ["border-color", "border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color"], values: colorValues },
-    { property: "border-style", prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style"], values: c.borderStyleValues },
-    { property: "border-radius", prefixes: ["border-radius", "rounded", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br"], values: c.borderRadiusValues },
+    { property: "border-width", prefixes: ["border-width", "border-t-width", "border-r-width", "border-b-width", "border-l-width", "border-x-width", "border-y-width", "border-is-width", "border-ie-width", "border-bs-width", "border-be-width"], values: c.borderWidthValues },
+    { property: "border-width", bare: true, prefixes: [], values: ["border", "border-x", "border-y", "border-t", "border-r", "border-b", "border-l", "border-is", "border-ie", "border-bs", "border-be"] },
+    { property: "border-color", prefixes: ["border-color", "border-t-color", "border-r-color", "border-b-color", "border-l-color", "border-x-color", "border-y-color", "border-is-color", "border-ie-color", "border-bs-color", "border-be-color"], values: colorValues },
+    { property: "border-style", prefixes: ["border-style", "border-t-style", "border-r-style", "border-b-style", "border-l-style", "border-x-style", "border-y-style", "border-is-style", "border-ie-style", "border-bs-style", "border-be-style"], values: c.borderStyleValues },
+    {
+      property: "border-radius",
+      prefixes: ["border-radius", "rounded", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br", "rounded-bs", "rounded-be", "rounded-is", "rounded-ie", "rounded-bs-is", "rounded-bs-ie", "rounded-be-is", "rounded-be-ie"],
+      values: c.borderRadiusValues,
+    },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
     { property: "outline-width", bare: true, prefixes: [], values: ["outline"] },
     { property: "outline-style", prefixes: ["outline-style"], values: c.outlineStyleValues },
@@ -479,8 +483,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "view-timeline", prefixes: ["view-timeline"], values: ["none", "--reveal", "[--reveal_block]", "[--reveal_inline]"] },
     { property: "view-timeline-inset", prefixes: ["view-timeline-inset"], values: ["auto", "0", "[10%]", "[auto_20%]"] },
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
-    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml", "scroll-ms", "scroll-me", "scroll-mbs", "scroll-mbe"], values: spacingValues },
-    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl", "scroll-ps", "scroll-pe", "scroll-pbs", "scroll-pbe"], values: spacingValues },
+    { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml", "scroll-mis", "scroll-mie", "scroll-mbs", "scroll-mbe"], values: spacingValues },
+    { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl", "scroll-pis", "scroll-pie", "scroll-pbs", "scroll-pbe"], values: spacingValues },
   ],
 
   svg: [

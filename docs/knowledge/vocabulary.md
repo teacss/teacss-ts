@@ -62,7 +62,7 @@
 | `p:4` | `padding: calc(var(--spacing) * 4)` | 裸数值走 spacing scale;`p:0` → `0` |
 | `px:4` / `py:4` | `padding-inline: …` / `padding-block: …` | 轴向后缀(x→inline,y→block 简写属性) |
 | `pt:1` / `pr` / `pb` / `pl` | `padding-top` 等 | 物理方向 |
-| `ps:4` / `pe:4` / `pbs:2` / `pbe:2` | `padding-inline-start` / `-inline-end` / `-block-start` / `-block-end` | 逻辑方向后缀:inline 用单字母 `s`/`e`,block 用 `bs`/`be`(无三字母 `is`/`ie`) |
+| `pis:4` / `pie:4` / `pbs:2` / `pbe:2` | `padding-inline-start` / `-inline-end` / `-block-start` / `-block-end` | 逻辑方向后缀:inline 用 `is`/`ie`,block 用 `bs`/`be` |
 | `p:1x` | `padding: var(--spacing-1x)` | 命名 scale key |
 | `p:1/2` | `padding: calc(var(--spacing) * 0.5)` | 分数化为倍数 |
 | `p:[10px]` / `p:$x` | `padding: 10px` / `var(--x)` | 任意值 / css-var |
@@ -71,7 +71,7 @@
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `m:4` / `mx:4` / `mt:1` … | `margin*: …` | 方向后缀全集同 `p`(无后缀、`x`/`y`、`t`/`r`/`b`/`l`、`s`/`e`、`bs`/`be`) |
+| `m:4` / `mx:4` / `mt:1` … | `margin*: …` | 方向后缀全集同 `p`(无后缀、`x`/`y`、`t`/`r`/`b`/`l`、`is`/`ie`、`bs`/`be`) |
 | `m:auto` / `mx:auto` | `margin: auto` / `margin-inline: auto` | `margin` 额外支持 `auto`(`padding` 不支持) |
 | `m:-4` | `margin: calc(var(--spacing) * -4)` | 负值写在值侧(无 `-m:4` 属性侧写法) |
 | `m:-1x` | `margin: calc(var(--spacing-1x) * -1)` | 负命名 scale key 取反 |
@@ -2148,7 +2148,7 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `scroll-m:4` | `scroll-margin: calc(var(--spacing) * 4)` | 数值走 spacing scale |
-| `scroll-mt:2` / `scroll-mr` / `scroll-mb` / `scroll-ml` | `scroll-margin-top: …` 等 | 物理方向(另有 `s`/`e`/`bs`/`be` 逻辑方向) |
+| `scroll-mt:2` / `scroll-mr` / `scroll-mb` / `scroll-ml` | `scroll-margin-top: …` 等 | 物理方向(另有 `is`/`ie`/`bs`/`be` 逻辑方向) |
 | `scroll-mx:4` / `scroll-my:4` | `scroll-margin-inline` / `scroll-margin-block` | 轴方向 |
 | `scroll-m:-4` | `scroll-margin: calc(var(--spacing) * -4)` | 负值写在值里 |
 | `scroll-m:[10px]` / `$x` | `scroll-margin: 10px` / `var(--x)` | 任意值/变量 |
@@ -2160,7 +2160,7 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `scroll-p:4` | `scroll-padding: calc(var(--spacing) * 4)` | 数值走 spacing scale |
-| `scroll-pt:2` / `scroll-pr` / `scroll-pb` / `scroll-pl` | `scroll-padding-top: …` 等 | 物理方向(另有逻辑方向 `s`/`e`/`bs`/`be`) |
+| `scroll-pt:2` / `scroll-pr` / `scroll-pb` / `scroll-pl` | `scroll-padding-top: …` 等 | 物理方向(另有逻辑方向 `is`/`ie`/`bs`/`be`) |
 | `scroll-px:4` / `scroll-py:4` | `scroll-padding-inline` / `scroll-padding-block` | 轴方向 |
 | `scroll-p:[10px]` / `$x` | `scroll-padding: 10px` / `var(--x)` | 任意值/变量 |
 

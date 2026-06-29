@@ -9,6 +9,6 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Padding: Story = { name: "padding", render: propRender("spacing", "padding", PaddingDemo) };
+export const Padding: Story = { name: "padding", render: () => <PaddingDemo /> };
 export const Margin: Story = { name: "margin", render: propRender("spacing", "margin", MarginDemo) };
 export const Space: Story = { name: "space", render: propRender("spacing", "space", SpaceDemo) };

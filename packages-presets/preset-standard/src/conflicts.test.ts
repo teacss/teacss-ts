@@ -4,10 +4,10 @@ import { conflicts } from "./conflicts";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
-const directions = "(?:x|y|t|r|b|l|s|e|bs|be)?";
+const directions = "(?:x|y|t|r|b|l|is|ie|bs|be)?";
 
 function overlapProbe(prefix: string): string {
-  if (/^(p|m)(?:x|y|t|r|b|l|s|e|bs|be)?$/.test(prefix)) return `${prefix}:1`;
+  if (new RegExp(`^(p|m)${directions}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
   if (/^(?:min-|max-)?(?:square|w|h|inline-size|block-size)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:inset|inset-x|inset-y|top|right|bottom|left|start|end)$/.test(prefix)) return `${prefix}:1`;
@@ -124,10 +124,10 @@ function overlapProbe(prefix: string): string {
   if (exact[prefix]) return exact[prefix];
 
   if (/^rounded(?:-|$)/.test(prefix)) return `${prefix}:1x`;
-  if (/^border(?:-(?:x|y|t|r|b|l|s|e|bs|be))?$/.test(prefix)) return `${prefix}:[1px_solid_red]`;
-  if (/^border(?:-(?:x|y|t|r|b|l|s|e|bs|be))?-width$/.test(prefix)) return `${prefix}:1`;
-  if (/^border(?:-(?:x|y|t|r|b|l|s|e|bs|be))?-style$/.test(prefix)) return `${prefix}:solid`;
-  if (/^border(?:-(?:x|y|t|r|b|l|s|e|bs|be))?-color$/.test(prefix)) return `${prefix}:red-800`;
+  if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?$/.test(prefix)) return `${prefix}:[1px_solid_red]`;
+  if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-width$/.test(prefix)) return `${prefix}:1`;
+  if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-style$/.test(prefix)) return `${prefix}:solid`;
+  if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-color$/.test(prefix)) return `${prefix}:red-800`;
   if (/^(?:filter-)?blur$|^backdrop-blur$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:filter-)?(?:brightness|contrast|saturate)$|^backdrop-(?:brightness|contrast|saturate)$/.test(prefix)) return `${prefix}:50`;
   if (/^(?:filter-)?hue-rotate$|^backdrop-hue-rotate$/.test(prefix)) return `${prefix}:90`;
@@ -167,6 +167,30 @@ describe("standard conflict table", () => {
     expect(conflicts.keywords["text-truncate"]).toContain("text-overflow");
     expect(conflicts.overlaps.p).toContain("padding-left");
     expect(conflicts.overlaps.px).toEqual(["padding-left", "padding-right"]);
+    expect(conflicts.overlaps.pis).toEqual(["padding-left"]);
+    expect(conflicts.overlaps.pie).toEqual(["padding-right"]);
+    expect(conflicts.overlaps.pbs).toEqual(["padding-top"]);
+    expect(conflicts.overlaps.pbe).toEqual(["padding-bottom"]);
+    expect(conflicts.overlaps.mis).toEqual(["margin-left"]);
+    expect(conflicts.overlaps.mie).toEqual(["margin-right"]);
+    expect(conflicts.overlaps.mbs).toEqual(["margin-top"]);
+    expect(conflicts.overlaps.mbe).toEqual(["margin-bottom"]);
+    expect(conflicts.overlaps["scroll-mis"]).toEqual(["scroll-margin-left"]);
+    expect(conflicts.overlaps["scroll-mie"]).toEqual(["scroll-margin-right"]);
+    expect(conflicts.overlaps["scroll-pis"]).toEqual(["scroll-padding-left"]);
+    expect(conflicts.overlaps["scroll-pie"]).toEqual(["scroll-padding-right"]);
+    expect(conflicts.overlaps["border-is"]).toContain("border-width-left");
+    expect(conflicts.overlaps["border-ie"]).toContain("border-width-right");
+    expect(conflicts.overlaps.ps).toBeUndefined();
+    expect(conflicts.overlaps.pe).toBeUndefined();
+    expect(conflicts.overlaps.ms).toBeUndefined();
+    expect(conflicts.overlaps.me).toBeUndefined();
+    expect(conflicts.overlaps["scroll-ms"]).toBeUndefined();
+    expect(conflicts.overlaps["scroll-me"]).toBeUndefined();
+    expect(conflicts.overlaps["scroll-ps"]).toBeUndefined();
+    expect(conflicts.overlaps["scroll-pe"]).toBeUndefined();
+    expect(conflicts.overlaps["border-s"]).toBeUndefined();
+    expect(conflicts.overlaps["border-e"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
   });
 

@@ -3,22 +3,20 @@ export const directionMap: Record<string, string[]> = {
   r: ["-right"],
   t: ["-top"],
   b: ["-bottom"],
-  s: ["-inline-start"],
-  e: ["-inline-end"],
+  is: ["-inline-start"],
+  ie: ["-inline-end"],
   x: ["-inline"],
   y: ["-block"],
   "": [""],
   bs: ["-block-start"],
   be: ["-block-end"],
-  // No three-letter `is`/`ie`: the inline axis uses single-letter `s`/`e`
-  // (de-dup — `mis`≡`ms`). Block axis keeps `bs`/`be` (no single-letter form).
   block: ["-block-start", "-block-end"],
   inline: ["-inline-start", "-inline-end"],
 };
 
 export type PhysicalSide = "top" | "right" | "bottom" | "left";
 
-export const physicalDirectionKeys = ["", "x", "y", "t", "r", "b", "l", "s", "e", "bs", "be"] as const;
+export const physicalDirectionKeys = ["", "x", "y", "t", "r", "b", "l", "is", "ie", "bs", "be"] as const;
 export type PhysicalDirectionKey = (typeof physicalDirectionKeys)[number];
 
 export const physicalDirectionMap: Record<PhysicalDirectionKey, readonly PhysicalSide[]> = {
@@ -29,8 +27,8 @@ export const physicalDirectionMap: Record<PhysicalDirectionKey, readonly Physica
   r: ["right"],
   b: ["bottom"],
   l: ["left"],
-  s: ["left"],
-  e: ["right"],
+  is: ["left"],
+  ie: ["right"],
   bs: ["top"],
   be: ["bottom"],
 };
@@ -93,25 +91,15 @@ export const cornerMap: Record<string, string[]> = {
   "": [""],
   bs: ["-start-start", "-start-end"],
   be: ["-end-start", "-end-end"],
-  s: ["-end-start", "-start-start"],
   is: ["-end-start", "-start-start"],
-  e: ["-start-end", "-end-end"],
   ie: ["-start-end", "-end-end"],
-  ss: ["-start-start"],
   "bs-is": ["-start-start"],
-  "is-bs": ["-start-start"],
-  se: ["-start-end"],
   "bs-ie": ["-start-end"],
-  "ie-bs": ["-start-end"],
-  es: ["-end-start"],
   "be-is": ["-end-start"],
-  "is-be": ["-end-start"],
-  ee: ["-end-end"],
   "be-ie": ["-end-end"],
-  "ie-be": ["-end-end"],
 };
 
-export const radiusConflictKeys = ["", "x", "y", "t", "r", "b", "l", "tl", "lt", "tr", "rt", "br", "rb", "bl", "lb", "bs", "be", "s", "is", "e", "ie", "ss", "se", "es", "ee"] as const;
+export const radiusConflictKeys = ["", "x", "y", "t", "r", "b", "l", "tl", "lt", "tr", "rt", "br", "rb", "bl", "lb", "bs", "be", "is", "ie", "bs-is", "bs-ie", "be-is", "be-ie"] as const;
 
 const radiusConflictOrder = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
 

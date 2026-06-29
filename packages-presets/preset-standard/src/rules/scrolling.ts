@@ -20,7 +20,7 @@ import type { Theme } from "../types";
  * `scrollbar-color`, reusing the shared color grammar — they stack).
  */
 
-const directionPattern = "(?:bs|be|x|y|r|l|t|b|s|e)?";
+const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b)?";
 
 // `scrollbar-color` is `<thumb> <track>`. `scrollbar-thumb:` / `scrollbar-track:` set one half each
 // through a component var; the unused half falls back to `transparent`, so the two compose when used
@@ -63,8 +63,8 @@ export const scrolling: Rule<Theme>[] = [
   // No `scrollbar:` overload (v00.01): set width via `scrollbar-width:`, thumb/track color via `scrollbar-color:` or the `scrollbar-thumb:`/`scrollbar-track:` halves.
 
   // scroll-margin / scroll-padding: spacing-scale, direction-suffixed, mirroring p/m.
-  [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "scroll-m:<num>"] }],
-  [new RegExp(`^scroll-p(${directionPattern}):(.+)$`), directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p(x|y|t|r|b|l|s|e|bs|be):<multiplier>", "scroll-p:<num>"] }],
+  [new RegExp(`^scroll-m(${directionPattern}):(.+)$`), directionSize("scroll-margin"), { autocomplete: ["scroll-m:<multiplier>", "scroll-m(x|y|t|r|b|l|is|ie|bs|be):<multiplier>", "scroll-m:<num>"] }],
+  [new RegExp(`^scroll-p(${directionPattern}):(.+)$`), directionSize("scroll-padding"), { autocomplete: ["scroll-p:<multiplier>", "scroll-p(x|y|t|r|b|l|is|ie|bs|be):<multiplier>", "scroll-p:<num>"] }],
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first; globals come from the enums).
   [/^scroll-behavior:(.+)$/, ([, v]) => ({ "scroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "scroll-behavior:[]" }],

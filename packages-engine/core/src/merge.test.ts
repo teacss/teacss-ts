@@ -10,7 +10,7 @@ const conflicts = {
     py: ["pad-t", "pad-b"],
     pt: ["pad-t"],
     pl: ["pad-l"],
-    ps: ["pad-l"],
+    pis: ["pad-l"],
     overflow: ["overflow-x", "overflow-y"],
     "overflow-x": ["overflow-x"],
     "text-overflow": ["text-overflow"],
@@ -82,7 +82,7 @@ describe("overlap §5.4 — precise", () => {
   it("earlier broader survives a later narrower", () => expect(cn("p:8", "pt:4")).toBe("p:8 pt:4"));
   it("disjoint axes coexist", () => expect(cn("px:4", "py:8")).toBe("px:4 py:8"));
   it("padding and margin never cross", () => expect(cn("pl:4", "ml:8")).toBe("pl:4 ml:8"));
-  it("logical side normalizes to physical (ps ≈ pl)", () => expect(cn("pl:4", "ps:8")).toBe("ps:8"));
+  it("logical side normalizes to physical (pis ≈ pl)", () => expect(cn("pl:4", "pis:8")).toBe("pis:8"));
   it("inset family", () => {
     expect(cn("top:0", "inset:2")).toBe("inset:2");
     expect(cn("inset:2", "top:0")).toBe("inset:2 top:0");
