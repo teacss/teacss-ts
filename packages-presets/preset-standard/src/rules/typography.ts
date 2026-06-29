@@ -3,16 +3,6 @@ import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
 import type { Theme } from "../types";
 
-/**
- * Typography text-flow utilities, in TeaCSS colon syntax: line-height, line-clamp,
- * letter/word spacing, word-break, white-space, vertical-align, writing-mode,
- * direction, hyphens, tab-size, overflow-wrap. Consumes the typography theme scales
- * (`line-height`, `letter-spacing`, `word-spacing`) emitted as CSS variables by the
- * theme preflight (#15).
- *
- * The `font:`/`font-*` rules live in `fonts.ts`; every `text-*` longhand and the
- * overloaded `text:` prefix live in `text.ts`; lists & counters in `counters.ts`.
- */
 export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.

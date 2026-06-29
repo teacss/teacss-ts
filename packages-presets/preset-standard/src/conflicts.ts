@@ -61,7 +61,7 @@ function roundedOverlaps(): Overlaps {
   return out;
 }
 
-function sizeFamily(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
+function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
   return {
     [`${prefix}square`]: [`${atomPrefix}width`, `${atomPrefix}height`],
     [`${prefix}w`]: [`${atomPrefix}width`],
@@ -116,9 +116,9 @@ const overlaps: Overlaps = {
   ...box("scroll-m", "scroll-margin"),
   ...box("scroll-p", "scroll-padding"),
 
-  ...sizeFamily("", ""),
-  ...sizeFamily("min-", "min-"),
-  ...sizeFamily("max-", "max-"),
+  ...size("", ""),
+  ...size("min-", "min-"),
+  ...size("max-", "max-"),
 
   ...physicalInsetEdgeMap,
 

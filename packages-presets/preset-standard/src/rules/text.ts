@@ -6,16 +6,6 @@ import type { Theme } from "../types";
 const textColor = colorHandler("color");
 const decorationColor = colorHandler("text-decoration-color");
 
-/**
- * Text utilities — every `text-*` longhand plus the overloaded `text:` prefix,
- * in TeaCSS colon syntax. Split out of `typography.ts` alongside `fonts.ts`.
- *
- * `text:` is overloaded: static enums (align / transform / wrap / overflow /
- * orientation) win first via rulesStaticMap; the dynamic `text:` color fallback
- * runs last. Each longhand also exposes its full `text-…:` prefix (which takes
- * globals / arbitrary), and the decoration family additionally provides the
- * `decoration:` / `decoration-{line,style,color,thickness}:` abbreviations.
- */
 export const text: Rule<Theme>[] = [
   // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).

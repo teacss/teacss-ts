@@ -4,14 +4,6 @@ import * as constants from "../constants";
 import { defineProperty, h, makeStaticRules, placementMap } from "../helpers";
 import type { Theme } from "../types";
 
-/**
- * Transform utilities. Uses the modern
- * individual transform properties (`translate` / `rotate` / `scale`) where
- * possible; `skew` goes through the `transform` property. Plus perspective,
- * perspective-origin, transform-origin, transform-box, transform-style,
- * backface-visibility.
- */
-
 /** Resolve a translate length: number → spacing scale, `full` → 100%, else raw. */
 function translateValue(b: string): string | number | undefined {
   if (b === "full") return "100%";

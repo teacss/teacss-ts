@@ -5,15 +5,6 @@ import * as constants from "../constants";
 import { colorHandler, h, isDefiniteColor, makeStaticRules, splitOpacity } from "../helpers";
 import type { Theme } from "../types";
 
-/**
- * SVG utilities: fill, stroke (paint), stroke-width, stroke-array (dasharray),
- * stroke-offset (dashoffset), stroke-cap (linecap), stroke-join (linejoin),
- * fill-opacity / stroke-opacity, fill-rule / clip-rule, paint-order, stroke-miterlimit.
- *
- * `fill:`/`stroke:` map 1:1 to their paint property (no value-dispatch overload, v00.01).
- * `fill:` is a raw passthrough; `stroke:` is paint-only (rejects a bare width — use `stroke-width:`).
- */
-
 // `stroke:` accepts only a paint: <color> / url() / `context-*` keyword / escape hatch (`[…]` / `$var` /
 // global). Anything else (a bare width like `stroke:2`, or an unknown ident) emits nothing.
 const SVG_PAINT_KEYWORDS = new Set(["context-fill", "context-stroke"]);

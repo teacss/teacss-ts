@@ -3,15 +3,6 @@ import * as constants from "../constants";
 import { h, makeStaticRules, resolveTimingFunction } from "../helpers";
 import type { Theme } from "../types";
 
-/**
- * Transition utilities: transition (shorthand keywords), transition-behavior,
- * duration, delay, timing-function.
- *
- * Duration/delay have no theme scale (time handler only). `timing` keeps a theme
- * scale of named easing curves; anything else (CSS keyword, bracket, cssvar) falls
- * through as-is. `transition:<kw>` maps to a property list.
- */
-
 // `transition:colors` etc → the property list it animates.
 const PROPERTY_MAP: Record<string, string> = {
   none: "none",
