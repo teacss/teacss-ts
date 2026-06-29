@@ -344,8 +344,9 @@ export class ContextManager {
   }
 
   private async hasConfigFiles(dir: string): Promise<boolean> {
-    // A TeaCSS config root = a dir with a CSS entry (index.css / src/index.css /
-    // a .css hosting @teacss), or a framework config (project-root marker).
+    // A TeaCSS config root = a dir with a CSS entry (package.json override /
+    // index.css / src/index.css / src/styles/index.css), or a
+    // framework config (project-root marker).
     if (findEntry(dir)) return true;
     try {
       const files = await readdir(dir);

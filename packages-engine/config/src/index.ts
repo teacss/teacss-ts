@@ -22,7 +22,7 @@ export interface LoadConfigResult<U> {
   sources: string[];
 }
 
-const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
+const ENTRY_CANDIDATES = ["index.css", "src/index.css", "src/styles/index.css"];
 
 function hasTeacssDirective(file: string): boolean {
   try {
@@ -43,7 +43,7 @@ function entryOverride(root: string): string | undefined {
   }
 }
 
-/** Find the CSS entry (the file hosting `@teacss`): override → index.css → src/index.css → first root `.css`. */
+/** Find the CSS entry: package.json override → index.css → src/index.css → src/styles/index.css. */
 export function findEntry(root: string): string | undefined {
   const override = entryOverride(root);
   if (override) {
@@ -53,16 +53,6 @@ export function findEntry(root: string): string | undefined {
   for (const rel of ENTRY_CANDIDATES) {
     const p = join(root, rel);
     if (fs.existsSync(p) && hasTeacssDirective(p)) return p;
-  }
-  try {
-    for (const f of fs.readdirSync(root)) {
-      if (f.endsWith(".css")) {
-        const p = join(root, f);
-        if (hasTeacssDirective(p)) return p;
-      }
-    }
-  } catch {
-    // Unreadable directory — fall through to "no entry".
   }
   return undefined;
 }

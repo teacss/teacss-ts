@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createRecoveryConfigLoader, loadConfig } from "./index";
+import { createRecoveryConfigLoader, findEntry, loadConfig } from "./index";
 
 const dirs: string[] = [];
 
@@ -42,6 +42,47 @@ it("discovers src/index.css too; no entry → empty config", async () => {
 
   const empty = tempDir();
   expect((await loadConfig(empty, empty)).sources).toEqual([]);
+});
+
+it("package.json entry overrides convention entries", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ teacss: { entry: "custom.css" } }));
+  writeFileSync(join(dir, "custom.css"), "@teacss;\n");
+  mkdirSync(join(dir, "src", "styles"), { recursive: true });
+  writeFileSync(join(dir, "src", "styles", "index.css"), "@teacss;\n");
+  writeFileSync(join(dir, "src", "index.css"), "@teacss;\n");
+  writeFileSync(join(dir, "index.css"), "@teacss;\n");
+
+  expect(findEntry(dir)).toBe(join(dir, "custom.css"));
+});
+
+it("discovers CSS entries in fixed convention order when no package override exists", () => {
+  const dir = tempDir();
+  mkdirSync(join(dir, "src", "styles"), { recursive: true });
+  writeFileSync(join(dir, "src", "styles", "index.css"), "@teacss;\n");
+  expect(findEntry(dir)).toBe(join(dir, "src", "styles", "index.css"));
+
+  writeFileSync(join(dir, "src", "index.css"), "@teacss;\n");
+  expect(findEntry(dir)).toBe(join(dir, "src", "index.css"));
+
+  writeFileSync(join(dir, "index.css"), "@teacss;\n");
+  expect(findEntry(dir)).toBe(join(dir, "index.css"));
+});
+
+it("uses package.json entry when no convention entry exists", async () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "package.json"), JSON.stringify({ teacss: { entry: "custom.css" } }));
+  writeFileSync(join(dir, "custom.css"), "@teacss;\n");
+
+  expect(findEntry(dir)).toBe(join(dir, "custom.css"));
+  expect((await loadConfig(dir, dir)).sources).toEqual([join(dir, "custom.css")]);
+});
+
+it("does not discover arbitrary root CSS files", () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "loose.css"), "@teacss;\n");
+
+  expect(findEntry(dir)).toBeUndefined();
 });
 
 it("recovery loader returns the last good config when resolution throws", async () => {
