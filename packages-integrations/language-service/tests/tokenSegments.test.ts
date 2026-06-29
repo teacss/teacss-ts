@@ -83,9 +83,9 @@ describe("getTokenSegments", () => {
   });
 
   it("splits a condition into the `@` marker (operator) and the condition body", () => {
-    // `bg:red-500@hover` → `@` shares the `operator` category with `:`, then `hover`
+    // `bg:red-500@hover` → `@` is the condition marker, then `hover`
     expect(getTokenSegments("bg:red-500@hover", 0, classify).slice(-2)).toEqual([
-      { start: 10, length: 1, type: "operator", modifiers: [] },
+      { start: 10, length: 1, type: "operator", modifiers: ["condition"] },
       { start: 11, length: 5, type: "keyword", modifiers: ["pseudoClass"] },
     ]);
   });
@@ -105,10 +105,10 @@ describe("getTokenSegments", () => {
     expect(seg).toEqual({ start: 11, length: 8, type: "type", modifiers: ["pseudoElement"] });
   });
 
-  it("splits a combinator condition into the symbol (amber) and the selector body", () => {
+  it("splits a combinator condition into the symbol marker and the selector body", () => {
     // `p:4@>li` → … `@`, `>` combinator marker, `li` selector body
     expect(getTokenSegments("p:4@>li", 0, classify).slice(-3)).toEqual([
-      { start: 3, length: 1, type: "operator", modifiers: [] },
+      { start: 3, length: 1, type: "operator", modifiers: ["condition"] },
       { start: 4, length: 1, type: "operator", modifiers: ["combinator"] },
       { start: 5, length: 2, type: "type", modifiers: ["selector"] },
     ]);
@@ -124,7 +124,7 @@ describe("getTokenSegments", () => {
   it("marks a leading negation `!` as an important marker (amber, like the `!` flag)", () => {
     // `p:4@!disabled` → `@`, `!` negation marker, `disabled` pseudo-class body
     expect(getTokenSegments("p:4@!disabled", 0, classify).slice(-3)).toEqual([
-      { start: 3, length: 1, type: "operator", modifiers: [] },
+      { start: 3, length: 1, type: "operator", modifiers: ["condition"] },
       { start: 4, length: 1, type: "operator", modifiers: ["important"] },
       { start: 5, length: 8, type: "keyword", modifiers: ["pseudoClass"] },
     ]);
@@ -143,7 +143,7 @@ describe("getTokenSegments", () => {
       { start: 4, length: 1, type: "operator", modifiers: ["group"] }, // ;
       { start: 5, length: 4, type: "class", modifiers: [] }, // flex
       { start: 9, length: 1, type: "operator", modifiers: ["group"] }, // }
-      { start: 10, length: 1, type: "operator", modifiers: [] }, // @
+      { start: 10, length: 1, type: "operator", modifiers: ["condition"] }, // @
       { start: 11, length: 5, type: "keyword", modifiers: ["pseudoClass"] }, // hover
     ]);
   });

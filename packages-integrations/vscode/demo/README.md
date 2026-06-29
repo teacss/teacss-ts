@@ -19,9 +19,10 @@ Open these files:
 | Category | Example | Expected |
 | --- | --- | --- |
 | property | `bg-color`, `text-color`, `p` | `#AFCEF6` soft blue |
-| value | `red-500`, `4`, `center`, `#3b82f6`, `calc(...)` | `#A6E22E` Monokai green |
-| bare utility (`class`) | `flex`, `grid`, `hidden` | `#B0D83E` soft green |
-| separator (`operator`) | `:`, `@` | `#F390B3` pink |
+| value | `red-500`, `4`, `center`, `#3b82f6`, `calc(...)` | `#D2A3FF` balanced orchid |
+| bare utility (`class`) | `flex`, `grid`, `hidden` | `#BFA3E6` soft orchid |
+| separator (`operator`) | `:` | `#F390B3` pink |
+| condition marker | `@` | `#F390B3` pink |
 | important / negation | `!` in `p:4!`, `@!disabled` | `#DFAE5E` gold |
 | variable sigil | `$` in `p:$space-4` | `#9A93B8` muted violet |
 | selector combinator symbol | `>`, `_`, `+`, `~`, `.` after `@` | `#BDBDC2` soft gray |

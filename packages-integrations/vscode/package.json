@@ -136,12 +136,13 @@
         "enabled": true,
         "rules": {
           "property.teacss": "#AFCEF6",
-          "class.teacss": "#B0D83E",
-          "keyword.teacss": "#A6E22E",
-          "number.teacss": "#A6E22E",
-          "enumMember.teacss": "#A6E22E",
-          "string.teacss": "#A6E22E",
+          "class.teacss": "#BFA3E6",
+          "keyword.teacss": "#D2A3FF",
+          "number.teacss": "#D2A3FF",
+          "enumMember.teacss": "#D2A3FF",
+          "string.teacss": "#D2A3FF",
           "operator.teacss": "#F390B3",
+          "operator.condition.teacss": "#F390B3",
           "operator.important.teacss": "#DFAE5E",
           "operator.variable.teacss": "#9A93B8",
           "operator.combinator.teacss": "#BDBDC2",
@@ -162,6 +163,7 @@
             "enumMember.teacss": "#835bce",
             "string.teacss": "#835bce",
             "operator.teacss": "#de135a",
+            "operator.condition.teacss": "#de135a",
             "operator.important.teacss": "#96671a",
             "operator.variable.teacss": "#746a9d",
             "operator.combinator.teacss": "#71717b",
@@ -177,10 +179,6 @@
       }
     },
     "semanticTokenModifiers": [
-      {
-        "id": "teacss",
-        "description": "Marks a token produced by TeaCSS."
-      },
       {
         "id": "important",
         "description": "The `!` flag — important (`red-500!`) or condition negation (`@!disabled`)."
@@ -207,7 +205,7 @@
       },
       {
         "id": "combinator",
-        "description": "A selector / combinator symbol (`. # > _ + ~`), colored like the `@` marker."
+        "description": "A selector / combinator symbol (`. # > _ + ~`)."
       },
       {
         "id": "bracket",
@@ -216,6 +214,14 @@
       {
         "id": "group",
         "description": "A variant-group delimiter (`{ } ;`)."
+      },
+      {
+        "id": "condition",
+        "description": "The `@` marker that introduces a condition suffix (e.g. @hover)."
+      },
+      {
+        "id": "teacss",
+        "description": "Marks a token produced by TeaCSS."
       }
     ],
     "semanticTokenScopes": [
@@ -247,6 +253,9 @@
             "string.quoted.html"
           ],
           "operator.teacss": [
+            "keyword.operator.css"
+          ],
+          "operator.condition.teacss": [
             "keyword.operator.css"
           ],
           "operator.important.teacss": [

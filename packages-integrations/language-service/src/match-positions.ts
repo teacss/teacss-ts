@@ -2,7 +2,7 @@ import type { ExtractorContext, HighlightAnnotation, TeacssGenerator } from "@te
 import { escapeRegExp, isAttributifySelector, splitWithVariantGroupRE } from "@teacss/core";
 import MagicString from "magic-string";
 
-export const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{1,64}?['"]\]\]?[\w:-]{0,64}/g;
+export const quotedArbitraryValuesRE = /(?:[\w&:[\]-]|\[\S{1,64}=\S{1,64}\]){1,64}\[\\?['"]?\S{0,64}?['"]\]\]?[\w:@-]{0,64}/g;
 
 export const arbitraryPropertyRE = /\[(\\\W|[\w-]){1,64}:[^\s:]{0,64}?("\S{1,64}?"|'\S{1,64}?'|`\S{1,64}?`|[^\s:]{1,64}?)[^\s:]{0,64}?\)?\]/g;
 
@@ -147,8 +147,7 @@ function getMatchedVariantGroup(code: string, open: number, plain: ReadonlySet<s
   if (!declarations.length) return null;
 
   const { suffix, end } = readGroupSuffix(code, close + 1);
-  const expanded = declarations.map((decl) => `${decl}${suffix}`);
-  if (!expanded.every((token) => plain.has(token))) return null;
+  if (!declarations.every((decl) => plain.has(decl) || plain.has(`${decl}${suffix}`))) return null;
 
   return [open, end, code.slice(open, end)] as const;
 }
@@ -264,6 +263,10 @@ export function getMatchedPositions(code: string, matched: string[], extraAnnota
     const group = getMatchedVariantGroup(code, i, plain);
     if (!group) continue;
     const [start, end] = group;
+    for (let index = result.length - 1; index >= 0; index--) {
+      const [s, e] = result[index];
+      if (s >= start && e <= end) result.splice(index, 1);
+    }
     if (!result.some(([s, e]) => s === start && e === end)) result.push(group);
   }
 

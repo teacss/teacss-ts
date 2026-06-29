@@ -4,7 +4,7 @@ import type { LanguageClient } from "vscode-languageclient/node";
 const DOCUMENT_LANGUAGES = new Set(["html", "vue", "svelte", "astro", "javascript", "javascriptreact", "typescript", "typescriptreact", "jsx", "tsx", "php", "css", "postcss", "scss", "sass", "less", "markdown", "mdx"]);
 
 const TOKEN_TYPES = ["property", "class", "keyword", "number", "enumMember", "string", "operator", "type"] as const;
-const TOKEN_MODIFIERS = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group", "teacss"] as const;
+const TOKEN_MODIFIERS = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group", "condition", "teacss"] as const;
 
 type TokenType = (typeof TOKEN_TYPES)[number];
 type PaletteKey =
@@ -15,6 +15,7 @@ type PaletteKey =
   | "enumMember.teacss"
   | "string.teacss"
   | "operator.teacss"
+  | "operator.condition.teacss"
   | "operator.important.teacss"
   | "operator.variable.teacss"
   | "operator.combinator.teacss"
@@ -51,16 +52,18 @@ const variableBit = 1 << TOKEN_MODIFIERS.indexOf("variable");
 const combinatorBit = 1 << TOKEN_MODIFIERS.indexOf("combinator");
 const bracketBit = 1 << TOKEN_MODIFIERS.indexOf("bracket");
 const groupBit = 1 << TOKEN_MODIFIERS.indexOf("group");
+const conditionBit = 1 << TOKEN_MODIFIERS.indexOf("condition");
 const teacssBit = 1 << TOKEN_MODIFIERS.indexOf("teacss");
 
 const darkPalette: Palette = {
   "property.teacss": "#AFCEF6",
-  "class.teacss": "#B0D83E",
-  "keyword.teacss": "#A6E22E",
-  "number.teacss": "#A6E22E",
-  "enumMember.teacss": "#A6E22E",
-  "string.teacss": "#A6E22E",
+  "class.teacss": "#BFA3E6",
+  "keyword.teacss": "#D2A3FF",
+  "number.teacss": "#D2A3FF",
+  "enumMember.teacss": "#D2A3FF",
+  "string.teacss": "#D2A3FF",
   "operator.teacss": "#F390B3",
+  "operator.condition.teacss": "#F390B3",
   "operator.important.teacss": "#DFAE5E",
   "operator.variable.teacss": "#9A93B8",
   "operator.combinator.teacss": "#BDBDC2",
@@ -81,6 +84,7 @@ const lightPalette: Palette = {
   "enumMember.teacss": "#835bce",
   "string.teacss": "#835bce",
   "operator.teacss": "#de135a",
+  "operator.condition.teacss": "#de135a",
   "operator.important.teacss": "#96671a",
   "operator.variable.teacss": "#746a9d",
   "operator.combinator.teacss": "#71717b",
@@ -111,6 +115,7 @@ function paletteKey(type: TokenType | undefined, modifierMask: number): PaletteK
   if (type === "operator") {
     if (modifierMask & importantBit) return "operator.important.teacss";
     if (modifierMask & variableBit) return "operator.variable.teacss";
+    if (modifierMask & conditionBit) return "operator.condition.teacss";
     if (modifierMask & combinatorBit) return "operator.combinator.teacss";
     if (modifierMask & bracketBit) return "operator.bracket.teacss";
     if (modifierMask & groupBit) return "operator.group.teacss";
@@ -130,6 +135,10 @@ function paletteKey(type: TokenType | undefined, modifierMask: number): PaletteK
   }
 
   return `${type}.teacss` as PaletteKey;
+}
+
+export function __getPaletteKeyForTest(type: TokenType | undefined, modifierMask: number): PaletteKey | undefined {
+  return paletteKey(type, modifierMask);
 }
 
 function createDecorationTypes(palette: Palette): Map<PaletteKey, TextEditorDecorationType> {
@@ -271,6 +280,14 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
     for (const editor of window.visibleTextEditors) scheduleDocument(editor.document);
   };
 
+  const refreshVisibleEditors = (clearCache = false) => {
+    if (clearCache) {
+      documentTokens.clear();
+      inFlightDocumentTokens.clear();
+    }
+    updateVisibleEditors();
+  };
+
   const subscriptions: Disposable[] = [
     window.onDidChangeVisibleTextEditors(updateVisibleEditors),
     window.onDidChangeActiveColorTheme(() => {
@@ -292,7 +309,7 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
   ];
 
   updateVisibleEditors();
-  const initialRefresh = setTimeout(updateVisibleEditors, 1000);
+  const initialRefresh = setTimeout(() => refreshVisibleEditors(true), 2500);
 
   let disposed = false;
   const disposable = {

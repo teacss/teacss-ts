@@ -10,7 +10,7 @@ let serverModule = "";
 let decorationTypes = 0;
 let decorationApplications = 0;
 let semanticRequests = 0;
-let semanticResponse = { data: [] as number[] };
+let semanticResponses = [{ data: [] as number[] }];
 
 class Position {
   constructor(
@@ -70,18 +70,23 @@ mock.module("vscode-languageclient/node", () => ({
     async stop() {}
     async sendRequest() {
       semanticRequests += 1;
-      return semanticResponse;
+      return semanticResponses.shift() ?? { data: [] };
     }
   },
 }));
 
-it("activate registers commands, starts the client, points at the bundled server, and decorates TeaCSS tokens with one request per document", async () => {
+it("activate registers commands, starts the client, points at the bundled server, and refreshes startup token misses", async () => {
   const { activate } = await import("./extension");
   const subscriptions: Array<{ dispose(): void }> = [];
-  semanticResponse = { data: [0, 0, 3, 0, 1 << 9] };
+  semanticResponses = [
+    { data: [] },
+    {
+      data: [0, 0, 7, 0, 1 << 10, 0, 7, 1, 6, 1 << 10, 0, 1, 1, 6, (1 << 7) | (1 << 10), 0, 1, 2, 5, 1 << 10, 0, 2, 1, 6, (1 << 7) | (1 << 10), 0, 1, 1, 6, (1 << 9) | (1 << 10), 0, 1, 8, 7, (1 << 2) | (1 << 10)],
+    },
+  ];
   const document = {
-    languageId: "postcss",
-    uri: { scheme: "file", toString: () => "file:///demo/index.css" },
+    languageId: "typescriptreact",
+    uri: { scheme: "file", toString: () => "file:///demo/ColorCases.tsx" },
     version: 1,
   };
   const editor = {
@@ -95,19 +100,30 @@ it("activate registers commands, starts the client, points at the bundled server
     ...editor,
     document: {
       ...document,
-      uri: { scheme: "file", toString: () => "file:///demo/index.css" },
+      uri: { scheme: "file", toString: () => "file:///demo/ColorCases.tsx" },
     },
   });
 
   await activate({ subscriptions } as any);
-  await new Promise((resolve) => setTimeout(resolve, 150));
+  await new Promise((resolve) => setTimeout(resolve, 2750));
 
   expect(registered).toContain("teacss.reload");
   expect(registered).toContain("teacss.restart");
   expect(started).toBe(true);
   expect(serverModule.endsWith("server.mjs")).toBe(true);
   expect(decorationTypes).toBeGreaterThan(0);
-  expect(semanticRequests).toBe(1);
-  expect(decorationApplications).toBe(2);
+  expect(semanticRequests).toBe(2);
+  expect(decorationApplications).toBe(12);
   expect(decoratedColors.get("#AFCEF6")).toBe(1);
+  expect(decoratedColors.get("#F390B3")).toBe(1);
+  expect(decoratedColors.get("#C5B698")).toBe(2);
+  expect(decoratedColors.get("#D2A3FF")).toBe(1);
+  expect(decoratedColors.get("#67C7C9")).toBe(1);
+});
+
+it("maps condition and combinator operators to distinct TeaCSS palette scopes", async () => {
+  const { __getPaletteKeyForTest } = await import("./highlight");
+
+  expect(__getPaletteKeyForTest("operator", (1 << 9) | (1 << 10))).toBe("operator.condition.teacss");
+  expect(__getPaletteKeyForTest("operator", (1 << 6) | (1 << 10))).toBe("operator.combinator.teacss");
 });

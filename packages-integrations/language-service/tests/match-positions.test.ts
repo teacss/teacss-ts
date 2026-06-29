@@ -63,6 +63,30 @@ describe("getMatchedPositions", () => {
     expect(getMatchedPositions(code, ["p:4@hover", "flex@hover"])).toContainEqual([start, start + group.length, group]);
   });
 
+  it("keeps highlighting variant groups when only the inner declarations were matched", () => {
+    const code = '<section className="{p:4;text-color:white;bg-color:red-500}@hover {flex;gap:4}@md" />';
+    const first = "{p:4;text-color:white;bg-color:red-500}@hover";
+    const second = "{flex;gap:4}@md";
+    const result = getMatchedPositions(code, ["p:4", "text-color:white", "bg-color:red-500", "flex", "gap:4"]);
+
+    expect(result).toEqual([
+      [code.indexOf(first), code.indexOf(first) + first.length, first],
+      [code.indexOf(second), code.indexOf(second) + second.length, second],
+    ]);
+  });
+
+  it("keeps highlighting quoted empty arbitrary values with conditions", () => {
+    const code = `<section className="content:['']@::before content:['Ready']" />`;
+    const first = "content:['']@::before";
+    const second = "content:['Ready']";
+    const result = getMatchedPositions(code, [first, second]);
+
+    expect(result).toEqual([
+      [code.indexOf(first), code.indexOf(first) + first.length, first],
+      [code.indexOf(second), code.indexOf(second) + second.length, second],
+    ]);
+  });
+
   it("keeps highlighting TeaCSS variant groups with function values", () => {
     const code = '<div class="{w:calc(100%-1rem);p:4}@md" />';
     const group = "{w:calc(100%-1rem);p:4}@md";

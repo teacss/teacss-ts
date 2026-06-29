@@ -135,14 +135,73 @@ it("does not color TeaCSS-looking tokens inside JSX comments", async () => {
 
 it("colors adjacent variant groups by each inner token role", async () => {
   const { root, service } = await createWorkspace();
-  const code = '<section className="{p:4;text-color:white;bg-color:red-500}@hover {flex;gap:4}@md" />\n';
+  const code = '<section data-case="variant group delimiters" className="{p:4;text-color:white;bg-color:red-500}@hover {flex;gap:4}@md" />\n';
   const doc = makeDoc(root, code);
 
   const segments = await semanticSegments(service, doc);
+  expect(segments).toEqual([
+    { text: "{", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "p", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "4", type: "number", modifiers: ["teacss"] },
+    { text: ";", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "text-color", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "white", type: "keyword", modifiers: ["teacss"] },
+    { text: ";", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "bg-color", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "red-500", type: "enumMember", modifiers: ["teacss"] },
+    { text: "}", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
+    { text: "hover", type: "keyword", modifiers: ["pseudoClass", "teacss"] },
+    { text: "{", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "flex", type: "class", modifiers: ["teacss"] },
+    { text: ";", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "gap", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "4", type: "number", modifiers: ["teacss"] },
+    { text: "}", type: "operator", modifiers: ["group", "teacss"] },
+    { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
+    { text: "md", type: "keyword", modifiers: ["query", "teacss"] },
+  ]);
   expect(segments).toContainEqual({ text: "flex", type: "class", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "gap", type: "property", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "md", type: "keyword", modifiers: ["query", "teacss"] });
   expect(segments.filter((segment) => segment.text === "{" || segment.text === ";" || segment.text === "}").every((segment) => segment.modifiers.includes("group"))).toBe(true);
+});
+
+it("colors quoted empty arbitrary content with pseudo-element conditions", async () => {
+  const { root, service } = await createWorkspace();
+  const code = `<section className="content:['']@::before" />\n`;
+  const doc = makeDoc(root, code);
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments).toEqual([
+    { text: "content", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "[", type: "operator", modifiers: ["bracket", "teacss"] },
+    { text: "''", type: "string", modifiers: ["teacss"] },
+    { text: "]", type: "operator", modifiers: ["bracket", "teacss"] },
+    { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
+    { text: "::before", type: "type", modifiers: ["pseudoElement", "teacss"] },
+  ]);
+});
+
+it("colors descendant universal selector conditions without losing the @ marker role", async () => {
+  const { root, service } = await createWorkspace();
+  const code = `<section className="bg-color:red-500@_*" />\n`;
+  const doc = makeDoc(root, code);
+
+  const segments = await semanticSegments(service, doc);
+  expect(segments).toEqual([
+    { text: "bg-color", type: "property", modifiers: ["teacss"] },
+    { text: ":", type: "operator", modifiers: ["teacss"] },
+    { text: "red-500", type: "enumMember", modifiers: ["teacss"] },
+    { text: "@", type: "operator", modifiers: ["condition", "teacss"] },
+    { text: "_", type: "operator", modifiers: ["combinator", "teacss"] },
+    { text: "*", type: "type", modifiers: ["selector", "teacss"] },
+  ]);
 });
 
 it("does not reuse semantic tokens when a document changes without an explicit cache clear", async () => {

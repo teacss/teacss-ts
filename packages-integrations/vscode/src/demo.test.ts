@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { defaultSettings, semanticTokensLegend, TeacssLanguageService } from "@teacss/language-service";
 
 const demoRoot = join(import.meta.dir, "..", "demo");
+const repoRoot = join(import.meta.dir, "..", "..", "..");
 
 const concretePaletteScopes = [
   "property.teacss",
@@ -14,6 +15,7 @@ const concretePaletteScopes = [
   "enumMember.teacss",
   "string.teacss",
   "operator.teacss",
+  "operator.condition.teacss",
   "operator.important.teacss",
   "operator.variable.teacss",
   "operator.combinator.teacss",
@@ -68,6 +70,7 @@ function paletteScope(type: string | undefined, modifiers: string[]) {
   if (type === "operator") {
     if (modifiers.includes("important")) return "operator.important.teacss";
     if (modifiers.includes("variable")) return "operator.variable.teacss";
+    if (modifiers.includes("condition")) return "operator.condition.teacss";
     if (modifiers.includes("combinator")) return "operator.combinator.teacss";
     if (modifiers.includes("bracket")) return "operator.bracket.teacss";
     if (modifiers.includes("group")) return "operator.group.teacss";
@@ -104,6 +107,32 @@ async function collectScopes(service: TeacssLanguageService, doc: ReturnType<typ
   return scopes;
 }
 
+async function collectSegments(service: TeacssLanguageService, doc: ReturnType<typeof createDocument>) {
+  const tokens = await service.getSemanticTokens(doc as any);
+  const code = doc.getText();
+  const segments: Array<{ text: string; start: number; type: string | undefined; modifiers: string[] }> = [];
+  let line = 0;
+  let character = 0;
+
+  for (let i = 0; i + 4 < tokens.data.length; i += 5) {
+    const deltaLine = tokens.data[i];
+    const deltaCharacter = tokens.data[i + 1];
+    const length = tokens.data[i + 2];
+    line += deltaLine;
+    character = deltaLine === 0 ? character + deltaCharacter : deltaCharacter;
+    const start = doc.offsetAt({ line, character });
+    const modifierMask = tokens.data[i + 4];
+    segments.push({
+      text: code.slice(start, start + length),
+      start,
+      type: semanticTokensLegend.tokenTypes[tokens.data[i + 3]],
+      modifiers: semanticTokensLegend.tokenModifiers.filter((_, modifierIndex) => modifierMask & (1 << modifierIndex)),
+    });
+  }
+
+  return segments;
+}
+
 test("demo color cases cover every concrete TeaCSS palette scope", async () => {
   const service = new TeacssLanguageService({
     rootPath: demoRoot,
@@ -122,4 +151,29 @@ test("demo color cases cover every concrete TeaCSS palette scope", async () => {
   }
 
   expect([...scopes].filter((scope) => concretePaletteScopes.includes(scope)).sort()).toEqual(concretePaletteScopes);
+});
+
+test("monokai preview covers descendant universal selector condition markers", async () => {
+  const service = new TeacssLanguageService({
+    rootPath: repoRoot,
+    logger: { log() {}, warn() {} },
+    getSettings: () => defaultSettings,
+  });
+  await service.ready;
+
+  const filePath = join(import.meta.dir, "..", "examples", "monokai-preview.html");
+  const code = readFileSync(filePath, "utf8");
+  const doc = createDocument(pathToFileURL(filePath).href, "html", code);
+  const target = "bg-color:red-500@_*";
+  const tokenStart = code.indexOf(target);
+
+  expect(tokenStart).toBeGreaterThan(0);
+  expect((await collectSegments(service, doc)).filter((segment) => segment.start >= tokenStart && segment.start < tokenStart + target.length)).toEqual([
+    { text: "bg-color", start: tokenStart, type: "property", modifiers: ["teacss"] },
+    { text: ":", start: tokenStart + 8, type: "operator", modifiers: ["teacss"] },
+    { text: "red-500", start: tokenStart + 9, type: "enumMember", modifiers: ["teacss"] },
+    { text: "@", start: tokenStart + 16, type: "operator", modifiers: ["condition", "teacss"] },
+    { text: "_", start: tokenStart + 17, type: "operator", modifiers: ["combinator", "teacss"] },
+    { text: "*", start: tokenStart + 18, type: "type", modifiers: ["selector", "teacss"] },
+  ]);
 });

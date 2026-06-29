@@ -5,6 +5,7 @@ import { join } from "node:path";
 const manifest = JSON.parse(readFileSync(join(import.meta.dir, "..", "package.json"), "utf8"));
 const defaults = manifest.contributes.configurationDefaults;
 const colors = defaults["editor.semanticTokenColorCustomizations"];
+const semanticTokenScopes = manifest.contributes.semanticTokenScopes[0].scopes;
 
 function colorDistance(a: string, b: string): number {
   const left = Number.parseInt(a.slice(1), 16);
@@ -29,8 +30,9 @@ test("light palette covers the same TeaCSS scopes as the default palette", () =>
 
 test("default palette follows the syntax story role colors", () => {
   expect(colors.rules["property.teacss"]).toBe("#AFCEF6");
-  expect(colors.rules["class.teacss"]).toBe("#B0D83E");
+  expect(colors.rules["class.teacss"]).toBe("#BFA3E6");
   expect(colors.rules["operator.teacss"]).toBe("#F390B3");
+  expect(colors.rules["operator.condition.teacss"]).toBe("#F390B3");
   expect(colors.rules["operator.important.teacss"]).toBe("#DFAE5E");
   expect(colors.rules["operator.variable.teacss"]).toBe("#9A93B8");
   expect(colors.rules["operator.combinator.teacss"]).toBe("#BDBDC2");
@@ -40,10 +42,10 @@ test("default palette follows the syntax story role colors", () => {
 });
 
 test("default palette uses one color for all value token types", () => {
-  expect(colors.rules["keyword.teacss"]).toBe("#A6E22E");
-  expect(colors.rules["number.teacss"]).toBe("#A6E22E");
-  expect(colors.rules["enumMember.teacss"]).toBe("#A6E22E");
-  expect(colors.rules["string.teacss"]).toBe("#A6E22E");
+  expect(colors.rules["keyword.teacss"]).toBe("#D2A3FF");
+  expect(colors.rules["number.teacss"]).toBe("#D2A3FF");
+  expect(colors.rules["enumMember.teacss"]).toBe("#D2A3FF");
+  expect(colors.rules["string.teacss"]).toBe("#D2A3FF");
 });
 
 test("default palette keeps bare utilities close to declaration values", () => {
@@ -55,4 +57,22 @@ test("default palette keeps bare utilities close to declaration values", () => {
 test("default palette keeps values distinct from arbitrary brackets", () => {
   const distance = colorDistance(colors.rules["keyword.teacss"], colors.rules["operator.bracket.teacss"]);
   expect(distance).toBeGreaterThan(80);
+});
+
+test("default palette balances values against neighboring role colors", () => {
+  const value = colors.rules["keyword.teacss"];
+
+  expect(colorDistance(value, colors.rules["property.teacss"])).toBeGreaterThan(50);
+  expect(colorDistance(value, colors.rules["operator.teacss"])).toBeGreaterThan(70);
+  expect(colorDistance(value, colors.rules["keyword.pseudoClass.teacss"])).toBeGreaterThan(80);
+});
+
+test("condition marker has a dedicated rose operator scope", () => {
+  expect(colors.rules["operator.condition.teacss"]).toBe("#F390B3");
+  expect(colors["[*Light*]"].rules["operator.condition.teacss"]).toBe("#de135a");
+  expect(semanticTokenScopes["operator.condition.teacss"]).toEqual(["keyword.operator.css"]);
+});
+
+test("semantic token modifier contribution order matches the server legend", () => {
+  expect(manifest.contributes.semanticTokenModifiers.map((modifier: { id: string }) => modifier.id)).toEqual(["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group", "condition", "teacss"]);
 });

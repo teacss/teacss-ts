@@ -74,10 +74,11 @@ Monokai-style themes, with a light-theme variant applied automatically to any
 | Part | Dark | Light |
 | --- | --- | --- |
 | property (`bg-color`, `text-color`) | `#AFCEF6` | `#146de0` |
-| value (`red-500`, `4`, `center`, `#fff`, arbitrary text) | `#A6E22E` | `#835bce` |
-| bare utility (`flex`, `hidden`) | `#B0D83E` | `#a24eb1` |
+| value (`red-500`, `4`, `center`, `#fff`, arbitrary text) | `#D2A3FF` | `#835bce` |
+| bare utility (`flex`, `hidden`) | `#BFA3E6` | `#a24eb1` |
 | condition body (`hover`, `md`, `::before`, `>li`) | `#67C7C9` | `#2a7d7f` |
-| `:` / `@` marker | `#F390B3` | `#de135a` |
+| `:` separator | `#F390B3` | `#de135a` |
+| `@` condition marker | `#F390B3` | `#de135a` |
 | `$` variable marker | `#9A93B8` | `#746a9d` |
 | combinator / group | `#BDBDC2` / `#A1A1A7` | `#71717b` / `#6f6f77` |
 | brackets | `#C5B698` | `#836f47` |

@@ -33,10 +33,11 @@ export const tokenSegmentTypes = [
   /** An arbitrary/string value (e.g. `[10px]`, `["…"]`). */
   "string",
   /**
-   * Punctuation: the `:` / `@` separators, the `!` flag (important or negation)
-   * and the `$` variable sigil, the selector/combinator symbols (`. # > _ + ~`),
-   * the arbitrary-value brackets and inner `_` (`[ ] _`), and the variant-group
-   * delimiters (`{ } ;`). The modifier picks the color within this category.
+   * Punctuation: the `:` separator, the `@` condition marker, the `!` flag
+   * (important or negation) and the `$` variable sigil, selector/combinator
+   * symbols (`. # > _ + ~`), arbitrary-value brackets and inner `_` (`[ ] _`),
+   * and variant-group delimiters (`{ } ;`). The modifier picks the color within
+   * this category.
    */
   "operator",
   /** A selector/combinator or pseudo-element condition body (e.g. `@>li` → `li`, `@::before`). */
@@ -46,7 +47,7 @@ export const tokenSegmentTypes = [
 export type TokenSegmentType = (typeof tokenSegmentTypes)[number];
 
 /** Role modifiers applied on top of a type. Index order is the legend order — append only. */
-export const tokenSegmentModifiers = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group"] as const;
+export const tokenSegmentModifiers = ["important", "pseudoClass", "pseudoElement", "query", "selector", "variable", "combinator", "bracket", "group", "condition"] as const;
 
 export type TokenSegmentModifier = (typeof tokenSegmentModifiers)[number];
 
@@ -102,13 +103,13 @@ function classifyConditionBody(body: string, classify?: SegmentClassifier): { ty
 
 /**
  * Emit one `@cond` as segments and return the cursor after it. Splits the fixed
- * `@` marker (`operator`) and any relational symbol (`. # > _ + ~`,
- * `operator.combinator`, colored like the `@` marker) from the condition body.
- * A leading negation `!` is an `operator.important` marker (amber, like the `!`
- * flag and `$` sigil). `condition` excludes the `@`.
+ * `@` marker (`operator.condition`) and any relational symbol (`. # > _ + ~`,
+ * `operator.combinator`) from the condition body. A leading negation `!` is an
+ * `operator.important` marker (amber, like the `!` flag). `condition` excludes
+ * the `@`.
  */
 function pushCondition(segments: TokenSegment[], condition: string, cursor: number, classify?: SegmentClassifier): number {
-  segments.push({ start: cursor, length: 1, type: "operator", modifiers: [] });
+  segments.push({ start: cursor, length: 1, type: "operator", modifiers: ["condition"] });
   let p = cursor + 1;
   let body = condition;
   if (body.startsWith("!")) {
