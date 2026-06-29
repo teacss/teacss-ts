@@ -1,5 +1,6 @@
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 import { formatCss } from "../_vocab/formatCss";
 
 const mdnPaddingUrl = "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/padding";
@@ -14,6 +15,9 @@ const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "v
 const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#7c3aed", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
 const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
 const scaleExampleStack: CSSProperties = { display: "grid", gap: 14 };
+const classGroup: CSSProperties = { display: "grid", gap: 6 };
+const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: mono, fontSize: 12, fontWeight: 600 };
+const classList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, fontFamily: mono, fontSize: 12.5 };
 const guidanceTableWrap: CSSProperties = { overflowX: "auto" };
 const guidanceTable: CSSProperties = { width: "100%", borderCollapse: "collapse", tableLayout: "fixed", minWidth: 760, fontSize: 12.5, lineHeight: 1.5 };
 const guidanceClassColumn: CSSProperties = { width: 196 };
@@ -21,7 +25,41 @@ const guidanceHeadCell: CSSProperties = { padding: "8px 10px", textAlign: "left"
 const guidanceCell: CSSProperties = { padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, currentColor 8%, transparent)", verticalAlign: "top" };
 const guidanceClassCell: CSSProperties = { ...guidanceCell, width: 196, fontFamily: mono, color: "#7c3aed", whiteSpace: "nowrap" };
 const paddingScalePreviewValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const paddingScaleProperties = { p: "padding", px: "padding-inline" } as const;
+const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
+const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x,2px"] as const;
+const physicalPaddingGroups = [
+  { title: "padding-top", prefix: "pt", property: "padding-top" },
+  { title: "padding-right", prefix: "pr", property: "padding-right" },
+  { title: "padding-bottom", prefix: "pb", property: "padding-bottom" },
+  { title: "padding-left", prefix: "pl", property: "padding-left" },
+] as const;
+const inlineAxisPaddingGroups = [{ title: "padding-inline", prefix: "px", property: "padding-inline" }] as const;
+const blockAxisPaddingGroups = [{ title: "padding-block", prefix: "py", property: "padding-block" }] as const;
+const logicalInlinePaddingGroups = [
+  { title: "padding-inline-start", prefix: "pis", property: "padding-inline-start" },
+  { title: "padding-inline-end", prefix: "pie", property: "padding-inline-end" },
+] as const;
+const logicalBlockPaddingGroups = [
+  { title: "padding-block-start", prefix: "pbs", property: "padding-block-start" },
+  { title: "padding-block-end", prefix: "pbe", property: "padding-block-end" },
+] as const;
+const marginAllGroups = [{ title: "margin", prefix: "m", property: "margin" }] as const;
+const physicalMarginGroups = [
+  { title: "margin-top", prefix: "mt", property: "margin-top" },
+  { title: "margin-right", prefix: "mr", property: "margin-right" },
+  { title: "margin-bottom", prefix: "mb", property: "margin-bottom" },
+  { title: "margin-left", prefix: "ml", property: "margin-left" },
+] as const;
+const inlineAxisMarginGroups = [{ title: "margin-inline", prefix: "mx", property: "margin-inline" }] as const;
+const blockAxisMarginGroups = [{ title: "margin-block", prefix: "my", property: "margin-block" }] as const;
+const logicalInlineMarginGroups = [
+  { title: "margin-inline-start", prefix: "mis", property: "margin-inline-start" },
+  { title: "margin-inline-end", prefix: "mie", property: "margin-inline-end" },
+] as const;
+const logicalBlockMarginGroups = [
+  { title: "margin-block-start", prefix: "mbs", property: "margin-block-start" },
+  { title: "margin-block-end", prefix: "mbe", property: "margin-block-end" },
+] as const;
 const paddingGuidanceHoverCss = `
 .pg-token { position: relative; display: inline-flex; max-width: 100%; padding: 2px 5px; margin: -2px -5px; border: 0; appearance: none; font: inherit; color: #7c3aed; background: transparent; cursor: default; outline: none; text-align: left; transition: color .1s ease, background .1s ease, box-shadow .1s ease; }
 .pg-token:hover, .pg-token:focus, .pg-token:focus-visible { color: #6d28d9; background: color-mix(in oklab, #7c3aed 9%, transparent); }
@@ -180,10 +218,36 @@ const paddingGuidanceCss = {
   "p:$x,2px": "padding:var(--x, 2px);",
 } satisfies Record<(typeof paddingScaleGuidance)[number][0], string>;
 
-type PaddingScalePrefix = keyof typeof paddingScaleProperties;
-
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
+
+function paddingEdgeCss(property: string, value: (typeof paddingEdgeValues)[number]) {
+  if (value === "0") return `${property}:0;`;
+  if (value === "$value") return `${property}:var(--value);`;
+  if (value === "[2px]") return `${property}:2px;`;
+  return `${property}:var(--spacing-${value});`;
+}
+
+function marginCss(property: string, value: (typeof marginValues)[number]) {
+  if (value === "0") return `${property}:0;`;
+  if (value === "auto") return `${property}:auto;`;
+  if (value === "$value") return `${property}:var(--value);`;
+  if (value === "$x,2px") return `${property}:var(--x, 2px);`;
+  if (value === "[2px]") return `${property}:2px;`;
+  if (value.startsWith("-")) {
+    const raw = value.slice(1);
+    if (raw.endsWith("x")) return `${property}:calc(var(--spacing-${raw}) * -1);`;
+    return `${property}:calc(var(--spacing) * -${raw});`;
+  }
+  return `${property}:var(--spacing-${value});`;
+}
+
+function marginClassGroups(groups: readonly { title: string; prefix: string; property: string }[]): RuleTokenGroup[] {
+  return groups.map((group) => ({
+    title: group.title,
+    rows: marginValues.map((value): RuleTokenRow => ({ className: `${group.prefix}:${value}`, css: marginCss(group.property, value) })),
+  }));
+}
 
 function PaddingExample({ label, note, children }: { label: string; note: ReactNode; children: ReactNode }) {
   return (
@@ -209,25 +273,25 @@ function PaddingGuidanceToken({ token, css, anchor, tooltipId }: { token: string
   );
 }
 
-function inlinePaddingGuidance(value: string, guidance: string) {
-  if (value === "0") return "Use to remove inline-axis padding while keeping block padding unchanged.";
-  if (value === "4!") return "Use the important suffix only when inline padding must override a competing declaration.";
-  if (value === "[--my-var]") return "Use a bracketed custom property reference when the variable name is already complete.";
-  if (value === "[2px_4px]") return "Use a bracketed shorthand when inline-start and inline-end padding need different custom values.";
-  if (value === "[calc(1rem_+_2px)]") return "Use a bracketed calculation when inline padding needs to combine tokens, units, or offsets.";
-  if (value === "$value") return "Use a value-side CSS variable when inline padding should come from runtime or theme-defined state.";
-  if (value === "$x,2px") return "Use a value-side CSS variable fallback when inline padding may be unset.";
-  return guidance.replaceAll("padding", "inline padding");
+function PaddingClassGroups({ groups, anchorPrefix }: { groups: readonly { title: string; prefix: string; property: string }[]; anchorPrefix: string }) {
+  return (
+    <>
+      {groups.map((group) => (
+        <div key={group.prefix} style={classGroup}>
+          <p style={classGroupTitle}>{group.title}</p>
+          <div style={classList}>
+            {paddingEdgeValues.map((value, index) => {
+              const className = `${group.prefix}:${value}`;
+              return <PaddingGuidanceToken key={className} token={className} css={paddingEdgeCss(group.property, value)} anchor={`--pg-${anchorPrefix}-${group.prefix}-${index}`} tooltipId={`pg-${anchorPrefix}-${group.prefix}-${index}`} />;
+            })}
+          </div>
+        </div>
+      ))}
+    </>
+  );
 }
 
-function paddingGuidanceRow(prefix: PaddingScalePrefix, sourceClassName: (typeof paddingScaleGuidance)[number][0], guidance: string) {
-  const value = sourceClassName.slice(2);
-  const className = `${prefix}:${value}`;
-  const css = paddingGuidanceCss[sourceClassName].replace(/^padding:/, `${paddingScaleProperties[prefix]}:`);
-  return { className, css, guidance: prefix === "p" ? guidance : inlinePaddingGuidance(value, guidance) };
-}
-
-function PaddingScaleGuidance({ prefix }: { prefix: PaddingScalePrefix }) {
+function PaddingScaleGuidance() {
   return (
     <div style={guidanceTableWrap}>
       <style>{paddingGuidanceHoverCss}</style>
@@ -243,28 +307,25 @@ function PaddingScaleGuidance({ prefix }: { prefix: PaddingScalePrefix }) {
           </tr>
         </thead>
         <tbody>
-          {paddingScaleGuidance.map(([sourceClassName, guidance], index) => {
-            const row = paddingGuidanceRow(prefix, sourceClassName, guidance);
-            return (
-              <tr key={row.className}>
-                <td style={guidanceClassCell}>
-                  <PaddingGuidanceToken token={row.className} css={row.css} anchor={`--pg-${prefix}-c${index}`} tooltipId={`pg-${prefix}-c${index}`} />
-                </td>
-                <td style={guidanceCell}>{row.guidance}</td>
-              </tr>
-            );
-          })}
+          {paddingScaleGuidance.map(([className, guidance], index) => (
+            <tr key={className}>
+              <td style={guidanceClassCell}>
+                <PaddingGuidanceToken token={className} css={paddingGuidanceCss[className]} anchor={`--pg-c${index}`} tooltipId={`pg-c${index}`} />
+              </td>
+              <td style={guidanceCell}>{guidance}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
   );
 }
 
-function PaddingScalePreview({ prefix }: { prefix: PaddingScalePrefix }) {
+function PaddingScalePreview() {
   return (
     <div style={previewRow}>
       {paddingScalePreviewValues.map((value) => {
-        const className = `${prefix}:${value}`;
+        const className = `p:${value}`;
         return (
           <div key={className} className={className} style={paddingTarget}>
             <span style={paddingContent}>{className}</span>
@@ -291,62 +352,73 @@ export function PaddingDemo() {
     >
       <PaddingExample label="p:" note="All-sides padding grows outward from the content box.">
         <div style={scaleExampleStack}>
-          <PaddingScaleGuidance prefix="p" />
-          <PaddingScalePreview prefix="p" />
+          <PaddingScaleGuidance />
+          <PaddingScalePreview />
         </div>
       </PaddingExample>
 
       <PaddingExample label="pt: / pr: / pb: / pl:" note="Physical edge padding targets top, right, bottom, or left directly.">
-        <div style={previewRow}>
-          <div className="pt:6" style={paddingTarget}>
-            <span style={paddingContent}>pt:6</span>
-          </div>
-          <div className="pr:6" style={paddingTarget}>
-            <span style={paddingContent}>pr:6</span>
-          </div>
-          <div className="pb:6" style={paddingTarget}>
-            <span style={paddingContent}>pb:6</span>
-          </div>
-          <div className="pl:6" style={paddingTarget}>
-            <span style={paddingContent}>pl:6</span>
+        <div style={scaleExampleStack}>
+          <PaddingClassGroups groups={physicalPaddingGroups} anchorPrefix="edge" />
+          <div style={previewRow}>
+            <div className="pt:6" style={paddingTarget}>
+              <span style={paddingContent}>pt:6</span>
+            </div>
+            <div className="pr:6" style={paddingTarget}>
+              <span style={paddingContent}>pr:6</span>
+            </div>
+            <div className="pb:6" style={paddingTarget}>
+              <span style={paddingContent}>pb:6</span>
+            </div>
+            <div className="pl:6" style={paddingTarget}>
+              <span style={paddingContent}>pl:6</span>
+            </div>
           </div>
         </div>
       </PaddingExample>
 
       <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
         <div style={scaleExampleStack}>
-          <PaddingScaleGuidance prefix="px" />
-          <PaddingScalePreview prefix="px" />
+          <PaddingClassGroups groups={inlineAxisPaddingGroups} anchorPrefix="axis-inline" />
+          <div className="px:8" style={paddingTarget}>
+            <span style={paddingContent}>px:8</span>
+          </div>
         </div>
       </PaddingExample>
 
-      <PaddingExample label="py:8" note="Block-axis padding applies equally to block start and block end.">
-        <div className="py:8" style={paddingTarget}>
-          <span style={paddingContent}>py:8</span>
+      <PaddingExample label="py:" note="Block-axis padding applies equally to block start and block end.">
+        <div style={scaleExampleStack}>
+          <PaddingClassGroups groups={blockAxisPaddingGroups} anchorPrefix="axis-block" />
+          <div className="py:8" style={paddingTarget}>
+            <span style={paddingContent}>py:8</span>
+          </div>
         </div>
       </PaddingExample>
 
       <PaddingExample label="pis: / pie:" note="Logical inline padding follows the element direction.">
-        <div style={exampleGrid}>
-          <div>
-            <p style={directionLabel}>dir=ltr</p>
-            <div dir="ltr" style={previewRow}>
-              <div className="pis:8" style={paddingTarget}>
-                <span style={paddingContent}>pis:8</span>
-              </div>
-              <div className="pie:8" style={paddingTarget}>
-                <span style={paddingContent}>pie:8</span>
+        <div style={scaleExampleStack}>
+          <PaddingClassGroups groups={logicalInlinePaddingGroups} anchorPrefix="logical-inline" />
+          <div style={exampleGrid}>
+            <div>
+              <p style={directionLabel}>dir=ltr</p>
+              <div dir="ltr" style={previewRow}>
+                <div className="pis:8" style={paddingTarget}>
+                  <span style={paddingContent}>pis:8</span>
+                </div>
+                <div className="pie:8" style={paddingTarget}>
+                  <span style={paddingContent}>pie:8</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div>
-            <p style={directionLabel}>dir=rtl</p>
-            <div dir="rtl" style={previewRow}>
-              <div className="pis:8" style={paddingTarget}>
-                <span style={paddingContent}>pis:8</span>
-              </div>
-              <div className="pie:8" style={paddingTarget}>
-                <span style={paddingContent}>pie:8</span>
+            <div>
+              <p style={directionLabel}>dir=rtl</p>
+              <div dir="rtl" style={previewRow}>
+                <div className="pis:8" style={paddingTarget}>
+                  <span style={paddingContent}>pis:8</span>
+                </div>
+                <div className="pie:8" style={paddingTarget}>
+                  <span style={paddingContent}>pie:8</span>
+                </div>
               </div>
             </div>
           </div>
@@ -354,26 +426,29 @@ export function PaddingDemo() {
       </PaddingExample>
 
       <PaddingExample label="pbs: / pbe:" note="Logical block padding follows the element writing mode.">
-        <div style={exampleGrid}>
-          <div>
-            <p style={directionLabel}>writing-mode=horizontal-tb</p>
-            <div style={previewRow}>
-              <div className="pbs:8" style={paddingTarget}>
-                <span style={paddingContent}>pbs:8</span>
-              </div>
-              <div className="pbe:8" style={paddingTarget}>
-                <span style={paddingContent}>pbe:8</span>
+        <div style={scaleExampleStack}>
+          <PaddingClassGroups groups={logicalBlockPaddingGroups} anchorPrefix="logical-block" />
+          <div style={exampleGrid}>
+            <div>
+              <p style={directionLabel}>writing-mode=horizontal-tb</p>
+              <div style={previewRow}>
+                <div className="pbs:8" style={paddingTarget}>
+                  <span style={paddingContent}>pbs:8</span>
+                </div>
+                <div className="pbe:8" style={paddingTarget}>
+                  <span style={paddingContent}>pbe:8</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div>
-            <p style={directionLabel}>writing-mode=vertical-rl</p>
-            <div style={previewRow}>
-              <div className="pbs:8" style={verticalPaddingTarget}>
-                <span style={paddingContent}>pbs:8</span>
-              </div>
-              <div className="pbe:8" style={verticalPaddingTarget}>
-                <span style={paddingContent}>pbe:8</span>
+            <div>
+              <p style={directionLabel}>writing-mode=vertical-rl</p>
+              <div style={previewRow}>
+                <div className="pbs:8" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>pbs:8</span>
+                </div>
+                <div className="pbe:8" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>pbe:8</span>
+                </div>
               </div>
             </div>
           </div>
@@ -385,42 +460,163 @@ export function PaddingDemo() {
 
 export function MarginDemo() {
   return (
-    <DemoCanvas title="margin" intro="All-sides, axis, centering with auto, and negative margin (the minus is on the value side).">
-      <DemoSection label="m:2 / m:4 / m:8" note="All-sides margin across scale steps — the frame's offset grows with the value.">
-        <div style={{ display: "flex", gap: 8, alignItems: "flex-start" }}>
-          <div style={frame}>
-            <div className="m:2" style={inner}>
-              m:2
+    <DemoCanvas title="margin" intro="Margin creates outside space around an element. Use `m:*` for all sides, axis and edge prefixes for specific directions, and logical prefixes when layout should follow writing direction. Margin also supports `auto` and negative values on the value side.">
+      <RuleExample label="m:" note="All-sides margin offsets the element from surrounding content.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={marginClassGroups(marginAllGroups)} anchorPrefix="margin-all" />
+          <div style={previewRow}>
+            <div style={frame}>
+              <div className="m:2" style={inner}>
+                m:2
+              </div>
             </div>
-          </div>
-          <div style={frame}>
-            <div className="m:4" style={inner}>
-              m:4
+            <div style={frame}>
+              <div className="m:4" style={inner}>
+                m:4
+              </div>
             </div>
-          </div>
-          <div style={frame}>
-            <div className="m:8" style={inner}>
-              m:8
+            <div style={frame}>
+              <div className="m:8" style={inner}>
+                m:8
+              </div>
             </div>
           </div>
         </div>
-      </DemoSection>
+      </RuleExample>
 
-      <DemoSection label="mx:auto" note="Auto inline margins center a fixed-width block in its container.">
-        <div style={frame}>
-          <div className="mx:auto" style={{ ...inner, width: 120, textAlign: "center" }}>
-            centered
+      <RuleExample label="mt: / mr: / mb: / ml:" note="Physical edge margin targets top, right, bottom, or left directly.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={marginClassGroups(physicalMarginGroups)} anchorPrefix="margin-edge" />
+          <div style={previewRow}>
+            <div style={frame}>
+              <div className="mt:6" style={inner}>
+                mt:6
+              </div>
+            </div>
+            <div style={frame}>
+              <div className="mr:6" style={inner}>
+                mr:6
+              </div>
+            </div>
+            <div style={frame}>
+              <div className="mb:6" style={inner}>
+                mb:6
+              </div>
+            </div>
+            <div style={frame}>
+              <div className="ml:6" style={inner}>
+                ml:6
+              </div>
+            </div>
           </div>
         </div>
-      </DemoSection>
+      </RuleExample>
 
-      <DemoSection label="m:-4" note="Negative margin — the minus is written on the value side — pulls the box outward.">
+      <RuleExample label="mx:" note="Inline-axis margin applies equally to inline start and inline end.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={marginClassGroups(inlineAxisMarginGroups)} anchorPrefix="margin-axis-inline" />
+          <div style={frame}>
+            <div className="mx:auto" style={{ ...inner, width: 120, textAlign: "center" }}>
+              mx:auto
+            </div>
+          </div>
+        </div>
+      </RuleExample>
+
+      <RuleExample label="my:" note="Block-axis margin applies equally to block start and block end.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={marginClassGroups(blockAxisMarginGroups)} anchorPrefix="margin-axis-block" />
+          <div style={{ ...frame, paddingBlock: 18 }}>
+            <div className="my:6" style={inner}>
+              my:6
+            </div>
+          </div>
+        </div>
+      </RuleExample>
+
+      <RuleExample label="mis: / mie:" note="Logical inline margin follows the element direction.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={marginClassGroups(logicalInlineMarginGroups)} anchorPrefix="margin-logical-inline" />
+          <div style={exampleGrid}>
+            <div>
+              <p style={directionLabel}>dir=ltr</p>
+              <div dir="ltr" style={previewRow}>
+                <div style={frame}>
+                  <div className="mis:6" style={inner}>
+                    mis:6
+                  </div>
+                </div>
+                <div style={frame}>
+                  <div className="mie:6" style={inner}>
+                    mie:6
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style={directionLabel}>dir=rtl</p>
+              <div dir="rtl" style={previewRow}>
+                <div style={frame}>
+                  <div className="mis:6" style={inner}>
+                    mis:6
+                  </div>
+                </div>
+                <div style={frame}>
+                  <div className="mie:6" style={inner}>
+                    mie:6
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </RuleExample>
+
+      <RuleExample label="mbs: / mbe:" note="Logical block margin follows the element writing mode.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={marginClassGroups(logicalBlockMarginGroups)} anchorPrefix="margin-logical-block" />
+          <div style={exampleGrid}>
+            <div>
+              <p style={directionLabel}>writing-mode=horizontal-tb</p>
+              <div style={previewRow}>
+                <div style={frame}>
+                  <div className="mbs:6" style={inner}>
+                    mbs:6
+                  </div>
+                </div>
+                <div style={frame}>
+                  <div className="mbe:6" style={inner}>
+                    mbe:6
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <p style={directionLabel}>writing-mode=vertical-rl</p>
+              <div style={previewRow}>
+                <div style={{ ...frame, writingMode: "vertical-rl" }}>
+                  <div className="mbs:6" style={inner}>
+                    mbs:6
+                  </div>
+                </div>
+                <div style={{ ...frame, writingMode: "vertical-rl" }}>
+                  <div className="mbe:6" style={inner}>
+                    mbe:6
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </RuleExample>
+
+      <RuleExample label="m:-" note="Negative margin is written on the value side and pulls the element outward.">
         <div style={{ ...frame, paddingTop: 24 }}>
           <div className="m:-4" style={inner}>
-            pulled up
+            m:-4
           </div>
         </div>
-      </DemoSection>
+      </RuleExample>
     </DemoCanvas>
   );
 }
