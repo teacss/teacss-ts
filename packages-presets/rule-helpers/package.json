@@ -2,6 +2,7 @@
   "name": "@teacss/rule-helpers",
   "version": "0.1.0",
   "description": "Helpers for authoring TeaCSS preset rules — static/dynamic rule builders and value resolvers.",
+  "homepage": "https://teasim.com/teacss",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",

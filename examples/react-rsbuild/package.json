@@ -1,6 +1,7 @@
 {
   "name": "@example/react-rsbuild",
   "private": true,
+  "homepage": "https://teasim.com/teacss",
   "type": "module",
   "scripts": {
     "build": "rsbuild build",

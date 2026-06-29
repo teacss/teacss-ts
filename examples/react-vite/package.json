@@ -1,6 +1,7 @@
 {
   "name": "@example/react-vite",
   "private": true,
+  "homepage": "https://teasim.com/teacss",
   "type": "module",
   "scripts": {
     "build": "vite build",

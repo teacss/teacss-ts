@@ -2,6 +2,7 @@
   "name": "teacss-bench",
   "private": true,
   "description": "Performance + output-size benchmark: TeaCSS vs Tailwind v4. Standalone (not a workspace member); imports TeaCSS from ../packages-* source.",
+  "homepage": "https://teasim.com/teacss",
   "type": "module",
   "scripts": {
     "bench": "bun run bench.mjs",

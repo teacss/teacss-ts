@@ -2,6 +2,7 @@
   "name": "@teacss/preset-icons",
   "version": "0.1.0",
   "description": "Pure-CSS Iconify icon utilities for TeaCSS — one class per icon, no runtime.",
+  "homepage": "https://teasim.com/teacss",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",

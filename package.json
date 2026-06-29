@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Workspace for the TeaCSS packages.",
+  "homepage": "https://teasim.com/teacss",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "license": "MIT",

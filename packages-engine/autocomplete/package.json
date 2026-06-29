@@ -2,6 +2,7 @@
   "name": "@teacss/autocomplete",
   "version": "0.1.0",
   "description": "TeaCSS suggestion engine — utility-class completions for a partial token or a position in a file.",
+  "homepage": "https://teasim.com/teacss",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",

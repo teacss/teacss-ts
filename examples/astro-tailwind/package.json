@@ -1,6 +1,7 @@
 {
   "name": "@example/astro-tailwind",
   "private": true,
+  "homepage": "https://teasim.com/teacss",
   "type": "module",
   "scripts": {
     "build": "astro build",

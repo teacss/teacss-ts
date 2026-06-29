@@ -2,6 +2,7 @@
   "name": "@teacss/inspector",
   "version": "0.1.0",
   "description": "The inspector UI for TeaCSS — browse generated CSS, modules, and a live REPL.",
+  "homepage": "https://teasim.com/teacss",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",

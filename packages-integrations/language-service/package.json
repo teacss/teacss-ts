@@ -2,6 +2,7 @@
   "name": "@teacss/language-service",
   "version": "0.1.0",
   "description": "Framework-agnostic editor intelligence for TeaCSS (completion, hover, color, token highlighting).",
+  "homepage": "https://teasim.com/teacss",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",
