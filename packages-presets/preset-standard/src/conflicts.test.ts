@@ -110,7 +110,6 @@ function overlapProbe(prefix: string): string {
     "contain-intrinsic-height": "contain-intrinsic-height:1",
     "contain-intrinsic-inline-size": "contain-intrinsic-inline-size:1",
     "contain-intrinsic-block-size": "contain-intrinsic-block-size:1",
-    sr: "sr:only",
   };
   if (exact[prefix]) return exact[prefix];
 
@@ -163,7 +162,6 @@ const mergeCases: [name: string, broad: string, narrow: string][] = [
   ["scroll timeline", "scroll-timeline:main", "scroll-timeline-axis:inline"],
   ["view timeline", "view-timeline:main", "view-timeline-axis:inline"],
   ["contain intrinsic", "contain-intrinsic-size:4", "contain-intrinsic-width:8"],
-  ["screen reader helper", "sr:only", "w:4"],
 ];
 
 const exactCases: [name: string, first: string, second: string][] = [
@@ -222,6 +220,11 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("border-style:dashed", "border")).toBe("border-style:dashed border");
     expect(cn("border-t-color:red-800", "border")).toBe("border-t-color:red-800 border");
     expect(cn("outline-color:red-800", "outline")).toBe("outline-color:red-800 outline");
+  });
+
+  it("does not merge screen-reader helpers against ordinary utilities", () => {
+    expect(cn("sr:only", "w:4")).toBe("sr:only w:4");
+    expect(cn("w:4", "sr:only")).toBe("w:4 sr:only");
   });
 });
 

@@ -23,7 +23,6 @@ import { type PhysicalDirectionKey, type PhysicalSide, physicalDirectionKeys, ph
 type Overlaps = Record<string, string[]>;
 
 const cssWideKeywords = new Set<string>(constants.globalKeywords);
-const allSides = physicalDirectionMap[""];
 
 function unique(items: readonly string[]): string[] {
   return [...new Set(items)];
@@ -286,9 +285,6 @@ const overlaps: Overlaps = {
   "contain-intrinsic-height": ["contain-intrinsic-height"],
   "contain-intrinsic-inline-size": ["contain-intrinsic-width"],
   "contain-intrinsic-block-size": ["contain-intrinsic-height"],
-
-  // Accessibility helper footprint.
-  sr: ["position", "width", "height", ...sideAtoms("padding", allSides), ...sideAtoms("margin", allSides), "overflow-x", "overflow-y", "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", allSides)],
 };
 
 const keywords: Record<string, ConflictAtoms> = {};
