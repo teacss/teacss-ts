@@ -30,7 +30,16 @@
       "@teacss/inspector": ["./packages-integrations/inspector/src/index.ts"],
       "@teacss/language-server": ["./packages-integrations/language-server/src/index.ts"],
       "@teacss/language-server/server": ["./packages-integrations/language-server/src/server.ts"],
-      "@teacss/language-service": ["./packages-integrations/language-service/src/index.ts"]
+      "@teacss/language-service": ["./packages-integrations/language-service/src/index.ts"],
+      "teacss": ["./packages-integrations/teacss/src/index.ts"],
+      "teacss/astro": ["./packages-integrations/teacss/src/astro.ts"],
+      "teacss/bun": ["./packages-integrations/teacss/src/bun.ts"],
+      "teacss/core": ["./packages-integrations/teacss/src/core.ts"],
+      "teacss/postcss": ["./packages-integrations/teacss/src/postcss.ts"],
+      "teacss/preset-icons": ["./packages-integrations/teacss/src/preset-icons.ts"],
+      "teacss/preset-standard": ["./packages-integrations/teacss/src/preset-standard.ts"],
+      "teacss/rsbuild": ["./packages-integrations/teacss/src/rsbuild.ts"],
+      "teacss/vite": ["./packages-integrations/teacss/src/vite.ts"]
     },
     "types": ["bun-types"],
     "removeComments": true,
