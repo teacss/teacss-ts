@@ -6,24 +6,11 @@
 
 import type { CSSProperties, ReactNode } from "react";
 import data from "./segments.generated.json";
+import { SYNTAX_COLORS, type SyntaxColorRole } from "./syntaxColors";
 
-type Role = "property" | "value" | "bare" | "condition" | "separator" | "combinator" | "important" | "variable" | "bracket" | "group";
+type Role = SyntaxColorRole;
 type Token = { text: string; segments: { text: string; role: Role }[] };
 type Section = { label: string; tokens: Token[] };
-
-// The extension's dark-theme palette (soft, color-blind-tuned). One color per role.
-const COLOR: Record<Role, string> = {
-  property: "#afcef6",
-  value: "#9d7ed6",
-  bare: "#be87c8",
-  condition: "#67c7c9",
-  separator: "#f390b3",
-  combinator: "#bdbdc2",
-  important: "#dfae5e",
-  variable: "#9a93b8",
-  bracket: "#c5b698",
-  group: "#a1a1a7",
-};
 
 const LEGEND: [Role, string][] = [
   ["property", "property"],
@@ -62,7 +49,7 @@ function Chip({ token }: { token: Token }): ReactNode {
   return (
     <span className="syn-tok">
       {token.segments.map((seg, i) => (
-        <span key={i} style={{ color: COLOR[seg.role] }}>
+        <span key={i} style={{ color: SYNTAX_COLORS[seg.role] }}>
           {seg.text}
         </span>
       ))}
@@ -87,7 +74,7 @@ export function SyntaxReference(): ReactNode {
       <div className="syn-legend">
         {LEGEND.map(([role, label]) => (
           <span className="syn-key" key={role}>
-            <span className="syn-swatch" style={{ background: COLOR[role] }} />
+            <span className="syn-swatch" style={{ background: SYNTAX_COLORS[role] }} />
             {label}
           </span>
         ))}
