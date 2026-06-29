@@ -1,8 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { createMerger } from "./merge";
 
-// Pure algorithm; the preset supplies the table. Here we hand a small inline
-// ConflictMeta so the test doesn't depend on the preset.
 const conflicts = {
   keywords: { flex: "display", hidden: "display", absolute: "position", relative: "position" },
   overlaps: {
@@ -133,7 +131,6 @@ describe("resolve hook (pairwise)", () => {
       conflicts,
       plugins: [{ name: "no-imp", resolve: (_e, _l, ctx) => (ctx.defaultDrop === "none" ? null : ctx.covers ? "earlier" : null) }],
     });
-    // default would keep p:4! (important); plugin makes later cover → drop earlier
     expect(m("p:4!", "p:8")).toBe("p:8");
   });
   it("ctx.covers / defaultDrop are passed; null defers to default", () => {
@@ -150,13 +147,24 @@ describe("resolve hook (pairwise)", () => {
         },
       ],
     });
-    expect(m("p:4", "p:8")).toBe("p:8"); // null → default
+    expect(m("p:4", "p:8")).toBe("p:8");
     expect(seen).toEqual([{ covers: true, defaultDrop: "earlier" }]);
   });
   it("only called for intersecting pairs (disjoint never consulted)", () => {
     let calls = 0;
-    const m = createMerger({ conflicts, plugins: [{ name: "count", resolve: () => (calls++, null) }] });
-    expect(m("px:4", "py:8")).toBe("px:4 py:8"); // disjoint axes
+    const m = createMerger({
+      conflicts,
+      plugins: [
+        {
+          name: "count",
+          resolve: () => {
+            calls++;
+            return null;
+          },
+        },
+      ],
+    });
+    expect(m("px:4", "py:8")).toBe("px:4 py:8");
     expect(calls).toBe(0);
   });
 });
@@ -173,13 +181,12 @@ describe("cache", () => {
   it("tagged-template call-site cache: same site + dyn values is stable & correct", () => {
     const m = createMerger({ conflicts });
     const noCache = createMerger({ conflicts, cache: false });
-    // simulate a re-rendered call-site: same `strings` reference reused
     const render = (x: string | false) => m`p:4 ${x} flex`;
     const renderRaw = (x: string | false) => noCache`p:4 ${x} flex`;
     expect(render("p:8")).toBe("p:8 flex");
-    expect(render("p:8")).toBe("p:8 flex"); // 2nd hit
-    expect(render("p:8")).toBe(renderRaw("p:8")); // matches uncached
-    expect(render(false)).toBe("p:4 flex"); // different dyn value, same site
+    expect(render("p:8")).toBe("p:8 flex");
+    expect(render("p:8")).toBe(renderRaw("p:8"));
+    expect(render(false)).toBe("p:4 flex");
     expect(render(false)).toBe(renderRaw(false));
   });
 });

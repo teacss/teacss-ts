@@ -1,16 +1,9 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
-// ── Alignment ─────────────────────────────────────────────────────────────────
-// One block per property; every value is asserted for BOTH the short prefix and the
-// full-name alias, including all five global keywords and negatives.
-// justify-content + all align-* use the align map (start/end → flex-start/flex-end);
-// justify-items/justify-self and all place-* keep start/end (place map).
-
 describe("justify-content (justify-content)", () => {
-  // `justify-c:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("justify-c:center", "");
-  // full-name
+
   assertRule("justify-content:center", ".justify-content\\:center{justify-content:center;}");
   assertRule("justify-content:center-safe", ".justify-content\\:center-safe{justify-content:safe center;}");
   assertRule("justify-content:start", ".justify-content\\:start{justify-content:flex-start;}");
@@ -35,9 +28,8 @@ describe("justify-content (justify-content)", () => {
 });
 
 describe("justify-items (justify-items)", () => {
-  // `justify-i:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("justify-i:center", "");
-  // full-name
+
   assertRule("justify-items:center", ".justify-items\\:center{justify-items:center;}");
   assertRule("justify-items:center-safe", ".justify-items\\:center-safe{justify-items:safe center;}");
   assertRule("justify-items:start", ".justify-items\\:start{justify-items:start;}");
@@ -58,9 +50,8 @@ describe("justify-items (justify-items)", () => {
 });
 
 describe("justify-self (justify-self)", () => {
-  // `justify-s:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("justify-s:center", "");
-  // full-name
+
   assertRule("justify-self:auto", ".justify-self\\:auto{justify-self:auto;}");
   assertRule("justify-self:center", ".justify-self\\:center{justify-self:center;}");
   assertRule("justify-self:center-safe", ".justify-self\\:center-safe{justify-self:safe center;}");
@@ -81,9 +72,8 @@ describe("justify-self (justify-self)", () => {
 });
 
 describe("align-content (align-content)", () => {
-  // `align-c:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("align-c:center", "");
-  // full-name
+
   assertRule("align-content:center", ".align-content\\:center{align-content:center;}");
   assertRule("align-content:start", ".align-content\\:start{align-content:flex-start;}");
   assertRule("align-content:end", ".align-content\\:end{align-content:flex-end;}");
@@ -106,9 +96,8 @@ describe("align-content (align-content)", () => {
 });
 
 describe("align-items (align-items)", () => {
-  // `align-i:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("align-i:center", "");
-  // full-name
+
   assertRule("align-items:center", ".align-items\\:center{align-items:center;}");
   assertRule("align-items:center-safe", ".align-items\\:center-safe{align-items:safe center;}");
   assertRule("align-items:start", ".align-items\\:start{align-items:flex-start;}");
@@ -122,7 +111,7 @@ describe("align-items (align-items)", () => {
   assertRule("align-items:revert", ".align-items\\:revert{align-items:revert;}");
   assertRule("align-items:revert-layer", ".align-items\\:revert-layer{align-items:revert-layer;}");
   assertRule("align-items:unset", ".align-items\\:unset{align-items:unset;}");
-  // legacy `items:` prefix removed in favour of align-i:
+
   assertRule("items:center", "");
 
   assertMerge(["align-items:center", "align-items:start"], "align-items:start");
@@ -132,9 +121,8 @@ describe("align-items (align-items)", () => {
 });
 
 describe("align-self (align-self)", () => {
-  // `align-s:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("align-s:center", "");
-  // full-name
+
   assertRule("align-self:auto", ".align-self\\:auto{align-self:auto;}");
   assertRule("align-self:center", ".align-self\\:center{align-self:center;}");
   assertRule("align-self:center-safe", ".align-self\\:center-safe{align-self:safe center;}");
@@ -149,7 +137,7 @@ describe("align-self (align-self)", () => {
   assertRule("align-self:revert", ".align-self\\:revert{align-self:revert;}");
   assertRule("align-self:revert-layer", ".align-self\\:revert-layer{align-self:revert-layer;}");
   assertRule("align-self:unset", ".align-self\\:unset{align-self:unset;}");
-  // legacy `self:` prefix removed in favour of align-s:
+
   assertRule("self:end", "");
 
   assertMerge(["align-self:center", "align-self:start"], "align-self:start");
@@ -159,9 +147,8 @@ describe("align-self (align-self)", () => {
 });
 
 describe("place-content (place-content)", () => {
-  // `place-c:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("place-c:center", "");
-  // full-name
+
   assertRule("place-content:center", ".place-content\\:center{place-content:center;}");
   assertRule("place-content:center-safe", ".place-content\\:center-safe{place-content:safe center;}");
   assertRule("place-content:start", ".place-content\\:start{place-content:start;}");
@@ -190,9 +177,7 @@ describe("place-content (place-content)", () => {
 });
 
 describe("place-items (place-items)", () => {
-  // `place-i:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("place-i:center", "");
-  // full-name
   assertRule("place-items:center", ".place-items\\:center{place-items:center;}");
   assertRule("place-items:center-safe", ".place-items\\:center-safe{place-items:safe center;}");
   assertRule("place-items:start", ".place-items\\:start{place-items:start;}");
@@ -218,9 +203,7 @@ describe("place-items (place-items)", () => {
 });
 
 describe("place-self (place-self)", () => {
-  // `place-s:` short prefix is removed — yields nothing for any value (keyword or global)
   assertRule("place-s:center", "");
-  // full-name
   assertRule("place-self:auto", ".place-self\\:auto{place-self:auto;}");
   assertRule("place-self:center", ".place-self\\:center{place-self:center;}");
   assertRule("place-self:center-safe", ".place-self\\:center-safe{place-self:safe center;}");

@@ -4,10 +4,6 @@ import { conflicts } from "./conflicts";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
-// The conflict table is a contract the rules conform to. These tests lock the
-// table shape, the pre-bound `cn`, representative merge behavior for every
-// overlap family, and a probe for every declared keyword/overlap prefix.
-
 const directions = "(?:x|y|t|r|b|l|s|e|bs|be)?";
 
 function overlapProbe(prefix: string): string {
@@ -192,7 +188,6 @@ describe("pre-bound cn (preset-standard/merge)", () => {
     expect(cn("border-box", "box-sizing:content")).toBe("box-sizing:content");
     expect(cn("{p:4;m:2}@hover", "p:8@hover")).toBe("m:2@hover p:8@hover");
   });
-
 });
 
 describe("generator.merge (bound to resolved conflicts)", () => {

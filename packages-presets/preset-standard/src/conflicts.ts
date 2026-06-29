@@ -2,24 +2,6 @@ import type { ConflictAtoms, ConflictMeta } from "@teacss/core";
 import * as constants from "./constants";
 import { type PhysicalDirectionKey, type PhysicalSide, physicalDirectionKeys, physicalDirectionMap, physicalInsetEdgeMap, radiusConflictKeys, radiusCornersForConflict } from "./helpers/mappings";
 
-/**
- * The standard preset's class-conflict metadata for the built-in merger
- * (`createMerger` / `generator.merge`). Core owns the merge algorithm; this
- * file owns the standard vocabulary's semantic footprint table.
- *
- * Most `property:value` utilities still merge by prefix for free. Entries here
- * cover only cases the prefix cannot express:
- * - bare keywords (`flex`, `border`, `rounded`, `text-truncate`);
- * - aliases that emit the same CSS property (`blur:` / `filter-blur:`);
- * - shorthand/longhand overlap families (`p` / `px`, `place-content` /
- *   `align-content`, `transition` / `transition-duration`).
- *
- * Footprints use small canonical atoms, not generated CSS strings. Box/logical
- * side utilities normalize to the same LTR physical side atoms, matching the
- * merger's existing precise overlap behavior (`p:4 px:8` keeps both, `px:8 p:4`
- * collapses to `p:4`).
- */
-
 type Overlaps = Record<string, string[]>;
 
 const cssWideKeywords = new Set<string>(constants.globalKeywords);
@@ -93,18 +75,7 @@ const borderImageAtoms = ["border-image-source", "border-image-slice", "border-i
 const fontVariantAtoms = ["font-variant-caps", "font-variant-ligatures", "font-variant-numeric", "font-variant-east-asian", "font-variant-alternates", "font-variant-position"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode"];
-const screenReaderAtoms = unique([
-  "position",
-  "width",
-  "height",
-  ...sideAtoms("padding", physicalDirectionMap[""]),
-  ...sideAtoms("margin", physicalDirectionMap[""]),
-  "overflow-x",
-  "overflow-y",
-  "clip",
-  ...whiteSpaceAtoms,
-  ...sideAtoms("border-width", physicalDirectionMap[""]),
-]);
+const screenReaderAtoms = unique(["position", "width", "height", ...sideAtoms("padding", physicalDirectionMap[""]), ...sideAtoms("margin", physicalDirectionMap[""]), "overflow-x", "overflow-y", "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 
@@ -132,7 +103,6 @@ const backdropComponentAtoms = {
 } as const;
 
 const overlaps: Overlaps = {
-  // Bare-keyword aliases and full-name prefixes.
   ...one("display"),
   ...one("box-sizing"),
   ...one("position"),
@@ -141,21 +111,17 @@ const overlaps: Overlaps = {
   ...one("flex-wrap"),
   ...one("border-collapse"),
 
-  // Box families.
   ...box("p", "padding"),
   ...box("m", "margin"),
   ...box("scroll-m", "scroll-margin"),
   ...box("scroll-p", "scroll-padding"),
 
-  // Sizing families.
   ...sizeFamily("", ""),
   ...sizeFamily("min-", "min-"),
   ...sizeFamily("max-", "max-"),
 
-  // Positioning edges.
   ...physicalInsetEdgeMap,
 
-  // Flex/grid layout overlap.
   gap: ["column-gap", "row-gap"],
   "gap-x": ["column-gap"],
   "gap-y": ["row-gap"],
@@ -169,7 +135,6 @@ const overlaps: Overlaps = {
   "align-self": ["align-self"],
   "justify-self": ["justify-self"],
 
-  // Grid aliases and line shorthands.
   ...aliases("grid-template-columns", ["grid-columns", "grid-template-columns"]),
   ...aliases("grid-template-rows", ["grid-rows", "grid-template-rows"]),
   "grid-column": ["grid-column-start", "grid-column-end"],
@@ -182,7 +147,6 @@ const overlaps: Overlaps = {
   "grid-row-end": ["grid-row-end"],
   "grid-area": ["grid-row-start", "grid-column-start", "grid-row-end", "grid-column-end"],
 
-  // Layout shorthand axes.
   overflow: ["overflow-x", "overflow-y"],
   "overflow-x": ["overflow-x"],
   "overflow-y": ["overflow-y"],
@@ -190,7 +154,6 @@ const overlaps: Overlaps = {
   "overscroll-behavior-x": ["overscroll-behavior-x"],
   "overscroll-behavior-y": ["overscroll-behavior-y"],
 
-  // Text flow shorthands and multi-property helpers.
   "line-clamp": ["-webkit-line-clamp", "overflow-x", "overflow-y", "display", "-webkit-box-orient"],
   sr: screenReaderAtoms,
   "text-overflow": ["text-overflow"],
@@ -200,7 +163,6 @@ const overlaps: Overlaps = {
   "white-space": whiteSpaceAtoms,
   "white-space-collapse": ["white-space-collapse"],
 
-  // Font/text shorthands.
   "font-variant": fontVariantAtoms,
   ...aliases("font-variant-caps", ["font-variant-caps"]),
   ...aliases("font-variant-ligatures", ["font-variant-ligatures"]),
@@ -215,7 +177,6 @@ const overlaps: Overlaps = {
   "emphasis-style": ["text-emphasis-style"],
   "emphasis-color": ["text-emphasis-color"],
 
-  // Border/outline/radius families.
   ...borderLonghand("width"),
   ...borderLonghand("style"),
   ...borderLonghand("color"),
@@ -237,9 +198,6 @@ const overlaps: Overlaps = {
   "divide-x-width": ["divide-x-width"],
   "divide-y-width": ["divide-y-width"],
 
-  // Filter aliases. The composite `filter:` / `backdrop-filter:` reset only
-  // their own CSS property atom; component utilities keep separate component
-  // atoms so they can stack with each other.
   filter: ["filter"],
   "backdrop-filter": ["backdrop-filter"],
   ...aliases(filterComponentAtoms.blur, ["blur", "filter-blur"]),
@@ -261,11 +219,9 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-saturate"], ["backdrop-saturate"]),
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
-  // Shadow/ring width aliases.
   "ring-width": ["ring-width"],
   "inset-ring-width": ["inset-ring-width"],
 
-  // Transform component axes.
   translate: ["translate-x", "translate-y"],
   "translate-x": ["translate-x"],
   "translate-y": ["translate-y"],
@@ -278,7 +234,6 @@ const overlaps: Overlaps = {
   "skew-x": ["skew-x"],
   "skew-y": ["skew-y"],
 
-  // Transition/animation shorthands.
   transition: transitionAtoms,
   "transition-property": ["transition-property"],
   "transition-duration": ["transition-duration"],
@@ -297,7 +252,6 @@ const overlaps: Overlaps = {
   "animation-range-start": ["animation-range-start"],
   "animation-range-end": ["animation-range-end"],
 
-  // Timeline shorthands.
   "scroll-timeline": ["scroll-timeline-name", "scroll-timeline-axis"],
   "scroll-timeline-name": ["scroll-timeline-name"],
   "scroll-timeline-axis": ["scroll-timeline-axis"],
@@ -305,7 +259,6 @@ const overlaps: Overlaps = {
   "view-timeline-name": ["view-timeline-name"],
   "view-timeline-axis": ["view-timeline-axis"],
 
-  // Containment shorthand.
   "contain-intrinsic-size": ["contain-intrinsic-width", "contain-intrinsic-height"],
   "contain-intrinsic-width": ["contain-intrinsic-width"],
   "contain-intrinsic-height": ["contain-intrinsic-height"],
@@ -363,5 +316,4 @@ keyword("ring", "ring-width");
 keyword("inset-ring", "inset-ring-width");
 keyword("transition", transitionAtoms);
 
-/** The standard preset's conflict metadata, consumed by core's class merger. */
 export const conflicts: ConflictMeta = { keywords, overlaps };

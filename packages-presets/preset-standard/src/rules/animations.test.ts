@@ -2,23 +2,21 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("animation (named theme animations, on-demand @keyframes)", () => {
-  // resolves theme keyframes → full shorthand (duration/timing/count) + sibling @keyframes (emitted only when used).
   assertRule("animation:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}.animation\\:spin{animation:spin 1s infinite;}");
-  // a name whose theme entry carries a timing-function folds it into the shorthand.
+
   assertRule("animation:ping", "@keyframes ping{0%{transform:scale(1);opacity:1}75%,100%{transform:scale(2);opacity:0}}.animation\\:ping{animation:ping 1s cubic-bezier(0,0,.2,1) infinite;}");
-  // a name with per-name extra declarations applies them alongside the shorthand.
+
   assertRule(
     "animation:bounce-alt",
     "@keyframes bounce-alt{from,20%,53%,80%,to{animation-timing-function:cubic-bezier(0.215,0.61,0.355,1);transform:translate3d(0,0,0)}40%,43%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-30px,0)}70%{animation-timing-function:cubic-bezier(0.755,0.05,0.855,0.06);transform:translate3d(0,-15px,0)}90%{transform:translate3d(0,-4px,0)}}.animation\\:bounce-alt{animation:bounce-alt 1s infinite;transform-origin:center bottom;}",
   );
-  // a name with no theme duration defaults to `1s` (so the animation actually runs).
+
   assertRule("animation:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}.animation\\:flash{animation:flash 1s;}");
-  // `none` resets the animation.
+
   assertRule("animation:none", ".animation\\:none{animation:none;}");
-  // an unknown bare name (not in theme) emits nothing — use `[…]` for a raw shorthand.
+
   assertRule("animation:bogus", "");
-  // `[…]` / `$var` → raw shorthand, verbatim (no theme expansion, no @keyframes; you supply timing &
-  // keyframes yourself). `_`→space, commas survive a comma list of animations.
+
   assertRule("animation:[spin_1s_linear_infinite]", ".animation\\:\\[spin_1s_linear_infinite\\]{animation:spin 1s linear infinite;}");
   assertRule("animation:[spin,pulse]", ".animation\\:\\[spin\\,pulse\\]{animation:spin,pulse;}");
   assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
@@ -37,15 +35,12 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
 });
 
 describe("keyframes:<name> (standalone @keyframes, on-demand)", () => {
-  // emits ONLY the @keyframes block (no animation shorthand) — pairs with `animation-name:` + the timing longhands.
   assertRule("keyframes:spin", "@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}");
   assertRule("keyframes:flash", "@keyframes flash{from,50%,to{opacity:1}25%,75%{opacity:0}}");
-  // unknown name emits nothing.
   assertRule("keyframes:bogus", "");
 });
 
 describe("animation-name", () => {
-  // the longhand naming which @keyframes to play — any custom-ident passes through (names are open-ended); list / `$var`.
   assertRule("animation-name:spin", ".animation-name\\:spin{animation-name:spin;}");
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
@@ -58,7 +53,6 @@ describe("animation-name", () => {
 });
 
 describe("animation-duration", () => {
-  // time handler (no theme scale).
   assertRule("animation-duration:1s", ".animation-duration\\:1s{animation-duration:1s;}");
   assertRule("animation-duration:150", ".animation-duration\\:150{animation-duration:150ms;}");
   assertRule("animation-duration:0", ".animation-duration\\:0{animation-duration:0s;}");
@@ -78,7 +72,6 @@ describe("animation-delay", () => {
   assertRule("animation-delay:[0.5s]", ".animation-delay\\:\\[0\\.5s\\]{animation-delay:0.5s;}");
   assertRule("animation-delay:$x", ".animation-delay\\:\\$x{animation-delay:var(--x);}");
   assertRule("animation-delay:inherit", ".animation-delay\\:inherit{animation-delay:inherit;}");
-  // no theme scale → `none` is not a value (use `animation-delay:0`).
   assertRule("animation-delay:none", "");
 
   assertMerge(["animation-delay:100", "animation-delay:200"], "animation-delay:200");
@@ -88,18 +81,15 @@ describe("animation-delay", () => {
 });
 
 describe("animation-timing-function (animation-timing)", () => {
-  // theme easing curves reference the shared `--timing-<key>` var (emitted by the preflight).
   assertRule("animation-timing:ease-in", ".animation-timing\\:ease-in{animation-timing-function:var(--timing-ease-in);}");
   assertRule("animation-timing:tooltip", ".animation-timing\\:tooltip{animation-timing-function:var(--timing-tooltip);}");
-  assertRule("animation-timing-function:ease-in", ""); // 别名删除(v00.02)
-  // whitelisted CSS keywords pass through; arbitrary `[…]` / `$var` / globals too.
+  assertRule("animation-timing-function:ease-in", "");
   assertRule("animation-timing:linear", ".animation-timing\\:linear{animation-timing-function:linear;}");
   assertRule("animation-timing:step-start", ".animation-timing\\:step-start{animation-timing-function:step-start;}");
   assertRule("animation-timing:[ease-in-out]", ".animation-timing\\:\\[ease-in-out\\]{animation-timing-function:ease-in-out;}");
   assertRule("animation-timing:[steps(4,end)]", ".animation-timing\\:\\[steps\\(4\\,end\\)\\]{animation-timing-function:steps(4,end);}");
   assertRule("animation-timing:$x", ".animation-timing\\:\\$x{animation-timing-function:var(--x);}");
   assertRule("animation-timing:inherit", ".animation-timing\\:inherit{animation-timing-function:inherit;}");
-  // a non-whitelisted bare token is rejected (no blind pass-through).
   assertRule("animation-timing:foo", "");
 
   assertMerge(["animation-timing:ease-in", "animation-timing:linear"], "animation-timing:linear");
@@ -109,7 +99,6 @@ describe("animation-timing-function (animation-timing)", () => {
 });
 
 describe("animation-iteration-count (animation-iteration)", () => {
-  // 规范名 animation-iteration(中间名;`<number> | infinite` + bracket / cssvar / global;junk rejected)
   assertRule("animation-iteration:3", ".animation-iteration\\:3{animation-iteration-count:3;}");
   assertRule("animation-iteration:2.5", ".animation-iteration\\:2\\.5{animation-iteration-count:2.5;}");
   assertRule("animation-iteration:infinite", ".animation-iteration\\:infinite{animation-iteration-count:infinite;}");
@@ -117,7 +106,6 @@ describe("animation-iteration-count (animation-iteration)", () => {
   assertRule("animation-iteration:$x", ".animation-iteration\\:\\$x{animation-iteration-count:var(--x);}");
   assertRule("animation-iteration:inherit", ".animation-iteration\\:inherit{animation-iteration-count:inherit;}");
   assertRule("animation-iteration:foo", "");
-  // 删除的别名 → 不再产出(v00.02)
   assertRule("animation-count:3", "");
   assertRule("animation-iteration-count:infinite", "");
 
@@ -134,7 +122,6 @@ describe("animation-direction", () => {
   assertRule("animation-direction:alternate-reverse", ".animation-direction\\:alternate-reverse{animation-direction:alternate-reverse;}");
   assertRule("animation-direction:inherit", ".animation-direction\\:inherit{animation-direction:inherit;}");
   assertRule("animation-direction:initial", ".animation-direction\\:initial{animation-direction:initial;}");
-  // enum-only (no abbrev, no arbitrary/$var); junk emits nothing.
   assertRule("animation-direction:foo", "");
 
   assertMerge(["animation-direction:normal", "animation-direction:reverse"], "animation-direction:reverse");
@@ -150,7 +137,6 @@ describe("animation-fill-mode (animation-fill)", () => {
   assertRule("animation-fill:both", ".animation-fill\\:both{animation-fill-mode:both;}");
   assertRule("animation-fill:inherit", ".animation-fill\\:inherit{animation-fill-mode:inherit;}");
   assertRule("animation-fill:foo", "");
-  // 删除的别名 → 不再产出(v00.02)
   assertRule("animation-fill-mode:both", "");
 
   assertMerge(["animation-fill:none", "animation-fill:both"], "animation-fill:both");
@@ -164,7 +150,6 @@ describe("animation-play-state (animation-play)", () => {
   assertRule("animation-play:running", ".animation-play\\:running{animation-play-state:running;}");
   assertRule("animation-play:inherit", ".animation-play\\:inherit{animation-play-state:inherit;}");
   assertRule("animation-play:foo", "");
-  // 删除的别名 → 不再产出(v00.02)
   assertRule("animation-play-state:paused", "");
 
   assertMerge(["animation-play:running", "animation-play:paused"], "animation-play:paused");
@@ -174,16 +159,13 @@ describe("animation-play-state (animation-play)", () => {
 });
 
 describe("scroll-driven animation props", () => {
-  // animation-composition — enum.
   assertRule("animation-composition:replace", ".animation-composition\\:replace{animation-composition:replace;}");
   assertRule("animation-composition:accumulate", ".animation-composition\\:accumulate{animation-composition:accumulate;}");
   assertRule("animation-composition:foo", "");
-  // animation-timeline — auto/none + dashed-ident (passthrough) + functions via [].
   assertRule("animation-timeline:auto", ".animation-timeline\\:auto{animation-timeline:auto;}");
   assertRule("animation-timeline:none", ".animation-timeline\\:none{animation-timeline:none;}");
   assertRule("animation-timeline:--t", ".animation-timeline\\:--t{animation-timeline:--t;}");
   assertRule("animation-timeline:[scroll()]", ".animation-timeline\\:\\[scroll\\(\\)\\]{animation-timeline:scroll();}");
-  // animation-range (+ start / end) — normal + ranges/lengths via [].
   assertRule("animation-range:normal", ".animation-range\\:normal{animation-range:normal;}");
   assertRule("animation-range:[entry_exit]", ".animation-range\\:\\[entry_exit\\]{animation-range:entry exit;}");
   assertRule("animation-range-start:[cover]", ".animation-range-start\\:\\[cover\\]{animation-range-start:cover;}");

@@ -11,11 +11,11 @@ describe("will-change", () => {
   assertRule("will-change:scroll", ".will-change\\:scroll{will-change:scroll-position;}");
   assertRule("will-change:contents", ".will-change\\:contents{will-change:contents;}");
   assertRule("will-change:transform", ".will-change\\:transform{will-change:transform;}");
-  // bare <custom-ident> passthrough (property names + the canonical scroll-position)
+
   assertRule("will-change:scroll-position", ".will-change\\:scroll-position{will-change:scroll-position;}");
   assertRule("will-change:opacity", ".will-change\\:opacity{will-change:opacity;}");
   assertRule("will-change:top", ".will-change\\:top{will-change:top;}");
-  // arbitrary (comma list) / css-var fallback
+
   assertRule("will-change:[transform,opacity]", ".will-change\\:\\[transform\\,opacity\\]{will-change:transform,opacity;}");
   assertRule("will-change:$x", ".will-change\\:\\$x{will-change:var(--x);}");
 });
@@ -25,31 +25,30 @@ describe("text-rendering", () => {
   assertRule("text-rendering:optimizeSpeed", ".text-rendering\\:optimizeSpeed{text-rendering:optimizeSpeed;}");
   assertRule("text-rendering:optimizeLegibility", ".text-rendering\\:optimizeLegibility{text-rendering:optimizeLegibility;}");
   assertRule("text-rendering:geometricPrecision", ".text-rendering\\:geometricPrecision{text-rendering:geometricPrecision;}");
-  // short aliases
+
   assertRule("text-rendering:speed", ".text-rendering\\:speed{text-rendering:optimizeSpeed;}");
   assertRule("text-rendering:legibility", ".text-rendering\\:legibility{text-rendering:optimizeLegibility;}");
   assertRule("text-rendering:precision", ".text-rendering\\:precision{text-rendering:geometricPrecision;}");
   assertRule("text-rendering:inherit", ".text-rendering\\:inherit{text-rendering:inherit;}");
-  // arbitrary / css-var fallback
+
   assertRule("text-rendering:$x", ".text-rendering\\:\\$x{text-rendering:var(--x);}");
 });
 
 describe("image-rendering", () => {
   assertRule("image-rendering:auto", ".image-rendering\\:auto{image-rendering:auto;}");
-  // `edge` is an alias for the standard `crisp-edges`
+
   assertRule("image-rendering:edge", ".image-rendering\\:edge{image-rendering:crisp-edges;}");
   assertRule("image-rendering:crisp-edges", ".image-rendering\\:crisp-edges{image-rendering:crisp-edges;}");
   assertRule("image-rendering:pixelated", ".image-rendering\\:pixelated{image-rendering:pixelated;}");
   assertRule("image-rendering:smooth", ".image-rendering\\:smooth{image-rendering:smooth;}");
   assertRule("image-rendering:high-quality", ".image-rendering\\:high-quality{image-rendering:high-quality;}");
-  // global keyword
+
   assertRule("image-rendering:inherit", ".image-rendering\\:inherit{image-rendering:inherit;}");
-  // arbitrary / css-var fallback
+
   assertRule("image-rendering:$x", ".image-rendering\\:\\$x{image-rendering:var(--x);}");
 });
 
 describe("image-orientation", () => {
-  // W3C `from-image | none | [<angle>? flip?]`
   assertRule("image-orientation:from-image", ".image-orientation\\:from-image{image-orientation:from-image;}");
   assertRule("image-orientation:none", ".image-orientation\\:none{image-orientation:none;}");
   assertRule("image-orientation:[90deg]", ".image-orientation\\:\\[90deg\\]{image-orientation:90deg;}");
@@ -64,7 +63,6 @@ describe("image-orientation", () => {
 });
 
 describe("view-transition-name", () => {
-  // W3C `none | <custom-ident>`; custom idents pass through
   assertRule("view-transition-name:none", ".view-transition-name\\:none{view-transition-name:none;}");
   assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
   assertRule("view-transition-name:[a]", ".view-transition-name\\:\\[a\\]{view-transition-name:a;}");

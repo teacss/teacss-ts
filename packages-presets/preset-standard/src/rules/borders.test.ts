@@ -2,24 +2,23 @@ import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
 describe("border bare width (1px + default-style var) — full + every direction", () => {
-  // bare `border`/`border-<dir>` → 1px width + `border-style: var(--T-border-style, solid)` so it's visible.
   assertRule("border", ".border{border-width:1px;border-style:var(--T-border-style, solid);}");
-  // physical
+
   assertRule("border-t", ".border-t{border-top-width:1px;border-top-style:var(--T-border-style, solid);}");
   assertRule("border-r", ".border-r{border-right-width:1px;border-right-style:var(--T-border-style, solid);}");
   assertRule("border-b", ".border-b{border-bottom-width:1px;border-bottom-style:var(--T-border-style, solid);}");
   assertRule("border-l", ".border-l{border-left-width:1px;border-left-style:var(--T-border-style, solid);}");
-  // axes
+
   assertRule("border-x", ".border-x{border-inline-width:1px;border-inline-style:var(--T-border-style, solid);}");
   assertRule("border-y", ".border-y{border-block-width:1px;border-block-style:var(--T-border-style, solid);}");
-  // logical sides
+
   assertRule("border-s", ".border-s{border-inline-start-width:1px;border-inline-start-style:var(--T-border-style, solid);}");
   assertRule("border-e", ".border-e{border-inline-end-width:1px;border-inline-end-style:var(--T-border-style, solid);}");
   assertRule("border-bs", ".border-bs{border-block-start-width:1px;border-block-start-style:var(--T-border-style, solid);}");
   assertRule("border-be", ".border-be{border-block-end-width:1px;border-block-end-style:var(--T-border-style, solid);}");
-  // de-dup: three-letter inline `is`/`ie` removed (use single-letter `s`/`e` above)
+
   assertRule("border-is", "");
-  // `b` / `b-*` is NOT a border abbrev (too ambiguous) → nothing
+
   assertRule("b", "");
   assertRule("b-y:2", "");
 
@@ -41,13 +40,10 @@ describe("border bare width (1px + default-style var) — full + every direction
 });
 
 describe("border: shorthand escape — only []/$var/global resolve (v00.01, no value overload)", () => {
-  // whole-shorthand escape hatch
   assertRule("border:[1px_solid_red]", ".border\\:\\[1px_solid_red\\]{border:1px solid red;}");
   assertRule("border:[3px]", ".border\\:\\[3px\\]{border:3px;}");
   assertRule("border:$x", ".border\\:\\$x{border:var(--x);}");
   assertRule("border:inherit", ".border\\:inherit{border:inherit;}");
-  // single values no longer dispatch — use border-width: / border-style: / border-color:
-  // (the `border:` prefix only resolves [].../$var/global, so a bare value emits nothing).
   assertRule("border:2", "");
 
   const narrowLonghands = ["border-t-width:2", "border-r-style:dashed", "border-b-color:blue-800", "border-x-color:blue", "border-y-style:dotted"];
@@ -63,13 +59,11 @@ describe("border: shorthand escape — only []/$var/global resolve (v00.01, no v
 });
 
 describe("border-<dir>: directional shorthand escape — only []/$var/global resolve (v00.01)", () => {
-  // whole-shorthand escape hatch per direction → `border-<seg>: <value>`
   assertRule("border-t:[2px_solid_red]", ".border-t\\:\\[2px_solid_red\\]{border-top:2px solid red;}");
   assertRule("border-r:[1px_dashed]", ".border-r\\:\\[1px_dashed\\]{border-right:1px dashed;}");
   assertRule("border-x:$x", ".border-x\\:\\$x{border-inline:var(--x);}");
   assertRule("border-y:inherit", ".border-y\\:inherit{border-block:inherit;}");
   assertRule("border-bs:[2px]", ".border-bs\\:\\[2px\\]{border-block-start:2px;}");
-  // single values no longer dispatch — use border-<dir>-width|style|color:.
   assertRule("border-t:2", "");
 
   assertMerge(["border-t:[2px_solid_red]", "border-t-width:4"], "border-t:[2px_solid_red] border-t-width:4");
@@ -81,7 +75,6 @@ describe("border-<dir>: directional shorthand escape — only []/$var/global res
 });
 
 describe("border width/style/color explicit escapes — every direction", () => {
-  // border-width: / border-{dir}-width: emit the width + default-style var (so width-only is visible).
   assertRule("border-width:2", ".border-width\\:2{border-width:2px;border-style:var(--T-border-style, solid);}");
   assertRule("border-width:1x", ".border-width\\:1x{border-width:var(--spacing-1x);border-style:var(--T-border-style, solid);}");
   assertRule("border-width:[3px]", ".border-width\\:\\[3px\\]{border-width:3px;border-style:var(--T-border-style, solid);}");
@@ -97,11 +90,9 @@ describe("border width/style/color explicit escapes — every direction", () => 
   assertRule("border-e-width:inherit", ".border-e-width\\:inherit{border-inline-end-width:inherit;border-inline-end-style:var(--T-border-style, solid);}");
   assertRule("border-bs-width:$x", ".border-bs-width\\:\\$x{border-block-start-width:var(--x);border-block-start-style:var(--T-border-style, solid);}");
   assertRule("border-be-width:$x", ".border-be-width\\:\\$x{border-block-end-width:var(--x);border-block-end-style:var(--T-border-style, solid);}");
-  // border-{dir}-style: sets the shared --T-border-style var + the concrete side style.
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{--T-border-style:dashed;border-top-style:dashed;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
   assertRule("border-bs-style:dotted", ".border-bs-style\\:dotted{--T-border-style:dotted;border-block-start-style:dotted;}");
-  // border-{dir}-color:
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
   assertRule("border-be-color:[#abc]", ".border-be-color\\:\\[\\#abc\\]{border-block-end-color:#abc;}");
@@ -147,7 +138,6 @@ describe("border-color (full + directional, full color grammar)", () => {
   assertRule("border-color:[#abc]", ".border-color\\:\\[\\#abc\\]{border-color:#abc;}");
   assertRule("border-color:$x", ".border-color\\:\\$x{border-color:var(--x);}");
   assertRule("border-color:red-800/50", ".border-color\\:red-800\\/50{border-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
-  // directional
   assertRule("border-t-color:blue-800", ".border-t-color\\:blue-800{border-top-color:var(--color-blue-800);}");
   assertRule("border-x-color:blue", ".border-x-color\\:blue{border-inline-color:blue;}");
 });
@@ -161,15 +151,12 @@ describe("border-style (sets shared --T-border-style var + concrete style)", () 
   assertRule("border-style:[dotted]", ".border-style\\:\\[dotted\\]{--T-border-style:dotted;border-style:dotted;}");
   assertRule("border-style:$x", ".border-style\\:\\$x{--T-border-style:var(--x);border-style:var(--x);}");
   assertRule("border-style:inherit", ".border-style\\:inherit{--T-border-style:inherit;border-style:inherit;}");
-  // directional explicit escape — border-{dir}-style:
   assertRule("border-t-style:dashed", ".border-t-style\\:dashed{--T-border-style:dashed;border-top-style:dashed;}");
   assertRule("border-x-style:$x", ".border-x-style\\:\\$x{--T-border-style:var(--x);border-inline-style:var(--x);}");
 });
 
 describe("border-radius (rounded)", () => {
-  // bare default + radius scale (1x–9x) + full/none + corners (physical + logical) + arbitrary/$var/fraction/global
   assertRule("rounded", ".rounded{border-radius:0.25rem;}");
-  // `rd` abbrev removed
   assertRule("rd", "");
   assertRule("rounded:3x", ".rounded\\:3x{border-radius:var(--radius-3x);}");
   assertRule("rounded:full", ".rounded\\:full{border-radius:calc(infinity * 1px);}");
@@ -207,14 +194,11 @@ describe("border-radius (rounded)", () => {
 });
 
 describe("outline (--T-outline-style mechanism, no value overload — v00.01)", () => {
-  // bare `outline` → visible 1px, style via the default-style var
   assertRule("outline", ".outline{outline-width:1px;outline-style:var(--T-outline-style, solid);}");
-  // `outline:` is the raw shorthand escape — only []/$var/global resolve
   assertRule("outline:[2px_solid_red]", ".outline\\:\\[2px_solid_red\\]{outline:2px solid red;}");
   assertRule("outline:[2px]", ".outline\\:\\[2px\\]{outline:2px;}");
   assertRule("outline:$x", ".outline\\:\\$x{outline:var(--x);}");
   assertRule("outline:inherit", ".outline\\:inherit{outline:inherit;}");
-  // bare keyword/number/color no longer dispatch via `outline:` — use the longhands.
   assertRule("outline:2", "");
 
   const outlineLonghands = ["outline-width:2", "outline-style:dashed", "outline-color:red-800"];
@@ -230,7 +214,6 @@ describe("outline (--T-outline-style mechanism, no value overload — v00.01)", 
 });
 
 describe("outline-width / -offset / -color / -style longhands (--T-outline-style)", () => {
-  // outline-width: → width + the default-style var (so width-only is visible & composable)
   assertRule("outline-width:2", ".outline-width\\:2{outline-width:2px;outline-style:var(--T-outline-style, solid);}");
   assertRule("outline-width:thin", ".outline-width\\:thin{outline-width:thin;outline-style:var(--T-outline-style, solid);}");
   assertRule("outline-width:medium", ".outline-width\\:medium{outline-width:medium;outline-style:var(--T-outline-style, solid);}");
@@ -238,23 +221,19 @@ describe("outline-width / -offset / -color / -style longhands (--T-outline-style
   assertRule("outline-width:[3px]", ".outline-width\\:\\[3px\\]{outline-width:3px;outline-style:var(--T-outline-style, solid);}");
   assertRule("outline-width:$x", ".outline-width\\:\\$x{outline-width:var(--x);outline-style:var(--T-outline-style, solid);}");
   assertRule("outline-width:inherit", ".outline-width\\:inherit{outline-width:inherit;outline-style:var(--T-outline-style, solid);}");
-  // outline-offset (plain)
   assertRule("outline-offset:2", ".outline-offset\\:2{outline-offset:2px;}");
   assertRule("outline-offset:[2px]", ".outline-offset\\:\\[2px\\]{outline-offset:2px;}");
-  // outline-color (plain color grammar + auto / invert)
   assertRule("outline-color:red-800", ".outline-color\\:red-800{outline-color:var(--color-red-800);}");
   assertRule("outline-color:current", ".outline-color\\:current{outline-color:currentColor;}");
   assertRule("outline-color:$x", ".outline-color\\:\\$x{outline-color:var(--x);}");
   assertRule("outline-color:auto", ".outline-color\\:auto{outline-color:auto;}");
   assertRule("outline-color:invert", ".outline-color\\:invert{outline-color:invert;}");
-  // outline-style: → sets the --T var AND the property (so a sibling width util picks it up)
   assertRule("outline-style:solid", ".outline-style\\:solid{--T-outline-style:solid;outline-style:solid;}");
   assertRule("outline-style:dashed", ".outline-style\\:dashed{--T-outline-style:dashed;outline-style:dashed;}");
   assertRule("outline-style:auto", ".outline-style\\:auto{--T-outline-style:auto;outline-style:auto;}");
   assertRule("outline-style:[dashed]", ".outline-style\\:\\[dashed\\]{--T-outline-style:dashed;outline-style:dashed;}");
   assertRule("outline-style:$x", ".outline-style\\:\\$x{--T-outline-style:var(--x);outline-style:var(--x);}");
   assertRule("outline-style:inherit", ".outline-style\\:inherit{--T-outline-style:inherit;outline-style:inherit;}");
-  // `hidden` is not a valid outline-style → nothing
   assertRule("outline-style:hidden", "");
 
   assertMerge(["outline-width:1", "outline-width:2"], "outline-width:2");
@@ -266,10 +245,8 @@ describe("outline-width / -offset / -color / -style longhands (--T-outline-style
 });
 
 describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", () => {
-  // bare → 1px between children
   assertRule("divide-x", ":where(.divide-x>:not(:last-child)){border-left-width:1px;border-right-width:1px;}");
   assertRule("divide-y", ":where(.divide-y>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
-  // the colon form no longer dispatches — use divide-(x|y)-width: / divide-color: / divide-style:.
   assertRule("divide-x:2", "");
 
   assertMerge(["divide-x", "divide-x-width:2"], "divide-x-width:2");
@@ -282,14 +259,11 @@ describe("divide-x / divide-y: bare 1px only — no value overload (v00.01)", ()
 });
 
 describe("divide escapes: axis width + all-edges color / style", () => {
-  // axis width escape — accepts arbitrary / $var / global
   assertRule("divide-x-width:2", ":where(.divide-x-width\\:2>:not(:last-child)){border-left-width:2px;border-right-width:2px;}");
   assertRule("divide-x-width:[3px]", ":where(.divide-x-width\\:\\[3px\\]>:not(:last-child)){border-left-width:3px;border-right-width:3px;}");
   assertRule("divide-x-width:$x", ":where(.divide-x-width\\:\\$x>:not(:last-child)){border-left-width:var(--x);border-right-width:var(--x);}");
   assertRule("divide-y-width:1", ":where(.divide-y-width\\:1>:not(:last-child)){border-top-width:1px;border-bottom-width:1px;}");
-  // `0` is normalized to `0px` (the px helper would emit a bare `0`).
   assertRule("divide-x-width:0", ":where(.divide-x-width\\:0>:not(:last-child)){border-left-width:0px;border-right-width:0px;}");
-  // divide-color / divide-style — all edges
   assertRule("divide-color:red-800", ":where(.divide-color\\:red-800>:not(:last-child)){border-color:var(--color-red-800);}");
   assertRule("divide-color:current", ":where(.divide-color\\:current>:not(:last-child)){border-color:currentColor;}");
   assertRule("divide-color:$x", ":where(.divide-color\\:\\$x>:not(:last-child)){border-color:var(--x);}");
@@ -311,7 +285,6 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-image-slice:[30%_fill]", ".border-image-slice\\:\\[30\\%_fill\\]{border-image-slice:30% fill;}");
   assertRule("border-image-width:3", ".border-image-width\\:3{border-image-width:3;}");
   assertRule("border-image-outset:[2]", ".border-image-outset\\:\\[2\\]{border-image-outset:2;}");
-  // v00.03: `border-image-repeat` renamed to `border-repeat` (aligns with bg-repeat/mask-repeat)
   assertRule("border-repeat:round", ".border-repeat\\:round{border-image-repeat:round;}");
   assertRule("border-repeat:stretch", ".border-repeat\\:stretch{border-image-repeat:stretch;}");
   assertRule("border-repeat:space", ".border-repeat\\:space{border-image-repeat:space;}");
@@ -319,7 +292,6 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertRule("border-repeat:$x", ".border-repeat\\:\\$x{border-image-repeat:var(--x);}");
   assertRule("border-repeat:inherit", ".border-repeat\\:inherit{border-image-repeat:inherit;}");
   assertRule("border-repeat:foo", "");
-  // removed `border-image-repeat:` long prefix → nothing
   assertRule("border-image-repeat:round", "");
   assertRule("border-image:[url(b.png)_30_round]", ".border-image\\:\\[url\\(b\\.png\\)_30_round\\]{border-image:url(b.png) 30 round;}");
 
@@ -335,19 +307,13 @@ describe("border-image (source / slice / width / outset / repeat + shorthand)", 
   assertMerge(["border-repeat:round@hover", "border-image:[url(border.png)_30]@hover"], "border-image:[url(border.png)_30]@hover");
 });
 
-// ── composable gradient-border engine ───────────────────────────────────────────
-// Mirrors the background gradient engine but targets `border-image-source` (with
-// `border-image-slice:1` so the gradient fills the border box). Independent
-// `--T-border-gradient-*` component vars so utilities stack instead of overwriting.
 const FIRST = "var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab)";
 const STOPS = `var(--T-border-gradient-via-stops, ${FIRST}, var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position))`;
 const VIA_STOPS = `${FIRST}, var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-via) var(--T-border-gradient-via-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position)`;
 
 describe("border-conic — every scenario", () => {
-  // ── bare (interpolation defaults to `in oklab` via the FIRST fallback; no var emitted) ──
   assertRule("border-conic", ".border-conic{border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── angle: `from <angle>` (bare number → deg) → --T-border-gradient-position ──
   assertRule("border-conic:0", ".border-conic\\:0{--T-border-gradient-position:from 0deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:90", ".border-conic\\:90{--T-border-gradient-position:from 90deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:-45", ".border-conic\\:-45{--T-border-gradient-position:from -45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -357,7 +323,6 @@ describe("border-conic — every scenario", () => {
   assertRule("border-conic:1.5rad", ".border-conic\\:1\\.5rad{--T-border-gradient-position:from 1.5rad;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:100grad", ".border-conic\\:100grad{--T-border-gradient-position:from 100grad;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── position: dedicated `border-conic-at:<position>` → --T-border-gradient-at (its own var); all 9 placements + arbitrary + $var ──
   assertRule("border-conic-at:center", ".border-conic-at\\:center{--T-border-gradient-at:at center;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:top", ".border-conic-at\\:top{--T-border-gradient-at:at top;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:bottom", ".border-conic-at\\:bottom{--T-border-gradient-at:at bottom;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -372,46 +337,37 @@ describe("border-conic — every scenario", () => {
   assertRule("border-conic-at:$x", ".border-conic-at\\:\\$x{--T-border-gradient-at:at var(--x);border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:foo-bar", "");
 
-  // ── arbitrary geometry (verbatim — write `from`/`at` yourself) → --T-border-gradient-position ──
   assertRule("border-conic:[from_45deg]", ".border-conic\\:\\[from_45deg\\]{--T-border-gradient-position:from 45deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:[from_45deg_at_center]", ".border-conic\\:\\[from_45deg_at_center\\]{--T-border-gradient-position:from 45deg at center;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── interpolation only (bare; `in` auto-prepended) → --T-border-gradient-interp ──
   assertRule("border-conic:oklch", ".border-conic\\:oklch{--T-border-gradient-interp:in oklch;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:longer", ".border-conic\\:longer{--T-border-gradient-interp:in oklch longer hue;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:hsl-shorter", ".border-conic\\:hsl-shorter{--T-border-gradient-interp:in hsl shorter hue;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic:srgb-linear", ".border-conic\\:srgb-linear{--T-border-gradient-interp:in srgb-linear;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── geometry + interpolation (`/` separator) → both vars ──
   assertRule("border-conic:90/oklch", ".border-conic\\:90\\/oklch{--T-border-gradient-position:from 90deg;--T-border-gradient-interp:in oklch;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-conic-at:center/hsl", ".border-conic-at\\:center\\/hsl{--T-border-gradient-at:at center;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;--T-border-gradient-interp:in hsl;}");
   assertRule("border-conic:[from_45deg_at_center]/longer", ".border-conic\\:\\[from_45deg_at_center\\]\\/longer{--T-border-gradient-position:from 45deg at center;--T-border-gradient-interp:in oklch longer hue;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
   assertRule("border-conic:/oklch", "");
 });
 
 describe("border-linear — every scenario", () => {
-  // ── bare (default direction; interpolation defaults to `in oklab` via FIRST) ──
   assertRule("border-linear", ".border-linear{border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── angle: bare number → deg → --T-border-gradient-position ──
   assertRule("border-linear:0", ".border-linear\\:0{--T-border-gradient-position:0deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:45", ".border-linear\\:45{--T-border-gradient-position:45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:45.5", ".border-linear\\:45\\.5{--T-border-gradient-position:45.5deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:-45", ".border-linear\\:-45{--T-border-gradient-position:-45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
-  // ── angle: explicit unit (deg/grad/rad/turn) → as-is ──
   assertRule("border-linear:30deg", ".border-linear\\:30deg{--T-border-gradient-position:30deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:-30deg", ".border-linear\\:-30deg{--T-border-gradient-position:-30deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:0.5turn", ".border-linear\\:0\\.5turn{--T-border-gradient-position:0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:-0.5turn", ".border-linear\\:-0\\.5turn{--T-border-gradient-position:-0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:1.5rad", ".border-linear\\:1\\.5rad{--T-border-gradient-position:1.5rad;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:100grad", ".border-linear\\:100grad{--T-border-gradient-position:100grad;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
-  // ── angle: arbitrary ──
   assertRule("border-linear:[0.5turn]", ".border-linear\\:\\[0\\.5turn\\]{--T-border-gradient-position:0.5turn;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:[30deg]", ".border-linear\\:\\[30deg\\]{--T-border-gradient-position:30deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── direction: dedicated `border-linear-to:<side-or-corner>` (pure value), all 8 → --T-border-gradient-position ──
   assertRule("border-linear-to:top", ".border-linear-to\\:top{--T-border-gradient-position:to top;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:bottom", ".border-linear-to\\:bottom{--T-border-gradient-position:to bottom;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:left", ".border-linear-to\\:left{--T-border-gradient-position:to left;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -425,52 +381,41 @@ describe("border-linear — every scenario", () => {
   assertRule("border-linear-to:$x", ".border-linear-to\\:\\$x{--T-border-gradient-position:to var(--x);border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:foo-bar", "");
 
-  // ── interpolation only (bare; `in` auto-prepended) → --T-border-gradient-interp ──
   assertRule("border-linear:oklch", ".border-linear\\:oklch{--T-border-gradient-interp:in oklch;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:srgb", ".border-linear\\:srgb{--T-border-gradient-interp:in srgb;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:hsl", ".border-linear\\:hsl{--T-border-gradient-interp:in hsl;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
-  // hue methods (bare → oklch default)
   assertRule("border-linear:longer", ".border-linear\\:longer{--T-border-gradient-interp:in oklch longer hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:shorter", ".border-linear\\:shorter{--T-border-gradient-interp:in oklch shorter hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:increasing", ".border-linear\\:increasing{--T-border-gradient-interp:in oklch increasing hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:decreasing", ".border-linear\\:decreasing{--T-border-gradient-interp:in oklch decreasing hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
-  // <space>-<hue-method> dash form
   assertRule("border-linear:oklch-longer", ".border-linear\\:oklch-longer{--T-border-gradient-interp:in oklch longer hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:hsl-shorter", ".border-linear\\:hsl-shorter{--T-border-gradient-interp:in hsl shorter hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
-  // hyphenated / digit-bearing color spaces kept literal
   assertRule("border-linear:srgb-linear", ".border-linear\\:srgb-linear{--T-border-gradient-interp:in srgb-linear;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:display-p3", ".border-linear\\:display-p3{--T-border-gradient-interp:in display-p3;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:rec2020", ".border-linear\\:rec2020{--T-border-gradient-interp:in rec2020;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:foo", "");
-  // arbitrary interpolation goes after `/` (a bare `[…]` is an arbitrary angle/position)
   assertRule("border-linear-to:top/[in_oklch_longer_hue]", ".border-linear-to\\:top\\/\\[in_oklch_longer_hue\\]{--T-border-gradient-position:to top;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;--T-border-gradient-interp:in oklch longer hue;}");
 
-  // ── angle/direction + interpolation (`/` separator) → both vars ──
   assertRule("border-linear:45/oklch", ".border-linear\\:45\\/oklch{--T-border-gradient-position:45deg;--T-border-gradient-interp:in oklch;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear:30deg/longer", ".border-linear\\:30deg\\/longer{--T-border-gradient-position:30deg;--T-border-gradient-interp:in oklch longer hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-linear-to:top/longer", ".border-linear-to\\:top\\/longer{--T-border-gradient-position:to top;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;--T-border-gradient-interp:in oklch longer hue;}");
   assertRule("border-linear-to:right/hsl", ".border-linear-to\\:right\\/hsl{--T-border-gradient-position:to right;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;--T-border-gradient-interp:in hsl;}");
   assertRule("border-linear:[0.5turn]/hsl-shorter", ".border-linear\\:\\[0\\.5turn\\]\\/hsl-shorter{--T-border-gradient-position:0.5turn;--T-border-gradient-interp:in hsl shorter hue;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
   assertRule("border-linear:/oklch", "");
 });
 
 describe("border-radial — every scenario", () => {
-  // ── bare (default ending-shape/size; interpolation defaults to `in oklab` via FIRST) ──
   assertRule("border-radial", ".border-radial{border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── shape → --T-border-gradient-shape ──
   assertRule("border-radial:circle", ".border-radial\\:circle{--T-border-gradient-shape:circle;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:ellipse", ".border-radial\\:ellipse{--T-border-gradient-shape:ellipse;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── size → --T-border-gradient-size ──
   assertRule("border-radial:closest-side", ".border-radial\\:closest-side{--T-border-gradient-size:closest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:closest-corner", ".border-radial\\:closest-corner{--T-border-gradient-size:closest-corner;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:farthest-side", ".border-radial\\:farthest-side{--T-border-gradient-size:farthest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:farthest-corner", ".border-radial\\:farthest-corner{--T-border-gradient-size:farthest-corner;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── position: dedicated `border-radial-at:<position>` → --T-border-gradient-at (its own var) ──
   assertRule("border-radial-at:center", ".border-radial-at\\:center{--T-border-gradient-at:at center;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:top", ".border-radial-at\\:top{--T-border-gradient-at:at top;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:bottom", ".border-radial-at\\:bottom{--T-border-gradient-at:at bottom;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
@@ -485,39 +430,32 @@ describe("border-radial — every scenario", () => {
   assertRule("border-radial-at:$x", ".border-radial-at\\:\\$x{--T-border-gradient-at:at var(--x);border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:foo-bar", "");
 
-  // ── arbitrary: full geometry (shape/size/position combined) lands verbatim in --T-border-gradient-size ──
   assertRule("border-radial:[circle_at_top]", ".border-radial\\:\\[circle_at_top\\]{--T-border-gradient-size:circle at top;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:[ellipse_closest-side_at_center]", ".border-radial\\:\\[ellipse_closest-side_at_center\\]{--T-border-gradient-size:ellipse closest-side at center;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── interpolation only (bare; `in` auto-prepended) → --T-border-gradient-interp ──
   assertRule("border-radial:oklch", ".border-radial\\:oklch{--T-border-gradient-interp:in oklch;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:hsl", ".border-radial\\:hsl{--T-border-gradient-interp:in hsl;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:longer", ".border-radial\\:longer{--T-border-gradient-interp:in oklch longer hue;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:hsl-shorter", ".border-radial\\:hsl-shorter{--T-border-gradient-interp:in hsl shorter hue;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:srgb-linear", ".border-radial\\:srgb-linear{--T-border-gradient-interp:in srgb-linear;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── geometry + interpolation (`/` separator) → both vars ──
   assertRule("border-radial:circle/oklch", ".border-radial\\:circle\\/oklch{--T-border-gradient-shape:circle;--T-border-gradient-interp:in oklch;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial:closest-side/longer", ".border-radial\\:closest-side\\/longer{--T-border-gradient-size:closest-side;--T-border-gradient-interp:in oklch longer hue;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
   assertRule("border-radial-at:center/hsl", ".border-radial-at\\:center\\/hsl{--T-border-gradient-at:at center;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;--T-border-gradient-interp:in hsl;}");
   assertRule("border-radial:[circle_at_top]/oklch", ".border-radial\\:\\[circle_at_top\\]\\/oklch{--T-border-gradient-size:circle at top;--T-border-gradient-interp:in oklch;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}");
 
-  // ── `/` is strictly a separator — no leading-`/` (interpolation-only) form ──
   assertRule("border-radial:/oklch", "");
 });
 
 describe("border-gradient composability — independent component vars stack (no overwrite)", () => {
-  // angle and interpolation are independent utilities, both apply
   assertRule(
     ["border-linear:45", "border-linear:oklch"],
     ".border-linear\\:45{--T-border-gradient-position:45deg;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}.border-linear\\:oklch{--T-border-gradient-interp:in oklch;border-image-source:linear-gradient(var(--T-border-gradient-stops));border-image-slice:1;}",
   );
-  // radial shape + size + position compose without arbitrary values
   assertRule(
     ["border-radial:circle", "border-radial:closest-side", "border-radial-at:center"],
     ".border-radial-at\\:center{--T-border-gradient-at:at center;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}.border-radial\\:circle{--T-border-gradient-shape:circle;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}.border-radial\\:closest-side{--T-border-gradient-size:closest-side;border-image-source:radial-gradient(var(--T-border-gradient-stops));border-image-slice:1;}",
   );
-  // conic angle + position compose
   assertRule(
     ["border-conic:90", "border-conic-at:center"],
     ".border-conic-at\\:center{--T-border-gradient-at:at center;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}.border-conic\\:90{--T-border-gradient-position:from 90deg;border-image-source:conic-gradient(var(--T-border-gradient-stops));border-image-slice:1;}",
@@ -525,93 +463,70 @@ describe("border-gradient composability — independent component vars stack (no
 });
 
 describe("border-from — every scenario", () => {
-  // ── color stop: full color grammar (sets --T-border-gradient-from + the stops chain) ──
-  // palette name-NN → var
   assertRule("border-from:red-800", `.border-from\\:red-800{--T-border-gradient-from:var(--color-red-800);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:slate-950", `.border-from\\:slate-950{--T-border-gradient-from:var(--color-slate-950);--T-border-gradient-stops:${STOPS};}`);
-  // named / keyword / hex / current / css-var
   assertRule("border-from:red", `.border-from\\:red{--T-border-gradient-from:red;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:transparent", `.border-from\\:transparent{--T-border-gradient-from:transparent;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:current", `.border-from\\:current{--T-border-gradient-from:currentColor;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:[#abc]", `.border-from\\:\\[\\#abc\\]{--T-border-gradient-from:#abc;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:$x", `.border-from\\:\\$x{--T-border-gradient-from:var(--x);--T-border-gradient-stops:${STOPS};}`);
-  // `/NN` opacity → color-mix
   assertRule("border-from:red-800/50", `.border-from\\:red-800\\/50{--T-border-gradient-from:color-mix(in oklab, var(--color-red-800) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:current/50", `.border-from\\:current\\/50{--T-border-gradient-from:color-mix(in oklab, currentColor 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:[#abc]/30", `.border-from\\:\\[\\#abc\\]\\/30{--T-border-gradient-from:color-mix(in oklab, #abc 30%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-from:$x/50", `.border-from\\:\\$x\\/50{--T-border-gradient-from:color-mix(in oklab, var(--x) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
-  // invalid palette reference → no output
   assertRule("border-from:red-13", "");
 
-  // ── stop position: bare `%` (shortcut) or the explicit `border-from-position:` prefix ──
   assertRule("border-from:50%", ".border-from\\:50\\%{--T-border-gradient-from-position:50%;}");
   assertRule("border-from-position:20%", ".border-from-position\\:20\\%{--T-border-gradient-from-position:20%;}");
 });
 
 describe("border-via — every scenario", () => {
-  // ── color stop: sets --T-border-gradient-via, switches the stops chain to the 3-stop via chain ──
-  // palette name-NN → var
   assertRule("border-via:blue-800", `.border-via\\:blue-800{--T-border-gradient-via:var(--color-blue-800);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:slate-950", `.border-via\\:slate-950{--T-border-gradient-via:var(--color-slate-950);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
-  // named / keyword / hex / current / css-var
   assertRule("border-via:red", `.border-via\\:red{--T-border-gradient-via:red;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:transparent", `.border-via\\:transparent{--T-border-gradient-via:transparent;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:current", `.border-via\\:current{--T-border-gradient-via:currentColor;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:[#abc]", `.border-via\\:\\[\\#abc\\]{--T-border-gradient-via:#abc;--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:$x", `.border-via\\:\\$x{--T-border-gradient-via:var(--x);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
-  // `/NN` opacity → color-mix
   assertRule("border-via:blue-800/50", `.border-via\\:blue-800\\/50{--T-border-gradient-via:color-mix(in oklab, var(--color-blue-800) 50%, transparent);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
   assertRule("border-via:$x/50", `.border-via\\:\\$x\\/50{--T-border-gradient-via:color-mix(in oklab, var(--x) 50%, transparent);--T-border-gradient-via-stops:${VIA_STOPS};--T-border-gradient-stops:var(--T-border-gradient-via-stops);}`);
-  // invalid palette reference → no output
   assertRule("border-via:blue-99", "");
 
-  // ── stop position: bare `%` shortcut or the explicit `border-via-position:` prefix (length/$var fallback) ──
   assertRule("border-via:50%", ".border-via\\:50\\%{--T-border-gradient-via-position:50%;}");
   assertRule("border-via-position:30%", ".border-via-position\\:30\\%{--T-border-gradient-via-position:30%;}");
   assertRule("border-via-position:[10px]", ".border-via-position\\:\\[10px\\]{--T-border-gradient-via-position:10px;}");
 });
 
 describe("border-to — every scenario", () => {
-  // ── color stop: full color grammar (sets --T-border-gradient-to + the stops chain) ──
-  // palette name-NN → var
   assertRule("border-to:blue-800", `.border-to\\:blue-800{--T-border-gradient-to:var(--color-blue-800);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:slate-950", `.border-to\\:slate-950{--T-border-gradient-to:var(--color-slate-950);--T-border-gradient-stops:${STOPS};}`);
-  // named / keyword / hex / current / css-var
   assertRule("border-to:red", `.border-to\\:red{--T-border-gradient-to:red;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:transparent", `.border-to\\:transparent{--T-border-gradient-to:transparent;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:current", `.border-to\\:current{--T-border-gradient-to:currentColor;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:[#abc]", `.border-to\\:\\[\\#abc\\]{--T-border-gradient-to:#abc;--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:$x", `.border-to\\:\\$x{--T-border-gradient-to:var(--x);--T-border-gradient-stops:${STOPS};}`);
-  // `/NN` opacity → color-mix
   assertRule("border-to:blue-800/50", `.border-to\\:blue-800\\/50{--T-border-gradient-to:color-mix(in oklab, var(--color-blue-800) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
   assertRule("border-to:$x/50", `.border-to\\:\\$x\\/50{--T-border-gradient-to:color-mix(in oklab, var(--x) 50%, transparent);--T-border-gradient-stops:${STOPS};}`);
-  // invalid palette reference → no output
   assertRule("border-to:blue-99", "");
 
-  // ── stop position: bare `%` shortcut or the explicit `border-to-position:` prefix (length/$var fallback) ──
   assertRule("border-to:50%", ".border-to\\:50\\%{--T-border-gradient-to-position:50%;}");
   assertRule("border-to-position:80%", ".border-to-position\\:80\\%{--T-border-gradient-to-position:80%;}");
   assertRule("border-to-position:[10px]", ".border-to-position\\:\\[10px\\]{--T-border-gradient-to-position:10px;}");
 });
 
 describe("border-from-position — every scenario", () => {
-  // explicit stop position; W3C `<length-percentage>`
-  // percentage (bare number → %)
   assertRule("border-from-position:20%", ".border-from-position\\:20\\%{--T-border-gradient-from-position:20%;}");
   assertRule("border-from-position:0%", ".border-from-position\\:0\\%{--T-border-gradient-from-position:0%;}");
   assertRule("border-from-position:100%", ".border-from-position\\:100\\%{--T-border-gradient-from-position:100%;}");
   assertRule("border-from-position:20", ".border-from-position\\:20{--T-border-gradient-from-position:20%;}");
   assertRule("border-from-position:-10%", ".border-from-position\\:-10\\%{--T-border-gradient-from-position:-10%;}");
-  // length / calc (arbitrary)
   assertRule("border-from-position:[10px]", ".border-from-position\\:\\[10px\\]{--T-border-gradient-from-position:10px;}");
   assertRule("border-from-position:[2rem]", ".border-from-position\\:\\[2rem\\]{--T-border-gradient-from-position:2rem;}");
   assertRule("border-from-position:[calc(50%-1rem)]", ".border-from-position\\:\\[calc\\(50\\%-1rem\\)\\]{--T-border-gradient-from-position:calc(50% - 1rem);}");
-  // css-var
   assertRule("border-from-position:$x", ".border-from-position\\:\\$x{--T-border-gradient-from-position:var(--x);}");
 });
 
 describe("border-via-position — every scenario", () => {
-  // explicit stop position; W3C `<length-percentage>`
   assertRule("border-via-position:50%", ".border-via-position\\:50\\%{--T-border-gradient-via-position:50%;}");
   assertRule("border-via-position:0%", ".border-via-position\\:0\\%{--T-border-gradient-via-position:0%;}");
   assertRule("border-via-position:100%", ".border-via-position\\:100\\%{--T-border-gradient-via-position:100%;}");
@@ -623,7 +538,6 @@ describe("border-via-position — every scenario", () => {
 });
 
 describe("border-to-position — every scenario", () => {
-  // explicit stop position; W3C `<length-percentage>`
   assertRule("border-to-position:80%", ".border-to-position\\:80\\%{--T-border-gradient-to-position:80%;}");
   assertRule("border-to-position:0%", ".border-to-position\\:0\\%{--T-border-gradient-to-position:0%;}");
   assertRule("border-to-position:100%", ".border-to-position\\:100\\%{--T-border-gradient-to-position:100%;}");

@@ -19,20 +19,20 @@ describe("padding spacing rules", () => {
   assertRule("p:1rem", ".p\\:1rem{padding:1rem;}");
   assertRule("p:[--my-var]", ".p\\:\\[--my-var\\]{padding:var(--my-var);}");
   assertRule("p:$my-var", ".p\\:\\$my-var{padding:var(--my-var);}");
-  // negatives are written in the value (v00 §值 4): `p:-4`, not `-p:4`
+
   assertRule("p:-4", ".p\\:-4{padding:calc(var(--spacing) * -4);}");
   assertRule("px:-1x", ".px\\:-1x{padding-inline:calc(var(--spacing-1x) * -1);}");
-  // logical block directions (inline axis uses single-letter `ps`/`pe`, see above)
+
   assertRule("pbs:4", ".pbs\\:4{padding-block-start:calc(var(--spacing) * 4);}");
   assertRule("pbe:4", ".pbe\\:4{padding-block-end:calc(var(--spacing) * 4);}");
-  // trailing `!` → !important
+
   assertRule("p:4!", ".p\\:4\\!{padding:calc(var(--spacing) * 4) !important;}");
   assertRule("px:4!", ".px\\:4\\!{padding-inline:calc(var(--spacing) * 4) !important;}");
-  // arbitrary value: brackets stripped, `_` → space
+
   assertRule("p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}");
-  // css-var with fallback
+
   assertRule("p:$x,2px", ".p\\:\\$x\\,2px{padding:var(--x, 2px);}");
-  // invalid value → no output
+
   assertRule("p:foo", "");
 
   for (const narrow of ["px:8", "py:8", "pt:8", "pr:8", "pb:8", "pl:8", "ps:8", "pe:8", "pbs:8", "pbe:8"]) {
@@ -63,17 +63,12 @@ describe("margin spacing rules", () => {
   assertRule("m:auto", ".m\\:auto{margin:auto;}");
   assertRule("mx:auto", ".mx\\:auto{margin-inline:auto;}");
   assertRule("my:auto", ".my\\:auto{margin-block:auto;}");
-  // logical block directions (inline axis uses single-letter `ms`/`me`, see above)
   assertRule("mbs:4", ".mbs\\:4{margin-block-start:calc(var(--spacing) * 4);}");
   assertRule("mbe:4", ".mbe\\:4{margin-block-end:calc(var(--spacing) * 4);}");
-  // trailing `!` → !important (incl. negative)
   assertRule("m:4!", ".m\\:4\\!{margin:calc(var(--spacing) * 4) !important;}");
   assertRule("mx:-4!", ".mx\\:-4\\!{margin-inline:calc(var(--spacing) * -4) !important;}");
-  // arbitrary value: brackets stripped, `_` → space
   assertRule("m:[calc(1rem_+_2px)]", ".m\\:\\[calc\\(1rem_\\+_2px\\)\\]{margin:calc(1rem + 2px);}");
-  // css-var with fallback
   assertRule("m:$x,2px", ".m\\:\\$x\\,2px{margin:var(--x, 2px);}");
-  // invalid value → no output
   assertRule("m:foo", "");
 
   for (const narrow of ["mx:8", "my:8", "mt:8", "mr:8", "mb:8", "ml:8", "ms:8", "me:8", "mbs:8", "mbe:8"]) {
@@ -88,7 +83,6 @@ describe("margin spacing rules", () => {
 });
 
 describe("spacing theme token keys", () => {
-  // positive — all 9 default spacing keys resolve to var(--spacing-Nx)
   assertRule("p:1x", ".p\\:1x{padding:var(--spacing-1x);}");
   assertRule("p:2x", ".p\\:2x{padding:var(--spacing-2x);}");
   assertRule("p:3x", ".p\\:3x{padding:var(--spacing-3x);}");
@@ -99,7 +93,6 @@ describe("spacing theme token keys", () => {
   assertRule("p:8x", ".p\\:8x{padding:var(--spacing-8x);}");
   assertRule("p:9x", ".p\\:9x{padding:var(--spacing-9x);}");
 
-  // negative theme-token keys — value-side negative (`m:-Nx`), all 9 keys
   assertRule("m:-1x", ".m\\:-1x{margin:calc(var(--spacing-1x) * -1);}");
   assertRule("m:-2x", ".m\\:-2x{margin:calc(var(--spacing-2x) * -1);}");
   assertRule("m:-3x", ".m\\:-3x{margin:calc(var(--spacing-3x) * -1);}");
@@ -125,14 +118,10 @@ describe("space rules", () => {
   assertRule("space-x:reverse", ":where(.space-x\\:reverse>:not(:last-child)){--T-space-x-reverse:1;}");
   assertProperties("space-x:reverse", '@property --T-space-x-reverse{syntax:"*";inherits:false;initial-value:0;}');
   assertRule("space-y:reverse", ":where(.space-y\\:reverse>:not(:last-child)){--T-space-y-reverse:1;}");
-  // trailing `!` → !important on every emitted declaration
   assertRule("space-x:4!", ":where(.space-x\\:4\\!>:not(:last-child)){--T-space-x-reverse:0 !important;margin-inline-start: calc(calc(var(--spacing) * 4) * var(--T-space-x-reverse)) !important;margin-inline-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--T-space-x-reverse))) !important;}");
   assertRule("space-x:reverse!", ":where(.space-x\\:reverse\\!>:not(:last-child)){--T-space-x-reverse:1 !important;}");
-  // arbitrary value: brackets stripped, `_` → space
   assertRule("space-x:[calc(1rem_+_2px)]", ":where(.space-x\\:\\[calc\\(1rem_\\+_2px\\)\\]>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(1rem + 2px) * var(--T-space-x-reverse));margin-inline-end: calc(calc(1rem + 2px) * calc(1 - var(--T-space-x-reverse)));}");
-  // `auto` is invalid for space (would yield calc(auto * …)) → no output
   assertRule("space-x:auto", "");
-  // value-side negatives (parity with margin): numeric and negative named scale key
   assertRule("space-x:-4", ":where(.space-x\\:-4>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -4) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -4) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-x:-0.5", ":where(.space-x\\:-0\\.5>:not(:last-child)){--T-space-x-reverse:0;margin-inline-start: calc(calc(var(--spacing) * -0.5) * var(--T-space-x-reverse));margin-inline-end: calc(calc(var(--spacing) * -0.5) * calc(1 - var(--T-space-x-reverse)));}");
   assertRule("space-y:-1x", ":where(.space-y\\:-1x>:not(:last-child)){--T-space-y-reverse:0;margin-block-start: calc(calc(var(--spacing-1x) * -1) * var(--T-space-y-reverse));margin-block-end: calc(calc(var(--spacing-1x) * -1) * calc(1 - var(--T-space-y-reverse)));}");
@@ -147,7 +136,6 @@ describe("block/inline axis directions", () => {
   assertRule("pbe:4", ".pbe\\:4{padding-block-end:calc(var(--spacing) * 4);}");
   assertRule("mbs:4", ".mbs\\:4{margin-block-start:calc(var(--spacing) * 4);}");
   assertRule("mbe:4", ".mbe\\:4{margin-block-end:calc(var(--spacing) * 4);}");
-  // de-dup: three-letter inline `is`/`ie` removed (use single-letter `s`/`e`); only block keeps `bs`/`be`
   assertRule("pis:4", "");
   assertRule("mis:4", "");
   assertRule("pbs:0", ".pbs\\:0{padding-block-start:0;}");

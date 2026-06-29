@@ -10,7 +10,7 @@ describe("appearance", () => {
   assertRule("appearance:none", ".appearance\\:none{appearance:none;}");
   assertRule("appearance:auto", ".appearance\\:auto{appearance:auto;}");
   assertRule("appearance:textfield", ".appearance\\:textfield{appearance:textfield;}");
-  // full value set
+
   assertRule("appearance:menulist-button", ".appearance\\:menulist-button{appearance:menulist-button;}");
   assertRule("appearance:button", ".appearance\\:button{appearance:button;}");
   assertRule("appearance:searchfield", ".appearance\\:searchfield{appearance:searchfield;}");
@@ -26,40 +26,38 @@ describe("appearance", () => {
   assertRule("appearance:radio", ".appearance\\:radio{appearance:radio;}");
   assertRule("appearance:base", ".appearance\\:base{appearance:base;}");
   assertRule("appearance:base-select", ".appearance\\:base-select{appearance:base-select;}");
-  // arbitrary-value / css-var fallback
+
   assertRule("appearance:[foo]", ".appearance\\:\\[foo\\]{appearance:foo;}");
   assertRule("appearance:$x", ".appearance\\:\\$x{appearance:var(--x);}");
 });
 
 describe("accent-color", () => {
-  // palette name-NN -> var(--color-name-NN)
   assertRule("accent-color:blue-800", ".accent-color\\:blue-800{accent-color:var(--color-blue-800);}");
-  // `accent:` shorthand is not provided → emits nothing for any value
+
   assertRule("accent:blue-800", "");
-  // full `accent-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
+
   assertRule("accent-color:auto", ".accent-color\\:auto{accent-color:auto;}");
   assertRule("accent-color:current", ".accent-color\\:current{accent-color:currentColor;}");
   assertRule("accent-color:[#abc]", ".accent-color\\:\\[\\#abc\\]{accent-color:#abc;}");
   assertRule("accent-color:$x", ".accent-color\\:\\$x{accent-color:var(--x);}");
   assertRule("accent-color:blue-800/50", ".accent-color\\:blue-800\\/50{accent-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("accent-color:blue-800!", ".accent-color\\:blue-800\\!{accent-color:var(--color-blue-800) !important;}");
-  // out-of-range palette step → nothing
+
   assertRule("accent-color:red-13", "");
 });
 
 describe("caret-color", () => {
-  // palette name-NN -> var(--color-name-NN)
   assertRule("caret-color:blue-800", ".caret-color\\:blue-800{caret-color:var(--color-blue-800);}");
-  // `caret:` shorthand is not provided → emits nothing for any value
+
   assertRule("caret:blue-800", "");
-  // full `caret-color:` value grammar: keyword auto, current, hex, $var, /NN opacity, !important
+
   assertRule("caret-color:auto", ".caret-color\\:auto{caret-color:auto;}");
   assertRule("caret-color:current", ".caret-color\\:current{caret-color:currentColor;}");
   assertRule("caret-color:[#abc]", ".caret-color\\:\\[\\#abc\\]{caret-color:#abc;}");
   assertRule("caret-color:$x", ".caret-color\\:\\$x{caret-color:var(--x);}");
   assertRule("caret-color:blue-800/50", ".caret-color\\:blue-800\\/50{caret-color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("caret-color:red-800!", ".caret-color\\:red-800\\!{caret-color:var(--color-red-800) !important;}");
-  // invalid palette reference: known family, absent step → no output
+
   assertRule("caret-color:red-20", "");
 });
 
@@ -76,9 +74,9 @@ describe("color-scheme", () => {
   assertRule("color-scheme:dark-light", ".color-scheme\\:dark-light{color-scheme:dark light;}");
   assertRule("color-scheme:only-dark", ".color-scheme\\:only-dark{color-scheme:only dark;}");
   assertRule("color-scheme:only-light", ".color-scheme\\:only-light{color-scheme:only light;}");
-  // `scheme:` shorthand is not provided → emits nothing for any value
+
   assertRule("scheme:dark", "");
-  // arbitrary / css-var fallback
+
   assertRule("color-scheme:[only_dark]", ".color-scheme\\:\\[only_dark\\]{color-scheme:only dark;}");
   assertRule("color-scheme:$x", ".color-scheme\\:\\$x{color-scheme:var(--x);}");
 });
@@ -125,7 +123,7 @@ describe("cursor", () => {
   assertRule("cursor:nwse-resize", ".cursor\\:nwse-resize{cursor:nwse-resize;}");
   assertRule("cursor:zoom-in", ".cursor\\:zoom-in{cursor:zoom-in;}");
   assertRule("cursor:zoom-out", ".cursor\\:zoom-out{cursor:zoom-out;}");
-  // arbitrary (custom cursor url) / css-var fallback
+
   assertRule("cursor:[url(hand.cur)]", ".cursor\\:\\[url\\(hand\\.cur\\)\\]{cursor:url(hand.cur);}");
   assertRule("cursor:$x", ".cursor\\:\\$x{cursor:var(--x);}");
 });
@@ -138,7 +136,7 @@ describe("field-sizing", () => {
   assertRule("field-sizing:unset", ".field-sizing\\:unset{field-sizing:unset;}");
   assertRule("field-sizing:fixed", ".field-sizing\\:fixed{field-sizing:fixed;}");
   assertRule("field-sizing:content", ".field-sizing\\:content{field-sizing:content;}");
-  // arbitrary / css-var fallback
+
   assertRule("field-sizing:$x", ".field-sizing\\:\\$x{field-sizing:var(--x);}");
 });
 
@@ -150,7 +148,7 @@ describe("pointer-events", () => {
   assertRule("pointer-events:unset", ".pointer-events\\:unset{pointer-events:unset;}");
   assertRule("pointer-events:auto", ".pointer-events\\:auto{pointer-events:auto;}");
   assertRule("pointer-events:none", ".pointer-events\\:none{pointer-events:none;}");
-  // SVG values
+
   assertRule("pointer-events:visiblePainted", ".pointer-events\\:visiblePainted{pointer-events:visiblePainted;}");
   assertRule("pointer-events:visibleFill", ".pointer-events\\:visibleFill{pointer-events:visibleFill;}");
   assertRule("pointer-events:visibleStroke", ".pointer-events\\:visibleStroke{pointer-events:visibleStroke;}");
@@ -160,7 +158,7 @@ describe("pointer-events", () => {
   assertRule("pointer-events:stroke", ".pointer-events\\:stroke{pointer-events:stroke;}");
   assertRule("pointer-events:all", ".pointer-events\\:all{pointer-events:all;}");
   assertRule("pointer-events:bounding-box", ".pointer-events\\:bounding-box{pointer-events:bounding-box;}");
-  // arbitrary / css-var fallback
+
   assertRule("pointer-events:$x", ".pointer-events\\:\\$x{pointer-events:var(--x);}");
 });
 
@@ -174,12 +172,12 @@ describe("resize", () => {
   assertRule("resize:both", ".resize\\:both{resize:both;}");
   assertRule("resize:x", ".resize\\:x{resize:horizontal;}");
   assertRule("resize:y", ".resize\\:y{resize:vertical;}");
-  // direct standard values
+
   assertRule("resize:horizontal", ".resize\\:horizontal{resize:horizontal;}");
   assertRule("resize:vertical", ".resize\\:vertical{resize:vertical;}");
   assertRule("resize:block", ".resize\\:block{resize:block;}");
   assertRule("resize:inline", ".resize\\:inline{resize:inline;}");
-  // arbitrary / css-var fallback
+
   assertRule("resize:$x", ".resize\\:\\$x{resize:var(--x);}");
 });
 
@@ -199,7 +197,7 @@ describe("touch-action", () => {
   assertRule("touch-action:pan-down", ".touch-action\\:pan-down{touch-action:pan-down;}");
   assertRule("touch-action:pinch-zoom", ".touch-action\\:pinch-zoom{touch-action:pinch-zoom;}");
   assertRule("touch-action:manipulation", ".touch-action\\:manipulation{touch-action:manipulation;}");
-  // arbitrary (multi-value) / css-var fallback
+
   assertRule("touch-action:[pan-x_pan-y]", ".touch-action\\:\\[pan-x_pan-y\\]{touch-action:pan-x pan-y;}");
   assertRule("touch-action:$x", ".touch-action\\:\\$x{touch-action:var(--x);}");
 });
@@ -215,17 +213,16 @@ describe("user-select", () => {
   assertRule("user-select:none", ".user-select\\:none{user-select:none;}");
   assertRule("user-select:contain", ".user-select\\:contain{user-select:contain;}");
   assertRule("user-select:all", ".user-select\\:all{user-select:all;}");
-  // css-var fallback
+
   assertRule("user-select:$x", ".user-select\\:\\$x{user-select:var(--x);}");
 });
 
 describe("user-drag", () => {
-  // emits unprefixed user-drag; browser prefixing handled by PostCSS
   assertRule("user-drag:none", ".user-drag\\:none{user-drag:none;}");
   assertRule("user-drag:element", ".user-drag\\:element{user-drag:element;}");
   assertRule("user-drag:auto", ".user-drag\\:auto{user-drag:auto;}");
   assertRule("user-drag:inherit", ".user-drag\\:inherit{user-drag:inherit;}");
-  // css-var fallback
+
   assertRule("user-drag:$x", ".user-drag\\:\\$x{user-drag:var(--x);}");
 });
 
@@ -233,12 +230,12 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret-shape:bar", ".caret-shape\\:bar{caret-shape:bar;}");
   assertRule("caret-shape:block", ".caret-shape\\:block{caret-shape:block;}");
   assertRule("caret-shape:underscore", ".caret-shape\\:underscore{caret-shape:underscore;}");
-  assertRule("caret-shape:$x", ".caret-shape\\:\\$x{caret-shape:var(--x);}"); // css-var fallback
+  assertRule("caret-shape:$x", ".caret-shape\\:\\$x{caret-shape:var(--x);}");
   assertRule("caret-shape:foo", "");
   assertRule("print-color-adjust:exact", ".print-color-adjust\\:exact{print-color-adjust:exact;}");
   assertRule("print-color-adjust:economy", ".print-color-adjust\\:economy{print-color-adjust:economy;}");
   assertRule("print-color-adjust:foo", "");
-  // caret-color shorthand not shadowed by caret-shape.
+
   assertRule("caret:red-500", "");
 });
 

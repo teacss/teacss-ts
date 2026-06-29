@@ -7,18 +7,10 @@ export type RuleTesterGenerateOptions = Omit<GenerateOptions<false>, "extendedIn
 export type RuleTesterPresetInput<Theme extends object = object> = PresetOrFactoryAwaitable<Theme> | PresetOrFactoryAwaitable<Theme>[];
 
 export interface CssCompareOptions {
-  /**
-   * Normalize line endings and trim leading/trailing whitespace before comparing.
-   *
-   * @default true
-   */
   normalize?: boolean;
 }
 
 export interface RuleTesterAssertOptions extends CssCompareOptions {
-  /**
-   * Options forwarded to `generator.generate()`.
-   */
   generate?: RuleTesterGenerateOptions;
 }
 
@@ -27,11 +19,7 @@ export interface CreateTesterOptions<Theme extends object = object> {
   preset?: RuleTesterPresetInput<Theme>;
   presets?: UserConfig<Theme>["presets"];
   defaults?: UserConfigDefaults<Theme>;
-  /**
-   * Default generation options used by the tester.
-   *
-   * @default { preflights: false }
-   */
+
   generate?: RuleTesterGenerateOptions;
 }
 
