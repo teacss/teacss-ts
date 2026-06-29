@@ -22,7 +22,7 @@ export interface LoadConfigResult<U> {
   sources: string[];
 }
 
-const ENTRY_CANDIDATES = ["index.css", "src/index.css", "src/styles/index.css"];
+const ENTRY_CANDIDATES = ["index.css", "src/index.css"];
 
 function hasTeacssDirective(file: string): boolean {
   try {
@@ -43,7 +43,7 @@ function entryOverride(root: string): string | undefined {
   }
 }
 
-/** Find the CSS entry: package.json override → index.css → src/index.css → src/styles/index.css. */
+/** Find the CSS entry: package.json override → index.css → src/index.css. */
 export function findEntry(root: string): string | undefined {
   const override = entryOverride(root);
   if (override) {

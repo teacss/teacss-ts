@@ -48,8 +48,7 @@ it("package.json entry overrides convention entries", () => {
   const dir = tempDir();
   writeFileSync(join(dir, "package.json"), JSON.stringify({ teacss: { entry: "custom.css" } }));
   writeFileSync(join(dir, "custom.css"), "@teacss;\n");
-  mkdirSync(join(dir, "src", "styles"), { recursive: true });
-  writeFileSync(join(dir, "src", "styles", "index.css"), "@teacss;\n");
+  mkdirSync(join(dir, "src"));
   writeFileSync(join(dir, "src", "index.css"), "@teacss;\n");
   writeFileSync(join(dir, "index.css"), "@teacss;\n");
 
@@ -58,10 +57,7 @@ it("package.json entry overrides convention entries", () => {
 
 it("discovers CSS entries in fixed convention order when no package override exists", () => {
   const dir = tempDir();
-  mkdirSync(join(dir, "src", "styles"), { recursive: true });
-  writeFileSync(join(dir, "src", "styles", "index.css"), "@teacss;\n");
-  expect(findEntry(dir)).toBe(join(dir, "src", "styles", "index.css"));
-
+  mkdirSync(join(dir, "src"));
   writeFileSync(join(dir, "src", "index.css"), "@teacss;\n");
   expect(findEntry(dir)).toBe(join(dir, "src", "index.css"));
 
@@ -78,9 +74,11 @@ it("uses package.json entry when no convention entry exists", async () => {
   expect((await loadConfig(dir, dir)).sources).toEqual([join(dir, "custom.css")]);
 });
 
-it("does not discover arbitrary root CSS files", () => {
+it("does not discover CSS files outside the entry conventions", () => {
   const dir = tempDir();
   writeFileSync(join(dir, "loose.css"), "@teacss;\n");
+  mkdirSync(join(dir, "src", "styles"), { recursive: true });
+  writeFileSync(join(dir, "src", "styles", "index.css"), "@teacss;\n");
 
   expect(findEntry(dir)).toBeUndefined();
 });

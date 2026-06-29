@@ -66,7 +66,7 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 
 入口**必须**声明至少一个 `@preset` —— 没有隐含默认。缺 `@preset` 时不生成任何工具类,构建/加载期会告警提示补上(`@teacss/config` 是引擎层,不依赖任何具体 preset)。
 
-入口发现先看 `package.json` 的 `"teacss": { "entry": "…" }` 显式入口;没有显式入口时,按分层约定找 `./index.css` → `./src/index.css` → `./src/styles/index.css`。
+入口发现先看 `package.json` 的 `"teacss": { "entry": "…" }` 显式入口;没有显式入口时,按分层约定找 `./index.css` → `./src/index.css`。
 
 **app 不可加 rule** —— 规则 / 变体是 preset 作者的事(JS)。
 
