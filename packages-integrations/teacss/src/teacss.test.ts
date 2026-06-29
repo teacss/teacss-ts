@@ -1,4 +1,6 @@
 import { describe, expect, it } from "bun:test";
+import { join } from "node:path";
+import * as ts from "typescript";
 import { createGenerator } from "./core";
 import { cn } from "./index";
 import { presetIcons } from "./preset-icons";
@@ -9,10 +11,49 @@ import { pluginTeacss } from "./vite";
 // The meta-package is a re-export aggregator; these lock that each subpath
 // surfaces the right thing from the workspace package it points at.
 
+function emitDeclaration(fileName: string): string {
+  const repoRoot = join(import.meta.dir, "..", "..", "..");
+  const outputs = new Map<string, string>();
+  const options: ts.CompilerOptions = {
+    baseUrl: repoRoot,
+    declaration: true,
+    emitDeclarationOnly: true,
+    ignoreDeprecations: "6.0",
+    module: ts.ModuleKind.ES2022,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    paths: {
+      "@teacss/core": ["packages-engine/core/src/index.ts"],
+      "@teacss/preset-standard": ["packages-presets/preset-standard/src/index.ts"],
+      "@teacss/preset-standard/merge": ["packages-presets/preset-standard/src/merge.ts"],
+      "@teacss/rule-helpers": ["packages-presets/rule-helpers/src/index.ts"],
+    },
+    removeComments: true,
+    skipLibCheck: true,
+    strict: true,
+    target: ts.ScriptTarget.ES2022,
+    types: ["bun-types"],
+  };
+  const host = ts.createCompilerHost(options);
+  const program = ts.createProgram([fileName], options, host);
+  const result = program.emit(undefined, (outputName, text) => outputs.set(outputName, text), undefined, true);
+  const diagnostics = ts.getPreEmitDiagnostics(program).concat(result.diagnostics);
+
+  expect(diagnostics.map((diagnostic) => ts.flattenDiagnosticMessageText(diagnostic.messageText, "\n"))).toEqual([]);
+  return outputs.get(fileName.replace(/\.ts$/, ".d.ts")) ?? "";
+}
+
 describe("teacss meta-package", () => {
   it("the default entry is the runtime `cn` merger (engine-free)", () => {
     expect(typeof cn).toBe("function");
     expect(cn("p:4 flex", "p:8")).toBe("flex p:8"); // pre-bound to the standard table
+  });
+
+  it("declares the all-in-one `cn` export as the merger type", () => {
+    const declaration = emitDeclaration(join(import.meta.dir, "index.ts"));
+
+    expect(declaration).toContain('import type { Merger } from "@teacss/core";');
+    expect(declaration).toContain("declare const cn: Merger;");
+    expect(declaration).not.toContain("@teacss/preset-standard/merge");
   });
 
   it("teacss/core exposes the engine API", () => {
