@@ -7,6 +7,78 @@ const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transp
 // Per-property demos: each renders above its property's reference list,
 // illustrating representative values side by side.
 
+const displayRows = [
+  ["display:block", "display:block;"],
+  ["display:inline", "display:inline;"],
+  ["display:inline-block", "display:inline-block;"],
+  ["display:inline-flex", "display:inline-flex;"],
+  ["display:inline-grid", "display:inline-grid;"],
+  ["display:inline-table", "display:inline-table;"],
+  ["display:flex", "display:flex;"],
+  ["display:grid", "display:grid;"],
+  ["display:table", "display:table;"],
+  ["display:table-caption", "display:table-caption;"],
+  ["display:table-cell", "display:table-cell;"],
+  ["display:table-column", "display:table-column;"],
+  ["display:table-column-group", "display:table-column-group;"],
+  ["display:table-footer-group", "display:table-footer-group;"],
+  ["display:table-header-group", "display:table-header-group;"],
+  ["display:table-row", "display:table-row;"],
+  ["display:table-row-group", "display:table-row-group;"],
+  ["display:flow", "display:flow;"],
+  ["display:flow-root", "display:flow-root;"],
+  ["display:ruby", "display:ruby;"],
+  ["display:ruby-base", "display:ruby-base;"],
+  ["display:ruby-text", "display:ruby-text;"],
+  ["display:ruby-base-container", "display:ruby-base-container;"],
+  ["display:ruby-text-container", "display:ruby-text-container;"],
+  ["display:list-item", "display:list-item;"],
+  ["display:contents", "display:contents;"],
+  ["display:none", "display:none;"],
+  ["display:hidden", "display:none;"],
+] as const;
+
+const displayAliasRows = [
+  ["block", "display:block;"],
+  ["inline", "display:inline;"],
+  ["inline-block", "display:inline-block;"],
+  ["inline-flex", "display:inline-flex;"],
+  ["inline-grid", "display:inline-grid;"],
+  ["inline-table", "display:inline-table;"],
+  ["flex", "display:flex;"],
+  ["grid", "display:grid;"],
+  ["table", "display:table;"],
+  ["table-caption", "display:table-caption;"],
+  ["table-cell", "display:table-cell;"],
+  ["table-column", "display:table-column;"],
+  ["table-column-group", "display:table-column-group;"],
+  ["table-footer-group", "display:table-footer-group;"],
+  ["table-header-group", "display:table-header-group;"],
+  ["table-row", "display:table-row;"],
+  ["table-row-group", "display:table-row-group;"],
+  ["flow", "display:flow;"],
+  ["flow-root", "display:flow-root;"],
+  ["ruby", "display:ruby;"],
+  ["ruby-base", "display:ruby-base;"],
+  ["ruby-text", "display:ruby-text;"],
+  ["ruby-base-container", "display:ruby-base-container;"],
+  ["ruby-text-container", "display:ruby-text-container;"],
+  ["list-item", "display:list-item;"],
+  ["contents", "display:contents;"],
+  ["hidden", "display:none;"],
+] as const;
+
+const displayGroups: RuleTokenGroup[] = [
+  {
+    title: "display",
+    rows: displayRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+  {
+    title: "display",
+    rows: displayAliasRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
 const boxSizingRows = [
   ["box-sizing:border", "box-sizing:border-box;"],
   ["box-sizing:content", "box-sizing:content-box;"],
@@ -45,9 +117,117 @@ const boxDecorationBreakGroups: RuleTokenGroup[] = [
   },
 ];
 
+const visibilityRows = [
+  ["vis:visible", "visibility:visible;"],
+  ["vis:hidden", "visibility:hidden;"],
+  ["vis:collapse", "visibility:collapse;"],
+  ["vis:inherit", "visibility:inherit;"],
+  ["vis:initial", "visibility:initial;"],
+  ["vis:revert", "visibility:revert;"],
+  ["vis:revert-layer", "visibility:revert-layer;"],
+  ["vis:unset", "visibility:unset;"],
+  ["visible", "visibility:visible;"],
+  ["invisible", "visibility:hidden;"],
+  ["collapse", "visibility:collapse;"],
+] as const;
+
+const visibilityGroups: RuleTokenGroup[] = [
+  {
+    title: "visibility",
+    rows: visibilityRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
+const zIndexRows = [
+  ["z:auto", "z-index:auto;"],
+  ["z:1", "z-index:1;"],
+  ["z:10", "z-index:10;"],
+  ["z:100", "z-index:100;"],
+  ["z:-1", "z-index:-1;"],
+] as const;
+
+const zIndexGroups: RuleTokenGroup[] = [
+  {
+    title: "z-index",
+    rows: zIndexRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
+const floatRows = [
+  ["float:left", "float:left;"],
+  ["float:right", "float:right;"],
+  ["float:start", "float:inline-start;"],
+  ["float:end", "float:inline-end;"],
+  ["float:inline-start", "float:inline-start;"],
+  ["float:inline-end", "float:inline-end;"],
+  ["float:none", "float:none;"],
+  ["float:inherit", "float:inherit;"],
+  ["float:initial", "float:initial;"],
+  ["float:revert", "float:revert;"],
+  ["float:revert-layer", "float:revert-layer;"],
+  ["float:unset", "float:unset;"],
+] as const;
+
+const floatGroups: RuleTokenGroup[] = [
+  {
+    title: "float",
+    rows: floatRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
+const clearRows = [
+  ["clear:left", "clear:left;"],
+  ["clear:right", "clear:right;"],
+  ["clear:both", "clear:both;"],
+  ["clear:start", "clear:inline-start;"],
+  ["clear:end", "clear:inline-end;"],
+  ["clear:inline-start", "clear:inline-start;"],
+  ["clear:inline-end", "clear:inline-end;"],
+  ["clear:none", "clear:none;"],
+  ["clear:inherit", "clear:inherit;"],
+  ["clear:initial", "clear:initial;"],
+  ["clear:revert", "clear:revert;"],
+  ["clear:revert-layer", "clear:revert-layer;"],
+  ["clear:unset", "clear:unset;"],
+] as const;
+
+const clearGroups: RuleTokenGroup[] = [
+  {
+    title: "clear",
+    rows: clearRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
+const positionAreaRows = [
+  ["position-area:top", "position-area:top;"],
+  ["position-area:bottom", "position-area:bottom;"],
+  ["position-area:left", "position-area:left;"],
+  ["position-area:right", "position-area:right;"],
+  ["position-area:center", "position-area:center;"],
+  ["position-area:start", "position-area:start;"],
+  ["position-area:end", "position-area:end;"],
+  ["position-area:span-all", "position-area:span-all;"],
+  ["position-area:block-start", "position-area:block-start;"],
+  ["position-area:inline-end", "position-area:inline-end;"],
+  ["position-area:none", "position-area:none;"],
+  ["position-area:[top_left]", "position-area:top left;"],
+  ["position-area:[bottom_right]", "position-area:bottom right;"],
+] as const;
+
+const positionAreaGroups: RuleTokenGroup[] = [
+  {
+    title: "position-area",
+    rows: positionAreaRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
 export function DisplayDemo() {
   return (
     <DemoCanvas title="display" intro="Switches the box's outer/inner display mode — flex, grid, inline-block, inline, and none.">
+      <RuleExample label="display: / display" note="Available display classes. Hover a token to inspect the emitted CSS.">
+        <RuleTokenGroups groups={displayGroups} anchorPrefix="display" />
+      </RuleExample>
+
       <DemoSection label="display:flex" note="Lays children out in a row on the main axis.">
         <div className="display:flex" style={{ ...frame, gap: 8 }}>
           <span style={box}>a</span>
@@ -131,45 +311,45 @@ export function PositionDemo() {
 export function VisibilityDemo() {
   return (
     <DemoCanvas title="visibility" intro="Hides an element while keeping (or collapsing) its layout space.">
-      <DemoSection label="vis:hidden" note="Hides the element but keeps its layout space reserved — note the gap left behind.">
-        <div style={{ ...frame, display: "flex", gap: 8 }}>
-          <span style={box}>visible</span>
-          <span className="vis:hidden" style={box}>
-            hidden
-          </span>
-          <span style={box}>visible</span>
-        </div>
-      </DemoSection>
+      <RuleExample label="vis:" note="Available visibility classes and bare aliases. Hover a token to inspect the emitted CSS.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={visibilityGroups} anchorPrefix="visibility" />
 
-      <DemoSection label="visible / invisible (bare)" note="Bare values: `visible` shows, `invisible` hides (→ visibility:hidden) while keeping its space. Bare `hidden` is `display:none`, so the hide alias is `invisible`.">
-        <div style={{ ...frame, display: "flex", gap: 8 }}>
-          <span className="visible" style={box}>
-            visible
-          </span>
-          <span className="invisible" style={box}>
-            invisible
-          </span>
-          <span className="visible" style={box}>
-            visible
-          </span>
-        </div>
-      </DemoSection>
+          <div style={{ ...frame, display: "flex", gap: 8 }}>
+            <span style={box}>visible</span>
+            <span className="vis:hidden" style={box}>
+              hidden
+            </span>
+            <span style={box}>visible</span>
+          </div>
 
-      <DemoSection label="vis:collapse" note="Like hidden for most boxes, but collapses table rows/columns out of the layout.">
-        <table style={{ ...frame, borderCollapse: "collapse" }}>
-          <tbody>
-            <tr>
-              <td style={{ ...box }}>row 1</td>
-            </tr>
-            <tr className="vis:collapse">
-              <td style={{ ...box }}>row 2 (collapsed)</td>
-            </tr>
-            <tr>
-              <td style={{ ...box }}>row 3</td>
-            </tr>
-          </tbody>
-        </table>
-      </DemoSection>
+          <div style={{ ...frame, display: "flex", gap: 8 }}>
+            <span className="visible" style={box}>
+              visible
+            </span>
+            <span className="invisible" style={box}>
+              invisible
+            </span>
+            <span className="visible" style={box}>
+              visible
+            </span>
+          </div>
+
+          <table style={{ ...frame, borderCollapse: "collapse" }}>
+            <tbody>
+              <tr>
+                <td style={{ ...box }}>row 1</td>
+              </tr>
+              <tr className="vis:collapse">
+                <td style={{ ...box }}>row 2 (collapsed)</td>
+              </tr>
+              <tr>
+                <td style={{ ...box }}>row 3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </RuleExample>
     </DemoCanvas>
   );
 }
@@ -177,23 +357,25 @@ export function VisibilityDemo() {
 export function FloatDemo() {
   return (
     <DemoCanvas title="float" intro="Floats the element so surrounding text wraps around it.">
-      <DemoSection label="float:left" note="Floats to the left; text wraps around its right side.">
-        <div style={frame}>
-          <span className="float:left" style={{ ...box, marginRight: 8 }}>
-            left
-          </span>
-          Surrounding text flows around the floated element, wrapping below once it clears the box.
-        </div>
-      </DemoSection>
+      <RuleExample label="float:" note="Available float classes. Hover a token to inspect the emitted CSS.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={floatGroups} anchorPrefix="float" />
 
-      <DemoSection label="float:right" note="Floats to the right; text wraps around its left side.">
-        <div style={frame}>
-          <span className="float:right" style={{ ...box, marginLeft: 8 }}>
-            right
-          </span>
-          Surrounding text flows around the floated element, wrapping below once it clears the box.
+          <div style={frame}>
+            <span className="float:left" style={{ ...box, marginRight: 8 }}>
+              left
+            </span>
+            Surrounding text flows around the floated element, wrapping below once it clears the box.
+          </div>
+
+          <div style={frame}>
+            <span className="float:right" style={{ ...box, marginLeft: 8 }}>
+              right
+            </span>
+            Surrounding text flows around the floated element, wrapping below once it clears the box.
+          </div>
         </div>
-      </DemoSection>
+      </RuleExample>
     </DemoCanvas>
   );
 }
@@ -257,17 +439,20 @@ export function BoxSizingDemo() {
 export function ClearDemo() {
   return (
     <DemoCanvas title="clear" intro="Pushes the element below any preceding floated siblings.">
-      <DemoSection label="clear:both" note="Drops below the float instead of wrapping beside it.">
-        <div style={frame}>
-          <span className="float:left" style={{ ...box, marginRight: 8 }}>
-            float
-          </span>
-          <span style={box}>beside</span>
-          <p className="clear:both" style={{ margin: "8px 0 0" }}>
-            This line clears both sides and sits below the float.
-          </p>
+      <RuleExample label="clear:" note="Available clear classes. Hover a token to inspect the emitted CSS.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={clearGroups} anchorPrefix="clear" />
+          <div style={frame}>
+            <span className="float:left" style={{ ...box, marginRight: 8 }}>
+              float
+            </span>
+            <span style={box}>beside</span>
+            <p className="clear:both" style={{ margin: "8px 0 0" }}>
+              This line clears both sides and sits below the float.
+            </p>
+          </div>
         </div>
-      </DemoSection>
+      </RuleExample>
     </DemoCanvas>
   );
 }
@@ -275,19 +460,22 @@ export function ClearDemo() {
 export function ZIndexDemo() {
   return (
     <DemoCanvas title="z-index" intro="Controls stacking order of positioned, overlapping boxes.">
-      <DemoSection label="z:1 / z:10 / z:100 stacked" note="Higher z-index boxes paint on top of lower ones where they overlap.">
-        <div className="relative" style={{ ...frame, height: 84 }}>
-          <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#c4b5fd" }}>
-            z:1
-          </span>
-          <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#a78bfa" }}>
-            z:10
-          </span>
-          <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>
-            z:100
-          </span>
+      <RuleExample label="z:" note="Available z-index classes. Hover a token to inspect the emitted CSS.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={zIndexGroups} anchorPrefix="z-index" />
+          <div className="relative" style={{ ...frame, height: 84 }}>
+            <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#c4b5fd" }}>
+              z:1
+            </span>
+            <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#a78bfa" }}>
+              z:10
+            </span>
+            <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>
+              z:100
+            </span>
+          </div>
         </div>
-      </DemoSection>
+      </RuleExample>
     </DemoCanvas>
   );
 }
@@ -345,11 +533,14 @@ export function PositionAnchorDemo() {
 export function PositionAreaDemo() {
   return (
     <DemoCanvas title="position-area" intro="Places an anchor-positioned element on a region of the anchor's grid.">
-      <DemoSection label="position-area:top" note="Requests the 'top' region of the anchor's position grid. No visible change without an anchor.">
-        <div className="position-area:top" style={box}>
-          top region
+      <RuleExample label="position-area:" note="Available position-area classes. Hover a token to inspect the emitted CSS.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={positionAreaGroups} anchorPrefix="position-area" />
+          <div className="position-area:top" style={box}>
+            top region
+          </div>
         </div>
-      </DemoSection>
+      </RuleExample>
     </DemoCanvas>
   );
 }

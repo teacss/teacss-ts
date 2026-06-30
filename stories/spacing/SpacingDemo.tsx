@@ -18,6 +18,28 @@ const marginScalePreviewGrid: CSSProperties = { display: "grid", gridTemplateCol
 const marginScaleFrame: CSSProperties = { ...frame, height: 176, boxSizing: "border-box", overflow: "hidden", background: "color-mix(in oklab, currentColor 2%, transparent)" };
 const marginScaleTarget: CSSProperties = { ...inner, minHeight: 32, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" };
 const paddingScalePreviewValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+const paddingInlineScalePreviewRows = [
+  { className: "px:1x", value: "1x" },
+  { className: "px:2x", value: "2x" },
+  { className: "px:3x", value: "3x" },
+  { className: "px:4x", value: "4x" },
+  { className: "px:5x", value: "5x" },
+  { className: "px:6x", value: "6x" },
+  { className: "px:7x", value: "7x" },
+  { className: "px:8x", value: "8x" },
+  { className: "px:9x", value: "9x" },
+] as const;
+const paddingBlockScalePreviewRows = [
+  { className: "py:1x", value: "1x" },
+  { className: "py:2x", value: "2x" },
+  { className: "py:3x", value: "3x" },
+  { className: "py:4x", value: "4x" },
+  { className: "py:5x", value: "5x" },
+  { className: "py:6x", value: "6x" },
+  { className: "py:7x", value: "7x" },
+  { className: "py:8x", value: "8x" },
+  { className: "py:9x", value: "9x" },
+] as const;
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
 const allSidesMarginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "[2px]", "$value", "$x|2px"] as const;
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x|2px"] as const;
@@ -28,8 +50,6 @@ const physicalPaddingGroups = [
   { title: "padding-bottom", prefix: "pb", property: "padding-bottom" },
   { title: "padding-left", prefix: "pl", property: "padding-left" },
 ] as const;
-const inlineAxisPaddingGroups = [{ title: "padding-inline", prefix: "px", property: "padding-inline" }] as const;
-const blockAxisPaddingGroups = [{ title: "padding-block", prefix: "py", property: "padding-block" }] as const;
 const logicalInlinePaddingGroups = [
   { title: "padding-inline-start", prefix: "pis", property: "padding-inline-start" },
   { title: "padding-inline-end", prefix: "pie", property: "padding-inline-end" },
@@ -132,6 +152,26 @@ const allSidesPaddingGroups: RuleTokenGroup[] = [
   },
 ];
 
+function remapPaddingRows(prefix: string, property: string): RuleTokenRow[] {
+  return allSidesPaddingRows.map(({ className, css }) => ({
+    className: `${prefix}:${className.slice(2)}`,
+    css: css.replace(/^padding:/, `${property}:`),
+  }));
+}
+
+const inlineAxisPaddingRichGroups: RuleTokenGroup[] = [
+  {
+    title: "padding-inline",
+    rows: remapPaddingRows("px", "padding-inline"),
+  },
+];
+const blockAxisPaddingRichGroups: RuleTokenGroup[] = [
+  {
+    title: "padding-block",
+    rows: remapPaddingRows("py", "padding-block"),
+  },
+];
+
 function paddingEdgeCss(property: string, value: (typeof paddingEdgeValues)[number]) {
   if (value === "0") return property + ":0;";
   if (value === "$value") return property + ":var(--value);";
@@ -166,11 +206,14 @@ const allSidesMarginGroups: RuleTokenGroup[] = [
   },
 ];
 
-const spaceGroups: RuleTokenGroup[] = [
+const spaceXGroups: RuleTokenGroup[] = [
   {
     title: "space-x",
     rows: spaceValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })),
   },
+];
+
+const spaceYGroups: RuleTokenGroup[] = [
   {
     title: "space-y",
     rows: spaceValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })),
@@ -210,6 +253,14 @@ function paddingScaleTargetStyle(value: (typeof paddingScalePreviewValues)[numbe
   return { ...paddingScaleTarget, padding: `var(--spacing-${value})` };
 }
 
+function paddingInlineScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
+  return { ...paddingScaleTarget, paddingInline: `var(--spacing-${value})` };
+}
+
+function paddingBlockScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
+  return { ...paddingScaleTarget, paddingBlock: `var(--spacing-${value})` };
+}
+
 function PaddingScalePreview() {
   return (
     <div style={previewRow}>
@@ -217,6 +268,34 @@ function PaddingScalePreview() {
         const className = `p:${value}`;
         return (
           <div key={className} className={className} style={paddingScaleTargetStyle(value)}>
+            <span style={paddingContent}>{className}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PaddingInlineScalePreview() {
+  return (
+    <div style={previewRow}>
+      {paddingInlineScalePreviewRows.map(({ className, value }) => {
+        return (
+          <div key={className} className={className} style={paddingInlineScaleTargetStyle(value)}>
+            <span style={paddingContent}>{className}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PaddingBlockScalePreview() {
+  return (
+    <div style={previewRow}>
+      {paddingBlockScalePreviewRows.map(({ className, value }) => {
+        return (
+          <div key={className} className={className} style={paddingBlockScaleTargetStyle(value)}>
             <span style={paddingContent}>{className}</span>
           </div>
         );
@@ -313,19 +392,15 @@ export function PaddingDemo() {
 
       <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
         <div style={scaleExampleStack}>
-          <PaddingClassGroups groups={inlineAxisPaddingGroups} anchorPrefix="axis-inline" />
-          <div className="px:8x" style={paddingTarget}>
-            <span style={paddingContent}>px:8x</span>
-          </div>
+          <RuleTokenGroups groups={inlineAxisPaddingRichGroups} anchorPrefix="axis-inline" />
+          <PaddingInlineScalePreview />
         </div>
       </PaddingExample>
 
       <PaddingExample label="py:" note="Block-axis padding applies equally to block start and block end.">
         <div style={scaleExampleStack}>
-          <PaddingClassGroups groups={blockAxisPaddingGroups} anchorPrefix="axis-block" />
-          <div className="py:8x" style={paddingTarget}>
-            <span style={paddingContent}>py:8x</span>
-          </div>
+          <RuleTokenGroups groups={blockAxisPaddingRichGroups} anchorPrefix="axis-block" />
+          <PaddingBlockScalePreview />
         </div>
       </PaddingExample>
 
@@ -534,39 +609,41 @@ export function MarginDemo() {
 export function SpaceDemo() {
   return (
     <DemoCanvas title="space" intro="Gap inserted between stacked or inline children via the space-between utilities.">
-      <RuleExample label="space-x: / space-y:" note="Space utilities insert margin between sibling children on one axis.">
-        <RuleTokenGroups groups={spaceGroups} anchorPrefix="space-all" />
+      <RuleExample label="space-y:" note="Vertical gap inserted between stacked children — wider value, wider gaps.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={spaceYGroups} anchorPrefix="space-y" />
+          <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+            <div className="space-y:2x" style={frame}>
+              <div style={inner}>one</div>
+              <div style={inner}>two</div>
+              <div style={inner}>three</div>
+            </div>
+            <div className="space-y:6x" style={frame}>
+              <div style={inner}>one</div>
+              <div style={inner}>two</div>
+              <div style={inner}>three</div>
+            </div>
+          </div>
+        </div>
       </RuleExample>
 
-      <DemoSection label="space-y:2x vs space-y:6x" note="Vertical gap inserted between stacked children — wider value, wider gaps.">
-        <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-          <div className="space-y:2x" style={frame}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-          <div className="space-y:6x" style={frame}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="space-x:2x vs space-x:6x" note="Horizontal gap inserted between inline children.">
-        <div style={{ display: "grid", gap: 8 }}>
-          <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-          <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
+      <RuleExample label="space-x:" note="Horizontal gap inserted between inline children.">
+        <div style={ruleStack}>
+          <RuleTokenGroups groups={spaceXGroups} anchorPrefix="space-x" />
+          <div style={{ display: "grid", gap: 8 }}>
+            <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
+              <div style={inner}>one</div>
+              <div style={inner}>two</div>
+              <div style={inner}>three</div>
+            </div>
+            <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
+              <div style={inner}>one</div>
+              <div style={inner}>two</div>
+              <div style={inner}>three</div>
+            </div>
           </div>
         </div>
-      </DemoSection>
+      </RuleExample>
     </DemoCanvas>
   );
 }

@@ -10,17 +10,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 // display
-export const Display: Story = { name: "display", render: propRender("positioning", "display", DisplayDemo) };
+export const Display: Story = { name: "display", render: () => <DisplayDemo /> };
 export const BoxSizing: Story = { name: "box-sizing", render: () => <BoxSizingDemo /> };
 export const BoxDecorationBreak: Story = { name: "box-decoration-break", render: () => <BoxDecorationBreakDemo /> };
-export const Visibility: Story = { name: "visibility", render: propRender("positioning", "visibility", VisibilityDemo) };
+export const Visibility: Story = { name: "visibility", render: () => <VisibilityDemo /> };
 
 // positioned layout
 export const Position: Story = { name: "position", render: propRender("positioning", "position", PositionDemo) };
 export const Inset: Story = { name: "inset", render: propRender("positioning", "inset", InsetDemo) };
-export const ZIndex: Story = { name: "z-index", render: propRender("positioning", "z-index", ZIndexDemo) };
-export const Float: Story = { name: "float", render: propRender("positioning", "float", FloatDemo) };
-export const Clear: Story = { name: "clear", render: propRender("positioning", "clear", ClearDemo) };
+export const ZIndex: Story = { name: "z-index", render: () => <ZIndexDemo /> };
+export const Float: Story = { name: "float", render: () => <FloatDemo /> };
+export const Clear: Story = { name: "clear", render: () => <ClearDemo /> };
 export const AnchorName: Story = { name: "anchor-name", render: propRender("positioning", "anchor-name", AnchorNameDemo) };
 export const PositionAnchor: Story = { name: "position-anchor", render: propRender("positioning", "position-anchor", PositionAnchorDemo) };
-export const PositionArea: Story = { name: "position-area", render: propRender("positioning", "position-area", PositionAreaDemo) };
+export const PositionArea: Story = { name: "position-area", render: () => <PositionAreaDemo /> };

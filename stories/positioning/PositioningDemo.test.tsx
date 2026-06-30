@@ -1,0 +1,117 @@
+import { expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ClearDemo, DisplayDemo, FloatDemo, PositionAreaDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
+import { Clear, Display, Float, PositionArea, Visibility, ZIndex } from "./positioning.stories";
+
+function renderStory(story: typeof PositionArea) {
+  const args = { title: "rules/positioning" };
+  return renderToStaticMarkup(story.render?.(args, { args, globals: {}, loaded: {}, parameters: {} } as never) ?? null);
+}
+
+test("display renders its reference before the visual examples", () => {
+  const html = renderToStaticMarkup(<DisplayDemo />);
+
+  expect(html).toContain("display: / display</code>");
+  expect(html).toContain(`aria-label="display:flex"`);
+  expect(html).toContain(`aria-label="hidden"`);
+  expect(html).toContain(`class="display:flex"`);
+  expect(html).toContain("display: flex;");
+  expect(html.indexOf("display: / display</code>")).toBeLessThan(html.indexOf(`class="display:flex"`));
+});
+
+test("display story uses the authored front reference instead of injecting another one", () => {
+  const html = renderStory(Display);
+
+  expect(html.match(/display: \/ display<\/code>/g)?.length).toBe(1);
+  expect(html.indexOf("display: / display</code>")).toBeLessThan(html.indexOf(`class="display:flex"`));
+});
+
+test("position-area keeps its visual example inside the rule reference section", () => {
+  const html = renderToStaticMarkup(<PositionAreaDemo />);
+
+  expect(html).toContain("position-area:</code>");
+  expect(html).toContain(`aria-label="position-area:top"`);
+  expect(html).toContain(`class="position-area:top"`);
+  expect(html).toContain("position-area: top left;");
+  expect(html.indexOf(`aria-label="position-area:top"`)).toBeLessThan(html.indexOf("top region"));
+});
+
+test("position-area story uses the authored combined reference instead of injecting another one", () => {
+  const html = renderStory(PositionArea);
+
+  expect(html.match(/position-area:<\/code>/g)?.length).toBe(1);
+  expect(html).toContain("top region");
+});
+
+test("clear keeps its visual example inside the rule reference section", () => {
+  const html = renderToStaticMarkup(<ClearDemo />);
+
+  expect(html).toContain("clear:</code>");
+  expect(html).toContain(`aria-label="clear:both"`);
+  expect(html).toContain(`class="clear:both"`);
+  expect(html).toContain("clear: inline-start;");
+  expect(html.indexOf(`aria-label="clear:both"`)).toBeLessThan(html.indexOf("This line clears both sides"));
+});
+
+test("clear story uses the authored combined reference instead of injecting another one", () => {
+  const html = renderStory(Clear);
+
+  expect(html.match(/clear:<\/code>/g)?.length).toBe(1);
+  expect(html).toContain("This line clears both sides");
+});
+
+test("float keeps its visual examples inside the rule reference section", () => {
+  const html = renderToStaticMarkup(<FloatDemo />);
+
+  expect(html).toContain("float:</code>");
+  expect(html).toContain(`aria-label="float:left"`);
+  expect(html).toContain(`class="float:left"`);
+  expect(html).toContain(`class="float:right"`);
+  expect(html).toContain("float: inline-start;");
+  expect(html.indexOf(`aria-label="float:left"`)).toBeLessThan(html.indexOf("Surrounding text flows around"));
+});
+
+test("float story uses the authored combined reference instead of injecting another one", () => {
+  const html = renderStory(Float);
+
+  expect(html.match(/float:<\/code>/g)?.length).toBe(1);
+  expect(html).toContain("Surrounding text flows around");
+});
+
+test("z-index keeps its visual example inside the rule reference section", () => {
+  const html = renderToStaticMarkup(<ZIndexDemo />);
+
+  expect(html).toContain("z:</code>");
+  expect(html).toContain(`aria-label="z:1"`);
+  expect(html).toContain(`class="absolute z:1"`);
+  expect(html).toContain(`class="absolute z:100"`);
+  expect(html).toContain("z-index: 100;");
+  expect(html.indexOf(`aria-label="z:1"`)).toBeLessThan(html.indexOf(`class="absolute z:1"`));
+});
+
+test("z-index story uses the authored combined reference instead of injecting another one", () => {
+  const html = renderStory(ZIndex);
+
+  expect(html.match(/z:<\/code>/g)?.length).toBe(1);
+  expect(html).toContain(`class="absolute z:100"`);
+});
+
+test("visibility keeps its visual demos inside the rule reference section", () => {
+  const html = renderToStaticMarkup(<VisibilityDemo />);
+
+  expect(html).toContain("vis:</code>");
+  expect(html).toContain(`aria-label="vis:hidden"`);
+  expect(html).toContain(`aria-label="invisible"`);
+  expect(html).toContain(`class="vis:hidden"`);
+  expect(html).toContain(`class="invisible"`);
+  expect(html).toContain(`class="vis:collapse"`);
+  expect(html).toContain("visibility: hidden;");
+  expect(html.indexOf(`aria-label="vis:hidden"`)).toBeLessThan(html.indexOf(`class="vis:hidden"`));
+});
+
+test("visibility story uses the authored combined reference instead of injecting another one", () => {
+  const html = renderStory(Visibility);
+
+  expect(html.match(/vis:<\/code>/g)?.length).toBe(1);
+  expect(html).toContain(`class="vis:collapse"`);
+});

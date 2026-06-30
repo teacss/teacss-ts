@@ -18,6 +18,30 @@ const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient
 
 const sizeThemeValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const sizeOtherValues = ["0", "0.5", "1/2", "10", "10px", "auto", "full", "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "$value", "[2px]", "$x|2px"] as const;
+const widthPreviewRows = [
+  { className: "w:1x", value: "1x" },
+  { className: "w:2x", value: "2x" },
+  { className: "w:3x", value: "3x" },
+  { className: "w:4x", value: "4x" },
+  { className: "w:5x", value: "5x" },
+  { className: "w:6x", value: "6x" },
+  { className: "w:7x", value: "7x" },
+  { className: "w:8x", value: "8x" },
+  { className: "w:9x", value: "9x" },
+  { className: "w:1/2", value: "1/2" },
+  { className: "w:full", value: "full" },
+] as const;
+const squarePreviewRows = [
+  { className: "square:1x", value: "1x" },
+  { className: "square:2x", value: "2x" },
+  { className: "square:3x", value: "3x" },
+  { className: "square:4x", value: "4x" },
+  { className: "square:5x", value: "5x" },
+  { className: "square:6x", value: "6x" },
+  { className: "square:7x", value: "7x" },
+  { className: "square:8x", value: "8x" },
+  { className: "square:9x", value: "9x" },
+] as const;
 
 type SizeAxis = "w" | "h";
 type SizeValue = (typeof sizeThemeValues)[number] | (typeof sizeOtherValues)[number] | "none";
@@ -117,10 +141,9 @@ function SizingPage({ title, intro, label, note, groups, children }: { title: st
 function WidthPreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="w:3x" property="width" value="3x" />
-      <HorizontalSizeSample className="w:6x" property="width" value="6x" />
-      <HorizontalSizeSample className="w:1/2" property="width" value="1/2" />
-      <HorizontalSizeSample className="w:full" property="width" value="full" />
+      {widthPreviewRows.map((row) => (
+        <HorizontalSizeSample key={row.className} className={row.className} property="width" value={row.value} />
+      ))}
     </div>
   );
 }
@@ -174,9 +197,9 @@ function MaxHeightPreview() {
 function SquarePreview() {
   return (
     <div style={previewColumns}>
-      <SquareSizeSample className="square:4x" value="4x" mode="size" />
-      <SquareSizeSample className="square:6x" value="6x" mode="size" />
-      <SquareSizeSample className="square:8x" value="8x" mode="size" />
+      {squarePreviewRows.map((row) => (
+        <SquareSizeSample key={row.className} className={row.className} value={row.value} mode="size" />
+      ))}
     </div>
   );
 }
