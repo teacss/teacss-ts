@@ -115,6 +115,7 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     clip: "Clips overflowing content without creating a scroll container.",
     scroll: "Always creates scrollbars for overflowing content.",
     auto: "Adds scrollbars only when content overflows.",
+    overlay: "Adds overlay-style scrollbars when content overflows, where the browser still supports it.",
   },
   position: {
     static: "Keeps the element in normal flow; inset offsets do not move it.",
@@ -128,6 +129,8 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     right: "Aligns inline content to the right edge of the line box.",
     center: "Centers inline content within the line box.",
     justify: "Spreads inline content so each full line touches both edges.",
+    "justify-all": "Justifies every line, including the last line when supported.",
+    "match-parent": "Matches the parent's text alignment after resolving start or end.",
     start: "Aligns inline content to the start edge for the writing direction.",
     end: "Aligns inline content to the end edge for the writing direction.",
   },
@@ -298,6 +301,8 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "letter-spacing") return `Adjusts spacing between text characters with ${decl.value}.`;
   if (decl.property === "columns") return `Uses ${decl.value} for CSS multi-column layout.`;
   if (decl.property === "list-style-type") return `Uses ${decl.value} as the list item marker style.`;
+  if (decl.property === "list-style-position") return `Places list item markers with the ${decl.value} position.`;
+  if (decl.property === "list-style-image") return `Uses ${decl.value} as the list item marker image.`;
   if (decl.property === "text-decoration-line") {
     if (decl.value === "none") return "Removes visible text decoration lines.";
     return `Draws the ${decl.value} text decoration line.`;
@@ -306,15 +311,19 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "-webkit-text-stroke-width") return `Draws text stroke with ${decl.value} width where supported.`;
   if (decl.property === "mix-blend-mode") return `Blends the element with its backdrop using the ${decl.value} blend mode.`;
   if (decl.property === "background-blend-mode") return `Blends background layers using the ${decl.value} blend mode.`;
+  if (decl.property === "box-decoration-break") return `Renders fragmented inline box decorations with ${decl.value}.`;
   if (decl.property === "scroll-snap-type") return `Controls scroll snapping with the ${decl.value} mode.`;
+  if (decl.property === "scroll-snap-stop") return `Controls whether scrolling may skip snap points with ${decl.value}.`;
   if (decl.property === "break-before") return `Controls fragmentation behavior before the box with ${decl.value}.`;
   if (decl.property === "break-after") return `Controls fragmentation behavior after the box with ${decl.value}.`;
   if (decl.property === "break-inside") return `Controls fragmentation behavior inside the box with ${decl.value}.`;
+  if (decl.property === "column-span") return `Controls whether a multi-column element spans columns with ${decl.value}.`;
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
   if (decl.property === "position-anchor") return `Positions against the ${decl.value} anchor target.`;
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;
   if (decl.property === "touch-action") return `Allows touch behavior using ${decl.value}.`;
+  if (decl.property === "user-drag") return `Controls whether the element can be dragged by the user with ${decl.value}.`;
   if (decl.property === "object-position") return `Positions replaced content at ${decl.value} inside its box.`;
   if (decl.property === "mask-repeat") return `Repeats the mask image using ${decl.value}.`;
   if (alignmentProperties.has(decl.property)) return `Uses ${decl.value} for ${humanizeProperty(decl.property)} alignment.`;
@@ -327,6 +336,7 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "container-type") return `Creates a query container with the ${decl.value} containment type.`;
   if (decl.property === "vertical-align") return `Aligns an inline or table-cell box to the ${decl.value} vertical position.`;
   if (decl.property === "text-emphasis-style") return `Draws text emphasis marks with the ${decl.value} style.`;
+  if (decl.property === "text-emphasis-position") return `Places text emphasis marks ${decl.value} the text.`;
   if (decl.property === "font-stretch") return `Selects the ${decl.value} width variant of the font face.`;
   if (decl.property.startsWith("font-variant-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
   if (decl.property === "font-synthesis") return `Allows synthetic font features with ${decl.value}.`;
@@ -341,10 +351,13 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "tab-size") return `Renders tab characters with a ${decl.value} column advance.`;
   if (decl.property === "initial-letter") return `Creates an initial-letter effect using ${decl.value}.`;
   if (decl.property === "text-wrap") return `Controls text wrapping quality with ${decl.value}.`;
+  if (decl.property === "text-wrap-mode") return `Controls whether text wraps with ${decl.value}.`;
   if (decl.property === "text-wrap-style") return `Chooses the text wrapping style ${decl.value}.`;
   if (decl.property === "text-justify") return `Controls justification spacing with ${decl.value}.`;
   if (decl.property === "text-orientation") return `Orients glyphs in vertical writing with ${decl.value}.`;
   if (decl.property === "writing-mode") return `Sets the text flow direction with ${decl.value}.`;
+  if (decl.property === "direction") return `Sets inline text direction to ${decl.value}.`;
+  if (decl.property === "text-combine-upright") return `Combines characters upright in vertical writing with ${decl.value}.`;
   if (decl.property === "hanging-punctuation") return `Allows punctuation to hang with the ${decl.value} behavior.`;
   if (decl.property === "content") return `Generates pseudo-element content using ${decl.value}.`;
   if (decl.property === "text-transform") return `Transforms text casing with ${decl.value}.`;
@@ -353,14 +366,20 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "text-decoration-thickness") return `Sets text decoration line thickness with ${decl.value}.`;
   if (decl.property === "text-underline-offset") return `Offsets underline decoration by ${decl.value}.`;
   if (decl.property === "text-overflow") return `Shows clipped inline overflow with ${decl.value}.`;
+  if (decl.property === "text-indent") return `Indents the first formatted line by ${decl.value}.`;
   if (decl.property === "text-decoration-skip-ink") return `Controls whether underlines skip glyph ink with ${decl.value}.`;
   if (decl.property === "text-emphasis") return `Applies text emphasis shorthand ${decl.value}.`;
   if (decl.property === "-webkit-text-stroke") return `Draws text stroke with ${decl.value} where supported.`;
   if (decl.property === "font-style") return `Selects the ${decl.value} font style.`;
+  if (decl.property === "hyphenate-character") return `Uses ${decl.value} as the character inserted at hyphenation points.`;
   if (decl.property === "color-scheme") return `Advertises supported color schemes with ${decl.value}.`;
   if (decl.property === "resize") return `Lets the user resize the element using the ${decl.value} mode.`;
+  if (decl.property === "field-sizing") return `Sizes form controls with the ${decl.value} field-sizing mode.`;
+  if (decl.property === "forced-color-adjust") return `Controls forced-colors adjustments with ${decl.value}.`;
+  if (decl.property === "print-color-adjust") return `Controls print color adjustment with ${decl.value}.`;
   if (decl.property === "text-rendering") return `Hints text rendering quality with ${decl.value}.`;
   if (decl.property === "image-rendering") return `Hints image scaling quality with ${decl.value}.`;
+  if (decl.property === "image-orientation") return `Controls image orientation metadata handling with ${decl.value}.`;
   if (decl.property === "font-feature-settings") return `Controls low-level OpenType features with ${decl.value}.`;
   if (decl.property === "font-variation-settings") return `Controls variable font axes with ${decl.value}.`;
   if (decl.property === "zoom") return `Scales the element visually to ${decl.value}.`;
@@ -375,48 +394,83 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "grid-auto-columns" || decl.property === "grid-auto-rows") return `Sizes implicit grid tracks with ${decl.value}.`;
   if (decl.property === "grid-template-areas") return `Defines named grid areas with ${decl.value}.`;
   if (decl.property === "transition-property") return `Limits transitions to ${decl.value}.`;
+  if (decl.property === "transition-behavior") return `Controls whether transitions can animate discrete properties with ${decl.value}.`;
   if (decl.property === "transition-timing-function" || decl.property === "animation-timing-function") return `Uses ${decl.value} easing for the timing curve.`;
   if (decl.property === "transition-duration" || decl.property === "animation-duration") return `Runs the ${decl.property.startsWith("transition") ? "transition" : "animation"} for ${decl.value}.`;
   if (decl.property === "transition-delay" || decl.property === "animation-delay") return `Waits ${decl.value} before starting the ${decl.property.startsWith("transition") ? "transition" : "animation"}.`;
   if (decl.property === "animation") return `Applies the animation shorthand ${decl.value}.`;
   if (decl.property.startsWith("animation-range")) return `Limits scroll-driven animation attachment with ${decl.value}.`;
   if (decl.property.startsWith("animation-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
+  if (decl.property === "border-image") return `Applies the border image shorthand ${decl.value}.`;
   if (decl.property.startsWith("border-image-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
+  if (decl.property === "background-image") return `Uses ${decl.value} as the background image.`;
   if (decl.property === "background-size") return `Scales the background image with ${decl.value}.`;
   if (decl.property === "background-attachment") return `Controls whether the background scrolls with ${decl.value}.`;
+  if (decl.property === "filter") return `Applies the filter effect chain ${decl.value}.`;
+  if (decl.property === "backdrop-filter") return `Applies the backdrop filter effect chain ${decl.value}.`;
+  if (decl.property === "transform") return `Applies the transform function list ${decl.value}.`;
+  if (decl.property === "scale") return `Scales the element with ${decl.value}.`;
+  if (decl.property === "perspective") return `Sets 3D perspective depth with ${decl.value}.`;
   if (decl.property === "transform-box") return `Uses ${decl.value} as the transform reference box.`;
+  if (decl.property === "transform-style") return `Controls whether child transforms keep their 3D space with ${decl.value}.`;
   if (decl.property === "offset-path") return `Places the element on a motion path defined by ${decl.value}.`;
   if (decl.property === "offset-distance") return `Moves the element ${decl.value} along its motion path.`;
   if (decl.property === "offset-rotate") return `Rotates the element along its motion path using ${decl.value}.`;
+  if (decl.property === "offset-anchor") return `Anchors the element to its motion path using ${decl.value}.`;
+  if (decl.property === "offset-position") return `Sets the starting position for the motion path with ${decl.value}.`;
   if (decl.property === "user-select") return `Controls text selection with ${decl.value}.`;
   if (decl.property === "isolation") return `Controls stacking-context isolation with ${decl.value}.`;
   if (decl.property === "backface-visibility") return `Controls whether a transformed back face is visible with ${decl.value}.`;
   if (decl.property === "clip-path") return `Clips the element to ${decl.value}.`;
   if (decl.property === "caret-shape") return `Draws the text caret with the ${decl.value} shape.`;
   if (decl.property === "scroll-snap-align") return `Aligns the snap area with ${decl.value}.`;
+  if (decl.property === "scroll-behavior") return `Controls scrolling animation behavior with ${decl.value}.`;
+  if (decl.property.startsWith("overscroll-behavior")) return `Controls scroll chaining at the edge with ${decl.value}.`;
+  if (decl.property === "overflow-anchor") return `Controls scroll anchoring adjustments with ${decl.value}.`;
+  if (decl.property === "scrollbar-gutter") return `Reserves scrollbar gutter space with ${decl.value}.`;
+  if (decl.property === "scrollbar-width") return `Chooses scrollbar thickness with ${decl.value}.`;
+  if (decl.property === "scroll-timeline-name") return `Names the scroll timeline ${decl.value}.`;
+  if (decl.property === "view-timeline-name") return `Names the view timeline ${decl.value}.`;
+  if (decl.property === "scroll-timeline") return `Configures the scroll timeline shorthand with ${decl.value}.`;
+  if (decl.property === "view-timeline") return `Configures the view timeline shorthand with ${decl.value}.`;
   if (decl.property === "scroll-timeline-axis") return `Uses the ${decl.value} axis for the scroll timeline.`;
   if (decl.property === "view-timeline-axis") return `Uses the ${decl.value} axis for the view timeline.`;
   if (decl.property === "view-timeline-inset") return `Insets the view timeline range by ${decl.value}.`;
   if (decl.property === "paint-order") return `Paints SVG fill, stroke, and markers in ${decl.value} order.`;
   if (decl.property === "mask-mode") return `Interprets the mask as ${decl.value}.`;
   if (decl.property === "mask-composite") return `Combines mask layers with the ${decl.value} operator.`;
+  if (decl.property === "mask-image") return `Uses ${decl.value} as the mask image.`;
+  if (decl.property === "mask-clip") return `Clips mask painting with ${decl.value}.`;
   if (decl.property === "mask-size") return `Scales the mask image with ${decl.value}.`;
+  if (decl.property === "mask-type") return `Interprets an SVG mask using ${decl.value}.`;
   if (decl.property.startsWith("mask-border-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
   if (decl.property === "stroke-width") return `Draws SVG strokes with ${decl.value} width.`;
   if (decl.property === "stroke-dasharray") return `Creates an SVG stroke dash pattern with ${decl.value}.`;
   if (decl.property === "stroke-dashoffset") return `Offsets the SVG stroke dash pattern by ${decl.value}.`;
+  if (decl.property === "stroke-linecap") return `Caps SVG stroke endpoints with ${decl.value}.`;
   if (decl.property === "stroke-linejoin") return `Joins SVG stroke corners with ${decl.value}.`;
   if (decl.property === "stroke-miterlimit") return `Limits sharp SVG miter joins to ${decl.value}.`;
+  if (decl.property === "fill-rule") return `Determines the inside of an SVG fill using ${decl.value}.`;
+  if (decl.property === "clip-rule") return `Determines the inside of an SVG clip path using ${decl.value}.`;
   if (decl.property === "border-collapse") return `Uses the ${decl.value} table border model.`;
   if (decl.property === "caption-side") return `Places the table caption on the ${decl.value} side.`;
+  if (decl.property === "table-layout") return `Lays out table columns with the ${decl.value} algorithm.`;
+  if (decl.property === "empty-cells") return `Controls rendering of empty table cells with ${decl.value}.`;
   if (decl.property === "will-change") return `Hints that ${decl.value} may change soon.`;
+  if (decl.property === "view-transition-name") return `Names the element for view transitions as ${decl.value}.`;
   if (decl.property === "aspect-ratio") return `Reserves a preferred aspect ratio of ${decl.value}.`;
   if (decl.property === "flex") return `Sets the flex grow, shrink, and basis shorthand to ${decl.value}.`;
+  if (decl.property === "flex-basis") return `Sets the flex item's starting main size to ${decl.value}.`;
+  if (decl.property === "flex-grow") return `Allows the flex item to grow by ${decl.value}.`;
   if (decl.property === "flex-shrink") return `Allows the flex item to shrink by ${decl.value}.`;
+  if (decl.property === "gap" || decl.property === "column-gap" || decl.property === "row-gap") return `Sets ${humanizeProperty(decl.property)} between grid or flex items to ${decl.value}.`;
   if (decl.property === "order") return `Orders the flex or grid item with ${decl.value}.`;
   if (decl.property === "hyphens") return `Controls automatic hyphenation with ${decl.value}.`;
   if (decl.property.startsWith("counter-")) return `Controls CSS counters with ${decl.value}.`;
   if (decl.property === "quotes") return `Controls generated quote marks with ${decl.value}.`;
+  if (/^(?:margin|margin-inline|margin-block|margin-top|margin-right|margin-bottom|margin-left|margin-inline-start|margin-inline-end|margin-block-start|margin-block-end)$/.test(decl.property) && decl.value === "auto") {
+    return `Lets the browser resolve ${humanizeProperty(decl.property)} automatically, often absorbing extra space.`;
+  }
   if (/^(?:inset|top|right|bottom|left|inset-inline-start|inset-inline-end)$/.test(decl.property)) return `Offsets the positioned element's ${humanizeProperty(decl.property)} edge with ${decl.value}.`;
 
   if (isRadiusProperty(decl.property)) {
@@ -451,6 +505,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
     if (decl.value === "stretch") return `Stretches ${humanizeProperty(decl.property)} across the available space.`;
     if (/^\d+(?:d|l|s)?v[wh]$/.test(decl.value)) return `Sizes ${humanizeProperty(decl.property)} against the ${decl.value} viewport unit.`;
   }
+
+  const customProperty = decl.value.match(/^var\((--[^),]+)(?:,[^)]+)?\)$/);
+  if (customProperty) return `Uses the ${customProperty[1]} custom property as the ${humanizeProperty(decl.property)} value.`;
 
   return null;
 }

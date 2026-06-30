@@ -1,5 +1,10 @@
 import { describe, expect, test } from "bun:test";
+import tables from "../_vocab/tables.generated.json";
 import { cssLearningDeclarations, explainCssDeclarations } from "./cssValueLearning";
+
+type TokenRowsByProperty = Record<string, Record<string, { class: string; css: string }[]>>;
+
+const propertyTables = tables as TokenRowsByProperty;
 
 describe("cssLearningDeclarations", () => {
   test("parses minified CSS declarations into property/value pairs", () => {
@@ -141,5 +146,20 @@ describe("explainCssDeclarations", () => {
 
   test("explains helper-only utilities as custom property definitions", () => {
     expect(explainCssDeclarations("--T-gradient-from:red;")).toBe("Defines --T-gradient-from as red.");
+  });
+
+  test("explains every generated token without mechanical property-value fallback copy", () => {
+    const generic: string[] = [];
+
+    for (const [category, properties] of Object.entries(propertyTables)) {
+      for (const [property, rows] of Object.entries(properties)) {
+        for (const row of rows) {
+          const explanation = explainCssDeclarations(row.css);
+          if (/^Sets [\w-]+ to /.test(explanation)) generic.push(`${category}/${property}/${row.class}`);
+        }
+      }
+    }
+
+    expect(generic).toEqual([]);
   });
 });
