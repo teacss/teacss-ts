@@ -98,15 +98,6 @@ export function FontVariantNumericDemo() {
   return <FontGuidedDemo title="font-variant-numeric" intro="Font variant numeric controls number-specific OpenType features." label="font-variant-numeric:" note="Numeric variants are most useful for alignment, data readability, and editorial figure style." rows={rows} />;
 }
 
-export function FontVariantDemo() {
-  const rows: FontDemoRow[] = [
-    { className: "font-variant:small-caps", guidance: "Use for compact headings or labels that should feel typographic without full uppercase.", sample: "Small Caps Heading", style: { fontVariant: "small-caps" } },
-    { className: "font-variant:all-small-caps", guidance: "Use when both uppercase and lowercase text should normalize to small capitals.", sample: "All Small Caps", style: { fontVariant: "all-small-caps" } },
-    { className: "font-variant:[small-caps_tabular-nums]", guidance: "Use bracketed combinations when caps and numeric behavior must be set together.", sample: "Total 1234567890", style: { ...numericSample, fontVariant: "small-caps tabular-nums" } },
-  ];
-  return <FontGuidedDemo title="font-variant" intro="Font variant is the shorthand for caps, ligatures, numeric variants, and more." label="font-variant:" note="Use the shorthand when multiple font variant behaviors should travel as one class." rows={rows} />;
-}
-
 export function FontSmoothingDemo() {
   const antialiased = { WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale" } as CSSProperties;
   const subpixel = { WebkitFontSmoothing: "auto", MozOsxFontSmoothing: "auto" } as CSSProperties;

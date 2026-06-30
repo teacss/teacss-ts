@@ -67,8 +67,8 @@ export const text: Rule<Theme>[] = [
   [/^text-stroke:(.+)$/, ([, s]) => ({ "-webkit-text-stroke": h.bracket.cssvar.global.px(s) }), { autocomplete: "text-stroke:<num>" }],
 
   // ── text-emphasis (style / color / position + shorthand) ─────────────────────
-  // Prefixes drop the `text-` (emphasis-style / emphasis-color / emphasis-position
-  // / emphasis); the emitted CSS keeps the W3C `text-emphasis-*` property names.
+  // Longhands keep their established short prefixes; shorthand uses the full
+  // `text-emphasis:` prefix to avoid hiding that it writes a text-* property.
   // style keywords static; combos (`filled dot`) / strings via `[…]`. color reuses colorHandler.
   ...makeStaticRules("emphasis-style", constants.textEmphasisStyleValues, { property: "text-emphasis-style" }),
   [/^emphasis-style:(.+)$/, ([, s]) => ({ "text-emphasis-style": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-style:[]" }],
@@ -77,5 +77,5 @@ export const text: Rule<Theme>[] = [
   ...makeStaticRules("emphasis-position", constants.textEmphasisPositionValues, { property: "text-emphasis-position" }),
   [/^emphasis-position:(.+)$/, ([, s]) => ({ "text-emphasis-position": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-position:[]" }],
   // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.
-  [/^emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["emphasis:none", "emphasis:[]"] }],
+  [/^text-emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["text-emphasis:none", "text-emphasis:[]"] }],
 ];

@@ -19,7 +19,6 @@ const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
 const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
-const fontVariantKeywordSet = new Set<string>(constants.fontVariantValues);
 
 export const fonts: Rule<Theme>[] = [
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
@@ -42,10 +41,6 @@ export const fonts: Rule<Theme>[] = [
   // `font-variant-position:` longhand — `normal | sub | super`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("font-variant-position", constants.fontVariantPositionValues),
   [/^font-variant-position:(.+)$/, ([, s]) => ({ "font-variant-position": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-position:(normal|sub|super)"] }],
-  // `font-variant:` shorthand — single keyword (caps / ligatures / numeric / east-asian / …);
-  // combinations via `[small-caps_tabular-nums]`; `$var`/global. Distinct prefix from the
-  // `font-variant-numeric:` longhand (anchored regexes never overlap).
-  [/^font-variant:(.+)$/, ([, s]) => ({ "font-variant": fontVariantKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant:(normal|none|small-caps|all-small-caps)", "font-variant:[small-caps_tabular-nums]"] }],
   // `font-size:` — theme font-size key, W3C size keyword, else raw length. (删 fsz)
   [/^font-size:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "font-size": resolveThemeVariable(theme, "fontSize", s) ?? (fontSizeKeywordSet.has(s) ? s : h.bracket.cssvar.global.rem(s)) }), { autocomplete: ["font-size:$font-size", "font-size:(small|medium|large|larger|smaller)"] }],
   // `font-weight:` — theme weight key, W3C keyword, else number/arbitrary/var/global. (删 fwt)

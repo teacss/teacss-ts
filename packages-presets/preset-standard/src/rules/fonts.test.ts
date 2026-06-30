@@ -169,29 +169,17 @@ describe("font-feature (prefix → font-feature-settings)", () => {
   assertRule("ffs:normal", "");
 });
 
-describe("font-variant (shorthand)", () => {
-  assertRule("font-variant:normal", ".font-variant\\:normal{font-variant:normal;}");
-  assertRule("font-variant:none", ".font-variant\\:none{font-variant:none;}");
-  assertRule("font-variant:small-caps", ".font-variant\\:small-caps{font-variant:small-caps;}");
-  assertRule("font-variant:all-small-caps", ".font-variant\\:all-small-caps{font-variant:all-small-caps;}");
-  assertRule("font-variant:tabular-nums", ".font-variant\\:tabular-nums{font-variant:tabular-nums;}");
-  assertRule("font-variant:[small-caps_tabular-nums]", ".font-variant\\:\\[small-caps_tabular-nums\\]{font-variant:small-caps tabular-nums;}");
-  assertRule("font-variant:$x", ".font-variant\\:\\$x{font-variant:var(--x);}");
-  assertRule("font-variant:inherit", ".font-variant\\:inherit{font-variant:inherit;}");
-
-  assertRule("font-variant:foo", "");
+describe("font-variant shorthand is not provided", () => {
+  assertRule("font-variant:normal", "");
+  assertRule("font-variant:none", "");
+  assertRule("font-variant:small-caps", "");
+  assertRule("font-variant:[small-caps_tabular-nums]", "");
+  assertRule("font-variant:$x", "");
+  assertRule("font-variant:inherit", "");
 
   assertRule("font-variant-numeric:tabular-nums", ".font-variant-numeric\\:tabular-nums{font-variant-numeric:tabular-nums;}");
-
-  for (const narrow of ["font-variant-caps:normal", "font-variant-ligatures:none", "font-variant-numeric:tabular-nums", "font-variant-east-asian:jis78", "font-variant-alternates:normal", "font-variant-position:sub"]) {
-    assertMerge(["font-variant:small-caps", narrow], `font-variant:small-caps ${narrow}`);
-    assertMerge([narrow, "font-variant:small-caps"], "font-variant:small-caps");
-  }
-  assertMerge(["font-variant:small-caps", "font-variant:none"], "font-variant:none");
-  assertMerge(["font-variant:small-caps!", "font-variant-numeric:tabular-nums"], "font-variant:small-caps!");
-  assertMerge(["font-variant-numeric:tabular-nums", "font-variant:small-caps!"], "font-variant:small-caps!");
-  assertMerge(["font-variant:small-caps@hover", "font-variant-numeric:tabular-nums"], "font-variant:small-caps@hover font-variant-numeric:tabular-nums");
-  assertMerge(["font-variant-numeric:tabular-nums@hover", "font-variant:small-caps@hover"], "font-variant:small-caps@hover");
+  assertRule("font-variant-caps:small-caps", ".font-variant-caps\\:small-caps{font-variant-caps:small-caps;}");
+  assertMerge(["font-variant-caps:small-caps", "font-variant-numeric:tabular-nums"], "font-variant-caps:small-caps font-variant-numeric:tabular-nums");
 });
 
 describe("font-smoothing (font-smoothing / fsm)", () => {

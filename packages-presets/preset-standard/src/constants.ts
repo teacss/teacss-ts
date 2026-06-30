@@ -92,35 +92,6 @@ export const fontStyleValues = ["normal", "italic", "oblique"] as const;
 export const fontStretchValues = ["normal", "ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded", ...globalKeywords] as const;
 export const fontNumericValues = ["normal-nums", "ordinal-nums", "slashed-zero", "lining-nums", "oldstyle-nums", "proportional-nums", "tabular-nums", "diagonal-fractions", "stacked-fractions", ...globalKeywords] as const;
 export const fontSynthesisValues = ["weight", "style", "small-caps", "position", "none", ...globalKeywords] as const;
-// `font-variant` shorthand single keywords; multi-keyword combinations go via `[…]`.
-export const fontVariantValues = [
-  "normal",
-  "none",
-  "small-caps",
-  "all-small-caps",
-  "petite-caps",
-  "all-petite-caps",
-  "unicase",
-  "titling-caps",
-  "common-ligatures",
-  "no-common-ligatures",
-  "discretionary-ligatures",
-  "no-discretionary-ligatures",
-  "historical-ligatures",
-  "no-historical-ligatures",
-  "contextual",
-  "no-contextual",
-  "ordinal",
-  "slashed-zero",
-  "lining-nums",
-  "oldstyle-nums",
-  "proportional-nums",
-  "tabular-nums",
-  "diagonal-fractions",
-  "stacked-fractions",
-  "ruby",
-  "historical-forms",
-] as const;
 export const fontKerningValues = ["auto", "normal", "none", ...globalKeywords] as const;
 export const fontOpticalSizingValues = ["auto", "none", ...globalKeywords] as const;
 export const fontVariantCapsValues = ["normal", "small-caps", "all-small-caps", "petite-caps", "all-petite-caps", "unicase", "titling-caps", ...globalKeywords] as const;

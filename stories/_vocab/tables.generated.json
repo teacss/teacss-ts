@@ -11920,19 +11920,19 @@
     ],
     "text-emphasis": [
       {
-        "class": "emphasis:none",
+        "class": "text-emphasis:none",
         "css": "text-emphasis:none;"
       },
       {
-        "class": "emphasis:[filled_red]",
+        "class": "text-emphasis:[filled_red]",
         "css": "text-emphasis:filled red;"
       },
       {
-        "class": "emphasis:[open_dot]",
+        "class": "text-emphasis:[open_dot]",
         "css": "text-emphasis:open dot;"
       },
       {
-        "class": "emphasis:inherit",
+        "class": "text-emphasis:inherit",
         "css": "text-emphasis:inherit;"
       }
     ],
@@ -14080,36 +14080,6 @@
       {
         "class": "font-variant-position:unset",
         "css": "font-variant-position:unset;"
-      }
-    ],
-    "font-variant": [
-      {
-        "class": "font-variant:normal",
-        "css": "font-variant:normal;"
-      },
-      {
-        "class": "font-variant:none",
-        "css": "font-variant:none;"
-      },
-      {
-        "class": "font-variant:small-caps",
-        "css": "font-variant:small-caps;"
-      },
-      {
-        "class": "font-variant:all-small-caps",
-        "css": "font-variant:all-small-caps;"
-      },
-      {
-        "class": "font-variant:tabular-nums",
-        "css": "font-variant:tabular-nums;"
-      },
-      {
-        "class": "font-variant:slashed-zero",
-        "css": "font-variant:slashed-zero;"
-      },
-      {
-        "class": "font-variant:[small-caps_tabular-nums]",
-        "css": "font-variant:small-caps tabular-nums;"
       }
     ],
     "font-smoothing": [

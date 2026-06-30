@@ -89,6 +89,9 @@ const boxSizingRows = [
   ["box-sizing:revert", "box-sizing:revert;"],
   ["box-sizing:revert-layer", "box-sizing:revert-layer;"],
   ["box-sizing:unset", "box-sizing:unset;"],
+] as const;
+
+const boxSizingBareRows = [
   ["border-box", "box-sizing:border-box;"],
   ["content-box", "box-sizing:content-box;"],
 ] as const;
@@ -97,6 +100,10 @@ const boxSizingGroups: RuleTokenGroup[] = [
   {
     title: "box-sizing",
     rows: boxSizingRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+  {
+    title: "bare values",
+    rows: boxSizingBareRows.map(([className, css]): RuleTokenRow => ({ className, css })),
   },
 ];
 
@@ -404,7 +411,7 @@ export function BoxSizingDemo() {
   return (
     <DemoCanvas title="box-sizing" intro="Decides whether width/height include padding and border. `border-box` and `content-box` are also available as bare values (no prefix).">
       <div style={ruleStack}>
-        <RuleExample label="box-sizing:" note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are included below.">
+        <RuleExample label="box-sizing:" note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are grouped separately below.">
           <RuleTokenGroups groups={boxSizingGroups} anchorPrefix="box-sizing" />
         </RuleExample>
 

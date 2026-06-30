@@ -360,13 +360,13 @@ export function TextEmphasisColorDemo() {
 export function TextEmphasisDemo() {
   return (
     <DemoCanvas title="text-emphasis" intro="The shorthand for emphasis mark fill, shape, and color in one prefix.">
-      <DemoSection label="emphasis:[filled_red]" note="A filled red mark.">
-        <p className="emphasis:[filled_red]" style={frame}>
+      <DemoSection label="text-emphasis:[filled_red]" note="A filled red mark.">
+        <p className="text-emphasis:[filled_red]" style={frame}>
           filled red
         </p>
       </DemoSection>
-      <DemoSection label="emphasis:[open_dot]" note="An open dot mark.">
-        <p className="emphasis:[open_dot]" style={frame}>
+      <DemoSection label="text-emphasis:[open_dot]" note="An open dot mark.">
+        <p className="text-emphasis:[open_dot]" style={frame}>
           open dot
         </p>
       </DemoSection>

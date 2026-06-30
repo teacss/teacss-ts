@@ -72,7 +72,6 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
 }
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
-const fontVariantAtoms = ["font-variant-caps", "font-variant-ligatures", "font-variant-numeric", "font-variant-east-asian", "font-variant-alternates", "font-variant-position"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode"];
 const screenReaderAtoms = unique(["position", "width", "height", ...sideAtoms("padding", physicalDirectionMap[""]), ...sideAtoms("margin", physicalDirectionMap[""]), "overflow-x", "overflow-y", "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
@@ -163,7 +162,6 @@ const overlaps: Overlaps = {
   "white-space": whiteSpaceAtoms,
   "white-space-collapse": ["white-space-collapse"],
 
-  "font-variant": fontVariantAtoms,
   ...aliases("font-variant-caps", ["font-variant-caps"]),
   ...aliases("font-variant-ligatures", ["font-variant-ligatures"]),
   ...aliases("font-variant-numeric", ["font-variant-numeric"]),
@@ -173,7 +171,7 @@ const overlaps: Overlaps = {
   "text-stroke": ["-webkit-text-stroke-width", "-webkit-text-stroke-color"],
   "text-stroke-width": ["-webkit-text-stroke-width"],
   "text-stroke-color": ["-webkit-text-stroke-color"],
-  emphasis: ["text-emphasis-style", "text-emphasis-color"],
+  "text-emphasis": ["text-emphasis-style", "text-emphasis-color"],
   "emphasis-style": ["text-emphasis-style"],
   "emphasis-color": ["text-emphasis-color"],
 

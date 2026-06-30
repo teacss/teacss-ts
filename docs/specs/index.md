@@ -33,7 +33,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 - **v00.01** — 取消按值分派的重载前缀。
 - **v00.02** — 取消并存的缩写别名。
 - **v00.03** — `overscroll`→`overscroll-behavior`、`size`→`square`、`border-image-repeat`→`border-repeat`(逻辑方向三字母调整已取消)。
-- **v00.30** — 词汇微调批次:emphasis-* / `font-feature` / `bg-attachment` 前缀改名、`position-area` 枚举收紧、`text-decoration-line` 裸值族、新增 `font-variant` 简写。
+- **v00.30** — 词汇微调批次:`emphasis-*` longhand / `text-emphasis` shorthand / `font-feature` / `bg-attachment` 前缀改名、`position-area` 枚举收紧、`text-decoration-line` 裸值族；曾新增的 `font-variant` 简写后续移除，保留 `font-variant-*` longhand。
 - **v00.31** — 画廊与 `rules/` 源码按 CSS 规范模块重排为 29 组(纯组织,输出不变)。
 - **v00.32** — 调色板档位编号 `01`–`12` → `100…950`(语义编号,硬切替换;`150`/`850` 为半档)。
 - **v00.33** — 常用 conditions 补全(`@os-dark/os-light`、`@transparency-*`、`@pointer-*`、`@touch/@stylus`),定义在 conditions/,不走 theme。(裸 `@grid` 后撤回,见下)

@@ -241,25 +241,25 @@ describe("text-emphasis (style / color / position + shorthand)", () => {
   assertRule("emphasis-color:red-500", ".emphasis-color\\:red-500{text-emphasis-color:var(--color-red-500);}");
   assertRule("emphasis-position:over", ".emphasis-position\\:over{text-emphasis-position:over;}");
   assertRule("emphasis-position:[over_right]", ".emphasis-position\\:\\[over_right\\]{text-emphasis-position:over right;}");
-  assertRule("emphasis:none", ".emphasis\\:none{text-emphasis:none;}");
-  assertRule("emphasis:[filled_red]", ".emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+  assertRule("text-emphasis:none", ".text-emphasis\\:none{text-emphasis:none;}");
+  assertRule("text-emphasis:[filled_red]", ".text-emphasis\\:\\[filled_red\\]{text-emphasis:filled red;}");
+  assertRule("emphasis:none", "");
   assertRule("text-emphasis-style:filled", "");
   assertRule("text-emphasis-color:red-500", "");
   assertRule("text-emphasis-position:over", "");
-  assertRule("text-emphasis:none", "");
 
   for (const narrow of ["emphasis-style:dot", "emphasis-color:red-800"]) {
-    assertMerge(["emphasis:none", narrow], `emphasis:none ${narrow}`);
-    assertMerge([narrow, "emphasis:none"], "emphasis:none");
+    assertMerge(["text-emphasis:none", narrow], `text-emphasis:none ${narrow}`);
+    assertMerge([narrow, "text-emphasis:none"], "text-emphasis:none");
   }
-  assertMerge(["emphasis:none", "emphasis:[filled_red]"], "emphasis:[filled_red]");
+  assertMerge(["text-emphasis:none", "text-emphasis:[filled_red]"], "text-emphasis:[filled_red]");
   assertMerge(["emphasis-style:dot", "emphasis-style:sesame"], "emphasis-style:sesame");
   assertMerge(["emphasis-color:red-500", "emphasis-color:blue-800"], "emphasis-color:blue-800");
-  assertMerge(["emphasis:none", "emphasis-position:over"], "emphasis:none emphasis-position:over");
-  assertMerge(["emphasis:none!", "emphasis-color:red-800"], "emphasis:none!");
-  assertMerge(["emphasis-color:red-800", "emphasis:none!"], "emphasis:none!");
-  assertMerge(["emphasis:none@hover", "emphasis-color:red-800"], "emphasis:none@hover emphasis-color:red-800");
-  assertMerge(["emphasis-color:red-800@hover", "emphasis:none@hover"], "emphasis:none@hover");
+  assertMerge(["text-emphasis:none", "emphasis-position:over"], "text-emphasis:none emphasis-position:over");
+  assertMerge(["text-emphasis:none!", "emphasis-color:red-800"], "text-emphasis:none!");
+  assertMerge(["emphasis-color:red-800", "text-emphasis:none!"], "text-emphasis:none!");
+  assertMerge(["text-emphasis:none@hover", "emphasis-color:red-800"], "text-emphasis:none@hover emphasis-color:red-800");
+  assertMerge(["emphasis-color:red-800@hover", "text-emphasis:none@hover"], "text-emphasis:none@hover");
 });
 
 describe("text-justify", () => {

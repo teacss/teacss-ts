@@ -681,16 +681,6 @@
 | `font-size:small` / `medium` / `large` / `larger` / `xx-large` … | `font-size: <值>` | W3C 绝对/相对尺寸关键字直透 |
 | `font-size:16` / `[1.25rem]` / `$x` / `inherit` | `font-size: <值>` | 裸数字→`rem`;任意值 / `$var` / 全局兜底 |
 
-### `font-variant:` → `font-variant`(简写)
-
-| 名称 | 结果 | 说明 |
-|---|---|---|
-| `font-variant:normal` / `none` / `small-caps` / `all-small-caps` / `tabular-nums` … | `font-variant: <值>` | 简写单关键字白名单(caps / 连字 / numeric / east-asian …) |
-| `font-variant:[small-caps_tabular-nums]` | `font-variant: small-caps tabular-nums` | 多值组合走 `[…]`(`_`→空格) |
-| `font-variant:$x` / 全局 | `font-variant: var(--x)` / `<全局>` | css-var / 全局;未在白名单的裸 ident 不透传 |
-
-> `font-variant:` 是简写,与下面的 `font-variant-numeric:` longhand 并存(前缀不同,正则不重叠)。
-
 ### `font-variant-numeric:` → `font-variant-numeric`
 
 | 名称 | 结果 | 说明 |
@@ -1099,7 +1089,7 @@
 | `text-decoration-skip-ink:auto` / `none` / `all` | `text-decoration-skip-ink: <值>` | 下划线/上划线是否避让字形下伸笔画 |
 | `text-decoration-skip-ink:[…]` / `$x` / 全局 | `text-decoration-skip-ink: <值>` | 任意值/css-var/全局兜底 |
 
-> text-emphasis 系列前缀去掉 `text-`(`emphasis-style:` / `emphasis-color:` / `emphasis-position:` / `emphasis:`);输出仍为 W3C 全名 `text-emphasis-*`。
+> text-emphasis longhand 仍使用既有短前缀(`emphasis-style:` / `emphasis-color:` / `emphasis-position:`);shorthand 使用完整 `text-emphasis:` 前缀。输出均为 W3C 全名 `text-emphasis-*`。
 
 ### `emphasis-style:` → `text-emphasis-style`
 
@@ -1126,13 +1116,13 @@
 | `emphasis-color:red-800/50` | `text-emphasis-color: color-mix(in oklab, … 50%, transparent)` | `/NN` 透明度 |
 | `emphasis-color:[#abc]` / `$x` / 全局关键字 | `text-emphasis-color: …` | 任意值 / css-var / 全局兜底 |
 
-### `emphasis:` → `text-emphasis`(简写)
+### `text-emphasis:` → `text-emphasis`(简写)
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `emphasis:none` | `text-emphasis: none` | 关闭强调标记 |
-| `emphasis:[filled_red]` | `text-emphasis: filled red` | 组合值经 `[…]`,`_` → 空格 |
-| `emphasis:$x` / 全局 | `text-emphasis: var(--x)` / `<全局>` | css-var / 全局 |
+| `text-emphasis:none` | `text-emphasis: none` | 关闭强调标记 |
+| `text-emphasis:[filled_red]` | `text-emphasis: filled red` | 组合值经 `[…]`,`_` → 空格 |
+| `text-emphasis:$x` / 全局 | `text-emphasis: var(--x)` / `<全局>` | css-var / 全局 |
 
 ### `text-stroke-width:` → `-webkit-text-stroke-width`
 

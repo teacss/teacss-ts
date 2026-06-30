@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ClearDemo, DisplayDemo, FloatDemo, PositionAreaDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
-import { Clear, Display, Float, PositionArea, Visibility, ZIndex } from "./positioning.stories";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionAreaDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
+import { BoxSizing, Clear, Display, Float, PositionArea, Visibility, ZIndex } from "./positioning.stories";
 
 function renderStory(story: typeof PositionArea) {
   const args = { title: "rules/positioning" };
@@ -24,6 +24,26 @@ test("display story uses the authored front reference instead of injecting anoth
 
   expect(html.match(/display: \/ display<\/code>/g)?.length).toBe(1);
   expect(html.indexOf("display: / display</code>")).toBeLessThan(html.indexOf(`class="display:flex"`));
+});
+
+test("box-sizing renders bare values as a separate token group", () => {
+  const html = renderToStaticMarkup(<BoxSizingDemo />);
+
+  expect(html).toContain("box-sizing:</code>");
+  expect(html).toContain(">bare values</p>");
+  expect(html).toContain(`aria-label="box-sizing:border"`);
+  expect(html).toContain(`aria-label="border-box"`);
+  expect(html).toContain(`aria-label="content-box"`);
+  expect(html.indexOf(`aria-label="box-sizing:unset"`)).toBeLessThan(html.indexOf(">bare values</p>"));
+  expect(html.indexOf(">bare values</p>")).toBeLessThan(html.indexOf(`aria-label="border-box"`));
+});
+
+test("box-sizing story keeps the authored bare value grouping", () => {
+  const html = renderStory(BoxSizing);
+
+  expect(html.match(/box-sizing:<\/code>/g)?.length).toBe(1);
+  expect(html.match(/>bare values<\/p>/g)?.length).toBe(1);
+  expect(html.indexOf(">bare values</p>")).toBeLessThan(html.indexOf(`aria-label="border-box"`));
 });
 
 test("position-area keeps its visual example inside the rule reference section", () => {
