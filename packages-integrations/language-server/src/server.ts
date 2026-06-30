@@ -39,6 +39,12 @@ let service: TeacssLanguageService | undefined;
 let hasWatchedFilesCapability = false;
 let serverInitialized = false;
 let watcherDisposable: Disposable | undefined;
+const configSourceWatchKind = WatchKind.Create | WatchKind.Change | WatchKind.Delete;
+const fallbackConfigSourceWatchers = [
+  { globPattern: "**/*.css", kind: configSourceWatchKind },
+  { globPattern: "**/package.json", kind: configSourceWatchKind },
+  { globPattern: "**/{vite,svelte,astro,iles}.config.{js,mjs,cjs,ts,mts,cts}", kind: configSourceWatchKind },
+];
 const workspaceContext: WorkspaceContextState = {
   folderPaths: [],
 };
@@ -88,7 +94,7 @@ function createService() {
   });
 
   // The service self-manages autocomplete-cache invalidation; the server only
-  // needs to refresh its config-file watchers when a context (re)loads.
+  // needs to refresh its config-source watchers when a context (re)loads.
   service.events.on("contextLoaded", () => {
     void updateConfigWatchers();
   });
@@ -109,14 +115,9 @@ async function updateConfigWatchers(): Promise<void> {
             baseUri: pathToFileURL(path.dirname(file)).href,
             pattern: path.basename(file),
           },
-          kind: WatchKind.Create | WatchKind.Change | WatchKind.Delete,
+          kind: configSourceWatchKind,
         }))
-      : [
-          {
-            globPattern: "**/{teacss,vite,svelte,astro,iles}.config.{js,mjs,cjs,ts,mts,cts}",
-            kind: WatchKind.Create | WatchKind.Change | WatchKind.Delete,
-          },
-        ],
+      : fallbackConfigSourceWatchers,
   });
 }
 
