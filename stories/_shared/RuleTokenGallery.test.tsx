@@ -1,0 +1,21 @@
+import { expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { RuleTokenGroups } from "./RuleTokenGallery";
+
+test("RuleTokenGroups explains each token's emitted CSS in the tooltip", () => {
+  const html = renderToStaticMarkup(
+    <RuleTokenGroups
+      anchorPrefix="test"
+      groups={[
+        {
+          title: "padding",
+          rows: [{ className: "p:1x", css: "padding:var(--spacing-1x);" }],
+        },
+      ]}
+    />,
+  );
+
+  expect(html).toContain(`data-token="p:1x"`);
+  expect(html).toContain(".p\\:1x");
+  expect(html).toContain("Sets padding to var(--spacing-1x).");
+});

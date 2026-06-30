@@ -64,6 +64,18 @@
   white-space: pre-wrap;
 }
 
+.rg-card::after {
+  content: attr(data-explain);
+  display: block;
+  max-width: 48ch;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in oklab, currentColor 10%, transparent);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  white-space: normal;
+  color: color-mix(in oklab, currentColor 62%, transparent);
+}
+
 @position-try --rule-token-shift {
   left: auto;
   right: 12px;

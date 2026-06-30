@@ -1,5 +1,6 @@
 import { type CSSProperties, type ReactNode, useState } from "react";
 import { formatCss } from "../_vocab/formatCss";
+import { explainCssDeclarations } from "./cssValueLearning";
 import { DemoSection } from "./DemoCanvas";
 
 export type RuleTokenRow = {
@@ -57,7 +58,7 @@ function RuleToken({ row, anchor, tooltipId }: { row: RuleTokenRow; anchor: stri
       onPointerLeave={() => setIsOpen(false)}
     >
       <code>{row.className}</code>
-      <span id={tooltipId} className="rg-card" role="tooltip" style={positionAnchor(anchor)}>
+      <span id={tooltipId} className="rg-card" role="tooltip" style={positionAnchor(anchor)} data-explain={explainCssDeclarations(row.css)}>
         <code>{formatCss(row.className, row.css)}</code>
       </span>
     </button>

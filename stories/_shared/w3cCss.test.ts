@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import { resolveW3cCssPropertyForTitle, w3cCssPropertyLinks, w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
-const intentionallyUnlinkedStoryProperties = new Set(["-webkit-text-stroke", "-webkit-text-stroke-color", "-webkit-text-stroke-width", "backdrop-filter", "font-smooth", "paint-order", "text-rendering", "touch-action"]);
+const intentionallyUnlinkedStoryProperties = new Set(["-webkit-text-stroke", "-webkit-text-stroke-color", "-webkit-text-stroke-width", "backdrop-filter", "font-smooth"]);
 
 type StoryLike = {
   args?: Record<string, unknown>;
@@ -47,6 +47,21 @@ describe("w3cCssPropertyReferenceForTitle", () => {
     expect(w3cCssPropertyReferenceForTitle("variable")).toEqual({
       property: "--*",
       url: "https://www.w3.org/TR/css-variables-1/#propdef-",
+    });
+  });
+
+  test("links W3C-backed properties missing from the CSS property index", () => {
+    expect(w3cCssPropertyReferenceForTitle("paint-order")).toEqual({
+      property: "paint-order",
+      url: "https://www.w3.org/TR/SVG2/painting.html#PaintOrder",
+    });
+    expect(w3cCssPropertyReferenceForTitle("text-rendering")).toEqual({
+      property: "text-rendering",
+      url: "https://www.w3.org/TR/SVG2/painting.html#TextRendering",
+    });
+    expect(w3cCssPropertyReferenceForTitle("touch-action")).toEqual({
+      property: "touch-action",
+      url: "https://www.w3.org/TR/pointerevents3/#the-touch-action-css-property",
     });
   });
 
