@@ -74,6 +74,16 @@ it("uses package.json entry when no convention entry exists", async () => {
   expect((await loadConfig(dir, dir)).sources).toEqual([join(dir, "custom.css")]);
 });
 
+it("resolves a relative config path from the provided cwd", async () => {
+  const dir = tempDir();
+  writeFileSync(join(dir, "custom.css"), '@preset "@teacss/preset-standard";\n@custom { --color-brand-500: #abcdef }\n@teacss;\n');
+
+  const result = await loadConfig(dir, "custom.css");
+
+  expect(result.sources).toEqual([join(dir, "custom.css")]);
+  expect((result.config as any).theme?.colors?.brand?.["500"]).toBe("#abcdef");
+});
+
 it("does not discover CSS files outside the entry conventions", () => {
   const dir = tempDir();
   writeFileSync(join(dir, "loose.css"), "@teacss;\n");

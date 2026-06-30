@@ -70,7 +70,7 @@ export async function loadConfig<U extends UserConfig>(cwd = process.cwd(), conf
     return { config: Object.assign({}, defaults, configOrPath) as U, sources: [] };
   }
 
-  const target = resolve(configOrPath);
+  const target = resolve(cwd, configOrPath);
   const entry = fs.existsSync(target) && fs.statSync(target).isFile() ? target : findEntry(target);
 
   if (!entry) return { config: { ...defaults } as U, sources: [] };
