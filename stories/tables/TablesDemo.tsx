@@ -1,11 +1,30 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceList, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleExample, RuleGuidanceList, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const cell: CSSProperties = { border: "1px solid #c4b5fd", padding: "6px 10px", background: "#fff" };
 const caption: CSSProperties = { padding: 4, color: "#71717a" };
 const tableSample: CSSProperties = { display: "grid", gap: 6 };
 const sampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" };
+
+const borderCollapseRows = [
+  ["border-collapse:collapse", "border-collapse:collapse;"],
+  ["border-collapse:separate", "border-collapse:separate;"],
+  ["border-collapse:inherit", "border-collapse:inherit;"],
+  ["border-collapse:initial", "border-collapse:initial;"],
+  ["border-collapse:revert", "border-collapse:revert;"],
+  ["border-collapse:revert-layer", "border-collapse:revert-layer;"],
+  ["border-collapse:unset", "border-collapse:unset;"],
+  ["border-collapse", "border-collapse:collapse;"],
+  ["border-separate", "border-collapse:separate;"],
+] as const;
+
+const borderCollapseGroups: RuleTokenGroup[] = [
+  {
+    title: "border-collapse",
+    rows: borderCollapseRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
 
 function TableSample({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
@@ -49,15 +68,12 @@ function GappyRows() {
 export function BorderCollapseDemo() {
   return (
     <DemoCanvas title="border-collapse" intro="Controls whether adjacent table cell borders collapse into a shared line or stay separated.">
-      <DemoSection label="border-collapse / border-separate" note="The demo keeps the same cell borders and changes only the table border model.">
-        <div style={ruleStack}>
-          <RuleGuidanceList
-            anchorPrefix="table-border-collapse"
-            rows={[
-              { className: "border-collapse", guidance: "Use for compact data tables where neighboring cell borders should become a single shared rule.", css: "border-collapse:collapse;" },
-              { className: "border-separate", guidance: "Use when cell borders need visible gutters between them, often with border-spacing.", css: "border-collapse:separate;" },
-            ]}
-          />
+      <div style={ruleStack}>
+        <RuleExample label="border-collapse:" note="Border collapse utilities choose whether table cell borders merge or stay separate. Bare `border-collapse` and `border-separate` are included below.">
+          <RuleTokenGroups groups={borderCollapseGroups} anchorPrefix="table-border-collapse" />
+        </RuleExample>
+
+        <DemoSection label="border-collapse / border-separate" note="The demo keeps the same cell borders and changes only the table border model.">
           <div style={rulePreviewRow}>
             <TableSample label="collapsed borders">
               <table className="border-collapse">
@@ -74,8 +90,8 @@ export function BorderCollapseDemo() {
               </table>
             </TableSample>
           </div>
-        </div>
-      </DemoSection>
+        </DemoSection>
+      </div>
     </DemoCanvas>
   );
 }
