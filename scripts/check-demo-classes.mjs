@@ -1,10 +1,9 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseEntry, resolvePresets } from "@teacss/config";
 import { createGenerator } from "@teacss/core";
 import { renderToStaticMarkup } from "react-dom/server";
-import { glob } from "tinyglobby";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
 
@@ -15,6 +14,97 @@ function demoFiles(dir, out = []) {
     else if (e.name.endsWith("Demo.tsx")) out.push(p);
   }
   return out;
+}
+
+const SKIP_DIRS = new Set([".git", ".nx", "build", "dist", "node_modules", "storybook-static"]);
+const GLOB_MAGIC_RE = /[*?{[]/;
+
+function slash(path) {
+  return path.replaceAll("\\", "/").replace(/^\.\//, "");
+}
+
+function escapeRe(value) {
+  return value.replace(/[|\\{}()[\]^$+*?.]/g, "\\$&");
+}
+
+function globToRegExp(pattern) {
+  const input = slash(pattern);
+  let out = "^";
+  for (let i = 0; i < input.length; ) {
+    const c = input[i];
+    const next = input[i + 1];
+    if (c === "*" && next === "*") {
+      if (input[i + 2] === "/") {
+        out += "(?:.*/)?";
+        i += 3;
+      } else {
+        out += ".*";
+        i += 2;
+      }
+    } else if (c === "*") {
+      out += "[^/]*";
+      i += 1;
+    } else if (c === "?") {
+      out += "[^/]";
+      i += 1;
+    } else if (c === "{") {
+      const end = input.indexOf("}", i + 1);
+      if (end === -1) {
+        out += "\\{";
+        i += 1;
+      } else {
+        out += `(?:${input
+          .slice(i + 1, end)
+          .split(",")
+          .map(escapeRe)
+          .join("|")})`;
+        i = end + 1;
+      }
+    } else {
+      out += escapeRe(c);
+      i += 1;
+    }
+  }
+  return new RegExp(`${out}$`);
+}
+
+function globRoot(pattern) {
+  const clean = slash(pattern.replace(/^!/, ""));
+  const magic = clean.search(GLOB_MAGIC_RE);
+  if (magic === -1) {
+    const slashAt = clean.lastIndexOf("/");
+    return slashAt === -1 ? "." : clean.slice(0, slashAt);
+  }
+  const slashAt = clean.lastIndexOf("/", magic);
+  return slashAt === -1 ? "." : clean.slice(0, slashAt);
+}
+
+function walkFiles(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    if (e.isDirectory() && SKIP_DIRS.has(e.name)) continue;
+    const p = join(dir, e.name);
+    if (e.isDirectory()) walkFiles(p, out);
+    else if (e.isFile()) out.push(p);
+  }
+  return out;
+}
+
+function globFiles(patterns, { cwd = process.cwd(), absolute = false, ignore = [] } = {}) {
+  const includes = patterns.map((pattern) => globToRegExp(pattern));
+  const excludes = ignore.map((pattern) => globToRegExp(pattern));
+  const roots = [...new Set(patterns.map(globRoot))];
+  const files = roots.flatMap((root) => walkFiles(resolve(cwd, root)));
+  const seen = new Set();
+  return files
+    .filter((file) => {
+      const rel = slash(relative(cwd, file));
+      if (seen.has(rel)) return false;
+      seen.add(rel);
+      return includes.some((re) => re.test(rel)) && !excludes.some((re) => re.test(rel));
+    })
+    .sort((a, b) => slash(relative(cwd, a)).localeCompare(slash(relative(cwd, b))))
+    .map((file) => (absolute ? file : slash(relative(cwd, file))));
 }
 
 function decodeHtmlAttr(value) {
@@ -54,7 +144,7 @@ async function createStorybookGenerator() {
   const generator = await createGenerator({ presets });
   const includes = entry.sources.filter((source) => !source.exclude).map((source) => source.glob);
   const excludes = entry.sources.filter((source) => source.exclude).map((source) => source.glob);
-  const files = await glob(includes, { cwd: base, absolute: true, ignore: excludes });
+  const files = globFiles(includes, { cwd: base, absolute: true, ignore: excludes });
   const source = files.map((file) => readFileSync(file, "utf8")).join("\n");
   const result = await generator.generate(source);
   return { generator, scanned: result.matched };
@@ -107,7 +197,7 @@ const renderedClassTokens = new Map(); // class token -> first story
 const renderedReferenceTokens = new Map(); // data-token -> first story
 const invalidRenderedReferenceTokens = [];
 const invalidRenderedTooltips = [];
-const storyFiles = await glob("stories/**/*.stories.tsx", { cwd: process.cwd(), absolute: true });
+const storyFiles = globFiles(["stories/**/*.stories.tsx"], { cwd: process.cwd(), absolute: true });
 for (const file of storyFiles) {
   const mod = await import(pathToFileURL(file).href);
   for (const [exportName, story] of Object.entries(mod)) {

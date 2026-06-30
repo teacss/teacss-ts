@@ -10,6 +10,6 @@ test("DemoCanvas links property intros to W3C CSS references", () => {
   );
 
   expect(html).toContain("W3C CSS: margin");
-  expect(html).toContain("https://www.w3.org/Style/CSS/all-properties.en.html#:~:text=margin");
+  expect(html).toContain("https://www.w3.org/TR/css-box-4/#propdef-margin");
   expect(html).not.toContain("MDN:");
 });

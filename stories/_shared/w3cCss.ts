@@ -1,97 +1,27 @@
-const w3cCssPropertyIndexUrl = "https://www.w3.org/Style/CSS/all-properties.en.html";
+import { w3cCssPropertyAliases } from "./w3cCssPropertyAliases";
+import { w3cCssPropertyLinks } from "./w3cCssPropertyLinks.generated";
 
-const w3cCssPropertyAliases: Record<string, string | null> = {
-  "backdrop-blur": "backdrop-filter",
-  "backdrop-brightness": "backdrop-filter",
-  "backdrop-contrast": "backdrop-filter",
-  "backdrop-grayscale": "backdrop-filter",
-  "backdrop-hue-rotate": "backdrop-filter",
-  "backdrop-invert": "backdrop-filter",
-  "backdrop-opacity": "backdrop-filter",
-  "backdrop-saturate": "backdrop-filter",
-  "backdrop-sepia": "backdrop-filter",
-  "bg-conic": "background-image",
-  "bg-from": "background-image",
-  "bg-linear": "background-image",
-  "bg-radial": "background-image",
-  "bg-to": "background-image",
-  "bg-via": "background-image",
-  blur: "filter",
-  "border-conic": "border-image-source",
-  "border-from": "border-image-source",
-  "border-linear": "border-image-source",
-  "border-radial": "border-image-source",
-  "border-repeat": "border-image-repeat",
-  "border-to": "border-image-source",
-  "border-via": "border-image-source",
-  brightness: "filter",
-  contrast: "filter",
-  "divide-color": "border-color",
-  "divide-style": "border-style",
-  "divide-width": "border-width",
-  "drop-shadow": "filter",
-  "font-smoothing": "font-smooth",
-  grayscale: "filter",
-  "grid-column-span": "grid-column",
-  "grid-columns": "grid-template-columns",
-  "grid-row-span": "grid-row",
-  "grid-rows": "grid-template-rows",
-  "hue-rotate": "filter",
-  "inset-ring-color": "box-shadow",
-  "inset-ring-width": "box-shadow",
-  "inset-shadow": "box-shadow",
-  "inset-shadow-color": "box-shadow",
-  invert: "filter",
-  "mask-conic": "mask-image",
-  "mask-edges": "mask-image",
-  "mask-linear": "mask-image",
-  "mask-radial": "mask-image",
-  "max-square": "max-width",
-  "min-square": "min-width",
-  "ring-color": "box-shadow",
-  "ring-offset": "box-shadow",
-  "ring-offset-color": "box-shadow",
-  "ring-width": "box-shadow",
-  "rotate-x": "rotate",
-  "rotate-y": "rotate",
-  "rotate-z": "rotate",
-  saturate: "filter",
-  "scale-x": "scale",
-  "scale-y": "scale",
-  "scale-z": "scale",
-  "screen-reader": "clip",
-  "scrollbar-thumb": "scrollbar-color",
-  "scrollbar-track": "scrollbar-color",
-  sepia: "filter",
-  "shadow-color": "box-shadow",
-  skew: "transform",
-  "skew-x": "transform",
-  "skew-y": "transform",
-  space: "margin-inline",
-  square: "width",
-  "text-color": "color",
-  "text-shadow-color": "text-shadow",
-  "text-stroke": "-webkit-text-stroke",
-  "text-stroke-color": "-webkit-text-stroke-color",
-  "text-stroke-width": "-webkit-text-stroke-width",
-  "translate-x": "translate",
-  "translate-y": "translate",
-  "translate-z": "translate",
-  "user-drag": null,
-  variable: "--*",
-};
+export { w3cCssPropertyAliases } from "./w3cCssPropertyAliases";
+export { w3cCssPropertyLinks } from "./w3cCssPropertyLinks.generated";
 
 export type W3cCssPropertyReference = {
   property: string;
   url: string;
 };
 
-export function w3cCssPropertyReferenceForTitle(title: unknown): W3cCssPropertyReference | null {
+export function resolveW3cCssPropertyForTitle(title: unknown): string | null {
   if (typeof title !== "string") return null;
   const property = Object.hasOwn(w3cCssPropertyAliases, title) ? w3cCssPropertyAliases[title] : title;
+  return property ?? null;
+}
+
+export function w3cCssPropertyReferenceForTitle(title: unknown): W3cCssPropertyReference | null {
+  const property = resolveW3cCssPropertyForTitle(title);
   if (!property) return null;
+  const url = w3cCssPropertyLinks[property];
+  if (!url) return null;
   return {
     property,
-    url: `${w3cCssPropertyIndexUrl}#:~:text=${encodeURIComponent(property)}`,
+    url,
   };
 }

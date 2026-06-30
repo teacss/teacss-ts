@@ -7,6 +7,8 @@ Add Storybook pages when a new rule category (or property) lands. Each `standard
 ```
 stories/
   _shared/DemoCanvas.tsx       # shared demo scaffold: DemoCanvas + DemoSection
+  _shared/w3cCssPropertyLinks.generated.ts
+                                # generated W3C/CSSWG spec links (from gen:w3c-css)
   _vocab/
     categories.ts              # authored input: per-category prefix→value-set mapping
     tables.generated.json      # generated class→emitted-CSS data (from gen:vocab)
@@ -33,7 +35,7 @@ stories/
    ],
    ```
 
-3. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concepts/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; `bun run docs:build` refreshes both generated files.
+3. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concepts/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; `bun run docs:build` refreshes both generated files. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 
 4. **Story file** `stories/<category>/<category>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Pass the property's demo component as `propRender`'s third arg (omit it for reference-only properties):
    ```tsx
@@ -55,6 +57,7 @@ stories/
 
 - `bun run gen:vocab` — deterministic, every property page non-empty.
 - `bun run gen:syntax` — deterministic syntax-highlighting segments for `concepts/syntax`.
+- `bun run gen:w3c-css` — refreshes Storybook's local W3C/CSSWG property definition links from the official W3C CSS property index JSON.
 - `bun run check:generated` — verifies committed generated Storybook data is fresh.
 - `bun test stories/_vocab` — `vocab.test.ts` checks no page is empty and each category's story exports match its property keys; `gallery-parity.test.ts` re-generates every shown class and asserts it still emits exactly the CSS the gallery displays.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
