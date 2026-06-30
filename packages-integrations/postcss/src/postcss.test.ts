@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "bun:test";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createGenerator } from "@teacss/core";
@@ -15,6 +15,14 @@ const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v
 afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
+
+function repoTempDir(prefix: string) {
+  const base = join(import.meta.dir, ".tmp");
+  mkdirSync(base, { recursive: true });
+  const dir = mkdtempSync(join(base, prefix));
+  dirs.push(dir);
+  return dir;
+}
 
 // Inline config (object, not a file) so the test needs no on-disk teacss.config.
 // `filesystem: []` keeps it hermetic — classes come only from `content.inline`
@@ -109,6 +117,25 @@ it("scans the filesystem for utilities and injects them at @teacss", async () =>
 
   expect(result.css).toContain("padding"); // p:8 from the scanned index.html
   expect(result.css).not.toContain("@teacss");
+});
+
+it("reloads changed CSS entry config using the original cwd and config path", async () => {
+  const dir = repoTempDir("postcss-reload-");
+  const entry = join(dir, "index.css");
+  writeFileSync(join(dir, "content.html"), '<div class="bg-color:brand-500"></div>\n');
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #111111 }\n@teacss;\n');
+
+  const processor = postcss([pluginTeacss({ cwd: dir, configOrPath: dir })]);
+  const from = join(dir, "input.css");
+  const first = await processor.process("@teacss;", { from });
+  expect(first.css).toContain("#111111");
+
+  await new Promise((resolve) => setTimeout(resolve, 10));
+  writeFileSync(entry, '@preset "@teacss/preset-standard";\n@source "./content.html";\n@custom { --color-brand-500: #222222 }\n@teacss;\n');
+
+  const second = await processor.process("@teacss;", { from });
+  expect(second.css).toContain("#222222");
+  expect(second.css).not.toContain("#111111");
 });
 
 // Conformance: the two parallel `@apply` implementations — `@teacss/directives`

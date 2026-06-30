@@ -87,7 +87,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       } else if (cfg.sources.length) {
         const config_mtime = (await stat(cfg.sources[0])).mtimeMs;
         if (config_mtime > last_config_mtime) {
-          generator = await createGenerator((await loadConfig()).config);
+          generator = await createGenerator((await loadConfig(cwd, configOrPath)).config);
           last_config_mtime = config_mtime;
         }
       }
