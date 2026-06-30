@@ -9,6 +9,7 @@ const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repe
 const previewSurface: CSSProperties = { ...frame, padding: 14, overflow: "auto" };
 const previewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const paddingTarget: CSSProperties = { ...frame, display: "inline-block", minWidth: 92, boxSizing: "border-box" };
+const paddingScaleTarget: CSSProperties = { ...paddingTarget, boxSizing: "content-box" };
 const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "vertical-rl" };
 const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#7c3aed", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
 const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
@@ -205,13 +206,17 @@ function PaddingClassGroups({ groups, anchorPrefix }: { groups: readonly { title
   return <RuleTokenGroups groups={paddingClassGroups(groups)} anchorPrefix={anchorPrefix} />;
 }
 
+function paddingScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
+  return { ...paddingScaleTarget, padding: `var(--spacing-${value})` };
+}
+
 function PaddingScalePreview() {
   return (
     <div style={previewRow}>
       {paddingScalePreviewValues.map((value) => {
         const className = `p:${value}`;
         return (
-          <div key={className} className={className} style={paddingTarget}>
+          <div key={className} className={className} style={paddingScaleTargetStyle(value)}>
             <span style={paddingContent}>{className}</span>
           </div>
         );
