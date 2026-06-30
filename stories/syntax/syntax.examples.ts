@@ -10,7 +10,7 @@ export type SyntaxSection = { label: string; tokens: string[] };
 export const SECTIONS: SyntaxSection[] = [
   { label: "Declarations & values", tokens: ["p:4", "m:-2", "bg-color:red-500", "text-align:center", "font-weight:bold", "z:10", "w:1.5", "text-color:#fff", "bg-color:red-500/50", "opacity:50"] },
   { label: "Arbitrary values  [ ]", tokens: ["m:[10px]", "m:[1rem_2rem]", "border:[1px_solid_red]", "grid-cols:[1fr_2fr]", "text:[var(--x)]"] },
-  { label: "Important & variables", tokens: ["bg-color:red-500!", "p:4!", "m:$gap", "text-color:$brand", "$size:2.5rem", "$brand:#7c3aed"] },
+  { label: "Important & variables", tokens: ["bg-color:red-500!", "p:4!", "m:$gap", "m:$gap|1rem", "text-color:$brand|red", "$size:2.5rem", "$brand:#7c3aed"] },
   { label: "Bare-value utilities", tokens: ["flex", "block", "grid", "truncate", "italic", "underline", "hidden", "relative"] },
   {
     label: "Pseudo-classes",

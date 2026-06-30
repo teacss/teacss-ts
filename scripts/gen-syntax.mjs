@@ -40,6 +40,7 @@ function role(seg) {
   if (t === "class") return "bare";
   if (["keyword", "number", "enumMember", "string"].includes(t) && !m) return "value";
   if (t === "operator" && !m) return "separator";
+  if (t === "operator" && m === "condition") return "separator";
   if (t === "operator" && m === "important") return "important";
   if (t === "operator" && m === "variable") return "variable";
   if (t === "operator" && m === "combinator") return "combinator";
@@ -56,5 +57,5 @@ const out = SECTIONS.map((sec) => ({
   })),
 }));
 
-writeFileSync("stories/syntax/segments.generated.json", `${JSON.stringify(out, null, 1)}\n`);
+writeFileSync("stories/syntax/segments.generated.json", `${JSON.stringify(out, null, 2)}\n`);
 console.log(`✓ wrote segments.generated.json — ${out.length} sections, ${out.reduce((n, s) => n + s.tokens.length, 0)} tokens`);

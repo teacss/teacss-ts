@@ -69,6 +69,17 @@ describe("getTokenSegments", () => {
     ]);
   });
 
+  it("splits a value-side CSS-var fallback pipe as an amber marker", () => {
+    expect(getTokenSegments("m:$gap|1rem", 0)).toEqual([
+      { start: 0, length: 1, type: "property", modifiers: [] },
+      { start: 1, length: 1, type: "operator", modifiers: [] },
+      { start: 2, length: 1, type: "operator", modifiers: ["variable"] },
+      { start: 3, length: 3, type: "keyword", modifiers: [] },
+      { start: 6, length: 1, type: "operator", modifiers: ["important"] },
+      { start: 7, length: 4, type: "number", modifiers: [] },
+    ]);
+  });
+
   it("splits a property-side `$` variable definition into the sigil and the name", () => {
     // `$size:2.5rem` → `$` sigil, name `size`, `:`, numeric value
     expect(getTokenSegments("$size:2.5rem", 0).slice(0, 3)).toEqual([

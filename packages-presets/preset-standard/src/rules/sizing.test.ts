@@ -29,7 +29,8 @@ describe("width", () => {
   assertRule("w:[--var]", ".w\\:\\[--var\\]{width:var(--var);}");
   assertRule("w:$x", ".w\\:\\$x{width:var(--x);}");
 
-  assertRule("w:$x,2px", ".w\\:\\$x\\,2px{width:var(--x, 2px);}");
+  assertRule("w:$x|2px", ".w\\:\\$x\\|2px{width:var(--x, 2px);}");
+  assertRule("w:$x,2px", "");
   assertRule("w:[calc(100%_-_2rem)]", ".w\\:\\[calc\\(100\\%_-_2rem\\)\\]{width:calc(100% - 2rem);}");
 
   assertRule("w:4!", ".w\\:4\\!{width:calc(var(--spacing) * 4) !important;}");
@@ -60,7 +61,8 @@ describe("height", () => {
 
   assertRule("h:[2px]", ".h\\:\\[2px\\]{height:2px;}");
   assertRule("h:$x", ".h\\:\\$x{height:var(--x);}");
-  assertRule("h:$x,2px", ".h\\:\\$x\\,2px{height:var(--x, 2px);}");
+  assertRule("h:$x|2px", ".h\\:\\$x\\|2px{height:var(--x, 2px);}");
+  assertRule("h:$x,2px", "");
   assertRule("h:[calc(100%_-_2rem)]", ".h\\:\\[calc\\(100\\%_-_2rem\\)\\]{height:calc(100% - 2rem);}");
 
   assertRule("h:4!", ".h\\:4\\!{height:calc(var(--spacing) * 4) !important;}");
@@ -93,7 +95,8 @@ describe("min/max width & height", () => {
   assertRule("min-w:4!", ".min-w\\:4\\!{min-width:calc(var(--spacing) * 4) !important;}");
   assertRule("max-w:full", ".max-w\\:full{max-width:100%;}");
   assertRule("max-w:auto", ".max-w\\:auto{max-width:auto;}");
-  assertRule("max-w:$x,2px", ".max-w\\:\\$x\\,2px{max-width:var(--x, 2px);}");
+  assertRule("max-w:$x|2px", ".max-w\\:\\$x\\|2px{max-width:var(--x, 2px);}");
+  assertRule("max-w:$x,2px", "");
   assertRule("max-w:4!", ".max-w\\:4\\!{max-width:calc(var(--spacing) * 4) !important;}");
   assertRule("min-h:1c", ".min-h\\:1c{min-height:var(--container-1c);}");
   assertRule("min-h:[calc(100%_-_1rem)]", ".min-h\\:\\[calc\\(100\\%_-_1rem\\)\\]{min-height:calc(100% - 1rem);}");

@@ -11,6 +11,8 @@ describe("theme variables (#14)", () => {
 
   assertRule("$x:var(--y)", ".\\$x\\:var\\(--y\\){--x:var(--y);}");
   assertRule("$x:$y", ".\\$x\\:\\$y{--x:var(--y);}");
+  assertRule("$x:$y|1rem", ".\\$x\\:\\$y\\|1rem{--x:var(--y, 1rem);}");
+  assertRule("$x:$y,1rem", "");
   assertRule("$shadow:[0_0_4px_red]", ".\\$shadow\\:\\[0_0_4px_red\\]{--shadow:0 0 4px red;}");
 
   assertMerge(["m:$gap", "m:$my-var"], "m:$my-var");

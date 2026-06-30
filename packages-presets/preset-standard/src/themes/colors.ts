@@ -4,7 +4,7 @@ import type { Theme } from "../types";
  * Named color palette (v00 §值 2, renumbered in v00.32): named colors, each a
  * 12-step scale whose step names encode their semantic role (Radix 1–12 mapped
  * to `100…950`). Compiled to namespaced CSS variables `--color-<name>-<step>` by
- * the theme preflight (#15), referenced via `bg:red-500` (#13). The default
+ * the theme preflight (#15), referenced via `bg-color:red-500` (#13). The default
  * (light) ramp; `dark` overrides live in `modes.ts` (#16).
  *
  *   100,150           Backgrounds          (app bg / subtle bg)

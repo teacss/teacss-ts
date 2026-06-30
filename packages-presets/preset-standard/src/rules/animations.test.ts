@@ -45,6 +45,8 @@ describe("animation-name", () => {
   assertRule("animation-name:none", ".animation-name\\:none{animation-name:none;}");
   assertRule("animation-name:[a,b]", ".animation-name\\:\\[a\\,b\\]{animation-name:a,b;}");
   assertRule("animation-name:$x", ".animation-name\\:\\$x{animation-name:var(--x);}");
+  assertRule("animation-name:$x|spin", ".animation-name\\:\\$x\\|spin{animation-name:var(--x, spin);}");
+  assertRule("animation-name:$x,spin", "");
 
   assertMerge(["animation-name:spin", "animation-name:none"], "animation-name:none");
   assertMerge(["animation-name:spin!", "animation-name:none"], "animation-name:spin!");

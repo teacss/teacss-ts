@@ -6,7 +6,7 @@ import type { Theme } from "../types";
  * The `!important` suffix (v00 §结构规则 2 / §符号职责).
  *
  * A depth-0 `!` immediately after the value marks the whole declaration
- * `!important` (`bg:red-500!`, `bg:red-500!@hover`). The core `parseClassToken`
+ * `!important` (`bg-color:red-500!`, `bg-color:red-500!@hover`). The core `parseClassToken`
  * already recognizes this (`ParsedClassToken.important`); this variant bridges it
  * into the live generator:
  * - strips **only** the `!` from the matcher, keeping any `@cond` segments so the

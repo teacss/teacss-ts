@@ -403,7 +403,36 @@
         ]
       },
       {
-        "text": "text-color:$brand",
+        "text": "m:$gap|1rem",
+        "segments": [
+          {
+            "text": "m",
+            "role": "property"
+          },
+          {
+            "text": ":",
+            "role": "separator"
+          },
+          {
+            "text": "$",
+            "role": "variable"
+          },
+          {
+            "text": "gap",
+            "role": "value"
+          },
+          {
+            "text": "|",
+            "role": "important"
+          },
+          {
+            "text": "1rem",
+            "role": "value"
+          }
+        ]
+      },
+      {
+        "text": "text-color:$brand|red",
         "segments": [
           {
             "text": "text-color",
@@ -419,6 +448,14 @@
           },
           {
             "text": "brand",
+            "role": "value"
+          },
+          {
+            "text": "|",
+            "role": "important"
+          },
+          {
+            "text": "red",
             "role": "value"
           }
         ]

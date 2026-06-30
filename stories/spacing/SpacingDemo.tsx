@@ -19,8 +19,8 @@ const marginScaleFrame: CSSProperties = { ...frame, height: 176, boxSizing: "bor
 const marginScaleTarget: CSSProperties = { ...inner, minHeight: 32, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" };
 const paddingScalePreviewValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
-const allSidesMarginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "[2px]", "$value", "$x,2px"] as const;
-const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x,2px"] as const;
+const allSidesMarginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "[2px]", "$value", "$x|2px"] as const;
+const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x|2px"] as const;
 const spaceValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const physicalPaddingGroups = [
   { title: "padding-top", prefix: "pt", property: "padding-top" },
@@ -123,7 +123,7 @@ const allSidesPaddingRows = [
   { className: "p:[2px_4px]", css: "padding:2px 4px;" },
   { className: "p:[calc(1rem_+_2px)]", css: "padding:calc(1rem + 2px);" },
   { className: "p:$value", css: "padding:var(--value);" },
-  { className: "p:$x,2px", css: "padding:var(--x, 2px);" },
+  { className: "p:$x|2px", css: "padding:var(--x, 2px);" },
 ] as const;
 const allSidesPaddingGroups: RuleTokenGroup[] = [
   {
@@ -143,7 +143,7 @@ function marginCss(property: string, value: string) {
   if (value === "0") return property + ":0;";
   if (value === "auto") return property + ":auto;";
   if (value === "$value") return property + ":var(--value);";
-  if (value === "$x,2px") return property + ":var(--x, 2px);";
+  if (value === "$x|2px") return property + ":var(--x, 2px);";
   if (value === "[2px]") return property + ":2px;";
   if (value.startsWith("-")) {
     const raw = value.slice(1);

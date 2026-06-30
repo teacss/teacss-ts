@@ -7,8 +7,8 @@ import { h } from "./index";
 export { cssNamedColors };
 
 /**
- * Shared color grammar (#13), reused by every color-valued rule (`c:`, `bg:`,
- * `accent:`, `caret:`, …): palette `name-NN`, arbitrary `[…]`, `$x` css-var,
+ * Shared color grammar (#13), reused by every color-valued rule (`text-color:`,
+ * `bg-color:`, `accent:`, `caret:`, …): palette `name-NN`, arbitrary `[…]`, `$x` css-var,
  * `current` alias, raw passthrough, and a trailing `/NN` opacity compiled with
  * `color-mix(in oklab, …)`.
  */
@@ -57,9 +57,10 @@ export function resolveColor(color: string, theme: Theme): string | undefined {
   // → `oklch(0.7 0.1 200)`, `[#fff]` → `#fff`, `[var(--x)]` → `var(--x)`).
   if (isArbitrary(color)) return h.bracket(color);
 
-  // css-var shorthand: `$x` → `var(--x)`, `$x,fallback` → `var(--x, fallback)`.
+  // css-var shorthand: `$x` → `var(--x)`, `$x|fallback` → `var(--x, fallback)`.
   const cssVar = h.cssvar(color);
   if (cssVar != null) return cssVar;
+  if (color.startsWith("$")) return;
 
   // `current` is the shorthand for the CSS `currentColor` keyword.
   if (color === "current") return "currentColor";

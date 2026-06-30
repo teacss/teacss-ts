@@ -17,7 +17,7 @@ const squareBox: CSSProperties = { display: "block", minInlineSize: 2, minBlockS
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #7c3aed 0 10px, #6d28d9 10px 20px)" };
 
 const sizeThemeValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const sizeOtherValues = ["0", "0.5", "1/2", "10", "10px", "auto", "full", "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "$value", "[2px]", "$x,2px"] as const;
+const sizeOtherValues = ["0", "0.5", "1/2", "10", "10px", "auto", "full", "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "$value", "[2px]", "$x|2px"] as const;
 
 type SizeAxis = "w" | "h";
 type SizeValue = (typeof sizeThemeValues)[number] | (typeof sizeOtherValues)[number] | "none";
@@ -35,7 +35,7 @@ function sizeValueCss(value: SizeValue, axis: SizeAxis) {
   if (value === "screen") return axis === "w" ? "100vw" : "100vh";
   if (value === "min" || value === "max" || value === "fit") return `${value}-content`;
   if (value === "$value") return "var(--value)";
-  if (value === "$x,2px") return "var(--x, 2px)";
+  if (value === "$x|2px") return "var(--x, 2px)";
   if (value === "[2px]") return "2px";
   return `100${value}`;
 }

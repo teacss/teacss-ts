@@ -182,7 +182,7 @@
     "semanticTokenModifiers": [
       {
         "id": "important",
-        "description": "The `!` flag — important (`red-500!`) or condition negation (`@!disabled`)."
+        "description": "Amber punctuation marker: important (`red-500!`), condition negation (`@!disabled`), or CSS-var fallback (`$gap|1rem`)."
       },
       {
         "id": "pseudoClass",

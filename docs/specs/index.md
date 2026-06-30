@@ -23,6 +23,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
+- **v00.50** — CSS 变量 fallback 分隔符 `,` → `|`:值侧 `$name` 保持引用,`$name|fallback` 输出 `var(--name, fallback)`,旧 `$name,fallback` 不再表示 fallback;`|` 只在 CSS var fallback 内有语义。现状并入提案 §值/符号速查表。
 - **v00.48** — 内建类名合并 `cn`:clsx 拆分拼接 + 语义合并(同前缀/条件后覆盖前);双射 → 前缀即冲突组,免维护冲突表,裸关键字(可映射单个或多个 atom)/重叠用 preset 的 **O(1)** 小表补;**非对称精确**重叠默认;保留输入序;`resolve` 成对钩子、tagged-template 调用点缓存。机制在 `@teacss/core`(`createMerger` + `conflicts` / `mergePlugins` 配置位 + `generator.merge`),词汇在 preset(内部 conflicts 小表、merge plugin + 预绑定 `cn` 的 `/merge`);运行期打包零引擎。参考 cnfast。现状并入提案 §二。
 
 - **v00.45** — 生成热路径去异步税(sync fast-path):每词条 async-over-sync → ~22% GC;三处同步快路径后生成 CPU −23%、变体匹配自身 −67%,输出字节级不变。现状并入提案 §五。

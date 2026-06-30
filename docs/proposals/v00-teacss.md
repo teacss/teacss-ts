@@ -180,9 +180,10 @@ content:[""]@>li::after         任意值 + 子元素伪元素
 
 **5. 主题变量用 `$`,引用与定义靠位置区分。**
 
-- **值侧 = 引用**(写变量全名):`m:$gap` → `margin:var(--gap)`、`text-color:$color-card-red` → `color:var(--color-card-red)`。`$` **不做命名空间映射**;要用调色板色请走短写 `bg-color:red-500`(规则 2),两条路径互相独立。
+- **值侧 = 引用**(写变量全名):`m:$gap` → `margin:var(--gap)`、`text-color:$color-card-red` → `color:var(--color-card-red)`。可用 `|` 写 CSS var fallback:`m:$gap|1rem` → `margin:var(--gap, 1rem)`、`bg-color:$ink|red` → `background-color:var(--ink, red)`。`$` **不做命名空间映射**;要用调色板色请走短写 `bg-color:red-500`(规则 2),两条路径互相独立。
 - **属性侧 = 定义**:`$size:2.5rem` → `--size:2.5rem`,也可带条件,如 `$size:2.5rem@dark`。
 - 配合模式条件即得"该模式下的变量值":`m:$gap@dark`、`m:$gap@light`。CSS 变量按模式级联。
+- `|` 只在 `$name|fallback` 内有 fallback 语义,不是全局分隔符、OR 符号或空格替代。旧的 `$name,fallback` 不再表示 fallback;复杂 CSS 原文继续用 `[]`,如 `p:[var(--gap,_calc(1rem_+_2px))]`。
 
 **6. 多值只能走 `[]`,没有裸多值。** 多值 shorthand 用 `[]` 配合 `_`(原文区):`m:[1rem_2rem]`、`border:[1px_solid_red]`;**不支持裸多值**(如 `m:4 8`)。`[]` 内按原文处理,scale 不生效,需写明单位。
 
@@ -325,7 +326,8 @@ layers: {
 | `!` | 值后缀 = `!important`;`@` 后 = NOT |
 | `@` | 选择器 / 条件标记:相对 `&`(隐含前导)的选择器片段,最右被样式;含伪类(名)、伪元素(`::`)、目标(`> _ + ~`)、任意(`[…]`)、媒体、关系;多个重复 `@`、恒 AND |
 | `&` | 仅 `@[…]` 内、且**仅当不在选择器开头**(如祖先)才显式写;前导默认隐含 |
-| `$` | 主题变量:值侧 = 引用 `var(--name)`;属性侧 = 定义 `--name` |
+| `$` | 主题变量:值侧 = 引用 `var(--name)` / `var(--name, fallback)`(`$name|fallback`);属性侧 = 定义 `--name` |
+| `|` | 仅在 `$name|fallback` 内表示 CSS var fallback 分隔;不是通用 token 分隔符 |
 | `/` | 颜色后 = 透明度(0–100);其余 = CSS 字面(原值) |
 | `{ ; }` | 多声明分组(`;` 分隔,`@cond` 分配到每条) |
 | `()` `[]` | 原文区(`()` 函数 / `[]` 任意值 · 选择器) |

@@ -34,7 +34,8 @@ export const tokenSegmentTypes = [
   "string",
   /**
    * Punctuation: the `:` separator, the `@` condition marker, the `!` flag
-   * (important or negation) and the `$` variable sigil, selector/combinator
+   * (important or negation), the `$` variable sigil, the `|` CSS-var fallback
+   * marker, selector/combinator
    * symbols (`. # > _ + ~`), arbitrary-value brackets and inner `_` (`[ ] _`),
    * and variant-group delimiters (`{ } ;`). The modifier picks the color within
    * this category.
@@ -156,10 +157,12 @@ function pushArbitrary(segments: TokenSegment[], text: string, start: number): v
 
 /**
  * Push a property- or value-side segment, splitting a leading `$` theme-variable
- * sigil into its own marker. The marker reuses the `operator` type with the
- * `variable` modifier so a theme can color it like the `!` flag; the name keeps
- * its own category (`property`, or the classified value type). Arbitrary `[…]`
- * values are decomposed into their bracket group via {@link pushArbitrary}.
+ * sigil into its own marker. Value-side `$name|fallback` also splits the `|`
+ * fallback separator into the amber `operator.important` marker. The `$` marker
+ * reuses the `operator` type with the `variable` modifier; names and fallback
+ * values keep their own category (`property`, or the classified value type).
+ * Arbitrary `[…]` values are decomposed into their bracket group via
+ * {@link pushArbitrary}.
  */
 function pushSigilSplit(segments: TokenSegment[], text: string, start: number, side: "property" | "value", classify?: SegmentClassifier): void {
   const sigil = text.startsWith("$") ? 1 : 0;
@@ -170,6 +173,21 @@ function pushSigilSplit(segments: TokenSegment[], text: string, start: number, s
     pushArbitrary(segments, name, start + sigil);
     return;
   }
+
+  if (side === "value" && sigil && name.includes("|")) {
+    const fallbackSeparator = name.indexOf("|");
+    const variableName = name.slice(0, fallbackSeparator);
+    const fallback = name.slice(fallbackSeparator + 1);
+    if (variableName.length) segments.push({ start: start + sigil, length: variableName.length, type: classifyValue(variableName, classify), modifiers: [] });
+    segments.push({ start: start + sigil + fallbackSeparator, length: 1, type: "operator", modifiers: ["important"] });
+    if (fallback.length) {
+      const fallbackStart = start + sigil + fallbackSeparator + 1;
+      if (fallback.startsWith("[")) pushArbitrary(segments, fallback, fallbackStart);
+      else segments.push({ start: fallbackStart, length: fallback.length, type: classifyValue(fallback, classify), modifiers: [] });
+    }
+    return;
+  }
+
   const type = side === "property" ? "property" : classifyValue(name, classify);
   segments.push({ start: start + sigil, length: name.length, type, modifiers: [] });
 }

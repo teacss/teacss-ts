@@ -32,7 +32,8 @@ describe("padding spacing rules", () => {
 
   assertRule("p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}");
 
-  assertRule("p:$x,2px", ".p\\:\\$x\\,2px{padding:var(--x, 2px);}");
+  assertRule("p:$x|2px", ".p\\:\\$x\\|2px{padding:var(--x, 2px);}");
+  assertRule("p:$x,2px", "");
 
   assertRule("p:foo", "");
 
@@ -116,7 +117,7 @@ const paddingGuidanceScenarios = [
   ["p:[2px_4px]", ".p\\:\\[2px_4px\\]{padding:2px 4px;}"],
   ["p:[calc(1rem_+_2px)]", ".p\\:\\[calc\\(1rem_\\+_2px\\)\\]{padding:calc(1rem + 2px);}"],
   ["p:$value", ".p\\:\\$value{padding:var(--value);}"],
-  ["p:$x,2px", ".p\\:\\$x\\,2px{padding:var(--x, 2px);}"],
+  ["p:$x|2px", ".p\\:\\$x\\|2px{padding:var(--x, 2px);}"],
 ] as const;
 
 describe("padding guidance scenarios", () => {
@@ -150,7 +151,8 @@ describe("margin spacing rules", () => {
   assertRule("m:4!", ".m\\:4\\!{margin:calc(var(--spacing) * 4) !important;}");
   assertRule("mx:-4!", ".mx\\:-4\\!{margin-inline:calc(var(--spacing) * -4) !important;}");
   assertRule("m:[calc(1rem_+_2px)]", ".m\\:\\[calc\\(1rem_\\+_2px\\)\\]{margin:calc(1rem + 2px);}");
-  assertRule("m:$x,2px", ".m\\:\\$x\\,2px{margin:var(--x, 2px);}");
+  assertRule("m:$x|2px", ".m\\:\\$x\\|2px{margin:var(--x, 2px);}");
+  assertRule("m:$x,2px", "");
   assertRule("m:foo", "");
 
   for (const narrow of ["mx:8", "my:8", "mt:8", "mr:8", "mb:8", "ml:8", "mis:8", "mie:8", "mbs:8", "mbe:8"]) {

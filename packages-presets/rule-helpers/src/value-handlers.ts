@@ -230,10 +230,16 @@ export function bracketOfPosition(str: string) {
 }
 
 export function cssvar(str: string) {
-  if (/^\$[^\s'"`;{}]/.test(str)) {
-    const [name, defaultValue] = str.slice(1).split(",");
-    return `var(--${escapeSelector(name)}${defaultValue ? `, ${defaultValue}` : ""})`;
-  }
+  if (!/^\$[^\s'"`;{}]/.test(str)) return;
+  const body = str.slice(1);
+  const fallbackSeparator = body.indexOf("|");
+  const name = fallbackSeparator === -1 ? body : body.slice(0, fallbackSeparator);
+  const defaultValue = fallbackSeparator === -1 ? undefined : body.slice(fallbackSeparator + 1);
+
+  if (!name || /[,\s'"`;{}]/.test(name)) return;
+  if (fallbackSeparator !== -1 && !defaultValue) return;
+
+  return `var(--${escapeSelector(name)}${defaultValue ? `, ${defaultValue}` : ""})`;
 }
 
 export function time(str: string) {

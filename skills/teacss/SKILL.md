@@ -22,6 +22,8 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 - Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`.
 - A token shape is `(property:value | keyword)[!](@cond)*`.
 - Put negative values on the value side, such as `m:-4`.
+- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback, such as `m:$gap|1rem`.
+- Do not use `$name,fallback`; comma is no longer the TeaCSS CSS-var fallback separator.
 - Use `!` after the value for important output, such as `bg-color:red-500!`.
 - Use `@!disabled` for condition negation.
 - Treat multiple `@cond` segments as AND conditions.

@@ -12,7 +12,9 @@ describe("background-color (bg-color)", () => {
   assertRule("bg-color:red-500/50", ".bg-color\\:red-500\\/50{background-color:color-mix(in oklab, var(--color-red-500) 50%, transparent);}");
   assertRule("bg-color:current/50", ".bg-color\\:current\\/50{background-color:color-mix(in oklab, currentColor 50%, transparent);}");
   assertRule("bg-color:$x", ".bg-color\\:\\$x{background-color:var(--x);}");
-  assertRule("bg-color:$x,red", ".bg-color\\:\\$x\\,red{background-color:var(--x, red);}");
+  assertRule("bg-color:$x|red", ".bg-color\\:\\$x\\|red{background-color:var(--x, red);}");
+  assertRule("bg-color:$x|rgb(0,0,0)", ".bg-color\\:\\$x\\|rgb\\(0\\,0\\,0\\){background-color:var(--x, rgb(0,0,0));}");
+  assertRule("bg-color:$x,red", "");
   assertRule("bg-color:$x/50", ".bg-color\\:\\$x\\/50{background-color:color-mix(in oklab, var(--x) 50%, transparent);}");
   assertRule("bg-color:[lab(50%_40_59.5)]", ".bg-color\\:\\[lab\\(50\\%_40_59\\.5\\)\\]{background-color:lab(50% 40 59.5);}");
 

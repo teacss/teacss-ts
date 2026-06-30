@@ -30,7 +30,7 @@
 | `bg-color:blue-800` | `background-color: var(--color-blue-800)` | `bg-color:` 是 background-color 的唯一前缀(无 `bg:` 重载、无 `background` 简写,v00.01);位置走 `bg-position:` |
 | `text-color:#fff` / `bg-color:rgb(...)` / `text-color:transparent` | 原值 | 裸值透传 |
 | `text-color:current` | `color: currentColor` | `current` 简写 |
-| `text-color:[var(--x)]` / `text-color:$x` | `color: var(--x)` | 任意值 / `$` css-var 简写 |
+| `text-color:[var(--x)]` / `text-color:$x` / `text-color:$x|red` | `color: var(--x)` / `var(--x, red)` | 任意值 / `$` css-var 简写;fallback 用 `|`,不是 `,` |
 | `text-color:red-800/50` | `color: color-mix(in oklab, var(--color-red-800) 50%, transparent)` | `/NN`(0–100)透明度,oklab 混合;`()` 内的 `/` 不算分隔 |
 | `text-color:red-20` | （无输出） | `red` 是已知调色板族但 step 不存在 → 非法引用,不产出 |
 
@@ -40,7 +40,7 @@
 
 ## Variable
 
-### `$name:value` → `--name: value`(定义) · 值侧 `$name` → `var(--name)`(引用)
+### `$name:value` → `--name: value`(定义) · 值侧 `$name` / `$name|fallback` → `var(--name)` / `var(--name, fallback)`(引用)
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
@@ -48,7 +48,9 @@
 | `$brand:#7c3aed` | `--brand: #7c3aed` | 值经共享 bracket / `$`-ref 处理器 |
 | `$shadow:[0_0_4px_red]` | `--shadow: 0 0 4px red` | 多 token 任意值,`_` → 空格 |
 | `$x:$y` | `--x: var(--y)` | 定义侧的值又是引用 |
+| `$x:$y|1rem` | `--x: var(--y, 1rem)` | 定义侧的引用也可带 fallback;fallback 字符串原样作为 CSS 输出 |
 | `m:$gap` / `p:$gap` / `w:$gap` | `margin: var(--gap)` / `padding:…` / `width:…` | 值侧 `$name` 逐字引用,由各规则的 `cssvar` 值处理器解析 |
+| `m:$gap|1rem` / `p:$gap|2px` | `margin: var(--gap, 1rem)` / `padding: var(--gap, 2px)` | 值侧 fallback 用 `|`;`$gap,1rem` 不再表示 fallback |
 | `$size:2.5rem@dark` | `--size: 2.5rem`(在 `@dark` 条件下) | 尾随 `@cond` 由 `@` 条件轴施加于整条声明,无需特殊处理 |
 
 ---
@@ -65,7 +67,7 @@
 | `pis:4` / `pie:4` / `pbs:2` / `pbe:2` | `padding-inline-start` / `-inline-end` / `-block-start` / `-block-end` | 逻辑方向后缀:inline 用 `is`/`ie`,block 用 `bs`/`be` |
 | `p:1x` | `padding: var(--spacing-1x)` | 命名 scale key |
 | `p:1/2` | `padding: calc(var(--spacing) * 0.5)` | 分数化为倍数 |
-| `p:[10px]` / `p:$x` | `padding: 10px` / `var(--x)` | 任意值 / css-var |
+| `p:[10px]` / `p:$x` / `p:$x|2px` | `padding: 10px` / `var(--x)` / `var(--x, 2px)` | 任意值 / css-var |
 
 ### `m:` / `m<dir>:` → `margin`
 
@@ -75,7 +77,7 @@
 | `m:auto` / `mx:auto` | `margin: auto` / `margin-inline: auto` | `margin` 额外支持 `auto`(`padding` 不支持) |
 | `m:-4` | `margin: calc(var(--spacing) * -4)` | 负值写在值侧(无 `-m:4` 属性侧写法) |
 | `m:-1x` | `margin: calc(var(--spacing-1x) * -1)` | 负命名 scale key 取反 |
-| `m:[10px]` / `m:$x` | `margin: 10px` / `var(--x)` | 任意值 / css-var |
+| `m:[10px]` / `m:$x` / `m:$x|2px` | `margin: 10px` / `var(--x)` / `var(--x, 2px)` | 任意值 / css-var |
 
 ### `space-x:` / `space-y:` → 子元素间距(`margin-inline-*` / `margin-block-*`)
 
@@ -101,7 +103,7 @@
 | `w:1x`…`9x` / `w:1c`…`9c` | `width: var(--spacing-Nx)` / `var(--container-Nc)` | 命名 spacing key / container key(消费 `theme.container`) |
 | `w:full` / `w:screen` | `width: 100%` / `100vw` | `screen` 轴相关(见 `h:`) |
 | `w:min` / `max` / `fit` | `width: min-content` / `max-content` / `fit-content` | 内容关键字 |
-| `w:auto` / `w:stretch` / `w:[2px]` / `w:$x` | `width: auto` / `stretch` / `2px` / `var(--x)` | 关键字 / 视口单位(dvw/svh…)/ 任意值 / css-var |
+| `w:auto` / `w:stretch` / `w:[2px]` / `w:$x` / `w:$x|10rem` | `width: auto` / `stretch` / `2px` / `var(--x)` / `var(--x, 10rem)` | 关键字 / 视口单位(dvw/svh…)/ 任意值 / css-var |
 
 ### `min-width:` → `min-width` · `max-width:` → `max-width`
 

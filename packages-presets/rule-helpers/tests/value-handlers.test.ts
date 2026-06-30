@@ -29,9 +29,11 @@ describe("value handlers (individual)", () => {
     expect(v.bracket("nope")).toBeUndefined();
   });
 
-  it("cssvar: $name with optional default", () => {
+  it("cssvar: $name with pipe fallback", () => {
     expect(v.cssvar("$foo")).toBe("var(--foo)");
-    expect(v.cssvar("$foo,red")).toBe("var(--foo, red)");
+    expect(v.cssvar("$foo|red")).toBe("var(--foo, red)");
+    expect(v.cssvar("$foo|rgb(0,0,0)")).toBe("var(--foo, rgb(0,0,0))");
+    expect(v.cssvar("$foo,red")).toBeUndefined();
     expect(v.cssvar("plain")).toBeUndefined();
   });
 

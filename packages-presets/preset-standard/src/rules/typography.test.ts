@@ -21,6 +21,7 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertRule("line-c:3", "");
   assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
+  assertRule("line-clamp:$x|3", ".line-clamp\\:\\$x\\|3{-webkit-line-clamp:var(--x, 3);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 
   for (const narrow of ["overflow:visible", "overflow-x:scroll", "display:block"]) {
     assertMerge(["line-clamp:2", narrow], `line-clamp:2 ${narrow}`);
