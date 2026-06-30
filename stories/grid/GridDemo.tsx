@@ -1,7 +1,10 @@
+import type { ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
+const implicitTrackFrame = { ...frame, overflow: "auto" } as const;
+const longBox = { ...box, maxWidth: 150, whiteSpace: "normal" } as const;
 
 // CSS Grid demos: each renders above its property's reference list,
 // illustrating its representative values.
@@ -16,6 +19,22 @@ function Boxes({ n = 6 }: { n?: number }) {
         </span>
       ))}
     </>
+  );
+}
+
+function ColumnTrackPreview({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <div className={`grid grid-auto-flow:column ${className} gap:2x`} style={{ ...implicitTrackFrame, width: 360 }}>
+      {children}
+    </div>
+  );
+}
+
+function RowTrackPreview({ className, children, height }: { className: string; children: ReactNode; height?: number }) {
+  return (
+    <div className={`grid grid-columns:2 ${className} gap:2x`} style={{ ...implicitTrackFrame, minHeight: height }}>
+      {children}
+    </div>
   );
 }
 
@@ -88,18 +107,37 @@ export function GridAutoFlowDemo() {
 
 export function GridAutoColumnsDemo() {
   return (
-    <DemoCanvas title="grid-auto-columns" intro="Sizes implicitly-created column tracks.">
-      <DemoSection label="grid-auto-columns:fr" note="Implicit columns each take one equal fraction of free space.">
-        <div className="grid grid-auto-flow:column grid-auto-columns:fr gap:2x" style={frame}>
-          <Boxes n={3} />
-        </div>
+    <DemoCanvas title="grid-auto-columns" intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement needs more columns than the explicit grid defines.">
+      <DemoSection label="grid-auto-columns:auto" note="The browser chooses the implicit column width from the item content and the available inline space.">
+        <ColumnTrackPreview className="grid-auto-columns:auto">
+          <span style={box}>a</span>
+          <span style={longBox}>auto column</span>
+          <span style={box}>c</span>
+        </ColumnTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-columns:min" note="Uses min-content: each implicit column can shrink toward the narrowest readable content width.">
+        <ColumnTrackPreview className="grid-auto-columns:min">
+          <span style={longBox}>min content</span>
+          <span style={longBox}>wraps narrow</span>
+          <span style={box}>c</span>
+        </ColumnTrackPreview>
       </DemoSection>
       <DemoSection label="grid-auto-columns:max" note="Implicit columns each grow to fit their widest content.">
-        <div className="grid grid-auto-flow:column grid-auto-columns:max gap:2x" style={frame}>
+        <ColumnTrackPreview className="grid-auto-columns:max">
           <span style={box}>a</span>
           <span style={box}>wider item</span>
           <span style={box}>c</span>
-        </div>
+        </ColumnTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-columns:fr" note="Each implicit column shares the free space. TeaCSS emits minmax(0, 1fr) so long content can shrink instead of forcing overflow.">
+        <ColumnTrackPreview className="grid-auto-columns:fr">
+          <Boxes n={3} />
+        </ColumnTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-columns:[200px]" note="Arbitrary values set a concrete implicit track size when the design needs an exact measurement.">
+        <ColumnTrackPreview className="grid-auto-columns:[200px]">
+          <Boxes n={3} />
+        </ColumnTrackPreview>
       </DemoSection>
     </DemoCanvas>
   );
@@ -107,16 +145,37 @@ export function GridAutoColumnsDemo() {
 
 export function GridAutoRowsDemo() {
   return (
-    <DemoCanvas title="grid-auto-rows" intro="Sizes implicitly-created row tracks.">
-      <DemoSection label="grid-auto-rows:max" note="Implicit rows grow to fit their tallest content.">
-        <div className="grid grid-columns:2 grid-auto-rows:max gap:2x" style={frame}>
+    <DemoCanvas title="grid-auto-rows" intro="Sizes row tracks that CSS Grid creates implicitly when placed or auto-flowed items need rows beyond the explicit grid.">
+      <DemoSection label="grid-auto-rows:auto" note="The browser chooses the implicit row height from the row's content and the available block space.">
+        <RowTrackPreview className="grid-auto-rows:auto">
           <Boxes n={4} />
-        </div>
+        </RowTrackPreview>
       </DemoSection>
-      <DemoSection label="grid-auto-rows:min" note="Implicit rows collapse to their content's minimum height.">
-        <div className="grid grid-columns:2 grid-auto-rows:min gap:2x" style={frame}>
+      <DemoSection label="grid-auto-rows:min" note="Uses min-content: implicit rows shrink toward the smallest height that can contain their content.">
+        <RowTrackPreview className="grid-auto-rows:min">
+          <span style={box}>a</span>
+          <span style={longBox}>two line row</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+        </RowTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-rows:max" note="Implicit rows grow to fit their tallest content.">
+        <RowTrackPreview className="grid-auto-rows:max">
+          <span style={box}>a</span>
+          <span style={{ ...box, paddingBlock: 18 }}>tall</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+        </RowTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-rows:fr" note="Each implicit row shares the available block space. TeaCSS emits minmax(0, 1fr) so content can shrink inside equal tracks.">
+        <RowTrackPreview className="grid-auto-rows:fr" height={168}>
           <Boxes n={4} />
-        </div>
+        </RowTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-rows:[56px]" note="Arbitrary values give every implicit row a fixed height.">
+        <RowTrackPreview className="grid-auto-rows:[56px]">
+          <Boxes n={4} />
+        </RowTrackPreview>
       </DemoSection>
     </DemoCanvas>
   );
