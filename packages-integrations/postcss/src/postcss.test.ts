@@ -4,12 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createGenerator } from "@teacss/core";
 import { transformDirectives } from "@teacss/directives";
+import presetIcons from "@teacss/preset-icons";
 import { presetStandard } from "@teacss/preset-standard";
 import MagicString from "magic-string";
 import postcss from "postcss";
 import { pluginTeacss } from "./index";
 
 const dirs: string[] = [];
+const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
 afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
@@ -52,6 +54,30 @@ it("rewrites @screen from the standard singular theme.breakpoint map", async () 
   expect(result.css).not.toContain("@screen");
 });
 
+it("resolves theme() fallback arguments in declaration values", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
+    }),
+  ]).process('.x{ color: theme("colors.missing", red); border-color: theme("colors.brand"); }', { from: "input.css" });
+
+  expect(result.css).toContain("color: red");
+  expect(result.css).toContain("border-color: #abcdef");
+  expect(result.css).not.toContain("theme(");
+});
+
+it("resolves icon() functions from preset-icons collections", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: { presets: [presetIcons({ collections: { test: { tea: ICON_SVG } } })], content: { filesystem: [] } } as any,
+    }),
+  ]).process('.x{ background-image: icon("i-test-tea", "red"); }', { from: "input.css" });
+
+  expect(result.css).toContain("data:image/svg+xml");
+  expect(result.css.toLowerCase()).toContain("red");
+  expect(result.css).not.toContain("icon(");
+});
+
 it("scans the filesystem for utilities and injects them at @teacss", async () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-"));
   dirs.push(dir);
@@ -84,7 +110,7 @@ describe("@apply conformance: @teacss/directives vs @teacss/postcss", () => {
       .process(css, { from: "input.css" })
       .then((r) => r.css);
 
-  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover rounded:2x; }"]) {
+  for (const input of [".btn{ @apply p:4 bg-color:red-500; }", ".btn{ @apply m:2@hover; }", ".btn{ @apply p:4 bg-color:red-500@hover rounded:2x; }", ".btn{ @apply space-x:2x; }", ".btn{ @apply space-x:reverse; }"]) {
     it(`agrees on: ${input}`, async () => {
       const [a, b] = await Promise.all([viaDirectives(input), viaPostcss(input)]);
       expect(stripEmpty(norm(b))).toBe(stripEmpty(norm(a)));

@@ -1,7 +1,7 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
 import { expandVariantGroup, regexScopePlaceholder } from "@teacss/core";
-import type { Rule, Selector, SelectorList } from "css-tree";
-import { clone, generate, parse } from "css-tree";
+import type { CssNode, Rule, Selector, SelectorList } from "css-tree";
+import { clone, generate, List, parse } from "css-tree";
 import type { ChildNode, Root } from "postcss";
 import postcss from "postcss";
 
@@ -12,7 +12,8 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
   root.walkAtRules(directiveName, (rule) => {
     promises.push(
       (async () => {
-        if (!rule.parent) return;
+        const hostRule = rule.parent;
+        if (!hostRule) return;
 
         const source = rule.source;
         const classNames = expandVariantGroup(rule.params)
@@ -44,32 +45,57 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
         const parentAfterNodes: ChildNode[] = [];
 
         for (const i of utils) {
-          const [, _selector, body, parent] = i;
-          const selector = _selector?.replace(regexScopePlaceholder, " ") || _selector;
+          const [, _selector, body, parent, meta] = i;
+          const selectorOrGroup = _selector?.replace(regexScopePlaceholder, " ") || _selector;
 
-          if (parent || (selector && selector !== ".\\-" && !selector.startsWith("@property"))) {
-            const node = parse(rule.parent.toString(), {
+          if (parent || (selectorOrGroup && selectorOrGroup !== ".\\-") || meta?.noMerge) {
+            const node = parse(hostRule.toString(), {
               context: "rule",
             }) as Rule;
             let newSelector = generate(node.prelude);
-            if (selector && selector !== ".\\-") {
-              const selectorAST = parse(selector, {
-                context: "selector",
-              }) as Selector;
+            const className = newSelector;
 
+            if (meta?.noMerge) {
+              newSelector = selectorOrGroup!;
+            } else if (selectorOrGroup && selectorOrGroup !== ".\\-") {
+              const ruleAST = parse(`${selectorOrGroup}{}`, {
+                context: "rule",
+              }) as Rule;
               const prelude = clone(node.prelude) as SelectorList;
 
               prelude.children.forEach((child) => {
-                const parentSelectorAst = clone(selectorAST) as Selector;
-                parentSelectorAst.children.forEach((i) => {
-                  if (i.type === "ClassSelector" && i.name === "\\-") Object.assign(i, clone(child));
+                const selectorListAst = clone(ruleAST.prelude) as SelectorList;
+                const classSelectors: List<CssNode> = new List();
+
+                selectorListAst.children.forEach((selectorAst) => {
+                  classSelectors.appendList((selectorAst as Selector).children.filter((i) => i.type === "ClassSelector" && i.name === "\\-"));
                 });
-                Object.assign(child, parentSelectorAst);
+                classSelectors.forEach((i) => Object.assign(i, clone(child)));
+
+                Object.assign(child, selectorListAst);
               });
               newSelector = generate(prelude);
             }
-            let css = `${newSelector}{${body}}`;
-            if (parent) css = `${parent}{${css}}`;
+
+            let css = `${
+              newSelector.includes(".\\-")
+                ? className
+                    .split(",")
+                    .map((selector) => newSelector.replace(/.\\-/g, selector.trim()))
+                    .join(",")
+                : newSelector
+            }{${body}}`;
+
+            if (parent) {
+              if (parent.includes(" $$ ")) {
+                const [first, ...parentSelectors] = parent.split(" $$ ").reverse();
+                css = `${parentSelectors.reduce((p, c, i) => (i === parentSelectors.length - 1 ? `${p}{${c}{${css}}}${"}".repeat(i)}` : `${p}{${c}`), first)}`;
+              } else if (parent === ".\\-") {
+                css = `${className}{${css}}`;
+              } else {
+                css = `${parent}{${css}}`;
+              }
+            }
 
             const css_parsed = postcss.parse(css);
             css_parsed.walkDecls((declaration) => {
@@ -81,11 +107,12 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
             css.walkDecls((declaration) => {
               declaration.source = source;
             });
-            rule.parent.insertAfter(rule, css);
+            hostRule.insertAfter(rule, css);
           }
         }
-        rule.parent.after(parentAfterNodes);
+        hostRule.after(parentAfterNodes);
         rule.remove();
+        if (hostRule.type === "rule" && !hostRule.nodes?.length) hostRule.remove();
       })(),
     );
   });

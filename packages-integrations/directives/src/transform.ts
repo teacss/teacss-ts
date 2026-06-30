@@ -12,8 +12,7 @@ export async function transformDirectives(code: MagicStringLike, generator: Teac
   let { applyVariable } = options;
   const varStyle = options.varStyle;
   if (applyVariable === undefined) {
-    if (varStyle !== undefined) applyVariable = varStyle ? [`${varStyle}apply`] : [];
-    applyVariable = ["--at-apply"];
+    applyVariable = varStyle !== undefined ? (varStyle ? [`${varStyle}apply`] : []) : ["--at-apply"];
   }
   applyVariable = toArray(applyVariable || []);
 

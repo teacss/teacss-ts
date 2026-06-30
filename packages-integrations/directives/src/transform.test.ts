@@ -75,6 +75,29 @@ it("with throwOnMissing:false, strips an unresolved @apply instead of shipping i
   expect(out).not.toContain("@apply"); // directive stripped, not emitted raw
 });
 
+it("respects deprecated varStyle:false by leaving --at-apply untouched", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ --at-apply: p:4; }");
+
+  await transformDirectives(code, generator, { varStyle: false }, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("--at-apply: p:4");
+  expect(out).not.toContain("padding:");
+});
+
+it("maps deprecated varStyle prefixes to custom apply variables only", async () => {
+  const generator = await createGenerator({ presets: [presetStandard()] });
+  const code = new MagicString(".btn{ --x-apply: p:4; --at-apply: m:2; }");
+
+  await transformDirectives(code, generator, { varStyle: "--x-" }, "test.css");
+  const out = code.toString();
+
+  expect(out).toContain("padding:");
+  expect(out).toContain("--at-apply: m:2");
+  expect(out).not.toContain("--x-apply");
+});
+
 it("rewrites @screen into a min-width media query from the theme breakpoints", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
   const code = new MagicString(".a{ @screen md { color: red; } }");

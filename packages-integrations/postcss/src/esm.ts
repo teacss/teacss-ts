@@ -6,7 +6,7 @@ import process from "node:process";
 import { createRecoveryConfigLoader } from "@teacss/config";
 import type { TeacssGenerator } from "@teacss/core";
 import { createGenerator } from "@teacss/core";
-import { hasThemeFn } from "@teacss/rule-helpers";
+import { hasIconFn, hasThemeFn } from "@teacss/rule-helpers";
 import { defaultFilesystemGlobs } from "@teacss/runtime";
 import type { Result, Root } from "postcss";
 import postcss from "postcss";
@@ -49,7 +49,9 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     let isTarget = targetCache.has(from);
     const isScanTarget = root.toString().includes(`@${directiveMap.teacss}`);
 
-    if (targetRE.test(root.toString())) {
+    const source = root.toString();
+
+    if (targetRE.test(source) || hasThemeFn(source) || hasIconFn(source)) {
       if (!isTarget) {
         root.walkAtRules((rule) => {
           if (rule.name === directiveMap.teacss || rule.name === directiveMap.apply || rule.name === directiveMap.screen) {
@@ -61,12 +63,14 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
         if (!isTarget) {
           root.walkDecls((decl) => {
-            if (hasThemeFn(decl.value)) {
+            if (hasThemeFn(decl.value) || hasIconFn(decl.value)) {
               isTarget = true;
               return false;
             }
           });
-        } else {
+        }
+
+        if (isTarget) {
           targetCache.add(from);
         }
       }

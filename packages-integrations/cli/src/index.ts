@@ -13,7 +13,7 @@ import { version } from "../package.json";
 import { debugDetailsTable } from "./debug";
 import { handleError, PrettyError } from "./errors";
 import type { CliOptions, FileEntryItem, ResolvedCliOptions } from "./types";
-import { getWatcher } from "./watcher";
+import { getWatcher, resolveWatchFiles } from "./watcher";
 
 async function resolveOptions(options: CliOptions, userConfig: ResolvedConfig): Promise<ResolvedCliOptions> {
   const resolvedOptions = {
@@ -167,7 +167,8 @@ export async function build(_options: CliOptions) {
     if (!options.watch) return;
     const { ctx } = options;
     const watcher = await getWatcher(options);
-    const watchedFiles = [...Array.from(fileCache.values()).flatMap((files: any) => files.map((f: any) => f.id)), ...ctx.getConfigFileList()];
+    const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
+    const watchedFiles = resolveWatchFiles(options, sourceFiles, ctx.getConfigFileList());
 
     watcher.add(watchedFiles);
     watcher.on("all", async (type, file) => {
@@ -181,7 +182,8 @@ export async function build(_options: CliOptions) {
         await parseEntries(options, fileCache);
 
         const configSources = ctx.getConfigFileList().map(normalize);
-        if (configSources.length) watcher.add(configSources);
+        const sourceFiles = Array.from(fileCache.values()).flatMap((files: FileEntryItem[]) => files.map((f) => f.id));
+        watcher.add(resolveWatchFiles(options, sourceFiles, configSources));
 
         if (type === "change") consola.info(`${cyan(basename(file))} changed, setting new config`);
         consola.info(`Watching for changes in ${[...options.entries.flatMap((i) => i.patterns), ...configSources].map(cyan).join(", ")}`);

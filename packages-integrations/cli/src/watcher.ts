@@ -20,6 +20,19 @@ export function resolveWatchPatterns(options: Pick<ResolvedCliOptions, "cwd" | "
   return patterns;
 }
 
+export function resolveWatchFiles(options: Pick<ResolvedCliOptions, "cwd" | "entries">, sourceFiles: string[] = [], configFiles: string[] = []) {
+  const seen = new Set<string>();
+  const files: string[] = [];
+
+  for (const file of [...resolveWatchPatterns(options), ...sourceFiles, ...configFiles]) {
+    if (seen.has(file)) continue;
+    seen.add(file);
+    files.push(file);
+  }
+
+  return files;
+}
+
 export async function getWatcher(options?: ResolvedCliOptions) {
   // test case entry without options
   if (watcher && !options) return watcher;
