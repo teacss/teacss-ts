@@ -58,6 +58,7 @@
     "sort-package-json": "4.0.0",
     "storybook": "^10.4.6",
     "storybook-react-rsbuild": "^3.3.4",
+    "tinyglobby": "catalog:",
     "tsdown": "^0.22.3",
     "typescript": "^6.0.3",
     "unrun": "^0.3.1"
