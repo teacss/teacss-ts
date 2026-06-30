@@ -26,7 +26,9 @@ test("propRender injects compact class references before DemoCanvas examples", (
   const html = renderToStaticMarkup(<Render />);
 
   expect(html).toContain("flex-grow:0");
-  expect(html).toContain("Sets <code>flex-grow</code> to <code>0</code>.");
+  expect(html).toContain("Hover a token to inspect the emitted CSS.");
+  expect(html).toContain("rg-token");
+  expect(html).not.toContain("Sets <code>flex-grow</code>");
   expect(html).not.toContain("<table");
   expect(html.indexOf("Available flex-grow classes")).toBeLessThan(html.indexOf("demo body"));
 });
