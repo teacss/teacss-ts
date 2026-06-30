@@ -53,7 +53,9 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   const html = renderToStaticMarkup(<Render />);
 
   expect(html).toContain("min-width");
+  expect(html).toContain("Sets the smallest width an element may shrink to");
   expect(html).toContain("W3C CSS: min-width");
   expect(html).toContain("https://www.w3.org/TR/css-sizing-3/#propdef-min-width");
   expect(html).toContain("Available min-width classes");
+  expect(html).not.toContain("TeaCSS classes for min-width");
 });
