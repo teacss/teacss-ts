@@ -9,4 +9,10 @@ describe("docs:start script", () => {
     expect(command).toContain("bunx --bun storybook dev");
     expect(command).not.toContain(" NODE_NO_WARNINGS=1 storybook dev");
   });
+
+  it("declares tinyglobby for the root Storybook Rsbuild toolchain", () => {
+    const manifest = JSON.parse(readFileSync("package.json", "utf8"));
+
+    expect(manifest.devDependencies.tinyglobby).toBe("catalog:");
+  });
 });
