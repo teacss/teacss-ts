@@ -313,7 +313,7 @@ export class ContextManager {
     const searchedDirs: string[] = [];
     let dir = startDir;
 
-    // Search upwards until we find a config file or hit the boundary
+    // Search upwards until we find a TeaCSS CSS entry or hit the boundary.
     while (dir !== root && (isSubdir(searchBoundary, dir) || dir === searchBoundary)) {
       searchedDirs.push(dir);
 
@@ -324,7 +324,7 @@ export class ContextManager {
         return cached || undefined;
       }
 
-      // Check for config files
+      // Check for CSS entry sources.
       const hasConfig = await this.hasConfigFiles(dir);
       if (hasConfig) {
         this.cacheSearchPath(searchedDirs, dir);

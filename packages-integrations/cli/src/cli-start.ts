@@ -19,7 +19,7 @@ export async function startCli(cwd = process.cwd(), argv = process.argv, options
     .option("--stdout", "Output to STDOUT", {
       default: false,
     })
-    .option("-c, --config [file]", "Config file")
+    .option("-c, --config [path]", "CSS entry file or project root")
     .option("-w, --watch", "Watch for file changes")
     .option("--rewrite", "Update source files with transformed utilities", { default: false })
     .option("--write-transformed", "Update source files with transformed utilities (deprecated, use --rewrite)", { default: false })

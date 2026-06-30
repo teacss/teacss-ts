@@ -194,7 +194,7 @@ connection.onDidChangeWatchedFiles((_change) => {
   clearTimeout(configReloadTimer);
   configReloadTimer = setTimeout(async () => {
     if (!service) return;
-    connection.console.log("🔄 Config file changed, reloading TeaCSS...");
+    connection.console.log("🔄 Config source changed, reloading TeaCSS...");
     clearAllCache();
     await service.contextManager.reload();
     connection.console.log("🔵 Reloaded.");

@@ -9,14 +9,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
 const bin = join(here, "..", "bin", "teacss.mjs");
 
-function ensureBuiltBin() {
-  if (existsSync(bin)) return;
-
+function buildBin() {
   const result = spawnSync("bun", ["run", "--filter", "@teacss/cli", "build"], { cwd: repoRoot, stdio: "inherit" });
   if (result.status !== 0 || !existsSync(bin)) throw new Error("[cli.test] dist bin missing after `bun run --filter @teacss/cli build`");
 }
 
-ensureBuiltBin();
+buildBin();
 
 const dirs: string[] = [];
 afterEach(() => {
@@ -27,6 +25,7 @@ it("`teacss --help` prints usage and exits 0", () => {
   const res = spawnSync("node", [bin, "--help"], { encoding: "utf8" });
   expect(res.status).toBe(0);
   expect(res.stdout).toContain("Usage:");
+  expect(res.stdout).toContain("CSS entry file or project root");
   expect(res.stdout).not.toContain("sort [...patterns]");
   expect(res.stdout).not.toContain("Sort TeaCSS class names");
 });

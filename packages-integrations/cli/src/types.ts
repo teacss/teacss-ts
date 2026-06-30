@@ -34,7 +34,7 @@ export interface CliOptions extends CliGenericOptions {
    */
   watch?: boolean;
   /**
-   * TeaCSS config file path
+   * CSS entry file path or project root to discover the entry from.
    */
   config?: string;
   /**

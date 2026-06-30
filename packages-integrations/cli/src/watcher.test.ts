@@ -45,7 +45,7 @@ it("dedupes watch roots across command-line and config entries", () => {
   expect(patterns).toEqual(["/repo/src", "/repo/stories/**/*.tsx", "/repo/docs/*.md"]);
 });
 
-it("combines resolved watch roots with current source and config files", () => {
+it("combines resolved watch roots with current source and config sources", () => {
   const watched = resolveWatchFiles(
     options([
       {
@@ -55,9 +55,9 @@ it("combines resolved watch roots with current source and config files", () => {
         splitCss: true,
       },
     ]),
-    ["/repo/src/index.css"],
-    ["/repo/teacss.config.ts", "/repo/src"],
+    ["/repo/src/app.css"],
+    ["/repo/index.css", "/repo/src"],
   );
 
-  expect(watched).toEqual(["/repo/src", "/repo/stories", "/repo/src/index.css", "/repo/teacss.config.ts"]);
+  expect(watched).toEqual(["/repo/src", "/repo/stories", "/repo/src/app.css", "/repo/index.css"]);
 });
