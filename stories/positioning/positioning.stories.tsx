@@ -12,7 +12,7 @@ type Story = StoryObj<typeof meta>;
 // display
 export const Display: Story = { name: "display", render: propRender("positioning", "display", DisplayDemo) };
 export const BoxSizing: Story = { name: "box-sizing", render: () => <BoxSizingDemo /> };
-export const BoxDecorationBreak: Story = { name: "box-decoration-break", render: propRender("positioning", "box-decoration-break", BoxDecorationBreakDemo) };
+export const BoxDecorationBreak: Story = { name: "box-decoration-break", render: () => <BoxDecorationBreakDemo /> };
 export const Visibility: Story = { name: "visibility", render: propRender("positioning", "visibility", VisibilityDemo) };
 
 // positioned layout

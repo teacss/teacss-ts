@@ -28,6 +28,23 @@ const boxSizingGroups: RuleTokenGroup[] = [
   },
 ];
 
+const boxDecorationBreakRows = [
+  ["box-decoration:slice", "box-decoration-break:slice;"],
+  ["box-decoration:clone", "box-decoration-break:clone;"],
+  ["box-decoration:inherit", "box-decoration-break:inherit;"],
+  ["box-decoration:initial", "box-decoration-break:initial;"],
+  ["box-decoration:revert", "box-decoration-break:revert;"],
+  ["box-decoration:revert-layer", "box-decoration-break:revert-layer;"],
+  ["box-decoration:unset", "box-decoration-break:unset;"],
+] as const;
+
+const boxDecorationBreakGroups: RuleTokenGroup[] = [
+  {
+    title: "box-decoration-break",
+    rows: boxDecorationBreakRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
+
 export function DisplayDemo() {
   return (
     <DemoCanvas title="display" intro="Switches the box's outer/inner display mode — flex, grid, inline-block, inline, and none.">
@@ -184,13 +201,19 @@ export function FloatDemo() {
 export function BoxDecorationBreakDemo() {
   return (
     <DemoCanvas title="box-decoration-break" intro="Controls how borders/backgrounds render when an inline box wraps lines.">
-      <DemoSection label="box-decoration:clone" note="Each wrapped line fragment gets its own full border/background instead of one continuous box.">
-        <div style={{ ...frame, width: 180 }}>
-          <span className="box-decoration:clone" style={{ ...box, lineHeight: 2.2 }}>
-            this highlighted phrase wraps onto two lines
-          </span>
-        </div>
-      </DemoSection>
+      <div style={ruleStack}>
+        <RuleExample label="box-decoration:" note="Controls whether borders and backgrounds slice across wrapped inline fragments or clone onto each fragment.">
+          <RuleTokenGroups groups={boxDecorationBreakGroups} anchorPrefix="box-decoration-break" />
+        </RuleExample>
+
+        <DemoSection label="box-decoration:clone" note="Each wrapped line fragment gets its own full border/background instead of one continuous box.">
+          <div style={{ ...frame, width: 180 }}>
+            <span className="box-decoration:clone" style={{ ...box, lineHeight: 2.2 }}>
+              this highlighted phrase wraps onto two lines
+            </span>
+          </div>
+        </DemoSection>
+      </div>
     </DemoCanvas>
   );
 }
