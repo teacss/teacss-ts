@@ -32,4 +32,5 @@ Keep concerns separated along the pipeline: parse → condition resolution → n
 
 - Submit: inspect the diff, update affected docs, run verification, then open a PR (commit directly only if asked). Commit messages: concise imperative subject with a type/scope. Report blockers.
 - Verify: `bun run verify` for release-style coverage. For targeted work, use the relevant subset: `bun test` (runs `scripts/check-tests.mjs` first — fails if any package lacks a `*.test.ts`), `bun run test:rules`, `bun run build`, `bun run typecheck`. For behavior changes add targeted tests with real expected output; for docs-only changes check links. Say so if you can't verify.
+- Before every push, run `bun run test` and `bun run verify`; do not push while either command can produce `error: script "test" exited with code 1` or `error: script "verify" exited with code 1`. If either fails, fix the root cause first, then rerun the failing command before pushing.
 - Don't change release defaults (`nx.json`) unless the task is about release.
