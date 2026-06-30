@@ -8,14 +8,12 @@ const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
 const server = join(here, "..", "dist", "server.mjs");
 
-function ensureBuiltServer() {
-  if (existsSync(server)) return;
-
+function buildServer() {
   const result = spawnSync("bun", ["run", "--filter", "@teacss/vscode", "build"], { cwd: repoRoot, stdio: "inherit" });
   if (result.status !== 0 || !existsSync(server)) throw new Error("[server.test] dist/server.mjs missing after `bun run --filter @teacss/vscode build`");
 }
 
-ensureBuiltServer();
+buildServer();
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */
 function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[]): Promise<Map<number, any>> {
