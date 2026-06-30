@@ -80,6 +80,17 @@ export function RuleExample({ label, note, children }: { label: string; note?: R
   );
 }
 
+export function RuleGuidanceSection({ label, note, rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance", children }: { label: string; note?: ReactNode; rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string; children?: ReactNode }) {
+  return (
+    <DemoSection label={label} note={note}>
+      <div style={ruleStack}>
+        <RuleGuidanceList rows={rows} guidanceHeader={guidanceHeader} anchorPrefix={anchorPrefix} />
+        {children}
+      </div>
+    </DemoSection>
+  );
+}
+
 export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly RuleTokenGroup[]; anchorPrefix: string }) {
   return (
     <>

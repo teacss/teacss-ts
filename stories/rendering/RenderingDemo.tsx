@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { DemoCanvas } from "../_shared/DemoCanvas";
+import { demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
 
 type RenderingRow = {
   className: string;
@@ -9,7 +10,6 @@ type RenderingRow = {
 };
 
 const frame: CSSProperties = { ...ruleFrame, padding: 12 };
-const sampleGrid: CSSProperties = { ...rulePreviewRow, gap: 12 };
 const imageBox: CSSProperties = { width: 96, height: 96, backgroundSize: "100% 100%" };
 
 // A 2x2 checker upscaled, so image-rendering differences are visible.
@@ -18,12 +18,9 @@ const tinyChecker = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 function RenderingGuidedDemo({ title, intro, label, note, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly RenderingRow[] }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <DemoSection label={label} note={note}>
-        <div style={ruleStack}>
-          <RuleGuidanceList rows={rows} guidanceHeader="Description" anchorPrefix={`rendering-${title}`} />
-          <div style={sampleGrid}>{rows.map((row) => row.sample)}</div>
-        </div>
-      </DemoSection>
+      <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`rendering-${title}`}>
+        <div style={sampleGrid}>{rows.map((row) => row.sample)}</div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }

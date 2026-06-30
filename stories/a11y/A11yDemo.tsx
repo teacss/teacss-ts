@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { DemoCanvas } from "../_shared/DemoCanvas";
+import { demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
 
 type A11yRow = {
   className: string;
@@ -9,17 +10,13 @@ type A11yRow = {
 
 const srOnlyStyle: CSSProperties = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 };
 const buttonStyle: CSSProperties = { justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" };
-const sampleGrid: CSSProperties = { ...rulePreviewRow, gap: 12 };
 
 function A11yGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly A11yRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <DemoSection label={label} note={note}>
-        <div style={ruleStack}>
-          <RuleGuidanceList rows={rows} anchorPrefix={`a11y-${title}`} />
-          <div style={sampleGrid}>{children}</div>
-        </div>
-      </DemoSection>
+      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`a11y-${title}`}>
+        <div style={sampleGrid}>{children}</div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }

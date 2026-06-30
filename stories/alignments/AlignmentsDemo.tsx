@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
 // Box-alignment demos (justify-* / align-* / place-*): each renders above its
 // property's reference list, illustrating its representative values.

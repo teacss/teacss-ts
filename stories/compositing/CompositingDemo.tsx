@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { DemoCanvas } from "../_shared/DemoCanvas";
+import { demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
 
 type CompositingRow = {
   className: string;
@@ -11,17 +12,13 @@ const box: CSSProperties = { width: 120, height: 56, display: "grid", placeItems
 const chip: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "6px 10px" };
 const frame: CSSProperties = { ...ruleFrame, padding: 8 };
 const swatch: CSSProperties = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" };
-const sampleGrid: CSSProperties = { ...rulePreviewRow, gap: 12 };
 
 function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly CompositingRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <DemoSection label={label} note={note}>
-        <div style={ruleStack}>
-          <RuleGuidanceList rows={rows} anchorPrefix={`compositing-${title}`} />
-          <div style={sampleGrid}>{children}</div>
-        </div>
-      </DemoSection>
+      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`compositing-${title}`}>
+        <div style={sampleGrid}>{children}</div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }

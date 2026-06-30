@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=240&q=60";
 const thumb = { width: 96, height: 64, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" } as const;
 

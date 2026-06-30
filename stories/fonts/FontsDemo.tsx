@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceList, ruleFrame, ruleMono, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { DemoCanvas } from "../_shared/DemoCanvas";
+import { demoSampleGrid as exampleGrid } from "../_shared/DemoPrimitives";
+import { RuleGuidanceSection, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
 
 type FontDemoRow = {
   className: string;
@@ -12,7 +13,6 @@ type FontDemoRow = {
 
 const frame: CSSProperties = { ...ruleFrame, padding: 8, margin: 0 };
 const sampleStyle: CSSProperties = { ...frame, minWidth: 180, boxSizing: "border-box" };
-const exampleGrid: CSSProperties = { ...rulePreviewRow, gap: 12 };
 const numericSample: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" };
 
 function FontSample({ row }: { row: FontDemoRow }) {
@@ -27,16 +27,13 @@ function FontSample({ row }: { row: FontDemoRow }) {
 function FontGuidedDemo({ title, intro, label, note, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly FontDemoRow[] }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <DemoSection label={label} note={note}>
-        <div style={ruleStack}>
-          <RuleGuidanceList rows={rows} anchorPrefix={`fonts-${title}`} />
-          <div style={exampleGrid}>
-            {rows.map((row) => (
-              <FontSample key={row.className} row={row} />
-            ))}
-          </div>
+      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`fonts-${title}`}>
+        <div style={exampleGrid}>
+          {rows.map((row) => (
+            <FontSample key={row.className} row={row} />
+          ))}
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
