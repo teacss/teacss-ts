@@ -18,6 +18,11 @@ import type { TeacssPostcssPluginOptions } from "./types";
 
 export function createPlugin(options: TeacssPostcssPluginOptions) {
   const { cwd = process.cwd(), configOrPath } = options;
+  const inlineOptionContent = (options.content ?? []).map((content, idx) => {
+    if (typeof content === "string") return content;
+    const extension = content.extension.replace(/^\./, "") || "html";
+    return { code: content.raw, id: `__postcss_content_${idx}.${extension}` };
+  });
 
   const directiveMap = Object.assign(
     {
@@ -97,7 +102,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
     const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
     const needCheckNodeMoudules = globs.some((i) => i.includes("node_modules"));
-    const plainContent = generator.config.content?.inline ?? [];
+    const plainContent = [...inlineOptionContent, ...(generator.config.content?.inline ?? [])];
 
     const entries = await glob(isScanTarget ? globs : [from], {
       cwd,

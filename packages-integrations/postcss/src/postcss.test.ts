@@ -119,6 +119,30 @@ it("scans the filesystem for utilities and injects them at @teacss", async () =>
   expect(result.css).not.toContain("@teacss");
 });
 
+it("extracts utilities from the PostCSS content option", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      content: [{ raw: '<div class="p:6"></div>', extension: "html" }],
+      configOrPath: { presets: [presetStandard()], content: { filesystem: [] } } as any,
+    }),
+  ]).process("@teacss;", { from: "input.css" });
+
+  expect(result.css).toContain("padding");
+  expect(result.css).not.toContain("@teacss");
+});
+
+it("extracts utilities from string PostCSS content entries", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      content: ['<div class="m:4"></div>'],
+      configOrPath: { presets: [presetStandard()], content: { filesystem: [] } } as any,
+    }),
+  ]).process("@teacss;", { from: "input.css" });
+
+  expect(result.css).toContain("margin");
+  expect(result.css).not.toContain("@teacss");
+});
+
 it("reloads changed CSS entry config using the original cwd and config path", async () => {
   const dir = repoTempDir("postcss-reload-");
   const entry = join(dir, "index.css");
