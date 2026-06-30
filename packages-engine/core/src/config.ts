@@ -68,8 +68,7 @@ function mergeContentOptions(optionsArray: ContentOptions[]): ContentOptions {
   for (const options of optionsArray) {
     if (options.pipeline === false) {
       pipelineDisabled = true;
-      break;
-    } else {
+    } else if (!pipelineDisabled) {
       if (options.pipeline?.include) {
         pipelineIncludes.push(options.pipeline.include);
       }
