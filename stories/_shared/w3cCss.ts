@@ -1,6 +1,6 @@
-const mdnPropertyBaseUrl = "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties";
+const w3cCssPropertyIndexUrl = "https://www.w3.org/Style/CSS/all-properties.en.html";
 
-const mdnPropertyAliases: Record<string, string | null> = {
+const w3cCssPropertyAliases: Record<string, string | null> = {
   "backdrop-blur": "backdrop-filter",
   "backdrop-brightness": "backdrop-filter",
   "backdrop-contrast": "backdrop-filter",
@@ -81,17 +81,17 @@ const mdnPropertyAliases: Record<string, string | null> = {
   variable: "--*",
 };
 
-export type MdnPropertyReference = {
+export type W3cCssPropertyReference = {
   property: string;
   url: string;
 };
 
-export function mdnPropertyReferenceForTitle(title: unknown): MdnPropertyReference | null {
+export function w3cCssPropertyReferenceForTitle(title: unknown): W3cCssPropertyReference | null {
   if (typeof title !== "string") return null;
-  const property = Object.hasOwn(mdnPropertyAliases, title) ? mdnPropertyAliases[title] : title;
+  const property = Object.hasOwn(w3cCssPropertyAliases, title) ? w3cCssPropertyAliases[title] : title;
   if (!property) return null;
   return {
     property,
-    url: `${mdnPropertyBaseUrl}/${encodeURIComponent(property)}`,
+    url: `${w3cCssPropertyIndexUrl}#:~:text=${encodeURIComponent(property)}`,
   };
 }

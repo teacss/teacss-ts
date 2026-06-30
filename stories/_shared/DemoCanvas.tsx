@@ -1,5 +1,5 @@
 import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
-import { mdnPropertyReferenceForTitle } from "./mdn";
+import { w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 // Inline-style scaffolding shared by every rules gallery demo. Restrained and
 // theme-aware (neutral surfaces and hairlines derive from `currentColor` so they
@@ -32,7 +32,7 @@ const sectionsCss = `.dc-sections { display: grid; }
 .dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }`;
 
 export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
-  const mdnReference = mdnPropertyReferenceForTitle(title);
+  const w3cReference = w3cCssPropertyReferenceForTitle(title);
   const ruleReference = useContext(RuleReferenceContext);
   return (
     <section style={canvasStyle}>
@@ -42,11 +42,11 @@ export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro
         {intro ? (
           <p style={introStyle}>
             {intro}
-            {mdnReference ? (
+            {w3cReference ? (
               <>
                 {" "}
-                <a href={mdnReference.url} target="_blank" rel="noreferrer" style={referenceLinkStyle}>
-                  MDN: {mdnReference.property}
+                <a href={w3cReference.url} target="_blank" rel="noreferrer" style={referenceLinkStyle}>
+                  W3C CSS: {w3cReference.property}
                 </a>
               </>
             ) : null}
