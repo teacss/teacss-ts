@@ -3,7 +3,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { createGenerator, type TeacssPluginContext } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { allTokens, categoryOf, generateDTO } from "./analyzer";
-import teacssInspector, { createInspectorApi } from "./index";
+import { createInspectorApi, pluginInspector } from "./index";
 
 it("generateDTO returns css, layers and matched tokens with module attribution", async () => {
   const generator = await createGenerator({ presets: [presetStandard()] });
@@ -39,14 +39,14 @@ it("categoryOf groups by property prefix / keyword stem", () => {
   expect(categoryOf("flex")).toBe("flex");
 });
 
-it("teacssInspector is a serve-only Vite plugin", () => {
-  const plugin = teacssInspector();
+it("pluginInspector is a serve-only Vite plugin", () => {
+  const plugin = pluginInspector();
   expect(plugin.name).toBe("teacss:inspector");
   expect(plugin.apply).toBe("serve");
 });
 
 it("registers a TeaCSS iframe dock in Vite DevTools", () => {
-  const plugin = teacssInspector() as { devtools?: { setup: (d: unknown) => void } };
+  const plugin = pluginInspector() as { devtools?: { setup: (d: unknown) => void } };
   expect(typeof plugin.devtools?.setup).toBe("function");
 
   let entry: { id?: string; type?: string; url?: string } | undefined;

@@ -137,10 +137,10 @@ Use `@teacss/inspector` while developing Vite projects:
 ```ts
 import { defineConfig } from "vite";
 import { pluginTeacss } from "teacss/vite";
-import teacssInspector from "@teacss/inspector";
+import { pluginInspector } from "@teacss/inspector";
 
 export default defineConfig({
-  plugins: [pluginTeacss(), teacssInspector()],
+  plugins: [pluginTeacss(), pluginInspector()],
 });
 ```
 

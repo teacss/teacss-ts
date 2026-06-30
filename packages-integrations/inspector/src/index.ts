@@ -139,7 +139,7 @@ export function createInspectorApi(ctx: TeacssPluginContext, store: InspectorSto
  * and serves the UI at `/${CLIENT_BASE}` with its JSON API at `/${API_BASE}`.
  * Dev-only (`apply: "serve"`).
  */
-export default function teacssInspector(): Plugin {
+export function pluginInspector(): Plugin {
   const modules = new Map<string, ModuleEntry>();
   let version = 0;
   const bump = () => {
