@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 
@@ -22,17 +22,17 @@ function Boxes({ n = 6 }: { n?: number }) {
   );
 }
 
-function ColumnTrackPreview({ className, children }: { className: string; children: ReactNode }) {
+function ColumnTrackPreview({ className, children, style }: { className: string; children: ReactNode; style?: CSSProperties }) {
   return (
-    <div className={`grid grid-auto-flow:column ${className} gap:2x`} style={{ ...implicitTrackFrame, width: 360 }}>
+    <div className={`grid grid-auto-flow:column ${className} gap:2x`} style={{ ...implicitTrackFrame, width: 360, ...style }}>
       {children}
     </div>
   );
 }
 
-function RowTrackPreview({ className, children, height }: { className: string; children: ReactNode; height?: number }) {
+function RowTrackPreview({ className, children, height, style }: { className: string; children: ReactNode; height?: number; style?: CSSProperties }) {
   return (
-    <div className={`grid grid-columns:2 ${className} gap:2x`} style={{ ...implicitTrackFrame, minHeight: height }}>
+    <div className={`grid grid-columns:2 ${className} gap:2x`} style={{ ...implicitTrackFrame, minHeight: height, ...style }}>
       {children}
     </div>
   );
@@ -107,7 +107,7 @@ export function GridAutoFlowDemo() {
 
 export function GridAutoColumnsDemo() {
   return (
-    <DemoCanvas title="grid-auto-columns" intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement needs more columns than the explicit grid defines.">
+    <DemoCanvas title="grid-auto-columns" intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs columns beyond the grid you declared.">
       <DemoSection label="grid-auto-columns:auto" note="The browser chooses the implicit column width from the item content and the available inline space.">
         <ColumnTrackPreview className="grid-auto-columns:auto">
           <span style={box}>a</span>
@@ -134,10 +134,24 @@ export function GridAutoColumnsDemo() {
           <Boxes n={3} />
         </ColumnTrackPreview>
       </DemoSection>
+      <DemoSection label="grid-auto-columns:$track" note="CSS variable values keep the Story tied to real app usage: the class emits `grid-auto-columns: var(--track)`, while the element defines the runtime track size.">
+        <ColumnTrackPreview className="grid-auto-columns:$track" style={{ "--track": "minmax(72px, 1fr)" } as CSSProperties}>
+          <Boxes n={3} />
+        </ColumnTrackPreview>
+      </DemoSection>
       <DemoSection label="grid-auto-columns:[200px]" note="Arbitrary values set a concrete implicit track size when the design needs an exact measurement.">
         <ColumnTrackPreview className="grid-auto-columns:[200px]">
           <Boxes n={3} />
         </ColumnTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-columns:[minmax(80px,_1fr)]" note="Here the explicit grid has two columns, but one item is placed in column 4. CSS creates implicit columns to reach it, and this token sizes those new columns.">
+        <div className="grid grid-columns:2 grid-auto-columns:[minmax(80px,_1fr)] gap:2x" style={{ ...implicitTrackFrame, width: 360 }}>
+          <span style={box}>a</span>
+          <span style={box}>b</span>
+          <span className="grid-column:4" style={box}>
+            item is placed in column 4
+          </span>
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
@@ -145,7 +159,7 @@ export function GridAutoColumnsDemo() {
 
 export function GridAutoRowsDemo() {
   return (
-    <DemoCanvas title="grid-auto-rows" intro="Sizes row tracks that CSS Grid creates implicitly when placed or auto-flowed items need rows beyond the explicit grid.">
+    <DemoCanvas title="grid-auto-rows" intro="Sizes row tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs rows beyond the grid you declared.">
       <DemoSection label="grid-auto-rows:auto" note="The browser chooses the implicit row height from the row's content and the available block space.">
         <RowTrackPreview className="grid-auto-rows:auto">
           <Boxes n={4} />
@@ -172,10 +186,24 @@ export function GridAutoRowsDemo() {
           <Boxes n={4} />
         </RowTrackPreview>
       </DemoSection>
+      <DemoSection label="grid-auto-rows:$track" note="A CSS variable lets the implicit row size come from theme or component state while the utility stays predictable.">
+        <RowTrackPreview className="grid-auto-rows:$track" style={{ "--track": "minmax(48px, 1fr)" } as CSSProperties}>
+          <Boxes n={4} />
+        </RowTrackPreview>
+      </DemoSection>
       <DemoSection label="grid-auto-rows:[56px]" note="Arbitrary values give every implicit row a fixed height.">
         <RowTrackPreview className="grid-auto-rows:[56px]">
           <Boxes n={4} />
         </RowTrackPreview>
+      </DemoSection>
+      <DemoSection label="grid-auto-rows:[minmax(48px,_1fr)]" note="Here the explicit grid has two rows, but one item is placed in row 4. CSS creates implicit rows to reach it, then this token sizes those rows.">
+        <div className="grid grid-columns:2 grid-rows:2 grid-auto-rows:[minmax(48px,_1fr)] gap:2x" style={implicitTrackFrame}>
+          <span style={box}>a</span>
+          <span style={box}>b</span>
+          <span className="grid-row:4" style={box}>
+            item is placed in row 4
+          </span>
+        </div>
       </DemoSection>
     </DemoCanvas>
   );
