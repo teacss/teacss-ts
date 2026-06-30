@@ -78,6 +78,27 @@ it("resolves icon() functions from preset-icons collections", async () => {
   expect(result.css).not.toContain("icon(");
 });
 
+it("drops cached target state when a file no longer contains TeaCSS syntax", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-cache-"));
+  dirs.push(dir);
+  const file = join(dir, "input.css");
+  writeFileSync(file, ".x{}\n");
+  const processor = postcss([
+    pluginTeacss({
+      cwd: dir,
+      configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
+    }),
+  ]);
+
+  const first = await processor.process(".x{ color: theme('colors.brand'); }", { from: file });
+  expect(first.css).toContain("#abcdef");
+  expect(first.messages.some((message) => message.type === "dependency")).toBe(true);
+
+  const second = await processor.process(".x{ color: red; }", { from: file });
+  expect(second.css).toBe(".x{ color: red; }");
+  expect(second.messages.some((message) => message.type === "dependency")).toBe(false);
+});
+
 it("scans the filesystem for utilities and injects them at @teacss", async () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-"));
   dirs.push(dir);

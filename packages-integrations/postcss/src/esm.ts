@@ -46,10 +46,9 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
 
     if (!from) return;
 
-    let isTarget = targetCache.has(from);
-    const isScanTarget = root.toString().includes(`@${directiveMap.teacss}`);
-
     const source = root.toString();
+    let isTarget = targetCache.has(from);
+    const isScanTarget = source.includes(`@${directiveMap.teacss}`);
 
     if (targetRE.test(source) || hasThemeFn(source) || hasIconFn(source)) {
       if (!isTarget) {
@@ -76,6 +75,7 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
       }
     } else if (targetCache.has(from)) {
       targetCache.delete(from);
+      isTarget = false;
     }
 
     if (!isTarget) return;
