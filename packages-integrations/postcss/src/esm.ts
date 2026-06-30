@@ -27,7 +27,6 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
   const directiveMap = Object.assign(
     {
       apply: "apply",
-      theme: "theme",
       screen: "screen",
       teacss: "teacss",
     },

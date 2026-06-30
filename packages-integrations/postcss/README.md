@@ -18,10 +18,13 @@ export default {
 ```css
 @preset "@teacss/preset-standard";
 @source "./src/**/*.{ts,tsx,html}";
+@custom { --color-brand-500: #7c3aed; }
 @teacss;
 ```
 
 Use `/* @teacss-placeholder */` when you need a fixed injection point.
+Use `@custom {}` to define theme values in the CSS entry; PostCSS resolves
+`theme("...")` in declaration values but does not provide an `@theme` at-rule.
 
 ## Status
 

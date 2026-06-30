@@ -11,7 +11,6 @@ export interface TeacssPostcssPluginOptions {
   directiveMap?: {
     apply?: string;
     screen?: string;
-    theme?: string;
     teacss?: string;
   };
   cwd?: string;

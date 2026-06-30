@@ -9,9 +9,15 @@ import { presetStandard } from "@teacss/preset-standard";
 import MagicString from "magic-string";
 import postcss from "postcss";
 import { pluginTeacss } from "./index";
+import type { TeacssPostcssPluginOptions } from "./types";
 
 const dirs: string[] = [];
 const ICON_SVG = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h16v16H4z"/></svg>';
+type PostcssDirectiveMap = NonNullable<TeacssPostcssPluginOptions["directiveMap"]>;
+// @ts-expect-error theme() is a declaration-value function, not a PostCSS at-rule directive.
+const directiveMapCannotRenameThemeFunction: PostcssDirectiveMap = { theme: "theme" };
+void directiveMapCannotRenameThemeFunction;
+
 afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
@@ -71,6 +77,18 @@ it("resolves theme() fallback arguments in declaration values", async () => {
 
   expect(result.css).toContain("color: red");
   expect(result.css).toContain("border-color: #abcdef");
+  expect(result.css).not.toContain("theme(");
+});
+
+it("keeps theme() as a function when at-rule directive names are customized", async () => {
+  const result = await postcss([
+    pluginTeacss({
+      configOrPath: { theme: { colors: { brand: "#abcdef" } }, content: { filesystem: [] } } as any,
+      directiveMap: { apply: "use", screen: "media", teacss: "utilities" },
+    }),
+  ]).process('.x{ color: theme("colors.brand"); }', { from: "input.css" });
+
+  expect(result.css).toContain("color: #abcdef");
   expect(result.css).not.toContain("theme(");
 });
 
