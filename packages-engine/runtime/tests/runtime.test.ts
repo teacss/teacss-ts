@@ -1,10 +1,17 @@
 import { describe, expect, it } from "bun:test";
-import { applyTransformers, defaultFilesystemGlobs, defaultPipelineInclude } from "../src/index";
+import { applyTransformers, createContext, defaultFilesystemGlobs, defaultPipelineInclude } from "../src/index";
 
 describe("defaults", () => {
   it("pipeline include matches common source files", () => {
     expect(defaultPipelineInclude.some((re) => re.test("App.tsx"))).toBe(true);
     expect(defaultFilesystemGlobs.join(",")).toContain("tsx");
+  });
+
+  it("preserves the caller's envMode default after context reload", async () => {
+    const ctx = createContext(undefined, { envMode: "build" });
+    await ctx.ready;
+
+    expect(ctx.generator.config.envMode).toBe("build");
   });
 });
 

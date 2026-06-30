@@ -40,7 +40,6 @@ export function createContext<Config extends UserConfig<any> = UserConfig<any>>(
     rawConfig = result.config;
     configFileList = result.sources;
     await generator.setConfig(rawConfig);
-    generator.config.envMode = "dev";
     rollupFilter = rawConfig.content?.pipeline === false ? () => false : createFilter(rawConfig.content?.pipeline?.include || defaultPipelineInclude, rawConfig.content?.pipeline?.exclude || defaultPipelineExclude, { resolve: typeof configOrPath === "string" ? configOrPath : root });
     moduleTokens.clear();
     tokens.clear();
