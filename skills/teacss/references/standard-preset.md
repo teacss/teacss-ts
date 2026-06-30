@@ -1,7 +1,7 @@
 # Standard Preset
 
-Use this reference when selecting utilities, translating Tailwind classes, or
-changing `@teacss/preset-standard` vocabulary.
+Use this reference when selecting standard preset utilities or translating
+Tailwind classes.
 
 ## Vocabulary Principle
 
@@ -18,17 +18,8 @@ grid-columns:3         grid-template-columns
 position-area:top      position-area
 ```
 
-Do not add shorthand utilities that require context-dependent guessing.
-
-## Exact Sources
-
-- `docs/knowledge/vocabulary.md`: human-readable standard preset reference.
-- `stories/_vocab/tables.generated.json`: generated Storybook vocabulary data.
-- `packages-presets/preset-standard/src/rules/`: source rules by CSS module.
-- `packages-presets/preset-standard/src/**/*.test.ts`: expected emitted CSS.
-- `docs/knowledge/tailwind-to-teacss.md`: Tailwind v4 mapping guide.
-
-Read `docs/knowledge/vocabulary.md` before changing preset rules.
+Do not assume shorthand aliases when the emitted CSS would require
+context-dependent guessing.
 
 ## Major Utility Families
 
@@ -73,8 +64,8 @@ w:4 w:1/2 w:full h:screen square:4
 ```
 
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
-through `9c` are preset vocabulary. Check generated vocabulary before assuming a
-key exists for a rule.
+through `9c` are common preset vocabulary, but support is rule-specific. When in
+doubt, prefer the explicit examples documented for that utility family.
 
 ## Bare Keywords
 
@@ -103,13 +94,3 @@ size-4              -> square:4
 ```
 
 Never copy Tailwind syntax directly into TeaCSS.
-
-## When Changing Vocabulary
-
-1. Locate the CSS module in `packages-presets/preset-standard/src/rules/`.
-2. Add or update focused rule tests with exact CSS output.
-3. Update merge metadata if the utility participates in class conflicts.
-4. Update `docs/knowledge/vocabulary.md` for public behavior.
-5. Update Storybook demos when the examples are user-facing.
-6. Run `bun run gen:vocab` when generated vocabulary changes, then verify with
-   `bun test stories/_vocab` or `bun run test`.

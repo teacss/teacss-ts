@@ -15,14 +15,28 @@ Use subpath imports:
 
 ```ts
 import { cn } from "teacss";
+```
+
+Import the plugin from the integration your project uses:
+
+```ts
 import { pluginTeacss } from "teacss/vite";
+```
+
+```ts
 import { pluginTeacss } from "teacss/astro";
+```
+
+```ts
 import { pluginTeacss } from "teacss/rsbuild";
+```
+
+```ts
 import { pluginTeacss } from "teacss/postcss";
 ```
 
 Use scoped packages such as `@teacss/core` only for advanced tooling or
-workspace package development.
+when a guide explicitly requires them.
 
 ## Vite
 
@@ -158,8 +172,8 @@ cn("p:4 flex", props.className);
 `cn` is a class merger. It preserves input order while dropping earlier tokens
 that conflict by semantic footprints. It is not a sorter.
 
-For preset-specific development, `@teacss/preset-standard/merge` exposes the
-standard preset merger directly.
+Advanced users who need the standard preset merger directly can import it from
+`@teacss/preset-standard/merge`.
 
 ## Editor Tooling
 

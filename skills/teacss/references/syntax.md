@@ -80,10 +80,9 @@ shortcuts: {
 }
 ```
 
-Use shortcuts in presets, advanced generator config, or internal tooling. Do not
-introduce app-level JS rule or shortcut configuration unless the project already
-uses the programmatic generator API. App configuration normally stays in the CSS
-entry.
+Use shortcuts only when a project already exposes programmatic generator
+configuration. App configuration normally stays in the CSS entry rather than in
+app-level JS rule or shortcut configuration.
 
 `btn@hover` applies the condition to the shortcut class itself. It does not
 distribute `@hover` into every utility in the shortcut body. Use `{...}@hover`

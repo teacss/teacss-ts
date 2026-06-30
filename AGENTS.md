@@ -14,6 +14,7 @@ Agent operating rules for TeaCSS, a Bun workspace for a colon-syntax atomic CSS 
 - Don't silently change public syntax, emitted CSS, package exports, CLI flags, or config shape.
 - Don't add dependencies unless the platform or existing code genuinely can't handle the task.
 - Document only real behavior, approved proposals, or clearly marked pending decisions; never invent aliases, utilities, flags, exports, or config fields.
+- When editing `skills/teacss`, treat it as a published external-user skill. Keep installation, configuration, usage, integration, and troubleshooting guidance; keep repository internals, maintenance workflow, build/test/release, and contribution instructions out of the published skill.
 - **First principle — LLM-friendliness:** TeaCSS's primary audience is large models, so every language/design tradeoff favors predictability (clarity) over brevity. When convenience or terseness conflicts with "a model can predict the output with zero guessing," predictability wins. Every design decision is judged against this first. See [`docs/proposals/v00-teacss.md`](docs/proposals/v00-teacss.md) §第一准则.
 - Then, in order: correctness, syntax consistency, predictable behavior, low mental overhead, maintainable boundaries. Prefer explicit rules over clever shortcuts.
 

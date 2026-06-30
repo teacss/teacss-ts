@@ -1,6 +1,6 @@
 interface:
   display_name: "TeaCSS"
-  short_description: "Use and develop TeaCSS correctly"
-  default_prompt: "Use $teacss to install, configure, or modify TeaCSS with the current project conventions."
+  short_description: "Use TeaCSS correctly"
+  default_prompt: "Use $teacss to install, configure, or use TeaCSS in an application project."
 policy:
   allow_implicit_invocation: true

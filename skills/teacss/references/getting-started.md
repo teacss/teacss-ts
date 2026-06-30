@@ -13,8 +13,8 @@ TeaCSS is an atomic CSS toolkit where utilities read like CSS declarations:
 </button>
 ```
 
-The app-level package is `teacss`. Use scoped packages only for package-specific
-development or advanced tooling.
+The app-level package is `teacss`. Use scoped packages only for advanced
+tooling or when a guide explicitly requires them.
 
 ## Minimal Vite Setup
 
