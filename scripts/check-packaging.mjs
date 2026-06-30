@@ -2,13 +2,12 @@
 // Packaging-correctness gate. Catches "passes locally via workspace hoisting,
 // breaks on publish" bugs that lint/typecheck/test can't see:
 //
-//   1. Every bare import in a published `.d.ts` must be a declared RUNTIME
-//      dependency (dependencies / peerDependencies / optionalDependencies), a
-//      node builtin, or the package itself. A `.d.ts` referencing a
-//      devDependency (e.g. a leaked `import MagicString from "magic-string"`)
-//      fails here — the consumer never installs devDeps, so their typecheck
-//      breaks. Declaration files are scanned (not minified `.js`, which can't be
-//      regex-scanned reliably and whose runtime deps tsdown bundles anyway).
+//   1. Every bare import in published JS or `.d.ts` files must be a declared
+//      RUNTIME dependency (dependencies / peerDependencies /
+//      optionalDependencies), a node builtin, or the package itself. A leaked
+//      dependency (e.g. `tinyglobby` in runtime JS, or `MagicString` in types)
+//      fails here — the consumer never installs devDeps, so their runtime or
+//      typecheck breaks.
 //   2. The package's `types` / `main` / `exports` targets must exist in `dist`.
 //
 // Dependency-free; mirrors scripts/check-tests.mjs. Run AFTER `bun run build`.
@@ -17,11 +16,12 @@ import { builtinModules } from "node:module";
 import { join, relative } from "node:path";
 
 const GROUPS = ["packages-engine", "packages-presets", "packages-integrations"];
-// Node builtins + `bun` (the Bun runtime's own built-in module, like `node:*`).
-const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun"]);
+// Node builtins + host runtime modules that package managers do not install.
+const BUILTINS = new Set([...builtinModules, ...builtinModules.map((m) => `node:${m}`), "bun", "vscode"]);
 
-// Bare import / dynamic-import / require / side-effect-import specifiers.
-const SPEC_RE = /(?:\bfrom\s*|\bimport\s*\(\s*|\brequire\s*\(\s*|\bimport\s*)["']([^"']+)["']/g;
+// Published files are generated ESM; cover static imports/exports, side-effect
+// imports, and literal dynamic imports used for lazy optional paths.
+const SPEC_RE_LIST = [/\b(?:import|export)\s+[^;]*?\s+from\s*["']([^"']+)["']/g, /\bimport\s*["']([^"']+)["']/g, /\bimport\s*\(\s*["'`]([^"'`]+)["'`]\s*\)/g];
 
 /** Bare specifier → package name (handles `@scope/name` and `pkg/subpath`). */
 function pkgOf(spec) {
@@ -31,11 +31,11 @@ function pkgOf(spec) {
   return spec.startsWith("@") ? `${parts[0]}/${parts[1]}` : parts[0];
 }
 
-function distTypeFiles(dir, out = []) {
+function distPublishedCodeFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
     const p = join(dir, e.name);
-    if (e.isDirectory()) distTypeFiles(p, out);
-    else if (/\.d\.m?ts$/.test(e.name)) out.push(p);
+    if (e.isDirectory()) distPublishedCodeFiles(p, out);
+    else if (/\.(?:[cm]?js|d\.m?ts)$/.test(e.name)) out.push(p);
   }
   return out;
 }
@@ -44,6 +44,16 @@ function exportTargets(exports, out = []) {
   if (typeof exports === "string") out.push(exports);
   else if (exports && typeof exports === "object") for (const v of Object.values(exports)) exportTargets(v, out);
   return out;
+}
+
+function importSpecifiers(code) {
+  code = code.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/[^\n\r]*/g, "$1");
+  const specs = [];
+  for (const re of SPEC_RE_LIST) {
+    re.lastIndex = 0;
+    for (const match of code.matchAll(re)) specs.push(match[1]);
+  }
+  return specs;
 }
 
 const errors = [];
@@ -60,12 +70,12 @@ for (const group of GROUPS) {
 
     const declared = new Set([manifest.name, ...Object.keys(manifest.dependencies ?? {}), ...Object.keys(manifest.peerDependencies ?? {}), ...Object.keys(manifest.optionalDependencies ?? {})]);
 
-    for (const file of distTypeFiles(dist)) {
+    for (const file of distPublishedCodeFiles(dist)) {
       const code = readFileSync(file, "utf8");
-      for (const m of code.matchAll(SPEC_RE)) {
-        const pkg = pkgOf(m[1]);
+      for (const spec of importSpecifiers(code)) {
+        const pkg = pkgOf(spec);
         if (!pkg || BUILTINS.has(pkg)) continue;
-        if (!declared.has(pkg)) errors.push(`${manifest.name}: ${relative(root, file)} references "${m[1]}" — not in dependencies/peerDependencies`);
+        if (!declared.has(pkg)) errors.push(`${manifest.name}: ${relative(root, file)} references "${spec}" — not in dependencies/peerDependencies`);
       }
     }
 

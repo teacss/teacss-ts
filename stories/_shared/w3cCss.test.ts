@@ -1,8 +1,28 @@
 import { describe, expect, test } from "bun:test";
+import { readdirSync } from "node:fs";
+import { relative, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { ReactNode } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import { resolveW3cCssPropertyForTitle, w3cCssPropertyLinks, w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
 const intentionallyUnlinkedStoryProperties = new Set(["-webkit-text-stroke", "-webkit-text-stroke-color", "-webkit-text-stroke-width", "backdrop-filter", "font-smooth", "paint-order", "text-rendering", "touch-action"]);
+
+type StoryLike = {
+  args?: Record<string, unknown>;
+  name?: string;
+  render?: (args: Record<string, unknown>, context: { args: Record<string, unknown>; globals: Record<string, never>; loaded: Record<string, never>; parameters: Record<string, never> }) => ReactNode;
+};
+
+function storyFiles(dir: string, out: string[] = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const path = resolve(dir, entry.name);
+    if (entry.isDirectory()) storyFiles(path, out);
+    else if (entry.name.endsWith(".stories.tsx")) out.push(path);
+  }
+  return out;
+}
 
 describe("w3cCssPropertyReferenceForTitle", () => {
   test("links direct CSS property titles to their W3C specification definition", () => {
@@ -45,6 +65,30 @@ describe("w3cCssPropertyReferenceForTitle", () => {
         .filter((property): property is string => Boolean(property)),
     );
     const missing = [...resolvedProperties].filter((property) => !w3cCssPropertyLinks[property] && !intentionallyUnlinkedStoryProperties.has(property));
+
+    expect(missing).toEqual([]);
+  });
+
+  test("renders the matching W3C link in every Storybook property page", async () => {
+    const missing: string[] = [];
+
+    for (const file of storyFiles(resolve("stories"))) {
+      const mod = await import(pathToFileURL(file).href);
+
+      for (const [exportName, rawStory] of Object.entries(mod)) {
+        const story = rawStory as StoryLike;
+        if (exportName === "default" || typeof story?.render !== "function") continue;
+
+        const title = typeof story.name === "string" ? story.name : exportName;
+        const reference = w3cCssPropertyReferenceForTitle(title);
+        if (!reference) continue;
+
+        const html = renderToStaticMarkup(story.render(story.args ?? {}, { args: story.args ?? {}, globals: {}, loaded: {}, parameters: {} }));
+        if (!html.includes(reference.url)) {
+          missing.push(`${relative(process.cwd(), file)}#${exportName} (${title}) -> ${reference.url}`);
+        }
+      }
+    }
 
     expect(missing).toEqual([]);
   });

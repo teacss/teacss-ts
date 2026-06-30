@@ -17,7 +17,7 @@ const accent = "#7c3aed";
 
 const canvasStyle: CSSProperties = { display: "grid", gap: 20, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
 const headerStyle: CSSProperties = { display: "grid", gap: 5, paddingBottom: 16, borderBottom: `1px solid ${hairline}` };
-const titleStyle: CSSProperties = { margin: 0, fontFamily: sans, fontSize: 16, fontWeight: 600, letterSpacing: "-0.01em", color: fg };
+const titleStyle: CSSProperties = { margin: 0, fontFamily: sans, fontSize: 16, fontWeight: 600, letterSpacing: 0, color: fg };
 const introStyle: CSSProperties = { margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "62ch" };
 const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
 const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px" };
@@ -31,28 +31,34 @@ const sectionsCss = `.dc-sections { display: grid; }
 .dc-sections > * { padding-top: 18px; margin-top: 18px; border-top: 1px solid ${hairline}; }
 .dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }`;
 
-export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
+export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: ReactNode }) {
   const w3cReference = w3cCssPropertyReferenceForTitle(title);
+  if (!intro && !w3cReference) return null;
+
+  return (
+    <header style={headerStyle}>
+      <h2 style={titleStyle}>{title}</h2>
+      <p style={introStyle}>
+        {intro}
+        {w3cReference ? (
+          <>
+            {intro ? " " : null}
+            <a href={w3cReference.url} target="_blank" rel="noreferrer" style={referenceLinkStyle}>
+              W3C CSS: {w3cReference.property}
+            </a>
+          </>
+        ) : null}
+      </p>
+    </header>
+  );
+}
+
+export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
   const ruleReference = useContext(RuleReferenceContext);
   return (
     <section style={canvasStyle}>
       <style>{sectionsCss}</style>
-      <header style={headerStyle}>
-        <h2 style={titleStyle}>{title}</h2>
-        {intro ? (
-          <p style={introStyle}>
-            {intro}
-            {w3cReference ? (
-              <>
-                {" "}
-                <a href={w3cReference.url} target="_blank" rel="noreferrer" style={referenceLinkStyle}>
-                  W3C CSS: {w3cReference.property}
-                </a>
-              </>
-            ) : null}
-          </p>
-        ) : null}
-      </header>
+      <PropertyIntro title={title} intro={intro} />
       <div className="dc-sections">
         {ruleReference}
         {children}

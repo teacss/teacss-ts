@@ -1,5 +1,5 @@
 import type { ComponentType, CSSProperties } from "react";
-import { RuleReferenceProvider } from "../_shared/DemoCanvas";
+import { PropertyIntro, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { RuleExample, type RuleTokenGroup, RuleTokenGroups, ruleStack } from "../_shared/RuleTokenGallery";
 import tables from "./tables.generated.json";
 import type { VocabRow } from "./VocabTable";
@@ -82,6 +82,7 @@ export function propRender(category: string, property: string, Demo?: ComponentT
   const ruleCoverage = hasAuthoredGuidance ? null : <RuleCoverage category={category} property={property} rows={rows} compact={compact} />;
   return () => (
     <div style={pageStack}>
+      {!Demo ? <PropertyIntro title={property} intro={`TeaCSS classes for ${property}. Hover a token to inspect the exact CSS each class emits.`} /> : null}
       {Demo && compact ? (
         <RuleReferenceProvider reference={ruleCoverage}>
           <Demo />

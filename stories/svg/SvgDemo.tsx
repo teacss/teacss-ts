@@ -5,7 +5,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 export function FillDemo() {
   return (
-    <DemoCanvas title="fill" intro="Fills an SVG shape with a color from the palette.">
+    <DemoCanvas title="fill-color" intro="Fills an SVG shape with a color from the palette.">
       <DemoSection label="fill-color:violet-500" note="Fills the shape from the color palette.">
         <svg width="80" height="80" viewBox="0 0 80 80">
           <circle className="fill-color:violet-500" cx="40" cy="40" r="32" />
@@ -29,7 +29,7 @@ export function FillOpacityDemo() {
 
 export function StrokeDemo() {
   return (
-    <DemoCanvas title="stroke" intro="Strokes an SVG shape's outline with a color from the palette.">
+    <DemoCanvas title="stroke-color" intro="Strokes an SVG shape's outline with a color from the palette.">
       <DemoSection label="stroke-color:pink-500 stroke-width:4 fill-color:transparent" note="Outlined shape with no fill.">
         <svg width="80" height="80" viewBox="0 0 80 80">
           <circle className="stroke-color:pink-500 stroke-width:4 fill-color:transparent" cx="40" cy="40" r="30" />

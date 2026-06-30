@@ -47,3 +47,13 @@ test("propRender does not duplicate categories with authored guidance", () => {
   expect(html).toContain("demo body");
   expect(html).not.toContain("Available font-style classes");
 });
+
+test("propRender gives reference-only pages a W3C learning link", () => {
+  const Render = propRender("sizing", "min-width");
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain("min-width");
+  expect(html).toContain("W3C CSS: min-width");
+  expect(html).toContain("https://www.w3.org/TR/css-sizing-3/#propdef-min-width");
+  expect(html).toContain("Available min-width classes");
+});
