@@ -6,13 +6,14 @@
 // Run under bun (`bun run gen:vocab`): bun loads the .ts mapping and resolves the
 // @teacss/* workspace packages natively.
 
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "@teacss/core";
 import { presetStandard } from "@teacss/preset-standard";
 import { categories } from "../stories/_vocab/categories.ts";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 
 const OUT = "stories/_vocab/tables.generated.json";
+const check = process.argv.includes("--check");
 
 // Reduce the generated CSS to the utility's own declarations: take the last
 // `{ … }` block — see `stories/_vocab/declsOf.ts` (shared with the parity test).
@@ -47,9 +48,19 @@ for (const [category, groups] of Object.entries(categories)) {
   out[category] = pages;
 }
 
-writeFileSync(OUT, `${JSON.stringify(out, null, 2)}\n`);
+const serialized = `${JSON.stringify(out, null, 2)}\n`;
+
+if (check) {
+  const current = readFileSync(OUT, "utf8");
+  if (current !== serialized) {
+    console.error(`✖ ${OUT} is stale. Run: bun run gen:vocab`);
+    process.exit(1);
+  }
+} else {
+  writeFileSync(OUT, serialized);
+}
 
 const pageCount = Object.values(out).reduce((n, pages) => n + Object.keys(pages).length, 0);
 const total = Object.values(out).reduce((n, pages) => n + Object.values(pages).reduce((m, r) => m + r.length, 0), 0);
-console.log(`gen:vocab — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}`);
+console.log(`gen:vocab${check ? " --check" : ""} — ${Object.keys(out).length} categories, ${pageCount} property pages, ${total} rows -> ${OUT}`);
 if (dropped.length) console.log(`  dropped ${dropped.length} empty-CSS tokens: ${dropped.slice(0, 20).join(", ")}${dropped.length > 20 ? " …" : ""}`);

@@ -1,10 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createGenerator } from "@teacss/core";
 import { parseEntry, resolvePresets } from "@teacss/config";
-import { glob } from "tinyglobby";
+import { createGenerator } from "@teacss/core";
 import { renderToStaticMarkup } from "react-dom/server";
+import { glob } from "tinyglobby";
 
 function demoFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -64,8 +64,6 @@ function printFailures(title, failures) {
   for (const failure of failures) console.error(`  - ${failure}`);
 }
 
-const nonTokenAriaLabels = new Set(["Description", "Design guidance"]);
-
 // 1. Verify explicitly authored demo className/sampleClassName tokens.
 const sourceTokens = new Map(); // token -> first file
 for (const f of demoFiles("stories")) {
@@ -87,7 +85,8 @@ for (const [token, file] of sourceTokens) {
 
 // 2. Render every Storybook story so dynamic className values are checked too.
 const renderedClassTokens = new Map(); // class token -> first story
-const renderedLabels = new Map(); // RuleToken aria-label -> first story
+const renderedReferenceTokens = new Map(); // data-token -> first story
+const invalidRenderedReferenceTokens = [];
 const storyFiles = await glob("stories/**/*.stories.tsx", { cwd: process.cwd(), absolute: true });
 for (const file of storyFiles) {
   const mod = await import(pathToFileURL(file).href);
@@ -104,16 +103,16 @@ for (const file of storyFiles) {
     for (const value of renderedAttrValues(html, "class")) {
       for (const token of value.split(/\s+/)) addToken(renderedClassTokens, token, location);
     }
-    for (const label of renderedAttrValues(html, "aria-label")) {
-      if (nonTokenAriaLabels.has(label)) continue;
-      if (label && !/\s/.test(label)) addToken(renderedLabels, label, location);
+    for (const token of renderedAttrValues(html, "data-token")) {
+      if (!token) continue;
+      if (/\s/.test(token)) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
+      else addToken(renderedReferenceTokens, token, location);
     }
   }
 }
 
-const invalidRenderedLabels = [];
-for (const [token, location] of renderedLabels) {
-  if (!(await emitsCss(generator, cssCache, token))) invalidRenderedLabels.push(`${token}   (${location})`);
+for (const [token, location] of renderedReferenceTokens) {
+  if (!(await emitsCss(generator, cssCache, token))) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
 }
 
 const invalidRenderedClassTokens = [];
@@ -128,13 +127,13 @@ for (const [token, location] of renderedClassTokens) {
 }
 
 printFailures("demo source className token(s) emit no CSS", invalidSourceTokens);
-printFailures("rendered demo reference label(s) emit no CSS", invalidRenderedLabels);
+printFailures("rendered demo reference token(s) are invalid", invalidRenderedReferenceTokens);
 printFailures("rendered demo className token(s) emit no CSS", invalidRenderedClassTokens);
 printFailures("rendered demo className token(s) are absent from the Storybook @source scan", missingScannedClassTokens);
 
-if (invalidSourceTokens.length || invalidRenderedLabels.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length) {
+if (invalidSourceTokens.length || invalidRenderedReferenceTokens.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length) {
   process.exit(1);
 }
 console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CSS`);
-console.log(`✓ all ${renderedLabels.size} rendered demo reference labels emit CSS`);
+console.log(`✓ all ${renderedReferenceTokens.size} rendered demo reference tokens emit CSS`);
 console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);

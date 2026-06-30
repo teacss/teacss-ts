@@ -11,6 +11,7 @@ test("propRender keeps large vocab pages as token coverage", () => {
   expect(html).toContain("demo body");
   expect(html).toContain("Available overflow classes");
   expect(html).toContain("overflow:hidden");
+  expect(html).toContain(`data-token="overflow:hidden"`);
   expect(html).toContain("rg-token");
   expect(html).not.toContain("vt-root");
   expect(html).not.toContain("Reference");
@@ -26,6 +27,7 @@ test("propRender injects compact class references before DemoCanvas examples", (
   const html = renderToStaticMarkup(<Render />);
 
   expect(html).toContain("flex-grow:0");
+  expect(html).toContain(`data-token="flex-grow:0"`);
   expect(html).toContain("Hover a token to inspect the emitted CSS.");
   expect(html).toContain("rg-token");
   expect(html).not.toContain("Sets <code>flex-grow</code>");

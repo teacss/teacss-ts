@@ -416,27 +416,7 @@ export class TeacssLanguageService {
 
     const name = matched[2];
 
-    // The generator may expose a parse cache used here for alias resolution; its
-    // exact shape is internal, so treat entries loosely.
-    // @ts-expect-error optional generator cache
-    const cacheMap = (ctx.generator.cache || ctx.generator._cache || new Map()) as Map<string, any[] | undefined>;
-    const target = cacheMap.get(name);
-
-    if (!target) {
-      return positions.filter((i) => i[2] === name).map((i) => ({ uri: doc.uri, range: { start: doc.positionAt(i[0]), end: doc.positionAt(i[1]) } }));
-    }
-
-    // Find all names that match the record (alias).
-    const names = new Set([
-      name,
-      ...[...cacheMap.entries()]
-        .filter(([_, utils]) => {
-          if (!utils) return false;
-          if (utils.length !== target.length) return false;
-          return utils.every((item, index) => item[2] === target[index][2]);
-        })
-        .map((i) => i[0]),
-    ]);
+    const names = new Set(ctx.generator.getCachedEquivalentTokens(name));
 
     return positions.filter((i) => names.has(i[2])).map((i) => ({ uri: doc.uri, range: { start: doc.positionAt(i[0]), end: doc.positionAt(i[1]) } }));
   }

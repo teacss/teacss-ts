@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useState } from "react";
 import { formatCss } from "../_vocab/formatCss";
 import { DemoSection } from "./DemoCanvas";
 
@@ -45,6 +45,7 @@ function RuleToken({ row, anchor, tooltipId }: { row: RuleTokenRow; anchor: stri
       style={anchorName(anchor)}
       aria-label={row.className}
       aria-describedby={tooltipId}
+      data-token={row.className}
       data-open={isOpen ? "true" : undefined}
       onBlur={() => setIsOpen(false)}
       onClick={() => setIsOpen(true)}
@@ -65,7 +66,7 @@ function RuleToken({ row, anchor, tooltipId }: { row: RuleTokenRow; anchor: stri
 
 function StaticRuleToken({ className }: { className: string }) {
   return (
-    <span className="rg-token" aria-label={className}>
+    <span className="rg-token" data-token={className}>
       <code>{className}</code>
     </span>
   );
@@ -104,21 +105,17 @@ export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anc
   }
 
   return (
-    <div style={ruleStack} aria-label={guidanceHeader}>
+    <section style={ruleStack} aria-label={guidanceHeader}>
       {Array.from(groups, ([title, groupRows], groupIndex) => (
         <div key={`${title}-${groupIndex}`} style={classGroup}>
           <p style={classGroupTitle}>{title}</p>
           <div style={classList}>
             {groupRows.map((row, rowIndex) =>
-              row.css ? (
-                <RuleToken key={row.className} row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} />
-              ) : (
-                <StaticRuleToken key={row.className} className={row.className} />
-              ),
+              row.css ? <RuleToken key={row.className} row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} /> : <StaticRuleToken key={row.className} className={row.className} />,
             )}
           </div>
         </div>
       ))}
-    </div>
+    </section>
   );
 }

@@ -76,7 +76,7 @@ function Grid({ dark }: { dark: boolean }) {
             ...STEPS.map((step) => {
               const value = ramp[step] ?? "transparent";
               const cls = `bg-color:${family}-${step}`;
-              return <button key={`${family}-${step}`} type="button" title={`${cls}  →  ${value}`} onClick={copy(cls)} aria-label={cls} style={{ background: value, height: 34, border: "none", padding: 0, cursor: "copy", display: "block" }} />;
+              return <button key={`${family}-${step}`} type="button" title={`${cls}  →  ${value}`} onClick={copy(cls)} aria-label={cls} data-token={cls} style={{ background: value, height: 34, border: "none", padding: 0, cursor: "copy", display: "block" }} />;
             }),
           ];
         })}

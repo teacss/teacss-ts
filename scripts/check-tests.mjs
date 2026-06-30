@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 // Verification gate: every workspace package must carry tests that actually assert
-// something — not just an empty or all-skipped `*.test.ts`. Fails (exit 1) listing
+// something — not just an empty or all-skipped `*.test.ts(x)`. Fails (exit 1) listing
 // each offending package, so a green `bun test` proves the whole workspace is
 // genuinely exercised.
 //
-// Per package, across all its `*.test.ts` files, it flags:
-//   • no test file at all
+// Per package, across all its `*.test.ts(x)` files, it flags:
+//   • no `*.test.ts` / `*.test.tsx` file at all
 //   • no assertions (no `expect(` and no `assert<Name>(` helper call) — hollow tests
 //   • all tests skipped (`.skip` / `.todo` / `xit` / `xdescribe`, with no live test)
 //   • a committed `.only` (silently disables every sibling test in the run)
@@ -29,7 +29,7 @@ function testFiles(dir, out = []) {
     if (IGNORE.has(entry.name)) continue;
     const path = join(dir, entry.name);
     if (entry.isDirectory()) testFiles(path, out);
-    else if (entry.name.endsWith(".test.ts")) out.push(path);
+    else if (entry.name.endsWith(".test.ts") || entry.name.endsWith(".test.tsx")) out.push(path);
   }
   return out;
 }
@@ -46,7 +46,7 @@ const failures = [];
 for (const pkg of packages) {
   const files = testFiles(pkg.dir);
   if (files.length === 0) {
-    failures.push(`${pkg.name}: no *.test.ts`);
+    failures.push(`${pkg.name}: no *.test.ts(x)`);
     continue;
   }
   const src = files.map((f) => readFileSync(f, "utf8")).join("\n");

@@ -3,7 +3,7 @@
 // tokenizer and writes role-tagged segments to segments.generated.json.
 // Browser bundles can't import the tokenizer (it pulls @teacss/core → node:crypto),
 // so we pre-tokenize here, mirroring scripts/gen-vocab.mjs. Run: bun run gen:syntax
-import { writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { createGenerator } from "../packages-engine/core/src/index.ts";
 import { getTokenSegments } from "../packages-integrations/language-service/src/utils/tokenSegments.ts";
 import { presetStandard } from "../packages-presets/preset-standard/src/index.ts";
@@ -11,6 +11,8 @@ import { SECTIONS } from "../stories/syntax/syntax.examples.ts";
 
 // Preset-aware classifier, mirroring the language server (service.ts getClassifier).
 const g = await createGenerator({ presets: [presetStandard()] });
+const OUT = "stories/syntax/segments.generated.json";
+const check = process.argv.includes("--check");
 const theme = g.config?.theme ?? {};
 const colorFamilies = new Set(Object.keys(theme.colors ?? {}));
 const breakpoints = new Set(Object.keys(theme.breakpoint ?? theme.breakpoints ?? {}));
@@ -57,5 +59,16 @@ const out = SECTIONS.map((sec) => ({
   })),
 }));
 
-writeFileSync("stories/syntax/segments.generated.json", `${JSON.stringify(out, null, 2)}\n`);
-console.log(`✓ wrote segments.generated.json — ${out.length} sections, ${out.reduce((n, s) => n + s.tokens.length, 0)} tokens`);
+const serialized = `${JSON.stringify(out, null, 2)}\n`;
+
+if (check) {
+  const current = readFileSync(OUT, "utf8");
+  if (current !== serialized) {
+    console.error(`✖ ${OUT} is stale. Run: bun run gen:syntax`);
+    process.exit(1);
+  }
+  console.log(`✓ checked segments.generated.json — ${out.length} sections, ${out.reduce((n, s) => n + s.tokens.length, 0)} tokens`);
+} else {
+  writeFileSync(OUT, serialized);
+  console.log(`✓ wrote segments.generated.json — ${out.length} sections, ${out.reduce((n, s) => n + s.tokens.length, 0)} tokens`);
+}

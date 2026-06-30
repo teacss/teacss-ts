@@ -54,6 +54,7 @@ stories/
 ## Verify
 
 - `bun run gen:vocab` — deterministic, every property page non-empty.
+- `bun run check:generated` — verifies committed generated Storybook data is fresh.
 - `bun test stories/_vocab` — `vocab.test.ts` checks no page is empty and each category's story exports match its property keys; `gallery-parity.test.ts` re-generates every shown class and asserts it still emits exactly the CSS the gallery displays.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
 - `bun run docs:start` (`:3000`) — `rules/<category>` shows one page per property, each with its demo (if any) above its token reference, no console errors.

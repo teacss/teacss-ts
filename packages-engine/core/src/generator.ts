@@ -82,6 +82,10 @@ function copyCountableSet<T>(input: CountableSet<T>): CountableSet<T> {
   return copied;
 }
 
+function sameStringifiedUtilBodies<Theme extends object>(left: readonly StringifiedUtil<Theme>[], right: readonly StringifiedUtil<Theme>[]) {
+  return left.length === right.length && left.every((item, index) => item[2] === right[index][2]);
+}
+
 /**
  * Order two parent (at-rule) selectors for the emitted sheet: an explicit
  * `parentOrders` delta wins; otherwise width media queries cascade numerically
@@ -237,6 +241,22 @@ class TeacssGeneratorInternal<Theme extends object = object> {
 
     // set null cache for unmatched result
     this.cache.set(cacheKey, null);
+  }
+
+  /**
+   * Returns cached token names that currently emit the same declaration bodies as
+   * `raw`. Tooling uses this after generation has populated the parse cache, so
+   * references can include aliases without reading the cache's tuple shape.
+   */
+  getCachedEquivalentTokens(raw: string): string[] {
+    const target = this.cache.get(raw);
+    if (!target) return [raw];
+
+    const names = new Set<string>([raw]);
+    for (const [name, utils] of this.cache.entries()) {
+      if (utils && sameStringifiedUtilBodies(utils, target)) names.add(name);
+    }
+    return [...names];
   }
 
   generate(input: string | Set<string> | CountableSet<string> | string[], options?: GenerateOptions<false>): Promise<GenerateResult<Set<string>>>;

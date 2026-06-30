@@ -53,7 +53,7 @@ const isBare = (cls: string) => !cls.includes(":");
 
 function Chip({ row, anchor }: { row: VocabRow; anchor: string }) {
   return (
-    <div className="vt-chip" style={anchorName(anchor)}>
+    <div className="vt-chip" style={anchorName(anchor)} data-token={row.class}>
       <code>{row.class}</code>
       <div className="vt-pop" style={positionAnchor(anchor)}>
         <code>{formatCss(row.class, row.css)}</code>
