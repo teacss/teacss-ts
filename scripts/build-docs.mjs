@@ -19,6 +19,7 @@
 
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync, rmSync } from "node:fs";
+import { createChunkMatcher } from "./chunk-matcher.mjs";
 
 // A complete build needs BOTH the manager (index.html) and the preview
 // (iframe.html) — iframe.html is written last, so requiring it guarantees we
@@ -43,7 +44,6 @@ if (spawnSync("bun", ["run", "gen:syntax"], { stdio: "inherit" }).status !== 0) 
 // Bun resolves workspace packages natively from the workspace, no symlinks needed.
 rmSync("storybook-static", { recursive: true, force: true });
 const child = spawn("bunx", ["--bun", "storybook", "build", "--disable-telemetry"], {
-  shell: true,
   detached: true, // own process group, so we can kill the whole tree (incl. esbuild services)
   env: { ...process.env, STORYBOOK_DISABLE_TELEMETRY: "1", NODE_NO_WARNINGS: "1" },
 });
@@ -63,9 +63,11 @@ function finish(code) {
 // Tee output, and once Storybook reports success the files are all flushed —
 // give a brief grace, then exit past the lingering esbuild handle.
 function watch(stream, sink) {
+  const hasDoneLine = createChunkMatcher(DONE);
+
   stream.on("data", (buf) => {
     sink.write(buf);
-    if (buf.toString().includes(DONE)) setTimeout(() => finish(complete() ? 0 : 1), 1000);
+    if (hasDoneLine(buf)) setTimeout(() => finish(complete() ? 0 : 1), 1000);
   });
 }
 watch(child.stdout, process.stdout);
