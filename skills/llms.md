@@ -63,6 +63,7 @@ Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior
 Use the repository commands when relevant:
 
 ```bash
+bun run verify
 bun test
 bun run test:rules
 bun run build

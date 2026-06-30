@@ -18,6 +18,7 @@
   "scripts": {
     "bench": "bun run build && cd bench && bun install && bun run bench.mjs",
     "build": "node scripts/build.mjs",
+    "check:examples": "node scripts/check-examples.mjs",
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check",
     "check:packaging": "node scripts/check-packaging.mjs",
     "docs:build": "node scripts/build-docs.mjs",
@@ -25,12 +26,13 @@
     "gen:syntax": "bun run scripts/gen-syntax.mjs",
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "lint": "bunx biome check --write . && bun run sort:packages",
-    "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"bench/package.json\"",
+    "lint:check": "bunx biome check . && sort-package-json --check \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
     "release": "NX_DAEMON=false bunx nx release -y",
-    "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"bench/package.json\"",
+    "sort:packages": "sort-package-json \"package.json\" \"packages-*/*/package.json\" \"examples/*/package.json\" \"bench/package.json\"",
     "test": "node scripts/check-tests.mjs && bun run check:generated && bun run scripts/check-demo-classes.mjs && bun test",
     "test:rules": "bun test packages-presets/preset-standard",
-    "typecheck": "bunx tsc -p tsconfig.json --noEmit"
+    "typecheck": "bunx tsc -p tsconfig.json --noEmit",
+    "verify": "bun run lint:check && bun run typecheck && bun run build && bun run check:packaging && bun run check:examples && bun run test && bun run test:rules"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.16",

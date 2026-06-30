@@ -32,7 +32,7 @@
     "projectsRelationship": "fixed",
     "version": {
       "conventionalCommits": false,
-      "preVersionCommand": "bun run test && bun run build"
+      "preVersionCommand": "bun run verify"
     },
     "changelog": {
       "workspaceChangelog": false,

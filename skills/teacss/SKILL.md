@@ -52,6 +52,7 @@ Use this skill when modifying TeaCSS repository documentation, syntax behavior, 
 Use these commands when relevant:
 
 ```bash
+bun run verify
 bun test
 bun run test:rules
 bun run build

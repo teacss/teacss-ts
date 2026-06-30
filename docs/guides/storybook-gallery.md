@@ -33,7 +33,7 @@ stories/
    ],
    ```
 
-3. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged.
+3. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `bases/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; `bun run docs:build` refreshes both generated files.
 
 4. **Story file** `stories/<category>/<category>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Pass the property's demo component as `propRender`'s third arg (omit it for reference-only properties):
    ```tsx
@@ -48,12 +48,13 @@ stories/
 ## Rules
 
 - TeaCSS colon syntax (`p:4`, `bg-color:red-500`, `flex`) — never dash-style.
-- Adding or removing a rule means updating its `categories.ts` mapping and re-running `gen:vocab` (also runs inside `docs:build`).
+- Adding or removing a rule means updating its `categories.ts` mapping and re-running `gen:vocab` (also runs inside `docs:build`). Updating syntax highlighting examples means re-running `gen:syntax`.
 - These are TeaCSS utilities — no source attribution. Canonical list: [`../knowledge/vocabulary.md`](../knowledge/vocabulary.md).
 
 ## Verify
 
 - `bun run gen:vocab` — deterministic, every property page non-empty.
+- `bun run gen:syntax` — deterministic syntax-highlighting segments for `bases/syntax`.
 - `bun run check:generated` — verifies committed generated Storybook data is fresh.
 - `bun test stories/_vocab` — `vocab.test.ts` checks no page is empty and each category's story exports match its property keys; `gallery-parity.test.ts` re-generates every shown class and asserts it still emits exactly the CSS the gallery displays.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
