@@ -151,9 +151,21 @@ export function BgFromDemo() {
         </div>
       </DemoSection>
 
+      <DemoSection label="bg-from:$brand|#7c3aed  …" note="A CSS variable can provide the color; the `|` fallback keeps the gradient visible when `--brand` is not set.">
+        <div className="bg-linear-to:right bg-from:$brand|#7c3aed bg-to:pink-500" style={swatch}>
+          var fallback
+        </div>
+      </DemoSection>
+
       <DemoSection label="bg-from-position:25%  …" note="Pushing the start stop in to 25% holds solid violet across the first quarter, then blends.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-from-position:25% bg-to:pink-500" style={swatch}>
           from @ 25%
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-from-position:[10px]  …" note="Bracket values pass through exact CSS, useful when the stop needs a length instead of a percentage.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-from-position:[10px] bg-to:pink-500" style={swatch}>
+          from @ 10px
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -169,6 +181,18 @@ export function BgViaDemo() {
         </div>
       </DemoSection>
 
+      <DemoSection label="bg-via:$accent|#22d3ee  …" note="CSS variable fallback works for the middle stop too, keeping theme-driven gradients predictable.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-via:$accent|#22d3ee bg-to:pink-500" style={swatch}>
+          via var fallback
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-via:[color-mix(in_oklab,#22d3ee_70%,white)]  …" note="Bracket syntax allows a complete CSS color function; underscores become spaces inside the emitted value.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-via:[color-mix(in_oklab,#22d3ee_70%,white)] bg-to:pink-500" style={swatch}>
+          mixed via stop
+        </div>
+      </DemoSection>
+
       <DemoSection label="bg-via-position:25%  …" note="Pulls the via stop in to 25%, so the cyan band sits near the start.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-via-position:25% bg-to:pink-500" style={swatch}>
           via @ 25%
@@ -178,6 +202,12 @@ export function BgViaDemo() {
       <DemoSection label="bg-via-position:75%  …" note="Pushes the via stop out to 75%, so the cyan band sits near the end.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-via-position:75% bg-to:pink-500" style={swatch}>
           via @ 75%
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-via-position:$stop|50%  …" note="A variable fallback lets a theme or component move the middle stop while keeping a clear default.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-via-position:$stop|50% bg-to:pink-500" style={swatch}>
+          via var position
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -199,6 +229,18 @@ export function BgToDemo() {
         </div>
       </DemoSection>
 
+      <DemoSection label="bg-to:[rebeccapurple]  …" note="Bracket syntax accepts a named CSS color that is not part of the TeaCSS palette.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-to:[rebeccapurple]" style={swatch}>
+          arbitrary color
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-to:$surface|transparent  …" note="When the variable is missing, the fallback color still makes the final stop explicit.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-to:$surface|transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+          variable end stop
+        </div>
+      </DemoSection>
+
       <DemoSection label="bg-to-position:50%  …" note="Pulling the end stop in to 50% reaches solid pink by the middle, then holds it.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500 bg-to-position:50%" style={swatch}>
           to @ 50%
@@ -208,6 +250,12 @@ export function BgToDemo() {
       <DemoSection label="bg-to-position:100%  …" note="The end stop reaches the far edge — a full-width blend.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500 bg-to-position:100%" style={swatch}>
           to @ 100%
+        </div>
+      </DemoSection>
+
+      <DemoSection label="bg-to-position:[calc(100%-1rem)]  …" note="Arbitrary calc values work for precise offsets; TeaCSS restores the spacing in the emitted CSS.">
+        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500 bg-to-position:[calc(100%-1rem)]" style={swatch}>
+          to @ calc()
         </div>
       </DemoSection>
     </DemoCanvas>
