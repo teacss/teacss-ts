@@ -390,7 +390,7 @@ import { cn } from "@teacss/preset-standard/merge";   // 预绑定标准词表,�
 
 - **重叠默认非对称精确**:`p:4 px:8` → 两者都留(上下 4、左右 8),`px:8 p:4` → `p:4`(后写的 `p` 盖住 `px`)。
 - **条件/`!important` 参与裁决**:不同 `@` 条件并存;`!important` 压过非 important。
-- **保留输入序**,不做层叠重排(那是 [`teacss sort`](../../packages-integrations/cli) 的事);两者互不依赖。
+- **保留输入序**,不做层叠重排(排序交给编辑器工具,不作为 CLI 行为);两者互不依赖。
 - **机制在 core**(`createMerger`),**词汇在 preset**:自定义 preset 可传自己的 conflicts,标准 preset 内部小表驱动 `generator.merge` 和预绑定 `cn`。运行期 `cn` 只拉解析 + 合并(纯函数)+ 小表,**打包零引擎**。
 - 插件可改写 token 流、冲突分组、或成对裁决(`tokens`/`group`/`resolve`)。
 

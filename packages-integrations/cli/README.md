@@ -2,8 +2,7 @@
 
 **Command-line tools for TeaCSS.**
 
-The CLI scans source files, generates CSS, watches for changes, and can sort
-class strings into stylesheet order.
+The CLI scans source files, generates CSS, and watches for changes.
 
 ## Usage
 
@@ -14,7 +13,6 @@ bun add -d @teacss/cli
 ```sh
 teacss "src/**/*.{ts,tsx,html}" -o tea.css
 teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
-teacss sort "src/**/*.{ts,tsx,html}" --write
 ```
 
 Configuration is resolved from `index.css` or `src/index.css`:
@@ -27,4 +25,4 @@ Configuration is resolved from `index.css` or `src/index.css`:
 
 ## Status
 
-Pre-1.0. Run `teacss --help` for the full option list.
+Pre-1.0. Run `teacss --help` for the full option list. Class sorting is intentionally editor-owned, not a CLI command.
