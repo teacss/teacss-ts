@@ -18,8 +18,11 @@ function demoFiles(dir, out = []) {
 const tokens = new Map(); // token -> first file
 for (const f of demoFiles("stories")) {
   const src = readFileSync(f, "utf8");
-  for (const m of src.matchAll(/className="([^"]+)"/g)) {
-    for (const t of m[1].trim().split(/\s+/)) if (t && !tokens.has(t)) tokens.set(t, f);
+  const matches = [...src.matchAll(/className="([^"]+)"/g), ...src.matchAll(/(?:className|sampleClassName):\s*"([^"]+)"/g)];
+  for (const m of matches) {
+    for (const t of m[1].trim().split(/\s+/)) {
+      if (t && !tokens.has(t)) tokens.set(t, f);
+    }
   }
 }
 

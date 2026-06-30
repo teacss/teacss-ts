@@ -62,10 +62,10 @@ export function PositionDemo() {
     <DemoCanvas title="position" intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling.">
       <DemoSection label="relative + absolute (corner pinning)" note="An absolutely positioned child pinned to a corner of its relative ancestor, layered with z-index.">
         <div className="relative" style={{ ...frame, height: 64 }}>
-          <span className="absolute top:2 right:2 z:10" style={box}>
+          <span className="absolute top:2x right:2x z:10" style={box}>
             top-right
           </span>
-          <span className="absolute bottom:2 left:2 z:10" style={box}>
+          <span className="absolute bottom:2x left:2x z:10" style={box}>
             bottom-left
           </span>
         </div>

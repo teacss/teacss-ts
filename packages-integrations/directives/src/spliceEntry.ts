@@ -61,7 +61,12 @@ export function spliceEntry(entryCss: string, layers: string): string {
   collect(/@import\b[^;]*;/g, "", true);
   collect(/@(?:preset|source)\b[^;]*;/g, "");
   collect(/@custom(?![\w-])[^{]*\{[^}]*\}/g, "");
-  collect(/@teacss\b\s*;?/g, layers);
+  for (const m of search.matchAll(/(^|[\s;}])@teacss\b\s*;?/g)) {
+    const prefix = m[1] ?? "";
+    const start = (m.index ?? 0) + prefix.length;
+    const end = (m.index ?? 0) + m[0].length;
+    edits.push({ start, end, replacement: layers });
+  }
 
   edits.sort((a, b) => a.start - b.start);
 

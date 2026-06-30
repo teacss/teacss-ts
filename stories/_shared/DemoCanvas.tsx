@@ -1,4 +1,5 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, createContext, type ReactNode, useContext } from "react";
+import { mdnPropertyReferenceForTitle } from "./mdn";
 
 // Inline-style scaffolding shared by every rules gallery demo. Restrained and
 // theme-aware (neutral surfaces and hairlines derive from `currentColor` so they
@@ -21,6 +22,8 @@ const introStyle: CSSProperties = { margin: 0, fontSize: 13.5, lineHeight: 1.6, 
 const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
 const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px" };
 const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
+const referenceLinkStyle: CSSProperties = { color: accent };
+const RuleReferenceContext = createContext<ReactNode>(null);
 
 // Hairline divider between examples so each reads as a distinct block (the first
 // keeps no rule). `dc-*` names have no colon → ignored by the TeaCSS scanner.
@@ -29,19 +32,40 @@ const sectionsCss = `.dc-sections { display: grid; }
 .dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }`;
 
 export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
+  const mdnReference = mdnPropertyReferenceForTitle(title);
+  const ruleReference = useContext(RuleReferenceContext);
   return (
     <section style={canvasStyle}>
       <style>{sectionsCss}</style>
       <header style={headerStyle}>
         <h2 style={titleStyle}>{title}</h2>
-        {intro ? <p style={introStyle}>{intro}</p> : null}
+        {intro ? (
+          <p style={introStyle}>
+            {intro}
+            {mdnReference ? (
+              <>
+                {" "}
+                <a href={mdnReference.url} target="_blank" rel="noreferrer" style={referenceLinkStyle}>
+                  MDN: {mdnReference.property}
+                </a>
+              </>
+            ) : null}
+          </p>
+        ) : null}
       </header>
-      <div className="dc-sections">{children}</div>
+      <div className="dc-sections">
+        {ruleReference}
+        {children}
+      </div>
     </section>
   );
 }
 
-// `label` is the literal class string being demonstrated (e.g. "p:4"), rendered
+export function RuleReferenceProvider({ reference, children }: { reference: ReactNode; children: ReactNode }) {
+  return <RuleReferenceContext.Provider value={reference}>{children}</RuleReferenceContext.Provider>;
+}
+
+// `label` is the literal class string being demonstrated (e.g. "p:4x"), rendered
 // as a code chip; the same string is applied as a className on `children`.
 export function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
   return (

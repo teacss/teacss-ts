@@ -12,6 +12,12 @@ export type RuleTokenGroup = {
   rows: readonly RuleTokenRow[];
 };
 
+export type RuleGuidanceRow = {
+  className: string;
+  guidance: ReactNode;
+  css?: string;
+};
+
 export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 export const ruleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 export const ruleStack: CSSProperties = { display: "grid", gap: 14 };
@@ -21,6 +27,12 @@ const surface: CSSProperties = { ...ruleFrame, padding: 14, overflow: "auto" };
 const classGroup: CSSProperties = { display: "grid", gap: 6 };
 const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: ruleMono, fontSize: 12, fontWeight: 600 };
 const classList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, fontFamily: ruleMono, fontSize: 12.5 };
+const guidanceTableWrap: CSSProperties = { overflowX: "auto" };
+const guidanceTable: CSSProperties = { width: "100%", borderCollapse: "collapse", tableLayout: "fixed", minWidth: 620, fontSize: 12.5, lineHeight: 1.5 };
+const guidanceClassColumn: CSSProperties = { width: 220 };
+const guidanceHeadCell: CSSProperties = { padding: "8px 10px", textAlign: "left", color: "color-mix(in oklab, currentColor 58%, transparent)", borderBottom: "1px solid color-mix(in oklab, currentColor 12%, transparent)", fontWeight: 600 };
+const guidanceCell: CSSProperties = { padding: "8px 10px", borderBottom: "1px solid color-mix(in oklab, currentColor 8%, transparent)", verticalAlign: "top" };
+const guidanceClassCell: CSSProperties = { ...guidanceCell, width: 220, fontFamily: ruleMono, color: "#7c3aed", whiteSpace: "nowrap" };
 
 const tokenCss = `
 .rg-token { position: relative; display: inline-flex; max-width: 100%; padding: 2px 5px; margin: -2px -5px; border: 0; appearance: none; font: inherit; color: #7c3aed; background: transparent; cursor: default; outline: none; text-align: left; transition: color .1s ease, background .1s ease, box-shadow .1s ease; }
@@ -63,7 +75,7 @@ export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly Rul
     <>
       <style>{tokenCss}</style>
       {groups.map((group, groupIndex) => (
-        <div key={group.title} style={classGroup}>
+        <div key={`${group.title}-${groupIndex}`} style={classGroup}>
           <p style={classGroupTitle}>{group.title}</p>
           <div style={classList}>
             {group.rows.map((row, rowIndex) => (
@@ -73,5 +85,33 @@ export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly Rul
         </div>
       ))}
     </>
+  );
+}
+
+export function RuleGuidanceTable({ rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance" }: { rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string }) {
+  return (
+    <div style={guidanceTableWrap}>
+      <style>{tokenCss}</style>
+      <table style={guidanceTable}>
+        <colgroup>
+          <col style={guidanceClassColumn} />
+          <col />
+        </colgroup>
+        <thead>
+          <tr>
+            <th style={guidanceHeadCell}>Class</th>
+            <th style={guidanceHeadCell}>{guidanceHeader}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row, rowIndex) => (
+            <tr key={row.className}>
+              <td style={guidanceClassCell}>{row.css ? <RuleToken row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${rowIndex}`} /> : <code>{row.className}</code>}</td>
+              <td style={guidanceCell}>{row.guidance}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

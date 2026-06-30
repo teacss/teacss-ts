@@ -2,4 +2,9 @@
 @preset "@teacss/preset-standard";
 @source "./stories/**/*.{js,ts,jsx,tsx}";
 @source "!./stories/**/*.stories.tsx";
+@source "!./stories/**/*.test.{ts,tsx}";
+@source "!./stories/_vocab/categories.ts";
+@source "!./stories/colors/ColorsPalette.tsx";
+@source "!./stories/conditions/ConditionsReference.tsx";
+@source "!./stories/syntax/syntax.examples.ts";
 @teacss;

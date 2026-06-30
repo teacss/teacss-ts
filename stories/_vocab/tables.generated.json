@@ -68202,12 +68202,8 @@
         "css": "scroll-timeline:--reveal;"
       },
       {
-        "class": "scroll-timeline:[--reveal_block]",
-        "css": "scroll-timeline:var(--reveal block);"
-      },
-      {
-        "class": "scroll-timeline:[--reveal_inline]",
-        "css": "scroll-timeline:var(--reveal inline);"
+        "class": "scroll-timeline:--page",
+        "css": "scroll-timeline:--page;"
       }
     ],
     "view-timeline-name": [
@@ -68234,12 +68230,8 @@
         "css": "view-timeline:--reveal;"
       },
       {
-        "class": "view-timeline:[--reveal_block]",
-        "css": "view-timeline:var(--reveal block);"
-      },
-      {
-        "class": "view-timeline:[--reveal_inline]",
-        "css": "view-timeline:var(--reveal inline);"
+        "class": "view-timeline:--page",
+        "css": "view-timeline:--page;"
       }
     ],
     "view-timeline-inset": [

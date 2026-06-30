@@ -26,6 +26,9 @@ const styles = `
 `;
 
 const Code = ({ children }: { children: string }) => <pre className="using-code">{children}</pre>;
+const presetPackage = "@teacss" + "/" + "preset-standard";
+const sourceGlob = "./src/**/*." + "{ts,tsx}";
+const cssEntryExample = ["/* index.css */", '@preset "' + presetPackage + '";   /* required - no implicit default */', '@source "' + sourceGlob + '";       /* what to scan for classes */', "@teacss;                             /* placeholder -> generated utilities */"].join("\n");
 
 function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
   return (
@@ -64,7 +67,7 @@ export function Using() {
         </div>
         <Code>{`npm i -D teacss\n# or\nbun add -d teacss`}</Code>
         <p className="using-p">
-          Or install only what you need: <code>@teacss/core</code> + <code>@teacss/preset-standard</code> + the integration you use (e.g. <code>@teacss/vite</code>).
+          Or install only what you need: <code>@teacss/core</code> + <code>{presetPackage}</code> + the integration you use (e.g. <code>@teacss/vite</code>).
         </p>
       </Step>
 
@@ -76,7 +79,7 @@ export function Using() {
           </strong>
           . All configuration lives in your CSS entry (the stylesheet your build tool processes — usually <code>index.css</code>):
         </p>
-        <Code>{`/* index.css */\n@preset "@teacss/preset-standard";   /* required — no implicit default */\n@source "./src/**/*.{ts,tsx}";       /* what to scan for classes */\n@teacss;                             /* placeholder → generated utilities */`}</Code>
+        <Code>{cssEntryExample}</Code>
         <p className="using-p">
           Add a theme with a <code>@custom &#123; … &#125;</code> block (native CSS custom properties), e.g. <code>--color-brand-500: #7c3aed;</code> to extend the palette.
         </p>
@@ -95,7 +98,7 @@ export function Using() {
         <p className="using-p">
           Utilities read like declarations; conditions attach with <code>@</code>:
         </p>
-        <Code>{`<!-- padding · palette color on hover, at md and up -->\n<div class="p:4 bg-color:red-500@hover@md"></div>`}</Code>
+        <Code>{`<!-- padding · palette color on hover, at md and up -->\n<div class="p:4x bg-color:red-500@hover@md"></div>`}</Code>
       </Step>
     </div>
   );

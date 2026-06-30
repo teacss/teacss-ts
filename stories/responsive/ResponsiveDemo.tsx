@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DEFAULT_BREAKPOINTS } from "../../packages-presets/preset-standard/src/conditions/breakpoint";
 
 // How to do responsive design in TeaCSS (mirrors tailwindcss.com/docs/responsive-design,
 // TeaCSS syntax). The demos use real TeaCSS classes — the PostCSS plugin scans this
@@ -12,6 +11,13 @@ const muted = "color-mix(in oklab, currentColor 56%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 12%, transparent)";
 const chipBg = "color-mix(in oklab, currentColor 7%, transparent)";
 const accent = "#7c3aed";
+const STORY_BREAKPOINTS = {
+  xs: "520px",
+  sm: "768px",
+  md: "1024px",
+  lg: "1280px",
+  xl: "1640px",
+} as const;
 
 function Chip({ children }: { children: ReactNode }) {
   return <code style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "2px 7px", whiteSpace: "nowrap" }}>{children}</code>;
@@ -55,7 +61,7 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="Breakpoints" intro="Each breakpoint is a min-width media query. Bare @sm targets the viewport; component-level sizing uses @container-* (last section).">
         <div style={{ display: "grid", gridTemplateColumns: "auto auto 1fr", gap: "4px 16px", fontFamily: mono, fontSize: 12.5, alignItems: "baseline" }}>
-          {Object.entries(DEFAULT_BREAKPOINTS).map(([k, v]) => (
+          {Object.entries(STORY_BREAKPOINTS).map(([k, v]) => (
             <div key={k} style={{ display: "contents" }}>
               <span style={{ color: accent }}>@{k}</span>
               <span style={{ color: muted }}>{v}</span>
@@ -110,7 +116,7 @@ export function ResponsiveDemo(): ReactNode {
             <div className="square:24 square:full@md" style={{ background: accent, flexShrink: 0, minHeight: 96, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
               media
             </div>
-            <div className="p:5" style={{ display: "grid", gap: 4, alignContent: "center" }}>
+            <div className="p:5x" style={{ display: "grid", gap: 4, alignContent: "center" }}>
               <strong>Responsive card</strong>
               <span style={{ fontSize: 12.5, color: muted }}>Column on mobile → row at @md, with the media block fixed-width.</span>
             </div>

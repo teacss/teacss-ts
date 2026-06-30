@@ -41,8 +41,8 @@ export function ScrollSnapAlignDemo() {
 export function ScrollPaddingDemo() {
   return (
     <DemoCanvas title="scroll-padding" intro="Insets the snap viewport so snapped items stop short of the container edge.">
-      <DemoSection label="scroll-p:8 (scroll-padding on the container)" note="Reserves padding inside the snap viewport so snapped cards stop short of the edge.">
-        <div className="snap-type:x-mandatory scroll-p:8" style={scroller}>
+      <DemoSection label="scroll-p:8x (scroll-padding on the container)" note="Reserves padding inside the snap viewport so snapped cards stop short of the edge.">
+        <div className="snap-type:x-mandatory scroll-p:8x" style={scroller}>
           {["1", "2", "3", "4", "5"].map((t) => (
             <div key={t} className="snap-align:start" style={card}>
               {t}
@@ -57,10 +57,10 @@ export function ScrollPaddingDemo() {
 export function ScrollMarginDemo() {
   return (
     <DemoCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start.">
-      <DemoSection label="scroll-ml:8 (scroll-margin on a snap child)" note="Adds margin to a child's snap area so it snaps with an offset from the container start.">
+      <DemoSection label="scroll-ml:8x (scroll-margin on a snap child)" note="Adds margin to a child's snap area so it snaps with an offset from the container start.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["w", "x", "y", "z"].map((t, i) => (
-            <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8" : "snap-align:start"} style={card}>
+            <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8x" : "snap-align:start"} style={card}>
               {t}
             </div>
           ))}
@@ -228,8 +228,8 @@ export function ScrollTimelineNameDemo() {
 export function ScrollTimelineDemo() {
   return (
     <DemoCanvas title="scroll-timeline" intro="Shorthand that names a scroll-timeline and sets its axis at once.">
-      <DemoSection label="scroll-timeline:[--reveal_inline]" note="Shorthand: names the --reveal timeline and sets its inline axis together. No static visual change.">
-        <div className="scroll-timeline:[--reveal_inline]" style={{ ...box, height: 60, overflowX: "auto" }}>
+      <DemoSection label="scroll-timeline:--reveal" note="Shorthand: names the --reveal timeline. Pair with scroll-timeline-axis when the axis must be explicit. No static visual change.">
+        <div className="scroll-timeline:--reveal" style={{ ...box, height: 60, overflowX: "auto" }}>
           <div style={{ width: 600 }}>scroll-timeline shorthand</div>
         </div>
       </DemoSection>
@@ -252,8 +252,8 @@ export function ViewTimelineNameDemo() {
 export function ViewTimelineDemo() {
   return (
     <DemoCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once.">
-      <DemoSection label="view-timeline:[--reveal_block]" note="Shorthand: names the --reveal view-timeline and sets its block axis together. No static visual change.">
-        <div className="view-timeline:[--reveal_block]" style={box}>
+      <DemoSection label="view-timeline:--reveal" note="Shorthand: names the --reveal view-timeline. Pair with view-timeline-axis when the axis must be explicit. No static visual change.">
+        <div className="view-timeline:--reveal" style={box}>
           view-timeline shorthand
         </div>
       </DemoSection>

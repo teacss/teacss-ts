@@ -101,9 +101,9 @@ export function TextColorDemo() {
           red text
         </p>
       </DemoSection>
-      <DemoSection label="text-color:emerald-06" note="Any palette token works as a text color.">
-        <p className="text-color:emerald-06" style={frame}>
-          emerald text
+      <DemoSection label="text-color:green-600" note="Any palette token works as a text color.">
+        <p className="text-color:green-600" style={frame}>
+          green text
         </p>
       </DemoSection>
       <DemoSection label="text-color:current" note="Inherits the surrounding currentColor.">

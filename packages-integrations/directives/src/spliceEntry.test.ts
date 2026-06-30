@@ -11,8 +11,14 @@ describe("spliceEntry", () => {
     expect(out).not.toContain("@preset");
     expect(out).not.toContain("@source");
     expect(out).not.toContain("@custom");
+    expect(out).not.toContain("/preset-standard");
     expect(out).toContain("@recipe");
-    expect(out).toContain("LAYERS");
+    expect(out.match(/LAYERS/g)?.length).toBe(1);
+  });
+
+  test("@teacss inside a quoted @preset package name is not replaced", () => {
+    const out = spliceEntry(`@preset "@teacss/preset-standard";\n@teacss;`, `LAYERS`);
+    expect(out).toBe(`\nLAYERS`);
   });
 
   test("native @import is hoisted to the top", () => {
