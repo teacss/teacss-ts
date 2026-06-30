@@ -1,10 +1,10 @@
-// Verifies every className token used in a stories/**/*Demo.tsx actually emits CSS
-// through presetStandard — so demos never show a typo'd / invented class that
-// silently renders unstyled. Exit 1 listing any token that generates nothing.
 import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { createGenerator } from "@teacss/core";
-import { presetStandard } from "../packages-presets/preset-standard/src/index";
+import { parseEntry, resolvePresets } from "@teacss/config";
+import { glob } from "tinyglobby";
+import { renderToStaticMarkup } from "react-dom/server";
 
 function demoFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -15,27 +15,126 @@ function demoFiles(dir, out = []) {
   return out;
 }
 
-const tokens = new Map(); // token -> first file
+function decodeHtmlAttr(value) {
+  return value
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number.parseInt(dec, 10)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+function addToken(tokens, token, location) {
+  if (token && !tokens.has(token)) tokens.set(token, location);
+}
+
+function renderedAttrValues(html, attr) {
+  return [...html.matchAll(new RegExp(`${attr}="([^"]+)"`, "g"))].map((m) => decodeHtmlAttr(m[1]).trim());
+}
+
+async function createStorybookGenerator() {
+  const cwd = process.cwd();
+  const entryPath = resolve(cwd, "index.css");
+  const entryCss = readFileSync(entryPath, "utf8");
+  const entry = parseEntry(entryCss);
+  const base = dirname(entryPath);
+  const presets = await resolvePresets(entry.presets, base);
+  const generator = await createGenerator({ presets });
+  const includes = entry.sources.filter((source) => !source.exclude).map((source) => source.glob);
+  const excludes = entry.sources.filter((source) => source.exclude).map((source) => source.glob);
+  const files = await glob(includes, { cwd: base, absolute: true, ignore: excludes });
+  const source = files.map((file) => readFileSync(file, "utf8")).join("\n");
+  const result = await generator.generate(source);
+  return { generator, scanned: result.matched };
+}
+
+async function emitsCss(generator, cache, token) {
+  if (!cache.has(token)) {
+    const { css } = await generator.generate([token], { minify: true, preflights: false });
+    cache.set(token, css.trim().length > 0);
+  }
+  return cache.get(token);
+}
+
+function printFailures(title, failures) {
+  if (!failures.length) return;
+  console.error(`✖ ${failures.length} ${title}:`);
+  for (const failure of failures) console.error(`  - ${failure}`);
+}
+
+const nonTokenAriaLabels = new Set(["Description", "Design guidance"]);
+
+// 1. Verify explicitly authored demo className/sampleClassName tokens.
+const sourceTokens = new Map(); // token -> first file
 for (const f of demoFiles("stories")) {
   const src = readFileSync(f, "utf8");
   const matches = [...src.matchAll(/className="([^"]+)"/g), ...src.matchAll(/(?:className|sampleClassName):\s*"([^"]+)"/g)];
   for (const m of matches) {
     for (const t of m[1].trim().split(/\s+/)) {
-      if (t && !tokens.has(t)) tokens.set(t, f);
+      addToken(sourceTokens, t, f);
     }
   }
 }
 
-const g = await createGenerator({ presets: [presetStandard()] });
-const bad = [];
-for (const [t, file] of tokens) {
-  const { css } = await g.generate([t], { minify: true });
-  if (!css.trim()) bad.push(`${t}   (${file})`);
+const { generator, scanned } = await createStorybookGenerator();
+const cssCache = new Map();
+const invalidSourceTokens = [];
+for (const [token, file] of sourceTokens) {
+  if (!(await emitsCss(generator, cssCache, token))) invalidSourceTokens.push(`${token}   (${file})`);
 }
 
-if (bad.length) {
-  console.error(`✖ ${bad.length} demo className token(s) emit no CSS:`);
-  for (const b of bad) console.error(`  - ${b}`);
+// 2. Render every Storybook story so dynamic className values are checked too.
+const renderedClassTokens = new Map(); // class token -> first story
+const renderedLabels = new Map(); // RuleToken aria-label -> first story
+const storyFiles = await glob("stories/**/*.stories.tsx", { cwd: process.cwd(), absolute: true });
+for (const file of storyFiles) {
+  const mod = await import(pathToFileURL(file).href);
+  for (const [exportName, story] of Object.entries(mod)) {
+    if (exportName === "default" || typeof story?.render !== "function") continue;
+    const location = `${relative(process.cwd(), file)}#${exportName}`;
+    let html = "";
+    try {
+      html = renderToStaticMarkup(story.render(story.args ?? {}, { args: story.args ?? {}, globals: {}, loaded: {}, parameters: {} }));
+    } catch (error) {
+      console.error(`✖ failed to render ${location}: ${error?.message ?? error}`);
+      process.exit(1);
+    }
+    for (const value of renderedAttrValues(html, "class")) {
+      for (const token of value.split(/\s+/)) addToken(renderedClassTokens, token, location);
+    }
+    for (const label of renderedAttrValues(html, "aria-label")) {
+      if (nonTokenAriaLabels.has(label)) continue;
+      if (label && !/\s/.test(label)) addToken(renderedLabels, label, location);
+    }
+  }
+}
+
+const invalidRenderedLabels = [];
+for (const [token, location] of renderedLabels) {
+  if (!(await emitsCss(generator, cssCache, token))) invalidRenderedLabels.push(`${token}   (${location})`);
+}
+
+const invalidRenderedClassTokens = [];
+const missingScannedClassTokens = [];
+for (const [token, location] of renderedClassTokens) {
+  const valid = await emitsCss(generator, cssCache, token);
+  if (!valid) {
+    if (token.includes(":") || token.startsWith("$")) invalidRenderedClassTokens.push(`${token}   (${location})`);
+    continue;
+  }
+  if (!scanned.has(token)) missingScannedClassTokens.push(`${token}   (${location})`);
+}
+
+printFailures("demo source className token(s) emit no CSS", invalidSourceTokens);
+printFailures("rendered demo reference label(s) emit no CSS", invalidRenderedLabels);
+printFailures("rendered demo className token(s) emit no CSS", invalidRenderedClassTokens);
+printFailures("rendered demo className token(s) are absent from the Storybook @source scan", missingScannedClassTokens);
+
+if (invalidSourceTokens.length || invalidRenderedLabels.length || invalidRenderedClassTokens.length || missingScannedClassTokens.length) {
   process.exit(1);
 }
-console.log(`✓ all ${tokens.size} demo className tokens emit CSS`);
+console.log(`✓ all ${sourceTokens.size} authored demo className tokens emit CSS`);
+console.log(`✓ all ${renderedLabels.size} rendered demo reference labels emit CSS`);
+console.log(`✓ all ${renderedClassTokens.size} rendered demo className tokens are valid and source-scanned when needed`);
