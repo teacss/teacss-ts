@@ -4,7 +4,7 @@ const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidt
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
 // Box-alignment demos (justify-* / align-* / place-*): each renders above its
-// property's reference table, illustrating its representative values.
+// property's reference list, illustrating its representative values.
 
 // A run of numbered boxes — the items being aligned.
 function Boxes({ n = 3 }: { n?: number }) {

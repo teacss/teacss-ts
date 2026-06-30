@@ -251,7 +251,7 @@ rules: [
 - 后定义的规则优先级更高;CSS body 相同的 token 自动合并;动态规则组内按字母序排列。**固定枚举 → 属性**的规则用静态 map(O(1)),不写成正则。
 - **别名(`p`/`bg`)、是否启用 scale、调色板映射、断点 token 等都在规则 / preset 里定义**,不属于语法本身。
 
-> **分组**:`rules/*.ts` 源码与 Storybook 画廊都按 **28 个对齐 CSS 规范模块的分组**组织——一组一文件;`gallery-parity` 测试逐 class 校验两侧分组一致。`rules/index.ts` 的聚合顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。画廊侧边栏与各属性页的排序独立维护(由 storySort 与各 `*.stories.tsx` 的 export 顺序控制,同样按 CSS 亲和度成组、非字母序),与聚合顺序未必逐项一致。
+> **分组**:`rules/*.ts` 源码按 **28 个对齐 CSS 规范模块的分组**组织——一组一文件;`gallery-parity` 测试逐 class 校验词汇表与规则输出一致。`rules/index.ts` 的聚合顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。Storybook 画廊的词汇数据仍按这些 category 生成,但侧边栏把 `variable` 放在 `bases/variable`;画廊侧边栏与各属性页的排序独立维护(由 storySort 与各 `*.stories.tsx` 的 export 顺序控制,同样按 CSS 亲和度成组、非字母序),与聚合顺序未必逐项一致。
 
 ## 简写属性策略:走 longhand,不做 CSS 简写
 

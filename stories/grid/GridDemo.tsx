@@ -3,7 +3,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
-// CSS Grid demos: each renders above its property's reference table,
+// CSS Grid demos: each renders above its property's reference list,
 // illustrating its representative values.
 
 // A run of lettered boxes — the items being placed on the grid.

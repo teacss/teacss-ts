@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties } from "react";
 import { RuleReferenceProvider } from "../_shared/DemoCanvas";
-import { RuleExample, type RuleGuidanceRow, RuleGuidanceTable, type RuleTokenGroup, RuleTokenGroups, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleExample, type RuleGuidanceRow, RuleGuidanceList, type RuleTokenGroup, RuleTokenGroups, ruleStack } from "../_shared/RuleTokenGallery";
 import tables from "./tables.generated.json";
 import type { VocabRow } from "./VocabTable";
 
@@ -112,7 +112,7 @@ function RuleCoverage({ category, property, rows, compact }: { category: string;
   if (compact) {
     return (
       <RuleExample label={labelFor(property, groups)} note={`Available ${property} classes. Hover a class to inspect the emitted CSS.`}>
-        <RuleGuidanceTable rows={guidanceRowsFor(rows)} guidanceHeader="Description" anchorPrefix={`${category}-${property}`} />
+        <RuleGuidanceList rows={guidanceRowsFor(rows)} guidanceHeader="Description" anchorPrefix={`${category}-${property}`} />
       </RuleExample>
     );
   }

@@ -1,6 +1,6 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
-// Per-property demos: each renders above its property's reference table — paint and
+// Per-property demos: each renders above its property's reference list — paint and
 // geometry utilities for SVG shapes.
 
 export function FillDemo() {

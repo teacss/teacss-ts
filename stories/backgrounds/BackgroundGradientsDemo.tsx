@@ -2,7 +2,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 
-// Per-property demos: each renders above its property's reference table. The
+// Per-property demos: each renders above its property's reference list. The
 // gradient utilities compose from independent direction, color-stop, and
 // stop-position classes that stack instead of overwriting.
 

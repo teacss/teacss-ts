@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 type A11yRow = {
   className: string;
@@ -16,7 +16,7 @@ function A11yGuidedDemo({ title, intro, label, note, rows, children }: { title: 
     <DemoCanvas title={title} intro={intro}>
       <DemoSection label={label} note={note}>
         <div style={ruleStack}>
-          <RuleGuidanceTable rows={rows} anchorPrefix={`a11y-${title}`} />
+          <RuleGuidanceList rows={rows} anchorPrefix={`a11y-${title}`} />
           <div style={sampleGrid}>{children}</div>
         </div>
       </DemoSection>

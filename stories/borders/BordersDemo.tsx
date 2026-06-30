@@ -18,7 +18,7 @@ function Rows() {
 // A solid gradient source shared by the border-image demos.
 const imgSource = "linear-gradient(45deg,#7c3aed,#ec4899)";
 
-// Per-property demos: each renders above its property's reference table,
+// Per-property demos: each renders above its property's reference list,
 // illustrating its representative values.
 
 export function BorderWidthDemo() {

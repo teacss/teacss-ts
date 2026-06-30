@@ -35,10 +35,9 @@ const preview: Preview = {
         order: [
           "using",
           "bases",
-          ["syntax", "palette", "conditions", "responsive", "preflights"],
+          ["syntax", "variable", "palette", "conditions", "responsive", "preflights"],
           "rules",
           [
-            "variable",
             "spacing",
             "sizing",
             "positioning",

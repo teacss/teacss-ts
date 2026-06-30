@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, ruleFrame, ruleMono, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, ruleFrame, ruleMono, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 type FontDemoRow = {
   className: string;
@@ -29,7 +29,7 @@ function FontGuidedDemo({ title, intro, label, note, rows }: { title: string; in
     <DemoCanvas title={title} intro={intro}>
       <DemoSection label={label} note={note}>
         <div style={ruleStack}>
-          <RuleGuidanceTable rows={rows} anchorPrefix={`fonts-${title}`} />
+          <RuleGuidanceList rows={rows} anchorPrefix={`fonts-${title}`} />
           <div style={exampleGrid}>
             {rows.map((row) => (
               <FontSample key={row.className} row={row} />

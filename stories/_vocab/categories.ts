@@ -1,4 +1,4 @@
-// The single authored input for the generated vocabulary reference tables.
+// The single authored input for the generated vocabulary reference data.
 //
 // For each rule category, list one group per page (`property`), the prefix(es),
 // and the value-set(s). `gen-vocab.mjs` expands these to tokens

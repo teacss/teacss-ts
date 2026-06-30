@@ -3,7 +3,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12 } as const;
 const chip = { padding: "6px 10px", background: "#fff" } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Per-property demos: each renders above its property's reference list.
 
 export function CursorDemo() {
   return (

@@ -4,7 +4,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
 const stage = { display: "grid", placeItems: "center", height: 96, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Per-property demos: each renders above its property's reference list.
 // Transforms are statically visible, so each shows several representative
 // values side by side. Where it clarifies the effect, a dashed "ghost" marks
 // the element's original (untransformed) footprint behind the transformed box.

@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { VariableDemo } from "./VariableDemo";
 
 const meta = {
-  title: "rules/variable",
+  title: "bases/variable",
 } satisfies Meta;
 
 export default meta;

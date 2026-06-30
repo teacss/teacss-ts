@@ -4,7 +4,7 @@ const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outl
 const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
 const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 
-// Per-property demos: each renders above its property's reference table.
+// Per-property demos: each renders above its property's reference list.
 
 export function ScrollSnapTypeDemo() {
   return (

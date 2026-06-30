@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 type RenderingRow = {
   className: string;
@@ -20,7 +20,7 @@ function RenderingGuidedDemo({ title, intro, label, note, rows }: { title: strin
     <DemoCanvas title={title} intro={intro}>
       <DemoSection label={label} note={note}>
         <div style={ruleStack}>
-          <RuleGuidanceTable rows={rows} guidanceHeader="Description" anchorPrefix={`rendering-${title}`} />
+          <RuleGuidanceList rows={rows} guidanceHeader="Description" anchorPrefix={`rendering-${title}`} />
           <div style={sampleGrid}>{rows.map((row) => row.sample)}</div>
         </div>
       </DemoSection>

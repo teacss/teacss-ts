@@ -6,7 +6,7 @@ const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#7c
 // Gradient masks fade an element's own pixels to transparent: each box is a solid
 // fill, and the mask carves away the parts that reach the `…-to:transparent` stop.
 // Stops are `…-from:` / `…-via:` / `…-to:` — only their alpha matters (black = keep,
-// transparent = hide). Each type page renders above its property's reference table.
+// transparent = hide). Each type page renders above its property's reference list.
 
 export function MaskLinearDemo() {
   return (

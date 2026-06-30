@@ -3,7 +3,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, maxWidth: 360 } as const;
 
-// Per-property demos: each renders above its property's reference table,
+// Per-property demos: each renders above its property's reference list,
 // illustrating a few representative values side by side.
 
 const para = "A paragraph of running text long enough to wrap onto several lines so the leading between rows is easy to compare.";

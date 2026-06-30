@@ -8,7 +8,7 @@ const swatch = { width: 160, height: 64, display: "grid", placeItems: "center", 
 // of hues and tones, so these use a multi-stop gradient rather than the flat one.
 const tonal = { ...swatch, background: "linear-gradient(135deg,#1e1b4b 0%,#7c3aed 35%,#ec4899 65%,#fde047 100%)" } as const;
 
-// Per-property demos: each renders above its property's reference table,
+// Per-property demos: each renders above its property's reference list,
 // illustrating representative values as an intensity ramp.
 
 export function BlurDemo() {

@@ -6,7 +6,7 @@ const ringBox = { ...box, margin: 6 } as const;
 // Inset shadows read best on a slightly recessed surface.
 const wellBox = { ...box, background: "#f4f4f5" } as const;
 
-// Per-property demos: each renders above its property's reference table,
+// Per-property demos: each renders above its property's reference list,
 // illustrating representative values along the scale.
 
 export function BoxShadowDemo() {

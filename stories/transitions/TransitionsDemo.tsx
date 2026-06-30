@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const box: CSSProperties = {
   display: "inline-block",
@@ -22,7 +22,7 @@ export function TransitionDemo() {
     <DemoCanvas title="transition" intro="The transition keyword animates property changes with sensible defaults. Scoped forms limit which properties animate. Hover each box.">
       <DemoSection label="transition / transition:colors" note="Use the transition class being described on the element that changes on hover.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="transition"
             rows={[
               {
@@ -55,7 +55,7 @@ export function TransitionPropertyDemo() {
     <DemoCanvas title="transition-property" intro="transition-property lists which CSS properties animate. Hover each box to compare the scoped property lists.">
       <DemoSection label="transition-property:*" note="The animated change must be one of the properties named by transition-property.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="transition-property"
             rows={[
               {
@@ -89,7 +89,7 @@ export function TransitionBehaviorDemo() {
     <DemoCanvas title="transition-behavior" intro="transition-behavior:discrete lets discrete properties participate in a transition instead of flipping instantly. Hover the box.">
       <DemoSection label="transition-behavior:discrete" note="The demo toggles display on hover; allow-discrete keeps the display change tied to the transition timeline.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="transition-behavior"
             rows={[
               {
@@ -118,7 +118,7 @@ export function TransitionTimingFunctionDemo() {
     <DemoCanvas title="transition-timing-function" intro="The timing function sets the easing curve of a transition: the pacing between start and end. Hover each box.">
       <DemoSection label="transition-timing:*" note="Every sample moves the same distance and duration; only the easing curve changes.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="transition-timing"
             rows={[
               { className: "transition-timing:linear", guidance: "Use for constant speed with no acceleration.", css: "transition-timing-function:linear;" },
@@ -148,7 +148,7 @@ export function TransitionDurationDemo() {
     <DemoCanvas title="transition-duration" intro="transition-duration sets how long a property change takes to play out. Hover each box.">
       <DemoSection label="transition-duration:*" note="Every sample changes opacity on hover; the duration controls how quickly the fade completes.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="transition-duration"
             rows={[
               { className: "transition-duration:75", guidance: "Use for near-instant feedback where animation should barely be perceived.", css: "transition-duration:75ms;" },
@@ -178,7 +178,7 @@ export function TransitionDelayDemo() {
     <DemoCanvas title="transition-delay" intro="transition-delay waits before the transition starts. Hover each box.">
       <DemoSection label="transition-delay:*" note="Every sample fades on hover; the delay controls how long it waits before the fade begins.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="transition-delay"
             rows={[
               { className: "transition-delay:75", guidance: "Use for a tiny stagger that still feels immediate.", css: "transition-delay:75ms;" },

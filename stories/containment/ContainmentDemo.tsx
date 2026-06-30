@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const frame: CSSProperties = {
   ...ruleFrame,
@@ -49,7 +49,7 @@ export function ContainerTypeDemo() {
     <DemoCanvas title="container-type" intro="Makes the element a query container so descendants can react to its size.">
       <DemoSection label="container-type:inline-size" note="The child switches from column to row at @container-sm because the parent is an inline-size query container.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="container-type"
             rows={[
               { className: "container-type:inline-size", guidance: "Use for component containers whose descendants should respond to available inline width.", css: "container-type:inline-size;" },
@@ -78,7 +78,7 @@ export function ContainerNameDemo() {
     <DemoCanvas title="container-name" intro="Names a query container so @container rules can target it specifically.">
       <DemoSection label="container-name:sidebar" note="Only the named sidebar container satisfies @container-sm/sidebar; the unnamed container stays on the base color.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="container-name"
             rows={[
               { className: "container-name:sidebar", guidance: "Use a stable name when a descendant query should target a specific ancestor container.", css: "container-name:sidebar;" },
@@ -113,7 +113,7 @@ export function ContentVisibilityDemo() {
     <DemoCanvas title="content-visibility" intro="Lets the browser skip rendering content until it is needed, while the element can still reserve layout space.">
       <DemoSection label="content-vis:*" note="The hidden sample keeps its outer box but skips drawing the text inside it.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="content-visibility"
             rows={[
               { className: "content-vis:visible", guidance: "Use for normal rendering when content should always be painted.", css: "content-visibility:visible;" },
@@ -140,7 +140,7 @@ export function ContainDemo() {
     <DemoCanvas title="contain" intro="Promises a subtree is independent so the browser can isolate layout, paint, style, or size work.">
       <DemoSection label="contain:*" note="paint containment clips descendant painting to the containing box; the uncontained sample lets the chip overflow.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="contain"
             rows={[
               { className: "contain:layout", guidance: "Use when a subtree's layout should not affect outside layout calculations.", css: "contain:layout;" },
@@ -171,7 +171,7 @@ export function ContainIntrinsicSizeDemo() {
     <DemoCanvas title="contain-intrinsic-size" intro="Reserves a placeholder size for skipped content, keeping layout stable while rendering is skipped.">
       <DemoSection label="contain-intrinsic-size:*" note="The content is hidden, so the visible box comes from contain-intrinsic-size rather than the text.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="contain-intrinsic-size"
             rows={[
               { className: "contain-intrinsic-size:300", guidance: "Use a numeric placeholder when skipped content should reserve a square area.", css: "contain-intrinsic-size:300px;" },
@@ -193,7 +193,7 @@ export function ContainIntrinsicWidthDemo() {
     <DemoCanvas title="contain-intrinsic-width" intro="The width axis of contain-intrinsic-size: placeholder width for skipped content.">
       <DemoSection label="contain-intrinsic-width:300px" note="The element is inline-block and hidden, so its visible width comes from the class.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="contain-intrinsic-width"
             rows={[
               { className: "contain-intrinsic-width:300px", guidance: "Use when skipped content should reserve a specific physical width.", css: "contain-intrinsic-width:300px;" },
@@ -214,7 +214,7 @@ export function ContainIntrinsicHeightDemo() {
     <DemoCanvas title="contain-intrinsic-height" intro="The height axis of contain-intrinsic-size: placeholder height for skipped content.">
       <DemoSection label="contain-intrinsic-height:200px" note="The visible height is reserved by the class while the content itself is skipped.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="contain-intrinsic-height"
             rows={[
               { className: "contain-intrinsic-height:200px", guidance: "Use when skipped content should reserve a specific physical height.", css: "contain-intrinsic-height:200px;" },
@@ -235,7 +235,7 @@ export function ContainIntrinsicBlockSizeDemo() {
     <DemoCanvas title="contain-intrinsic-block-size" intro="Logical block-axis placeholder size for skipped content. In horizontal writing modes, this is height.">
       <DemoSection label="contain-intrinsic-block-size:100px" note="The sample is horizontal writing mode, so block size appears as reserved height.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="contain-intrinsic-block-size"
             rows={[
               { className: "contain-intrinsic-block-size:100px", guidance: "Use for logical block-axis placeholders that should follow writing mode.", css: "contain-intrinsic-block-size:100px;" },
@@ -256,7 +256,7 @@ export function ContainIntrinsicInlineSizeDemo() {
     <DemoCanvas title="contain-intrinsic-inline-size" intro="Logical inline-axis placeholder size for skipped content. In horizontal writing modes, this is width.">
       <DemoSection label="contain-intrinsic-inline-size:50px" note="The sample is inline-block, so the reserved inline size appears as width.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="contain-intrinsic-inline-size"
             rows={[
               { className: "contain-intrinsic-inline-size:50px", guidance: "Use for logical inline-axis placeholders that should follow writing mode.", css: "contain-intrinsic-inline-size:50px;" },

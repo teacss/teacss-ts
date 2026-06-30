@@ -12,7 +12,7 @@ const dot = {
 const photo = { backgroundImage: "linear-gradient(135deg,#7c3aed,#22d3ee,#facc15)" } as const;
 const dark = { background: "#1e1b4b" } as const;
 
-// Per-property demos: each renders above its property's reference table,
+// Per-property demos: each renders above its property's reference list,
 // illustrating its representative values.
 
 export function BackgroundColorDemo() {

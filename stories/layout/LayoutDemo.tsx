@@ -5,7 +5,7 @@ const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transp
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=240&q=60";
 const thumb = { width: 96, height: 64, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" } as const;
 
-// Per-property demos: each renders above its property's reference table,
+// Per-property demos: each renders above its property's reference list,
 // illustrating representative values side by side.
 
 export function OverflowDemo() {

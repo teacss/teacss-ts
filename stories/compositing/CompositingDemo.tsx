@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, ruleFrame, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 type CompositingRow = {
   className: string;
@@ -18,7 +18,7 @@ function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { 
     <DemoCanvas title={title} intro={intro}>
       <DemoSection label={label} note={note}>
         <div style={ruleStack}>
-          <RuleGuidanceTable rows={rows} anchorPrefix={`compositing-${title}`} />
+          <RuleGuidanceList rows={rows} anchorPrefix={`compositing-${title}`} />
           <div style={sampleGrid}>{children}</div>
         </div>
       </DemoSection>

@@ -4,7 +4,7 @@ const filled = { width: 140, height: 140, background: "linear-gradient(135deg,#7
 // A small tiled disc mask so repeat / size / position have something to act on.
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
 
-// Per-property demos: each renders above its property's reference table. These are
+// Per-property demos: each renders above its property's reference list. These are
 // the static mask properties — clip, origin, repeat, type, mode, composite, size,
 // position, the raw mask-image, and clip-path.
 

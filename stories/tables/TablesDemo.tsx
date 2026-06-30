@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const cell: CSSProperties = { border: "1px solid #c4b5fd", padding: "6px 10px", background: "#fff" };
 const caption: CSSProperties = { padding: 4, color: "#71717a" };
@@ -51,7 +51,7 @@ export function BorderCollapseDemo() {
     <DemoCanvas title="border-collapse" intro="Controls whether adjacent table cell borders collapse into a shared line or stay separated.">
       <DemoSection label="border-collapse / border-separate" note="The demo keeps the same cell borders and changes only the table border model.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="table-border-collapse"
             rows={[
               { className: "border-collapse", guidance: "Use for compact data tables where neighboring cell borders should become a single shared rule.", css: "border-collapse:collapse;" },
@@ -85,7 +85,7 @@ export function BorderSpacingDemo() {
     <DemoCanvas title="border-spacing" intro="Sets the distance between separated table cell borders, either uniformly or per axis.">
       <DemoSection label="border-spacing:*" note="border-spacing only has an effect while the table uses separate borders.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="table-border-spacing"
             rows={[
               {
@@ -132,7 +132,7 @@ export function TableLayoutDemo() {
     <DemoCanvas title="table-layout" intro="Controls whether column sizing is content-driven or fixed from the table and first row.">
       <DemoSection label="table-layout:*" note="Both tables have the same width; fixed layout ignores the long cell when assigning columns.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="table-layout"
             rows={[
               { className: "table-layout:fixed", guidance: "Use when predictable column widths matter more than fitting every cell's content.", css: "table-layout:fixed;" },
@@ -178,7 +178,7 @@ export function CaptionSideDemo() {
     <DemoCanvas title="caption-side" intro="Places the table caption above or below the table.">
       <DemoSection label="caption-side:*" note="The caption element is identical; only caption-side changes where it is laid out.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="caption-side"
             rows={[
               { className: "caption-side:top", guidance: "Use for the conventional title above a table.", css: "caption-side:top;" },
@@ -214,7 +214,7 @@ export function EmptyCellsDemo() {
     <DemoCanvas title="empty-cells" intro="Controls whether empty table cells still draw their borders and background.">
       <DemoSection label="cells-empty:*" note="The second row has an intentionally empty cell so the property has something to affect.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="empty-cells"
             rows={[
               { className: "cells-empty:show", guidance: "Use when empty cells should still preserve the visible grid.", css: "empty-cells:show;" },

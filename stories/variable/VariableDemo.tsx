@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleGuidanceTable, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleGuidanceList, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const frame: CSSProperties = {
   outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)",
@@ -15,7 +15,7 @@ export function VariableDemo() {
     <DemoCanvas title="variable" intro="$name:value defines a CSS custom property on the element; a value-side $name references it. Define on a parent, then consume on the children.">
       <DemoSection label="$name:value / property:$name" note="Variables are most useful when a parent defines the token and multiple children consume it through different properties.">
         <div style={ruleStack}>
-          <RuleGuidanceTable
+          <RuleGuidanceList
             anchorPrefix="variable"
             rows={[
               { className: "$brand:#7c3aed", guidance: "Define a local CSS custom property on the current element.", css: "--brand:#7c3aed;" },
