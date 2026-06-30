@@ -1,0 +1,151 @@
+# Syntax
+
+Use this reference when writing or explaining TeaCSS utilities, parsing tokens,
+conditions, values, grouping, theme variables, or directives.
+
+## Token Shape
+
+```txt
+(property:value | keyword)[!](@cond)*
+```
+
+- `property:value` splits on the first depth-0 `:`.
+- `keyword` is a static bare utility such as `flex`, `hidden`, or `sr-only`.
+- `!` immediately after the value marks generated declarations important.
+- `@cond` applies selectors, relations, media, supports, containers, modes, or
+  other relative conditions.
+- `()` and `[]` are literal regions. Operators inside them are not token
+  delimiters.
+
+## Values
+
+- Scale behavior is rule-owned. For spacing rules, `p:4` means
+  `calc(var(--spacing) * 4)`.
+- Negative values stay on the value side: `m:-4`.
+- Palette colors use semantic steps such as `red-500`, not `red-50`.
+- Color opacity uses `/NN`: `bg-color:red-500/50`.
+- CSS variables use `$name`: `m:$gap`.
+- CSS variable fallbacks use `|`: `m:$gap|1rem`.
+- Arbitrary values use `[]`; inside brackets `_` becomes a space and `\_` is a
+  literal underscore.
+- Multi-value shorthands must use brackets: `m:[1rem_2rem]`.
+
+## Conditions
+
+The `@` axis represents every condition relative to the styled element.
+Multiple conditions are AND conditions.
+
+| Pattern | Meaning |
+| --- | --- |
+| `@hover`, `@focus`, `@disabled` | pseudo-classes |
+| `@!disabled` | negated condition |
+| `@::before`, `@::after` | pseudo-elements |
+| `@>li`, `@_svg`, `@+span`, `@~span` | child, descendant, adjacent sibling, following sibling targets |
+| `@.is-open`, `@#main` | same-element class or id |
+| `@group-hover`, `@peer-checked` | relation conditions |
+| `@data-[state=open]`, `@aria-checked` | data and aria attributes |
+| `@md`, `@max-lg` | viewport breakpoints |
+| `@container-sm`, `@container-max-sm` | container queries |
+| `@media(...)`, `@supports(...)` | explicit at-rules |
+| `@[.parent_&]` | arbitrary selector |
+
+Preferred order is selector-first: target selector, then state/relation, then
+media or environment. Example: `rotate:90@_svg@group-hover@md`.
+
+## Grouping
+
+Groups are local syntax sugar:
+
+```txt
+{bg-color:red-500;text-color:white;p:4}@hover
+```
+
+This expands to:
+
+```txt
+bg-color:red-500@hover text-color:white@hover p:4@hover
+```
+
+The group does not emit CSS by itself. Use semicolons inside `{}`; do not use
+spaces as group separators because class extraction splits on whitespace.
+
+## Shortcuts
+
+Shortcuts are a named reuse layer above atomic utilities. They compile to a
+class with the same name and output to the `shortcuts` layer.
+
+```ts
+shortcuts: {
+  btn: "inline-flex align-items:center p:4 rounded:2x",
+}
+```
+
+Use shortcuts in presets, advanced generator config, or internal tooling. Do not
+introduce app-level JS rule or shortcut configuration unless the project already
+uses the programmatic generator API. App configuration normally stays in the CSS
+entry.
+
+`btn@hover` applies the condition to the shortcut class itself. It does not
+distribute `@hover` into every utility in the shortcut body. Use `{...}@hover`
+when you need local distribution in markup.
+
+## CSS Entry Directives
+
+```css
+@preset "teacss/preset-standard";
+@source "./src/**/*.{ts,tsx,html}";
+@custom { --color-brand-500: #7c3aed; }
+@custom dark { --color-brand-500: #a78bfa; }
+@teacss;
+```
+
+- `@preset` chooses JS preset packages and must be explicit.
+- `@source` declares content scanning globs.
+- `@custom` registers theme variables and mode overrides.
+- `@teacss` is the generated-CSS placeholder.
+- There is no `@theme` directive.
+
+## `@apply` And CSS Helpers
+
+In ordinary CSS rules, `@apply` inlines TeaCSS declarations:
+
+```css
+.btn {
+  @apply inline-flex p:4 rounded:2x bg-color:red-500;
+}
+```
+
+Conditioned tokens become host-scoped sibling rules:
+
+```css
+.btn {
+  @apply bg-color:red-600@hover p:4@md;
+}
+```
+
+The directives transformer also handles `@screen`, `theme("...")`, and
+`icon("...")` where supported by the integration.
+
+## Compile-Class Transformer
+
+The standard preset includes a source transformer that can replace a trigger
+such as `:css:` with a generated `css-*` class and register the utility body as a
+shortcut. Example input in supported source pipelines:
+
+```html
+<div class=":css: flex p:4 bg-color:red-500"></div>
+```
+
+Before recommending `:css:`, verify the integration runs source transformers.
+The Bun build integration currently does not run source transformers.
+
+## Layers
+
+TeaCSS output layers are ordered:
+
+```txt
+imports(-200) properties(-150) preflights(-100) shortcuts(-10) dynamic(-1) default(0)
+```
+
+Higher numbers output later and win in normal source order. `!important` wins
+over layer order.

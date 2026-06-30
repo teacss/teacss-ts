@@ -1,84 +1,58 @@
 ---
 name: teacss
-description: Work on TeaCSS syntax, packages, docs, specs, CLI behavior, and agent-facing instructions.
+description: Complete TeaCSS project skill. Use when installing, configuring, using, documenting, testing, or modifying TeaCSS; writing colon-syntax utilities; choosing Vite, Astro, Rsbuild, Bun, PostCSS, CLI, or editor integrations; working with preset-standard rules, CSS entry directives, class merging, Storybook vocabulary pages, or repository internals.
 ---
 
-# TeaCSS Skill
+# TeaCSS
 
-Use this skill when modifying TeaCSS repository documentation, syntax behavior, package boundaries, preset vocabulary, CLI behavior, or agent-facing usage.
+TeaCSS is an LLM-friendly atomic CSS toolkit. Its first principle is
+predictability over brevity: write utilities that look like CSS declarations and
+make output easy to infer from the token text.
 
-## Core Rules
+## Hard Rules
 
-- Read `README.md` and `AGENTS.md` before changing the repository.
-- Read `skills/llms.md` for the compact TeaCSS contract.
-- Read `docs/knowledge/usage.md` for implemented syntax.
-- Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` rules.
-- Read `docs/proposals/index.md` (and `docs/proposals/v00-teacss.md`, the implemented-feature record) before changing language direction or locked behavior.
-- Keep `README.md` as a short entry point; move long references to focused docs.
-- Update docs and tests together when public behavior changes.
+- Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`; never invent dash syntax such as `p-4`.
+- Use the token shape `(property:value | keyword)[!](@cond)*`.
+- Put negative values on the value side: `m:-4`, not `-m:4`.
+- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback. Do not use `$name,fallback`.
+- Use `!` after the value for important output: `bg-color:red-500!`.
+- Use `@!disabled` for condition negation; multiple `@cond` segments are AND conditions.
+- Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.
+- Keep app configuration in the CSS entry with `@preset`, `@source`, optional `@custom`, and `@teacss`. Do not introduce `teacss.config.*`.
+- Use `@custom {}` for theme variables and mode overrides. TeaCSS does not provide an `@theme` at-rule.
+- Document only behavior that is implemented, tested, or explicitly marked as proposal or pending.
 
-## Language Rules
+## Start Here
 
-- Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`.
-- A token shape is `(property:value | keyword)[!](@cond)*`.
-- Put negative values on the value side, such as `m:-4`.
-- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback, such as `m:$gap|1rem`.
-- Do not use `$name,fallback`; comma is no longer the TeaCSS CSS-var fallback separator.
-- Use `!` after the value for important output, such as `bg-color:red-500!`.
-- Use `@!disabled` for condition negation.
-- Treat multiple `@cond` segments as AND conditions.
-- Treat grouping `{decl;decl}@cond` as local expansion that emits no CSS by itself.
-- Preserve `()` and `[]` literal-region parsing rules.
+1. If working inside the TeaCSS repository, read `AGENTS.md`, `README.md`, and `skills/llms.md` first.
+2. Choose the smallest reference that matches the task. Do not load every reference by default.
+3. Inspect nearby source, tests, and docs before changing syntax, emitted CSS, package APIs, CLI flags, config shape, or agent-facing usage.
+4. Keep public behavior, docs, Storybook examples, generated vocabulary, and tests aligned.
 
-## Package Boundaries
+## Reference Map
 
-- `@teacss/core` owns mechanism: parsing, condition resolution, generator, layers, config, and shortcuts.
-- `@teacss/preset-standard` owns vocabulary: utilities, values, palette, theme defaults, condition aliases, and preset-specific behavior.
-- `@teacss/cli` owns source scanning, CSS output, watch mode, and command-line UX.
-- `@teacss/postcss` owns PostCSS plugin integration and placeholder injection.
-- Keep package-local changes local unless a cross-package change is required.
+| Task | Read |
+| --- | --- |
+| Install TeaCSS, wire a new app, or explain the first working setup | [getting-started](references/getting-started.md) |
+| Write or explain TeaCSS utility syntax, conditions, values, grouping, theme variables, or `@apply` | [syntax](references/syntax.md) |
+| Choose standard preset utilities, translate Tailwind classes, or change preset vocabulary | [standard-preset](references/standard-preset.md) |
+| Configure Vite, Astro, Rsbuild, Bun, PostCSS, CLI, icons, inspector, `cn`, VS Code, or language-server usage | [integrations](references/integrations.md) |
+| Modify core, config loading, generators, runtime, language service, package exports, or repository architecture | [internals](references/internals.md) |
+| Add or review repository changes, generated docs, Storybook demos, tests, lint, build, or release hygiene | [contributing](references/contributing.md) |
 
-## Workflow
+## Source Of Truth
 
-1. Identify the affected package, syntax area, or documentation layer.
-2. Inspect the nearest source, tests, README, docs, and skill references.
-3. Make the smallest correct change.
-4. Update docs that describe the changed public behavior.
-5. Run targeted verification when possible.
-6. Summarize changed files, behavior impact, and verification limits.
+- `docs/proposals/v00-teacss.md`: implemented language and design record.
+- `docs/knowledge/usage.md`: practical implemented syntax guide.
+- `docs/knowledge/vocabulary.md`: standard preset utility reference.
+- `docs/knowledge/tailwind-to-teacss.md`: Tailwind v4 to TeaCSS mappings.
+- `docs/memory/language-contract.md`: concise durable language contract.
+- `packages-*/**/README.md`: package-level public entry points.
+- `stories/`: Storybook demos and vocabulary gallery.
 
 ## Verification
 
-Use these commands when relevant:
-
-```bash
-bun run verify
-bun test
-bun run test:rules
-bun run build
-bun run typecheck
-```
-
-For documentation-only changes, inspect affected links, file paths, command names, and package names.
-
-## Navigation
-
-- `README.md`: workspace entry point.
-- `AGENTS.md`: repository rules for AI agents.
-- `docs/knowledge/usage.md`: practical implemented syntax guide.
-- `docs/knowledge/vocabulary.md`: standard preset vocabulary reference.
-- `docs/proposals/`: proposals, tradeoffs, and the implemented-feature record.
-- `docs/knowledge/`: reusable project knowledge.
-- `docs/memory/`: durable project decisions.
-- `skills/llms.md`: compact TeaCSS contract.
-
-## Project Conclusions
-
-- Treat `docs/proposals/v00-teacss.md`, `docs/knowledge/usage.md`, and `docs/knowledge/vocabulary.md` as the current authority for implemented syntax; package READMEs are useful entry points, but verify examples against the current docs and tests before copying old shorthand.
-- Prefer the public `teacss` meta package for app examples and user-facing setup: `teacss/vite`, `teacss/astro`, `teacss/postcss`, `teacss/rsbuild`, `teacss/bun`, `teacss/preset-standard`, and root `teacss` for `cn`.
-- App configuration lives in the CSS entry. Use explicit `@preset`, `@source`, optional `@custom`, and `@teacss`; do not introduce `teacss.config.*` or app-local JS rules.
-- Vite apps import `virtual:teacss.css`; Astro uses `teacss/astro`, which registers the Vite plugin and injects the virtual stylesheet unless configured otherwise.
-- Preserve the pipeline boundary: parse -> condition resolution -> normalization -> rule matching -> generation -> tooling. Keep core vocabulary-free, preset vocabulary-rich, and integrations focused on scanning/transforming/build output.
-- Runtime `cn` is a class merger, not a sorter. It preserves input order, merges by semantic conflict footprints, and relies on preset-owned keyword/overlap metadata plus merge plugins for componentized utilities.
-- Performance work is measurement-first and byte-stability-first. Static rules are the fastest path, anchored `^prefix:` dynamic rules enter prefix buckets, and fallback dynamic rules are the expensive last resort.
-- Storybook vocabulary pages are generated from real rules; when adding or moving preset rules, update the story vocabulary mapping and run `bun run gen:vocab` / `bun test stories/_vocab` when relevant.
+- For repository changes, prefer `bun run verify` when time allows.
+- Before committing, run at least `bun run test` and `bun run verify` unless the user explicitly narrows verification and you report the limitation.
+- For preset behavior changes, also run targeted rule tests such as `bun run test:rules` and update or regenerate vocabulary when relevant.
+- For documentation-only skill changes, validate the skill folder and inspect links, command names, import paths, and examples.

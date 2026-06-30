@@ -1,0 +1,174 @@
+# Integrations
+
+Use this reference when choosing public imports, build integrations, CLI usage,
+runtime class merging, or editor support.
+
+## Public Package Imports
+
+Most apps should install the all-in-one package:
+
+```sh
+bun add teacss
+```
+
+Use subpath imports:
+
+```ts
+import { cn } from "teacss";
+import { pluginTeacss } from "teacss/vite";
+import { pluginTeacss as pluginTeacssAstro } from "teacss/astro";
+import { pluginTeacss as pluginTeacssRsbuild } from "teacss/rsbuild";
+import { pluginTeacss as pluginTeacssPostcss } from "teacss/postcss";
+```
+
+Use scoped packages such as `@teacss/core` only for advanced tooling or
+workspace package development.
+
+## Vite
+
+```ts
+import { defineConfig } from "vite";
+import { pluginTeacss } from "teacss/vite";
+
+export default defineConfig({
+  plugins: [pluginTeacss()],
+});
+```
+
+Import `virtual:teacss.css` once:
+
+```ts
+import "virtual:teacss.css";
+```
+
+The plugin scans Vite modules, transforms TeaCSS CSS directives, and serves the
+generated virtual stylesheet.
+
+## Astro
+
+```ts
+import { defineConfig } from "astro/config";
+import { pluginTeacss } from "teacss/astro";
+
+export default defineConfig({
+  integrations: [pluginTeacss()],
+});
+```
+
+Astro registers the Vite plugin and injects the generated stylesheet. Use
+`injectEntry: false` only when importing `virtual:teacss.css` manually.
+
+## Rsbuild
+
+```ts
+import { defineConfig } from "@rsbuild/core";
+import { pluginTeacss } from "teacss/rsbuild";
+
+export default defineConfig({
+  plugins: [pluginTeacss()],
+});
+```
+
+The Rsbuild integration generates utilities, inlines directives, and can
+optimize output with lightningcss.
+
+## Bun Build
+
+```ts
+import { pluginTeacss } from "teacss/bun";
+
+await Bun.build({
+  entrypoints: ["./src/index.ts"],
+  outdir: "./dist",
+  plugins: [pluginTeacss()],
+});
+```
+
+Import `virtual:teacss.css` from the app entry. Bun build does not run source
+transformers such as `:css:` compile-class.
+
+## PostCSS
+
+```js
+import { pluginTeacss } from "teacss/postcss";
+
+export default {
+  plugins: [pluginTeacss()],
+};
+```
+
+The PostCSS plugin injects generated utilities into the current stylesheet and
+transforms `@apply`, `@screen`, `theme(...)`, and `icon(...)`. Use
+`/* @teacss-placeholder */` only when a fixed injection point is needed.
+
+## CLI
+
+```sh
+bun add -d @teacss/cli
+teacss "src/**/*.{ts,tsx,html}" -o tea.css
+teacss "src/**/*.{ts,tsx,html}" -o tea.css --watch
+```
+
+The CLI resolves the same CSS entry as integrations. It generates CSS and
+watches files. Class sorting is intentionally editor-owned, not a CLI feature.
+
+## Icons
+
+Use `@teacss/preset-icons` for pure CSS Iconify utilities:
+
+```css
+@preset "teacss/preset-standard";
+@preset "teacss/preset-icons";
+@teacss;
+```
+
+```html
+<span class="i:carbon-sun"></span>
+```
+
+Install the Iconify JSON package for the collections you use, for example
+`@iconify-json/carbon`. If a project installs `@teacss/preset-icons` directly
+instead of the all-in-one `teacss` package, use `@preset "@teacss/preset-icons";`.
+
+## Inspector
+
+Use `@teacss/inspector` while developing Vite projects:
+
+```ts
+import { defineConfig } from "vite";
+import { pluginTeacss } from "teacss/vite";
+import teacssInspector from "@teacss/inspector";
+
+export default defineConfig({
+  plugins: [pluginTeacss(), teacssInspector()],
+});
+```
+
+Start Vite and open `/__teacss/`. The inspector reflects modules loaded by the
+current dev server and is not a production dependency.
+
+## Runtime `cn`
+
+```ts
+import { cn } from "teacss";
+
+cn("p:4 flex", props.className);
+```
+
+`cn` is a class merger. It preserves input order while dropping earlier tokens
+that conflict by semantic footprints. It is not a sorter.
+
+For preset-specific development, `@teacss/preset-standard/merge` exposes the
+standard preset merger directly.
+
+## Editor Tooling
+
+- `@teacss/language-service` provides completion, hover, colors, diagnostics,
+  semantic tokens, and references without owning a transport.
+- `@teacss/language-server` adapts the service to LSP over stdio.
+- `@teacss/vscode` bundles VS Code integration and syntax highlighting.
+- `@teacss/autocomplete` powers completion suggestions for partial tokens.
+
+Language tooling resolves behavior from the active CSS entry, so examples and
+diagnostics should reflect the same `@preset`, `@source`, and `@custom` data as
+the build.
