@@ -19,8 +19,8 @@ export async function parseScreen(root: Root, generator: TeacssGenerator, direct
     }
 
     const resolveBreakpoints = () => {
-      const key = "breakpoints";
-      const breakpoints = generator.config.theme[key as keyof typeof generator.config.theme] as Record<string, string> | undefined;
+      const theme = generator.config.theme as Record<string, Record<string, string> | undefined>;
+      const breakpoints = theme.breakpoint ?? theme.breakpoints;
 
       return breakpoints
         ? Object.entries(breakpoints)

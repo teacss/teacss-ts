@@ -1,16 +1,21 @@
 import { expect, it } from "bun:test";
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
-// The standalone server build; run `bun run build` to exercise it.
-const server = join(dirname(fileURLToPath(import.meta.url)), "..", "dist", "server.js");
-const ready = existsSync(server);
-const maybe = ready ? it : it.skip;
+const here = dirname(fileURLToPath(import.meta.url));
+const repoRoot = join(here, "..", "..", "..");
+const server = join(here, "..", "dist", "server.js");
 
-if (!ready && process.env.CI) throw new Error("[server.test] dist/server.js missing in CI — `bun run build` must run before tests");
-if (!ready) console.warn("[server.test] dist/server.js missing — run `bun run build`; skipping standalone server smoke");
+function ensureBuiltServer() {
+  if (existsSync(server)) return;
+
+  const result = spawnSync("bun", ["run", "--filter", "@teacss/language-server", "build"], { cwd: repoRoot, stdio: "inherit" });
+  if (result.status !== 0 || !existsSync(server)) throw new Error("[server.test] dist/server.js missing after `bun run --filter @teacss/language-server build`");
+}
+
+ensureBuiltServer();
 
 function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[]): Promise<Map<number, any>> {
   return new Promise((resolve, reject) => {
@@ -57,41 +62,37 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
   });
 }
 
-maybe(
-  "resolves config from the index.css entry and emits semantic tokens",
-  async () => {
-    // Inside the repo tree so the entry's implicit default preset-standard resolves
-    // from the hoisted node_modules (the bundled server no longer ships it).
-    const tmpBase = join(dirname(fileURLToPath(import.meta.url)), ".tmp");
-    mkdirSync(tmpBase, { recursive: true });
-    const dir = mkdtempSync(join(tmpBase, "ls-"));
-    writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
-    const file = join(dir, "index.html");
-    const code = '<div class="p:4 bg-color:red-500"></div>\n';
-    writeFileSync(file, code);
-    const uri = pathToFileURL(file).href;
-    const rootUri = pathToFileURL(dir).href;
+it("resolves config from the index.css entry and emits semantic tokens", async () => {
+  // Inside the repo tree so the entry's implicit default preset-standard resolves
+  // from the hoisted node_modules (the bundled server no longer ships it).
+  const tmpBase = join(here, ".tmp");
+  mkdirSync(tmpBase, { recursive: true });
+  const dir = mkdtempSync(join(tmpBase, "ls-"));
+  writeFileSync(join(dir, "index.css"), '@preset "@teacss/preset-standard";\n@teacss;\n'); // CSS entry with a preset
+  const file = join(dir, "index.html");
+  const code = '<div class="p:4 bg-color:red-500"></div>\n';
+  writeFileSync(file, code);
+  const uri = pathToFileURL(file).href;
+  const rootUri = pathToFileURL(dir).href;
 
-    const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
-    try {
-      const responses = await lspSession(
-        child,
-        (api) => {
-          api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: { workspace: { configuration: true } } });
-          api.notify("initialized", {});
-          api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
-          setTimeout(() => api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } }), 3500);
-        },
-        [1, 2],
-      );
+  const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  try {
+    const responses = await lspSession(
+      child,
+      (api) => {
+        api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: { workspace: { configuration: true } } });
+        api.notify("initialized", {});
+        api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
+        setTimeout(() => api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } }), 3500);
+      },
+      [1, 2],
+    );
 
-      expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
-      const data: number[] = responses.get(2).result?.data ?? [];
-      expect(data.length).toBeGreaterThan(0);
-    } finally {
-      child.kill();
-      rmSync(dir, { recursive: true, force: true });
-    }
-  },
-  20000,
-);
+    expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
+    const data: number[] = responses.get(2).result?.data ?? [];
+    expect(data.length).toBeGreaterThan(0);
+  } finally {
+    child.kill();
+    rmSync(dir, { recursive: true, force: true });
+  }
+}, 20000);

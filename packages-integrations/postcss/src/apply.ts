@@ -1,5 +1,5 @@
 import type { StringifiedUtil, TeacssGenerator } from "@teacss/core";
-import { expandVariantGroup, notNull, regexScopePlaceholder } from "@teacss/core";
+import { expandVariantGroup, regexScopePlaceholder } from "@teacss/core";
 import type { Rule, Selector, SelectorList } from "css-tree";
 import { clone, generate, parse } from "css-tree";
 import type { ChildNode, Root } from "postcss";
@@ -17,10 +17,15 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
         const source = rule.source;
         const classNames = expandVariantGroup(rule.params)
           .split(/\s+/g)
+          .filter(Boolean)
           .map((className) => className.trim().replace(/\\/, ""));
-        const utils = (await Promise.all(classNames.map((i) => generator.parseToken(i, "-"))))
-          .filter(notNull)
-          .flat()
+
+        const parsed = await Promise.all(classNames.map(async (name) => [name, await generator.parseToken(name, "-")] as const));
+        const missing = parsed.filter(([, util]) => util == null).map(([name]) => name);
+        if (missing.length) throw rule.error(`[@teacss] @apply: no rule matched ${missing.map((name) => `"${name}"`).join(", ")}`);
+
+        const utils = parsed
+          .flatMap(([, util]) => util ?? [])
           .sort((a, b) => a[0] - b[0])
           .sort((a, b) => (a[3] ? (generator.parentOrders.get(a[3]) ?? 0) : 0) - (b[3] ? (generator.parentOrders.get(b[3]) ?? 0) : 0))
           .reduce((acc, item) => {
@@ -31,7 +36,10 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
             return acc;
           }, [] as Writeable<StringifiedUtil>[]);
 
-        if (!utils.length) return;
+        if (!utils.length) {
+          rule.remove();
+          return;
+        }
 
         const parentAfterNodes: ChildNode[] = [];
 

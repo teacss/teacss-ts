@@ -41,6 +41,17 @@ it("expands @apply inside a rule", async () => {
   expect(result.css).not.toContain("@apply");
 });
 
+it("throws on an unresolved @apply token", async () => {
+  await expect(run(".btn{ @apply p:4 not-a-real-token:x; }").async()).rejects.toThrow(/@apply: no rule matched "not-a-real-token:x"/);
+});
+
+it("rewrites @screen from the standard singular theme.breakpoint map", async () => {
+  const result = await run(".a{ @screen md { color: red; } }");
+
+  expect(result.css).toContain("@media (min-width: 1024px)");
+  expect(result.css).not.toContain("@screen");
+});
+
 it("scans the filesystem for utilities and injects them at @teacss", async () => {
   const dir = mkdtempSync(join(tmpdir(), "teacss-postcss-"));
   dirs.push(dir);

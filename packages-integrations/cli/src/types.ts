@@ -1,7 +1,7 @@
 import type { CliEntryItem, TeacssPluginContext, UserConfig } from "@teacss/core";
 
 /** Mark some properties as required, leaving others unchanged */
-declare type MarkRequired<T, RK extends keyof T> = Exclude<T, RK> & Required<Pick<T, RK>>;
+declare type MarkRequired<T, RK extends keyof T> = Omit<T, RK> & Required<Pick<T, RK>>;
 
 interface CliGenericOptions {
   /**
@@ -76,7 +76,7 @@ export interface CliOptions extends CliGenericOptions {
   preset?: "standard";
 }
 
-export interface ResolvedCliOptions extends Omit<MarkRequired<CliOptions, "patterns" | "cwd">, "config"> {
+export interface ResolvedCliOptions extends Omit<MarkRequired<CliOptions, "cwd">, "config"> {
   entries: Required<CliEntryItem>[];
   ctx: TeacssPluginContext<UserConfig<object>>;
 }

@@ -4,6 +4,7 @@ import { join } from "node:path";
 
 const manifest = JSON.parse(readFileSync(join(import.meta.dir, "..", "package.json"), "utf8"));
 const defaults = manifest.contributes.configurationDefaults;
+const settings = manifest.contributes.configuration.properties;
 const colors = defaults["editor.semanticTokenColorCustomizations"];
 const semanticTokenScopes = manifest.contributes.semanticTokenScopes[0].scopes;
 
@@ -22,6 +23,10 @@ test("semantic token colors are scoped to TeaCSS tokens", () => {
 
   expect(defaultRules.every((scope) => scope.endsWith(".teacss"))).toBe(true);
   expect(lightRules.every((scope) => scope.endsWith(".teacss"))).toBe(true);
+});
+
+test("configuration only exposes settings consumed by the extension or server", () => {
+  expect(Object.keys(settings).sort()).toEqual(["teacss.autocomplete.matchType", "teacss.autocomplete.maxItems", "teacss.autocomplete.strict", "teacss.colorPreview", "teacss.remToPxPreview", "teacss.remToPxRatio", "teacss.root", "teacss.strictAnnotationMatch", "teacss.syntaxHighlight"]);
 });
 
 test("light palette covers the same TeaCSS scopes as the default palette", () => {

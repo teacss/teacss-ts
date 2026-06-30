@@ -1,16 +1,10 @@
 import type { TeacssPluginContext, UserConfig } from "@teacss/core";
 
 export interface ServerSettings {
-  languageIds: string[];
   root: string | string[] | undefined;
-  include: string | string[] | undefined;
-  exclude: string | string[] | undefined;
-  underline: boolean;
   colorPreview: boolean;
-  colorPreviewRadius: string;
   remToPxPreview: boolean;
   remToPxRatio: number;
-  selectionStyle: boolean;
   syntaxHighlight: boolean;
   strictAnnotationMatch: boolean;
   autocompleteMatchType: "prefix" | "fuzzy";
@@ -19,16 +13,10 @@ export interface ServerSettings {
 }
 
 export const defaultSettings: ServerSettings = {
-  languageIds: [],
   root: undefined,
-  include: undefined,
-  exclude: undefined,
-  underline: true,
   colorPreview: false,
-  colorPreviewRadius: "50%",
   remToPxPreview: true,
   remToPxRatio: 16,
-  selectionStyle: true,
   syntaxHighlight: true,
   strictAnnotationMatch: false,
   autocompleteMatchType: "prefix",

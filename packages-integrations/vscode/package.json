@@ -43,11 +43,6 @@
           "default": false,
           "description": "Show color swatches before color utilities."
         },
-        "teacss.colorPreviewRadius": {
-          "type": "string",
-          "default": "50%",
-          "description": "Border radius of the color swatch decoration."
-        },
         "teacss.remToPxPreview": {
           "type": "boolean",
           "default": true,
@@ -57,16 +52,6 @@
           "type": "number",
           "default": 16,
           "description": "Root font size used to convert rem to px."
-        },
-        "teacss.underline": {
-          "type": "boolean",
-          "default": true,
-          "description": "Underline matched TeaCSS utilities."
-        },
-        "teacss.selectionStyle": {
-          "type": "boolean",
-          "default": true,
-          "description": "Highlight matched utilities in the current selection."
         },
         "teacss.syntaxHighlight": {
           "type": "boolean",
@@ -86,29 +71,6 @@
           ],
           "default": null,
           "description": "Directory or directories to resolve TeaCSS configuration from."
-        },
-        "teacss.include": {
-          "type": [
-            "string",
-            "array",
-            "null"
-          ],
-          "default": null,
-          "description": "Glob(s) of files to include."
-        },
-        "teacss.exclude": {
-          "type": [
-            "string",
-            "array",
-            "null"
-          ],
-          "default": null,
-          "description": "Glob(s) of files to exclude."
-        },
-        "teacss.languageIds": {
-          "type": "array",
-          "default": [],
-          "description": "Extra language ids to enable TeaCSS features for."
         },
         "teacss.autocomplete.matchType": {
           "type": "string",

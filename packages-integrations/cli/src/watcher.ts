@@ -5,6 +5,21 @@ import type { ResolvedCliOptions } from "./types";
 
 let watcher: FSWatcher;
 
+export function resolveWatchPatterns(options: Pick<ResolvedCliOptions, "cwd" | "entries">) {
+  const seen = new Set<string>();
+  const patterns: string[] = [];
+
+  for (const pattern of options.entries.flatMap((entry) => entry.patterns)) {
+    const absolute = resolve(options.cwd, pattern);
+    const watched = absolute.endsWith("/**/*") ? absolute.slice(0, -5) : absolute;
+    if (seen.has(watched)) continue;
+    seen.add(watched);
+    patterns.push(watched);
+  }
+
+  return patterns;
+}
+
 export async function getWatcher(options?: ResolvedCliOptions) {
   // test case entry without options
   if (watcher && !options) return watcher;
@@ -13,12 +28,7 @@ export async function getWatcher(options?: ResolvedCliOptions) {
 
   const { watch } = await import("chokidar");
   const ignored = ["**/{.git,node_modules}/**"];
-  const cwd = options?.cwd || process.cwd();
-  const patterns = (options?.patterns as string[]).map((p) => {
-    const abs = resolve(cwd, p);
-    if (abs.endsWith("/**/*")) return abs.slice(0, -5);
-    return abs;
-  });
+  const patterns = resolveWatchPatterns({ ...options, cwd: options.cwd || process.cwd() });
   // cli may create multiple watchers
   const newWatcher = watch(patterns, {
     ignoreInitial: false,

@@ -5,21 +5,25 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Built bin; the test exercises the shipped artifact. Run `bun run build` first.
 const here = dirname(fileURLToPath(import.meta.url));
+const repoRoot = join(here, "..", "..", "..");
 const bin = join(here, "..", "bin", "teacss.mjs");
-const ready = existsSync(bin);
-const maybe = ready ? it : it.skip;
 
-if (!ready && process.env.CI) throw new Error("[cli.test] dist bin missing in CI — `bun run build` must run before tests");
-if (!ready) console.warn("[cli.test] dist bin missing — run `bun run build`; skipping cli smoke");
+function ensureBuiltBin() {
+  if (existsSync(bin)) return;
+
+  const result = spawnSync("bun", ["run", "--filter", "@teacss/cli", "build"], { cwd: repoRoot, stdio: "inherit" });
+  if (result.status !== 0 || !existsSync(bin)) throw new Error("[cli.test] dist bin missing after `bun run --filter @teacss/cli build`");
+}
+
+ensureBuiltBin();
 
 const dirs: string[] = [];
 afterEach(() => {
   for (const dir of dirs.splice(0)) rmSync(dir, { recursive: true, force: true });
 });
 
-maybe("`teacss --help` prints usage and exits 0", () => {
+it("`teacss --help` prints usage and exits 0", () => {
   const res = spawnSync("node", [bin, "--help"], { encoding: "utf8" });
   expect(res.status).toBe(0);
   expect(res.stdout).toContain("Usage:");
@@ -27,7 +31,7 @@ maybe("`teacss --help` prints usage and exits 0", () => {
   expect(res.stdout).not.toContain("Sort TeaCSS class names");
 });
 
-maybe("`teacss <glob> --stdout --preset standard` generates CSS with no config", () => {
+it("`teacss <glob> --stdout --preset standard` generates CSS with no config", () => {
   // No teacss.config — the --preset standard fallback applies presetStandard
   // (and the directives transformer, whose @iconify/utils data must resolve).
   const dir = mkdtempSync(join(tmpdir(), "teacss-cli-"));
