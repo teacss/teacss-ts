@@ -1,9 +1,43 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12 } as const;
 const chip = { padding: "6px 10px", background: "#fff" } as const;
 
 // Per-property demos: each renders above its property's reference list.
+
+const appearanceRows = [
+  ["appearance:none", "appearance:none;"],
+  ["appearance:auto", "appearance:auto;"],
+  ["appearance:base", "appearance:base;"],
+  ["appearance:base-select", "appearance:base-select;"],
+  ["appearance:textfield", "appearance:textfield;"],
+  ["appearance:menulist-button", "appearance:menulist-button;"],
+  ["appearance:button", "appearance:button;"],
+  ["appearance:searchfield", "appearance:searchfield;"],
+  ["appearance:textarea", "appearance:textarea;"],
+  ["appearance:push-button", "appearance:push-button;"],
+  ["appearance:slider-horizontal", "appearance:slider-horizontal;"],
+  ["appearance:checkbox", "appearance:checkbox;"],
+  ["appearance:radio", "appearance:radio;"],
+  ["appearance:square-button", "appearance:square-button;"],
+  ["appearance:menulist", "appearance:menulist;"],
+  ["appearance:listbox", "appearance:listbox;"],
+  ["appearance:meter", "appearance:meter;"],
+  ["appearance:progress-bar", "appearance:progress-bar;"],
+  ["appearance:inherit", "appearance:inherit;"],
+  ["appearance:initial", "appearance:initial;"],
+  ["appearance:revert", "appearance:revert;"],
+  ["appearance:revert-layer", "appearance:revert-layer;"],
+  ["appearance:unset", "appearance:unset;"],
+] as const;
+
+const appearanceGroups: RuleTokenGroup[] = [
+  {
+    title: "appearance",
+    rows: appearanceRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
 
 export function CursorDemo() {
   return (
@@ -163,12 +197,18 @@ export function ResizeDemo() {
 export function AppearanceDemo() {
   return (
     <DemoCanvas title="appearance" intro="Strips a control's native chrome so it can be styled from scratch.">
-      <DemoSection label="appearance:none" note="Strips the browser's native styling so a control can be styled from scratch (here a stripped-down select).">
-        <select className="appearance:none" defaultValue="b" style={{ ...frame, width: 200 }}>
-          <option value="a">native chrome removed</option>
-          <option value="b">appearance:none</option>
-        </select>
-      </DemoSection>
+      <div style={ruleStack}>
+        <RuleExample label="appearance:" note="Appearance utilities choose the browser-native control style, or remove it for custom styling.">
+          <RuleTokenGroups groups={appearanceGroups} anchorPrefix="appearance" />
+        </RuleExample>
+
+        <DemoSection label="appearance:none" note="Strips the browser's native styling so a control can be styled from scratch (here a stripped-down select).">
+          <select className="appearance:none" defaultValue="b" style={{ ...frame, width: 200 }}>
+            <option value="a">native chrome removed</option>
+            <option value="b">appearance:none</option>
+          </select>
+        </DemoSection>
+      </div>
     </DemoCanvas>
   );
 }

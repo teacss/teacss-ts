@@ -9,7 +9,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Appearance: Story = { name: "appearance", render: propRender("interactivity", "appearance", AppearanceDemo) };
+export const Appearance: Story = { name: "appearance", render: () => <AppearanceDemo /> };
 export const ColorScheme: Story = { name: "color-scheme", render: propRender("interactivity", "color-scheme", ColorSchemeDemo) };
 export const Cursor: Story = { name: "cursor", render: propRender("interactivity", "cursor", CursorDemo) };
 export const FieldSizing: Story = { name: "field-sizing", render: propRender("interactivity", "field-sizing", FieldSizingDemo) };
