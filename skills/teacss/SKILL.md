@@ -14,7 +14,7 @@ make output easy to infer from the token text.
 - Use colon syntax: `p:4`, `bg-color:red-500`, `m:-2`; never invent dash syntax such as `p-4`.
 - Use the token shape `(property:value | keyword)[!](@cond)*`.
 - Put negative values on the value side: `m:-4`, not `-m:4`.
-- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback. Do not use `$name,fallback`.
+- Use `$name` for value-side CSS variables and `$name|fallback` for CSS var fallback.
 - Use `!` after the value for important output: `bg-color:red-500!`.
 - Use `@!disabled` for condition negation; multiple `@cond` segments are AND conditions.
 - Treat `{decl;decl}@cond` as local expansion only. The group itself emits no CSS.

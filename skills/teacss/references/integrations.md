@@ -16,9 +16,9 @@ Use subpath imports:
 ```ts
 import { cn } from "teacss";
 import { pluginTeacss } from "teacss/vite";
-import { pluginTeacss as pluginTeacssAstro } from "teacss/astro";
-import { pluginTeacss as pluginTeacssRsbuild } from "teacss/rsbuild";
-import { pluginTeacss as pluginTeacssPostcss } from "teacss/postcss";
+import { pluginTeacss } from "teacss/astro";
+import { pluginTeacss } from "teacss/rsbuild";
+import { pluginTeacss } from "teacss/postcss";
 ```
 
 Use scoped packages such as `@teacss/core` only for advanced tooling or
