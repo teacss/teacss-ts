@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { AccentColorDemo, AppearanceDemo, CaretColorDemo, CaretShapeDemo, ColorSchemeDemo, CursorDemo, FieldSizingDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserDragDemo, UserSelectDemo } from "./InteractivityDemo";
 
 const meta = {
-  title: "rules/interactivity",
+  title: "standard rules/interactivity",
 } satisfies Meta;
 
 export default meta;

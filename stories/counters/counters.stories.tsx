@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, QuotesDemo } from "./CountersDemo";
 
 const meta = {
-  title: "rules/counters",
+  title: "standard rules/counters",
 } satisfies Meta;
 
 export default meta;

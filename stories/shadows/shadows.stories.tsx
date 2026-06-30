@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { BoxShadowDemo, InsetRingColorDemo, InsetRingWidthDemo, InsetShadowColorDemo, InsetShadowDemo, RingColorDemo, RingOffsetColorDemo, RingOffsetDemo, RingWidthDemo, ShadowColorDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
 
 const meta = {
-  title: "rules/shadows",
+  title: "standard rules/shadows",
 } satisfies Meta;
 
 export default meta;

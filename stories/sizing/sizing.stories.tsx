@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { BlockSizeDemo, HeightDemo, InlineSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
 
 const meta = {
-  title: "rules/sizing",
+  title: "standard rules/sizing",
 } satisfies Meta;
 
 export default meta;

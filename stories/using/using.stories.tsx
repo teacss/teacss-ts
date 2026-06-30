@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Using } from "./Using";
 
-// Top-level "using" group: a getting-started guide — install, configure, use.
+// Getting started guide: install, configure, use.
 const meta = {
-  title: "using",
+  title: "started/installation",
 } satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const GettingStarted: Story = { name: "using", render: () => <Using /> };
+export const Installation: Story = { name: "installation", render: () => <Using /> };

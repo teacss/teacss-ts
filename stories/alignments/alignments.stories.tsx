@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo, PlaceItemsDemo, PlaceSelfDemo } from "./AlignmentsDemo";
 
 const meta = {
-  title: "rules/alignments",
+  title: "standard rules/alignments",
 } satisfies Meta;
 
 export default meta;

@@ -1,7 +1,7 @@
 // Renders a category's generated classes as a two-column grid of class names.
 // The emitted CSS for each class is kept out of
 // the way and revealed in a popover on hover, so the default view stays a clean,
-// dense, scannable index. Mounted beside each rules/<category> demo.
+// dense, scannable index. Mounted beside each standard rules/<category> demo.
 
 import type { CSSProperties } from "react";
 import { formatCss } from "./formatCss";

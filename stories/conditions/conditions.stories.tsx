@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ConditionsReference } from "./ConditionsReference";
 
-// Standalone reference (under bases/): the full `@` condition-axis vocabulary.
+// Standalone reference (under concepts/): the full `@` condition-axis vocabulary.
 const meta = {
-  title: "bases/conditions",
+  title: "concepts/conditions",
 } satisfies Meta;
 
 export default meta;

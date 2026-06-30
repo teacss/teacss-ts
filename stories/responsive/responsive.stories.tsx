@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { ResponsiveDemo } from "./ResponsiveDemo";
 
-// Standalone guide (under bases/): how to do responsive design with the @ axis.
+// Standalone guide (under concepts/): how to do responsive design with the @ axis.
 const meta = {
-  title: "bases/responsive",
+  title: "concepts/responsive",
 } satisfies Meta;
 
 export default meta;

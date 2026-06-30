@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
 
 const meta = {
-  title: "rules/compositing",
+  title: "standard rules/compositing",
 } satisfies Meta;
 
 export default meta;

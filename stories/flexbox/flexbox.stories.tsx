@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { FlexBasisDemo, FlexDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo } from "./FlexboxDemo";
 
 const meta = {
-  title: "rules/flexbox",
+  title: "standard rules/flexbox",
 } satisfies Meta;
 
 export default meta;

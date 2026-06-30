@@ -4,7 +4,7 @@ import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionAreaDemo, Vis
 import { BoxSizing, Clear, Display, Float, PositionArea, Visibility, ZIndex } from "./positioning.stories";
 
 function renderStory(story: typeof PositionArea) {
-  const args = { title: "rules/positioning" };
+  const args = { title: "standard rules/positioning" };
   return renderToStaticMarkup(story.render?.(args, { args, globals: {}, loaded: {}, parameters: {} } as never) ?? null);
 }
 

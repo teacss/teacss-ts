@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { AspectRatioDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeMarginDemo, ShapeOutsideDemo } from "./LayoutDemo";
 
 const meta = {
-  title: "rules/layout",
+  title: "standard rules/layout",
 } satisfies Meta;
 
 export default meta;

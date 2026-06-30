@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
 
 const meta = {
-  title: "rules/spacing",
+  title: "standard rules/spacing",
 } satisfies Meta;
 
 export default meta;

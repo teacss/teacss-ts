@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { AnchorNameDemo, BoxDecorationBreakDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
 
 const meta = {
-  title: "rules/positioning",
+  title: "standard rules/positioning",
 } satisfies Meta;
 
 export default meta;

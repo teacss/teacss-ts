@@ -18,7 +18,7 @@ import {
 } from "./AnimationsDemo";
 
 const meta = {
-  title: "rules/animations",
+  title: "standard rules/animations",
 } satisfies Meta;
 
 export default meta;

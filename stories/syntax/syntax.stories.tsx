@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { SyntaxReference } from "./SyntaxReference";
 
-// Standalone reference (under bases/): the editor token-highlighting design,
+// Standalone reference (under concepts/): the editor token-highlighting design,
 // every token kind colored by the real language-service tokenizer.
 const meta = {
-  title: "bases/syntax",
+  title: "concepts/syntax",
 } satisfies Meta;
 
 export default meta;

@@ -32,7 +32,7 @@ import {
 } from "./TransformsDemo";
 
 const meta = {
-  title: "rules/transforms",
+  title: "standard rules/transforms",
 } satisfies Meta;
 
 export default meta;
