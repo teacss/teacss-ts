@@ -1,10 +1,24 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
 const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 
 // Per-property demos: each renders above its property's reference list.
+
+const scrollbarWidthRows = [
+  ["scrollbar-width:auto", "scrollbar-width:auto;"],
+  ["scrollbar-width:thin", "scrollbar-width:thin;"],
+  ["scrollbar-width:none", "scrollbar-width:none;"],
+] as const;
+
+const scrollbarWidthGroups: RuleTokenGroup[] = [
+  {
+    title: "scrollbar-width",
+    rows: scrollbarWidthRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
 
 export function ScrollSnapTypeDemo() {
   return (
@@ -101,17 +115,23 @@ export function OverscrollBehaviorDemo() {
 export function ScrollbarWidthDemo() {
   return (
     <DemoCanvas title="scrollbar-width" intro="Selects a thin scrollbar, hides it, or keeps the default width.">
-      <DemoSection label="scrollbar-width:thin" note="Renders a thinner scrollbar where supported (Firefox / Chromium).">
-        <div className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>thin scrollbar</div>
-        </div>
-      </DemoSection>
+      <div style={ruleStack}>
+        <RuleExample label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling.">
+          <RuleTokenGroups groups={scrollbarWidthGroups} anchorPrefix="scrollbar-width" />
+        </RuleExample>
 
-      <DemoSection label="scrollbar-width:none" note="Hides the scrollbar entirely while keeping the area scrollable.">
-        <div className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>scrollbar hidden — still scrolls</div>
-        </div>
-      </DemoSection>
+        <DemoSection label="scrollbar-width:thin" note="Renders a thinner scrollbar where supported (Firefox / Chromium).">
+          <div className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto" }}>
+            <div style={{ height: 200 }}>thin scrollbar</div>
+          </div>
+        </DemoSection>
+
+        <DemoSection label="scrollbar-width:none" note="Hides the scrollbar entirely while keeping the area scrollable.">
+          <div className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto" }}>
+            <div style={{ height: 200 }}>scrollbar hidden — still scrolls</div>
+          </div>
+        </DemoSection>
+      </div>
     </DemoCanvas>
   );
 }
