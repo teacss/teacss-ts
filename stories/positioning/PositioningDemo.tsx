@@ -1,10 +1,32 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 
 // Per-property demos: each renders above its property's reference list,
 // illustrating representative values side by side.
+
+const boxSizingRows = [
+  ["box-sizing:border", "box-sizing:border-box;"],
+  ["box-sizing:content", "box-sizing:content-box;"],
+  ["box-sizing:border-box", "box-sizing:border-box;"],
+  ["box-sizing:content-box", "box-sizing:content-box;"],
+  ["box-sizing:inherit", "box-sizing:inherit;"],
+  ["box-sizing:initial", "box-sizing:initial;"],
+  ["box-sizing:revert", "box-sizing:revert;"],
+  ["box-sizing:revert-layer", "box-sizing:revert-layer;"],
+  ["box-sizing:unset", "box-sizing:unset;"],
+  ["border-box", "box-sizing:border-box;"],
+  ["content-box", "box-sizing:content-box;"],
+] as const;
+
+const boxSizingGroups: RuleTokenGroup[] = [
+  {
+    title: "box-sizing",
+    rows: boxSizingRows.map(([className, css]): RuleTokenRow => ({ className, css })),
+  },
+];
 
 export function DisplayDemo() {
   return (
@@ -176,29 +198,35 @@ export function BoxDecorationBreakDemo() {
 export function BoxSizingDemo() {
   return (
     <DemoCanvas title="box-sizing" intro="Decides whether width/height include padding and border. `border-box` and `content-box` are also available as bare values (no prefix).">
-      <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
-        <div style={frame}>
-          <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
-            declared 160px
-          </div>
-        </div>
-      </DemoSection>
+      <div style={ruleStack}>
+        <RuleExample label="box-sizing:" note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are included below.">
+          <RuleTokenGroups groups={boxSizingGroups} anchorPrefix="box-sizing" />
+        </RuleExample>
 
-      <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
-        <div style={frame}>
-          <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
-            declared 160px
+        <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
+          <div style={frame}>
+            <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
+              declared 160px
+            </div>
           </div>
-        </div>
-      </DemoSection>
+        </DemoSection>
 
-      <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
-        <div style={frame}>
-          <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
-            declared 160px → wider
+        <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
+          <div style={frame}>
+            <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
+              declared 160px
+            </div>
           </div>
-        </div>
-      </DemoSection>
+        </DemoSection>
+
+        <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
+          <div style={frame}>
+            <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
+              declared 160px → wider
+            </div>
+          </div>
+        </DemoSection>
+      </div>
     </DemoCanvas>
   );
 }
