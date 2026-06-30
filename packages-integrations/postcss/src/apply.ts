@@ -97,11 +97,11 @@ export async function parseApply(root: Root, generator: TeacssGenerator, directi
               }
             }
 
-            const css_parsed = postcss.parse(css);
-            css_parsed.walkDecls((declaration) => {
+            const parsedCss = postcss.parse(css);
+            parsedCss.walkDecls((declaration) => {
               declaration.source = source;
             });
-            parentAfterNodes.push(...css_parsed.nodes);
+            parentAfterNodes.push(...parsedCss.nodes);
           } else {
             const css = postcss.parse(body);
             css.walkDecls((declaration) => {

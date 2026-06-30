@@ -101,13 +101,13 @@ export function createPlugin(options: TeacssPostcssPluginOptions) {
     }
 
     const globs = generator.config.content?.filesystem ?? defaultFilesystemGlobs;
-    const needCheckNodeMoudules = globs.some((i) => i.includes("node_modules"));
+    const needCheckNodeModules = globs.some((i) => i.includes("node_modules"));
     const plainContent = [...inlineOptionContent, ...(generator.config.content?.inline ?? [])];
 
     const entries = await glob(isScanTarget ? globs : [from], {
       cwd,
       absolute: true,
-      ignore: needCheckNodeMoudules ? undefined : ["**/node_modules/**"],
+      ignore: needCheckNodeModules ? undefined : ["**/node_modules/**"],
       expandDirectories: false,
     });
 

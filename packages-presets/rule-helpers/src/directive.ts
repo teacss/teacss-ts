@@ -44,7 +44,7 @@ export function transformThemeString(code: string, theme: Record<string, any>, t
 
     return value;
   } else if (throwOnMissing) {
-    throw new Error(`theme of "${code}" did not found`);
+    throw new Error(`theme("${code}") was not found`);
   }
 }
 

@@ -7,7 +7,7 @@ export async function transformIconString(generator: TeacssGenerator, icon: stri
   const presetIcons = generator.config.presets?.flat()?.find((i) => i.name === "@teacss/preset-icons") as Preset | undefined;
 
   if (!presetIcons) {
-    console.warn("@teacss/preset-icons not found, icon() directive will be keep as-is");
+    console.warn("@teacss/preset-icons not found, icon() directive will be kept as-is");
     return;
   }
 

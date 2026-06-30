@@ -177,8 +177,8 @@ export async function build(_options: CliOptions) {
 
       if (ctx.getConfigFileList().map(normalize).includes(absolutePath)) {
         await ctx.reloadConfig();
-        const newOtions = await resolveOptions(_options, ctx.generator.config);
-        Object.assign(options, newOtions);
+        const newOptions = await resolveOptions(_options, ctx.generator.config);
+        Object.assign(options, newOptions);
         await parseEntries(options, fileCache);
 
         const configSources = ctx.getConfigFileList().map(normalize);
