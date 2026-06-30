@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleExample, type RuleGuidanceRow, RuleGuidanceList, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const inner: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "4px 8px" };
@@ -13,12 +13,12 @@ const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "v
 const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#7c3aed", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
 const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
 const scaleExampleStack: CSSProperties = { display: "grid", gap: 14 };
-const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: mono, fontSize: 12, fontWeight: 600 };
 const marginScalePreviewGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, alignItems: "stretch" };
 const marginScaleFrame: CSSProperties = { ...frame, height: 176, boxSizing: "border-box", overflow: "hidden", background: "color-mix(in oklab, currentColor 2%, transparent)" };
 const marginScaleTarget: CSSProperties = { ...inner, minHeight: 32, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" };
 const paddingScalePreviewValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
+const allSidesMarginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "[2px]", "$value", "$x,2px"] as const;
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x,2px"] as const;
 const physicalPaddingGroups = [
   { title: "padding-top", prefix: "pt", property: "padding-top" },
@@ -130,25 +130,6 @@ const allSidesPaddingGroups: RuleTokenGroup[] = [
   },
 ];
 
-const marginScaleGuidance = [
-  ["m:1x", "Use for tiny optical separation where elements still read as one group."],
-  ["m:2x", "Use for tight separation between chips, icons, badges, or dense inline controls."],
-  ["m:3x", "Use between compact controls or short text blocks that need a visible pause."],
-  ["m:4x", "Use as the default small outside gap between related components."],
-  ["m:5x", "Use when adjacent components need a calmer separation without becoming sections."],
-  ["m:6x", "Use between list items, form rows, or compact component groups."],
-  ["m:7x", "Use for grouped content that should breathe while still staying associated."],
-  ["m:8x", "Use between larger blocks inside the same surface or page region."],
-  ["m:9x", "Use sparingly for generous separation between major regions."],
-  ["m:0", "Use to remove outside space and let parent layout or gap utilities control spacing."],
-  ["m:auto", "Use to absorb free space, commonly to center a sized block or push an item in a flex/grid context."],
-  ["m:-1x", "Use a tiny negative offset for optical alignment with neighboring edges."],
-  ["m:-4", "Use negative margin only when an element intentionally overlaps or escapes its container."],
-  ["m:[2px]", "Use an arbitrary value when matching an exact design measurement outside the scale."],
-  ["m:$value", "Use a value-side CSS variable when outside spacing comes from runtime or theme state."],
-  ["m:$x,2px", "Use a CSS variable fallback when the margin variable may be unset."],
-] as const;
-
 function paddingEdgeCss(property: string, value: (typeof paddingEdgeValues)[number]) {
   if (value === "0") return property + ":0;";
   if (value === "$value") return property + ":var(--value);";
@@ -169,6 +150,13 @@ function marginCss(property: string, value: string) {
   }
   return property + ":var(--spacing-" + value + ");";
 }
+
+const allSidesMarginGroups: RuleTokenGroup[] = [
+  {
+    title: "margin",
+    rows: allSidesMarginValues.map((value): RuleTokenRow => ({ className: `m:${value}`, css: marginCss("margin", value) })),
+  },
+];
 
 function marginClassGroups(groups: readonly { title: string; prefix: string; property: string }[]): RuleTokenGroup[] {
   return groups.map((group) => ({
@@ -197,20 +185,6 @@ function PaddingExample({ label, note, children }: { label: string; note: ReactN
 
 function PaddingClassGroups({ groups, anchorPrefix }: { groups: readonly { title: string; prefix: string; property: string }[]; anchorPrefix: string }) {
   return <RuleTokenGroups groups={paddingClassGroups(groups)} anchorPrefix={anchorPrefix} />;
-}
-
-function MarginScaleGuidance() {
-  const rows: RuleGuidanceRow[] = marginScaleGuidance.map(([className, guidance]) => ({
-    className,
-    guidance,
-    css: marginCss("margin", className.slice("m:".length)),
-  }));
-  return (
-    <div style={scaleExampleStack}>
-      <p style={classGroupTitle}>margin</p>
-      <RuleGuidanceList rows={rows} anchorPrefix="margin-all" />
-    </div>
-  );
 }
 
 function PaddingScalePreview() {
@@ -400,7 +374,7 @@ export function MarginDemo() {
     <DemoCanvas title="margin" intro="Margin creates outside space around an element. Use `m:*` for all sides, axis and edge prefixes for specific directions, and logical prefixes when layout should follow writing direction. Margin also supports `auto` and negative values on the value side.">
       <RuleExample label="m:" note="All-sides margin offsets the element from surrounding content.">
         <div style={ruleStack}>
-          <MarginScaleGuidance />
+          <RuleTokenGroups groups={allSidesMarginGroups} anchorPrefix="margin-all" />
           <MarginScalePreview />
         </div>
       </RuleExample>
