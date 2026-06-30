@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { propRender } from "../_vocab/vocabRender";
 import { MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
 
 const meta = {
@@ -11,4 +10,4 @@ type Story = StoryObj<typeof meta>;
 
 export const Padding: Story = { name: "padding", render: () => <PaddingDemo /> };
 export const Margin: Story = { name: "margin", render: () => <MarginDemo /> };
-export const Space: Story = { name: "space", render: propRender("spacing", "space", SpaceDemo) };
+export const Space: Story = { name: "space", render: () => <SpaceDemo /> };

@@ -20,6 +20,7 @@ const paddingScalePreviewValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
 const allSidesMarginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "[2px]", "$value", "$x,2px"] as const;
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x,2px"] as const;
+const spaceValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const physicalPaddingGroups = [
   { title: "padding-top", prefix: "pt", property: "padding-top" },
   { title: "padding-right", prefix: "pr", property: "padding-right" },
@@ -151,10 +152,27 @@ function marginCss(property: string, value: string) {
   return property + ":var(--spacing-" + value + ");";
 }
 
+function spaceCss(axis: "x" | "y", value: (typeof spaceValues)[number]) {
+  const spacing = `var(--spacing-${value})`;
+  if (axis === "x") return `--T-space-x-reverse:0;margin-inline-start: calc(${spacing} * var(--T-space-x-reverse));margin-inline-end: calc(${spacing} * calc(1 - var(--T-space-x-reverse)));`;
+  return `--T-space-y-reverse:0;margin-block-start: calc(${spacing} * var(--T-space-y-reverse));margin-block-end: calc(${spacing} * calc(1 - var(--T-space-y-reverse)));`;
+}
+
 const allSidesMarginGroups: RuleTokenGroup[] = [
   {
     title: "margin",
     rows: allSidesMarginValues.map((value): RuleTokenRow => ({ className: `m:${value}`, css: marginCss("margin", value) })),
+  },
+];
+
+const spaceGroups: RuleTokenGroup[] = [
+  {
+    title: "space-x",
+    rows: spaceValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })),
+  },
+  {
+    title: "space-y",
+    rows: spaceValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })),
   },
 ];
 
@@ -511,6 +529,10 @@ export function MarginDemo() {
 export function SpaceDemo() {
   return (
     <DemoCanvas title="space" intro="Gap inserted between stacked or inline children via the space-between utilities.">
+      <RuleExample label="space-x: / space-y:" note="Space utilities insert margin between sibling children on one axis.">
+        <RuleTokenGroups groups={spaceGroups} anchorPrefix="space-all" />
+      </RuleExample>
+
       <DemoSection label="space-y:2x vs space-y:6x" note="Vertical gap inserted between stacked children — wider value, wider gaps.">
         <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
           <div className="space-y:2x" style={frame}>
