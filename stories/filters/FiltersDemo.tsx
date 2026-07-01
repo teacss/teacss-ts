@@ -1,258 +1,39 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 
-type BackdropDemoRow = RuleGuidanceRow & {
-  sampleClassName?: string;
-  sampleLabel?: ReactNode;
+type FilterTarget = "foreground" | "backdrop";
+type FilterDemoRow = RuleGuidanceRow & {
+  value: string;
 };
 
-// Every filter swatch shares the same colorful base so the effect of each value
-// is easy to read across a ramp. A monospace label sits centered on the fill.
-const swatch = { width: 160, height: 64, display: "grid", placeItems: "center", color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)", fontFamily: "ui-monospace, monospace" } as const;
-
-// Brightness/contrast/saturate/grayscale read best over a fill with a full range
-// of hues and tones, so these use a multi-stop gradient rather than the flat one.
-const tonal = { ...swatch, background: "linear-gradient(135deg,#1e1b4b 0%,#7c3aed 35%,#ec4899 65%,#fde047 100%)" } as const;
-
-// Per-property demos: each renders above its property's reference list,
-// illustrating representative values as an intensity ramp.
-
-export function BlurDemo() {
-  return (
-    <DemoCanvas title="blur" intro="Gaussian blur from the blur scale (none, 1x–6x). Larger steps soften the element more.">
-      <DemoSection label="blur:none" note="No blur — the baseline.">
-        <div className="blur:none" style={swatch}>
-          none
-        </div>
-      </DemoSection>
-      <DemoSection label="blur:1x" note="A faint softening.">
-        <div className="blur:1x" style={swatch}>
-          1x
-        </div>
-      </DemoSection>
-      <DemoSection label="blur:3x" note="A moderate blur.">
-        <div className="blur:3x" style={swatch}>
-          3x
-        </div>
-      </DemoSection>
-      <DemoSection label="blur:6x" note="The strongest step on the scale.">
-        <div className="blur:6x" style={swatch}>
-          6x
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function BrightnessDemo() {
-  return (
-    <DemoCanvas title="brightness" intro="Scales luminance as a percentage. Below 100 darkens, above 100 brightens; 100 is unchanged.">
-      <DemoSection label="brightness:50" note="Darkens the element to half brightness.">
-        <div className="brightness:50" style={tonal}>
-          50
-        </div>
-      </DemoSection>
-      <DemoSection label="brightness:100" note="Unchanged — the baseline.">
-        <div className="brightness:100" style={tonal}>
-          100
-        </div>
-      </DemoSection>
-      <DemoSection label="brightness:150" note="Brightens the element to 150%.">
-        <div className="brightness:150" style={tonal}>
-          150
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function ContrastDemo() {
-  return (
-    <DemoCanvas title="contrast" intro="Scales contrast as a percentage. Below 100 flattens tones toward gray, above 100 deepens them.">
-      <DemoSection label="contrast:50" note="Flattens tones — lower contrast.">
-        <div className="contrast:50" style={tonal}>
-          50
-        </div>
-      </DemoSection>
-      <DemoSection label="contrast:100" note="Unchanged — the baseline.">
-        <div className="contrast:100" style={tonal}>
-          100
-        </div>
-      </DemoSection>
-      <DemoSection label="contrast:200" note="Doubles the contrast.">
-        <div className="contrast:200" style={tonal}>
-          200
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function SaturateDemo() {
-  return (
-    <DemoCanvas title="saturate" intro="Scales color saturation as a percentage. 0 is fully gray, 100 is unchanged, above 100 over-saturates.">
-      <DemoSection label="saturate:0" note="Fully desaturated — no color.">
-        <div className="saturate:0" style={tonal}>
-          0
-        </div>
-      </DemoSection>
-      <DemoSection label="saturate:100" note="Unchanged — the baseline.">
-        <div className="saturate:100" style={tonal}>
-          100
-        </div>
-      </DemoSection>
-      <DemoSection label="saturate:200" note="Doubles the color intensity.">
-        <div className="saturate:200" style={tonal}>
-          200
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function GrayscaleDemo() {
-  return (
-    <DemoCanvas title="grayscale" intro="Desaturates toward gray as a percentage: 0 keeps full color, 100 removes it entirely.">
-      <DemoSection label="grayscale:0" note="Full color — the baseline.">
-        <div className="grayscale:0" style={tonal}>
-          0
-        </div>
-      </DemoSection>
-      <DemoSection label="grayscale:50" note="Half desaturated.">
-        <div className="grayscale:50" style={tonal}>
-          50
-        </div>
-      </DemoSection>
-      <DemoSection label="grayscale:100" note="Removes all color.">
-        <div className="grayscale:100" style={tonal}>
-          100
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function SepiaDemo() {
-  return (
-    <DemoCanvas title="sepia" intro="Applies a warm sepia tone as a percentage, from none (0) to a full vintage cast (100).">
-      <DemoSection label="sepia:0" note="No tone — the baseline.">
-        <div className="sepia:0" style={tonal}>
-          0
-        </div>
-      </DemoSection>
-      <DemoSection label="sepia:50" note="A partial warm tint.">
-        <div className="sepia:50" style={tonal}>
-          50
-        </div>
-      </DemoSection>
-      <DemoSection label="sepia:100" note="A full warm sepia tone.">
-        <div className="sepia:100" style={tonal}>
-          100
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function InvertDemo() {
-  return (
-    <DemoCanvas title="invert" intro="Inverts color channels as a percentage: 0 is the original, 100 is a full photographic negative.">
-      <DemoSection label="invert:0" note="Original colors — the baseline.">
-        <div className="invert:0" style={swatch}>
-          0
-        </div>
-      </DemoSection>
-      <DemoSection label="invert:50" note="Halfway inverted — washes toward mid-gray.">
-        <div className="invert:50" style={swatch}>
-          50
-        </div>
-      </DemoSection>
-      <DemoSection label="invert:100" note="A full negative — every channel flipped.">
-        <div className="invert:100" style={swatch}>
-          100
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function HueRotateDemo() {
-  return (
-    <DemoCanvas title="hue-rotate" intro="Rotates every hue around the color wheel by the given angle.">
-      <DemoSection label="hue-rotate:45" note="A small shift around the wheel.">
-        <div className="hue-rotate:45" style={swatch}>
-          45
-        </div>
-      </DemoSection>
-      <DemoSection label="hue-rotate:90" note="A quarter turn of the wheel.">
-        <div className="hue-rotate:90" style={swatch}>
-          90
-        </div>
-      </DemoSection>
-      <DemoSection label="hue-rotate:180" note="Opposite hues — a half turn.">
-        <div className="hue-rotate:180" style={swatch}>
-          180
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function FilterDemo() {
-  return (
-    <DemoCanvas title="filter" intro="Each sub-filter writes its own var into a composed filter, so several stack on one element.">
-      <DemoSection label="brightness:150 contrast:200 saturate:150" note="Filters compose — three at once.">
-        <div className="brightness:150 contrast:200 saturate:150" style={tonal}>
-          stacked
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function DropShadowDemo() {
-  return (
-    <DemoCanvas title="drop-shadow" intro="Shadow that follows the rendered alpha shape (a filter, not box-shadow), from the drop-shadow scale.">
-      <DemoSection label="drop-shadow:1x" note="A subtle shape-aware shadow.">
-        <div className="drop-shadow:1x" style={swatch}>
-          1x
-        </div>
-      </DemoSection>
-      <DemoSection label="drop-shadow:3x" note="A deeper lift off the page.">
-        <div className="drop-shadow:3x" style={swatch}>
-          3x
-        </div>
-      </DemoSection>
-      <DemoSection label="drop-shadow:5x" note="The strongest step — shadow hugs the alpha shape, not the box.">
-        <div className="drop-shadow:5x" style={{ ...swatch, clipPath: "polygon(50% 0,100% 100%,0 100%)" }}>
-          5x
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-export function BackdropFilterDemo() {
-  return (
-    <DemoCanvas title="backdrop-filter" intro="backdrop-filter applies to whatever sits behind the element.">
-      <DemoSection label="backdrop-filter:[blur(4px)]" note="Blurs whatever is behind the panel.">
-        <div style={{ position: "relative", width: 220, height: 80, background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px)" }}>
-          <div className="backdrop-filter:[blur(4px)]" style={{ position: "absolute", inset: 16, display: "grid", placeItems: "center", color: "#fff" }}>
-            backdrop
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
-}
-
-// Each backdrop-* utility is one sub-filter of backdrop-filter. The patterned
-// stage gives the transparent panel real content behind it, so the effect reads.
+const filterTable = tables.filters as Record<string, VocabRow[]>;
+const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+const swatch: CSSProperties = {
+  width: 132,
+  minHeight: 64,
+  display: "grid",
+  placeItems: "center",
+  color: "#fff",
+  background: "linear-gradient(135deg,#7c3aed,#ec4899)",
+  fontFamily: mono,
+  fontSize: 12,
+  textAlign: "center",
+};
+const tonal: CSSProperties = {
+  ...swatch,
+  background: "linear-gradient(135deg,#1e1b4b 0%,#7c3aed 35%,#ec4899 65%,#fde047 100%)",
+};
+const shapeSwatch: CSSProperties = {
+  ...swatch,
+  clipPath: "polygon(50% 0,100% 100%,0 100%)",
+};
 const backdropStage: CSSProperties = {
   position: "relative",
-  width: 220,
+  width: 180,
   height: 92,
   overflow: "hidden",
   background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px,#fde047 24px 36px)",
@@ -263,121 +44,367 @@ const backdropPanel: CSSProperties = {
   display: "grid",
   placeItems: "center",
   color: "#fff",
-  background: "rgb(255 255 255 / 18%)",
+  background: "rgb(255 255 255 / 20%)",
   border: "1px solid rgb(255 255 255 / 48%)",
-  fontFamily: "ui-monospace, monospace",
+  fontFamily: mono,
+  fontSize: 12,
   fontWeight: 600,
+  textAlign: "center",
 };
 
-function BackdropSample({ className, children }: { className: string; children: ReactNode }) {
+const blurPx: Record<string, number> = { none: 0, "1x": 1, "2x": 2, "3x": 4, "4x": 8, "5x": 12, "6x": 16 };
+const shadowStops: Record<string, string> = {
+  none: "none",
+  "1x": "drop-shadow(0 2px 2px rgb(0 0 0 / 0.22))",
+  "2x": "drop-shadow(0 4px 4px rgb(0 0 0 / 0.25))",
+  "3x": "drop-shadow(0 7px 8px rgb(0 0 0 / 0.3))",
+  "4x": "drop-shadow(0 10px 12px rgb(0 0 0 / 0.34))",
+  "5x": "drop-shadow(0 14px 18px rgb(0 0 0 / 0.38))",
+};
+
+const tokenValue = (className: string) => (className.includes(":") ? className.slice(className.indexOf(":") + 1) : className);
+const labelValue = (value: string) => {
+  if (value === "filter" || value === "backdrop-filter") return "composed";
+  if (value.length > 13) return value.replace("revert-layer", "revert layer");
+  return value;
+};
+
+function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
+  return (filterTable[property] ?? []).map((row) => {
+    const value = tokenValue(row.class);
+    return { className: row.class, css: row.css, value, guidance: guidance(value, row.class) };
+  });
+}
+
+function cascadeGuidance(property: string, value: string) {
+  if (value === "inherit") return `Uses the parent element's ${property}, useful when a nested element must stay visually tied to its wrapper.`;
+  if (value === "initial") return `Resets ${property} to the CSS initial value.`;
+  if (value === "revert") return `Reverts ${property} back to the value from the previous cascade origin.`;
+  if (value === "revert-layer") return `Reverts ${property} to the previous cascade layer.`;
+  if (value === "unset") return `Acts like inherit for inherited properties and initial for non-inherited ones; ${property} itself resets to its initial behavior.`;
+  return "";
+}
+
+function blurGuidance(value: string, target: FilterTarget) {
+  const subject = target === "foreground" ? "the element" : "the content behind the panel";
+  if (value === "none") return `No blur; ${subject} stays sharp.`;
+  if (value === "1x" || value === "2x") return `A light blur that softens ${subject} without hiding structure.`;
+  if (value === "3x" || value === "4x") return `A readable middle blur for frosted UI or soft-focus previews.`;
+  return `A strong blur that turns ${subject} into an atmospheric shape.`;
+}
+
+function percentGuidance(kind: "brightness" | "contrast" | "grayscale" | "invert" | "opacity" | "saturate" | "sepia", value: string, target: FilterTarget) {
+  const subject = target === "foreground" ? "element" : "backdrop";
+  if (kind === "brightness") {
+    if (value === "0") return `Turns the ${subject} fully black.`;
+    if (value === "100") return `Keeps the ${subject}'s original brightness.`;
+    return `Darkens the ${subject} to ${value}% brightness; values above 100 are available through dynamic percentages.`;
+  }
+  if (kind === "contrast") {
+    if (value === "0") return `Flattens the ${subject} to a single gray tone.`;
+    if (value === "100") return `Keeps the ${subject}'s original contrast.`;
+    return `Reduces contrast to ${value}%, making busy details calmer.`;
+  }
+  if (kind === "grayscale") {
+    if (value === "0") return `Keeps the ${subject} in full color.`;
+    if (value === "100") return `Removes all color from the ${subject}.`;
+    return `Partially desaturates the ${subject}; ${value}% is a controlled step toward gray.`;
+  }
+  if (kind === "invert") {
+    if (value === "0") return `Keeps the ${subject}'s original color channels.`;
+    if (value === "100") return `Fully inverts the ${subject} like a photographic negative.`;
+    return `Partially inverts color channels, moving the ${subject} toward a mid-tone reversal.`;
+  }
+  if (kind === "opacity") {
+    if (value === "0") return `Removes the visual contribution of the backdrop filter while the panel stays present.`;
+    if (value === "100") return `Uses the full strength of the backdrop filter pipeline.`;
+    return `Runs the backdrop filter pipeline at ${value}% strength; pair it with blur or color filters so the change is visible.`;
+  }
+  if (kind === "saturate") {
+    if (value === "0") return `Removes all color intensity from the ${subject}.`;
+    if (value === "100") return `Keeps the ${subject}'s original saturation.`;
+    return `Lowers color intensity to ${value}%; values above 100 can intentionally over-saturate.`;
+  }
+  if (value === "0") return `Leaves the ${subject} with no sepia cast.`;
+  if (value === "100") return `Applies a full warm sepia treatment to the ${subject}.`;
+  return `Adds a partial warm sepia tone to the ${subject}.`;
+}
+
+function hueGuidance(value: string, target: FilterTarget) {
+  const subject = target === "foreground" ? "element" : "backdrop";
+  if (value === "0") return `Keeps the ${subject}'s hues unchanged.`;
+  if (value === "180") return `Rotates hues halfway around the color wheel, pushing colors toward their opposites.`;
+  if (value === "270") return `Rotates hues three quarters around the color wheel.`;
+  return `Rotates hues by ${value} degrees; useful when the color family should shift without changing lightness.`;
+}
+
+function dropShadowGuidance(value: string) {
+  if (value === "none") return "No drop shadow; the rendered alpha shape stays flat.";
+  if (value === "1x" || value === "2x") return "A subtle alpha-aware lift. Unlike box-shadow, the shadow follows the rendered shape.";
+  if (value === "3x" || value === "4x") return "A stronger shape-aware shadow for floated artwork, icons, or clipped images.";
+  return "The deepest generated drop-shadow step; keep enough surrounding space so it is not clipped.";
+}
+
+function filterKeywordGuidance(value: string) {
+  if (value === "filter") return "Enables TeaCSS's composed foreground filter pipeline so blur, brightness, contrast, and other sub-filter utilities can stack.";
+  if (value === "none") return "Clears every foreground filter and renders the element normally.";
+  return cascadeGuidance("filter", value);
+}
+
+function backdropFilterKeywordGuidance(value: string) {
+  if (value === "backdrop-filter") return "Enables TeaCSS's composed backdrop-filter pipeline so backdrop-blur, backdrop-brightness, and sibling utilities can stack.";
+  if (value === "none") return "Clears every backdrop filter so the content behind the panel stays unchanged.";
+  return cascadeGuidance("backdrop-filter", value);
+}
+
+function foregroundFilterValue(property: string, value: string) {
+  if (property === "blur") return `blur(${blurPx[value] ?? 0}px)`;
+  if (property === "brightness") return `brightness(${value}%)`;
+  if (property === "contrast") return `contrast(${value}%)`;
+  if (property === "drop-shadow") return shadowStops[value] ?? "none";
+  if (property === "grayscale") return `grayscale(${value}%)`;
+  if (property === "hue-rotate") return `hue-rotate(${value}deg)`;
+  if (property === "invert") return `invert(${value}%)`;
+  if (property === "saturate") return `saturate(${value}%)`;
+  if (property === "sepia") return `sepia(${value}%)`;
+  if (value === "filter") return "blur(3px) brightness(115%) saturate(140%)";
+  return value;
+}
+
+function backdropFilterValue(property: string, value: string) {
+  if (property === "backdrop-blur") return `blur(${blurPx[value] ?? 0}px)`;
+  if (property === "backdrop-brightness") return `brightness(${value}%)`;
+  if (property === "backdrop-contrast") return `contrast(${value}%)`;
+  if (property === "backdrop-grayscale") return `grayscale(${value}%)`;
+  if (property === "backdrop-hue-rotate") return `hue-rotate(${value}deg)`;
+  if (property === "backdrop-invert") return `invert(${value}%)`;
+  if (property === "backdrop-opacity") return `blur(8px) opacity(${value}%)`;
+  if (property === "backdrop-saturate") return `saturate(${value}%)`;
+  if (property === "backdrop-sepia") return `sepia(${value}%)`;
+  if (value === "backdrop-filter") return "blur(8px) saturate(140%)";
+  return value;
+}
+
+function filterStyle(value: string): CSSProperties {
+  return { filter: value };
+}
+
+function backdropStyle(value: string): CSSProperties {
+  return { backdropFilter: value, WebkitBackdropFilter: value } as CSSProperties;
+}
+
+function FilterGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly FilterDemoRow[]; children: ReactNode }) {
   return (
-    <div style={backdropStage}>
-      <div className={className} style={backdropPanel}>
+    <DemoCanvas title={title} intro={intro}>
+      <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`filters-${title}`}>
         {children}
-      </div>
-    </div>
+      </RuleGuidanceSection>
+    </DemoCanvas>
   );
 }
 
-function BackdropSamples({ rows }: { rows: readonly BackdropDemoRow[] }) {
+function ForegroundSamples({ property, rows, baseStyle = tonal }: { property: string; rows: readonly FilterDemoRow[]; baseStyle?: CSSProperties }) {
   return (
     <div style={demoSampleGrid}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <BackdropSample className={row.sampleClassName ?? row.className}>{row.sampleLabel ?? row.className.slice(row.className.indexOf(":") + 1)}</BackdropSample>
+          <div style={{ ...baseStyle, ...filterStyle(foregroundFilterValue(property, row.value)) }}>{labelValue(row.value)}</div>
         </LabeledSample>
       ))}
     </div>
   );
 }
 
-function BackdropGuidedDemo({ title, intro, note, rows }: { title: string; intro: ReactNode; note: ReactNode; rows: readonly BackdropDemoRow[] }) {
+function FilterKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={`${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`filters-${title}`}>
-        <BackdropSamples rows={rows} />
-      </RuleGuidanceSection>
-    </DemoCanvas>
+    <div style={demoSampleGrid}>
+      {rows.map((row) => (
+        <LabeledSample key={row.className} label={row.className}>
+          <div style={{ ...swatch, ...filterStyle(foregroundFilterValue("filter", row.value)) }}>{labelValue(row.value)}</div>
+        </LabeledSample>
+      ))}
+      <LabeledSample label="brightness:150 contrast:200 saturate:150">
+        <div className="brightness:150 contrast:200 saturate:150" style={tonal}>
+          stacked
+        </div>
+      </LabeledSample>
+    </div>
+  );
+}
+
+function BackdropSample({ row, property }: { row: FilterDemoRow; property: string }) {
+  const effect = backdropFilterValue(property, row.value);
+  return (
+    <LabeledSample label={row.className}>
+      <div style={backdropStage}>
+        <div style={{ ...backdropPanel, ...backdropStyle(effect) }}>{labelValue(row.value)}</div>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function BackdropSamples({ property, rows }: { property: string; rows: readonly FilterDemoRow[] }) {
+  return (
+    <div style={demoSampleGrid}>
+      {rows.map((row) => (
+        <BackdropSample key={row.className} row={row} property={property} />
+      ))}
+    </div>
+  );
+}
+
+function BackdropKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
+  return (
+    <div style={demoSampleGrid}>
+      {rows.map((row) => (
+        <BackdropSample key={row.className} row={row} property="backdrop-filter" />
+      ))}
+      <LabeledSample label="backdrop-filter:[blur(4px)]">
+        <div style={{ ...backdropStage, ...ruleFrame }}>
+          <div className="backdrop-filter:[blur(4px)]" style={{ ...backdropPanel, ...backdropStyle("blur(4px)") }}>
+            arbitrary
+          </div>
+        </div>
+      </LabeledSample>
+    </div>
+  );
+}
+
+function PercentForegroundDemo({ property, kind, intro, note }: { property: string; kind: Exclude<Parameters<typeof percentGuidance>[0], "opacity">; intro: ReactNode; note: ReactNode }) {
+  const rows = rowsFor(property, (value) => percentGuidance(kind, value, "foreground"));
+  return (
+    <FilterGuidedDemo title={property} intro={intro} note={note} rows={rows}>
+      <ForegroundSamples property={property} rows={rows} />
+    </FilterGuidedDemo>
+  );
+}
+
+function PercentBackdropDemo({ property, kind, intro, note }: { property: string; kind: Parameters<typeof percentGuidance>[0]; intro: ReactNode; note: ReactNode }) {
+  const rows = rowsFor(property, (value) => percentGuidance(kind, value, "backdrop"));
+  return (
+    <FilterGuidedDemo title={property} intro={intro} note={note} rows={rows}>
+      <BackdropSamples property={property} rows={rows} />
+    </FilterGuidedDemo>
+  );
+}
+
+export function BlurDemo() {
+  const rows = rowsFor("blur", (value) => blurGuidance(value, "foreground"));
+  return (
+    <FilterGuidedDemo title="blur" intro="Gaussian blur softens the whole element. Larger steps spread pixels farther from their original edge." note="Use blur for foreground effects; use backdrop-blur when the page behind a translucent panel should soften." rows={rows}>
+      <ForegroundSamples property="blur" rows={rows} baseStyle={swatch} />
+    </FilterGuidedDemo>
+  );
+}
+
+export function BrightnessDemo() {
+  return <PercentForegroundDemo property="brightness" kind="brightness" intro="Brightness scales luminance as a percentage." note="The generated reference ramp covers 0-100. Dynamic percentages like brightness:150 are still useful when an effect needs to brighten above the original." />;
+}
+
+export function ContrastDemo() {
+  return <PercentForegroundDemo property="contrast" kind="contrast" intro="Contrast changes the distance between dark and light tones." note="Lower values flatten detail; dynamic values above 100 can make the element more graphic and punchy." />;
+}
+
+export function SaturateDemo() {
+  return <PercentForegroundDemo property="saturate" kind="saturate" intro="Saturate scales color intensity." note="Use lower values to calm color and dynamic values above 100 when a deliberate over-saturated treatment is needed." />;
+}
+
+export function GrayscaleDemo() {
+  return <PercentForegroundDemo property="grayscale" kind="grayscale" intro="Grayscale removes color while preserving lightness." note="This is often better than opacity when the element should remain readable but feel inactive or muted." />;
+}
+
+export function SepiaDemo() {
+  return <PercentForegroundDemo property="sepia" kind="sepia" intro="Sepia adds a warm brown photographic tone." note="Use it sparingly for editorial or media effects; it changes every color in the element." />;
+}
+
+export function InvertDemo() {
+  return <PercentForegroundDemo property="invert" kind="invert" intro="Invert flips color channels toward their opposite values." note="It is a strong treatment. Check contrast and readability after applying it to text or icons." />;
+}
+
+export function HueRotateDemo() {
+  const rows = rowsFor("hue-rotate", (value) => hueGuidance(value, "foreground"));
+  return (
+    <FilterGuidedDemo title="hue-rotate" intro="Hue rotation moves colors around the color wheel without directly changing brightness." note="The generated examples use common angles; arbitrary angle values can be used when a precise rotation is needed." rows={rows}>
+      <ForegroundSamples property="hue-rotate" rows={rows} baseStyle={swatch} />
+    </FilterGuidedDemo>
+  );
+}
+
+export function DropShadowDemo() {
+  const rows = rowsFor("drop-shadow", dropShadowGuidance);
+  return (
+    <FilterGuidedDemo title="drop-shadow" intro="Drop shadow is a filter shadow that follows the rendered alpha shape, not the element's rectangular box." note="Use box-shadow for layout boxes. Use drop-shadow for transparent PNGs, clipped shapes, and icons." rows={rows}>
+      <ForegroundSamples property="drop-shadow" rows={rows} baseStyle={shapeSwatch} />
+    </FilterGuidedDemo>
+  );
+}
+
+export function FilterDemo() {
+  const rows = rowsFor("filter", filterKeywordGuidance);
+  return (
+    <FilterGuidedDemo title="filter" label="filter: / filter" intro="filter controls the final foreground filter pipeline." note="Filters compose: sub-filter utilities write CSS variables, and the bare filter utility emits the composed pipeline." rows={rows}>
+      <FilterKeywordSamples rows={rows} />
+    </FilterGuidedDemo>
   );
 }
 
 export function BackdropBlurDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-blur:none", guidance: "The baseline: the content behind the panel stays sharp.", sampleLabel: "none" },
-    { className: "backdrop-blur:2x", guidance: "A readable frosted-panel blur that softens the background without hiding it.", sampleLabel: "2x" },
-    { className: "backdrop-blur:4x", guidance: "A stronger blur for glassy overlays where the backdrop should become secondary.", sampleLabel: "4x" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-blur" intro="Blurs the content behind the panel, not the panel's own text." note="Use backdrop-blur when the overlay should stay readable while the page behind it softens." rows={rows} />;
+  const rows = rowsFor("backdrop-blur", (value) => blurGuidance(value, "backdrop"));
+  return (
+    <FilterGuidedDemo title="backdrop-blur" intro="Backdrop blur softens the content behind a translucent panel, not the panel's own text." note="Use it when foreground UI should stay readable while the page behind it becomes secondary." rows={rows}>
+      <BackdropSamples property="backdrop-blur" rows={rows} />
+    </FilterGuidedDemo>
+  );
 }
 
 export function BackdropBrightnessDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-brightness:50", guidance: "Darkens the backdrop to half brightness under the panel.", sampleLabel: "50" },
-    { className: "backdrop-brightness:100", guidance: "The baseline: the backdrop keeps its original brightness.", sampleLabel: "100" },
-    { className: "backdrop-brightness:150", guidance: "Brightens the backdrop, useful when the panel needs a lighter glass effect.", sampleLabel: "150" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-brightness" intro="Scales the brightness of the content behind the panel." note="Brightness below 100 darkens the backdrop; values above 100 brighten it." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-brightness" kind="brightness" intro="Backdrop brightness changes the luminance of content behind the panel." note="Darkening the content behind a panel can improve foreground text contrast." />;
 }
 
 export function BackdropContrastDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-contrast:50", guidance: "Flattens the backdrop so busy content competes less with the panel.", sampleLabel: "50" },
-    { className: "backdrop-contrast:100", guidance: "The baseline: no extra contrast change.", sampleLabel: "100" },
-    { className: "backdrop-contrast:200", guidance: "Pushes the backdrop to high contrast for a more graphic glass effect.", sampleLabel: "200" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-contrast" intro="Scales the contrast of the content behind the panel." note="Use contrast carefully: high contrast can make the backdrop noisier behind text." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-contrast" kind="contrast" intro="Backdrop contrast changes the tonal range of content behind the panel." note="Lower contrast can make busy imagery easier to place UI over." />;
 }
 
 export function BackdropGrayscaleDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-grayscale:0", guidance: "The baseline: the backdrop keeps full color.", sampleLabel: "0" },
-    { className: "backdrop-grayscale:50", guidance: "Partially removes color, calming the backdrop without making it fully gray.", sampleLabel: "50" },
-    { className: "backdrop-grayscale:100", guidance: "Removes all backdrop color under the panel.", sampleLabel: "100" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-grayscale" intro="Desaturates the content behind the panel toward gray." note="Grayscale is useful when a panel should quiet colorful content behind it." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-grayscale" kind="grayscale" intro="Backdrop grayscale removes color from the content behind the panel." note="This is useful when colorful content behind a glass panel competes with controls." />;
 }
 
 export function BackdropHueRotateDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-hue-rotate:45", guidance: "A small color-wheel shift applied only to content behind the panel.", sampleLabel: "45" },
-    { className: "backdrop-hue-rotate:90", guidance: "A quarter-turn hue shift; useful for showing that backdrop filters can recolor, not just blur.", sampleLabel: "90" },
-    { className: "backdrop-hue-rotate:180", guidance: "A half-turn shift that pushes colors toward their opposites.", sampleLabel: "180" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-hue-rotate" intro="Rotates the hues of the content behind the panel." note="Hue rotation affects the backdrop through the overlay; it does not recolor the panel text itself." rows={rows} />;
+  const rows = rowsFor("backdrop-hue-rotate", (value) => hueGuidance(value, "backdrop"));
+  return (
+    <FilterGuidedDemo title="backdrop-hue-rotate" intro="Backdrop hue rotation recolors the content behind the panel." note="Hue rotation affects only the content behind the overlay; the foreground text and border keep their own colors." rows={rows}>
+      <BackdropSamples property="backdrop-hue-rotate" rows={rows} />
+    </FilterGuidedDemo>
+  );
 }
 
 export function BackdropInvertDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-invert:0", guidance: "The baseline: backdrop colors are unchanged.", sampleLabel: "0" },
-    { className: "backdrop-invert:50", guidance: "A partial inversion that washes colors toward the middle.", sampleLabel: "50" },
-    { className: "backdrop-invert:100", guidance: "A full color-channel inversion of the backdrop.", sampleLabel: "100" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-invert" intro="Inverts the color channels of the content behind the panel." note="Invert is a strong visual treatment; use it when the overlay intentionally changes the scene behind it." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-invert" kind="invert" intro="Backdrop invert flips the color channels of content behind the panel." note="Use it for deliberate visual treatments; partial values are usually easier to read than full inversion." />;
 }
 
 export function BackdropOpacityDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-opacity:25", sampleClassName: "backdrop-blur:4x backdrop-opacity:25", guidance: "Runs the backdrop blur at a faint 25% strength.", sampleLabel: "25" },
-    { className: "backdrop-opacity:50", sampleClassName: "backdrop-blur:4x backdrop-opacity:50", guidance: "A balanced half-strength blur for subtle glass panels.", sampleLabel: "50" },
-    { className: "backdrop-opacity:100", sampleClassName: "backdrop-blur:4x backdrop-opacity:100", guidance: "The full backdrop-filter strength.", sampleLabel: "100" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-opacity" intro="Fades the strength of the backdrop filter functions." note="Backdrop opacity needs another backdrop filter to make the difference visible; these samples pair it with backdrop-blur:4x." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-opacity" kind="opacity" intro="Backdrop opacity fades the strength of the backdrop-filter pipeline applied to content behind the panel." note="Backdrop opacity needs another backdrop filter to show a visible difference; these samples pair it with blur." />;
 }
 
 export function BackdropSaturateDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-saturate:50", guidance: "Softens the backdrop by cutting color intensity in half.", sampleLabel: "50" },
-    { className: "backdrop-saturate:100", guidance: "The baseline: original backdrop saturation.", sampleLabel: "100" },
-    { className: "backdrop-saturate:200", guidance: "Doubles the backdrop's color intensity under the panel.", sampleLabel: "200" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-saturate" intro="Scales the color saturation of the content behind the panel." note="Saturation below 100 quiets color; values above 100 make the backdrop more vivid." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-saturate" kind="saturate" intro="Backdrop saturate changes the color intensity of content behind the panel." note="Lower values calm the backdrop; dynamic values above 100 can make a glass panel more vivid." />;
 }
 
 export function BackdropSepiaDemo() {
-  const rows: BackdropDemoRow[] = [
-    { className: "backdrop-sepia:0", guidance: "The baseline: no warm sepia cast.", sampleLabel: "0" },
-    { className: "backdrop-sepia:50", guidance: "Adds a partial warm tone to the backdrop.", sampleLabel: "50" },
-    { className: "backdrop-sepia:100", guidance: "Applies the full sepia effect to the content behind the panel.", sampleLabel: "100" },
-  ];
-  return <BackdropGuidedDemo title="backdrop-sepia" intro="Applies a warm sepia tone to the content behind the panel." note="Sepia can make backdrop content feel aged or muted without changing the foreground panel." rows={rows} />;
+  return <PercentBackdropDemo property="backdrop-sepia" kind="sepia" intro="Backdrop sepia warms the content behind the panel." note="It can make the backdrop feel aged or quieter without changing the foreground panel content." />;
+}
+
+export function BackdropFilterDemo() {
+  const rows = rowsFor("backdrop-filter", backdropFilterKeywordGuidance);
+  return (
+    <FilterGuidedDemo
+      title="backdrop-filter"
+      label="backdrop-filter: / backdrop-filter"
+      intro="backdrop-filter controls the final pipeline for content behind an element."
+      note="backdrop-filter composes the generated backdrop-* utilities; arbitrary functions are available when a one-off filter function is clearer."
+      rows={rows}
+    >
+      <BackdropKeywordSamples rows={rows} />
+    </FilterGuidedDemo>
+  );
 }
