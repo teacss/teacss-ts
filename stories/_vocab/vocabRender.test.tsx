@@ -8,7 +8,7 @@ test("propRender keeps large vocab pages as token coverage", () => {
   const html = renderToStaticMarkup(<Render />);
 
   expect(html).toContain("border-color");
-  expect(html).toContain("border-color has many generated tokens");
+  expect(html).toContain("Full token set. Hover a token for usage and emitted CSS.");
   expect(html).toContain("border-color:gray-100");
   expect(html).toContain(`data-token="border-color:gray-100"`);
   expect(html).toContain("Applies a design-system color token as the border color.");
@@ -28,12 +28,12 @@ test("propRender injects compact class references before DemoCanvas examples wit
 
   expect(html).toContain("space-x:1x");
   expect(html).toContain(`data-token="space-x:1x"`);
-  expect(html).toContain("space tokens are listed with the CSS effect each one teaches.");
+  expect(html).toContain("Hover a token for usage and emitted CSS.");
   expect(html).toContain("Sets margin-inline-start and margin-inline-end together.");
   expect(html).toContain("rg-token");
   expect(html).not.toContain("Sets <code>space</code>");
   expect(html).not.toContain("<table");
-  expect(html.indexOf("space tokens are listed")).toBeLessThan(html.indexOf("demo body"));
+  expect(html.indexOf("Hover a token for usage")).toBeLessThan(html.indexOf("demo body"));
 });
 
 test("propRender does not duplicate categories with authored guidance", () => {
@@ -167,7 +167,7 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   expect(html).toContain("Controls background size");
   expect(html).toContain("W3C CSS: background-size");
   expect(html).toContain("https://www.w3.org/TR/css-backgrounds-4/#propdef-background-size");
-  expect(html).toContain("background-size tokens are listed with the CSS effect each one teaches.");
+  expect(html).toContain("Hover a token for usage and emitted CSS.");
   expect(html).toContain("Scales the background image with cover.");
   expect(html).not.toContain("TeaCSS classes for background-size");
 });

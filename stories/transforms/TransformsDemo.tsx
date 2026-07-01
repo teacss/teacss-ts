@@ -106,9 +106,7 @@ function transformGuidance(property: string, value: string) {
 }
 
 function TransformGuidance({ property }: { property: string }) {
-  return (
-    <GeneratedRuleGuidanceSection table={transformsTable} property={property} label={`${property}:`} note="Each generated token is listed here with the plain-English effect; hover a token to inspect the emitted CSS." guidance={(value) => transformGuidance(property, value)} anchorPrefix={`transforms-${property}`} />
-  );
+  return <GeneratedRuleGuidanceSection table={transformsTable} property={property} label={`${property}:`} note="Hover any token for usage and emitted CSS." guidance={(value) => transformGuidance(property, value)} anchorPrefix={`transforms-${property}`} />;
 }
 
 function TransformCanvas({ property, intro, children }: { property: string; intro: ReactNode; children: ReactNode }) {

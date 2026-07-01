@@ -20,7 +20,8 @@ test("RuleTokenGroups explains each token's emitted CSS in the tooltip", () => {
   expect(html).toContain("Applies the 1x spacing token to padding. Emits padding: var(--spacing-1x).");
 });
 
-test("RuleGuidanceSection renders each token's beginner guidance", () => {
+test("RuleGuidanceSection keeps per-token guidance in the hover card only", () => {
+  const guidance = "Rounds open stroke endpoints for friendlier icon strokes.";
   const html = renderToStaticMarkup(
     <RuleGuidanceSection
       anchorPrefix="guidance-test"
@@ -29,12 +30,13 @@ test("RuleGuidanceSection renders each token's beginner guidance", () => {
         {
           className: "stroke-linecap:round",
           css: "stroke-linecap:round;",
-          guidance: "Rounds open stroke endpoints for friendlier icon strokes.",
+          guidance,
         },
       ]}
     />,
   );
 
   expect(html).toContain(`data-token="stroke-linecap:round"`);
-  expect(html).toContain("Rounds open stroke endpoints for friendlier icon strokes.");
+  expect(html).toContain(`data-explain="${guidance}"`);
+  expect(html.split(guidance).length - 1).toBe(1);
 });

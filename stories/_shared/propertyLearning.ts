@@ -194,5 +194,5 @@ export function learningIntroForProperty(category: string, property: string, row
   const cssProperties = declaredProperties(rows);
   const prefixes = tokenPrefixes(rows);
   const prefixSummary = prefixes.length > 4 ? `TeaCSS exposes it through prefixes such as ${formatList(prefixes.slice(0, 3))}.` : prefixes.length > 0 ? `TeaCSS exposes it through ${formatList(prefixes)}.` : "TeaCSS exposes the property as utility classes.";
-  return `${introByPattern(category, property, cssProperties)} ${prefixSummary} Hover any token to inspect the exact CSS it emits.`;
+  return `${introByPattern(category, property, cssProperties)} ${prefixSummary} Hover tokens for exact CSS.`;
 }

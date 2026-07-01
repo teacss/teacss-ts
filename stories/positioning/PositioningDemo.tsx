@@ -4,8 +4,8 @@ import { PositioningGuidance } from "./positioningGuidance";
 
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 
-// Per-property demos keep reference tokens, short explanations, and visual
-// examples together so each Story reads like a compact lesson.
+// Per-property demos keep reference tokens and visual examples together; each
+// token carries its specific usage explanation in the hover card.
 
 export function DisplayDemo() {
   return (

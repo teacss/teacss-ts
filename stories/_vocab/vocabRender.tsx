@@ -98,15 +98,7 @@ function labelFor(property: string, groups: RuleTokenGroup[]) {
 function RuleCoverage({ category, property, rows, compact }: { category: string; property: string; rows: VocabRow[]; compact: boolean }) {
   const groups = groupsFor(rows);
   if (groups.length === 0) return null;
-  return (
-    <RuleGuidanceSection
-      label={labelFor(property, groups)}
-      note={compact ? `${property} tokens are listed with the CSS effect each one teaches. Hover any token for the exact emitted CSS.` : `${property} has many generated tokens, so this reference keeps every emitted class visible with a short CSS explanation. Hover any token for the exact emitted CSS.`}
-      rows={guidanceRowsFor(rows)}
-      guidanceHeader="Description"
-      anchorPrefix={`${category}-${property}`}
-    />
-  );
+  return <RuleGuidanceSection label={labelFor(property, groups)} note={compact ? "Hover a token for usage and emitted CSS." : "Full token set. Hover a token for usage and emitted CSS."} rows={guidanceRowsFor(rows)} guidanceHeader="Description" anchorPrefix={`${category}-${property}`} />;
 }
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {

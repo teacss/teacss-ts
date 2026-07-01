@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode, useState } from "react";
+import { type CSSProperties, isValidElement, type ReactNode, useState } from "react";
 import { formatCss } from "../_vocab/formatCss";
 import { explainCssDeclarations } from "./cssValueLearning";
 import { DemoSection } from "./DemoCanvas";
@@ -28,10 +28,6 @@ const surface: CSSProperties = { ...ruleFrame, padding: 14, overflow: "auto" };
 const classGroup: CSSProperties = { display: "grid", gap: 6 };
 const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: ruleMono, fontSize: 12, fontWeight: 600 };
 const classList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, fontFamily: ruleMono, fontSize: 12.5 };
-const guidanceRows: CSSProperties = { display: "grid", gap: 7 };
-const guidanceItem: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "5px 10px" };
-const guidanceText: CSSProperties = { flex: "1 1 24ch", minWidth: 0, color: "color-mix(in oklab, currentColor 62%, transparent)", fontSize: 12.5, lineHeight: 1.45 };
-
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
 const guidanceGroupKey = (className: string, bareGroupTitle: string) => {
@@ -40,7 +36,25 @@ const guidanceGroupKey = (className: string, bareGroupTitle: string) => {
   return `${className.slice(0, colonIndex)}:`;
 };
 
-function RuleToken({ row, anchor, tooltipId }: { row: RuleTokenRow; anchor: string; tooltipId: string }) {
+function textFromNode(node: ReactNode): string | null {
+  if (node == null || typeof node === "boolean") return null;
+  if (typeof node === "string" || typeof node === "number" || typeof node === "bigint") return String(node);
+  if (Array.isArray(node)) {
+    const text = node
+      .map((child) => textFromNode(child))
+      .filter(Boolean)
+      .join("");
+    return text || null;
+  }
+  if (isValidElement(node)) return textFromNode((node.props as { children?: ReactNode }).children);
+  return null;
+}
+
+function tooltipExplanation(css: string, guidance?: ReactNode) {
+  return textFromNode(guidance)?.trim() || explainCssDeclarations(css);
+}
+
+function RuleToken({ row, anchor, tooltipId, guidance }: { row: RuleTokenRow; anchor: string; tooltipId: string; guidance?: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <button
@@ -61,7 +75,7 @@ function RuleToken({ row, anchor, tooltipId }: { row: RuleTokenRow; anchor: stri
       onPointerLeave={() => setIsOpen(false)}
     >
       <code>{row.className}</code>
-      <span id={tooltipId} className="rg-card" role="tooltip" style={positionAnchor(anchor)} data-explain={explainCssDeclarations(row.css)}>
+      <span id={tooltipId} className="rg-card" role="tooltip" style={positionAnchor(anchor)} data-explain={tooltipExplanation(row.css, guidance)}>
         <code>{formatCss(row.className, row.css)}</code>
       </span>
     </button>
@@ -140,13 +154,10 @@ export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anc
       {Array.from(groups, ([title, groupRows], groupIndex) => (
         <div key={`${title}-${groupIndex}`} style={classGroup}>
           <p style={classGroupTitle}>{title}</p>
-          <div style={guidanceRows}>
-            {groupRows.map((row, rowIndex) => (
-              <div key={row.className} style={guidanceItem}>
-                {row.css ? <RuleToken row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} /> : <StaticRuleToken className={row.className} />}
-                <span style={guidanceText}>{row.guidance}</span>
-              </div>
-            ))}
+          <div style={classList}>
+            {groupRows.map((row, rowIndex) =>
+              row.css ? <RuleToken key={row.className} row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} guidance={row.guidance} /> : <StaticRuleToken key={row.className} className={row.className} />,
+            )}
           </div>
         </div>
       ))}

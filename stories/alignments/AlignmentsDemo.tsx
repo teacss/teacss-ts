@@ -36,9 +36,7 @@ function alignmentGuidance(property: string, value: string) {
 }
 
 function AlignmentGuidance({ property, note }: { property: string; note: string }) {
-  return (
-    <GeneratedRuleGuidanceSection table={alignmentsTable} property={property} label={`${property}:`} note={`${note} The list also includes CSS-wide cascade keywords so every emitted TeaCSS token has an explanation.`} guidance={(value) => alignmentGuidance(property, value)} anchorPrefix={`alignments-${property}`} />
-  );
+  return <GeneratedRuleGuidanceSection table={alignmentsTable} property={property} label={`${property}:`} note={`${note} CSS-wide keywords are included; hover any token for details.`} guidance={(value) => alignmentGuidance(property, value)} anchorPrefix={`alignments-${property}`} />;
 }
 
 // Box-alignment demos (justify-* / align-* / place-*): each renders above its

@@ -47,16 +47,7 @@ function gradientGuidance(property: string, value: string, className: string) {
 }
 
 function GradientGuidance({ property }: { property: string }) {
-  return (
-    <GeneratedRuleGuidanceSection
-      table={backgroundsTable}
-      property={property}
-      label={`${property}:`}
-      note="Each generated gradient token is listed here with a plain-English effect; hover a token to inspect the emitted CSS."
-      guidance={(value, className) => gradientGuidance(property, value, className)}
-      anchorPrefix={`backgrounds-${property}`}
-    />
-  );
+  return <GeneratedRuleGuidanceSection table={backgroundsTable} property={property} label={`${property}:`} note="Hover any gradient token for usage and emitted CSS." guidance={(value, className) => gradientGuidance(property, value, className)} anchorPrefix={`backgrounds-${property}`} />;
 }
 
 function GradientCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {

@@ -10,7 +10,7 @@ const box = { width: 200, height: 56, display: "grid", placeItems: "center", fon
 function GradientBorderCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {
   return (
     <DemoCanvas title={property} intro={intro}>
-      <GuidedBorderSection property={property} label={`${property}:`} note="Each generated gradient-border token is listed here with a plain-English effect; hover a token to inspect the emitted border-image CSS.">
+      <GuidedBorderSection property={property} label={`${property}:`} note="Hover any gradient-border token for usage and emitted border-image CSS.">
         {children}
       </GuidedBorderSection>
     </DemoCanvas>

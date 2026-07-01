@@ -10,7 +10,7 @@ test("learningIntroForProperty explains min-width in beginner terms", () => {
 
   expect(intro).toContain("Sets the smallest width an element may shrink to");
   expect(intro).toContain("TeaCSS exposes it through min-w:.");
-  expect(intro).toContain("Hover any token to inspect the exact CSS it emits.");
+  expect(intro).toContain("Hover tokens for exact CSS.");
 });
 
 test("learningIntroForProperty keeps long prefix lists readable", () => {
