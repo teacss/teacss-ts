@@ -1,5 +1,8 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import {
   AnimationCompositionDemo,
   AnimationDelayDemo,
@@ -17,9 +20,36 @@ import {
   AnimationTimingFunctionDemo,
 } from "./AnimationsDemo";
 
+const animationsTable = tables.animations as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => animationsTable[property]?.map((row) => row.class) ?? [];
+
+const animationDemos: [string, ComponentType][] = [
+  ["animation", AnimationDemo],
+  ["animation-name", AnimationNameDemo],
+  ["animation-timing-function", AnimationTimingFunctionDemo],
+  ["animation-direction", AnimationDirectionDemo],
+  ["animation-fill-mode", AnimationFillModeDemo],
+  ["animation-play-state", AnimationPlayStateDemo],
+  ["animation-iteration-count", AnimationIterationCountDemo],
+  ["animation-composition", AnimationCompositionDemo],
+  ["animation-delay", AnimationDelayDemo],
+  ["animation-duration", AnimationDurationDemo],
+  ["animation-timeline", AnimationTimelineDemo],
+  ["animation-range", AnimationRangeDemo],
+  ["animation-range-start", AnimationRangeStartDemo],
+  ["animation-range-end", AnimationRangeEndDemo],
+];
+
 const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
 };
+
+test.each(animationDemos)("%s demo teaches every generated animation token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("animation demos teach named animations, keyframe names, and timing controls", () => {
   const html = renderToStaticMarkup(

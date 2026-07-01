@@ -1,10 +1,31 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { BorderCollapseDemo, BorderSpacingDemo, CaptionSideDemo, EmptyCellsDemo, TableLayoutDemo } from "./TablesDemo";
+
+const tablesTable = tables.tables as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => tablesTable[property]?.map((row) => row.class) ?? [];
+
+const tableDemos: [string, ComponentType][] = [
+  ["border-collapse", BorderCollapseDemo],
+  ["table-layout", TableLayoutDemo],
+  ["caption-side", CaptionSideDemo],
+  ["empty-cells", EmptyCellsDemo],
+  ["border-spacing", BorderSpacingDemo],
+];
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
 };
+
+test.each(tableDemos)("%s demo teaches every generated table token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("border-collapse demo keeps prefixed globals, bare shorthands, and visual examples together", () => {
   const html = renderToStaticMarkup(<BorderCollapseDemo />);

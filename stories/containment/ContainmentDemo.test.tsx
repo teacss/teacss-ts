@@ -1,6 +1,31 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+
+const containmentTable = tables.containment as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => containmentTable[property]?.map((row) => row.class) ?? [];
+
+const containmentDemos: [string, ComponentType][] = [
+  ["contain", ContainDemo],
+  ["content-visibility", ContentVisibilityDemo],
+  ["container-type", ContainerTypeDemo],
+  ["container-name", ContainerNameDemo],
+  ["contain-intrinsic-size", ContainIntrinsicSizeDemo],
+  ["contain-intrinsic-width", ContainIntrinsicWidthDemo],
+  ["contain-intrinsic-height", ContainIntrinsicHeightDemo],
+  ["contain-intrinsic-block-size", ContainIntrinsicBlockSizeDemo],
+  ["contain-intrinsic-inline-size", ContainIntrinsicInlineSizeDemo],
+];
+
+test.each(containmentDemos)("%s demo teaches every generated containment token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("contain demo teaches every standard contain keyword", () => {
   const html = renderToStaticMarkup(<ContainDemo />);
