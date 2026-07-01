@@ -129,6 +129,23 @@ function borderBoundaryGuidance(value: string) {
   return cascadeGuidance("border-boundary", value);
 }
 
+function wrapFlowGuidance(value: string) {
+  if (value === "auto") return "Keeps normal layout; the element does not become an exclusion.";
+  if (value === "both") return "Allows inline content to flow on both sides of the exclusion area.";
+  if (value === "start") return "Allows inline content on the start side and keeps the end side empty.";
+  if (value === "end") return "Allows inline content on the end side and keeps the start side empty.";
+  if (value === "minimum") return "Uses the side with the smallest available inline space.";
+  if (value === "maximum") return "Uses the side with the largest available inline space.";
+  if (value === "clear") return "Keeps inline content before and after the exclusion in the block direction.";
+  return cascadeGuidance("wrap-flow", value);
+}
+
+function wrapThroughGuidance(value: string) {
+  if (value === "wrap") return "Inherits the parent wrapping context, so outside exclusions still affect descendants.";
+  if (value === "none") return "Starts a fresh wrapping context so outside exclusions do not affect descendants.";
+  return cascadeGuidance("wrap-through", value);
+}
+
 function GuidedLayoutDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly LayoutRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
@@ -202,6 +219,17 @@ function ShapeWrapSample({ className, shapeStyle, children }: { className: strin
       <div style={{ ...frame, maxWidth: 340 }}>
         <div className={className} style={{ float: "left", width: 88, height: 88, background: "#7c3aed", marginRight: 12, ...shapeStyle }} />
         <p style={{ margin: 0 }}>{children}</p>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function ExclusionSample({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div style={{ ...frame, position: "relative", width: 300, minHeight: 136, padding: 12, overflow: "hidden" }}>
+        <div className={className} style={{ position: "absolute", insetBlockStart: 36, insetInlineStart: 112, width: 72, height: 56, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
+        <p style={{ margin: 0, maxWidth: 280, lineHeight: 1.45 }}>{children}</p>
       </div>
     </LabeledSample>
   );
@@ -544,6 +572,50 @@ export function BorderBoundaryDemo() {
         <RoundDisplayShell className="border-boundary:display">
           <span style={{ border: "3px solid #f59e0b", padding: 8 }}>display</span>
         </RoundDisplayShell>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function WrapFlowDemo() {
+  const rows = rowsFor("wrap-flow", wrapFlowGuidance);
+  return (
+    <GuidedLayoutDemo
+      title="wrap-flow"
+      intro="Makes a block-level element contribute an exclusion area, so inline content in the same wrapping context can flow around it."
+      note="CSS Exclusions are draft-era layout controls; the examples show the intended relationship between an exclusion box and surrounding inline content."
+      rows={rows}
+    >
+      <div style={demoSampleGrid}>
+        <ExclusionSample className="wrap-flow:auto">With auto, the teal box is just another positioned element and does not define an exclusion.</ExclusionSample>
+        <ExclusionSample className="wrap-flow:both">With both, inline content may use available space on either side of the exclusion.</ExclusionSample>
+        <ExclusionSample className="wrap-flow:clear">With clear, inline content is kept before and after the exclusion in the block direction.</ExclusionSample>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function WrapThroughDemo() {
+  const rows = rowsFor("wrap-through", wrapThroughGuidance);
+  return (
+    <GuidedLayoutDemo title="wrap-through" intro="Controls whether an element's descendants inherit exclusion areas from the parent wrapping context." note="Use wrap to keep outside exclusions active for descendants; use none to stop outside exclusions and only honor exclusions inside the element." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="wrap-through:wrap">
+          <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
+            <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
+            <p className="wrap-through:wrap" style={{ margin: 0, lineHeight: 1.45 }}>
+              Descendant text keeps the parent wrapping context.
+            </p>
+          </div>
+        </LabeledSample>
+        <LabeledSample label="wrap-through:none">
+          <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
+            <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
+            <p className="wrap-through:none" style={{ margin: 0, lineHeight: 1.45 }}>
+              Descendant text ignores outside exclusions.
+            </p>
+          </div>
+        </LabeledSample>
       </div>
     </GuidedLayoutDemo>
   );

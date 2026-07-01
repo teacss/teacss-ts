@@ -692,6 +692,17 @@
 | `max-lines:none` / `max-lines:3` | `max-lines: none` / `3` | 裸值仅接受正整数;`0`、负数、小数不输出 |
 | `block-ellipsis:$x` / `continue:$x` / `max-lines:$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
 
+### `wrap-flow:` / `wrap-through:` → CSS Exclusions
+
+> 让 block-level 元素贡献 exclusion area,并控制后代是否继承父 wrapping context。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `wrap-flow:auto` / `both` / `start` / `end` | `wrap-flow: <值>` | `auto` 不创建 exclusion;其它值控制行内内容在哪侧绕排 |
+| `wrap-flow:minimum` / `maximum` / `clear` | `wrap-flow: <值>` | 选择较小/较大可用侧,或只允许 block 方向前后排布 |
+| `wrap-through:wrap` / `none` | `wrap-through: <值>` | `wrap` 继承父 wrapping context,`none` 阻断外部 exclusion |
+| `wrap-flow:$flow` / `wrap-through:$mode` / `[…]` / 全局关键字 | `<property>: …` | css-var / 任意值 / 全局兜底 |
+
 ### `aspect-ratio:` → `aspect-ratio`
 
 | 名称 | 结果 | 说明 |

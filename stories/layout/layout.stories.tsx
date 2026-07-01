@@ -1,6 +1,25 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { AspectRatioDemo, BorderBoundaryDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo } from "./LayoutDemo";
+import {
+  AspectRatioDemo,
+  BorderBoundaryDemo,
+  BreakAfterDemo,
+  BreakBeforeDemo,
+  BreakInsideDemo,
+  ColumnSpanDemo,
+  ColumnsDemo,
+  ObjectFitDemo,
+  ObjectPositionDemo,
+  OverflowAnchorDemo,
+  OverflowClipMarginDemo,
+  OverflowDemo,
+  ShapeImageThresholdDemo,
+  ShapeInsideDemo,
+  ShapeMarginDemo,
+  ShapeOutsideDemo,
+  WrapFlowDemo,
+  WrapThroughDemo,
+} from "./LayoutDemo";
 
 const meta = {
   title: "standard/layout",
@@ -35,3 +54,5 @@ export const ShapeInside: Story = { name: "shape-inside", render: propRender("la
 export const ShapeMargin: Story = { name: "shape-margin", render: propRender("layout", "shape-margin", ShapeMarginDemo) };
 export const ShapeImageThreshold: Story = { name: "shape-image-threshold", render: propRender("layout", "shape-image-threshold", ShapeImageThresholdDemo) };
 export const BorderBoundary: Story = { name: "border-boundary", render: propRender("layout", "border-boundary", BorderBoundaryDemo) };
+export const WrapFlow: Story = { name: "wrap-flow", render: propRender("layout", "wrap-flow", WrapFlowDemo) };
+export const WrapThrough: Story = { name: "wrap-through", render: propRender("layout", "wrap-through", WrapThroughDemo) };

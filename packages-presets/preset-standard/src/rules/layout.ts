@@ -119,4 +119,11 @@ export const layout: Rule<Theme>[] = [
   // border-boundary: Round Display `none | parent | display`; `$var`/globals and arbitrary values follow the standard fallback.
   ...makeStaticRules("border-boundary", constants.borderBoundaryValues),
   [/^border-boundary:(.+)$/, ([, v]) => ({ "border-boundary": h.bracket.cssvar.global(v) }), { autocomplete: ["border-boundary:none", "border-boundary:parent", "border-boundary:display"] }],
+
+  // ── CSS Exclusions (`wrap-flow` / `wrap-through`) ──
+  // wrap-flow makes a block-level element contribute an exclusion area; wrap-through controls context inheritance.
+  ...makeStaticRules("wrap-flow", constants.wrapFlowValues),
+  [/^wrap-flow:(.+)$/, ([, v]) => ({ "wrap-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["wrap-flow:(auto|both|start|end|minimum|maximum|clear)", "wrap-flow:[]"] }],
+  ...makeStaticRules("wrap-through", constants.wrapThroughValues),
+  [/^wrap-through:(.+)$/, ([, v]) => ({ "wrap-through": h.bracket.cssvar.global(v) }), { autocomplete: ["wrap-through:(wrap|none)", "wrap-through:[]"] }],
 ];

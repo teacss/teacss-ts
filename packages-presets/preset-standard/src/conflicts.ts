@@ -166,6 +166,8 @@ const overlaps: Overlaps = {
   all: ["all"],
   "shape-inside": ["shape-inside"],
   "border-boundary": ["border-boundary"],
+  "wrap-flow": ["wrap-flow"],
+  "wrap-through": ["wrap-through"],
 
   "bg-position": ["background-position-x", "background-position-y"],
   "bg-position-x": ["background-position-x"],

@@ -523,6 +523,8 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "wrap-before") return `Controls wrapping opportunities before the element with ${decl.value}.`;
   if (decl.property === "wrap-after") return `Controls wrapping opportunities after the element with ${decl.value}.`;
   if (decl.property === "wrap-inside") return `Controls wrapping opportunities inside the element with ${decl.value}.`;
+  if (decl.property === "wrap-flow") return `Creates or shapes an exclusion flow with ${decl.value}.`;
+  if (decl.property === "wrap-through") return `Controls inherited exclusion wrapping with ${decl.value}.`;
   if (decl.property === "tab-size") return `Renders tab characters with a ${decl.value} column advance.`;
   if (decl.property === "initial-letter") return `Creates an initial-letter effect using ${decl.value}.`;
   if (decl.property === "text-wrap") return `Controls text wrapping quality with ${decl.value}.`;

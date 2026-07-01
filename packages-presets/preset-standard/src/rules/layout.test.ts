@@ -358,3 +358,27 @@ describe("border-boundary", () => {
 
   assertMerge(["border-boundary:none", "border-boundary:display"], "border-boundary:display");
 });
+
+describe("CSS Exclusions wrap controls", () => {
+  assertRule("wrap-flow:auto", ".wrap-flow\\:auto{wrap-flow:auto;}");
+  assertRule("wrap-flow:both", ".wrap-flow\\:both{wrap-flow:both;}");
+  assertRule("wrap-flow:start", ".wrap-flow\\:start{wrap-flow:start;}");
+  assertRule("wrap-flow:end", ".wrap-flow\\:end{wrap-flow:end;}");
+  assertRule("wrap-flow:minimum", ".wrap-flow\\:minimum{wrap-flow:minimum;}");
+  assertRule("wrap-flow:maximum", ".wrap-flow\\:maximum{wrap-flow:maximum;}");
+  assertRule("wrap-flow:clear", ".wrap-flow\\:clear{wrap-flow:clear;}");
+  assertRule("wrap-flow:$flow", ".wrap-flow\\:\\$flow{wrap-flow:var(--flow);}");
+  assertRule("wrap-flow:inherit", ".wrap-flow\\:inherit{wrap-flow:inherit;}");
+  assertRule("wrap-flow:[both]", ".wrap-flow\\:\\[both\\]{wrap-flow:both;}");
+  assertRule("wrap-flow:none", "");
+
+  assertRule("wrap-through:wrap", ".wrap-through\\:wrap{wrap-through:wrap;}");
+  assertRule("wrap-through:none", ".wrap-through\\:none{wrap-through:none;}");
+  assertRule("wrap-through:$mode", ".wrap-through\\:\\$mode{wrap-through:var(--mode);}");
+  assertRule("wrap-through:inherit", ".wrap-through\\:inherit{wrap-through:inherit;}");
+  assertRule("wrap-through:[none]", ".wrap-through\\:\\[none\\]{wrap-through:none;}");
+  assertRule("wrap-through:auto", "");
+
+  assertMerge(["wrap-flow:both", "wrap-flow:clear"], "wrap-flow:clear");
+  assertMerge(["wrap-through:wrap", "wrap-through:none"], "wrap-through:none");
+});

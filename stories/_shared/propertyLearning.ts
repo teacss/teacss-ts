@@ -220,6 +220,8 @@ const directIntros: Record<string, string> = {
   "baseline-shift": "Offsets an inline box after baseline alignment, such as for subscript or superscript.",
   "text-box-edge": "Chooses the font metrics used when text-box trimming removes leading space.",
   "text-box-trim": "Trims leading space from the start or end edge of a text box.",
+  "wrap-flow": "Turns a block-level element into an exclusion that inline content can flow around.",
+  "wrap-through": "Controls whether descendants inherit surrounding exclusion wrap areas.",
   "wrap-after": "Controls line, flex, or fragmentation break opportunities after an element.",
   "wrap-before": "Controls line, flex, or fragmentation break opportunities before an element.",
   "wrap-inside": "Controls whether wrapping is allowed inside an element.",

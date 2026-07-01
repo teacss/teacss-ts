@@ -121,6 +121,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "shape-margin", prefixes: ["shape-margin"], values: ["8", "1rem", "10%", "[2px]"] },
     { property: "shape-image-threshold", prefixes: ["shape-image-threshold"], values: ["0", "0.5", "1", "50%"] },
     { property: "border-boundary", prefixes: ["border-boundary"], values: [...c.borderBoundaryValues, "$mode"] },
+    { property: "wrap-flow", prefixes: ["wrap-flow"], values: [...c.wrapFlowValues, "[both]", "$flow"] },
+    { property: "wrap-through", prefixes: ["wrap-through"], values: [...c.wrapThroughValues, "$mode"] },
   ],
 
   containment: [

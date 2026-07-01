@@ -3,7 +3,26 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { AspectRatioDemo, BorderBoundaryDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo } from "./LayoutDemo";
+import {
+  AspectRatioDemo,
+  BorderBoundaryDemo,
+  BreakAfterDemo,
+  BreakBeforeDemo,
+  BreakInsideDemo,
+  ColumnSpanDemo,
+  ColumnsDemo,
+  ObjectFitDemo,
+  ObjectPositionDemo,
+  OverflowAnchorDemo,
+  OverflowClipMarginDemo,
+  OverflowDemo,
+  ShapeImageThresholdDemo,
+  ShapeInsideDemo,
+  ShapeMarginDemo,
+  ShapeOutsideDemo,
+  WrapFlowDemo,
+  WrapThroughDemo,
+} from "./LayoutDemo";
 
 const layoutTable = tables.layout as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => layoutTable[property]?.map((row) => row.class) ?? [];
@@ -25,6 +44,8 @@ const layoutDemos: [string, ComponentType][] = [
   ["shape-margin", ShapeMarginDemo],
   ["shape-image-threshold", ShapeImageThresholdDemo],
   ["border-boundary", BorderBoundaryDemo],
+  ["wrap-flow", WrapFlowDemo],
+  ["wrap-through", WrapThroughDemo],
 ];
 
 test.each(layoutDemos)("%s demo teaches every generated layout token", (property, Demo) => {
@@ -44,6 +65,8 @@ test("layout demos explain where visual effects require a specific layout contex
       <ShapeInsideDemo />
       <ShapeImageThresholdDemo />
       <BorderBoundaryDemo />
+      <WrapFlowDemo />
+      <WrapThroughDemo />
     </>,
   );
 
@@ -52,4 +75,6 @@ test("layout demos explain where visual effects require a specific layout contex
   expect(html).toContain("round display");
   expect(html).toContain("alpha cutoff");
   expect(html).toContain("physical round screen");
+  expect(html).toContain("exclusion area");
+  expect(html).toContain("wrapping context");
 });

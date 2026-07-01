@@ -6159,6 +6159,98 @@
         "class": "border-boundary:$mode",
         "css": "border-boundary:var(--mode);"
       }
+    ],
+    "wrap-flow": [
+      {
+        "class": "wrap-flow:auto",
+        "css": "wrap-flow:auto;"
+      },
+      {
+        "class": "wrap-flow:both",
+        "css": "wrap-flow:both;"
+      },
+      {
+        "class": "wrap-flow:start",
+        "css": "wrap-flow:start;"
+      },
+      {
+        "class": "wrap-flow:end",
+        "css": "wrap-flow:end;"
+      },
+      {
+        "class": "wrap-flow:minimum",
+        "css": "wrap-flow:minimum;"
+      },
+      {
+        "class": "wrap-flow:maximum",
+        "css": "wrap-flow:maximum;"
+      },
+      {
+        "class": "wrap-flow:clear",
+        "css": "wrap-flow:clear;"
+      },
+      {
+        "class": "wrap-flow:inherit",
+        "css": "wrap-flow:inherit;"
+      },
+      {
+        "class": "wrap-flow:initial",
+        "css": "wrap-flow:initial;"
+      },
+      {
+        "class": "wrap-flow:revert",
+        "css": "wrap-flow:revert;"
+      },
+      {
+        "class": "wrap-flow:revert-layer",
+        "css": "wrap-flow:revert-layer;"
+      },
+      {
+        "class": "wrap-flow:unset",
+        "css": "wrap-flow:unset;"
+      },
+      {
+        "class": "wrap-flow:[both]",
+        "css": "wrap-flow:both;"
+      },
+      {
+        "class": "wrap-flow:$flow",
+        "css": "wrap-flow:var(--flow);"
+      }
+    ],
+    "wrap-through": [
+      {
+        "class": "wrap-through:wrap",
+        "css": "wrap-through:wrap;"
+      },
+      {
+        "class": "wrap-through:none",
+        "css": "wrap-through:none;"
+      },
+      {
+        "class": "wrap-through:inherit",
+        "css": "wrap-through:inherit;"
+      },
+      {
+        "class": "wrap-through:initial",
+        "css": "wrap-through:initial;"
+      },
+      {
+        "class": "wrap-through:revert",
+        "css": "wrap-through:revert;"
+      },
+      {
+        "class": "wrap-through:revert-layer",
+        "css": "wrap-through:revert-layer;"
+      },
+      {
+        "class": "wrap-through:unset",
+        "css": "wrap-through:unset;"
+      },
+      {
+        "class": "wrap-through:$mode",
+        "css": "wrap-through:var(--mode);"
+      }
     ]
   },
   "containment": {
