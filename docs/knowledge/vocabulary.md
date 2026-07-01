@@ -2573,6 +2573,14 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `snap-stop:normal` / `always` | `snap-stop: <值>` | `snap-stop:` 是简写;+ 全局关键字 |
 | `snap-stop:$x` / `[…]` | `snap-stop: var(--x)` | 任意值/变量兜底 |
 
+### `scroll-start-target:` / `scroll-initial-target:` → CSS Scroll Snap L2 initial target
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scroll-start-target:none` / `auto` | `scroll-start-target: <值>` | FPWD 名称;`auto` 标记 first-layout scroll target |
+| `scroll-initial-target:none` / `nearest` | `scroll-initial-target: <值>` | 当前 ED 名称;`nearest` 标记 nearest scroll container 的 initial target |
+| `$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
+
 ### `scroll-timeline-axis:` → `scroll-timeline-axis`
 
 | 名称 | 结果 | 说明 |

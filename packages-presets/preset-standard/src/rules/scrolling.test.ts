@@ -249,3 +249,20 @@ describe("scroll-marker-group / scroll-target-group", () => {
   assertMerge(["scroll-marker-group:before", "scroll-marker-group:after"], "scroll-marker-group:after");
   assertMerge(["scroll-target-group:none", "scroll-target-group:auto"], "scroll-target-group:auto");
 });
+
+describe("scroll-start-target / scroll-initial-target", () => {
+  assertRule("scroll-start-target:none", ".scroll-start-target\\:none{scroll-start-target:none;}");
+  assertRule("scroll-start-target:auto", ".scroll-start-target\\:auto{scroll-start-target:auto;}");
+  assertRule("scroll-start-target:$target", ".scroll-start-target\\:\\$target{scroll-start-target:var(--target);}");
+  assertRule("scroll-start-target:inherit", ".scroll-start-target\\:inherit{scroll-start-target:inherit;}");
+  assertRule("scroll-start-target:nearest", "");
+
+  assertRule("scroll-initial-target:none", ".scroll-initial-target\\:none{scroll-initial-target:none;}");
+  assertRule("scroll-initial-target:nearest", ".scroll-initial-target\\:nearest{scroll-initial-target:nearest;}");
+  assertRule("scroll-initial-target:$target", ".scroll-initial-target\\:\\$target{scroll-initial-target:var(--target);}");
+  assertRule("scroll-initial-target:inherit", ".scroll-initial-target\\:inherit{scroll-initial-target:inherit;}");
+  assertRule("scroll-initial-target:auto", "");
+
+  assertMerge(["scroll-start-target:none", "scroll-start-target:auto"], "scroll-start-target:auto");
+  assertMerge(["scroll-initial-target:none", "scroll-initial-target:nearest"], "scroll-initial-target:nearest");
+});

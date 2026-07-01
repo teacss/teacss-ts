@@ -75990,6 +75990,66 @@
         "css": "scroll-target-group:unset;"
       }
     ],
+    "scroll-start-target": [
+      {
+        "class": "scroll-start-target:none",
+        "css": "scroll-start-target:none;"
+      },
+      {
+        "class": "scroll-start-target:auto",
+        "css": "scroll-start-target:auto;"
+      },
+      {
+        "class": "scroll-start-target:inherit",
+        "css": "scroll-start-target:inherit;"
+      },
+      {
+        "class": "scroll-start-target:initial",
+        "css": "scroll-start-target:initial;"
+      },
+      {
+        "class": "scroll-start-target:revert",
+        "css": "scroll-start-target:revert;"
+      },
+      {
+        "class": "scroll-start-target:revert-layer",
+        "css": "scroll-start-target:revert-layer;"
+      },
+      {
+        "class": "scroll-start-target:unset",
+        "css": "scroll-start-target:unset;"
+      }
+    ],
+    "scroll-initial-target": [
+      {
+        "class": "scroll-initial-target:none",
+        "css": "scroll-initial-target:none;"
+      },
+      {
+        "class": "scroll-initial-target:nearest",
+        "css": "scroll-initial-target:nearest;"
+      },
+      {
+        "class": "scroll-initial-target:inherit",
+        "css": "scroll-initial-target:inherit;"
+      },
+      {
+        "class": "scroll-initial-target:initial",
+        "css": "scroll-initial-target:initial;"
+      },
+      {
+        "class": "scroll-initial-target:revert",
+        "css": "scroll-initial-target:revert;"
+      },
+      {
+        "class": "scroll-initial-target:revert-layer",
+        "css": "scroll-initial-target:revert-layer;"
+      },
+      {
+        "class": "scroll-initial-target:unset",
+        "css": "scroll-initial-target:unset;"
+      }
+    ],
     "scrollbar-width": [
       {
         "class": "scrollbar-width:auto",

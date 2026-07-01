@@ -8,11 +8,13 @@ import {
   ScrollbarThumbDemo,
   ScrollbarTrackDemo,
   ScrollbarWidthDemo,
+  ScrollInitialTargetDemo,
   ScrollMarginDemo,
   ScrollPaddingDemo,
   ScrollSnapAlignDemo,
   ScrollSnapStopDemo,
   ScrollSnapTypeDemo,
+  ScrollStartTargetDemo,
   ScrollTimelineAxisDemo,
   ScrollTimelineDemo,
   ScrollTimelineNameDemo,
@@ -46,6 +48,8 @@ export const ScrollPadding: Story = { name: "scroll-padding", render: propRender
 export const ScrollSnapType: Story = { name: "scroll-snap-type", render: propRender("scrolling", "scroll-snap-type", ScrollSnapTypeDemo) };
 export const ScrollSnapAlign: Story = { name: "scroll-snap-align", render: propRender("scrolling", "scroll-snap-align", ScrollSnapAlignDemo) };
 export const ScrollSnapStop: Story = { name: "scroll-snap-stop", render: propRender("scrolling", "scroll-snap-stop", ScrollSnapStopDemo) };
+export const ScrollStartTarget: Story = { name: "scroll-start-target", render: propRender("scrolling", "scroll-start-target", ScrollStartTargetDemo) };
+export const ScrollInitialTarget: Story = { name: "scroll-initial-target", render: propRender("scrolling", "scroll-initial-target", ScrollInitialTargetDemo) };
 
 export const ScrollTimelineAxis: Story = { name: "scroll-timeline-axis", render: propRender("scrolling", "scroll-timeline-axis", ScrollTimelineAxisDemo) };
 export const ScrollTimelineName: Story = { name: "scroll-timeline-name", render: propRender("scrolling", "scroll-timeline-name", ScrollTimelineNameDemo) };

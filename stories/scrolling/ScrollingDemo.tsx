@@ -106,6 +106,14 @@ function scrollingGuidance(property: string, value: string, className: string) {
     if (value === "y") return "Track progress along the physical vertical axis.";
   }
   if (property === "scroll-timeline-name" || property === "scroll-timeline" || property === "view-timeline-name" || property === "view-timeline" || property === "view-timeline-inset") return timelineGuidance(property, value);
+  if (property === "scroll-start-target") {
+    if (value === "none") return "Leaves this element out of first-layout scroll target selection.";
+    if (value === "auto") return "Marks this element as the scroll start target in the FPWD spelling.";
+  }
+  if (property === "scroll-initial-target") {
+    if (value === "none") return "Leaves this element out of initial scroll target selection.";
+    if (value === "nearest") return "Marks this element as a candidate for its nearest scroll container's initial scroll position.";
+  }
 
   return `Uses ${className} to set ${property} to ${value}.`;
 }
@@ -323,6 +331,38 @@ export function ScrollSnapStopDemo() {
             </div>
           ))}
         </div>
+      </GuidedScrollingSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollStartTargetDemo() {
+  return (
+    <DemoCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout.">
+      <GuidedScrollingSection property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
+        <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
+          {["intro", "setup", "start", "details"].map((item) => (
+            <div key={item} className={item === "start" ? "snap-align:start scroll-start-target:auto" : "snap-align:start scroll-start-target:none"} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </GuidedScrollingSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollInitialTargetDemo() {
+  return (
+    <DemoCanvas title="scroll-initial-target" intro="Marks the child that the nearest scroll container should initially scroll to.">
+      <GuidedScrollingSection property="scroll-initial-target" label="scroll-initial-target:" note="The current Editor's Draft name uses nearest to mark the initial target for its nearest scroll container.">
+        <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
+          {["one", "two", "origin", "four"].map((item) => (
+            <div key={item} className={item === "origin" ? "snap-align:start scroll-initial-target:nearest" : "snap-align:start scroll-initial-target:none"} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
       </GuidedScrollingSection>
     </DemoCanvas>
   );

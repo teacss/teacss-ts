@@ -598,6 +598,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "view-timeline-inset", prefixes: ["view-timeline-inset"], values: ["auto", "0", "[10%]", "[auto_20%]"] },
     { property: "scroll-marker-group", prefixes: ["scroll-marker-group"], values: [...c.scrollMarkerGroupValues, "[before_tabs]"] },
     { property: "scroll-target-group", prefixes: ["scroll-target-group"], values: c.scrollTargetGroupValues },
+    { property: "scroll-start-target", prefixes: ["scroll-start-target"], values: c.scrollStartTargetValues },
+    { property: "scroll-initial-target", prefixes: ["scroll-initial-target"], values: c.scrollInitialTargetValues },
     { property: "scrollbar-width", prefixes: ["scrollbar-width"], values: ["auto", "thin", "none"] },
     { property: "scroll-margin", prefixes: ["scroll-m", "scroll-mx", "scroll-my", "scroll-mt", "scroll-mr", "scroll-mb", "scroll-ml", "scroll-mis", "scroll-mie", "scroll-mbs", "scroll-mbe"], values: spacingValues },
     { property: "scroll-padding", prefixes: ["scroll-p", "scroll-px", "scroll-py", "scroll-pt", "scroll-pr", "scroll-pb", "scroll-pl", "scroll-pis", "scroll-pie", "scroll-pbs", "scroll-pbe"], values: spacingValues },

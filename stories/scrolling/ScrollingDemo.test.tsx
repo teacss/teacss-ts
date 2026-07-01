@@ -11,11 +11,13 @@ import {
   ScrollbarThumbDemo,
   ScrollbarTrackDemo,
   ScrollbarWidthDemo,
+  ScrollInitialTargetDemo,
   ScrollMarginDemo,
   ScrollPaddingDemo,
   ScrollSnapAlignDemo,
   ScrollSnapStopDemo,
   ScrollSnapTypeDemo,
+  ScrollStartTargetDemo,
   ScrollTimelineAxisDemo,
   ScrollTimelineDemo,
   ScrollTimelineNameDemo,
@@ -40,6 +42,8 @@ const guidedDemos: [string, ComponentType][] = [
   ["scroll-snap-type", ScrollSnapTypeDemo],
   ["scroll-snap-align", ScrollSnapAlignDemo],
   ["scroll-snap-stop", ScrollSnapStopDemo],
+  ["scroll-start-target", ScrollStartTargetDemo],
+  ["scroll-initial-target", ScrollInitialTargetDemo],
   ["scroll-timeline-axis", ScrollTimelineAxisDemo],
   ["scroll-timeline-name", ScrollTimelineNameDemo],
   ["scroll-timeline", ScrollTimelineDemo],
@@ -103,4 +107,17 @@ test("scroll-padding and scroll-margin demos teach scale and direction variants"
   expectTokens(marginHtml, ["scroll-m:1x", "scroll-m:4x", "scroll-m:8x", "scroll-mx:4x", "scroll-my:4x", "scroll-mt:4x", "scroll-ml:4x"]);
   expect(marginHtml).toContain("snap area");
   expect(marginHtml).toContain("directional");
+});
+
+test("scroll start and initial target demos teach first layout target selection", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ScrollStartTargetDemo />
+      <ScrollInitialTargetDemo />
+    </>,
+  );
+
+  expectTokens(html, ["scroll-start-target:none", "scroll-start-target:auto", "scroll-initial-target:none", "scroll-initial-target:nearest"]);
+  expect(html).toContain("first layout");
+  expect(html).toContain("nearest scroll container");
 });

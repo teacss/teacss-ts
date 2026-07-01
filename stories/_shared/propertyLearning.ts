@@ -146,6 +146,8 @@ const directIntros: Record<string, string> = {
   "scrollbar-width": "Selects whether a scrollbar keeps its normal width, becomes thinner, or is hidden while the area remains scrollable.",
   "scroll-marker-group": "Places generated scroll marker controls before or after a scroll container.",
   "scroll-target-group": "Controls whether scroll targets are grouped for scroll marker navigation.",
+  "scroll-start-target": "Marks the element that a scroll container should start scrolled to on first layout.",
+  "scroll-initial-target": "Marks the element that the nearest scroll container should initially scroll to.",
   "screen-reader": "Provides utilities for visually hiding content while keeping it available to assistive technology, or restoring it visually.",
   "shape-image-threshold": "Sets the alpha threshold used when a shape is extracted from an image.",
   "shape-margin": "Adds extra space around a shape-outside float shape.",

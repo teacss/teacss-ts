@@ -100,4 +100,8 @@ export const scrolling: Rule<Theme>[] = [
   [/^scroll-marker-group:(.+)$/, ([, v]) => ({ "scroll-marker-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"] }],
   ...makeStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
   [/^scroll-target-group:(.+)$/, ([, v]) => ({ "scroll-target-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-target-group:auto", "scroll-target-group:none"] }],
+  ...makeStaticRules("scroll-start-target", constants.scrollStartTargetValues),
+  [/^scroll-start-target:(.+)$/, ([, v]) => ({ "scroll-start-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-start-target:none", "scroll-start-target:auto"] }],
+  ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
+  [/^scroll-initial-target:(.+)$/, ([, v]) => ({ "scroll-initial-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-initial-target:none", "scroll-initial-target:nearest"] }],
 ];

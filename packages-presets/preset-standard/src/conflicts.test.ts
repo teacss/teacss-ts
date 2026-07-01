@@ -62,6 +62,8 @@ function overlapProbe(prefix: string): string {
     "overscroll-behavior-inline": "overscroll-behavior-inline:contain",
     "scroll-marker-group": "scroll-marker-group:before",
     "scroll-target-group": "scroll-target-group:auto",
+    "scroll-start-target": "scroll-start-target:auto",
+    "scroll-initial-target": "scroll-initial-target:nearest",
     "list-marker-side": "list-marker-side:match-self",
     "line-clamp": "line-clamp:2",
     sr: "sr:only",

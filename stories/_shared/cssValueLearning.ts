@@ -626,6 +626,8 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "view-timeline-inset") return `Insets the view timeline range by ${decl.value}.`;
   if (decl.property === "scroll-marker-group") return `Places scroll marker controls with ${decl.value}.`;
   if (decl.property === "scroll-target-group") return `Groups scroll targets with ${decl.value}.`;
+  if (decl.property === "scroll-start-target") return `Marks a first-layout scroll target with ${decl.value}.`;
+  if (decl.property === "scroll-initial-target") return `Marks an initial scroll target with ${decl.value}.`;
   if (decl.property === "paint-order") return `Paints SVG fill, stroke, and markers in ${decl.value} order.`;
   if (decl.property === "mask-mode") return `Interprets the mask as ${decl.value}.`;
   if (decl.property === "mask-composite") return `Combines mask layers with the ${decl.value} operator.`;
