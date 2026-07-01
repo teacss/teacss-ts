@@ -1,6 +1,11 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ColorSchemeDemo, FieldSizingDemo, PointerEventsDemo, ResizeDemo, TouchActionDemo, UserSelectDemo } from "./InteractivityDemo";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { AppearanceDemo, ColorSchemeDemo, FieldSizingDemo, PointerEventsDemo, ResizeDemo, TouchActionDemo, UserSelectDemo } from "./InteractivityDemo";
+
+const interactivityTable = tables.interactivity as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => interactivityTable[property]?.map((row) => row.class) ?? [];
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
@@ -49,4 +54,14 @@ test("user-select demo teaches auto, text, none, contain, and all", () => {
 
   expectTokens(html, ["user-select:auto", "user-select:text", "user-select:none", "user-select:contain", "user-select:all"]);
   expect(html).toContain("selection");
+});
+
+test("appearance demo pairs every generated token with beginner descriptions", () => {
+  const html = renderToStaticMarkup(<AppearanceDemo />);
+
+  const missingTokens = generatedTokens("appearance").filter((token) => !html.includes(`data-token="${token}"`));
+  expect(missingTokens).toEqual([]);
+  expect(html).toContain(`aria-label="Description"`);
+  expect(html).toContain("native");
+  expect(html).toContain("custom");
 });

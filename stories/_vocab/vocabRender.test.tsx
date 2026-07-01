@@ -17,22 +17,22 @@ test("propRender keeps large vocab pages as token coverage", () => {
   expect(html).not.toContain("Reference");
 });
 
-test("propRender injects compact class references before DemoCanvas examples", () => {
+test("propRender injects compact class references before DemoCanvas examples without authored guidance", () => {
   const Demo = () => (
-    <DemoCanvas title="flex-grow" intro="Controls how much free space an item absorbs.">
+    <DemoCanvas title="object-fit" intro="Controls how replaced content fits its box.">
       <div>demo body</div>
     </DemoCanvas>
   );
-  const Render = propRender("flexbox", "flex-grow", Demo);
+  const Render = propRender("layout", "object-fit", Demo);
   const html = renderToStaticMarkup(<Render />);
 
-  expect(html).toContain("flex-grow:0");
-  expect(html).toContain(`data-token="flex-grow:0"`);
+  expect(html).toContain("object-fit:cover");
+  expect(html).toContain(`data-token="object-fit:cover"`);
   expect(html).toContain("Hover a token to inspect the emitted CSS.");
   expect(html).toContain("rg-token");
-  expect(html).not.toContain("Sets <code>flex-grow</code>");
+  expect(html).not.toContain("Sets <code>object-fit</code>");
   expect(html).not.toContain("<table");
-  expect(html.indexOf("Available flex-grow classes")).toBeLessThan(html.indexOf("demo body"));
+  expect(html.indexOf("Available object-fit classes")).toBeLessThan(html.indexOf("demo body"));
 });
 
 test("propRender does not duplicate categories with authored guidance", () => {
@@ -46,6 +46,19 @@ test("propRender does not duplicate categories with authored guidance", () => {
 
   expect(html).toContain("demo body");
   expect(html).not.toContain("Available font-style classes");
+});
+
+test("propRender does not prepend duplicate references for flexbox learning demos", () => {
+  const Demo = () => (
+    <DemoCanvas title="flex-direction" intro="Sets the main axis.">
+      <div>demo body</div>
+    </DemoCanvas>
+  );
+  const Render = propRender("flexbox", "flex-direction", Demo);
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain("demo body");
+  expect(html).not.toContain("Available flex-direction classes");
 });
 
 test("propRender gives reference-only pages a W3C learning link", () => {

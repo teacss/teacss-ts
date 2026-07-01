@@ -10,7 +10,7 @@ const data = tables as Record<string, Record<string, VocabRow[]>>;
 const pageStack: CSSProperties = { display: "grid", gap: 24 };
 const groupPreview: CSSProperties = { display: "grid", gap: 12 };
 const compactClassLimit = 30;
-const authoredGuidanceCategories = new Set(["a11y", "compositing", "containment", "fonts", "rendering", "tables", "transitions", "variable"]);
+const authoredGuidanceCategories = new Set(["a11y", "compositing", "containment", "flexbox", "fonts", "rendering", "tables", "transitions", "variable"]);
 
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");

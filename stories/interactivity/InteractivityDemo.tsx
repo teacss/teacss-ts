@@ -1,44 +1,45 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
-import { RuleExample, type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
 
 // Per-property demos: each renders above its property's reference list.
 
-const appearanceRows = [
-  ["appearance:none", "appearance:none;"],
-  ["appearance:auto", "appearance:auto;"],
-  ["appearance:base", "appearance:base;"],
-  ["appearance:base-select", "appearance:base-select;"],
-  ["appearance:textfield", "appearance:textfield;"],
-  ["appearance:menulist-button", "appearance:menulist-button;"],
-  ["appearance:button", "appearance:button;"],
-  ["appearance:searchfield", "appearance:searchfield;"],
-  ["appearance:textarea", "appearance:textarea;"],
-  ["appearance:push-button", "appearance:push-button;"],
-  ["appearance:slider-horizontal", "appearance:slider-horizontal;"],
-  ["appearance:checkbox", "appearance:checkbox;"],
-  ["appearance:radio", "appearance:radio;"],
-  ["appearance:square-button", "appearance:square-button;"],
-  ["appearance:menulist", "appearance:menulist;"],
-  ["appearance:listbox", "appearance:listbox;"],
-  ["appearance:meter", "appearance:meter;"],
-  ["appearance:progress-bar", "appearance:progress-bar;"],
-  ["appearance:inherit", "appearance:inherit;"],
-  ["appearance:initial", "appearance:initial;"],
-  ["appearance:revert", "appearance:revert;"],
-  ["appearance:revert-layer", "appearance:revert-layer;"],
-  ["appearance:unset", "appearance:unset;"],
+const appearanceValues = [
+  ["none", "Remove native control chrome so the element can be fully custom styled."],
+  ["auto", "Use the browser's normal native appearance for this control."],
+  ["base", "Use the generic base control appearance where the browser supports it."],
+  ["base-select", "Use the base select-control appearance where supported."],
+  ["textfield", "Ask the control to render like a text input."],
+  ["menulist-button", "Ask the control to render like the button portion of a menu list."],
+  ["button", "Ask the control to render like a native button."],
+  ["searchfield", "Ask the control to render like a native search input."],
+  ["textarea", "Ask the control to render like a multi-line text area."],
+  ["push-button", "Ask the control to render like a push button."],
+  ["slider-horizontal", "Ask the control to render like a horizontal slider."],
+  ["checkbox", "Ask the control to render like a checkbox."],
+  ["radio", "Ask the control to render like a radio button."],
+  ["square-button", "Ask the control to render like a compact square button."],
+  ["menulist", "Ask the control to render like a menu-list select."],
+  ["listbox", "Ask the control to render like a list box."],
+  ["meter", "Ask the control to render like a meter."],
+  ["progress-bar", "Ask the control to render like a progress bar."],
+  ["inherit", "Copy the parent's appearance value."],
+  ["initial", "Reset appearance to its CSS initial value."],
+  ["revert", "Roll appearance back to the value from a lower cascade origin."],
+  ["revert-layer", "Roll appearance back across earlier cascade layers."],
+  ["unset", "Use inherit when inherited, otherwise use the initial value."],
 ] as const;
 
-const appearanceGroups: RuleTokenGroup[] = [
-  {
-    title: "appearance",
-    rows: appearanceRows.map(([className, css]): RuleTokenRow => ({ className, css })),
-  },
-];
+const appearanceRows = appearanceValues.map(
+  ([value, guidance]): RuleGuidanceRow => ({
+    className: `appearance:${value}`,
+    guidance,
+    css: `appearance:${value};`,
+  }),
+);
 
 const userSelectRows = [
   { className: "user-select:auto", guidance: "Let the browser choose normal selection behavior for the element.", css: "user-select:auto;" },
@@ -257,18 +258,29 @@ export function ResizeDemo() {
 export function AppearanceDemo() {
   return (
     <DemoCanvas title="appearance" intro="Strips a control's native chrome so it can be styled from scratch.">
-      <div style={ruleStack}>
-        <RuleExample label="appearance:" note="Appearance utilities choose the browser-native control style, or remove it for custom styling.">
-          <RuleTokenGroups groups={appearanceGroups} anchorPrefix="appearance" />
-        </RuleExample>
-
-        <DemoSection label="appearance:none" note="Strips the browser's native styling so a control can be styled from scratch (here a stripped-down select).">
-          <select className="appearance:none" defaultValue="b" style={{ ...frame, width: 200 }}>
-            <option value="a">native chrome removed</option>
-            <option value="b">appearance:none</option>
+      <RuleGuidanceSection label="appearance:" note="Appearance utilities choose the browser-native control style, or remove it for custom styling." rows={appearanceRows} guidanceHeader="Description" anchorPrefix="appearance">
+        <div style={rulePreviewRow}>
+          <select className="appearance:auto" defaultValue="native" style={{ ...frame, width: 190 }}>
+            <option value="native">appearance:auto</option>
           </select>
-        </DemoSection>
-      </div>
+          <select className="appearance:none" defaultValue="custom" style={{ ...frame, width: 190, borderRadius: 0, border: "2px solid #7c3aed" }}>
+            <option value="custom">appearance:none</option>
+          </select>
+          <input className="appearance:searchfield" type="search" defaultValue="searchfield" style={{ ...frame, width: 190 }} />
+          <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center" }}>
+            <input className="appearance:checkbox" type="checkbox" defaultChecked /> checkbox
+          </label>
+          <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center" }}>
+            <input className="appearance:radio" type="radio" defaultChecked /> radio
+          </label>
+          <meter className="appearance:meter" min={0} max={100} value={72} style={{ ...frame, width: 190 }}>
+            72%
+          </meter>
+          <progress className="appearance:progress-bar" max={100} value={52} style={{ ...frame, width: 190 }}>
+            52%
+          </progress>
+        </div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
