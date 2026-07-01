@@ -34,6 +34,38 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertMerge(["overflow:visible@hover", "line-clamp:2@hover"], "line-clamp:2@hover");
 });
 
+describe("CSS Line Grid properties", () => {
+  assertRule("line-grid:match-parent", ".line-grid\\:match-parent{line-grid:match-parent;}");
+  assertRule("line-grid:create", ".line-grid\\:create{line-grid:create;}");
+  assertRule("line-grid:$grid", ".line-grid\\:\\$grid{line-grid:var(--grid);}");
+  assertRule("line-grid:[create]", ".line-grid\\:\\[create\\]{line-grid:create;}");
+  assertRule("line-grid:inherit", ".line-grid\\:inherit{line-grid:inherit;}");
+  assertRule("line-grid:none", "");
+
+  assertRule("line-snap:none", ".line-snap\\:none{line-snap:none;}");
+  assertRule("line-snap:baseline", ".line-snap\\:baseline{line-snap:baseline;}");
+  assertRule("line-snap:contain", ".line-snap\\:contain{line-snap:contain;}");
+  assertRule("line-snap:$snap", ".line-snap\\:\\$snap{line-snap:var(--snap);}");
+  assertRule("line-snap:[baseline]", ".line-snap\\:\\[baseline\\]{line-snap:baseline;}");
+  assertRule("line-snap:inherit", ".line-snap\\:inherit{line-snap:inherit;}");
+  assertRule("line-snap:block-start", "");
+
+  assertRule("box-snap:none", ".box-snap\\:none{box-snap:none;}");
+  assertRule("box-snap:block-start", ".box-snap\\:block-start{box-snap:block-start;}");
+  assertRule("box-snap:block-end", ".box-snap\\:block-end{box-snap:block-end;}");
+  assertRule("box-snap:center", ".box-snap\\:center{box-snap:center;}");
+  assertRule("box-snap:first-baseline", ".box-snap\\:first-baseline{box-snap:first-baseline;}");
+  assertRule("box-snap:last-baseline", ".box-snap\\:last-baseline{box-snap:last-baseline;}");
+  assertRule("box-snap:$snap", ".box-snap\\:\\$snap{box-snap:var(--snap);}");
+  assertRule("box-snap:[first-baseline]", ".box-snap\\:\\[first-baseline\\]{box-snap:first-baseline;}");
+  assertRule("box-snap:inherit", ".box-snap\\:inherit{box-snap:inherit;}");
+  assertRule("box-snap:baseline", "");
+
+  assertMerge(["line-grid:match-parent", "line-grid:create"], "line-grid:create");
+  assertMerge(["line-snap:none", "line-snap:baseline"], "line-snap:baseline");
+  assertMerge(["box-snap:none", "box-snap:center"], "box-snap:center");
+});
+
 describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");

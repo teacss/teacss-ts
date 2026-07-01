@@ -19,6 +19,13 @@ export const typography: Rule<Theme>[] = [
   [/^line-clamp:(\d+|\[.+?\]|\$[\w-]+(?:\|.+)?)$/, ([, v]) => ({ "-webkit-line-clamp": h.bracket.cssvar(v) ?? v, overflow: "hidden", display: "-webkit-box", "-webkit-box-orient": "vertical" }), { autocomplete: "line-clamp:<num>" }],
   // initial-letter: W3C `normal | <number> [<integer>]?`. `normal` direct; bare number passes through; `[2_1]` → `2 1` (size + sink); `$var`/globals.
   [/^initial-letter:(.+)$/, ([, s]) => ({ "initial-letter": s === "normal" ? "normal" : (h.bracket.cssvar.global.number(s) ?? s) }), { autocomplete: ["initial-letter:normal", "initial-letter:<num>", "initial-letter:[2_1]"] }],
+  // CSS Line Grid L1 controls. These draft properties define a baseline grid and opt lines/blocks into snapping.
+  ...makeStaticRules("line-grid", constants.lineGridValues),
+  [/^line-grid:(.+)$/, ([, s]) => ({ "line-grid": h.bracket.cssvar.global(s) }), { autocomplete: ["line-grid:match-parent", "line-grid:create", "line-grid:[]"] }],
+  ...makeStaticRules("line-snap", constants.lineSnapValues),
+  [/^line-snap:(.+)$/, ([, s]) => ({ "line-snap": h.bracket.cssvar.global(s) }), { autocomplete: ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"] }],
+  ...makeStaticRules("box-snap", constants.boxSnapValues),
+  [/^box-snap:(.+)$/, ([, s]) => ({ "box-snap": h.bracket.cssvar.global(s) }), { autocomplete: ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"] }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:`. W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.

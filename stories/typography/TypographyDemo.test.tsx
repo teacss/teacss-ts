@@ -7,6 +7,7 @@ import {
   AlignmentBaselineDemo,
   BaselineShiftDemo,
   BaselineSourceDemo,
+  BoxSnapDemo,
   DirectionDemo,
   DominantBaselineDemo,
   HangingPunctuationDemo,
@@ -20,7 +21,9 @@ import {
   LineBreakDemo,
   LineClampDemo,
   LineFitEdgeDemo,
+  LineGridDemo,
   LineHeightDemo,
+  LineSnapDemo,
   OverflowWrapDemo,
   TabSizeDemo,
   TextBoxEdgeDemo,
@@ -50,6 +53,9 @@ const typographyDemos: [string, ComponentType][] = [
   ["word-spacing", WordSpacingDemo],
   ["line-height", LineHeightDemo],
   ["line-clamp", LineClampDemo],
+  ["line-grid", LineGridDemo],
+  ["line-snap", LineSnapDemo],
+  ["box-snap", BoxSnapDemo],
   ["initial-letter", InitialLetterDemo],
   ["vertical-align", VerticalAlignDemo],
   ["dominant-baseline", DominantBaselineDemo],
@@ -80,6 +86,9 @@ test("typography demos explain text layout contexts for beginners", () => {
     <>
       <WhiteSpaceDemo />
       <LineClampDemo />
+      <LineGridDemo />
+      <LineSnapDemo />
+      <BoxSnapDemo />
       <WritingModeDemo />
       <TextCombineUprightDemo />
       <InitialLetterDemo />
@@ -93,6 +102,7 @@ test("typography demos explain text layout contexts for beginners", () => {
   expect(html).toContain("vertical text");
   expect(html).toContain("drop cap");
   expect(html).toContain("baseline");
+  expect(html).toContain("baseline grid");
   expect(html).toContain("text-edge");
   expect(html).toContain("contour");
 });

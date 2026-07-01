@@ -406,6 +406,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "font-weight") return `Uses the ${decl.value} CSS font-weight keyword.`;
   if (decl.property === "font-family") return `Uses the ${decl.value} font family stack.`;
   if (decl.property === "line-height") return `Sets line box height with ${decl.value}.`;
+  if (decl.property === "line-grid") return `Sets the baseline grid source to ${decl.value}.`;
+  if (decl.property === "line-snap") return `Snaps line boxes to the baseline grid using ${decl.value}.`;
+  if (decl.property === "box-snap") return `Snaps block boxes to the baseline grid using ${decl.value}.`;
   if (decl.property === "letter-spacing") return `Adjusts spacing between text characters with ${decl.value}.`;
   if (decl.property === "column-count") return `Uses ${decl.value} as the preferred number of columns.`;
   if (decl.property === "column-width") return `Uses ${decl.value} as the preferred multi-column measure.`;

@@ -4,6 +4,7 @@ import {
   AlignmentBaselineDemo,
   BaselineShiftDemo,
   BaselineSourceDemo,
+  BoxSnapDemo,
   DirectionDemo,
   DominantBaselineDemo,
   HangingPunctuationDemo,
@@ -17,7 +18,9 @@ import {
   LineBreakDemo,
   LineClampDemo,
   LineFitEdgeDemo,
+  LineGridDemo,
   LineHeightDemo,
+  LineSnapDemo,
   OverflowWrapDemo,
   TabSizeDemo,
   TextBoxEdgeDemo,
@@ -60,6 +63,9 @@ export const LetterSpacing: Story = { name: "letter-spacing", render: propRender
 export const WordSpacing: Story = { name: "word-spacing", render: propRender("typography", "word-spacing", WordSpacingDemo) };
 export const LineHeight: Story = { name: "line-height", render: propRender("typography", "line-height", LineHeightDemo) };
 export const LineClamp: Story = { name: "line-clamp", render: propRender("typography", "line-clamp", LineClampDemo) };
+export const LineGrid: Story = { name: "line-grid", render: propRender("typography", "line-grid", LineGridDemo) };
+export const LineSnap: Story = { name: "line-snap", render: propRender("typography", "line-snap", LineSnapDemo) };
+export const BoxSnap: Story = { name: "box-snap", render: propRender("typography", "box-snap", BoxSnapDemo) };
 export const InitialLetter: Story = { name: "initial-letter", render: propRender("typography", "initial-letter", InitialLetterDemo) };
 export const VerticalAlign: Story = { name: "vertical-align", render: propRender("typography", "vertical-align", VerticalAlignDemo) };
 export const DominantBaseline: Story = { name: "dominant-baseline", render: propRender("typography", "dominant-baseline", DominantBaselineDemo) };

@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 505 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 136 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 508 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 133 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 505 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 136 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 508 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 133 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -596,13 +596,13 @@ td:last-child {
 | [`text-box-trim`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-trim) | ✓ | WD | `text-box-trim:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`vertical-align`](https://www.w3.org/TR/css-inline-3/#propdef-vertical-align) | ✓ | WD | `vertical-align:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
-### css-line-grid-1 (0/3)
+### css-line-grid-1 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`box-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-box-snap) | 待提供 | WD | 建议名称: `box-snap:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
-| [`line-grid`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid) | 待提供 | WD | 建议名称: `line-grid:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
-| [`line-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap) | 待提供 | WD | 建议名称: `line-snap:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
+| [`box-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-box-snap) | ✓ | WD | `box-snap:`; 支持 `none`、`block-start`、`block-end`、`center`、`first-baseline`、`last-baseline`、任意值、变量和全局关键字。 |
+| [`line-grid`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid) | ✓ | WD | `line-grid:`; 支持 `match-parent`、`create`、任意值、变量和全局关键字。 |
+| [`line-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap) | ✓ | WD | `line-snap:`; 支持 `none`、`baseline`、`contain`、任意值、变量和全局关键字。 |
 
 ### css-lists-3 (7/8)
 

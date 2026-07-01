@@ -990,6 +990,32 @@
 | `line-clamp:none` | `-webkit-line-clamp: unset; overflow: visible; display: block; -webkit-box-orient: horizontal` | `none` 复位截断 |
 | `line-clamp:[5]` / `line-clamp:$n` | `-webkit-line-clamp: 5` / `$n`(+box 组) | 任意值 / css-var |
 
+### `line-grid:` → `line-grid`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `line-grid:match-parent` | `line-grid: match-parent` | 使用父元素的 baseline grid |
+| `line-grid:create` | `line-grid: create` | 用当前块的字体和行布局创建新 baseline grid |
+| `line-grid:[…]` / `$x` / 全局 | `line-grid: <值>` | 任意值/css-var/全局兜底 |
+
+### `line-snap:` → `line-snap`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `line-snap:none` | `line-snap: none` | line box 不贴合 baseline grid |
+| `line-snap:baseline` | `line-snap: baseline` | dominant baseline 贴合 grid |
+| `line-snap:contain` | `line-snap: contain` | 以 line box 包含关系贴合 grid |
+| `line-snap:[…]` / `$x` / 全局 | `line-snap: <值>` | 任意值/css-var/全局兜底 |
+
+### `box-snap:` → `box-snap`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `box-snap:none` | `box-snap: none` | block box 不贴合 baseline grid |
+| `box-snap:block-start` / `block-end` / `center` | `box-snap: <值>` | 用 block 边或中心贴合 grid |
+| `box-snap:first-baseline` / `last-baseline` | `box-snap: <值>` | 用首行或末行 dominant baseline 贴合 grid |
+| `box-snap:[…]` / `$x` / 全局 | `box-snap: <值>` | 任意值/css-var/全局兜底 |
+
 ### `initial-letter:` → `initial-letter`
 
 | 名称 | 结果 | 说明 |

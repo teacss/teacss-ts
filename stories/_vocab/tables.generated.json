@@ -8152,6 +8152,116 @@
         "css": "overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"
       }
     ],
+    "line-grid": [
+      {
+        "class": "line-grid:match-parent",
+        "css": "line-grid:match-parent;"
+      },
+      {
+        "class": "line-grid:create",
+        "css": "line-grid:create;"
+      },
+      {
+        "class": "line-grid:inherit",
+        "css": "line-grid:inherit;"
+      },
+      {
+        "class": "line-grid:initial",
+        "css": "line-grid:initial;"
+      },
+      {
+        "class": "line-grid:revert",
+        "css": "line-grid:revert;"
+      },
+      {
+        "class": "line-grid:revert-layer",
+        "css": "line-grid:revert-layer;"
+      },
+      {
+        "class": "line-grid:unset",
+        "css": "line-grid:unset;"
+      }
+    ],
+    "line-snap": [
+      {
+        "class": "line-snap:none",
+        "css": "line-snap:none;"
+      },
+      {
+        "class": "line-snap:baseline",
+        "css": "line-snap:baseline;"
+      },
+      {
+        "class": "line-snap:contain",
+        "css": "line-snap:contain;"
+      },
+      {
+        "class": "line-snap:inherit",
+        "css": "line-snap:inherit;"
+      },
+      {
+        "class": "line-snap:initial",
+        "css": "line-snap:initial;"
+      },
+      {
+        "class": "line-snap:revert",
+        "css": "line-snap:revert;"
+      },
+      {
+        "class": "line-snap:revert-layer",
+        "css": "line-snap:revert-layer;"
+      },
+      {
+        "class": "line-snap:unset",
+        "css": "line-snap:unset;"
+      }
+    ],
+    "box-snap": [
+      {
+        "class": "box-snap:none",
+        "css": "box-snap:none;"
+      },
+      {
+        "class": "box-snap:block-start",
+        "css": "box-snap:block-start;"
+      },
+      {
+        "class": "box-snap:block-end",
+        "css": "box-snap:block-end;"
+      },
+      {
+        "class": "box-snap:center",
+        "css": "box-snap:center;"
+      },
+      {
+        "class": "box-snap:first-baseline",
+        "css": "box-snap:first-baseline;"
+      },
+      {
+        "class": "box-snap:last-baseline",
+        "css": "box-snap:last-baseline;"
+      },
+      {
+        "class": "box-snap:inherit",
+        "css": "box-snap:inherit;"
+      },
+      {
+        "class": "box-snap:initial",
+        "css": "box-snap:initial;"
+      },
+      {
+        "class": "box-snap:revert",
+        "css": "box-snap:revert;"
+      },
+      {
+        "class": "box-snap:revert-layer",
+        "css": "box-snap:revert-layer;"
+      },
+      {
+        "class": "box-snap:unset",
+        "css": "box-snap:unset;"
+      }
+    ],
     "initial-letter": [
       {
         "class": "initial-letter:normal",

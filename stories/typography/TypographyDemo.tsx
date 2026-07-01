@@ -103,6 +103,29 @@ function lineClampGuidance(value: string, className: string) {
   return `Limits the block to ${value} visible line${value === "1" ? "" : "s"} and clips the rest.`;
 }
 
+function lineGridGuidance(value: string) {
+  if (value === "match-parent") return "Uses the parent element's baseline grid for descendants.";
+  if (value === "create") return "Creates a new baseline grid from this element's own font and line layout settings.";
+  return cascadeGuidance("line-grid", value);
+}
+
+function lineSnapGuidance(value: string) {
+  if (value === "none") return "Leaves line boxes on normal line stacking, without snapping to the grid.";
+  if (value === "baseline") return "Moves each line box so its dominant baseline aligns with the line grid.";
+  if (value === "contain") return "Centers the line box between grid edges so the whole line is contained by the rhythm.";
+  return cascadeGuidance("line-snap", value);
+}
+
+function boxSnapGuidance(value: string) {
+  if (value === "none") return "Leaves block boxes at their normal position instead of snapping to the grid.";
+  if (value === "block-start") return "Snaps the block-start edge to the nearest line grid position.";
+  if (value === "block-end") return "Snaps the block-end edge to the nearest line grid position.";
+  if (value === "center") return "Centers the block between grid positions.";
+  if (value === "first-baseline") return "Snaps the first line's dominant baseline to the line grid.";
+  if (value === "last-baseline") return "Snaps the last line's dominant baseline to the line grid.";
+  return cascadeGuidance("box-snap", value);
+}
+
 function initialLetterGuidance(value: string) {
   if (value === "normal") return "Uses the normal first-letter size.";
   if (value.startsWith("[")) return "Sets both drop-cap size and sink depth explicitly.";
@@ -229,6 +252,25 @@ function TextSample({ label, className, children, style }: { label: string; clas
       <p className={className} style={{ ...frame, ...style }}>
         {children}
       </p>
+    </LabeledSample>
+  );
+}
+
+function GridRhythmSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={label}>
+      <div
+        className={className}
+        style={{
+          ...frame,
+          backgroundImage: "linear-gradient(to bottom, transparent 23px, color-mix(in oklab, currentColor 24%, transparent) 24px)",
+          backgroundSize: "100% 24px",
+          minHeight: 104,
+          ...style,
+        }}
+      >
+        {children}
+      </div>
     </LabeledSample>
   );
 }
@@ -482,6 +524,76 @@ export function LineClampDemo() {
         <TextSample label="text-truncate" className="text-truncate" style={{ width: 250 }}>
           this single line gets truncated with an ellipsis when it runs out of horizontal room
         </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineGridDemo() {
+  const rows = rowsFor("line-grid", lineGridGuidance);
+  return (
+    <GuidedTypographyDemo title="line-grid" intro="Defines where a baseline grid comes from for the block's descendants." note="Line-grid creates the rhythm source; line-snap and box-snap decide which boxes align to that rhythm." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="line-grid:match-parent" className="line-grid:match-parent line-height:4x">
+          <p>match-parent follows the surrounding baseline rhythm.</p>
+          <p>Descendant lines stay on the inherited grid.</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-grid:create" className="line-grid:create line-height:4x">
+          <p>create starts a new rhythm from this block.</p>
+          <p>Use it when a section needs its own grid.</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineSnapDemo() {
+  const rows = rowsFor("line-snap", lineSnapGuidance);
+  return (
+    <GuidedTypographyDemo title="line-snap" intro="Controls whether line boxes snap to a line grid." note="Line-snap is inherited, so setting it on a text container can align all directly contained line boxes." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="line-snap:none" className="line-grid:create line-snap:none line-height:3x">
+          <p>normal line stacking</p>
+          <p>does not seek grid lines</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-snap:baseline" className="line-grid:create line-snap:baseline line-height:3x">
+          <p>dominant baselines</p>
+          <p>snap to the grid</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-snap:contain" className="line-grid:create line-snap:contain line-height:3x">
+          <p>whole line boxes</p>
+          <p>fit between grid edges</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BoxSnapDemo() {
+  const rows = rowsFor("box-snap", boxSnapGuidance);
+  return (
+    <GuidedTypographyDemo title="box-snap" intro="Controls how block boxes align to a baseline grid." note="Use box-snap for replaced blocks, side notes, tables, or callouts that should keep vertical rhythm with surrounding text." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="box-snap:none" className="line-grid:create line-height:3x">
+          <section className="box-snap:none" style={{ border: "1px solid currentColor", padding: 6 }}>
+            no block snapping
+          </section>
+        </GridRhythmSample>
+        <GridRhythmSample label="box-snap:block-start" className="line-grid:create line-height:3x">
+          <section className="box-snap:block-start" style={{ border: "1px solid currentColor", padding: 6 }}>
+            start edge snaps
+          </section>
+        </GridRhythmSample>
+        <GridRhythmSample label="box-snap:center" className="line-grid:create line-height:3x">
+          <section className="box-snap:center" style={{ border: "1px solid currentColor", padding: 6 }}>
+            block is centered on rhythm
+          </section>
+        </GridRhythmSample>
+        <GridRhythmSample label="box-snap:first-baseline" className="line-grid:create line-height:3x">
+          <section className="box-snap:first-baseline" style={{ border: "1px solid currentColor", padding: 6 }}>
+            first baseline aligns
+          </section>
+        </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>
   );
