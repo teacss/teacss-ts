@@ -1,12 +1,39 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, PositionAreaDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { AnchorNameDemo, BoxDecorationBreakDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
 import { BoxSizing, Clear, Display, Float, PositionArea, Visibility, ZIndex } from "./positioning.stories";
+
+const positioningTable = tables.positioning as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => positioningTable[property]?.map((row) => row.class) ?? [];
+const positioningDemos: [string, ComponentType][] = [
+  ["display", DisplayDemo],
+  ["box-sizing", BoxSizingDemo],
+  ["box-decoration-break", BoxDecorationBreakDemo],
+  ["visibility", VisibilityDemo],
+  ["position", PositionDemo],
+  ["inset", InsetDemo],
+  ["z-index", ZIndexDemo],
+  ["float", FloatDemo],
+  ["clear", ClearDemo],
+  ["anchor-name", AnchorNameDemo],
+  ["position-anchor", PositionAnchorDemo],
+  ["position-area", PositionAreaDemo],
+];
 
 function renderStory(story: typeof PositionArea) {
   const args = { title: "standard rules/positioning" };
   return renderToStaticMarkup(story.render?.(args, { args, globals: {}, loaded: {}, parameters: {} } as never) ?? null);
 }
+
+test.each(positioningDemos)("%s demo teaches every generated positioning token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("display renders its reference before the visual examples", () => {
   const html = renderToStaticMarkup(<DisplayDemo />);

@@ -1,0 +1,131 @@
+import type { ReactNode } from "react";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import tables from "../_vocab/tables.generated.json";
+
+const positioningTable = tables.positioning as GeneratedVocabTable;
+
+function displayGuidance(value: string, className: string) {
+  const prefix = className.includes(":") ? "" : "Bare shorthand: ";
+  if (value === "block") return `${prefix}starts on a new line and fills the available inline size.`;
+  if (value === "inline") return `${prefix}flows inside text and does not accept normal width or height sizing.`;
+  if (value === "inline-block") return `${prefix}flows inline while still accepting width, height, padding, and margin like a small block.`;
+  if (value === "inline-flex") return `${prefix}creates an inline-level flex container.`;
+  if (value === "inline-grid") return `${prefix}creates an inline-level grid container.`;
+  if (value === "inline-table") return `${prefix}creates an inline-level table wrapper.`;
+  if (value === "flex") return `${prefix}creates a block-level flex container for one-dimensional layout.`;
+  if (value === "grid") return `${prefix}creates a block-level grid container for two-dimensional layout.`;
+  if (value.startsWith("table")) return `${prefix}uses the CSS table layout role ${value}.`;
+  if (value === "flow") return `${prefix}uses normal block-and-inline flow layout.`;
+  if (value === "flow-root") return `${prefix}creates a new block formatting context so floats and margins stay contained.`;
+  if (value.startsWith("ruby")) return `${prefix}uses a ruby annotation layout role.`;
+  if (value === "list-item") return `${prefix}renders like a list item with marker behavior.`;
+  if (value === "contents") return `${prefix}removes this element's own box while keeping its children in layout.`;
+  if (value === "none" || value === "hidden") return `${prefix}removes the element and its children from layout and painting.`;
+  return `${prefix}sets display to ${value}.`;
+}
+
+function boxSizingGuidance(value: string, className: string) {
+  const bare = !className.includes(":");
+  const prefix = bare ? "Bare value: " : "";
+  if (value === "border" || value === "border-box") return `${prefix}includes padding and border inside the declared width and height.`;
+  if (value === "content" || value === "content-box") return `${prefix}keeps width and height on the content box, then adds padding and border outside.`;
+  return cascadeGuidance("box-sizing", value);
+}
+
+function positionGuidance(value: string, className: string) {
+  const prefix = className.includes(":") ? "" : "Bare shorthand: ";
+  if (value === "static") return `${prefix}uses normal document flow; inset and z-index do not position the element.`;
+  if (value === "relative") return `${prefix}keeps the original space but lets inset offsets nudge the box and creates a positioning context for absolute children.`;
+  if (value === "absolute") return `${prefix}removes the box from normal flow and positions it against the nearest positioned ancestor.`;
+  if (value === "fixed") return `${prefix}removes the box from normal flow and positions it against the viewport.`;
+  if (value === "sticky") return `${prefix}flows normally until the scroll container reaches the chosen inset, then sticks.`;
+  return cascadeGuidance("position", value);
+}
+
+function insetGuidance(value: string, className: string) {
+  const prefix = className.slice(0, className.indexOf(":"));
+  const target = prefix === "inset" ? "all four inset edges" : prefix === "inset-x" ? "inline start and inline end" : prefix === "inset-y" ? "block start and block end" : prefix === "start" ? "logical inline start" : prefix === "end" ? "logical inline end" : `the physical ${prefix} edge`;
+
+  if (value === "auto") return `Leaves ${target} as auto, so normal positioning rules decide that edge.`;
+  if (value === "full") return `Offsets ${target} by 100%, often moving the positioned box completely across that side.`;
+  if (value === "0") return `Pins ${target} directly to the containing block.`;
+  if (value.startsWith("-")) return `Pulls ${target} outward by spacing scale ${value.slice(1)}.`;
+  return `Offsets ${target} inward by spacing scale ${value}.`;
+}
+
+function zIndexGuidance(value: string) {
+  if (value === "auto") return "Uses the browser's normal stacking order inside the current stacking context.";
+  if (value.startsWith("-")) return "Paints this positioned element behind siblings with auto or positive z-index in the same stacking context.";
+  return `Paints this positioned element at stacking level ${value}; larger numbers appear on top within the same stacking context.`;
+}
+
+function floatGuidance(value: string) {
+  if (value === "left") return "Floats the box to the physical left so following inline content wraps on its right.";
+  if (value === "right") return "Floats the box to the physical right so following inline content wraps on its left.";
+  if (value === "start" || value === "inline-start") return "Floats the box to the writing-mode inline start side.";
+  if (value === "end" || value === "inline-end") return "Floats the box to the writing-mode inline end side.";
+  if (value === "none") return "Keeps the element in normal flow instead of floating it.";
+  return cascadeGuidance("float", value);
+}
+
+function clearGuidance(value: string) {
+  if (value === "left") return "Moves the element below earlier left floats.";
+  if (value === "right") return "Moves the element below earlier right floats.";
+  if (value === "both") return "Moves the element below floats on both sides.";
+  if (value === "start" || value === "inline-start") return "Clears floats on the writing-mode inline start side.";
+  if (value === "end" || value === "inline-end") return "Clears floats on the writing-mode inline end side.";
+  if (value === "none") return "Does not move the element to avoid earlier floats.";
+  return cascadeGuidance("clear", value);
+}
+
+function anchorNameGuidance(value: string) {
+  if (value === "none") return "Removes any anchor name from the element.";
+  return `Registers this element as CSS anchor ${value} so positioned elements can reference it.`;
+}
+
+function positionAnchorGuidance(value: string) {
+  if (value === "auto") return "Uses the default anchor lookup behavior instead of binding to a specific anchor name.";
+  return `Binds the positioned element to CSS anchor ${value}.`;
+}
+
+function positionAreaGuidance(value: string) {
+  if (value === "none") return "Leaves anchor positioning without a named area preference.";
+  if (value.startsWith("[")) return "Uses an arbitrary anchor-position area pair; underscores become spaces in the emitted CSS.";
+  if (value === "span-all") return "Lets the positioned element span the full anchor positioning grid.";
+  if (value.includes("-")) return `Targets the logical ${value} region of the anchor positioning grid.`;
+  return `Targets the ${value} region of the anchor positioning grid.`;
+}
+
+function positioningGuidance(property: string, value: string, className: string): ReactNode {
+  if (property === "display") return displayGuidance(value, className);
+  if (property === "box-sizing") return boxSizingGuidance(value, className);
+  if (property === "box-decoration-break") {
+    if (value === "slice") return "Draws one continuous border/background across wrapped inline fragments.";
+    if (value === "clone") return "Draws a complete border/background around each wrapped inline fragment.";
+    return cascadeGuidance("box-decoration-break", value);
+  }
+  if (property === "visibility") {
+    if (value === "visible") return "Paints the element normally.";
+    if (value === "hidden") return "Hides the element while keeping its layout space.";
+    if (value === "collapse") return "Collapses table rows/columns where supported; otherwise behaves much like hidden.";
+    return cascadeGuidance("visibility", value);
+  }
+  if (property === "position") return positionGuidance(value, className);
+  if (property === "inset") return insetGuidance(value, className);
+  if (property === "z-index") return zIndexGuidance(value);
+  if (property === "float") return floatGuidance(value);
+  if (property === "clear") return clearGuidance(value);
+  if (property === "anchor-name") return anchorNameGuidance(value);
+  if (property === "position-anchor") return positionAnchorGuidance(value);
+  if (property === "position-area") return positionAreaGuidance(value);
+  return `Sets ${property} to ${value}.`;
+}
+
+export function PositioningGuidance({ property, label = `${property}:`, note, bareGroupTitle, children }: { property: string; label?: string; note: ReactNode; bareGroupTitle?: string; children?: ReactNode }) {
+  return (
+    <RuleGuidanceSection label={label} note={note} rows={rowsForGeneratedGuidance(positioningTable, property, (value, className) => positioningGuidance(property, value, className))} guidanceHeader="Description" anchorPrefix={`positioning-${property}`} bareGroupTitle={bareGroupTitle}>
+      {children}
+    </RuleGuidanceSection>
+  );
+}

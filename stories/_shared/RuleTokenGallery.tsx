@@ -34,9 +34,9 @@ const guidanceText: CSSProperties = { flex: "1 1 24ch", minWidth: 0, color: "col
 
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
-const guidanceGroupKey = (className: string) => {
+const guidanceGroupKey = (className: string, bareGroupTitle: string) => {
   const colonIndex = className.indexOf(":");
-  if (colonIndex === -1) return "bare shorthands";
+  if (colonIndex === -1) return bareGroupTitle;
   return `${className.slice(0, colonIndex)}:`;
 };
 
@@ -84,11 +84,27 @@ export function RuleExample({ label, note, children }: { label: string; note?: R
   );
 }
 
-export function RuleGuidanceSection({ label, note, rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance", children }: { label: string; note?: ReactNode; rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string; children?: ReactNode }) {
+export function RuleGuidanceSection({
+  label,
+  note,
+  rows,
+  guidanceHeader = "Design guidance",
+  anchorPrefix = "guidance",
+  bareGroupTitle = "bare shorthands",
+  children,
+}: {
+  label: string;
+  note?: ReactNode;
+  rows: readonly RuleGuidanceRow[];
+  guidanceHeader?: "Design guidance" | "Description";
+  anchorPrefix?: string;
+  bareGroupTitle?: string;
+  children?: ReactNode;
+}) {
   return (
     <DemoSection label={label} note={note}>
       <div style={ruleStack}>
-        <RuleGuidanceList rows={rows} guidanceHeader={guidanceHeader} anchorPrefix={anchorPrefix} />
+        <RuleGuidanceList rows={rows} guidanceHeader={guidanceHeader} anchorPrefix={anchorPrefix} bareGroupTitle={bareGroupTitle} />
         {children}
       </div>
     </DemoSection>
@@ -112,10 +128,10 @@ export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly Rul
   );
 }
 
-export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance" }: { rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string }) {
+export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance", bareGroupTitle = "bare shorthands" }: { rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string; bareGroupTitle?: string }) {
   const groups = new Map<string, readonly RuleGuidanceRow[]>();
   for (const row of rows) {
-    const key = guidanceGroupKey(row.className);
+    const key = guidanceGroupKey(row.className, bareGroupTitle);
     groups.set(key, [...(groups.get(key) ?? []), row]);
   }
 
