@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
-import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
 
 const track: CSSProperties = { ...ruleFrame, padding: 8, overflow: "hidden" };
 const previewGrid: CSSProperties = { display: "grid", gap: 8 };
@@ -77,6 +77,50 @@ function sizeGroups(title: string, prefix: string, declarations: readonly SizeDe
   return [{ title, rows: values.map((value) => sizeRow(prefix, declarations, value)) }];
 }
 
+function valueFromClassName(className: string) {
+  return className.slice(className.indexOf(":") + 1);
+}
+
+function readableTarget(title: string) {
+  return title.replaceAll("-", " ");
+}
+
+function sizeValueGuidance(value: string, target: string) {
+  if (/^\d+c$/.test(value)) return `Sets ${target} from the container size scale ${value}.`;
+  if (/^\d+x$/.test(value)) return `Sets ${target} from the spacing scale ${value}.`;
+  if (value === "0") return `Sets ${target} to zero.`;
+  if (value === "0.5") return `Sets ${target} to half of the base spacing unit.`;
+  if (value === "1/2") return `Sets ${target} to half of the containing block.`;
+  if (/^\d+$/.test(value)) return `Sets ${target} to ${value} times the base spacing unit.`;
+  if (/^\d+px$/.test(value)) return `Sets ${target} to the fixed pixel length ${value}.`;
+  if (value === "auto") return `Lets the browser calculate ${target}.`;
+  if (value === "full") return `Sets ${target} to 100% of the available parent size.`;
+  if (value === "screen") return `Sets ${target} to the corresponding full viewport size.`;
+  if (value === "dvw" || value === "dvh") return `Uses the dynamic viewport ${value.endsWith("w") ? "width" : "height"} unit, which follows browser UI changes.`;
+  if (value === "lvw" || value === "lvh") return `Uses the large viewport ${value.endsWith("w") ? "width" : "height"} unit.`;
+  if (value === "svw" || value === "svh") return `Uses the small viewport ${value.endsWith("w") ? "width" : "height"} unit.`;
+  if (value === "min") return `Fits ${target} to the smallest content-based size.`;
+  if (value === "max") return `Fits ${target} to the preferred unwrapped content size.`;
+  if (value === "fit") return `Fits ${target} to content while respecting available space.`;
+  if (value === "stretch") return `Stretches ${target} across the available space where supported.`;
+  if (value === "$value") return `Reads ${target} from the CSS variable --value.`;
+  if (value === "$x|2px") return `Reads ${target} from --x and falls back to 2px when the variable is unset.`;
+  if (value === "[2px]") return `Uses an arbitrary exact ${target} value of 2px.`;
+  if (value === "none") return `Removes the ${target} limit.`;
+  return `Sets ${target} to ${value}.`;
+}
+
+function sizingGuidanceRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[] {
+  return groups.flatMap((group) => {
+    const target = readableTarget(group.title);
+    return group.rows.map((row) => ({
+      className: row.className,
+      css: row.css,
+      guidance: sizeValueGuidance(valueFromClassName(row.className), target),
+    }));
+  });
+}
+
 function sizeStyle(property: SizeStyleProperty, value: SizeValue, axis: SizeAxis): CSSProperties {
   return { [property]: sizeValueCss(value, axis) } as CSSProperties;
 }
@@ -128,12 +172,9 @@ function SquareSizeSample({ className, value, mode }: { className: string; value
 function SizingPage({ title, intro, label, note, groups, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <RuleExample label={label} note={note}>
-        <div style={ruleStack}>
-          <RuleTokenGroups groups={groups} anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")} />
-          {children}
-        </div>
-      </RuleExample>
+      <RuleGuidanceSection label={label} note={note} rows={sizingGuidanceRows(groups)} guidanceHeader="Description" anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")}>
+        {children}
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
