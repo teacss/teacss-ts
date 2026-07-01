@@ -1,0 +1,49 @@
+import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { AspectRatioDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeMarginDemo, ShapeOutsideDemo } from "./LayoutDemo";
+
+const layoutTable = tables.layout as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => layoutTable[property]?.map((row) => row.class) ?? [];
+
+const layoutDemos: [string, ComponentType][] = [
+  ["columns", ColumnsDemo],
+  ["column-span", ColumnSpanDemo],
+  ["break-before", BreakBeforeDemo],
+  ["break-after", BreakAfterDemo],
+  ["break-inside", BreakInsideDemo],
+  ["overflow", OverflowDemo],
+  ["overflow-anchor", OverflowAnchorDemo],
+  ["overflow-clip-margin", OverflowClipMarginDemo],
+  ["object-fit", ObjectFitDemo],
+  ["object-position", ObjectPositionDemo],
+  ["aspect-ratio", AspectRatioDemo],
+  ["shape-outside", ShapeOutsideDemo],
+  ["shape-margin", ShapeMarginDemo],
+  ["shape-image-threshold", ShapeImageThresholdDemo],
+];
+
+test.each(layoutDemos)("%s demo teaches every generated layout token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
+
+test("layout demos explain where visual effects require a specific layout context", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <BreakBeforeDemo />
+      <BreakAfterDemo />
+      <BreakInsideDemo />
+      <ShapeOutsideDemo />
+      <ShapeImageThresholdDemo />
+    </>,
+  );
+
+  expect(html).toContain("fragmentation");
+  expect(html).toContain("floated");
+  expect(html).toContain("alpha cutoff");
+});
