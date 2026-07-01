@@ -1,17 +1,19 @@
 import type { CSSProperties, ReactNode } from "react";
+import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvas } from "../_shared/DemoCanvas";
-import { demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
-import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
+import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
 
-type CompositingRow = {
-  className: string;
-  guidance: ReactNode;
-};
+type CompositingRow = RuleGuidanceRow;
 
 const box: CSSProperties = { width: 120, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" };
 const chip: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "6px 10px" };
 const frame: CSSProperties = { ...ruleFrame, padding: 8 };
-const swatch: CSSProperties = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" };
+const swatch: CSSProperties = { width: 160, minHeight: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace", fontSize: 12, textAlign: "center" };
+const opacityValues = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"] as const;
+const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
+const backgroundBlendModes = blendModes.filter((mode) => mode !== "plus-darker" && mode !== "plus-lighter");
+type BlendMode = (typeof blendModes)[number];
 
 function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly CompositingRow[]; children: ReactNode }) {
   return (
@@ -23,74 +25,99 @@ function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { 
   );
 }
 
+function opacityGuidance(value: (typeof opacityValues)[number]) {
+  if (value === "0") return "Makes the whole element fully transparent while it still keeps its layout space.";
+  if (value === "100") return "Keeps the whole element fully opaque, the normal default for visible UI.";
+  const amount = Number(value);
+  if (amount <= 25) return `Use ${value}% opacity for very quiet overlays, disabled previews, or background-only hints.`;
+  if (amount <= 60) return `Use ${value}% opacity when both the element and the backdrop should remain visible.`;
+  return `Use ${value}% opacity when the element should stay readable while still softening into the backdrop.`;
+}
+
+function blendGuidance(mode: BlendMode, target: "element" | "background") {
+  const subject = target === "element" ? "the element with its backdrop" : "background layers";
+  if (mode === "normal") return `No blending; ${subject} paint in the usual source-over order.`;
+  if (mode === "multiply") return `A separable darkening mode: overlapping colors become darker, like ink layers.`;
+  if (mode === "screen") return `A separable lightening mode: overlapping colors become brighter, like projected light.`;
+  if (mode === "overlay") return "Combines multiply and screen based on the backdrop, increasing contrast.";
+  if (mode === "darken") return "Keeps the darker channel values from the two layers.";
+  if (mode === "lighten") return "Keeps the lighter channel values from the two layers.";
+  if (mode === "color-dodge") return "Brightens the backdrop strongly using the source color; small changes can look intense.";
+  if (mode === "color-burn") return "Darkens the backdrop strongly using the source color; useful for punchy burn-in effects.";
+  if (mode === "hard-light") return "Uses the source color to choose multiply or screen, creating a hard spotlight effect.";
+  if (mode === "soft-light") return "A gentler contrast blend than hard-light, closer to soft studio lighting.";
+  if (mode === "difference") return "Subtracts channel values so overlap inverts into high-contrast colors.";
+  if (mode === "exclusion") return "A lower-contrast cousin of difference for softer inversion effects.";
+  if (mode === "hue") return "A component mode: keeps backdrop lightness/saturation but uses the source hue.";
+  if (mode === "saturation") return "A component mode: keeps backdrop hue/lightness but uses the source saturation.";
+  if (mode === "color") return "A component mode: uses source hue and saturation while preserving backdrop lightness.";
+  if (mode === "luminosity") return "A component mode: keeps backdrop color but uses the source lightness.";
+  if (mode === "plus-darker") return "Darkens additive compositing results, useful for view-transition cross-fades.";
+  return "Lightens additive compositing results, useful for avoiding dark flashes in cross-fades.";
+}
+
+function OpacitySample({ value }: { value: (typeof opacityValues)[number] }) {
+  return (
+    <LabeledSample label={`opacity:${value}`}>
+      <div style={{ ...box, opacity: Number(value) / 100 }}>{value}%</div>
+    </LabeledSample>
+  );
+}
+
+function MixBlendSample({ mode }: { mode: BlendMode }) {
+  return (
+    <LabeledSample label={`mix-blend:${mode}`}>
+      <div style={{ position: "relative", width: 148, height: 80, background: "linear-gradient(135deg, #fde68a, #38bdf8)" }}>
+        <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
+        <div style={{ ...box, position: "absolute", left: 30, top: 18, background: "#22d3ee", mixBlendMode: mode } as CSSProperties}>{mode}</div>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function BackgroundBlendSample({ mode }: { mode: Exclude<BlendMode, "plus-darker" | "plus-lighter"> }) {
+  return (
+    <LabeledSample label={`bg-blend:${mode}`}>
+      <div style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)", backgroundBlendMode: mode } as CSSProperties}>{mode}</div>
+    </LabeledSample>
+  );
+}
+
 export function OpacityDemo() {
-  const rows: CompositingRow[] = [
-    { className: "opacity:25", guidance: "Use for quiet overlays, disabled previews, or content that should sit far behind the main focus." },
-    { className: "opacity:50", guidance: "Use for medium transparency when both foreground and backdrop should remain readable." },
-    { className: "opacity:75", guidance: "Use when an element should remain mostly solid while still revealing the backdrop." },
-  ];
+  const rows: CompositingRow[] = opacityValues.map((value) => ({ className: `opacity:${value}`, css: `opacity:${value}%;`, guidance: opacityGuidance(value) }));
   return (
     <CompositingGuidedDemo title="opacity" intro="Opacity controls how transparent the whole element is, including its descendants." label="opacity:" note="Use opacity for whole-element transparency; use color alpha utilities when only a color should become translucent." rows={rows}>
-      <div className="opacity:25" style={{ ...box, opacity: 0.25 }}>
-        opacity:25
-      </div>
-      <div className="opacity:50" style={{ ...box, opacity: 0.5 }}>
-        opacity:50
-      </div>
-      <div className="opacity:75" style={{ ...box, opacity: 0.75 }}>
-        opacity:75
-      </div>
-      <div className="opacity:50 bg-color:jade-500" style={{ ...box, opacity: 0.5, background: "#10b981" }}>
-        combo
-      </div>
+      {opacityValues.map((value) => (
+        <OpacitySample key={value} value={value} />
+      ))}
     </CompositingGuidedDemo>
   );
 }
 
 export function MixBlendModeDemo() {
-  const rows: CompositingRow[] = [
-    { className: "mix-blend:multiply", guidance: "Use when overlapping colors should darken by multiplying with the backdrop." },
-    { className: "mix-blend:screen", guidance: "Use when overlapping colors should lighten against a dark or image backdrop." },
-    { className: "mix-blend:overlay", guidance: "Use for stronger color interaction that mixes multiply and screen by backdrop luminance." },
-    { className: "mix-blend:difference", guidance: "Use for high-contrast inversion effects where overlap should visibly react to the backdrop." },
-  ];
+  const rows: CompositingRow[] = blendModes.map((mode) => ({ className: `mix-blend:${mode}`, css: `mix-blend-mode:${mode};`, guidance: blendGuidance(mode, "element") }));
   return (
-    <CompositingGuidedDemo title="mix-blend-mode" intro="Mix blend mode blends an element with whatever is behind it." label="mix-blend:" note="Use blend modes for deliberate visual compositing, and keep readability checks in mind." rows={rows}>
-      <div style={{ position: "relative", width: 160, height: 80 }}>
-        <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
-        <div className="mix-blend:multiply" style={{ ...box, position: "absolute", left: 40, top: 16, background: "#22d3ee", mixBlendMode: "multiply" }}>
-          multiply
-        </div>
-      </div>
-      <div style={{ position: "relative", width: 160, height: 80, background: "#18181b" }}>
-        <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
-        <div className="mix-blend:screen" style={{ ...box, position: "absolute", left: 40, top: 16, background: "#22d3ee", mixBlendMode: "screen" }}>
-          screen
-        </div>
-      </div>
-      <div style={{ position: "relative", width: 160, height: 80 }}>
-        <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#facc15" }} />
-        <div className="mix-blend:overlay" style={{ ...box, position: "absolute", left: 40, top: 16, background: "#7c3aed", mixBlendMode: "overlay" }}>
-          overlay
-        </div>
-      </div>
-      <div style={{ position: "relative", width: 160, height: 80 }}>
-        <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
-        <div className="mix-blend:difference" style={{ ...box, position: "absolute", left: 40, top: 16, background: "#22d3ee", mixBlendMode: "difference" }}>
-          difference
-        </div>
-      </div>
+    <CompositingGuidedDemo title="mix-blend-mode" intro="Mix blend mode blends an element with whatever is behind it." label="mix-blend:" note="Use blend modes for deliberate visual compositing. Separable modes work channel by channel; component modes swap hue, saturation, color, or luminosity." rows={rows}>
+      {blendModes.map((mode) => (
+        <MixBlendSample key={mode} mode={mode} />
+      ))}
     </CompositingGuidedDemo>
   );
 }
 
 export function IsolationDemo() {
   const rows: CompositingRow[] = [
-    { className: "isolation:auto", guidance: "Use the normal stacking and compositing behavior." },
-    { className: "isolation:isolate", guidance: "Use to create a new stacking context so descendant blend modes and z-index stay scoped." },
+    { className: "isolation:auto", css: "isolation:auto;", guidance: "Use the normal stacking and compositing behavior." },
+    { className: "isolation:isolate", css: "isolation:isolate;", guidance: "Use to create a new stacking context so descendant blend modes and z-index stay scoped." },
+    ...cssWideGuidanceRows("isolation", "isolation"),
   ];
   return (
     <CompositingGuidedDemo title="isolation" intro="Isolation controls whether an element creates a new stacking context for compositing." label="isolation:" note="It has no standalone visual effect; it matters when descendants blend, overlap, or stack." rows={rows}>
+      <div className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative", isolation: "auto" }}>
+        <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
+          auto
+        </span>
+      </div>
       <div className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative", isolation: "isolate" }}>
         <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
           isolated
@@ -101,22 +128,12 @@ export function IsolationDemo() {
 }
 
 export function BackgroundBlendModeDemo() {
-  const rows: CompositingRow[] = [
-    { className: "bg-blend:multiply", guidance: "Use when background image and color layers should darken together." },
-    { className: "bg-blend:screen", guidance: "Use when background layers should lighten each other." },
-    { className: "bg-blend:overlay", guidance: "Use for a stronger background blend that reacts to the base color's luminance." },
-  ];
+  const rows: CompositingRow[] = backgroundBlendModes.map((mode) => ({ className: `bg-blend:${mode}`, css: `background-blend-mode:${mode};`, guidance: blendGuidance(mode, "background") }));
   return (
     <CompositingGuidedDemo title="background-blend-mode" intro="Background blend mode blends an element's own background layers with each other." label="bg-blend:" note="Use this when the blend should happen within one element rather than between an element and its backdrop." rows={rows}>
-      <div className="bg-blend:multiply bg-color:jade-500 bg-image:[linear-gradient(135deg,#7c3aed,#facc15)]" style={{ ...swatch, backgroundColor: "#10b981", backgroundImage: "linear-gradient(135deg,#7c3aed,#facc15)", backgroundBlendMode: "multiply" }}>
-        multiply
-      </div>
-      <div className="bg-blend:screen bg-color:blue-500 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)", backgroundBlendMode: "screen" }}>
-        screen
-      </div>
-      <div className="bg-blend:overlay bg-color:blue-500 bg-image:[linear-gradient(135deg,#ec4899,#facc15)]" style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)", backgroundBlendMode: "overlay" }}>
-        overlay
-      </div>
+      {backgroundBlendModes.map((mode) => (
+        <BackgroundBlendSample key={mode} mode={mode} />
+      ))}
     </CompositingGuidedDemo>
   );
 }
