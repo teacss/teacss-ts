@@ -8,7 +8,7 @@
 - TeaCSS 覆盖状态以 `packages-presets/preset-standard/src/rules` 为主:从规则静态项、动态规则 `autocomplete` 样例、`rules/*.test.ts` 断言 token 生成 CSS,提取实际 emitted CSS declaration property,并补入规则代码明确实现的 W3C property 概念(例如 `line-clamp` 的兼容输出、`transition` 的 longhand 组合输出)。Storybook vocab 只作为辅助参考,不能作为覆盖上限。
 - `FPWD`/`ED` 证据门槛参考 MDN Web Docs、Can I Use、Chrome Platform Status 等公开实现/生态信号;没有足够证据时默认不进入 `presetStandard`。
 
-统计时间:2026-07-01。
+统计时间:2026-07-02。
 
 <style>
 table {
@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 460 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 181 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 468 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 173 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 460 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 181 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 468 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 173 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -427,7 +427,7 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`font-stretch`](https://www.w3.org/TR/css-fonts-3/#propdef-font-stretch) | ✓ | REC | `font-stretch:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
-### css-fonts-4 (15/26)
+### css-fonts-4 (23/26)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -435,28 +435,28 @@ td:last-child {
 | [`font-family`](https://www.w3.org/TR/css-fonts-4/#propdef-font-family) | ✓ | WD | `font-family:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-feature-settings`](https://www.w3.org/TR/css-fonts-4/#propdef-font-feature-settings) | ✓ | WD | `font-feature:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-kerning`](https://www.w3.org/TR/css-fonts-4/#propdef-font-kerning) | ✓ | WD | `font-kerning:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-language-override`](https://www.w3.org/TR/css-fonts-4/#propdef-font-language-override) | 待提供 | WD | 建议名称: `font-language-override:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-language-override`](https://www.w3.org/TR/css-fonts-4/#propdef-font-language-override) | ✓ | WD | `font-language-override:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-optical-sizing`](https://www.w3.org/TR/css-fonts-4/#propdef-font-optical-sizing) | ✓ | WD | `font-optical-sizing:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-palette`](https://www.w3.org/TR/css-fonts-4/#propdef-font-palette) | 待提供 | WD | 建议名称: `font-palette:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-palette`](https://www.w3.org/TR/css-fonts-4/#propdef-font-palette) | ✓ | WD | `font-palette:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-size`](https://www.w3.org/TR/css-fonts-4/#propdef-font-size) | ✓ | WD | `font-size:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-size-adjust`](https://www.w3.org/TR/css-fonts-4/#propdef-font-size-adjust) | ✓ | WD | `font-size-adjust:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-style`](https://www.w3.org/TR/css-fonts-4/#propdef-font-style) | ✓ | WD | `font-style:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-synthesis`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis) | × | WD | 不提供: W3C 明确定义为 shorthand,按固定决策不新增并建议后续从 `presetStandard` 移除;由 `font-synthesis-weight:`、`font-synthesis-style:`、`font-synthesis-small-caps:`、`font-synthesis-position:` 承接。 |
-| [`font-synthesis-position`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-position) | 待提供 | WD | 建议名称: `font-synthesis-position:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
-| [`font-synthesis-small-caps`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-small-caps) | 待提供 | WD | 建议名称: `font-synthesis-small-caps:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
-| [`font-synthesis-style`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-style) | 待提供 | WD | 建议名称: `font-synthesis-style:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
-| [`font-synthesis-weight`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-weight) | 待提供 | WD | 建议名称: `font-synthesis-weight:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-position`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-position) | ✓ | WD | `font-synthesis-position:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-small-caps`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-small-caps) | ✓ | WD | `font-synthesis-small-caps:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-style`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-style) | ✓ | WD | `font-synthesis-style:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-weight`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-weight) | ✓ | WD | `font-synthesis-weight:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-variant`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant) | × | WD | 不提供: shorthand 固定不新增;由 `font-variant-*` longhand 项承接或单独评审。 |
 | [`font-variant-alternates`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-alternates) | ✓ | WD | `font-variant-alternates:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-caps`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-caps) | ✓ | WD | `font-variant-caps:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-east-asian`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-east-asian) | ✓ | WD | `font-variant-east-asian:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-variant-emoji`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-emoji) | 待提供 | WD | 建议名称: `font-variant-emoji:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-variant-emoji`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-emoji) | ✓ | WD | `font-variant-emoji:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-variant-ligatures`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-ligatures) | ✓ | WD | `font-variant-ligatures:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-numeric`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-numeric) | ✓ | WD | `font-variant-numeric:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-position`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-position) | ✓ | WD | `font-variant-position:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variation-settings`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variation-settings) | ✓ | WD | `font-variation:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-weight`](https://www.w3.org/TR/css-fonts-4/#propdef-font-weight) | ✓ | WD | `font-weight:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-width`](https://www.w3.org/TR/css-fonts-4/#propdef-font-width) | 待提供 | WD | 建议名称: `font-width:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-width`](https://www.w3.org/TR/css-fonts-4/#propdef-font-width) | ✓ | WD | `font-width:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 
 ### css-forms-1 (1/3)
 

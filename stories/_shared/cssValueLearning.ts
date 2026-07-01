@@ -114,6 +114,44 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     "inline-start": "Floats the element to the inline-start side for the writing direction.",
     "inline-end": "Floats the element to the inline-end side for the writing direction.",
   },
+  "font-language-override": {
+    normal: "Uses the element language to choose OpenType language-specific glyph behavior.",
+    '"SRB"': "Overrides the OpenType language system tag with SRB.",
+  },
+  "font-palette": {
+    normal: "Uses the color font's default palette.",
+    light: "Selects a color-font palette intended for light backgrounds.",
+    dark: "Selects a color-font palette intended for dark backgrounds.",
+    "--brand": "Selects a named palette declared with @font-palette-values.",
+  },
+  "font-synthesis-position": {
+    auto: "Allows the browser to synthesize missing subscript or superscript glyphs.",
+    none: "Prevents synthetic subscript and superscript glyphs.",
+  },
+  "font-synthesis-small-caps": {
+    auto: "Allows the browser to synthesize missing small-cap glyphs.",
+    none: "Prevents synthetic small-cap glyphs.",
+  },
+  "font-synthesis-style": {
+    auto: "Allows the browser to synthesize missing italic or oblique faces.",
+    none: "Prevents synthetic italic and oblique faces.",
+    "oblique-only": "Allows synthetic oblique faces but blocks synthetic italic faces.",
+  },
+  "font-synthesis-weight": {
+    auto: "Allows the browser to synthesize missing bold faces.",
+    none: "Prevents synthetic bold faces.",
+  },
+  "font-variant-emoji": {
+    normal: "Uses the browser and text defaults for emoji presentation.",
+    text: "Prefers monochrome text presentation for emoji-capable code points.",
+    emoji: "Prefers colorful emoji presentation for emoji-capable code points.",
+    unicode: "Uses Unicode variation defaults for emoji-capable code points.",
+  },
+  "font-width": {
+    normal: "Uses the font's normal width face.",
+    condensed: "Requests a condensed width face when the font supports it.",
+    expanded: "Requests an expanded width face when the font supports it.",
+  },
   "object-fit": {
     fill: "Stretches replaced content to fill the box, even if the aspect ratio changes.",
     contain: "Scales replaced content to fit inside the box without cropping.",
@@ -418,6 +456,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "text-emphasis-style") return `Draws text emphasis marks with the ${decl.value} style.`;
   if (decl.property === "text-emphasis-position") return `Places text emphasis marks ${decl.value} the text.`;
   if (decl.property === "font-stretch") return `Selects the ${decl.value} width variant of the font face.`;
+  if (decl.property === "font-width") return `Selects the ${decl.value} width variant of the font face using the CSS Fonts 4 standard property.`;
+  if (decl.property === "font-language-override") return `Overrides the OpenType language system tag with ${decl.value}.`;
+  if (decl.property === "font-palette") return `Selects the color-font palette value ${decl.value}.`;
+  if (decl.property.startsWith("font-synthesis-")) return `Controls synthetic ${decl.property.slice("font-synthesis-".length).replace("-", " ")} font behavior with ${decl.value}.`;
   if (decl.property.startsWith("font-variant-")) return `Controls ${humanizeProperty(decl.property)} with ${decl.value}.`;
   if (decl.property === "font-synthesis") return `Allows synthetic font features with ${decl.value}.`;
   if (decl.property === "font-kerning") return `Controls kerning behavior with ${decl.value}.`;

@@ -54,6 +54,15 @@ function fontStretchGuidance(value: string) {
   return `Requests the ${value} width face when the font supports expanded widths.`;
 }
 
+function fontWidthGuidance(value: string) {
+  if (value === "normal") return "Uses the typeface's normal width face.";
+  const cascade = cascadeGuidance("font-width", value);
+  if (cascade) return cascade;
+  if (value.startsWith("[")) return "Requests an explicit percentage width for variable fonts with a width axis.";
+  if (value.includes("condensed")) return `Requests the ${value} width face using the CSS Fonts 4 standard property name.`;
+  return `Requests the ${value} width face using the CSS Fonts 4 standard property name.`;
+}
+
 function fontVariantNumericGuidance(value: string) {
   const cascade = cascadeGuidance("font-variant-numeric", value);
   if (cascade) return cascade;
@@ -113,6 +122,15 @@ function fontVariantPositionGuidance(value: string) {
   return "Requests designed superscript glyphs instead of shrinking and moving text manually.";
 }
 
+function fontVariantEmojiGuidance(value: string) {
+  const cascade = cascadeGuidance("font-variant-emoji", value);
+  if (cascade) return cascade;
+  if (value === "normal") return "Uses the browser and text defaults for emoji presentation.";
+  if (value === "text") return "Prefers monochrome text presentation for emoji code points when available.";
+  if (value === "emoji") return "Prefers colorful emoji presentation for emoji code points when available.";
+  return "Uses Unicode variation rules instead of forcing text or emoji presentation.";
+}
+
 function fontSmoothingGuidance(value: string) {
   if (value === "antialiased") return "Requests lighter grayscale font smoothing on platforms that support it.";
   return "Requests the platform default subpixel antialiasing behavior where supported.";
@@ -123,6 +141,14 @@ function fontSynthesisGuidance(value: string) {
   if (cascade) return cascade;
   if (value === "none") return "Prevents the browser from faking missing bold, italic, small-caps, subscript, or superscript faces.";
   return `Allows the browser to synthesize missing ${value} faces when the real font face is unavailable.`;
+}
+
+function fontSynthesisLonghandGuidance(property: string, value: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+  if (value === "none") return `Prevents synthetic ${property.replace("font-synthesis-", "").replace("-", " ")} faces.`;
+  if (value === "oblique-only") return "Allows synthetic oblique faces but not synthetic italic faces.";
+  return `Allows synthetic ${property.replace("font-synthesis-", "").replace("-", " ")} faces when needed.`;
 }
 
 function fontFeatureGuidance(value: string) {
@@ -159,6 +185,24 @@ function fontSizeAdjustGuidance(value: string) {
   if (value === "from-font") return "Uses the x-height metric from the selected font when available.";
   if (value.startsWith("[")) return "Uses an explicit metric name and ratio for fallback font matching.";
   return `Keeps apparent x-height closer to the intended font by using a ${value} ratio.`;
+}
+
+function fontLanguageOverrideGuidance(value: string) {
+  const cascade = cascadeGuidance("font-language-override", value);
+  if (cascade) return cascade;
+  if (value === "normal") return "Uses the element language to choose OpenType language-specific glyph behavior.";
+  if (value.startsWith("[")) return "Overrides the OpenType language system with a quoted four-character language tag.";
+  return "Uses a CSS variable that should resolve to a quoted OpenType language-system tag.";
+}
+
+function fontPaletteGuidance(value: string) {
+  const cascade = cascadeGuidance("font-palette", value);
+  if (cascade) return cascade;
+  if (value === "normal") return "Uses the color font's default palette.";
+  if (value === "light" || value === "dark") return `Selects the first palette marked for a ${value} background when the font provides one.`;
+  if (value.startsWith("[palette-mix")) return "Interpolates between two color-font palettes.";
+  if (value.startsWith("[--")) return "Uses a named palette defined with @font-palette-values.";
+  return "Uses a CSS variable for a palette keyword, named palette, or palette-mix() value.";
 }
 
 function FontSample({ row }: { row: FontSampleRow }) {
@@ -231,6 +275,17 @@ export function FontStretchDemo() {
   return <FontGuidedDemo title="font-stretch" intro="Font stretch selects a wider or narrower face when the font supports it." property="font-stretch" label="font-stretch:" note="Use stretch only when the chosen font family actually exposes width variants." guidance={fontStretchGuidance} samples={samples} />;
 }
 
+export function FontWidthDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-width:condensed", sample: "condensed width request", style: { ...({ fontWidth: "condensed" } as CSSProperties) } },
+    { className: "font-width:normal", sample: "normal width request", style: { ...({ fontWidth: "normal" } as CSSProperties) } },
+    { className: "font-width:expanded", sample: "expanded width request", style: { ...({ fontWidth: "expanded" } as CSSProperties) } },
+  ];
+  return (
+    <FontGuidedDemo title="font-width" intro="Font width is the CSS Fonts 4 standard name for selecting condensed or expanded faces." property="font-width" label="font-width:" note="Use font-width for new code; font-stretch remains a legacy alias for the same concept." guidance={fontWidthGuidance} samples={samples} />
+  );
+}
+
 export function FontVariantNumericDemo() {
   const samples: FontSampleRow[] = [
     { className: "font-variant-numeric:tabular-nums", sample: "1234567890", style: { ...numericSample, fontVariantNumeric: "tabular-nums" } },
@@ -296,6 +351,79 @@ export function FontSynthesisDemo() {
     },
   ];
   return <FontGuidedDemo title="font-synthesis" intro="Font synthesis controls whether the browser may fake missing font faces." property="font-synthesis" label="font-synthesis:" note="Use it to prevent low-quality faux faces when type fidelity matters." guidance={fontSynthesisGuidance} samples={samples} />;
+}
+
+export function FontSynthesisWeightDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-synthesis-weight:auto", sample: "synthetic bold may be used", sampleClassName: "font-synthesis-weight:auto font-weight:700", style: { ...({ fontSynthesisWeight: "auto" } as CSSProperties), fontWeight: 700 } },
+    { className: "font-synthesis-weight:none", sample: "synthetic bold is blocked", sampleClassName: "font-synthesis-weight:none font-weight:700", style: { ...({ fontSynthesisWeight: "none" } as CSSProperties), fontWeight: 700 } },
+  ];
+  return (
+    <FontGuidedDemo
+      title="font-synthesis-weight"
+      intro="Font synthesis weight controls only synthetic bold face creation."
+      property="font-synthesis-weight"
+      label="font-synthesis-weight:"
+      note="Use the longhand when bold synthesis should differ from italic or small-caps synthesis."
+      guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-weight", value)}
+      samples={samples}
+    />
+  );
+}
+
+export function FontSynthesisStyleDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-synthesis-style:auto", sample: "synthetic italic or oblique may be used", sampleClassName: "font-synthesis-style:auto font-style:italic", style: { ...({ fontSynthesisStyle: "auto" } as CSSProperties), fontStyle: "italic" } },
+    { className: "font-synthesis-style:oblique-only", sample: "only synthetic oblique may be used", sampleClassName: "font-synthesis-style:oblique-only font-style:oblique", style: { ...({ fontSynthesisStyle: "oblique-only" } as unknown as CSSProperties), fontStyle: "oblique" } },
+    { className: "font-synthesis-style:none", sample: "synthetic slanting is blocked", sampleClassName: "font-synthesis-style:none font-style:italic", style: { ...({ fontSynthesisStyle: "none" } as CSSProperties), fontStyle: "italic" } },
+  ];
+  return (
+    <FontGuidedDemo
+      title="font-synthesis-style"
+      intro="Font synthesis style controls whether the browser may fake italic or oblique faces."
+      property="font-synthesis-style"
+      label="font-synthesis-style:"
+      note="Use oblique-only when fake oblique is acceptable but fake italic is not."
+      guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-style", value)}
+      samples={samples}
+    />
+  );
+}
+
+export function FontSynthesisSmallCapsDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-synthesis-small-caps:auto", sample: "small caps may be synthesized", sampleClassName: "font-synthesis-small-caps:auto font-variant-caps:small-caps", style: { ...({ fontSynthesisSmallCaps: "auto" } as CSSProperties), fontVariantCaps: "small-caps" } },
+    { className: "font-synthesis-small-caps:none", sample: "synthetic small caps are blocked", sampleClassName: "font-synthesis-small-caps:none font-variant-caps:small-caps", style: { ...({ fontSynthesisSmallCaps: "none" } as CSSProperties), fontVariantCaps: "small-caps" } },
+  ];
+  return (
+    <FontGuidedDemo
+      title="font-synthesis-small-caps"
+      intro="Font synthesis small caps controls whether missing small-cap glyphs may be faked."
+      property="font-synthesis-small-caps"
+      label="font-synthesis-small-caps:"
+      note="Use it when true small-cap typography matters."
+      guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-small-caps", value)}
+      samples={samples}
+    />
+  );
+}
+
+export function FontSynthesisPositionDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-synthesis-position:auto", sample: "x2 may synthesize superscript", sampleClassName: "font-synthesis-position:auto font-variant-position:super", style: { ...({ fontSynthesisPosition: "auto" } as CSSProperties), fontVariantPosition: "super" } },
+    { className: "font-synthesis-position:none", sample: "x2 avoids synthetic superscript", sampleClassName: "font-synthesis-position:none font-variant-position:super", style: { ...({ fontSynthesisPosition: "none" } as CSSProperties), fontVariantPosition: "super" } },
+  ];
+  return (
+    <FontGuidedDemo
+      title="font-synthesis-position"
+      intro="Font synthesis position controls whether subscript and superscript glyphs may be faked."
+      property="font-synthesis-position"
+      label="font-synthesis-position:"
+      note="Use it when chemical formulas, math, or references need real designed glyphs."
+      guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-position", value)}
+      samples={samples}
+    />
+  );
 }
 
 export function FontVariantCapsDemo() {
@@ -383,6 +511,25 @@ export function FontVariantPositionDemo() {
   );
 }
 
+export function FontVariantEmojiDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-variant-emoji:text", sample: "text presentation: * # 0 1", style: { ...({ fontVariantEmoji: "text" } as CSSProperties) } },
+    { className: "font-variant-emoji:emoji", sample: "emoji presentation: * # 0 1", style: { ...({ fontVariantEmoji: "emoji" } as CSSProperties) } },
+    { className: "font-variant-emoji:unicode", sample: "unicode presentation defaults", style: { ...({ fontVariantEmoji: "unicode" } as CSSProperties) } },
+  ];
+  return (
+    <FontGuidedDemo
+      title="font-variant-emoji"
+      intro="Font variant emoji chooses text, emoji, or Unicode-default presentation for emoji-capable code points."
+      property="font-variant-emoji"
+      label="font-variant-emoji:"
+      note="Use it when symbols should stay monochrome text or become colorful emoji consistently."
+      guidance={fontVariantEmojiGuidance}
+      samples={samples}
+    />
+  );
+}
+
 export function FontVariationSettingsDemo() {
   const samples: FontSampleRow[] = [
     { className: "font-variation:normal", sample: "normal axes", style: { fontVariationSettings: "normal" } },
@@ -439,4 +586,32 @@ export function FontSizeAdjustDemo() {
       samples={samples}
     />
   );
+}
+
+export function FontLanguageOverrideDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-language-override:normal", sample: "language follows the element", style: { ...({ fontLanguageOverride: "normal" } as CSSProperties) } },
+    { className: 'font-language-override:["SRB"]', sample: "OpenType language system SRB", style: { ...({ fontLanguageOverride: '"SRB"' } as CSSProperties) } },
+  ];
+  return (
+    <FontGuidedDemo
+      title="font-language-override"
+      intro="Font language override changes which OpenType language system a font uses for glyph substitution."
+      property="font-language-override"
+      label="font-language-override:"
+      note="Use it only when the document language is correct but the chosen font needs a different supported language-system tag."
+      guidance={fontLanguageOverrideGuidance}
+      samples={samples}
+    />
+  );
+}
+
+export function FontPaletteDemo() {
+  const samples: FontSampleRow[] = [
+    { className: "font-palette:normal", sample: "default color-font palette", style: { ...({ fontPalette: "normal" } as CSSProperties) } },
+    { className: "font-palette:light", sample: "palette for light backgrounds", style: { ...({ fontPalette: "light" } as CSSProperties) } },
+    { className: "font-palette:dark", sample: "palette for dark backgrounds", style: { ...({ fontPalette: "dark" } as CSSProperties) } },
+    { className: "font-palette:[--brand]", sample: "named brand palette", style: { ...({ fontPalette: "--brand" } as CSSProperties) } },
+  ];
+  return <FontGuidedDemo title="font-palette" intro="Font palette selects a color palette from a color font." property="font-palette" label="font-palette:" note="The visible result depends on using a color font that exposes palettes." guidance={fontPaletteGuidance} samples={samples} />;
 }

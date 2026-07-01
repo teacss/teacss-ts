@@ -794,6 +794,14 @@
 | `font-stretch:[75%]` | `font-stretch: 75%` | `<percentage>` 走任意值 `[…]` |
 | `font-stretch:$x` / `inherit` | `font-stretch: <值>` | 非关键字走 `$var` / 全局兜底 |
 
+### `font-width:` → `font-width`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-width:normal` / `condensed` / `expanded` / `semi-condensed` … | `font-width: <值>` | CSS Fonts 4 标准属性名;关键字与 `font-stretch:` 同组直透 |
+| `font-width:[75%]` | `font-width: 75%` | `<percentage>` 走任意值 `[…]` |
+| `font-width:$x` / `inherit` | `font-width: <值>` | 非关键字走 `$var` / 全局兜底 |
+
 ### `font-size:` → `font-size`
 
 | 名称 | 结果 | 说明 |
@@ -816,6 +824,13 @@
 |---|---|---|
 | `font-variant-caps:small-caps` / `all-small-caps` / `petite-caps` / `all-petite-caps` / `unicase` / `titling-caps` / `normal` | `font-variant-caps: <值>` | 大写族 longhand,单值枚举直透 |
 | `font-variant-caps:[…]` / `$x` / 全局关键字 | `font-variant-caps: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-variant-emoji:` → `font-variant-emoji`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-variant-emoji:normal` / `text` / `emoji` / `unicode` | `font-variant-emoji: <值>` | emoji 呈现 longhand,单值枚举直透 |
+| `font-variant-emoji:[…]` / `$x` / 全局关键字 | `font-variant-emoji: …` | 任意值 / `$var` / 全局兜底 |
 
 ### `font-variant-ligatures:` → `font-variant-ligatures`
 
@@ -863,6 +878,34 @@
 | `font-synthesis:[weight_style]` | `font-synthesis: weight style` | 组合走任意值(下划线→空格) |
 | `font-synthesis:$x` / `inherit` | `font-synthesis: <值>` | 非关键字走 `$var` / 全局兜底 |
 
+### `font-synthesis-weight:` → `font-synthesis-weight`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-synthesis-weight:auto` / `none` | `font-synthesis-weight: <值>` | 控制是否允许合成粗体,单值枚举直透 |
+| `font-synthesis-weight:[…]` / `$x` / 全局关键字 | `font-synthesis-weight: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-synthesis-style:` → `font-synthesis-style`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-synthesis-style:auto` / `none` / `oblique-only` | `font-synthesis-style: <值>` | 控制是否允许合成斜体/倾斜体;`oblique-only` 只允许合成 oblique |
+| `font-synthesis-style:[…]` / `$x` / 全局关键字 | `font-synthesis-style: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-synthesis-small-caps:` → `font-synthesis-small-caps`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-synthesis-small-caps:auto` / `none` | `font-synthesis-small-caps: <值>` | 控制是否允许合成小型大写字形 |
+| `font-synthesis-small-caps:[…]` / `$x` / 全局关键字 | `font-synthesis-small-caps: …` | 任意值 / `$var` / 全局兜底 |
+
+### `font-synthesis-position:` → `font-synthesis-position`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-synthesis-position:auto` / `none` | `font-synthesis-position: <值>` | 控制是否允许合成上下标字形 |
+| `font-synthesis-position:[…]` / `$x` / 全局关键字 | `font-synthesis-position: …` | 任意值 / `$var` / 全局兜底 |
+
 ### `font-feature:` → `font-feature-settings`
 
 > 前缀去掉 `-settings`;输出仍为 W3C 全名 `font-feature-settings`。
@@ -907,6 +950,23 @@
 | `font-size-adjust:from-font` | `font-size-adjust: from-font` | 关键字直透 |
 | `font-size-adjust:[ex-height_0.5]` | `font-size-adjust: ex-height 0.5` | `<metric> <number>` 走任意值(下划线→空格) |
 | `font-size-adjust:$x` / 全局关键字 | `font-size-adjust: …` | `$var` / 全局兜底 |
+
+### `font-language-override:` → `font-language-override`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-language-override:normal` | `font-language-override: normal` | 使用元素语言决定 OpenType language system |
+| `font-language-override:["SRB"]` | `font-language-override: "SRB"` | 字符串 tag 走任意值 `[…]`;保留引号 |
+| `font-language-override:$lang` / 全局关键字 | `font-language-override: <值>` | `$var` / 全局兜底 |
+
+### `font-palette:` → `font-palette`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `font-palette:normal` / `light` / `dark` | `font-palette: <值>` | color font palette 关键字直透 |
+| `font-palette:[--brand]` | `font-palette: --brand` | `<dashed-ident>` named palette 走任意值;不转成 `var(--brand)` |
+| `font-palette:[palette-mix(in_oklab,normal_40%,dark)]` | `font-palette: palette-mix(in oklab,normal 40%,dark)` | `palette-mix()` 走任意值(下划线→空格) |
+| `font-palette:$palette` / 全局关键字 | `font-palette: <值>` | `$var` / 全局兜底 |
 
 ---
 

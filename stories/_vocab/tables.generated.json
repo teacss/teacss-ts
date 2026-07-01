@@ -16070,6 +16070,68 @@
         "css": "font-stretch:unset;"
       }
     ],
+    "font-width": [
+      {
+        "class": "font-width:normal",
+        "css": "font-width:normal;"
+      },
+      {
+        "class": "font-width:ultra-condensed",
+        "css": "font-width:ultra-condensed;"
+      },
+      {
+        "class": "font-width:extra-condensed",
+        "css": "font-width:extra-condensed;"
+      },
+      {
+        "class": "font-width:condensed",
+        "css": "font-width:condensed;"
+      },
+      {
+        "class": "font-width:semi-condensed",
+        "css": "font-width:semi-condensed;"
+      },
+      {
+        "class": "font-width:semi-expanded",
+        "css": "font-width:semi-expanded;"
+      },
+      {
+        "class": "font-width:expanded",
+        "css": "font-width:expanded;"
+      },
+      {
+        "class": "font-width:extra-expanded",
+        "css": "font-width:extra-expanded;"
+      },
+      {
+        "class": "font-width:ultra-expanded",
+        "css": "font-width:ultra-expanded;"
+      },
+      {
+        "class": "font-width:inherit",
+        "css": "font-width:inherit;"
+      },
+      {
+        "class": "font-width:initial",
+        "css": "font-width:initial;"
+      },
+      {
+        "class": "font-width:revert",
+        "css": "font-width:revert;"
+      },
+      {
+        "class": "font-width:revert-layer",
+        "css": "font-width:revert-layer;"
+      },
+      {
+        "class": "font-width:unset",
+        "css": "font-width:unset;"
+      },
+      {
+        "class": "font-width:[75%]",
+        "css": "font-width:75%;"
+      }
+    ],
     "font-size": [
       {
         "class": "font-size:1x",
@@ -16254,6 +16316,44 @@
       {
         "class": "font-variant-caps:unset",
         "css": "font-variant-caps:unset;"
+      }
+    ],
+    "font-variant-emoji": [
+      {
+        "class": "font-variant-emoji:normal",
+        "css": "font-variant-emoji:normal;"
+      },
+      {
+        "class": "font-variant-emoji:text",
+        "css": "font-variant-emoji:text;"
+      },
+      {
+        "class": "font-variant-emoji:emoji",
+        "css": "font-variant-emoji:emoji;"
+      },
+      {
+        "class": "font-variant-emoji:unicode",
+        "css": "font-variant-emoji:unicode;"
+      },
+      {
+        "class": "font-variant-emoji:inherit",
+        "css": "font-variant-emoji:inherit;"
+      },
+      {
+        "class": "font-variant-emoji:initial",
+        "css": "font-variant-emoji:initial;"
+      },
+      {
+        "class": "font-variant-emoji:revert",
+        "css": "font-variant-emoji:revert;"
+      },
+      {
+        "class": "font-variant-emoji:revert-layer",
+        "css": "font-variant-emoji:revert-layer;"
+      },
+      {
+        "class": "font-variant-emoji:unset",
+        "css": "font-variant-emoji:unset;"
       }
     ],
     "font-variant-ligatures": [
@@ -16500,6 +16600,130 @@
         "css": "font-synthesis:unset;"
       }
     ],
+    "font-synthesis-weight": [
+      {
+        "class": "font-synthesis-weight:auto",
+        "css": "font-synthesis-weight:auto;"
+      },
+      {
+        "class": "font-synthesis-weight:none",
+        "css": "font-synthesis-weight:none;"
+      },
+      {
+        "class": "font-synthesis-weight:inherit",
+        "css": "font-synthesis-weight:inherit;"
+      },
+      {
+        "class": "font-synthesis-weight:initial",
+        "css": "font-synthesis-weight:initial;"
+      },
+      {
+        "class": "font-synthesis-weight:revert",
+        "css": "font-synthesis-weight:revert;"
+      },
+      {
+        "class": "font-synthesis-weight:revert-layer",
+        "css": "font-synthesis-weight:revert-layer;"
+      },
+      {
+        "class": "font-synthesis-weight:unset",
+        "css": "font-synthesis-weight:unset;"
+      }
+    ],
+    "font-synthesis-style": [
+      {
+        "class": "font-synthesis-style:auto",
+        "css": "font-synthesis-style:auto;"
+      },
+      {
+        "class": "font-synthesis-style:none",
+        "css": "font-synthesis-style:none;"
+      },
+      {
+        "class": "font-synthesis-style:oblique-only",
+        "css": "font-synthesis-style:oblique-only;"
+      },
+      {
+        "class": "font-synthesis-style:inherit",
+        "css": "font-synthesis-style:inherit;"
+      },
+      {
+        "class": "font-synthesis-style:initial",
+        "css": "font-synthesis-style:initial;"
+      },
+      {
+        "class": "font-synthesis-style:revert",
+        "css": "font-synthesis-style:revert;"
+      },
+      {
+        "class": "font-synthesis-style:revert-layer",
+        "css": "font-synthesis-style:revert-layer;"
+      },
+      {
+        "class": "font-synthesis-style:unset",
+        "css": "font-synthesis-style:unset;"
+      }
+    ],
+    "font-synthesis-small-caps": [
+      {
+        "class": "font-synthesis-small-caps:auto",
+        "css": "font-synthesis-small-caps:auto;"
+      },
+      {
+        "class": "font-synthesis-small-caps:none",
+        "css": "font-synthesis-small-caps:none;"
+      },
+      {
+        "class": "font-synthesis-small-caps:inherit",
+        "css": "font-synthesis-small-caps:inherit;"
+      },
+      {
+        "class": "font-synthesis-small-caps:initial",
+        "css": "font-synthesis-small-caps:initial;"
+      },
+      {
+        "class": "font-synthesis-small-caps:revert",
+        "css": "font-synthesis-small-caps:revert;"
+      },
+      {
+        "class": "font-synthesis-small-caps:revert-layer",
+        "css": "font-synthesis-small-caps:revert-layer;"
+      },
+      {
+        "class": "font-synthesis-small-caps:unset",
+        "css": "font-synthesis-small-caps:unset;"
+      }
+    ],
+    "font-synthesis-position": [
+      {
+        "class": "font-synthesis-position:auto",
+        "css": "font-synthesis-position:auto;"
+      },
+      {
+        "class": "font-synthesis-position:none",
+        "css": "font-synthesis-position:none;"
+      },
+      {
+        "class": "font-synthesis-position:inherit",
+        "css": "font-synthesis-position:inherit;"
+      },
+      {
+        "class": "font-synthesis-position:initial",
+        "css": "font-synthesis-position:initial;"
+      },
+      {
+        "class": "font-synthesis-position:revert",
+        "css": "font-synthesis-position:revert;"
+      },
+      {
+        "class": "font-synthesis-position:revert-layer",
+        "css": "font-synthesis-position:revert-layer;"
+      },
+      {
+        "class": "font-synthesis-position:unset",
+        "css": "font-synthesis-position:unset;"
+      }
+    ],
     "font-feature-settings": [
       {
         "class": "font-feature:normal",
@@ -16620,6 +16844,86 @@
       {
         "class": "font-size-adjust:[ex-height_0.5]",
         "css": "font-size-adjust:ex-height 0.5;"
+      }
+    ],
+    "font-language-override": [
+      {
+        "class": "font-language-override:normal",
+        "css": "font-language-override:normal;"
+      },
+      {
+        "class": "font-language-override:[\"SRB\"]",
+        "css": "font-language-override:\"SRB\";"
+      },
+      {
+        "class": "font-language-override:$lang",
+        "css": "font-language-override:var(--lang);"
+      },
+      {
+        "class": "font-language-override:inherit",
+        "css": "font-language-override:inherit;"
+      },
+      {
+        "class": "font-language-override:initial",
+        "css": "font-language-override:initial;"
+      },
+      {
+        "class": "font-language-override:revert",
+        "css": "font-language-override:revert;"
+      },
+      {
+        "class": "font-language-override:revert-layer",
+        "css": "font-language-override:revert-layer;"
+      },
+      {
+        "class": "font-language-override:unset",
+        "css": "font-language-override:unset;"
+      }
+    ],
+    "font-palette": [
+      {
+        "class": "font-palette:normal",
+        "css": "font-palette:normal;"
+      },
+      {
+        "class": "font-palette:light",
+        "css": "font-palette:light;"
+      },
+      {
+        "class": "font-palette:dark",
+        "css": "font-palette:dark;"
+      },
+      {
+        "class": "font-palette:inherit",
+        "css": "font-palette:inherit;"
+      },
+      {
+        "class": "font-palette:initial",
+        "css": "font-palette:initial;"
+      },
+      {
+        "class": "font-palette:revert",
+        "css": "font-palette:revert;"
+      },
+      {
+        "class": "font-palette:revert-layer",
+        "css": "font-palette:revert-layer;"
+      },
+      {
+        "class": "font-palette:unset",
+        "css": "font-palette:unset;"
+      },
+      {
+        "class": "font-palette:[--brand]",
+        "css": "font-palette:--brand;"
+      },
+      {
+        "class": "font-palette:[palette-mix(in_oklab,normal_40%,dark)]",
+        "css": "font-palette:palette-mix(in oklab,normal 40%,dark);"
+      },
+      {
+        "class": "font-palette:$palette",
+        "css": "font-palette:var(--palette);"
       }
     ]
   },

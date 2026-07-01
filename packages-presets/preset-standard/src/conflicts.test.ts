@@ -99,6 +99,15 @@ function overlapProbe(prefix: string): string {
     "font-variant-east-asian": "font-variant-east-asian:jis78",
     "font-variant-alternates": "font-variant-alternates:normal",
     "font-variant-position": "font-variant-position:sub",
+    "font-stretch": "font-stretch:condensed",
+    "font-width": "font-width:condensed",
+    "font-language-override": "font-language-override:normal",
+    "font-palette": "font-palette:light",
+    "font-synthesis-weight": "font-synthesis-weight:auto",
+    "font-synthesis-style": "font-synthesis-style:auto",
+    "font-synthesis-small-caps": "font-synthesis-small-caps:auto",
+    "font-synthesis-position": "font-synthesis-position:auto",
+    "font-variant-emoji": "font-variant-emoji:emoji",
     "text-stroke": "text-stroke:1",
     "text-stroke-width": "text-stroke-width:1",
     "text-stroke-color": "text-stroke-color:red-800",
@@ -276,6 +285,9 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["column-width"]).toEqual(["column-width"]);
     expect(conflicts.overlaps["reading-flow"]).toEqual(["reading-flow"]);
     expect(conflicts.overlaps["reading-order"]).toEqual(["reading-order"]);
+    expect(conflicts.overlaps["font-width"]).toEqual(["font-width"]);
+    expect(conflicts.overlaps["font-stretch"]).toEqual(["font-width"]);
+    expect(conflicts.overlaps["font-synthesis-style"]).toEqual(["font-synthesis-style"]);
   });
 
   it("keeps footprints unique and non-empty", () => {
