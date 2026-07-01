@@ -360,6 +360,7 @@ const overlaps: Overlaps = {
   "scroll-timeline": ["scroll-timeline-name", "scroll-timeline-axis"],
   "scroll-timeline-name": ["scroll-timeline-name"],
   "scroll-timeline-axis": ["scroll-timeline-axis"],
+  "timeline-scope": ["timeline-scope"],
   "view-timeline": ["view-timeline-name", "view-timeline-axis"],
   "view-timeline-name": ["view-timeline-name"],
   "view-timeline-axis": ["view-timeline-axis"],

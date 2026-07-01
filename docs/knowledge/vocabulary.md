@@ -2668,6 +2668,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `scroll-timeline-name:none` | `scroll-timeline-name: none` | 不命名时间线 |
 | `<prefix>:[…]` / `$x` / 全局关键字 | `…-timeline-name: …` | 任意值 / css-var / 全局兜底 |
 
+### `timeline-scope:` → `timeline-scope`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `timeline-scope:none` | `timeline-scope: none` | 不扩展任何 timeline 名称作用域 |
+| `timeline-scope:--reveal` | `timeline-scope: --reveal` | dashed-ident 原样透传;让共享祖先内的动画可引用同名 descendant timeline |
+| `timeline-scope:[--reveal,--page]` | `timeline-scope: --reveal,--page` | 多个 timeline 名称用 bracket 任意值 |
+| `timeline-scope:$scope` / 全局关键字 | `timeline-scope: var(--scope)` | css-var / 全局兜底 |
+
 ### `view-timeline:` → `view-timeline`(简写)
 
 | 名称 | 结果 | 说明 |

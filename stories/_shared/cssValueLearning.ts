@@ -625,6 +625,7 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "scrollbar-width") return `Chooses scrollbar thickness with ${decl.value}.`;
   if (decl.property === "scroll-timeline-name") return `Names the scroll timeline ${decl.value}.`;
   if (decl.property === "view-timeline-name") return `Names the view timeline ${decl.value}.`;
+  if (decl.property === "timeline-scope") return `Extends timeline name lookup for ${decl.value}.`;
   if (decl.property === "scroll-timeline") return `Configures the scroll timeline shorthand with ${decl.value}.`;
   if (decl.property === "view-timeline") return `Configures the view timeline shorthand with ${decl.value}.`;
   if (decl.property === "scroll-timeline-axis") return `Uses the ${decl.value} axis for the scroll timeline.`;

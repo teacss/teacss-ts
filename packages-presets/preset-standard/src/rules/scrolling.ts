@@ -35,6 +35,20 @@ const scrollbarHalf =
     return { [`--T-scrollbar-${part}`]: color, "scrollbar-color": SCROLLBAR_COLOR_COMPOSITE };
   };
 
+function dashedIdentList(value: string): string | undefined {
+  if (value.startsWith("[") && value.endsWith("]")) {
+    return value
+      .slice(1, -1)
+      .replace(/(^|[^\\])_/g, "$1 ")
+      .replace(/\\_/g, "_");
+  }
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return cssVar;
+  if (value === "none" || (globalKeywords as readonly string[]).includes(value)) return value;
+  const parts = value.split(",");
+  return parts.every((part) => part.startsWith("--") && part.length > 2) ? value : undefined;
+}
+
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
 const snapTypeMap: Record<string, string> = {};
@@ -85,6 +99,7 @@ export const scrolling: Rule<Theme>[] = [
   // *-timeline-name: `none | <dashed-ident>` (ident passthrough); *-timeline-axis: `block | inline | x | y`.
   [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
   [/^view-timeline-name:(.+)$/, ([, v]) => ({ "view-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-timeline-name:none", "view-timeline-name:[]"] }],
+  [/^timeline-scope:(.+)$/, ([, v]) => ({ "timeline-scope": dashedIdentList(v) }), { autocomplete: ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:[--reveal,--page]"] }],
   ...makeStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
   [/^scroll-timeline-axis:(.+)$/, ([, v]) => ({ "scroll-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "scroll-timeline-axis:[]" }],
   ...makeStaticRules("view-timeline-axis", constants.timelineAxisValues),

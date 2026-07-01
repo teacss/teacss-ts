@@ -205,6 +205,7 @@ function overlapProbe(prefix: string): string {
     "scroll-timeline": "scroll-timeline:main",
     "scroll-timeline-name": "scroll-timeline-name:none",
     "scroll-timeline-axis": "scroll-timeline-axis:block",
+    "timeline-scope": "timeline-scope:--reveal",
     "view-timeline": "view-timeline:main",
     "view-timeline-name": "view-timeline-name:none",
     "view-timeline-axis": "view-timeline-axis:block",

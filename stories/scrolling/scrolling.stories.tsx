@@ -18,6 +18,7 @@ import {
   ScrollTimelineAxisDemo,
   ScrollTimelineDemo,
   ScrollTimelineNameDemo,
+  TimelineScopeDemo,
   ViewTimelineAxisDemo,
   ViewTimelineDemo,
   ViewTimelineInsetDemo,
@@ -53,6 +54,7 @@ export const ScrollInitialTarget: Story = { name: "scroll-initial-target", rende
 
 export const ScrollTimelineAxis: Story = { name: "scroll-timeline-axis", render: propRender("scrolling", "scroll-timeline-axis", ScrollTimelineAxisDemo) };
 export const ScrollTimelineName: Story = { name: "scroll-timeline-name", render: propRender("scrolling", "scroll-timeline-name", ScrollTimelineNameDemo) };
+export const TimelineScope: Story = { name: "timeline-scope", render: propRender("scrolling", "timeline-scope", TimelineScopeDemo) };
 export const ScrollTimeline: Story = { name: "scroll-timeline", render: propRender("scrolling", "scroll-timeline", ScrollTimelineDemo) };
 
 export const ViewTimelineAxis: Story = { name: "view-timeline-axis", render: propRender("scrolling", "view-timeline-axis", ViewTimelineAxisDemo) };

@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 520 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 121 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 521 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 120 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 520 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 121 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 521 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 120 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -1193,7 +1193,7 @@ td:last-child {
 | [`offset-position`](https://www.w3.org/TR/motion-1/#propdef-offset-position) | ✓ | WD | `offset-position:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`offset-rotate`](https://www.w3.org/TR/motion-1/#propdef-offset-rotate) | ✓ | WD | `offset-rotate:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### scroll-animations-1 (10/11)
+### scroll-animations-1 (11/11)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -1203,7 +1203,7 @@ td:last-child {
 | [`scroll-timeline`](https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline) | ✓ | WD | `scroll-timeline:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`scroll-timeline-axis`](https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline-axis) | ✓ | WD | `scroll-timeline-axis:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`scroll-timeline-name`](https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline-name) | ✓ | WD | `scroll-timeline-name:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
-| [`timeline-scope`](https://www.w3.org/TR/scroll-animations-1/#propdef-timeline-scope) | 待提供 | WD | 建议名称: `timeline-scope:`; 建议提供: `timeline-scope` 与 scroll/view timeline 成组,便于讲解命名时间线作用域。 |
+| [`timeline-scope`](https://www.w3.org/TR/scroll-animations-1/#propdef-timeline-scope) | ✓ | WD | `timeline-scope:`; 支持 `none`、dashed-ident 列表、变量、bracket 任意值和全局关键字。 |
 | [`view-timeline`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline) | ✓ | WD | `view-timeline:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`view-timeline-axis`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-axis) | ✓ | WD | `view-timeline-axis:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`view-timeline-inset`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-inset) | ✓ | WD | `view-timeline-inset:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |

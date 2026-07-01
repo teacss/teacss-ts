@@ -76130,6 +76130,48 @@
         "css": "scroll-timeline-name:--page;"
       }
     ],
+    "timeline-scope": [
+      {
+        "class": "timeline-scope:none",
+        "css": "timeline-scope:none;"
+      },
+      {
+        "class": "timeline-scope:--reveal",
+        "css": "timeline-scope:--reveal;"
+      },
+      {
+        "class": "timeline-scope:--page",
+        "css": "timeline-scope:--page;"
+      },
+      {
+        "class": "timeline-scope:[--reveal,--page]",
+        "css": "timeline-scope:--reveal,--page;"
+      },
+      {
+        "class": "timeline-scope:$scope",
+        "css": "timeline-scope:var(--scope);"
+      },
+      {
+        "class": "timeline-scope:inherit",
+        "css": "timeline-scope:inherit;"
+      },
+      {
+        "class": "timeline-scope:initial",
+        "css": "timeline-scope:initial;"
+      },
+      {
+        "class": "timeline-scope:revert",
+        "css": "timeline-scope:revert;"
+      },
+      {
+        "class": "timeline-scope:revert-layer",
+        "css": "timeline-scope:revert-layer;"
+      },
+      {
+        "class": "timeline-scope:unset",
+        "css": "timeline-scope:unset;"
+      }
+    ],
     "scroll-timeline": [
       {
         "class": "scroll-timeline:none",

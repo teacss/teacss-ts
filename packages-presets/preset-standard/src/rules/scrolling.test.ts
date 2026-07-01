@@ -206,6 +206,13 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline-name:none", ".scroll-timeline-name\\:none{scroll-timeline-name:none;}");
   assertRule("scroll-timeline-name:--t", ".scroll-timeline-name\\:--t{scroll-timeline-name:--t;}");
   assertRule("view-timeline-name:--v", ".view-timeline-name\\:--v{view-timeline-name:--v;}");
+  assertRule("timeline-scope:none", ".timeline-scope\\:none{timeline-scope:none;}");
+  assertRule("timeline-scope:--reveal", ".timeline-scope\\:--reveal{timeline-scope:--reveal;}");
+  assertRule("timeline-scope:--reveal,--page", ".timeline-scope\\:--reveal\\,--page{timeline-scope:--reveal,--page;}");
+  assertRule("timeline-scope:[--reveal,--page]", ".timeline-scope\\:\\[--reveal\\,--page\\]{timeline-scope:--reveal,--page;}");
+  assertRule("timeline-scope:$scope", ".timeline-scope\\:\\$scope{timeline-scope:var(--scope);}");
+  assertRule("timeline-scope:inherit", ".timeline-scope\\:inherit{timeline-scope:inherit;}");
+  assertRule("timeline-scope:main", "");
   assertRule("scroll-timeline-axis:block", ".scroll-timeline-axis\\:block{scroll-timeline-axis:block;}");
   assertRule("view-timeline-axis:inline", ".view-timeline-axis\\:inline{view-timeline-axis:inline;}");
   assertRule("scroll-timeline-axis:foo", "");
@@ -221,6 +228,7 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertMerge(["scroll-timeline:main", "scroll-timeline-name:none"], "scroll-timeline:main scroll-timeline-name:none");
   assertMerge(["scroll-timeline-name:none", "scroll-timeline:main"], "scroll-timeline:main");
   assertMerge(["scroll-timeline:main", "scroll-timeline:other"], "scroll-timeline:other");
+  assertMerge(["timeline-scope:--reveal", "timeline-scope:--page"], "timeline-scope:--page");
   assertMerge(["view-timeline:main", "view-timeline-axis:inline"], "view-timeline:main view-timeline-axis:inline");
   assertMerge(["view-timeline-axis:inline", "view-timeline:main"], "view-timeline:main");
   assertMerge(["view-timeline:main", "view-timeline-name:none"], "view-timeline:main view-timeline-name:none");

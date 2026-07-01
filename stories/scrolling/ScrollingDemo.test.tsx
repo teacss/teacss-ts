@@ -21,6 +21,7 @@ import {
   ScrollTimelineAxisDemo,
   ScrollTimelineDemo,
   ScrollTimelineNameDemo,
+  TimelineScopeDemo,
   ViewTimelineAxisDemo,
   ViewTimelineDemo,
   ViewTimelineInsetDemo,
@@ -46,6 +47,7 @@ const guidedDemos: [string, ComponentType][] = [
   ["scroll-initial-target", ScrollInitialTargetDemo],
   ["scroll-timeline-axis", ScrollTimelineAxisDemo],
   ["scroll-timeline-name", ScrollTimelineNameDemo],
+  ["timeline-scope", TimelineScopeDemo],
   ["scroll-timeline", ScrollTimelineDemo],
   ["view-timeline-axis", ViewTimelineAxisDemo],
   ["view-timeline-inset", ViewTimelineInsetDemo],
@@ -120,4 +122,13 @@ test("scroll start and initial target demos teach first layout target selection"
   expectTokens(html, ["scroll-start-target:none", "scroll-start-target:auto", "scroll-initial-target:none", "scroll-initial-target:nearest"]);
   expect(html).toContain("first layout");
   expect(html).toContain("nearest scroll container");
+});
+
+test("timeline-scope demo teaches scoped named timeline lookup", () => {
+  const html = renderToStaticMarkup(<TimelineScopeDemo />);
+
+  expectTokens(html, ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:--page", "timeline-scope:[--reveal,--page]"]);
+  expect(html).toContain("shared ancestor");
+  expect(html).toContain("sibling");
+  expect(html).toContain("--reveal");
 });

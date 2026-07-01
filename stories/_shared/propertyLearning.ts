@@ -190,6 +190,7 @@ const directIntros: Record<string, string> = {
   transform: "Applies visual transforms such as translate, rotate, scale, or skew without changing normal layout flow.",
   variable: "Defines or consumes CSS custom properties with TeaCSS variable syntax.",
   "vertical-align": "Aligns an inline-level or table-cell box relative to its line or table row.",
+  "timeline-scope": "Extends named scroll or view timeline lookup across an element's subtree.",
   "view-timeline": "Creates a named view progress timeline for scroll-driven animations.",
   "view-timeline-axis": "Chooses the axis used to measure a view progress timeline.",
   "view-timeline-inset": "Offsets the start or end edges used by a view progress timeline.",
