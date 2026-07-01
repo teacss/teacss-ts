@@ -3,6 +3,7 @@
 // the Storybook chrome while code samples stay plain text.
 
 import type { ReactNode } from "react";
+import { type CodeLanguage, HighlightedCode } from "./CodeHighlight";
 
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
@@ -42,9 +43,8 @@ export const guideStyles = `
 .guide-p code { font-family: ${mono}; font-size: 12px; background: color-mix(in oklab, currentColor 9%, transparent); padding: 1px 5px; white-space: nowrap; }
 
 .guide-code { font-family: ${mono}; font-size: 12.5px; line-height: 1.65; background: #2d2a2e; color: #e7e4e8; padding: 12px 15px; margin: 0 0 10px; overflow-x: auto; border: 1px solid color-mix(in oklab, currentColor 10%, transparent); white-space: pre; }
+.guide-code code { font-family: inherit; }
 
-.guide-tabs { display: flex; gap: 6px; margin: 0 0 8px; font-family: ${mono}; font-size: 12px; }
-.guide-tab { padding: 3px 9px; background: color-mix(in oklab, currentColor 8%, transparent); color: color-mix(in oklab, currentColor 70%, transparent); }
 .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin: 0 0 10px; }
 .guide-card { border: 1px solid color-mix(in oklab, currentColor 12%, transparent); padding: 12px; background: color-mix(in oklab, currentColor 3%, transparent); }
 .guide-card-title { margin: 0 0 5px; font-size: 13px; font-weight: 650; }
@@ -68,7 +68,13 @@ export function GuidePage({ children }: { children: ReactNode }) {
   );
 }
 
-export const GuideCode = ({ children }: { children: string }) => <pre className="guide-code">{children}</pre>;
+export const GuideCode = ({ children, language = "auto" }: { children: string; language?: CodeLanguage }) => (
+  <pre className="guide-code">
+    <code>
+      <HighlightedCode code={children} language={language} />
+    </code>
+  </pre>
+);
 
 export function GuideCard({ title, children }: { title: string; children: ReactNode }) {
   return (

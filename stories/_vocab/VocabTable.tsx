@@ -4,6 +4,7 @@
 // dense, scannable index. Mounted beside each standard rules/<category> demo.
 
 import type { CSSProperties } from "react";
+import { HighlightedCode } from "../_shared/CodeHighlight";
 import { formatCss } from "./formatCss";
 
 export type VocabRow = { class: string; css: string };
@@ -56,7 +57,9 @@ function Chip({ row, anchor }: { row: VocabRow; anchor: string }) {
     <div className="vt-chip" style={anchorName(anchor)} data-token={row.class}>
       <code>{row.class}</code>
       <div className="vt-pop" style={positionAnchor(anchor)}>
-        <code>{formatCss(row.class, row.css)}</code>
+        <code>
+          <HighlightedCode code={formatCss(row.class, row.css)} language="css" />
+        </code>
       </div>
     </div>
   );

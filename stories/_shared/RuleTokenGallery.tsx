@@ -1,5 +1,6 @@
 import { type CSSProperties, isValidElement, type ReactNode, useState } from "react";
 import { formatCss } from "../_vocab/formatCss";
+import { HighlightedCode } from "./CodeHighlight";
 import { explainCssDeclarations } from "./cssValueLearning";
 import { DemoSection } from "./DemoCanvas";
 
@@ -76,7 +77,9 @@ function RuleToken({ row, anchor, tooltipId, guidance }: { row: RuleTokenRow; an
     >
       <code>{row.className}</code>
       <span id={tooltipId} className="rg-card" role="tooltip" style={positionAnchor(anchor)} data-explain={tooltipExplanation(row.css, guidance)}>
-        <code>{formatCss(row.className, row.css)}</code>
+        <code>
+          <HighlightedCode code={formatCss(row.className, row.css)} language="css" />
+        </code>
       </span>
     </button>
   );

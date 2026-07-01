@@ -7,8 +7,8 @@ test("philosophy guide teaches the beginner mental model", () => {
 
   expect(html).toContain("predictability over brevity");
   expect(html).toContain("(property:value | keyword)[!](@cond)*");
-  expect(html).toContain("bg-color:red-500@hover@md");
-  expect(html).toContain("@preset &quot;@teacss/preset-standard&quot;");
+  expect(html).toContain(`<span class="syntax-property">bg-color</span><span class="syntax-value">:red-500</span><span class="syntax-condition">@hover</span><span class="syntax-condition">@md</span>`);
+  expect(html).toContain(`<span class="syntax-at-rule">@preset</span> <span class="syntax-string">&quot;@teacss/preset-standard&quot;</span>`);
   expect(html).toContain("There is no <code>teacss.config.*</code>");
   expect(html).toContain("Scan source");
   expect(html).toContain("Parse token");

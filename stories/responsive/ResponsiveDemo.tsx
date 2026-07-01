@@ -1,4 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
+import { HighlightedCode } from "../_shared/CodeHighlight";
 
 // How to do responsive design in TeaCSS (mirrors tailwindcss.com/docs/responsive-design,
 // TeaCSS syntax). The demos use real TeaCSS classes — the PostCSS plugin scans this
@@ -143,13 +144,18 @@ export function ResponsiveDemo(): ReactNode {
 
       <Section title="Where breakpoint names come from" intro="The named viewport breakpoints on this page come from the standard preset. Application configuration stays in the CSS entry; do not add teacss.config.* just to change these names.">
         <pre style={{ margin: 0, fontFamily: mono, fontSize: 12.5, background: chipBg, padding: 14, overflowX: "auto", lineHeight: 1.6 }}>
-          {`/* index.css */
+          <code>
+            <HighlightedCode
+              language="css"
+              code={`/* index.css */
 @preset "@teacss/preset-standard";
 @source "./src/**/*.{ts,tsx}";
 @teacss;
 
 /* Use the preset names: @xs @sm @md @lg @xl.
    Use @min-[600px] / @max-[600px] for one-off widths. */`}
+            />
+          </code>
         </pre>
       </Section>
 

@@ -17,6 +17,9 @@ test("RuleTokenGroups explains each token's emitted CSS in the tooltip", () => {
 
   expect(html).toContain(`data-token="p:1x"`);
   expect(html).toContain(".p\\:1x");
+  expect(html).toContain("syntax-selector");
+  expect(html).toContain("syntax-property");
+  expect(html).toContain("syntax-function");
   expect(html).toContain("Applies the 1x spacing token to padding. Emits padding: var(--spacing-1x).");
 });
 

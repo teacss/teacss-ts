@@ -28,6 +28,10 @@ function renderStory(story: typeof PositionArea) {
   return renderToStaticMarkup(story.render?.(args, { args, globals: {}, loaded: {}, parameters: {} } as never) ?? null);
 }
 
+function expectCssDeclaration(html: string, property: string, value: string) {
+  expect(html).toContain(`<span class="syntax-property">${property}</span><span class="syntax-punctuation">:</span> ${value}<span class="syntax-punctuation">;</span>`);
+}
+
 test.each(positioningDemos)("%s demo teaches every generated positioning token", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
@@ -42,7 +46,7 @@ test("display renders its reference before the visual examples", () => {
   expect(html).toContain(`aria-label="display:flex"`);
   expect(html).toContain(`aria-label="hidden"`);
   expect(html).toContain(`class="display:flex"`);
-  expect(html).toContain("display: flex;");
+  expectCssDeclaration(html, "display", "flex");
   expect(html.indexOf("display: / display</code>")).toBeLessThan(html.indexOf(`class="display:flex"`));
 });
 
@@ -79,7 +83,7 @@ test("position-area keeps its visual example inside the rule reference section",
   expect(html).toContain("position-area:</code>");
   expect(html).toContain(`aria-label="position-area:top"`);
   expect(html).toContain(`class="position-area:top"`);
-  expect(html).toContain("position-area: top left;");
+  expectCssDeclaration(html, "position-area", "top left");
   expect(html.indexOf(`aria-label="position-area:top"`)).toBeLessThan(html.indexOf("top region"));
 });
 
@@ -96,7 +100,7 @@ test("clear keeps its visual example inside the rule reference section", () => {
   expect(html).toContain("clear:</code>");
   expect(html).toContain(`aria-label="clear:both"`);
   expect(html).toContain(`class="clear:both"`);
-  expect(html).toContain("clear: inline-start;");
+  expectCssDeclaration(html, "clear", "inline-start");
   expect(html.indexOf(`aria-label="clear:both"`)).toBeLessThan(html.indexOf("This line clears both sides"));
 });
 
@@ -114,7 +118,7 @@ test("float keeps its visual examples inside the rule reference section", () => 
   expect(html).toContain(`aria-label="float:left"`);
   expect(html).toContain(`class="float:left"`);
   expect(html).toContain(`class="float:right"`);
-  expect(html).toContain("float: inline-start;");
+  expectCssDeclaration(html, "float", "inline-start");
   expect(html.indexOf(`aria-label="float:left"`)).toBeLessThan(html.indexOf("Surrounding text flows around"));
 });
 
@@ -132,7 +136,7 @@ test("z-index keeps its visual example inside the rule reference section", () =>
   expect(html).toContain(`aria-label="z:1"`);
   expect(html).toContain(`class="absolute z:1"`);
   expect(html).toContain(`class="absolute z:100"`);
-  expect(html).toContain("z-index: 100;");
+  expectCssDeclaration(html, "z-index", `<span class="syntax-number">100</span>`);
   expect(html.indexOf(`aria-label="z:1"`)).toBeLessThan(html.indexOf(`class="absolute z:1"`));
 });
 
@@ -152,7 +156,7 @@ test("visibility keeps its visual demos inside the rule reference section", () =
   expect(html).toContain(`class="vis:hidden"`);
   expect(html).toContain(`class="invisible"`);
   expect(html).toContain(`class="vis:collapse"`);
-  expect(html).toContain("visibility: hidden;");
+  expectCssDeclaration(html, "visibility", "hidden");
   expect(html.indexOf(`aria-label="vis:hidden"`)).toBeLessThan(html.indexOf(`class="vis:hidden"`));
 });
 

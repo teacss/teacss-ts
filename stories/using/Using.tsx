@@ -1,5 +1,5 @@
 // started/installation - install, configure the CSS entry, add the build
-// plugin, write classes. Code samples are plain text.
+// plugin, write classes.
 
 import { cssEntryExample, GuideCard, GuideCode, GuidePage, GuideStep, packageEntryExample } from "../_shared/GuideDocs";
 
@@ -21,14 +21,9 @@ export function Using() {
           For application code, start with the all-in-one <code>teacss</code> package. It exposes the runtime <code>cn</code> helper plus build integration subpaths such as <code>teacss/vite</code>, <code>teacss/rsbuild</code>, <code>teacss/astro</code>, <code>teacss/postcss</code>, <code>teacss/bun</code>, and{" "}
           <code>teacss/preset-standard</code>.
         </p>
-        <div className="guide-tabs">
-          <span className="guide-tab">npm</span>
-          <span className="guide-tab">pnpm</span>
-          <span className="guide-tab">bun</span>
-        </div>
-        <GuideCode>{`npm install teacss\n# or\npnpm add teacss\n# or\nbun add teacss`}</GuideCode>
+        <GuideCode language="shell">{`npm install teacss\n# or\nbun add teacss`}</GuideCode>
         <p className="guide-p">If you are generating a standalone CSS file without a bundler, add the separate CLI package too:</p>
-        <GuideCode>{`bun add -d @teacss/cli\nteacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
+        <GuideCode language="shell">{`bun add -d @teacss/cli\nteacss "src/**/*.{ts,tsx,html}" -o tea.css --watch`}</GuideCode>
       </GuideStep>
 
       <GuideStep n={2} title="Configure the CSS entry">

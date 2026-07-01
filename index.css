@@ -9,6 +9,96 @@
 @source "!./stories/syntax/syntax.examples.ts";
 @teacss;
 
+.syntax-comment {
+  color: color-mix(in oklab, currentColor 52%, transparent);
+}
+
+.syntax-key,
+.syntax-property {
+  color: #7c3aed;
+}
+
+.syntax-at-rule,
+.syntax-keyword,
+.syntax-selector,
+.syntax-tag {
+  color: #0369a1;
+  font-weight: 650;
+}
+
+.syntax-attribute,
+.syntax-command,
+.syntax-function,
+.syntax-package {
+  color: #0f766e;
+  font-weight: 650;
+}
+
+.syntax-condition,
+.syntax-flag,
+.syntax-subcommand {
+  color: #b45309;
+}
+
+.syntax-literal,
+.syntax-number,
+.syntax-value,
+.syntax-variable {
+  color: #be123c;
+}
+
+.syntax-string {
+  color: #15803d;
+}
+
+.syntax-punctuation {
+  color: color-mix(in oklab, currentColor 58%, transparent);
+}
+
+.guide-code .syntax-comment {
+  color: #a9a4ad;
+}
+
+.guide-code .syntax-key,
+.guide-code .syntax-property {
+  color: #c4b5fd;
+}
+
+.guide-code .syntax-at-rule,
+.guide-code .syntax-command,
+.guide-code .syntax-keyword,
+.guide-code .syntax-selector,
+.guide-code .syntax-tag {
+  color: #8fd7ff;
+}
+
+.guide-code .syntax-attribute,
+.guide-code .syntax-function,
+.guide-code .syntax-package {
+  color: #ffd479;
+}
+
+.guide-code .syntax-condition,
+.guide-code .syntax-flag,
+.guide-code .syntax-subcommand {
+  color: #ffb86c;
+}
+
+.guide-code .syntax-literal,
+.guide-code .syntax-number,
+.guide-code .syntax-value,
+.guide-code .syntax-variable {
+  color: #ff8fa3;
+}
+
+.guide-code .syntax-string {
+  color: #9adf9f;
+}
+
+.guide-code .syntax-punctuation {
+  color: #d8d5db;
+}
+
 .rg-token {
   position: relative;
   display: inline-flex;

@@ -126,11 +126,17 @@ function renderedAttrValues(html, attr) {
   return [...html.matchAll(new RegExp(`${attr}="([^"]+)"`, "g"))].map((m) => decodeHtmlAttr(m[1]).trim());
 }
 
+function renderedCodeText(html) {
+  return decodeHtmlAttr(html.replace(/<[^>]+>/g, ""))
+    .replace(/\r\n/g, "\n")
+    .trim();
+}
+
 function renderedTooltipRows(html) {
   const tooltipRE = /<button\b(?=[^>]*\bclass="[^"]*\brg-token\b[^"]*")(?=[^>]*\bdata-token="([^"]+)")[^>]*>[\s\S]*?<span\b(?=[^>]*\bclass="[^"]*\brg-card\b[^"]*")[^>]*>\s*<code>([\s\S]*?)<\/code>\s*<\/span>\s*<\/button>/g;
   return [...html.matchAll(tooltipRE)].map((m) => ({
     token: decodeHtmlAttr(m[1]).trim(),
-    css: decodeHtmlAttr(m[2]).replace(/\r\n/g, "\n").trim(),
+    css: renderedCodeText(m[2]),
   }));
 }
 

@@ -13,6 +13,12 @@ const spacingDemos: [string, ComponentType][] = [
   ["space", SpaceDemo],
 ];
 
+const fallbackCssVarValue = '<span class="syntax-function">var</span><span class="syntax-punctuation">(</span><span class="syntax-variable">--x</span><span class="syntax-punctuation">,</span> <span class="syntax-number">2px</span><span class="syntax-punctuation">)</span>';
+
+function expectCssDeclaration(html: string, property: string, value: string) {
+  expect(html).toContain(`<span class="syntax-property">${property}</span><span class="syntax-punctuation">:</span> ${value}<span class="syntax-punctuation">;</span>`);
+}
+
 function expectAxisPaddingDemo(html: string, prefix: "px" | "py", property: "padding-inline" | "padding-block") {
   for (const value of ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]) {
     expect(html).toContain(`aria-label="${prefix}:${value}"`);
@@ -24,7 +30,7 @@ function expectAxisPaddingDemo(html: string, prefix: "px" | "py", property: "pad
     expect(html).toContain(`aria-label="${prefix}:${value}"`);
   }
 
-  expect(html).toContain(`${property}: var(--x, 2px);`);
+  expectCssDeclaration(html, property, fallbackCssVarValue);
 }
 
 test.each(spacingDemos)("%s demo keeps every generated token inside a Description section", (property, Demo) => {

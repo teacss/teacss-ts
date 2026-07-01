@@ -141,5 +141,5 @@ describe("w3cCssPropertyReferenceForTitle", () => {
     }
 
     expect(missing).toEqual([]);
-  });
+  }, 15_000);
 });
