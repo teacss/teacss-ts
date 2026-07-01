@@ -1,5 +1,5 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleExample, type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
@@ -20,18 +20,74 @@ const scrollbarWidthGroups: RuleTokenGroup[] = [
   },
 ];
 
+const snapTypeRows = [
+  { className: "snap-type:none", guidance: "Turn snapping off when normal free scrolling is more predictable.", css: "scroll-snap-type:none;" },
+  { className: "snap-type:x", guidance: "Snap only along the physical horizontal axis.", css: "scroll-snap-type:x;" },
+  { className: "snap-type:y", guidance: "Snap only along the physical vertical axis.", css: "scroll-snap-type:y;" },
+  { className: "snap-type:both", guidance: "Allow snapping on both physical axes.", css: "scroll-snap-type:both;" },
+  { className: "snap-type:block", guidance: "Snap along the block axis, following the writing mode.", css: "scroll-snap-type:block;" },
+  { className: "snap-type:inline", guidance: "Snap along the inline axis, following the writing mode.", css: "scroll-snap-type:inline;" },
+  { className: "snap-type:x-mandatory", guidance: "Horizontal snapping must finish on a snap point.", css: "scroll-snap-type:x mandatory;" },
+  { className: "snap-type:y-mandatory", guidance: "Vertical snapping must finish on a snap point.", css: "scroll-snap-type:y mandatory;" },
+  { className: "snap-type:x-proximity", guidance: "Horizontal snapping happens only when the scroll lands near a snap point.", css: "scroll-snap-type:x proximity;" },
+  { className: "snap-type:both-proximity", guidance: "Two-axis snapping stays softer by using proximity strictness.", css: "scroll-snap-type:both proximity;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const overscrollBehaviorRows = [
+  { className: "overscroll-behavior:auto", guidance: "Let scroll gestures chain to a parent scroller when this one reaches an edge.", css: "overscroll-behavior:auto;" },
+  { className: "overscroll-behavior:contain", guidance: "Keep the gesture inside this scroller, but preserve local bounce affordances.", css: "overscroll-behavior:contain;" },
+  { className: "overscroll-behavior:none", guidance: "Block scroll chaining and browser edge effects.", css: "overscroll-behavior:none;" },
+  { className: "overscroll-behavior-x:contain", guidance: "Only lock horizontal scroll chaining.", css: "overscroll-behavior-x:contain;" },
+  { className: "overscroll-behavior-y:none", guidance: "Only lock vertical scroll chaining and edge effects.", css: "overscroll-behavior-y:none;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const scrollbarGutterRows = [
+  { className: "scrollbar-gutter:auto", guidance: "Use the browser default: no extra gutter is reserved until needed.", css: "scrollbar-gutter:auto;" },
+  { className: "scrollbar-gutter:stable", guidance: "Reserve gutter space so text does not shift when scrolling appears.", css: "scrollbar-gutter:stable;" },
+  { className: "scrollbar-gutter:both-edges", guidance: "Reserve stable gutters on both inline edges for centered layouts.", css: "scrollbar-gutter:stable both-edges;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const scrollPaddingRows = [
+  { className: "scroll-p:1x", guidance: "Use a tiny snap viewport inset.", css: "scroll-padding:var(--spacing-1x);" },
+  { className: "scroll-p:4x", guidance: "Use a comfortable all-sides snap viewport inset.", css: "scroll-padding:var(--spacing-4x);" },
+  { className: "scroll-p:8x", guidance: "Use a generous inset when snapped cards need strong breathing room.", css: "scroll-padding:var(--spacing-8x);" },
+  { className: "scroll-px:4x", guidance: "Inset the inline axis on both start and end edges.", css: "scroll-padding-inline:var(--spacing-4x);" },
+  { className: "scroll-py:4x", guidance: "Inset the block axis on both start and end edges.", css: "scroll-padding-block:var(--spacing-4x);" },
+  { className: "scroll-pt:4x", guidance: "Offset snapping from the physical top edge.", css: "scroll-padding-top:var(--spacing-4x);" },
+  { className: "scroll-pl:4x", guidance: "Offset snapping from the physical left edge.", css: "scroll-padding-left:var(--spacing-4x);" },
+] satisfies readonly RuleGuidanceRow[];
+
+const scrollMarginRows = [
+  { className: "scroll-m:1x", guidance: "Use a tiny snap-area offset around each target.", css: "scroll-margin:var(--spacing-1x);" },
+  { className: "scroll-m:4x", guidance: "Use a comfortable all-sides snap-area offset.", css: "scroll-margin:var(--spacing-4x);" },
+  { className: "scroll-m:8x", guidance: "Use a larger target offset when fixed UI would otherwise cover the snapped item.", css: "scroll-margin:var(--spacing-8x);" },
+  { className: "scroll-mx:4x", guidance: "Expand the snap area on both inline edges.", css: "scroll-margin-inline:var(--spacing-4x);" },
+  { className: "scroll-my:4x", guidance: "Expand the snap area on both block edges.", css: "scroll-margin-block:var(--spacing-4x);" },
+  { className: "scroll-mt:4x", guidance: "Offset the snap area from the physical top edge.", css: "scroll-margin-top:var(--spacing-4x);" },
+  { className: "scroll-ml:4x", guidance: "Offset the snap area from the physical left edge.", css: "scroll-margin-left:var(--spacing-4x);" },
+] satisfies readonly RuleGuidanceRow[];
+
 export function ScrollSnapTypeDemo() {
   return (
-    <DemoCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis/strictness.">
-      <DemoSection label="snap-type:x-mandatory + snap-align:start" note="Horizontal scroller that snaps each card's start edge to the viewport. Scroll sideways.">
-        <div className="snap-type:x-mandatory" style={scroller}>
-          {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="snap-align:start" style={card}>
-              {t}
-            </div>
-          ))}
+    <DemoCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis and strictness.">
+      <RuleGuidanceSection label="snap-type:" note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points." rows={snapTypeRows} anchorPrefix="snap-type">
+        <div style={rulePreviewRow}>
+          <section className="snap-type:x-mandatory" style={scroller} aria-label="snap-type:x-mandatory horizontal scroller">
+            {["one", "two", "three", "four", "five"].map((t) => (
+              <div key={t} className="snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
+          <section className="snap-type:y-mandatory" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="snap-type:y-mandatory vertical scroller">
+            {["top", "mid", "end"].map((t) => (
+              <div key={t} className="snap-align:start" style={card}>
+                {t}
+              </div>
+            ))}
+          </section>
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -55,7 +111,7 @@ export function ScrollSnapAlignDemo() {
 export function ScrollPaddingDemo() {
   return (
     <DemoCanvas title="scroll-padding" intro="Insets the snap viewport so snapped items stop short of the container edge.">
-      <DemoSection label="scroll-p:8x (scroll-padding on the container)" note="Reserves padding inside the snap viewport so snapped cards stop short of the edge.">
+      <RuleGuidanceSection label="scroll-p:" note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container." rows={scrollPaddingRows} anchorPrefix="scroll-padding">
         <div className="snap-type:x-mandatory scroll-p:8x" style={scroller}>
           {["1", "2", "3", "4", "5"].map((t) => (
             <div key={t} className="snap-align:start" style={card}>
@@ -63,7 +119,7 @@ export function ScrollPaddingDemo() {
             </div>
           ))}
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -71,7 +127,7 @@ export function ScrollPaddingDemo() {
 export function ScrollMarginDemo() {
   return (
     <DemoCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start.">
-      <DemoSection label="scroll-ml:8x (scroll-margin on a snap child)" note="Adds margin to a child's snap area so it snaps with an offset from the container start.">
+      <RuleGuidanceSection label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child." rows={scrollMarginRows} anchorPrefix="scroll-margin">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["w", "x", "y", "z"].map((t, i) => (
             <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8x" : "snap-align:start"} style={card}>
@@ -79,7 +135,7 @@ export function ScrollMarginDemo() {
             </div>
           ))}
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -103,11 +159,19 @@ export function ScrollBehaviorDemo() {
 export function OverscrollBehaviorDemo() {
   return (
     <DemoCanvas title="overscroll-behavior" intro="Controls scroll chaining when a scrollable area reaches its edge.">
-      <DemoSection label="overscroll-behavior:contain" note="Stops scroll chaining to the page when this area reaches its edge.">
-        <div className="overscroll-behavior:contain" style={{ ...box, height: 100, overflowY: "auto" }}>
-          <div style={{ height: 260 }}>scroll inside me — the page won't scroll when this reaches its end</div>
+      <RuleGuidanceSection label="overscroll-behavior:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining." rows={overscrollBehaviorRows} anchorPrefix="overscroll-behavior">
+        <div style={rulePreviewRow}>
+          <div className="overscroll-behavior:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
+            <div style={{ height: 260 }}>vertical chaining is contained at this edge</div>
+          </div>
+          <div className="overscroll-behavior-x:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
+            <div style={{ width: 520 }}>axis-specific horizontal chaining is contained</div>
+          </div>
+          <div className="overscroll-behavior-y:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
+            <div style={{ height: 260 }}>vertical edge effects and chaining are both blocked</div>
+          </div>
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -180,11 +244,19 @@ export function ScrollbarTrackDemo() {
 export function ScrollbarGutterDemo() {
   return (
     <DemoCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears.">
-      <DemoSection label="scrollbar-gutter:stable" note="Reserves space for the scrollbar so content doesn't shift when it appears.">
-        <div className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>stable gutter — layout stays put</div>
+      <RuleGuidanceSection label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges." rows={scrollbarGutterRows} anchorPrefix="scrollbar-gutter">
+        <div style={rulePreviewRow}>
+          <div className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+            <div style={{ height: 200 }}>auto gutter</div>
+          </div>
+          <div className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+            <div style={{ height: 200 }}>stable gutter</div>
+          </div>
+          <div className="scrollbar-gutter:both-edges" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+            <div style={{ height: 200 }}>stable both-edges</div>
+          </div>
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
