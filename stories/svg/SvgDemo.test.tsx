@@ -1,0 +1,88 @@
+import { expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ClipRuleDemo, FillDemo, FillOpacityDemo, FillRuleDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDashoffsetDemo, StrokeDemo, StrokeLinecapDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
+
+const expectTokens = (html: string, tokens: readonly string[]) => {
+  for (const token of tokens) expect(html).toContain(token);
+};
+
+test("SVG fill and stroke color demos distinguish shape paint from outline paint", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <FillDemo />
+      <StrokeDemo />
+    </>,
+  );
+
+  expectTokens(html, ["fill-color:violet-500", "fill-color:transparent", "fill-color:current", "stroke-color:pink-500", "stroke-color:current"]);
+  expect(html).toContain("inside of a closed shape");
+  expect(html).toContain("outline paint");
+});
+
+test("SVG opacity and stroke numeric demos teach visible value ramps", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <FillOpacityDemo />
+      <StrokeOpacityDemo />
+      <StrokeWidthDemo />
+      <StrokeDasharrayDemo />
+      <StrokeDashoffsetDemo />
+      <StrokeMiterlimitDemo />
+    </>,
+  );
+
+  expectTokens(html, [
+    "fill-opacity:25",
+    "fill-opacity:50",
+    "fill-opacity:100",
+    "stroke-opacity:25",
+    "stroke-opacity:75",
+    "stroke-opacity:100",
+    "stroke-width:1",
+    "stroke-width:4",
+    "stroke-width:9",
+    "stroke-dasharray:2",
+    "stroke-dasharray:6",
+    "stroke-dashoffset:2",
+    "stroke-dashoffset:6",
+    "stroke-miterlimit:1",
+    "stroke-miterlimit:4",
+    "stroke-miterlimit:10",
+  ]);
+  expect(html).toContain("dash/gap pattern");
+  expect(html).toContain("miter spike");
+});
+
+test("SVG linecap and linejoin demos teach every standard endpoint and corner value", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <StrokeLinecapDemo />
+      <StrokeLinejoinDemo />
+    </>,
+  );
+
+  expectTokens(html, ["stroke-linecap:butt", "stroke-linecap:round", "stroke-linecap:square", "stroke-linejoin:miter", "stroke-linejoin:round", "stroke-linejoin:bevel", "stroke-linejoin:arcs", "stroke-linejoin:miter-clip"]);
+  expect(html).toContain("open stroke endpoints");
+  expect(html).toContain("corner shape");
+});
+
+test("SVG fill-rule and clip-rule demos compare nonzero with evenodd", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <FillRuleDemo />
+      <ClipRuleDemo />
+    </>,
+  );
+
+  expectTokens(html, ["fill-rule:nonzero", "fill-rule:evenodd", "clip-rule:nonzero", "clip-rule:evenodd"]);
+  expect(html).toContain("winding");
+  expect(html).toContain("holes");
+});
+
+test("SVG paint-order demo covers normal order, single paint phases, and bracketed combinations", () => {
+  const html = renderToStaticMarkup(<PaintOrderDemo />);
+
+  expectTokens(html, ["paint-order:normal", "paint-order:fill", "paint-order:stroke", "paint-order:markers", "paint-order:[stroke_fill]"]);
+  expect(html).toContain("fill, stroke, markers");
+  expect(html).toContain("stroke first");
+});

@@ -28,6 +28,9 @@ const surface: CSSProperties = { ...ruleFrame, padding: 14, overflow: "auto" };
 const classGroup: CSSProperties = { display: "grid", gap: 6 };
 const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: ruleMono, fontSize: 12, fontWeight: 600 };
 const classList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, fontFamily: ruleMono, fontSize: 12.5 };
+const guidanceRows: CSSProperties = { display: "grid", gap: 7 };
+const guidanceItem: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "5px 10px" };
+const guidanceText: CSSProperties = { flex: "1 1 24ch", minWidth: 0, color: "color-mix(in oklab, currentColor 62%, transparent)", fontSize: 12.5, lineHeight: 1.45 };
 
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
@@ -121,10 +124,13 @@ export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anc
       {Array.from(groups, ([title, groupRows], groupIndex) => (
         <div key={`${title}-${groupIndex}`} style={classGroup}>
           <p style={classGroupTitle}>{title}</p>
-          <div style={classList}>
-            {groupRows.map((row, rowIndex) =>
-              row.css ? <RuleToken key={row.className} row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} /> : <StaticRuleToken key={row.className} className={row.className} />,
-            )}
+          <div style={guidanceRows}>
+            {groupRows.map((row, rowIndex) => (
+              <div key={row.className} style={guidanceItem}>
+                {row.css ? <RuleToken row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} /> : <StaticRuleToken className={row.className} />}
+                <span style={guidanceText}>{row.guidance}</span>
+              </div>
+            ))}
           </div>
         </div>
       ))}
