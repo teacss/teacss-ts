@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
 import { RuleExample, RuleGuidanceSection, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
@@ -6,7 +7,6 @@ import { RuleExample, RuleGuidanceSection, type RuleTokenGroup, RuleTokenGroups,
 const cell: CSSProperties = { border: "1px solid #c4b5fd", padding: "6px 10px", background: "#fff" };
 const caption: CSSProperties = { padding: 4, color: "#71717a" };
 const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const cssWideKeywords = ["inherit", "initial", "revert", "revert-layer", "unset"] as const;
 
 const borderCollapseRows = [
   ["border-collapse:collapse", "border-collapse:collapse;"],
@@ -33,22 +33,6 @@ const borderCollapseGroups: RuleTokenGroup[] = [
     rows: bareBorderCollapseRows.map(([className, css]): RuleTokenRow => ({ className, css })),
   },
 ];
-
-function cssWideKeywordGuidance(property: string, keyword: (typeof cssWideKeywords)[number]) {
-  if (keyword === "inherit") return `Use when ${property} should explicitly follow the parent value.`;
-  if (keyword === "initial") return `Use to reset ${property} to the CSS initial value.`;
-  if (keyword === "revert") return `Use to roll ${property} back to the browser or user stylesheet value.`;
-  if (keyword === "revert-layer") return `Use to roll ${property} back across cascade layers.`;
-  return `Use to clear ${property} back to inherited or initial behavior, depending on the property.`;
-}
-
-function cssWideGuidanceRows(prefix: string, property: string) {
-  return cssWideKeywords.map((keyword) => ({
-    className: `${prefix}:${keyword}`,
-    guidance: cssWideKeywordGuidance(property, keyword),
-    css: `${property}:${keyword};`,
-  }));
-}
 
 function borderSpacingCss(prefix: "border-spacing" | "border-spacing-x" | "border-spacing-y", value: (typeof spacingValues)[number]) {
   if (prefix === "border-spacing") {

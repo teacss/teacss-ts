@@ -1,0 +1,81 @@
+import { expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ImageOrientationDemo, ImageRenderingDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
+
+const expectTokens = (html: string, tokens: readonly string[]) => {
+  for (const token of tokens) expect(html).toContain(token);
+};
+
+test("image-rendering demo teaches every standard scaling keyword and global reset", () => {
+  const html = renderToStaticMarkup(<ImageRenderingDemo />);
+
+  expectTokens(html, [
+    "image-rendering:auto",
+    "image-rendering:edge",
+    "image-rendering:crisp-edges",
+    "image-rendering:pixelated",
+    "image-rendering:smooth",
+    "image-rendering:high-quality",
+    "image-rendering:inherit",
+    "image-rendering:initial",
+    "image-rendering:revert",
+    "image-rendering:revert-layer",
+    "image-rendering:unset",
+  ]);
+  expect(html).toContain("crisp pixel art");
+  expect(html).toContain("smooth photos");
+});
+
+test("will-change demo teaches preparation hints plus cascade globals", () => {
+  const html = renderToStaticMarkup(<WillChangeDemo />);
+
+  expectTokens(html, ["will-change:auto", "will-change:scroll", "will-change:contents", "will-change:transform", "will-change:inherit", "will-change:initial", "will-change:revert", "will-change:revert-layer", "will-change:unset"]);
+  expect(html).toContain("Use only for elements that are about to change");
+  expect(html).toContain("promoted layer");
+});
+
+test("text-rendering demo teaches canonical values and TeaCSS aliases", () => {
+  const html = renderToStaticMarkup(<TextRenderingDemo />);
+
+  expectTokens(html, [
+    "text-rendering:auto",
+    "text-rendering:optimizeSpeed",
+    "text-rendering:speed",
+    "text-rendering:optimizeLegibility",
+    "text-rendering:legibility",
+    "text-rendering:geometricPrecision",
+    "text-rendering:precision",
+    "text-rendering:inherit",
+    "text-rendering:initial",
+    "text-rendering:revert",
+    "text-rendering:revert-layer",
+    "text-rendering:unset",
+  ]);
+  expect(html).toContain("Aliases");
+  expect(html).toContain("fi fl ffi");
+});
+
+test("image orientation and view transition demos expose their generated values", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ImageOrientationDemo />
+      <ViewTransitionNameDemo />
+    </>,
+  );
+
+  expectTokens(html, [
+    "image-orientation:from-image",
+    "image-orientation:none",
+    "image-orientation:inherit",
+    "image-orientation:initial",
+    "image-orientation:revert",
+    "image-orientation:revert-layer",
+    "image-orientation:unset",
+    "image-orientation:[90deg_flip]",
+    "view-transition-name:none",
+    "view-transition-name:header",
+    "view-transition-name:[a]",
+  ]);
+  expect(html).toContain("EXIF");
+  expect(html).toContain("View Transitions API");
+});
