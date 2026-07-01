@@ -1,4 +1,6 @@
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 
 const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 
@@ -12,28 +14,137 @@ const dot = {
 const photo = { backgroundImage: "linear-gradient(135deg,#7c3aed,#22d3ee,#facc15)" } as const;
 const dark = { background: "#1e1b4b" } as const;
 
+type BackgroundSample = {
+  className: string;
+  sampleClassName?: string;
+  children?: ReactNode;
+  style?: CSSProperties;
+};
+
+function tokenValue(className: string) {
+  const colonIndex = className.indexOf(":");
+  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
+}
+
+function BackgroundSamples({ samples, sampleStyle = swatch }: { samples: readonly BackgroundSample[]; sampleStyle?: CSSProperties }) {
+  return (
+    <div style={demoSampleGrid}>
+      {samples.map((sample) => (
+        <LabeledSample key={sample.className} label={sample.className}>
+          <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
+            {sample.children ?? tokenValue(sample.className)}
+          </div>
+        </LabeledSample>
+      ))}
+    </div>
+  );
+}
+
+const backgroundColorSamples = [
+  { className: "bg-color:blue-500", sampleClassName: "bg-color:blue-500", children: "palette" },
+  { className: "bg-color:violet-500", sampleClassName: "bg-color:violet-500", children: "palette" },
+  { className: "bg-color:blue-500/50", sampleClassName: "bg-color:blue-500/50", children: "50% alpha", style: { color: "#1e1b4b" } },
+  {
+    className: "bg-color:$surface|white",
+    sampleClassName: "bg-color:$surface|white",
+    children: "var fallback",
+    style: { color: "#18181b", outline: "1px solid color-mix(in oklab, currentColor 18%, transparent)" },
+  },
+  {
+    className: "bg-color:transparent",
+    sampleClassName: "bg-color:transparent",
+    children: "transparent",
+    style: {
+      color: "#18181b",
+      backgroundImage: "linear-gradient(45deg,#e4e4e7 25%,transparent 25%),linear-gradient(-45deg,#e4e4e7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e4e4e7 75%),linear-gradient(-45deg,transparent 75%,#e4e4e7 75%)",
+      backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
+      backgroundSize: "16px 16px",
+    },
+  },
+  {
+    className: "bg-color:current",
+    sampleClassName: "bg-color:current",
+    children: <span style={{ color: "#fff" }}>currentColor</span>,
+    style: { color: "#7c3aed" },
+  },
+] as const;
+
+const backgroundRepeatSamples = [
+  { className: "bg-repeat:repeat", sampleClassName: "bg-repeat:repeat" },
+  { className: "bg-repeat:repeat-x", sampleClassName: "bg-repeat:repeat-x" },
+  { className: "bg-repeat:repeat-y", sampleClassName: "bg-repeat:repeat-y" },
+  { className: "bg-repeat:no-repeat", sampleClassName: "bg-repeat:no-repeat" },
+  { className: "bg-repeat:space", sampleClassName: "bg-repeat:space" },
+  { className: "bg-repeat:round", sampleClassName: "bg-repeat:round" },
+  { className: "bg-repeat:both", sampleClassName: "bg-repeat:both" },
+  { className: "bg-repeat:x", sampleClassName: "bg-repeat:x" },
+  { className: "bg-repeat:y", sampleClassName: "bg-repeat:y" },
+  { className: "bg-repeat:none", sampleClassName: "bg-repeat:none" },
+] as const;
+
+const backgroundPositionSamples = [
+  { className: "bg-position:top", sampleClassName: "bg-position:top" },
+  { className: "bg-position:bottom", sampleClassName: "bg-position:bottom" },
+  { className: "bg-position:left", sampleClassName: "bg-position:left" },
+  { className: "bg-position:right", sampleClassName: "bg-position:right" },
+  { className: "bg-position:center", sampleClassName: "bg-position:center" },
+  { className: "bg-position:top-left", sampleClassName: "bg-position:top-left" },
+  { className: "bg-position:top-right", sampleClassName: "bg-position:top-right" },
+  { className: "bg-position:bottom-left", sampleClassName: "bg-position:bottom-left" },
+  { className: "bg-position:bottom-right", sampleClassName: "bg-position:bottom-right" },
+  { className: "bg-position:inherit", sampleClassName: "bg-position:inherit" },
+  { className: "bg-position:initial", sampleClassName: "bg-position:initial" },
+  { className: "bg-position:revert", sampleClassName: "bg-position:revert" },
+  { className: "bg-position:revert-layer", sampleClassName: "bg-position:revert-layer" },
+  { className: "bg-position:unset", sampleClassName: "bg-position:unset" },
+] as const;
+
+const backgroundSizeSamples = [
+  { className: "bg-size:auto", sampleClassName: "bg-size:auto" },
+  { className: "bg-size:cover", sampleClassName: "bg-size:cover" },
+  { className: "bg-size:contain", sampleClassName: "bg-size:contain" },
+  { className: "bg-size:full", sampleClassName: "bg-size:full" },
+] as const;
+
+const backgroundClipSamples = [
+  { className: "bg-clip:border-box", sampleClassName: "bg-clip:border-box" },
+  { className: "bg-clip:padding-box", sampleClassName: "bg-clip:padding-box" },
+  { className: "bg-clip:content-box", sampleClassName: "bg-clip:content-box" },
+  { className: "bg-clip:border", sampleClassName: "bg-clip:border" },
+  { className: "bg-clip:padding", sampleClassName: "bg-clip:padding" },
+  { className: "bg-clip:content", sampleClassName: "bg-clip:content" },
+  { className: "bg-clip:text", sampleClassName: "bg-clip:text text-color:transparent bg-image:[linear-gradient(90deg,#7c3aed,#ec4899)]", children: "text", style: { width: "auto", height: "auto", fontSize: 36, fontWeight: 800 } },
+] as const;
+
+const backgroundOriginSamples = [
+  { className: "bg-origin:border-box", sampleClassName: "bg-origin:border-box" },
+  { className: "bg-origin:padding-box", sampleClassName: "bg-origin:padding-box" },
+  { className: "bg-origin:content-box", sampleClassName: "bg-origin:content-box" },
+  { className: "bg-origin:border", sampleClassName: "bg-origin:border" },
+  { className: "bg-origin:padding", sampleClassName: "bg-origin:padding" },
+  { className: "bg-origin:content", sampleClassName: "bg-origin:content" },
+] as const;
+
+const backgroundImageSamples = [
+  { className: "bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]", sampleClassName: "bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]", children: "linear-gradient" },
+  { className: "bg-image:[radial-gradient(circle,#7c3aed,#22d3ee)]", sampleClassName: "bg-image:[radial-gradient(circle,#7c3aed,#22d3ee)]", children: "radial-gradient" },
+  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:violet-500", children: "none" },
+] as const;
+
+const backgroundAttachmentSamples = [
+  { className: "bg-attachment:fixed", sampleClassName: "bg-attachment:fixed bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>fixed to viewport while the scroll box moves</div> },
+  { className: "bg-attachment:local", sampleClassName: "bg-attachment:local bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>local scrolls with the inner content</div> },
+  { className: "bg-attachment:scroll", sampleClassName: "bg-attachment:scroll bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>scroll stays fixed to this element</div> },
+] as const;
+
 // Per-property demos: each renders above its property's reference list,
 // illustrating its representative values.
 
 export function BackgroundColorDemo() {
   return (
-    <DemoCanvas title="background-color" intro="Solid fill from the palette, plus per-color alpha. The full palette lives in the shared Colors section.">
-      <DemoSection label="bg-color:blue-500" note="Any palette token works as a fill.">
-        <div className="bg-color:blue-500" style={swatch}>
-          blue-500
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-color:violet-500" note="A different hue from the same scale.">
-        <div className="bg-color:violet-500" style={swatch}>
-          violet-500
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-color:blue-500/50" note="A trailing /NN applies that percent alpha to the fill.">
-        <div className="bg-color:blue-500/50" style={{ ...swatch, color: "#1e1b4b" }}>
-          50% alpha
-        </div>
+    <DemoCanvas title="background-color" intro="Solid fill from the palette, plus alpha, CSS variable fallback, transparent, and currentColor forms. The full palette lives in the shared Colors section.">
+      <DemoSection label="bg-color:" note="Use palette tokens for fixed fills, /NN for alpha, and $name|fallback when the fill should come from a CSS variable with a clear default.">
+        <BackgroundSamples samples={backgroundColorSamples} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -42,77 +153,19 @@ export function BackgroundColorDemo() {
 export function BackgroundRepeatDemo() {
   return (
     <DemoCanvas title="background-repeat" intro="Controls how a single source image tiles across the box.">
-      <DemoSection label="bg-repeat:repeat" note="Tiles on both axes (the default).">
-        <div className="bg-repeat:repeat" style={{ ...swatch, ...dot, backgroundRepeat: undefined }}>
-          repeat
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-repeat:repeat-x" note="Tiles along the horizontal axis only.">
-        <div className="bg-repeat:repeat-x" style={{ ...swatch, ...dot, backgroundRepeat: undefined }}>
-          repeat-x
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-repeat:repeat-y" note="Tiles along the vertical axis only.">
-        <div className="bg-repeat:repeat-y" style={{ ...swatch, ...dot, backgroundRepeat: undefined }}>
-          repeat-y
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-repeat:no-repeat" note="Paints the image once.">
-        <div className="bg-repeat:no-repeat" style={{ ...swatch, ...dot, backgroundRepeat: undefined }}>
-          no-repeat
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-repeat:space" note="Repeats whole tiles, distributing leftover space evenly between them.">
-        <div className="bg-repeat:space" style={{ ...swatch, ...dot, backgroundRepeat: undefined }}>
-          space
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-repeat:round" note="Repeats whole tiles, stretching each one so they fill the box exactly.">
-        <div className="bg-repeat:round" style={{ ...swatch, ...dot, backgroundRepeat: undefined }}>
-          round
-        </div>
+      <DemoSection label="bg-repeat:" note="repeat/repeat-x/repeat-y are CSS values; both/x/y/none are TeaCSS aliases that keep the intent short while emitting the same property.">
+        <BackgroundSamples samples={backgroundRepeatSamples} sampleStyle={{ ...swatch, ...dot, color: "#18181b", backgroundColor: "#f8fafc" }} />
       </DemoSection>
     </DemoCanvas>
   );
 }
 
 export function BackgroundPositionDemo() {
-  const base = { ...swatch, ...photo, backgroundRepeat: undefined, backgroundSize: "96px auto" } as const;
+  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto" } as const;
   return (
     <DemoCanvas title="background-position" intro="Anchors a single (non-repeating) background image within the box.">
-      <DemoSection label="bg-position:center bg-repeat:no-repeat" note="Centers the image on both axes.">
-        <div className="bg-position:center bg-repeat:no-repeat" style={base}>
-          center
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-position:top bg-repeat:no-repeat" note="Pins the image to the top edge.">
-        <div className="bg-position:top bg-repeat:no-repeat" style={base}>
-          top
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-position:bottom bg-repeat:no-repeat" note="Pins the image to the bottom edge.">
-        <div className="bg-position:bottom bg-repeat:no-repeat" style={base}>
-          bottom
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-position:top-left bg-repeat:no-repeat" note="Anchors the image to the top-left corner.">
-        <div className="bg-position:top-left bg-repeat:no-repeat" style={base}>
-          top-left
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-position:bottom-right bg-repeat:no-repeat" note="Anchors the image to the bottom-right corner.">
-        <div className="bg-position:bottom-right bg-repeat:no-repeat" style={base}>
-          bottom-right
-        </div>
+      <DemoSection label="bg-position:" note="Side and corner values move the image anchor. The CSS-wide values reset or inherit the positioning behavior through the cascade.">
+        <BackgroundSamples samples={backgroundPositionSamples} sampleStyle={base} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -122,22 +175,8 @@ export function BackgroundSizeDemo() {
   const base = { ...swatch, ...dark, ...photo, backgroundRepeat: undefined } as const;
   return (
     <DemoCanvas title="background-size" intro="Scales the background image relative to the box.">
-      <DemoSection label="bg-size:cover bg-repeat:no-repeat" note="Scales the image up until it fully covers the box, cropping any overflow.">
-        <div className="bg-size:cover bg-repeat:no-repeat" style={base}>
-          cover
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-size:contain bg-repeat:no-repeat" note="Scales the image to fit entirely inside the box, leaving any gaps.">
-        <div className="bg-size:contain bg-repeat:no-repeat" style={base}>
-          contain
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-size:auto bg-repeat:no-repeat" note="Keeps the image at its intrinsic size (here a 64px gradient tile).">
-        <div className="bg-size:auto bg-repeat:no-repeat" style={{ ...base, ...dot }}>
-          auto
-        </div>
+      <DemoSection label="bg-size:" note="auto keeps the image's own size, cover crops to fill, contain fits the whole image, and full stretches it to both box axes.">
+        <BackgroundSamples samples={backgroundSizeSamples} sampleStyle={base} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -147,28 +186,8 @@ export function BackgroundClipDemo() {
   const fill = { ...photo, backgroundRepeat: "no-repeat" } as const;
   return (
     <DemoCanvas title="background-clip" intro="Limits how far the background paints toward the box edges.">
-      <DemoSection label="bg-clip:border-box" note="Background fills out to the outer border edge (the default).">
-        <div className="bg-clip:border-box" style={{ ...swatch, ...fill, width: 220, border: "8px dashed rgba(255,255,255,0.5)" }}>
-          border-box
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-clip:padding-box" note="Background stops at the inner edge of the border.">
-        <div className="bg-clip:padding-box" style={{ ...swatch, ...fill, width: 220, border: "8px dashed rgba(255,255,255,0.5)" }}>
-          padding-box
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-clip:content-box" note="Background paints only behind the content, inside the padding.">
-        <div className="bg-clip:content-box" style={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)" }}>
-          content-box
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-clip:text text-color:transparent" note="Clips the background to the text glyphs, painting the gradient through the letters.">
-        <div className="bg-clip:text text-color:transparent bg-image:[linear-gradient(90deg,#7c3aed,#ec4899)]" style={{ fontSize: 40, fontWeight: 800 }}>
-          clipped
-        </div>
+      <DemoSection label="bg-clip:" note="The *-box values are CSS names; border/padding/content are TeaCSS aliases. text clips the background to the glyph shapes.">
+        <BackgroundSamples samples={backgroundClipSamples} sampleStyle={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)" }} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -181,22 +200,8 @@ export function BackgroundOriginDemo() {
   const tile = { ...photo, backgroundRepeat: "no-repeat", backgroundSize: "64px 64px" } as const;
   return (
     <DemoCanvas title="background-origin" intro="Sets which box edge the background image is positioned from.">
-      <DemoSection label="bg-origin:border-box" note="Image origin is the outer border edge.">
-        <div className="bg-origin:border-box" style={{ ...frame, ...tile }}>
-          border-box
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-origin:padding-box" note="Image origin is the inner border edge (the default).">
-        <div className="bg-origin:padding-box" style={{ ...frame, ...tile }}>
-          padding-box
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-origin:content-box" note="Image origin is the content edge, inset by the padding.">
-        <div className="bg-origin:content-box" style={{ ...frame, ...tile }}>
-          content-box
-        </div>
+      <DemoSection label="bg-origin:" note="The origin is the positioning area for background-position. border/padding/content are aliases for the matching *-box CSS values.">
+        <BackgroundSamples samples={backgroundOriginSamples} sampleStyle={{ ...frame, ...tile }} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -205,22 +210,8 @@ export function BackgroundOriginDemo() {
 export function BackgroundImageDemo() {
   return (
     <DemoCanvas title="background-image" intro="Sets the background image layer — an arbitrary CSS value such as a gradient.">
-      <DemoSection label="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" note="A linear gradient supplied as the background image.">
-        <div className="bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]" style={swatch}>
-          linear-gradient
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-image:[radial-gradient(circle,#7c3aed,#22d3ee)]" note="A radial gradient in the same arbitrary-value slot.">
-        <div className="bg-image:[radial-gradient(circle,#7c3aed,#22d3ee)]" style={swatch}>
-          radial-gradient
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-image:none" note="Clears any image layer, leaving only the background color.">
-        <div className="bg-image:none bg-color:violet-500" style={swatch}>
-          none
-        </div>
+      <DemoSection label="bg-image:" note="Use bracket syntax for complete CSS image functions. bg-image:none clears the image layer while leaving background-color available.">
+        <BackgroundSamples samples={backgroundImageSamples} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -229,16 +220,8 @@ export function BackgroundImageDemo() {
 export function BackgroundAttachmentDemo() {
   return (
     <DemoCanvas title="background-attachment" intro="Controls whether the background scrolls with content, with the element, or stays fixed.">
-      <DemoSection label="bg-attachment:local" note="Pins the background to the scrolled content, so it scrolls with the inner text. Scroll the box.">
-        <div className="bg-attachment:local bg-repeat:no-repeat" style={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }}>
-          <div style={{ height: 240, padding: 8 }}>scroll me — the gradient scrolls with the content</div>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-attachment:scroll" note="Fixes the background to the element itself, so it stays put while content scrolls. Scroll the box.">
-        <div className="bg-attachment:scroll bg-repeat:no-repeat" style={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }}>
-          <div style={{ height: 240, padding: 8 }}>scroll me — the gradient stays fixed to the box</div>
-        </div>
+      <DemoSection label="bg-attachment:" note="Scroll each box: fixed follows the viewport, local follows the scrolled content, and scroll stays attached to the element's own box.">
+        <BackgroundSamples samples={backgroundAttachmentSamples} sampleStyle={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }} />
       </DemoSection>
     </DemoCanvas>
   );
