@@ -34,9 +34,9 @@ const preview: Preview = {
       storySort: {
         order: [
           "started",
-          ["installation", "editors"],
+          ["installation", "editors", "migration"],
           "concepts",
-          ["syntax", "variable", "palette", "conditions", "responsive", "preflights"],
+          ["philosophy", "syntax", "variable", "palette", "conditions", "responsive", "preflights"],
           "standard rules",
           [
             "spacing",
