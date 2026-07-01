@@ -18,6 +18,8 @@ const strokePaint = (() => {
   }) as never;
 })();
 
+const alphaValue = (value: string) => (/^\d*\.\d+$/.test(value) ? value : h.bracket.global.percent.cssvar(value));
+
 export const svg: Rule<Theme>[] = [
   // fill
   // fill-color (v00.02: renamed `fill:`→`fill-color:` for color-family consistency, pairs with fill-opacity).
@@ -40,8 +42,8 @@ export const svg: Rule<Theme>[] = [
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": h.bracket.cssvar.global.number(s) }), { autocomplete: "stroke-miterlimit:<num>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
-  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: "fill-opacity:<percent>" }],
-  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: "stroke-opacity:<percent>" }],
+  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": alphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
+  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": alphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
 
   // fill-rule / clip-rule — `nonzero | evenodd`; paint-order — `normal | [fill || stroke || markers]` (combos via `[…]`).
   ...makeStaticRules("fill-rule", constants.fillRuleValues),
@@ -50,4 +52,11 @@ export const svg: Rule<Theme>[] = [
   [/^clip-rule:(.+)$/, ([, s]) => ({ "clip-rule": h.bracket.cssvar.global(s) }), { autocomplete: "clip-rule:[]" }],
   ...makeStaticRules("paint-order", constants.paintOrderValues),
   [/^paint-order:(.+)$/, ([, s]) => ({ "paint-order": h.bracket.cssvar.global(s) }), { autocomplete: "paint-order:[]" }],
+
+  // SVG filter effects presentation attributes.
+  ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
+  [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
+  [/^flood-color:(.+)$/, colorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
+  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": alphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
+  [/^lighting-color:(.+)$/, colorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],
 ];

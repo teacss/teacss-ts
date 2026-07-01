@@ -1999,6 +1999,17 @@ drop-shadow 仅在 `filter`(无 backdrop 对应),写入与 blur 等共用的同�
 | `filter:[blur(2px)_invert()]` | `filter: blur(2px) invert()` | 任意完整 filter 值,绕过子滤镜变量 |
 | `backdrop-filter:[blur(4px)]` | `-webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px)` | 任意值,带 `-webkit-` 前缀对 |
 
+### SVG filter effects presentation attributes
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `color-interpolation-filters:auto` | `color-interpolation-filters: auto` | W3C `auto | sRGB | linearRGB`;控制 SVG filter primitive 的颜色运算空间 |
+| `color-interpolation-filters:$space` / `color-interpolation-filters:[linearRGB]` | `color-interpolation-filters: var(--space)` / `linearRGB` | 变量、任意值和全局关键字走动态分支;未知裸词不产出 |
+| `flood-color:sky-500` | `flood-color: var(--color-sky-500)` | `feFlood` / `feDropShadow` 的 flood 颜色;沿用标准颜色语法 |
+| `flood-color:sky-500/40` | `flood-color: color-mix(in oklab, var(--color-sky-500) 40%, transparent)` | 颜色后缀 `/NN` 透明度混合 |
+| `flood-opacity:50` / `flood-opacity:0.5` | `flood-opacity: 50%` / `0.5` | `<alpha-value>`;裸整数按百分比,小数原样输出 |
+| `lighting-color:amber-300` | `lighting-color: var(--color-amber-300)` | `feDiffuseLighting` / `feSpecularLighting` 的光源颜色;沿用标准颜色语法 |
+
 ---
 
 ## Compositing

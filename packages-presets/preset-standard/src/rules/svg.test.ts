@@ -110,6 +110,36 @@ describe("fill-opacity / stroke-opacity", () => {
   assertRule("stroke-opacity:75", ".stroke-opacity\\:75{stroke-opacity:75%;}");
 });
 
+describe("filter effects presentation attributes", () => {
+  assertRule("color-interpolation-filters:auto", ".color-interpolation-filters\\:auto{color-interpolation-filters:auto;}");
+  assertRule("color-interpolation-filters:sRGB", ".color-interpolation-filters\\:sRGB{color-interpolation-filters:sRGB;}");
+  assertRule("color-interpolation-filters:linearRGB", ".color-interpolation-filters\\:linearRGB{color-interpolation-filters:linearRGB;}");
+  assertRule("color-interpolation-filters:inherit", ".color-interpolation-filters\\:inherit{color-interpolation-filters:inherit;}");
+  assertRule("color-interpolation-filters:$space", ".color-interpolation-filters\\:\\$space{color-interpolation-filters:var(--space);}");
+  assertRule("color-interpolation-filters:[linearRGB]", ".color-interpolation-filters\\:\\[linearRGB\\]{color-interpolation-filters:linearRGB;}");
+  assertRule("color-interpolation-filters:lab", "");
+
+  assertRule("flood-color:red-800", ".flood-color\\:red-800{flood-color:var(--color-red-800);}");
+  assertRule("flood-color:#38bdf8", ".flood-color\\:\\#38bdf8{flood-color:#38bdf8;}");
+  assertRule("flood-color:rgb(0,0,0)", ".flood-color\\:rgb\\(0\\,0\\,0\\){flood-color:rgb(0,0,0);}");
+  assertRule("flood-color:red-800/40", ".flood-color\\:red-800\\/40{flood-color:color-mix(in oklab, var(--color-red-800) 40%, transparent);}");
+  assertRule("flood-color:[oklch(70%_0.2_250)]", ".flood-color\\:\\[oklch\\(70\\%_0\\.2_250\\)\\]{flood-color:oklch(70% 0.2 250);}");
+  assertRule("flood-color:$flood", ".flood-color\\:\\$flood{flood-color:var(--flood);}");
+  assertRule("flood-color:inherit", ".flood-color\\:inherit{flood-color:inherit;}");
+
+  assertRule("flood-opacity:0.5", ".flood-opacity\\:0\\.5{flood-opacity:0.5;}");
+  assertRule("flood-opacity:50", ".flood-opacity\\:50{flood-opacity:50%;}");
+  assertRule("flood-opacity:[1]", ".flood-opacity\\:\\[1\\]{flood-opacity:1;}");
+  assertRule("flood-opacity:$flood-opacity", ".flood-opacity\\:\\$flood-opacity{flood-opacity:var(--flood-opacity);}");
+  assertRule("flood-opacity:inherit", ".flood-opacity\\:inherit{flood-opacity:inherit;}");
+
+  assertRule("lighting-color:white", ".lighting-color\\:white{lighting-color:white;}");
+  assertRule("lighting-color:amber-300", ".lighting-color\\:amber-300{lighting-color:var(--color-amber-300);}");
+  assertRule("lighting-color:#fff/70", ".lighting-color\\:\\#fff\\/70{lighting-color:color-mix(in oklab, #fff 70%, transparent);}");
+  assertRule("lighting-color:[color(display-p3_1_0.8_0.2)]", ".lighting-color\\:\\[color\\(display-p3_1_0\\.8_0\\.2\\)\\]{lighting-color:color(display-p3 1 0.8 0.2);}");
+  assertRule("lighting-color:$light", ".lighting-color\\:\\$light{lighting-color:var(--light);}");
+});
+
 describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("fill-rule:nonzero", ".fill-rule\\:nonzero{fill-rule:nonzero;}");
   assertRule("fill-rule:evenodd", ".fill-rule\\:evenodd{fill-rule:evenodd;}");
@@ -144,6 +174,11 @@ describe("merge behavior", () => {
   assertMerge(["stroke-linejoin:miter", "stroke-linejoin:bevel"], "stroke-linejoin:bevel");
   assertMerge(["fill-opacity:50", "fill-opacity:75"], "fill-opacity:75");
   assertMerge(["stroke-opacity:0.25", "stroke-opacity:75"], "stroke-opacity:75");
+  assertMerge(["color-interpolation-filters:auto", "color-interpolation-filters:sRGB"], "color-interpolation-filters:sRGB");
+  assertMerge(["flood-color:red-800", "flood-color:blue-800"], "flood-color:blue-800");
+  assertMerge(["flood-opacity:0.5", "flood-opacity:75"], "flood-opacity:75");
+  assertMerge(["lighting-color:white", "lighting-color:amber-300"], "lighting-color:amber-300");
+  assertMerge(["flood-color:red-800", "lighting-color:amber-300"], "flood-color:red-800 lighting-color:amber-300");
   assertMerge(["fill-rule:nonzero", "fill-rule:evenodd"], "fill-rule:evenodd");
   assertMerge(["clip-rule:evenodd", "clip-rule:nonzero"], "clip-rule:nonzero");
   assertMerge(["paint-order:normal", "paint-order:stroke"], "paint-order:stroke");

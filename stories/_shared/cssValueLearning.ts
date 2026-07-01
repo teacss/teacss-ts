@@ -59,6 +59,11 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     balance: "Balances content across columns as evenly as possible.",
     "balance-all": "Balances content across all fragments when fragmentation applies.",
   },
+  "color-interpolation-filters": {
+    auto: "Lets the browser choose the color space for SVG filter primitive operations.",
+    sRGB: "Runs SVG filter primitive color operations in sRGB.",
+    linearRGB: "Runs SVG filter primitive color operations in linear RGB, the W3C initial value.",
+  },
   clear: {
     none: "Allows the element to sit beside previous floated content.",
     left: "Moves the element below previous left-floated content.",

@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 478 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 163 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 482 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 159 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -1172,15 +1172,15 @@ td:last-child {
 | [`stroke-size`](https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-size) | × | FPWD | 不提供: Fill/Stroke 新草案 paint layer longhand,浏览器证据不足。 |
 | [`stroke-width`](https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-width) | ✓ | FPWD | `stroke-width:`; 建议保留: SVG paint/stroke 基础属性,学习价值明确,删除收益低。 |
 
-### filter-effects-1 (1/5)
+### filter-effects-1 (5/5)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`color-interpolation-filters`](https://www.w3.org/TR/filter-effects-1/#propdef-color-interpolation-filters) | 待提供 | WD | 建议名称: `color-interpolation-filters:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
+| [`color-interpolation-filters`](https://www.w3.org/TR/filter-effects-1/#propdef-color-interpolation-filters) | ✓ | WD | `color-interpolation-filters:`; 建议保留: SVG/filter 色彩属性已成组实现,补全 filter effects 学习面。 |
 | [`filter`](https://www.w3.org/TR/filter-effects-1/#propdef-filter) | ✓ | WD | `filter:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
-| [`flood-color`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-color) | 待提供 | WD | 建议名称: `flood-color:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
-| [`flood-opacity`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-opacity) | 待提供 | WD | 建议名称: `flood-opacity:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
-| [`lighting-color`](https://www.w3.org/TR/filter-effects-1/#propdef-lighting-color) | 待提供 | WD | 建议名称: `lighting-color:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
+| [`flood-color`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-color) | ✓ | WD | `flood-color:`; 建议保留: SVG/filter 色彩属性已成组实现,补全 filter effects 学习面。 |
+| [`flood-opacity`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-opacity) | ✓ | WD | `flood-opacity:`; 建议保留: SVG/filter alpha 属性已成组实现,补全 filter effects 学习面。 |
+| [`lighting-color`](https://www.w3.org/TR/filter-effects-1/#propdef-lighting-color) | ✓ | WD | `lighting-color:`; 建议保留: SVG/filter 光源颜色属性已成组实现,补全 filter effects 学习面。 |
 
 ### motion-1 (5/6)
 

@@ -427,6 +427,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "backdrop-sepia", prefixes: ["backdrop-sepia"], values: percentRamp },
     { property: "backdrop-filter", prefixes: ["backdrop-filter"], values: c.filterValues },
     { property: "backdrop-filter", bare: true, prefixes: [], values: ["backdrop-filter"] },
+    { property: "color-interpolation-filters", prefixes: ["color-interpolation-filters"], values: c.colorInterpolationFiltersValues },
+    { property: "flood-color", prefixes: ["flood-color"], values: colorValues },
+    { property: "flood-opacity", prefixes: ["flood-opacity"], values: percentRamp },
+    { property: "lighting-color", prefixes: ["lighting-color"], values: colorValues },
   ],
 
   transforms: [
