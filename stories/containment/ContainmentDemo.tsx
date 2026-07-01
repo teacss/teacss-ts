@@ -27,6 +27,12 @@ const intrinsicBox: CSSProperties = {
   background: "#f5f3ff",
   verticalAlign: "top",
 };
+const sizeContainBox: CSSProperties = {
+  ...ruleFrame,
+  display: "inline-block",
+  background: "#f5f3ff",
+  verticalAlign: "top",
+};
 
 export function ContainerTypeDemo() {
   return (
@@ -121,12 +127,17 @@ export function ContainDemo() {
     <DemoCanvas title="contain" intro="Promises a subtree is independent so the browser can isolate layout, paint, style, or size work.">
       <RuleGuidanceSection
         label="contain:*"
-        note="paint containment clips descendant painting to the containing box; the uncontained sample lets the chip overflow."
+        note="paint containment clips descendant painting to the containing box; strict combines size, layout, style, and paint; size containment ignores a subtree's intrinsic size."
         anchorPrefix="contain"
         rows={[
+          { className: "contain:none", guidance: "Use to remove containment when the subtree should affect surrounding layout and paint normally.", css: "contain:none;" },
+          { className: "contain:strict", guidance: "Use for a fully isolated widget; strict combines size, layout, style, and paint containment.", css: "contain:strict;" },
+          { className: "contain:content", guidance: "Use for an independent rendering boundary that combines layout, style, and paint without size containment.", css: "contain:content;" },
+          { className: "contain:size", guidance: "Use when outside layout should ignore the subtree's intrinsic size; pair it with contain-intrinsic-size when a placeholder is needed.", css: "contain:size;" },
+          { className: "contain:inline-size", guidance: "Use when only inline-axis intrinsic size should be isolated, often around container-query components.", css: "contain:inline-size;" },
           { className: "contain:layout", guidance: "Use when a subtree's layout should not affect outside layout calculations.", css: "contain:layout;" },
+          { className: "contain:style", guidance: "Use when counters and similar style effects should not leak outside the subtree.", css: "contain:style;" },
           { className: "contain:paint", guidance: "Use when descendants should not paint outside the element's box.", css: "contain:paint;" },
-          { className: "contain:content", guidance: "Use for a stronger self-contained rendering boundary: layout, paint, and style.", css: "contain:content;" },
         ]}
       >
         <div style={rulePreviewRow}>
@@ -138,6 +149,11 @@ export function ContainDemo() {
           <Sample label="contain:paint">
             <div className="contain:paint" style={paintBox}>
               <span style={overflowingChip}>clipped</span>
+            </div>
+          </Sample>
+          <Sample label="contain:size + intrinsic size">
+            <div className="contain:size contain-intrinsic-size:[140px_56px]" style={sizeContainBox}>
+              <span style={{ ...chip, display: "inline-block", width: 220 }}>child is wider than the placeholder</span>
             </div>
           </Sample>
         </div>
