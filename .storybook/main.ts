@@ -10,7 +10,9 @@ const config: StorybookConfig = {
   },
 
   typescript: {
-    reactDocgen: "react-docgen-typescript",
+    // These stories are teaching pages, not prop-table docs; TS docgen made
+    // preview startup spend ~50s scanning the whole Storybook.
+    reactDocgen: false,
     check: false,
   },
 

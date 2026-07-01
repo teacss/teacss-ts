@@ -22,7 +22,7 @@
     "check:generated": "bun run scripts/gen-vocab.mjs --check && bun run scripts/gen-syntax.mjs --check",
     "check:packaging": "node scripts/check-packaging.mjs",
     "docs:build": "node scripts/build-docs.mjs",
-    "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 bunx --bun storybook dev -p 3000 --no-version-updates",
+    "docs:start": "bunx kill-port 3000 && STORYBOOK_DISABLE_TELEMETRY=1 NODE_NO_WARNINGS=1 bunx storybook dev -h localhost -p 3000 --no-version-updates",
     "gen:syntax": "bun run scripts/gen-syntax.mjs",
     "gen:vocab": "bun run scripts/gen-vocab.mjs",
     "gen:w3c-css": "bun run scripts/gen-w3c-css-links.mjs",
