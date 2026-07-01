@@ -414,6 +414,7 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "list-style-type") return `Uses ${decl.value} as the list item marker style.`;
   if (decl.property === "list-style-position") return `Places list item markers with the ${decl.value} position.`;
   if (decl.property === "list-style-image") return `Uses ${decl.value} as the list item marker image.`;
+  if (decl.property === "marker-side") return `Positions outside list markers using the ${decl.value} direction source.`;
   if (decl.property === "text-decoration-line") {
     if (decl.value === "none") return "Removes visible text decoration lines.";
     return `Draws the ${decl.value} text decoration line.`;

@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 504 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 137 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 505 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 136 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 504 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 137 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 505 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 136 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -604,7 +604,7 @@ td:last-child {
 | [`line-grid`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid) | 待提供 | WD | 建议名称: `line-grid:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
 | [`line-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap) | 待提供 | WD | 建议名称: `line-snap:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
 
-### css-lists-3 (6/8)
+### css-lists-3 (7/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -615,7 +615,7 @@ td:last-child {
 | [`list-style-image`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-image) | ✓ | WD | `list-style-image:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`list-style-position`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-position) | ✓ | WD | `list-style-position:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`list-style-type`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-type) | ✓ | WD | `list-style-type:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`marker-side`](https://www.w3.org/TR/css-lists-3/#propdef-marker-side) | 待提供 | WD | 建议名称: `marker-side:`; 建议提供: marker-side 与列表标记位置相关,可与 list/counter 规则成组。 |
+| [`marker-side`](https://www.w3.org/TR/css-lists-3/#propdef-marker-side) | ✓ | WD | `list-marker-side:` → `marker-side`; 避免与既有 `marker-*` 标记伪元素/位置 token 族混淆,支持 `match-self`、`match-parent`、任意值、变量和全局关键字。 |
 
 ### css-logical-1 (25/25)
 

@@ -9070,6 +9070,36 @@
         "css": "list-style-image:none;"
       }
     ],
+    "marker-side": [
+      {
+        "class": "list-marker-side:match-self",
+        "css": "marker-side:match-self;"
+      },
+      {
+        "class": "list-marker-side:match-parent",
+        "css": "marker-side:match-parent;"
+      },
+      {
+        "class": "list-marker-side:inherit",
+        "css": "marker-side:inherit;"
+      },
+      {
+        "class": "list-marker-side:initial",
+        "css": "marker-side:initial;"
+      },
+      {
+        "class": "list-marker-side:revert",
+        "css": "marker-side:revert;"
+      },
+      {
+        "class": "list-marker-side:revert-layer",
+        "css": "marker-side:revert-layer;"
+      },
+      {
+        "class": "list-marker-side:unset",
+        "css": "marker-side:unset;"
+      }
+    ],
     "counter-increment": [
       {
         "class": "counter-increment:[section]",

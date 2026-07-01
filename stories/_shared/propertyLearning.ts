@@ -89,6 +89,7 @@ const directIntros: Record<string, string> = {
   "list-style-image": "Uses an image as the marker for list items.",
   "list-style-position": "Controls whether list markers sit inside or outside the list item's content box.",
   "list-style-type": "Chooses the marker style used by list items, such as discs, decimals, or custom symbols.",
+  "marker-side": "Chooses whether outside list markers follow each item direction or the parent list direction.",
   "marker-start": "Attaches an SVG marker to the first vertex of a shape or path.",
   "marker-mid": "Attaches SVG markers to every middle vertex of a shape or path.",
   "marker-end": "Attaches an SVG marker to the final vertex of a shape or path.",

@@ -27,6 +27,18 @@ function MarkerListSample({ className, extraClassName, ordered = false, children
   );
 }
 
+function BidiMarkerSideSample({ className }: { className: string }) {
+  return (
+    <LabeledSample label={className}>
+      <ul className={`${className} list-style-position:outside list-style-type:disc`} dir="ltr" style={{ ...listStyle, paddingLeft: 26, paddingRight: 18 }}>
+        <li>english marker</li>
+        <li dir="rtl">RTL marker item</li>
+        <li>shared gutter</li>
+      </ul>
+    </LabeledSample>
+  );
+}
+
 function ContentValueSample({ className, children }: { className: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
@@ -68,6 +80,12 @@ function counterGuidance(property: string, value: string) {
   if (property === "list-style-position") {
     if (value === "inside") return "Places the marker inside the first line box, so wrapped text starts under the marker.";
     return "Places the marker outside the content box, keeping wrapped text aligned to a clean text edge.";
+  }
+
+  if (property === "marker-side") {
+    if (value === "match-self") return "Positions each outside marker using that list item's own text direction.";
+    if (value === "match-parent") return "Positions outside markers using the parent list direction so mixed-direction items share one gutter.";
+    return `Uses ${value} as the marker-side direction source.`;
   }
 
   if (property === "list-style-image") {
@@ -167,6 +185,24 @@ export function ListStylePositionDemo() {
               <li>inside marker two</li>
             </ul>
           </LabeledSample>
+        </div>
+      </GuidedCounterSection>
+    </DemoCanvas>
+  );
+}
+
+export function MarkerSideDemo() {
+  return (
+    <DemoCanvas title="marker-side" intro="Chooses whether outside list markers follow each item direction or the parent list direction.">
+      <GuidedCounterSection property="marker-side" label="list-marker-side:" note="Use marker-side with outside markers in mixed-direction lists: match-self lets each item decide its side, while match-parent keeps one shared gutter.">
+        <div style={demoSampleGrid}>
+          <BidiMarkerSideSample className="list-marker-side:match-self" />
+          <BidiMarkerSideSample className="list-marker-side:match-parent" />
+          <BidiMarkerSideSample className="list-marker-side:inherit" />
+          <BidiMarkerSideSample className="list-marker-side:initial" />
+          <BidiMarkerSideSample className="list-marker-side:revert" />
+          <BidiMarkerSideSample className="list-marker-side:revert-layer" />
+          <BidiMarkerSideSample className="list-marker-side:unset" />
         </div>
       </GuidedCounterSection>
     </DemoCanvas>

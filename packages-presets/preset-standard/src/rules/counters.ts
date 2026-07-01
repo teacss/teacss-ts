@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 /**
  * List & counter utilities (CSS Lists module): the `list-style-*` longhands
  * (position / type / image — no `list-style:` shorthand, v00.01), the
- * `counter-reset` / `counter-increment` / `counter-set` properties, and `content`.
+ * `marker-side`, `counter-reset` / `counter-increment` / `counter-set` properties, and `content`.
  */
 export const counters: Rule<Theme>[] = [
   // ── list-style: each sub-property maps 1:1 to its own prefix (no `list-style:` shorthand/overload, v00.01).
@@ -19,6 +19,9 @@ export const counters: Rule<Theme>[] = [
   [/^list-style-type:(.+)$/, ([, s]) => ({ "list-style-type": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-type:[]" }],
   // list-style-image — W3C `<image> | none`; `[url(…)]`/`$var`/none/global.
   [/^list-style-image:(.+)$/, ([, s]) => ({ "list-style-image": h.bracket.cssvar.none.global(s) }), { autocomplete: "list-style-image:[]" }],
+  // marker-side — W3C `match-self | match-parent`; `list-marker-side:` avoids the existing `marker-*` token family.
+  ...makeStaticRules("list-marker-side", constants.markerSideValues, { property: "marker-side" }),
+  [/^list-marker-side:(.+)$/, ([, s]) => ({ "marker-side": h.bracket.cssvar.global(s) }), { autocomplete: ["list-marker-side:match-self", "list-marker-side:match-parent", "list-marker-side:[]"] }],
 
   // counter-reset / counter-increment / counter-set: `none | [<name> <int>?]+`. name+int pairs via `[…]`
   // (`counter-reset:[section_1]` → `section 1`); a bare name passes through; `none`/`$var`/globals direct.

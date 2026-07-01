@@ -145,6 +145,7 @@ export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", 
 // globals omitted from the static set on purpose: they route through the `list-style-type:` prefix's `.global` fallback.
 export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero"] as const;
 export const listStylePositionValues = ["inside", "outside"] as const;
+export const markerSideValues = ["match-self", "match-parent", ...globalKeywords] as const;
 // W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.
 export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom"] as const;
 export const dominantBaselineValues = ["auto", "text-bottom", "alphabetic", "ideographic", "middle", "central", "mathematical", "hanging", "text-top", ...globalKeywords] as const;

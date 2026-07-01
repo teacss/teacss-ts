@@ -1550,6 +1550,16 @@
 
 > 无 `list-style:` 缩写(v00.01:取消按值分派的重载前缀);三个子属性各用完整前缀:position 用 `list-style-position:`、type 用 `list-style-type:`、image 用 `list-style-image:`(`[url(…)]` / `$var` / `none` / 全局)。
 
+### `list-marker-side:` → `marker-side`
+
+TeaCSS 使用 `list-marker-side:` 前缀,避免与既有 `marker-*` 标记伪元素/位置 token 族混淆。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `list-marker-side:match-self` | `marker-side: match-self` | outside marker 跟随当前 list item 自己的 direction |
+| `list-marker-side:match-parent` | `marker-side: match-parent` | outside marker 跟随父列表 direction,混合方向列表共用同一侧 gutter |
+| `list-marker-side:[…]` / `$x` / 全局 | `marker-side: <值>` | 任意值/css-var/全局兜底 |
+
 ### `list-style-type:` → `list-style-type`
 
 | 名称 | 结果 | 说明 |

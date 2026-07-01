@@ -185,6 +185,7 @@ const overlaps: Overlaps = {
   "overscroll-behavior-inline": ["overscroll-behavior-inline"],
   "scroll-marker-group": ["scroll-marker-group"],
   "scroll-target-group": ["scroll-target-group"],
+  "list-marker-side": ["marker-side"],
 
   "line-clamp": ["-webkit-line-clamp", ...overflowAtoms, "display", "-webkit-box-orient"],
   sr: screenReaderAtoms,

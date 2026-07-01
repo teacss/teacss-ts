@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, QuotesDemo } from "./CountersDemo";
+import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo } from "./CountersDemo";
 
 const countersTable = tables.counters as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => countersTable[property]?.map((row) => row.class) ?? [];
@@ -17,6 +17,7 @@ const counterDemos: [string, ComponentType][] = [
   ["list-style-position", ListStylePositionDemo],
   ["list-style-type", ListStyleTypeDemo],
   ["list-style-image", ListImageDemo],
+  ["marker-side", MarkerSideDemo],
   ["counter-increment", CounterIncrementDemo],
   ["counter-reset", CounterResetDemo],
   ["counter-set", CounterSetDemo],
@@ -56,4 +57,13 @@ test("quotes demo explains locale, suppression, and custom variable values", () 
   expect(html).toContain("Suppresses quote glyphs produced by q elements and quote content values.");
   expect(html).toContain("locale-appropriate quote glyphs.");
   expect(html).toContain("Reads quote pairs from a CSS variable so a theme can provide custom glyphs.");
+});
+
+test("marker-side demo compares item and parent direction sources", () => {
+  const html = renderToStaticMarkup(<MarkerSideDemo />);
+
+  expect(html).toContain("list-marker-side:match-self");
+  expect(html).toContain("list-marker-side:match-parent");
+  expect(html).toContain("own text direction");
+  expect(html).toContain("parent list direction");
 });
