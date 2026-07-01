@@ -1,6 +1,11 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OverscrollBehaviorDemo, ScrollbarGutterDemo, ScrollMarginDemo, ScrollPaddingDemo, ScrollSnapTypeDemo } from "./ScrollingDemo";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { OverscrollBehaviorDemo, ScrollbarGutterDemo, ScrollbarWidthDemo, ScrollMarginDemo, ScrollPaddingDemo, ScrollSnapTypeDemo } from "./ScrollingDemo";
+
+const scrollingTable = tables.scrolling as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => scrollingTable[property]?.map((row) => row.class) ?? [];
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
@@ -27,6 +32,14 @@ test("scrollbar-gutter demo teaches auto, stable, and both-edges", () => {
 
   expectTokens(html, ["scrollbar-gutter:auto", "scrollbar-gutter:stable", "scrollbar-gutter:both-edges"]);
   expect(html).toContain("stable both-edges");
+});
+
+test("scrollbar-width demo pairs every generated token with beginner descriptions", () => {
+  const html = renderToStaticMarkup(<ScrollbarWidthDemo />);
+
+  const missingTokens = generatedTokens("scrollbar-width").filter((token) => !html.includes(`data-token="${token}"`));
+  expect(missingTokens).toEqual([]);
+  expect(html).toContain(`aria-label="Description"`);
 });
 
 test("scroll-padding and scroll-margin demos teach scale and direction variants", () => {
