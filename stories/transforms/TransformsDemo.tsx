@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 
 const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
@@ -23,39 +23,74 @@ const overlayStage: CSSProperties = { ...stage, position: "relative" };
 const row: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 12 };
 const cellStage: CSSProperties = { ...stage, position: "relative", flex: "1 1 130px", minWidth: 130 };
 
+type TransformSample = {
+  className: string;
+  label?: ReactNode;
+  children?: ReactNode;
+  stageStyle?: CSSProperties;
+  boxStyle?: CSSProperties;
+  withGhost?: boolean;
+  parentClassName?: string;
+  parentStyle?: CSSProperties;
+};
+
+function tokenValue(token: string) {
+  return token.slice(token.indexOf(":") + 1);
+}
+
+function TransformSampleCell({ className, label, children, stageStyle, boxStyle, withGhost = false, parentClassName, parentStyle }: TransformSample) {
+  const content = (
+    <div className={className} style={{ ...box, ...boxStyle }}>
+      {children ?? tokenValue(className)}
+    </div>
+  );
+
+  return (
+    <div style={{ ...cellStage, ...stageStyle }}>
+      <p style={{ position: "absolute", top: 6, left: 8, margin: 0, fontSize: 11, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{label ?? className}</p>
+      {withGhost ? <div style={ghost} /> : null}
+      {parentClassName ? (
+        <div className={parentClassName} style={{ display: "grid", placeItems: "center", ...parentStyle }}>
+          {content}
+        </div>
+      ) : (
+        content
+      )}
+    </div>
+  );
+}
+
+function TransformSampleGrid({ samples, withGhost = false, stageStyle, parentClassName }: { samples: readonly TransformSample[]; withGhost?: boolean; stageStyle?: CSSProperties; parentClassName?: string }) {
+  return (
+    <div style={row}>
+      {samples.map((sample) => {
+        return <TransformSampleCell key={sample.className} {...sample} withGhost={sample.withGhost ?? withGhost} stageStyle={{ ...stageStyle, ...sample.stageStyle }} parentClassName={sample.parentClassName ?? parentClassName} />;
+      })}
+    </div>
+  );
+}
+
 export function RotateDemo() {
   return (
     <DemoCanvas title="rotate" intro="Rotates the element in the 2D plane by an angle (the rotate property). The dashed ghost marks the original orientation.">
-      <DemoSection label="rotate:45 / rotate:90 / rotate:180" note="Three representative positive angles; each box rotates around its center over its ghost.">
-        <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="rotate:45" style={box}>
-              45
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="rotate:90" style={box}>
-              90
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="rotate:180" style={box}>
-              180
-            </div>
-          </div>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="rotate:-45" note="A negative angle rotates counter-clockwise.">
-        <div style={overlayStage}>
-          <div style={ghost} />
-          <div className="rotate:-45" style={box}>
-            -45
-          </div>
-        </div>
+      <DemoSection label="rotate:" note="Positive values turn clockwise, negative values turn counter-clockwise, and none/0 leave the box in its original orientation.">
+        <TransformSampleGrid
+          withGhost
+          samples={[
+            { className: "rotate:none" },
+            { className: "rotate:0" },
+            { className: "rotate:45" },
+            { className: "rotate:90" },
+            { className: "rotate:180" },
+            { className: "rotate:270" },
+            { className: "rotate:360" },
+            { className: "rotate:-45" },
+            { className: "rotate:-90" },
+            { className: "rotate:-180" },
+            { className: "rotate:-270" },
+            { className: "rotate:-360" },
+          ]}
+        />
       </DemoSection>
     </DemoCanvas>
   );
@@ -64,25 +99,12 @@ export function RotateDemo() {
 export function ScaleDemo() {
   return (
     <DemoCanvas title="scale" intro="Scales both axes by a percentage of the original size. The dashed ghost marks the original 100% footprint.">
-      <DemoSection label="scale:50 / scale:100 / scale:150" note="Half size, original, and one-and-a-half times — each grows or shrinks around its center.">
+      <DemoSection label="scale:" note="scale:none disables the individual scale property; numeric values can still be authored when a custom ratio is needed.">
         <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="scale:50" style={box}>
-              50
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div className="scale:100" style={box}>
-              100
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="scale:150" style={box}>
-              150
-            </div>
-          </div>
+          <TransformSampleCell className="scale:none" withGhost />
+          <TransformSampleCell className="scale:50" withGhost />
+          <TransformSampleCell className="scale:100" withGhost />
+          <TransformSampleCell className="scale:150" withGhost />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -92,20 +114,11 @@ export function ScaleDemo() {
 export function TranslateDemo() {
   return (
     <DemoCanvas title="translate" intro="Moves the element along the x and y axes without affecting layout. The dashed ghost marks the original position.">
-      <DemoSection label="translate:[8px,4px] / translate:[14px,6px]" note="Both x and y offsets at once; the box shifts right and down off its ghost.">
+      <DemoSection label="translate:" note="translate:full shifts by the element's own size; bracket values can provide explicit x/y offsets.">
         <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate:[8px,4px]" style={box}>
-              8,4
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate:[14px,6px]" style={box}>
-              14,6
-            </div>
-          </div>
+          <TransformSampleCell className="translate:full" withGhost stageStyle={{ height: 150 }} />
+          <TransformSampleCell className="translate:[8px,4px]" withGhost />
+          <TransformSampleCell className="translate:[14px,6px]" withGhost />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -115,13 +128,13 @@ export function TranslateDemo() {
 export function TransformDemo() {
   return (
     <DemoCanvas title="transform" intro="The individual transform utilities compose into a single transform on one element.">
-      <DemoSection label="rotate:12 scale:110 translate:[6px,0]" note="Rotate, scale, and translate combine on one element over its original footprint.">
-        <div style={overlayStage}>
-          <div style={ghost} />
-          <div className="rotate:12 scale:110 translate:[6px,0]" style={box}>
-            combo
-          </div>
-        </div>
+      <DemoSection label="transform:" note="transform:none clears the transform shorthand; individual transform utilities can still compose on the same element.">
+        <TransformSampleGrid
+          samples={[
+            { className: "transform:none", label: "transform:none", children: "none", withGhost: true },
+            { className: "rotate:12 scale:110 translate:[6px,0]", label: "rotate + scale + translate", children: "combo", withGhost: true },
+          ]}
+        />
       </DemoSection>
     </DemoCanvas>
   );
@@ -184,26 +197,12 @@ export function PerspectiveDemo() {
 export function SkewXDemo() {
   return (
     <DemoCanvas title="skew-x" intro="Skews the element along the x axis, slanting it horizontally (composes via transform).">
-      <DemoSection label="skew-x:6 / skew-x:12 / skew-x:45" note="Increasing horizontal slant; the dashed ghost marks the unskewed box.">
+      <DemoSection label="skew-x:" note="Increasing horizontal slant; the dashed ghost marks the unskewed box.">
         <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew-x:6" style={box}>
-              6
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew-x:12" style={box}>
-              12
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew-x:45" style={box}>
-              45
-            </div>
-          </div>
+          <TransformSampleCell className="skew-x:3" withGhost />
+          <TransformSampleCell className="skew-x:6" withGhost />
+          <TransformSampleCell className="skew-x:12" withGhost />
+          <TransformSampleCell className="skew-x:45" withGhost />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -213,18 +212,12 @@ export function SkewXDemo() {
 export function RotateXDemo() {
   return (
     <DemoCanvas title="rotate-x" intro="3D rotation about the horizontal x axis — needs perspective on the stage to read as depth.">
-      <DemoSection label="rotate-x:45 / rotate-x:90" note="Tipping the box backward; at 90 degrees it turns edge-on to the viewer.">
+      <DemoSection label="rotate-x:" note="Tipping the box around its horizontal axis; 90deg turns it edge-on, 180deg shows its back face.">
         <div style={row}>
-          <div style={{ ...cellStage, perspective: 300 }}>
-            <div className="rotate-x:45" style={box}>
-              45
-            </div>
-          </div>
-          <div style={{ ...cellStage, perspective: 300 }}>
-            <div className="rotate-x:90" style={box}>
-              90
-            </div>
-          </div>
+          <TransformSampleCell className="rotate-x:45" stageStyle={{ perspective: 300 }} />
+          <TransformSampleCell className="rotate-x:90" stageStyle={{ perspective: 300 }} />
+          <TransformSampleCell className="rotate-x:180" stageStyle={{ perspective: 300 }} />
+          <TransformSampleCell className="rotate-x:270" stageStyle={{ perspective: 300 }} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -234,21 +227,8 @@ export function RotateXDemo() {
 export function ScaleXDemo() {
   return (
     <DemoCanvas title="scale-x" intro="Scales the x axis only, stretching or squashing the element horizontally.">
-      <DemoSection label="scale-x:50 / scale-x:150" note="Half width then one-and-a-half width; height is unchanged. Ghost marks the original width.">
-        <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="scale-x:50" style={box}>
-              50
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="scale-x:150" style={box}>
-              150
-            </div>
-          </div>
-        </div>
+      <DemoSection label="scale-x:" note="Width changes while height stays the same. Ghost marks the original width.">
+        <TransformSampleGrid withGhost samples={[{ className: "scale-x:50" }, { className: "scale-x:75" }, { className: "scale-x:90" }, { className: "scale-x:100" }, { className: "scale-x:110" }, { className: "scale-x:125" }]} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -257,23 +237,12 @@ export function ScaleXDemo() {
 export function ZoomDemo() {
   return (
     <DemoCanvas title="zoom" intro="zoom magnifies the box and its layout footprint (unlike scale, it affects surrounding layout).">
-      <DemoSection label="zoom:100 / zoom:150 / zoom:200" note="Original, 1.5x, and 2x — each enlarges the box and the space it occupies.">
+      <DemoSection label="zoom:" note="50 is smaller, 100 is the original size, and larger values increase both the visual size and layout footprint.">
         <div style={row}>
-          <div style={cellStage}>
-            <div className="zoom:100" style={box}>
-              100
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div className="zoom:150" style={box}>
-              150
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div className="zoom:200" style={box}>
-              200
-            </div>
-          </div>
+          <TransformSampleCell className="zoom:50" />
+          <TransformSampleCell className="zoom:100" />
+          <TransformSampleCell className="zoom:150" />
+          <TransformSampleCell className="zoom:200" />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -369,20 +338,12 @@ export function BackfaceVisibilityDemo() {
 export function SkewDemo() {
   return (
     <DemoCanvas title="skew" intro="Skews the element on both axes at once (composes via transform).">
-      <DemoSection label="skew:6 / skew:12" note="Slants on both x and y; the dashed ghost marks the unskewed box.">
+      <DemoSection label="skew:" note="Slants on both x and y; the dashed ghost marks the unskewed box.">
         <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew:6" style={box}>
-              6
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew:12" style={box}>
-              12
-            </div>
-          </div>
+          <TransformSampleCell className="skew:3" withGhost />
+          <TransformSampleCell className="skew:6" withGhost />
+          <TransformSampleCell className="skew:12" withGhost />
+          <TransformSampleCell className="skew:45" withGhost />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -392,26 +353,12 @@ export function SkewDemo() {
 export function SkewYDemo() {
   return (
     <DemoCanvas title="skew-y" intro="Skews the element along the y axis, slanting it vertically (composes via transform).">
-      <DemoSection label="skew-y:6 / skew-y:12 / skew-y:45" note="Increasing vertical slant; the dashed ghost marks the unskewed box.">
+      <DemoSection label="skew-y:" note="Increasing vertical slant; the dashed ghost marks the unskewed box.">
         <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew-y:6" style={box}>
-              6
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew-y:12" style={box}>
-              12
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="skew-y:45" style={box}>
-              45
-            </div>
-          </div>
+          <TransformSampleCell className="skew-y:3" withGhost />
+          <TransformSampleCell className="skew-y:6" withGhost />
+          <TransformSampleCell className="skew-y:12" withGhost />
+          <TransformSampleCell className="skew-y:45" withGhost />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -421,18 +368,12 @@ export function SkewYDemo() {
 export function RotateYDemo() {
   return (
     <DemoCanvas title="rotate-y" intro="3D rotation about the vertical y axis — needs perspective on the stage to read as depth.">
-      <DemoSection label="rotate-y:45 / rotate-y:90" note="Turning the box like a door; at 90 degrees it faces edge-on to the viewer.">
+      <DemoSection label="rotate-y:" note="Turning the box like a door; 90deg faces edge-on, 180deg shows the back face.">
         <div style={row}>
-          <div style={{ ...cellStage, perspective: 300 }}>
-            <div className="rotate-y:45" style={box}>
-              45
-            </div>
-          </div>
-          <div style={{ ...cellStage, perspective: 300 }}>
-            <div className="rotate-y:90" style={box}>
-              90
-            </div>
-          </div>
+          <TransformSampleCell className="rotate-y:45" stageStyle={{ perspective: 300 }} />
+          <TransformSampleCell className="rotate-y:90" stageStyle={{ perspective: 300 }} />
+          <TransformSampleCell className="rotate-y:180" stageStyle={{ perspective: 300 }} />
+          <TransformSampleCell className="rotate-y:270" stageStyle={{ perspective: 300 }} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -442,20 +383,12 @@ export function RotateYDemo() {
 export function RotateZDemo() {
   return (
     <DemoCanvas title="rotate-z" intro="Rotation about the z axis — the same plane as a 2D rotate.">
-      <DemoSection label="rotate-z:45 / rotate-z:90" note="In-plane rotation; identical to 2D rotate. The ghost marks the original orientation.">
+      <DemoSection label="rotate-z:" note="In-plane rotation; identical to 2D rotate. The ghost marks the original orientation.">
         <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="rotate-z:45" style={box}>
-              45
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="rotate-z:90" style={box}>
-              90
-            </div>
-          </div>
+          <TransformSampleCell className="rotate-z:45" withGhost />
+          <TransformSampleCell className="rotate-z:90" withGhost />
+          <TransformSampleCell className="rotate-z:180" withGhost />
+          <TransformSampleCell className="rotate-z:270" withGhost />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -465,21 +398,8 @@ export function RotateZDemo() {
 export function ScaleYDemo() {
   return (
     <DemoCanvas title="scale-y" intro="Scales the y axis only, stretching or squashing the element vertically.">
-      <DemoSection label="scale-y:50 / scale-y:125" note="Half height then 1.25x height; width is unchanged. Ghost marks the original height.">
-        <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="scale-y:50" style={box}>
-              50
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="scale-y:125" style={box}>
-              125
-            </div>
-          </div>
-        </div>
+      <DemoSection label="scale-y:" note="Height changes while width stays the same. Ghost marks the original height.">
+        <TransformSampleGrid withGhost samples={[{ className: "scale-y:50" }, { className: "scale-y:75" }, { className: "scale-y:90" }, { className: "scale-y:100" }, { className: "scale-y:110" }, { className: "scale-y:125" }]} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -488,14 +408,18 @@ export function ScaleYDemo() {
 export function ScaleZDemo() {
   return (
     <DemoCanvas title="scale-z" intro="Scales the z axis — only visible once children sit in a 3D space (perspective + preserve-3d).">
-      <DemoSection label="perspective:300 transform-style:3d scale-z:125" note="Scales depth along the z axis inside a 3D parent; paired with rotate-y so the depth is visible.">
-        <div style={stage}>
-          <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-            <div className="scale-z:125 rotate-y:45" style={box}>
-              scale-z
-            </div>
-          </div>
-        </div>
+      <DemoSection label="scale-z:" note="Scales depth along the z axis inside a 3D parent; paired with rotate-y so the depth is visible.">
+        <TransformSampleGrid
+          parentClassName="perspective:300 transform-style:3d"
+          samples={[
+            { className: "scale-z:50 rotate-y:45", label: "scale-z:50" },
+            { className: "scale-z:75 rotate-y:45", label: "scale-z:75" },
+            { className: "scale-z:90 rotate-y:45", label: "scale-z:90" },
+            { className: "scale-z:100 rotate-y:45", label: "scale-z:100" },
+            { className: "scale-z:110 rotate-y:45", label: "scale-z:110" },
+            { className: "scale-z:125 rotate-y:45", label: "scale-z:125" },
+          ]}
+        />
       </DemoSection>
     </DemoCanvas>
   );
@@ -504,27 +428,8 @@ export function ScaleZDemo() {
 export function TranslateXDemo() {
   return (
     <DemoCanvas title="translate-x" intro="Moves the element along the x axis only.">
-      <DemoSection label="translate-x:2 / translate-x:4 / translate-x:8" note="Increasing rightward shift off the original position (the ghost).">
-        <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate-x:2" style={box}>
-              2
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate-x:4" style={box}>
-              4
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate-x:8" style={box}>
-              8
-            </div>
-          </div>
-        </div>
+      <DemoSection label="translate-x:" note="Increasing rightward shift off the original position (the ghost); full means one box width.">
+        <TransformSampleGrid withGhost samples={[{ className: "translate-x:1" }, { className: "translate-x:2" }, { className: "translate-x:4" }, { className: "translate-x:8" }, { className: "translate-x:full" }]} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -533,27 +438,8 @@ export function TranslateXDemo() {
 export function TranslateYDemo() {
   return (
     <DemoCanvas title="translate-y" intro="Moves the element along the y axis only.">
-      <DemoSection label="translate-y:2 / translate-y:4 / translate-y:8" note="Increasing downward shift off the original position (the ghost).">
-        <div style={row}>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate-y:2" style={box}>
-              2
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate-y:4" style={box}>
-              4
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div style={ghost} />
-            <div className="translate-y:8" style={box}>
-              8
-            </div>
-          </div>
-        </div>
+      <DemoSection label="translate-y:" note="Increasing downward shift off the original position (the ghost); full means one box height.">
+        <TransformSampleGrid withGhost stageStyle={{ height: 130 }} samples={[{ className: "translate-y:1" }, { className: "translate-y:2" }, { className: "translate-y:4" }, { className: "translate-y:8" }, { className: "translate-y:full" }]} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -562,23 +448,8 @@ export function TranslateYDemo() {
 export function TranslateZDemo() {
   return (
     <DemoCanvas title="translate-z" intro="Moves the element toward or away from the viewer along the z axis — needs perspective to read.">
-      <DemoSection label="perspective:300 transform-style:3d translate-z:4 / translate-z:8" note="Pushing the box toward the viewer makes it appear larger at the closer z offset.">
-        <div style={row}>
-          <div style={cellStage}>
-            <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-              <div className="translate-z:4" style={box}>
-                4
-              </div>
-            </div>
-          </div>
-          <div style={cellStage}>
-            <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>
-              <div className="translate-z:8" style={box}>
-                8
-              </div>
-            </div>
-          </div>
-        </div>
+      <DemoSection label="translate-z:" note="Pushing the box toward the viewer makes it appear larger at the closer z offset.">
+        <TransformSampleGrid parentClassName="perspective:300 transform-style:3d" samples={[{ className: "translate-z:1" }, { className: "translate-z:2" }, { className: "translate-z:4" }, { className: "translate-z:8" }, { className: "translate-z:full" }]} />
       </DemoSection>
     </DemoCanvas>
   );
