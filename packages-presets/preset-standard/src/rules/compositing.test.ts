@@ -18,19 +18,19 @@ describe("opacity (规范名,删 op)", () => {
   assertRule("op:50", "");
 });
 
-describe("mix-blend-mode (规范名 mix-blend,删 mix-blend-mode)", () => {
-  assertRule("mix-blend:multiply", ".mix-blend\\:multiply{mix-blend-mode:multiply;}");
-  assertRule("mix-blend:normal", ".mix-blend\\:normal{mix-blend-mode:normal;}");
-  assertRule("mix-blend:luminosity", ".mix-blend\\:luminosity{mix-blend-mode:luminosity;}");
-  assertRule("mix-blend:plus-darker", ".mix-blend\\:plus-darker{mix-blend-mode:plus-darker;}");
-  assertRule("mix-blend:plus-lighter", ".mix-blend\\:plus-lighter{mix-blend-mode:plus-lighter;}");
-  assertRule("mix-blend:screen", ".mix-blend\\:screen{mix-blend-mode:screen;}");
+describe("mix-blend-mode", () => {
+  assertRule("mix-blend-mode:multiply", ".mix-blend-mode\\:multiply{mix-blend-mode:multiply;}");
+  assertRule("mix-blend-mode:normal", ".mix-blend-mode\\:normal{mix-blend-mode:normal;}");
+  assertRule("mix-blend-mode:luminosity", ".mix-blend-mode\\:luminosity{mix-blend-mode:luminosity;}");
+  assertRule("mix-blend-mode:plus-darker", ".mix-blend-mode\\:plus-darker{mix-blend-mode:plus-darker;}");
+  assertRule("mix-blend-mode:plus-lighter", ".mix-blend-mode\\:plus-lighter{mix-blend-mode:plus-lighter;}");
+  assertRule("mix-blend-mode:screen", ".mix-blend-mode\\:screen{mix-blend-mode:screen;}");
 
-  assertRule("mix-blend:[multiply]", ".mix-blend\\:\\[multiply\\]{mix-blend-mode:multiply;}");
-  assertRule("mix-blend:$x", ".mix-blend\\:\\$x{mix-blend-mode:var(--x);}");
-  assertRule("mix-blend:inherit", ".mix-blend\\:inherit{mix-blend-mode:inherit;}");
+  assertRule("mix-blend-mode:[multiply]", ".mix-blend-mode\\:\\[multiply\\]{mix-blend-mode:multiply;}");
+  assertRule("mix-blend-mode:$x", ".mix-blend-mode\\:\\$x{mix-blend-mode:var(--x);}");
+  assertRule("mix-blend-mode:inherit", ".mix-blend-mode\\:inherit{mix-blend-mode:inherit;}");
 
-  assertRule("mix-blend-mode:multiply", "");
+  assertRule("mix-blend:multiply", "");
 });
 
 describe("isolation", () => {
@@ -42,27 +42,29 @@ describe("isolation", () => {
   assertRule("iso:isolate", "");
 });
 
-describe("background-blend-mode (bg-blend)", () => {
-  assertRule("bg-blend:normal", ".bg-blend\\:normal{background-blend-mode:normal;}");
-  assertRule("bg-blend:multiply", ".bg-blend\\:multiply{background-blend-mode:multiply;}");
-  assertRule("bg-blend:screen", ".bg-blend\\:screen{background-blend-mode:screen;}");
-  assertRule("bg-blend:overlay", ".bg-blend\\:overlay{background-blend-mode:overlay;}");
-  assertRule("bg-blend:darken", ".bg-blend\\:darken{background-blend-mode:darken;}");
-  assertRule("bg-blend:lighten", ".bg-blend\\:lighten{background-blend-mode:lighten;}");
-  assertRule("bg-blend:color-dodge", ".bg-blend\\:color-dodge{background-blend-mode:color-dodge;}");
-  assertRule("bg-blend:color-burn", ".bg-blend\\:color-burn{background-blend-mode:color-burn;}");
-  assertRule("bg-blend:hard-light", ".bg-blend\\:hard-light{background-blend-mode:hard-light;}");
-  assertRule("bg-blend:soft-light", ".bg-blend\\:soft-light{background-blend-mode:soft-light;}");
-  assertRule("bg-blend:difference", ".bg-blend\\:difference{background-blend-mode:difference;}");
-  assertRule("bg-blend:exclusion", ".bg-blend\\:exclusion{background-blend-mode:exclusion;}");
-  assertRule("bg-blend:hue", ".bg-blend\\:hue{background-blend-mode:hue;}");
-  assertRule("bg-blend:saturation", ".bg-blend\\:saturation{background-blend-mode:saturation;}");
-  assertRule("bg-blend:color", ".bg-blend\\:color{background-blend-mode:color;}");
-  assertRule("bg-blend:luminosity", ".bg-blend\\:luminosity{background-blend-mode:luminosity;}");
+describe("background-blend-mode", () => {
+  assertRule("bg-blend-mode:normal", ".bg-blend-mode\\:normal{background-blend-mode:normal;}");
+  assertRule("bg-blend-mode:multiply", ".bg-blend-mode\\:multiply{background-blend-mode:multiply;}");
+  assertRule("bg-blend-mode:screen", ".bg-blend-mode\\:screen{background-blend-mode:screen;}");
+  assertRule("bg-blend-mode:overlay", ".bg-blend-mode\\:overlay{background-blend-mode:overlay;}");
+  assertRule("bg-blend-mode:darken", ".bg-blend-mode\\:darken{background-blend-mode:darken;}");
+  assertRule("bg-blend-mode:lighten", ".bg-blend-mode\\:lighten{background-blend-mode:lighten;}");
+  assertRule("bg-blend-mode:color-dodge", ".bg-blend-mode\\:color-dodge{background-blend-mode:color-dodge;}");
+  assertRule("bg-blend-mode:color-burn", ".bg-blend-mode\\:color-burn{background-blend-mode:color-burn;}");
+  assertRule("bg-blend-mode:hard-light", ".bg-blend-mode\\:hard-light{background-blend-mode:hard-light;}");
+  assertRule("bg-blend-mode:soft-light", ".bg-blend-mode\\:soft-light{background-blend-mode:soft-light;}");
+  assertRule("bg-blend-mode:difference", ".bg-blend-mode\\:difference{background-blend-mode:difference;}");
+  assertRule("bg-blend-mode:exclusion", ".bg-blend-mode\\:exclusion{background-blend-mode:exclusion;}");
+  assertRule("bg-blend-mode:hue", ".bg-blend-mode\\:hue{background-blend-mode:hue;}");
+  assertRule("bg-blend-mode:saturation", ".bg-blend-mode\\:saturation{background-blend-mode:saturation;}");
+  assertRule("bg-blend-mode:color", ".bg-blend-mode\\:color{background-blend-mode:color;}");
+  assertRule("bg-blend-mode:luminosity", ".bg-blend-mode\\:luminosity{background-blend-mode:luminosity;}");
 
-  assertRule("bg-blend:[multiply]", ".bg-blend\\:\\[multiply\\]{background-blend-mode:multiply;}");
-  assertRule("bg-blend:$x", ".bg-blend\\:\\$x{background-blend-mode:var(--x);}");
-  assertRule("bg-blend:inherit", ".bg-blend\\:inherit{background-blend-mode:inherit;}");
+  assertRule("bg-blend-mode:[multiply]", ".bg-blend-mode\\:\\[multiply\\]{background-blend-mode:multiply;}");
+  assertRule("bg-blend-mode:$x", ".bg-blend-mode\\:\\$x{background-blend-mode:var(--x);}");
+  assertRule("bg-blend-mode:inherit", ".bg-blend-mode\\:inherit{background-blend-mode:inherit;}");
+
+  assertRule("bg-blend:multiply", "");
 });
 
 describe("merge behavior", () => {
@@ -71,8 +73,8 @@ describe("merge behavior", () => {
   assertMerge(["opacity:50@hover", "opacity:75"], "opacity:50@hover opacity:75");
   assertMerge(["opacity:50@hover", "opacity:75@hover"], "opacity:75@hover");
 
-  assertMerge(["mix-blend:multiply", "mix-blend:screen"], "mix-blend:screen");
+  assertMerge(["mix-blend-mode:multiply", "mix-blend-mode:screen"], "mix-blend-mode:screen");
   assertMerge(["isolation:isolate", "isolation:auto"], "isolation:auto");
-  assertMerge(["bg-blend:multiply", "bg-blend:screen"], "bg-blend:screen");
-  assertMerge(["mix-blend:multiply", "bg-blend:screen", "opacity:50"], "mix-blend:multiply bg-blend:screen opacity:50");
+  assertMerge(["bg-blend-mode:multiply", "bg-blend-mode:screen"], "bg-blend-mode:screen");
+  assertMerge(["mix-blend-mode:multiply", "bg-blend-mode:screen", "opacity:50"], "mix-blend-mode:multiply bg-blend-mode:screen opacity:50");
 });

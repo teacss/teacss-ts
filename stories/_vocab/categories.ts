@@ -308,8 +308,8 @@ export const categories: Record<string, VocabGroup[]> = {
 
   compositing: [
     { property: "isolation", prefixes: ["isolation"], values: c.isolationValues },
-    { property: "mix-blend-mode", prefixes: ["mix-blend"], values: c.mixBlendModeValues },
-    { property: "background-blend-mode", prefixes: ["bg-blend"], values: c.backgroundBlendModeValues },
+    { property: "mix-blend-mode", prefixes: ["mix-blend-mode"], values: c.mixBlendModeValues },
+    { property: "background-blend-mode", prefixes: ["bg-blend-mode"], values: c.backgroundBlendModeValues },
     { property: "opacity", prefixes: ["opacity"], values: percentRamp },
   ],
 

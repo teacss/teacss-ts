@@ -138,7 +138,7 @@
 | `inset-shadow-sm` / `ring` `ring-2` `ring-red-500` `ring-inset` | `inset-shadow:sm` / `ring` `ring-width:2` `ring-color:red-500` `inset-ring`(rule 协调变量) |
 | `text-shadow-sm`(v4.1) / `text-shadow-red-500`(彩色) | `text-shadow:sm` / `text-shadow-color:red-500` |
 | `opacity-50` `opacity-[.67]` | `opacity:50` `opacity:[.67]` |
-| `mix-blend-multiply` `bg-blend-overlay` | `mix-blend:multiply` `bg-blend:overlay` |
+| `mix-blend-multiply` `bg-blend-overlay` | `mix-blend-mode:multiply` `bg-blend-mode:overlay` |
 | `mask-...`(v4.1) | `mask-*:...`(rule) |
 
 ## Filters & Backdrop

@@ -66,7 +66,7 @@ function OpacitySample({ value }: { value: (typeof opacityValues)[number] }) {
 
 function MixBlendSample({ mode }: { mode: BlendMode }) {
   return (
-    <LabeledSample label={`mix-blend:${mode}`}>
+    <LabeledSample label={`mix-blend-mode:${mode}`}>
       <div style={{ position: "relative", width: 148, height: 80, background: "linear-gradient(135deg, #fde68a, #38bdf8)" }}>
         <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
         <div style={{ ...box, position: "absolute", left: 30, top: 18, background: "#22d3ee", mixBlendMode: mode } as CSSProperties}>{mode}</div>
@@ -77,7 +77,7 @@ function MixBlendSample({ mode }: { mode: BlendMode }) {
 
 function BackgroundBlendSample({ mode }: { mode: Exclude<BlendMode, "plus-darker" | "plus-lighter"> }) {
   return (
-    <LabeledSample label={`bg-blend:${mode}`}>
+    <LabeledSample label={`bg-blend-mode:${mode}`}>
       <div style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)", backgroundBlendMode: mode } as CSSProperties}>{mode}</div>
     </LabeledSample>
   );
@@ -95,9 +95,9 @@ export function OpacityDemo() {
 }
 
 export function MixBlendModeDemo() {
-  const rows: CompositingRow[] = blendModes.map((mode) => ({ className: `mix-blend:${mode}`, css: `mix-blend-mode:${mode};`, guidance: blendGuidance(mode, "element") }));
+  const rows: CompositingRow[] = blendModes.map((mode) => ({ className: `mix-blend-mode:${mode}`, css: `mix-blend-mode:${mode};`, guidance: blendGuidance(mode, "element") }));
   return (
-    <CompositingGuidedDemo title="mix-blend-mode" intro="Mix blend mode blends an element with whatever is behind it." label="mix-blend:" note="Use blend modes for deliberate visual compositing. Separable modes work channel by channel; component modes swap hue, saturation, color, or luminosity." rows={rows}>
+    <CompositingGuidedDemo title="mix-blend-mode" intro="Mix blend mode blends an element with whatever is behind it." label="mix-blend-mode:" note="Use blend modes for deliberate visual compositing. Separable modes work channel by channel; component modes swap hue, saturation, color, or luminosity." rows={rows}>
       {blendModes.map((mode) => (
         <MixBlendSample key={mode} mode={mode} />
       ))}
@@ -128,9 +128,9 @@ export function IsolationDemo() {
 }
 
 export function BackgroundBlendModeDemo() {
-  const rows: CompositingRow[] = backgroundBlendModes.map((mode) => ({ className: `bg-blend:${mode}`, css: `background-blend-mode:${mode};`, guidance: blendGuidance(mode, "background") }));
+  const rows: CompositingRow[] = backgroundBlendModes.map((mode) => ({ className: `bg-blend-mode:${mode}`, css: `background-blend-mode:${mode};`, guidance: blendGuidance(mode, "background") }));
   return (
-    <CompositingGuidedDemo title="background-blend-mode" intro="Background blend mode blends an element's own background layers with each other." label="bg-blend:" note="Use this when the blend should happen within one element rather than between an element and its backdrop." rows={rows}>
+    <CompositingGuidedDemo title="background-blend-mode" intro="Background blend mode blends an element's own background layers with each other." label="bg-blend-mode:" note="Use this when the blend should happen within one element rather than between an element and its backdrop." rows={rows}>
       {backgroundBlendModes.map((mode) => (
         <BackgroundBlendSample key={mode} mode={mode} />
       ))}

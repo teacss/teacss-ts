@@ -1237,7 +1237,7 @@
 | `bg-position:50%` / `10px` | `background-position: 50%` / `10px` | `<length-percentage>` |
 | `bg-position:[center_top]` / `$x` / 全局关键字 | `background-position: <值>` | 任意值(下划线→空格)/ `$var` / 全局 |
 
-> 无 `bg:` 缩写、也不做 `background` 简写(v00.01:取消按值分派的重载前缀)。背景色用 `bg-color:`、位置用 `bg-position:`,其余 `bg-origin:`/`bg-repeat:`/`bg-clip:`/`bg-image:`/`bg-attachment:`/`bg-blend:`/`bg-size:`。
+> 无 `bg:` 缩写、也不做 `background` 简写(v00.01:取消按值分派的重载前缀)。背景色用 `bg-color:`、位置用 `bg-position:`,其余 `bg-origin:`/`bg-repeat:`/`bg-clip:`/`bg-image:`/`bg-attachment:`/`bg-blend-mode:`/`bg-size:`。
 
 ### `bg-origin:` → `background-origin`
 
@@ -1612,20 +1612,20 @@ drop-shadow 仅在 `filter`(无 backdrop 对应),写入与 blur 等共用的同�
 | `isolation:auto` / `isolate` | `isolation: <值>` | + 全局关键字 |
 | `isolation:isolate` | `isolation: isolate` | `isolation:` 是简写 |
 
-### `mix-blend:` → `mix-blend-mode`
+### `mix-blend-mode:` → `mix-blend-mode`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `mix-blend:multiply` / `screen` / `overlay` / `difference` … | `mix-blend-mode: <值>` | W3C 全量混合模式枚举(含 `plus-darker` / `plus-lighter`),静态规则 O(1)(规范短名,丢尾部 `-mode`) |
-| `mix-blend:[var(--m)]` | `mix-blend-mode: var(--m)` | 任意值 / 全局关键字兜底 |
-| `mix-blend:$x` | `mix-blend-mode: var(--x)` | css-var 简写 |
+| `mix-blend-mode:multiply` / `screen` / `overlay` / `difference` … | `mix-blend-mode: <值>` | W3C 全量混合模式枚举(含 `plus-darker` / `plus-lighter`),属性名直接可预测 |
+| `mix-blend-mode:[var(--m)]` | `mix-blend-mode: var(--m)` | 任意值 / 全局关键字兜底 |
+| `mix-blend-mode:$x` | `mix-blend-mode: var(--x)` | css-var 简写 |
 
-### `bg-blend:` → `background-blend-mode`
+### `bg-blend-mode:` → `background-blend-mode`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
-| `bg-blend:multiply` / `screen` / `overlay` / `hue` … | `background-blend-mode: <值>` | W3C `<blend-mode>` 全 16 种(normal/multiply/screen/overlay/darken/lighten/color-dodge/color-burn/hard-light/soft-light/difference/exclusion/hue/saturation/color/luminosity) |
-| `bg-blend:[…]` / `$x` / `inherit` | `background-blend-mode: <值>` | 多值等任意值 / `$var` / 全局兜底 |
+| `bg-blend-mode:multiply` / `screen` / `overlay` / `hue` … | `background-blend-mode: <值>` | W3C `<blend-mode>` 全 16 种(normal/multiply/screen/overlay/darken/lighten/color-dodge/color-burn/hard-light/soft-light/difference/exclusion/hue/saturation/color/luminosity) |
+| `bg-blend-mode:[…]` / `$x` / `inherit` | `background-blend-mode: <值>` | 多值等任意值 / `$var` / 全局兜底 |
 
 ### `opacity:` → `opacity`
 
