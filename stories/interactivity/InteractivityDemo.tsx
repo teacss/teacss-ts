@@ -1,8 +1,9 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
+import { RuleExample, type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, rulePreviewRow, ruleStack } from "../_shared/RuleTokenGallery";
 
-const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 12 } as const;
-const chip = { padding: "6px 10px", background: "#fff" } as const;
+const frame = demoFrame;
+const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -38,6 +39,67 @@ const appearanceGroups: RuleTokenGroup[] = [
     rows: appearanceRows.map(([className, css]): RuleTokenRow => ({ className, css })),
   },
 ];
+
+const userSelectRows = [
+  { className: "user-select:auto", guidance: "Let the browser choose normal selection behavior for the element.", css: "user-select:auto;" },
+  { className: "user-select:text", guidance: "Force ordinary text selection when an ancestor disables it.", css: "user-select:text;" },
+  { className: "user-select:none", guidance: "Prevent accidental text selection on drag handles, buttons, and custom controls.", css: "user-select:none;" },
+  { className: "user-select:contain", guidance: "Keep a selection from escaping outside this element where supported.", css: "user-select:contain;" },
+  { className: "user-select:all", guidance: "Select the whole block at once, useful for copyable commands or tokens.", css: "user-select:all;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const pointerEventsRows = [
+  { className: "pointer-events:auto", guidance: "Use the normal hit-testing behavior for HTML elements.", css: "pointer-events:auto;" },
+  { className: "pointer-events:none", guidance: "Make the element transparent to pointer hit-testing so clicks pass through.", css: "pointer-events:none;" },
+  { className: "pointer-events:all", guidance: "Make an SVG element respond anywhere in its painted or unpainted shape.", css: "pointer-events:all;" },
+  { className: "pointer-events:visiblePainted", guidance: "SVG hit-testing: only visible painted fill or stroke can receive events.", css: "pointer-events:visiblePainted;" },
+  { className: "pointer-events:visibleFill", guidance: "SVG hit-testing: only the visible fill area can receive events.", css: "pointer-events:visibleFill;" },
+  { className: "pointer-events:visibleStroke", guidance: "SVG hit-testing: only the visible stroke can receive events.", css: "pointer-events:visibleStroke;" },
+  { className: "pointer-events:visible", guidance: "SVG hit-testing: visible fill or stroke geometry can receive events.", css: "pointer-events:visible;" },
+  { className: "pointer-events:painted", guidance: "SVG hit-testing: painted fill or stroke can receive events, even if hidden by visibility.", css: "pointer-events:painted;" },
+  { className: "pointer-events:fill", guidance: "SVG hit-testing: the fill geometry is the click target.", css: "pointer-events:fill;" },
+  { className: "pointer-events:stroke", guidance: "SVG hit-testing: the stroke geometry is the click target.", css: "pointer-events:stroke;" },
+  { className: "pointer-events:bounding-box", guidance: "SVG hit-testing: the element's bounding box is the click target.", css: "pointer-events:bounding-box;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const resizeRows = [
+  { className: "resize:none", guidance: "Remove the resize handle.", css: "resize:none;" },
+  { className: "resize:both", guidance: "Allow resizing in both physical axes.", css: "resize:both;" },
+  { className: "resize:horizontal", guidance: "Allow width-only resizing.", css: "resize:horizontal;" },
+  { className: "resize:vertical", guidance: "Allow height-only resizing.", css: "resize:vertical;" },
+  { className: "resize:block", guidance: "Allow resizing in the logical block axis.", css: "resize:block;" },
+  { className: "resize:inline", guidance: "Allow resizing in the logical inline axis.", css: "resize:inline;" },
+  { className: "resize:x", guidance: "TeaCSS alias for resize:horizontal.", css: "resize:horizontal;" },
+  { className: "resize:y", guidance: "TeaCSS alias for resize:vertical.", css: "resize:vertical;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const touchActionRows = [
+  { className: "touch-action:auto", guidance: "Let the browser handle all normal browser gestures.", css: "touch-action:auto;" },
+  { className: "touch-action:none", guidance: "Disable browser gestures so a custom gesture surface can handle touch input.", css: "touch-action:none;" },
+  { className: "touch-action:pan-x", guidance: "Allow horizontal panning only.", css: "touch-action:pan-x;" },
+  { className: "touch-action:pan-y", guidance: "Allow vertical panning only.", css: "touch-action:pan-y;" },
+  { className: "touch-action:pan-left", guidance: "Allow panning that starts toward the left.", css: "touch-action:pan-left;" },
+  { className: "touch-action:pan-right", guidance: "Allow panning that starts toward the right.", css: "touch-action:pan-right;" },
+  { className: "touch-action:pan-up", guidance: "Allow panning that starts upward.", css: "touch-action:pan-up;" },
+  { className: "touch-action:pan-down", guidance: "Allow panning that starts downward.", css: "touch-action:pan-down;" },
+  { className: "touch-action:pinch-zoom", guidance: "Allow pinch zooming while restricting other gestures through neighboring values.", css: "touch-action:pinch-zoom;" },
+  { className: "touch-action:manipulation", guidance: "Allow panning and pinch zooming while disabling double-tap zoom delays.", css: "touch-action:manipulation;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const colorSchemeRows = [
+  { className: "color-scheme:normal", guidance: "Use the page's normal color-scheme negotiation.", css: "color-scheme:normal;" },
+  { className: "color-scheme:light", guidance: "Tell native widgets to render in light mode.", css: "color-scheme:light;" },
+  { className: "color-scheme:dark", guidance: "Tell native widgets to render in dark mode.", css: "color-scheme:dark;" },
+  { className: "color-scheme:light-dark", guidance: "Support light first, then dark if the environment chooses it.", css: "color-scheme:light dark;" },
+  { className: "color-scheme:dark-light", guidance: "Support dark first, then light if the environment chooses it.", css: "color-scheme:dark light;" },
+  { className: "color-scheme:only-light", guidance: "Force only the light scheme for this subtree.", css: "color-scheme:only light;" },
+  { className: "color-scheme:only-dark", guidance: "Force only the dark scheme for this subtree.", css: "color-scheme:only dark;" },
+] satisfies readonly RuleGuidanceRow[];
+
+const fieldSizingRows = [
+  { className: "field-sizing:fixed", guidance: "Keep the form control at its specified width and height.", css: "field-sizing:fixed;" },
+  { className: "field-sizing:content", guidance: "Let the control become content-sized where supported.", css: "field-sizing:content;" },
+] satisfies readonly RuleGuidanceRow[];
 
 export function CursorDemo() {
   return (
@@ -139,23 +201,19 @@ export function CaretShapeDemo() {
 export function UserSelectDemo() {
   return (
     <DemoCanvas title="user-select" intro="Controls whether text can be selected with the mouse or keyboard.">
-      <DemoSection label="user-select:none" note="Text cannot be selected with the mouse or keyboard.">
-        <p className="user-select:none" style={{ ...frame, margin: 0 }}>
-          try to select this text — you can't
-        </p>
-      </DemoSection>
-
-      <DemoSection label="user-select:all" note="A single click selects the whole block at once, not just a word.">
-        <p className="user-select:all" style={{ ...frame, margin: 0 }}>
-          click once anywhere — the entire line selects
-        </p>
-      </DemoSection>
-
-      <DemoSection label="user-select:text" note="Normal text selection (the default for text content).">
-        <p className="user-select:text" style={{ ...frame, margin: 0 }}>
-          select any part of this text freely
-        </p>
-      </DemoSection>
+      <RuleGuidanceSection label="user-select:" note="Selection utilities are useful when a surface alternates between readable text, copyable snippets, and drag-like controls." rows={userSelectRows} anchorPrefix="user-select">
+        <div style={{ display: "grid", gap: 8 }}>
+          <p className="user-select:none" style={{ ...frame, margin: 0 }}>
+            try to select this drag handle text
+          </p>
+          <p className="user-select:all" style={{ ...frame, margin: 0 }}>
+            click once to select this whole copyable token
+          </p>
+          <p className="user-select:text" style={{ ...frame, margin: 0 }}>
+            select any part of this normal paragraph freely
+          </p>
+        </div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -163,11 +221,20 @@ export function UserSelectDemo() {
 export function PointerEventsDemo() {
   return (
     <DemoCanvas title="pointer-events" intro="Controls whether an element responds to mouse and pointer input.">
-      <DemoSection label="pointer-events:none" note="The element ignores all mouse events — hover and clicks pass through.">
-        <button type="button" className="pointer-events:none" onClick={() => alert("never fires")} style={{ ...frame, opacity: 0.6, cursor: "default" }}>
-          un-clickable button
-        </button>
-      </DemoSection>
+      <RuleGuidanceSection label="pointer-events:" note="HTML mostly uses auto or none; SVG adds paint-aware click target values for fill, stroke, and bounding boxes." rows={pointerEventsRows} anchorPrefix="pointer-events">
+        <div style={rulePreviewRow}>
+          <button type="button" className="pointer-events:auto" style={frame}>
+            normal click target
+          </button>
+          <button type="button" className="pointer-events:none" style={{ ...frame, opacity: 0.6, cursor: "default" }}>
+            pass-through target
+          </button>
+          <svg className="pointer-events:stroke" aria-label="SVG stroke click target" viewBox="0 0 120 64" style={{ ...frame, width: 160, height: 88 }}>
+            <title>SVG stroke click target</title>
+            <circle cx="60" cy="32" r="22" fill="transparent" stroke="#7c3aed" strokeWidth="14" />
+          </svg>
+        </div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -175,21 +242,14 @@ export function PointerEventsDemo() {
 export function ResizeDemo() {
   return (
     <DemoCanvas title="resize" intro="Lets the user drag-resize an element, in one or both axes.">
-      <DemoSection label="resize:both" note="Drag the bottom-right corner to resize freely on both axes.">
-        <textarea className="resize:both" defaultValue="resizable: both" style={{ ...frame, width: 200, height: 60 }} />
-      </DemoSection>
-
-      <DemoSection label="resize:horizontal" note="Drag the right edge — only horizontal resizing is allowed.">
-        <textarea className="resize:horizontal" defaultValue="resizable: horizontal only" style={{ ...frame, width: 200, height: 60 }} />
-      </DemoSection>
-
-      <DemoSection label="resize:vertical" note="Drag the bottom edge — only vertical resizing is allowed.">
-        <textarea className="resize:vertical" defaultValue="resizable: vertical only" style={{ ...frame, width: 200, height: 60 }} />
-      </DemoSection>
-
-      <DemoSection label="resize:none" note="The resize grip is removed — the textarea can't be dragged at all.">
-        <textarea className="resize:none" defaultValue="not resizable" style={{ ...frame, width: 200, height: 60 }} />
-      </DemoSection>
+      <RuleGuidanceSection label="resize:" note="Physical values name screen axes; logical values follow writing mode. TeaCSS also keeps x/y aliases for horizontal/vertical." rows={resizeRows} anchorPrefix="resize">
+        <div style={rulePreviewRow}>
+          <textarea className="resize:both" defaultValue="both axes" style={{ ...frame, width: 180, height: 60 }} />
+          <textarea className="resize:horizontal" defaultValue="horizontal only" style={{ ...frame, width: 180, height: 60 }} />
+          <textarea className="resize:vertical" defaultValue="vertical only" style={{ ...frame, width: 180, height: 60 }} />
+          <textarea className="resize:none" defaultValue="no handle" style={{ ...frame, width: 180, height: 60 }} />
+        </div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -216,11 +276,22 @@ export function AppearanceDemo() {
 export function TouchActionDemo() {
   return (
     <DemoCanvas title="touch-action" intro="Declares which touch gestures the browser may handle on the element.">
-      <DemoSection label="touch-action:none" note="Disables browser touch gestures (pan/zoom) on the element — used for custom drag/gesture surfaces. No visible change on desktop.">
-        <div className="touch-action:none" style={{ ...frame }}>
-          custom-gesture surface
+      <RuleGuidanceSection label="touch-action:" note="Touch action is a contract with the browser: keep browser gestures when the page should scroll or zoom, remove them for a custom gesture surface." rows={touchActionRows} anchorPrefix="touch-action">
+        <div style={rulePreviewRow}>
+          <div className="touch-action:auto" style={frame}>
+            browser gestures allowed
+          </div>
+          <div className="touch-action:pan-x" style={frame}>
+            horizontal pan surface
+          </div>
+          <div className="touch-action:pan-y" style={frame}>
+            vertical pan surface
+          </div>
+          <div className="touch-action:none" style={frame}>
+            custom gesture surface
+          </div>
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -228,11 +299,19 @@ export function TouchActionDemo() {
 export function ColorSchemeDemo() {
   return (
     <DemoCanvas title="color-scheme" intro="Opts a subtree into the browser's light or dark UI for native widgets.">
-      <DemoSection label="color-scheme:dark" note="Opts the subtree into the browser's dark UI for form controls and scrollbars.">
-        <div className="color-scheme:dark" style={{ ...frame, background: "#27272a", color: "#fafafa" }}>
-          <input defaultValue="dark-scheme input" style={{ width: 200 }} />
+      <RuleGuidanceSection label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals." rows={colorSchemeRows} anchorPrefix="color-scheme">
+        <div style={rulePreviewRow}>
+          <div className="color-scheme:light" style={{ ...frame, background: "#fff", color: "#18181b" }}>
+            <input defaultValue="light native widgets" style={{ width: 180 }} />
+          </div>
+          <div className="color-scheme:dark" style={{ ...frame, background: "#27272a", color: "#fafafa" }}>
+            <input defaultValue="dark native widgets" style={{ width: 180 }} />
+          </div>
+          <div className="color-scheme:light-dark" style={{ ...frame }}>
+            <input defaultValue="light dark support" style={{ width: 180 }} />
+          </div>
         </div>
-      </DemoSection>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -240,9 +319,12 @@ export function ColorSchemeDemo() {
 export function FieldSizingDemo() {
   return (
     <DemoCanvas title="field-sizing" intro="Lets a form control size itself to its content instead of a fixed box.">
-      <DemoSection label="field-sizing:content" note="The control grows to fit its content instead of a fixed width. Type into the field to see it expand (supported browsers).">
-        <input className="field-sizing:content" defaultValue="type here" style={{ ...frame }} />
-      </DemoSection>
+      <RuleGuidanceSection label="field-sizing:" note="Fixed controls obey the declared box; content-sized controls can grow to fit their own value in supported browsers." rows={fieldSizingRows} anchorPrefix="field-sizing">
+        <div style={rulePreviewRow}>
+          <input className="field-sizing:fixed" defaultValue="fixed width control" style={{ ...frame, width: 180 }} />
+          <input className="field-sizing:content" defaultValue="content-sized control" style={frame} />
+        </div>
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
 }

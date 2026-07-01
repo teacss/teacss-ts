@@ -1,0 +1,52 @@
+import { expect, test } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { ColorSchemeDemo, FieldSizingDemo, PointerEventsDemo, ResizeDemo, TouchActionDemo, UserSelectDemo } from "./InteractivityDemo";
+
+function expectTokens(html: string, tokens: readonly string[]) {
+  for (const token of tokens) expect(html).toContain(token);
+}
+
+test("touch-action demo teaches pan, pinch, manipulation, auto, and none values", () => {
+  const html = renderToStaticMarkup(<TouchActionDemo />);
+
+  expectTokens(html, ["touch-action:auto", "touch-action:none", "touch-action:pan-x", "touch-action:pan-y", "touch-action:pan-left", "touch-action:pan-right", "touch-action:pan-up", "touch-action:pan-down", "touch-action:pinch-zoom", "touch-action:manipulation"]);
+  expect(html).toContain("browser gestures");
+  expect(html).toContain("custom gesture");
+});
+
+test("pointer-events demo teaches interactive, pass-through, and SVG paint hit-testing values", () => {
+  const html = renderToStaticMarkup(<PointerEventsDemo />);
+
+  expectTokens(html, ["pointer-events:auto", "pointer-events:none", "pointer-events:all", "pointer-events:visiblePainted", "pointer-events:visibleFill", "pointer-events:visibleStroke", "pointer-events:visible", "pointer-events:painted", "pointer-events:fill", "pointer-events:stroke", "pointer-events:bounding-box"]);
+  expect(html).toContain("click target");
+  expect(html).toContain("SVG");
+});
+
+test("color-scheme demo compares normal, explicit schemes, and only-* locks", () => {
+  const html = renderToStaticMarkup(<ColorSchemeDemo />);
+
+  expectTokens(html, ["color-scheme:normal", "color-scheme:light", "color-scheme:dark", "color-scheme:light-dark", "color-scheme:dark-light", "color-scheme:only-light", "color-scheme:only-dark"]);
+  expect(html).toContain("native widgets");
+});
+
+test("field-sizing demo compares fixed and content-sized controls", () => {
+  const html = renderToStaticMarkup(<FieldSizingDemo />);
+
+  expectTokens(html, ["field-sizing:fixed", "field-sizing:content"]);
+  expect(html).toContain("content-sized");
+});
+
+test("resize demo teaches physical, logical, and alias values", () => {
+  const html = renderToStaticMarkup(<ResizeDemo />);
+
+  expectTokens(html, ["resize:none", "resize:both", "resize:horizontal", "resize:vertical", "resize:block", "resize:inline", "resize:x", "resize:y"]);
+  expect(html).toContain("logical");
+  expect(html).toContain("aliases");
+});
+
+test("user-select demo teaches auto, text, none, contain, and all", () => {
+  const html = renderToStaticMarkup(<UserSelectDemo />);
+
+  expectTokens(html, ["user-select:auto", "user-select:text", "user-select:none", "user-select:contain", "user-select:all"]);
+  expect(html).toContain("selection");
+});
