@@ -40,7 +40,7 @@ function RowTrackPreview({ className, children, height, style }: { className: st
 
 export function GridColumnsDemo() {
   return (
-    <DemoCanvas title="grid-columns" intro="Defines how many equal column tracks the grid has.">
+    <DemoCanvas title="grid-columns" intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list.">
       <DemoSection label="grid-columns:2" note="Two equal columns; items flow across then onto the next row.">
         <div className="grid grid-columns:2 gap:2x" style={frame}>
           <Boxes n={4} />
@@ -56,13 +56,18 @@ export function GridColumnsDemo() {
           <Boxes n={8} />
         </div>
       </DemoSection>
+      <DemoSection label="grid-columns:$tracks" note="A CSS variable can hold a full track list, so the grid can mix fixed columns with flexible space.">
+        <div className="grid grid-columns:$tracks gap:2x" style={{ ...frame, "--tracks": "72px 1fr 48px", width: 320 } as CSSProperties}>
+          <Boxes n={3} />
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
 
 export function GridRowsDemo() {
   return (
-    <DemoCanvas title="grid-rows" intro="Defines how many explicit row tracks the grid has.">
+    <DemoCanvas title="grid-rows" intro="Defines the explicit row tracks in a grid: equal repeat counts for simple stacks, or a CSS variable for a custom track list.">
       <DemoSection label="grid-rows:2" note="Two rows; with column flow, items fill each column top-to-bottom first.">
         <div className="grid grid-rows:2 grid-auto-flow:column gap:2x" style={frame}>
           <Boxes n={4} />
@@ -71,6 +76,11 @@ export function GridRowsDemo() {
       <DemoSection label="grid-rows:3" note="Three rows — items fill three deep before starting a new column.">
         <div className="grid grid-rows:3 grid-auto-flow:column gap:2x" style={frame}>
           <Boxes n={6} />
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-rows:$rows" note="A CSS variable can hold a mixed row track list. Here the middle row flexes between fixed header and footer rows.">
+        <div className="grid grid-rows:$rows grid-auto-flow:column gap:2x" style={{ ...frame, "--rows": "32px 1fr 48px", height: 150 } as CSSProperties}>
+          <Boxes n={5} />
         </div>
       </DemoSection>
     </DemoCanvas>
@@ -97,6 +107,32 @@ export function GridAutoFlowDemo() {
           </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
+          <span style={box}>d</span>
+          <span style={box}>e</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-auto-flow:row-dense" note="Combines row flow with dense packing: row dense still fills rows first, then backfills earlier gaps when later items fit.">
+        <div className="grid grid-columns:3 grid-auto-flow:row-dense gap:2x" style={frame}>
+          <span className="grid-column-span:2" style={box}>
+            wide
+          </span>
+          <span style={box}>b</span>
+          <span className="grid-column-span:2" style={box}>
+            wide
+          </span>
+          <span style={box}>d</span>
+          <span style={box}>e</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-auto-flow:column-dense" note="Combines column flow with dense packing: column dense fills down columns first, then backfills earlier vertical gaps.">
+        <div className="grid grid-rows:3 grid-auto-flow:column-dense gap:2x" style={{ ...frame, height: 150 }}>
+          <span className="grid-row-span:2" style={{ ...box, height: "100%" }}>
+            tall
+          </span>
+          <span style={box}>b</span>
+          <span className="grid-row-span:2" style={{ ...box, height: "100%" }}>
+            tall
+          </span>
           <span style={box}>d</span>
           <span style={box}>e</span>
         </div>
@@ -210,14 +246,42 @@ export function GridAutoRowsDemo() {
 }
 
 export function GridAreaDemo() {
+  const namedAreaStyle = {
+    ...frame,
+    "--layout": '"header header" "aside content"',
+    gridTemplateColumns: "72px 1fr",
+  } as CSSProperties;
+
   return (
-    <DemoCanvas title="grid-area" intro="Places an item by its row/column start and end lines at once.">
+    <DemoCanvas title="grid-area" intro="Places an item by row and column lines at once, or places it into a named grid-template-areas region.">
       <DemoSection label="grid-area:[1/1/2/3]" note="The item spans both columns of the top row (rows 1→2, columns 1→3).">
         <div className="grid grid-columns:2 gap:2x" style={frame}>
           <span className="grid-area:[1/1/2/3]" style={box}>
             area
           </span>
           <span style={box}>b</span>
+          <span style={box}>c</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-area:[content]  inside grid-template-areas:$layout" note="Named areas are easier to read than line numbers for app shells: the parent names regions, and the child selects one.">
+        <div className="grid grid-template-areas:$layout gap:2x" style={namedAreaStyle}>
+          <span className="grid-area:[header]" style={box}>
+            header
+          </span>
+          <span className="grid-area:[aside]" style={box}>
+            aside
+          </span>
+          <span className="grid-area:[content]" style={box}>
+            content
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-area:auto" note="Resets the item back to auto-placed flow, so Grid decides the next open cell.">
+        <div className="grid grid-columns:3 gap:2x" style={frame}>
+          <span style={box}>a</span>
+          <span className="grid-area:auto" style={box}>
+            auto-placed
+          </span>
           <span style={box}>c</span>
         </div>
       </DemoSection>
@@ -298,6 +362,17 @@ export function GridColumnSpanDemo() {
           <span style={box}>d</span>
         </div>
       </DemoSection>
+      <DemoSection label="grid-column-span:full" note="Uses the common full-width shortcut: the item starts at the first column line and ends at the last.">
+        <div className="grid grid-columns:4 gap:2x" style={frame}>
+          <span className="grid-column-span:full" style={box}>
+            full-width
+          </span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+          <span style={box}>e</span>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
@@ -318,6 +393,16 @@ export function GridRowSpanDemo() {
         <div className="grid grid-columns:2 grid-rows:3 gap:2x" style={frame}>
           <span className="grid-row-span:3" style={{ ...box, height: "100%" }}>
             span 3
+          </span>
+          <span style={box}>b</span>
+          <span style={box}>c</span>
+          <span style={box}>d</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="grid-row-span:full" note="Uses the common full-height shortcut: the item starts at the first row line and ends at the last.">
+        <div className="grid grid-columns:2 grid-rows:3 gap:2x" style={{ ...frame, height: 150 }}>
+          <span className="grid-row-span:full" style={{ ...box, height: "100%" }}>
+            full-height
           </span>
           <span style={box}>b</span>
           <span style={box}>c</span>
@@ -413,15 +498,27 @@ export function GridRowEndDemo() {
 }
 
 export function GridTemplateAreasDemo() {
-  // Named-area templates are quoted strings, so they come through a CSS var ($area):
-  // TeaCSS emits `grid-template-areas: var(--area)`, with --area set on the element's style.
+  // Named-area templates are quoted row strings, so a CSS variable keeps the
+  // template readable while TeaCSS still owns the utility class.
+  const layoutStyle = {
+    ...frame,
+    "--layout": '"head head" "nav main"',
+    gridTemplateColumns: "72px 1fr",
+  } as CSSProperties;
+
   return (
-    <DemoCanvas title="grid-template-areas" intro="Names grid cells so items place by `grid-area`. Quoted row strings can't go in [ ] (no string quotes), so pass the template via a $var — e.g. grid-template-areas:$area with --area set in CSS.">
-      <DemoSection label='grid-template-areas:$area  (--area: "head head" "nav main")' note="Items place into the named areas via grid-area.">
-        <div className="grid grid-template-areas:$area gap:2x" style={{ ...frame, ["--area" as string]: '"head head" "nav main"', gridTemplateColumns: "60px 1fr" }}>
-          <span style={{ ...box, gridArea: "head" }}>head</span>
-          <span style={{ ...box, gridArea: "nav" }}>nav</span>
-          <span style={{ ...box, gridArea: "main" }}>main</span>
+    <DemoCanvas title="grid-template-areas" intro="Names grid cells so items can be placed by `grid-area`. Put the quoted row template in a CSS variable, then place children with TeaCSS grid-area tokens.">
+      <DemoSection label='grid-template-areas:$layout  (--layout: "head head" "nav main")' note="The parent defines named regions, then each child chooses one region with grid-area:[name].">
+        <div className="grid grid-template-areas:$layout gap:2x" style={layoutStyle}>
+          <span className="grid-area:[head]" style={box}>
+            head
+          </span>
+          <span className="grid-area:[nav]" style={box}>
+            nav
+          </span>
+          <span className="grid-area:[main]" style={box}>
+            main
+          </span>
         </div>
       </DemoSection>
       <DemoSection label="grid-template-areas:none" note="Clears any inherited named template.">

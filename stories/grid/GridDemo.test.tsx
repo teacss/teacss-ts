@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { GridAutoColumnsDemo, GridAutoRowsDemo } from "./GridDemo";
+import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowSpanDemo, GridRowsDemo, GridTemplateAreasDemo } from "./GridDemo";
 
 function expectImplicitTrackDemo(html: string, property: "grid-auto-columns" | "grid-auto-rows", arbitraryValue: string) {
   for (const value of ["auto", "min", "max", "fr"]) {
@@ -12,6 +12,38 @@ function expectImplicitTrackDemo(html: string, property: "grid-auto-columns" | "
   expect(html).toContain(`${property}:$track`);
   expect(html).toContain("CSS variable");
 }
+
+test("grid-columns teaches equal columns and custom track lists", () => {
+  const html = renderToStaticMarkup(<GridColumnsDemo />);
+
+  for (const value of ["grid-columns:2", "grid-columns:3", "grid-columns:4"]) {
+    expect(html).toContain(value);
+  }
+  expect(html).toContain("grid-columns:$tracks");
+  expect(html).toContain("--tracks");
+  expect(html).toContain("72px 1fr 48px");
+});
+
+test("grid-rows teaches explicit row counts and custom track lists", () => {
+  const html = renderToStaticMarkup(<GridRowsDemo />);
+
+  expect(html).toContain("grid-rows:2");
+  expect(html).toContain("grid-rows:3");
+  expect(html).toContain("grid-rows:$rows");
+  expect(html).toContain("--rows");
+  expect(html).toContain("32px 1fr 48px");
+});
+
+test("grid-auto-flow teaches direction and dense packing values", () => {
+  const html = renderToStaticMarkup(<GridAutoFlowDemo />);
+
+  for (const value of ["row", "column", "dense", "row-dense", "column-dense"]) {
+    expect(html).toContain(`grid-auto-flow:${value}`);
+  }
+  expect(html).toContain("row dense");
+  expect(html).toContain("column dense");
+  expect(html).toContain("backfills earlier gaps");
+});
 
 test("grid-auto-columns explains each implicit column track size value", () => {
   const html = renderToStaticMarkup(<GridAutoColumnsDemo />);
@@ -27,4 +59,36 @@ test("grid-auto-rows explains each implicit row track size value", () => {
   expectImplicitTrackDemo(html, "grid-auto-rows", "56px");
   expect(html).toContain("grid-auto-rows:[minmax(48px,_1fr)]");
   expect(html).toContain("item is placed in row 4");
+});
+
+test("grid-area teaches line placement, named areas, and auto placement", () => {
+  const html = renderToStaticMarkup(<GridAreaDemo />);
+
+  expect(html).toContain("grid-area:[1/1/2/3]");
+  expect(html).toContain("grid-template-areas:$layout");
+  expect(html).toContain("grid-area:[content]");
+  expect(html).toContain("grid-area:auto");
+  expect(html).toContain("auto-placed");
+});
+
+test("grid span demos include full-span values", () => {
+  const columnHtml = renderToStaticMarkup(<GridColumnSpanDemo />);
+  const rowHtml = renderToStaticMarkup(<GridRowSpanDemo />);
+
+  expect(columnHtml).toContain("grid-column-span:full");
+  expect(columnHtml).toContain("full-width");
+  expect(rowHtml).toContain("grid-row-span:full");
+  expect(rowHtml).toContain("full-height");
+});
+
+test("grid-template-areas teaches named templates and TeaCSS grid-area placement", () => {
+  const html = renderToStaticMarkup(<GridTemplateAreasDemo />);
+
+  expect(html).toContain("grid-template-areas:$layout");
+  expect(html).toContain("--layout");
+  expect(html).toContain("grid-area:[head]");
+  expect(html).toContain("grid-area:[nav]");
+  expect(html).toContain("grid-area:[main]");
+  expect(html).toContain("grid-template-areas:none");
+  expect(html).toContain("Clears any inherited named template");
 });
