@@ -1,6 +1,33 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { BgConicDemo, BgFromDemo, BgLinearDemo, BgRadialDemo, BgToDemo, BgViaDemo } from "./BackgroundGradientsDemo";
+
+const backgroundTable = tables.backgrounds as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => backgroundTable[property]?.map((row) => row.class) ?? [];
+const gradientDemos: [string, ComponentType][] = [
+  ["bg-linear", BgLinearDemo],
+  ["bg-radial", BgRadialDemo],
+  ["bg-conic", BgConicDemo],
+  ["bg-from", BgFromDemo],
+  ["bg-via", BgViaDemo],
+  ["bg-to", BgToDemo],
+];
+
+test.each(gradientDemos)("%s demo renders every generated gradient token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  for (const token of generatedTokens(property)) expect(html).toContain(token);
+});
+
+test.each(gradientDemos)("%s demo pairs every generated gradient token with beginner descriptions", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  for (const token of generatedTokens(property)) expect(html).toContain(`data-token="${token}"`);
+  expect(html).toContain('aria-label="Description"');
+});
 
 test("gradient type demos explain direction, shape, anchors, and interpolation", () => {
   const linear = renderToStaticMarkup(<BgLinearDemo />);

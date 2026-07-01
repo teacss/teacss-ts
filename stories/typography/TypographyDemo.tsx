@@ -1,30 +1,20 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { RuleGuidanceSection, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-import type { VocabRow } from "../_vocab/VocabTable";
 
-type TypographyRow = RuleGuidanceRow & {
-  value: string;
-};
+type TypographyRow = GeneratedGuidanceRow;
 
-const typographyTable = tables.typography as Record<string, VocabRow[]>;
+const typographyTable = tables.typography as GeneratedVocabTable;
 const frame: CSSProperties = { ...ruleFrame, background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10, margin: 0, maxWidth: 380 };
 const chip: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "5px 8px", display: "inline-block" };
 const textBlock = "A paragraph of running text long enough to wrap onto several lines so spacing, wrapping, and clipping behavior is easy to compare.";
 const longWord = "supercalifragilisticexpialidocious";
 
-const tokenValue = (className: string) => {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-};
-
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): TypographyRow[] {
-  return (typographyTable[property] ?? []).map((row) => {
-    const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, guidance: guidance(value, row.class), value };
-  });
+  return rowsForGeneratedGuidance(typographyTable, property, guidance);
 }
 
 function cascadeGuidance(property: string, value: string) {

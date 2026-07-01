@@ -1,6 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import tables from "../_vocab/tables.generated.json";
 
 const box = { width: 140, height: 56, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
 // Rings draw outside the box, so give them margin to keep the ring off neighbors.
@@ -8,6 +11,7 @@ const ringBox = { ...box, margin: 6 } as const;
 // Inset shadows read best on a slightly recessed surface.
 const wellBox = { ...box, background: "#f4f4f5" } as const;
 const textBox = { minWidth: 116, minHeight: 56, display: "grid", placeItems: "center", fontSize: 28, fontWeight: 800, color: "#7c3aed" } as const;
+const shadowsTable = tables.shadows as GeneratedVocabTable;
 
 type ShadowSample = {
   className: string;
@@ -21,6 +25,23 @@ function tokenValue(className: string) {
   return colonIndex === -1 ? className : className.slice(colonIndex + 1);
 }
 
+function shadowColorTarget(property: string) {
+  if (property === "shadow-color") return "outer box shadow";
+  if (property === "inset-shadow-color") return "inset shadow";
+  if (property === "text-shadow-color") return "glyph shadow";
+  if (property === "ring-color") return "outside ring";
+  if (property === "inset-ring-color") return "inside ring";
+  if (property === "ring-offset-color") return "ring offset gap";
+  return "";
+}
+
+function shadowColorGuidance(target: string, value: string) {
+  if (value === "transparent") return `Makes the ${target} transparent while keeping the layer available for composition.`;
+  if (value === "current") return `Uses currentColor so the ${target} follows the element's text color.`;
+  if (value === "black" || value === "white") return `Uses literal ${value} for the ${target}.`;
+  return `Uses the ${value} palette color for the ${target}.`;
+}
+
 function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly ShadowSample[]; sampleStyle?: CSSProperties }) {
   return (
     <div style={demoSampleGrid}>
@@ -32,6 +53,50 @@ function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly Shado
         </LabeledSample>
       ))}
     </div>
+  );
+}
+
+function shadowGuidance(property: string, value: string, className: string) {
+  const colorTarget = shadowColorTarget(property);
+  if (colorTarget) return shadowColorGuidance(colorTarget, value);
+
+  if (property === "box-shadow") {
+    if (value === "none") return "Removes the outer box shadow layer.";
+    return value === "6x" ? "Uses elevation step 6x, the strongest generated outer shadow." : `Uses elevation step ${value} for an outer shadow.`;
+  }
+  if (property === "inset-shadow") {
+    if (value === "none") return "Removes the inset shadow layer.";
+    return `Uses inset shadow step ${value}, casting shade inside the box edge.`;
+  }
+  if (property === "text-shadow") {
+    if (value === "none") return "Removes the text shadow layer.";
+    return `Uses text shadow step ${value}, casting shade behind glyphs.`;
+  }
+  if (property === "ring-width") {
+    if (className === "ring") return "Bare ring applies the default 1px outside ring.";
+    if (value === "px") return "Draws a 1px outside ring.";
+    if (value === "0") return "Removes the outside ring width.";
+    return `Draws an outside ring ${value}px wide.`;
+  }
+  if (property === "inset-ring-width") {
+    if (className === "inset-ring") return "Bare inset-ring applies the default 1px inside ring.";
+    if (value === "px") return "Draws a 1px inside ring.";
+    if (value === "0") return "Removes the inside ring width.";
+    return `Draws an inside ring ${value}px wide.`;
+  }
+  if (property === "ring-offset") {
+    if (value === "px") return "Creates a 1px gap between the box and the ring.";
+    if (value === "0") return "Removes the gap between the box and the ring.";
+    return `Creates a ${value}px gap between the box and the ring.`;
+  }
+  return `Sets ${property} to ${value}.`;
+}
+
+function GuidedShadowSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+  return (
+    <GeneratedRuleGuidanceSection table={shadowsTable} property={property} label={label} note={note} guidance={(value, className) => shadowGuidance(property, value, className)} anchorPrefix={`shadows-${property}`}>
+      {children}
+    </GeneratedRuleGuidanceSection>
   );
 }
 
@@ -103,9 +168,9 @@ const ringOffsetSamples = [
 export function BoxShadowDemo() {
   return (
     <DemoCanvas title="box-shadow" intro="Box shadows draw outside the box. The generated scale runs from none through 1x-6x, and larger steps make the element read as more elevated. Shadow layers compose, so a box-shadow can stack with a ring or inset shadow.">
-      <DemoSection label="box-shadow:" note="Every generated elevation token is shown as a real box so the scale can be compared at a glance.">
+      <GuidedShadowSection property="box-shadow" label="box-shadow:" note="Every generated elevation token is shown as a real box so the scale can be compared at a glance.">
         <ShadowSamples samples={boxShadowSamples} />
-      </DemoSection>
+      </GuidedShadowSection>
 
       <DemoSection label="box-shadow:4x shadow-color:violet-700" note="A colored shadow — shadow-color tints the themed layer.">
         <div className="box-shadow:4x shadow-color:violet-700" style={box}>
@@ -119,9 +184,9 @@ export function BoxShadowDemo() {
 export function InsetShadowDemo() {
   return (
     <DemoCanvas title="inset-shadow" intro="Inset shadows are cast inside the box edge. They carve a recessed well and can compose with the outer box-shadow layer on the same element.">
-      <DemoSection label="inset-shadow:" note="The full generated inset scale is shown here, including none for clearing the inset layer.">
+      <GuidedShadowSection property="inset-shadow" label="inset-shadow:" note="The full generated inset scale is shown here, including none for clearing the inset layer.">
         <ShadowSamples samples={insetShadowSamples} sampleStyle={wellBox} />
-      </DemoSection>
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -129,9 +194,9 @@ export function InsetShadowDemo() {
 export function TextShadowDemo() {
   return (
     <DemoCanvas title="text-shadow" intro="Text shadow applies to text glyphs, not the element's rectangle. The generated scale runs from none through 1x-5x.">
-      <DemoSection label="text-shadow:" note="Each token is shown on the same word weight so the glyph shadow strength is easy to compare.">
+      <GuidedShadowSection property="text-shadow" label="text-shadow:" note="Each token is shown on the same word weight so the glyph shadow strength is easy to compare.">
         <ShadowSamples samples={textShadowSamples} sampleStyle={textBox} />
-      </DemoSection>
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -139,9 +204,9 @@ export function TextShadowDemo() {
 export function RingWidthDemo() {
   return (
     <DemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. Bare ring is the 1px default, while ring-width: sets an explicit width.">
-      <DemoSection label="ring / ring-width:" note="The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
+      <GuidedShadowSection property="ring-width" label="ring / ring-width:" note="The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
         <ShadowSamples samples={ringWidthSamples} sampleStyle={ringBox} />
-      </DemoSection>
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -149,9 +214,9 @@ export function RingWidthDemo() {
 export function InsetRingWidthDemo() {
   return (
     <DemoCanvas title="inset-ring-width" intro="Inset ring is drawn inside the box edge. Bare inset-ring is the 1px default, while inset-ring-width: sets an explicit inner width.">
-      <DemoSection label="inset-ring / inset-ring-width:" note="The samples pair each width with inset-ring-color so the inside ring remains visible.">
+      <GuidedShadowSection property="inset-ring-width" label="inset-ring / inset-ring-width:" note="The samples pair each width with inset-ring-color so the inside ring remains visible.">
         <ShadowSamples samples={insetRingWidthSamples} sampleStyle={box} />
-      </DemoSection>
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -159,9 +224,9 @@ export function InsetRingWidthDemo() {
 export function RingOffsetDemo() {
   return (
     <DemoCanvas title="ring-offset" intro="Ring offset creates a gap between the box and the ring. The gap is filled by ring-offset-color, while the ring itself keeps its own ring-color.">
-      <DemoSection label="ring-offset:" note="Each sample keeps the same ring width and color so only the offset gap changes across the generated scale.">
+      <GuidedShadowSection property="ring-offset" label="ring-offset:" note="Each sample keeps the same ring width and color so only the offset gap changes across the generated scale.">
         <ShadowSamples samples={ringOffsetSamples} sampleStyle={{ ...ringBox, margin: 14 }} />
-      </DemoSection>
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -169,23 +234,16 @@ export function RingOffsetDemo() {
 export function RingColorDemo() {
   return (
     <DemoCanvas title="ring-color" intro="ring-color tints the ring layer — and shadow layers compose, so a drop shadow and a colored ring can render at once.">
-      <DemoSection label="ring-width:2 ring-color:violet-500" note="A violet ring.">
-        <div className="ring-width:2 ring-color:violet-500" style={ringBox}>
-          violet
-        </div>
-      </DemoSection>
-
-      <DemoSection label="ring-width:2 ring-color:sky-500" note="A sky-blue ring.">
-        <div className="ring-width:2 ring-color:sky-500" style={ringBox}>
-          sky
-        </div>
-      </DemoSection>
-
-      <DemoSection label="box-shadow:4x ring-width:2 ring-color:violet-500" note="Layers compose: a drop shadow and a ring at once.">
-        <div className="box-shadow:4x ring-width:2 ring-color:violet-500" style={{ ...ringBox, margin: 10 }}>
-          shadow + ring
-        </div>
-      </DemoSection>
+      <GuidedShadowSection property="ring-color" label="ring-color:" note="Use ring-color to tint the outside ring independently from the box fill and shadow layers.">
+        <ShadowSamples
+          samples={[
+            { className: "ring-color:violet-500", sampleClassName: "ring-width:2 ring-color:violet-500", children: "violet" },
+            { className: "ring-color:sky-500", sampleClassName: "ring-width:2 ring-color:sky-500", children: "sky" },
+            { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:violet-500", children: "shadow + ring", style: { margin: 10 } },
+          ]}
+          sampleStyle={ringBox}
+        />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -193,17 +251,14 @@ export function RingColorDemo() {
 export function ShadowColorDemo() {
   return (
     <DemoCanvas title="shadow-color" intro="shadow-color recolors the themed box-shadow layer.">
-      <DemoSection label="box-shadow:4x shadow-color:violet-700" note="A violet-tinted drop shadow.">
-        <div className="box-shadow:4x shadow-color:violet-700" style={box}>
-          violet
-        </div>
-      </DemoSection>
-
-      <DemoSection label="box-shadow:4x shadow-color:sky-600" note="A sky-tinted drop shadow.">
-        <div className="box-shadow:4x shadow-color:sky-600" style={box}>
-          sky
-        </div>
-      </DemoSection>
+      <GuidedShadowSection property="shadow-color" label="shadow-color:" note="Use shadow-color with a box-shadow scale token; the color changes the shadow layer, not the box fill.">
+        <ShadowSamples
+          samples={[
+            { className: "shadow-color:violet-700", sampleClassName: "box-shadow:4x shadow-color:violet-700", children: "violet" },
+            { className: "shadow-color:sky-600", sampleClassName: "box-shadow:4x shadow-color:sky-600", children: "sky" },
+          ]}
+        />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -211,17 +266,15 @@ export function ShadowColorDemo() {
 export function InsetShadowColorDemo() {
   return (
     <DemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer.">
-      <DemoSection label="inset-shadow:3x inset-shadow-color:violet-500" note="A violet inset shadow cast inward.">
-        <div className="inset-shadow:3x inset-shadow-color:violet-500" style={wellBox}>
-          violet
-        </div>
-      </DemoSection>
-
-      <DemoSection label="inset-shadow:3x inset-shadow-color:pink-500" note="A pink inset shadow.">
-        <div className="inset-shadow:3x inset-shadow-color:pink-500" style={wellBox}>
-          pink
-        </div>
-      </DemoSection>
+      <GuidedShadowSection property="inset-shadow-color" label="inset-shadow-color:" note="Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.">
+        <ShadowSamples
+          samples={[
+            { className: "inset-shadow-color:violet-500", sampleClassName: "inset-shadow:3x inset-shadow-color:violet-500", children: "violet" },
+            { className: "inset-shadow-color:pink-500", sampleClassName: "inset-shadow:3x inset-shadow-color:pink-500", children: "pink" },
+          ]}
+          sampleStyle={wellBox}
+        />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -229,17 +282,15 @@ export function InsetShadowColorDemo() {
 export function TextShadowColorDemo() {
   return (
     <DemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs.">
-      <DemoSection label="text-shadow:4x text-shadow-color:pink-500" note="A pink shadow behind the text glyphs.">
-        <div className="text-shadow:4x text-shadow-color:pink-500" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>
-          pink
-        </div>
-      </DemoSection>
-
-      <DemoSection label="text-shadow:4x text-shadow-color:violet-500" note="A violet glow behind the glyphs.">
-        <div className="text-shadow:4x text-shadow-color:violet-500" style={{ fontSize: 32, fontWeight: 800, color: "#18181b" }}>
-          violet
-        </div>
-      </DemoSection>
+      <GuidedShadowSection property="text-shadow-color" label="text-shadow-color:" note="Use text-shadow-color with a text-shadow scale token; the color follows the glyph shadow, not the text fill.">
+        <ShadowSamples
+          samples={[
+            { className: "text-shadow-color:pink-500", sampleClassName: "text-shadow:4x text-shadow-color:pink-500", children: "pink" },
+            { className: "text-shadow-color:violet-500", sampleClassName: "text-shadow:4x text-shadow-color:violet-500", children: "violet" },
+          ]}
+          sampleStyle={textBox}
+        />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -247,17 +298,14 @@ export function TextShadowColorDemo() {
 export function InsetRingColorDemo() {
   return (
     <DemoCanvas title="inset-ring-color" intro="inset-ring-color tints the inset-ring layer drawn inside the edge.">
-      <DemoSection label="inset-ring-width:3 inset-ring-color:violet-500" note="A violet ring drawn inside the box edge.">
-        <div className="inset-ring-width:3 inset-ring-color:violet-500" style={box}>
-          violet
-        </div>
-      </DemoSection>
-
-      <DemoSection label="inset-ring-width:3 inset-ring-color:jade-500" note="A jade inset ring.">
-        <div className="inset-ring-width:3 inset-ring-color:jade-500" style={box}>
-          jade
-        </div>
-      </DemoSection>
+      <GuidedShadowSection property="inset-ring-color" label="inset-ring-color:" note="Use inset-ring-color to tint the inside ring independently from outside rings and shadows.">
+        <ShadowSamples
+          samples={[
+            { className: "inset-ring-color:violet-500", sampleClassName: "inset-ring-width:3 inset-ring-color:violet-500", children: "violet" },
+            { className: "inset-ring-color:jade-500", sampleClassName: "inset-ring-width:3 inset-ring-color:jade-500", children: "jade" },
+          ]}
+        />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }
@@ -265,17 +313,15 @@ export function InsetRingColorDemo() {
 export function RingOffsetColorDemo() {
   return (
     <DemoCanvas title="ring-offset-color" intro="ring-offset-color fills the offset gap between the box and its ring.">
-      <DemoSection label="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400" note="An amber gap between box and ring.">
-        <div className="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400" style={{ ...ringBox, margin: 10 }}>
-          amber gap
-        </div>
-      </DemoSection>
-
-      <DemoSection label="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300" note="A sky-filled offset gap.">
-        <div className="ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300" style={{ ...ringBox, margin: 10 }}>
-          sky gap
-        </div>
-      </DemoSection>
+      <GuidedShadowSection property="ring-offset-color" label="ring-offset-color:" note="Use ring-offset-color with ring-offset; it fills only the gap between the box and the outside ring.">
+        <ShadowSamples
+          samples={[
+            { className: "ring-offset-color:amber-400", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:amber-400", children: "amber gap" },
+            { className: "ring-offset-color:sky-300", sampleClassName: "ring-width:2 ring-color:jade-500 ring-offset:3 ring-offset-color:sky-300", children: "sky gap" },
+          ]}
+          sampleStyle={{ ...ringBox, margin: 10 }}
+        />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }

@@ -30,6 +30,7 @@ const colorValues = [...palette, "transparent", "current", "black", "white"];
 const spacingValues = Object.keys(spacing).filter((k) => k !== "DEFAULT");
 const paddingPrefixes = ["p", "px", "py", "pt", "pr", "pb", "pl", "pis", "pie", "pbs", "pbe"];
 const marginPrefixes = paddingPrefixes.map((p) => `m${p.slice(1)}`);
+const gapReferenceValues = [...c.gapValues, "normal"] as const;
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
@@ -119,7 +120,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "flex-grow", prefixes: ["flex-grow"], values: c.flexGrowValues },
     { property: "flex-shrink", prefixes: ["flex-shrink"], values: c.flexShrinkValues },
     { property: "order", prefixes: ["order"], values: c.orderValues },
-    { property: "gap", prefixes: ["gap", "gap-x", "gap-y"], values: c.gapValues },
+    { property: "gap", prefixes: ["gap", "gap-x", "gap-y"], values: gapReferenceValues },
   ],
 
   grid: [

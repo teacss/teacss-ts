@@ -1,8 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
@@ -75,7 +76,7 @@ function gridGuidance(property: string, value: string) {
 }
 
 function GridGuidance({ property, note }: { property: string; note: string }) {
-  return <RuleGuidanceSection label={`${property}:`} note={note} rows={rowsForGeneratedGuidance(gridTable, property, (value) => gridGuidance(property, value))} guidanceHeader="Description" anchorPrefix={`grid-${property}`} />;
+  return <GeneratedRuleGuidanceSection table={gridTable} property={property} label={`${property}:`} note={note} guidance={(value) => gridGuidance(property, value)} anchorPrefix={`grid-${property}`} />;
 }
 
 // CSS Grid demos: each property starts with its generated token guidance, then

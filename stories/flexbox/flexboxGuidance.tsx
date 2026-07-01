@@ -1,15 +1,16 @@
 import type { ReactNode } from "react";
-import { type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
 const flexboxTable = tables.flexbox as GeneratedVocabTable;
 
 function flexDirectionGuidance(value: string, className: string) {
   const prefix = className.startsWith("flex-") && !className.startsWith("flex-direction:") ? "Bare shorthand: " : "";
-  if (value === "row") return `${prefix}lays items along the inline axis in normal order.`;
-  if (value === "row-reverse") return `${prefix}lays items along the inline axis in reverse visual order.`;
-  if (value === "column") return `${prefix}stacks items along the block axis in normal order.`;
+  const direction = value.startsWith("flex-") ? value.slice("flex-".length) : value;
+  if (direction === "row") return `${prefix}lays items along the inline axis in normal order.`;
+  if (direction === "row-reverse") return `${prefix}lays items along the inline axis in reverse visual order.`;
+  if (direction === "column") return `${prefix}stacks items along the block axis in normal order.`;
   return `${prefix}stacks items along the block axis in reverse visual order.`;
 }
 
@@ -35,6 +36,7 @@ function flexBasisGuidance(value: string) {
 function gapGuidance(value: string, className: string) {
   const axis = className.startsWith("gap-x:") ? "column gap" : className.startsWith("gap-y:") ? "row gap" : "row and column gaps";
   if (value === "0") return `Removes the ${axis}.`;
+  if (value === "normal") return `Uses the CSS normal value for the ${axis}; in flex and grid layouts this usually behaves like no extra gap.`;
   return `Sets the ${axis} to spacing scale ${value}.`;
 }
 
@@ -59,5 +61,5 @@ function flexboxGuidance(property: string, value: string, className: string) {
 }
 
 export function FlexboxGuidance({ property, note }: { property: string; note: ReactNode }) {
-  return <RuleGuidanceSection label={`${property}:`} note={note} rows={rowsForGeneratedGuidance(flexboxTable, property, (value, className) => flexboxGuidance(property, value, className))} guidanceHeader="Description" anchorPrefix={`flexbox-${property}`} />;
+  return <GeneratedRuleGuidanceSection table={flexboxTable} property={property} note={note} guidance={(value, className) => flexboxGuidance(property, value, className)} anchorPrefix={`flexbox-${property}`} />;
 }

@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
@@ -37,13 +37,7 @@ function alignmentGuidance(property: string, value: string) {
 
 function AlignmentGuidance({ property, note }: { property: string; note: string }) {
   return (
-    <RuleGuidanceSection
-      label={`${property}:`}
-      note={`${note} The list also includes CSS-wide cascade keywords so every emitted TeaCSS token has an explanation.`}
-      rows={rowsForGeneratedGuidance(alignmentsTable, property, (value) => alignmentGuidance(property, value))}
-      guidanceHeader="Description"
-      anchorPrefix={`alignments-${property}`}
-    />
+    <GeneratedRuleGuidanceSection table={alignmentsTable} property={property} label={`${property}:`} note={`${note} The list also includes CSS-wide cascade keywords so every emitted TeaCSS token has an explanation.`} guidance={(value) => alignmentGuidance(property, value)} anchorPrefix={`alignments-${property}`} />
   );
 }
 

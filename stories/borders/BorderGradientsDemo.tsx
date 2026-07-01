@@ -1,14 +1,26 @@
+import type { ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { GuidedBorderSection } from "./BordersDemo";
 
 // A gradient border needs a width — `border-width:4` here. The interior stays
 // transparent; the gradient paints the 4px border. (border-image ignores
 // border-radius, so these stay square.) Stops are `border-from:` / `-via:` / `-to:`.
 const box = { width: 200, height: 56, display: "grid", placeItems: "center", fontFamily: "ui-monospace, monospace", fontSize: 12, color: "color-mix(in oklab, currentColor 60%, transparent)" } as const;
 
+function GradientBorderCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {
+  return (
+    <DemoCanvas title={property} intro={intro}>
+      <GuidedBorderSection property={property} label={`${property}:`} note="Each generated gradient-border token is listed here with a plain-English effect; hover a token to inspect the emitted border-image CSS.">
+        {children}
+      </GuidedBorderSection>
+    </DemoCanvas>
+  );
+}
+
 export function BorderLinearDemo() {
   return (
-    <DemoCanvas
-      title="border-linear"
+    <GradientBorderCanvas
+      property="border-linear"
       intro="A linear-gradient border. The direction is a side/corner keyword (`border-linear-to:`) or a numeric angle (`border-linear:<deg>`); pair with a width (`border-width:` / `border`) and `border-from:`/`border-to:` stops. These use CSS `border-image`, so the border stays square even if the element has a radius."
     >
       <DemoSection label="border-width:4  border-linear  from:violet-500 → to:pink-500" note="Bare `border-linear` runs top → bottom.">
@@ -41,13 +53,13 @@ export function BorderLinearDemo() {
           oklch
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientBorderCanvas>
   );
 }
 
 export function BorderRadialDemo() {
   return (
-    <DemoCanvas title="border-radial" intro="A radial-gradient border. `border-radial:` sets shape/size; `border-radial-at:` anchors the center.">
+    <GradientBorderCanvas property="border-radial" intro="A radial-gradient border. `border-radial:` sets shape/size; `border-radial-at:` anchors the center.">
       <DemoSection label="border-radial  from:violet-500 → to:indigo-800" note="Bare radial radiates outward from the center.">
         <div className="border-width:4 border-radial border-from:violet-500 border-to:indigo-800" style={box}>
           radial
@@ -73,13 +85,13 @@ export function BorderRadialDemo() {
           bottom-right
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientBorderCanvas>
   );
 }
 
 export function BorderConicDemo() {
   return (
-    <DemoCanvas title="border-conic" intro="A conic-gradient border. `border-conic:<deg>` rotates the start; `border-conic-at:` moves the center.">
+    <GradientBorderCanvas property="border-conic" intro="A conic-gradient border. `border-conic:<deg>` rotates the start; `border-conic-at:` moves the center.">
       <DemoSection label="border-conic  from → via → to" note="Bare conic sweeps clockwise from the top.">
         <div className="border-width:4 border-conic border-from:violet-500 border-via:cyan-500 border-to:pink-500" style={box}>
           conic
@@ -95,13 +107,13 @@ export function BorderConicDemo() {
           at top-left
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientBorderCanvas>
   );
 }
 
 export function BorderFromDemo() {
   return (
-    <DemoCanvas title="border-from" intro="The start color stop of a gradient border. `border-from:<color>` (with optional `/NN` opacity); `border-from-position:` moves where it sits.">
+    <GradientBorderCanvas property="border-from" intro="The start color stop of a gradient border. `border-from:<color>` (with optional `/NN` opacity); `border-from-position:` moves where it sits.">
       <DemoSection label="border-from:violet-500  →  border-to:pink-500" note="The from color anchors the start of the blend.">
         <div className="border-width:4 border-linear-to:right border-from:violet-500 border-to:pink-500" style={box}>
           from violet
@@ -132,13 +144,13 @@ export function BorderFromDemo() {
           from @ 10px
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientBorderCanvas>
   );
 }
 
 export function BorderViaDemo() {
   return (
-    <DemoCanvas title="border-via" intro="The optional middle color stop — adding `border-via:` makes a three-color gradient border. `border-via-position:` slides it along.">
+    <GradientBorderCanvas property="border-via" intro="The optional middle color stop — adding `border-via:` makes a three-color gradient border. `border-via-position:` slides it along.">
       <DemoSection label="border-from:violet-500  border-via:cyan-500  border-to:pink-500" note="The via color sits in the middle.">
         <div className="border-width:4 border-linear-to:right border-from:violet-500 border-via:cyan-500 border-to:pink-500" style={box}>
           from → via → to
@@ -169,13 +181,13 @@ export function BorderViaDemo() {
           via var position
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientBorderCanvas>
   );
 }
 
 export function BorderToDemo() {
   return (
-    <DemoCanvas title="border-to" intro="The end color stop of a gradient border. `border-to:<color>`; `border-to-position:` moves where it sits.">
+    <GradientBorderCanvas property="border-to" intro="The end color stop of a gradient border. `border-to:<color>`; `border-to-position:` moves where it sits.">
       <DemoSection label="border-from:violet-500  →  border-to:pink-500" note="The to color anchors the end of the blend.">
         <div className="border-width:4 border-linear-to:right border-from:violet-500 border-to:pink-500" style={box}>
           to pink
@@ -206,6 +218,6 @@ export function BorderToDemo() {
           to @ calc()
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientBorderCanvas>
   );
 }

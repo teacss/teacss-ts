@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
 const maskingTable = tables.masking as GeneratedVocabTable;
@@ -181,5 +181,5 @@ function maskGuidance(property: string, value: string, className: string) {
 }
 
 export function MaskGuidance({ property, note }: { property: string; note: ReactNode }) {
-  return <RuleGuidanceSection label={`${property}:`} note={note} rows={rowsForGeneratedGuidance(maskingTable, property, (value, className) => maskGuidance(property, value, className))} guidanceHeader="Description" anchorPrefix={`masking-${property}`} />;
+  return <GeneratedRuleGuidanceSection table={maskingTable} property={property} label={`${property}:`} note={note} guidance={(value, className) => maskGuidance(property, value, className)} anchorPrefix={`masking-${property}`} />;
 }

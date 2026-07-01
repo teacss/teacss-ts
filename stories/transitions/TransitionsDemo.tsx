@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-
-type TransitionRow = GeneratedGuidanceRow;
 
 const transitionTable = tables.transitions as GeneratedVocabTable;
 
@@ -18,10 +17,6 @@ const box: CSSProperties = {
 };
 
 const demoRow: CSSProperties = { ...rulePreviewRow, gap: 12 };
-
-function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): TransitionRow[] {
-  return rowsForGeneratedGuidance(transitionTable, property, guidance);
-}
 
 function transitionGuidance() {
   return "Use for common interactive UI where color, opacity, shadow, and transform state change should animate instead of snapping.";
@@ -68,20 +63,19 @@ function transitionDelayGuidance(value: string) {
   return `${value}ms should be used sparingly for staged or choreographed UI motion.`;
 }
 
-function GuidedTransitionDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly TransitionRow[]; children: ReactNode }) {
+function GuidedTransitionDemo({ title, intro, property, label, note, guidance, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`transition-${title}`}>
+      <GeneratedRuleGuidanceSection table={transitionTable} property={property} label={label} note={note} guidance={guidance} anchorPrefix={`transition-${title}`}>
         {children}
-      </RuleGuidanceSection>
+      </GeneratedRuleGuidanceSection>
     </DemoCanvas>
   );
 }
 
 export function TransitionDemo() {
-  const rows = rowsFor("transition", transitionGuidance);
   return (
-    <GuidedTransitionDemo title="transition" intro="The transition shorthand animates a state change with TeaCSS's common UI defaults." label="transition" note="Put transition on the element whose hover, focus, active, or data-state styles will change." rows={rows}>
+    <GuidedTransitionDemo title="transition" intro="The transition shorthand animates a state change with TeaCSS's common UI defaults." property="transition" label="transition" note="Put transition on the element whose hover, focus, active, or data-state styles will change." guidance={transitionGuidance}>
       <div style={demoRow}>
         <div className="transition transition-duration:300 scale:110@hover text-color:white bg-color:violet-700" style={box}>
           hover scale
@@ -95,9 +89,15 @@ export function TransitionDemo() {
 }
 
 export function TransitionPropertyDemo() {
-  const rows = rowsFor("transition-property", transitionPropertyGuidance);
   return (
-    <GuidedTransitionDemo title="transition-property" intro="transition-property chooses which changed CSS properties are allowed to animate." label="transition-property:" note="The animated state change must touch one of the named properties; everything else still snaps." rows={rows}>
+    <GuidedTransitionDemo
+      title="transition-property"
+      intro="transition-property chooses which changed CSS properties are allowed to animate."
+      property="transition-property"
+      label="transition-property:"
+      note="The animated state change must touch one of the named properties; everything else still snaps."
+      guidance={transitionPropertyGuidance}
+    >
       <div style={demoRow}>
         <div className="transition-property:none transition-duration:400 rotate:12@hover text-color:white bg-color:violet-700" style={box}>
           snaps
@@ -120,14 +120,14 @@ export function TransitionPropertyDemo() {
 }
 
 export function TransitionBehaviorDemo() {
-  const rows = rowsFor("transition-behavior", transitionBehaviorGuidance);
   return (
     <GuidedTransitionDemo
       title="transition-behavior"
       intro="transition-behavior controls whether discrete properties can participate in a transition timeline."
+      property="transition-behavior"
       label="transition-behavior:"
       note="Discrete properties do not interpolate frame by frame; allow-discrete mainly controls when they flip during a timed state change."
-      rows={rows}
+      guidance={transitionBehaviorGuidance}
     >
       <div style={demoRow}>
         <div className="transition transition-duration:500 transition-behavior:normal display:none@hover text-color:white bg-color:violet-700" style={box}>
@@ -142,9 +142,15 @@ export function TransitionBehaviorDemo() {
 }
 
 export function TransitionTimingFunctionDemo() {
-  const rows = rowsFor("transition-timing-function", transitionTimingGuidance);
   return (
-    <GuidedTransitionDemo title="transition-timing-function" intro="The timing function sets the easing curve: how motion is paced between start and end." label="transition-timing:" note="Every sample moves the same distance and duration; only the easing curve changes." rows={rows}>
+    <GuidedTransitionDemo
+      title="transition-timing-function"
+      intro="The timing function sets the easing curve: how motion is paced between start and end."
+      property="transition-timing-function"
+      label="transition-timing:"
+      note="Every sample moves the same distance and duration; only the easing curve changes."
+      guidance={transitionTimingGuidance}
+    >
       <div style={demoRow}>
         <div className="transition transition-duration:700 transition-timing:linear translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
           linear
@@ -173,9 +179,15 @@ export function TransitionTimingFunctionDemo() {
 }
 
 export function TransitionDurationDemo() {
-  const rows = rowsFor("transition-duration", transitionDurationGuidance);
   return (
-    <GuidedTransitionDemo title="transition-duration" intro="transition-duration sets how long a changed property takes to reach its new state." label="transition-duration:" note="Short durations feel responsive; long durations should communicate a meaningful movement or staged reveal." rows={rows}>
+    <GuidedTransitionDemo
+      title="transition-duration"
+      intro="transition-duration sets how long a changed property takes to reach its new state."
+      property="transition-duration"
+      label="transition-duration:"
+      note="Short durations feel responsive; long durations should communicate a meaningful movement or staged reveal."
+      guidance={transitionDurationGuidance}
+    >
       <div style={demoRow}>
         <div className="transition transition-duration:75 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
           75ms
@@ -198,9 +210,8 @@ export function TransitionDurationDemo() {
 }
 
 export function TransitionDelayDemo() {
-  const rows = rowsFor("transition-delay", transitionDelayGuidance);
   return (
-    <GuidedTransitionDemo title="transition-delay" intro="transition-delay waits before a transition starts." label="transition-delay:" note="Delay can create staggered motion, but too much delay makes controls feel unresponsive." rows={rows}>
+    <GuidedTransitionDemo title="transition-delay" intro="transition-delay waits before a transition starts." property="transition-delay" label="transition-delay:" note="Delay can create staggered motion, but too much delay makes controls feel unresponsive." guidance={transitionDelayGuidance}>
       <div style={demoRow}>
         <div className="transition transition-delay:75 transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
           delay 75

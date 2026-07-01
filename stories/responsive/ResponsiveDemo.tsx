@@ -111,7 +111,7 @@ export function ResponsiveDemo(): ReactNode {
       </Section>
 
       <Section title="A responsive component" intro="Stacked on small screens, side-by-side from @md — the classic card. Flip flex-direction at the breakpoint.">
-        <Example code="flex flex-column flex-row@md" note="Resize across @md (768px) to see the layout switch.">
+        <Example code="flex flex-column flex-row@md" note="Resize across @md (1024px) to see the layout switch.">
           <div className="flex flex-column flex-row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
             <div className="square:24 square:full@md" style={{ background: accent, flexShrink: 0, minHeight: 96, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
               media
@@ -133,7 +133,7 @@ export function ResponsiveDemo(): ReactNode {
         </Example>
       </Section>
 
-      <Section title="Arbitrary breakpoints" intro="One-off widths without touching the theme: @min-[…] / @max-[…].">
+      <Section title="Arbitrary breakpoints" intro="One-off widths without changing the preset theme: @min-[…] / @max-[…].">
         <Example code="bg-color:slate-200 bg-color:sky-500@min-[600px]" note="Swaps colour at exactly 600px.">
           <div className="bg-color:slate-200 bg-color:sky-500@min-[600px]" style={{ padding: "10px 12px", fontFamily: mono, fontSize: 12 }}>
             slate-200 below 600px · sky-500 at ≥ 600px
@@ -141,15 +141,15 @@ export function ResponsiveDemo(): ReactNode {
         </Example>
       </Section>
 
-      <Section title="Customizing breakpoints" intro="Breakpoints come from theme.breakpoint — override or extend in your config and every @name (incl. your own) follows it live.">
+      <Section title="Where breakpoint names come from" intro="The named viewport breakpoints on this page come from the standard preset. Application configuration stays in the CSS entry; do not add teacss.config.* just to change these names.">
         <pre style={{ margin: 0, fontFamily: mono, fontSize: 12.5, background: chipBg, padding: 14, overflowX: "auto", lineHeight: 1.6 }}>
-          {`defineConfig({
-  theme: {
-    // the default scale — override values or add your own names
-    breakpoint: { xs: '520px', sm: '768px', md: '1024px', lg: '1280px', xl: '1640px' },
-  },
-})
-// then: bg-color:red-500@xs   class:w-full@tablet  …`}
+          {`/* index.css */
+@preset "@teacss/preset-standard";
+@source "./src/**/*.{ts,tsx}";
+@teacss;
+
+/* Use the preset names: @xs @sm @md @lg @xl.
+   Use @min-[600px] / @max-[600px] for one-off widths. */`}
         </pre>
       </Section>
 

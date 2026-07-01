@@ -1,0 +1,79 @@
+import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { BorderConicDemo, BorderFromDemo, BorderLinearDemo, BorderRadialDemo, BorderToDemo, BorderViaDemo } from "./BorderGradientsDemo";
+import {
+  BorderColorDemo,
+  BorderImageDemo,
+  BorderImageOutsetDemo,
+  BorderImageSliceDemo,
+  BorderImageSourceDemo,
+  BorderImageWidthDemo,
+  BorderRadiusDemo,
+  BorderRepeatDemo,
+  BorderStyleDemo,
+  BorderWidthDemo,
+  DivideColorDemo,
+  DivideStyleDemo,
+  DivideWidthDemo,
+  OutlineColorDemo,
+  OutlineOffsetDemo,
+  OutlineStyleDemo,
+  OutlineWidthDemo,
+} from "./BordersDemo";
+
+const bordersTable = tables.borders as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => bordersTable[property]?.map((row) => row.class) ?? [];
+
+const guidedDemos: [string, ComponentType][] = [
+  ["border-width", BorderWidthDemo],
+  ["border-color", BorderColorDemo],
+  ["border-style", BorderStyleDemo],
+  ["border-radius", BorderRadiusDemo],
+  ["outline-width", OutlineWidthDemo],
+  ["outline-style", OutlineStyleDemo],
+  ["outline-color", OutlineColorDemo],
+  ["outline-offset", OutlineOffsetDemo],
+  ["divide-width", DivideWidthDemo],
+  ["divide-style", DivideStyleDemo],
+  ["divide-color", DivideColorDemo],
+  ["border-image-source", BorderImageSourceDemo],
+  ["border-image-slice", BorderImageSliceDemo],
+  ["border-image-width", BorderImageWidthDemo],
+  ["border-image-outset", BorderImageOutsetDemo],
+  ["border-image", BorderImageDemo],
+  ["border-repeat", BorderRepeatDemo],
+  ["border-linear", BorderLinearDemo],
+  ["border-radial", BorderRadialDemo],
+  ["border-conic", BorderConicDemo],
+  ["border-from", BorderFromDemo],
+  ["border-via", BorderViaDemo],
+  ["border-to", BorderToDemo],
+];
+
+test.each(guidedDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  for (const token of generatedTokens(property)) expect(html).toContain(`data-token="${token}"`);
+  expect(html).toContain('aria-label="Description"');
+});
+
+test("border style demos explain common line styles in beginner terms", () => {
+  const borderStyleHtml = renderToStaticMarkup(<BorderStyleDemo />);
+  const outlineStyleHtml = renderToStaticMarkup(<OutlineStyleDemo />);
+
+  expect(borderStyleHtml).toContain("Draws one continuous border line.");
+  expect(borderStyleHtml).toContain("Removes the border line; the used border width behaves as 0.");
+  expect(outlineStyleHtml).toContain("Lets the browser choose the outline style, commonly used for focus rings.");
+  expect(outlineStyleHtml).toContain("Draws two parallel outline lines.");
+});
+
+test("border repeat explains every border-image tiling mode", () => {
+  const html = renderToStaticMarkup(<BorderRepeatDemo />);
+
+  expect(html).toContain("Stretches each border-image slice until it fills the edge.");
+  expect(html).toContain("Tiles the border-image slices along the edge and clips partial tiles.");
+  expect(html).toContain("Distributes leftover space between whole border-image tiles.");
+});

@@ -7,7 +7,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import { resolveW3cCssPropertyForTitle, w3cCssPropertyLinks, w3cCssPropertyReferenceForTitle } from "./w3cCss";
 
-const intentionallyUnlinkedStoryProperties = new Set(["-webkit-text-stroke", "-webkit-text-stroke-color", "-webkit-text-stroke-width", "backdrop-filter", "font-smooth"]);
+const intentionallyUnlinkedStoryProperties = new Set(["user-drag"]);
 
 type StoryLike = {
   args?: Record<string, unknown>;
@@ -51,6 +51,14 @@ describe("w3cCssPropertyReferenceForTitle", () => {
   });
 
   test("links W3C-backed properties missing from the CSS property index", () => {
+    expect(w3cCssPropertyReferenceForTitle("backdrop-filter")).toEqual({
+      property: "backdrop-filter",
+      url: "https://drafts.csswg.org/filter-effects-2/#propdef-backdrop-filter",
+    });
+    expect(w3cCssPropertyReferenceForTitle("font-smoothing")).toEqual({
+      property: "font-smooth",
+      url: "https://www.w3.org/TR/2001/WD-css3-fonts-20010731/#propdef-font-smooth",
+    });
     expect(w3cCssPropertyReferenceForTitle("paint-order")).toEqual({
       property: "paint-order",
       url: "https://www.w3.org/TR/SVG2/painting.html#PaintOrder",
@@ -65,14 +73,28 @@ describe("w3cCssPropertyReferenceForTitle", () => {
     });
   });
 
-  test("does not invent a reference for titles missing from the W3C CSS property data", () => {
+  test("maps TeaCSS text stroke titles to W3C Fill and Stroke references", () => {
+    expect(w3cCssPropertyReferenceForTitle("text-stroke-width")).toEqual({
+      property: "stroke-width",
+      url: "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-width",
+    });
+    expect(w3cCssPropertyReferenceForTitle("text-stroke-color")).toEqual({
+      property: "stroke-color",
+      url: "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-color",
+    });
+    expect(w3cCssPropertyReferenceForTitle("text-stroke")).toEqual({
+      property: "stroke",
+      url: "https://www.w3.org/TR/fill-stroke-3/#propdef-stroke",
+    });
+  });
+
+  test("does not invent a reference for titles missing from CSS specs", () => {
     expect(w3cCssPropertyReferenceForTitle("user-drag")).toEqual(null);
-    expect(w3cCssPropertyReferenceForTitle("font-smoothing")).toEqual(null);
     expect(w3cCssPropertyReferenceForTitle("not-a-css-property")).toEqual(null);
     expect(w3cCssPropertyReferenceForTitle({ type: "span" })).toEqual(null);
   });
 
-  test("covers every Storybook property that has a W3C-backed CSS property", () => {
+  test("covers every generated Storybook property that has a W3C-backed CSS property", () => {
     const resolvedProperties = new Set(
       Object.values(tables)
         .flatMap((group) => Object.keys(group))
@@ -80,6 +102,19 @@ describe("w3cCssPropertyReferenceForTitle", () => {
         .filter((property): property is string => Boolean(property)),
     );
     const missing = [...resolvedProperties].filter((property) => !w3cCssPropertyLinks[property] && !intentionallyUnlinkedStoryProperties.has(property));
+
+    expect(missing).toEqual([]);
+  });
+
+  test("links every generated Storybook property page except intentionally non-standard utilities", () => {
+    const missing: string[] = [];
+
+    for (const [category, group] of Object.entries(tables)) {
+      for (const title of Object.keys(group)) {
+        if (intentionallyUnlinkedStoryProperties.has(title)) continue;
+        if (!w3cCssPropertyReferenceForTitle(title)) missing.push(`${category}/${title}`);
+      }
+    }
 
     expect(missing).toEqual([]);
   });

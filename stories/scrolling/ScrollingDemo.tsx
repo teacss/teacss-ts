@@ -1,69 +1,127 @@
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import type { ReactNode } from "react";
+import { DemoCanvas } from "../_shared/DemoCanvas";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import tables from "../_vocab/tables.generated.json";
 
 const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
 const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
+const scrollingTable = tables.scrolling as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 
-const scrollbarWidthRows = [
-  { className: "scrollbar-width:auto", guidance: "Keep the browser's default scrollbar thickness.", css: "scrollbar-width:auto;" },
-  { className: "scrollbar-width:thin", guidance: "Request a thinner scrollbar while keeping scrolling visible.", css: "scrollbar-width:thin;" },
-  { className: "scrollbar-width:none", guidance: "Hide the scrollbar track and thumb, but keep the area scrollable.", css: "scrollbar-width:none;" },
-] satisfies readonly RuleGuidanceRow[];
+function paletteColorGuidance(property: string, value: string) {
+  if (value === "transparent") return `Leaves the ${property} side transparent.`;
+  if (value === "current") return `Uses currentColor for ${property}, so it follows the element text color.`;
+  if (value === "black" || value === "white") return `Uses literal ${value} for ${property}.`;
+  return `Uses the ${value} palette color for ${property}.`;
+}
 
-const snapTypeRows = [
-  { className: "snap-type:none", guidance: "Turn snapping off when normal free scrolling is more predictable.", css: "scroll-snap-type:none;" },
-  { className: "snap-type:x", guidance: "Snap only along the physical horizontal axis.", css: "scroll-snap-type:x;" },
-  { className: "snap-type:y", guidance: "Snap only along the physical vertical axis.", css: "scroll-snap-type:y;" },
-  { className: "snap-type:both", guidance: "Allow snapping on both physical axes.", css: "scroll-snap-type:both;" },
-  { className: "snap-type:block", guidance: "Snap along the block axis, following the writing mode.", css: "scroll-snap-type:block;" },
-  { className: "snap-type:inline", guidance: "Snap along the inline axis, following the writing mode.", css: "scroll-snap-type:inline;" },
-  { className: "snap-type:x-mandatory", guidance: "Horizontal snapping must finish on a snap point.", css: "scroll-snap-type:x mandatory;" },
-  { className: "snap-type:y-mandatory", guidance: "Vertical snapping must finish on a snap point.", css: "scroll-snap-type:y mandatory;" },
-  { className: "snap-type:x-proximity", guidance: "Horizontal snapping happens only when the scroll lands near a snap point.", css: "scroll-snap-type:x proximity;" },
-  { className: "snap-type:both-proximity", guidance: "Two-axis snapping stays softer by using proximity strictness.", css: "scroll-snap-type:both proximity;" },
-] satisfies readonly RuleGuidanceRow[];
+function snapTypeGuidance(value: string) {
+  const cascade = cascadeGuidance("scroll-snap-type", value);
+  if (cascade) return cascade;
+  if (value === "none") return "Turn snapping off when normal free scrolling is more predictable.";
+  const [axis, strictness] = value.split("-");
+  const axisGuidance = axis === "x" ? "the physical horizontal axis" : axis === "y" ? "the physical vertical axis" : axis === "both" ? "both physical axes" : axis === "block" ? "the logical block axis" : "the logical inline axis";
+  if (strictness === "mandatory") return `Snap along ${axisGuidance}; scrolling must finish on a snap point.`;
+  if (strictness === "proximity") return `Snap along ${axisGuidance} only when the scroll lands near a snap point.`;
+  return `Snap along ${axisGuidance}.`;
+}
 
-const overscrollBehaviorRows = [
-  { className: "overscroll-behavior:auto", guidance: "Let scroll gestures chain to a parent scroller when this one reaches an edge.", css: "overscroll-behavior:auto;" },
-  { className: "overscroll-behavior:contain", guidance: "Keep the gesture inside this scroller, but preserve local bounce affordances.", css: "overscroll-behavior:contain;" },
-  { className: "overscroll-behavior:none", guidance: "Block scroll chaining and browser edge effects.", css: "overscroll-behavior:none;" },
-  { className: "overscroll-behavior-x:contain", guidance: "Only lock horizontal scroll chaining.", css: "overscroll-behavior-x:contain;" },
-  { className: "overscroll-behavior-y:none", guidance: "Only lock vertical scroll chaining and edge effects.", css: "overscroll-behavior-y:none;" },
-] satisfies readonly RuleGuidanceRow[];
+function scrollSpacingGuidance(kind: "margin" | "padding", className: string, value: string) {
+  const propertyLabel = kind === "margin" ? "scroll margin" : "scroll padding";
+  const target = kind === "margin" ? "target snap area" : "snap viewport";
+  const prefix = className.slice(0, className.indexOf(":"));
+  const directions: Record<string, string> = {
+    [`scroll-${kind[0]}`]: `all sides of the ${target}`,
+    [`scroll-${kind[0]}x`]: `the inline axis of the ${target}`,
+    [`scroll-${kind[0]}y`]: `the block axis of the ${target}`,
+    [`scroll-${kind[0]}t`]: `the physical top edge of the ${target}`,
+    [`scroll-${kind[0]}r`]: `the physical right edge of the ${target}`,
+    [`scroll-${kind[0]}b`]: `the physical bottom edge of the ${target}`,
+    [`scroll-${kind[0]}l`]: `the physical left edge of the ${target}`,
+    [`scroll-${kind[0]}is`]: `the logical inline-start edge of the ${target}`,
+    [`scroll-${kind[0]}ie`]: `the logical inline-end edge of the ${target}`,
+    [`scroll-${kind[0]}bs`]: `the logical block-start edge of the ${target}`,
+    [`scroll-${kind[0]}be`]: `the logical block-end edge of the ${target}`,
+  };
+  return `Sets ${propertyLabel} on ${directions[prefix] ?? target} to spacing scale ${value}.`;
+}
 
-const scrollbarGutterRows = [
-  { className: "scrollbar-gutter:auto", guidance: "Use the browser default: no extra gutter is reserved until needed.", css: "scrollbar-gutter:auto;" },
-  { className: "scrollbar-gutter:stable", guidance: "Reserve gutter space so text does not shift when scrolling appears.", css: "scrollbar-gutter:stable;" },
-  { className: "scrollbar-gutter:both-edges", guidance: "Reserve stable gutters on both inline edges for centered layouts.", css: "scrollbar-gutter:stable both-edges;" },
-] satisfies readonly RuleGuidanceRow[];
+function timelineGuidance(property: string, value: string) {
+  if (value === "none") return `Removes the named ${property.replace("-", " ")}.`;
+  if (value === "--reveal") return "Uses --reveal as a readable example timeline name for scroll-driven reveal effects.";
+  if (value === "--page") return "Uses --page as a readable example timeline name for page-level scroll progress.";
+  if (value === "auto") return "Lets the browser use the default inset behavior for the view timeline.";
+  if (value === "0") return "Starts and ends the view timeline range at the scrollport edges.";
+  if (value === "[10%]") return "Insets the view timeline range by 10% on both start and end.";
+  if (value === "[auto_20%]") return "Keeps the start automatic and moves the end inset inward by 20%.";
+  return `Uses ${value} for ${property}.`;
+}
 
-const scrollPaddingRows = [
-  { className: "scroll-p:1x", guidance: "Use a tiny snap viewport inset.", css: "scroll-padding:var(--spacing-1x);" },
-  { className: "scroll-p:4x", guidance: "Use a comfortable all-sides snap viewport inset.", css: "scroll-padding:var(--spacing-4x);" },
-  { className: "scroll-p:8x", guidance: "Use a generous inset when snapped cards need strong breathing room.", css: "scroll-padding:var(--spacing-8x);" },
-  { className: "scroll-px:4x", guidance: "Inset the inline axis on both start and end edges.", css: "scroll-padding-inline:var(--spacing-4x);" },
-  { className: "scroll-py:4x", guidance: "Inset the block axis on both start and end edges.", css: "scroll-padding-block:var(--spacing-4x);" },
-  { className: "scroll-pt:4x", guidance: "Offset snapping from the physical top edge.", css: "scroll-padding-top:var(--spacing-4x);" },
-  { className: "scroll-pl:4x", guidance: "Offset snapping from the physical left edge.", css: "scroll-padding-left:var(--spacing-4x);" },
-] satisfies readonly RuleGuidanceRow[];
+function scrollingGuidance(property: string, value: string, className: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
 
-const scrollMarginRows = [
-  { className: "scroll-m:1x", guidance: "Use a tiny snap-area offset around each target.", css: "scroll-margin:var(--spacing-1x);" },
-  { className: "scroll-m:4x", guidance: "Use a comfortable all-sides snap-area offset.", css: "scroll-margin:var(--spacing-4x);" },
-  { className: "scroll-m:8x", guidance: "Use a larger target offset when fixed UI would otherwise cover the snapped item.", css: "scroll-margin:var(--spacing-8x);" },
-  { className: "scroll-mx:4x", guidance: "Expand the snap area on both inline edges.", css: "scroll-margin-inline:var(--spacing-4x);" },
-  { className: "scroll-my:4x", guidance: "Expand the snap area on both block edges.", css: "scroll-margin-block:var(--spacing-4x);" },
-  { className: "scroll-mt:4x", guidance: "Offset the snap area from the physical top edge.", css: "scroll-margin-top:var(--spacing-4x);" },
-  { className: "scroll-ml:4x", guidance: "Offset the snap area from the physical left edge.", css: "scroll-margin-left:var(--spacing-4x);" },
-] satisfies readonly RuleGuidanceRow[];
+  if (property === "scrollbar-color" || property === "scrollbar-thumb" || property === "scrollbar-track") return paletteColorGuidance(property, value);
+  if (property === "scrollbar-width") {
+    if (value === "auto") return "Keep the browser's default scrollbar thickness.";
+    if (value === "thin") return "Request a thinner scrollbar while keeping scrolling visible.";
+    if (value === "none") return "Hide the scrollbar track and thumb, but keep the area scrollable.";
+  }
+  if (property === "scrollbar-gutter") {
+    if (value === "auto") return "Use the browser default: no extra gutter is reserved until needed.";
+    if (value === "stable") return "Reserve gutter space so text does not shift when scrolling appears.";
+    if (value === "both-edges") return "Reserve stable gutters on both inline edges for centered layouts.";
+  }
+  if (property === "scroll-snap-type") return snapTypeGuidance(value);
+  if (property === "scroll-snap-align") {
+    if (value === "none") return "Do not align this element to a snap position.";
+    if (value === "start") return "Align the element's start edge to the snap viewport.";
+    if (value === "end") return "Align the element's end edge to the snap viewport.";
+    if (value === "center") return "Center the element in the snap viewport.";
+  }
+  if (property === "scroll-snap-stop") {
+    if (value === "normal") return "Allow fast scrolling to skip over snap points when momentum carries past them.";
+    if (value === "always") return "Force scrolling to stop at this snap point before continuing.";
+  }
+  if (property === "scroll-behavior") {
+    if (value === "auto") return "Use the browser's default instant scroll behavior.";
+    if (value === "smooth") return "Animate anchor and programmatic scrolling smoothly.";
+  }
+  if (property === "overscroll-behavior") {
+    const axis = className.startsWith("overscroll-behavior-x:") ? "horizontal" : className.startsWith("overscroll-behavior-y:") ? "vertical" : "both-axis";
+    if (value === "auto") return `Let ${axis} scroll gestures chain to a parent scroller at the edge.`;
+    if (value === "contain") return `Contain ${axis} scroll chaining inside this scroller while preserving local bounce affordances.`;
+    if (value === "none") return `Block ${axis} scroll chaining and browser edge effects.`;
+  }
+  if (property === "scroll-margin") return scrollSpacingGuidance("margin", className, value);
+  if (property === "scroll-padding") return scrollSpacingGuidance("padding", className, value);
+  if (property === "scroll-timeline-axis" || property === "view-timeline-axis") {
+    if (value === "block") return "Track progress along the logical block axis.";
+    if (value === "inline") return "Track progress along the logical inline axis.";
+    if (value === "x") return "Track progress along the physical horizontal axis.";
+    if (value === "y") return "Track progress along the physical vertical axis.";
+  }
+  if (property === "scroll-timeline-name" || property === "scroll-timeline" || property === "view-timeline-name" || property === "view-timeline" || property === "view-timeline-inset") return timelineGuidance(property, value);
+
+  return `Uses ${className} to set ${property} to ${value}.`;
+}
+
+function GuidedScrollingSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+  return (
+    <GeneratedRuleGuidanceSection table={scrollingTable} property={property} label={label} note={note} guidance={(value, className) => scrollingGuidance(property, value, className)} anchorPrefix={`scrolling-${property}`}>
+      {children}
+    </GeneratedRuleGuidanceSection>
+  );
+}
 
 export function ScrollSnapTypeDemo() {
   return (
     <DemoCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis and strictness.">
-      <RuleGuidanceSection label="snap-type:" note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points." rows={snapTypeRows} anchorPrefix="snap-type">
+      <GuidedScrollingSection property="scroll-snap-type" label="snap-type:" note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points.">
         <div style={rulePreviewRow}>
           <section className="snap-type:x-mandatory" style={scroller} aria-label="snap-type:x-mandatory horizontal scroller">
             {["one", "two", "three", "four", "five"].map((t) => (
@@ -80,7 +138,7 @@ export function ScrollSnapTypeDemo() {
             ))}
           </section>
         </div>
-      </RuleGuidanceSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -88,7 +146,7 @@ export function ScrollSnapTypeDemo() {
 export function ScrollSnapAlignDemo() {
   return (
     <DemoCanvas title="scroll-snap-align" intro="Sets which edge of a snap child aligns to the snap viewport.">
-      <DemoSection label="snap-align:center" note="Same snap container, but each card centers itself in the viewport when scrolling stops.">
+      <GuidedScrollingSection property="scroll-snap-align" label="snap-align:" note="Scroll snap align belongs on each snapped child and chooses which child edge lines up with the snap viewport.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["a", "b", "c", "d", "e"].map((t) => (
             <div key={t} className="snap-align:center" style={card}>
@@ -96,7 +154,7 @@ export function ScrollSnapAlignDemo() {
             </div>
           ))}
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -104,7 +162,7 @@ export function ScrollSnapAlignDemo() {
 export function ScrollPaddingDemo() {
   return (
     <DemoCanvas title="scroll-padding" intro="Insets the snap viewport so snapped items stop short of the container edge.">
-      <RuleGuidanceSection label="scroll-p:" note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container." rows={scrollPaddingRows} anchorPrefix="scroll-padding">
+      <GuidedScrollingSection property="scroll-padding" label="scroll-p:" note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container.">
         <div className="snap-type:x-mandatory scroll-p:8x" style={scroller}>
           {["1", "2", "3", "4", "5"].map((t) => (
             <div key={t} className="snap-align:start" style={card}>
@@ -112,7 +170,7 @@ export function ScrollPaddingDemo() {
             </div>
           ))}
         </div>
-      </RuleGuidanceSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -120,7 +178,7 @@ export function ScrollPaddingDemo() {
 export function ScrollMarginDemo() {
   return (
     <DemoCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start.">
-      <RuleGuidanceSection label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child." rows={scrollMarginRows} anchorPrefix="scroll-margin">
+      <GuidedScrollingSection property="scroll-margin" label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["w", "x", "y", "z"].map((t, i) => (
             <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8x" : "snap-align:start"} style={card}>
@@ -128,7 +186,7 @@ export function ScrollMarginDemo() {
             </div>
           ))}
         </div>
-      </RuleGuidanceSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -136,7 +194,7 @@ export function ScrollMarginDemo() {
 export function ScrollBehaviorDemo() {
   return (
     <DemoCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping.">
-      <DemoSection label="scroll-behavior:smooth" note="Anchor jumps inside this box animate smoothly instead of snapping instantly.">
+      <GuidedScrollingSection property="scroll-behavior" label="scroll-behavior:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
         <div className="scroll-behavior:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
           <a href="#scroll-bottom" style={{ color: "#7c3aed" }}>
             jump to bottom ↓
@@ -144,7 +202,7 @@ export function ScrollBehaviorDemo() {
           <div style={{ height: 220 }} />
           <div id="scroll-bottom">↑ smoothly scrolled here</div>
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -152,7 +210,7 @@ export function ScrollBehaviorDemo() {
 export function OverscrollBehaviorDemo() {
   return (
     <DemoCanvas title="overscroll-behavior" intro="Controls scroll chaining when a scrollable area reaches its edge.">
-      <RuleGuidanceSection label="overscroll-behavior:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining." rows={overscrollBehaviorRows} anchorPrefix="overscroll-behavior">
+      <GuidedScrollingSection property="overscroll-behavior" label="overscroll-behavior:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining.">
         <div style={rulePreviewRow}>
           <div className="overscroll-behavior:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
             <div style={{ height: 260 }}>vertical chaining is contained at this edge</div>
@@ -164,7 +222,7 @@ export function OverscrollBehaviorDemo() {
             <div style={{ height: 260 }}>vertical edge effects and chaining are both blocked</div>
           </div>
         </div>
-      </RuleGuidanceSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -172,7 +230,7 @@ export function OverscrollBehaviorDemo() {
 export function ScrollbarWidthDemo() {
   return (
     <DemoCanvas title="scrollbar-width" intro="Selects a thin scrollbar, hides it, or keeps the default width.">
-      <RuleGuidanceSection label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling." rows={scrollbarWidthRows} guidanceHeader="Description" anchorPrefix="scrollbar-width">
+      <GuidedScrollingSection property="scrollbar-width" label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling.">
         <div style={rulePreviewRow}>
           <div className="scrollbar-width:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>auto scrollbar</div>
@@ -184,7 +242,7 @@ export function ScrollbarWidthDemo() {
             <div style={{ height: 200 }}>hidden scrollbar, still scrolls</div>
           </div>
         </div>
-      </RuleGuidanceSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -192,11 +250,11 @@ export function ScrollbarWidthDemo() {
 export function ScrollbarColorDemo() {
   return (
     <DemoCanvas title="scrollbar-color" intro="Sets the scrollbar thumb (and track) color where supported.">
-      <DemoSection label="scrollbar-color:violet-500" note="Sets the scrollbar thumb color (and track) where supported.">
+      <GuidedScrollingSection property="scrollbar-color" label="scrollbar-color:" note="Scrollbar color accepts the TeaCSS palette plus transparent, currentColor, black, and white. The single-token utility colors the thumb and leaves the track transparent.">
         <div className="scrollbar-color:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>colored scrollbar thumb</div>
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -204,16 +262,16 @@ export function ScrollbarColorDemo() {
 export function ScrollbarThumbDemo() {
   return (
     <DemoCanvas title="scrollbar-thumb" intro="The thumb half of the two-value `scrollbar-color`. Composable: pair with `scrollbar-track:` to set both; the unused half stays transparent. Firefox / Chromium.">
-      <DemoSection label="scrollbar-thumb:violet-500" note="Thumb color only — the track falls back to transparent.">
-        <div className="scrollbar-thumb:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>violet thumb, transparent track</div>
+      <GuidedScrollingSection property="scrollbar-thumb" label="scrollbar-thumb:" note="Thumb utilities set the moving scrollbar part; compose with scrollbar-track:* when the groove needs its own color.">
+        <div style={{ display: "grid", gap: 8 }}>
+          <div className="scrollbar-thumb:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
+            <div style={{ height: 200 }}>violet thumb, transparent track</div>
+          </div>
+          <div className="scrollbar-thumb:violet-500 scrollbar-track:violet-100" style={{ ...box, height: 80, overflowY: "auto" }}>
+            <div style={{ height: 200 }}>thumb + track together</div>
+          </div>
         </div>
-      </DemoSection>
-      <DemoSection label="scrollbar-thumb:violet-500  scrollbar-track:violet-100" note="Thumb + track compose into a single scrollbar-color.">
-        <div className="scrollbar-thumb:violet-500 scrollbar-track:violet-100" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>thumb + track together</div>
-        </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -221,11 +279,11 @@ export function ScrollbarThumbDemo() {
 export function ScrollbarTrackDemo() {
   return (
     <DemoCanvas title="scrollbar-track" intro="The track half of the two-value `scrollbar-color`. Composable with `scrollbar-thumb:`; the unused half stays transparent. Firefox / Chromium.">
-      <DemoSection label="scrollbar-thumb:jade-600  scrollbar-track:jade-100" note="The track tints the scrollbar groove behind the thumb.">
+      <GuidedScrollingSection property="scrollbar-track" label="scrollbar-track:" note="Track utilities set the scrollbar groove behind the thumb; compose with scrollbar-thumb:* for a complete two-color scrollbar.">
         <div className="scrollbar-thumb:jade-600 scrollbar-track:jade-100" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>jade thumb on a pale track</div>
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -233,7 +291,7 @@ export function ScrollbarTrackDemo() {
 export function ScrollbarGutterDemo() {
   return (
     <DemoCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears.">
-      <RuleGuidanceSection label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges." rows={scrollbarGutterRows} anchorPrefix="scrollbar-gutter">
+      <GuidedScrollingSection property="scrollbar-gutter" label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges.">
         <div style={rulePreviewRow}>
           <div className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>auto gutter</div>
@@ -245,7 +303,7 @@ export function ScrollbarGutterDemo() {
             <div style={{ height: 200 }}>stable both-edges</div>
           </div>
         </div>
-      </RuleGuidanceSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -257,7 +315,7 @@ export function ScrollbarGutterDemo() {
 export function ScrollSnapStopDemo() {
   return (
     <DemoCanvas title="scroll-snap-stop" intro="Forces the scroll to stop at every snap point instead of skipping past them.">
-      <DemoSection label="snap-stop:always" note="With snap-stop:always a fast fling can't skip a snap point — scrolling stops at each one.">
+      <GuidedScrollingSection property="scroll-snap-stop" label="snap-stop:" note="Snap stop belongs on snap children and decides whether momentum can skip over that child's snap point.">
         <div className="snap-type:x-mandatory" style={scroller}>
           {["one", "two", "three", "four", "five"].map((t) => (
             <div key={t} className="snap-align:start snap-stop:always" style={card}>
@@ -265,7 +323,7 @@ export function ScrollSnapStopDemo() {
             </div>
           ))}
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -273,11 +331,11 @@ export function ScrollSnapStopDemo() {
 export function ScrollTimelineAxisDemo() {
   return (
     <DemoCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks.">
-      <DemoSection label="scroll-timeline-axis:inline" note="Sets the axis (inline = horizontal) for a scroll-timeline on this scroll container. No static visual change.">
+      <GuidedScrollingSection property="scroll-timeline-axis" label="scroll-timeline-axis:" note="Timeline axis values decide which scroll direction drives the scroll-progress timeline.">
         <div className="scroll-timeline-axis:inline" style={{ ...box, height: 60, overflowX: "auto" }}>
           <div style={{ width: 600 }}>scroll-timeline tracks the inline axis</div>
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -285,11 +343,11 @@ export function ScrollTimelineAxisDemo() {
 export function ViewTimelineAxisDemo() {
   return (
     <DemoCanvas title="view-timeline-axis" intro="Picks which scroll axis a named view-timeline tracks as the element enters the viewport.">
-      <DemoSection label="view-timeline-axis:block" note="Sets the axis (block = vertical) for a view-timeline on this element. No static visual change.">
+      <GuidedScrollingSection property="view-timeline-axis" label="view-timeline-axis:" note="View timeline axis values decide which scroll direction measures the element crossing the viewport.">
         <div className="view-timeline-axis:block" style={box}>
           view-timeline tracks the block axis
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -297,11 +355,11 @@ export function ViewTimelineAxisDemo() {
 export function ScrollTimelineNameDemo() {
   return (
     <DemoCanvas title="scroll-timeline-name" intro="Names a scroll-progress timeline that animations can reference by name.">
-      <DemoSection label="scroll-timeline-name:--reveal" note="Declares a named scroll-timeline (--reveal) other elements can drive animations from. No static visual change.">
+      <GuidedScrollingSection property="scroll-timeline-name" label="scroll-timeline-name:" note="Timeline names are custom identifiers that animations can reference. The demo values use readable names instead of anonymous timelines.">
         <div className="scroll-timeline-name:--reveal" style={{ ...box, height: 60, overflowY: "auto" }}>
           <div style={{ height: 200 }}>names a --reveal scroll-timeline</div>
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -309,11 +367,11 @@ export function ScrollTimelineNameDemo() {
 export function ScrollTimelineDemo() {
   return (
     <DemoCanvas title="scroll-timeline" intro="Shorthand that names a scroll-timeline and sets its axis at once.">
-      <DemoSection label="scroll-timeline:--reveal" note="Shorthand: names the --reveal timeline. Pair with scroll-timeline-axis when the axis must be explicit. No static visual change.">
+      <GuidedScrollingSection property="scroll-timeline" label="scroll-timeline:" note="The shorthand sets a scroll timeline name and can be paired with axis utilities when direction needs to be explicit.">
         <div className="scroll-timeline:--reveal" style={{ ...box, height: 60, overflowX: "auto" }}>
           <div style={{ width: 600 }}>scroll-timeline shorthand</div>
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -321,11 +379,11 @@ export function ScrollTimelineDemo() {
 export function ViewTimelineNameDemo() {
   return (
     <DemoCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport.">
-      <DemoSection label="view-timeline-name:--reveal" note="Declares a named view-timeline (--reveal) animations can reference. No static visual change.">
+      <GuidedScrollingSection property="view-timeline-name" label="view-timeline-name:" note="View timeline names let animations reference the progress of this element entering and leaving the viewport.">
         <div className="view-timeline-name:--reveal" style={box}>
           names a --reveal view-timeline
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -333,11 +391,11 @@ export function ViewTimelineNameDemo() {
 export function ViewTimelineDemo() {
   return (
     <DemoCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once.">
-      <DemoSection label="view-timeline:--reveal" note="Shorthand: names the --reveal view-timeline. Pair with view-timeline-axis when the axis must be explicit. No static visual change.">
+      <GuidedScrollingSection property="view-timeline" label="view-timeline:" note="The shorthand creates a view-progress timeline for the element and gives it a reusable name.">
         <div className="view-timeline:--reveal" style={box}>
           view-timeline shorthand
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }
@@ -345,11 +403,11 @@ export function ViewTimelineDemo() {
 export function ViewTimelineInsetDemo() {
   return (
     <DemoCanvas title="view-timeline-inset" intro="Insets the view-timeline's scrollport so the element's range starts/ends short of the edges.">
-      <DemoSection label="view-timeline-inset:[10%]" note="Insets the view-timeline's active range by 10% from each edge. No static visual change.">
+      <GuidedScrollingSection property="view-timeline-inset" label="view-timeline-inset:" note="View timeline inset adjusts where the element's progress range starts and ends inside the scrollport.">
         <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>
           view-timeline inset by 10%
         </div>
-      </DemoSection>
+      </GuidedScrollingSection>
     </DemoCanvas>
   );
 }

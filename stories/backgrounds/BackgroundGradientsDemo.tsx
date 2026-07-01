@@ -1,6 +1,72 @@
+import type { ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
+const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
+
+function gradientColorStopGuidance(stop: "from" | "via" | "to", value: string) {
+  const label = stop === "from" ? "start" : stop === "via" ? "middle" : "end";
+  if (value === "transparent") return `Makes the ${label} color stop transparent.`;
+  if (value === "current") return `Uses currentColor for the ${label} color stop.`;
+  if (value === "black" || value === "white") return `Uses literal ${value} for the ${label} color stop.`;
+  return `Uses the ${value} palette color for the ${label} color stop.`;
+}
+
+function gradientGuidance(property: string, value: string, className: string) {
+  if (property === "bg-linear") {
+    if (className === "bg-linear") return "Creates a default top-to-bottom linear gradient.";
+    if (className.startsWith("bg-linear-to:")) return `Points the linear gradient toward ${value.replace("-", " ")}.`;
+    if (value === "oklch") return "Blends gradient colors through OKLCH for a more perceptual color path.";
+    if (value === "longer") return "Uses the longer hue interpolation path for hue-aware gradient blending.";
+    return `Sets the linear gradient angle to ${value}.`;
+  }
+
+  if (property === "bg-radial") {
+    if (className === "bg-radial") return "Creates the default centered radial gradient.";
+    if (className.startsWith("bg-radial-at:")) return `Moves the radial gradient center to ${value.replace("-", " ")}.`;
+    if (value === "circle" || value === "ellipse") return `Uses a ${value} radial gradient shape.`;
+    return `Uses the ${value} radial size keyword.`;
+  }
+
+  if (property === "bg-conic") {
+    if (className === "bg-conic") return "Creates the default centered conic gradient sweep.";
+    if (className.startsWith("bg-conic-at:")) return `Moves the conic gradient center to ${value.replace("-", " ")}.`;
+    return `Starts the conic gradient sweep at ${value}.`;
+  }
+
+  if (property === "bg-from" || property === "bg-via" || property === "bg-to") {
+    const stop = property.slice("bg-".length) as "from" | "via" | "to";
+    if (className.includes("-position:")) return `Places the ${stop} stop at ${value} along the gradient line.`;
+    return gradientColorStopGuidance(stop, value);
+  }
+
+  return `Sets ${property} to ${value}.`;
+}
+
+function GradientGuidance({ property }: { property: string }) {
+  return (
+    <GeneratedRuleGuidanceSection
+      table={backgroundsTable}
+      property={property}
+      label={`${property}:`}
+      note="Each generated gradient token is listed here with a plain-English effect; hover a token to inspect the emitted CSS."
+      guidance={(value, className) => gradientGuidance(property, value, className)}
+      anchorPrefix={`backgrounds-${property}`}
+    />
+  );
+}
+
+function GradientCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {
+  return (
+    <DemoCanvas title={property} intro={intro}>
+      <GradientGuidance property={property} />
+      {children}
+    </DemoCanvas>
+  );
+}
 
 // Per-property demos: each renders above its property's reference list. The
 // gradient utilities compose from independent direction, color-stop, and
@@ -12,7 +78,7 @@ const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", 
 
 export function BgLinearDemo() {
   return (
-    <DemoCanvas title="bg-linear" intro="Linear gradient — colors blend along a straight line. The direction is a side/corner keyword (`bg-linear-to:`) or a numeric angle (`bg-linear:<deg>`); pair with `bg-from:`/`bg-to:` color stops.">
+    <GradientCanvas property="bg-linear" intro="Linear gradient — colors blend along a straight line. The direction is a side/corner keyword (`bg-linear-to:`) or a numeric angle (`bg-linear:<deg>`); pair with `bg-from:`/`bg-to:` color stops.">
       <DemoSection label="bg-linear  bg-from:violet-500 bg-to:pink-500" note="Bare `bg-linear` defaults to top → bottom.">
         <div className="bg-linear bg-from:violet-500 bg-to:pink-500" style={swatch}>
           default ↓
@@ -54,13 +120,13 @@ export function BgLinearDemo() {
           oklch interpolation
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientCanvas>
   );
 }
 
 export function BgRadialDemo() {
   return (
-    <DemoCanvas title="bg-radial" intro="Radial gradient — colors blend outward from a center point. `bg-radial:` sets the shape (circle/ellipse) or size (closest-side, farthest-corner, …); `bg-radial-at:` anchors the center.">
+    <GradientCanvas property="bg-radial" intro="Radial gradient — colors blend outward from a center point. `bg-radial:` sets the shape (circle/ellipse) or size (closest-side, farthest-corner, …); `bg-radial-at:` anchors the center.">
       <DemoSection label="bg-radial  bg-from:violet-500 bg-to:indigo-800" note="Bare `bg-radial` is an ellipse reaching the farthest corner, centered.">
         <div className="bg-radial bg-from:violet-500 bg-to:indigo-800" style={swatch}>
           default ellipse
@@ -96,13 +162,13 @@ export function BgRadialDemo() {
           spotlight
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientCanvas>
   );
 }
 
 export function BgConicDemo() {
   return (
-    <DemoCanvas title="bg-conic" intro="Conic gradient — colors sweep around a center point like a clock. `bg-conic:<deg>` rotates where the sweep starts; `bg-conic-at:` anchors the center.">
+    <GradientCanvas property="bg-conic" intro="Conic gradient — colors sweep around a center point like a clock. `bg-conic:<deg>` rotates where the sweep starts; `bg-conic-at:` anchors the center.">
       <DemoSection label="bg-conic  bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" note="Bare `bg-conic` sweeps clockwise starting from the top (0°), centered.">
         <div className="bg-conic bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           default sweep
@@ -126,13 +192,13 @@ export function BgConicDemo() {
           warm sweep
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientCanvas>
   );
 }
 
 export function BgFromDemo() {
   return (
-    <DemoCanvas title="bg-from" intro="The start color stop — where the gradient begins. `bg-from:<color>` sets the color (with optional `/NN` opacity); `bg-from-position:` moves where it sits.">
+    <GradientCanvas property="bg-from" intro="The start color stop — where the gradient begins. `bg-from:<color>` sets the color (with optional `/NN` opacity); `bg-from-position:` moves where it sits.">
       <DemoSection label="bg-from:violet-500  bg-to:pink-500" note="The from color anchors the start of the blend.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500" style={swatch}>
           from violet
@@ -168,13 +234,13 @@ export function BgFromDemo() {
           from @ 10px
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientCanvas>
   );
 }
 
 export function BgViaDemo() {
   return (
-    <DemoCanvas title="bg-via" intro="The optional middle color stop — adding `bg-via:` makes a three-color gradient. `bg-via-position:` slides it along the axis.">
+    <GradientCanvas property="bg-via" intro="The optional middle color stop — adding `bg-via:` makes a three-color gradient. `bg-via-position:` slides it along the axis.">
       <DemoSection label="bg-from:violet-500  bg-via:cyan-500  bg-to:pink-500" note="The via color sits in the middle, so the blend passes through a third color.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           from → via → to
@@ -210,13 +276,13 @@ export function BgViaDemo() {
           via var position
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientCanvas>
   );
 }
 
 export function BgToDemo() {
   return (
-    <DemoCanvas title="bg-to" intro="The end color stop — where the gradient finishes. `bg-to:<color>` sets the color; `bg-to-position:` moves where it sits.">
+    <GradientCanvas property="bg-to" intro="The end color stop — where the gradient finishes. `bg-to:<color>` sets the color; `bg-to-position:` moves where it sits.">
       <DemoSection label="bg-from:violet-500  bg-to:pink-500" note="The to color anchors the end of the blend.">
         <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500" style={swatch}>
           to pink
@@ -258,6 +324,6 @@ export function BgToDemo() {
           to @ calc()
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GradientCanvas>
   );
 }

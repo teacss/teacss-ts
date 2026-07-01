@@ -1,6 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, maxWidth: 360 } as const;
 const listStyle: CSSProperties = { ...frame, margin: 0, paddingLeft: 24, minWidth: 170 };
@@ -8,6 +11,7 @@ const compactListStyle: CSSProperties = { ...listStyle, paddingLeft: 18 };
 const counterListStyle: CSSProperties = { ...frame, margin: 0, paddingLeft: 0, listStyle: "none", minWidth: 180 };
 const textSampleStyle: CSSProperties = { ...frame, margin: 0, minWidth: 180 };
 const listStyleImageUrlToken = ["list-style-image", "[url(checkmark.png)]"].join(":");
+const countersTable = tables.counters as GeneratedVocabTable;
 
 function MarkerListSample({ className, extraClassName, ordered = false, children }: { className: string; extraClassName?: string; ordered?: boolean; children?: ReactNode }) {
   const Tag = ordered ? "ol" : "ul";
@@ -43,13 +47,85 @@ function QuoteSample({ className, style, children }: { className: string; style?
   );
 }
 
+function counterGuidance(property: string, value: string) {
+  if (property === "list-style-type") {
+    if (value === "none") return "Removes the marker entirely; use this when custom content or layout replaces the list marker.";
+    if (value === "disc") return "Uses the browser's solid bullet marker for unordered lists.";
+    if (value === "circle") return "Uses a hollow bullet marker for unordered lists.";
+    if (value === "square") return "Uses a square bullet marker for unordered lists.";
+    if (value === "decimal") return "Uses normal 1, 2, 3 decimal numbering.";
+    if (value === "decimal-leading-zero" || value === "zero") return "Uses zero-padded decimal numbering such as 01, 02, 03.";
+    if (value === "lower-roman") return "Uses lowercase Roman numerals such as i, ii, iii.";
+    if (value === "upper-roman") return "Uses uppercase Roman numerals such as I, II, III.";
+    if (value === "lower-greek") return "Uses lowercase Greek letter markers where the browser supports them.";
+    if (value === "upper-greek") return "Uses uppercase Greek letter markers where the browser supports them.";
+    if (value === "lower-latin" || value === "lower-alpha") return "Uses lowercase Latin letter markers such as a, b, c.";
+    if (value === "upper-latin" || value === "upper-alpha") return "Uses uppercase Latin letter markers such as A, B, C.";
+    if (value === "armenian") return "Uses the Armenian numbering system where the browser supports it.";
+    return "Uses the Georgian numbering system where the browser supports it.";
+  }
+
+  if (property === "list-style-position") {
+    if (value === "inside") return "Places the marker inside the first line box, so wrapped text starts under the marker.";
+    return "Places the marker outside the content box, keeping wrapped text aligned to a clean text edge.";
+  }
+
+  if (property === "list-style-image") {
+    if (value === "none") return "Clears the image marker so the list can fall back to list-style-type.";
+    return "Uses an explicit image URL as the marker; keep a normal marker fallback for loading failures.";
+  }
+
+  if (property === "counter-increment") {
+    if (value === "none") return "Leaves the current counter value unchanged on this element.";
+    if (value === "[section_2]") return "Increments the section counter by 2 on this element.";
+    return "Increments the named section counter by 1 on this element.";
+  }
+
+  if (property === "counter-reset") {
+    if (value === "none") return "Does not create or reset a counter scope on this element.";
+    if (value === "[section_0]") return "Creates or resets the section counter to an explicit starting value of 0.";
+    return "Creates or resets the section counter to the default starting value.";
+  }
+
+  if (property === "counter-set") {
+    if (value === "none") return "Leaves the existing counter value alone.";
+    if (value === "[section_1]") return "Sets the section counter to 1 without creating a new counter scope.";
+    return "Sets the section counter to the default value without creating a new counter scope.";
+  }
+
+  if (property === "content") {
+    if (value === "normal") return "Leaves generated content at its normal browser behavior.";
+    if (value === "none") return "Suppresses generated content, so the pseudo-element produces nothing.";
+    if (value === "open-quote") return "Draws the current opening quote glyph and increases quote nesting.";
+    if (value === "close-quote") return "Draws the current closing quote glyph and decreases quote nesting.";
+    if (value === "no-open-quote") return "Changes quote nesting without drawing an opening glyph.";
+    return "Changes quote nesting without drawing a closing glyph.";
+  }
+
+  if (property === "quotes") {
+    if (value === "none") return "Suppresses quote glyphs produced by q elements and quote content values.";
+    if (value === "auto") return "Uses the browser's locale-appropriate quote glyphs.";
+    return "Reads quote pairs from a CSS variable so a theme can provide custom glyphs.";
+  }
+
+  return `Sets ${property} to ${value}.`;
+}
+
+function GuidedCounterSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+  return (
+    <GeneratedRuleGuidanceSection table={countersTable} property={property} label={label} note={note} guidance={(value) => counterGuidance(property, value)} anchorPrefix={`counters-${property}`}>
+      {children}
+    </GeneratedRuleGuidanceSection>
+  );
+}
+
 // Per-property demos: each renders above its property's reference list,
 // illustrating values as real class examples.
 
 export function ListStyleTypeDemo() {
   return (
     <DemoCanvas title="list-style-type" intro="Sets the marker shown on list items: bullets, numbers, alphabets, or named numbering systems.">
-      <DemoSection label="list-style-type:" note="Use bullets for unordered lists, numbering systems for ordered steps, and none when the marker is decorative or replaced by custom content.">
+      <GuidedCounterSection property="list-style-type" label="list-style-type:" note="Use bullets for unordered lists, numbering systems for ordered steps, and none when the marker is decorative or replaced by custom content.">
         <div style={demoSampleGrid}>
           <MarkerListSample className="list-style-type:none">no marker</MarkerListSample>
           <MarkerListSample className="list-style-type:disc" />
@@ -69,7 +145,7 @@ export function ListStyleTypeDemo() {
           <MarkerListSample className="list-style-type:upper-greek" ordered />
           <MarkerListSample className="list-style-type:zero" ordered />
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }
@@ -77,7 +153,7 @@ export function ListStyleTypeDemo() {
 export function ListStylePositionDemo() {
   return (
     <DemoCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box.">
-      <DemoSection label="list-style-position:" note="outside keeps a clean text edge; inside makes the marker part of the first text line, which is useful for compact inline lists.">
+      <GuidedCounterSection property="list-style-position" label="list-style-position:" note="outside keeps a clean text edge; inside makes the marker part of the first text line, which is useful for compact inline lists.">
         <div style={demoSampleGrid}>
           <LabeledSample label="list-style-position:outside">
             <ul className="list-style-position:outside list-style-type:disc" style={listStyle}>
@@ -92,7 +168,7 @@ export function ListStylePositionDemo() {
             </ul>
           </LabeledSample>
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }
@@ -100,7 +176,7 @@ export function ListStylePositionDemo() {
 export function ContentDemo() {
   return (
     <DemoCanvas title="content" intro="Sets generated content, most often on ::before or ::after. Quote values cooperate with the quotes property; normal and none reset generated content.">
-      <DemoSection label="content:" note="The direct content:* samples document the generated values; the before/after samples show the common pseudo-element pattern where content becomes visible.">
+      <GuidedCounterSection property="content" label="content:" note="The direct content:* samples document the generated values; the before/after samples show the common pseudo-element pattern where content becomes visible.">
         <div style={demoSampleGrid}>
           <ContentValueSample className="content:normal">normal keeps the default generated content behavior</ContentValueSample>
           <ContentValueSample className="content:none">none suppresses generated content</ContentValueSample>
@@ -109,7 +185,7 @@ export function ContentDemo() {
           <ContentValueSample className="content:no-open-quote">no-open-quote changes quote nesting without drawing a glyph</ContentValueSample>
           <ContentValueSample className="content:no-close-quote">no-close-quote closes nesting without drawing a glyph</ContentValueSample>
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
       <DemoSection label="before:content:['+_'] / after:content:['_ok']" note="In day-to-day UI code, content is usually attached to a pseudo-element so the generated glyph has a place to render.">
         <div style={demoSampleGrid}>
           <p className="before:content:['+_']" style={textSampleStyle}>
@@ -127,13 +203,13 @@ export function ContentDemo() {
 export function CounterIncrementDemo() {
   return (
     <DemoCanvas title="counter-increment" intro="Advances a named CSS counter on each element. Paired with counter-reset and content:counter(), it can number items without an ordered list.">
-      <DemoSection label="counter-increment:" note="A plain name increments by 1, a name plus number increments by that amount, and none leaves the counter unchanged.">
+      <GuidedCounterSection property="counter-increment" label="counter-increment:" note="A plain name increments by 1, a name plus number increments by that amount, and none leaves the counter unchanged.">
         <ul className="counter-reset:[section] list-style-type:none" style={counterListStyle}>
           <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">increments section by one</li>
           <li className="counter-increment:[section_2] before:content:[counter(section)_'.'_]">increments section by two</li>
           <li className="counter-increment:none before:content:[counter(section)_'.'_]">does not advance the counter</li>
         </ul>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }
@@ -141,7 +217,7 @@ export function CounterIncrementDemo() {
 export function CounterResetDemo() {
   return (
     <DemoCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element, establishing the scope its descendants count within.">
-      <DemoSection label="counter-reset:" note="Use reset on the container that owns the numbering scope; none opts out of creating a reset at that point.">
+      <GuidedCounterSection property="counter-reset" label="counter-reset:" note="Use reset on the container that owns the numbering scope; none opts out of creating a reset at that point.">
         <div style={demoSampleGrid}>
           <LabeledSample label="counter-reset:[section]">
             <ul className="counter-reset:[section] list-style-type:none" style={counterListStyle}>
@@ -161,7 +237,7 @@ export function CounterResetDemo() {
             </ul>
           </LabeledSample>
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }
@@ -169,7 +245,7 @@ export function CounterResetDemo() {
 export function CounterSetDemo() {
   return (
     <DemoCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating a new nesting scope.">
-      <DemoSection label="counter-set:" note="Use set when a sequence needs to jump to a known value; none leaves the current counter value alone.">
+      <GuidedCounterSection property="counter-set" label="counter-set:" note="Use set when a sequence needs to jump to a known value; none leaves the current counter value alone.">
         <div style={demoSampleGrid}>
           <LabeledSample label="counter-set:[section]">
             <ul className="counter-set:[section] list-style-type:none" style={counterListStyle}>
@@ -187,7 +263,7 @@ export function CounterSetDemo() {
             </ul>
           </LabeledSample>
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }
@@ -195,7 +271,7 @@ export function CounterSetDemo() {
 export function ListImageDemo() {
   return (
     <DemoCanvas title="list-style-image" intro="Sets an image marker for list items. none clears the image marker; an arbitrary bracket value can hold a real image URL.">
-      <DemoSection label="list-style-image:" note="Use an image marker only when the asset is meaningful and still readable if it fails to load; keep a regular list-style-type as a fallback.">
+      <GuidedCounterSection property="list-style-image" label="list-style-image:" note="Use an image marker only when the asset is meaningful and still readable if it fails to load; keep a regular list-style-type as a fallback.">
         <div style={demoSampleGrid}>
           <MarkerListSample className="list-style-image:none" extraClassName="list-style-type:disc">
             regular fallback marker
@@ -207,7 +283,7 @@ export function ListImageDemo() {
             </ul>
           </LabeledSample>
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }
@@ -215,7 +291,7 @@ export function ListImageDemo() {
 export function QuotesDemo() {
   return (
     <DemoCanvas title="quotes" intro="Chooses the glyphs used by content:open-quote and content:close-quote. none suppresses them, auto uses locale defaults, and a custom pair list comes through a CSS variable.">
-      <DemoSection label="quotes:" note="The q element uses open/close quote content internally, so it is a compact way to compare quote glyph choices.">
+      <GuidedCounterSection property="quotes" label="quotes:" note="The q element uses open/close quote content internally, so it is a compact way to compare quote glyph choices.">
         <div style={demoSampleGrid}>
           <QuoteSample className="quotes:auto">locale default quotes</QuoteSample>
           <QuoteSample className="quotes:none">no quote glyphs</QuoteSample>
@@ -223,7 +299,7 @@ export function QuotesDemo() {
             custom bracket quotes
           </QuoteSample>
         </div>
-      </DemoSection>
+      </GuidedCounterSection>
     </DemoCanvas>
   );
 }

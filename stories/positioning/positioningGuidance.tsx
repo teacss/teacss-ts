@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
 const positioningTable = tables.positioning as GeneratedVocabTable;
@@ -124,8 +124,8 @@ function positioningGuidance(property: string, value: string, className: string)
 
 export function PositioningGuidance({ property, label = `${property}:`, note, bareGroupTitle, children }: { property: string; label?: string; note: ReactNode; bareGroupTitle?: string; children?: ReactNode }) {
   return (
-    <RuleGuidanceSection label={label} note={note} rows={rowsForGeneratedGuidance(positioningTable, property, (value, className) => positioningGuidance(property, value, className))} guidanceHeader="Description" anchorPrefix={`positioning-${property}`} bareGroupTitle={bareGroupTitle}>
+    <GeneratedRuleGuidanceSection table={positioningTable} property={property} label={label} note={note} guidance={(value, className) => positioningGuidance(property, value, className)} anchorPrefix={`positioning-${property}`} bareGroupTitle={bareGroupTitle}>
       {children}
-    </RuleGuidanceSection>
+    </GeneratedRuleGuidanceSection>
   );
 }

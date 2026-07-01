@@ -1,6 +1,17 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { PaddingDemo, SpaceDemo } from "./SpacingDemo";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { MarginDemo, PaddingDemo, SpaceDemo } from "./SpacingDemo";
+
+const spacingTable = tables.spacing as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => spacingTable[property]?.map((row) => row.class) ?? [];
+const spacingDemos: [string, ComponentType][] = [
+  ["padding", PaddingDemo],
+  ["margin", MarginDemo],
+  ["space", SpaceDemo],
+];
 
 function expectAxisPaddingDemo(html: string, prefix: "px" | "py", property: "padding-inline" | "padding-block") {
   for (const value of ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]) {
@@ -16,6 +27,14 @@ function expectAxisPaddingDemo(html: string, prefix: "px" | "py", property: "pad
   expect(html).toContain(`${property}: var(--x, 2px);`);
 }
 
+test.each(spacingDemos)("%s demo keeps every generated token inside a Description section", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+  expect(missingTokens).toEqual([]);
+  expect(html).toContain(`aria-label="Description"`);
+});
+
 test("padding scale preview applies every p:* spacing value visibly", () => {
   const html = renderToStaticMarkup(<PaddingDemo />);
 
@@ -23,6 +42,9 @@ test("padding scale preview applies every p:* spacing value visibly", () => {
     expect(html).toContain(`class="p:${value}"`);
     expect(html).toContain(`padding:var(--spacing-${value})`);
   }
+  expect(html).toContain("Uses TeaCSS spacing token 1x for padding inside the border.");
+  expect(html).toContain("Reads padding from --x and falls back to 2px when the variable is unset.");
+  expect(html).toContain("Uses an exact CSS value for padding; underscores inside brackets become spaces.");
   expect(html).toContain("box-sizing:content-box");
 });
 
@@ -50,6 +72,10 @@ test("space demo groups tokens with the matching axis examples", () => {
     expect(html).toContain(`aria-label="space-y:${value}"`);
     expect(html).toContain(`aria-label="space-x:${value}"`);
   }
+  expect(html).toContain(`aria-label="space-y:reverse"`);
+  expect(html).toContain(`aria-label="space-x:reverse"`);
+  expect(html).toContain("Adds the 1x spacing token between sibling children on the block axis");
+  expect(html).toContain("Flips the between-children spacing to the opposite side on the inline axis.");
 
   expect(html).toContain(`class="space-y:2x"`);
   expect(html).toContain(`class="space-y:6x"`);

@@ -47,6 +47,7 @@ test.each(compositingDemos)("%s demo teaches every generated compositing token",
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
   expect(missingTokens).toEqual([]);
+  expect(html).toContain('aria-label="Description"');
 });
 
 test("opacity demo teaches the full generated opacity ramp", () => {

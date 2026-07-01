@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection, ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
 const containmentTable = tables.containment as GeneratedVocabTable;
@@ -36,10 +37,6 @@ const sizeContainBox: CSSProperties = {
   background: "#f5f3ff",
   verticalAlign: "top",
 };
-
-function rowsFor(property: string, guidance: (value: string, className: string) => string) {
-  return rowsForGeneratedGuidance(containmentTable, property, guidance);
-}
 
 function containGuidance(value: string) {
   const cascade = cascadeGuidance("contain", value);
@@ -82,10 +79,26 @@ function intrinsicSizeGuidance(property: string, value: string) {
   return "Uses auto plus a fallback length so the browser may reuse the last rendered size, then fall back when no remembered size exists.";
 }
 
+function containmentGuidance(property: string, value: string) {
+  if (property === "contain") return containGuidance(value);
+  if (property === "content-visibility") return contentVisibilityGuidance(value);
+  if (property === "container-type") return containerTypeGuidance(value);
+  if (property === "container-name") return containerNameGuidance(value);
+  return intrinsicSizeGuidance(property, value);
+}
+
+function ContainmentGuidanceSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+  return (
+    <GeneratedRuleGuidanceSection table={containmentTable} property={property} label={label} note={note} anchorPrefix={property} guidance={(value) => containmentGuidance(property, value)}>
+      {children}
+    </GeneratedRuleGuidanceSection>
+  );
+}
+
 export function ContainerTypeDemo() {
   return (
     <DemoCanvas title="container-type" intro="Makes the element a query container so descendants can react to its size.">
-      <RuleGuidanceSection label="container-type:" note="The child switches from column to row at @container-sm because the parent is an inline-size query container." anchorPrefix="container-type" rows={rowsFor("container-type", containerTypeGuidance)}>
+      <ContainmentGuidanceSection property="container-type" label="container-type:" note="The child switches from column to row at @container-sm because the parent is an inline-size query container.">
         <div className="container-type:inline-size" style={{ ...frame, resize: "horizontal", overflow: "auto", width: 420, minWidth: 220, maxWidth: "100%" }}>
           <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
             <span className="bg-color:violet-700 text-color:white" style={chip}>
@@ -96,7 +109,7 @@ export function ContainerTypeDemo() {
             </span>
           </div>
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -104,7 +117,7 @@ export function ContainerTypeDemo() {
 export function ContainerNameDemo() {
   return (
     <DemoCanvas title="container-name" intro="Names a query container so @container rules can target it specifically.">
-      <RuleGuidanceSection label="container-name:" note="Only the named sidebar container satisfies @container-sm/sidebar; the unnamed container stays on the base color." anchorPrefix="container-name" rows={rowsFor("container-name", containerNameGuidance)}>
+      <ContainmentGuidanceSection property="container-name" label="container-name:" note="Only the named sidebar container satisfies @container-sm/sidebar; the unnamed container stays on the base color.">
         <div style={rulePreviewRow}>
           <Sample label="named sidebar">
             <div className="container-name:sidebar container-type:inline-size" style={{ ...frame, width: 420 }}>
@@ -121,7 +134,7 @@ export function ContainerNameDemo() {
             </div>
           </Sample>
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -129,7 +142,7 @@ export function ContainerNameDemo() {
 export function ContentVisibilityDemo() {
   return (
     <DemoCanvas title="content-visibility" intro="Lets the browser skip rendering content until it is needed, while the element can still reserve layout space.">
-      <RuleGuidanceSection label="content-vis:*" note="The hidden sample keeps its outer box but skips drawing the text inside it." anchorPrefix="content-visibility" rows={rowsFor("content-visibility", contentVisibilityGuidance)}>
+      <ContainmentGuidanceSection property="content-visibility" label="content-vis:*" note="The hidden sample keeps its outer box but skips drawing the text inside it.">
         <div style={rulePreviewRow}>
           <div className="content-vis:visible" style={{ ...frame, width: 210, minHeight: 56 }}>
             visible content
@@ -138,7 +151,7 @@ export function ContentVisibilityDemo() {
             hidden content
           </div>
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -146,7 +159,7 @@ export function ContentVisibilityDemo() {
 export function ContainDemo() {
   return (
     <DemoCanvas title="contain" intro="Promises a subtree is independent so the browser can isolate layout, paint, style, or size work.">
-      <RuleGuidanceSection label="contain:*" note="paint containment clips descendant painting to the containing box; strict combines size, layout, style, and paint; size containment ignores a subtree's intrinsic size." anchorPrefix="contain" rows={rowsFor("contain", containGuidance)}>
+      <ContainmentGuidanceSection property="contain" label="contain:*" note="paint containment clips descendant painting to the containing box; strict combines size, layout, style, and paint; size containment ignores a subtree's intrinsic size.">
         <div style={rulePreviewRow}>
           <Sample label="contain:none">
             <div className="contain:none" style={paintBox}>
@@ -164,7 +177,7 @@ export function ContainDemo() {
             </div>
           </Sample>
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -172,11 +185,11 @@ export function ContainDemo() {
 export function ContainIntrinsicSizeDemo() {
   return (
     <DemoCanvas title="contain-intrinsic-size" intro="Reserves a placeholder size for skipped content, keeping layout stable while rendering is skipped.">
-      <RuleGuidanceSection label="contain-intrinsic-size:*" note="The content is hidden, so the visible box comes from contain-intrinsic-size rather than the text." anchorPrefix="contain-intrinsic-size" rows={rowsFor("contain-intrinsic-size", (value) => intrinsicSizeGuidance("contain-intrinsic-size", value))}>
+      <ContainmentGuidanceSection property="contain-intrinsic-size" label="contain-intrinsic-size:*" note="The content is hidden, so the visible box comes from contain-intrinsic-size rather than the text.">
         <div className="content-vis:hidden contain-intrinsic-size:300" style={intrinsicBox}>
           hidden content
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -184,11 +197,11 @@ export function ContainIntrinsicSizeDemo() {
 export function ContainIntrinsicWidthDemo() {
   return (
     <DemoCanvas title="contain-intrinsic-width" intro="The width axis of contain-intrinsic-size: placeholder width for skipped content.">
-      <RuleGuidanceSection label="contain-intrinsic-width:" note="The element is inline-block and hidden, so its visible width comes from the class." anchorPrefix="contain-intrinsic-width" rows={rowsFor("contain-intrinsic-width", (value) => intrinsicSizeGuidance("contain-intrinsic-width", value))}>
+      <ContainmentGuidanceSection property="contain-intrinsic-width" label="contain-intrinsic-width:" note="The element is inline-block and hidden, so its visible width comes from the class.">
         <div className="content-vis:hidden contain-intrinsic-width:300px" style={{ ...intrinsicBox, minHeight: 44 }}>
           hidden width
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -196,11 +209,11 @@ export function ContainIntrinsicWidthDemo() {
 export function ContainIntrinsicHeightDemo() {
   return (
     <DemoCanvas title="contain-intrinsic-height" intro="The height axis of contain-intrinsic-size: placeholder height for skipped content.">
-      <RuleGuidanceSection label="contain-intrinsic-height:" note="The visible height is reserved by the class while the content itself is skipped." anchorPrefix="contain-intrinsic-height" rows={rowsFor("contain-intrinsic-height", (value) => intrinsicSizeGuidance("contain-intrinsic-height", value))}>
+      <ContainmentGuidanceSection property="contain-intrinsic-height" label="contain-intrinsic-height:" note="The visible height is reserved by the class while the content itself is skipped.">
         <div className="content-vis:hidden contain-intrinsic-height:200px" style={{ ...intrinsicBox, width: 180 }}>
           hidden height
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -208,11 +221,11 @@ export function ContainIntrinsicHeightDemo() {
 export function ContainIntrinsicBlockSizeDemo() {
   return (
     <DemoCanvas title="contain-intrinsic-block-size" intro="Logical block-axis placeholder size for skipped content. In horizontal writing modes, this is height.">
-      <RuleGuidanceSection label="contain-intrinsic-block-size:" note="The sample is horizontal writing mode, so block size appears as reserved height." anchorPrefix="contain-intrinsic-block-size" rows={rowsFor("contain-intrinsic-block-size", (value) => intrinsicSizeGuidance("contain-intrinsic-block-size", value))}>
+      <ContainmentGuidanceSection property="contain-intrinsic-block-size" label="contain-intrinsic-block-size:" note="The sample is horizontal writing mode, so block size appears as reserved height.">
         <div className="content-vis:hidden contain-intrinsic-block-size:100px" style={{ ...intrinsicBox, width: 180 }}>
           hidden block size
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }
@@ -220,11 +233,11 @@ export function ContainIntrinsicBlockSizeDemo() {
 export function ContainIntrinsicInlineSizeDemo() {
   return (
     <DemoCanvas title="contain-intrinsic-inline-size" intro="Logical inline-axis placeholder size for skipped content. In horizontal writing modes, this is width.">
-      <RuleGuidanceSection label="contain-intrinsic-inline-size:" note="The sample is inline-block, so the reserved inline size appears as width." anchorPrefix="contain-intrinsic-inline-size" rows={rowsFor("contain-intrinsic-inline-size", (value) => intrinsicSizeGuidance("contain-intrinsic-inline-size", value))}>
+      <ContainmentGuidanceSection property="contain-intrinsic-inline-size" label="contain-intrinsic-inline-size:" note="The sample is inline-block, so the reserved inline size appears as width.">
         <div className="content-vis:hidden contain-intrinsic-inline-size:50px" style={{ ...intrinsicBox, minHeight: 44 }}>
           hidden inline size
         </div>
-      </RuleGuidanceSection>
+      </ContainmentGuidanceSection>
     </DemoCanvas>
   );
 }

@@ -1,17 +1,62 @@
 import type { CSSProperties, ReactNode } from "react";
+import { type CssWideKeyword, cssWideKeywordGuidance } from "../_shared/cssWideKeywords";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoFrame, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import tables from "../_vocab/tables.generated.json";
 
 type SvgDemoRow = RuleGuidanceRow & {
   sample: ReactNode;
 };
 
+const svgTable = tables.svg as GeneratedVocabTable;
 const svgViewport: CSSProperties = { display: "block", width: 92, height: 92, overflow: "visible" };
 const sampleSurface: CSSProperties = { ...demoFrame, width: 116, minHeight: 112, padding: 10, display: "grid", placeItems: "center" };
 const openLine = "M16 46 L76 46";
 const cornerPath = "M16 72 L46 16 L76 72";
 const nestedPath = "M46 8 L82 78 L10 78 Z M46 34 L64 66 L28 66 Z";
+const fillOpacityClasses = [
+  "fill-opacity:0",
+  "fill-opacity:5",
+  "fill-opacity:10",
+  "fill-opacity:20",
+  "fill-opacity:25",
+  "fill-opacity:30",
+  "fill-opacity:40",
+  "fill-opacity:50",
+  "fill-opacity:60",
+  "fill-opacity:70",
+  "fill-opacity:75",
+  "fill-opacity:80",
+  "fill-opacity:90",
+  "fill-opacity:95",
+  "fill-opacity:100",
+] as const;
+const strokeOpacityClasses = [
+  "stroke-opacity:0",
+  "stroke-opacity:5",
+  "stroke-opacity:10",
+  "stroke-opacity:20",
+  "stroke-opacity:25",
+  "stroke-opacity:30",
+  "stroke-opacity:40",
+  "stroke-opacity:50",
+  "stroke-opacity:60",
+  "stroke-opacity:70",
+  "stroke-opacity:75",
+  "stroke-opacity:80",
+  "stroke-opacity:90",
+  "stroke-opacity:95",
+  "stroke-opacity:100",
+] as const;
+const strokeWidthClasses = ["stroke-width:1", "stroke-width:2", "stroke-width:3", "stroke-width:4", "stroke-width:5", "stroke-width:6", "stroke-width:7", "stroke-width:8", "stroke-width:9"] as const;
+const strokeDasharrayClasses = ["stroke-dasharray:1", "stroke-dasharray:2", "stroke-dasharray:3", "stroke-dasharray:4", "stroke-dasharray:5", "stroke-dasharray:6", "stroke-dasharray:7", "stroke-dasharray:8", "stroke-dasharray:9"] as const;
+const strokeDashoffsetClasses = ["stroke-dashoffset:1", "stroke-dashoffset:2", "stroke-dashoffset:3", "stroke-dashoffset:4", "stroke-dashoffset:5", "stroke-dashoffset:6", "stroke-dashoffset:7", "stroke-dashoffset:8", "stroke-dashoffset:9"] as const;
+const strokeLinecapWideClasses = ["stroke-linecap:inherit", "stroke-linecap:initial", "stroke-linecap:revert", "stroke-linecap:revert-layer", "stroke-linecap:unset"] as const;
+const strokeLinejoinWideClasses = ["stroke-linejoin:inherit", "stroke-linejoin:initial", "stroke-linejoin:revert", "stroke-linejoin:revert-layer", "stroke-linejoin:unset"] as const;
+const tokenValue = (className: string) => className.slice(className.indexOf(":") + 1);
 
 function SvgFrame({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return <div style={{ ...sampleSurface, ...style }}>{children}</div>;
@@ -37,6 +82,42 @@ function SvgGuidedDemo({ title, intro, label, note, rows }: { title: string; int
       </RuleGuidanceSection>
     </DemoCanvas>
   );
+}
+
+function SvgColorGuidedDemo({ title, intro, label, note, property, target, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; property: "fill-color" | "stroke-color"; target: "fill" | "stroke"; rows: readonly SvgDemoRow[] }) {
+  return (
+    <DemoCanvas title={title} intro={intro}>
+      <GeneratedRuleGuidanceSection table={svgTable} property={property} label={label} note={note} guidance={(value) => svgColorGuidance(target, value)} anchorPrefix={`svg-${property}`}>
+        <SvgSamples rows={rows} />
+      </GeneratedRuleGuidanceSection>
+    </DemoCanvas>
+  );
+}
+
+function svgWideRows(classNames: readonly string[], property: string, sample: (className: string) => ReactNode): SvgDemoRow[] {
+  return classNames.map((className) => {
+    const value = tokenValue(className) as CssWideKeyword;
+    return {
+      className,
+      guidance: cssWideKeywordGuidance(property, value),
+      css: `${property}:${value};`,
+      sample: sample(className),
+    };
+  });
+}
+
+function svgColorGuidance(target: "fill" | "stroke", value: string) {
+  const paint = target === "fill" ? "inside paint" : "outline paint";
+  if (value === "transparent") return `Makes the ${paint} transparent while the shape or page behind it remains visible.`;
+  if (value === "current") return `Uses currentColor so the SVG ${target} follows the surrounding text color.`;
+  if (value === "black" || value === "white") return `Uses the literal ${value} color for the SVG ${target}.`;
+  return `Uses the ${value} palette color for the SVG ${target}.`;
+}
+
+function opacityGuidance(target: "fill" | "stroke", value: string) {
+  if (value === "0") return `Makes the ${target} fully transparent.`;
+  if (value === "100") return `Makes the ${target} fully opaque.`;
+  return `Sets the ${target} opacity to ${value}%.`;
 }
 
 function CircleSample({ className, color, stroke = "#312e81", strokeWidth = 0 }: { className: string; color?: string; stroke?: string; strokeWidth?: number }) {
@@ -112,6 +193,30 @@ function NestedPathSample({ className, clip = false }: { className: string; clip
   );
 }
 
+const fillRuleWideRows: SvgDemoRow[] = [
+  { className: "fill-rule:inherit", css: "fill-rule:inherit;", guidance: cssWideKeywordGuidance("fill-rule", "inherit"), sample: <NestedPathSample className="fill-color:pink-500 fill-rule:inherit" /> },
+  { className: "fill-rule:initial", css: "fill-rule:initial;", guidance: cssWideKeywordGuidance("fill-rule", "initial"), sample: <NestedPathSample className="fill-color:pink-500 fill-rule:initial" /> },
+  { className: "fill-rule:revert", css: "fill-rule:revert;", guidance: cssWideKeywordGuidance("fill-rule", "revert"), sample: <NestedPathSample className="fill-color:pink-500 fill-rule:revert" /> },
+  { className: "fill-rule:revert-layer", css: "fill-rule:revert-layer;", guidance: cssWideKeywordGuidance("fill-rule", "revert-layer"), sample: <NestedPathSample className="fill-color:pink-500 fill-rule:revert-layer" /> },
+  { className: "fill-rule:unset", css: "fill-rule:unset;", guidance: cssWideKeywordGuidance("fill-rule", "unset"), sample: <NestedPathSample className="fill-color:pink-500 fill-rule:unset" /> },
+];
+
+const clipRuleWideRows: SvgDemoRow[] = [
+  { className: "clip-rule:inherit", css: "clip-rule:inherit;", guidance: cssWideKeywordGuidance("clip-rule", "inherit"), sample: <NestedPathSample className="clip-rule:inherit" clip /> },
+  { className: "clip-rule:initial", css: "clip-rule:initial;", guidance: cssWideKeywordGuidance("clip-rule", "initial"), sample: <NestedPathSample className="clip-rule:initial" clip /> },
+  { className: "clip-rule:revert", css: "clip-rule:revert;", guidance: cssWideKeywordGuidance("clip-rule", "revert"), sample: <NestedPathSample className="clip-rule:revert" clip /> },
+  { className: "clip-rule:revert-layer", css: "clip-rule:revert-layer;", guidance: cssWideKeywordGuidance("clip-rule", "revert-layer"), sample: <NestedPathSample className="clip-rule:revert-layer" clip /> },
+  { className: "clip-rule:unset", css: "clip-rule:unset;", guidance: cssWideKeywordGuidance("clip-rule", "unset"), sample: <NestedPathSample className="clip-rule:unset" clip /> },
+];
+
+const paintOrderWideRows: SvgDemoRow[] = [
+  { className: "paint-order:inherit", css: "paint-order:inherit;", guidance: cssWideKeywordGuidance("paint-order", "inherit"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:inherit" /> },
+  { className: "paint-order:initial", css: "paint-order:initial;", guidance: cssWideKeywordGuidance("paint-order", "initial"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:initial" /> },
+  { className: "paint-order:revert", css: "paint-order:revert;", guidance: cssWideKeywordGuidance("paint-order", "revert"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:revert" /> },
+  { className: "paint-order:revert-layer", css: "paint-order:revert-layer;", guidance: cssWideKeywordGuidance("paint-order", "revert-layer"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:revert-layer" /> },
+  { className: "paint-order:unset", css: "paint-order:unset;", guidance: cssWideKeywordGuidance("paint-order", "unset"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:unset" /> },
+];
+
 export function FillDemo() {
   const rows: SvgDemoRow[] = [
     {
@@ -133,15 +238,19 @@ export function FillDemo() {
       sample: <CircleSample className="fill-color:current" color="#0f766e" />,
     },
   ];
-  return <SvgGuidedDemo title="fill-color" intro="Fill sets the paint used for the inside of an SVG shape." label="fill-color:" note="Use fill for closed shapes and icons. It does not affect the outline paint; that is stroke-color." rows={rows} />;
+  return <SvgColorGuidedDemo title="fill-color" intro="Fill sets the paint used for the inside of an SVG shape." label="fill-color:" note="Use fill for closed shapes and icons. It does not affect the outline paint; that is stroke-color." property="fill-color" target="fill" rows={rows} />;
 }
 
 export function FillOpacityDemo() {
-  const rows: SvgDemoRow[] = [
-    { className: "fill-opacity:25", css: "fill-opacity:25%;", guidance: "Keeps only a faint fill so the backdrop or grid remains visible.", sample: <CircleSample className="fill-color:blue-500 fill-opacity:25" /> },
-    { className: "fill-opacity:50", css: "fill-opacity:50%;", guidance: "A balanced translucent fill for overlays or selected regions.", sample: <CircleSample className="fill-color:blue-500 fill-opacity:50" /> },
-    { className: "fill-opacity:100", css: "fill-opacity:100%;", guidance: "A fully opaque fill; the shape reads as solid.", sample: <CircleSample className="fill-color:blue-500 fill-opacity:100" /> },
-  ];
+  const rows: SvgDemoRow[] = fillOpacityClasses.map((className) => {
+    const value = tokenValue(className);
+    return {
+      className,
+      css: `fill-opacity:${value}%;`,
+      guidance: opacityGuidance("fill", value),
+      sample: <CircleSample className={`fill-color:blue-500 ${className}`} />,
+    };
+  });
   return <SvgGuidedDemo title="fill-opacity" intro="Fill opacity changes only the fill paint, not the stroke." label="fill-opacity:" note="Use fill-opacity when the shape interior should fade while its outline stays crisp." rows={rows} />;
 }
 
@@ -166,32 +275,48 @@ export function StrokeDemo() {
       ),
     },
   ];
-  return <SvgGuidedDemo title="stroke-color" intro="Stroke sets the outline paint for SVG paths and shapes." label="stroke-color:" note="Use stroke-color for outline paint. Pair it with stroke-width so the line is visible." rows={rows} />;
+  return <SvgColorGuidedDemo title="stroke-color" intro="Stroke sets the outline paint for SVG paths and shapes." label="stroke-color:" note="Use stroke-color for outline paint. Pair it with stroke-width so the line is visible." property="stroke-color" target="stroke" rows={rows} />;
 }
 
 export function StrokeOpacityDemo() {
-  const rows: SvgDemoRow[] = [
-    { className: "stroke-opacity:25", css: "stroke-opacity:25%;", guidance: "A faint outline that reads as secondary or disabled.", sample: <StrokeCircleSample className="stroke-color:violet-500 stroke-width:8 stroke-opacity:25 fill-color:transparent" /> },
-    { className: "stroke-opacity:75", css: "stroke-opacity:75%;", guidance: "A mostly visible outline that still lets the backdrop soften it.", sample: <StrokeCircleSample className="stroke-color:violet-500 stroke-width:8 stroke-opacity:75 fill-color:transparent" /> },
-    { className: "stroke-opacity:100", css: "stroke-opacity:100%;", guidance: "A fully opaque stroke for crisp icons and chart lines.", sample: <StrokeCircleSample className="stroke-color:violet-500 stroke-width:8 stroke-opacity:100 fill-color:transparent" /> },
-  ];
+  const rows: SvgDemoRow[] = strokeOpacityClasses.map((className) => {
+    const value = tokenValue(className);
+    return {
+      className,
+      css: `stroke-opacity:${value}%;`,
+      guidance: opacityGuidance("stroke", value),
+      sample: <StrokeCircleSample className={`stroke-color:violet-500 stroke-width:8 ${className} fill-color:transparent`} />,
+    };
+  });
   return <SvgGuidedDemo title="stroke-opacity" intro="Stroke opacity changes only the outline paint." label="stroke-opacity:" note="Use stroke-opacity when the line should fade but the fill should keep its own opacity." rows={rows} />;
 }
 
 export function StrokeDasharrayDemo() {
   const rows: SvgDemoRow[] = [
-    { className: "stroke-dasharray:2", css: "stroke-dasharray:2;", guidance: "A tight dash/gap pattern that still reads nearly continuous.", sample: <LineSample className="stroke-color:slate-800 stroke-width:6 stroke-linecap:round stroke-dasharray:2" /> },
-    { className: "stroke-dasharray:6", css: "stroke-dasharray:6;", guidance: "A larger repeating dash/gap pattern for routes, guides, or temporary outlines.", sample: <LineSample className="stroke-color:slate-800 stroke-width:6 stroke-linecap:round stroke-dasharray:6" /> },
+    ...strokeDasharrayClasses.map((className): SvgDemoRow => {
+      const value = tokenValue(className);
+      return {
+        className,
+        css: `stroke-dasharray:${value};`,
+        guidance: `Uses ${value} as the repeating dash and gap length.`,
+        sample: <LineSample className={`stroke-color:slate-800 stroke-width:6 stroke-linecap:round ${className}`} />,
+      };
+    }),
     { className: "stroke-dasharray:[6_4]", css: "stroke-dasharray:6 4;", guidance: "Use an arbitrary list when the dash and gap need different lengths.", sample: <LineSample className="stroke-color:slate-800 stroke-width:6 stroke-linecap:round stroke-dasharray:[6_4]" /> },
   ];
   return <SvgGuidedDemo title="stroke-dasharray" intro="Stroke dasharray turns a continuous SVG stroke into repeating dashes." label="stroke-dasharray:" note="The value is a dash/gap pattern. A single number repeats for both dash and gap; bracket values can spell out a custom list." rows={rows} />;
 }
 
 export function StrokeDashoffsetDemo() {
-  const rows: SvgDemoRow[] = [
-    { className: "stroke-dashoffset:2", css: "stroke-dashoffset:2px;", guidance: "Shifts the dash pattern slightly forward along the path.", sample: <LineSample className="stroke-color:pink-500 stroke-width:6 stroke-linecap:round stroke-dasharray:6 stroke-dashoffset:2" /> },
-    { className: "stroke-dashoffset:6", css: "stroke-dashoffset:6px;", guidance: "Moves the dash phase farther, useful for loading or progress animations.", sample: <LineSample className="stroke-color:pink-500 stroke-width:6 stroke-linecap:round stroke-dasharray:6 stroke-dashoffset:6" /> },
-  ];
+  const rows: SvgDemoRow[] = strokeDashoffsetClasses.map((className) => {
+    const value = tokenValue(className);
+    return {
+      className,
+      css: `stroke-dashoffset:${value}px;`,
+      guidance: `Shifts the dash pattern by ${value}px along the path.`,
+      sample: <LineSample className={`stroke-color:pink-500 stroke-width:6 stroke-linecap:round stroke-dasharray:6 ${className}`} />,
+    };
+  });
   return <SvgGuidedDemo title="stroke-dashoffset" intro="Stroke dashoffset shifts where a dash pattern begins." label="stroke-dashoffset:" note="Use this with stroke-dasharray. Animating the offset creates marching ants or progress effects." rows={rows} />;
 }
 
@@ -200,6 +325,7 @@ export function StrokeLinecapDemo() {
     { className: "stroke-linecap:butt", css: "stroke-linecap:butt;", guidance: "Cuts open stroke endpoints exactly at the path end.", sample: <LineSample className="stroke-color:violet-500 stroke-width:14 stroke-linecap:butt" /> },
     { className: "stroke-linecap:round", css: "stroke-linecap:round;", guidance: "Rounds open stroke endpoints for friendlier icon strokes.", sample: <LineSample className="stroke-color:violet-500 stroke-width:14 stroke-linecap:round" /> },
     { className: "stroke-linecap:square", css: "stroke-linecap:square;", guidance: "Extends endpoints by half the stroke width with a square cap.", sample: <LineSample className="stroke-color:violet-500 stroke-width:14 stroke-linecap:square" /> },
+    ...svgWideRows(strokeLinecapWideClasses, "stroke-linecap", (className) => <LineSample className={`stroke-color:violet-500 stroke-width:14 ${className}`} />),
   ];
   return <SvgGuidedDemo title="stroke-linecap" intro="Stroke linecap shapes the ends of open SVG paths." label="stroke-linecap:" note="The value only matters on open stroke endpoints; closed shapes have no loose end to cap." rows={rows} />;
 }
@@ -211,6 +337,7 @@ export function StrokeLinejoinDemo() {
     { className: "stroke-linejoin:bevel", css: "stroke-linejoin:bevel;", guidance: "Flattens the corner with a straight bevel.", sample: <CornerSample className="stroke-color:cyan-700 stroke-width:12 stroke-linejoin:bevel" /> },
     { className: "stroke-linejoin:arcs", css: "stroke-linejoin:arcs;", guidance: "Uses curved arcs where supported, matching the segments' outer edges.", sample: <CornerSample className="stroke-color:cyan-700 stroke-width:12 stroke-linejoin:arcs" /> },
     { className: "stroke-linejoin:miter-clip", css: "stroke-linejoin:miter-clip;", guidance: "Keeps a miter-like corner but clips overly long spikes.", sample: <CornerSample className="stroke-color:cyan-700 stroke-width:12 stroke-linejoin:miter-clip" /> },
+    ...svgWideRows(strokeLinejoinWideClasses, "stroke-linejoin", (className) => <CornerSample className={`stroke-color:cyan-700 stroke-width:12 ${className}`} />),
   ];
   return <SvgGuidedDemo title="stroke-linejoin" intro="Stroke linejoin shapes the corner where stroked SVG segments meet." label="stroke-linejoin:" note="Use this when icon corners need to feel sharp, rounded, or deliberately clipped." rows={rows} />;
 }
@@ -218,6 +345,7 @@ export function StrokeLinejoinDemo() {
 export function StrokeMiterlimitDemo() {
   const rows: SvgDemoRow[] = [
     { className: "stroke-miterlimit:1", css: "stroke-miterlimit:1;", guidance: "Clips the miter spike quickly, so acute joins become blunt.", sample: <CornerSample className="stroke-color:amber-500 stroke-width:12 stroke-linejoin:miter stroke-miterlimit:1" /> },
+    { className: "stroke-miterlimit:2", css: "stroke-miterlimit:2;", guidance: "Clips long spikes sooner than the browser default while still allowing modest corners.", sample: <CornerSample className="stroke-color:amber-500 stroke-width:12 stroke-linejoin:miter stroke-miterlimit:2" /> },
     { className: "stroke-miterlimit:4", css: "stroke-miterlimit:4;", guidance: "The browser default for many SVG strokes; moderate spikes remain.", sample: <CornerSample className="stroke-color:amber-500 stroke-width:12 stroke-linejoin:miter stroke-miterlimit:4" /> },
     { className: "stroke-miterlimit:10", css: "stroke-miterlimit:10;", guidance: "Allows a longer miter spike before clipping.", sample: <CornerSample className="stroke-color:amber-500 stroke-width:12 stroke-linejoin:miter stroke-miterlimit:10" /> },
   ];
@@ -228,16 +356,21 @@ export function FillRuleDemo() {
   const rows: SvgDemoRow[] = [
     { className: "fill-rule:nonzero", css: "fill-rule:nonzero;", guidance: "Uses winding direction to decide inside vs outside; same-direction nested paths stay filled.", sample: <NestedPathSample className="fill-color:pink-500 fill-rule:nonzero" /> },
     { className: "fill-rule:evenodd", css: "fill-rule:evenodd;", guidance: "Alternates fill on each crossing, so nested paths naturally create holes.", sample: <NestedPathSample className="fill-color:pink-500 fill-rule:evenodd" /> },
+    ...fillRuleWideRows,
   ];
   return <SvgGuidedDemo title="fill-rule" intro="Fill rule decides which parts of an overlapping SVG path count as inside the fill." label="fill-rule:" note="Use nonzero when winding direction is intentional; use evenodd when nested shapes should carve holes." rows={rows} />;
 }
 
 export function StrokeWidthDemo() {
-  const rows: SvgDemoRow[] = [
-    { className: "stroke-width:1", css: "stroke-width:1;", guidance: "A hairline SVG stroke for fine icon details.", sample: <StrokeCircleSample className="stroke-color:violet-500 stroke-width:1 fill-color:transparent" /> },
-    { className: "stroke-width:4", css: "stroke-width:4;", guidance: "A readable default outline for small icons and charts.", sample: <StrokeCircleSample className="stroke-color:violet-500 stroke-width:4 fill-color:transparent" /> },
-    { className: "stroke-width:9", css: "stroke-width:9;", guidance: "A heavy stroke for bold symbols or visible chart traces.", sample: <StrokeCircleSample className="stroke-color:violet-500 stroke-width:9 fill-color:transparent" /> },
-  ];
+  const rows: SvgDemoRow[] = strokeWidthClasses.map((className) => {
+    const value = tokenValue(className);
+    return {
+      className,
+      css: `stroke-width:${value};`,
+      guidance: value === "1" ? "A hairline SVG stroke for fine icon details." : value === "9" ? "A heavy stroke for bold symbols or visible chart traces." : `Sets the SVG stroke thickness to ${value}.`,
+      sample: <StrokeCircleSample className={`stroke-color:violet-500 ${className} fill-color:transparent`} />,
+    };
+  });
   return <SvgGuidedDemo title="stroke-width" intro="Stroke width sets the thickness of SVG outlines." label="stroke-width:" note="SVG stroke-width is unitless by default; the number is interpreted in the SVG coordinate system." rows={rows} />;
 }
 
@@ -245,6 +378,7 @@ export function ClipRuleDemo() {
   const rows: SvgDemoRow[] = [
     { className: "clip-rule:nonzero", css: "clip-rule:nonzero;", guidance: "Uses winding direction to decide which clipped regions are kept.", sample: <NestedPathSample className="clip-rule:nonzero" clip /> },
     { className: "clip-rule:evenodd", css: "clip-rule:evenodd;", guidance: "Alternates kept and removed regions, so nested paths carve holes in the clip.", sample: <NestedPathSample className="clip-rule:evenodd" clip /> },
+    ...clipRuleWideRows,
   ];
   return <SvgGuidedDemo title="clip-rule" intro="Clip rule uses the same inside/outside algorithms as fill-rule, but for clip paths." label="clip-rule:" note="Use it when an SVG clip path contains nested or self-overlapping shapes." rows={rows} />;
 }
@@ -256,6 +390,7 @@ export function PaintOrderDemo() {
     { className: "paint-order:stroke", css: "paint-order:stroke;", guidance: "Paints stroke first so the fill can sit on top of the inner edge.", sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:stroke" /> },
     { className: "paint-order:markers", css: "paint-order:markers;", guidance: "Paints markers before the other phases, useful for arrowheads and path endpoints.", sample: <LineSample className="stroke-color:violet-500 stroke-width:8 stroke-linecap:round paint-order:markers" markerId="paint-order-markers" /> },
     { className: "paint-order:[stroke_fill]", css: "paint-order:stroke fill;", guidance: "An explicit bracketed combination: stroke first, then fill.", sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:[stroke_fill]" /> },
+    ...paintOrderWideRows,
   ];
   return <SvgGuidedDemo title="paint-order" intro="Paint order controls the sequence of SVG fill, stroke, and markers." label="paint-order:" note="Use paint-order when a thick stroke hides too much fill or when markers need a different stacking order." rows={rows} />;
 }

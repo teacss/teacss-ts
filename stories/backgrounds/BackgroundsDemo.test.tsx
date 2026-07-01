@@ -9,18 +9,35 @@ const backgroundTable = tables.backgrounds as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => backgroundTable[property]?.map((row) => row.class) ?? [];
 
 const finiteDemos: [string, ComponentType][] = [
+  ["background-color", BackgroundColorDemo],
   ["background-repeat", BackgroundRepeatDemo],
   ["background-position", BackgroundPositionDemo],
   ["background-size", BackgroundSizeDemo],
   ["background-clip", BackgroundClipDemo],
   ["background-origin", BackgroundOriginDemo],
+  ["background-image", BackgroundImageDemo],
   ["background-attachment", BackgroundAttachmentDemo],
 ];
 
 test.each(finiteDemos)("%s demo renders every generated token as a visible example", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
 
-  for (const token of generatedTokens(property)) expect(html).toContain(`>${token}</p>`);
+  for (const token of generatedTokens(property)) expect(html).toContain(token);
+});
+
+test.each(finiteDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  for (const token of generatedTokens(property)) expect(html).toContain(`data-token="${token}"`);
+  expect(html).toContain('aria-label="Description"');
+});
+
+test("background repeat explains tiling values in beginner terms", () => {
+  const html = renderToStaticMarkup(<BackgroundRepeatDemo />);
+
+  expect(html).toContain("Tiles the image on both axes");
+  expect(html).toContain("Repeats the image only across the inline axis");
+  expect(html).toContain("Disables image tiling");
 });
 
 test("background color and image demos teach palette, alpha, variables, arbitrary images, and reset", () => {

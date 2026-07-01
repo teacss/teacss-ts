@@ -1,8 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
+const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
 
 // A small dotted source image, used to show how repeat / position / size / origin
 // reshape one tile. Transparent gaps let the box surface show through.
@@ -37,6 +41,69 @@ function BackgroundSamples({ samples, sampleStyle = swatch }: { samples: readonl
         </LabeledSample>
       ))}
     </div>
+  );
+}
+
+function backgroundGuidance(property: string, value: string, className: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+
+  if (property === "background-color") {
+    if (value === "transparent") return "Makes the background transparent while the element keeps its layout box.";
+    if (value === "current") return "Uses currentColor, so the background follows the element's text color.";
+    if (value === "black" || value === "white") return `Uses literal ${value} for the background fill.`;
+    return `Uses the ${value} palette color as the solid background fill.`;
+  }
+
+  if (property === "background-image") return "Clears the background image layer; background-color can still paint behind it.";
+
+  if (property === "background-repeat") {
+    if (value === "repeat" || value === "both") return "Tiles the image on both axes.";
+    if (value === "repeat-x" || value === "x") return "Repeats the image only across the inline axis.";
+    if (value === "repeat-y" || value === "y") return "Repeats the image only down the block axis.";
+    if (value === "no-repeat" || value === "none") return "Disables image tiling; the image is drawn once.";
+    if (value === "space") return "Repeats whole tiles and distributes leftover space between them.";
+    if (value === "round") return "Repeats tiles and scales them so they fit without clipping.";
+  }
+
+  if (property === "background-position") {
+    if (value === "center") return "Centers the image inside the background positioning area.";
+    if (value.includes("-")) return `Anchors the image to the ${value.replace("-", " ")} corner.`;
+    return `Anchors the image to the ${value} side of the background positioning area.`;
+  }
+
+  if (property === "background-size") {
+    if (value === "auto") return "Keeps the image at its natural size.";
+    if (value === "cover") return "Scales the image until the box is covered; extra image area may be cropped.";
+    if (value === "contain") return "Scales the image so the whole image fits inside the box.";
+    if (value === "full") return "Stretches the image to 100% of both box axes.";
+  }
+
+  if (property === "background-clip") {
+    if (value === "text") return "Clips the background to the glyph shapes; pair it with transparent text color.";
+    const box = value.endsWith("-box") ? value : `${value}-box`;
+    return `Stops background painting at the ${box.replace("-", " ")} edge.`;
+  }
+
+  if (property === "background-origin") {
+    const box = value.endsWith("-box") ? value : `${value}-box`;
+    return `Positions the background image from the ${box.replace("-", " ")} edge.`;
+  }
+
+  if (property === "background-attachment") {
+    if (value === "fixed") return "Fixes the background to the viewport while the element scrolls over it.";
+    if (value === "local") return "Moves the background with the element's scrollable content.";
+    if (value === "scroll") return "Keeps the background attached to the element box as page content scrolls.";
+  }
+
+  return `Uses ${className} to set ${property} to ${value}.`;
+}
+
+function GuidedBackgroundSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+  return (
+    <GeneratedRuleGuidanceSection table={backgroundsTable} property={property} label={label} note={note} guidance={(value, className) => backgroundGuidance(property, value, className)} anchorPrefix={`backgrounds-${property}`}>
+      {children}
+    </GeneratedRuleGuidanceSection>
   );
 }
 
@@ -143,9 +210,9 @@ const backgroundAttachmentSamples = [
 export function BackgroundColorDemo() {
   return (
     <DemoCanvas title="background-color" intro="Solid fill from the palette, plus alpha, CSS variable fallback, transparent, and currentColor forms. The full palette lives in the shared Colors section.">
-      <DemoSection label="bg-color:" note="Use palette tokens for fixed fills, /NN for alpha, and $name|fallback when the fill should come from a CSS variable with a clear default.">
+      <GuidedBackgroundSection property="background-color" label="bg-color:" note="Use palette tokens for fixed fills, /NN for alpha, and $name|fallback when the fill should come from a CSS variable with a clear default.">
         <BackgroundSamples samples={backgroundColorSamples} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -153,9 +220,9 @@ export function BackgroundColorDemo() {
 export function BackgroundRepeatDemo() {
   return (
     <DemoCanvas title="background-repeat" intro="Controls how a single source image tiles across the box.">
-      <DemoSection label="bg-repeat:" note="repeat/repeat-x/repeat-y are CSS values; both/x/y/none are TeaCSS aliases that keep the intent short while emitting the same property.">
+      <GuidedBackgroundSection property="background-repeat" label="bg-repeat:" note="repeat/repeat-x/repeat-y are CSS values; both/x/y/none are TeaCSS aliases that keep the intent short while emitting the same property.">
         <BackgroundSamples samples={backgroundRepeatSamples} sampleStyle={{ ...swatch, ...dot, color: "#18181b", backgroundColor: "#f8fafc" }} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -164,9 +231,9 @@ export function BackgroundPositionDemo() {
   const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto" } as const;
   return (
     <DemoCanvas title="background-position" intro="Anchors a single (non-repeating) background image within the box.">
-      <DemoSection label="bg-position:" note="Side and corner values move the image anchor. The CSS-wide values reset or inherit the positioning behavior through the cascade.">
+      <GuidedBackgroundSection property="background-position" label="bg-position:" note="Side and corner values move the image anchor. The CSS-wide values reset or inherit the positioning behavior through the cascade.">
         <BackgroundSamples samples={backgroundPositionSamples} sampleStyle={base} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -175,9 +242,9 @@ export function BackgroundSizeDemo() {
   const base = { ...swatch, ...dark, ...photo, backgroundRepeat: undefined } as const;
   return (
     <DemoCanvas title="background-size" intro="Scales the background image relative to the box.">
-      <DemoSection label="bg-size:" note="auto keeps the image's own size, cover crops to fill, contain fits the whole image, and full stretches it to both box axes.">
+      <GuidedBackgroundSection property="background-size" label="bg-size:" note="auto keeps the image's own size, cover crops to fill, contain fits the whole image, and full stretches it to both box axes.">
         <BackgroundSamples samples={backgroundSizeSamples} sampleStyle={base} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -186,9 +253,9 @@ export function BackgroundClipDemo() {
   const fill = { ...photo, backgroundRepeat: "no-repeat" } as const;
   return (
     <DemoCanvas title="background-clip" intro="Limits how far the background paints toward the box edges.">
-      <DemoSection label="bg-clip:" note="The *-box values are CSS names; border/padding/content are TeaCSS aliases. text clips the background to the glyph shapes.">
+      <GuidedBackgroundSection property="background-clip" label="bg-clip:" note="The *-box values are CSS names; border/padding/content are TeaCSS aliases. text clips the background to the glyph shapes.">
         <BackgroundSamples samples={backgroundClipSamples} sampleStyle={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)" }} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -200,9 +267,9 @@ export function BackgroundOriginDemo() {
   const tile = { ...photo, backgroundRepeat: "no-repeat", backgroundSize: "64px 64px" } as const;
   return (
     <DemoCanvas title="background-origin" intro="Sets which box edge the background image is positioned from.">
-      <DemoSection label="bg-origin:" note="The origin is the positioning area for background-position. border/padding/content are aliases for the matching *-box CSS values.">
+      <GuidedBackgroundSection property="background-origin" label="bg-origin:" note="The origin is the positioning area for background-position. border/padding/content are aliases for the matching *-box CSS values.">
         <BackgroundSamples samples={backgroundOriginSamples} sampleStyle={{ ...frame, ...tile }} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -210,9 +277,9 @@ export function BackgroundOriginDemo() {
 export function BackgroundImageDemo() {
   return (
     <DemoCanvas title="background-image" intro="Sets the background image layer — an arbitrary CSS value such as a gradient.">
-      <DemoSection label="bg-image:" note="Use bracket syntax for complete CSS image functions. bg-image:none clears the image layer while leaving background-color available.">
+      <GuidedBackgroundSection property="background-image" label="bg-image:" note="Use bracket syntax for complete CSS image functions. bg-image:none clears the image layer while leaving background-color available.">
         <BackgroundSamples samples={backgroundImageSamples} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }
@@ -220,9 +287,9 @@ export function BackgroundImageDemo() {
 export function BackgroundAttachmentDemo() {
   return (
     <DemoCanvas title="background-attachment" intro="Controls whether the background scrolls with content, with the element, or stays fixed.">
-      <DemoSection label="bg-attachment:" note="Scroll each box: fixed follows the viewport, local follows the scrolled content, and scroll stays attached to the element's own box.">
+      <GuidedBackgroundSection property="background-attachment" label="bg-attachment:" note="Scroll each box: fixed follows the viewport, local follows the scrolled content, and scroll stays attached to the element's own box.">
         <BackgroundSamples samples={backgroundAttachmentSamples} sampleStyle={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }} />
-      </DemoSection>
+      </GuidedBackgroundSection>
     </DemoCanvas>
   );
 }

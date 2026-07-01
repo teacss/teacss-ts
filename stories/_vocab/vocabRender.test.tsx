@@ -4,14 +4,14 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { propRender } from "./vocabRender";
 
 test("propRender keeps large vocab pages as token coverage", () => {
-  const Demo = () => <div>demo body</div>;
-  const Render = propRender("backgrounds", "background-color", Demo);
+  const Render = propRender("borders", "border-color");
   const html = renderToStaticMarkup(<Render />);
 
-  expect(html).toContain("demo body");
-  expect(html).toContain("Available background-color classes");
-  expect(html).toContain("bg-color:gray-100");
-  expect(html).toContain(`data-token="bg-color:gray-100"`);
+  expect(html).toContain("border-color");
+  expect(html).toContain("border-color has many generated tokens");
+  expect(html).toContain("border-color:gray-100");
+  expect(html).toContain(`data-token="border-color:gray-100"`);
+  expect(html).toContain("Applies a design-system color token as the border color.");
   expect(html).toContain("rg-token");
   expect(html).not.toContain("vt-root");
   expect(html).not.toContain("Reference");
@@ -19,20 +19,21 @@ test("propRender keeps large vocab pages as token coverage", () => {
 
 test("propRender injects compact class references before DemoCanvas examples without authored guidance", () => {
   const Demo = () => (
-    <DemoCanvas title="background-repeat" intro="Controls how a background image tiles.">
+    <DemoCanvas title="space" intro="Sets sibling spacing on one axis.">
       <div>demo body</div>
     </DemoCanvas>
   );
-  const Render = propRender("backgrounds", "background-repeat", Demo);
+  const Render = propRender("spacing", "space", Demo);
   const html = renderToStaticMarkup(<Render />);
 
-  expect(html).toContain("bg-repeat:repeat");
-  expect(html).toContain(`data-token="bg-repeat:repeat"`);
-  expect(html).toContain("Hover a token to inspect the emitted CSS.");
+  expect(html).toContain("space-x:1x");
+  expect(html).toContain(`data-token="space-x:1x"`);
+  expect(html).toContain("space tokens are listed with the CSS effect each one teaches.");
+  expect(html).toContain("Sets margin-inline-start and margin-inline-end together.");
   expect(html).toContain("rg-token");
-  expect(html).not.toContain("Sets <code>background-repeat</code>");
+  expect(html).not.toContain("Sets <code>space</code>");
   expect(html).not.toContain("<table");
-  expect(html.indexOf("Available background-repeat classes")).toBeLessThan(html.indexOf("demo body"));
+  expect(html.indexOf("space tokens are listed")).toBeLessThan(html.indexOf("demo body"));
 });
 
 test("propRender does not duplicate categories with authored guidance", () => {
@@ -87,17 +88,60 @@ test("propRender does not prepend duplicate references for grid learning demos",
   expect(html).not.toContain("Available grid-auto-flow classes");
 });
 
+test("propRender does not prepend duplicate references for text learning demos", () => {
+  const Demo = () => (
+    <DemoCanvas title="text-align" intro="Aligns inline text.">
+      <div>demo body</div>
+    </DemoCanvas>
+  );
+  const Render = propRender("text", "text-align", Demo);
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain("demo body");
+  expect(html).not.toContain("Available text-align classes");
+});
+
+test("propRender can suppress references for individual authored properties", () => {
+  const Demo = () => (
+    <DemoCanvas title="background-repeat" intro="Controls how a background image tiles.">
+      <div>demo body</div>
+    </DemoCanvas>
+  );
+  const BackgroundRender = propRender("backgrounds", "background-repeat", Demo);
+  const BorderRender = propRender("borders", "border-repeat", Demo);
+  const ContentRender = propRender("counters", "content", Demo);
+  const RingWidthRender = propRender("shadows", "ring-width", Demo);
+  const backgroundHtml = renderToStaticMarkup(<BackgroundRender />);
+  const borderHtml = renderToStaticMarkup(<BorderRender />);
+  const contentHtml = renderToStaticMarkup(<ContentRender />);
+  const ringWidthHtml = renderToStaticMarkup(<RingWidthRender />);
+
+  expect(backgroundHtml).toContain("demo body");
+  expect(backgroundHtml).not.toContain("Available background-repeat classes");
+  expect(borderHtml).toContain("demo body");
+  expect(borderHtml).not.toContain("Available border-repeat classes");
+  expect(contentHtml).toContain("demo body");
+  expect(contentHtml).not.toContain("Available content classes");
+  expect(ringWidthHtml).toContain("demo body");
+  expect(ringWidthHtml).not.toContain("Available ring-width classes");
+});
+
 test("propRender does not prepend duplicate references for other authored learning demos", () => {
   const samples = [
     ["animations", "animation-direction"],
+    ["backgrounds", "background-color"],
+    ["borders", "border-color"],
     ["filters", "blur"],
+    ["counters", "counter-increment"],
     ["interactivity", "appearance"],
     ["layout", "overflow"],
     ["masking", "mask-repeat"],
     ["positioning", "display"],
     ["scrolling", "scrollbar-width"],
+    ["shadows", "shadow-color"],
     ["sizing", "width"],
     ["svg", "fill-color"],
+    ["transforms", "rotate"],
     ["typography", "white-space"],
   ] as const;
 
@@ -123,6 +167,7 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   expect(html).toContain("Controls background size");
   expect(html).toContain("W3C CSS: background-size");
   expect(html).toContain("https://www.w3.org/TR/css-backgrounds-4/#propdef-background-size");
-  expect(html).toContain("Available background-size classes");
+  expect(html).toContain("background-size tokens are listed with the CSS effect each one teaches.");
+  expect(html).toContain("Scales the background image with cover.");
   expect(html).not.toContain("TeaCSS classes for background-size");
 });

@@ -5252,6 +5252,10 @@
         "css": "gap:var(--spacing-9x);"
       },
       {
+        "class": "gap:normal",
+        "css": "gap:normal;"
+      },
+      {
         "class": "gap-x:0",
         "css": "column-gap:0;"
       },
@@ -5292,6 +5296,10 @@
         "css": "column-gap:var(--spacing-9x);"
       },
       {
+        "class": "gap-x:normal",
+        "css": "column-gap:normal;"
+      },
+      {
         "class": "gap-y:0",
         "css": "row-gap:0;"
       },
@@ -5330,6 +5338,10 @@
       {
         "class": "gap-y:9x",
         "css": "row-gap:var(--spacing-9x);"
+      },
+      {
+        "class": "gap-y:normal",
+        "css": "row-gap:normal;"
       }
     ]
   },

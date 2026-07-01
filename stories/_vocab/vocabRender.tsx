@@ -1,7 +1,8 @@
 import type { ComponentType, CSSProperties } from "react";
+import { explainCssDeclarations } from "../_shared/cssValueLearning";
 import { PropertyIntro, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
-import { RuleExample, type RuleTokenGroup, RuleTokenGroups, ruleStack } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup } from "../_shared/RuleTokenGallery";
 import tables from "./tables.generated.json";
 import type { VocabRow } from "./VocabTable";
 
@@ -10,7 +11,36 @@ const data = tables as Record<string, Record<string, VocabRow[]>>;
 const pageStack: CSSProperties = { display: "grid", gap: 24 };
 const groupPreview: CSSProperties = { display: "grid", gap: 12 };
 const compactClassLimit = 30;
-const authoredGuidanceCategories = new Set(["a11y", "alignments", "animations", "compositing", "containment", "filters", "flexbox", "fonts", "grid", "interactivity", "layout", "masking", "positioning", "rendering", "scrolling", "sizing", "svg", "tables", "transitions", "typography", "variable"]);
+const authoredGuidanceCategories = new Set([
+  "a11y",
+  "alignments",
+  "animations",
+  "backgrounds",
+  "borders",
+  "compositing",
+  "containment",
+  "counters",
+  "filters",
+  "flexbox",
+  "fonts",
+  "grid",
+  "interactivity",
+  "layout",
+  "masking",
+  "positioning",
+  "rendering",
+  "scrolling",
+  "shadows",
+  "sizing",
+  "svg",
+  "tables",
+  "text",
+  "transforms",
+  "transitions",
+  "typography",
+  "variable",
+]);
+const authoredGuidanceProperties = new Set<string>();
 
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");
@@ -46,6 +76,14 @@ function groupsFor(rows: VocabRow[]) {
   });
 }
 
+function guidanceRowsFor(rows: VocabRow[]): RuleGuidanceRow[] {
+  return rows.map((row) => ({
+    className: row.class,
+    css: row.css,
+    guidance: explainCssDeclarations(row.css),
+  }));
+}
+
 function labelFor(property: string, groups: RuleTokenGroup[]) {
   const prefixes = groups.map((group) => {
     const className = group.rows[0]?.className ?? "";
@@ -60,26 +98,21 @@ function labelFor(property: string, groups: RuleTokenGroup[]) {
 function RuleCoverage({ category, property, rows, compact }: { category: string; property: string; rows: VocabRow[]; compact: boolean }) {
   const groups = groupsFor(rows);
   if (groups.length === 0) return null;
-  if (compact) {
-    return (
-      <RuleExample label={labelFor(property, groups)} note={`Available ${property} classes. Hover a token to inspect the emitted CSS.`}>
-        <RuleTokenGroups groups={groups} anchorPrefix={`${category}-${property}`} />
-      </RuleExample>
-    );
-  }
   return (
-    <RuleExample label={labelFor(property, groups)} note={`Available ${property} classes. Hover a token to inspect the emitted CSS.`}>
-      <div style={ruleStack}>
-        <RuleTokenGroups groups={groups} anchorPrefix={`${category}-${property}`} />
-      </div>
-    </RuleExample>
+    <RuleGuidanceSection
+      label={labelFor(property, groups)}
+      note={compact ? `${property} tokens are listed with the CSS effect each one teaches. Hover any token for the exact emitted CSS.` : `${property} has many generated tokens, so this reference keeps every emitted class visible with a short CSS explanation. Hover any token for the exact emitted CSS.`}
+      rows={guidanceRowsFor(rows)}
+      guidanceHeader="Description"
+      anchorPrefix={`${category}-${property}`}
+    />
   );
 }
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
   const compact = rows.length <= compactClassLimit;
-  const hasAuthoredGuidance = authoredGuidanceCategories.has(category);
+  const hasAuthoredGuidance = Boolean(Demo) && (authoredGuidanceCategories.has(category) || authoredGuidanceProperties.has(`${category}/${property}`));
   const ruleCoverage = hasAuthoredGuidance ? null : <RuleCoverage category={category} property={property} rows={rows} compact={compact} />;
   return () => (
     <div style={pageStack}>

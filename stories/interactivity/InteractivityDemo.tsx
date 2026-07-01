@@ -1,9 +1,14 @@
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import type { ReactNode } from "react";
+import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
+const interactivityTable = tables.interactivity as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -41,71 +46,150 @@ const appearanceRows = appearanceValues.map(
   }),
 );
 
-const userSelectRows = [
-  { className: "user-select:auto", guidance: "Let the browser choose normal selection behavior for the element.", css: "user-select:auto;" },
-  { className: "user-select:text", guidance: "Force ordinary text selection when an ancestor disables it.", css: "user-select:text;" },
-  { className: "user-select:none", guidance: "Prevent accidental text selection on drag handles, buttons, and custom controls.", css: "user-select:none;" },
-  { className: "user-select:contain", guidance: "Keep a selection from escaping outside this element where supported.", css: "user-select:contain;" },
-  { className: "user-select:all", guidance: "Select the whole block at once, useful for copyable commands or tokens.", css: "user-select:all;" },
-] satisfies readonly RuleGuidanceRow[];
+function paletteColorGuidance(property: string, value: string) {
+  if (value === "transparent") return `Makes ${property} transparent.`;
+  if (value === "current") return `Uses currentColor, so ${property} follows the element's text color.`;
+  if (value === "black" || value === "white") return `Uses literal ${value} for ${property}.`;
+  return `Uses the ${value} palette color for ${property}.`;
+}
 
-const pointerEventsRows = [
-  { className: "pointer-events:auto", guidance: "Use the normal hit-testing behavior for HTML elements.", css: "pointer-events:auto;" },
-  { className: "pointer-events:none", guidance: "Make the element transparent to pointer hit-testing so clicks pass through.", css: "pointer-events:none;" },
-  { className: "pointer-events:all", guidance: "Make an SVG element respond anywhere in its painted or unpainted shape.", css: "pointer-events:all;" },
-  { className: "pointer-events:visiblePainted", guidance: "SVG hit-testing: only visible painted fill or stroke can receive events.", css: "pointer-events:visiblePainted;" },
-  { className: "pointer-events:visibleFill", guidance: "SVG hit-testing: only the visible fill area can receive events.", css: "pointer-events:visibleFill;" },
-  { className: "pointer-events:visibleStroke", guidance: "SVG hit-testing: only the visible stroke can receive events.", css: "pointer-events:visibleStroke;" },
-  { className: "pointer-events:visible", guidance: "SVG hit-testing: visible fill or stroke geometry can receive events.", css: "pointer-events:visible;" },
-  { className: "pointer-events:painted", guidance: "SVG hit-testing: painted fill or stroke can receive events, even if hidden by visibility.", css: "pointer-events:painted;" },
-  { className: "pointer-events:fill", guidance: "SVG hit-testing: the fill geometry is the click target.", css: "pointer-events:fill;" },
-  { className: "pointer-events:stroke", guidance: "SVG hit-testing: the stroke geometry is the click target.", css: "pointer-events:stroke;" },
-  { className: "pointer-events:bounding-box", guidance: "SVG hit-testing: the element's bounding box is the click target.", css: "pointer-events:bounding-box;" },
-] satisfies readonly RuleGuidanceRow[];
+function cursorGuidance(value: string) {
+  const cascade = cascadeGuidance("cursor", value);
+  if (cascade) return cascade;
+  if (value === "auto") return "Lets the browser pick the cursor from the element and context.";
+  if (value === "default") return "Shows the platform's default arrow cursor.";
+  if (value === "none") return "Hides the cursor while it is over the element.";
+  if (value === "context-menu") return "Indicates that a context menu is available.";
+  if (value === "help") return "Indicates that help or more information is available.";
+  if (value === "pointer") return "Indicates a clickable link or button-like target.";
+  if (value === "progress") return "Shows that work is happening while the page remains usable.";
+  if (value === "wait") return "Shows that the user should wait before interacting.";
+  if (value === "cell") return "Indicates selectable table cells or grid cells.";
+  if (value === "crosshair") return "Shows a precise crosshair for drawing or targeting.";
+  if (value === "text") return "Indicates horizontal text can be selected or edited.";
+  if (value === "vertical-text") return "Indicates vertical text can be selected or edited.";
+  if (value === "alias") return "Indicates the drag action will create an alias or shortcut.";
+  if (value === "copy") return "Indicates the drag action will copy the item.";
+  if (value === "move") return "Indicates the drag action will move the item.";
+  if (value === "no-drop") return "Indicates the dragged item cannot be dropped here.";
+  if (value === "not-allowed") return "Indicates the action is unavailable at this target.";
+  if (value === "grab") return "Indicates something can be grabbed and dragged.";
+  if (value === "grabbing") return "Indicates something is currently being dragged.";
+  if (value === "all-scroll") return "Indicates the content can be scrolled in any direction.";
+  if (value === "col-resize") return "Indicates a column edge can be dragged horizontally.";
+  if (value === "row-resize") return "Indicates a row edge can be dragged vertically.";
+  if (["n-resize", "e-resize", "s-resize", "w-resize", "ne-resize", "nw-resize", "se-resize", "sw-resize"].includes(value)) return `Indicates resizing toward the ${value.replace("-resize", "").toUpperCase()} edge or corner.`;
+  if (value === "ew-resize") return "Indicates horizontal east-west resizing.";
+  if (value === "ns-resize") return "Indicates vertical north-south resizing.";
+  if (value === "nesw-resize") return "Indicates diagonal resizing between the north-east and south-west corners.";
+  if (value === "nwse-resize") return "Indicates diagonal resizing between the north-west and south-east corners.";
+  if (value === "zoom-in") return "Indicates the target can zoom in.";
+  if (value === "zoom-out") return "Indicates the target can zoom out.";
+  return `Shows the ${value} cursor.`;
+}
 
-const resizeRows = [
-  { className: "resize:none", guidance: "Remove the resize handle.", css: "resize:none;" },
-  { className: "resize:both", guidance: "Allow resizing in both physical axes.", css: "resize:both;" },
-  { className: "resize:horizontal", guidance: "Allow width-only resizing.", css: "resize:horizontal;" },
-  { className: "resize:vertical", guidance: "Allow height-only resizing.", css: "resize:vertical;" },
-  { className: "resize:block", guidance: "Allow resizing in the logical block axis.", css: "resize:block;" },
-  { className: "resize:inline", guidance: "Allow resizing in the logical inline axis.", css: "resize:inline;" },
-  { className: "resize:x", guidance: "TeaCSS alias for resize:horizontal.", css: "resize:horizontal;" },
-  { className: "resize:y", guidance: "TeaCSS alias for resize:vertical.", css: "resize:vertical;" },
-] satisfies readonly RuleGuidanceRow[];
+function interactivityGuidance(property: string, value: string, className: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
 
-const touchActionRows = [
-  { className: "touch-action:auto", guidance: "Let the browser handle all normal browser gestures.", css: "touch-action:auto;" },
-  { className: "touch-action:none", guidance: "Disable browser gestures so a custom gesture surface can handle touch input.", css: "touch-action:none;" },
-  { className: "touch-action:pan-x", guidance: "Allow horizontal panning only.", css: "touch-action:pan-x;" },
-  { className: "touch-action:pan-y", guidance: "Allow vertical panning only.", css: "touch-action:pan-y;" },
-  { className: "touch-action:pan-left", guidance: "Allow panning that starts toward the left.", css: "touch-action:pan-left;" },
-  { className: "touch-action:pan-right", guidance: "Allow panning that starts toward the right.", css: "touch-action:pan-right;" },
-  { className: "touch-action:pan-up", guidance: "Allow panning that starts upward.", css: "touch-action:pan-up;" },
-  { className: "touch-action:pan-down", guidance: "Allow panning that starts downward.", css: "touch-action:pan-down;" },
-  { className: "touch-action:pinch-zoom", guidance: "Allow pinch zooming while restricting other gestures through neighboring values.", css: "touch-action:pinch-zoom;" },
-  { className: "touch-action:manipulation", guidance: "Allow panning and pinch zooming while disabling double-tap zoom delays.", css: "touch-action:manipulation;" },
-] satisfies readonly RuleGuidanceRow[];
+  if (property === "accent-color") return paletteColorGuidance(property, value);
+  if (property === "caret-color") return paletteColorGuidance(property, value);
+  if (property === "cursor") return cursorGuidance(value);
 
-const colorSchemeRows = [
-  { className: "color-scheme:normal", guidance: "Use the page's normal color-scheme negotiation.", css: "color-scheme:normal;" },
-  { className: "color-scheme:light", guidance: "Tell native widgets to render in light mode.", css: "color-scheme:light;" },
-  { className: "color-scheme:dark", guidance: "Tell native widgets to render in dark mode.", css: "color-scheme:dark;" },
-  { className: "color-scheme:light-dark", guidance: "Support light first, then dark if the environment chooses it.", css: "color-scheme:light dark;" },
-  { className: "color-scheme:dark-light", guidance: "Support dark first, then light if the environment chooses it.", css: "color-scheme:dark light;" },
-  { className: "color-scheme:only-light", guidance: "Force only the light scheme for this subtree.", css: "color-scheme:only light;" },
-  { className: "color-scheme:only-dark", guidance: "Force only the dark scheme for this subtree.", css: "color-scheme:only dark;" },
-] satisfies readonly RuleGuidanceRow[];
+  if (property === "user-select") {
+    if (value === "auto") return "Let the browser choose normal selection behavior for the element.";
+    if (value === "text") return "Force ordinary text selection when an ancestor disables it.";
+    if (value === "none") return "Prevent accidental text selection on drag handles, buttons, and custom controls.";
+    if (value === "contain") return "Keep a selection from escaping outside this element where supported.";
+    if (value === "all") return "Select the whole block at once, useful for copyable commands or tokens.";
+  }
 
-const fieldSizingRows = [
-  { className: "field-sizing:fixed", guidance: "Keep the form control at its specified width and height.", css: "field-sizing:fixed;" },
-  { className: "field-sizing:content", guidance: "Let the control become content-sized where supported.", css: "field-sizing:content;" },
-] satisfies readonly RuleGuidanceRow[];
+  if (property === "pointer-events") {
+    if (value === "auto") return "Use the normal hit-testing behavior for HTML elements.";
+    if (value === "none") return "Make the element transparent to pointer hit-testing so clicks pass through.";
+    if (value === "all") return "Make an SVG element respond anywhere in its painted or unpainted shape.";
+    if (value === "visiblePainted") return "SVG hit-testing: only visible painted fill or stroke can receive events.";
+    if (value === "visibleFill") return "SVG hit-testing: only the visible fill area can receive events.";
+    if (value === "visibleStroke") return "SVG hit-testing: only the visible stroke can receive events.";
+    if (value === "visible") return "SVG hit-testing: visible fill or stroke geometry can receive events.";
+    if (value === "painted") return "SVG hit-testing: painted fill or stroke can receive events, even if hidden by visibility.";
+    if (value === "fill") return "SVG hit-testing: the fill geometry is the click target.";
+    if (value === "stroke") return "SVG hit-testing: the stroke geometry is the click target.";
+    if (value === "bounding-box") return "SVG hit-testing: the element's bounding box is the click target.";
+  }
+
+  if (property === "resize") {
+    if (value === "none") return "Remove the resize handle.";
+    if (value === "both") return "Allow resizing in both physical axes.";
+    if (value === "horizontal") return "Allow width-only resizing.";
+    if (value === "vertical") return "Allow height-only resizing.";
+    if (value === "block") return "Allow resizing in the logical block axis.";
+    if (value === "inline") return "Allow resizing in the logical inline axis.";
+    if (value === "x") return "TeaCSS alias for resize:horizontal.";
+    if (value === "y") return "TeaCSS alias for resize:vertical.";
+  }
+
+  if (property === "touch-action") {
+    if (value === "auto") return "Let the browser handle all normal browser gestures.";
+    if (value === "none") return "Disable browser gestures so a custom gesture surface can handle touch input.";
+    if (value === "pan-x") return "Allow horizontal panning only.";
+    if (value === "pan-y") return "Allow vertical panning only.";
+    if (value === "pan-left") return "Allow panning that starts toward the left.";
+    if (value === "pan-right") return "Allow panning that starts toward the right.";
+    if (value === "pan-up") return "Allow panning that starts upward.";
+    if (value === "pan-down") return "Allow panning that starts downward.";
+    if (value === "pinch-zoom") return "Allow pinch zooming while restricting other gestures through neighboring values.";
+    if (value === "manipulation") return "Allow panning and pinch zooming while disabling double-tap zoom delays.";
+  }
+
+  if (property === "color-scheme") {
+    if (value === "normal") return "Use the page's normal color-scheme negotiation.";
+    if (value === "light") return "Tell native widgets to render in light mode.";
+    if (value === "dark") return "Tell native widgets to render in dark mode.";
+    if (value === "light-dark") return "Support light first, then dark if the environment chooses it.";
+    if (value === "dark-light") return "Support dark first, then light if the environment chooses it.";
+    if (value === "only-light") return "Force only the light scheme for this subtree.";
+    if (value === "only-dark") return "Force only the dark scheme for this subtree.";
+  }
+
+  if (property === "field-sizing") {
+    if (value === "fixed") return "Keep the form control at its specified width and height.";
+    if (value === "content") return "Let the control become content-sized where supported.";
+  }
+
+  if (property === "user-drag") {
+    if (value === "auto") return "Let the browser decide whether the element can be dragged.";
+    if (value === "element") return "Allow the element itself to be dragged where WebKit supports it.";
+    if (value === "none") return "Prevent the element from being picked up as a draggable item.";
+  }
+
+  if (property === "caret-shape") {
+    if (value === "auto") return "Let the browser choose the insertion caret shape.";
+    if (value === "bar") return "Render the caret as the usual vertical bar.";
+    if (value === "block") return "Render the caret as a block over the next character.";
+    if (value === "underscore") return "Render the caret as an underscore below the text.";
+  }
+
+  if (property === "print-color-adjust") {
+    if (value === "economy") return "Allow the browser to simplify colors and backgrounds for printing.";
+    if (value === "exact") return "Ask the browser to preserve colors and backgrounds exactly when printing.";
+  }
+
+  return `Uses ${className} to set ${property} to ${value}.`;
+}
+
+function GuidedInteractivitySection({ property, label = `${property}:`, note, children }: { property: string; label?: string; note: ReactNode; children: ReactNode }) {
+  return (
+    <GeneratedRuleGuidanceSection table={interactivityTable} property={property} label={label} note={note} guidance={(value, className) => interactivityGuidance(property, value, className)} anchorPrefix={`interactivity-${property}`}>
+      {children}
+    </GeneratedRuleGuidanceSection>
+  );
+}
 
 export function CursorDemo() {
   return (
     <DemoCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
-      <DemoSection label="cursor:* (representative values)" note="Hover each chip to see its cursor shape.">
+      <GuidedInteractivitySection property="cursor" label="cursor:" note="Cursor utilities communicate what kind of mouse interaction is available. Hover the representative chips after the value list to see common shapes.">
         <div style={{ ...frame, display: "flex", gap: 8, flexWrap: "wrap" }}>
           <span className="cursor:pointer" style={chip}>
             pointer
@@ -144,7 +228,7 @@ export function CursorDemo() {
             ns-resize
           </span>
         </div>
-      </DemoSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -152,29 +236,30 @@ export function CursorDemo() {
 export function AccentColorDemo() {
   return (
     <DemoCanvas title="accent-color" intro="Tints native form controls without restyling them from scratch.">
-      <DemoSection label="accent-color:violet-500" note="Tints native form controls (checkbox, radio, range) violet.">
-        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:violet-500" type="checkbox" defaultChecked /> checkbox
-          </label>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:violet-500" type="radio" defaultChecked /> radio
-          </label>
-          <input className="accent-color:violet-500" type="range" defaultValue={60} />
+      <GuidedInteractivitySection property="accent-color" label="accent-color:" note="Accent color accepts TeaCSS palette values plus transparent, currentColor, black, and white. It affects native form controls that expose an accent.">
+        <div style={{ display: "grid", gap: 8 }}>
+          <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
+            <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#7c3aed" }}>violet-500</span>
+            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <input className="accent-color:violet-500" type="checkbox" defaultChecked /> checkbox
+            </label>
+            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <input className="accent-color:violet-500" type="radio" defaultChecked /> radio
+            </label>
+            <input className="accent-color:violet-500" type="range" defaultValue={60} />
+          </div>
+          <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
+            <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
+            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
+            </label>
+            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
+            </label>
+            <input className="accent-color:teal-500" type="range" defaultValue={40} />
+          </div>
         </div>
-      </DemoSection>
-
-      <DemoSection label="accent-color:teal-500" note="The same controls tinted a different palette color.">
-        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
-          </label>
-          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-            <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
-          </label>
-          <input className="accent-color:teal-500" type="range" defaultValue={40} />
-        </div>
-      </DemoSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -182,9 +267,9 @@ export function AccentColorDemo() {
 export function CaretColorDemo() {
   return (
     <DemoCanvas title="caret-color" intro="Colors the text-insertion caret in editable fields.">
-      <DemoSection label="caret-color:pink-500" note="Colors the text-insertion caret. Click into the field.">
+      <GuidedInteractivitySection property="caret-color" label="caret-color:" note="Caret color accepts the TeaCSS palette plus transparent, currentColor, black, and white. Click into the field to see the representative color.">
         <input className="caret-color:pink-500" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
-      </DemoSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -192,9 +277,9 @@ export function CaretColorDemo() {
 export function CaretShapeDemo() {
   return (
     <DemoCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
-      <DemoSection label="caret-shape:block" note="Renders the caret as a block instead of a thin bar. Click into the field.">
+      <GuidedInteractivitySection property="caret-shape" label="caret-shape:" note="Caret shape changes the insertion marker in editable text fields where the browser supports it. Click into the field to inspect the representative block value.">
         <input className="caret-shape:block caret-color:violet-500" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
-      </DemoSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -202,7 +287,7 @@ export function CaretShapeDemo() {
 export function UserSelectDemo() {
   return (
     <DemoCanvas title="user-select" intro="Controls whether text can be selected with the mouse or keyboard.">
-      <RuleGuidanceSection label="user-select:" note="Selection utilities are useful when a surface alternates between readable text, copyable snippets, and drag-like controls." rows={userSelectRows} anchorPrefix="user-select">
+      <GuidedInteractivitySection property="user-select" label="user-select:" note="Selection utilities are useful when a surface alternates between readable text, copyable snippets, and drag-like controls.">
         <div style={{ display: "grid", gap: 8 }}>
           <p className="user-select:none" style={{ ...frame, margin: 0 }}>
             try to select this drag handle text
@@ -214,7 +299,7 @@ export function UserSelectDemo() {
             select any part of this normal paragraph freely
           </p>
         </div>
-      </RuleGuidanceSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -222,7 +307,7 @@ export function UserSelectDemo() {
 export function PointerEventsDemo() {
   return (
     <DemoCanvas title="pointer-events" intro="Controls whether an element responds to mouse and pointer input.">
-      <RuleGuidanceSection label="pointer-events:" note="HTML mostly uses auto or none; SVG adds paint-aware click target values for fill, stroke, and bounding boxes." rows={pointerEventsRows} anchorPrefix="pointer-events">
+      <GuidedInteractivitySection property="pointer-events" label="pointer-events:" note="HTML mostly uses auto or none; SVG adds paint-aware click target values for fill, stroke, and bounding boxes.">
         <div style={rulePreviewRow}>
           <button type="button" className="pointer-events:auto" style={frame}>
             normal click target
@@ -235,7 +320,7 @@ export function PointerEventsDemo() {
             <circle cx="60" cy="32" r="22" fill="transparent" stroke="#7c3aed" strokeWidth="14" />
           </svg>
         </div>
-      </RuleGuidanceSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -243,14 +328,14 @@ export function PointerEventsDemo() {
 export function ResizeDemo() {
   return (
     <DemoCanvas title="resize" intro="Lets the user drag-resize an element, in one or both axes.">
-      <RuleGuidanceSection label="resize:" note="Physical values name screen axes; logical values follow writing mode. TeaCSS also keeps x/y aliases for horizontal/vertical." rows={resizeRows} anchorPrefix="resize">
+      <GuidedInteractivitySection property="resize" label="resize:" note="Physical values name screen axes; logical values follow writing mode. TeaCSS also keeps x/y aliases for horizontal/vertical.">
         <div style={rulePreviewRow}>
           <textarea className="resize:both" defaultValue="both axes" style={{ ...frame, width: 180, height: 60 }} />
           <textarea className="resize:horizontal" defaultValue="horizontal only" style={{ ...frame, width: 180, height: 60 }} />
           <textarea className="resize:vertical" defaultValue="vertical only" style={{ ...frame, width: 180, height: 60 }} />
           <textarea className="resize:none" defaultValue="no handle" style={{ ...frame, width: 180, height: 60 }} />
         </div>
-      </RuleGuidanceSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -288,7 +373,7 @@ export function AppearanceDemo() {
 export function TouchActionDemo() {
   return (
     <DemoCanvas title="touch-action" intro="Declares which touch gestures the browser may handle on the element.">
-      <RuleGuidanceSection label="touch-action:" note="Touch action is a contract with the browser: keep browser gestures when the page should scroll or zoom, remove them for a custom gesture surface." rows={touchActionRows} anchorPrefix="touch-action">
+      <GuidedInteractivitySection property="touch-action" label="touch-action:" note="Touch action is a contract with the browser: keep browser gestures when the page should scroll or zoom, remove them for a custom gesture surface.">
         <div style={rulePreviewRow}>
           <div className="touch-action:auto" style={frame}>
             browser gestures allowed
@@ -303,7 +388,7 @@ export function TouchActionDemo() {
             custom gesture surface
           </div>
         </div>
-      </RuleGuidanceSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -311,7 +396,7 @@ export function TouchActionDemo() {
 export function ColorSchemeDemo() {
   return (
     <DemoCanvas title="color-scheme" intro="Opts a subtree into the browser's light or dark UI for native widgets.">
-      <RuleGuidanceSection label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals." rows={colorSchemeRows} anchorPrefix="color-scheme">
+      <GuidedInteractivitySection property="color-scheme" label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals.">
         <div style={rulePreviewRow}>
           <div className="color-scheme:light" style={{ ...frame, background: "#fff", color: "#18181b" }}>
             <input defaultValue="light native widgets" style={{ width: 180 }} />
@@ -323,7 +408,7 @@ export function ColorSchemeDemo() {
             <input defaultValue="light dark support" style={{ width: 180 }} />
           </div>
         </div>
-      </RuleGuidanceSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -331,12 +416,12 @@ export function ColorSchemeDemo() {
 export function FieldSizingDemo() {
   return (
     <DemoCanvas title="field-sizing" intro="Lets a form control size itself to its content instead of a fixed box.">
-      <RuleGuidanceSection label="field-sizing:" note="Fixed controls obey the declared box; content-sized controls can grow to fit their own value in supported browsers." rows={fieldSizingRows} anchorPrefix="field-sizing">
+      <GuidedInteractivitySection property="field-sizing" label="field-sizing:" note="Fixed controls obey the declared box; content-sized controls can grow to fit their own value in supported browsers.">
         <div style={rulePreviewRow}>
           <input className="field-sizing:fixed" defaultValue="fixed width control" style={{ ...frame, width: 180 }} />
           <input className="field-sizing:content" defaultValue="content-sized control" style={frame} />
         </div>
-      </RuleGuidanceSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -344,14 +429,14 @@ export function FieldSizingDemo() {
 export function UserDragDemo() {
   return (
     <DemoCanvas title="user-drag" intro="Controls whether an element can be picked up and dragged with the mouse (WebKit).">
-      <DemoSection label="user-drag:none" note="Stops the element from being dragged as a draggable item. Try to drag each chip — the second resists.">
+      <GuidedInteractivitySection property="user-drag" label="user-drag:" note="User drag is WebKit-specific. It controls whether an element itself can become the dragged item.">
         <div style={{ ...frame, display: "flex", gap: 8 }}>
           <span style={chip}>draggable (default)</span>
           <span className="user-drag:none" style={chip}>
             user-drag:none
           </span>
         </div>
-      </DemoSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }
@@ -359,11 +444,11 @@ export function UserDragDemo() {
 export function PrintColorAdjustDemo() {
   return (
     <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing.">
-      <DemoSection label="print-color-adjust:exact" note="exact forces backgrounds and colors to print as-shown instead of being optimized away. Only affects the printed page.">
+      <GuidedInteractivitySection property="print-color-adjust" label="print-color-adjust:" note="Print color adjustment only affects printed output. Use exact when color is part of the information, not just decoration.">
         <div className="print-color-adjust:exact bg-color:violet-500" style={{ ...frame, color: "#fff" }}>
           prints its background exactly
         </div>
-      </DemoSection>
+      </GuidedInteractivitySection>
     </DemoCanvas>
   );
 }

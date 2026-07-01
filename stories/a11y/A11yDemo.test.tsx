@@ -18,6 +18,7 @@ test.each(a11yDemos)("%s demo teaches every generated a11y token", (property, De
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
   expect(missingTokens).toEqual([]);
+  expect(html).toContain('aria-label="Description"');
 });
 
 test("a11y demos explain visual hiding and forced-colors tradeoffs", () => {

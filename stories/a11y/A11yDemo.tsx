@@ -1,19 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { ruleFrame } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-
-type A11yRow = GeneratedGuidanceRow;
 
 const a11yTable = tables.a11y as GeneratedVocabTable;
 const srOnlyStyle: CSSProperties = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 };
 const buttonStyle: CSSProperties = { justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" };
-
-function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): A11yRow[] {
-  return rowsForGeneratedGuidance(a11yTable, property, guidance);
-}
 
 function screenReaderGuidance(_value: string, className: string) {
   if (className === "sr:only") return "Use to keep extra context available to assistive technology while removing it from the visual layout.";
@@ -27,20 +22,26 @@ function forcedColorAdjustGuidance(value: string) {
   return cascadeGuidance("forced-color-adjust", value);
 }
 
-function A11yGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly A11yRow[]; children: ReactNode }) {
+function A11yGuidedDemo({ title, intro, property, label, note, guidance, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`a11y-${title}`}>
+      <GeneratedRuleGuidanceSection table={a11yTable} property={property} label={label} note={note} guidance={guidance} anchorPrefix={`a11y-${title}`}>
         <div style={sampleGrid}>{children}</div>
-      </RuleGuidanceSection>
+      </GeneratedRuleGuidanceSection>
     </DemoCanvas>
   );
 }
 
 export function ScreenReaderDemo() {
-  const rows = rowsFor("screen-reader", screenReaderGuidance);
   return (
-    <A11yGuidedDemo title="screen-reader" intro="Screen-reader utilities hide content visually while preserving or restoring assistive-technology access." label="sr:" note="Use these classes for accessible labels, hidden context, and reset states where visual and assistive experiences need different text." rows={rows}>
+    <A11yGuidedDemo
+      title="screen-reader"
+      intro="Screen-reader utilities hide content visually while preserving or restoring assistive-technology access."
+      property="screen-reader"
+      label="sr:"
+      note="Use these classes for accessible labels, hidden context, and reset states where visual and assistive experiences need different text."
+      guidance={screenReaderGuidance}
+    >
       <p style={{ ...ruleFrame, padding: 12, margin: 0, lineHeight: 1.6 }}>
         <span className="sr:only" style={srOnlyStyle}>
           Screen reader only:{" "}
@@ -61,9 +62,15 @@ export function ScreenReaderDemo() {
 }
 
 export function ForcedColorAdjustDemo() {
-  const rows = rowsFor("forced-color-adjust", forcedColorAdjustGuidance);
   return (
-    <A11yGuidedDemo title="forced-color-adjust" intro="Forced color adjust controls whether high-contrast or forced-colors modes may override authored colors." label="forced-color-adjust:" note="Use this sparingly; forced-colors overrides usually improve accessibility for users who enabled them." rows={rows}>
+    <A11yGuidedDemo
+      title="forced-color-adjust"
+      intro="Forced color adjust controls whether high-contrast or forced-colors modes may override authored colors."
+      property="forced-color-adjust"
+      label="forced-color-adjust:"
+      note="Use this sparingly; forced-colors overrides usually improve accessibility for users who enabled them."
+      guidance={forcedColorAdjustGuidance}
+    >
       <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)", forcedColorAdjust: "none" }}>
         keeps this gradient when forced-colors overrides are disabled
       </div>

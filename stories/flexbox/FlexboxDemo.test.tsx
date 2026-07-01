@@ -17,6 +17,7 @@ const flexboxDemos: [string, ComponentType][] = [
   ["order", OrderDemo],
   ["gap", GapDemo],
 ];
+const detailOnlyProperties = new Set(["flex-direction", "flex-wrap", "flex", "flex-grow", "flex-shrink", "order"]);
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
@@ -24,17 +25,33 @@ function expectTokens(html: string, tokens: readonly string[]) {
 
 test.each(flexboxDemos)("%s demo teaches every generated flexbox token", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
-  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+  const coveredToken = detailOnlyProperties.has(property) ? (token: string) => html.includes(token) : (token: string) => html.includes(`data-token="${token}"`);
+  const missingTokens = generatedTokens(property).filter((token) => !coveredToken(token));
 
   expect(missingTokens).toEqual([]);
 });
 
-test("flex-direction and flex-wrap demos teach longhand tokens plus bare shorthands", () => {
+test.each([
+  ["flex-direction", FlexDirectionDemo],
+  ["flex-wrap", FlexWrapDemo],
+  ["flex", FlexDemo],
+  ["flex-grow", FlexGrowDemo],
+  ["flex-shrink", FlexShrinkDemo],
+  ["order", OrderDemo],
+] as const)("%s demo omits duplicate generated-token guidance when detailed sections already explain the values", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  expect(html).not.toContain(`Use ${property}`);
+  expect(html).not.toContain("data-token=");
+  expect(html).toContain('aria-label="Description"');
+});
+
+test("flex-direction and flex-wrap demos teach longhand tokens plus bare shorthands in detailed sections", () => {
   const directionHtml = renderToStaticMarkup(<FlexDirectionDemo />);
   const wrapHtml = renderToStaticMarkup(<FlexWrapDemo />);
 
   expectTokens(directionHtml, ["flex-direction:row", "flex-direction:row-reverse", "flex-direction:column", "flex-direction:column-reverse", "flex-row", "flex-column"]);
-  expect(directionHtml).toContain("bare shorthands");
+  expect(directionHtml).toContain("same flex-direction CSS as the longhand tokens.");
 
   expectTokens(wrapHtml, ["flex-wrap:nowrap", "flex-wrap:wrap", "flex-wrap:wrap-reverse", "flex-nowrap", "flex-wrap-reverse"]);
   expect(wrapHtml).toContain("same CSS as their longhand");

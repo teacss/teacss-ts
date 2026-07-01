@@ -18,7 +18,7 @@ type BlendMode = (typeof blendModes)[number];
 function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly CompositingRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`compositing-${title}`}>
+      <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`compositing-${title}`} guidanceHeader="Description">
         <div style={sampleGrid}>{children}</div>
       </RuleGuidanceSection>
     </DemoCanvas>

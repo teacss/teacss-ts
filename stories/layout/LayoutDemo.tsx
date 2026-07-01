@@ -1,28 +1,21 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-import type { VocabRow } from "../_vocab/VocabTable";
 
-type LayoutRow = RuleGuidanceRow & {
-  value: string;
-};
+type LayoutRow = GeneratedGuidanceRow;
 
-const layoutTable = tables.layout as Record<string, VocabRow[]>;
+const layoutTable = tables.layout as GeneratedVocabTable;
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
 const thumb: CSSProperties = { width: 108, height: 72, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" };
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
 
-const tokenValue = (className: string) => className.slice(className.indexOf(":") + 1);
-
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): LayoutRow[] {
-  return (layoutTable[property] ?? []).map((row) => {
-    const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, value, guidance: guidance(value, row.class) };
-  });
+  return rowsForGeneratedGuidance(layoutTable, property, guidance);
 }
 
 function cascadeGuidance(property: string, value: string) {

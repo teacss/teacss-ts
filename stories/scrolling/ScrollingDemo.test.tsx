@@ -1,15 +1,65 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { OverscrollBehaviorDemo, ScrollbarGutterDemo, ScrollbarWidthDemo, ScrollMarginDemo, ScrollPaddingDemo, ScrollSnapTypeDemo } from "./ScrollingDemo";
+import {
+  OverscrollBehaviorDemo,
+  ScrollBehaviorDemo,
+  ScrollbarColorDemo,
+  ScrollbarGutterDemo,
+  ScrollbarThumbDemo,
+  ScrollbarTrackDemo,
+  ScrollbarWidthDemo,
+  ScrollMarginDemo,
+  ScrollPaddingDemo,
+  ScrollSnapAlignDemo,
+  ScrollSnapStopDemo,
+  ScrollSnapTypeDemo,
+  ScrollTimelineAxisDemo,
+  ScrollTimelineDemo,
+  ScrollTimelineNameDemo,
+  ViewTimelineAxisDemo,
+  ViewTimelineDemo,
+  ViewTimelineInsetDemo,
+  ViewTimelineNameDemo,
+} from "./ScrollingDemo";
 
 const scrollingTable = tables.scrolling as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => scrollingTable[property]?.map((row) => row.class) ?? [];
+const guidedDemos: [string, ComponentType][] = [
+  ["scrollbar-width", ScrollbarWidthDemo],
+  ["scrollbar-color", ScrollbarColorDemo],
+  ["scrollbar-thumb", ScrollbarThumbDemo],
+  ["scrollbar-track", ScrollbarTrackDemo],
+  ["scrollbar-gutter", ScrollbarGutterDemo],
+  ["overscroll-behavior", OverscrollBehaviorDemo],
+  ["scroll-behavior", ScrollBehaviorDemo],
+  ["scroll-margin", ScrollMarginDemo],
+  ["scroll-padding", ScrollPaddingDemo],
+  ["scroll-snap-type", ScrollSnapTypeDemo],
+  ["scroll-snap-align", ScrollSnapAlignDemo],
+  ["scroll-snap-stop", ScrollSnapStopDemo],
+  ["scroll-timeline-axis", ScrollTimelineAxisDemo],
+  ["scroll-timeline-name", ScrollTimelineNameDemo],
+  ["scroll-timeline", ScrollTimelineDemo],
+  ["view-timeline-axis", ViewTimelineAxisDemo],
+  ["view-timeline-inset", ViewTimelineInsetDemo],
+  ["view-timeline-name", ViewTimelineNameDemo],
+  ["view-timeline", ViewTimelineDemo],
+];
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
 }
+
+test.each(guidedDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+  expect(missingTokens).toEqual([]);
+  expect(html).toContain(`aria-label="Description"`);
+});
 
 test("scroll-snap-type demo teaches snap axes and strictness values", () => {
   const html = renderToStaticMarkup(<ScrollSnapTypeDemo />);

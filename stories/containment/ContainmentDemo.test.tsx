@@ -25,6 +25,7 @@ test.each(containmentDemos)("%s demo teaches every generated containment token",
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
   expect(missingTokens).toEqual([]);
+  expect(html).toContain('aria-label="Description"');
 });
 
 test("contain demo teaches every standard contain keyword", () => {

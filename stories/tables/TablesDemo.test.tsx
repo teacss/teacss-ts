@@ -25,6 +25,7 @@ test.each(tableDemos)("%s demo teaches every generated table token", (property, 
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
   expect(missingTokens).toEqual([]);
+  expect(html).toContain('aria-label="Description"');
 });
 
 test("border-collapse demo keeps prefixed globals, bare shorthands, and visual examples together", () => {

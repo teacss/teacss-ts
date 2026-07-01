@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoSection as BaseDemoSection, DemoCanvas } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { FlexboxGuidance } from "./flexboxGuidance";
 
@@ -40,10 +40,19 @@ function FlowRow({ label, className, children }: { label: string; className: str
   );
 }
 
+function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
+  return (
+    <section aria-label="Description">
+      <BaseDemoSection label={label} note={note}>
+        {children}
+      </BaseDemoSection>
+    </section>
+  );
+}
+
 export function FlexDirectionDemo() {
   return (
     <DemoCanvas title="flex-direction" intro="Sets the main axis and the direction items flow along it.">
-      <FlexboxGuidance property="flex-direction" note="Use flex-direction on the flex container to choose the main axis. Bare flex-row and flex-column utilities are readable aliases for the common longhand values." />
       <DemoSection label="flex-direction:row" note="Items run left-to-right along the inline axis (the default).">
         <div className="flex flex-direction:row gap:2x" style={frame}>
           <Boxes />
@@ -79,7 +88,6 @@ export function FlexDirectionDemo() {
 export function FlexWrapDemo() {
   return (
     <DemoCanvas title="flex-wrap" intro="Controls whether items stay on one line or wrap onto new ones.">
-      <FlexboxGuidance property="flex-wrap" note="Use flex-wrap on the flex container when the line should either stay single-line or create additional flex lines." />
       <DemoSection label="flex-wrap:nowrap" note="Items stay on a single line and shrink to fit (the default).">
         <div className="flex flex-wrap:nowrap gap:2x" style={{ ...frame, width: 200 }}>
           <Boxes n={5} />
@@ -109,7 +117,6 @@ export function FlexWrapDemo() {
 export function FlexDemo() {
   return (
     <DemoCanvas title="flex" intro="The flex shorthand sets grow / shrink / basis at once.">
-      <FlexboxGuidance property="flex" note="The flex shorthand belongs on flex items and sets grow, shrink, and basis together." />
       <DemoSection label="flex:none" note="Items keep their content size and never grow or shrink.">
         <div className="flex gap:2x" style={frame}>
           <DemoBox className="flex:none">none</DemoBox>
@@ -214,7 +221,6 @@ export function FlexBasisDemo() {
 export function FlexGrowDemo() {
   return (
     <DemoCanvas title="flex-grow" intro="Controls the share of free space an item absorbs.">
-      <FlexboxGuidance property="flex-grow" note="flex-grow belongs on flex items. The number is a share of leftover space, not a fixed width." />
       <DemoSection label="flex-grow:0" note="Items keep their content size and leave free space unused (the default).">
         <div className="flex gap:2x" style={frame}>
           <DemoBox className="flex-grow:0">grow:0</DemoBox>
@@ -241,7 +247,6 @@ export function FlexGrowDemo() {
 export function FlexShrinkDemo() {
   return (
     <DemoCanvas title="flex-shrink" intro="Controls how much an item shrinks when space runs short.">
-      <FlexboxGuidance property="flex-shrink" note="flex-shrink belongs on flex items and decides whether a tight line may compress an item below its basis." />
       <DemoSection label="flex-shrink:1" note="Items shrink proportionally to fit the line (the default).">
         <div className="flex gap:2x" style={{ ...frame, width: 220 }}>
           <DemoBox className="flex-shrink:1" style={{ width: 160 }}>
@@ -273,7 +278,6 @@ export function FlexShrinkDemo() {
 export function OrderDemo() {
   return (
     <DemoCanvas title="order" intro="Reorders a flex item independent of its DOM position.">
-      <FlexboxGuidance property="order" note="order changes visual layout order only. Keep accessibility in mind because source and reading order do not change." />
       <DemoSection label="order:first" note="Pulls an item ahead of all its siblings, regardless of DOM order.">
         <div className="flex gap:2x" style={frame}>
           <DemoBox>1st in DOM</DemoBox>

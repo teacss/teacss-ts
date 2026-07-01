@@ -1,15 +1,39 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { AppearanceDemo, ColorSchemeDemo, FieldSizingDemo, PointerEventsDemo, ResizeDemo, TouchActionDemo, UserSelectDemo } from "./InteractivityDemo";
+import { AccentColorDemo, AppearanceDemo, CaretColorDemo, CaretShapeDemo, ColorSchemeDemo, CursorDemo, FieldSizingDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserDragDemo, UserSelectDemo } from "./InteractivityDemo";
 
 const interactivityTable = tables.interactivity as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => interactivityTable[property]?.map((row) => row.class) ?? [];
+const guidedDemos: [string, ComponentType][] = [
+  ["appearance", AppearanceDemo],
+  ["color-scheme", ColorSchemeDemo],
+  ["cursor", CursorDemo],
+  ["field-sizing", FieldSizingDemo],
+  ["pointer-events", PointerEventsDemo],
+  ["resize", ResizeDemo],
+  ["touch-action", TouchActionDemo],
+  ["user-select", UserSelectDemo],
+  ["user-drag", UserDragDemo],
+  ["caret-shape", CaretShapeDemo],
+  ["print-color-adjust", PrintColorAdjustDemo],
+  ["accent-color", AccentColorDemo],
+  ["caret-color", CaretColorDemo],
+];
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
 }
+
+test.each(guidedDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+  expect(missingTokens).toEqual([]);
+  expect(html).toContain(`aria-label="Description"`);
+});
 
 test("touch-action demo teaches pan, pinch, manipulation, auto, and none values", () => {
   const html = renderToStaticMarkup(<TouchActionDemo />);

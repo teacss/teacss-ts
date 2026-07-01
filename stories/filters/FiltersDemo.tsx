@@ -1,16 +1,14 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-import type { VocabRow } from "../_vocab/VocabTable";
 
 type FilterTarget = "foreground" | "backdrop";
-type FilterDemoRow = RuleGuidanceRow & {
-  value: string;
-};
+type FilterDemoRow = GeneratedGuidanceRow;
 
-const filterTable = tables.filters as Record<string, VocabRow[]>;
+const filterTable = tables.filters as GeneratedVocabTable;
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const swatch: CSSProperties = {
   width: 132,
@@ -62,7 +60,6 @@ const shadowStops: Record<string, string> = {
   "5x": "drop-shadow(0 14px 18px rgb(0 0 0 / 0.38))",
 };
 
-const tokenValue = (className: string) => (className.includes(":") ? className.slice(className.indexOf(":") + 1) : className);
 const labelValue = (value: string) => {
   if (value === "filter" || value === "backdrop-filter") return "composed";
   if (value.length > 13) return value.replace("revert-layer", "revert layer");
@@ -70,10 +67,7 @@ const labelValue = (value: string) => {
 };
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
-  return (filterTable[property] ?? []).map((row) => {
-    const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, value, guidance: guidance(value, row.class) };
-  });
+  return rowsForGeneratedGuidance(filterTable, property, guidance);
 }
 
 function cascadeGuidance(property: string, value: string) {

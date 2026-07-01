@@ -1,10 +1,39 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { ClipRuleDemo, FillDemo, FillOpacityDemo, FillRuleDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDashoffsetDemo, StrokeDemo, StrokeLinecapDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
+
+const svgTable = tables.svg as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => svgTable[property]?.map((row) => row.class) ?? [];
+
+const svgDemos: [string, ComponentType][] = [
+  ["fill-color", FillDemo],
+  ["fill-opacity", FillOpacityDemo],
+  ["stroke-color", StrokeDemo],
+  ["stroke-opacity", StrokeOpacityDemo],
+  ["stroke-width", StrokeWidthDemo],
+  ["stroke-dasharray", StrokeDasharrayDemo],
+  ["stroke-dashoffset", StrokeDashoffsetDemo],
+  ["stroke-linecap", StrokeLinecapDemo],
+  ["stroke-linejoin", StrokeLinejoinDemo],
+  ["stroke-miterlimit", StrokeMiterlimitDemo],
+  ["fill-rule", FillRuleDemo],
+  ["clip-rule", ClipRuleDemo],
+  ["paint-order", PaintOrderDemo],
+];
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
 };
+
+test.each(svgDemos)("%s demo teaches every generated SVG token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("SVG fill and stroke color demos distinguish shape paint from outline paint", () => {
   const html = renderToStaticMarkup(
@@ -15,7 +44,7 @@ test("SVG fill and stroke color demos distinguish shape paint from outline paint
   );
 
   expectTokens(html, ["fill-color:violet-500", "fill-color:transparent", "fill-color:current", "stroke-color:pink-500", "stroke-color:current"]);
-  expect(html).toContain("inside of a closed shape");
+  expect(html).toContain("inside of an SVG shape");
   expect(html).toContain("outline paint");
 });
 

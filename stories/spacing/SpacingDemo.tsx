@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleExample, type RuleTokenGroup, RuleTokenGroups, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleExample, RuleGuidanceList, type RuleGuidanceRow, type RuleTokenGroup, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const inner: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "4px 8px" };
@@ -209,14 +209,14 @@ const allSidesMarginGroups: RuleTokenGroup[] = [
 const spaceXGroups: RuleTokenGroup[] = [
   {
     title: "space-x",
-    rows: spaceValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })),
+    rows: [...spaceValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })), { className: "space-x:reverse", css: "--T-space-x-reverse:1;" }],
   },
 ];
 
 const spaceYGroups: RuleTokenGroup[] = [
   {
     title: "space-y",
-    rows: spaceValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })),
+    rows: [...spaceValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })), { className: "space-y:reverse", css: "--T-space-y-reverse:1;" }],
   },
 ];
 
@@ -245,8 +245,63 @@ function PaddingExample({ label, note, children }: { label: string; note: ReactN
   );
 }
 
+function tokenValue(className: string) {
+  return className.slice(className.indexOf(":") + 1);
+}
+
+function readableTarget(target: string) {
+  return target.replace(/-/g, " ");
+}
+
+function spacingValueGuidance(value: string, target: string, kind: "padding" | "margin" | "space") {
+  const important = value.endsWith("!");
+  const raw = important ? value.slice(0, -1) : value;
+  const emphasis = important ? " The ! marker makes the spacing override normal declarations." : "";
+
+  if (kind === "space") {
+    const axis = target.endsWith("-x") ? "inline axis" : "block axis";
+    if (raw === "reverse") return `Flips the between-children spacing to the opposite side on the ${axis}.`;
+    if (/^\d+x$/.test(raw)) return `Adds the ${raw} spacing token between sibling children on the ${axis}; no extra gap is added before the first or after the last child.${emphasis}`;
+    return `Adds ${raw} between sibling children on the ${axis}.${emphasis}`;
+  }
+
+  const place = kind === "padding" ? "inside the border" : "outside the border";
+  const targetName = readableTarget(target);
+
+  if (/^\d+x$/.test(raw)) return `Uses TeaCSS spacing token ${raw} for ${targetName} ${place}.${emphasis}`;
+  if (raw === "0") return `Removes ${targetName} ${place}.${emphasis}`;
+  if (raw === "0.5" || raw === "1/2") return `Uses half of the base spacing unit for ${targetName} ${place}.${emphasis}`;
+  if (/^\d+$/.test(raw)) return `Uses ${raw} times the base spacing unit for ${targetName} ${place}.${emphasis}`;
+  if (raw === "auto") return `Lets the browser resolve ${targetName}; common for centering with inline-axis margins.`;
+  if (raw.startsWith("-")) return `Uses a negative ${targetName} value, pulling the element closer to neighboring boxes.`;
+  if (raw === "$value") return `Reads ${targetName} from the CSS variable --value.${emphasis}`;
+  if (raw === "$x|2px") return `Reads ${targetName} from --x and falls back to 2px when the variable is unset.${emphasis}`;
+  if (raw === "[--my-var]") return `Reads ${targetName} from the exact CSS custom property --my-var.${emphasis}`;
+  if (raw.startsWith("[") && raw.endsWith("]")) return `Uses an exact CSS value for ${targetName}; underscores inside brackets become spaces.${emphasis}`;
+  if (raw.endsWith("%")) return `Uses a CSS percentage for ${targetName}; spacing percentages resolve from the containing block.${emphasis}`;
+  if (/^10(?:sv|lv|dv)?v/.test(raw)) return `Uses the viewport-relative CSS length ${raw} for ${targetName}.${emphasis}`;
+  if (/^10cq/.test(raw)) return `Uses the container-query CSS length ${raw} for ${targetName}.${emphasis}`;
+  if (/^10(?:em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh)$/.test(raw)) return `Uses the font-relative CSS length ${raw} for ${targetName}.${emphasis}`;
+  if (/^10(?:px|pt|pc|in|cm|mm|rpx)$/.test(raw)) return `Passes through the exact length ${raw} for ${targetName}.${emphasis}`;
+  return `Sets ${targetName} to ${raw}.${emphasis}`;
+}
+
+function guidanceRowsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "padding" | "margin" | "space"): RuleGuidanceRow[] {
+  return groups.flatMap((group) =>
+    group.rows.map((row) => ({
+      className: row.className,
+      css: row.css,
+      guidance: spacingValueGuidance(tokenValue(row.className), group.title, kind),
+    })),
+  );
+}
+
+function DescriptionGuidanceGroups({ groups, anchorPrefix, kind }: { groups: readonly RuleTokenGroup[]; anchorPrefix: string; kind: "padding" | "margin" | "space" }) {
+  return <RuleGuidanceList rows={guidanceRowsForSpacingGroups(groups, kind)} guidanceHeader="Description" anchorPrefix={anchorPrefix} />;
+}
+
 function PaddingClassGroups({ groups, anchorPrefix }: { groups: readonly { title: string; prefix: string; property: string }[]; anchorPrefix: string }) {
-  return <RuleTokenGroups groups={paddingClassGroups(groups)} anchorPrefix={anchorPrefix} />;
+  return <DescriptionGuidanceGroups groups={paddingClassGroups(groups)} anchorPrefix={anchorPrefix} kind="padding" />;
 }
 
 function paddingScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
@@ -365,7 +420,7 @@ export function PaddingDemo() {
     <DemoCanvas title="padding" intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, axis and edge prefixes for specific directions, and logical prefixes when layout should follow writing direction. CSS padding cannot be negative; use margin for outside spacing.">
       <PaddingExample label="p:" note="All-sides padding grows outward from the content box.">
         <div style={scaleExampleStack}>
-          <RuleTokenGroups groups={allSidesPaddingGroups} anchorPrefix="padding-all" />
+          <DescriptionGuidanceGroups groups={allSidesPaddingGroups} anchorPrefix="padding-all" kind="padding" />
           <PaddingScalePreview />
         </div>
       </PaddingExample>
@@ -392,14 +447,14 @@ export function PaddingDemo() {
 
       <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
         <div style={scaleExampleStack}>
-          <RuleTokenGroups groups={inlineAxisPaddingRichGroups} anchorPrefix="axis-inline" />
+          <DescriptionGuidanceGroups groups={inlineAxisPaddingRichGroups} anchorPrefix="axis-inline" kind="padding" />
           <PaddingInlineScalePreview />
         </div>
       </PaddingExample>
 
       <PaddingExample label="py:" note="Block-axis padding applies equally to block start and block end.">
         <div style={scaleExampleStack}>
-          <RuleTokenGroups groups={blockAxisPaddingRichGroups} anchorPrefix="axis-block" />
+          <DescriptionGuidanceGroups groups={blockAxisPaddingRichGroups} anchorPrefix="axis-block" kind="padding" />
           <PaddingBlockScalePreview />
         </div>
       </PaddingExample>
@@ -472,14 +527,14 @@ export function MarginDemo() {
     <DemoCanvas title="margin" intro="Margin creates outside space around an element. Use `m:*` for all sides, axis and edge prefixes for specific directions, and logical prefixes when layout should follow writing direction. Margin also supports `auto` and negative values on the value side.">
       <RuleExample label="m:" note="All-sides margin offsets the element from surrounding content.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={allSidesMarginGroups} anchorPrefix="margin-all" />
+          <DescriptionGuidanceGroups groups={allSidesMarginGroups} anchorPrefix="margin-all" kind="margin" />
           <MarginScalePreview />
         </div>
       </RuleExample>
 
       <RuleExample label="mt: / mr: / mb: / ml:" note="Physical edge margin targets top, right, bottom, or left directly.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={marginClassGroups(physicalMarginGroups)} anchorPrefix="margin-edge" />
+          <DescriptionGuidanceGroups groups={marginClassGroups(physicalMarginGroups)} anchorPrefix="margin-edge" kind="margin" />
           <div style={previewRow}>
             <div style={frame}>
               <div className="mt:6x" style={inner}>
@@ -507,7 +562,7 @@ export function MarginDemo() {
 
       <RuleExample label="mx:" note="Inline-axis margin applies equally to inline start and inline end.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={marginClassGroups(inlineAxisMarginGroups)} anchorPrefix="margin-axis-inline" />
+          <DescriptionGuidanceGroups groups={marginClassGroups(inlineAxisMarginGroups)} anchorPrefix="margin-axis-inline" kind="margin" />
           <div style={frame}>
             <div className="mx:auto" style={{ ...inner, width: 120, textAlign: "center" }}>
               mx:auto
@@ -518,7 +573,7 @@ export function MarginDemo() {
 
       <RuleExample label="my:" note="Block-axis margin applies equally to block start and block end.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={marginClassGroups(blockAxisMarginGroups)} anchorPrefix="margin-axis-block" />
+          <DescriptionGuidanceGroups groups={marginClassGroups(blockAxisMarginGroups)} anchorPrefix="margin-axis-block" kind="margin" />
           <div style={{ ...frame, paddingBlock: 18 }}>
             <div className="my:6x" style={inner}>
               my:6x
@@ -529,7 +584,7 @@ export function MarginDemo() {
 
       <RuleExample label="mis: / mie:" note="Logical inline margin follows the element direction.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={marginClassGroups(logicalInlineMarginGroups)} anchorPrefix="margin-logical-inline" />
+          <DescriptionGuidanceGroups groups={marginClassGroups(logicalInlineMarginGroups)} anchorPrefix="margin-logical-inline" kind="margin" />
           <div style={exampleGrid}>
             <div>
               <p style={directionLabel}>dir=ltr</p>
@@ -567,7 +622,7 @@ export function MarginDemo() {
 
       <RuleExample label="mbs: / mbe:" note="Logical block margin follows the element writing mode.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={marginClassGroups(logicalBlockMarginGroups)} anchorPrefix="margin-logical-block" />
+          <DescriptionGuidanceGroups groups={marginClassGroups(logicalBlockMarginGroups)} anchorPrefix="margin-logical-block" kind="margin" />
           <div style={exampleGrid}>
             <div>
               <p style={directionLabel}>writing-mode=horizontal-tb</p>
@@ -611,7 +666,7 @@ export function SpaceDemo() {
     <DemoCanvas title="space" intro="Gap inserted between stacked or inline children via the space-between utilities.">
       <RuleExample label="space-y:" note="Vertical gap inserted between stacked children — wider value, wider gaps.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={spaceYGroups} anchorPrefix="space-y" />
+          <DescriptionGuidanceGroups groups={spaceYGroups} anchorPrefix="space-y" kind="space" />
           <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
             <div className="space-y:2x" style={frame}>
               <div style={inner}>one</div>
@@ -629,7 +684,7 @@ export function SpaceDemo() {
 
       <RuleExample label="space-x:" note="Horizontal gap inserted between inline children.">
         <div style={ruleStack}>
-          <RuleTokenGroups groups={spaceXGroups} anchorPrefix="space-x" />
+          <DescriptionGuidanceGroups groups={spaceXGroups} anchorPrefix="space-x" kind="space" />
           <div style={{ display: "grid", gap: 8 }}>
             <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
               <div style={inner}>one</div>
