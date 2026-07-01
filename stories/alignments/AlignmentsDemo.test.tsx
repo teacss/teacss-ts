@@ -1,10 +1,35 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo, PlaceItemsDemo, PlaceSelfDemo } from "./AlignmentsDemo";
+
+const alignmentsTable = tables.alignments as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => alignmentsTable[property]?.map((row) => row.class) ?? [];
+
+const alignmentDemos: [string, ComponentType][] = [
+  ["justify-content", JustifyContentDemo],
+  ["justify-items", JustifyItemsDemo],
+  ["justify-self", JustifySelfDemo],
+  ["align-content", AlignContentDemo],
+  ["align-items", AlignItemsDemo],
+  ["align-self", AlignSelfDemo],
+  ["place-content", PlaceContentDemo],
+  ["place-items", PlaceItemsDemo],
+  ["place-self", PlaceSelfDemo],
+];
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
 }
+
+test.each(alignmentDemos)("%s demo teaches every generated alignment token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("justify-content demo covers distribution, safe alignment, normal, and stretch values", () => {
   const html = renderToStaticMarkup(<JustifyContentDemo />);

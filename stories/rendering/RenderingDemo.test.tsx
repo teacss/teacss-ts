@@ -1,10 +1,31 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { ImageOrientationDemo, ImageRenderingDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
+
+const renderingTable = tables.rendering as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => renderingTable[property]?.map((row) => row.class) ?? [];
+
+const renderingDemos: [string, ComponentType][] = [
+  ["will-change", WillChangeDemo],
+  ["text-rendering", TextRenderingDemo],
+  ["image-rendering", ImageRenderingDemo],
+  ["image-orientation", ImageOrientationDemo],
+  ["view-transition-name", ViewTransitionNameDemo],
+];
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
 };
+
+test.each(renderingDemos)("%s demo teaches every generated rendering token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("image-rendering demo teaches every standard scaling keyword and global reset", () => {
   const html = renderToStaticMarkup(<ImageRenderingDemo />);

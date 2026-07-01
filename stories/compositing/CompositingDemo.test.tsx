@@ -1,6 +1,19 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
+
+const compositingTable = tables.compositing as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => compositingTable[property]?.map((row) => row.class) ?? [];
+
+const compositingDemos: [string, ComponentType][] = [
+  ["isolation", IsolationDemo],
+  ["mix-blend-mode", MixBlendModeDemo],
+  ["background-blend-mode", BackgroundBlendModeDemo],
+  ["opacity", OpacityDemo],
+];
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
@@ -28,6 +41,13 @@ const mixBlendTokens = [
   "mix-blend:plus-lighter",
 ] as const;
 const backgroundBlendTokens = mixBlendTokens.filter((token) => token !== "mix-blend:plus-darker" && token !== "mix-blend:plus-lighter").map((token) => token.replace("mix-blend:", "bg-blend:"));
+
+test.each(compositingDemos)("%s demo teaches every generated compositing token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("opacity demo teaches the full generated opacity ramp", () => {
   const html = renderToStaticMarkup(<OpacityDemo />);
