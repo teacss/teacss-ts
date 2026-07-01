@@ -1,6 +1,58 @@
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, margin: 0 } as const;
+
+type TextSample = {
+  className: string;
+  sampleClassName?: string;
+  children: ReactNode;
+  style?: CSSProperties;
+};
+
+function TextSamples({ samples, sampleStyle = frame }: { samples: readonly TextSample[]; sampleStyle?: CSSProperties }) {
+  return (
+    <div style={demoSampleGrid}>
+      {samples.map((sample) => (
+        <LabeledSample key={sample.className} label={sample.className}>
+          <p className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
+            {sample.children}
+          </p>
+        </LabeledSample>
+      ))}
+    </div>
+  );
+}
+
+const textAlignSamples = [
+  { className: "text-align:left", children: "Left edge alignment" },
+  { className: "text-align:center", children: "Centered inline text" },
+  { className: "text-align:right", children: "Right edge alignment" },
+  { className: "text-align:justify", children: "Justified text spreads words so full lines reach both sides.", style: { maxWidth: 220 } },
+  { className: "text-align:start", children: "Start follows the writing direction" },
+  { className: "text-align:end", children: "End follows the writing direction" },
+  { className: "text-align:match-parent", children: "Matches the computed parent alignment" },
+  { className: "text-align:justify-all", children: "Justifies every line when supported", style: { maxWidth: 220 } },
+] as const;
+
+const textTransformSamples = [
+  { className: "text-transform:none", children: "Mixed Case stays as typed" },
+  { className: "text-transform:uppercase", children: "uppercase me" },
+  { className: "text-transform:lowercase", children: "LOWERCASE ME" },
+  { className: "text-transform:capitalize", children: "capitalize each word" },
+  { className: "text-transform:normalcase", children: "Alias for none" },
+  { className: "text-transform:full-width", children: "Latin 123 kana" },
+  { className: "text-transform:full-size-kana", children: "ぁぃぅぇぉ" },
+] as const;
+
+const textWrapSamples = [
+  { className: "text-wrap:wrap", children: "Wrap allows this sentence to break across multiple lines in a narrow box." },
+  { className: "text-wrap:nowrap", sampleClassName: "text-wrap:nowrap overflow:hidden", children: "Nowrap keeps this sentence on one single line.", style: { textOverflow: "clip" } },
+  { className: "text-wrap:balance", children: "Balanced wrapping keeps heading lines a similar length." },
+  { className: "text-wrap:pretty", children: "Pretty wrapping avoids leaving one lonely word on the final line." },
+  { className: "text-wrap:stable", children: "Stable wrapping favors less surprising line changes while editing." },
+] as const;
 
 // Per-property demos: each renders above its property's reference list,
 // illustrating a few representative values side by side.
@@ -8,25 +60,8 @@ const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transp
 export function TextAlignDemo() {
   return (
     <DemoCanvas title="text-align" intro="Aligns inline text within its box.">
-      <DemoSection label="text-align:left" note="Aligns inline text to the start edge (the default).">
-        <p className="text-align:left" style={frame}>
-          left aligned
-        </p>
-      </DemoSection>
-      <DemoSection label="text-align:center" note="Centers inline text within the box.">
-        <p className="text-align:center" style={frame}>
-          centered
-        </p>
-      </DemoSection>
-      <DemoSection label="text-align:right" note="Aligns inline text to the end edge.">
-        <p className="text-align:right" style={frame}>
-          right aligned
-        </p>
-      </DemoSection>
-      <DemoSection label="text-align:justify" note="Stretches each line to both edges except the last.">
-        <p className="text-align:justify" style={{ ...frame, maxWidth: 240 }}>
-          Justified text spreads the words so every full line reaches both edges of the box.
-        </p>
+      <DemoSection label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads words so full lines touch both sides.">
+        <TextSamples samples={textAlignSamples} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -35,20 +70,8 @@ export function TextAlignDemo() {
 export function TextTransformDemo() {
   return (
     <DemoCanvas title="text-transform" intro="Changes the case of the rendered text without altering the source.">
-      <DemoSection label="text-transform:uppercase" note="Uppercases every letter.">
-        <p className="text-transform:uppercase" style={frame}>
-          uppercase me
-        </p>
-      </DemoSection>
-      <DemoSection label="text-transform:lowercase" note="Lowercases every letter.">
-        <p className="text-transform:lowercase" style={frame}>
-          LOWERCASE ME
-        </p>
-      </DemoSection>
-      <DemoSection label="text-transform:capitalize" note="Capitalizes the first letter of each word.">
-        <p className="text-transform:capitalize" style={frame}>
-          capitalize each word
-        </p>
+      <DemoSection label="text-transform:" note="Use this for visual casing only: the DOM text stays the same, while the browser changes how it is painted.">
+        <TextSamples samples={textTransformSamples} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -57,20 +80,8 @@ export function TextTransformDemo() {
 export function TextWrapDemo() {
   return (
     <DemoCanvas title="text-wrap" intro="Controls how text wraps across lines.">
-      <DemoSection label="text-wrap:balance" note="Balances line lengths across wrapped lines, good for headings.">
-        <p className="text-wrap:balance" style={{ ...frame, maxWidth: 260 }}>
-          Balanced wrapping keeps each line a similar length for tidy headings.
-        </p>
-      </DemoSection>
-      <DemoSection label="text-wrap:pretty" note="Avoids short final-line orphans in body copy.">
-        <p className="text-wrap:pretty" style={{ ...frame, maxWidth: 260 }}>
-          Pretty wrapping tweaks the last few lines so a lone word never dangles alone.
-        </p>
-      </DemoSection>
-      <DemoSection label="text-wrap:nowrap" note="Prevents wrapping entirely; the line may overflow.">
-        <p className="text-wrap:nowrap overflow:hidden" style={{ ...frame, maxWidth: 260 }}>
-          Nowrap keeps this whole sentence on one single unbroken line.
-        </p>
+      <DemoSection label="text-wrap:" note="wrap/nowrap decide whether soft line breaks are allowed; balance, pretty, and stable tune the quality of those breaks.">
+        <TextSamples samples={textWrapSamples} sampleStyle={{ ...frame, maxWidth: 260 }} />
       </DemoSection>
     </DemoCanvas>
   );
