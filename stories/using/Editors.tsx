@@ -1,47 +1,41 @@
 // started/editors - editor setup and language tooling overview.
 
-import { UsingCard, UsingCode, UsingStep, usingStyles } from "./Using";
-
-const presetPackage = "@teacss" + "/" + "preset-standard";
-const sourceGlob = "./src/**/*." + "{ts,tsx}";
-const cssEntryExample = ["/* index.css */", '@preset "' + presetPackage + '";', '@source "' + sourceGlob + '";', "@teacss;"].join("\n");
+import { GuideCard, GuideCode, GuidePage, GuideStep, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
 
 export function Editors() {
   return (
-    <div className="using-root">
-      <style>{usingStyles}</style>
+    <GuidePage>
+      <h1 className="guide-title">Editors</h1>
+      <p className="guide-lead">TeaCSS editor support reads the same CSS entry as the build pipeline. That means completions, hover previews, color swatches, references, and token highlighting are based on the utilities your project can actually generate.</p>
 
-      <h1 className="using-title">Editors</h1>
-      <p className="using-lead">TeaCSS editor support reads the same CSS entry as the build pipeline. That means completions, hover previews, color swatches, references, and token highlighting are based on the utilities your project can actually generate.</p>
-
-      <UsingStep n={1} title="Enable TeaCSS language support">
-        <p className="using-p">Use the TeaCSS VS Code extension when it is available in your workspace or distributed by your team. The extension bundles the language server and engine, so your app does not need local editor-only dependencies.</p>
-        <div className="using-grid">
-          <UsingCard title="Completion">Suggested tokens come from your configured presets and source files, not from a static Tailwind-style list.</UsingCard>
-          <UsingCard title="Hover preview">
+      <GuideStep n={1} title="Enable TeaCSS language support">
+        <p className="guide-p">Use the TeaCSS VS Code extension when it is available in your workspace or distributed by your team. The extension bundles the language server and engine, so your app does not need local editor-only dependencies.</p>
+        <div className="guide-grid">
+          <GuideCard title="Completion">Suggested tokens come from your configured presets and source files, not from a static Tailwind-style list.</GuideCard>
+          <GuideCard title="Hover preview">
             Hover a token such as <code>p:4</code> or <code>bg-color:red-500@hover</code> to see the CSS it emits.
-          </UsingCard>
-          <UsingCard title="Token coloring">
+          </GuideCard>
+          <GuideCard title="Token coloring">
             The editor colors property, value, <code>@</code> condition, <code>!</code>, <code>$</code>, and bracket parts separately.
-          </UsingCard>
+          </GuideCard>
         </div>
-      </UsingStep>
+      </GuideStep>
 
-      <UsingStep n={2} title="Keep the CSS entry discoverable">
-        <p className="using-p">
+      <GuideStep n={2} title="Keep the CSS entry discoverable">
+        <p className="guide-p">
           Editor intelligence starts from <code>index.css</code> or <code>src/index.css</code>, matching the build setup. Keep the same required directives in that file:
         </p>
-        <UsingCode>{cssEntryExample}</UsingCode>
-        <p className="using-p">
+        <GuideCode>{minimalCssEntryExample}</GuideCode>
+        <p className="guide-p">
           If your CSS entry lives elsewhere, use the same explicit <code>package.json</code> entry as the build pipeline:
         </p>
-        <UsingCode>{`{\n  "teacss": {\n    "entry": "./src/styles/tea.css"\n  }\n}`}</UsingCode>
-      </UsingStep>
+        <GuideCode>{packageEntryExample}</GuideCode>
+      </GuideStep>
 
-      <UsingStep n={3} title="Tune editor behavior">
-        <p className="using-p">The VS Code extension exposes focused settings for syntax coloring, completion matching, color previews, rem-to-px hints, and workspace roots.</p>
-        <UsingCode>{`{\n  "teacss.syntaxHighlight": true,\n  "teacss.colorPreview": false,\n  "teacss.autocomplete.matchType": "prefix",\n  "teacss.root": null\n}`}</UsingCode>
-        <table className="using-table">
+      <GuideStep n={3} title="Tune editor behavior">
+        <p className="guide-p">The VS Code extension exposes focused settings for syntax coloring, completion matching, color previews, rem-to-px hints, and workspace roots.</p>
+        <GuideCode>{`{\n  "teacss.syntaxHighlight": true,\n  "teacss.colorPreview": false,\n  "teacss.autocomplete.matchType": "prefix",\n  "teacss.root": null\n}`}</GuideCode>
+        <table className="guide-table">
           <thead>
             <tr>
               <th>Setting</th>
@@ -79,10 +73,10 @@ export function Editors() {
             </tr>
           </tbody>
         </table>
-      </UsingStep>
+      </GuideStep>
 
-      <UsingStep n={4} title="Troubleshoot empty completions">
-        <ul className="using-list">
+      <GuideStep n={4} title="Troubleshoot empty completions">
+        <ul className="guide-list">
           <li>
             Confirm the CSS entry includes <code>@preset</code>, at least one <code>@source</code>, and <code>@teacss</code>.
           </li>
@@ -99,7 +93,7 @@ export function Editors() {
             Remember that TeaCSS uses colon syntax: type <code>p:4</code>, not <code>p-4</code>.
           </li>
         </ul>
-      </UsingStep>
-    </div>
+      </GuideStep>
+    </GuidePage>
   );
 }

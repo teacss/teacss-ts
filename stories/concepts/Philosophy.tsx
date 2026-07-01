@@ -1,6 +1,6 @@
 // concepts/philosophy - beginner mental model for TeaCSS.
 
-import { UsingCard, UsingCode, UsingStep, usingStyles } from "../using/Using";
+import { cssEntryExample, GuideCard, GuideCode, GuidePage, GuideStep } from "../_shared/GuideDocs";
 
 const pipeline = [
   ["Scan source", "Find class strings inside the files matched by @source."],
@@ -14,42 +14,40 @@ const pipeline = [
 
 export function Philosophy() {
   return (
-    <div className="using-root">
-      <style>{usingStyles}</style>
-
-      <h1 className="using-title">TeaCSS philosophy</h1>
-      <p className="using-lead">
-        TeaCSS is an atomic CSS toolkit built around one rule: <span className="using-strong">predictability over brevity</span>. A utility should look enough like CSS that a beginner, a reviewer, or an LLM can guess the generated output without memorizing hidden exceptions.
+    <GuidePage>
+      <h1 className="guide-title">TeaCSS philosophy</h1>
+      <p className="guide-lead">
+        TeaCSS is an atomic CSS toolkit built around one rule: <span className="guide-strong">predictability over brevity</span>. A utility should look enough like CSS that a beginner, a reviewer, or an LLM can guess the generated output without memorizing hidden exceptions.
       </p>
 
-      <UsingStep n={1} title="A token reads like one CSS idea">
-        <p className="using-p">
+      <GuideStep n={1} title="A token reads like one CSS idea">
+        <p className="guide-p">
           The core shape is <code>(property:value | keyword)[!](@cond)*</code>. Write the declaration first, then optional priority, then optional conditions.
         </p>
-        <UsingCode>{`p:4\nbg-color:red-500\nbg-color:red-500!\nbg-color:red-500@hover@md\n{p:4;text-color:white;bg-color:red-500}@hover`}</UsingCode>
-        <div className="using-grid">
-          <UsingCard title="property:value">
+        <GuideCode>{`p:4\nbg-color:red-500\nbg-color:red-500!\nbg-color:red-500@hover@md\n{p:4;text-color:white;bg-color:red-500}@hover`}</GuideCode>
+        <div className="guide-grid">
+          <GuideCard title="property:value">
             <code>bg-color:red-500</code> maps to the CSS property <code>background-color</code> and a palette value.
-          </UsingCard>
-          <UsingCard title="keyword">
+          </GuideCard>
+          <GuideCard title="keyword">
             Some single words are real utilities too, such as <code>flex</code>, <code>grid</code>, <code>hidden</code>, and <code>sr-only</code>.
-          </UsingCard>
-          <UsingCard title="@ conditions">
+          </GuideCard>
+          <GuideCard title="@ conditions">
             <code>@hover@md</code> means both conditions apply. There is no OR inside one token.
-          </UsingCard>
+          </GuideCard>
         </div>
-      </UsingStep>
+      </GuideStep>
 
-      <UsingStep n={2} title="Configuration stays in CSS">
-        <p className="using-p">
+      <GuideStep n={2} title="Configuration stays in CSS">
+        <p className="guide-p">
           Application setup lives in the CSS entry. There is no <code>teacss.config.*</code> for app authors, and there is no implicit default preset. This keeps the project state visible to build tools, the CLI, and the editor.
         </p>
-        <UsingCode>{`@preset "@teacss/preset-standard";\n@source "./src/**/*.{ts,tsx}";\n@custom {\n  --color-brand-500: #7c3aed;\n}\n@teacss;`}</UsingCode>
-      </UsingStep>
+        <GuideCode>{cssEntryExample}</GuideCode>
+      </GuideStep>
 
-      <UsingStep n={3} title="The pipeline is intentionally boring">
-        <p className="using-p">TeaCSS keeps parsing, conditions, matching, and generation separate. That is why a token can be explained step by step instead of by special cases.</p>
-        <table className="using-table">
+      <GuideStep n={3} title="The pipeline is intentionally boring">
+        <p className="guide-p">TeaCSS keeps parsing, conditions, matching, and generation separate. That is why a token can be explained step by step instead of by special cases.</p>
+        <table className="guide-table">
           <thead>
             <tr>
               <th>Stage</th>
@@ -65,10 +63,10 @@ export function Philosophy() {
             ))}
           </tbody>
         </table>
-      </UsingStep>
+      </GuideStep>
 
-      <UsingStep n={4} title="Choose the right level of reuse">
-        <table className="using-table">
+      <GuideStep n={4} title="Choose the right level of reuse">
+        <table className="guide-table">
           <thead>
             <tr>
               <th>Need</th>
@@ -118,8 +116,8 @@ export function Philosophy() {
             </tr>
           </tbody>
         </table>
-        <p className="using-note">The design tradeoff is deliberate: TeaCSS is a little more explicit at the keyboard so it is much more predictable in code review, generation, and maintenance.</p>
-      </UsingStep>
-    </div>
+        <p className="guide-note">The design tradeoff is deliberate: TeaCSS is a little more explicit at the keyboard so it is much more predictable in code review, generation, and maintenance.</p>
+      </GuideStep>
+    </GuidePage>
   );
 }
