@@ -446,6 +446,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;
   if (decl.property === "touch-action") return `Allows touch behavior using ${decl.value}.`;
   if (decl.property === "user-drag") return `Controls whether the element can be dragged by the user with ${decl.value}.`;
+  if (decl.property === "marker-start") return `Draws the referenced SVG marker at the first vertex with ${decl.value}.`;
+  if (decl.property === "marker-mid") return `Draws the referenced SVG marker at each middle vertex with ${decl.value}.`;
+  if (decl.property === "marker-end") return `Draws the referenced SVG marker at the final vertex with ${decl.value}.`;
   if (decl.property === "pause" || decl.property.startsWith("pause-")) return `Controls the outer aural pause boundary with ${decl.value}.`;
   if (decl.property === "rest" || decl.property.startsWith("rest-")) return `Controls the inner aural rest boundary with ${decl.value}.`;
   if (decl.property === "cue" || decl.property.startsWith("cue-")) return `Controls an aural audio cue with ${decl.value}.`;

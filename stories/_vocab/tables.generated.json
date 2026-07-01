@@ -79868,6 +79868,108 @@
         "css": "paint-order:unset;"
       }
     ],
+    "marker-start": [
+      {
+        "class": "svg-marker-start:none",
+        "css": "marker-start:none;"
+      },
+      {
+        "class": "svg-marker-start:inherit",
+        "css": "marker-start:inherit;"
+      },
+      {
+        "class": "svg-marker-start:initial",
+        "css": "marker-start:initial;"
+      },
+      {
+        "class": "svg-marker-start:revert",
+        "css": "marker-start:revert;"
+      },
+      {
+        "class": "svg-marker-start:revert-layer",
+        "css": "marker-start:revert-layer;"
+      },
+      {
+        "class": "svg-marker-start:unset",
+        "css": "marker-start:unset;"
+      },
+      {
+        "class": "svg-marker-start:url(#arrow-start)",
+        "css": "marker-start:url(#arrow-start);"
+      },
+      {
+        "class": "svg-marker-start:[url(#arrow-start)]",
+        "css": "marker-start:url(#arrow-start);"
+      }
+    ],
+    "marker-mid": [
+      {
+        "class": "svg-marker-mid:none",
+        "css": "marker-mid:none;"
+      },
+      {
+        "class": "svg-marker-mid:inherit",
+        "css": "marker-mid:inherit;"
+      },
+      {
+        "class": "svg-marker-mid:initial",
+        "css": "marker-mid:initial;"
+      },
+      {
+        "class": "svg-marker-mid:revert",
+        "css": "marker-mid:revert;"
+      },
+      {
+        "class": "svg-marker-mid:revert-layer",
+        "css": "marker-mid:revert-layer;"
+      },
+      {
+        "class": "svg-marker-mid:unset",
+        "css": "marker-mid:unset;"
+      },
+      {
+        "class": "svg-marker-mid:url(#marker-dot)",
+        "css": "marker-mid:url(#marker-dot);"
+      },
+      {
+        "class": "svg-marker-mid:[url(#marker-dot)]",
+        "css": "marker-mid:url(#marker-dot);"
+      }
+    ],
+    "marker-end": [
+      {
+        "class": "svg-marker-end:none",
+        "css": "marker-end:none;"
+      },
+      {
+        "class": "svg-marker-end:inherit",
+        "css": "marker-end:inherit;"
+      },
+      {
+        "class": "svg-marker-end:initial",
+        "css": "marker-end:initial;"
+      },
+      {
+        "class": "svg-marker-end:revert",
+        "css": "marker-end:revert;"
+      },
+      {
+        "class": "svg-marker-end:revert-layer",
+        "css": "marker-end:revert-layer;"
+      },
+      {
+        "class": "svg-marker-end:unset",
+        "css": "marker-end:unset;"
+      },
+      {
+        "class": "svg-marker-end:url(#arrow-end)",
+        "css": "marker-end:url(#arrow-end);"
+      },
+      {
+        "class": "svg-marker-end:[url(#arrow-end)]",
+        "css": "marker-end:url(#arrow-end);"
+      }
+    ],
     "fill-opacity": [
       {
         "class": "fill-opacity:0",

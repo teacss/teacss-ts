@@ -2971,6 +2971,15 @@ CSS Speech 1 的属性面向 aural rendering 与 speech synthesis。TeaCSS 使�
 | `paint-order:[stroke_fill]` | `paint-order: stroke fill` | 组合走任意值,`_` → 空格 |
 | `paint-order:$x` | `paint-order: var(--x)` | css-var 兜底 |
 
+### `svg-marker-start:` / `svg-marker-mid:` / `svg-marker-end:` → SVG vertex markers
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `svg-marker-start:none` / `svg-marker-mid:none` / `svg-marker-end:none` | `marker-*: none` | 不绘制对应顶点 marker |
+| `svg-marker-start:url(#arrow-start)` | `marker-start: url(#arrow-start)` | 直写 SVG `<marker>` URL 引用;`marker-mid` 作用于中间顶点,`marker-end` 作用于最终顶点 |
+| `svg-marker-mid:[url(#marker-dot)]` | `marker-mid: url(#marker-dot)` | 任意值入口,适合需要完整控制 URL 语法时使用 |
+| `svg-marker-end:$marker` | `marker-end: var(--marker)` | CSS 变量和全局关键字走动态兜底 |
+
 ### `fill-opacity:` → `fill-opacity`
 
 | 名称 | 结果 | 说明 |

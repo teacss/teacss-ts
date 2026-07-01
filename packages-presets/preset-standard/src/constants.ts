@@ -312,6 +312,7 @@ export const strokeLinejoinValues = ["miter", "round", "bevel", "arcs", "miter-c
 // fill-rule / clip-rule share the same value set; paint-order combos beyond these use `[…]`.
 export const fillRuleValues = ["nonzero", "evenodd", ...globalKeywords] as const;
 export const paintOrderValues = ["normal", "fill", "stroke", "markers", ...globalKeywords] as const;
+export const markerValues = ["none", ...globalKeywords] as const;
 export const colorInterpolationFiltersValues = ["auto", "sRGB", "linearRGB", ...globalKeywords] as const;
 
 // containment / container queries (definition side; `@container-*` handles querying)

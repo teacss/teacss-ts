@@ -365,6 +365,10 @@ const overlaps: Overlaps = {
   "view-transition-group": ["view-transition-group"],
   "view-transition-scope": ["view-transition-scope"],
 
+  "svg-marker-start": ["marker-start"],
+  "svg-marker-mid": ["marker-mid"],
+  "svg-marker-end": ["marker-end"],
+
   pause: pauseAtoms,
   "pause-before": ["pause-before"],
   "pause-after": ["pause-after"],

@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 501 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 140 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 504 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 137 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 501 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 140 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 504 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 137 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -1209,18 +1209,18 @@ td:last-child {
 | [`view-timeline-inset`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-inset) | ✓ | WD | `view-timeline-inset:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`view-timeline-name`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-name) | ✓ | WD | `view-timeline-name:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### svg-markers (0/8)
+### svg-markers (3/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`marker`](https://www.w3.org/TR/svg-markers/#MarkerProperty) | × | FPWD | 不提供: shorthand 固定不新增;由 `marker-start`、`marker-mid`、`marker-end` 承接。 |
-| [`marker-end`](https://www.w3.org/TR/svg-markers/#MarkerEndProperty) | 待提供 | FPWD | 建议名称: `marker-end:`; 建议提供: SVG marker start/mid/end 是基础 marker 定位入口,比 knockout/pattern 更稳定可教。 |
+| [`marker-end`](https://www.w3.org/TR/svg-markers/#MarkerEndProperty) | ✓ | FPWD | `svg-marker-end:` → `marker-end`; 建议保留: SVG vertex marker longhand,支持 `none`、`url(...)`、任意值、变量和全局关键字。 |
 | [`marker-knockout-left`](https://www.w3.org/TR/svg-markers/#MarkerKnockoutLeftProperty) | × | FPWD | 不提供: SVG marker knockout 专项能力,浏览器/教学证据不足。 |
 | [`marker-knockout-right`](https://www.w3.org/TR/svg-markers/#MarkerKnockoutRightProperty) | × | FPWD | 不提供: SVG marker knockout 专项能力,浏览器/教学证据不足。 |
-| [`marker-mid`](https://www.w3.org/TR/svg-markers/#MarkerMidProperty) | 待提供 | FPWD | 建议名称: `marker-mid:`; 建议提供: SVG marker start/mid/end 是基础 marker 定位入口,比 knockout/pattern 更稳定可教。 |
+| [`marker-mid`](https://www.w3.org/TR/svg-markers/#MarkerMidProperty) | ✓ | FPWD | `svg-marker-mid:` → `marker-mid`; 建议保留: SVG vertex marker longhand,支持 `none`、`url(...)`、任意值、变量和全局关键字。 |
 | [`marker-pattern`](https://www.w3.org/TR/svg-markers/#MarkerPatternProperty) | × | FPWD | 不提供: SVG marker pattern 专项能力,浏览器/教学证据不足。 |
 | [`marker-segment`](https://www.w3.org/TR/svg-markers/#MarkerSegmentProperty) | × | FPWD | 不提供: SVG marker segment 专项能力,浏览器/教学证据不足。 |
-| [`marker-start`](https://www.w3.org/TR/svg-markers/#MarkerStartProperty) | 待提供 | FPWD | 建议名称: `marker-start:`; 建议提供: SVG marker start/mid/end 是基础 marker 定位入口,比 knockout/pattern 更稳定可教。 |
+| [`marker-start`](https://www.w3.org/TR/svg-markers/#MarkerStartProperty) | ✓ | FPWD | `svg-marker-start:` → `marker-start`; 建议保留: SVG vertex marker longhand,支持 `none`、`url(...)`、任意值、变量和全局关键字。 |
 
 ### svg-strokes (0/3)
 

@@ -8,6 +8,7 @@ import type { Theme } from "../types";
 // `stroke:` accepts only a paint: <color> / url() / `context-*` keyword / escape hatch (`[…]` / `$var` /
 // global). Anything else (a bare width like `stroke:2`, or an unknown ident) emits nothing.
 const SVG_PAINT_KEYWORDS = new Set(["context-fill", "context-stroke"]);
+const rawUrlRe = /^url\(.+\)$/i;
 const strokePaint = (() => {
   const emit = colorHandler("stroke");
   return ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => {
@@ -19,6 +20,7 @@ const strokePaint = (() => {
 })();
 
 const alphaValue = (value: string) => (/^\d*\.\d+$/.test(value) ? value : h.bracket.global.percent.cssvar(value));
+const markerValue = (value: string) => h.bracket.cssvar.global(value) ?? (rawUrlRe.test(value) ? value : undefined);
 
 export const svg: Rule<Theme>[] = [
   // fill
@@ -52,6 +54,14 @@ export const svg: Rule<Theme>[] = [
   [/^clip-rule:(.+)$/, ([, s]) => ({ "clip-rule": h.bracket.cssvar.global(s) }), { autocomplete: "clip-rule:[]" }],
   ...makeStaticRules("paint-order", constants.paintOrderValues),
   [/^paint-order:(.+)$/, ([, s]) => ({ "paint-order": h.bracket.cssvar.global(s) }), { autocomplete: "paint-order:[]" }],
+
+  // SVG marker presentation attributes.
+  ...makeStaticRules("svg-marker-start", constants.markerValues, { property: "marker-start" }),
+  [/^svg-marker-start:(.+)$/, ([, s]) => ({ "marker-start": markerValue(s) }), { autocomplete: ["svg-marker-start:none", "svg-marker-start:url(#arrow)", "svg-marker-start:[]"] }],
+  ...makeStaticRules("svg-marker-mid", constants.markerValues, { property: "marker-mid" }),
+  [/^svg-marker-mid:(.+)$/, ([, s]) => ({ "marker-mid": markerValue(s) }), { autocomplete: ["svg-marker-mid:none", "svg-marker-mid:url(#dot)", "svg-marker-mid:[]"] }],
+  ...makeStaticRules("svg-marker-end", constants.markerValues, { property: "marker-end" }),
+  [/^svg-marker-end:(.+)$/, ([, s]) => ({ "marker-end": markerValue(s) }), { autocomplete: ["svg-marker-end:none", "svg-marker-end:url(#arrow)", "svg-marker-end:[]"] }],
 
   // SVG filter effects presentation attributes.
   ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
