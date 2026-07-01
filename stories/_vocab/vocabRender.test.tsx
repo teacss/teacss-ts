@@ -61,6 +61,19 @@ test("propRender does not prepend duplicate references for flexbox learning demo
   expect(html).not.toContain("Available flex-direction classes");
 });
 
+test("propRender does not prepend duplicate references for alignment learning demos", () => {
+  const Demo = () => (
+    <DemoCanvas title="justify-content" intro="Distributes free space.">
+      <div>demo body</div>
+    </DemoCanvas>
+  );
+  const Render = propRender("alignments", "justify-content", Demo);
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain("demo body");
+  expect(html).not.toContain("Available justify-content classes");
+});
+
 test("propRender gives reference-only pages a W3C learning link", () => {
   const Render = propRender("sizing", "min-width");
   const html = renderToStaticMarkup(<Render />);
