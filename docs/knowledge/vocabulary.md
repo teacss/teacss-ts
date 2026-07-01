@@ -188,6 +188,17 @@
 | `flex` / `block` / `grid` / `hidden`(裸类名) | `display: <值>` | 单值裸模式;裸 `none` 被排除(用 `hidden`) |
 | `display:[inline_flow-root]` / `display:$x` | `display: inline flow-root` / `var(--x)` | 任意值(`_`→空格)/ css-var / 全局兜底 |
 
+### `reading-flow:` / `reading-order:` → CSS Display L4 reading order
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `reading-flow:normal` / `source-order` | `reading-flow: <值>` | 控制语音朗读和顺序导航的阅读流;`source-order` 建立 reading flow container |
+| `reading-flow:flex-visual` / `flex-flow` | `reading-flow: <值>` | flex 容器阅读顺序关键词 |
+| `reading-flow:grid-rows` / `grid-columns` / `grid-order` | `reading-flow: <值>` | grid 容器阅读顺序关键词 |
+| `reading-flow:$flow` / 全局关键字 | `reading-flow: …` | css-var / 全局兜底;未枚举裸 ident 不输出 |
+| `reading-order:0` / `-1` / `3` | `reading-order: <integer>` | reading flow 子项排序组;接受整数(含负数和 0) |
+| `reading-order:$order` / 全局关键字 | `reading-order: …` | css-var / 全局兜底;裸小数和普通 ident 不输出 |
+
 ### `vis:` → `visibility`
 
 | 名称 | 结果 | 说明 |
@@ -573,6 +584,17 @@
 | `columns:[200px_3]` | `columns: 200px 3` | 任意值(列宽 + 列数组合) |
 | `columns:[…]` / `$x` / 全局关键字 | `columns: …` | 动态兜底(`h.bracket.cssvar.global.auto.number`) |
 
+### `column-count:` / `column-width:` / `column-fill:` → multicol longhands
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `column-count:auto` / `column-count:3` | `column-count: auto` / `3` | 列数 longhand;裸值只接受正整数(`<integer [1,∞]>`) |
+| `column-count:$cols` / 全局关键字 | `column-count: var(--cols)` / `<global>` | css-var / 全局兜底;`0`、负数和小数不输出 |
+| `column-width:auto` / `column-width:12` | `column-width: auto` / `12px` | 列宽 longhand;裸数字按 length → `px` |
+| `column-width:1c` / `[20ch]` / `$measure` | `column-width: var(--container-1c)` / `20ch` / `var(--measure)` | 复用 container 尺度键,也支持任意值 / css-var / 全局 |
+| `column-fill:auto` / `balance` / `balance-all` | `column-fill: <值>` | 多列填充策略枚举;+ 全局关键字 |
+| `column-fill:$fill` | `column-fill: var(--fill)` | css-var 兜底;未枚举裸 ident 不输出 |
+
 ### `column-span:` → `column-span`
 
 | 名称 | 结果 | 说明 |
@@ -593,6 +615,29 @@
 |---|---|---|
 | `break-inside:auto` / `avoid` | `break-inside: <值>` | + `avoid-page` / `avoid-column` / `avoid-region` |
 | `break-inside:<global>` | `break-inside: <值>` | 全局关键字 |
+
+### `margin-trim:` → `margin-trim`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `margin-trim:none` / `block` / `inline` | `margin-trim: <值>` | 容器边缘是否裁剪子元素 margin |
+| `margin-trim:block-start` / `inline-end` | `margin-trim: <值>` | 单边关键词:`block-start` / `block-end` / `inline-start` / `inline-end` |
+| `margin-trim:[block_inline]` | `margin-trim: block inline` | 多关键词组合走任意值,`_` → 空格 |
+| `margin-trim:$trim` / 全局关键字 | `margin-trim: …` | css-var / 全局兜底 |
+
+### `orphans:` / `widows:` → pagination line controls
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `orphans:2` / `widows:3` | `orphans: 2` / `widows: 3` | 分页/分栏断开前后至少保留的行数;只接受正整数 |
+| `orphans:$lines` / `widows:inherit` | `orphans: var(--lines)` / `widows: inherit` | css-var / 全局兜底;`0`、负数和小数不输出 |
+
+### `all:` → CSS cascade reset
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `all:initial` / `inherit` / `unset` / `revert` / `revert-layer` | `all: <值>` | 只枚举 CSS-wide cascade reset 关键字 |
+| `all:$reset` | `all: var(--reset)` | css-var 逃生口;`all:none` 不输出 |
 
 ### `object-fit:` → `object-fit`
 

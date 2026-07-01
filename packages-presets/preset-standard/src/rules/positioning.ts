@@ -49,6 +49,12 @@ function bracketDashedIdentList(value: string): string | undefined {
   return body.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
 }
 
+function resolveInteger(value: string): string | number | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  if (/^-?\d+$/.test(value)) return Number.parseInt(value, 10);
+}
+
 export const positioning: Rule<Theme>[] = [
   // ── display (CSS Display module): display, box-sizing, box-decoration-break, visibility ──
   ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
@@ -59,6 +65,9 @@ export const positioning: Rule<Theme>[] = [
   // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
   // `none` is excluded from the bare form — its prefix-less class is `hidden`.
   ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
+  ...makeStaticRules("reading-flow", constants.readingFlowValues),
+  [/^reading-flow:(.+)$/, ([, v]) => ({ "reading-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
+  [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": resolveInteger(v) }), { autocomplete: ["reading-order:<integer>"] }],
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
   // bare visibility values: `visible` / `invisible`(→hidden) / `collapse`. `invisible`
   // is the bare-only alias for `visibility:hidden`, because bare `hidden` is `display:none`.

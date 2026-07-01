@@ -28,6 +28,38 @@ describe("columns", () => {
   assertRule("columns:foo", "");
 });
 
+describe("multicol longhands", () => {
+  assertRule("column-count:auto", ".column-count\\:auto{column-count:auto;}");
+  assertRule("column-count:3", ".column-count\\:3{column-count:3;}");
+  assertRule("column-count:$cols", ".column-count\\:\\$cols{column-count:var(--cols);}");
+  assertRule("column-count:inherit", ".column-count\\:inherit{column-count:inherit;}");
+  assertRule("column-count:0", "");
+  assertRule("column-count:-1", "");
+  assertRule("column-count:1.5", "");
+
+  assertRule("column-width:auto", ".column-width\\:auto{column-width:auto;}");
+  assertRule("column-width:12", ".column-width\\:12{column-width:12px;}");
+  assertRule("column-width:1c", ".column-width\\:1c{column-width:var(--container-1c);}");
+  assertRule("column-width:[20ch]", ".column-width\\:\\[20ch\\]{column-width:20ch;}");
+  assertRule("column-width:$measure", ".column-width\\:\\$measure{column-width:var(--measure);}");
+  assertRule("column-width:inherit", ".column-width\\:inherit{column-width:inherit;}");
+  assertRule("column-width:-1", "");
+
+  assertRule("column-fill:auto", ".column-fill\\:auto{column-fill:auto;}");
+  assertRule("column-fill:balance", ".column-fill\\:balance{column-fill:balance;}");
+  assertRule("column-fill:balance-all", ".column-fill\\:balance-all{column-fill:balance-all;}");
+  assertRule("column-fill:$fill", ".column-fill\\:\\$fill{column-fill:var(--fill);}");
+  assertRule("column-fill:inherit", ".column-fill\\:inherit{column-fill:inherit;}");
+  assertRule("column-fill:even", "");
+
+  assertMerge(["columns:3", "column-count:2"], "columns:3 column-count:2");
+  assertMerge(["column-count:2", "columns:3"], "columns:3");
+  assertMerge(["columns:3", "column-width:20"], "columns:3 column-width:20");
+  assertMerge(["column-width:20", "columns:3"], "columns:3");
+  assertMerge(["column-count:2", "column-count:4"], "column-count:4");
+  assertMerge(["column-width:20", "column-width:30"], "column-width:30");
+});
+
 describe("column-span", () => {
   assertRule("column-span:none", ".column-span\\:none{column-span:none;}");
   assertRule("column-span:all", ".column-span\\:all{column-span:all;}");
@@ -91,6 +123,48 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
   assertRule("break-inside:inherit", ".break-inside\\:inherit{break-inside:inherit;}");
 
   assertRule("break-inside:page", "");
+});
+
+describe("margin-trim", () => {
+  assertRule("margin-trim:none", ".margin-trim\\:none{margin-trim:none;}");
+  assertRule("margin-trim:block", ".margin-trim\\:block{margin-trim:block;}");
+  assertRule("margin-trim:inline", ".margin-trim\\:inline{margin-trim:inline;}");
+  assertRule("margin-trim:block-start", ".margin-trim\\:block-start{margin-trim:block-start;}");
+  assertRule("margin-trim:inline-end", ".margin-trim\\:inline-end{margin-trim:inline-end;}");
+  assertRule("margin-trim:[block_inline]", ".margin-trim\\:\\[block_inline\\]{margin-trim:block inline;}");
+  assertRule("margin-trim:$trim", ".margin-trim\\:\\$trim{margin-trim:var(--trim);}");
+  assertRule("margin-trim:inherit", ".margin-trim\\:inherit{margin-trim:inherit;}");
+  assertRule("margin-trim:both", "");
+
+  assertMerge(["margin-trim:block", "margin-trim:inline"], "margin-trim:inline");
+});
+
+describe("pagination line controls and cascade reset", () => {
+  assertRule("orphans:2", ".orphans\\:2{orphans:2;}");
+  assertRule("orphans:$lines", ".orphans\\:\\$lines{orphans:var(--lines);}");
+  assertRule("orphans:inherit", ".orphans\\:inherit{orphans:inherit;}");
+  assertRule("orphans:0", "");
+  assertRule("orphans:-1", "");
+  assertRule("orphans:1.5", "");
+
+  assertRule("widows:3", ".widows\\:3{widows:3;}");
+  assertRule("widows:$lines", ".widows\\:\\$lines{widows:var(--lines);}");
+  assertRule("widows:inherit", ".widows\\:inherit{widows:inherit;}");
+  assertRule("widows:0", "");
+  assertRule("widows:-1", "");
+  assertRule("widows:1.5", "");
+
+  assertRule("all:initial", ".all\\:initial{all:initial;}");
+  assertRule("all:inherit", ".all\\:inherit{all:inherit;}");
+  assertRule("all:unset", ".all\\:unset{all:unset;}");
+  assertRule("all:revert", ".all\\:revert{all:revert;}");
+  assertRule("all:revert-layer", ".all\\:revert-layer{all:revert-layer;}");
+  assertRule("all:$reset", ".all\\:\\$reset{all:var(--reset);}");
+  assertRule("all:none", "");
+
+  assertMerge(["orphans:2", "orphans:4"], "orphans:4");
+  assertMerge(["widows:2", "widows:4"], "widows:4");
+  assertMerge(["all:initial", "all:unset"], "all:unset");
 });
 
 describe("object-fit / object-position (no `object:` overload — v00.01)", () => {

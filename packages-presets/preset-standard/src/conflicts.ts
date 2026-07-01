@@ -72,6 +72,7 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
 }
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
+const columnAtoms = ["column-width", "column-count"];
 const overflowAtoms = ["overflow-x", "overflow-y", "overflow-block", "overflow-inline"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
 const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
@@ -150,6 +151,15 @@ const overlaps: Overlaps = {
   "grid-row-start": ["grid-row-start"],
   "grid-row-end": ["grid-row-end"],
   "grid-area": ["grid-row-start", "grid-column-start", "grid-row-end", "grid-column-end"],
+
+  columns: columnAtoms,
+  "column-count": ["column-count"],
+  "column-width": ["column-width"],
+  "column-fill": ["column-fill"],
+  "margin-trim": ["margin-trim"],
+  orphans: ["orphans"],
+  widows: ["widows"],
+  all: ["all"],
 
   "bg-position": ["background-position-x", "background-position-y"],
   "bg-position-x": ["background-position-x"],
@@ -307,6 +317,8 @@ const overlaps: Overlaps = {
   "position-try-order": ["position-try-order"],
   "position-vis": ["position-visibility"],
   overlay: ["overlay"],
+  "reading-flow": ["reading-flow"],
+  "reading-order": ["reading-order"],
 
   "scroll-timeline": ["scroll-timeline-name", "scroll-timeline-axis"],
   "scroll-timeline-name": ["scroll-timeline-name"],

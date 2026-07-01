@@ -253,6 +253,30 @@ describe("visibility", () => {
   assertMerge(["visible@hover", "invisible@hover"], "invisible@hover");
 });
 
+describe("reading flow and reading order", () => {
+  assertRule("reading-flow:normal", ".reading-flow\\:normal{reading-flow:normal;}");
+  assertRule("reading-flow:source-order", ".reading-flow\\:source-order{reading-flow:source-order;}");
+  assertRule("reading-flow:flex-visual", ".reading-flow\\:flex-visual{reading-flow:flex-visual;}");
+  assertRule("reading-flow:flex-flow", ".reading-flow\\:flex-flow{reading-flow:flex-flow;}");
+  assertRule("reading-flow:grid-rows", ".reading-flow\\:grid-rows{reading-flow:grid-rows;}");
+  assertRule("reading-flow:grid-columns", ".reading-flow\\:grid-columns{reading-flow:grid-columns;}");
+  assertRule("reading-flow:grid-order", ".reading-flow\\:grid-order{reading-flow:grid-order;}");
+  assertRule("reading-flow:$flow", ".reading-flow\\:\\$flow{reading-flow:var(--flow);}");
+  assertRule("reading-flow:inherit", ".reading-flow\\:inherit{reading-flow:inherit;}");
+  assertRule("reading-flow:visual", "");
+
+  assertRule("reading-order:0", ".reading-order\\:0{reading-order:0;}");
+  assertRule("reading-order:3", ".reading-order\\:3{reading-order:3;}");
+  assertRule("reading-order:-1", ".reading-order\\:-1{reading-order:-1;}");
+  assertRule("reading-order:$order", ".reading-order\\:\\$order{reading-order:var(--order);}");
+  assertRule("reading-order:inherit", ".reading-order\\:inherit{reading-order:inherit;}");
+  assertRule("reading-order:1.5", "");
+  assertRule("reading-order:first", "");
+
+  assertMerge(["reading-flow:normal", "reading-flow:grid-rows"], "reading-flow:grid-rows");
+  assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
+});
+
 describe("v00.02 layouts 规范名(留短/中间名)", () => {
   assertRule("box-decoration:slice", ".box-decoration\\:slice{box-decoration-break:slice;}");
   assertRule("vis:hidden", ".vis\\:hidden{visibility:hidden;}");

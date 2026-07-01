@@ -31,7 +31,12 @@ export const floatValues = ["left", "right", "start", "end", "inline-start", "in
 // `start`/`end` are logical aliases; the literal `inline-start`/`inline-end` pass through.
 export const clearValues = ["left", "right", "both", "start", "end", "inline-start", "inline-end", "none", ...globalKeywords] as const;
 export const isolationValues = ["auto", "isolate", ...globalKeywords] as const;
+export const allValues = [...globalKeywords] as const;
+export const columnCountValues = ["auto", ...globalKeywords] as const;
+export const columnFillValues = ["auto", "balance", "balance-all", ...globalKeywords] as const;
 export const columnSpanValues = ["none", "all", ...globalKeywords] as const;
+export const columnWidthValues = ["auto", ...globalKeywords] as const;
+export const marginTrimValues = ["none", "block", "inline", "block-start", "inline-start", "block-end", "inline-end", ...globalKeywords] as const;
 // No globals in the static set — globals go through the `object-fit:` / `object-position:` dynamic fallbacks.
 export const objectFitValues = ["contain", "cover", "fill", "none", "scale-down"] as const;
 export const objectPositionValues = [...placementKeywords] as const;
@@ -41,6 +46,7 @@ export const overflowWrapValues = ["normal", "break-word", "anywhere", "break"] 
 export const overscrollBehaviorValues = ["auto", "contain", "none", ...globalKeywords] as const;
 export const positionValues = ["static", "fixed", "absolute", "relative", "sticky", ...globalKeywords] as const;
 export const positionEdgeValues = ["auto", "full", "0", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "-1x", "-2x", "-3x", "-4x", "-5x", "-6x", "-7x", "-8x", "-9x"] as const;
+export const readingFlowValues = ["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order", ...globalKeywords] as const;
 export const visibilityValues = ["visible", "hidden", "collapse", ...globalKeywords] as const;
 // W3C `visible | auto | hidden`. Globals handled by the dynamic fallback.
 export const contentVisibilityValues = ["visible", "hidden", "auto"] as const;

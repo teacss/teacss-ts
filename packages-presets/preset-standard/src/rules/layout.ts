@@ -24,6 +24,21 @@ function resolveMaxLines(value: string): string | number | undefined {
   if (/^[1-9]\d*$/.test(value)) return Number.parseInt(value, 10);
 }
 
+function resolvePositiveInteger(value: string): string | number | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  if (/^[1-9]\d*$/.test(value)) return Number.parseInt(value, 10);
+}
+
+function resolveColumnWidth(value: string, theme: Theme): string | number | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  const container = resolveThemeVariable(theme, "container", value);
+  if (container != null) return container;
+  if (value.startsWith("-")) return;
+  return h.bracket.cssvar.global.px(value);
+}
+
 export const layout: Rule<Theme>[] = [
   // aspect-ratio: square → 1/1, video → 16/9, otherwise fraction (`16/9`) or raw.
   [/^aspect-ratio:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect-ratio:square", "aspect-ratio:video", "aspect-ratio:<num>/<num>"] }],
@@ -38,12 +53,26 @@ export const layout: Rule<Theme>[] = [
     },
     { autocomplete: ["columns:auto", "columns:$container", "columns:<num>"] },
   ],
+  // Multicol longhands: `column-count` is a positive integer, `column-width` is a non-negative
+  // length (bare numbers use px), and `column-fill` is a keyword enum.
+  ...makeStaticRules("column-count", constants.columnCountValues),
+  [/^column-count:(.+)$/, ([, v]) => ({ "column-count": resolvePositiveInteger(v) }), { autocomplete: ["column-count:auto", "column-count:<integer>"] }],
+  ...makeStaticRules("column-width", constants.columnWidthValues),
+  [/^column-width:(.+)$/, ([, v], { theme }) => ({ "column-width": resolveColumnWidth(v, theme) }), { autocomplete: ["column-width:auto", "column-width:<length>"] }],
+  ...makeStaticRules("column-fill", constants.columnFillValues),
+  [/^column-fill:(.+)$/, ([, v]) => ({ "column-fill": h.bracket.cssvar.global(v) }), { autocomplete: ["column-fill:balance", "column-fill:auto"] }],
   // column-span (multicol): W3C `none | all`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("column-span", constants.columnSpanValues),
   [/^column-span:(.+)$/, ([, v]) => ({ "column-span": h.bracket.cssvar.global(v) }), { autocomplete: "column-span:[]" }],
   ...makeStaticRules("break-before", constants.breakBeforeValues),
   ...makeStaticRules("break-after", constants.breakAfterValues),
   ...makeStaticRules("break-inside", constants.breakInsideValues),
+  ...makeStaticRules("margin-trim", constants.marginTrimValues),
+  [/^margin-trim:(.+)$/, ([, v]) => ({ "margin-trim": h.bracket.cssvar.global(v) }), { autocomplete: ["margin-trim:none", "margin-trim:block", "margin-trim:[]"] }],
+  [/^orphans:(.+)$/, ([, v]) => ({ orphans: resolvePositiveInteger(v) }), { autocomplete: ["orphans:<integer>"] }],
+  [/^widows:(.+)$/, ([, v]) => ({ widows: resolvePositiveInteger(v) }), { autocomplete: ["widows:<integer>"] }],
+  ...makeStaticRules("all", constants.allValues),
+  [/^all:(.+)$/, ([, v]) => ({ all: h.cssvar(v) }), { autocomplete: ["all:initial", "all:unset", "all:revert-layer"] }],
   ...makeStaticRules("object-fit", constants.objectFitValues),
   ...makeStaticRules("object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
   ...makeStaticRules("overflow", constants.overflowValues),

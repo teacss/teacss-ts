@@ -10,10 +10,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Columns: Story = { name: "columns", render: propRender("layout", "columns", ColumnsDemo) };
+export const ColumnCount: Story = { name: "column-count", render: propRender("layout", "column-count") };
+export const ColumnWidth: Story = { name: "column-width", render: propRender("layout", "column-width") };
+export const ColumnFill: Story = { name: "column-fill", render: propRender("layout", "column-fill") };
 export const ColumnSpan: Story = { name: "column-span", render: propRender("layout", "column-span", ColumnSpanDemo) };
 export const BreakBefore: Story = { name: "break-before", render: propRender("layout", "break-before", BreakBeforeDemo) };
 export const BreakAfter: Story = { name: "break-after", render: propRender("layout", "break-after", BreakAfterDemo) };
 export const BreakInside: Story = { name: "break-inside", render: propRender("layout", "break-inside", BreakInsideDemo) };
+export const MarginTrim: Story = { name: "margin-trim", render: propRender("layout", "margin-trim") };
+export const Orphans: Story = { name: "orphans", render: propRender("layout", "orphans") };
+export const Widows: Story = { name: "widows", render: propRender("layout", "widows") };
+export const All: Story = { name: "all", render: propRender("layout", "all") };
 export const Overflow: Story = { name: "overflow", render: propRender("layout", "overflow", OverflowDemo) };
 export const OverflowAnchor: Story = { name: "overflow-anchor", render: propRender("layout", "overflow-anchor", OverflowAnchorDemo) };
 export const OverflowClipMargin: Story = { name: "overflow-clip-margin", render: propRender("layout", "overflow-clip-margin", OverflowClipMarginDemo) };

@@ -35,6 +35,14 @@ function overlapProbe(prefix: string): string {
     "grid-row-start": "grid-row-start:2",
     "grid-row-end": "grid-row-end:3",
     "grid-area": "grid-area:auto",
+    columns: "columns:2",
+    "column-count": "column-count:2",
+    "column-width": "column-width:20",
+    "column-fill": "column-fill:balance",
+    "margin-trim": "margin-trim:block",
+    orphans: "orphans:2",
+    widows: "widows:2",
+    all: "all:initial",
     "bg-position": "bg-position:center",
     "bg-position-x": "bg-position-x:center",
     "bg-position-y": "bg-position-y:center",
@@ -159,6 +167,8 @@ function overlapProbe(prefix: string): string {
     "position-try-order": "position-try-order:normal",
     "position-vis": "position-vis:always",
     overlay: "overlay:auto",
+    "reading-flow": "reading-flow:normal",
+    "reading-order": "reading-order:0",
     "scroll-timeline": "scroll-timeline:main",
     "scroll-timeline-name": "scroll-timeline-name:none",
     "scroll-timeline-axis": "scroll-timeline-axis:block",
@@ -261,6 +271,11 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["border-s"]).toBeUndefined();
     expect(conflicts.overlaps["border-e"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
+    expect(conflicts.overlaps.columns).toEqual(["column-width", "column-count"]);
+    expect(conflicts.overlaps["column-count"]).toEqual(["column-count"]);
+    expect(conflicts.overlaps["column-width"]).toEqual(["column-width"]);
+    expect(conflicts.overlaps["reading-flow"]).toEqual(["reading-flow"]);
+    expect(conflicts.overlaps["reading-order"]).toEqual(["reading-order"]);
   });
 
   it("keeps footprints unique and non-empty", () => {

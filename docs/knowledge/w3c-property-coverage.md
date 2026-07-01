@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 406 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 235 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 460 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 181 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,14 +76,11 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供且建议保留 | 401 | 当前删除收益低于学习价值和迁移成本 |
-| 已提供但建议复核 | 4 | 兼容输出、既有 shorthand 或复合工具间接输出,删除前需确认替代 |
-| 已提供可考虑删除或降级 | 1 | 当前是 `zoom`,如需压缩 `presetStandard` 可优先评估 |
+| 已提供 | 460 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 181 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
-| FPWD/ED 证据门槛通过 | 19 | 有实现/生态证据且适合教学,建议进入 `待提供` |
-| FPWD/ED/NOTE 证据门槛未通过 | 43 | 旧命名、占位项、NOTE、实现证据弱或与现有 public utility 冲突 |
-| 冷门/专项待提供 | 60 | 已决定需要提供,但实现批次可按专项场景和教学价值排序 |
+| FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
 
 ## W3C 标准矩阵
 
@@ -310,7 +307,7 @@ td:last-child {
 | [`corner-top-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right-shape) | 待提供 | WD | 建议名称: `corner-tr-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`corner-top-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-shape) | 待提供 | WD | 建议名称: `corner-t-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 
-### css-box-4 (10/11)
+### css-box-4 (11/11)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -319,14 +316,14 @@ td:last-child {
 | [`margin-left`](https://www.w3.org/TR/css-box-4/#propdef-margin-left) | ✓ | WD | `ml:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`margin-right`](https://www.w3.org/TR/css-box-4/#propdef-margin-right) | ✓ | WD | `mr:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`margin-top`](https://www.w3.org/TR/css-box-4/#propdef-margin-top) | ✓ | WD | `mt:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
-| [`margin-trim`](https://www.w3.org/TR/css-box-4/#propdef-margin-trim) | 待提供 | WD | 建议名称: `margin-trim:`; 建议提供: Margin trimming 是布局边界常见需求,与 spacing 和版面教学关联高。 |
+| [`margin-trim`](https://www.w3.org/TR/css-box-4/#propdef-margin-trim) | ✓ | WD | `margin-trim:`; 建议保留: Margin trimming 是布局边界常见需求,与 spacing 和版面教学关联高。 |
 | [`padding`](https://www.w3.org/TR/css-box-4/#propdef-padding) | ✓ | WD | `p:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-bottom`](https://www.w3.org/TR/css-box-4/#propdef-padding-bottom) | ✓ | WD | `pb:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-left`](https://www.w3.org/TR/css-box-4/#propdef-padding-left) | ✓ | WD | `pl:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-right`](https://www.w3.org/TR/css-box-4/#propdef-padding-right) | ✓ | WD | `pr:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-top`](https://www.w3.org/TR/css-box-4/#propdef-padding-top) | ✓ | WD | `pt:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 
-### css-break-4 (4/7)
+### css-break-4 (6/7)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -335,14 +332,14 @@ td:last-child {
 | [`break-before`](https://www.w3.org/TR/css-break-4/#propdef-break-before) | ✓ | FPWD | `break-before:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
 | [`break-inside`](https://www.w3.org/TR/css-break-4/#propdef-break-inside) | ✓ | FPWD | `break-inside:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
 | [`margin-break`](https://www.w3.org/TR/css-break-4/#propdef-margin-break) | × | FPWD | 不提供: 分页边距控制实现证据弱,新手教学价值低。 |
-| [`orphans`](https://www.w3.org/TR/css-break-4/#propdef-orphans) | 待提供 | FPWD | 建议名称: `orphans:`; 建议提供: 排版/分页概念稳定,值模型简单,适合与 `widows` 成对教学。 |
-| [`widows`](https://www.w3.org/TR/css-break-4/#propdef-widows) | 待提供 | FPWD | 建议名称: `widows:`; 建议提供: 排版/分页概念稳定,值模型简单,适合与 `orphans` 成对教学。 |
+| [`orphans`](https://www.w3.org/TR/css-break-4/#propdef-orphans) | ✓ | FPWD | `orphans:`; 建议保留: 排版/分页概念稳定,值模型简单,适合与 `widows` 成对教学。 |
+| [`widows`](https://www.w3.org/TR/css-break-4/#propdef-widows) | ✓ | FPWD | `widows:`; 建议保留: 排版/分页概念稳定,值模型简单,适合与 `orphans` 成对教学。 |
 
-### css-cascade-5 (0/1)
+### css-cascade-5 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`all`](https://www.w3.org/TR/css-cascade-5/#propdef-all) | 待提供 | CR | 建议名称: `all:`; 建议提供: `all` 能教学 cascade 重置和全局关键字,适合补一个显式规则。 |
+| [`all`](https://www.w3.org/TR/css-cascade-5/#propdef-all) | ✓ | CR | `all:`; 建议保留: `all` 能教学 cascade 重置和全局关键字,适合补一个显式规则。 |
 
 ### css-color-4 (2/2)
 
@@ -405,12 +402,12 @@ td:last-child {
 | [`order`](https://www.w3.org/TR/css-display-3/#propdef-order) | ✓ | CRD | `order:`; 建议保留: 已提供且属于 CRD 覆盖项,当前没有删除收益高于迁移成本的证据。 |
 | [`visibility`](https://www.w3.org/TR/css-display-3/#propdef-visibility) | ✓ | CRD | `vis:`; 建议保留: 已提供且属于 CRD 覆盖项,当前没有删除收益高于迁移成本的证据。 |
 
-### css-display-4 (0/2)
+### css-display-4 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`reading-flow`](https://www.w3.org/TR/css-display-4/#propdef-reading-flow) | 待提供 | WD | 建议名称: `reading-flow:`; 建议提供: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
-| [`reading-order`](https://www.w3.org/TR/css-display-4/#propdef-reading-order) | 待提供 | WD | 建议名称: `reading-order:`; 建议提供: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
+| [`reading-flow`](https://www.w3.org/TR/css-display-4/#propdef-reading-flow) | ✓ | WD | `reading-flow:`; 建议保留: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
+| [`reading-order`](https://www.w3.org/TR/css-display-4/#propdef-reading-order) | ✓ | WD | `reading-order:`; 建议保留: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
 
 ### css-flexbox-1 (6/7)
 
@@ -675,15 +672,15 @@ td:last-child {
 | [`mask-size`](https://www.w3.org/TR/css-masking-1/#propdef-mask-size) | ✓ | CRD | `mask-size:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 | [`mask-type`](https://www.w3.org/TR/css-masking-1/#propdef-mask-type) | ✓ | CRD | `mask-type:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 
-### css-multicol-2 (2/7)
+### css-multicol-2 (5/7)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`column-count`](https://www.w3.org/TR/css-multicol-2/#propdef-column-count) | 待提供 | FPWD | 建议名称: `column-count:`; 建议提供: 多列布局基础 longhand,MDN 标为 widely available。 |
-| [`column-fill`](https://www.w3.org/TR/css-multicol-2/#propdef-column-fill) | 待提供 | FPWD | 建议名称: `column-fill:`; 建议提供: 多列布局基础 longhand,可与 `columns:` 分开教学。 |
+| [`column-count`](https://www.w3.org/TR/css-multicol-2/#propdef-column-count) | ✓ | FPWD | `column-count:`; 建议保留: 多列布局基础 longhand,MDN 标为 widely available。 |
+| [`column-fill`](https://www.w3.org/TR/css-multicol-2/#propdef-column-fill) | ✓ | FPWD | `column-fill:`; 建议保留: 多列布局基础 longhand,可与 `columns:` 分开教学。 |
 | [`column-height`](https://drafts.csswg.org/css-multicol-2/#propdef-column-height) | × | ED | 不提供: 编辑草案中的新多列控制,实现证据不足。 |
 | [`column-span`](https://www.w3.org/TR/css-multicol-2/#propdef-column-span) | ✓ | FPWD | `column-span:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
-| [`column-width`](https://www.w3.org/TR/css-multicol-2/#propdef-column-width) | 待提供 | FPWD | 建议名称: `column-width:`; 建议提供: 多列布局基础 longhand,MDN 标为 widely available。 |
+| [`column-width`](https://www.w3.org/TR/css-multicol-2/#propdef-column-width) | ✓ | FPWD | `column-width:`; 建议保留: 多列布局基础 longhand,MDN 标为 widely available。 |
 | [`column-wrap`](https://drafts.csswg.org/css-multicol-2/#propdef-column-wrap) | × | ED | 不提供: 编辑草案中的新多列控制,实现证据不足。 |
 | [`columns`](https://www.w3.org/TR/css-multicol-2/#propdef-columns) | ✓ | FPWD | `columns:`; 建议复核: W3C shorthand 已提供;在 `column-count:` / `column-width:` 补齐前建议保留,补齐后可再决定是否弃用 shorthand。 |
 

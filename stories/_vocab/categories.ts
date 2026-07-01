@@ -69,6 +69,8 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "box-sizing", prefixes: ["box-sizing"], values: c.boxSizingValues },
     { property: "box-sizing", bare: true, prefixes: [], values: ["border-box", "content-box"] },
     { property: "box-decoration-break", prefixes: ["box-decoration"], values: c.boxDecorationValues },
+    { property: "reading-flow", prefixes: ["reading-flow"], values: c.readingFlowValues },
+    { property: "reading-order", prefixes: ["reading-order"], values: ["-1", "0", "1", "2", "$order"] },
     { property: "visibility", prefixes: ["vis"], values: c.visibilityValues },
     { property: "visibility", bare: true, prefixes: [], values: ["visible", "invisible", "collapse"] },
     // positioned layout
@@ -90,10 +92,17 @@ export const categories: Record<string, VocabGroup[]> = {
 
   layout: [
     { property: "columns", prefixes: ["columns"], values: ["auto", "1", "2", "3", "4", "5", "6", "7", "8", "9", ...c.containerKeywords] },
+    { property: "column-count", prefixes: ["column-count"], values: ["auto", "1", "2", "3", "4", "5"] },
+    { property: "column-width", prefixes: ["column-width"], values: ["auto", "12", "1c", "[20ch]", "$measure"] },
+    { property: "column-fill", prefixes: ["column-fill"], values: c.columnFillValues },
     { property: "column-span", prefixes: ["column-span"], values: c.columnSpanValues },
     { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
     { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
     { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
+    { property: "margin-trim", prefixes: ["margin-trim"], values: [...c.marginTrimValues, "[block_inline]"] },
+    { property: "orphans", prefixes: ["orphans"], values: ["1", "2", "3", "$lines"] },
+    { property: "widows", prefixes: ["widows"], values: ["1", "2", "3", "$lines"] },
+    { property: "all", prefixes: ["all"], values: [...c.allValues, "$reset"] },
     { property: "overflow", prefixes: ["overflow", "overflow-x", "overflow-y", "overflow-block", "overflow-inline"], values: c.overflowValues },
     { property: "overflow-anchor", prefixes: ["overflow-anchor"], values: ["auto", "none"] },
     {

@@ -35,6 +35,13 @@ const cssWideKeywordExplanations: Record<string, string> = {
 };
 
 const exactValueExplanations: Record<string, Record<string, string>> = {
+  all: {
+    initial: "Resets nearly all properties to their CSS initial values.",
+    inherit: "Makes nearly all properties inherit from the parent.",
+    unset: "Resets nearly all properties using inherit for inherited properties and initial for others.",
+    revert: "Rolls nearly all properties back to the value from a lower cascade origin.",
+    "revert-layer": "Rolls nearly all properties back across earlier cascade layers.",
+  },
   "background-repeat": {
     repeat: "Tiles the background image in both directions.",
     "repeat-x": "Tiles the background image horizontally.",
@@ -46,6 +53,11 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
   "box-sizing": {
     "border-box": "Includes padding and border inside the element's declared width and height.",
     "content-box": "Measures the declared width and height as content only, with padding and border added outside.",
+  },
+  "column-fill": {
+    auto: "Fills columns sequentially.",
+    balance: "Balances content across columns as evenly as possible.",
+    "balance-all": "Balances content across all fragments when fragmentation applies.",
   },
   clear: {
     none: "Allows the element to sit beside previous floated content.",
@@ -135,6 +147,15 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     "numeric-only": "Interpolates only numeric size values.",
     "allow-keywords": "Allows intrinsic size keywords to interpolate when the browser supports it.",
   },
+  "margin-trim": {
+    none: "Leaves child margins unchanged at the container edges.",
+    block: "Trims child margins at both block-axis edges.",
+    inline: "Trims child margins at both inline-axis edges.",
+    "block-start": "Trims child margins at the block-start edge.",
+    "block-end": "Trims child margins at the block-end edge.",
+    "inline-start": "Trims child margins at the inline-start edge.",
+    "inline-end": "Trims child margins at the inline-end edge.",
+  },
   "overscroll-behavior": {
     auto: "Allows scroll chaining and default boundary behavior.",
     contain: "Stops scroll chaining while keeping local boundary effects.",
@@ -158,6 +179,15 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     absolute: "Removes the element from normal flow and positions it against the nearest positioned ancestor.",
     fixed: "Positions the element against the viewport so it stays put while scrolling.",
     sticky: "Keeps the element in normal flow until scrolling reaches an inset edge, then sticks there.",
+  },
+  "reading-flow": {
+    normal: "Uses the DOM source order for speech and sequential navigation.",
+    "source-order": "Creates a reading flow container while preserving source order unless children use reading-order.",
+    "flex-visual": "Reads flex items in visual order, taking writing mode into account.",
+    "flex-flow": "Reads flex items following the flex-flow direction.",
+    "grid-rows": "Reads grid items by visual rows.",
+    "grid-columns": "Reads grid items by visual columns.",
+    "grid-order": "Reads grid items in order-modified document order.",
   },
   "text-align": {
     left: "Aligns inline content to the left edge of the line box.",
@@ -334,6 +364,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "font-family") return `Uses the ${decl.value} font family stack.`;
   if (decl.property === "line-height") return `Sets line box height with ${decl.value}.`;
   if (decl.property === "letter-spacing") return `Adjusts spacing between text characters with ${decl.value}.`;
+  if (decl.property === "column-count") return `Uses ${decl.value} as the preferred number of columns.`;
+  if (decl.property === "column-width") return `Uses ${decl.value} as the preferred multi-column measure.`;
+  if (decl.property === "column-fill") return `Controls multi-column filling with ${decl.value}.`;
   if (decl.property === "columns") return `Uses ${decl.value} for CSS multi-column layout.`;
   if (decl.property === "list-style-type") return `Uses ${decl.value} as the list item marker style.`;
   if (decl.property === "list-style-position") return `Places list item markers with the ${decl.value} position.`;
@@ -352,7 +385,11 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "break-before") return `Controls fragmentation behavior before the box with ${decl.value}.`;
   if (decl.property === "break-after") return `Controls fragmentation behavior after the box with ${decl.value}.`;
   if (decl.property === "break-inside") return `Controls fragmentation behavior inside the box with ${decl.value}.`;
+  if (decl.property === "margin-trim") return `Trims child margins at container edges using ${decl.value}.`;
+  if (decl.property === "orphans") return `Requires at least ${decl.value} line boxes before a fragmentation break.`;
+  if (decl.property === "widows") return `Requires at least ${decl.value} line boxes after a fragmentation break.`;
   if (decl.property === "column-span") return `Controls whether a multi-column element spans columns with ${decl.value}.`;
+  if (decl.property === "all") return `Resets almost all properties with ${decl.value}.`;
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
   if (decl.property === "anchor-scope") return `Limits anchor-name visibility with ${decl.value}.`;
@@ -361,6 +398,8 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "position-try-order") return `Ranks anchor-position fallbacks using ${decl.value}.`;
   if (decl.property === "position-visibility") return `Controls anchor-position visibility with ${decl.value}.`;
   if (decl.property === "overlay") return `Controls top-layer overlay rendering with ${decl.value}.`;
+  if (decl.property === "reading-flow") return `Controls speech and sequential navigation order with ${decl.value}.`;
+  if (decl.property === "reading-order") return `Places the item in reading-order group ${decl.value}.`;
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;
   if (decl.property === "touch-action") return `Allows touch behavior using ${decl.value}.`;
   if (decl.property === "user-drag") return `Controls whether the element can be dragged by the user with ${decl.value}.`;
