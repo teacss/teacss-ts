@@ -4,7 +4,7 @@ import { BgConicDemo, BgFromDemo, BgLinearDemo, BgRadialDemo, BgToDemo, BgViaDem
 import { BackgroundAttachmentDemo, BackgroundClipDemo, BackgroundColorDemo, BackgroundImageDemo, BackgroundOriginDemo, BackgroundPositionDemo, BackgroundRepeatDemo, BackgroundSizeDemo } from "./BackgroundsDemo";
 
 const meta = {
-  title: "standard rules/backgrounds",
+  title: "standard/backgrounds",
 } satisfies Meta;
 
 export default meta;

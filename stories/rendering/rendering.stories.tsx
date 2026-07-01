@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { ImageOrientationDemo, ImageRenderingDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
 const meta = {
-  title: "standard rules/rendering",
+  title: "standard/rendering",
 } satisfies Meta;
 
 export default meta;

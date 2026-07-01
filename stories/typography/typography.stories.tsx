@@ -22,7 +22,7 @@ import {
 } from "./TypographyDemo";
 
 const meta = {
-  title: "standard rules/typography",
+  title: "standard/typography",
 } satisfies Meta;
 
 export default meta;

@@ -24,7 +24,7 @@ import {
 } from "./FiltersDemo";
 
 const meta = {
-  title: "standard rules/filters",
+  title: "standard/filters",
 } satisfies Meta;
 
 export default meta;

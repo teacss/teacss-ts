@@ -22,7 +22,7 @@ import {
 } from "./BordersDemo";
 
 const meta = {
-  title: "standard rules/borders",
+  title: "standard/borders",
 } satisfies Meta;
 
 export default meta;

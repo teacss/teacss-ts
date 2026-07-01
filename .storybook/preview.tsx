@@ -37,7 +37,7 @@ const preview: Preview = {
           ["installation", "editors"],
           "concepts",
           ["philosophy", "syntax", "variable", "palette", "conditions", "responsive", "preflights"],
-          "standard rules",
+          "standard",
           [
             "spacing",
             "sizing",

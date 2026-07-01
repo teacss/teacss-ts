@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { ForcedColorAdjustDemo, ScreenReaderDemo } from "./A11yDemo";
 
 const meta = {
-  title: "standard rules/a11y",
+  title: "standard/a11y",
 } satisfies Meta;
 
 export default meta;

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { AnchorNameDemo, BoxDecorationBreakDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
 
 const meta = {
-  title: "standard rules/positioning",
+  title: "standard/positioning",
 } satisfies Meta;
 
 export default meta;

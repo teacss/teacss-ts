@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo } from "./ContainmentDemo";
 
 const meta = {
-  title: "standard rules/containment",
+  title: "standard/containment",
 } satisfies Meta;
 
 export default meta;

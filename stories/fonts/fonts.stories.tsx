@@ -22,7 +22,7 @@ import {
 } from "./FontsDemo";
 
 const meta = {
-  title: "standard rules/fonts",
+  title: "standard/fonts",
 } satisfies Meta;
 
 export default meta;

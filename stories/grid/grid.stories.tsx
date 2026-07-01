@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo, GridTemplateAreasDemo } from "./GridDemo";
 
 const meta = {
-  title: "standard rules/grid",
+  title: "standard/grid",
 } satisfies Meta;
 
 export default meta;

@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { ClipRuleDemo, FillDemo, FillOpacityDemo, FillRuleDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDashoffsetDemo, StrokeDemo, StrokeLinecapDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
 
 const meta = {
-  title: "standard rules/svg",
+  title: "standard/svg",
 } satisfies Meta;
 
 export default meta;

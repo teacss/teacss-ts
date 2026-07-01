@@ -23,7 +23,7 @@ import {
 } from "./ScrollingDemo";
 
 const meta = {
-  title: "standard rules/scrolling",
+  title: "standard/scrolling",
 } satisfies Meta;
 
 export default meta;

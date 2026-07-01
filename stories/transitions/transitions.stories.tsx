@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { TransitionBehaviorDemo, TransitionDelayDemo, TransitionDemo, TransitionDurationDemo, TransitionPropertyDemo, TransitionTimingFunctionDemo } from "./TransitionsDemo";
 
 const meta = {
-  title: "standard rules/transitions",
+  title: "standard/transitions",
 } satisfies Meta;
 
 export default meta;

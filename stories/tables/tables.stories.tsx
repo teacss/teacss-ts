@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { BorderCollapseDemo, BorderSpacingDemo, CaptionSideDemo, EmptyCellsDemo, TableLayoutDemo } from "./TablesDemo";
 
 const meta = {
-  title: "standard rules/tables",
+  title: "standard/tables",
 } satisfies Meta;
 
 export default meta;

@@ -24,7 +24,7 @@ const positioningDemos: [string, ComponentType][] = [
 ];
 
 function renderStory(story: typeof PositionArea) {
-  const args = { title: "standard rules/positioning" };
+  const args = { title: "standard/positioning" };
   return renderToStaticMarkup(story.render?.(args, { args, globals: {}, loaded: {}, parameters: {} } as never) ?? null);
 }
 

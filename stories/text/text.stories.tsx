@@ -28,7 +28,7 @@ import {
 } from "./TextDemo";
 
 const meta = {
-  title: "standard rules/text",
+  title: "standard/text",
 } satisfies Meta;
 
 export default meta;
