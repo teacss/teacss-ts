@@ -999,6 +999,104 @@
 | `initial-letter:[2_1]` | `initial-letter: 2 1` | `<size> <sink>` 走任意值(下划线→空格) |
 | `initial-letter:$x` / 全局 | `initial-letter: var(--x)` / `<全局>` | css-var / 全局兜底 |
 
+### `dominant-baseline:` → `dominant-baseline`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `dominant-baseline:auto` | `dominant-baseline: auto` | 浏览器按书写模式/脚本选择 dominant baseline |
+| `dominant-baseline:central` | `dominant-baseline: central` | 使用 central baseline |
+| `dominant-baseline:hanging` | `dominant-baseline: hanging` | 使用 hanging baseline |
+| `dominant-baseline:$x` / 全局 | `dominant-baseline: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `baseline-source:` → `baseline-source`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `baseline-source:auto` | `baseline-source: auto` | 使用当前格式化上下文默认 baseline set |
+| `baseline-source:first` | `baseline-source: first` | 使用 first baseline set |
+| `baseline-source:last` | `baseline-source: last` | 使用 last baseline set |
+| `baseline-source:$x` / 全局 | `baseline-source: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `alignment-baseline:` → `alignment-baseline`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `alignment-baseline:baseline` | `alignment-baseline: baseline` | 对齐到 alignment context 的 dominant baseline |
+| `alignment-baseline:alphabetic` | `alignment-baseline: alphabetic` | 使用 alphabetic baseline |
+| `alignment-baseline:mathematical` | `alignment-baseline: mathematical` | 使用 mathematical baseline |
+| `alignment-baseline:[text-before-edge]` | `alignment-baseline: text-before-edge` | 任意值可表达 legacy / 实验 baseline 关键字 |
+| `alignment-baseline:$x` / 全局 | `alignment-baseline: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `baseline-shift:` → `baseline-shift`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `baseline-shift:sub` | `baseline-shift: sub` | 下移到 subscript 位置 |
+| `baseline-shift:super` | `baseline-shift: super` | 上移到 superscript 位置 |
+| `baseline-shift:top` | `baseline-shift: top` | 对齐到 line box 顶部参考 |
+| `baseline-shift:10px` / `baseline-shift:50%` | `baseline-shift: 10px` / `50%` | `<length-percentage>` 直通 |
+| `baseline-shift:$x` / 全局 | `baseline-shift: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `line-fit-edge:` → `line-fit-edge`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `line-fit-edge:leading` | `line-fit-edge: leading` | 使用 ascent/descent 加 half-leading |
+| `line-fit-edge:text` | `line-fit-edge: text` | 使用 text over/under metric |
+| `line-fit-edge:ideographic-ink` | `line-fit-edge: ideographic-ink` | 使用 ideographic ink metric |
+| `line-fit-edge:[cap_alphabetic]` | `line-fit-edge: cap alphabetic` | 两段 `<text-edge>` 值走任意值 |
+| `line-fit-edge:$x` / 全局 | `line-fit-edge: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `text-box-trim:` → `text-box-trim`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-box-trim:none` | `text-box-trim: none` | 不裁掉文字盒 leading |
+| `text-box-trim:trim-start` | `text-box-trim: trim-start` | 裁掉 block-start edge 的 leading |
+| `text-box-trim:trim-end` | `text-box-trim: trim-end` | 裁掉 block-end edge 的 leading |
+| `text-box-trim:trim-both` | `text-box-trim: trim-both` | 两侧都裁掉 leading |
+| `text-box-trim:$x` / 全局 | `text-box-trim: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `text-box-edge:` → `text-box-edge`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-box-edge:auto` | `text-box-edge: auto` | 从 `line-fit-edge` 继承相关 metric |
+| `text-box-edge:text` | `text-box-edge: text` | 使用 text over/under metric |
+| `text-box-edge:ideographic` | `text-box-edge: ideographic` | 使用 ideographic metric |
+| `text-box-edge:[cap_alphabetic]` | `text-box-edge: cap alphabetic` | 两段 `<text-edge>` 值走任意值 |
+| `text-box-edge:$x` / 全局 | `text-box-edge: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `inline-sizing:` → `inline-sizing`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `inline-sizing:normal` | `inline-sizing: normal` | inline box 使用普通文字 metric |
+| `inline-sizing:stretch` | `inline-sizing: stretch` | inline box 拉伸到 line box 高度 |
+| `inline-sizing:$x` / 全局 | `inline-sizing: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `initial-letter-align:` → `initial-letter-align`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `initial-letter-align:alphabetic` | `initial-letter-align: alphabetic` | 使用 Latin 常见 cap-height / alphabetic baseline |
+| `initial-letter-align:ideographic` | `initial-letter-align: ideographic` | 使用 CJK ideographic metric |
+| `initial-letter-align:hanging` | `initial-letter-align: hanging` | 使用 hanging-script metric |
+| `initial-letter-align:border-box` | `initial-letter-align: border-box` | 使用 initial-letter box 的 border edge |
+| `initial-letter-align:[border-box_ideographic]` | `initial-letter-align: border-box ideographic` | 组合值走任意值 |
+| `initial-letter-align:$x` / 全局 | `initial-letter-align: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
+### `initial-letter-wrap:` → `initial-letter-wrap`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `initial-letter-wrap:none` | `initial-letter-wrap: none` | 行盒贴 initial letter 的矩形边缘 |
+| `initial-letter-wrap:first` | `initial-letter-wrap: first` | 只让第一条受影响行贴 glyph 轮廓 |
+| `initial-letter-wrap:all` | `initial-letter-wrap: all` | 所有受影响行都贴 glyph 轮廓 |
+| `initial-letter-wrap:grid` | `initial-letter-wrap: grid` | 排除区扩展到字符网格 |
+| `initial-letter-wrap:-40%` / `initial-letter-wrap:[0.1em]` | `initial-letter-wrap: -40%` / `0.1em` | `<length-percentage>` 直通 / 任意值 |
+| `initial-letter-wrap:$x` / 全局 | `initial-letter-wrap: var(--x)` / `<全局>` | css-var / 全局兜底 |
+
 ### `letter-spacing:` → `letter-spacing`
 
 | 名称 | 结果 | 说明 |

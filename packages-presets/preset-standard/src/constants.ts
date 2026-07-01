@@ -147,6 +147,16 @@ export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal
 export const listStylePositionValues = ["inside", "outside"] as const;
 // W3C `baseline | sub | super | text-top | text-bottom | middle | top | bottom`; `<length>`/`<percentage>`/globals handled by the dynamic fallback.
 export const verticalAlignValues = ["baseline", "sub", "super", "text-top", "text-bottom", "middle", "top", "bottom"] as const;
+export const dominantBaselineValues = ["auto", "text-bottom", "alphabetic", "ideographic", "middle", "central", "mathematical", "hanging", "text-top", ...globalKeywords] as const;
+export const baselineSourceValues = ["auto", "first", "last", ...globalKeywords] as const;
+export const alignmentBaselineValues = ["baseline", "text-bottom", "alphabetic", "ideographic", "middle", "central", "mathematical", "text-top", ...globalKeywords] as const;
+export const baselineShiftValues = ["sub", "super", "top", "center", "bottom", ...globalKeywords] as const;
+export const lineFitEdgeValues = ["leading", "text", "ideographic", "ideographic-ink", ...globalKeywords] as const;
+export const textBoxTrimValues = ["none", "trim-start", "trim-end", "trim-both", ...globalKeywords] as const;
+export const textBoxEdgeValues = ["auto", "text", "ideographic", "ideographic-ink", ...globalKeywords] as const;
+export const inlineSizingValues = ["normal", "stretch", ...globalKeywords] as const;
+export const initialLetterAlignValues = ["alphabetic", "ideographic", "hanging", "leading", "border-box", ...globalKeywords] as const;
+export const initialLetterWrapValues = ["none", "first", "all", "grid", ...globalKeywords] as const;
 // W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal` is a convenience alias for `horizontal-tb` (see valueMap). Globals handled by the dynamic fallback.
 export const writingModeValues = ["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr", "normal"] as const;
 export const textCombineUprightValues = ["none", "all", ...globalKeywords] as const;

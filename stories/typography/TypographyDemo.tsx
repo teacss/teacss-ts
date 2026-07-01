@@ -117,6 +117,72 @@ function verticalAlignGuidance(value: string) {
   return `Aligns the inline box to the line box's ${value} reference.`;
 }
 
+function dominantBaselineGuidance(value: string) {
+  if (value === "auto") return "Lets the browser choose the dominant baseline from the writing mode and script.";
+  return `Uses the ${value} baseline as the dominant baseline for aligned text.`;
+}
+
+function baselineSourceGuidance(value: string) {
+  if (value === "auto") return "Uses the browser's default baseline set for this formatting context.";
+  return `Uses the ${value} baseline set when an inline box exposes more than one baseline.`;
+}
+
+function alignmentBaselineGuidance(value: string) {
+  if (value === "baseline") return "Aligns this box to the dominant baseline of its alignment context.";
+  if (value.startsWith("[")) return "Uses an exact legacy or experimental baseline keyword.";
+  return `Aligns this box using the ${value} baseline.`;
+}
+
+function baselineShiftGuidance(value: string) {
+  if (value === "sub") return "Moves the inline box down to subscript position.";
+  if (value === "super") return "Moves the inline box up to superscript position.";
+  if (value === "top" || value === "center" || value === "bottom") return `Aligns the shifted subtree to the line box ${value}.`;
+  return `Offsets the inline box after baseline alignment by ${value}.`;
+}
+
+function lineFitEdgeGuidance(value: string) {
+  if (value === "leading") return "Measures the inline box with ascent/descent plus positive half-leading.";
+  if (value.startsWith("[")) return "Uses two exact text-edge metrics, one for the over edge and one for the under edge.";
+  return `Measures inline layout bounds with the ${value} text edge metric.`;
+}
+
+function textBoxTrimGuidance(value: string) {
+  if (value === "none") return "Leaves the start and end leading space intact.";
+  if (value === "trim-start") return "Trims leading space at the block-start edge.";
+  if (value === "trim-end") return "Trims leading space at the block-end edge.";
+  return cascadeGuidance("text-box-trim", value) || "Trims leading space at both block edges.";
+}
+
+function textBoxEdgeGuidance(value: string) {
+  if (value === "auto") return "Copies the relevant line-fit-edge metric for text-box trimming.";
+  if (value.startsWith("[")) return "Uses exact over and under metrics for text-box trimming.";
+  return `Uses the ${value} metric for text-box trimming.`;
+}
+
+function inlineSizingGuidance(value: string) {
+  if (value === "normal") return "Sizes inline boxes from the chosen font metrics.";
+  if (value === "stretch") return "Stretches the inline box to the full line box height.";
+  return cascadeGuidance("inline-sizing", value);
+}
+
+function initialLetterAlignGuidance(value: string) {
+  if (value === "alphabetic") return "Aligns a drop cap with Latin-style cap height and alphabetic baselines.";
+  if (value === "ideographic") return "Aligns a drop cap with ideographic ink metrics.";
+  if (value === "hanging") return "Uses hanging-script alignment metrics.";
+  if (value === "leading") return "Aligns against the line leading edges.";
+  if (value === "border-box") return "Uses the initial-letter box border edges as the alignment points.";
+  if (value.startsWith("[")) return "Combines border-box alignment with a script-specific metric.";
+  return cascadeGuidance("initial-letter-align", value);
+}
+
+function initialLetterWrapGuidance(value: string) {
+  if (value === "none") return "Keeps impacted lines aligned to the initial letter's rectangular margin edge.";
+  if (value === "first") return "Lets only the first affected line contour toward the initial letter glyph.";
+  if (value === "all") return "Lets every affected line contour around the initial letter glyph.";
+  if (value === "grid") return "Expands the exclusion area to align with a character grid.";
+  return `Offsets the contour area by ${value}.`;
+}
+
 function directionGuidance(value: string) {
   if (value === "ltr") return "Sets left-to-right inline ordering.";
   if (value === "rtl") return "Sets right-to-left inline ordering.";
@@ -525,6 +591,256 @@ export function VerticalAlignDemo() {
               bottom
             </span>{" "}
             base
+          </p>
+        </LabeledSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+function SvgBaselineSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={label}>
+      <svg viewBox="0 0 260 86" role="img" aria-label={label} style={{ ...frame, width: 260, height: 86, display: "block" }}>
+        <line x1="14" x2="246" y1="48" y2="48" stroke="currentColor" strokeOpacity={0.35} strokeDasharray="4 4" />
+        <text x="22" y="48" style={{ fontSize: 12, fill: "currentColor", opacity: 0.7 }}>
+          baseline
+        </text>
+        <text className={className} x="118" y="48" style={{ fontSize: 28, fill: "currentColor", fontWeight: 700 }}>
+          {children}
+        </text>
+      </svg>
+    </LabeledSample>
+  );
+}
+
+export function DominantBaselineDemo() {
+  const rows = rowsFor("dominant-baseline", dominantBaselineGuidance);
+  return (
+    <GuidedTypographyDemo title="dominant-baseline" intro="Chooses the baseline table used to align inline and SVG text." note="Dominant baseline is easiest to inspect in SVG text and mixed-script typography." rows={rows}>
+      <div style={demoSampleGrid}>
+        <SvgBaselineSample label="dominant-baseline:auto" className="dominant-baseline:auto">
+          Auto
+        </SvgBaselineSample>
+        <SvgBaselineSample label="dominant-baseline:central" className="dominant-baseline:central">
+          Central
+        </SvgBaselineSample>
+        <SvgBaselineSample label="dominant-baseline:hanging" className="dominant-baseline:hanging">
+          Hanging
+        </SvgBaselineSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BaselineSourceDemo() {
+  const rows = rowsFor("baseline-source", baselineSourceGuidance);
+  return (
+    <GuidedTypographyDemo title="baseline-source" intro="Chooses whether baseline alignment reads from the first or last baseline set." note="Baseline source matters most for multi-line inline boxes and layout engines that expose several baselines." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="baseline-source:auto" className="baseline-source:auto">
+          Auto baseline source follows the formatting context.
+        </TextSample>
+        <TextSample label="baseline-source:first" className="baseline-source:first">
+          First baseline source aligns from the first baseline set.
+        </TextSample>
+        <TextSample label="baseline-source:last" className="baseline-source:last">
+          Last baseline source aligns from the last baseline set.
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function AlignmentBaselineDemo() {
+  const rows = rowsFor("alignment-baseline", alignmentBaselineGuidance);
+  return (
+    <GuidedTypographyDemo title="alignment-baseline" intro="Chooses which baseline of this inline box aligns to its context." note="Use alignment-baseline when vertical-align's shorthand value needs to be split into explicit longhands." rows={rows}>
+      <div style={demoSampleGrid}>
+        <SvgBaselineSample label="alignment-baseline:baseline" className="alignment-baseline:baseline">
+          Base
+        </SvgBaselineSample>
+        <SvgBaselineSample label="alignment-baseline:middle" className="alignment-baseline:middle">
+          Middle
+        </SvgBaselineSample>
+        <SvgBaselineSample label="alignment-baseline:mathematical" className="alignment-baseline:mathematical">
+          Math
+        </SvgBaselineSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BaselineShiftDemo() {
+  const rows = rowsFor("baseline-shift", baselineShiftGuidance);
+  return (
+    <GuidedTypographyDemo title="baseline-shift" intro="Offsets inline content after its baseline has been aligned." note="Baseline-shift covers subscript, superscript, line-relative positions, and exact length or percentage offsets." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="baseline-shift:sub">
+          <p style={{ ...frame, fontSize: 22 }}>
+            H
+            <span className="baseline-shift:sub" style={{ ...chip, fontSize: 12 }}>
+              2
+            </span>
+            O
+          </p>
+        </LabeledSample>
+        <LabeledSample label="baseline-shift:super">
+          <p style={{ ...frame, fontSize: 22 }}>
+            x
+            <span className="baseline-shift:super" style={{ ...chip, fontSize: 12 }}>
+              2
+            </span>
+          </p>
+        </LabeledSample>
+        <LabeledSample label="baseline-shift:10px">
+          <p style={{ ...frame, fontSize: 22 }}>
+            base{" "}
+            <span className="baseline-shift:10px" style={{ ...chip, fontSize: 12 }}>
+              10px
+            </span>{" "}
+            base
+          </p>
+        </LabeledSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineFitEdgeDemo() {
+  const rows = rowsFor("line-fit-edge", lineFitEdgeGuidance);
+  return (
+    <GuidedTypographyDemo title="line-fit-edge" intro="Chooses which font metrics contribute to inline box height." note="Text-edge values make line-box sizing explicit instead of relying only on font ascent and descent." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="line-fit-edge:leading" className="line-fit-edge:leading" style={{ border: "1px solid currentColor" }}>
+          leading keeps normal line gap metrics
+        </TextSample>
+        <TextSample label="line-fit-edge:text" className="line-fit-edge:text" style={{ border: "1px solid currentColor" }}>
+          text measures against text over and under edges
+        </TextSample>
+        <TextSample label="line-fit-edge:[cap_alphabetic]" className="line-fit-edge:[cap_alphabetic]" style={{ border: "1px solid currentColor" }}>
+          cap to alphabetic uses exact over and under metrics
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function TextBoxTrimDemo() {
+  const rows = rowsFor("text-box-trim", textBoxTrimGuidance);
+  return (
+    <GuidedTypographyDemo title="text-box-trim" intro="Trims leading space from the start or end of a text box." note="Pair text-box-trim with text-box-edge when box edges need to hug the visible text metrics." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="text-box-trim:none" className="text-box-trim:none" style={{ border: "1px solid currentColor" }}>
+          Leading remains part of the box.
+        </TextSample>
+        <TextSample label="text-box-trim:trim-start" className="text-box-trim:trim-start" style={{ border: "1px solid currentColor" }}>
+          Start leading may be trimmed.
+        </TextSample>
+        <TextSample label="text-box-trim:trim-both" className="text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          Both block edges may trim leading.
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function TextBoxEdgeDemo() {
+  const rows = rowsFor("text-box-edge", textBoxEdgeGuidance);
+  return (
+    <GuidedTypographyDemo title="text-box-edge" intro="Chooses the font metric used when text-box trimming runs." note="The current W3C grammar uses bracket values for two-part text-edge pairs such as cap alphabetic." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="text-box-edge:auto" className="text-box-edge:auto text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          auto follows line-fit-edge.
+        </TextSample>
+        <TextSample label="text-box-edge:text" className="text-box-edge:text text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          text uses text over and under metrics.
+        </TextSample>
+        <TextSample label="text-box-edge:[cap_alphabetic]" className="text-box-edge:[cap_alphabetic] text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          cap alphabetic sets exact over and under metrics.
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function InlineSizingDemo() {
+  const rows = rowsFor("inline-sizing", inlineSizingGuidance);
+  return (
+    <GuidedTypographyDemo title="inline-sizing" intro="Chooses how an inline box contributes to line height." note="Inline sizing is a draft control for whether the inline box keeps normal metrics or stretches to the line box." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="inline-sizing:normal" className="inline-sizing:normal" style={{ border: "1px solid currentColor" }}>
+          normal inline sizing follows text metrics
+        </TextSample>
+        <TextSample label="inline-sizing:stretch" className="inline-sizing:stretch" style={{ border: "1px solid currentColor" }}>
+          stretch inline sizing fills the line box
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function InitialLetterAlignDemo() {
+  const rows = rowsFor("initial-letter-align", initialLetterAlignGuidance);
+  return (
+    <GuidedTypographyDemo title="initial-letter-align" intro="Chooses the metrics used to align a CSS initial letter." note="Different scripts need different over and under alignment points, so this longhand keeps that decision explicit." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="initial-letter-align:alphabetic">
+          <p style={{ ...frame, width: 280 }}>
+            <span className="initial-letter:2 initial-letter-align:alphabetic" style={{ fontWeight: 700, paddingRight: 6 }}>
+              A
+            </span>
+            lphabetic alignment fits Latin drop caps.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-align:ideographic">
+          <p style={{ ...frame, width: 280 }}>
+            <span className="initial-letter:2 initial-letter-align:ideographic" style={{ fontWeight: 700, paddingRight: 6 }}>
+              字
+            </span>
+            ideographic alignment fits CJK initial letters.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-align:border-box">
+          <p style={{ ...frame, width: 280 }}>
+            <span className="initial-letter:2 initial-letter-align:border-box" style={{ border: "1px solid currentColor", fontWeight: 700, paddingRight: 6 }}>
+              B
+            </span>
+            order-box alignment uses box edges.
+          </p>
+        </LabeledSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function InitialLetterWrapDemo() {
+  const rows = rowsFor("initial-letter-wrap", initialLetterWrapGuidance);
+  return (
+    <GuidedTypographyDemo title="initial-letter-wrap" intro="Controls how lines wrap beside an initial-letter box." note="This W3C feature is marked at-risk, but the longhand is useful for teaching the drop-cap exclusion model." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="initial-letter-wrap:none">
+          <p style={{ ...frame, width: 290 }}>
+            <span className="initial-letter:3 initial-letter-wrap:none" style={{ fontWeight: 700, paddingRight: 8 }}>
+              A
+            </span>
+            rectangular exclusion keeps the following lines aligned to the margin edge.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-wrap:all">
+          <p style={{ ...frame, width: 290 }}>
+            <span className="initial-letter:3 initial-letter-wrap:all" style={{ fontWeight: 700, paddingRight: 8 }}>
+              A
+            </span>
+            contour wrapping lets every impacted line approach the glyph outline.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-wrap:-40%">
+          <p style={{ ...frame, width: 290 }}>
+            <span className="initial-letter:3 initial-letter-wrap:-40%" style={{ fontWeight: 700, paddingRight: 8 }}>
+              V
+            </span>
+            a percentage offset can tune the contour fallback around a particular glyph.
           </p>
         </LabeledSample>
       </div>

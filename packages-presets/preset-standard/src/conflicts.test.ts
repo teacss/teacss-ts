@@ -81,6 +81,18 @@ function overlapProbe(prefix: string): string {
     "white-space-trim": "white-space-trim:none",
     "word-space-transform": "word-space-transform:none",
     "line-padding": "line-padding:1",
+    "vertical-align": "vertical-align:top",
+    "dominant-baseline": "dominant-baseline:auto",
+    "baseline-source": "baseline-source:first",
+    "alignment-baseline": "alignment-baseline:baseline",
+    "baseline-shift": "baseline-shift:super",
+    "line-fit-edge": "line-fit-edge:leading",
+    "text-box-trim": "text-box-trim:none",
+    "text-box-edge": "text-box-edge:auto",
+    "inline-sizing": "inline-sizing:normal",
+    "initial-letter": "initial-letter:2",
+    "initial-letter-align": "initial-letter-align:alphabetic",
+    "initial-letter-wrap": "initial-letter-wrap:none",
     "wrap-before": "wrap-before:auto",
     "wrap-after": "wrap-after:auto",
     "wrap-inside": "wrap-inside:auto",
@@ -288,6 +300,9 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["font-width"]).toEqual(["font-width"]);
     expect(conflicts.overlaps["font-stretch"]).toEqual(["font-width"]);
     expect(conflicts.overlaps["font-synthesis-style"]).toEqual(["font-synthesis-style"]);
+    expect(conflicts.overlaps["vertical-align"]).toEqual(["baseline-source", "alignment-baseline", "baseline-shift"]);
+    expect(conflicts.overlaps["baseline-shift"]).toEqual(["baseline-shift"]);
+    expect(conflicts.overlaps["text-box-trim"]).toEqual(["text-box-trim"]);
   });
 
   it("keeps footprints unique and non-empty", () => {

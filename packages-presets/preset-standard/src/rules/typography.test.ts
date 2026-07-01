@@ -128,6 +128,81 @@ describe("vertical-align (vertical-align / align)", () => {
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
 });
 
+describe("v00.52 CSS Inline 3 baseline controls", () => {
+  assertRule("dominant-baseline:auto", ".dominant-baseline\\:auto{dominant-baseline:auto;}");
+  assertRule("dominant-baseline:central", ".dominant-baseline\\:central{dominant-baseline:central;}");
+  assertRule("dominant-baseline:$x", ".dominant-baseline\\:\\$x{dominant-baseline:var(--x);}");
+  assertRule("dominant-baseline:inherit", ".dominant-baseline\\:inherit{dominant-baseline:inherit;}");
+
+  assertRule("baseline-source:auto", ".baseline-source\\:auto{baseline-source:auto;}");
+  assertRule("baseline-source:first", ".baseline-source\\:first{baseline-source:first;}");
+  assertRule("baseline-source:last", ".baseline-source\\:last{baseline-source:last;}");
+  assertRule("baseline-source:$x", ".baseline-source\\:\\$x{baseline-source:var(--x);}");
+
+  assertRule("alignment-baseline:baseline", ".alignment-baseline\\:baseline{alignment-baseline:baseline;}");
+  assertRule("alignment-baseline:alphabetic", ".alignment-baseline\\:alphabetic{alignment-baseline:alphabetic;}");
+  assertRule("alignment-baseline:mathematical", ".alignment-baseline\\:mathematical{alignment-baseline:mathematical;}");
+  assertRule("alignment-baseline:[text-before-edge]", ".alignment-baseline\\:\\[text-before-edge\\]{alignment-baseline:text-before-edge;}");
+  assertRule("alignment-baseline:unset", ".alignment-baseline\\:unset{alignment-baseline:unset;}");
+
+  assertRule("baseline-shift:sub", ".baseline-shift\\:sub{baseline-shift:sub;}");
+  assertRule("baseline-shift:super", ".baseline-shift\\:super{baseline-shift:super;}");
+  assertRule("baseline-shift:top", ".baseline-shift\\:top{baseline-shift:top;}");
+  assertRule("baseline-shift:10px", ".baseline-shift\\:10px{baseline-shift:10px;}");
+  assertRule("baseline-shift:-0.2em", ".baseline-shift\\:-0\\.2em{baseline-shift:-0.2em;}");
+  assertRule("baseline-shift:50%", ".baseline-shift\\:50\\%{baseline-shift:50%;}");
+  assertRule("baseline-shift:$x", ".baseline-shift\\:\\$x{baseline-shift:var(--x);}");
+
+  assertMerge(["vertical-align:top", "baseline-shift:super"], "vertical-align:top baseline-shift:super");
+  assertMerge(["baseline-shift:super", "vertical-align:top"], "vertical-align:top");
+  assertMerge(["vertical-align:baseline", "alignment-baseline:text-top"], "vertical-align:baseline alignment-baseline:text-top");
+  assertMerge(["alignment-baseline:text-top", "vertical-align:baseline"], "vertical-align:baseline");
+});
+
+describe("v00.52 CSS Inline 3 text edge controls", () => {
+  assertRule("line-fit-edge:leading", ".line-fit-edge\\:leading{line-fit-edge:leading;}");
+  assertRule("line-fit-edge:text", ".line-fit-edge\\:text{line-fit-edge:text;}");
+  assertRule("line-fit-edge:ideographic-ink", ".line-fit-edge\\:ideographic-ink{line-fit-edge:ideographic-ink;}");
+  assertRule("line-fit-edge:[cap_alphabetic]", ".line-fit-edge\\:\\[cap_alphabetic\\]{line-fit-edge:cap alphabetic;}");
+  assertRule("line-fit-edge:$x", ".line-fit-edge\\:\\$x{line-fit-edge:var(--x);}");
+  assertRule("line-fit-edge:revert-layer", ".line-fit-edge\\:revert-layer{line-fit-edge:revert-layer;}");
+
+  assertRule("text-box-trim:none", ".text-box-trim\\:none{text-box-trim:none;}");
+  assertRule("text-box-trim:trim-start", ".text-box-trim\\:trim-start{text-box-trim:trim-start;}");
+  assertRule("text-box-trim:trim-end", ".text-box-trim\\:trim-end{text-box-trim:trim-end;}");
+  assertRule("text-box-trim:trim-both", ".text-box-trim\\:trim-both{text-box-trim:trim-both;}");
+  assertRule("text-box-trim:inherit", ".text-box-trim\\:inherit{text-box-trim:inherit;}");
+
+  assertRule("text-box-edge:auto", ".text-box-edge\\:auto{text-box-edge:auto;}");
+  assertRule("text-box-edge:text", ".text-box-edge\\:text{text-box-edge:text;}");
+  assertRule("text-box-edge:ideographic", ".text-box-edge\\:ideographic{text-box-edge:ideographic;}");
+  assertRule("text-box-edge:[cap_alphabetic]", ".text-box-edge\\:\\[cap_alphabetic\\]{text-box-edge:cap alphabetic;}");
+  assertRule("text-box-edge:$x", ".text-box-edge\\:\\$x{text-box-edge:var(--x);}");
+
+  assertRule("inline-sizing:normal", ".inline-sizing\\:normal{inline-sizing:normal;}");
+  assertRule("inline-sizing:stretch", ".inline-sizing\\:stretch{inline-sizing:stretch;}");
+  assertRule("inline-sizing:$x", ".inline-sizing\\:\\$x{inline-sizing:var(--x);}");
+  assertRule("inline-sizing:unset", ".inline-sizing\\:unset{inline-sizing:unset;}");
+});
+
+describe("v00.52 CSS Inline 3 initial letter controls", () => {
+  assertRule("initial-letter-align:alphabetic", ".initial-letter-align\\:alphabetic{initial-letter-align:alphabetic;}");
+  assertRule("initial-letter-align:ideographic", ".initial-letter-align\\:ideographic{initial-letter-align:ideographic;}");
+  assertRule("initial-letter-align:hanging", ".initial-letter-align\\:hanging{initial-letter-align:hanging;}");
+  assertRule("initial-letter-align:leading", ".initial-letter-align\\:leading{initial-letter-align:leading;}");
+  assertRule("initial-letter-align:border-box", ".initial-letter-align\\:border-box{initial-letter-align:border-box;}");
+  assertRule("initial-letter-align:[border-box_ideographic]", ".initial-letter-align\\:\\[border-box_ideographic\\]{initial-letter-align:border-box ideographic;}");
+  assertRule("initial-letter-align:$x", ".initial-letter-align\\:\\$x{initial-letter-align:var(--x);}");
+
+  assertRule("initial-letter-wrap:none", ".initial-letter-wrap\\:none{initial-letter-wrap:none;}");
+  assertRule("initial-letter-wrap:first", ".initial-letter-wrap\\:first{initial-letter-wrap:first;}");
+  assertRule("initial-letter-wrap:all", ".initial-letter-wrap\\:all{initial-letter-wrap:all;}");
+  assertRule("initial-letter-wrap:grid", ".initial-letter-wrap\\:grid{initial-letter-wrap:grid;}");
+  assertRule("initial-letter-wrap:-40%", ".initial-letter-wrap\\:-40\\%{initial-letter-wrap:-40%;}");
+  assertRule("initial-letter-wrap:[0.1em]", ".initial-letter-wrap\\:\\[0\\.1em\\]{initial-letter-wrap:0.1em;}");
+  assertRule("initial-letter-wrap:$x", ".initial-letter-wrap\\:\\$x{initial-letter-wrap:var(--x);}");
+});
+
 describe("writing-mode (full name only — no abbrev)", () => {
   assertRule("writing-mode:horizontal-tb", ".writing-mode\\:horizontal-tb{writing-mode:horizontal-tb;}");
   assertRule("writing-mode:vertical-rl", ".writing-mode\\:vertical-rl{writing-mode:vertical-rl;}");

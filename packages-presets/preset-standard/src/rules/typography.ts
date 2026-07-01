@@ -45,6 +45,28 @@ export const typography: Rule<Theme>[] = [
   // vertical-align: `vertical-align:`. W3C keywords + `<length>`/`<percentage>` (bare→rem); `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("vertical-align", constants.verticalAlignValues),
   [/^vertical-align:(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
+  // CSS Inline L3 baseline controls. `vertical-align:` is the shorthand; these longhands keep baseline selection, source, and shift explicit.
+  ...makeStaticRules("dominant-baseline", constants.dominantBaselineValues),
+  [/^dominant-baseline:(.+)$/, ([, s]) => ({ "dominant-baseline": h.bracket.cssvar.global(s) }), { autocomplete: ["dominant-baseline:(auto|alphabetic|ideographic|central|mathematical|hanging)"] }],
+  ...makeStaticRules("baseline-source", constants.baselineSourceValues),
+  [/^baseline-source:(.+)$/, ([, s]) => ({ "baseline-source": h.bracket.cssvar.global(s) }), { autocomplete: ["baseline-source:(auto|first|last)"] }],
+  ...makeStaticRules("alignment-baseline", constants.alignmentBaselineValues),
+  [/^alignment-baseline:(.+)$/, ([, s]) => ({ "alignment-baseline": h.bracket.cssvar.global(s) }), { autocomplete: ["alignment-baseline:(baseline|alphabetic|ideographic|middle|central|mathematical)", "alignment-baseline:[]"] }],
+  ...makeStaticRules("baseline-shift", constants.baselineShiftValues),
+  [/^baseline-shift:(.+)$/, ([, s]) => ({ "baseline-shift": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["baseline-shift:(sub|super|top|center|bottom)", "baseline-shift:[]"] }],
+  // CSS Inline L3 text-edge controls. Two-part `<text-edge>` values such as `cap alphabetic` use bracket syntax.
+  ...makeStaticRules("line-fit-edge", constants.lineFitEdgeValues),
+  [/^line-fit-edge:(.+)$/, ([, s]) => ({ "line-fit-edge": h.bracket.cssvar.global(s) }), { autocomplete: ["line-fit-edge:(leading|text|ideographic|ideographic-ink)", "line-fit-edge:[cap_alphabetic]"] }],
+  ...makeStaticRules("text-box-trim", constants.textBoxTrimValues),
+  [/^text-box-trim:(.+)$/, ([, s]) => ({ "text-box-trim": h.bracket.cssvar.global(s) }), { autocomplete: ["text-box-trim:(none|trim-start|trim-end|trim-both)"] }],
+  ...makeStaticRules("text-box-edge", constants.textBoxEdgeValues),
+  [/^text-box-edge:(.+)$/, ([, s]) => ({ "text-box-edge": h.bracket.cssvar.global(s) }), { autocomplete: ["text-box-edge:(auto|text|ideographic|ideographic-ink)", "text-box-edge:[cap_alphabetic]"] }],
+  ...makeStaticRules("inline-sizing", constants.inlineSizingValues),
+  [/^inline-sizing:(.+)$/, ([, s]) => ({ "inline-sizing": h.bracket.cssvar.global(s) }), { autocomplete: ["inline-sizing:(normal|stretch)"] }],
+  ...makeStaticRules("initial-letter-align", constants.initialLetterAlignValues),
+  [/^initial-letter-align:(.+)$/, ([, s]) => ({ "initial-letter-align": h.bracket.cssvar.global(s) }), { autocomplete: ["initial-letter-align:(alphabetic|ideographic|hanging|leading|border-box)", "initial-letter-align:[border-box_ideographic]"] }],
+  ...makeStaticRules("initial-letter-wrap", constants.initialLetterWrapValues),
+  [/^initial-letter-wrap:(.+)$/, ([, s]) => ({ "initial-letter-wrap": h.bracket.cssvar.global.rem(s) }), { autocomplete: ["initial-letter-wrap:(none|first|all|grid)", "initial-letter-wrap:[]"] }],
   // writing-mode: `writing-mode:` (full name only). W3C `horizontal-tb | vertical-rl | vertical-lr | sideways-rl | sideways-lr`; `normal`→`horizontal-tb` alias; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("writing-mode", constants.writingModeValues, { valueMap: { normal: "horizontal-tb" } }),
   [/^writing-mode:(.+)$/, ([, s]) => ({ "writing-mode": h.bracket.cssvar.global(s) }), { autocomplete: "writing-mode:[]" }],

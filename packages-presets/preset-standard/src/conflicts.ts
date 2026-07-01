@@ -81,6 +81,7 @@ const transitionAtoms = ["transition-property", "transition-timing-function", "t
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
 const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
 const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-skip-box", "text-decoration-skip-spaces", "text-decoration-skip-inset", "text-decoration-skip-ink"];
+const verticalAlignAtoms = ["baseline-source", "alignment-baseline", "baseline-shift"];
 
 const filterComponentAtoms = {
   blur: "filter-blur",
@@ -201,6 +202,18 @@ const overlaps: Overlaps = {
   "white-space-trim": ["white-space-trim"],
   "word-space-transform": ["word-space-transform"],
   "line-padding": ["line-padding"],
+  "vertical-align": verticalAlignAtoms,
+  "dominant-baseline": ["dominant-baseline"],
+  "baseline-source": ["baseline-source"],
+  "alignment-baseline": ["alignment-baseline"],
+  "baseline-shift": ["baseline-shift"],
+  "line-fit-edge": ["line-fit-edge"],
+  "text-box-trim": ["text-box-trim"],
+  "text-box-edge": ["text-box-edge"],
+  "inline-sizing": ["inline-sizing"],
+  "initial-letter": ["initial-letter"],
+  "initial-letter-align": ["initial-letter-align"],
+  "initial-letter-wrap": ["initial-letter-wrap"],
   "wrap-before": ["wrap-before"],
   "wrap-after": ["wrap-after"],
   "wrap-inside": ["wrap-inside"],

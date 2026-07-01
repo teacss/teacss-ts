@@ -453,6 +453,16 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "content-visibility") return `Controls whether the browser renders off-screen content with ${decl.value}.`;
   if (decl.property === "container-type") return `Creates a query container with the ${decl.value} containment type.`;
   if (decl.property === "vertical-align") return `Aligns an inline or table-cell box to the ${decl.value} vertical position.`;
+  if (decl.property === "dominant-baseline") return `Uses ${decl.value} as the dominant baseline for inline or SVG text alignment.`;
+  if (decl.property === "baseline-source") return `Uses the ${decl.value} baseline set as the source for baseline alignment.`;
+  if (decl.property === "alignment-baseline") return `Aligns this box using the ${decl.value} baseline.`;
+  if (decl.property === "baseline-shift") return `Shifts the aligned inline box by ${decl.value}.`;
+  if (decl.property === "line-fit-edge") return `Measures inline layout bounds with the ${decl.value} text edge metric.`;
+  if (decl.property === "text-box-trim") return `Trims text box leading with ${decl.value}.`;
+  if (decl.property === "text-box-edge") return `Uses ${decl.value} as the metric for text-box trimming.`;
+  if (decl.property === "inline-sizing") return `Measures the inline box with ${decl.value} sizing.`;
+  if (decl.property === "initial-letter-align") return `Aligns the initial letter using ${decl.value}.`;
+  if (decl.property === "initial-letter-wrap") return `Wraps text around the initial letter using ${decl.value}.`;
   if (decl.property === "text-emphasis-style") return `Draws text emphasis marks with the ${decl.value} style.`;
   if (decl.property === "text-emphasis-position") return `Places text emphasis marks ${decl.value} the text.`;
   if (decl.property === "font-stretch") return `Selects the ${decl.value} width variant of the font face.`;

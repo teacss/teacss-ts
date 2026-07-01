@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 468 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 173 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 478 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 163 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 468 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 173 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 478 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 163 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -577,23 +577,23 @@ td:last-child {
 | [`image-resolution`](https://www.w3.org/TR/css-images-4/#propdef-image-resolution) | 待提供 | WD | 建议名称: `image-resolution:`; 建议提供: image-resolution 是图片渲染控制 longhand,与 image rendering 教学相关。 |
 | [`object-fit`](https://www.w3.org/TR/css-images-4/#propdef-object-fit) | ✓ | WD | `object-fit:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 
-### css-inline-3 (3/14)
+### css-inline-3 (13/14)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`alignment-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-alignment-baseline) | 待提供 | WD | 建议名称: `alignment-baseline:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`baseline-shift`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-shift) | 待提供 | WD | 建议名称: `baseline-shift:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`baseline-source`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-source) | 待提供 | WD | 建议名称: `baseline-source:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`dominant-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-dominant-baseline) | 待提供 | WD | 建议名称: `dominant-baseline:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
+| [`alignment-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-alignment-baseline) | ✓ | WD | `alignment-baseline:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
+| [`baseline-shift`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-shift) | ✓ | WD | `baseline-shift:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
+| [`baseline-source`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-source) | ✓ | WD | `baseline-source:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
+| [`dominant-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-dominant-baseline) | ✓ | WD | `dominant-baseline:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
 | [`initial-letter`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter) | ✓ | WD | `initial-letter:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`initial-letter-align`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-align) | 待提供 | WD | 建议名称: `initial-letter-align:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`initial-letter-wrap`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-wrap) | 待提供 | WD | 建议名称: `initial-letter-wrap:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`inline-sizing`](https://www.w3.org/TR/css-inline-3/#propdef-inline-sizing) | 待提供 | WD | 建议名称: `inline-sizing:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`line-fit-edge`](https://www.w3.org/TR/css-inline-3/#propdef-line-fit-edge) | 待提供 | WD | 建议名称: `line-fit-edge:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
+| [`initial-letter-align`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-align) | ✓ | WD | `initial-letter-align:`; 建议保留: Initial letter metric longhand 已成组实现,适合排版专项 Story。 |
+| [`initial-letter-wrap`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-wrap) | ✓ | WD | `initial-letter-wrap:`; 建议保留: W3C 标记 at-risk,但作为 longhand 已成组实现,适合排版专项 Story。 |
+| [`inline-sizing`](https://www.w3.org/TR/css-inline-3/#propdef-inline-sizing) | ✓ | WD | `inline-sizing:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
+| [`line-fit-edge`](https://www.w3.org/TR/css-inline-3/#propdef-line-fit-edge) | ✓ | WD | `line-fit-edge:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`line-height`](https://www.w3.org/TR/css-inline-3/#propdef-line-height) | ✓ | WD | `line-height:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-box`](https://www.w3.org/TR/css-inline-3/#propdef-text-box) | 待提供 | WD | 建议名称: `text-box:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`text-box-edge`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-edge) | 待提供 | WD | 建议名称: `text-box-edge:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`text-box-trim`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-trim) | 待提供 | WD | 建议名称: `text-box-trim:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
+| [`text-box`](https://www.w3.org/TR/css-inline-3/#propdef-text-box) | 待提供 | WD | 需复核: W3C 定义为 `text-box-trim` + `text-box-edge` shorthand;按 v00.52 边界暂不新增 shorthand,需单独批准后再实现或改为 `×`。 |
+| [`text-box-edge`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-edge) | ✓ | WD | `text-box-edge:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
+| [`text-box-trim`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-trim) | ✓ | WD | `text-box-trim:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`vertical-align`](https://www.w3.org/TR/css-inline-3/#propdef-vertical-align) | ✓ | WD | `vertical-align:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
 ### css-line-grid-1 (0/3)

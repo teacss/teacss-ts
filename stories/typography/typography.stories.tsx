@@ -1,17 +1,27 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
 import {
+  AlignmentBaselineDemo,
+  BaselineShiftDemo,
+  BaselineSourceDemo,
   DirectionDemo,
+  DominantBaselineDemo,
   HangingPunctuationDemo,
   HyphenateCharacterDemo,
   HyphensDemo,
+  InitialLetterAlignDemo,
   InitialLetterDemo,
+  InitialLetterWrapDemo,
+  InlineSizingDemo,
   LetterSpacingDemo,
   LineBreakDemo,
   LineClampDemo,
+  LineFitEdgeDemo,
   LineHeightDemo,
   OverflowWrapDemo,
   TabSizeDemo,
+  TextBoxEdgeDemo,
+  TextBoxTrimDemo,
   TextCombineUprightDemo,
   VerticalAlignDemo,
   WhiteSpaceCollapseDemo,
@@ -52,6 +62,16 @@ export const LineHeight: Story = { name: "line-height", render: propRender("typo
 export const LineClamp: Story = { name: "line-clamp", render: propRender("typography", "line-clamp", LineClampDemo) };
 export const InitialLetter: Story = { name: "initial-letter", render: propRender("typography", "initial-letter", InitialLetterDemo) };
 export const VerticalAlign: Story = { name: "vertical-align", render: propRender("typography", "vertical-align", VerticalAlignDemo) };
+export const DominantBaseline: Story = { name: "dominant-baseline", render: propRender("typography", "dominant-baseline", DominantBaselineDemo) };
+export const BaselineSource: Story = { name: "baseline-source", render: propRender("typography", "baseline-source", BaselineSourceDemo) };
+export const AlignmentBaseline: Story = { name: "alignment-baseline", render: propRender("typography", "alignment-baseline", AlignmentBaselineDemo) };
+export const BaselineShift: Story = { name: "baseline-shift", render: propRender("typography", "baseline-shift", BaselineShiftDemo) };
+export const LineFitEdge: Story = { name: "line-fit-edge", render: propRender("typography", "line-fit-edge", LineFitEdgeDemo) };
+export const TextBoxTrim: Story = { name: "text-box-trim", render: propRender("typography", "text-box-trim", TextBoxTrimDemo) };
+export const TextBoxEdge: Story = { name: "text-box-edge", render: propRender("typography", "text-box-edge", TextBoxEdgeDemo) };
+export const InlineSizing: Story = { name: "inline-sizing", render: propRender("typography", "inline-sizing", InlineSizingDemo) };
+export const InitialLetterAlign: Story = { name: "initial-letter-align", render: propRender("typography", "initial-letter-align", InitialLetterAlignDemo) };
+export const InitialLetterWrap: Story = { name: "initial-letter-wrap", render: propRender("typography", "initial-letter-wrap", InitialLetterWrapDemo) };
 export const Direction: Story = { name: "direction", render: propRender("typography", "direction", DirectionDemo) };
 export const UnicodeBidi: Story = { name: "unicode-bidi", render: propRender("typography", "unicode-bidi") };
 export const WritingMode: Story = { name: "writing-mode", render: propRender("typography", "writing-mode", WritingModeDemo) };

@@ -4,17 +4,27 @@ import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import {
+  AlignmentBaselineDemo,
+  BaselineShiftDemo,
+  BaselineSourceDemo,
   DirectionDemo,
+  DominantBaselineDemo,
   HangingPunctuationDemo,
   HyphenateCharacterDemo,
   HyphensDemo,
+  InitialLetterAlignDemo,
   InitialLetterDemo,
+  InitialLetterWrapDemo,
+  InlineSizingDemo,
   LetterSpacingDemo,
   LineBreakDemo,
   LineClampDemo,
+  LineFitEdgeDemo,
   LineHeightDemo,
   OverflowWrapDemo,
   TabSizeDemo,
+  TextBoxEdgeDemo,
+  TextBoxTrimDemo,
   TextCombineUprightDemo,
   VerticalAlignDemo,
   WhiteSpaceCollapseDemo,
@@ -42,6 +52,16 @@ const typographyDemos: [string, ComponentType][] = [
   ["line-clamp", LineClampDemo],
   ["initial-letter", InitialLetterDemo],
   ["vertical-align", VerticalAlignDemo],
+  ["dominant-baseline", DominantBaselineDemo],
+  ["baseline-source", BaselineSourceDemo],
+  ["alignment-baseline", AlignmentBaselineDemo],
+  ["baseline-shift", BaselineShiftDemo],
+  ["line-fit-edge", LineFitEdgeDemo],
+  ["text-box-trim", TextBoxTrimDemo],
+  ["text-box-edge", TextBoxEdgeDemo],
+  ["inline-sizing", InlineSizingDemo],
+  ["initial-letter-align", InitialLetterAlignDemo],
+  ["initial-letter-wrap", InitialLetterWrapDemo],
   ["direction", DirectionDemo],
   ["writing-mode", WritingModeDemo],
   ["text-combine-upright", TextCombineUprightDemo],
@@ -63,10 +83,16 @@ test("typography demos explain text layout contexts for beginners", () => {
       <WritingModeDemo />
       <TextCombineUprightDemo />
       <InitialLetterDemo />
+      <DominantBaselineDemo />
+      <LineFitEdgeDemo />
+      <InitialLetterWrapDemo />
     </>,
   );
 
   expect(html).toContain("wrapping");
   expect(html).toContain("vertical text");
   expect(html).toContain("drop cap");
+  expect(html).toContain("baseline");
+  expect(html).toContain("text-edge");
+  expect(html).toContain("contour");
 });
