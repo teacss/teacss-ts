@@ -11,6 +11,11 @@ export const text: Rule<Theme>[] = [
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
   [/^text-align:(.+)$/, ([, s]) => ({ "text-align": h.bracket.cssvar.global(s) }), { autocomplete: "text-align:[]" }],
+  // text-align-all / text-group-align: CSS Text L4 alignment controls; combinations or strings use `[…]`.
+  ...makeStaticRules("text-align-all", constants.textAlignAllValues),
+  [/^text-align-all:(.+)$/, ([, s]) => ({ "text-align-all": h.bracket.cssvar.global(s) }), { autocomplete: "text-align-all:[]" }],
+  ...makeStaticRules("text-group-align", constants.textGroupAlignValues),
+  [/^text-group-align:(.+)$/, ([, s]) => ({ "text-group-align": h.bracket.cssvar.global(s) }), { autocomplete: "text-group-align:[]" }],
   // text-align-last: W3C `auto | start | end | left | right | center | justify`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("text-align-last", constants.textAlignLastValues),
   [/^text-align-last:(.+)$/, ([, s]) => ({ "text-align-last": h.bracket.cssvar.global(s) }), { autocomplete: "text-align-last:[]" }],
@@ -29,6 +34,13 @@ export const text: Rule<Theme>[] = [
   // text-wrap-style: `text-wrap-style:` — `auto | balance | stable | pretty`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("text-wrap-style", constants.textWrapStyleValues),
   [/^text-wrap-style:(.+)$/, ([, s]) => ({ "text-wrap-style": h.bracket.cssvar.global(s) }), { autocomplete: ["text-wrap-style:(auto|balance|stable|pretty)"] }],
+  // text-autospace / text-spacing-trim / text-spacing: CSS Text L4 spacing controls; multi-keyword values use `[…]`.
+  ...makeStaticRules("text-autospace", constants.textAutospaceValues),
+  [/^text-autospace:(.+)$/, ([, s]) => ({ "text-autospace": h.bracket.cssvar.global(s) }), { autocomplete: ["text-autospace:(normal|auto|no-autospace|ideograph-alpha|ideograph-numeric|punctuation|insert|replace)", "text-autospace:[]"] }],
+  ...makeStaticRules("text-spacing-trim", constants.textSpacingTrimValues),
+  [/^text-spacing-trim:(.+)$/, ([, s]) => ({ "text-spacing-trim": h.bracket.cssvar.global(s) }), { autocomplete: ["text-spacing-trim:(space-all|normal|space-first|trim-start|trim-both|trim-all|auto)"] }],
+  ...makeStaticRules("text-spacing", constants.textSpacingValues),
+  [/^text-spacing:(.+)$/, ([, s]) => ({ "text-spacing": h.bracket.cssvar.global(s) }), { autocomplete: ["text-spacing:(none|auto)", "text-spacing:[]"] }],
   // text-orientation: `text-orientation:`.
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
   [/^text-orientation:(.+)$/, ([, s]) => ({ "text-orientation": h.bracket.cssvar.global(s) }), { autocomplete: "text-orientation:[]" }],
@@ -55,6 +67,21 @@ export const text: Rule<Theme>[] = [
   [/^decoration-thickness:(.+)$/, ([, b]) => ({ "text-decoration-thickness": b === "auto" || b === "from-font" ? b : h.bracket.cssvar.global.px(b) }), { autocomplete: ["decoration-thickness:<num>", "decoration-thickness:(auto|from-font)"] }],
   // text-underline-offset: `text-underline-offset:` (full) + `underline-offset:` (abbrev); auto | <length>(bare→px) | <percentage> | [...] | $var | globals.
   [/^underline-offset:(.+)$/, ([, s]) => ({ "text-underline-offset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: "underline-offset:<num>" }],
+  // text-underline-position: full W3C property; combinations such as `under left` use `[…]`.
+  ...makeStaticRules("text-underline-position", constants.textUnderlinePositionValues),
+  [/^text-underline-position:(.+)$/, ([, s]) => ({ "text-underline-position": h.bracket.cssvar.global(s) }), { autocomplete: ["text-underline-position:(auto|under|left|right)", "text-underline-position:[]"] }],
+  // CSS Text Decoration L4 pending longhands/shorthands. Full property prefixes only.
+  [/^text-decoration-inset:(.+)$/, ([, s]) => ({ "text-decoration-inset": h.auto.bracket.cssvar.global.px(s) }), { autocomplete: ["text-decoration-inset:auto", "text-decoration-inset:<num>", "text-decoration-inset:[]"] }],
+  ...makeStaticRules("text-decoration-skip", constants.textDecorationSkipValues),
+  [/^text-decoration-skip:(.+)$/, ([, s]) => ({ "text-decoration-skip": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip:(none|auto)"] }],
+  ...makeStaticRules("text-decoration-skip-box", constants.textDecorationSkipBoxValues),
+  [/^text-decoration-skip-box:(.+)$/, ([, s]) => ({ "text-decoration-skip-box": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-box:(none|all)"] }],
+  ...makeStaticRules("text-decoration-skip-inset", constants.textDecorationSkipInsetValues),
+  [/^text-decoration-skip-inset:(.+)$/, ([, s]) => ({ "text-decoration-skip-inset": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-inset:(none|auto)"] }],
+  ...makeStaticRules("text-decoration-skip-self", constants.textDecorationSkipSelfValues),
+  [/^text-decoration-skip-self:(.+)$/, ([, s]) => ({ "text-decoration-skip-self": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-self:(auto|skip-all|skip-underline|skip-overline|skip-line-through|no-skip)", "text-decoration-skip-self:[]"] }],
+  ...makeStaticRules("text-decoration-skip-spaces", constants.textDecorationSkipSpacesValues),
+  [/^text-decoration-skip-spaces:(.+)$/, ([, s]) => ({ "text-decoration-skip-spaces": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-spaces:(none|all|start|end)", "text-decoration-skip-spaces:[]"] }],
   // text-decoration-skip-ink: `text-decoration-skip-ink:` — `auto | none | all`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("text-decoration-skip-ink", constants.textDecorationSkipInkValues),
   [/^text-decoration-skip-ink:(.+)$/, ([, s]) => ({ "text-decoration-skip-ink": h.bracket.cssvar.global(s) }), { autocomplete: ["text-decoration-skip-ink:(auto|none|all)"] }],
@@ -76,6 +103,8 @@ export const text: Rule<Theme>[] = [
   // position: `over | under` (combos like `over right` via `[…]`).
   ...makeStaticRules("emphasis-position", constants.textEmphasisPositionValues, { property: "text-emphasis-position" }),
   [/^emphasis-position:(.+)$/, ([, s]) => ({ "text-emphasis-position": h.bracket.cssvar.global(s) }), { autocomplete: "emphasis-position:[]" }],
+  ...makeStaticRules("text-emphasis-skip", constants.textEmphasisSkipValues),
+  [/^text-emphasis-skip:(.+)$/, ([, s]) => ({ "text-emphasis-skip": h.bracket.cssvar.global(s) }), { autocomplete: ["text-emphasis-skip:(spaces|punctuation|symbols|narrow)", "text-emphasis-skip:[]"] }],
   // shorthand: `none` + `[filled_red]`-style combos + `$var`/globals.
   [/^text-emphasis:(.+)$/, ([, s]) => ({ "text-emphasis": h.bracket.cssvar.none.global(s) }), { autocomplete: ["text-emphasis:none", "text-emphasis:[]"] }],
 ];

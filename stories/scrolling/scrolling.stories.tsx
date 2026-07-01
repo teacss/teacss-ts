@@ -36,6 +36,8 @@ export const ScrollbarTrack: Story = { name: "scrollbar-track", render: propRend
 export const ScrollbarGutter: Story = { name: "scrollbar-gutter", render: propRender("scrolling", "scrollbar-gutter", ScrollbarGutterDemo) };
 
 export const OverscrollBehavior: Story = { name: "overscroll-behavior", render: propRender("scrolling", "overscroll-behavior", OverscrollBehaviorDemo) };
+export const ScrollMarkerGroup: Story = { name: "scroll-marker-group", render: propRender("scrolling", "scroll-marker-group") };
+export const ScrollTargetGroup: Story = { name: "scroll-target-group", render: propRender("scrolling", "scroll-target-group") };
 
 export const ScrollBehavior: Story = { name: "scroll-behavior", render: propRender("scrolling", "scroll-behavior", ScrollBehaviorDemo) };
 export const ScrollMargin: Story = { name: "scroll-margin", render: propRender("scrolling", "scroll-margin", ScrollMarginDemo) };

@@ -143,6 +143,23 @@
 | `min-inline-size:full` / `max-block-size:none` | `min-inline-size: 100%` / `max-block-size: none` | `min-`/`max-` 前缀;`none` 仅 `max-*` |
 | `inline-size:$x` / `block-size:[20vh]` | `inline-size: var(--x)` / `block-size: 20vh` | css-var / 任意值 |
 
+### `min-intrinsic-sizing:` → `min-intrinsic-sizing`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `min-intrinsic-sizing:legacy` | `min-intrinsic-sizing: legacy` | 传统 intrinsic minimum 计算 |
+| `min-intrinsic-sizing:zero-if-scroll` / `zero-if-extrinsic` | `min-intrinsic-sizing: <值>` | 控制特定场景下最小 intrinsic 贡献是否归零 |
+| `min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]` | `min-intrinsic-sizing: zero-if-scroll zero-if-extrinsic` | 组合值走任意值 |
+| `min-intrinsic-sizing:$x` / 全局关键字 | `min-intrinsic-sizing: …` | css-var / 全局兜底 |
+
+### `interpolate-size:` → `interpolate-size`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `interpolate-size:numeric-only` | `interpolate-size: numeric-only` | 只插值数值尺寸 |
+| `interpolate-size:allow-keywords` | `interpolate-size: allow-keywords` | 允许 intrinsic size 关键字参与支持的过渡 |
+| `interpolate-size:$x` / 全局关键字 | `interpolate-size: …` | css-var / 全局兜底 |
+
 ---
 
 ## Positioning
@@ -200,12 +217,14 @@
 | `z:7` / `z:-5` | `z: 7` / `-5` | `z:` 简写;裸整数(含负数)走动态兜底 |
 | `z:[var(--top)]` / `z:$x` / 全局关键字 | `z: …` | 任意值 / css-var / 全局 |
 
-### inset 定位边 → `inset` / `top` / `right` / `bottom` / `left` / `inset-x` / `inset-y` / `start` / `end`
+### inset 定位边 → `inset` / `inset-block` / `inset-inline` / physical/logical edges
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `top:4` / `inset:4` | `top: calc(var(--spacing) * 4)` / `inset: …` | 整数/命名键走 spacing scale(镜像 `m:`/`p:`) |
 | `inset-x:2` / `inset-y:2` | `left`+`right` / `top`+`bottom` | 双边 |
+| `inset-block:2` / `inset-inline:2` | `inset-block` / `inset-inline` | W3C 逻辑轴长属性,按书写模式生效 |
+| `inset-block-start:4` / `inset-block-end:4` | `inset-block-start` / `inset-block-end` | 块轴起止边 |
 | `start:4` / `end:4` | `inset-inline-start` / `inset-inline-end` | 逻辑边 |
 | `top:1/2` / `inset:full` | `top: 50%` / `inset: 100%` | 分数与 `full` 按定位惯例解析为**百分比**(非 spacing 倍数) |
 | `top:-4` / `top:auto` / `top:[10px]` / `top:$x` | 负值 / `auto` / 任意值 / 变量 | 负数写在值侧;其余走 spacing 兜底链 |
@@ -217,6 +236,15 @@
 | `anchor-name:--anchor` / `--tooltip` | `anchor-name: <值>` | dashed-ident 锚点名,原样透传;供 `position-anchor` 引用 |
 | `anchor-name:none` | `anchor-name: none` | 不作为锚点 |
 | `anchor-name:[…]` / `$x` / 全局关键字 | `anchor-name: …` | 任意值 / css-var / 全局兜底 |
+
+### `anchor-scope:` → `anchor-scope`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `anchor-scope:none` / `all` | `anchor-scope: <值>` | 控制子树可见的 anchor 名称范围 |
+| `anchor-scope:--anchor` | `anchor-scope: --anchor` | dashed-ident 锚点名 |
+| `anchor-scope:[--anchor,_--tooltip]` | `anchor-scope: --anchor, --tooltip` | dashed-ident 列表专用解析;不把 `[--x]` 当 `var(--x)` |
+| `anchor-scope:$x` / 全局关键字 | `anchor-scope: …` | css-var / 全局兜底 |
 
 ### `position-anchor:` → `position-anchor`
 
@@ -234,6 +262,41 @@
 | `position-area:[bottom_right]` | `position-area: bottom right` | 多关键字组合用 `[…]`(`_`→空格) |
 | `position-area:none` | `position-area: none` | 不使用区域定位 |
 | `position-area:[…]` / `$x` / 全局关键字 | `position-area: …` | 任意值 / css-var / 全局兜底;未枚举的裸 ident 不再透传 |
+
+### `position-try-fallbacks:` → `position-try-fallbacks`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `position-try-fallbacks:none` | `position-try-fallbacks: none` | 不尝试 fallback |
+| `position-try-fallbacks:flip-inline` / `flip-block` / `flip-start` | `position-try-fallbacks: <值>` | 标准 try-tactic 枚举 |
+| `position-try-fallbacks:top` / `inline-end` | `position-try-fallbacks: <position-area>` | 可复用 `position-area` 单关键字 |
+| `position-try-fallbacks:--fallback` | `position-try-fallbacks: --fallback` | 自定义 `@position-try` 名称(dashed-ident) |
+| `position-try-fallbacks:[flip-inline_flip-block,_--fallback]` | `position-try-fallbacks: flip-inline flip-block, --fallback` | 多项/组合 fallback 用任意值 |
+| `position-try-fallbacks:$x` / 全局关键字 | `position-try-fallbacks: …` | css-var / 全局兜底 |
+
+### `position-try-order:` → `position-try-order`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `position-try-order:normal` | `position-try-order: normal` | 按源顺序尝试 fallback |
+| `position-try-order:most-width` / `most-height` / `most-block-size` / `most-inline-size` | `position-try-order: <值>` | 按可用尺寸优先级挑选 fallback |
+| `position-try-order:$x` / 全局关键字 | `position-try-order: …` | css-var / 全局兜底 |
+
+### `position-vis:` → `position-visibility`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `position-vis:always` | `position-visibility: always` | 始终显示 anchor-positioned box |
+| `position-vis:anchors-valid` / `anchors-visible` / `no-overflow` | `position-visibility: <值>` | 根据 anchor 有效性、可见性或 overflow 状态隐藏 |
+| `position-vis:[anchors-valid_no-overflow]` | `position-visibility: anchors-valid no-overflow` | 多关键字组合用任意值 |
+| `position-vis:$x` / 全局关键字 | `position-visibility: …` | css-var / 全局兜底 |
+
+### `overlay:` → `overlay`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `overlay:auto` / `none` | `overlay: <值>` | 控制 top layer overlay 转换期间的渲染行为 |
+| `overlay:$x` / 全局关键字 | `overlay: …` | css-var / 全局兜底 |
 
 ---
 
@@ -547,12 +610,13 @@
 | `object-position:top` / `center` / `bottom-right` … | `object-position: top` / `center` / `bottom right` | placement 关键字;`*-*` → 空格分隔(valueMap) |
 | `object-position:[…]` / `$x` / 全局关键字 | `object-position: …` | 任意值 / css-var / 全局兜底 |
 
-### `overflow:` (+ `-x` / `-y`) → `overflow`
+### `overflow:` (+ `-x` / `-y` / `-block` / `-inline`) → `overflow`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `overflow:auto` / `hidden` / `clip` / `visible` / `scroll` / `overlay` | `overflow: <值>` | 枚举 + 全局关键字 |
 | `overflow-x:scroll` / `overflow-y:hidden` | `overflow-x` / `overflow-y` | 同值集,单轴 |
+| `overflow-block:clip` / `overflow-inline:auto` | `overflow-block` / `overflow-inline` | 逻辑轴 longhand,随书写模式解释 block/inline |
 | `overflow:[hidden_scroll]` / `$x` | `overflow: hidden scroll` / `var(--x)` | 任意值(双值 `_`→空格)/ css-var(三者均支持) |
 
 ### `overflow-anchor:` → `overflow-anchor`
@@ -567,9 +631,21 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `overflow-clip-margin:4` | `overflow-clip-margin: 4px` | 裸数字 → px;`overflow:clip` 的可见外延 |
+| `overflow-clip-mx:4` / `overflow-clip-my:4` | `overflow-clip-margin-inline` / `overflow-clip-margin-block` | 逻辑双边;沿用 `m` 族方向缩写 |
+| `overflow-clip-mt:4` / `overflow-clip-mr:4` / `overflow-clip-mb:4` / `overflow-clip-ml:4` | physical side longhand | 物理单边 |
+| `overflow-clip-mis:4` / `mie` / `mbs` / `mbe` | logical side longhand | 逻辑单边 |
 | `overflow-clip-margin:[1rem]` | `overflow-clip-margin: 1rem` | `[…]` 带单位长度 |
 | `overflow-clip-margin:[content-box_2px]` | `overflow-clip-margin: content-box 2px` | visual-box + 长度组合(`_`→空格) |
 | `overflow-clip-margin:[…]` / `$x` / 全局关键字 | `overflow-clip-margin: …` | 任意值 / css-var / 全局兜底 |
+
+### `block-ellipsis:` / `continue:` / `max-lines:` → CSS Overflow L4 longhands
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `block-ellipsis:no-ellipsis` / `auto` | `block-ellipsis: <值>` | 控制 block overflow 截断标记;字符串用 `block-ellipsis:[quoted:more]` |
+| `continue:auto` / `discard` / `collapse` | `continue: <值>` | 控制盒子耗尽空间后的延续/丢弃行为 |
+| `max-lines:none` / `max-lines:3` | `max-lines: none` / `3` | 裸值仅接受正整数;`0`、负数、小数不输出 |
+| `block-ellipsis:$x` / `continue:$x` / `max-lines:$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
 
 ### `aspect-ratio:` → `aspect-ratio`
 
@@ -836,6 +912,14 @@
 | `word-spacing:[0.1em]` / `word-spacing:$x` | `word-spacing: 0.1em` / `var(--x)` | 任意值 / css-var |
 | `word-spacing:4` | `word-spacing: 1rem` | 裸数字 → spacing 刻度长度(rem) |
 
+### `line-padding:` → `line-padding`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `line-padding:2` | `line-padding: 2px` | CSS Text L4 line start/end padding;裸数字→px |
+| `line-padding:0.5em` / `[0.5em]` | `line-padding: 0.5em` | 带单位长度 / 任意值 |
+| `line-padding:$x` / 全局 | `line-padding: <值>` | css-var / 全局兜底 |
+
 ### `word-break:` → `word-break`
 
 | 名称 | 结果 | 说明 |
@@ -845,12 +929,29 @@
 | `word-break:keep` | `word-break: keep-all` | `keep` 缩写 |
 | `word-break:[…]` / `$x` / 全局 | `word-break: <值>` | 任意值/css-var/全局兜底 |
 
+### `word-space-transform:` → `word-space-transform`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `word-space-transform:none` / `space` / `ideographic-space` / `auto-phrase` | `word-space-transform: <值>` | CSS Text L4 词间空白转换 |
+| `word-space-transform:[ideographic-space_auto-phrase]` | `word-space-transform: ideographic-space auto-phrase` | 组合值用任意值(`_`→空格) |
+| `word-space-transform:$x` / 全局 | `word-space-transform: <值>` | css-var / 全局兜底 |
+
 ### `line-break:` → `line-break`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `line-break:auto` / `loose` / `normal` / `strict` / `anywhere` | `line-break: <值>` | W3C 全量关键字(主要影响 CJK 标点换行) |
 | `line-break:[…]` / `$x` / 全局 | `line-break: <值>` | 任意值/css-var/全局兜底 |
+
+### `wrap-before:` / `wrap-after:` / `wrap-inside:` → CSS Text L4 wrap controls
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `wrap-before:auto` / `avoid` / `avoid-line` / `avoid-flex` / `line` / `flex` | `wrap-before: <值>` | 元素前的换行/分组机会;`wrap-after:` 同值集 |
+| `wrap-after:flex` | `wrap-after: flex` | 元素后的换行/分组机会 |
+| `wrap-inside:auto` / `avoid` | `wrap-inside: <值>` | 元素内部是否避免换行 |
+| `wrap-before:[avoid-flex]` / `$x` / 全局 | `<property>: <值>` | 任意值 / css-var / 全局兜底 |
 
 ### `overflow-wrap:` → `overflow-wrap`
 
@@ -873,7 +974,16 @@
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `white-space-collapse:collapse` / `preserve` / `preserve-breaks` / `preserve-spaces` / `break-spaces` | `white-space-collapse: <值>` | W3C 全量关键字(`white-space` 的折叠 longhand) |
+| `white-space-collapse:discard` | `white-space-collapse: discard` | CSS Text L4 新增关键字 |
 | `white-space-collapse:[…]` / `$x` / 全局 | `white-space-collapse: <值>` | 任意值/css-var/全局兜底 |
+
+### `white-space-trim:` → `white-space-trim`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `white-space-trim:none` / `discard-before` / `discard-after` / `discard-inner` | `white-space-trim: <值>` | 控制布局前丢弃哪些空白 |
+| `white-space-trim:[discard-before_discard-after]` | `white-space-trim: discard-before discard-after` | 多关键字组合用任意值 |
+| `white-space-trim:$x` / 全局 | `white-space-trim: <值>` | css-var / 全局兜底 |
 
 ### `vertical-align:` → `vertical-align`
 
@@ -923,6 +1033,16 @@
 | `hyphenate-character:auto` | `hyphenate-character: auto` | UA 默认连字符字形 |
 | `hyphenate-character:$hy` / 全局 | `hyphenate-character: var(--hy)` / `<全局>` | css-var(自定义字形)/ 全局兜底 |
 
+### `hyphenate-limit-*:` → CSS Text L4 hyphenation limits
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `hyphenate-limit-zone:2` / `25%` / `[4em]` | `hyphenate-limit-zone: 2px` / `25%` / `4em` | zone 是 `<length-percentage>`;裸数字→px |
+| `hyphenate-limit-chars:auto` / `6` / `[auto_3_4]` | `hyphenate-limit-chars: auto` / `6` / `auto 3 4` | 裸整数必须为正数;组合值用 `[…]` |
+| `hyphenate-limit-lines:no-limit` / `2` | `hyphenate-limit-lines: no-limit` / `2` | 裸整数必须为正数 |
+| `hyphenate-limit-last:none` / `always` / `column` / `page` / `spread` | `hyphenate-limit-last: <值>` | 控制最后一行/分页场景是否允许断字 |
+| `hyphenate-limit-*: $x` / 全局 | `<property>: <值>` | css-var / 全局兜底 |
+
 ### `tab-size:` → `tab-size`
 
 | 名称 | 结果 | 说明 |
@@ -938,6 +1058,24 @@
 | `direction:ltr` / `rtl` | `direction: <值>` | W3C 枚举 |
 | `direction:[…]` / `$x` / 全局关键字 | `direction: …` | 任意值 / css-var / 全局兜底 |
 
+### `unicode-bidi:` → `unicode-bidi`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `unicode-bidi:normal` / `embed` / `isolate` / `bidi-override` / `isolate-override` / `plaintext` | `unicode-bidi: <值>` | 双向文本嵌入、隔离和 override 控制 |
+| `unicode-bidi:$x` / 全局 | `unicode-bidi: <值>` | css-var / 全局兜底 |
+
+### `ruby-position:` / `ruby-merge:` / `ruby-align:` / `ruby-overhang:` → CSS Ruby
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `ruby-position:alternate` / `over` / `under` / `inter-character` | `ruby-position: <值>` | ruby 标注位置 |
+| `ruby-position:[alternate_under]` | `ruby-position: alternate under` | 组合值用任意值 |
+| `ruby-merge:separate` / `merge` / `auto` | `ruby-merge: <值>` | 相邻 ruby 是否合并 |
+| `ruby-align:start` / `center` / `space-between` / `space-around` | `ruby-align: <值>` | ruby 与 base 的对齐 |
+| `ruby-overhang:auto` / `none` | `ruby-overhang: <值>` | ruby 是否可伸出相邻 base |
+| `ruby-*:$x` / 全局 | `<property>: <值>` | css-var / 全局兜底 |
+
 ---
 
 ## Text
@@ -950,6 +1088,15 @@
 |---|---|---|
 | `text-align:left` / `center` / `right` / `justify` / `start` / `end` / `match-parent` / `justify-all` | `text-align: <值>` | W3C 关键字 |
 | `text-align:[…]` / `$x` / 全局 | `text-align: <值>` | 任意值/css-var/全局兜底 |
+
+### `text-align-all:` / `text-group-align:` → CSS Text L4 alignment
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-align-all:start` / `end` / `left` / `right` / `center` / `justify` / `match-parent` | `text-align-all: <值>` | 对所有行应用的文本对齐 longhand |
+| `text-align-all:[center]` / `$x` / 全局 | `text-align-all: <值>` | 任意值 / css-var / 全局兜底 |
+| `text-group-align:none` / `start` / `end` / `left` / `right` / `center` | `text-group-align: <值>` | 分组文本对齐 |
+| `text-group-align:[end]` / `$x` / 全局 | `text-group-align: <值>` | 任意值 / css-var / 全局兜底 |
 
 ### `text-transform:` → `text-transform`
 
@@ -979,6 +1126,16 @@
 |---|---|---|
 | `text-wrap-style:auto` / `balance` / `stable` / `pretty` | `text-wrap-style: <值>` | 换行平衡策略 |
 | `text-wrap-style:[…]` / `$x` / 全局 | `text-wrap-style: <值>` | 任意值/css-var/全局兜底 |
+
+### `text-autospace:` / `text-spacing-trim:` / `text-spacing:` → CSS Text L4 spacing
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-autospace:normal` / `auto` / `no-autospace` / `ideograph-alpha` / `ideograph-numeric` / `punctuation` / `insert` / `replace` | `text-autospace: <值>` | 自动插入/替换跨文字系统间距 |
+| `text-autospace:[ideograph-alpha_ideograph-numeric_replace]` | `text-autospace: ideograph-alpha ideograph-numeric replace` | 多关键字组合用任意值 |
+| `text-spacing-trim:space-all` / `normal` / `space-first` / `trim-start` / `trim-both` / `trim-all` / `auto` | `text-spacing-trim: <值>` | 标点/行边间距修剪 |
+| `text-spacing:auto` / `none` / `normal` / `trim-both` / `ideograph-alpha` | `text-spacing: <值>` | `text-spacing-trim` + `text-autospace` shorthand |
+| `text-spacing:[trim-both_ideograph-alpha]` / `$x` / 全局 | `text-spacing: <值>` | 任意值 / css-var / 全局兜底 |
 
 ### `text-orientation:` → `text-orientation`
 
@@ -1082,6 +1239,27 @@
 | `underline-offset:[0.2em]` / `50%` | `underline-offset: 0.2em` / `50%` | 任意值 / 百分比 |
 | `underline-offset:$x` / 全局 | `underline-offset: var(--x)` / `<全局>` | css-var / 全局 |
 
+### `text-underline-position:` / `text-decoration-inset:` → underline positioning
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-underline-position:auto` / `under` / `left` / `right` | `text-underline-position: <值>` | 下划线相对文字的位置 |
+| `text-underline-position:[under_left]` | `text-underline-position: under left` | 组合值用任意值 |
+| `text-decoration-inset:auto` / `2` / `[1em_-1em]` | `text-decoration-inset: auto` / `2px` / `1em -1em` | 装饰线起止 inset;裸数字→px |
+| `text-decoration-inset:$x` / 全局 | `text-decoration-inset: <值>` | css-var / 全局兜底 |
+
+### `text-decoration-skip*:` → text decoration skip controls
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-decoration-skip:auto` / `none` | `text-decoration-skip: <值>` | skip shorthand |
+| `text-decoration-skip-box:none` / `all` | `text-decoration-skip-box: <值>` | 是否跳过 box |
+| `text-decoration-skip-inset:none` / `auto` | `text-decoration-skip-inset: <值>` | inset skip 控制 |
+| `text-decoration-skip-self:auto` / `skip-all` / `skip-underline` / `skip-overline` / `skip-line-through` / `no-skip` | `text-decoration-skip-self: <值>` | 自身 decoration skip |
+| `text-decoration-skip-self:[skip-underline_skip-overline]` | `text-decoration-skip-self: skip-underline skip-overline` | 多关键字组合用任意值 |
+| `text-decoration-skip-spaces:none` / `all` / `start` / `end` / `[start_end]` | `text-decoration-skip-spaces: <值>` | 空白处 decoration skip |
+| `text-decoration-skip*:$x` / 全局 | `<property>: <值>` | css-var / 全局兜底 |
+
 ### `text-decoration-skip-ink:` → `text-decoration-skip-ink`
 
 | 名称 | 结果 | 说明 |
@@ -1123,6 +1301,14 @@
 | `text-emphasis:none` | `text-emphasis: none` | 关闭强调标记 |
 | `text-emphasis:[filled_red]` | `text-emphasis: filled red` | 组合值经 `[…]`,`_` → 空格 |
 | `text-emphasis:$x` / 全局 | `text-emphasis: var(--x)` / `<全局>` | css-var / 全局 |
+
+### `text-emphasis-skip:` → `text-emphasis-skip`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `text-emphasis-skip:spaces` / `punctuation` / `symbols` / `narrow` | `text-emphasis-skip: <值>` | 指定 emphasis mark 跳过的字符类型 |
+| `text-emphasis-skip:[spaces_punctuation]` | `text-emphasis-skip: spaces punctuation` | 多关键字组合用任意值 |
+| `text-emphasis-skip:$x` / 全局 | `text-emphasis-skip: <值>` | css-var / 全局兜底 |
 
 ### `text-stroke-width:` → `-webkit-text-stroke-width`
 
@@ -1236,6 +1422,15 @@
 | `bg-position:center` / `top-left` / `bottom-right` | `background-position: center` / `top left` … | 关键字(placementMap,`top-left`→`top left`)|
 | `bg-position:50%` / `10px` | `background-position: 50%` / `10px` | `<length-percentage>` |
 | `bg-position:[center_top]` / `$x` / 全局关键字 | `background-position: <值>` | 任意值(下划线→空格)/ `$var` / 全局 |
+
+### `bg-position-x:` / `bg-position-y:` → `background-position-x` / `background-position-y`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `bg-position-x:left` / `center` / `right` | `background-position-x: <值>` | 物理水平轴背景位置 |
+| `bg-position-y:top` / `center` / `bottom` | `background-position-y: <值>` | 物理垂直轴背景位置 |
+| `bg-position-x:[left_2rem]` / `bg-position-y:[top_10%]` | `background-position-*: …` | 带偏移的任意值 |
+| `bg-position-x:$x` / `bg-position-y:$y` / 全局关键字 | `background-position-*: …` | css-var / 全局兜底 |
 
 > 无 `bg:` 缩写、也不做 `background` 简写(v00.01:取消按值分派的重载前缀)。背景色用 `bg-color:`、位置用 `bg-position:`,其余 `bg-origin:`/`bg-repeat:`/`bg-clip:`/`bg-image:`/`bg-attachment:`/`bg-blend-mode:`/`bg-size:`。
 
@@ -2085,15 +2280,25 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `scroll-behavior:auto` / `smooth` | `scroll-behavior: <值>` | `scroll-behavior:` 是简写;+ 全局关键字。`instant` 是 JS scrollIntoView 的值,非 CSS 关键字 → 不生成 |
 | `scroll-behavior:$x` / `[…]` / `scroll-behavior:$x` | `scroll-behavior: var(--x)` | 任意值/变量兜底,全名与 `scroll-behavior:` 简写均可 |
 
-### `overscroll-behavior:` (+ `-x` / `-y`) → `overscroll-behavior`
+### `overscroll-behavior:` (+ `-x` / `-y` / `-block` / `-inline`) → `overscroll-behavior`
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `overscroll-behavior:auto` / `contain` / `none` | `overscroll-behavior: <值>` | 全名(v00.03:留短 `overscroll` 已删);+ 全局关键字 |
 | `overscroll-behavior-x:none` | `overscroll-behavior-x: none` | x 轴 |
 | `overscroll-behavior-y:auto` | `overscroll-behavior-y: auto` | y 轴 |
+| `overscroll-behavior-block:contain` / `overscroll-behavior-inline:none` | logical axis longhands | 逻辑轴,随书写模式解释 block/inline |
 | `overscroll-behavior:[contain_auto]` | `overscroll-behavior: contain auto` | 双值简写(x y)走任意值 |
-| `overscroll-behavior:$x` / `overscroll-behavior-x:$x` / `overscroll-behavior-y:[…]` | `overscroll-behavior*: var(--x)` | shorthand、x/y 轴均有 `[…]`/`$var` 兜底 |
+| `overscroll-behavior:$x` / `overscroll-behavior-x:$x` / `overscroll-behavior-block:[…]` | `overscroll-behavior*: var(--x)` | shorthand、物理轴、逻辑轴均有 `[…]`/`$var` 兜底 |
+
+### `scroll-marker-group:` / `scroll-target-group:` → Overflow L5 scroll controls
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `scroll-marker-group:none` / `before` / `after` / `links` / `tabs` | `scroll-marker-group: <值>` | 设置 scroll marker group 的生成位置/类型 |
+| `scroll-marker-group:[before_tabs]` | `scroll-marker-group: before tabs` | 组合值用任意值 |
+| `scroll-target-group:auto` / `none` | `scroll-target-group: <值>` | 控制 scroll targets 是否成组 |
+| `scroll-marker-group:$x` / `scroll-target-group:$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
 
 ### `snap-type:` → `scroll-snap-type`
 
@@ -2343,6 +2548,39 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `caret-shape:[foo]` | `caret-shape: foo` | 任意值 |
 | `caret-shape:$x` | `caret-shape: var(--x)` | css-var(`.global` 兜底) |
 
+### `caret-animation:` / `interactivity:` → UI interaction longhands
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `caret-animation:auto` / `manual` | `caret-animation: <值>` | 控制插入光标动画 |
+| `interactivity:auto` / `inert` | `interactivity: <值>` | 控制元素子树是否参与交互 |
+| `caret-animation:$x` / `interactivity:$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
+
+### `interest-delay:` / `interest-delay-start:` / `interest-delay-end:` → interest delays
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `interest-delay:200` | `interest-delay: 200ms` | 裸数字按时间解析,与 transition/animation delay 一致 |
+| `interest-delay:normal` | `interest-delay: normal` | 标准关键字 |
+| `interest-delay:[120ms_400ms]` | `interest-delay: 120ms 400ms` | shorthand 双时间值用任意值 |
+| `interest-delay-start:150` / `interest-delay-end:[0.4s]` | `interest-delay-start: 150ms` / `interest-delay-end: 0.4s` | longhand |
+| `interest-delay:$x` / 全局关键字 | `interest-delay: …` | css-var / 全局兜底 |
+
+### `nav-up:` / `nav-right:` / `nav-down:` / `nav-left:` → spatial navigation
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `nav-up:auto` | `nav-up: auto` | 自动空间导航 |
+| `nav-right:[#next_current]` | `nav-right: #next current` | 目标选择器/关键字组合用任意值;裸 `next` 不输出 |
+| `nav-down:$target` / `nav-left:inherit` | `nav-down: var(--target)` / `nav-left: inherit` | css-var / 全局兜底 |
+
+### `window-drag:` → `window-drag`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `window-drag:none` / `move` | `window-drag: <值>` | 控制支持环境中的窗口拖拽区域 |
+| `window-drag:$x` / 全局关键字 | `window-drag: …` | css-var / 全局兜底 |
+
 ### `print-color-adjust:` → `print-color-adjust`
 
 | 名称 | 结果 | 说明 |
@@ -2525,6 +2763,16 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `view-transition-name:none` | `view-transition-name: none` | 字面关键字 |
 | `view-transition-name:header` | `view-transition-name: header` | `<custom-ident>` 裸值 `?? v` 透传 |
 | `view-transition-name:[a]` / `$x` / 全局关键字 | `view-transition-name: …` | 任意值 / css-var / 全局兜底 |
+
+### `view-transition-class:` / `view-transition-group:` / `view-transition-scope:` → View Transitions L2
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `view-transition-class:none` / `card` | `view-transition-class: <值>` | `none` 或自定义 ident;多 class 用 `[…]` |
+| `view-transition-class:[card_featured]` | `view-transition-class: card featured` | 多个自定义 ident |
+| `view-transition-group:normal` / `contain` / `nearest` / `gallery` | `view-transition-group: <值>` | 枚举 + 自定义 ident |
+| `view-transition-scope:none` / `all` | `view-transition-scope: <值>` | 范围枚举;未枚举裸值不输出 |
+| `view-transition-*: $x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
 
 ---
 

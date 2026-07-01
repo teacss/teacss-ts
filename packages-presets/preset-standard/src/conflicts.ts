@@ -72,11 +72,14 @@ function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): O
 }
 
 const borderImageAtoms = ["border-image-source", "border-image-slice", "border-image-width", "border-image-outset", "border-image-repeat"];
+const overflowAtoms = ["overflow-x", "overflow-y", "overflow-block", "overflow-inline"];
 const textWrapAtoms = ["text-wrap-mode", "text-wrap-style"];
-const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode"];
-const screenReaderAtoms = unique(["position", "width", "height", ...sideAtoms("padding", physicalDirectionMap[""]), ...sideAtoms("margin", physicalDirectionMap[""]), "overflow-x", "overflow-y", "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
+const whiteSpaceAtoms = ["white-space-collapse", "text-wrap-mode", "white-space-trim"];
+const screenReaderAtoms = unique(["position", "width", "height", ...sideAtoms("padding", physicalDirectionMap[""]), ...sideAtoms("margin", physicalDirectionMap[""]), ...overflowAtoms, "clip", ...whiteSpaceAtoms, ...sideAtoms("border-width", physicalDirectionMap[""])]);
 const transitionAtoms = ["transition-property", "transition-timing-function", "transition-duration"];
 const animationAtoms = ["animation-name", "animation-duration", "animation-timing-function", "animation-delay", "animation-iteration-count", "animation-direction", "animation-fill-mode", "animation-play-state"];
+const textSpacingAtoms = ["text-spacing-trim", "text-autospace"];
+const textDecorationSkipAtoms = ["text-decoration-skip-self", "text-decoration-skip-box", "text-decoration-skip-spaces", "text-decoration-skip-inset", "text-decoration-skip-ink"];
 
 const filterComponentAtoms = {
   blur: "filter-blur",
@@ -118,6 +121,8 @@ const overlaps: Overlaps = {
   ...size("", ""),
   ...size("min-", "min-"),
   ...size("max-", "max-"),
+  ...one("min-intrinsic-sizing"),
+  ...one("interpolate-size"),
 
   ...physicalInsetEdgeMap,
 
@@ -146,21 +151,58 @@ const overlaps: Overlaps = {
   "grid-row-end": ["grid-row-end"],
   "grid-area": ["grid-row-start", "grid-column-start", "grid-row-end", "grid-column-end"],
 
-  overflow: ["overflow-x", "overflow-y"],
+  "bg-position": ["background-position-x", "background-position-y"],
+  "bg-position-x": ["background-position-x"],
+  "bg-position-y": ["background-position-y"],
+
+  overflow: overflowAtoms,
   "overflow-x": ["overflow-x"],
   "overflow-y": ["overflow-y"],
-  "overscroll-behavior": ["overscroll-behavior-x", "overscroll-behavior-y"],
+  "overflow-block": ["overflow-block"],
+  "overflow-inline": ["overflow-inline"],
+  ...directional((d) => (d ? `overflow-clip-m${d}` : "overflow-clip-margin"), "overflow-clip-margin"),
+  "block-ellipsis": ["block-ellipsis"],
+  continue: ["continue"],
+  "max-lines": ["max-lines"],
+  "overscroll-behavior": ["overscroll-behavior-x", "overscroll-behavior-y", "overscroll-behavior-block", "overscroll-behavior-inline"],
   "overscroll-behavior-x": ["overscroll-behavior-x"],
   "overscroll-behavior-y": ["overscroll-behavior-y"],
+  "overscroll-behavior-block": ["overscroll-behavior-block"],
+  "overscroll-behavior-inline": ["overscroll-behavior-inline"],
+  "scroll-marker-group": ["scroll-marker-group"],
+  "scroll-target-group": ["scroll-target-group"],
 
-  "line-clamp": ["-webkit-line-clamp", "overflow-x", "overflow-y", "display", "-webkit-box-orient"],
+  "line-clamp": ["-webkit-line-clamp", ...overflowAtoms, "display", "-webkit-box-orient"],
   sr: screenReaderAtoms,
   "text-overflow": ["text-overflow"],
   "text-wrap": textWrapAtoms,
   "text-wrap-mode": ["text-wrap-mode"],
   "text-wrap-style": ["text-wrap-style"],
+  "text-align": ["text-align"],
+  "text-align-all": ["text-align-all"],
+  "text-align-last": ["text-align-last"],
+  "text-group-align": ["text-group-align"],
+  "text-justify": ["text-justify"],
+  "text-autospace": ["text-autospace"],
+  "text-spacing-trim": ["text-spacing-trim"],
+  "text-spacing": textSpacingAtoms,
   "white-space": whiteSpaceAtoms,
   "white-space-collapse": ["white-space-collapse"],
+  "white-space-trim": ["white-space-trim"],
+  "word-space-transform": ["word-space-transform"],
+  "line-padding": ["line-padding"],
+  "wrap-before": ["wrap-before"],
+  "wrap-after": ["wrap-after"],
+  "wrap-inside": ["wrap-inside"],
+  "hyphenate-limit-zone": ["hyphenate-limit-zone"],
+  "hyphenate-limit-chars": ["hyphenate-limit-chars"],
+  "hyphenate-limit-lines": ["hyphenate-limit-lines"],
+  "hyphenate-limit-last": ["hyphenate-limit-last"],
+  "unicode-bidi": ["unicode-bidi"],
+  "ruby-position": ["ruby-position"],
+  "ruby-merge": ["ruby-merge"],
+  "ruby-align": ["ruby-align"],
+  "ruby-overhang": ["ruby-overhang"],
 
   ...aliases("font-variant-caps", ["font-variant-caps"]),
   ...aliases("font-variant-ligatures", ["font-variant-ligatures"]),
@@ -171,9 +213,19 @@ const overlaps: Overlaps = {
   "text-stroke": ["-webkit-text-stroke-width", "-webkit-text-stroke-color"],
   "text-stroke-width": ["-webkit-text-stroke-width"],
   "text-stroke-color": ["-webkit-text-stroke-color"],
+  "text-underline-position": ["text-underline-position"],
+  "text-decoration-inset": ["text-decoration-inset"],
+  "text-decoration-skip": textDecorationSkipAtoms,
+  "text-decoration-skip-box": ["text-decoration-skip-box"],
+  "text-decoration-skip-inset": ["text-decoration-skip-inset"],
+  "text-decoration-skip-self": ["text-decoration-skip-self"],
+  "text-decoration-skip-spaces": ["text-decoration-skip-spaces"],
+  "text-decoration-skip-ink": ["text-decoration-skip-ink"],
   "text-emphasis": ["text-emphasis-style", "text-emphasis-color"],
   "emphasis-style": ["text-emphasis-style"],
   "emphasis-color": ["text-emphasis-color"],
+  "emphasis-position": ["text-emphasis-position"],
+  "text-emphasis-skip": ["text-emphasis-skip"],
 
   ...borderLonghand("width"),
   ...borderLonghand("style"),
@@ -250,12 +302,31 @@ const overlaps: Overlaps = {
   "animation-range-start": ["animation-range-start"],
   "animation-range-end": ["animation-range-end"],
 
+  "anchor-scope": ["anchor-scope"],
+  "position-try-fallbacks": ["position-try-fallbacks"],
+  "position-try-order": ["position-try-order"],
+  "position-vis": ["position-visibility"],
+  overlay: ["overlay"],
+
   "scroll-timeline": ["scroll-timeline-name", "scroll-timeline-axis"],
   "scroll-timeline-name": ["scroll-timeline-name"],
   "scroll-timeline-axis": ["scroll-timeline-axis"],
   "view-timeline": ["view-timeline-name", "view-timeline-axis"],
   "view-timeline-name": ["view-timeline-name"],
   "view-timeline-axis": ["view-timeline-axis"],
+  "caret-animation": ["caret-animation"],
+  interactivity: ["interactivity"],
+  "interest-delay": ["interest-delay-start", "interest-delay-end"],
+  "interest-delay-start": ["interest-delay-start"],
+  "interest-delay-end": ["interest-delay-end"],
+  "nav-up": ["nav-up"],
+  "nav-right": ["nav-right"],
+  "nav-down": ["nav-down"],
+  "nav-left": ["nav-left"],
+  "window-drag": ["window-drag"],
+  "view-transition-class": ["view-transition-class"],
+  "view-transition-group": ["view-transition-group"],
+  "view-transition-scope": ["view-transition-scope"],
 
   "contain-intrinsic-size": ["contain-intrinsic-width", "contain-intrinsic-height"],
   "contain-intrinsic-width": ["contain-intrinsic-width"],
@@ -298,7 +369,7 @@ for (const key of radiusConflictKeys) keyword(`rounded${key ? `-${key}` : ""}`, 
 keyword("divide-x", "divide-x-width");
 keyword("divide-y", "divide-y-width");
 
-keyword("text-truncate", ["overflow-x", "overflow-y", "text-overflow", ...whiteSpaceAtoms]);
+keyword("text-truncate", [...overflowAtoms, "text-overflow", ...whiteSpaceAtoms]);
 keyword("filter", "filter");
 keyword("backdrop-filter", "backdrop-filter");
 keyword("grayscale", filterComponentAtoms.grayscale);

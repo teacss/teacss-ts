@@ -75,6 +75,8 @@ export const backgrounds: Rule<Theme>[] = [
   // background-color — `bg-color:` only (no bare `bg:` / `background:` shorthand).
   [/^bg-color:([^-].*)$/, bgColor, { autocomplete: "bg-color:$colors" }],
   ...makeStaticRules("bg-position", constants.backgroundPositionValues, { property: "background-position", valueMap: placementMap }),
+  ...makeStaticRules("bg-position-x", constants.backgroundPositionXValues, { property: "background-position-x" }),
+  ...makeStaticRules("bg-position-y", constants.backgroundPositionYValues, { property: "background-position-y" }),
   ...makeStaticRules("bg-origin", constants.backgroundOriginValues, { property: "background-origin", valueMap: boxMap }),
   ...makeStaticRules("bg-repeat", constants.backgroundRepeatValues, { property: "background-repeat", valueMap: repeatMap }),
   ...makeStaticRules("bg-clip", constants.backgroundClipValues, { property: "background-clip", valueMap: boxMap }),
@@ -85,6 +87,8 @@ export const backgrounds: Rule<Theme>[] = [
   // Arbitrary-value / css-var fallbacks.
   // background-position: `bg-position:`. Keywords/combos static; <length-percentage> (`rem`)/`[…]`/`$var`/global via fallback.
   [/^bg-position:(.+)$/, ([, s]) => ({ "background-position": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-position:[]" }],
+  [/^bg-position-x:(.+)$/, ([, s]) => ({ "background-position-x": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-position-x:[]" }],
+  [/^bg-position-y:(.+)$/, ([, s]) => ({ "background-position-y": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-position-y:[]" }],
   [/^bg-image:(.+)$/, ([, s]) => ({ "background-image": h.bracket.cssvar.global(s) }), { autocomplete: "bg-image:[]" }],
   [/^bg-size:(.+)$/, ([, s]) => ({ "background-size": h.bracket.cssvar.global.rem(s) }), { autocomplete: "bg-size:[]" }],
   [/^bg-repeat:(.+)$/, ([, s]) => ({ "background-repeat": h.bracket.cssvar.global(s) })],

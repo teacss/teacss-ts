@@ -74,12 +74,36 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
 });
 
+describe("view-transition-class / group / scope", () => {
+  assertRule("view-transition-class:none", ".view-transition-class\\:none{view-transition-class:none;}");
+  assertRule("view-transition-class:card", ".view-transition-class\\:card{view-transition-class:card;}");
+  assertRule("view-transition-class:[card_featured]", ".view-transition-class\\:\\[card_featured\\]{view-transition-class:card featured;}");
+  assertRule("view-transition-class:$class", ".view-transition-class\\:\\$class{view-transition-class:var(--class);}");
+  assertRule("view-transition-class:inherit", ".view-transition-class\\:inherit{view-transition-class:inherit;}");
+
+  assertRule("view-transition-group:normal", ".view-transition-group\\:normal{view-transition-group:normal;}");
+  assertRule("view-transition-group:contain", ".view-transition-group\\:contain{view-transition-group:contain;}");
+  assertRule("view-transition-group:nearest", ".view-transition-group\\:nearest{view-transition-group:nearest;}");
+  assertRule("view-transition-group:gallery", ".view-transition-group\\:gallery{view-transition-group:gallery;}");
+  assertRule("view-transition-group:$group", ".view-transition-group\\:\\$group{view-transition-group:var(--group);}");
+  assertRule("view-transition-group:inherit", ".view-transition-group\\:inherit{view-transition-group:inherit;}");
+
+  assertRule("view-transition-scope:none", ".view-transition-scope\\:none{view-transition-scope:none;}");
+  assertRule("view-transition-scope:all", ".view-transition-scope\\:all{view-transition-scope:all;}");
+  assertRule("view-transition-scope:$scope", ".view-transition-scope\\:\\$scope{view-transition-scope:var(--scope);}");
+  assertRule("view-transition-scope:inherit", ".view-transition-scope\\:inherit{view-transition-scope:inherit;}");
+  assertRule("view-transition-scope:local", "");
+});
+
 describe("merge behavior", () => {
   assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
   assertMerge(["text-rendering:auto", "text-rendering:legibility"], "text-rendering:legibility");
   assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
   assertMerge(["image-orientation:none", "image-orientation:[90deg]"], "image-orientation:[90deg]");
   assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
+  assertMerge(["view-transition-class:none", "view-transition-class:card"], "view-transition-class:card");
+  assertMerge(["view-transition-group:normal", "view-transition-group:contain"], "view-transition-group:contain");
+  assertMerge(["view-transition-scope:none", "view-transition-scope:all"], "view-transition-scope:all");
 
   assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
   assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");

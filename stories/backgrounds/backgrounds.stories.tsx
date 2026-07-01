@@ -12,6 +12,8 @@ type Story = StoryObj<typeof meta>;
 
 export const BackgroundColor: Story = { name: "background-color", render: propRender("backgrounds", "background-color", BackgroundColorDemo) };
 export const BackgroundPosition: Story = { name: "background-position", render: propRender("backgrounds", "background-position", BackgroundPositionDemo) };
+export const BackgroundPositionX: Story = { name: "background-position-x", render: propRender("backgrounds", "background-position-x") };
+export const BackgroundPositionY: Story = { name: "background-position-y", render: propRender("backgrounds", "background-position-y") };
 export const BackgroundOrigin: Story = { name: "background-origin", render: propRender("backgrounds", "background-origin", BackgroundOriginDemo) };
 export const BackgroundRepeat: Story = { name: "background-repeat", render: propRender("backgrounds", "background-repeat", BackgroundRepeatDemo) };
 export const BackgroundClip: Story = { name: "background-clip", render: propRender("backgrounds", "background-clip", BackgroundClipDemo) };

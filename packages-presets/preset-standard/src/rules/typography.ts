@@ -3,6 +3,12 @@ import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable, wordBreakMap } from "../helpers";
 import type { Theme } from "../types";
 
+function positiveInteger(value: string): string | undefined {
+  const arbitrary = h.bracket.cssvar.global(value);
+  if (arbitrary != null) return arbitrary;
+  return /^[1-9]\d*$/.test(value) ? value : undefined;
+}
+
 export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.
@@ -19,6 +25,8 @@ export const typography: Rule<Theme>[] = [
   [/^letter-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "letter-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "letterSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "letter-spacing:$letter-spacing" }],
   // word-spacing: `word-spacing:`. W3C `normal | <length> | <percentage>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.
   [/^word-spacing:(.+)$/, ([, s], { theme }: RuleContext<Theme>) => ({ "word-spacing": s === "normal" ? "normal" : (resolveThemeVariable(theme, "wordSpacing", s) ?? h.bracket.cssvar.spacing.global.rem(s)) }), { autocomplete: "word-spacing:$word-spacing" }],
+  // line-padding: CSS Text L4 `<length>` for line start/end padding; bare numbers become px.
+  [/^line-padding:(.+)$/, ([, s]) => ({ "line-padding": h.bracket.cssvar.global.px(s) }), { autocomplete: "line-padding:<num>" }],
   // word-break: full W3C keywords + `all`/`keep` abbrevs; dynamic fallback for `[…]`/`$var`/globals.
   ...makeStaticRules("word-break", constants.wordBreakValues, { valueMap: wordBreakMap }),
   [/^word-break:(.+)$/, ([, s]) => ({ "word-break": h.bracket.cssvar.global(s) }), { autocomplete: "word-break:[]" }],
@@ -28,9 +36,12 @@ export const typography: Rule<Theme>[] = [
   // white-space: `white-space:` (full name only). W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("white-space", constants.whiteSpaceValues),
   [/^white-space:(.+)$/, ([, s]) => ({ "white-space": h.bracket.cssvar.global(s) }), { autocomplete: "white-space:[]" }],
-  // white-space-collapse: `white-space-collapse:` — W3C `collapse | preserve | preserve-breaks | preserve-spaces | break-spaces`; `[…]`/`$var`/globals via fallback.
+  // white-space-collapse: `white-space-collapse:` — W3C `collapse | discard | preserve | preserve-breaks | preserve-spaces | break-spaces`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("white-space-collapse", constants.whiteSpaceCollapseValues),
-  [/^white-space-collapse:(.+)$/, ([, s]) => ({ "white-space-collapse": h.bracket.cssvar.global(s) }), { autocomplete: ["white-space-collapse:(collapse|preserve|preserve-breaks|preserve-spaces|break-spaces)"] }],
+  [/^white-space-collapse:(.+)$/, ([, s]) => ({ "white-space-collapse": h.bracket.cssvar.global(s) }), { autocomplete: ["white-space-collapse:(collapse|discard|preserve|preserve-breaks|preserve-spaces|break-spaces)"] }],
+  // white-space-trim: CSS Text L4 longhand; multi-keyword values use `[…]`.
+  ...makeStaticRules("white-space-trim", constants.whiteSpaceTrimValues),
+  [/^white-space-trim:(.+)$/, ([, s]) => ({ "white-space-trim": h.bracket.cssvar.global(s) }), { autocomplete: ["white-space-trim:(none|discard-before|discard-after|discard-inner)", "white-space-trim:[]"] }],
   // vertical-align: `vertical-align:`. W3C keywords + `<length>`/`<percentage>` (bare→rem); `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("vertical-align", constants.verticalAlignValues),
   [/^vertical-align:(.+)$/, ([, s]) => ({ "vertical-align": h.bracket.cssvar.global.rem(s) }), { autocomplete: "vertical-align:[]" }],
@@ -46,14 +57,41 @@ export const typography: Rule<Theme>[] = [
   // direction: W3C `ltr | rtl`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("direction", constants.directionValues),
   [/^direction:(.+)$/, ([, v]) => ({ direction: h.bracket.cssvar.global(v) }), { autocomplete: "direction:[]" }],
+  // unicode-bidi: full CSS Writing Modes property; full prefix avoids bare bidi shortcuts.
+  ...makeStaticRules("unicode-bidi", constants.unicodeBidiValues),
+  [/^unicode-bidi:(.+)$/, ([, s]) => ({ "unicode-bidi": h.bracket.cssvar.global(s) }), { autocomplete: ["unicode-bidi:(normal|embed|isolate|bidi-override|isolate-override|plaintext)"] }],
   // hyphens: `hyphens:` (full name only). W3C `none | manual | auto`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("hyphens", constants.hyphensValues),
   [/^hyphens:(.+)$/, ([, s]) => ({ hyphens: h.bracket.cssvar.global(s) }), { autocomplete: "hyphens:[]" }],
   // hyphenate-character: `hyphenate-character:` — W3C `auto | <string>`. `auto` direct; otherwise `[…]`/`$var`/globals. CSS string values need quotes which `[…]` cannot emit (same limit as `font-feature`), so a custom hyphen glyph must come through a `$var`.
   [/^hyphenate-character:(.+)$/, ([, s]) => ({ "hyphenate-character": s === "auto" ? "auto" : h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-character:auto"] }],
+  // hyphenate limit properties: zone takes a length-percentage; chars/lines use positive integer grammar.
+  [/^hyphenate-limit-zone:(.+)$/, ([, s]) => ({ "hyphenate-limit-zone": h.bracket.cssvar.global.px(s) }), { autocomplete: "hyphenate-limit-zone:<num>" }],
+  [/^hyphenate-limit-chars:(.+)$/, ([, s]) => ({ "hyphenate-limit-chars": s === "auto" ? "auto" : positiveInteger(s) }), { autocomplete: ["hyphenate-limit-chars:auto", "hyphenate-limit-chars:<num>", "hyphenate-limit-chars:[]"] }],
+  [/^hyphenate-limit-lines:(.+)$/, ([, s]) => ({ "hyphenate-limit-lines": s === "no-limit" ? "no-limit" : positiveInteger(s) }), { autocomplete: ["hyphenate-limit-lines:no-limit", "hyphenate-limit-lines:<num>"] }],
+  ...makeStaticRules("hyphenate-limit-last", constants.hyphenateLimitLastValues),
+  [/^hyphenate-limit-last:(.+)$/, ([, s]) => ({ "hyphenate-limit-last": h.bracket.cssvar.global(s) }), { autocomplete: ["hyphenate-limit-last:(none|always|column|page|spread)"] }],
   // tab-size: `tab-size:`. W3C `<number> | <length>` + globals; bare number → unitless integer, length passthrough; `[…]`/`$var`/globals.
   [/^tab-size:(.+)$/, ([, s]) => ({ "tab-size": h.bracket.cssvar.global.number.rem(s) }), { autocomplete: "tab-size:<num>" }],
   // overflow-wrap: `overflow-wrap:` (full name only). W3C `normal | break-word | anywhere`; `break`→`break-word` value abbrev; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("overflow-wrap", constants.overflowWrapValues, { valueMap: { break: "break-word" } }),
   [/^overflow-wrap:(.+)$/, ([, s]) => ({ "overflow-wrap": h.bracket.cssvar.global(s) }), { autocomplete: "overflow-wrap:[]" }],
+  // word-space-transform / wrap-before / wrap-after / wrap-inside: CSS Text L4 controls.
+  ...makeStaticRules("word-space-transform", constants.wordSpaceTransformValues),
+  [/^word-space-transform:(.+)$/, ([, s]) => ({ "word-space-transform": h.bracket.cssvar.global(s) }), { autocomplete: ["word-space-transform:(none|space|ideographic-space|auto-phrase)", "word-space-transform:[]"] }],
+  ...makeStaticRules("wrap-before", constants.wrapBeforeAfterValues),
+  [/^wrap-before:(.+)$/, ([, s]) => ({ "wrap-before": h.bracket.cssvar.global(s) }), { autocomplete: ["wrap-before:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-before:[]"] }],
+  ...makeStaticRules("wrap-after", constants.wrapBeforeAfterValues),
+  [/^wrap-after:(.+)$/, ([, s]) => ({ "wrap-after": h.bracket.cssvar.global(s) }), { autocomplete: ["wrap-after:(auto|avoid|avoid-line|avoid-flex|line|flex)", "wrap-after:[]"] }],
+  ...makeStaticRules("wrap-inside", constants.wrapInsideValues),
+  [/^wrap-inside:(.+)$/, ([, s]) => ({ "wrap-inside": h.bracket.cssvar.global(s) }), { autocomplete: ["wrap-inside:(auto|avoid)", "wrap-inside:[]"] }],
+  // CSS Ruby L1 controls. Alternate/side combinations use bracket values, e.g. `ruby-position:[alternate_under]`.
+  ...makeStaticRules("ruby-position", constants.rubyPositionValues),
+  [/^ruby-position:(.+)$/, ([, s]) => ({ "ruby-position": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-position:(alternate|over|under|inter-character)", "ruby-position:[]"] }],
+  ...makeStaticRules("ruby-merge", constants.rubyMergeValues),
+  [/^ruby-merge:(.+)$/, ([, s]) => ({ "ruby-merge": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-merge:(separate|merge|auto)"] }],
+  ...makeStaticRules("ruby-align", constants.rubyAlignValues),
+  [/^ruby-align:(.+)$/, ([, s]) => ({ "ruby-align": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-align:(start|center|space-between|space-around)"] }],
+  ...makeStaticRules("ruby-overhang", constants.rubyOverhangValues),
+  [/^ruby-overhang:(.+)$/, ([, s]) => ({ "ruby-overhang": h.bracket.cssvar.global(s) }), { autocomplete: ["ruby-overhang:(auto|none)"] }],
 ];

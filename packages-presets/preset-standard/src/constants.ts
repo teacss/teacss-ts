@@ -100,11 +100,23 @@ export const fontVariantEastAsianValues = ["normal", "jis78", "jis83", "jis90", 
 export const fontVariantAlternatesValues = ["normal", "historical-forms", ...globalKeywords] as const;
 export const fontVariantPositionValues = ["normal", "sub", "super", ...globalKeywords] as const;
 export const textAlignValues = ["left", "center", "right", "justify", "start", "end", "match-parent", "justify-all"] as const;
+export const textAlignAllValues = ["start", "end", "left", "right", "center", "justify", "match-parent", ...globalKeywords] as const;
+export const textGroupAlignValues = ["none", "start", "end", "left", "right", "center", ...globalKeywords] as const;
 export const textWrapValues = ["wrap", "nowrap", "balance", "pretty", "stable"] as const;
 export const textWrapModeValues = ["wrap", "nowrap", ...globalKeywords] as const;
 export const textWrapStyleValues = ["auto", "balance", "stable", "pretty", ...globalKeywords] as const;
 export const textJustifyValues = ["auto", "none", "inter-word", "inter-character", ...globalKeywords] as const;
+export const textAutospaceValues = ["normal", "auto", "no-autospace", "ideograph-alpha", "ideograph-numeric", "punctuation", "insert", "replace", ...globalKeywords] as const;
+export const textSpacingTrimValues = ["space-all", "normal", "space-first", "trim-start", "trim-both", "trim-all", "auto", ...globalKeywords] as const;
+export const textSpacingValues = ["none", "auto", "normal", "space-all", "space-first", "trim-start", "trim-both", "trim-all", "no-autospace", "ideograph-alpha", "ideograph-numeric", "punctuation", "insert", "replace", ...globalKeywords] as const;
+export const textUnderlinePositionValues = ["auto", "under", "left", "right", ...globalKeywords] as const;
+export const textDecorationSkipValues = ["none", "auto", ...globalKeywords] as const;
+export const textDecorationSkipBoxValues = ["none", "all", ...globalKeywords] as const;
+export const textDecorationSkipInsetValues = ["none", "auto", ...globalKeywords] as const;
 export const textDecorationSkipInkValues = ["auto", "none", "all", ...globalKeywords] as const;
+export const textDecorationSkipSelfValues = ["auto", "skip-all", "skip-underline", "skip-overline", "skip-line-through", "no-skip", ...globalKeywords] as const;
+export const textDecorationSkipSpacesValues = ["none", "all", "start", "end", ...globalKeywords] as const;
+export const textEmphasisSkipValues = ["spaces", "punctuation", "symbols", "narrow", ...globalKeywords] as const;
 export const textColorValues = ["transparent", "current", "black", "white"] as const;
 export const textOrientationValues = ["mixed", "upright", "sideways", "sideways-right", "use-glyph-orientation"] as const;
 export const textTransformValues = ["none", "uppercase", "lowercase", "capitalize", "normalcase", "full-width", "full-size-kana"] as const;
@@ -130,13 +142,24 @@ export const textCombineUprightValues = ["none", "all", ...globalKeywords] as co
 export const hangingPunctuationValues = ["none", "first", "last", "force-end", "allow-end", ...globalKeywords] as const;
 // W3C `normal | pre | nowrap | pre-wrap | pre-line | break-spaces`. Globals handled by the dynamic fallback.
 export const whiteSpaceValues = ["normal", "nowrap", "pre", "pre-line", "pre-wrap", "break-spaces"] as const;
-export const whiteSpaceCollapseValues = ["collapse", "preserve", "preserve-breaks", "preserve-spaces", "break-spaces", ...globalKeywords] as const;
+export const whiteSpaceCollapseValues = ["collapse", "discard", "preserve", "preserve-breaks", "preserve-spaces", "break-spaces", ...globalKeywords] as const;
+export const whiteSpaceTrimValues = ["none", "discard-before", "discard-after", "discard-inner", ...globalKeywords] as const;
 // W3C `normal | break-all | keep-all | auto-phrase` + legacy `break-word`; `all`/`keep` are abbrevs (see wordBreakMap). Globals handled by the dynamic fallback.
 export const wordBreakValues = ["normal", "break-all", "keep-all", "break-word", "auto-phrase", "all", "keep"] as const;
+export const wordSpaceTransformValues = ["none", "space", "ideographic-space", "auto-phrase", ...globalKeywords] as const;
 export const lineBreakValues = ["auto", "loose", "normal", "strict", "anywhere", ...globalKeywords] as const;
+export const wrapBeforeAfterValues = ["auto", "avoid", "avoid-line", "avoid-flex", "line", "flex", ...globalKeywords] as const;
+export const wrapInsideValues = ["auto", "avoid", ...globalKeywords] as const;
 export const wordSpacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 // W3C `none | manual | auto`. Globals handled by the dynamic fallback.
 export const hyphensValues = ["none", "manual", "auto"] as const;
+export const hyphenateLimitLastValues = ["none", "always", "column", "page", "spread", ...globalKeywords] as const;
+export const hyphenateLimitLinesValues = ["no-limit", ...globalKeywords] as const;
+export const unicodeBidiValues = ["normal", "embed", "isolate", "bidi-override", "isolate-override", "plaintext", ...globalKeywords] as const;
+export const rubyPositionValues = ["alternate", "over", "under", "inter-character", ...globalKeywords] as const;
+export const rubyMergeValues = ["separate", "merge", "auto", ...globalKeywords] as const;
+export const rubyAlignValues = ["start", "center", "space-between", "space-around", ...globalKeywords] as const;
+export const rubyOverhangValues = ["auto", "none", ...globalKeywords] as const;
 // CSS `content` keywords: W3C `normal | none | open-quote | close-quote | no-open-quote | no-close-quote`. `empty`→`""`, strings/images/counters/attr (`[…]`), `$var` and globals go through the dynamic rule.
 export const contentValues = ["normal", "none", "open-quote", "close-quote", "no-open-quote", "no-close-quote"] as const;
 // `quotes`: W3C `none | auto | [<string> <string>]+`. Custom quote-pair strings need quotes which `[…]` cannot emit, so they must come through a `$var`.
@@ -145,6 +168,8 @@ export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds
 export const backgroundPositionValues = [...placementKeywords, ...globalKeywords] as const;
+export const backgroundPositionXValues = ["left", "center", "right", ...globalKeywords] as const;
+export const backgroundPositionYValues = ["top", "center", "bottom", ...globalKeywords] as const;
 // W3C `<blend-mode>` (16 modes). Globals via the dynamic fallback.
 export const backgroundBlendModeValues = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity"] as const;
 // W3C `scroll | fixed | local`. Globals via the dynamic fallback.
@@ -281,6 +306,23 @@ export const textEmphasisPositionValues = ["over", "under", ...globalKeywords] a
 export const animationCompositionValues = ["replace", "add", "accumulate", ...globalKeywords] as const;
 export const timelineAxisValues = ["block", "inline", "x", "y", ...globalKeywords] as const; // scroll-timeline-axis / view-timeline-axis
 export const overflowAnchorValues = ["auto", "none", ...globalKeywords] as const;
+export const blockEllipsisValues = ["no-ellipsis", "auto", ...globalKeywords] as const;
+export const continueValues = ["auto", "discard", "collapse", ...globalKeywords] as const;
+export const overlayValues = ["auto", "none", ...globalKeywords] as const;
+export const anchorScopeValues = ["none", "all", ...globalKeywords] as const;
+export const positionTryOrderValues = ["normal", "most-width", "most-height", "most-block-size", "most-inline-size", ...globalKeywords] as const;
+export const positionVisibilityValues = ["always", "anchors-valid", "anchors-visible", "no-overflow", ...globalKeywords] as const;
+export const minIntrinsicSizingValues = ["legacy", "zero-if-scroll", "zero-if-extrinsic", ...globalKeywords] as const;
+export const interpolateSizeValues = ["numeric-only", "allow-keywords", ...globalKeywords] as const;
+export const scrollMarkerGroupValues = ["none", "before", "after", "links", "tabs", ...globalKeywords] as const;
+export const scrollTargetGroupValues = ["auto", "none", ...globalKeywords] as const;
+export const caretAnimationValues = ["auto", "manual", ...globalKeywords] as const;
+export const interactivityValues = ["auto", "inert", ...globalKeywords] as const;
+export const interestDelayValues = ["normal", ...globalKeywords] as const;
+export const navValues = ["auto", ...globalKeywords] as const;
+export const windowDragValues = ["none", "move", ...globalKeywords] as const;
+export const viewTransitionGroupValues = ["normal", "contain", "nearest", ...globalKeywords] as const;
+export const viewTransitionScopeValues = ["none", "all", ...globalKeywords] as const;
 // `position-area` single keywords (CSS anchor positioning); two-keyword combinations go via `[…]`.
 export const positionAreaValues = [
   "center",
@@ -314,6 +356,7 @@ export const positionAreaValues = [
   "span-inline-start",
   "span-inline-end",
 ] as const;
+export const positionTryFallbackValues = ["none", "flip-block", "flip-inline", "flip-start", "flip-x", "flip-y", ...positionAreaValues, ...globalKeywords] as const;
 export const caretShapeValues = ["auto", "bar", "block", "underscore", ...globalKeywords] as const;
 export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as const;
 

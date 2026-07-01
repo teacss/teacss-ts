@@ -117,6 +117,41 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     auto: "Adds scrollbars only when content overflows.",
     overlay: "Adds overlay-style scrollbars when content overflows, where the browser still supports it.",
   },
+  "block-ellipsis": {
+    "no-ellipsis": "Clamps without drawing a marker at the clipping point.",
+    auto: "Lets the browser choose the ellipsis marker.",
+  },
+  continue: {
+    auto: "Uses the default continuation behavior for the formatting context.",
+    discard: "Drops content after the box has no more room.",
+    collapse: "Collapses remaining content after the box has no more room.",
+  },
+  "min-intrinsic-sizing": {
+    legacy: "Uses legacy minimum intrinsic sizing behavior.",
+    "zero-if-scroll": "Treats the minimum intrinsic contribution as zero when scroll containment applies.",
+    "zero-if-extrinsic": "Treats the minimum intrinsic contribution as zero in extrinsic sizing cases.",
+  },
+  "interpolate-size": {
+    "numeric-only": "Interpolates only numeric size values.",
+    "allow-keywords": "Allows intrinsic size keywords to interpolate when the browser supports it.",
+  },
+  "overscroll-behavior": {
+    auto: "Allows scroll chaining and default boundary behavior.",
+    contain: "Stops scroll chaining while keeping local boundary effects.",
+    none: "Stops scroll chaining and suppresses boundary effects.",
+  },
+  "caret-animation": {
+    auto: "Lets the browser animate the caret normally.",
+    manual: "Disables automatic caret blinking so updates can be controlled manually.",
+  },
+  interactivity: {
+    auto: "Allows normal hit testing, focus, and interaction.",
+    inert: "Makes the element subtree non-interactive.",
+  },
+  "window-drag": {
+    none: "Does not treat the region as draggable window chrome.",
+    move: "Allows the region to move the window in supporting environments.",
+  },
   position: {
     static: "Keeps the element in normal flow; inset offsets do not move it.",
     relative: "Keeps the element's original space but lets inset offsets visually nudge it.",
@@ -194,7 +229,7 @@ function designTokenExplanation({ property, value }: CssLearningDeclaration) {
 }
 
 function exactExplanationFor({ property, value }: CssLearningDeclaration) {
-  return exactValueExplanations[property]?.[value] ?? (property === "overflow-x" || property === "overflow-y" ? exactValueExplanations.overflow?.[value] : undefined);
+  return exactValueExplanations[property]?.[value] ?? (property.startsWith("overflow-") ? exactValueExplanations.overflow?.[value] : undefined) ?? (property.startsWith("overscroll-behavior") ? exactValueExplanations["overscroll-behavior"]?.[value] : undefined);
 }
 
 function compositeExplanationFor({ property, value }: CssLearningDeclaration) {
@@ -320,16 +355,22 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "column-span") return `Controls whether a multi-column element spans columns with ${decl.value}.`;
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
+  if (decl.property === "anchor-scope") return `Limits anchor-name visibility with ${decl.value}.`;
   if (decl.property === "position-anchor") return `Positions against the ${decl.value} anchor target.`;
+  if (decl.property === "position-try-fallbacks") return `Lists anchor-position fallbacks as ${decl.value}.`;
+  if (decl.property === "position-try-order") return `Ranks anchor-position fallbacks using ${decl.value}.`;
+  if (decl.property === "position-visibility") return `Controls anchor-position visibility with ${decl.value}.`;
+  if (decl.property === "overlay") return `Controls top-layer overlay rendering with ${decl.value}.`;
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;
   if (decl.property === "touch-action") return `Allows touch behavior using ${decl.value}.`;
   if (decl.property === "user-drag") return `Controls whether the element can be dragged by the user with ${decl.value}.`;
   if (decl.property === "object-position") return `Positions replaced content at ${decl.value} inside its box.`;
   if (decl.property === "mask-repeat") return `Repeats the mask image using ${decl.value}.`;
   if (alignmentProperties.has(decl.property)) return `Uses ${decl.value} for ${humanizeProperty(decl.property)} alignment.`;
+  if (decl.property === "background-position-x" || decl.property === "background-position-y") return `Positions the ${humanizeProperty(decl.property)} reference at ${decl.value}.`;
   if (positionLikeProperties.has(decl.property)) return `Positions the ${humanizeProperty(decl.property)} reference at ${decl.value}.`;
   if (decl.property === "z-index") return `Controls stacking order with z-index ${decl.value}.`;
-  if (decl.property === "overflow-clip-margin") return `Extends the overflow clip edge by ${decl.value}.`;
+  if (decl.property.startsWith("overflow-clip-margin")) return `Extends the ${humanizeProperty(decl.property)} edge by ${decl.value}.`;
   if (decl.property === "contain") return `Limits layout, paint, style, or size effects with the ${decl.value} containment mode.`;
   if (decl.property.startsWith("contain-intrinsic-")) return `Provides ${decl.value} as the fallback intrinsic ${humanizeProperty(decl.property.replace("contain-intrinsic-", ""))}.`;
   if (decl.property === "content-visibility") return `Controls whether the browser renders off-screen content with ${decl.value}.`;
@@ -345,29 +386,53 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "font-size-adjust") return `Preserves apparent text size using ${decl.value}.`;
   if (decl.property === "white-space") return `Controls how spaces and line breaks collapse or wrap with ${decl.value}.`;
   if (decl.property === "white-space-collapse") return `Controls how whitespace sequences collapse with ${decl.value}.`;
+  if (decl.property === "white-space-trim") return `Controls which white-space edges are trimmed with ${decl.value}.`;
   if (decl.property === "word-break") return `Controls where words may break with ${decl.value}.`;
+  if (decl.property === "word-space-transform") return `Transforms word-separating spaces with ${decl.value}.`;
   if (decl.property === "overflow-wrap") return `Controls emergency word wrapping with ${decl.value}.`;
   if (decl.property === "line-break") return `Controls line breaking strictness with ${decl.value}.`;
+  if (decl.property === "line-padding") return `Adds line start/end padding of ${decl.value}.`;
+  if (decl.property === "wrap-before") return `Controls wrapping opportunities before the element with ${decl.value}.`;
+  if (decl.property === "wrap-after") return `Controls wrapping opportunities after the element with ${decl.value}.`;
+  if (decl.property === "wrap-inside") return `Controls wrapping opportunities inside the element with ${decl.value}.`;
   if (decl.property === "tab-size") return `Renders tab characters with a ${decl.value} column advance.`;
   if (decl.property === "initial-letter") return `Creates an initial-letter effect using ${decl.value}.`;
   if (decl.property === "text-wrap") return `Controls text wrapping quality with ${decl.value}.`;
   if (decl.property === "text-wrap-mode") return `Controls whether text wraps with ${decl.value}.`;
   if (decl.property === "text-wrap-style") return `Chooses the text wrapping style ${decl.value}.`;
+  if (decl.property === "text-align-all") return `Aligns every text line with ${decl.value}.`;
+  if (decl.property === "text-group-align") return `Aligns grouped inline text with ${decl.value}.`;
   if (decl.property === "text-justify") return `Controls justification spacing with ${decl.value}.`;
+  if (decl.property === "text-autospace") return `Controls automatic inter-script spacing with ${decl.value}.`;
+  if (decl.property === "text-spacing-trim") return `Controls text spacing trim behavior with ${decl.value}.`;
+  if (decl.property === "text-spacing") return `Applies the text spacing shorthand ${decl.value}.`;
   if (decl.property === "text-orientation") return `Orients glyphs in vertical writing with ${decl.value}.`;
   if (decl.property === "writing-mode") return `Sets the text flow direction with ${decl.value}.`;
   if (decl.property === "direction") return `Sets inline text direction to ${decl.value}.`;
+  if (decl.property === "unicode-bidi") return `Controls bidirectional text handling with ${decl.value}.`;
   if (decl.property === "text-combine-upright") return `Combines characters upright in vertical writing with ${decl.value}.`;
   if (decl.property === "hanging-punctuation") return `Allows punctuation to hang with the ${decl.value} behavior.`;
+  if (decl.property === "ruby-position") return `Places ruby annotations with ${decl.value}.`;
+  if (decl.property === "ruby-merge") return `Controls ruby annotation merging with ${decl.value}.`;
+  if (decl.property === "ruby-align") return `Aligns ruby annotations with ${decl.value}.`;
+  if (decl.property === "ruby-overhang") return `Controls ruby annotation overhang with ${decl.value}.`;
   if (decl.property === "content") return `Generates pseudo-element content using ${decl.value}.`;
   if (decl.property === "text-transform") return `Transforms text casing with ${decl.value}.`;
   if (decl.property === "text-align-last") return `Aligns the final line of text with ${decl.value}.`;
   if (decl.property === "text-decoration-style") return `Draws text decoration lines with the ${decl.value} style.`;
   if (decl.property === "text-decoration-thickness") return `Sets text decoration line thickness with ${decl.value}.`;
   if (decl.property === "text-underline-offset") return `Offsets underline decoration by ${decl.value}.`;
+  if (decl.property === "text-underline-position") return `Positions underline decoration with ${decl.value}.`;
+  if (decl.property === "text-decoration-inset") return `Insets text decoration lines by ${decl.value}.`;
+  if (decl.property === "text-decoration-skip") return `Applies text decoration skip behavior ${decl.value}.`;
+  if (decl.property === "text-decoration-skip-box") return `Controls text decoration box skipping with ${decl.value}.`;
+  if (decl.property === "text-decoration-skip-inset") return `Controls text decoration inset skipping with ${decl.value}.`;
+  if (decl.property === "text-decoration-skip-self") return `Controls self decoration skipping with ${decl.value}.`;
+  if (decl.property === "text-decoration-skip-spaces") return `Controls whether decoration skips spaces with ${decl.value}.`;
   if (decl.property === "text-overflow") return `Shows clipped inline overflow with ${decl.value}.`;
   if (decl.property === "text-indent") return `Indents the first formatted line by ${decl.value}.`;
   if (decl.property === "text-decoration-skip-ink") return `Controls whether underlines skip glyph ink with ${decl.value}.`;
+  if (decl.property === "text-emphasis-skip") return `Controls which characters skip emphasis marks with ${decl.value}.`;
   if (decl.property === "text-emphasis") return `Applies text emphasis shorthand ${decl.value}.`;
   if (decl.property === "-webkit-text-stroke") return `Draws text stroke with ${decl.value} where supported.`;
   if (decl.property === "font-style") return `Selects the ${decl.value} font style.`;
@@ -436,6 +501,8 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "scroll-timeline-axis") return `Uses the ${decl.value} axis for the scroll timeline.`;
   if (decl.property === "view-timeline-axis") return `Uses the ${decl.value} axis for the view timeline.`;
   if (decl.property === "view-timeline-inset") return `Insets the view timeline range by ${decl.value}.`;
+  if (decl.property === "scroll-marker-group") return `Places scroll marker controls with ${decl.value}.`;
+  if (decl.property === "scroll-target-group") return `Groups scroll targets with ${decl.value}.`;
   if (decl.property === "paint-order") return `Paints SVG fill, stroke, and markers in ${decl.value} order.`;
   if (decl.property === "mask-mode") return `Interprets the mask as ${decl.value}.`;
   if (decl.property === "mask-composite") return `Combines mask layers with the ${decl.value} operator.`;
@@ -458,6 +525,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "empty-cells") return `Controls rendering of empty table cells with ${decl.value}.`;
   if (decl.property === "will-change") return `Hints that ${decl.value} may change soon.`;
   if (decl.property === "view-transition-name") return `Names the element for view transitions as ${decl.value}.`;
+  if (decl.property === "view-transition-class") return `Assigns view-transition classes with ${decl.value}.`;
+  if (decl.property === "view-transition-group") return `Controls view-transition grouping with ${decl.value}.`;
+  if (decl.property === "view-transition-scope") return `Scopes view-transition participation with ${decl.value}.`;
   if (decl.property === "aspect-ratio") return `Reserves a preferred aspect ratio of ${decl.value}.`;
   if (decl.property === "flex") return `Sets the flex grow, shrink, and basis shorthand to ${decl.value}.`;
   if (decl.property === "flex-basis") return `Sets the flex item's starting main size to ${decl.value}.`;
@@ -466,12 +536,22 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "gap" || decl.property === "column-gap" || decl.property === "row-gap") return `Sets ${humanizeProperty(decl.property)} between grid or flex items to ${decl.value}.`;
   if (decl.property === "order") return `Orders the flex or grid item with ${decl.value}.`;
   if (decl.property === "hyphens") return `Controls automatic hyphenation with ${decl.value}.`;
+  if (decl.property === "hyphenate-limit-zone") return `Uses ${decl.value} as the hyphenation zone near line ends.`;
+  if (decl.property === "hyphenate-limit-chars") return `Requires hyphenated words to satisfy the character limit ${decl.value}.`;
+  if (decl.property === "hyphenate-limit-lines") return `Limits consecutive hyphenated lines with ${decl.value}.`;
+  if (decl.property === "hyphenate-limit-last") return `Controls last-line hyphenation with ${decl.value}.`;
   if (decl.property.startsWith("counter-")) return `Controls CSS counters with ${decl.value}.`;
   if (decl.property === "quotes") return `Controls generated quote marks with ${decl.value}.`;
   if (/^(?:margin|margin-inline|margin-block|margin-top|margin-right|margin-bottom|margin-left|margin-inline-start|margin-inline-end|margin-block-start|margin-block-end)$/.test(decl.property) && decl.value === "auto") {
     return `Lets the browser resolve ${humanizeProperty(decl.property)} automatically, often absorbing extra space.`;
   }
-  if (/^(?:inset|top|right|bottom|left|inset-inline-start|inset-inline-end)$/.test(decl.property)) return `Offsets the positioned element's ${humanizeProperty(decl.property)} edge with ${decl.value}.`;
+  if (/^(?:inset|top|right|bottom|left|inset-block|inset-inline|inset-block-start|inset-block-end|inset-inline-start|inset-inline-end)$/.test(decl.property)) return `Offsets the positioned element's ${humanizeProperty(decl.property)} edge with ${decl.value}.`;
+
+  if (decl.property === "min-intrinsic-sizing") return `Controls minimum intrinsic sizing behavior with ${decl.value}.`;
+  if (decl.property === "block-ellipsis") return `Uses ${decl.value} as the block overflow ellipsis marker.`;
+  if (decl.property === "max-lines") return `Keeps at most ${decl.value} block lines before overflow handling.`;
+  if (decl.property.startsWith("interest-delay")) return `Controls interest-trigger delay timing with ${decl.value}.`;
+  if (/^nav-(?:up|right|down|left)$/.test(decl.property)) return `Targets ${decl.value} for ${humanizeProperty(decl.property)} spatial navigation.`;
 
   if (isRadiusProperty(decl.property)) {
     if (decl.value === "0px") return `Removes rounding from ${humanizeProperty(decl.property)}.`;

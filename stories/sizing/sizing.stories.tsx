@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { propRender } from "../_vocab/vocabRender";
 import { BlockSizeDemo, HeightDemo, InlineSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
 
 const meta = {
@@ -23,3 +24,5 @@ export const MinInlineSize: Story = { name: "min-inline-size", render: () => <Mi
 export const MaxInlineSize: Story = { name: "max-inline-size", render: () => <MaxInlineSizeDemo /> };
 export const MinBlockSize: Story = { name: "min-block-size", render: () => <MinBlockSizeDemo /> };
 export const MaxBlockSize: Story = { name: "max-block-size", render: () => <MaxBlockSizeDemo /> };
+export const MinIntrinsicSizing: Story = { name: "min-intrinsic-sizing", render: propRender("sizing", "min-intrinsic-sizing") };
+export const InterpolateSize: Story = { name: "interpolate-size", render: propRender("sizing", "interpolate-size") };

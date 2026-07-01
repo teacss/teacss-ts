@@ -27,4 +27,9 @@ export const rendering: Rule<Theme>[] = [
   [/^image-orientation:(.+)$/, ([, v]) => ({ "image-orientation": h.bracket.cssvar.global(v) }), { autocomplete: ["image-orientation:from-image", "image-orientation:none", "image-orientation:[flip]"] }],
   // view-transition-name: `none | <custom-ident>`. `none`/`$var`/globals direct; custom idents (e.g. `header`) pass through via `?? v`.
   [/^view-transition-name:(.+)$/, ([, v]) => ({ "view-transition-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-name:none", "view-transition-name:[]"] }],
+  [/^view-transition-class:(.+)$/, ([, v]) => ({ "view-transition-class": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-class:none", "view-transition-class:[]"] }],
+  ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
+  [/^view-transition-group:(.+)$/, ([, v]) => ({ "view-transition-group": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["view-transition-group:normal", "view-transition-group:contain", "view-transition-group:[]"] }],
+  ...makeStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
+  [/^view-transition-scope:(.+)$/, ([, v]) => ({ "view-transition-scope": h.bracket.cssvar.global(v) }), { autocomplete: ["view-transition-scope:none", "view-transition-scope:all"] }],
 ];

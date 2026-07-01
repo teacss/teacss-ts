@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 378 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 263 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 406 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 235 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,7 +76,7 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供且建议保留 | 373 | 当前删除收益低于学习价值和迁移成本 |
+| 已提供且建议保留 | 401 | 当前删除收益低于学习价值和迁移成本 |
 | 已提供但建议复核 | 4 | 兼容输出、既有 shorthand 或复合工具间接输出,删除前需确认替代 |
 | 已提供可考虑删除或降级 | 1 | 当前是 `zoom`,如需压缩 `presetStandard` 可优先评估 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
@@ -126,20 +126,20 @@ td:last-child {
 | [`place-items`](https://www.w3.org/TR/css-align-3/#propdef-place-items) | ✓ | WD | `place-items:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 | [`place-self`](https://www.w3.org/TR/css-align-3/#propdef-place-self) | ✓ | WD | `place-self:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 
-### css-anchor-position-1 (5/10)
+### css-anchor-position-1 (9/10)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`align-self`](https://www.w3.org/TR/css-anchor-position-1/#propdef-align-self) | ✓ | WD | `align-self:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`anchor-name`](https://www.w3.org/TR/css-anchor-position-1/#propdef-anchor-name) | ✓ | WD | `anchor-name:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
-| [`anchor-scope`](https://www.w3.org/TR/css-anchor-position-1/#propdef-anchor-scope) | 待提供 | WD | 建议名称: `anchor-scope:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
+| [`anchor-scope`](https://www.w3.org/TR/css-anchor-position-1/#propdef-anchor-scope) | ✓ | WD | `anchor-scope:`; Anchor Positioning 成组补齐,含 `none`/`all`/dashed-ident/任意列表/变量/全局关键字。 |
 | [`justify-self`](https://www.w3.org/TR/css-anchor-position-1/#propdef-justify-self) | ✓ | WD | `justify-self:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`position-anchor`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-anchor) | ✓ | WD | `position-anchor:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`position-area`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-area) | ✓ | WD | `position-area:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`position-try`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try) | × | WD | 不提供: shorthand 固定不新增;由 `position-try-fallbacks:` 和 `position-try-order:` 承接。 |
-| [`position-try-fallbacks`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-fallbacks) | 待提供 | WD | 建议名称: `position-try-fallbacks:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
-| [`position-try-order`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-order) | 待提供 | WD | 建议名称: `position-try-order:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
-| [`position-visibility`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-visibility) | 待提供 | WD | 建议名称: `position-vis:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
+| [`position-try-fallbacks`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-fallbacks) | ✓ | WD | `position-try-fallbacks:`; 支持 try-tactic、position-area 单值、dashed-ident、任意列表、变量和全局关键字。 |
+| [`position-try-order`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-order) | ✓ | WD | `position-try-order:`; 支持 `normal` / `most-*` 枚举、变量和全局关键字。 |
+| [`position-visibility`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-visibility) | ✓ | WD | `position-vis:`; 映射 `position-visibility`,支持枚举、组合任意值、变量和全局关键字。 |
 
 ### css-animations-1 (8/8)
 
@@ -162,7 +162,7 @@ td:last-child {
 | [`animation-duration`](https://www.w3.org/TR/css-animations-2/#propdef-animation-duration) | ✓ | WD | `animation-duration:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`animation-timeline`](https://www.w3.org/TR/css-animations-2/#propdef-animation-timeline) | ✓ | WD | `animation-timeline:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### css-backgrounds-4 (8/18)
+### css-backgrounds-4 (10/18)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -175,8 +175,8 @@ td:last-child {
 | [`background-position`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position) | ✓ | FPWD | `bg-position:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-position-block`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-block) | × | FPWD | 不提供: 逻辑轴背景位置仍偏实验;先用 `bg-position:` 教学和实现。 |
 | [`background-position-inline`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-inline) | × | FPWD | 不提供: 逻辑轴背景位置仍偏实验;先用 `bg-position:` 教学和实现。 |
-| [`background-position-x`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-x) | 待提供 | FPWD | 建议名称: `bg-position-x:`; 建议提供: 物理轴背景位置已有 MDN/生态证据,适合作为 `bg-position-x:`。 |
-| [`background-position-y`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-y) | 待提供 | FPWD | 建议名称: `bg-position-y:`; 建议提供: 物理轴背景位置已有 MDN/生态证据,适合作为 `bg-position-y:`。 |
+| [`background-position-x`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-x) | ✓ | FPWD | `bg-position-x:`; 物理水平轴 longhand,支持有限关键字、任意值、变量和全局关键字。 |
+| [`background-position-y`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-y) | ✓ | FPWD | `bg-position-y:`; 物理垂直轴 longhand,支持有限关键字、任意值、变量和全局关键字。 |
 | [`background-repeat`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-repeat) | ✓ | FPWD | `bg-repeat:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-repeat-block`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-repeat-block) | × | FPWD | 不提供: 逻辑轴背景 repeat 证据不足;`bg-repeat:` 已覆盖可教学的 repeat 语义。 |
 | [`background-repeat-inline`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-repeat-inline) | × | FPWD | 不提供: 逻辑轴背景 repeat 证据不足;`bg-repeat:` 已覆盖可教学的 repeat 语义。 |
@@ -620,17 +620,17 @@ td:last-child {
 | [`list-style-type`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-type) | ✓ | WD | `list-style-type:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`marker-side`](https://www.w3.org/TR/css-lists-3/#propdef-marker-side) | 待提供 | WD | 建议名称: `marker-side:`; 建议提供: marker-side 与列表标记位置相关,可与 list/counter 规则成组。 |
 
-### css-logical-1 (21/25)
+### css-logical-1 (25/25)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`block-size`](https://www.w3.org/TR/css-logical-1/#propdef-block-size) | ✓ | WD | `block-size:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`inline-size`](https://www.w3.org/TR/css-logical-1/#propdef-inline-size) | ✓ | WD | `inline-size:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`inset`](https://www.w3.org/TR/css-logical-1/#propdef-inset) | ✓ | WD | `inset:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
-| [`inset-block`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block) | 待提供 | WD | 建议名称: `inset-block:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
-| [`inset-block-end`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-end) | 待提供 | WD | 建议名称: `inset-block-end:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
-| [`inset-block-start`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-start) | 待提供 | WD | 建议名称: `inset-block-start:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
-| [`inset-inline`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline) | 待提供 | WD | 建议名称: `inset-inline:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
+| [`inset-block`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block) | ✓ | WD | `inset-block:`; 逻辑轴定位,取值解析与 `inset:`/`top:` 一致。 |
+| [`inset-block-end`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-end) | ✓ | WD | `inset-block-end:`; 逻辑块轴结束边,取值解析与定位边一致。 |
+| [`inset-block-start`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-start) | ✓ | WD | `inset-block-start:`; 逻辑块轴起始边,取值解析与定位边一致。 |
+| [`inset-inline`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline) | ✓ | WD | `inset-inline:`; 逻辑行轴定位,取值解析与 `inset:`/`start:` 一致。 |
 | [`inset-inline-end`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline-end) | ✓ | WD | `end:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`inset-inline-start`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline-start) | ✓ | WD | `start:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`margin-block`](https://www.w3.org/TR/css-logical-1/#propdef-margin-block) | ✓ | WD | `my:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
@@ -695,53 +695,53 @@ td:last-child {
 | [`spatial-navigation-contain`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-contain) | 待提供 | WD | 建议名称: `spatial-navigation-contain:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
 | [`spatial-navigation-function`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-function) | 待提供 | WD | 建议名称: `spatial-navigation-function:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
 
-### css-overflow-3 (6/8)
+### css-overflow-3 (8/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`overflow`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow) | ✓ | WD | `overflow:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`overflow-block`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-block) | 待提供 | WD | 建议名称: `overflow-block:`; 建议提供: logical overflow 轴能补全横纵/书写模式教学,与现有 overflow 规则一致。 |
+| [`overflow-block`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-block) | ✓ | WD | `overflow-block:`; 逻辑块轴 overflow,值集与 `overflow:` 一致。 |
 | [`overflow-clip-margin`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-clip-margin) | ✓ | WD | `overflow-clip-margin:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
-| [`overflow-inline`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-inline) | 待提供 | WD | 建议名称: `overflow-inline:`; 建议提供: logical overflow 轴能补全横纵/书写模式教学,与现有 overflow 规则一致。 |
+| [`overflow-inline`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-inline) | ✓ | WD | `overflow-inline:`; 逻辑行轴 overflow,值集与 `overflow:` 一致。 |
 | [`overflow-x`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-x) | ✓ | WD | `overflow-x:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`overflow-y`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-y) | ✓ | WD | `overflow-y:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`scroll-behavior`](https://www.w3.org/TR/css-overflow-3/#propdef-scroll-behavior) | ✓ | WD | `scroll-behavior:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`scrollbar-gutter`](https://www.w3.org/TR/css-overflow-3/#propdef-scrollbar-gutter) | ✓ | WD | `scrollbar-gutter:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 
-### css-overflow-4 (2/15)
+### css-overflow-4 (15/15)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`-webkit-line-clamp`](https://www.w3.org/TR/css-overflow-4/#propdef--webkit-line-clamp) | ✓ | WD | `line-clamp:`; 建议复核: 仅作为 `line-clamp:` 的兼容输出保留;不建议暴露独立入口。 |
-| [`block-ellipsis`](https://www.w3.org/TR/css-overflow-4/#propdef-block-ellipsis) | 待提供 | WD | 建议名称: `block-ellipsis:`; 建议提供: overflow continuation/ellipsis 能补充多行裁剪与延续模型,适合专项 Story。 |
-| [`continue`](https://www.w3.org/TR/css-overflow-4/#propdef-continue) | 待提供 | WD | 建议名称: `continue:`; 建议提供: overflow continuation/ellipsis 能补充多行裁剪与延续模型,适合专项 Story。 |
+| [`block-ellipsis`](https://www.w3.org/TR/css-overflow-4/#propdef-block-ellipsis) | ✓ | WD | `block-ellipsis:`; 支持 `no-ellipsis`/`auto`、quoted 任意值、变量和全局关键字。 |
+| [`continue`](https://www.w3.org/TR/css-overflow-4/#propdef-continue) | ✓ | WD | `continue:`; 支持 `auto`/`discard`/`collapse`、变量和全局关键字。 |
 | [`line-clamp`](https://www.w3.org/TR/css-overflow-4/#propdef-line-clamp) | ✓ | WD | `line-clamp:`; 建议保留: 多行截断是高频 UI 能力,兼容输出由同一规则处理。 |
-| [`max-lines`](https://www.w3.org/TR/css-overflow-4/#propdef-max-lines) | 待提供 | WD | 建议名称: `max-lines:`; 建议提供: overflow continuation/ellipsis 能补充多行裁剪与延续模型,适合专项 Story。 |
-| [`overflow-clip-margin-block`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block) | 待提供 | WD | 建议名称: `overflow-clip-my:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-block-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-end) | 待提供 | WD | 建议名称: `overflow-clip-mbe:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-block-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-start) | 待提供 | WD | 建议名称: `overflow-clip-mbs:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-bottom`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-bottom) | 待提供 | WD | 建议名称: `overflow-clip-mb:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-inline`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline) | 待提供 | WD | 建议名称: `overflow-clip-mx:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-inline-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-end) | 待提供 | WD | 建议名称: `overflow-clip-mie:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-inline-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-start) | 待提供 | WD | 建议名称: `overflow-clip-mis:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-left`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-left) | 待提供 | WD | 建议名称: `overflow-clip-ml:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-right`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-right) | 待提供 | WD | 建议名称: `overflow-clip-mr:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-top`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-top) | 待提供 | WD | 建议名称: `overflow-clip-mt:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
+| [`max-lines`](https://www.w3.org/TR/css-overflow-4/#propdef-max-lines) | ✓ | WD | `max-lines:`; 支持 `none`、正整数、变量和全局关键字。 |
+| [`overflow-clip-margin-block`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block) | ✓ | WD | `overflow-clip-my:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-block-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-end) | ✓ | WD | `overflow-clip-mbe:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-block-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-start) | ✓ | WD | `overflow-clip-mbs:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-bottom`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-bottom) | ✓ | WD | `overflow-clip-mb:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-inline`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline) | ✓ | WD | `overflow-clip-mx:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-inline-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-end) | ✓ | WD | `overflow-clip-mie:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-inline-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-start) | ✓ | WD | `overflow-clip-mis:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-left`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-left) | ✓ | WD | `overflow-clip-ml:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-right`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-right) | ✓ | WD | `overflow-clip-mr:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-top`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-top) | ✓ | WD | `overflow-clip-mt:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
 
-### css-overflow-5 (0/2)
+### css-overflow-5 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`scroll-marker-group`](https://www.w3.org/TR/css-overflow-5/#propdef-scroll-marker-group) | 待提供 | FPWD | 建议名称: `scroll-marker-group:`; 建议提供: CSS carousel/scroll marker 已有 MDN 与 Can I Use 实验数据,适合教学。 |
-| [`scroll-target-group`](https://drafts.csswg.org/css-overflow-5/#propdef-scroll-target-group) | 待提供 | ED | 建议名称: `scroll-target-group:`; 建议提供: 虽为 ED,但已有 MDN/平台实验证据,与 `scroll-marker-group` 成组教学。 |
+| [`scroll-marker-group`](https://www.w3.org/TR/css-overflow-5/#propdef-scroll-marker-group) | ✓ | FPWD | `scroll-marker-group:`; 支持 `none`/`before`/`after`/`links`/`tabs`、组合任意值、变量和全局关键字。 |
+| [`scroll-target-group`](https://drafts.csswg.org/css-overflow-5/#propdef-scroll-target-group) | ✓ | ED | `scroll-target-group:`; 支持 `auto`/`none`、变量和全局关键字。 |
 
-### css-overscroll-1 (3/5)
+### css-overscroll-1 (5/5)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`overscroll-behavior`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior) | ✓ | FPWD | `overscroll-behavior:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`overscroll-behavior-block`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-block) | 待提供 | FPWD | 建议名称: `overscroll-behavior-block:`; 建议提供: 逻辑轴 overscroll longhand,与现有 x/y 轴规则一致。 |
-| [`overscroll-behavior-inline`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-inline) | 待提供 | FPWD | 建议名称: `overscroll-behavior-inline:`; 建议提供: 逻辑轴 overscroll longhand,与现有 x/y 轴规则一致。 |
+| [`overscroll-behavior-block`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-block) | ✓ | FPWD | `overscroll-behavior-block:`; 值集与现有 overscroll 规则一致。 |
+| [`overscroll-behavior-inline`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-inline) | ✓ | FPWD | `overscroll-behavior-inline:`; 值集与现有 overscroll 规则一致。 |
 | [`overscroll-behavior-x`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-x) | ✓ | FPWD | `overscroll-behavior-x:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`overscroll-behavior-y`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-y) | ✓ | FPWD | `overscroll-behavior-y:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 
@@ -771,11 +771,11 @@ td:last-child {
 | [`right`](https://www.w3.org/TR/css-position-3/#propdef-right) | ✓ | WD | `right:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`top`](https://www.w3.org/TR/css-position-3/#propdef-top) | ✓ | WD | `top:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 
-### css-position-4 (0/1)
+### css-position-4 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`overlay`](https://www.w3.org/TR/css-position-4/#propdef-overlay) | 待提供 | WD | 建议名称: `overlay:`; 建议提供: `overlay` 属于 top layer/定位相关控制,可与现代弹层能力一起评审实现。 |
+| [`overlay`](https://www.w3.org/TR/css-position-4/#propdef-overlay) | ✓ | WD | `overlay:`; 支持 `auto`/`none`、变量和全局关键字。 |
 
 ### css-regions-1 (0/3)
 
@@ -803,14 +803,14 @@ td:last-child {
 | [`border-boundary`](https://www.w3.org/TR/css-round-display-1/#propdef-border-boundary) | 待提供 | WD | 建议名称: `border-boundary:`; 建议提供: Round Display 属性面向圆形屏幕专项,低优先级覆盖即可。 |
 | [`shape-inside`](https://www.w3.org/TR/css-round-display-1/#propdef-shape-inside) | 待提供 | WD | 建议名称: `shape-inside:`; 建议提供: Round Display 属性面向圆形屏幕专项,低优先级覆盖即可。 |
 
-### css-ruby-1 (0/4)
+### css-ruby-1 (4/4)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`ruby-align`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-align) | 待提供 | WD | 建议名称: `ruby-align:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
-| [`ruby-merge`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-merge) | 待提供 | WD | 建议名称: `ruby-merge:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
-| [`ruby-overhang`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-overhang) | 待提供 | WD | 建议名称: `ruby-overhang:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
-| [`ruby-position`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-position) | 待提供 | WD | 建议名称: `ruby-position:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
+| [`ruby-align`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-align) | ✓ | WD | `ruby-align:`; 支持枚举、变量和全局关键字。 |
+| [`ruby-merge`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-merge) | ✓ | WD | `ruby-merge:`; 支持枚举、变量和全局关键字。 |
+| [`ruby-overhang`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-overhang) | ✓ | WD | `ruby-overhang:`; 支持枚举、变量和全局关键字。 |
+| [`ruby-position`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-position) | ✓ | WD | `ruby-position:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
 ### css-scroll-anchoring-1 (1/1)
 
@@ -881,7 +881,7 @@ td:last-child {
 | [`min-width`](https://www.w3.org/TR/css-sizing-3/#propdef-min-width) | ✓ | WD | `min-w:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`width`](https://www.w3.org/TR/css-sizing-3/#propdef-width) | ✓ | WD | `w:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 
-### css-sizing-4 (6/8)
+### css-sizing-4 (7/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -892,7 +892,7 @@ td:last-child {
 | [`contain-intrinsic-size`](https://www.w3.org/TR/css-sizing-4/#propdef-contain-intrinsic-size) | ✓ | WD | `contain-intrinsic-size:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`contain-intrinsic-width`](https://www.w3.org/TR/css-sizing-4/#propdef-contain-intrinsic-width) | ✓ | WD | `contain-intrinsic-width:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`frame-sizing`](https://drafts.csswg.org/css-sizing-4/#propdef-frame-sizing) | × | ED | 不提供: 编辑草案属性,实现和教学证据不足。 |
-| [`min-intrinsic-sizing`](https://www.w3.org/TR/css-sizing-4/#propdef-min-intrinsic-sizing) | 待提供 | WD | 建议名称: `min-intrinsic-sizing:`; 建议提供: intrinsic sizing 控制有助于解释自动尺寸,与 sizing 规则成组。 |
+| [`min-intrinsic-sizing`](https://www.w3.org/TR/css-sizing-4/#propdef-min-intrinsic-sizing) | ✓ | WD | `min-intrinsic-sizing:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
 ### css-speech-1 (0/19)
 
@@ -935,46 +935,46 @@ td:last-child {
 | [`chains`](https://www.w3.org/TR/css-template-3/#chains0) | × | NOTE | 不提供: W3C Note 信息性条目,不是推荐轨道 property。 |
 | [`flow`](https://www.w3.org/TR/css-template-3/#flow0) | × | NOTE | 不提供: W3C Note 信息性条目,不是推荐轨道 property。 |
 
-### css-text-4 (19/34)
+### css-text-4 (34/34)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`hanging-punctuation`](https://www.w3.org/TR/css-text-4/#propdef-hanging-punctuation) | ✓ | WD | `hanging-punctuation:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`hyphenate-character`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-character) | ✓ | WD | `hyphenate-character:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`hyphenate-limit-chars`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-chars) | 待提供 | WD | 建议名称: `hyphenate-limit-chars:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`hyphenate-limit-last`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-last) | 待提供 | WD | 建议名称: `hyphenate-limit-last:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`hyphenate-limit-lines`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-lines) | 待提供 | WD | 建议名称: `hyphenate-limit-lines:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`hyphenate-limit-zone`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-zone) | 待提供 | WD | 建议名称: `hyphenate-limit-zone:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`hyphenate-limit-chars`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-chars) | ✓ | WD | `hyphenate-limit-chars:`; 支持 `auto`、正整数、组合任意值、变量和全局关键字。 |
+| [`hyphenate-limit-last`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-last) | ✓ | WD | `hyphenate-limit-last:`; 支持枚举、变量和全局关键字。 |
+| [`hyphenate-limit-lines`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-lines) | ✓ | WD | `hyphenate-limit-lines:`; 支持 `no-limit`、正整数、变量和全局关键字。 |
+| [`hyphenate-limit-zone`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-zone) | ✓ | WD | `hyphenate-limit-zone:`; 支持长度/百分比、变量和全局关键字。 |
 | [`hyphens`](https://www.w3.org/TR/css-text-4/#propdef-hyphens) | ✓ | WD | `hyphens:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`letter-spacing`](https://www.w3.org/TR/css-text-4/#propdef-letter-spacing) | ✓ | WD | `letter-spacing:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`line-break`](https://www.w3.org/TR/css-text-4/#propdef-line-break) | ✓ | WD | `line-break:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`line-padding`](https://www.w3.org/TR/css-text-4/#propdef-line-padding) | 待提供 | WD | 建议名称: `line-padding:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`line-padding`](https://www.w3.org/TR/css-text-4/#propdef-line-padding) | ✓ | WD | `line-padding:`; 支持长度、变量和全局关键字。 |
 | [`overflow-wrap`](https://www.w3.org/TR/css-text-4/#propdef-overflow-wrap) | ✓ | WD | `overflow-wrap:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`tab-size`](https://www.w3.org/TR/css-text-4/#propdef-tab-size) | ✓ | WD | `tab-size:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-align`](https://www.w3.org/TR/css-text-4/#propdef-text-align) | ✓ | WD | `text-align:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-align-all`](https://www.w3.org/TR/css-text-4/#propdef-text-align-all) | 待提供 | WD | 建议名称: `text-align-all:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`text-align-all`](https://www.w3.org/TR/css-text-4/#propdef-text-align-all) | ✓ | WD | `text-align-all:`; 支持枚举、任意值、变量和全局关键字。 |
 | [`text-align-last`](https://www.w3.org/TR/css-text-4/#propdef-text-align-last) | ✓ | WD | `text-align-last:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-autospace`](https://www.w3.org/TR/css-text-4/#propdef-text-autospace) | 待提供 | WD | 建议名称: `text-autospace:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`text-group-align`](https://www.w3.org/TR/css-text-4/#propdef-text-group-align) | 待提供 | WD | 建议名称: `text-group-align:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`text-autospace`](https://www.w3.org/TR/css-text-4/#propdef-text-autospace) | ✓ | WD | `text-autospace:`; 支持枚举、组合任意值、变量和全局关键字。 |
+| [`text-group-align`](https://www.w3.org/TR/css-text-4/#propdef-text-group-align) | ✓ | WD | `text-group-align:`; 支持枚举、任意值、变量和全局关键字。 |
 | [`text-indent`](https://www.w3.org/TR/css-text-4/#propdef-text-indent) | ✓ | WD | `text-indent:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-justify`](https://www.w3.org/TR/css-text-4/#propdef-text-justify) | ✓ | WD | `text-justify:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-spacing`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing) | 待提供 | WD | 建议名称: `text-spacing:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`text-spacing-trim`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing-trim) | 待提供 | WD | 建议名称: `text-spacing-trim:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`text-spacing`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing) | ✓ | WD | `text-spacing:`; 支持枚举、组合任意值、变量和全局关键字。 |
+| [`text-spacing-trim`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing-trim) | ✓ | WD | `text-spacing-trim:`; 支持枚举、任意值、变量和全局关键字。 |
 | [`text-transform`](https://www.w3.org/TR/css-text-4/#propdef-text-transform) | ✓ | WD | `text-transform:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-wrap`](https://www.w3.org/TR/css-text-4/#propdef-text-wrap) | ✓ | WD | `text-wrap:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-wrap-mode`](https://www.w3.org/TR/css-text-4/#propdef-text-wrap-mode) | ✓ | WD | `text-wrap-mode:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-wrap-style`](https://www.w3.org/TR/css-text-4/#propdef-text-wrap-style) | ✓ | WD | `text-wrap-style:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`white-space`](https://www.w3.org/TR/css-text-4/#propdef-white-space) | ✓ | WD | `white-space:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`white-space-collapse`](https://www.w3.org/TR/css-text-4/#propdef-white-space-collapse) | ✓ | WD | `white-space-collapse:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`white-space-trim`](https://www.w3.org/TR/css-text-4/#propdef-white-space-trim) | 待提供 | WD | 建议名称: `white-space-trim:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`white-space-trim`](https://www.w3.org/TR/css-text-4/#propdef-white-space-trim) | ✓ | WD | `white-space-trim:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`word-break`](https://www.w3.org/TR/css-text-4/#propdef-word-break) | ✓ | WD | `word-break:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`word-space-transform`](https://www.w3.org/TR/css-text-4/#propdef-word-space-transform) | 待提供 | WD | 建议名称: `word-space-transform:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`word-space-transform`](https://www.w3.org/TR/css-text-4/#propdef-word-space-transform) | ✓ | WD | `word-space-transform:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`word-spacing`](https://www.w3.org/TR/css-text-4/#propdef-word-spacing) | ✓ | WD | `word-spacing:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`wrap-after`](https://www.w3.org/TR/css-text-4/#propdef-wrap-after) | 待提供 | WD | 建议名称: `wrap-after:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`wrap-before`](https://www.w3.org/TR/css-text-4/#propdef-wrap-before) | 待提供 | WD | 建议名称: `wrap-before:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`wrap-inside`](https://www.w3.org/TR/css-text-4/#propdef-wrap-inside) | 待提供 | WD | 建议名称: `wrap-inside:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`wrap-after`](https://www.w3.org/TR/css-text-4/#propdef-wrap-after) | ✓ | WD | `wrap-after:`; 支持枚举、任意值、变量和全局关键字。 |
+| [`wrap-before`](https://www.w3.org/TR/css-text-4/#propdef-wrap-before) | ✓ | WD | `wrap-before:`; 支持枚举、任意值、变量和全局关键字。 |
+| [`wrap-inside`](https://www.w3.org/TR/css-text-4/#propdef-wrap-inside) | ✓ | WD | `wrap-inside:`; 支持枚举、任意值、变量和全局关键字。 |
 
-### css-text-decor-3 (8/10)
+### css-text-decor-3 (9/10)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -987,21 +987,21 @@ td:last-child {
 | [`text-emphasis-position`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-emphasis-position) | ✓ | CRD | 当前 `emphasis-position:`; 建议改名为 `text-emphasis-position:`; 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-emphasis-style`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-emphasis-style) | ✓ | CRD | 当前 `emphasis-style:`; 建议改名为 `text-emphasis-style:`; 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-shadow`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-shadow) | ✓ | CRD | `text-shadow:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-underline-position`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-underline-position) | 待提供 | CRD | 建议名称: `text-underline-position:`; 建议提供: underline position 是常用文本装饰 longhand,与 underline/decoration 规则成组。 |
+| [`text-underline-position`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-underline-position) | ✓ | CRD | `text-underline-position:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
-### css-text-decor-4 (3/10)
+### css-text-decor-4 (10/10)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`text-decoration-inset`](https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-inset) | 待提供 | ED | 建议名称: `text-decoration-inset:`; 建议提供: 已有 Chrome 平台信号,可与 text-decoration longhand 组一起教学。 |
-| [`text-decoration-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip) | 待提供 | WD | 建议名称: `text-decoration-skip:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
-| [`text-decoration-skip-box`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-box) | 待提供 | WD | 建议名称: `text-decoration-skip-box:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
+| [`text-decoration-inset`](https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-inset) | ✓ | ED | `text-decoration-inset:`; 支持 `auto`、长度、变量和全局关键字。 |
+| [`text-decoration-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip) | ✓ | WD | `text-decoration-skip:`; 支持枚举、变量和全局关键字。 |
+| [`text-decoration-skip-box`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-box) | ✓ | WD | `text-decoration-skip-box:`; 支持枚举、变量和全局关键字。 |
 | [`text-decoration-skip-ink`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-ink) | ✓ | WD | `text-decoration-skip-ink:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-decoration-skip-inset`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-inset) | 待提供 | WD | 建议名称: `text-decoration-skip-inset:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
-| [`text-decoration-skip-self`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-self) | 待提供 | WD | 建议名称: `text-decoration-skip-self:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
-| [`text-decoration-skip-spaces`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-spaces) | 待提供 | WD | 建议名称: `text-decoration-skip-spaces:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
+| [`text-decoration-skip-inset`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-inset) | ✓ | WD | `text-decoration-skip-inset:`; 支持枚举、变量和全局关键字。 |
+| [`text-decoration-skip-self`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-self) | ✓ | WD | `text-decoration-skip-self:`; 支持枚举、组合任意值、变量和全局关键字。 |
+| [`text-decoration-skip-spaces`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-spaces) | ✓ | WD | `text-decoration-skip-spaces:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`text-decoration-thickness`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-thickness) | ✓ | WD | `decoration-thickness:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-emphasis-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-emphasis-skip) | 待提供 | WD | 建议名称: `text-emphasis-skip:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
+| [`text-emphasis-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-emphasis-skip) | ✓ | WD | `text-emphasis-skip:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`text-underline-offset`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-underline-offset) | ✓ | WD | `underline-offset:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
 ### css-transforms-1 (3/3)
@@ -1055,32 +1055,32 @@ td:last-child {
 | [`resize`](https://www.w3.org/TR/css-ui-3/#propdef-resize) | ✓ | REC | `resize:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`text-overflow`](https://www.w3.org/TR/css-ui-3/#propdef-text-overflow) | ✓ | REC | `text-overflow:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 
-### css-ui-4 (5/16)
+### css-ui-4 (15/16)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`accent-color`](https://www.w3.org/TR/css-ui-4/#propdef-accent-color) | ✓ | WD | `accent-color:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`appearance`](https://www.w3.org/TR/css-ui-4/#propdef-appearance) | ✓ | WD | `appearance:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`caret`](https://www.w3.org/TR/css-ui-4/#propdef-caret) | × | WD | 不提供: shorthand 固定不新增;由 `caret-color`、`caret-shape`、`caret-animation` 承接或单独评审。 |
-| [`caret-animation`](https://www.w3.org/TR/css-ui-4/#propdef-caret-animation) | 待提供 | WD | 建议名称: `caret-animation:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
+| [`caret-animation`](https://www.w3.org/TR/css-ui-4/#propdef-caret-animation) | ✓ | WD | `caret-animation:`; 支持 `auto`/`manual`、变量和全局关键字。 |
 | [`caret-shape`](https://www.w3.org/TR/css-ui-4/#propdef-caret-shape) | ✓ | WD | `caret-shape:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
-| [`interactivity`](https://www.w3.org/TR/css-ui-4/#propdef-interactivity) | 待提供 | WD | 建议名称: `interactivity:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`interest-delay`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay) | 待提供 | WD | 建议名称: `interest-delay:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`interest-delay-end`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-end) | 待提供 | WD | 建议名称: `interest-delay-end:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`interest-delay-start`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-start) | 待提供 | WD | 建议名称: `interest-delay-start:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-down`](https://www.w3.org/TR/css-ui-4/#propdef-nav-down) | 待提供 | WD | 建议名称: `nav-down:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-left`](https://www.w3.org/TR/css-ui-4/#propdef-nav-left) | 待提供 | WD | 建议名称: `nav-left:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-right`](https://www.w3.org/TR/css-ui-4/#propdef-nav-right) | 待提供 | WD | 建议名称: `nav-right:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-up`](https://www.w3.org/TR/css-ui-4/#propdef-nav-up) | 待提供 | WD | 建议名称: `nav-up:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
+| [`interactivity`](https://www.w3.org/TR/css-ui-4/#propdef-interactivity) | ✓ | WD | `interactivity:`; 支持 `auto`/`inert`、变量和全局关键字。 |
+| [`interest-delay`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay) | ✓ | WD | `interest-delay:`; 支持 `normal`、时间、组合任意值、变量和全局关键字。 |
+| [`interest-delay-end`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-end) | ✓ | WD | `interest-delay-end:`; 支持 `normal`、时间、变量和全局关键字。 |
+| [`interest-delay-start`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-start) | ✓ | WD | `interest-delay-start:`; 支持 `normal`、时间、变量和全局关键字。 |
+| [`nav-down`](https://www.w3.org/TR/css-ui-4/#propdef-nav-down) | ✓ | WD | `nav-down:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
+| [`nav-left`](https://www.w3.org/TR/css-ui-4/#propdef-nav-left) | ✓ | WD | `nav-left:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
+| [`nav-right`](https://www.w3.org/TR/css-ui-4/#propdef-nav-right) | ✓ | WD | `nav-right:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
+| [`nav-up`](https://www.w3.org/TR/css-ui-4/#propdef-nav-up) | ✓ | WD | `nav-up:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
 | [`pointer-events`](https://www.w3.org/TR/css-ui-4/#propdef-pointer-events) | ✓ | WD | `pointer-events:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`user-select`](https://www.w3.org/TR/css-ui-4/#propdef-user-select) | ✓ | WD | `user-select:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
-| [`window-drag`](https://drafts.csswg.org/css-ui-4/#propdef-window-drag) | 待提供 | ED | 建议名称: `window-drag:`; 建议提供: 桌面 WebView / PWA / app shell 标题栏拖拽有实际场景,可作为 interactivity 专项低优先级补齐。 |
+| [`window-drag`](https://drafts.csswg.org/css-ui-4/#propdef-window-drag) | ✓ | ED | `window-drag:`; 支持 `none`/`move`、变量和全局关键字。 |
 
-### css-values-5 (0/1)
+### css-values-5 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`interpolate-size`](https://www.w3.org/TR/css-values-5/#propdef-interpolate-size) | 待提供 | WD | 建议名称: `interpolate-size:`; 建议提供: `interpolate-size` 已有生态关注,能教学 auto 尺寸动画过渡。 |
+| [`interpolate-size`](https://www.w3.org/TR/css-values-5/#propdef-interpolate-size) | ✓ | WD | `interpolate-size:`; 支持 `numeric-only`/`allow-keywords`、变量和全局关键字。 |
 
 ### css-variables-1 (1/1)
 
@@ -1094,13 +1094,13 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`view-transition-name`](https://www.w3.org/TR/css-view-transitions-1/#propdef-view-transition-name) | ✓ | CRD | `view-transition-name:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### css-view-transitions-2 (0/3)
+### css-view-transitions-2 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`view-transition-class`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-class) | 待提供 | WD | 建议名称: `view-transition-class:`; 建议提供: View Transitions L2 与现有 `view-transition-name:` 成组,适合现代页面过渡教学。 |
-| [`view-transition-group`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-group) | 待提供 | WD | 建议名称: `view-transition-group:`; 建议提供: View Transitions L2 与现有 `view-transition-name:` 成组,适合现代页面过渡教学。 |
-| [`view-transition-scope`](https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-scope) | 待提供 | ED | 建议名称: `view-transition-scope:`; 建议提供: View Transitions L2 已有生态/Can I Use 信号,与现有 view-transition 规则成组。 |
+| [`view-transition-class`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-class) | ✓ | WD | `view-transition-class:`; 支持 `none`、自定义 ident、任意列表、变量和全局关键字。 |
+| [`view-transition-group`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-group) | ✓ | WD | `view-transition-group:`; 支持枚举、自定义 ident、变量和全局关键字。 |
+| [`view-transition-scope`](https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-scope) | ✓ | ED | `view-transition-scope:`; 支持 `none`/`all`、变量和全局关键字。 |
 
 ### css-viewport (1/1)
 
@@ -1114,7 +1114,7 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`will-change`](https://www.w3.org/TR/css-will-change-1/#propdef-will-change) | ✓ | CRD | `will-change:`; 建议保留: 已提供且属于 CRD 覆盖项,当前没有删除收益高于迁移成本的证据。 |
 
-### css-writing-modes-3 (4/6)
+### css-writing-modes-3 (5/6)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -1122,7 +1122,7 @@ td:last-child {
 | [`glyph-orientation-vertical`](https://www.w3.org/TR/css-writing-modes-3/#propdef-glyph-orientation-vertical) | × | REC | 不提供: SVG/CSS 历史遗留;使用 `writing-mode:` 或 `text-orientation:`。 |
 | [`text-combine-upright`](https://www.w3.org/TR/css-writing-modes-3/#propdef-text-combine-upright) | ✓ | REC | `text-combine-upright:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-orientation`](https://www.w3.org/TR/css-writing-modes-3/#propdef-text-orientation) | ✓ | REC | `text-orientation:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`unicode-bidi`](https://www.w3.org/TR/css-writing-modes-3/#propdef-unicode-bidi) | 待提供 | REC | 建议名称: `unicode-bidi:`; 建议提供: `unicode-bidi` 是双向文本基础属性,与 writing-mode/direction 成组。 |
+| [`unicode-bidi`](https://www.w3.org/TR/css-writing-modes-3/#propdef-unicode-bidi) | ✓ | REC | `unicode-bidi:`; 支持枚举、变量和全局关键字。 |
 | [`writing-mode`](https://www.w3.org/TR/css-writing-modes-3/#propdef-writing-mode) | ✓ | REC | `writing-mode:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
 ### css2 (1/5)

@@ -239,6 +239,46 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret:red-500", "");
 });
 
+describe("v00.52 UI interaction properties", () => {
+  assertRule("caret-animation:auto", ".caret-animation\\:auto{caret-animation:auto;}");
+  assertRule("caret-animation:manual", ".caret-animation\\:manual{caret-animation:manual;}");
+  assertRule("caret-animation:$mode", ".caret-animation\\:\\$mode{caret-animation:var(--mode);}");
+  assertRule("caret-animation:inherit", ".caret-animation\\:inherit{caret-animation:inherit;}");
+  assertRule("caret-animation:none", "");
+
+  assertRule("interactivity:auto", ".interactivity\\:auto{interactivity:auto;}");
+  assertRule("interactivity:inert", ".interactivity\\:inert{interactivity:inert;}");
+  assertRule("interactivity:$state", ".interactivity\\:\\$state{interactivity:var(--state);}");
+  assertRule("interactivity:inherit", ".interactivity\\:inherit{interactivity:inherit;}");
+  assertRule("interactivity:none", "");
+
+  assertRule("interest-delay:200", ".interest-delay\\:200{interest-delay:200ms;}");
+  assertRule("interest-delay:normal", ".interest-delay\\:normal{interest-delay:normal;}");
+  assertRule("interest-delay:[120ms_400ms]", ".interest-delay\\:\\[120ms_400ms\\]{interest-delay:120ms 400ms;}");
+  assertRule("interest-delay:$delay", ".interest-delay\\:\\$delay{interest-delay:var(--delay);}");
+  assertRule("interest-delay:inherit", ".interest-delay\\:inherit{interest-delay:inherit;}");
+  assertRule("interest-delay:fast", "");
+
+  assertRule("interest-delay-start:150", ".interest-delay-start\\:150{interest-delay-start:150ms;}");
+  assertRule("interest-delay-start:normal", ".interest-delay-start\\:normal{interest-delay-start:normal;}");
+  assertRule("interest-delay-start:$delay", ".interest-delay-start\\:\\$delay{interest-delay-start:var(--delay);}");
+  assertRule("interest-delay-end:[0.4s]", ".interest-delay-end\\:\\[0\\.4s\\]{interest-delay-end:0.4s;}");
+  assertRule("interest-delay-end:normal", ".interest-delay-end\\:normal{interest-delay-end:normal;}");
+  assertRule("interest-delay-end:inherit", ".interest-delay-end\\:inherit{interest-delay-end:inherit;}");
+
+  assertRule("nav-up:auto", ".nav-up\\:auto{nav-up:auto;}");
+  assertRule("nav-right:[#next_current]", ".nav-right\\:\\[\\#next_current\\]{nav-right:#next current;}");
+  assertRule("nav-down:$target", ".nav-down\\:\\$target{nav-down:var(--target);}");
+  assertRule("nav-left:inherit", ".nav-left\\:inherit{nav-left:inherit;}");
+  assertRule("nav-up:next", "");
+
+  assertRule("window-drag:none", ".window-drag\\:none{window-drag:none;}");
+  assertRule("window-drag:move", ".window-drag\\:move{window-drag:move;}");
+  assertRule("window-drag:$drag", ".window-drag\\:\\$drag{window-drag:var(--drag);}");
+  assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
+  assertRule("window-drag:auto", "");
+});
+
 describe("merge behavior", () => {
   assertMerge(["appearance:none", "appearance:auto"], "appearance:auto");
   assertMerge(["accent-color:blue-800", "accent-color:auto"], "accent-color:auto");
@@ -253,6 +293,13 @@ describe("merge behavior", () => {
   assertMerge(["user-drag:none", "user-drag:element"], "user-drag:element");
   assertMerge(["caret-shape:bar", "caret-shape:block"], "caret-shape:block");
   assertMerge(["print-color-adjust:exact", "print-color-adjust:economy"], "print-color-adjust:economy");
+  assertMerge(["caret-animation:auto", "caret-animation:manual"], "caret-animation:manual");
+  assertMerge(["interactivity:auto", "interactivity:inert"], "interactivity:inert");
+  assertMerge(["interest-delay:100", "interest-delay:200"], "interest-delay:200");
+  assertMerge(["interest-delay-start:100", "interest-delay-start:200"], "interest-delay-start:200");
+  assertMerge(["interest-delay-end:100", "interest-delay-end:200"], "interest-delay-end:200");
+  assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
+  assertMerge(["window-drag:none", "window-drag:move"], "window-drag:move");
 
   assertMerge(["cursor:pointer!", "cursor:wait"], "cursor:pointer!");
   assertMerge(["cursor:pointer@hover", "cursor:wait"], "cursor:pointer@hover cursor:wait");
