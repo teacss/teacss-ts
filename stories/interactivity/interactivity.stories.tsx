@@ -1,6 +1,23 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { AccentColorDemo, AppearanceDemo, CaretColorDemo, CaretShapeDemo, ColorSchemeDemo, CursorDemo, FieldSizingDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserDragDemo, UserSelectDemo } from "./InteractivityDemo";
+import {
+  AccentColorDemo,
+  AppearanceDemo,
+  CaretColorDemo,
+  CaretShapeDemo,
+  ColorSchemeDemo,
+  CursorDemo,
+  FieldSizingDemo,
+  PointerEventsDemo,
+  PrintColorAdjustDemo,
+  ResizeDemo,
+  SpatialNavigationActionDemo,
+  SpatialNavigationContainDemo,
+  SpatialNavigationFunctionDemo,
+  TouchActionDemo,
+  UserDragDemo,
+  UserSelectDemo,
+} from "./InteractivityDemo";
 
 const meta = {
   title: "standard/interactivity",
@@ -28,6 +45,9 @@ export const NavUp: Story = { name: "nav-up", render: propRender("interactivity"
 export const NavRight: Story = { name: "nav-right", render: propRender("interactivity", "nav-right") };
 export const NavDown: Story = { name: "nav-down", render: propRender("interactivity", "nav-down") };
 export const NavLeft: Story = { name: "nav-left", render: propRender("interactivity", "nav-left") };
+export const SpatialNavigationContain: Story = { name: "spatial-navigation-contain", render: propRender("interactivity", "spatial-navigation-contain", SpatialNavigationContainDemo) };
+export const SpatialNavigationAction: Story = { name: "spatial-navigation-action", render: propRender("interactivity", "spatial-navigation-action", SpatialNavigationActionDemo) };
+export const SpatialNavigationFunction: Story = { name: "spatial-navigation-function", render: propRender("interactivity", "spatial-navigation-function", SpatialNavigationFunctionDemo) };
 export const WindowDrag: Story = { name: "window-drag", render: propRender("interactivity", "window-drag") };
 export const PrintColorAdjust: Story = { name: "print-color-adjust", render: propRender("interactivity", "print-color-adjust", PrintColorAdjustDemo) };
 export const AccentColor: Story = { name: "accent-color", render: propRender("interactivity", "accent-color", AccentColorDemo) };

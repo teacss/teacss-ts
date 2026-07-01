@@ -66806,6 +66806,100 @@
         "css": "nav-left:#next current;"
       }
     ],
+    "spatial-navigation-contain": [
+      {
+        "class": "spatial-navigation-contain:auto",
+        "css": "spatial-navigation-contain:auto;"
+      },
+      {
+        "class": "spatial-navigation-contain:contain",
+        "css": "spatial-navigation-contain:contain;"
+      },
+      {
+        "class": "spatial-navigation-contain:inherit",
+        "css": "spatial-navigation-contain:inherit;"
+      },
+      {
+        "class": "spatial-navigation-contain:initial",
+        "css": "spatial-navigation-contain:initial;"
+      },
+      {
+        "class": "spatial-navigation-contain:revert",
+        "css": "spatial-navigation-contain:revert;"
+      },
+      {
+        "class": "spatial-navigation-contain:revert-layer",
+        "css": "spatial-navigation-contain:revert-layer;"
+      },
+      {
+        "class": "spatial-navigation-contain:unset",
+        "css": "spatial-navigation-contain:unset;"
+      }
+    ],
+    "spatial-navigation-action": [
+      {
+        "class": "spatial-navigation-action:auto",
+        "css": "spatial-navigation-action:auto;"
+      },
+      {
+        "class": "spatial-navigation-action:focus",
+        "css": "spatial-navigation-action:focus;"
+      },
+      {
+        "class": "spatial-navigation-action:scroll",
+        "css": "spatial-navigation-action:scroll;"
+      },
+      {
+        "class": "spatial-navigation-action:inherit",
+        "css": "spatial-navigation-action:inherit;"
+      },
+      {
+        "class": "spatial-navigation-action:initial",
+        "css": "spatial-navigation-action:initial;"
+      },
+      {
+        "class": "spatial-navigation-action:revert",
+        "css": "spatial-navigation-action:revert;"
+      },
+      {
+        "class": "spatial-navigation-action:revert-layer",
+        "css": "spatial-navigation-action:revert-layer;"
+      },
+      {
+        "class": "spatial-navigation-action:unset",
+        "css": "spatial-navigation-action:unset;"
+      }
+    ],
+    "spatial-navigation-function": [
+      {
+        "class": "spatial-navigation-function:normal",
+        "css": "spatial-navigation-function:normal;"
+      },
+      {
+        "class": "spatial-navigation-function:grid",
+        "css": "spatial-navigation-function:grid;"
+      },
+      {
+        "class": "spatial-navigation-function:inherit",
+        "css": "spatial-navigation-function:inherit;"
+      },
+      {
+        "class": "spatial-navigation-function:initial",
+        "css": "spatial-navigation-function:initial;"
+      },
+      {
+        "class": "spatial-navigation-function:revert",
+        "css": "spatial-navigation-function:revert;"
+      },
+      {
+        "class": "spatial-navigation-function:revert-layer",
+        "css": "spatial-navigation-function:revert-layer;"
+      },
+      {
+        "class": "spatial-navigation-function:unset",
+        "css": "spatial-navigation-function:unset;"
+      }
+    ],
     "window-drag": [
       {
         "class": "window-drag:none",

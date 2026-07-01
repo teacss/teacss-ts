@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 509 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 132 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 512 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 129 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 509 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 132 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 512 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 129 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -684,13 +684,13 @@ td:last-child {
 | [`column-wrap`](https://drafts.csswg.org/css-multicol-2/#propdef-column-wrap) | × | ED | 不提供: 编辑草案中的新多列控制,实现证据不足。 |
 | [`columns`](https://www.w3.org/TR/css-multicol-2/#propdef-columns) | ✓ | FPWD | `columns:`; 建议复核: W3C shorthand 已提供;在 `column-count:` / `column-width:` 补齐前建议保留,补齐后可再决定是否弃用 shorthand。 |
 
-### css-nav-1 (0/3)
+### css-nav-1 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`spatial-navigation-action`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-action) | 待提供 | WD | 建议名称: `spatial-navigation-action:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
-| [`spatial-navigation-contain`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-contain) | 待提供 | WD | 建议名称: `spatial-navigation-contain:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
-| [`spatial-navigation-function`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-function) | 待提供 | WD | 建议名称: `spatial-navigation-function:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
+| [`spatial-navigation-action`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-action) | ✓ | WD | `spatial-navigation-action:`; 支持 `auto`/`focus`/`scroll`、变量和全局关键字。 |
+| [`spatial-navigation-contain`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-contain) | ✓ | WD | `spatial-navigation-contain:`; 支持 `auto`/`contain`、变量和全局关键字。 |
+| [`spatial-navigation-function`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-function) | ✓ | WD | `spatial-navigation-function:`; 支持 `normal`/`grid`、变量和全局关键字。 |
 
 ### css-overflow-3 (8/8)
 

@@ -2824,6 +2824,15 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `nav-right:[#next_current]` | `nav-right: #next current` | 目标选择器/关键字组合用任意值;裸 `next` 不输出 |
 | `nav-down:$target` / `nav-left:inherit` | `nav-down: var(--target)` / `nav-left: inherit` | css-var / 全局兜底 |
 
+### `spatial-navigation-contain:` / `spatial-navigation-action:` / `spatial-navigation-function:` → CSS Spatial Navigation
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `spatial-navigation-contain:auto` / `contain` | `spatial-navigation-contain: <值>` | 控制是否建立 spatial navigation container |
+| `spatial-navigation-action:auto` / `focus` / `scroll` | `spatial-navigation-action: <值>` | 控制方向键请求在滚动容器中移动焦点还是滚动 |
+| `spatial-navigation-function:normal` / `grid` | `spatial-navigation-function: <值>` | 选择普通距离算法或网格导向算法 |
+| `$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
+
 ### `window-drag:` → `window-drag`
 
 | 名称 | 结果 | 说明 |

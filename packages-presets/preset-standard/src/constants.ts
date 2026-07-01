@@ -350,6 +350,9 @@ export const interactivityValues = ["auto", "inert", ...globalKeywords] as const
 export const interestDelayValues = ["normal", ...globalKeywords] as const;
 export const navValues = ["auto", ...globalKeywords] as const;
 export const windowDragValues = ["none", "move", ...globalKeywords] as const;
+export const spatialNavigationContainValues = ["auto", "contain", ...globalKeywords] as const;
+export const spatialNavigationActionValues = ["auto", "focus", "scroll", ...globalKeywords] as const;
+export const spatialNavigationFunctionValues = ["normal", "grid", ...globalKeywords] as const;
 export const viewTransitionGroupValues = ["normal", "contain", "nearest", ...globalKeywords] as const;
 export const viewTransitionScopeValues = ["none", "all", ...globalKeywords] as const;
 // `position-area` single keywords (CSS anchor positioning); two-keyword combinations go via `[…]`.

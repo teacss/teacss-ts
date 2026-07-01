@@ -212,6 +212,19 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     auto: "Allows normal hit testing, focus, and interaction.",
     inert: "Makes the element subtree non-interactive.",
   },
+  "spatial-navigation-contain": {
+    auto: "Uses the browser's default spatial navigation container behavior.",
+    contain: "Creates a spatial navigation container at this element.",
+  },
+  "spatial-navigation-action": {
+    auto: "Lets the browser choose between moving focus and scrolling.",
+    focus: "Moves focus to the nearest candidate instead of directional scrolling.",
+    scroll: "Scrolls the focused scroll container instead of moving focus to descendants.",
+  },
+  "spatial-navigation-function": {
+    normal: "Uses the default distance-based spatial navigation algorithm.",
+    grid: "Uses a grid-oriented algorithm that favors aligned candidates.",
+  },
   "window-drag": {
     none: "Does not treat the region as draggable window chrome.",
     move: "Allows the region to move the window in supporting environments.",

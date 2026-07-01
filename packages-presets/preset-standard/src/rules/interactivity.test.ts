@@ -277,6 +277,25 @@ describe("v00.52 UI interaction properties", () => {
   assertRule("window-drag:$drag", ".window-drag\\:\\$drag{window-drag:var(--drag);}");
   assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
   assertRule("window-drag:auto", "");
+
+  assertRule("spatial-navigation-contain:auto", ".spatial-navigation-contain\\:auto{spatial-navigation-contain:auto;}");
+  assertRule("spatial-navigation-contain:contain", ".spatial-navigation-contain\\:contain{spatial-navigation-contain:contain;}");
+  assertRule("spatial-navigation-contain:$mode", ".spatial-navigation-contain\\:\\$mode{spatial-navigation-contain:var(--mode);}");
+  assertRule("spatial-navigation-contain:inherit", ".spatial-navigation-contain\\:inherit{spatial-navigation-contain:inherit;}");
+  assertRule("spatial-navigation-contain:none", "");
+
+  assertRule("spatial-navigation-action:auto", ".spatial-navigation-action\\:auto{spatial-navigation-action:auto;}");
+  assertRule("spatial-navigation-action:focus", ".spatial-navigation-action\\:focus{spatial-navigation-action:focus;}");
+  assertRule("spatial-navigation-action:scroll", ".spatial-navigation-action\\:scroll{spatial-navigation-action:scroll;}");
+  assertRule("spatial-navigation-action:$action", ".spatial-navigation-action\\:\\$action{spatial-navigation-action:var(--action);}");
+  assertRule("spatial-navigation-action:inherit", ".spatial-navigation-action\\:inherit{spatial-navigation-action:inherit;}");
+  assertRule("spatial-navigation-action:contain", "");
+
+  assertRule("spatial-navigation-function:normal", ".spatial-navigation-function\\:normal{spatial-navigation-function:normal;}");
+  assertRule("spatial-navigation-function:grid", ".spatial-navigation-function\\:grid{spatial-navigation-function:grid;}");
+  assertRule("spatial-navigation-function:$algorithm", ".spatial-navigation-function\\:\\$algorithm{spatial-navigation-function:var(--algorithm);}");
+  assertRule("spatial-navigation-function:inherit", ".spatial-navigation-function\\:inherit{spatial-navigation-function:inherit;}");
+  assertRule("spatial-navigation-function:focus", "");
 });
 
 describe("merge behavior", () => {
@@ -300,6 +319,9 @@ describe("merge behavior", () => {
   assertMerge(["interest-delay-end:100", "interest-delay-end:200"], "interest-delay-end:200");
   assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
   assertMerge(["window-drag:none", "window-drag:move"], "window-drag:move");
+  assertMerge(["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"], "spatial-navigation-contain:contain");
+  assertMerge(["spatial-navigation-action:auto", "spatial-navigation-action:focus"], "spatial-navigation-action:focus");
+  assertMerge(["spatial-navigation-function:normal", "spatial-navigation-function:grid"], "spatial-navigation-function:grid");
 
   assertMerge(["cursor:pointer!", "cursor:wait"], "cursor:pointer!");
   assertMerge(["cursor:pointer@hover", "cursor:wait"], "cursor:pointer@hover cursor:wait");

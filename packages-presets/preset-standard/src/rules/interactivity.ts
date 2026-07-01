@@ -26,6 +26,9 @@ export const interactivity: Rule<Theme>[] = [
   ...makeStaticRules("nav-down", constants.navValues),
   ...makeStaticRules("nav-left", constants.navValues),
   ...makeStaticRules("window-drag", constants.windowDragValues),
+  ...makeStaticRules("spatial-navigation-contain", constants.spatialNavigationContainValues),
+  ...makeStaticRules("spatial-navigation-action", constants.spatialNavigationActionValues),
+  ...makeStaticRules("spatial-navigation-function", constants.spatialNavigationFunctionValues),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   // (exact rulesStaticMap match); these only run when no enum matched. A null
@@ -47,6 +50,9 @@ export const interactivity: Rule<Theme>[] = [
   [/^interest-delay-end:(.+)$/, ([, v]) => ({ "interest-delay-end": resolveInterestDelay(v) }), { autocomplete: ["interest-delay-end:<ms>", "interest-delay-end:normal"] }],
   [/^nav-(up|right|down|left):(.+)$/, ([, side, v]) => ({ [`nav-${side}`]: h.bracket.cssvar.global(v) }), { autocomplete: "nav-(up|right|down|left):[]" }],
   [/^window-drag:(.+)$/, ([, v]) => ({ "window-drag": h.bracket.cssvar.global(v) }), { autocomplete: "window-drag:[]" }],
+  [/^spatial-navigation-contain:(.+)$/, ([, v]) => ({ "spatial-navigation-contain": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
+  [/^spatial-navigation-action:(.+)$/, ([, v]) => ({ "spatial-navigation-action": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],
+  [/^spatial-navigation-function:(.+)$/, ([, v]) => ({ "spatial-navigation-function": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-function:normal", "spatial-navigation-function:grid"] }],
 
   // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
   // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,
