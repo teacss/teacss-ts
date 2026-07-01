@@ -9,6 +9,13 @@ function positiveInteger(value: string): string | undefined {
   return /^[1-9]\d*$/.test(value) ? value : undefined;
 }
 
+function nonNegativeLength(value: string): string | undefined {
+  const arbitrary = h.bracket.cssvar.global(value);
+  if (arbitrary != null) return arbitrary;
+  if (value.startsWith("-") || value.includes("%")) return;
+  return h.rem(value);
+}
+
 export const typography: Rule<Theme>[] = [
   // ── line-height ─────────────────────────────────────────────────────────
   // `line-height:`. W3C: `normal | <number> | <length-percentage>` + globals.
@@ -26,6 +33,18 @@ export const typography: Rule<Theme>[] = [
   [/^line-snap:(.+)$/, ([, s]) => ({ "line-snap": h.bracket.cssvar.global(s) }), { autocomplete: ["line-snap:none", "line-snap:baseline", "line-snap:contain", "line-snap:[]"] }],
   ...makeStaticRules("box-snap", constants.boxSnapValues),
   [/^box-snap:(.+)$/, ([, s]) => ({ "box-snap": h.bracket.cssvar.global(s) }), { autocomplete: ["box-snap:none", "box-snap:block-start", "box-snap:first-baseline", "box-snap:[]"] }],
+  // CSS Rhythm L1 block/line step controls. Length values are non-negative; shorthand combinations use bracket syntax.
+  ...makeStaticRules("block-step-size", constants.blockStepSizeValues),
+  [/^block-step-size:(.+)$/, ([, s]) => ({ "block-step-size": nonNegativeLength(s) }), { autocomplete: ["block-step-size:none", "block-step-size:6", "block-step-size:[]"] }],
+  ...makeStaticRules("block-step-insert", constants.blockStepInsertValues),
+  [/^block-step-insert:(.+)$/, ([, s]) => ({ "block-step-insert": h.bracket.cssvar.global(s) }), { autocomplete: ["block-step-insert:margin-box", "block-step-insert:padding-box", "block-step-insert:content-box"] }],
+  ...makeStaticRules("block-step-align", constants.blockStepAlignValues),
+  [/^block-step-align:(.+)$/, ([, s]) => ({ "block-step-align": h.bracket.cssvar.global(s) }), { autocomplete: ["block-step-align:auto", "block-step-align:center", "block-step-align:start", "block-step-align:end"] }],
+  ...makeStaticRules("block-step-round", constants.blockStepRoundValues),
+  [/^block-step-round:(.+)$/, ([, s]) => ({ "block-step-round": h.bracket.cssvar.global(s) }), { autocomplete: ["block-step-round:up", "block-step-round:down", "block-step-round:nearest"] }],
+  ...makeStaticRules("block-step", constants.blockStepValues),
+  [/^block-step:(.+)$/, ([, s]) => ({ "block-step": nonNegativeLength(s) }), { autocomplete: ["block-step:none", "block-step:6", "block-step:[24px_padding-box_start_nearest]"] }],
+  [/^line-height-step:(.+)$/, ([, s]) => ({ "line-height-step": nonNegativeLength(s) }), { autocomplete: ["line-height-step:0", "line-height-step:6", "line-height-step:[]"] }],
 
   // ── spacing / wrapping / misc ─────────────────────────────────────────────
   // letter-spacing: `letter-spacing:`. W3C `normal | <length>` + globals; theme key → var; bare number → spacing-scale length; `[…]`/`$var` passthrough.

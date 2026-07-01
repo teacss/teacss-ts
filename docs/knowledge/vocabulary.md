@@ -1016,6 +1016,18 @@
 | `box-snap:first-baseline` / `last-baseline` | `box-snap: <值>` | 用首行或末行 dominant baseline 贴合 grid |
 | `box-snap:[…]` / `$x` / 全局 | `box-snap: <值>` | 任意值/css-var/全局兜底 |
 
+### `block-step*:` / `line-height-step:` → CSS Rhythm L1
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `block-step-size:none` / `6` / `24px` | `block-step-size: <值>` | 设置 block outer size 对齐的 rhythm step;长度必须非负 |
+| `block-step-insert:margin-box` / `padding-box` / `content-box` | `block-step-insert: <值>` | 选择调整空间插在 margin、padding 或 content box |
+| `block-step-align:auto` / `center` / `start` / `end` | `block-step-align: <值>` | 选择调整空间在 block 两侧的分配方式 |
+| `block-step-round:up` / `down` / `nearest` | `block-step-round: <值>` | 选择增大、缩小或就近对齐到 step |
+| `block-step:none` / `6` / `[24px_padding-box_start_nearest]` | `block-step: <值>` | CSS shorthand;组合值用 bracket 写完整语法 |
+| `line-height-step:0` / `6` / `24px` | `line-height-step: <值>` | 将 line box 高度对齐到非负 step;`0` 关闭 step |
+| `$x` / `[…]` / 全局关键字 | `<property>: …` | css-var / 任意值 / 全局兜底 |
+
 ### `initial-letter:` → `initial-letter`
 
 | 名称 | 结果 | 说明 |

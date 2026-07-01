@@ -145,6 +145,11 @@ export const lineClampValues = ["none", "1", "2", "3", "4", "5", "6", "7", "8", 
 export const lineGridValues = ["match-parent", "create", ...globalKeywords] as const;
 export const lineSnapValues = ["none", "baseline", "contain", ...globalKeywords] as const;
 export const boxSnapValues = ["none", "block-start", "block-end", "center", "first-baseline", "last-baseline", ...globalKeywords] as const;
+export const blockStepSizeValues = ["none", ...globalKeywords] as const;
+export const blockStepInsertValues = ["margin-box", "padding-box", "content-box", ...globalKeywords] as const;
+export const blockStepAlignValues = ["auto", "center", "start", "end", ...globalKeywords] as const;
+export const blockStepRoundValues = ["up", "down", "nearest", ...globalKeywords] as const;
+export const blockStepValues = ["none", "margin-box", "padding-box", "content-box", "auto", "center", "start", "end", "up", "down", "nearest", ...globalKeywords] as const;
 // globals omitted from the static set on purpose: they route through the `list-style-type:` prefix's `.global` fallback.
 export const listStyleTypeValues = ["none", "disc", "circle", "square", "decimal", "decimal-leading-zero", "lower-roman", "upper-roman", "lower-greek", "lower-latin", "upper-latin", "armenian", "georgian", "lower-alpha", "upper-alpha", "upper-greek", "zero"] as const;
 export const listStylePositionValues = ["inside", "outside"] as const;

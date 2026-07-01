@@ -422,6 +422,12 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "line-grid") return `Sets the baseline grid source to ${decl.value}.`;
   if (decl.property === "line-snap") return `Snaps line boxes to the baseline grid using ${decl.value}.`;
   if (decl.property === "box-snap") return `Snaps block boxes to the baseline grid using ${decl.value}.`;
+  if (decl.property === "block-step-size") return `Sets the block rhythm step to ${decl.value}.`;
+  if (decl.property === "block-step-insert") return `Inserts rhythm adjustment space at the ${decl.value}.`;
+  if (decl.property === "block-step-align") return `Aligns block rhythm adjustment with ${decl.value}.`;
+  if (decl.property === "block-step-round") return `Rounds block rhythm adjustment with ${decl.value}.`;
+  if (decl.property === "block-step") return `Sets block rhythm adjustment with ${decl.value}.`;
+  if (decl.property === "line-height-step") return `Rounds line boxes to the ${decl.value} rhythm step.`;
   if (decl.property === "letter-spacing") return `Adjusts spacing between text characters with ${decl.value}.`;
   if (decl.property === "column-count") return `Uses ${decl.value} as the preferred number of columns.`;
   if (decl.property === "column-width") return `Uses ${decl.value} as the preferred multi-column measure.`;

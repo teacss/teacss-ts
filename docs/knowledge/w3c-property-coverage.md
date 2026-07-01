@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 514 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 127 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 520 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 121 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 514 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 127 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 520 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 121 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -782,16 +782,16 @@ td:last-child {
 | [`flow-into`](https://www.w3.org/TR/css-regions-1/#propdef-flow-into) | × | WD | 不提供: CSS Regions 历史/遗留风险,互操作与教学价值不足。 |
 | [`region-fragment`](https://www.w3.org/TR/css-regions-1/#propdef-region-fragment) | × | WD | 不提供: CSS Regions 历史/遗留风险,互操作与教学价值不足。 |
 
-### css-rhythm-1 (0/6)
+### css-rhythm-1 (6/6)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`block-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step) | 待提供 | WD | 建议名称: `block-step:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-align`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-align) | 待提供 | WD | 建议名称: `block-step-align:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-insert`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-insert) | 待提供 | WD | 建议名称: `block-step-insert:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-round`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-round) | 待提供 | WD | 建议名称: `block-step-round:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-size`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-size) | 待提供 | WD | 建议名称: `block-step-size:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`line-height-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-line-height-step) | 待提供 | WD | 建议名称: `line-height-step:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
+| [`block-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step) | ✓ | WD | `block-step:`; 支持单项 size/insert/align/round 值、bracket 组合 shorthand、变量和全局关键字。 |
+| [`block-step-align`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-align) | ✓ | WD | `block-step-align:`; 支持 `auto`/`center`/`start`/`end`、变量和全局关键字。 |
+| [`block-step-insert`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-insert) | ✓ | WD | `block-step-insert:`; 支持 `margin-box`/`padding-box`/`content-box`、变量和全局关键字。 |
+| [`block-step-round`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-round) | ✓ | WD | `block-step-round:`; 支持 `up`/`down`/`nearest`、变量和全局关键字。 |
+| [`block-step-size`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-size) | ✓ | WD | `block-step-size:`; 支持 `none`、非负长度、变量、bracket 任意值和全局关键字。 |
+| [`line-height-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-line-height-step) | ✓ | WD | `line-height-step:`; 支持非负长度、变量、bracket 任意值和全局关键字。 |
 
 ### css-round-display-1 (0/2)
 

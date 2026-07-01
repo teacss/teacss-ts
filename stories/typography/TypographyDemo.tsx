@@ -126,6 +126,49 @@ function boxSnapGuidance(value: string) {
   return cascadeGuidance("box-snap", value);
 }
 
+function blockStepSizeGuidance(value: string) {
+  if (value === "none") return "Lets the block keep its natural outer height and restart rhythm afterward.";
+  if (value.startsWith("[")) return "Uses an exact CSS length expression as the block rhythm step.";
+  return `Rounds the block's outer height to a multiple of ${value}.`;
+}
+
+function blockStepInsertGuidance(value: string) {
+  if (value === "margin-box") return "Adds rhythm adjustment outside the border as extra margin.";
+  if (value === "padding-box") return "Adds rhythm adjustment inside the border as extra padding.";
+  if (value === "content-box") return "Adds rhythm adjustment to the content box height.";
+  return cascadeGuidance("block-step-insert", value);
+}
+
+function blockStepAlignGuidance(value: string) {
+  if (value === "auto") return "Chooses alignment from align-self when possible, otherwise centers the adjustment.";
+  if (value === "center") return "Splits extra rhythm space evenly before and after the block.";
+  if (value === "start") return "Places extra rhythm space on the block-end side.";
+  if (value === "end") return "Places extra rhythm space on the block-start side.";
+  return cascadeGuidance("block-step-align", value);
+}
+
+function blockStepRoundGuidance(value: string) {
+  if (value === "up") return "Only grows the block to reach the next rhythm step.";
+  if (value === "down") return "Only shrinks the block to reach a rhythm step.";
+  if (value === "nearest") return "Uses whichever step is closest, growing on a tie.";
+  return cascadeGuidance("block-step-round", value);
+}
+
+function blockStepGuidance(value: string) {
+  if (value === "none") return "Resets block rhythm adjustment for this interruption.";
+  if (value.startsWith("[")) return "Sets size, insertion, alignment, and rounding in one exact shorthand value.";
+  if (["margin-box", "padding-box", "content-box"].includes(value)) return blockStepInsertGuidance(value);
+  if (["auto", "center", "start", "end"].includes(value)) return blockStepAlignGuidance(value);
+  if (["up", "down", "nearest"].includes(value)) return blockStepRoundGuidance(value);
+  return blockStepSizeGuidance(value);
+}
+
+function lineHeightStepGuidance(value: string) {
+  if (value === "0") return "Disables line-height stepping so lines use their normal line-height.";
+  if (value.startsWith("[")) return "Uses an exact CSS length expression as the line box step.";
+  return `Rounds each line box to a ${value} vertical rhythm step.`;
+}
+
 function initialLetterGuidance(value: string) {
   if (value === "normal") return "Uses the normal first-letter size.";
   if (value.startsWith("[")) return "Sets both drop-cap size and sink depth explicitly.";
@@ -593,6 +636,123 @@ export function BoxSnapDemo() {
           <section className="box-snap:first-baseline" style={{ border: "1px solid currentColor", padding: 6 }}>
             first baseline aligns
           </section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepSizeDemo() {
+  const rows = rowsFor("block-step-size", blockStepSizeGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-size" intro="Sets the step unit used to round a block's outer height." note="Use it on block-level interruptions that should land back on a vertical rhythm after their content." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-size:none" className="block-step-size:none line-height:4x">
+          <p>natural block height</p>
+          <p>does not force a rhythm step</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-size:6" className="block-step-size:6 line-height:4x">
+          <p>outer height rounds</p>
+          <p>to a TeaCSS length step</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-size:24px" className="block-step-size:24px line-height:4x">
+          <p>explicit CSS length</p>
+          <p>sets the rhythm unit</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepInsertDemo() {
+  const rows = rowsFor("block-step-insert", blockStepInsertGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-insert" intro="Chooses where block-step adjustment space is inserted." note="The same rhythm step can feel different depending on whether the extra space behaves like margin, padding, or content height." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-insert:margin-box" className="block-step-size:6 block-step-insert:margin-box">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space outside the border</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-insert:padding-box" className="block-step-size:6 block-step-insert:padding-box">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space inside the border</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-insert:content-box" className="block-step-size:6 block-step-insert:content-box">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>content box absorbs the step</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepAlignDemo() {
+  const rows = rowsFor("block-step-align", blockStepAlignGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-align" intro="Chooses which side receives extra block rhythm space." note="Start and end are logical sides, so they follow the writing mode rather than fixed physical top or bottom." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-align:start" className="block-step-size:6 block-step-align:start">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands after the block</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-align:center" className="block-step-size:6 block-step-align:center">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>space splits around the block</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-align:end" className="block-step-size:6 block-step-align:end">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands before the block</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepRoundDemo() {
+  const rows = rowsFor("block-step-round", blockStepRoundGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-round" intro="Chooses how a block rounds to the nearest rhythm step." note="Most layouts use up to avoid clipping; down and nearest are explicit when the design can tolerate shrinking." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-round:up" className="block-step-size:6 block-step-round:up">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>grow to the next step</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-round:down" className="block-step-size:6 block-step-round:down">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>shrink to a step</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-round:nearest" className="block-step-size:6 block-step-round:nearest">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>choose the closest step</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepDemo() {
+  const rows = rowsFor("block-step", blockStepGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step" intro="Sets block rhythm size, insertion, alignment, and rounding as a shorthand." note="Use bracket values when more than one longhand belongs in the same block-step declaration." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step:none" className="block-step:none">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>natural interruption</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step:6" className="block-step:6">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>step-sized interruption</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step:[24px_padding-box_start_nearest]" className="block-step:[24px_padding-box_start_nearest]">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>combined shorthand</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineHeightStepDemo() {
+  const rows = rowsFor("line-height-step", lineHeightStepGuidance);
+  return (
+    <GuidedTypographyDemo title="line-height-step" intro="Rounds line boxes up to a fixed vertical rhythm step." note="This is the line-box side of CSS Rhythm; block-step handles block interruptions around the text." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="line-height-step:0" className="line-height-step:0 line-height:3x" style={{ width: 240 }}>
+          <p>{textBlock}</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-height-step:6" className="line-height-step:6 line-height:3x" style={{ width: 240 }}>
+          <p>{textBlock}</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-height-step:24px" className="line-height-step:24px line-height:3x" style={{ width: 240 }}>
+          <p>{textBlock}</p>
         </GridRhythmSample>
       </div>
     </GuidedTypographyDemo>

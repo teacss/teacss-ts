@@ -7,6 +7,11 @@ import {
   AlignmentBaselineDemo,
   BaselineShiftDemo,
   BaselineSourceDemo,
+  BlockStepAlignDemo,
+  BlockStepDemo,
+  BlockStepInsertDemo,
+  BlockStepRoundDemo,
+  BlockStepSizeDemo,
   BoxSnapDemo,
   DirectionDemo,
   DominantBaselineDemo,
@@ -23,6 +28,7 @@ import {
   LineFitEdgeDemo,
   LineGridDemo,
   LineHeightDemo,
+  LineHeightStepDemo,
   LineSnapDemo,
   OverflowWrapDemo,
   TabSizeDemo,
@@ -56,6 +62,12 @@ const typographyDemos: [string, ComponentType][] = [
   ["line-grid", LineGridDemo],
   ["line-snap", LineSnapDemo],
   ["box-snap", BoxSnapDemo],
+  ["block-step-size", BlockStepSizeDemo],
+  ["block-step-insert", BlockStepInsertDemo],
+  ["block-step-align", BlockStepAlignDemo],
+  ["block-step-round", BlockStepRoundDemo],
+  ["block-step", BlockStepDemo],
+  ["line-height-step", LineHeightStepDemo],
   ["initial-letter", InitialLetterDemo],
   ["vertical-align", VerticalAlignDemo],
   ["dominant-baseline", DominantBaselineDemo],
@@ -89,6 +101,9 @@ test("typography demos explain text layout contexts for beginners", () => {
       <LineGridDemo />
       <LineSnapDemo />
       <BoxSnapDemo />
+      <BlockStepSizeDemo />
+      <BlockStepDemo />
+      <LineHeightStepDemo />
       <WritingModeDemo />
       <TextCombineUprightDemo />
       <InitialLetterDemo />
@@ -103,6 +118,8 @@ test("typography demos explain text layout contexts for beginners", () => {
   expect(html).toContain("drop cap");
   expect(html).toContain("baseline");
   expect(html).toContain("baseline grid");
+  expect(html).toContain("vertical rhythm");
+  expect(html).toContain("step unit");
   expect(html).toContain("text-edge");
   expect(html).toContain("contour");
 });

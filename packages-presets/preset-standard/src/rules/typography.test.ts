@@ -66,6 +66,67 @@ describe("CSS Line Grid properties", () => {
   assertMerge(["box-snap:none", "box-snap:center"], "box-snap:center");
 });
 
+describe("CSS Rhythm properties", () => {
+  assertRule("block-step-size:none", ".block-step-size\\:none{block-step-size:none;}");
+  assertRule("block-step-size:6", ".block-step-size\\:6{block-step-size:1.5rem;}");
+  assertRule("block-step-size:24px", ".block-step-size\\:24px{block-step-size:24px;}");
+  assertRule("block-step-size:[calc(1lh+4px)]", ".block-step-size\\:\\[calc\\(1lh\\+4px\\)\\]{block-step-size:calc(1lh + 4px);}");
+  assertRule("block-step-size:$step", ".block-step-size\\:\\$step{block-step-size:var(--step);}");
+  assertRule("block-step-size:inherit", ".block-step-size\\:inherit{block-step-size:inherit;}");
+  assertRule("block-step-size:-4", "");
+  assertRule("block-step-size:50%", "");
+
+  assertRule("block-step-insert:margin-box", ".block-step-insert\\:margin-box{block-step-insert:margin-box;}");
+  assertRule("block-step-insert:padding-box", ".block-step-insert\\:padding-box{block-step-insert:padding-box;}");
+  assertRule("block-step-insert:content-box", ".block-step-insert\\:content-box{block-step-insert:content-box;}");
+  assertRule("block-step-insert:$insert", ".block-step-insert\\:\\$insert{block-step-insert:var(--insert);}");
+  assertRule("block-step-insert:inherit", ".block-step-insert\\:inherit{block-step-insert:inherit;}");
+  assertRule("block-step-insert:auto", "");
+
+  assertRule("block-step-align:auto", ".block-step-align\\:auto{block-step-align:auto;}");
+  assertRule("block-step-align:center", ".block-step-align\\:center{block-step-align:center;}");
+  assertRule("block-step-align:start", ".block-step-align\\:start{block-step-align:start;}");
+  assertRule("block-step-align:end", ".block-step-align\\:end{block-step-align:end;}");
+  assertRule("block-step-align:$align", ".block-step-align\\:\\$align{block-step-align:var(--align);}");
+  assertRule("block-step-align:margin-box", "");
+
+  assertRule("block-step-round:up", ".block-step-round\\:up{block-step-round:up;}");
+  assertRule("block-step-round:down", ".block-step-round\\:down{block-step-round:down;}");
+  assertRule("block-step-round:nearest", ".block-step-round\\:nearest{block-step-round:nearest;}");
+  assertRule("block-step-round:$round", ".block-step-round\\:\\$round{block-step-round:var(--round);}");
+  assertRule("block-step-round:center", "");
+
+  assertRule("block-step:none", ".block-step\\:none{block-step:none;}");
+  assertRule("block-step:6", ".block-step\\:6{block-step:1.5rem;}");
+  assertRule("block-step:24px", ".block-step\\:24px{block-step:24px;}");
+  assertRule("block-step:padding-box", ".block-step\\:padding-box{block-step:padding-box;}");
+  assertRule("block-step:start", ".block-step\\:start{block-step:start;}");
+  assertRule("block-step:nearest", ".block-step\\:nearest{block-step:nearest;}");
+  assertRule("block-step:[24px_padding-box_start_nearest]", ".block-step\\:\\[24px_padding-box_start_nearest\\]{block-step:24px padding-box start nearest;}");
+  assertRule("block-step:$step", ".block-step\\:\\$step{block-step:var(--step);}");
+  assertRule("block-step:inherit", ".block-step\\:inherit{block-step:inherit;}");
+  assertRule("block-step:-4", "");
+  assertRule("block-step:50%", "");
+
+  assertRule("line-height-step:0", ".line-height-step\\:0{line-height-step:0;}");
+  assertRule("line-height-step:6", ".line-height-step\\:6{line-height-step:1.5rem;}");
+  assertRule("line-height-step:24px", ".line-height-step\\:24px{line-height-step:24px;}");
+  assertRule("line-height-step:[calc(1lh+4px)]", ".line-height-step\\:\\[calc\\(1lh\\+4px\\)\\]{line-height-step:calc(1lh + 4px);}");
+  assertRule("line-height-step:$step", ".line-height-step\\:\\$step{line-height-step:var(--step);}");
+  assertRule("line-height-step:inherit", ".line-height-step\\:inherit{line-height-step:inherit;}");
+  assertRule("line-height-step:none", "");
+  assertRule("line-height-step:-4", "");
+  assertRule("line-height-step:50%", "");
+
+  assertMerge(["block-step-size:none", "block-step-size:6"], "block-step-size:6");
+  assertMerge(["block-step-insert:margin-box", "block-step-insert:padding-box"], "block-step-insert:padding-box");
+  assertMerge(["block-step-align:start", "block-step-align:end"], "block-step-align:end");
+  assertMerge(["block-step-round:up", "block-step-round:nearest"], "block-step-round:nearest");
+  assertMerge(["block-step:6", "block-step-size:24px"], "block-step:6 block-step-size:24px");
+  assertMerge(["block-step-size:24px", "block-step:6"], "block-step:6");
+  assertMerge(["line-height-step:0", "line-height-step:6"], "line-height-step:6");
+});
+
 describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");

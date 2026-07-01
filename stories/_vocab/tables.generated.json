@@ -8262,6 +8262,282 @@
         "css": "box-snap:unset;"
       }
     ],
+    "block-step-size": [
+      {
+        "class": "block-step-size:none",
+        "css": "block-step-size:none;"
+      },
+      {
+        "class": "block-step-size:inherit",
+        "css": "block-step-size:inherit;"
+      },
+      {
+        "class": "block-step-size:initial",
+        "css": "block-step-size:initial;"
+      },
+      {
+        "class": "block-step-size:revert",
+        "css": "block-step-size:revert;"
+      },
+      {
+        "class": "block-step-size:revert-layer",
+        "css": "block-step-size:revert-layer;"
+      },
+      {
+        "class": "block-step-size:unset",
+        "css": "block-step-size:unset;"
+      },
+      {
+        "class": "block-step-size:0",
+        "css": "block-step-size:0;"
+      },
+      {
+        "class": "block-step-size:6",
+        "css": "block-step-size:1.5rem;"
+      },
+      {
+        "class": "block-step-size:24px",
+        "css": "block-step-size:24px;"
+      },
+      {
+        "class": "block-step-size:[calc(1lh+4px)]",
+        "css": "block-step-size:calc(1lh + 4px);"
+      },
+      {
+        "class": "block-step-size:$step",
+        "css": "block-step-size:var(--step);"
+      }
+    ],
+    "block-step-insert": [
+      {
+        "class": "block-step-insert:margin-box",
+        "css": "block-step-insert:margin-box;"
+      },
+      {
+        "class": "block-step-insert:padding-box",
+        "css": "block-step-insert:padding-box;"
+      },
+      {
+        "class": "block-step-insert:content-box",
+        "css": "block-step-insert:content-box;"
+      },
+      {
+        "class": "block-step-insert:inherit",
+        "css": "block-step-insert:inherit;"
+      },
+      {
+        "class": "block-step-insert:initial",
+        "css": "block-step-insert:initial;"
+      },
+      {
+        "class": "block-step-insert:revert",
+        "css": "block-step-insert:revert;"
+      },
+      {
+        "class": "block-step-insert:revert-layer",
+        "css": "block-step-insert:revert-layer;"
+      },
+      {
+        "class": "block-step-insert:unset",
+        "css": "block-step-insert:unset;"
+      }
+    ],
+    "block-step-align": [
+      {
+        "class": "block-step-align:auto",
+        "css": "block-step-align:auto;"
+      },
+      {
+        "class": "block-step-align:center",
+        "css": "block-step-align:center;"
+      },
+      {
+        "class": "block-step-align:start",
+        "css": "block-step-align:start;"
+      },
+      {
+        "class": "block-step-align:end",
+        "css": "block-step-align:end;"
+      },
+      {
+        "class": "block-step-align:inherit",
+        "css": "block-step-align:inherit;"
+      },
+      {
+        "class": "block-step-align:initial",
+        "css": "block-step-align:initial;"
+      },
+      {
+        "class": "block-step-align:revert",
+        "css": "block-step-align:revert;"
+      },
+      {
+        "class": "block-step-align:revert-layer",
+        "css": "block-step-align:revert-layer;"
+      },
+      {
+        "class": "block-step-align:unset",
+        "css": "block-step-align:unset;"
+      }
+    ],
+    "block-step-round": [
+      {
+        "class": "block-step-round:up",
+        "css": "block-step-round:up;"
+      },
+      {
+        "class": "block-step-round:down",
+        "css": "block-step-round:down;"
+      },
+      {
+        "class": "block-step-round:nearest",
+        "css": "block-step-round:nearest;"
+      },
+      {
+        "class": "block-step-round:inherit",
+        "css": "block-step-round:inherit;"
+      },
+      {
+        "class": "block-step-round:initial",
+        "css": "block-step-round:initial;"
+      },
+      {
+        "class": "block-step-round:revert",
+        "css": "block-step-round:revert;"
+      },
+      {
+        "class": "block-step-round:revert-layer",
+        "css": "block-step-round:revert-layer;"
+      },
+      {
+        "class": "block-step-round:unset",
+        "css": "block-step-round:unset;"
+      }
+    ],
+    "block-step": [
+      {
+        "class": "block-step:none",
+        "css": "block-step:none;"
+      },
+      {
+        "class": "block-step:margin-box",
+        "css": "block-step:margin-box;"
+      },
+      {
+        "class": "block-step:padding-box",
+        "css": "block-step:padding-box;"
+      },
+      {
+        "class": "block-step:content-box",
+        "css": "block-step:content-box;"
+      },
+      {
+        "class": "block-step:auto",
+        "css": "block-step:auto;"
+      },
+      {
+        "class": "block-step:center",
+        "css": "block-step:center;"
+      },
+      {
+        "class": "block-step:start",
+        "css": "block-step:start;"
+      },
+      {
+        "class": "block-step:end",
+        "css": "block-step:end;"
+      },
+      {
+        "class": "block-step:up",
+        "css": "block-step:up;"
+      },
+      {
+        "class": "block-step:down",
+        "css": "block-step:down;"
+      },
+      {
+        "class": "block-step:nearest",
+        "css": "block-step:nearest;"
+      },
+      {
+        "class": "block-step:inherit",
+        "css": "block-step:inherit;"
+      },
+      {
+        "class": "block-step:initial",
+        "css": "block-step:initial;"
+      },
+      {
+        "class": "block-step:revert",
+        "css": "block-step:revert;"
+      },
+      {
+        "class": "block-step:revert-layer",
+        "css": "block-step:revert-layer;"
+      },
+      {
+        "class": "block-step:unset",
+        "css": "block-step:unset;"
+      },
+      {
+        "class": "block-step:6",
+        "css": "block-step:1.5rem;"
+      },
+      {
+        "class": "block-step:24px",
+        "css": "block-step:24px;"
+      },
+      {
+        "class": "block-step:[24px_padding-box_start_nearest]",
+        "css": "block-step:24px padding-box start nearest;"
+      },
+      {
+        "class": "block-step:$step",
+        "css": "block-step:var(--step);"
+      }
+    ],
+    "line-height-step": [
+      {
+        "class": "line-height-step:0",
+        "css": "line-height-step:0;"
+      },
+      {
+        "class": "line-height-step:6",
+        "css": "line-height-step:1.5rem;"
+      },
+      {
+        "class": "line-height-step:24px",
+        "css": "line-height-step:24px;"
+      },
+      {
+        "class": "line-height-step:[calc(1lh+4px)]",
+        "css": "line-height-step:calc(1lh + 4px);"
+      },
+      {
+        "class": "line-height-step:$step",
+        "css": "line-height-step:var(--step);"
+      },
+      {
+        "class": "line-height-step:inherit",
+        "css": "line-height-step:inherit;"
+      },
+      {
+        "class": "line-height-step:initial",
+        "css": "line-height-step:initial;"
+      },
+      {
+        "class": "line-height-step:revert",
+        "css": "line-height-step:revert;"
+      },
+      {
+        "class": "line-height-step:revert-layer",
+        "css": "line-height-step:revert-layer;"
+      },
+      {
+        "class": "line-height-step:unset",
+        "css": "line-height-step:unset;"
+      }
+    ],
     "initial-letter": [
       {
         "class": "initial-letter:normal",

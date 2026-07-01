@@ -4,6 +4,11 @@ import {
   AlignmentBaselineDemo,
   BaselineShiftDemo,
   BaselineSourceDemo,
+  BlockStepAlignDemo,
+  BlockStepDemo,
+  BlockStepInsertDemo,
+  BlockStepRoundDemo,
+  BlockStepSizeDemo,
   BoxSnapDemo,
   DirectionDemo,
   DominantBaselineDemo,
@@ -20,6 +25,7 @@ import {
   LineFitEdgeDemo,
   LineGridDemo,
   LineHeightDemo,
+  LineHeightStepDemo,
   LineSnapDemo,
   OverflowWrapDemo,
   TabSizeDemo,
@@ -66,6 +72,12 @@ export const LineClamp: Story = { name: "line-clamp", render: propRender("typogr
 export const LineGrid: Story = { name: "line-grid", render: propRender("typography", "line-grid", LineGridDemo) };
 export const LineSnap: Story = { name: "line-snap", render: propRender("typography", "line-snap", LineSnapDemo) };
 export const BoxSnap: Story = { name: "box-snap", render: propRender("typography", "box-snap", BoxSnapDemo) };
+export const BlockStepSize: Story = { name: "block-step-size", render: propRender("typography", "block-step-size", BlockStepSizeDemo) };
+export const BlockStepInsert: Story = { name: "block-step-insert", render: propRender("typography", "block-step-insert", BlockStepInsertDemo) };
+export const BlockStepAlign: Story = { name: "block-step-align", render: propRender("typography", "block-step-align", BlockStepAlignDemo) };
+export const BlockStepRound: Story = { name: "block-step-round", render: propRender("typography", "block-step-round", BlockStepRoundDemo) };
+export const BlockStep: Story = { name: "block-step", render: propRender("typography", "block-step", BlockStepDemo) };
+export const LineHeightStep: Story = { name: "line-height-step", render: propRender("typography", "line-height-step", LineHeightStepDemo) };
 export const InitialLetter: Story = { name: "initial-letter", render: propRender("typography", "initial-letter", InitialLetterDemo) };
 export const VerticalAlign: Story = { name: "vertical-align", render: propRender("typography", "vertical-align", VerticalAlignDemo) };
 export const DominantBaseline: Story = { name: "dominant-baseline", render: propRender("typography", "dominant-baseline", DominantBaselineDemo) };
