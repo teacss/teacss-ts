@@ -80666,6 +80666,48 @@
         "css": "image-orientation:unset;"
       }
     ],
+    "image-resolution": [
+      {
+        "class": "image-resolution:from-image",
+        "css": "image-resolution:from-image;"
+      },
+      {
+        "class": "image-resolution:1dppx",
+        "css": "image-resolution:1dppx;"
+      },
+      {
+        "class": "image-resolution:2dppx",
+        "css": "image-resolution:2dppx;"
+      },
+      {
+        "class": "image-resolution:96dpi",
+        "css": "image-resolution:96dpi;"
+      },
+      {
+        "class": "image-resolution:300dpi",
+        "css": "image-resolution:300dpi;"
+      },
+      {
+        "class": "image-resolution:inherit",
+        "css": "image-resolution:inherit;"
+      },
+      {
+        "class": "image-resolution:initial",
+        "css": "image-resolution:initial;"
+      },
+      {
+        "class": "image-resolution:revert",
+        "css": "image-resolution:revert;"
+      },
+      {
+        "class": "image-resolution:revert-layer",
+        "css": "image-resolution:revert-layer;"
+      },
+      {
+        "class": "image-resolution:unset",
+        "css": "image-resolution:unset;"
+      }
+    ],
     "view-transition-name": [
       {
         "class": "view-transition-name:none",

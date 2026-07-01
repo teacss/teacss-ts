@@ -3063,6 +3063,15 @@ CSS Speech 1 的属性面向 aural rendering 与 speech synthesis。TeaCSS 使�
 | `image-rendering:high-quality` | `image-rendering: high-quality` | + 全局关键字 |
 | `image-rendering:$x` | `image-rendering: var(--x)` | 任意值/变量兜底 |
 
+### `image-resolution:` → `image-resolution`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `image-resolution:from-image` | `image-resolution: from-image` | 使用图片文件自身的分辨率 metadata |
+| `image-resolution:1dppx` / `2dppx` / `96dpi` / `300dpi` | `image-resolution: <resolution>` | 常见屏幕/打印分辨率 |
+| `image-resolution:[from-image_snap]` / `[from-image_300dpi]` / `[300dpi_snap]` | `image-resolution: from-image snap` / `from-image 300dpi` / `300dpi snap` | 组合值用 bracket,下划线转空格 |
+| `image-resolution:$x` / 全局关键字 | `image-resolution: var(--x)` / 全局 | css-var / 全局兜底 |
+
 ### `image-orientation:` → `image-orientation`
 
 | 名称 | 结果 | 说明 |

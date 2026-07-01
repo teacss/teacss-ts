@@ -554,6 +554,7 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "text-rendering") return `Hints text rendering quality with ${decl.value}.`;
   if (decl.property === "image-rendering") return `Hints image scaling quality with ${decl.value}.`;
   if (decl.property === "image-orientation") return `Controls image orientation metadata handling with ${decl.value}.`;
+  if (decl.property === "image-resolution") return `Sets raster image density handling with ${decl.value}.`;
   if (decl.property === "font-feature-settings") return `Controls low-level OpenType features with ${decl.value}.`;
   if (decl.property === "font-variation-settings") return `Controls variable font axes with ${decl.value}.`;
   if (decl.property === "zoom") return `Scales the element visually to ${decl.value}.`;

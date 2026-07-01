@@ -210,6 +210,7 @@ function overlapProbe(prefix: string): string {
     "nav-down": "nav-down:auto",
     "nav-left": "nav-left:auto",
     "window-drag": "window-drag:none",
+    "image-resolution": "image-resolution:300dpi",
     "view-transition-class": "view-transition-class:none",
     "view-transition-group": "view-transition-group:normal",
     "view-transition-scope": "view-transition-scope:none",

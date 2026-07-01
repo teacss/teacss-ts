@@ -67,6 +67,7 @@ const directIntros: Record<string, string> = {
   "hyphenate-limit-zone": "Sets the end-of-line zone where the browser may prefer hyphenation over extra spacing.",
   "image-orientation": "Controls whether image metadata orientation is applied before the image is rendered.",
   "image-rendering": "Chooses the scaling algorithm for images, useful for crisp pixel art or smoother photos.",
+  "image-resolution": "Overrides the preferred pixel density used to size raster images.",
   interactivity: "Controls whether an element and its subtree participate in user interaction.",
   "interpolate-size": "Controls whether intrinsic size keywords can participate in CSS interpolation and transitions.",
   "interest-delay": "Sets the delay before showing and hiding interest-triggered UI such as hover-triggered popovers.",

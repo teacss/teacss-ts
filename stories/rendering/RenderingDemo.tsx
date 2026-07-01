@@ -34,6 +34,28 @@ function ImageSample({ label, className, style }: { label: ReactNode; className:
   );
 }
 
+function ImageResolutionSample({ label, className, value, children }: { label: ReactNode; className: string; value: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={label}>
+      <div
+        className={className}
+        style={
+          {
+            ...keywordFrame,
+            alignContent: "center",
+            backgroundImage: tinyChecker,
+            backgroundSize: "32px 32px",
+            imageResolution: value,
+            minHeight: 88,
+          } as unknown as CSSProperties
+        }
+      >
+        {children}
+      </div>
+    </LabeledSample>
+  );
+}
+
 function TextSample({ label, className, textRendering }: { label: ReactNode; className: string; textRendering: string }) {
   return (
     <LabeledSample label={label}>
@@ -235,6 +257,101 @@ export function ImageOrientationDemo() {
     },
   ];
   return <RenderingGuidedDemo title="image-orientation" intro="Image orientation controls whether an image honors source metadata or a manual rotation/flip." label="image-orientation:" note="The visible effect requires image orientation data or a source where rotation and flip are meaningful." rows={rows} />;
+}
+
+export function ImageResolutionDemo() {
+  const rows: RenderingRow[] = [
+    {
+      className: "image-resolution:from-image",
+      guidance: "Uses the image file's own density metadata when it exists, otherwise falls back to the default 1dppx.",
+      css: "image-resolution:from-image;",
+      sample: (
+        <ImageResolutionSample key="from-image" label="from-image" className="image-resolution:from-image" value="from-image">
+          metadata
+        </ImageResolutionSample>
+      ),
+    },
+    {
+      className: "image-resolution:[from-image_snap]",
+      guidance: "Uses image metadata, then rounds that density so image pixels map cleanly to device pixels.",
+      css: "image-resolution:from-image snap;",
+      sample: (
+        <ImageResolutionSample key="from-image-snap" label="[from-image_snap]" className="image-resolution:[from-image_snap]" value="from-image snap">
+          metadata snapped
+        </ImageResolutionSample>
+      ),
+    },
+    {
+      className: "image-resolution:1dppx",
+      guidance: "Treats one image pixel as one CSS px, matching the initial CSS assumption.",
+      css: "image-resolution:1dppx;",
+      sample: (
+        <ImageResolutionSample key="1dppx" label="1dppx" className="image-resolution:1dppx" value="1dppx">
+          default density
+        </ImageResolutionSample>
+      ),
+    },
+    {
+      className: "image-resolution:2dppx",
+      guidance: "Treats the raster as a two-device-pixel-density image, useful for high-density screen assets.",
+      css: "image-resolution:2dppx;",
+      sample: (
+        <ImageResolutionSample key="2dppx" label="2dppx" className="image-resolution:2dppx" value="2dppx">
+          retina asset
+        </ImageResolutionSample>
+      ),
+    },
+    {
+      className: "image-resolution:96dpi",
+      guidance: "Uses the CSS screen reference density: 96 dots per inch.",
+      css: "image-resolution:96dpi;",
+      sample: (
+        <ImageResolutionSample key="96dpi" label="96dpi" className="image-resolution:96dpi" value="96dpi">
+          screen reference
+        </ImageResolutionSample>
+      ),
+    },
+    {
+      className: "image-resolution:300dpi",
+      guidance: "Sizes a high-resolution print image from a 300 dots-per-inch density.",
+      css: "image-resolution:300dpi;",
+      sample: (
+        <ImageResolutionSample key="300dpi" label="300dpi" className="image-resolution:300dpi" value="300dpi">
+          print asset
+        </ImageResolutionSample>
+      ),
+    },
+    ...cssWideRenderingRows("image-resolution", "image-resolution"),
+    {
+      className: "image-resolution:[from-image_300dpi]",
+      guidance: "Combines metadata with a fallback resolution; underscores become spaces inside bracket values.",
+      css: "image-resolution:from-image 300dpi;",
+      sample: (
+        <ImageResolutionSample key="metadata-fallback" label="[from-image_300dpi]" className="image-resolution:[from-image_300dpi]" value="from-image 300dpi">
+          metadata or 300dpi
+        </ImageResolutionSample>
+      ),
+    },
+    {
+      className: "image-resolution:[300dpi_snap]",
+      guidance: "Combines an explicit resolution with snap when the image should align to device pixels.",
+      css: "image-resolution:300dpi snap;",
+      sample: (
+        <ImageResolutionSample key="snap-fallback" label="[300dpi_snap]" className="image-resolution:[300dpi_snap]" value="300dpi snap">
+          300dpi snapped
+        </ImageResolutionSample>
+      ),
+    },
+  ];
+  return (
+    <RenderingGuidedDemo
+      title="image-resolution"
+      intro="Image resolution sets the preferred pixel density used to determine raster image sizing."
+      label="image-resolution:"
+      note="This affects raster images, including content images and decorative image layers; vector formats do not have a natural pixel density to override."
+      rows={rows}
+    />
+  );
 }
 
 export function ViewTransitionNameDemo() {

@@ -365,6 +365,7 @@ const overlaps: Overlaps = {
   "nav-down": ["nav-down"],
   "nav-left": ["nav-left"],
   "window-drag": ["window-drag"],
+  "image-resolution": ["image-resolution"],
   "view-transition-class": ["view-transition-class"],
   "view-transition-group": ["view-transition-group"],
   "view-transition-scope": ["view-transition-scope"],

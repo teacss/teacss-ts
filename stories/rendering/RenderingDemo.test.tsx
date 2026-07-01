@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { ImageOrientationDemo, ImageRenderingDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
+import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
 const renderingTable = tables.rendering as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => renderingTable[property]?.map((row) => row.class) ?? [];
@@ -13,6 +13,7 @@ const renderingDemos: [string, ComponentType][] = [
   ["text-rendering", TextRenderingDemo],
   ["image-rendering", ImageRenderingDemo],
   ["image-orientation", ImageOrientationDemo],
+  ["image-resolution", ImageResolutionDemo],
   ["view-transition-name", ViewTransitionNameDemo],
 ];
 
@@ -45,6 +46,28 @@ test("image-rendering demo teaches every standard scaling keyword and global res
   ]);
   expect(html).toContain("crisp pixel art");
   expect(html).toContain("smooth photos");
+});
+
+test("image-resolution demo teaches metadata, explicit density, snap, and combinations", () => {
+  const html = renderToStaticMarkup(<ImageResolutionDemo />);
+
+  expectTokens(html, [
+    "image-resolution:from-image",
+    "image-resolution:1dppx",
+    "image-resolution:2dppx",
+    "image-resolution:96dpi",
+    "image-resolution:300dpi",
+    "image-resolution:inherit",
+    "image-resolution:initial",
+    "image-resolution:revert",
+    "image-resolution:revert-layer",
+    "image-resolution:unset",
+    "image-resolution:[from-image_snap]",
+    "image-resolution:[from-image_300dpi]",
+    "image-resolution:[300dpi_snap]",
+  ]);
+  expect(html).toContain("pixel density");
+  expect(html).toContain("metadata or 300dpi");
 });
 
 test("will-change demo teaches preparation hints plus cascade globals", () => {

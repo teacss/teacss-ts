@@ -633,6 +633,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "text-rendering", prefixes: ["text-rendering"], values: c.textRenderingValues },
     { property: "image-rendering", prefixes: ["image-rendering"], values: c.imageRenderingValues },
     { property: "image-orientation", prefixes: ["image-orientation"], values: c.imageOrientationValues },
+    { property: "image-resolution", prefixes: ["image-resolution"], values: c.imageResolutionValues },
     { property: "view-transition-name", prefixes: ["view-transition-name"], values: ["none", "header", "[a]"] },
     { property: "view-transition-class", prefixes: ["view-transition-class"], values: ["none", "card", "[card_featured]"] },
     { property: "view-transition-group", prefixes: ["view-transition-group"], values: [...c.viewTransitionGroupValues, "gallery"] },

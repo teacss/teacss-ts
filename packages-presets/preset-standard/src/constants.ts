@@ -253,6 +253,8 @@ export const maskBorderRepeatValues = ["stretch", "repeat", "round", "space", ..
 export const maskBorderModeValues = ["luminance", "alpha", ...globalKeywords] as const;
 // image-orientation: W3C `from-image | none | [<angle>? flip?]`. Angle/flip via `[…]`; globals via the dynamic fallback.
 export const imageOrientationValues = ["from-image", "none", ...globalKeywords] as const;
+// image-resolution: W3C `[ from-image || <resolution> ] && snap?`. Common single values direct; `snap` combinations use `[…]`.
+export const imageResolutionValues = ["from-image", "1dppx", "2dppx", "96dpi", "300dpi", ...globalKeywords] as const;
 
 // filter
 export const filterValues = ["none", ...globalKeywords] as const;
