@@ -100,6 +100,17 @@ function shapeOutsideGuidance(value: string) {
   return cascadeGuidance("shape-outside", value);
 }
 
+function shapeInsideGuidance(value: string) {
+  if (value === "auto") return "Keeps the normal rectangular content area.";
+  if (value === "outside-shape") return "Mirrors the outside shape so inside content uses the same contour.";
+  if (value === "display") return "Uses the round display edge as the inside content shape where supported.";
+  if (value.endsWith("box")) return `Uses the ${value.replace("-", " ")} as the inside reference box.`;
+  if (value === "[circle(50%)]") return "Uses a circular inside shape for content layout.";
+  if (value === "[circle(50%)_border-box]") return "Combines a circular basic shape with the border-box reference.";
+  if (value === "[url(mask.png)]") return "Uses an image alpha shape; replace mask.png with a real asset path in an application.";
+  return cascadeGuidance("shape-inside", value);
+}
+
 function shapeMarginGuidance(value: string) {
   if (value.startsWith("[")) return "Uses an exact CSS length for extra space around the shape contour.";
   return `Adds ${value} of distance between wrapped text and the shape contour.`;
@@ -111,6 +122,13 @@ function shapeImageThresholdGuidance(value: string) {
   return `Uses ${value} as the alpha cutoff for image-based shape wrapping.`;
 }
 
+function borderBoundaryGuidance(value: string) {
+  if (value === "none") return "Draws borders without an extra round-display boundary constraint.";
+  if (value === "parent") return "Constrains extra border drawing to the element's parent boundary.";
+  if (value === "display") return "Constrains extra border drawing to the round display edge.";
+  return cascadeGuidance("border-boundary", value);
+}
+
 function GuidedLayoutDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly LayoutRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
@@ -118,6 +136,30 @@ function GuidedLayoutDemo({ title, intro, label, note, rows, children }: { title
         {children}
       </RuleGuidanceSection>
     </DemoCanvas>
+  );
+}
+
+function RoundDisplayShell({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div
+        className={className}
+        style={{
+          ...frame,
+          width: 184,
+          height: 184,
+          borderRadius: "50%",
+          border: "2px solid color-mix(in oklab, #14b8a6 70%, currentColor)",
+          display: "grid",
+          placeItems: "center",
+          overflow: "hidden",
+          padding: 22,
+          textAlign: "center",
+        }}
+      >
+        {children}
+      </div>
+    </LabeledSample>
   );
 }
 
@@ -442,6 +484,30 @@ export function ShapeOutsideDemo() {
   );
 }
 
+export function ShapeInsideDemo() {
+  const rows = rowsFor("shape-inside", shapeInsideGuidance);
+  return (
+    <GuidedLayoutDemo
+      title="shape-inside"
+      intro="Shapes content inside a block. Round Display adds display, which asks supporting browsers to fit descendants inside the screen edge."
+      note="This is a round-display and CSS Shapes teaching property; most desktop browsers still treat these examples as declared values."
+      rows={rows}
+    >
+      <div style={demoSampleGrid}>
+        <RoundDisplayShell className="shape-inside:auto">
+          <span>normal content box</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="shape-inside:display">
+          <span>content follows the display edge</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="shape-inside:[circle(50%)]">
+          <span>content follows a circular shape</span>
+        </RoundDisplayShell>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
 export function ShapeMarginDemo() {
   const rows = rowsFor("shape-margin", shapeMarginGuidance);
   return (
@@ -459,6 +525,25 @@ export function ShapeMarginDemo() {
         <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:[2px]" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
           The text keeps the declared shape-margin away from the circle.
         </ShapeWrapSample>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function BorderBoundaryDemo() {
+  const rows = rowsFor("border-boundary", borderBoundaryGuidance);
+  return (
+    <GuidedLayoutDemo title="border-boundary" intro="Constrains where extra borders are drawn when an element meets a parent or round display edge." note="Use parent for a containing boundary and display for a physical round screen boundary; none leaves borders unconstrained." rows={rows}>
+      <div style={demoSampleGrid}>
+        <RoundDisplayShell className="border-boundary:none">
+          <span style={{ border: "3px solid #7c3aed", padding: 8 }}>none</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="border-boundary:parent">
+          <span style={{ border: "3px solid #14b8a6", padding: 8 }}>parent</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="border-boundary:display">
+          <span style={{ border: "3px solid #f59e0b", padding: 8 }}>display</span>
+        </RoundDisplayShell>
       </div>
     </GuidedLayoutDemo>
   );

@@ -301,6 +301,25 @@ describe("shape-outside", () => {
   assertRule("shape-outside:unset", ".shape-outside\\:unset{shape-outside:unset;}");
 });
 
+describe("shape-inside", () => {
+  assertRule("shape-inside:auto", ".shape-inside\\:auto{shape-inside:auto;}");
+  assertRule("shape-inside:outside-shape", ".shape-inside\\:outside-shape{shape-inside:outside-shape;}");
+  assertRule("shape-inside:display", ".shape-inside\\:display{shape-inside:display;}");
+  assertRule("shape-inside:margin-box", ".shape-inside\\:margin-box{shape-inside:margin-box;}");
+  assertRule("shape-inside:border-box", ".shape-inside\\:border-box{shape-inside:border-box;}");
+  assertRule("shape-inside:padding-box", ".shape-inside\\:padding-box{shape-inside:padding-box;}");
+  assertRule("shape-inside:content-box", ".shape-inside\\:content-box{shape-inside:content-box;}");
+  assertRule("shape-inside:[circle(50%)]", ".shape-inside\\:\\[circle\\(50\\%\\)\\]{shape-inside:circle(50%);}");
+  assertRule("shape-inside:[circle(50%)_border-box]", ".shape-inside\\:\\[circle\\(50\\%\\)_border-box\\]{shape-inside:circle(50%) border-box;}");
+  assertRule("shape-inside:[url(mask.png)]", ".shape-inside\\:\\[url\\(mask\\.png\\)\\]{shape-inside:url(mask.png);}");
+  assertRule("shape-inside:$s", ".shape-inside\\:\\$s{shape-inside:var(--s);}");
+  assertRule("shape-inside:inherit", ".shape-inside\\:inherit{shape-inside:inherit;}");
+  assertRule("shape-inside:none", "");
+  assertRule("shape-inside:foo", "");
+
+  assertMerge(["shape-inside:auto", "shape-inside:display"], "shape-inside:display");
+});
+
 describe("shape-margin", () => {
   assertRule("shape-margin:8", ".shape-margin\\:8{shape-margin:2rem;}");
   assertRule("shape-margin:1rem", ".shape-margin\\:1rem{shape-margin:1rem;}");
@@ -326,4 +345,16 @@ describe("shape-image-threshold", () => {
   assertRule("shape-image-threshold:revert", ".shape-image-threshold\\:revert{shape-image-threshold:revert;}");
   assertRule("shape-image-threshold:revert-layer", ".shape-image-threshold\\:revert-layer{shape-image-threshold:revert-layer;}");
   assertRule("shape-image-threshold:unset", ".shape-image-threshold\\:unset{shape-image-threshold:unset;}");
+});
+
+describe("border-boundary", () => {
+  assertRule("border-boundary:none", ".border-boundary\\:none{border-boundary:none;}");
+  assertRule("border-boundary:parent", ".border-boundary\\:parent{border-boundary:parent;}");
+  assertRule("border-boundary:display", ".border-boundary\\:display{border-boundary:display;}");
+  assertRule("border-boundary:$mode", ".border-boundary\\:\\$mode{border-boundary:var(--mode);}");
+  assertRule("border-boundary:inherit", ".border-boundary\\:inherit{border-boundary:inherit;}");
+  assertRule("border-boundary:[display]", ".border-boundary\\:\\[display\\]{border-boundary:display;}");
+  assertRule("border-boundary:auto", "");
+
+  assertMerge(["border-boundary:none", "border-boundary:display"], "border-boundary:display");
 });

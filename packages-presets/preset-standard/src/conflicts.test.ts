@@ -43,6 +43,8 @@ function overlapProbe(prefix: string): string {
     orphans: "orphans:2",
     widows: "widows:2",
     all: "all:initial",
+    "shape-inside": "shape-inside:display",
+    "border-boundary": "border-boundary:display",
     "bg-position": "bg-position:center",
     "bg-position-x": "bg-position-x:center",
     "bg-position-y": "bg-position-y:center",

@@ -117,8 +117,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "object-position", prefixes: ["object-position"], values: c.objectPositionValues },
     { property: "aspect-ratio", prefixes: ["aspect-ratio"], values: c.aspectValues },
     { property: "shape-outside", prefixes: ["shape-outside"], values: [...c.shapeOutsideValues, "[circle(50%)]", "[url(mask.png)]"] },
+    { property: "shape-inside", prefixes: ["shape-inside"], values: [...c.shapeInsideValues, "[circle(50%)]", "[circle(50%)_border-box]", "[url(mask.png)]", "$shape"] },
     { property: "shape-margin", prefixes: ["shape-margin"], values: ["8", "1rem", "10%", "[2px]"] },
     { property: "shape-image-threshold", prefixes: ["shape-image-threshold"], values: ["0", "0.5", "1", "50%"] },
+    { property: "border-boundary", prefixes: ["border-boundary"], values: [...c.borderBoundaryValues, "$mode"] },
   ],
 
   containment: [

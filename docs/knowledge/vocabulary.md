@@ -701,16 +701,21 @@
 | `aspect-ratio:[auto_16/9]` | `aspect-ratio: auto 16/9` | 任意值(`auto` + ratio 组合) |
 | `aspect-ratio:auto` / `$x` | `aspect-ratio: auto` / `var(--x)` | 关键字 / css-var;`aspect-ratio:` 是全名 |
 
-### `shape-outside:` / `shape-margin:` / `shape-image-threshold:` → CSS Shapes
+### `shape-outside:` / `shape-inside:` / `shape-margin:` / `shape-image-threshold:` / `border-boundary:` → CSS Shapes / Round Display
 
-> 让行内文字绕排浮动元素的几何形状。基础形状/图片经 `[…]`(如 `[circle(50%)]`、`[url(mask.png)]`)。
+> 让行内文字绕排浮动元素的几何形状,或在圆形屏幕里约束内部内容和边框。基础形状/图片经 `[…]`(如 `[circle(50%)]`、`[url(mask.png)]`)。
 
 | 名称 | 结果 | 说明 |
 |---|---|---|
 | `shape-outside:none` / `margin-box` / `border-box` / `padding-box` / `content-box` | `shape-outside: <值>` | shape-box 关键字枚举 + 全局 |
 | `shape-outside:[circle(50%)]` / `[url(mask.png)]` / `$x` | `shape-outside: …` | 基础形状 / 图片 / css-var 走任意值兜底 |
+| `shape-inside:auto` / `outside-shape` / `display` | `shape-inside: <值>` | `display` 是 Round Display 专项值,表示让内容贴合显示边界 |
+| `shape-inside:margin-box` / `border-box` / `padding-box` / `content-box` | `shape-inside: <shape-box>` | inside shape 的参考盒关键字 |
+| `shape-inside:[circle(50%)]` / `[circle(50%)_border-box]` / `[url(mask.png)]` / `$x` | `shape-inside: …` | 基础形状、shape-box 组合、图片和 css-var |
 | `shape-margin:8` / `1rem` / `10%` | `shape-margin: 8rem` / `1rem` / `10%` | `<length-percentage>`,裸数字→rem |
 | `shape-image-threshold:0.5` / `50%` | `shape-image-threshold: 0.5` / `50%` | alpha 阈值 `<number>`/`<percentage>` 原样;`[…]`/`$var`/全局兜底 |
+| `border-boundary:none` / `parent` / `display` | `border-boundary: <值>` | `parent` 按父边界约束额外边框,`display` 按圆形显示边界约束 |
+| `border-boundary:$mode` / 全局关键字 | `border-boundary: …` | css-var / 全局兜底 |
 
 ---
 

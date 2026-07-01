@@ -578,8 +578,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "font-variation-settings") return `Controls variable font axes with ${decl.value}.`;
   if (decl.property === "zoom") return `Scales the element visually to ${decl.value}.`;
   if (decl.property === "shape-outside") return `Shapes inline content wrapping around the float with ${decl.value}.`;
+  if (decl.property === "shape-inside") return `Shapes content inside the block with ${decl.value}.`;
   if (decl.property === "shape-margin") return `Adds ${decl.value} margin around the float shape.`;
   if (decl.property === "shape-image-threshold") return `Uses ${decl.value} as the alpha threshold for image-based float shapes.`;
+  if (decl.property === "border-boundary") return `Constrains border drawing with the ${decl.value} boundary mode.`;
   if (decl.property === "container-name") return `Names the query container ${decl.value}.`;
   if (decl.property === "grid-column" || decl.property === "grid-row") return `Places the grid item on ${humanizeProperty(decl.property)} lines using ${decl.value}.`;
   if (/^grid-(?:column|row)-(?:start|end)$/.test(decl.property)) return `Places the grid item ${humanizeProperty(decl.property)} line at ${decl.value}.`;

@@ -52,6 +52,8 @@ export const visibilityValues = ["visible", "hidden", "collapse", ...globalKeywo
 export const contentVisibilityValues = ["visible", "hidden", "auto"] as const;
 // CSS Shapes: `shape-outside` shape-box keywords + `none`; basic-shape/image values go through the dynamic `[…]` fallback.
 export const shapeOutsideValues = ["none", "margin-box", "border-box", "padding-box", "content-box", ...globalKeywords] as const;
+export const shapeInsideValues = ["auto", "outside-shape", "display", "margin-box", "border-box", "padding-box", "content-box", ...globalKeywords] as const;
+export const borderBoundaryValues = ["none", "parent", "display", ...globalKeywords] as const;
 export const zIndexValues = ["auto", "1", "10", "100", "-1"] as const;
 
 // flexbox

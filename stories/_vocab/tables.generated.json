@@ -6020,6 +6020,72 @@
         "css": "shape-outside:url(mask.png);"
       }
     ],
+    "shape-inside": [
+      {
+        "class": "shape-inside:auto",
+        "css": "shape-inside:auto;"
+      },
+      {
+        "class": "shape-inside:outside-shape",
+        "css": "shape-inside:outside-shape;"
+      },
+      {
+        "class": "shape-inside:display",
+        "css": "shape-inside:display;"
+      },
+      {
+        "class": "shape-inside:margin-box",
+        "css": "shape-inside:margin-box;"
+      },
+      {
+        "class": "shape-inside:border-box",
+        "css": "shape-inside:border-box;"
+      },
+      {
+        "class": "shape-inside:padding-box",
+        "css": "shape-inside:padding-box;"
+      },
+      {
+        "class": "shape-inside:content-box",
+        "css": "shape-inside:content-box;"
+      },
+      {
+        "class": "shape-inside:inherit",
+        "css": "shape-inside:inherit;"
+      },
+      {
+        "class": "shape-inside:initial",
+        "css": "shape-inside:initial;"
+      },
+      {
+        "class": "shape-inside:revert",
+        "css": "shape-inside:revert;"
+      },
+      {
+        "class": "shape-inside:revert-layer",
+        "css": "shape-inside:revert-layer;"
+      },
+      {
+        "class": "shape-inside:unset",
+        "css": "shape-inside:unset;"
+      },
+      {
+        "class": "shape-inside:[circle(50%)]",
+        "css": "shape-inside:circle(50%);"
+      },
+      {
+        "class": "shape-inside:[circle(50%)_border-box]",
+        "css": "shape-inside:circle(50%) border-box;"
+      },
+      {
+        "class": "shape-inside:[url(mask.png)]",
+        "css": "shape-inside:url(mask.png);"
+      },
+      {
+        "class": "shape-inside:$shape",
+        "css": "shape-inside:var(--shape);"
+      }
+    ],
     "shape-margin": [
       {
         "class": "shape-margin:8",
@@ -6054,6 +6120,44 @@
       {
         "class": "shape-image-threshold:50%",
         "css": "shape-image-threshold:50%;"
+      }
+    ],
+    "border-boundary": [
+      {
+        "class": "border-boundary:none",
+        "css": "border-boundary:none;"
+      },
+      {
+        "class": "border-boundary:parent",
+        "css": "border-boundary:parent;"
+      },
+      {
+        "class": "border-boundary:display",
+        "css": "border-boundary:display;"
+      },
+      {
+        "class": "border-boundary:inherit",
+        "css": "border-boundary:inherit;"
+      },
+      {
+        "class": "border-boundary:initial",
+        "css": "border-boundary:initial;"
+      },
+      {
+        "class": "border-boundary:revert",
+        "css": "border-boundary:revert;"
+      },
+      {
+        "class": "border-boundary:revert-layer",
+        "css": "border-boundary:revert-layer;"
+      },
+      {
+        "class": "border-boundary:unset",
+        "css": "border-boundary:unset;"
+      },
+      {
+        "class": "border-boundary:$mode",
+        "css": "border-boundary:var(--mode);"
       }
     ]
   },

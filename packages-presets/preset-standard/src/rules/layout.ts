@@ -103,14 +103,20 @@ export const layout: Rule<Theme>[] = [
   [/^continue:(.+)$/, ([, v]) => ({ continue: h.bracket.cssvar.global(v) }), { autocomplete: ["continue:auto", "continue:discard", "continue:collapse"] }],
   [/^max-lines:(.+)$/, ([, v]) => ({ "max-lines": resolveMaxLines(v) }), { autocomplete: ["max-lines:<integer>", "max-lines:none"] }],
 
-  // ── CSS Shapes (`shape-outside` / `shape-margin` / `shape-image-threshold`) ──
+  // ── CSS Shapes (`shape-outside` / `shape-inside` / `shape-margin` / `shape-image-threshold`) ──
   // shape-outside: W3C `none | <basic-shape> | <image> | <shape-box>`. shape-box keywords are enums;
   // basic-shapes / images go through the `[…]` fallback (e.g. `[circle(50%)]`, `[url(mask.png)]`); `$var`/globals.
   ...makeStaticRules("shape-outside", constants.shapeOutsideValues),
   [/^shape-outside:(.+)$/, ([, v]) => ({ "shape-outside": h.bracket.cssvar.none.global(v) }), { autocomplete: ["shape-outside:(none|margin-box|border-box|padding-box|content-box)", "shape-outside:[circle(50%)]"] }],
+  // shape-inside extends CSS Shapes for round displays with `display`; basic-shapes/images use `[…]`.
+  ...makeStaticRules("shape-inside", constants.shapeInsideValues),
+  [/^shape-inside:(.+)$/, ([, v]) => ({ "shape-inside": h.bracket.cssvar.global(v) }), { autocomplete: ["shape-inside:(auto|outside-shape|display)", "shape-inside:[circle(50%)]"] }],
   // shape-margin: W3C `<length-percentage>`. Bare number → rem; `<percentage>` / `[…]` / `$var` / globals.
   [/^shape-margin:(.+)$/, ([, v]) => ({ "shape-margin": h.bracket.cssvar.global.rem(v) }), { autocomplete: "shape-margin:<num>" }],
   // shape-image-threshold: W3C `<number> | <percentage>` (alpha cutoff 0..1). Bare number passes through (`0.5`→`0.5`),
   // `<percentage>` (`50%`) passes through, `[…]` / `$var` / globals.
   [/^shape-image-threshold:(.+)$/, ([, v]) => ({ "shape-image-threshold": h.bracket.cssvar.global.number(v) ?? v }), { autocomplete: "shape-image-threshold:<num>" }],
+  // border-boundary: Round Display `none | parent | display`; `$var`/globals and arbitrary values follow the standard fallback.
+  ...makeStaticRules("border-boundary", constants.borderBoundaryValues),
+  [/^border-boundary:(.+)$/, ([, v]) => ({ "border-boundary": h.bracket.cssvar.global(v) }), { autocomplete: ["border-boundary:none", "border-boundary:parent", "border-boundary:display"] }],
 ];

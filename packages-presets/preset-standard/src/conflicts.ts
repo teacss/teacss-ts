@@ -164,6 +164,8 @@ const overlaps: Overlaps = {
   orphans: ["orphans"],
   widows: ["widows"],
   all: ["all"],
+  "shape-inside": ["shape-inside"],
+  "border-boundary": ["border-boundary"],
 
   "bg-position": ["background-position-x", "background-position-y"],
   "bg-position-x": ["background-position-x"],
