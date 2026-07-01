@@ -1,6 +1,30 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnSpanDemo, GridColumnsDemo, GridRowSpanDemo, GridRowsDemo, GridTemplateAreasDemo } from "./GridDemo";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo, GridTemplateAreasDemo } from "./GridDemo";
+
+const gridTable = tables.grid as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => gridTable[property]?.map((row) => row.class) ?? [];
+
+const gridDemos: [string, ComponentType][] = [
+  ["grid-columns", GridColumnsDemo],
+  ["grid-rows", GridRowsDemo],
+  ["grid-auto-flow", GridAutoFlowDemo],
+  ["grid-auto-columns", GridAutoColumnsDemo],
+  ["grid-auto-rows", GridAutoRowsDemo],
+  ["grid-area", GridAreaDemo],
+  ["grid-column", GridColumnDemo],
+  ["grid-row", GridRowDemo],
+  ["grid-column-span", GridColumnSpanDemo],
+  ["grid-row-span", GridRowSpanDemo],
+  ["grid-column-start", GridColumnStartDemo],
+  ["grid-column-end", GridColumnEndDemo],
+  ["grid-row-start", GridRowStartDemo],
+  ["grid-row-end", GridRowEndDemo],
+  ["grid-template-areas", GridTemplateAreasDemo],
+];
 
 function expectImplicitTrackDemo(html: string, property: "grid-auto-columns" | "grid-auto-rows", arbitraryValue: string) {
   for (const value of ["auto", "min", "max", "fr"]) {
@@ -12,6 +36,13 @@ function expectImplicitTrackDemo(html: string, property: "grid-auto-columns" | "
   expect(html).toContain(`${property}:$track`);
   expect(html).toContain("CSS variable");
 }
+
+test.each(gridDemos)("%s demo teaches every generated grid token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("grid-columns teaches equal columns and custom track lists", () => {
   const html = renderToStaticMarkup(<GridColumnsDemo />);
