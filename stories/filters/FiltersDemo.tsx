@@ -1,4 +1,12 @@
+import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+
+type BackdropDemoRow = RuleGuidanceRow & {
+  sampleClassName?: string;
+  sampleLabel?: ReactNode;
+};
 
 // Every filter swatch shares the same colorful base so the effect of each value
 // is easy to read across a ramp. A monospace label sits centered on the fill.
@@ -240,134 +248,136 @@ export function BackdropFilterDemo() {
   );
 }
 
-// Each backdrop-* utility is one sub-filter of backdrop-filter — it acts on
-// whatever sits behind the panel. The patterned background gives it something
-// to act on; the panel floats over it via position:absolute.
-const backdropStage = { position: "relative", width: 220, height: 80, background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px)" } as const;
-const backdropPanel = { position: "absolute", inset: 16, display: "grid", placeItems: "center", color: "#fff" } as const;
+// Each backdrop-* utility is one sub-filter of backdrop-filter. The patterned
+// stage gives the transparent panel real content behind it, so the effect reads.
+const backdropStage: CSSProperties = {
+  position: "relative",
+  width: 220,
+  height: 92,
+  overflow: "hidden",
+  background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px,#fde047 24px 36px)",
+};
+const backdropPanel: CSSProperties = {
+  position: "absolute",
+  inset: 14,
+  display: "grid",
+  placeItems: "center",
+  color: "#fff",
+  background: "rgb(255 255 255 / 18%)",
+  border: "1px solid rgb(255 255 255 / 48%)",
+  fontFamily: "ui-monospace, monospace",
+  fontWeight: 600,
+};
 
-export function BackdropBlurDemo() {
+function BackdropSample({ className, children }: { className: string; children: ReactNode }) {
   return (
-    <DemoCanvas title="backdrop-blur" intro="Blurs the content behind the panel.">
-      <DemoSection label="backdrop-blur:2x" note="Gaussian-blurs whatever sits behind the panel.">
-        <div style={backdropStage}>
-          <div className="backdrop-blur:2x" style={backdropPanel}>
-            blur
-          </div>
-        </div>
-      </DemoSection>
+    <div style={backdropStage}>
+      <div className={className} style={backdropPanel}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function BackdropSamples({ rows }: { rows: readonly BackdropDemoRow[] }) {
+  return (
+    <div style={demoSampleGrid}>
+      {rows.map((row) => (
+        <LabeledSample key={row.className} label={row.className}>
+          <BackdropSample className={row.sampleClassName ?? row.className}>{row.sampleLabel ?? row.className.slice(row.className.indexOf(":") + 1)}</BackdropSample>
+        </LabeledSample>
+      ))}
+    </div>
+  );
+}
+
+function BackdropGuidedDemo({ title, intro, note, rows }: { title: string; intro: ReactNode; note: ReactNode; rows: readonly BackdropDemoRow[] }) {
+  return (
+    <DemoCanvas title={title} intro={intro}>
+      <RuleGuidanceSection label={`${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`filters-${title}`}>
+        <BackdropSamples rows={rows} />
+      </RuleGuidanceSection>
     </DemoCanvas>
   );
+}
+
+export function BackdropBlurDemo() {
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-blur:none", guidance: "The baseline: the content behind the panel stays sharp.", sampleLabel: "none" },
+    { className: "backdrop-blur:2x", guidance: "A readable frosted-panel blur that softens the background without hiding it.", sampleLabel: "2x" },
+    { className: "backdrop-blur:4x", guidance: "A stronger blur for glassy overlays where the backdrop should become secondary.", sampleLabel: "4x" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-blur" intro="Blurs the content behind the panel, not the panel's own text." note="Use backdrop-blur when the overlay should stay readable while the page behind it softens." rows={rows} />;
 }
 
 export function BackdropBrightnessDemo() {
-  return (
-    <DemoCanvas title="backdrop-brightness" intro="Scales the brightness of the content behind the panel.">
-      <DemoSection label="backdrop-brightness:50" note="Darkens the backdrop to 50% brightness.">
-        <div style={backdropStage}>
-          <div className="backdrop-brightness:50" style={backdropPanel}>
-            bright
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-brightness:50", guidance: "Darkens the backdrop to half brightness under the panel.", sampleLabel: "50" },
+    { className: "backdrop-brightness:100", guidance: "The baseline: the backdrop keeps its original brightness.", sampleLabel: "100" },
+    { className: "backdrop-brightness:150", guidance: "Brightens the backdrop, useful when the panel needs a lighter glass effect.", sampleLabel: "150" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-brightness" intro="Scales the brightness of the content behind the panel." note="Brightness below 100 darkens the backdrop; values above 100 brighten it." rows={rows} />;
 }
 
 export function BackdropContrastDemo() {
-  return (
-    <DemoCanvas title="backdrop-contrast" intro="Scales the contrast of the content behind the panel.">
-      <DemoSection label="backdrop-contrast:50" note="Lowers the backdrop's contrast to 50%.">
-        <div style={backdropStage}>
-          <div className="backdrop-contrast:50" style={backdropPanel}>
-            contrast
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-contrast:50", guidance: "Flattens the backdrop so busy content competes less with the panel.", sampleLabel: "50" },
+    { className: "backdrop-contrast:100", guidance: "The baseline: no extra contrast change.", sampleLabel: "100" },
+    { className: "backdrop-contrast:200", guidance: "Pushes the backdrop to high contrast for a more graphic glass effect.", sampleLabel: "200" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-contrast" intro="Scales the contrast of the content behind the panel." note="Use contrast carefully: high contrast can make the backdrop noisier behind text." rows={rows} />;
 }
 
 export function BackdropGrayscaleDemo() {
-  return (
-    <DemoCanvas title="backdrop-grayscale" intro="Desaturates the content behind the panel toward gray.">
-      <DemoSection label="backdrop-grayscale:100" note="Removes all color from the backdrop.">
-        <div style={backdropStage}>
-          <div className="backdrop-grayscale:100" style={backdropPanel}>
-            gray
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-grayscale:0", guidance: "The baseline: the backdrop keeps full color.", sampleLabel: "0" },
+    { className: "backdrop-grayscale:50", guidance: "Partially removes color, calming the backdrop without making it fully gray.", sampleLabel: "50" },
+    { className: "backdrop-grayscale:100", guidance: "Removes all backdrop color under the panel.", sampleLabel: "100" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-grayscale" intro="Desaturates the content behind the panel toward gray." note="Grayscale is useful when a panel should quiet colorful content behind it." rows={rows} />;
 }
 
 export function BackdropHueRotateDemo() {
-  return (
-    <DemoCanvas title="backdrop-hue-rotate" intro="Rotates the hues of the content behind the panel.">
-      <DemoSection label="backdrop-hue-rotate:90" note="Rotates the backdrop's hues by 90 degrees.">
-        <div style={backdropStage}>
-          <div className="backdrop-hue-rotate:90" style={backdropPanel}>
-            hue
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-hue-rotate:45", guidance: "A small color-wheel shift applied only to content behind the panel.", sampleLabel: "45" },
+    { className: "backdrop-hue-rotate:90", guidance: "A quarter-turn hue shift; useful for showing that backdrop filters can recolor, not just blur.", sampleLabel: "90" },
+    { className: "backdrop-hue-rotate:180", guidance: "A half-turn shift that pushes colors toward their opposites.", sampleLabel: "180" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-hue-rotate" intro="Rotates the hues of the content behind the panel." note="Hue rotation affects the backdrop through the overlay; it does not recolor the panel text itself." rows={rows} />;
 }
 
 export function BackdropInvertDemo() {
-  return (
-    <DemoCanvas title="backdrop-invert" intro="Inverts the color channels of the content behind the panel.">
-      <DemoSection label="backdrop-invert:100" note="Inverts every channel of the backdrop.">
-        <div style={backdropStage}>
-          <div className="backdrop-invert:100" style={backdropPanel}>
-            invert
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-invert:0", guidance: "The baseline: backdrop colors are unchanged.", sampleLabel: "0" },
+    { className: "backdrop-invert:50", guidance: "A partial inversion that washes colors toward the middle.", sampleLabel: "50" },
+    { className: "backdrop-invert:100", guidance: "A full color-channel inversion of the backdrop.", sampleLabel: "100" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-invert" intro="Inverts the color channels of the content behind the panel." note="Invert is a strong visual treatment; use it when the overlay intentionally changes the scene behind it." rows={rows} />;
 }
 
 export function BackdropOpacityDemo() {
-  return (
-    <DemoCanvas title="backdrop-opacity" intro="Fades the strength of the backdrop filter.">
-      <DemoSection label="backdrop-blur:2x backdrop-opacity:50" note="Applies the backdrop blur at 50% strength.">
-        <div style={backdropStage}>
-          <div className="backdrop-blur:2x backdrop-opacity:50" style={backdropPanel}>
-            opacity
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-opacity:25", sampleClassName: "backdrop-blur:4x backdrop-opacity:25", guidance: "Runs the backdrop blur at a faint 25% strength.", sampleLabel: "25" },
+    { className: "backdrop-opacity:50", sampleClassName: "backdrop-blur:4x backdrop-opacity:50", guidance: "A balanced half-strength blur for subtle glass panels.", sampleLabel: "50" },
+    { className: "backdrop-opacity:100", sampleClassName: "backdrop-blur:4x backdrop-opacity:100", guidance: "The full backdrop-filter strength.", sampleLabel: "100" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-opacity" intro="Fades the strength of the backdrop filter functions." note="Backdrop opacity needs another backdrop filter to make the difference visible; these samples pair it with backdrop-blur:4x." rows={rows} />;
 }
 
 export function BackdropSaturateDemo() {
-  return (
-    <DemoCanvas title="backdrop-saturate" intro="Scales the color saturation of the content behind the panel.">
-      <DemoSection label="backdrop-saturate:50" note="Halves the backdrop's color saturation.">
-        <div style={backdropStage}>
-          <div className="backdrop-saturate:50" style={backdropPanel}>
-            saturate
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-saturate:50", guidance: "Softens the backdrop by cutting color intensity in half.", sampleLabel: "50" },
+    { className: "backdrop-saturate:100", guidance: "The baseline: original backdrop saturation.", sampleLabel: "100" },
+    { className: "backdrop-saturate:200", guidance: "Doubles the backdrop's color intensity under the panel.", sampleLabel: "200" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-saturate" intro="Scales the color saturation of the content behind the panel." note="Saturation below 100 quiets color; values above 100 make the backdrop more vivid." rows={rows} />;
 }
 
 export function BackdropSepiaDemo() {
-  return (
-    <DemoCanvas title="backdrop-sepia" intro="Applies a warm sepia tone to the content behind the panel.">
-      <DemoSection label="backdrop-sepia:100" note="Gives the backdrop a warm sepia tone.">
-        <div style={backdropStage}>
-          <div className="backdrop-sepia:100" style={backdropPanel}>
-            sepia
-          </div>
-        </div>
-      </DemoSection>
-    </DemoCanvas>
-  );
+  const rows: BackdropDemoRow[] = [
+    { className: "backdrop-sepia:0", guidance: "The baseline: no warm sepia cast.", sampleLabel: "0" },
+    { className: "backdrop-sepia:50", guidance: "Adds a partial warm tone to the backdrop.", sampleLabel: "50" },
+    { className: "backdrop-sepia:100", guidance: "Applies the full sepia effect to the content behind the panel.", sampleLabel: "100" },
+  ];
+  return <BackdropGuidedDemo title="backdrop-sepia" intro="Applies a warm sepia tone to the content behind the panel." note="Sepia can make backdrop content feel aged or muted without changing the foreground panel." rows={rows} />;
 }
