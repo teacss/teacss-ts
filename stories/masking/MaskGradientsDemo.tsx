@@ -1,4 +1,5 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { MaskGuidance } from "./maskingGuidance";
 
 // A filled, photo-like backdrop so the mask's transparency reads against the page.
 const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#7c3aed,#ec4899)" } as const;
@@ -11,6 +12,7 @@ const filled = { width: 280, height: 88, background: "linear-gradient(135deg,#7c
 export function MaskLinearDemo() {
   return (
     <DemoCanvas title="mask-linear" intro="Linear gradient mask — fades along a straight line. `mask-linear:<angle>` accepts numbers, CSS angle units, or bracketed exact CSS. The stop tokens set alpha: black/white/current keep pixels, transparent hides them.">
+      <MaskGuidance property="mask-linear" note="Linear mask tokens assemble one mask-image layer: enable the layer, set an angle, then add from/via/to color stops." />
       <DemoSection label="mask-linear:90  from:black → to:transparent" note="90° fades out to the right — opaque on the left.">
         <div className="mask-linear:90 mask-linear-from:black mask-linear-to:transparent" style={filled} />
       </DemoSection>
@@ -53,6 +55,7 @@ export function MaskLinearDemo() {
 export function MaskRadialDemo() {
   return (
     <DemoCanvas title="mask-radial" intro="Radial gradient mask — fades outward from a center point. `mask-radial:` controls shape or size, `mask-radial-at:` moves the origin, and the stop tokens again describe visible vs hidden alpha.">
+      <MaskGuidance property="mask-radial" note="Radial mask tokens assemble one radial layer: choose shape or size, move the center, then add visible and hidden stops." />
       <DemoSection label="mask-radial  from:black → to:transparent" note="Opaque at the center, fading out to the edges — a vignette.">
         <div className="mask-radial mask-radial-from:black mask-radial-to:transparent" style={filled} />
       </DemoSection>
@@ -95,6 +98,7 @@ export function MaskRadialDemo() {
 export function MaskConicDemo() {
   return (
     <DemoCanvas title="mask-conic" intro="Conic gradient mask — opacity sweeps around a center point like a clock hand. `mask-conic:<angle>` rotates the start, `mask-conic-at:` moves the pivot, and stop positions choose where the sweep changes.">
+      <MaskGuidance property="mask-conic" note="Conic mask tokens assemble a clock-like sweep: enable the layer, rotate it, move the pivot, then set color stops." />
       <DemoSection label="mask-conic  from:black → to:transparent" note="Opacity sweeps from opaque around to transparent.">
         <div className="mask-conic mask-conic-from:black mask-conic-to:transparent" style={filled} />
       </DemoSection>
@@ -129,6 +133,7 @@ export function MaskConicDemo() {
 export function MaskEdgesDemo() {
   return (
     <DemoCanvas title="mask-edges" intro="Directional edge fades — the most common mask. `mask-t/b/l/r` fade one side; `mask-x/y` fade both ends of an axis. Use color stops for visibility and percentage/spacing stops to control how far the fade travels.">
+      <MaskGuidance property="mask-edges" note="Edge mask tokens build common one-side and two-side fades with from/to stops for each direction." />
       <DemoSection label="mask-b-from:black  mask-b-to:transparent" note="Fades out toward the bottom — the classic 'fade the end of a scroll area' effect.">
         <div className="mask-b-from:black mask-b-to:transparent" style={filled} />
       </DemoSection>
