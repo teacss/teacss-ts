@@ -1,10 +1,33 @@
 import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
 import { FlexBasisDemo, FlexDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, GapDemo, OrderDemo } from "./FlexboxDemo";
+
+const flexboxTable = tables.flexbox as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => flexboxTable[property]?.map((row) => row.class) ?? [];
+const flexboxDemos: [string, ComponentType][] = [
+  ["flex-direction", FlexDirectionDemo],
+  ["flex-wrap", FlexWrapDemo],
+  ["flex", FlexDemo],
+  ["flex-basis", FlexBasisDemo],
+  ["flex-grow", FlexGrowDemo],
+  ["flex-shrink", FlexShrinkDemo],
+  ["order", OrderDemo],
+  ["gap", GapDemo],
+];
 
 function expectTokens(html: string, tokens: readonly string[]) {
   for (const token of tokens) expect(html).toContain(token);
 }
+
+test.each(flexboxDemos)("%s demo teaches every generated flexbox token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
 
 test("flex-direction and flex-wrap demos teach longhand tokens plus bare shorthands", () => {
   const directionHtml = renderToStaticMarkup(<FlexDirectionDemo />);
