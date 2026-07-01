@@ -209,6 +209,25 @@ function overlapProbe(prefix: string): string {
     "view-transition-class": "view-transition-class:none",
     "view-transition-group": "view-transition-group:normal",
     "view-transition-scope": "view-transition-scope:none",
+    pause: "pause:none",
+    "pause-before": "pause-before:none",
+    "pause-after": "pause-after:none",
+    rest: "rest:none",
+    "rest-before": "rest-before:none",
+    "rest-after": "rest-after:none",
+    cue: "cue:none",
+    "cue-before": "cue-before:none",
+    "cue-after": "cue-after:none",
+    speak: "speak:auto",
+    "speak-as": "speak-as:normal",
+    "voice-balance": "voice-balance:center",
+    "voice-duration": "voice-duration:auto",
+    "voice-family": "voice-family:male",
+    "voice-pitch": "voice-pitch:medium",
+    "voice-range": "voice-range:medium",
+    "voice-rate": "voice-rate:normal",
+    "voice-stress": "voice-stress:normal",
+    "voice-volume": "voice-volume:medium",
     "min-intrinsic-sizing": "min-intrinsic-sizing:legacy",
     "interpolate-size": "interpolate-size:numeric-only",
     "contain-intrinsic-size": "contain-intrinsic-size:1",
@@ -303,6 +322,8 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["vertical-align"]).toEqual(["baseline-source", "alignment-baseline", "baseline-shift"]);
     expect(conflicts.overlaps["baseline-shift"]).toEqual(["baseline-shift"]);
     expect(conflicts.overlaps["text-box-trim"]).toEqual(["text-box-trim"]);
+    expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
+    expect(conflicts.overlaps.cue).toEqual(["cue-before", "cue-after"]);
   });
 
   it("keeps footprints unique and non-empty", () => {

@@ -446,6 +446,12 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "pointer-events") return `Controls hit testing with the ${decl.value} pointer-events mode.`;
   if (decl.property === "touch-action") return `Allows touch behavior using ${decl.value}.`;
   if (decl.property === "user-drag") return `Controls whether the element can be dragged by the user with ${decl.value}.`;
+  if (decl.property === "pause" || decl.property.startsWith("pause-")) return `Controls the outer aural pause boundary with ${decl.value}.`;
+  if (decl.property === "rest" || decl.property.startsWith("rest-")) return `Controls the inner aural rest boundary with ${decl.value}.`;
+  if (decl.property === "cue" || decl.property.startsWith("cue-")) return `Controls an aural audio cue with ${decl.value}.`;
+  if (decl.property === "speak") return `Controls whether the element is rendered aurally with ${decl.value}.`;
+  if (decl.property === "speak-as") return `Controls speech pronunciation mode with ${decl.value}.`;
+  if (decl.property.startsWith("voice-")) return `Controls ${humanizeProperty(decl.property)} for speech synthesis with ${decl.value}.`;
   if (decl.property === "object-position") return `Positions replaced content at ${decl.value} inside its box.`;
   if (decl.property === "mask-repeat") return `Repeats the mask image using ${decl.value}.`;
   if (alignmentProperties.has(decl.property)) return `Uses ${decl.value} for ${humanizeProperty(decl.property)} alignment.`;

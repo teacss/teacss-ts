@@ -17,7 +17,7 @@
 - [Text](#text) · [Counters](#counters) · [Backgrounds](#backgrounds) · [Borders](#borders)
 - [Shadows](#shadows) · [Filters](#filters) · [Compositing](#compositing) · [Masking](#masking)
 - [Transforms](#transforms) · [Transitions](#transitions) · [Animations](#animations) · [Scrolling](#scrolling)
-- [Tables](#tables) · [Interactivity](#interactivity) · [SVG](#svg) · [Rendering](#rendering)
+- [Tables](#tables) · [Interactivity](#interactivity) · [Speech](#speech) · [SVG](#svg) · [Rendering](#rendering)
 - [A11y](#a11y)
 
 ---
@@ -2822,6 +2822,62 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `caret-color:blue-800/50` | `caret-color: color-mix(in oklab, …)` | `/NN` 透明度 |
 
 与 `accent-color` 完全平行,共用颜色语法,详见 ## Colors。
+
+---
+
+## Speech
+
+CSS Speech 1 的属性面向 aural rendering 与 speech synthesis。TeaCSS 使用 W3C property 全名前缀,避免把语音媒体的旧 CSS2 aural 语法混进常规视觉属性。
+
+### `pause:` / `pause-before:` / `pause-after:` → aural pause boundaries
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `pause:medium` / `pause-before:strong` / `pause-after:none` | `pause: medium` / `pause-before: strong` / `pause-after: none` | W3C 关键字:`none` `x-weak` `weak` `medium` `strong` `x-strong` + 全局关键字 |
+| `pause:200` / `pause-before:1s` | `pause: 200ms` / `pause-before: 1s` | 裸数字按非负时间解析为 ms;负时间不输出 |
+| `pause:[30ms_40ms]` | `pause: 30ms 40ms` | shorthand 双时间值用任意值,`_` → 空格 |
+| `pause:$boundary` / `pause:inherit` | `pause: var(--boundary)` / `pause: inherit` | css-var / 全局关键字 |
+
+### `rest:` / `rest-before:` / `rest-after:` → inner aural rests
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `rest:weak` / `rest-before:x-weak` / `rest-after:x-strong` | `rest: weak` / `rest-before: x-weak` / `rest-after: x-strong` | 与 `pause*` 相同的边界关键字集 |
+| `rest:120` / `rest-after:1s` | `rest: 120ms` / `rest-after: 1s` | 裸数字按非负时间解析为 ms;负时间不输出 |
+| `rest:[80ms_120ms]` / `rest:$space` | `rest: 80ms 120ms` / `rest: var(--space)` | 任意双值 / css-var |
+
+### `cue:` / `cue-before:` / `cue-after:` → aural cues
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `cue:none` / `cue-before:none` / `cue-after:none` | `<property>: none` | 清除对应 audio cue |
+| `cue-before:url(#chime)` | `cue-before: url(#chime)` | 直接 URL 透传 |
+| `cue-before:[url(#chime)_-3dB]` / `cue-after:[url(#chime)_+3dB]` | `cue-before: url(#chime) -3dB` / `cue-after: url(#chime) +3dB` | URL + `<decibel>` 组合值用任意值 |
+| `cue:[url(#chime)_none]` / `cue:$cue` / `cue:initial` | `cue: url(#chime) none` / `var(--cue)` / `initial` | shorthand 双值 / css-var / 全局关键字 |
+
+### `speak:` / `speak-as:` → speech inclusion and pronunciation
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `speak:auto` / `speak:never` / `speak:always` | `speak: <值>` | 控制元素是否参与 aural rendering |
+| `speak-as:normal` / `spell-out` / `digits` / `literal-punctuation` / `no-punctuation` | `speak-as: <值>` | 控制文本如何发音 |
+| `speak-as:[spell-out_digits]` / `[digits_literal-punctuation]` | `speak-as: spell-out digits` / `digits literal-punctuation` | 组合值走任意值 |
+| `speak:$mode` / `speak-as:unset` | `speak: var(--mode)` / `speak-as: unset` | css-var / 全局关键字 |
+
+### `voice-*:` → speech synthesis voice controls
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `voice-balance:left` / `center` / `right` / `leftwards` / `rightwards` | `voice-balance: <值>` | 声像平衡关键字 |
+| `voice-balance:-50` / `0` / `50` | `voice-balance: <number>` | 仅接受 -100 到 100 的裸数字 |
+| `voice-duration:auto` / `voice-duration:500` / `voice-duration:1.25s` | `voice-duration: auto` / `500ms` / `1.25s` | `auto` 或非负时间 |
+| `voice-family:male` / `female` / `neutral` / `preserve` | `voice-family: <值>` | 标准 generic voice 与 preserve |
+| `voice-family:[announcer,_old_male]` | `voice-family: announcer, old male` | 具名 voice family 与列表用任意值表达 |
+| `voice-pitch:medium` / `voice-range:low` | `<property>: <值>` | pitch/range 关键字:`x-low` `low` `medium` `high` `x-high` |
+| `voice-pitch:+2st` / `voice-range:50%` / `voice-pitch:[200Hz_absolute]` | `<property>: <值>` | 接受 `<frequency>`、`<semitones>`、百分比、组合任意值 |
+| `voice-rate:normal` / `slow` / `fast` / `voice-rate:120` | `voice-rate: normal` / `slow` / `fast` / `120%` | 裸数字转百分比;负值不输出 |
+| `voice-stress:normal` / `strong` / `moderate` / `none` / `reduced` | `voice-stress: <值>` | 语音重音强度 |
+| `voice-volume:silent` / `soft` / `loud` / `voice-volume:-6dB` / `[soft_-3dB]` | `voice-volume: <值>` | 静音/音量关键字、dB、组合任意值 |
 
 ---
 

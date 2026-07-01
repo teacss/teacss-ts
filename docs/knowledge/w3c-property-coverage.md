@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 482 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 159 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 501 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 140 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 478 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 163 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 501 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 140 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -891,29 +891,29 @@ td:last-child {
 | [`frame-sizing`](https://drafts.csswg.org/css-sizing-4/#propdef-frame-sizing) | × | ED | 不提供: 编辑草案属性,实现和教学证据不足。 |
 | [`min-intrinsic-sizing`](https://www.w3.org/TR/css-sizing-4/#propdef-min-intrinsic-sizing) | ✓ | WD | `min-intrinsic-sizing:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
-### css-speech-1 (0/19)
+### css-speech-1 (19/19)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`cue`](https://www.w3.org/TR/css-speech-1/#propdef-cue) | 待提供 | CRD | 建议名称: `cue:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`cue-after`](https://www.w3.org/TR/css-speech-1/#propdef-cue-after) | 待提供 | CRD | 建议名称: `cue-after:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`cue-before`](https://www.w3.org/TR/css-speech-1/#propdef-cue-before) | 待提供 | CRD | 建议名称: `cue-before:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`pause`](https://www.w3.org/TR/css-speech-1/#propdef-pause) | 待提供 | CRD | 建议名称: `pause:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`pause-after`](https://www.w3.org/TR/css-speech-1/#propdef-pause-after) | 待提供 | CRD | 建议名称: `pause-after:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`pause-before`](https://www.w3.org/TR/css-speech-1/#propdef-pause-before) | 待提供 | CRD | 建议名称: `pause-before:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`rest`](https://www.w3.org/TR/css-speech-1/#propdef-rest) | 待提供 | CRD | 建议名称: `rest:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`rest-after`](https://www.w3.org/TR/css-speech-1/#propdef-rest-after) | 待提供 | CRD | 建议名称: `rest-after:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`rest-before`](https://www.w3.org/TR/css-speech-1/#propdef-rest-before) | 待提供 | CRD | 建议名称: `rest-before:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`speak`](https://www.w3.org/TR/css-speech-1/#propdef-speak) | 待提供 | CRD | 建议名称: `speak:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`speak-as`](https://www.w3.org/TR/css-speech-1/#propdef-speak-as) | 待提供 | CRD | 建议名称: `speak-as:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-balance`](https://www.w3.org/TR/css-speech-1/#propdef-voice-balance) | 待提供 | CRD | 建议名称: `voice-balance:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-duration`](https://www.w3.org/TR/css-speech-1/#propdef-voice-duration) | 待提供 | CRD | 建议名称: `voice-duration:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-family`](https://www.w3.org/TR/css-speech-1/#propdef-voice-family) | 待提供 | CRD | 建议名称: `voice-family:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-pitch`](https://www.w3.org/TR/css-speech-1/#propdef-voice-pitch) | 待提供 | CRD | 建议名称: `voice-pitch:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-range`](https://www.w3.org/TR/css-speech-1/#propdef-voice-range) | 待提供 | CRD | 建议名称: `voice-range:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-rate`](https://www.w3.org/TR/css-speech-1/#propdef-voice-rate) | 待提供 | CRD | 建议名称: `voice-rate:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-stress`](https://www.w3.org/TR/css-speech-1/#propdef-voice-stress) | 待提供 | CRD | 建议名称: `voice-stress:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-volume`](https://www.w3.org/TR/css-speech-1/#propdef-voice-volume) | 待提供 | CRD | 建议名称: `voice-volume:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
+| [`cue`](https://www.w3.org/TR/css-speech-1/#propdef-cue) | ✓ | CRD | `cue:`; 建议保留: CSS Speech aural cue shorthand,与 longhand 同批提供便于学习 aural box model。 |
+| [`cue-after`](https://www.w3.org/TR/css-speech-1/#propdef-cue-after) | ✓ | CRD | `cue-after:`; 建议保留: CSS Speech cue longhand。 |
+| [`cue-before`](https://www.w3.org/TR/css-speech-1/#propdef-cue-before) | ✓ | CRD | `cue-before:`; 建议保留: CSS Speech cue longhand。 |
+| [`pause`](https://www.w3.org/TR/css-speech-1/#propdef-pause) | ✓ | CRD | `pause:`; 建议保留: CSS Speech aural pause shorthand,与 longhand 同批提供便于学习 aural box model。 |
+| [`pause-after`](https://www.w3.org/TR/css-speech-1/#propdef-pause-after) | ✓ | CRD | `pause-after:`; 建议保留: CSS Speech pause longhand。 |
+| [`pause-before`](https://www.w3.org/TR/css-speech-1/#propdef-pause-before) | ✓ | CRD | `pause-before:`; 建议保留: CSS Speech pause longhand。 |
+| [`rest`](https://www.w3.org/TR/css-speech-1/#propdef-rest) | ✓ | CRD | `rest:`; 建议保留: CSS Speech aural rest shorthand,与 longhand 同批提供便于学习 aural box model。 |
+| [`rest-after`](https://www.w3.org/TR/css-speech-1/#propdef-rest-after) | ✓ | CRD | `rest-after:`; 建议保留: CSS Speech rest longhand。 |
+| [`rest-before`](https://www.w3.org/TR/css-speech-1/#propdef-rest-before) | ✓ | CRD | `rest-before:`; 建议保留: CSS Speech rest longhand。 |
+| [`speak`](https://www.w3.org/TR/css-speech-1/#propdef-speak) | ✓ | CRD | `speak:`; 建议保留: CSS Speech speech-tree participation control。 |
+| [`speak-as`](https://www.w3.org/TR/css-speech-1/#propdef-speak-as) | ✓ | CRD | `speak-as:`; 建议保留: CSS Speech pronunciation mode control。 |
+| [`voice-balance`](https://www.w3.org/TR/css-speech-1/#propdef-voice-balance) | ✓ | CRD | `voice-balance:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-duration`](https://www.w3.org/TR/css-speech-1/#propdef-voice-duration) | ✓ | CRD | `voice-duration:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-family`](https://www.w3.org/TR/css-speech-1/#propdef-voice-family) | ✓ | CRD | `voice-family:`; 建议保留: CSS Speech generic voice 和 named voice family 入口。 |
+| [`voice-pitch`](https://www.w3.org/TR/css-speech-1/#propdef-voice-pitch) | ✓ | CRD | `voice-pitch:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-range`](https://www.w3.org/TR/css-speech-1/#propdef-voice-range) | ✓ | CRD | `voice-range:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-rate`](https://www.w3.org/TR/css-speech-1/#propdef-voice-rate) | ✓ | CRD | `voice-rate:`; 建议保留: CSS Speech synthesis rate control。 |
+| [`voice-stress`](https://www.w3.org/TR/css-speech-1/#propdef-voice-stress) | ✓ | CRD | `voice-stress:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-volume`](https://www.w3.org/TR/css-speech-1/#propdef-voice-volume) | ✓ | CRD | `voice-volume:`; 建议保留: CSS Speech synthesis volume control。 |
 
 ### css-tables-3 (5/5)
 

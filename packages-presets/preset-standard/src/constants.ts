@@ -382,6 +382,19 @@ export const positionTryFallbackValues = ["none", "flip-block", "flip-inline", "
 export const caretShapeValues = ["auto", "bar", "block", "underscore", ...globalKeywords] as const;
 export const printColorAdjustValues = ["economy", "exact", ...globalKeywords] as const;
 
+// CSS Speech Level 1
+export const speechBoundaryValues = ["none", "x-weak", "weak", "medium", "strong", "x-strong", ...globalKeywords] as const;
+export const cueValues = ["none", ...globalKeywords] as const;
+export const speakValues = ["auto", "never", "always", ...globalKeywords] as const;
+export const speakAsValues = ["normal", "spell-out", "digits", "literal-punctuation", "no-punctuation", ...globalKeywords] as const;
+export const voiceBalanceValues = ["left", "center", "right", "leftwards", "rightwards", ...globalKeywords] as const;
+export const voiceDurationValues = ["auto", ...globalKeywords] as const;
+export const voiceFamilyValues = ["preserve", "male", "female", "neutral", ...globalKeywords] as const;
+export const voicePitchRangeValues = ["x-low", "low", "medium", "high", "x-high", ...globalKeywords] as const;
+export const voiceRateValues = ["normal", "x-slow", "slow", "medium", "fast", "x-fast", ...globalKeywords] as const;
+export const voiceStressValues = ["normal", "strong", "moderate", "none", "reduced", ...globalKeywords] as const;
+export const voiceVolumeValues = ["silent", "x-soft", "soft", "medium", "loud", "x-loud", ...globalKeywords] as const;
+
 // accessibility
 export const forcedColorAdjustValues = ["auto", "none", "preserve-parent-color", ...globalKeywords] as const;
 // `edge` is an alias for the standard `crisp-edges` (see optimization.ts valueMap).

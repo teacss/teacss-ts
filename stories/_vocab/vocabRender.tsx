@@ -32,6 +32,7 @@ const authoredGuidanceCategories = new Set([
   "scrolling",
   "shadows",
   "sizing",
+  "speech",
   "svg",
   "tables",
   "text",

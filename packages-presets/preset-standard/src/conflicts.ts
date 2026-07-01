@@ -105,6 +105,9 @@ const backdropComponentAtoms = {
   "backdrop-saturate": "backdrop-saturate",
   "backdrop-sepia": "backdrop-sepia",
 } as const;
+const pauseAtoms = ["pause-before", "pause-after"];
+const restAtoms = ["rest-before", "rest-after"];
+const cueAtoms = ["cue-before", "cue-after"];
 
 const overlaps: Overlaps = {
   ...one("display"),
@@ -361,6 +364,26 @@ const overlaps: Overlaps = {
   "view-transition-class": ["view-transition-class"],
   "view-transition-group": ["view-transition-group"],
   "view-transition-scope": ["view-transition-scope"],
+
+  pause: pauseAtoms,
+  "pause-before": ["pause-before"],
+  "pause-after": ["pause-after"],
+  rest: restAtoms,
+  "rest-before": ["rest-before"],
+  "rest-after": ["rest-after"],
+  cue: cueAtoms,
+  "cue-before": ["cue-before"],
+  "cue-after": ["cue-after"],
+  speak: ["speak"],
+  "speak-as": ["speak-as"],
+  "voice-balance": ["voice-balance"],
+  "voice-duration": ["voice-duration"],
+  "voice-family": ["voice-family"],
+  "voice-pitch": ["voice-pitch"],
+  "voice-range": ["voice-range"],
+  "voice-rate": ["voice-rate"],
+  "voice-stress": ["voice-stress"],
+  "voice-volume": ["voice-volume"],
 
   "contain-intrinsic-size": ["contain-intrinsic-width", "contain-intrinsic-height"],
   "contain-intrinsic-width": ["contain-intrinsic-width"],

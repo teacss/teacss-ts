@@ -550,6 +550,28 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "caret-color", prefixes: ["caret-color"], values: colorValues },
   ],
 
+  speech: [
+    { property: "pause", prefixes: ["pause"], values: [...c.speechBoundaryValues, "200", "[30ms_40ms]"] },
+    { property: "pause-before", prefixes: ["pause-before"], values: [...c.speechBoundaryValues, "200", "1s"] },
+    { property: "pause-after", prefixes: ["pause-after"], values: [...c.speechBoundaryValues, "200", "1s"] },
+    { property: "rest", prefixes: ["rest"], values: [...c.speechBoundaryValues, "120", "[80ms_120ms]"] },
+    { property: "rest-before", prefixes: ["rest-before"], values: [...c.speechBoundaryValues, "120", "1s"] },
+    { property: "rest-after", prefixes: ["rest-after"], values: [...c.speechBoundaryValues, "120", "1s"] },
+    { property: "cue", prefixes: ["cue"], values: [...c.cueValues, "[url(#chime)]", "[url(#chime)_none]"] },
+    { property: "cue-before", prefixes: ["cue-before"], values: [...c.cueValues, "url(#chime)", "[url(#chime)_-3dB]"] },
+    { property: "cue-after", prefixes: ["cue-after"], values: [...c.cueValues, "url(#chime)", "[url(#chime)_+3dB]"] },
+    { property: "speak", prefixes: ["speak"], values: c.speakValues },
+    { property: "speak-as", prefixes: ["speak-as"], values: [...c.speakAsValues, "[spell-out_digits]", "[digits_literal-punctuation]"] },
+    { property: "voice-balance", prefixes: ["voice-balance"], values: [...c.voiceBalanceValues, "-50", "0", "50"] },
+    { property: "voice-duration", prefixes: ["voice-duration"], values: [...c.voiceDurationValues, "500", "1.25s"] },
+    { property: "voice-family", prefixes: ["voice-family"], values: [...c.voiceFamilyValues, "[announcer]", "[announcer,_old_male]"] },
+    { property: "voice-pitch", prefixes: ["voice-pitch"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"] },
+    { property: "voice-range", prefixes: ["voice-range"], values: [...c.voicePitchRangeValues, "+2st", "50%", "[200Hz_absolute]"] },
+    { property: "voice-rate", prefixes: ["voice-rate"], values: [...c.voiceRateValues, "80", "120", "[fast_120%]"] },
+    { property: "voice-stress", prefixes: ["voice-stress"], values: c.voiceStressValues },
+    { property: "voice-volume", prefixes: ["voice-volume"], values: [...c.voiceVolumeValues, "-6dB", "+3dB", "[soft_-3dB]"] },
+  ],
+
   scrolling: [
     { property: "scroll-behavior", prefixes: ["scroll-behavior"], values: c.scrollBehaviorValues },
     { property: "overscroll-behavior", prefixes: ["overscroll-behavior", "overscroll-behavior-x", "overscroll-behavior-y", "overscroll-behavior-block", "overscroll-behavior-inline"], values: c.overscrollBehaviorValues },
