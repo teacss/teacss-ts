@@ -1,0 +1,72 @@
+import { expect, test } from "bun:test";
+import type { ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import tables from "../_vocab/tables.generated.json";
+import type { VocabRow } from "../_vocab/VocabTable";
+import {
+  DirectionDemo,
+  HangingPunctuationDemo,
+  HyphenateCharacterDemo,
+  HyphensDemo,
+  InitialLetterDemo,
+  LetterSpacingDemo,
+  LineBreakDemo,
+  LineClampDemo,
+  LineHeightDemo,
+  OverflowWrapDemo,
+  TabSizeDemo,
+  TextCombineUprightDemo,
+  VerticalAlignDemo,
+  WhiteSpaceCollapseDemo,
+  WhiteSpaceDemo,
+  WordBreakDemo,
+  WordSpacingDemo,
+  WritingModeDemo,
+} from "./TypographyDemo";
+
+const typographyTable = tables.typography as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => typographyTable[property]?.map((row) => row.class) ?? [];
+
+const typographyDemos: [string, ComponentType][] = [
+  ["white-space", WhiteSpaceDemo],
+  ["white-space-collapse", WhiteSpaceCollapseDemo],
+  ["word-break", WordBreakDemo],
+  ["line-break", LineBreakDemo],
+  ["overflow-wrap", OverflowWrapDemo],
+  ["hyphens", HyphensDemo],
+  ["hyphenate-character", HyphenateCharacterDemo],
+  ["tab-size", TabSizeDemo],
+  ["letter-spacing", LetterSpacingDemo],
+  ["word-spacing", WordSpacingDemo],
+  ["line-height", LineHeightDemo],
+  ["line-clamp", LineClampDemo],
+  ["initial-letter", InitialLetterDemo],
+  ["vertical-align", VerticalAlignDemo],
+  ["direction", DirectionDemo],
+  ["writing-mode", WritingModeDemo],
+  ["text-combine-upright", TextCombineUprightDemo],
+  ["hanging-punctuation", HangingPunctuationDemo],
+];
+
+test.each(typographyDemos)("%s demo teaches every generated typography token", (property, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+
+  expect(missingTokens).toEqual([]);
+});
+
+test("typography demos explain text layout contexts for beginners", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <WhiteSpaceDemo />
+      <LineClampDemo />
+      <WritingModeDemo />
+      <TextCombineUprightDemo />
+      <InitialLetterDemo />
+    </>,
+  );
+
+  expect(html).toContain("wrapping");
+  expect(html).toContain("vertical text");
+  expect(html).toContain("drop cap");
+});
