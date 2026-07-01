@@ -1,37 +1,18 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-import type { VocabRow } from "../_vocab/VocabTable";
 
-type A11yRow = RuleGuidanceRow & {
-  value: string;
-};
+type A11yRow = GeneratedGuidanceRow;
 
-const a11yTable = tables.a11y as Record<string, VocabRow[]>;
+const a11yTable = tables.a11y as GeneratedVocabTable;
 const srOnlyStyle: CSSProperties = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 };
 const buttonStyle: CSSProperties = { justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" };
 
-const tokenValue = (className: string) => {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-};
-
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): A11yRow[] {
-  return (a11yTable[property] ?? []).map((row) => {
-    const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, guidance: guidance(value, row.class), value };
-  });
-}
-
-function cascadeGuidance(property: string, value: string) {
-  if (value === "inherit") return `Uses the parent element's ${property} value.`;
-  if (value === "initial") return `Resets ${property} to the CSS initial value.`;
-  if (value === "revert") return `Reverts ${property} to the previous cascade origin.`;
-  if (value === "revert-layer") return `Reverts ${property} to the previous cascade layer.`;
-  if (value === "unset") return `Acts like inherit for inherited properties and initial for non-inherited ones.`;
-  return "";
+  return rowsForGeneratedGuidance(a11yTable, property, guidance);
 }
 
 function screenReaderGuidance(_value: string, className: string) {

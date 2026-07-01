@@ -1,14 +1,12 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas } from "../_shared/DemoCanvas";
-import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
-import type { VocabRow } from "../_vocab/VocabTable";
 
-type TransitionRow = RuleGuidanceRow & {
-  value: string;
-};
+type TransitionRow = GeneratedGuidanceRow;
 
-const transitionTable = tables.transitions as Record<string, VocabRow[]>;
+const transitionTable = tables.transitions as GeneratedVocabTable;
 
 const box: CSSProperties = {
   display: "inline-block",
@@ -21,25 +19,8 @@ const box: CSSProperties = {
 
 const demoRow: CSSProperties = { ...rulePreviewRow, gap: 12 };
 
-const tokenValue = (className: string) => {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-};
-
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): TransitionRow[] {
-  return (transitionTable[property] ?? []).map((row) => {
-    const value = tokenValue(row.class);
-    return { className: row.class, css: row.css, guidance: guidance(value, row.class), value };
-  });
-}
-
-function cascadeGuidance(property: string, value: string) {
-  if (value === "inherit") return `Uses the parent element's ${property} value.`;
-  if (value === "initial") return `Resets ${property} to the CSS initial value.`;
-  if (value === "revert") return `Reverts ${property} to the previous cascade origin.`;
-  if (value === "revert-layer") return `Reverts ${property} to the previous cascade layer.`;
-  if (value === "unset") return `Acts like inherit for inherited properties and initial for non-inherited ones.`;
-  return "";
+  return rowsForGeneratedGuidance(transitionTable, property, guidance);
 }
 
 function transitionGuidance() {
