@@ -22,6 +22,11 @@ function Boxes({ n = 3 }: { n?: number }) {
 export function JustifyContentDemo() {
   return (
     <DemoCanvas title="justify-content" intro="Distributes free space along the main (inline) axis of a flex/grid container.">
+      <DemoSection label="justify-content:normal" note="Lets the layout mode choose its normal packing behavior; in flex rows this reads like start.">
+        <div className="flex justify-content:normal" style={frame}>
+          <Boxes />
+        </div>
+      </DemoSection>
       <DemoSection label="justify-content:start" note="Packs items at the main-axis start (the default).">
         <div className="flex justify-content:start" style={frame}>
           <Boxes />
@@ -32,9 +37,21 @@ export function JustifyContentDemo() {
           <Boxes />
         </div>
       </DemoSection>
+      <DemoSection label="justify-content:center-safe" note="Centers when there is room; safe keeps the item visible by falling back toward the start if centering would overflow.">
+        <div className="flex justify-content:center-safe" style={{ ...frame, width: 130, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 72 }}>wide</span>
+          <span style={{ ...box, minWidth: 72 }}>wide</span>
+        </div>
+      </DemoSection>
       <DemoSection label="justify-content:end" note="Packs items at the main-axis end.">
         <div className="flex justify-content:end" style={frame}>
           <Boxes />
+        </div>
+      </DemoSection>
+      <DemoSection label="justify-content:end-safe" note="Tries to pack at the end, but safe alignment avoids hiding the leading edge when content overflows.">
+        <div className="flex justify-content:end-safe" style={{ ...frame, width: 130, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 72 }}>wide</span>
+          <span style={{ ...box, minWidth: 72 }}>wide</span>
         </div>
       </DemoSection>
       <DemoSection label="justify-content:between" note="Equal space between items; first and last touch the edges.">
@@ -49,6 +66,11 @@ export function JustifyContentDemo() {
       </DemoSection>
       <DemoSection label="justify-content:evenly" note="Equal space between items and at both edges.">
         <div className="flex justify-content:evenly" style={frame}>
+          <Boxes />
+        </div>
+      </DemoSection>
+      <DemoSection label="justify-content:stretch" note="Stretches auto-sized grid tracks across the inline axis; fixed-size tracks would not visibly change.">
+        <div className="grid grid-columns:[auto_auto_auto] justify-content:stretch gap:2x" style={frame}>
           <Boxes />
         </div>
       </DemoSection>
@@ -69,9 +91,21 @@ export function AlignItemsDemo() {
           <Boxes />
         </div>
       </DemoSection>
+      <DemoSection label="align-items:center-safe" note="Centers on the cross axis when possible; safe avoids clipping tall content out of view.">
+        <div className="flex align-items:center-safe gap:2x" style={{ ...frame, height: 44, overflow: "auto" }}>
+          <span style={{ ...box, minHeight: 56 }}>tall</span>
+          <span style={box}>2</span>
+        </div>
+      </DemoSection>
       <DemoSection label="align-items:end" note="Aligns items to the cross-axis end.">
         <div className="flex align-items:end gap:2x" style={{ ...frame, height: 64 }}>
           <Boxes />
+        </div>
+      </DemoSection>
+      <DemoSection label="align-items:end-safe" note="Tries to align to the cross-axis end, then falls back if that would hide overflow.">
+        <div className="flex align-items:end-safe gap:2x" style={{ ...frame, height: 44, overflow: "auto" }}>
+          <span style={{ ...box, minHeight: 56 }}>tall</span>
+          <span style={box}>2</span>
         </div>
       </DemoSection>
       <DemoSection label="align-items:stretch" note="Stretches items to fill the cross axis (the default).">
@@ -88,13 +122,29 @@ export function AlignItemsDemo() {
           <span style={{ ...box, fontSize: 13, paddingTop: 14 }}>3</span>
         </div>
       </DemoSection>
+      <DemoSection label="align-items:baseline-last" note="Uses the last text baseline instead of the first, useful for multi-line labels.">
+        <div className="flex align-items:baseline-last gap:2x" style={{ ...frame, height: 76 }}>
+          <span style={{ ...box, lineHeight: 1.1 }}>
+            first
+            <br />
+            last
+          </span>
+          <span style={{ ...box, fontSize: 22 }}>2</span>
+          <span style={box}>3</span>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
 
 export function AlignContentDemo() {
   return (
-    <DemoCanvas title="align-content" intro="Distributes free space between rows on the cross (block) axis when content wraps onto multiple lines.">
+    <DemoCanvas title="align-content" intro="Distributes free space between rows on the cross (block) axis; it only matters after content wraps onto multiple lines.">
+      <DemoSection label="align-content:normal" note="Lets the layout mode pick its normal wrapped-row distribution.">
+        <div className="flex flex-wrap gap:2x align-content:normal" style={{ ...frame, height: 150, width: 150 }}>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
       <DemoSection label="align-content:start" note="Packs the wrapped rows at the block-axis start.">
         <div className="flex flex-wrap gap:2x align-content:start" style={{ ...frame, height: 150, width: 150 }}>
           <Boxes n={6} />
@@ -105,13 +155,38 @@ export function AlignContentDemo() {
           <Boxes n={6} />
         </div>
       </DemoSection>
+      <DemoSection label="align-content:end" note="Packs the wrapped rows at the block-axis end.">
+        <div className="flex flex-wrap gap:2x align-content:end" style={{ ...frame, height: 150, width: 150 }}>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
       <DemoSection label="align-content:between" note="Pushes the rows to opposite ends with equal space between.">
         <div className="flex flex-wrap gap:2x align-content:between" style={{ ...frame, height: 150, width: 150 }}>
           <Boxes n={6} />
         </div>
       </DemoSection>
+      <DemoSection label="align-content:around" note="Adds equal space around each wrapped row; the top and bottom edges get half gaps.">
+        <div className="flex flex-wrap gap:2x align-content:around" style={{ ...frame, height: 150, width: 150 }}>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
       <DemoSection label="align-content:evenly" note="Equal space between every row and at both ends.">
         <div className="flex flex-wrap gap:2x align-content:evenly" style={{ ...frame, height: 150, width: 150 }}>
+          <Boxes n={6} />
+        </div>
+      </DemoSection>
+      <DemoSection label="align-content:baseline" note="Aligns wrapped tracks by their baseline when the layout mode can expose one.">
+        <div className="flex flex-wrap gap:2x align-content:baseline" style={{ ...frame, height: 150, width: 150 }}>
+          <span style={{ ...box, fontSize: 22 }}>1</span>
+          <span style={box}>2</span>
+          <span style={{ ...box, fontSize: 13 }}>3</span>
+          <span style={{ ...box, fontSize: 22 }}>4</span>
+          <span style={box}>5</span>
+          <span style={{ ...box, fontSize: 13 }}>6</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="align-content:stretch" note="Stretches the wrapped row tracks so they fill the extra block-axis space.">
+        <div className="flex flex-wrap gap:2x align-content:stretch" style={{ ...frame, height: 150, width: 150 }}>
           <Boxes n={6} />
         </div>
       </DemoSection>
@@ -122,6 +197,11 @@ export function AlignContentDemo() {
 export function JustifyItemsDemo() {
   return (
     <DemoCanvas title="justify-items" intro="Sets the default inline-axis alignment of every grid item within its cell.">
+      <DemoSection label="justify-items:normal" note="Lets the grid item's normal inline alignment apply, usually stretching auto-sized items.">
+        <div className="grid grid-columns:3 gap:2x justify-items:normal" style={frame}>
+          <Boxes />
+        </div>
+      </DemoSection>
       <DemoSection label="justify-items:start" note="Each item sits at the inline start of its cell.">
         <div className="grid grid-columns:3 gap:2x justify-items:start" style={frame}>
           <Boxes />
@@ -132,9 +212,23 @@ export function JustifyItemsDemo() {
           <Boxes />
         </div>
       </DemoSection>
+      <DemoSection label="justify-items:center-safe" note="Centers each item only when it can stay visible inside its grid cell.">
+        <div className="grid grid-columns:3 gap:2x justify-items:center-safe" style={{ ...frame, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 84 }}>wide</span>
+          <span style={{ ...box, minWidth: 84 }}>wide</span>
+          <span style={{ ...box, minWidth: 84 }}>wide</span>
+        </div>
+      </DemoSection>
       <DemoSection label="justify-items:end" note="Each item sits at the inline end of its cell.">
         <div className="grid grid-columns:3 gap:2x justify-items:end" style={frame}>
           <Boxes />
+        </div>
+      </DemoSection>
+      <DemoSection label="justify-items:end-safe" note="Tries the inline end, but safe alignment can fall back to avoid clipped content.">
+        <div className="grid grid-columns:3 gap:2x justify-items:end-safe" style={{ ...frame, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 84 }}>wide</span>
+          <span style={{ ...box, minWidth: 84 }}>wide</span>
+          <span style={{ ...box, minWidth: 84 }}>wide</span>
         </div>
       </DemoSection>
       <DemoSection label="justify-items:stretch" note="Each item stretches to fill its cell's inline size (the default).">
@@ -149,6 +243,16 @@ export function JustifyItemsDemo() {
 export function JustifySelfDemo() {
   return (
     <DemoCanvas title="justify-self" intro="Aligns a single grid item on the inline axis, overriding the container's justify-items.">
+      <DemoSection label="justify-self:auto / stretch" note="auto follows the container's justify-items; stretch makes a single grid item fill its cell inline.">
+        <div className="grid grid-columns:2 gap:2x justify-items:center" style={frame}>
+          <span className="justify-self:auto" style={box}>
+            auto
+          </span>
+          <span className="justify-self:stretch" style={{ ...box, display: "block" }}>
+            stretch
+          </span>
+        </div>
+      </DemoSection>
       <DemoSection label="justify-self:start / center / end" note="Three items in identical cells, each overriding its own inline alignment.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="justify-self:start" style={box}>
@@ -162,6 +266,16 @@ export function JustifySelfDemo() {
           </span>
         </div>
       </DemoSection>
+      <DemoSection label="justify-self:center-safe / end-safe" note="Safe self-alignment keeps a single grid item visible if the requested side would clip it.">
+        <div className="grid grid-columns:2 gap:2x" style={{ ...frame, overflow: "auto" }}>
+          <span className="justify-self:center-safe" style={{ ...box, minWidth: 96 }}>
+            center safe
+          </span>
+          <span className="justify-self:end-safe" style={{ ...box, minWidth: 96 }}>
+            end safe
+          </span>
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
@@ -169,6 +283,16 @@ export function JustifySelfDemo() {
 export function AlignSelfDemo() {
   return (
     <DemoCanvas title="align-self" intro="Aligns a single item on the cross axis, overriding the container's align-items.">
+      <DemoSection label="align-self:auto / stretch" note="auto inherits the container alignment; stretch fills the cross-axis space for that one item.">
+        <div className="flex gap:2x align-items:center" style={{ ...frame, height: 96 }}>
+          <span className="align-self:auto" style={box}>
+            auto
+          </span>
+          <span className="align-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
+            stretch
+          </span>
+        </div>
+      </DemoSection>
       <DemoSection label="align-self:start / center / end" note="Three flex items, each overriding its own cross-axis alignment.">
         <div className="flex gap:2x" style={{ ...frame, height: 96 }}>
           <span className="align-self:start" style={box}>
@@ -179,6 +303,28 @@ export function AlignSelfDemo() {
           </span>
           <span className="align-self:end" style={box}>
             end
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="align-self:center-safe / end-safe" note="Safe self-alignment falls back when a tall item would be clipped along the cross axis.">
+        <div className="flex gap:2x" style={{ ...frame, height: 50, overflow: "auto" }}>
+          <span className="align-self:center-safe" style={{ ...box, minHeight: 68 }}>
+            center safe
+          </span>
+          <span className="align-self:end-safe" style={{ ...box, minHeight: 68 }}>
+            end safe
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="align-self:baseline / baseline-last" note="Baseline self-alignment uses the first text baseline; baseline-last uses the last line of multi-line content.">
+        <div className="flex gap:2x" style={{ ...frame, height: 86 }}>
+          <span className="align-self:baseline" style={{ ...box, fontSize: 22 }}>
+            baseline
+          </span>
+          <span className="align-self:baseline-last" style={{ ...box, lineHeight: 1.1 }}>
+            first
+            <br />
+            last
           </span>
         </div>
       </DemoSection>
@@ -194,13 +340,45 @@ export function PlaceContentDemo() {
           <Boxes n={4} />
         </div>
       </DemoSection>
+      <DemoSection label="place-content:center-safe" note="Centers content tracks on both axes when they fit; safe avoids clipping overflowing tracks.">
+        <div className="grid grid-columns:2 gap:2x place-content:center-safe" style={{ ...frame, height: 90, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
+          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
+        </div>
+      </DemoSection>
       <DemoSection label="place-content:start" note="Packs the tracks at the start on both axes.">
         <div className="grid grid-columns:2 gap:2x place-content:start" style={{ ...frame, height: 150 }}>
           <Boxes n={4} />
         </div>
       </DemoSection>
+      <DemoSection label="place-content:end" note="Packs the tracks at the end on both axes.">
+        <div className="grid grid-columns:2 gap:2x place-content:end" style={{ ...frame, height: 150 }}>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="place-content:end-safe" note="Tries end alignment on both axes but falls back if content would disappear outside the container.">
+        <div className="grid grid-columns:2 gap:2x place-content:end-safe" style={{ ...frame, height: 90, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
+          <span style={{ ...box, minWidth: 92, minHeight: 42 }}>wide</span>
+        </div>
+      </DemoSection>
       <DemoSection label="place-content:between" note="Distributes the rows with space between, columns at the start.">
         <div className="grid grid-columns:2 gap:2x place-content:between" style={{ ...frame, height: 150 }}>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="place-content:around" note="Places equal space around each row/column track, with half gaps at the outer edges.">
+        <div className="grid grid-columns:2 gap:2x place-content:around" style={{ ...frame, height: 150 }}>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="place-content:evenly" note="Places equal space between tracks and at every edge on both axes.">
+        <div className="grid grid-columns:2 gap:2x place-content:evenly" style={{ ...frame, height: 150 }}>
+          <Boxes n={4} />
+        </div>
+      </DemoSection>
+      <DemoSection label="place-content:stretch" note="Stretches auto-sized tracks across both axes when the grid has extra space.">
+        <div className="grid grid-columns:[auto_auto] gap:2x place-content:stretch" style={{ ...frame, height: 150 }}>
           <Boxes n={4} />
         </div>
       </DemoSection>
@@ -216,6 +394,13 @@ export function PlaceItemsDemo() {
           <Boxes />
         </div>
       </DemoSection>
+      <DemoSection label="place-items:center-safe" note="Centers each item in its cell, but safe prevents overflowing items from being hidden.">
+        <div className="grid grid-columns:3 gap:2x place-items:center-safe" style={{ ...frame, height: 72, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+        </div>
+      </DemoSection>
       <DemoSection label="place-items:start" note="Pins every item to the start corner of its cell.">
         <div className="grid grid-columns:3 gap:2x place-items:start" style={{ ...frame, height: 96 }}>
           <Boxes />
@@ -226,6 +411,25 @@ export function PlaceItemsDemo() {
           <Boxes />
         </div>
       </DemoSection>
+      <DemoSection label="place-items:end-safe" note="Tries the end corner, then falls back if the item would clip outside its cell.">
+        <div className="grid grid-columns:3 gap:2x place-items:end-safe" style={{ ...frame, height: 72, overflow: "auto" }}>
+          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="place-items:baseline" note="Aligns grid items by their text baseline while keeping inline-axis placement normal.">
+        <div className="grid grid-columns:3 gap:2x place-items:baseline" style={{ ...frame, height: 96 }}>
+          <span style={{ ...box, fontSize: 22 }}>1</span>
+          <span style={box}>2</span>
+          <span style={{ ...box, fontSize: 13 }}>3</span>
+        </div>
+      </DemoSection>
+      <DemoSection label="place-items:stretch" note="Stretches every auto-sized item across both axes of its grid cell.">
+        <div className="grid grid-columns:3 gap:2x place-items:stretch" style={{ ...frame, height: 96 }}>
+          <Boxes />
+        </div>
+      </DemoSection>
     </DemoCanvas>
   );
 }
@@ -233,6 +437,16 @@ export function PlaceItemsDemo() {
 export function PlaceSelfDemo() {
   return (
     <DemoCanvas title="place-self" intro="Aligns a single item within its cell on both axes, overriding the container's place-items.">
+      <DemoSection label="place-self:auto / stretch" note="auto follows the container's place-items; stretch makes one item fill its grid cell on both axes.">
+        <div className="grid grid-columns:2 gap:2x place-items:center" style={{ ...frame, height: 80 }}>
+          <span className="place-self:auto" style={box}>
+            auto
+          </span>
+          <span className="place-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
+            stretch
+          </span>
+        </div>
+      </DemoSection>
       <DemoSection label="place-self:start / center / end" note="Three items in identical cells, each overriding its own placement on both axes.">
         <div className="grid grid-columns:3 gap:2x" style={{ ...frame, height: 80 }}>
           <span className="place-self:start" style={box}>
@@ -243,6 +457,16 @@ export function PlaceSelfDemo() {
           </span>
           <span className="place-self:end" style={box}>
             end
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="place-self:center-safe / end-safe" note="Safe placement tries the requested corner but keeps that single item visible if it overflows.">
+        <div className="grid grid-columns:2 gap:2x" style={{ ...frame, height: 72, overflow: "auto" }}>
+          <span className="place-self:center-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
+            center safe
+          </span>
+          <span className="place-self:end-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
+            end safe
           </span>
         </div>
       </DemoSection>
