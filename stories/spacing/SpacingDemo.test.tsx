@@ -66,6 +66,15 @@ test("padding-block demo mirrors the p:* value examples", () => {
   expectAxisPaddingDemo(html, "py", "padding-block");
 });
 
+test("padding demo keeps original examples in grouped order", () => {
+  const html = renderToStaticMarkup(<PaddingDemo />);
+  const labels = ["p:", "px:", "py:", "pt: / pr: / pb: / pl:", "pis: / pie:", "pbs: / pbe:"];
+  const positions = labels.map((label) => html.indexOf(`>${label}</code>`));
+
+  expect(positions.every((position) => position !== -1)).toBe(true);
+  expect(positions).toEqual([...positions].sort((a, b) => a - b));
+});
+
 test("space demo groups tokens with the matching axis examples", () => {
   const html = renderToStaticMarkup(<SpaceDemo />);
 

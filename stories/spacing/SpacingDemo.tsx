@@ -425,6 +425,20 @@ export function PaddingDemo() {
         </div>
       </PaddingExample>
 
+      <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
+        <div style={scaleExampleStack}>
+          <DescriptionGuidanceGroups groups={inlineAxisPaddingRichGroups} anchorPrefix="axis-inline" kind="padding" />
+          <PaddingInlineScalePreview />
+        </div>
+      </PaddingExample>
+
+      <PaddingExample label="py:" note="Block-axis padding applies equally to block start and block end.">
+        <div style={scaleExampleStack}>
+          <DescriptionGuidanceGroups groups={blockAxisPaddingRichGroups} anchorPrefix="axis-block" kind="padding" />
+          <PaddingBlockScalePreview />
+        </div>
+      </PaddingExample>
+
       <PaddingExample label="pt: / pr: / pb: / pl:" note="Physical edge padding targets top, right, bottom, or left directly.">
         <div style={scaleExampleStack}>
           <PaddingClassGroups groups={physicalPaddingGroups} anchorPrefix="edge" />
@@ -442,20 +456,6 @@ export function PaddingDemo() {
               <span style={paddingContent}>pl:6x</span>
             </div>
           </div>
-        </div>
-      </PaddingExample>
-
-      <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
-        <div style={scaleExampleStack}>
-          <DescriptionGuidanceGroups groups={inlineAxisPaddingRichGroups} anchorPrefix="axis-inline" kind="padding" />
-          <PaddingInlineScalePreview />
-        </div>
-      </PaddingExample>
-
-      <PaddingExample label="py:" note="Block-axis padding applies equally to block start and block end.">
-        <div style={scaleExampleStack}>
-          <DescriptionGuidanceGroups groups={blockAxisPaddingRichGroups} anchorPrefix="axis-block" kind="padding" />
-          <PaddingBlockScalePreview />
         </div>
       </PaddingExample>
 

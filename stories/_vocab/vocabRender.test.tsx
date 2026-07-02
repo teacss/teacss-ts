@@ -100,6 +100,41 @@ test("propRender does not prepend duplicate references for grid learning demos",
   expect(html).not.toContain("Available grid-auto-flow classes");
 });
 
+test("propRender does not prepend duplicate references for restored current story groups", () => {
+  const samples = [
+    ["grids", "grid-auto-flow"],
+    ["gradients", "bg-linear"],
+    ["svgs", "fill-color"],
+  ] as const;
+
+  for (const [category, property] of samples) {
+    const Demo = () => (
+      <DemoCanvas title={property} intro="Restored authored examples already cover this property.">
+        <div>{`${category}:${property}`}</div>
+      </DemoCanvas>
+    );
+    const Render = propRender(category, property, Demo);
+    const html = renderToStaticMarkup(<Render />);
+
+    expect(html).toContain(`${category}:${property}`);
+    expect(html).not.toContain(`Available ${property} classes`);
+  }
+});
+
+test("propRender keeps references for restored current story groups that need token coverage", () => {
+  const Demo = () => (
+    <DemoCanvas title="column-rule-break" intro="Authored examples explain the layout context.">
+      <div>demo body</div>
+    </DemoCanvas>
+  );
+  const Render = propRender("gutters", "column-rule-break", Demo);
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain(`data-token="column-rule-break:normal"`);
+  expect(html).toContain("Hover a token for usage and emitted CSS.");
+  expect(html.indexOf("Hover a token for usage")).toBeLessThan(html.indexOf("demo body"));
+});
+
 test("propRender does not prepend duplicate references for text learning demos", () => {
   const Demo = () => (
     <DemoCanvas title="text-align" intro="Aligns inline text.">
