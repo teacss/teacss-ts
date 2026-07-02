@@ -77,3 +77,14 @@ test("border repeat explains every border-image tiling mode", () => {
   expect(html).toContain("Tiles the border-image slices along the edge and clips partial tiles.");
   expect(html).toContain("Distributes leftover space between whole border-image tiles.");
 });
+
+test("border radius demo distinguishes rounded helpers from W3C side-radius shorthands", () => {
+  const html = renderToStaticMarkup(<BorderRadiusDemo />);
+
+  expect(html).toContain("rounded:* writes corner longhands");
+  expect(html).toContain("Direct border-*-radius: prefixes emit the W3C side-radius shorthand");
+  expect(html).toContain("border-top-radius:[10px_28px]");
+  expect(html).toContain("border-block-start-radius:[10px_28px/16px_32px]");
+  expect(html).toContain("the two values map to the two corners on that side");
+  expect(html).toContain("W3C slash syntax");
+});

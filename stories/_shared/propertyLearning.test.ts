@@ -27,6 +27,16 @@ test("learningIntroForProperty keeps long prefix lists readable", () => {
   expect(intro).not.toContain("and border-b-width: and related prefixes");
 });
 
+test("learningIntroForProperty explains border-radius helper and side shorthand split", () => {
+  const intro = learningIntroForProperty("borders", "border-radius", [
+    { class: "rounded-t:2x", css: "border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);" },
+    { class: "border-top-radius:[10px_20px]", css: "border-top-radius:10px 20px;" },
+  ]);
+
+  expect(intro).toContain("rounded-* helpers write corner longhands");
+  expect(intro).toContain("direct border-*-radius prefixes expose CSS side-radius shorthands");
+});
+
 test("learningIntroForProperty gives common reference-only pages concrete beginner explanations", () => {
   const cases = [
     ["spacing", "space", "Adds space between sibling children on one axis"],

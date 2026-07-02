@@ -119,6 +119,15 @@ function divideWidthGuidance(value: string, className: string) {
 
 function radiusTarget(className: string) {
   const token = className.slice(0, className.indexOf(":"));
+  if (token === "border-radius") return "all corners";
+  if (token === "border-top-radius") return "the top side radius shorthand";
+  if (token === "border-right-radius") return "the right side radius shorthand";
+  if (token === "border-bottom-radius") return "the bottom side radius shorthand";
+  if (token === "border-left-radius") return "the left side radius shorthand";
+  if (token === "border-block-start-radius") return "the block-start side radius shorthand";
+  if (token === "border-block-end-radius") return "the block-end side radius shorthand";
+  if (token === "border-inline-start-radius") return "the inline-start side radius shorthand";
+  if (token === "border-inline-end-radius") return "the inline-end side radius shorthand";
   const key = token.replace(/^rounded-?/, "");
   if (key === "") return "all corners";
   if (key === "t") return "the top-left and top-right corners";
@@ -136,10 +145,24 @@ function radiusTarget(className: string) {
   return `the ${key.replaceAll("-", " ")} logical corner`;
 }
 
+function isBorderRadiusSideShorthand(className: string) {
+  const token = className.slice(0, className.indexOf(":"));
+  return /^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-radius$/.test(token);
+}
+
 function borderRadiusGuidance(value: string, className: string) {
   const target = radiusTarget(className);
+  const sideShorthand = isBorderRadiusSideShorthand(className);
+  const cascade = cascadeGuidance(className.startsWith("border-") ? className.slice(0, className.indexOf(":")) : "border-radius", value);
+  if (cascade) return cascade;
   if (value === "none") return `Removes rounding from ${target}.`;
   if (value === "full") return `Uses a full pill radius on ${target}.`;
+  if (sideShorthand) {
+    if (value.startsWith("[") && value.includes("/")) return `Sets ${target} with W3C slash syntax, so each side corner can have separate horizontal and vertical radii.`;
+    if (value.startsWith("[") && value.includes("_")) return `Sets ${target}; the two values map to the two corners on that side.`;
+    if (value.startsWith("$")) return `Uses a custom property for ${target}.`;
+    return `Uses radius scale ${value} on ${target} and emits the real CSS side-radius shorthand.`;
+  }
   return `Uses radius scale ${value} on ${target}.`;
 }
 
@@ -308,8 +331,8 @@ export function BorderStyleDemo() {
 
 export function BorderRadiusDemo() {
   return (
-    <DemoCanvas title="border-radius" intro="Corner rounding from the scale, per-corner, and the full pill / circle.">
-      <GuidedBorderSection property="border-radius" label="rounded:" note="rounded:* sets all corners; side, physical-corner, and logical-corner prefixes narrow the same radius scale to a specific corner set.">
+    <DemoCanvas title="border-radius" intro="Corner rounding from the scale, per-corner helpers, and direct CSS side-radius shorthands.">
+      <GuidedBorderSection property="border-radius" label="rounded:" note="rounded:* writes corner longhands for the selected corner set. Direct border-*-radius: prefixes emit the W3C side-radius shorthand when one side needs two independent corner radii or slash syntax.">
         <DemoSection label="rounded:none" note="Square corners — no rounding.">
           <div className="rounded:none border-width:2 border-color:violet-500" style={box}>
             none
@@ -343,6 +366,18 @@ export function BorderRadiusDemo() {
         <DemoSection label="rounded:full" note="A full radius rounds the ends into a pill (or a circle when square).">
           <div className="rounded:full border-width:2 border-color:violet-500" style={box}>
             pill
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-top-radius:[10px_28px]" note="The direct W3C side shorthand maps the first value to the first corner on that side and the second value to the other corner.">
+          <div className="border-top-radius:[10px_28px] border-width:2 border-color:violet-500" style={box}>
+            top side shorthand
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-block-start-radius:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
+          <div className="border-block-start-radius:[10px_28px/16px_32px] border-width:2 border-color:violet-500" style={box}>
+            logical side shorthand
           </div>
         </DemoSection>
       </GuidedBorderSection>

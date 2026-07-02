@@ -302,6 +302,7 @@ function overlapProbe(prefix: string): string {
   if (exact[prefix]) return exact[prefix];
 
   if (/^rounded(?:-|$)/.test(prefix)) return `${prefix}:1x`;
+  if (/^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-radius$/.test(prefix)) return `${prefix}:1x`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?$/.test(prefix)) return `${prefix}:[1px_solid_red]`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-width$/.test(prefix)) return `${prefix}:1`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-style$/.test(prefix)) return `${prefix}:solid`;
@@ -398,6 +399,14 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["box-shadow-blur"]).toEqual(["box-shadow-blur"]);
     expect(conflicts.overlaps["box-shadow-spread"]).toEqual(["box-shadow-spread"]);
     expect(conflicts.overlaps["box-shadow-position"]).toEqual(["box-shadow-position"]);
+    expect(conflicts.overlaps["border-top-radius"]).toEqual(["border-top-left-radius", "border-top-right-radius"]);
+    expect(conflicts.overlaps["border-right-radius"]).toEqual(["border-top-right-radius", "border-bottom-right-radius"]);
+    expect(conflicts.overlaps["border-bottom-radius"]).toEqual(["border-bottom-right-radius", "border-bottom-left-radius"]);
+    expect(conflicts.overlaps["border-left-radius"]).toEqual(["border-top-left-radius", "border-bottom-left-radius"]);
+    expect(conflicts.overlaps["border-block-start-radius"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
+    expect(conflicts.overlaps["border-block-end-radius"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);
+    expect(conflicts.overlaps["border-inline-start-radius"]).toEqual(["border-start-start-radius", "border-end-start-radius"]);
+    expect(conflicts.overlaps["border-inline-end-radius"]).toEqual(["border-start-end-radius", "border-end-end-radius"]);
   });
 
   it("keeps footprints unique and non-empty", () => {

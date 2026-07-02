@@ -61,6 +61,19 @@ function roundedOverlaps(): Overlaps {
   return out;
 }
 
+function borderRadiusSideOverlaps(): Overlaps {
+  return {
+    "border-top-radius": radiusAtoms("t"),
+    "border-right-radius": radiusAtoms("r"),
+    "border-bottom-radius": radiusAtoms("b"),
+    "border-left-radius": radiusAtoms("l"),
+    "border-block-start-radius": radiusAtoms("bs"),
+    "border-block-end-radius": radiusAtoms("be"),
+    "border-inline-start-radius": radiusAtoms("is"),
+    "border-inline-end-radius": radiusAtoms("ie"),
+  };
+}
+
 function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
   return {
     [`${prefix}square`]: [`${atomPrefix}width`, `${atomPrefix}height`],
@@ -316,6 +329,7 @@ const overlaps: Overlaps = {
   ...borderLonghand("style"),
   ...borderLonghand("color"),
   ...borderShorthand(),
+  ...borderRadiusSideOverlaps(),
   ...roundedOverlaps(),
   outline: ["outline-width", "outline-style", "outline-color"],
   "outline-width": ["outline-width"],

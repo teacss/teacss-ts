@@ -313,7 +313,7 @@ function isColorProperty(property: string) {
 }
 
 function isRadiusProperty(property: string) {
-  return property === "border-radius" || /^border-(?:top|right|bottom|left|start|end).+-radius$/.test(property);
+  return property === "border-radius" || /^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end|start-start|start-end|end-start|end-end|top-left|top-right|bottom-left|bottom-right)-radius$/.test(property);
 }
 
 function boxKeywordExplanation(property: string, value: string) {
@@ -815,6 +815,9 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (isRadiusProperty(decl.property)) {
     if (decl.value === "0px") return `Removes rounding from ${humanizeProperty(decl.property)}.`;
     if (decl.value === "calc(infinity * 1px)") return `Rounds ${humanizeProperty(decl.property)} into a fully pill-like corner.`;
+    if (decl.value.includes("/")) return `Rounds ${humanizeProperty(decl.property)} with separate horizontal and vertical radius values.`;
+    if (decl.value.includes(" ")) return `Rounds ${humanizeProperty(decl.property)} with separate corner radius values.`;
+    return `Rounds ${humanizeProperty(decl.property)} with ${decl.value}.`;
   }
 
   const gridRepeat = decl.value.match(/^repeat\((\d+),minmax\(0,1fr\)\)$/);

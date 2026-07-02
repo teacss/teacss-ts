@@ -40,6 +40,8 @@ const boxShadowOffsetValues = ["none", "0", "1", "2", "-1", "[2px_4px]", "[2px_4
 const boxShadowBlurValues = ["0", "1", "2", "4", "[4px,_8px]", "$shadowBlur", ...c.globalKeywords] as const;
 const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSpread", ...c.globalKeywords] as const;
 const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
+const borderRadiusSidePrefixes = ["border-top-radius", "border-right-radius", "border-bottom-radius", "border-left-radius", "border-block-start-radius", "border-block-end-radius", "border-inline-start-radius", "border-inline-end-radius"];
+const borderRadiusSideValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
@@ -403,6 +405,11 @@ export const categories: Record<string, VocabGroup[]> = {
       property: "border-radius",
       prefixes: ["border-radius", "rounded", "rounded-t", "rounded-r", "rounded-b", "rounded-l", "rounded-tl", "rounded-tr", "rounded-bl", "rounded-br", "rounded-bs", "rounded-be", "rounded-is", "rounded-ie", "rounded-bs-is", "rounded-bs-ie", "rounded-be-is", "rounded-be-ie"],
       values: c.borderRadiusValues,
+    },
+    {
+      property: "border-radius",
+      prefixes: borderRadiusSidePrefixes,
+      values: borderRadiusSideValues,
     },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
     { property: "outline-width", bare: true, prefixes: [], values: ["outline"] },

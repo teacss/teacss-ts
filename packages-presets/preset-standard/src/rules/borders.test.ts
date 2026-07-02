@@ -168,12 +168,30 @@ describe("border-radius (rounded)", () => {
   assertRule("rounded:none", ".rounded\\:none{border-radius:0px;}");
   assertRule("rounded-t:2x", ".rounded-t\\:2x{border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);}");
   assertRule("rounded-r:2x", ".rounded-r\\:2x{border-top-right-radius:var(--radius-2x);border-bottom-right-radius:var(--radius-2x);}");
+  assertRule("rounded-b:2x", ".rounded-b\\:2x{border-bottom-left-radius:var(--radius-2x);border-bottom-right-radius:var(--radius-2x);}");
+  assertRule("rounded-l:2x", ".rounded-l\\:2x{border-top-left-radius:var(--radius-2x);border-bottom-left-radius:var(--radius-2x);}");
   assertRule("rounded-tl:1x", ".rounded-tl\\:1x{border-top-left-radius:var(--radius-1x);}");
   assertRule("rounded-br:1x", ".rounded-br\\:1x{border-bottom-right-radius:var(--radius-1x);}");
+  assertRule("rounded-bs:2x", ".rounded-bs\\:2x{border-start-start-radius:var(--radius-2x);border-start-end-radius:var(--radius-2x);}");
+  assertRule("rounded-be:2x", ".rounded-be\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
+  assertRule("rounded-is:2x", ".rounded-is\\:2x{border-end-start-radius:var(--radius-2x);border-start-start-radius:var(--radius-2x);}");
+  assertRule("rounded-ie:2x", ".rounded-ie\\:2x{border-start-end-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
   assertRule("rounded:[10px]", ".rounded\\:\\[10px\\]{border-radius:10px;}");
   assertRule("rounded:$x", ".rounded\\:\\$x{border-radius:var(--x);}");
   assertRule("rounded:1/2", ".rounded\\:1\\/2{border-radius:50%;}");
   assertRule("rounded:inherit", ".rounded\\:inherit{border-radius:inherit;}");
+  assertRule("border-top-radius:2x", ".border-top-radius\\:2x{border-top-radius:var(--radius-2x);}");
+  assertRule("border-right-radius:2x", ".border-right-radius\\:2x{border-right-radius:var(--radius-2x);}");
+  assertRule("border-bottom-radius:2x", ".border-bottom-radius\\:2x{border-bottom-radius:var(--radius-2x);}");
+  assertRule("border-left-radius:2x", ".border-left-radius\\:2x{border-left-radius:var(--radius-2x);}");
+  assertRule("border-block-start-radius:2x", ".border-block-start-radius\\:2x{border-block-start-radius:var(--radius-2x);}");
+  assertRule("border-block-end-radius:2x", ".border-block-end-radius\\:2x{border-block-end-radius:var(--radius-2x);}");
+  assertRule("border-inline-start-radius:2x", ".border-inline-start-radius\\:2x{border-inline-start-radius:var(--radius-2x);}");
+  assertRule("border-inline-end-radius:2x", ".border-inline-end-radius\\:2x{border-inline-end-radius:var(--radius-2x);}");
+  assertRule("border-top-radius:[10px_20px]", ".border-top-radius\\:\\[10px_20px\\]{border-top-radius:10px 20px;}");
+  assertRule("border-block-start-radius:[10px_20px/30px_40px]", ".border-block-start-radius\\:\\[10px_20px\\/30px_40px\\]{border-block-start-radius:10px 20px/30px 40px;}");
+  assertRule("border-inline-start-radius:$edge-radius", ".border-inline-start-radius\\:\\$edge-radius{border-inline-start-radius:var(--edge-radius);}");
+  assertRule("border-bottom-radius:inherit", ".border-bottom-radius\\:inherit{border-bottom-radius:inherit;}");
 
   for (const narrow of ["rounded-x:4x", "rounded-y:4x"]) {
     assertMerge(["rounded:2x", narrow], narrow);
@@ -202,6 +220,10 @@ describe("border-radius (rounded)", () => {
   assertMerge(["rounded-t:4x", "rounded:2x!"], "rounded:2x!");
   assertMerge(["rounded:2x@hover", "rounded-t:4x"], "rounded:2x@hover rounded-t:4x");
   assertMerge(["rounded-t:4x@hover", "rounded:2x@hover"], "rounded:2x@hover");
+  assertMerge(["border-top-radius:2x", "rounded-tl:4x"], "border-top-radius:2x rounded-tl:4x");
+  assertMerge(["rounded-tl:4x", "border-top-radius:2x"], "border-top-radius:2x");
+  assertMerge(["border-block-start-radius:2x", "rounded-bs-is:4x"], "border-block-start-radius:2x rounded-bs-is:4x");
+  assertMerge(["rounded-bs-is:4x", "border-block-start-radius:2x"], "border-block-start-radius:2x");
 });
 
 describe("outline (--T-outline-style mechanism, no value overload — v00.01)", () => {

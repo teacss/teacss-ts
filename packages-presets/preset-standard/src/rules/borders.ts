@@ -47,6 +47,7 @@ const BORDER_DIRS = ["bs", "be", "is", "ie", "x", "y", "r", "l", "t", "b"] as co
 const dirPattern = `(?:${BORDER_DIRS.join("|")})?`;
 const reqDirPattern = `(?:${BORDER_DIRS.join("|")})`; // required direction (no all-sides empty match)
 const cornerPattern = "(?:bs-is|bs-ie|be-is|be-ie|bs|be|is|ie|tl|tr|bl|br|lt|rt|lb|rb|x|y|r|l|t|b)?";
+const borderRadiusSidePattern = "(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)";
 
 // Width side: width + the default-style var on each segment of `dir` (so width-only is visible).
 function borderWidthStyleVar(dir: string, value: string | number): CSSEntries {
@@ -59,6 +60,12 @@ function borderWidthStyleVar(dir: string, value: string | number): CSSEntries {
 // Style side: set the shared --T-border-style var + the concrete style on each segment of `dir`.
 function borderStyleVarSet(dir: string, value: string): CSSEntries {
   return [["--T-border-style", value], ...directionMap[dir].map((i) => [`border${i}-style`, value] as [string, string])];
+}
+
+function radiusValue(value: string, theme: Theme): string | number | undefined {
+  if (value === "full") return "calc(infinity * 1px)";
+  if (value === "none") return "0px";
+  return resolveThemeVariable(theme, "radius", value) ?? h.bracket.cssvar.none.global.fraction.rem(value);
 }
 
 // ── border gradient engine ──────────────────────────────────────────────────────
@@ -155,6 +162,16 @@ export const borders: Rule<Theme>[] = [
   ],
 
   // ── radius (rounded) — no `rd` abbrev ───────────────────────────────────────
+  // W3C CSS Borders 4 side-radius shorthands. Keep these direct property names separate from
+  // `rounded-*`, whose historical behavior writes the corresponding corner longhands.
+  [
+    new RegExp(`^border-(${borderRadiusSidePattern})-radius:(.+)$`),
+    (([, side, s]: string[], { theme }: RuleContext<Theme>) => {
+      const v = radiusValue(s, theme);
+      return v == null ? undefined : { [`border-${side}-radius`]: v };
+    }) as never,
+    { autocomplete: "border-(top|right|bottom|left|block-start|block-end|inline-start|inline-end)-radius:$radius" },
+  ],
   [
     new RegExp(`^rounded(?:-(${cornerPattern}))?$`),
     (([, c = ""]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
@@ -166,10 +183,7 @@ export const borders: Rule<Theme>[] = [
   [
     new RegExp(`^rounded(?:-(${cornerPattern}))?:(.+)$`),
     (([, c = "", s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      let v: string | number | undefined;
-      if (s === "full") v = "calc(infinity * 1px)";
-      else if (s === "none") v = "0px";
-      else v = resolveThemeVariable(theme, "radius", s) ?? h.bracket.cssvar.none.global.fraction.rem(s);
+      const v = radiusValue(s, theme);
       if (v == null) return;
       return (cornerMap[c] ?? [""]).map((i) => [`border${i}-radius`, v]);
     }) as never,

@@ -73,6 +73,8 @@ describe("explainCssDeclarations", () => {
   test("explains generated token families beyond spacing and color", () => {
     expect(explainCssDeclarations("word-spacing:var(--word-spacing-2x);")).toBe("Applies the 2x word-spacing token. Emits word-spacing: var(--word-spacing-2x).");
     expect(explainCssDeclarations("border-radius:var(--radius-3x);")).toBe("Rounds border radius with the 3x radius token. Emits border-radius: var(--radius-3x).");
+    expect(explainCssDeclarations("border-block-start-radius:var(--radius-2x);")).toBe("Rounds border block start radius with the 2x radius token. Emits border-block-start-radius: var(--radius-2x).");
+    expect(explainCssDeclarations("border-top-radius:10px 20px/30px 40px;")).toBe("Rounds border top radius with separate horizontal and vertical radius values. Emits border-top-radius: 10px 20px/30px 40px.");
     expect(explainCssDeclarations("text-shadow:var(--text-shadow-2x);")).toBe("Applies the 2x text-shadow token. Emits text-shadow: var(--text-shadow-2x).");
     expect(explainCssDeclarations("transition-timing-function:var(--timing-ease-in);")).toBe("Applies the ease-in timing-function token. Emits transition-timing-function: var(--timing-ease-in).");
   });

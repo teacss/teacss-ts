@@ -1971,6 +1971,9 @@ TeaCSS 使用 `list-marker-side:` 前缀,避免与既有 `marker-*` 标记伪元
 | `rounded:full` / `none` | `calc(infinity * 1px)` / `0px` | 特例 |
 | `rounded-t:2x` / `rounded-tl:1x` | 角后缀 `border*-radius` | `t`→上两角、`tl`→左上角(cornerMap) |
 | `rounded:[10px]` / `1/2` / `$x` | `border-radius: <值>` | 任意值 / 分数 / `$var` / 全局兜底 |
+| `border-top-radius:2x` / `border-block-start-radius:2x` | `border-top-radius: var(--radius-2x)` / `border-block-start-radius: var(--radius-2x)` | CSS Borders 4 侧边 radius 简写;直接写真实 CSS property,不改变 `rounded-*` 的角 longhand 行为 |
+| `border-top-radius:[10px_20px]` | `border-top-radius: 10px 20px` | W3C 两角值语义:按该侧边的两个 corner 分配,区别于 `rounded-t:[10px_20px]` 把同一个 radius 值写给两个角 |
+| `border-block-start-radius:[10px_20px/30px_40px]` / `$edgeRadius` / `inherit` | `border-block-start-radius: <值>` | 支持 slash 水平/垂直 radius 语法、任意值、`$var` 和全局关键字 |
 
 ### `outline` / `outline:` → `outline`(简写)
 
