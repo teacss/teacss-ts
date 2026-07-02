@@ -52,8 +52,8 @@ td:last-child {
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
 | TeaCSS 已提供 | 540 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 100 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
-| TeaCSS 明确不提供 | 84 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
+| TeaCSS 待提供 | 99 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 明确不提供 | 85 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
 ## W3C 状态统计
@@ -77,8 +77,8 @@ td:last-child {
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
 | 已提供 | 540 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 100 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
-| shorthand 固定不新增 | 20 | 当前明确不新增 TeaCSS 规则 |
+| 待提供 | 99 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| shorthand 固定不新增 | 21 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
 
@@ -591,7 +591,7 @@ td:last-child {
 | [`inline-sizing`](https://www.w3.org/TR/css-inline-3/#propdef-inline-sizing) | ✓ | WD | `inline-sizing:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`line-fit-edge`](https://www.w3.org/TR/css-inline-3/#propdef-line-fit-edge) | ✓ | WD | `line-fit-edge:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`line-height`](https://www.w3.org/TR/css-inline-3/#propdef-line-height) | ✓ | WD | `line-height:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-box`](https://www.w3.org/TR/css-inline-3/#propdef-text-box) | 待提供 | WD | 需复核: W3C 定义为 `text-box-trim` + `text-box-edge` shorthand;按 v00.52 边界暂不新增 shorthand,需单独批准后再实现或改为 `×`。 |
+| [`text-box`](https://www.w3.org/TR/css-inline-3/#propdef-text-box) | × | WD | 不提供: W3C 定义为 `text-box-trim` + `text-box-edge` shorthand;按 v00.52 边界固定不新增 shorthand,由 `text-box-trim:` 和 `text-box-edge:` 承接。 |
 | [`text-box-edge`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-edge) | ✓ | WD | `text-box-edge:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`text-box-trim`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-trim) | ✓ | WD | `text-box-trim:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`vertical-align`](https://www.w3.org/TR/css-inline-3/#propdef-vertical-align) | ✓ | WD | `vertical-align:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
