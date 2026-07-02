@@ -194,7 +194,7 @@ app 的全部配置在 CSS 入口文件(构建工具处理的那个 `index.css`)
 ```css
 @preset "@teacss/preset-standard";          /* 选 preset(JS);必须显式声明,无隐含默认 */
 @source "./src/**/*.{ts,tsx}";              /* 扫描内容(! 前缀排除) */
-@custom { --color-brand-500: #7c3aed; }     /* 主题:原生 CSS 自定义属性,见下 */
+@custom { --color-brand-500: #0f766e; }     /* 主题:原生 CSS 自定义属性,见下 */
 @teacss;                                     /* 占位符 → 生成的工具类 */
 ```
 
@@ -211,7 +211,7 @@ app 在 CSS 入口用 **`@custom {}`** 定义 / 覆盖主题——块内是**原
 
 ```css
 @custom {
-  --color-brand-500: #7c3aed;             /* 新增 / 覆盖调色板档位(step ∈ 100…950) */
+  --color-brand-500: #0f766e;             /* 新增 / 覆盖调色板档位(step ∈ 100…950) */
   --spacing: 0.25rem;                     /* 覆盖间距基数(裸前缀 = DEFAULT) */
   --radius-1x: 0.5rem;
   --font-family-sans: "Inter", sans-serif;

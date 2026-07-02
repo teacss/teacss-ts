@@ -35,12 +35,12 @@ describe("parseEntry — @source", () => {
 
 describe("parseEntry — @custom", () => {
   test("base block declarations", () => {
-    const out = parseEntry(`@custom {\n  --color-brand-500: #7c3aed;\n  --spacing: 0.25rem;\n}`);
+    const out = parseEntry(`@custom {\n  --color-brand-500: #0f766e;\n  --spacing: 0.25rem;\n}`);
     expect(out.custom).toEqual([
       {
         mode: undefined,
         declarations: [
-          { property: "--color-brand-500", value: "#7c3aed" },
+          { property: "--color-brand-500", value: "#0f766e" },
           { property: "--spacing", value: "0.25rem" },
         ],
       },

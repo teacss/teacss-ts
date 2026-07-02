@@ -16,14 +16,14 @@ const swatch: CSSProperties = {
   display: "grid",
   placeItems: "center",
   color: "#fff",
-  background: "linear-gradient(135deg,#7c3aed,#ec4899)",
+  background: "linear-gradient(135deg,#0f766e,#ec4899)",
   fontFamily: mono,
   fontSize: 12,
   textAlign: "center",
 };
 const tonal: CSSProperties = {
   ...swatch,
-  background: "linear-gradient(135deg,#1e1b4b 0%,#7c3aed 35%,#ec4899 65%,#fde047 100%)",
+  background: "linear-gradient(135deg,#1e1b4b 0%,#0f766e 35%,#ec4899 65%,#fde047 100%)",
 };
 const shapeSwatch: CSSProperties = {
   ...swatch,
@@ -34,7 +34,7 @@ const backdropStage: CSSProperties = {
   width: 180,
   height: 92,
   overflow: "hidden",
-  background: "repeating-linear-gradient(45deg,#7c3aed 0 12px,#ec4899 12px 24px,#fde047 24px 36px)",
+  background: "repeating-linear-gradient(45deg,#0f766e 0 12px,#ec4899 12px 24px,#fde047 24px 36px)",
 };
 const backdropPanel: CSSProperties = {
   position: "absolute",

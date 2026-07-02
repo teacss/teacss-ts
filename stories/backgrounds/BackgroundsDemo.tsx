@@ -1,21 +1,26 @@
+import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
+const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
+const muted = "color-mix(in oklab, currentColor 55%, transparent)";
+const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 
 // A small dotted source image, used to show how repeat / position / size / origin
 // reshape one tile. Transparent gaps let the box surface show through.
 const dot = {
-  backgroundImage: "radial-gradient(circle at center, #7c3aed 0 6px, transparent 6px)",
+  backgroundImage: "radial-gradient(circle at center, #0f766e 0 6px, transparent 6px)",
   backgroundSize: "28px 28px",
 } as const;
 // A single decorative tile (no repeat), used for position / size demos.
-const photo = { backgroundImage: "linear-gradient(135deg,#7c3aed,#22d3ee,#facc15)" } as const;
+const photo = { backgroundImage: "linear-gradient(135deg,#0f766e,#22d3ee,#facc15)" } as const;
 const dark = { background: "#1e1b4b" } as const;
 
 type BackgroundSample = {
@@ -107,10 +112,237 @@ function GuidedBackgroundSection({ property, label, note, children }: { property
   );
 }
 
+const backgroundColorGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-color", (value, className) => backgroundGuidance("background-color", value, className));
+
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+const backgroundColorPaletteGroups = (() => {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of backgroundColorGuidanceRows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const rows = groups.get(swatchRow.family);
+    if (rows) rows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+})();
+
+const colorStack: CSSProperties = { display: "grid", gap: 18 };
+const compactHeader: CSSProperties = { display: "grid", gap: 3 };
+const compactTitle: CSSProperties = { margin: 0, fontSize: 13, fontWeight: 650 };
+const compactNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "72ch" };
+const statRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8 };
+const statPill: CSSProperties = { border: `1px solid ${hairline}`, padding: "4px 8px", fontFamily: mono, fontSize: 12, color: muted, background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+const checkerboardBackground =
+  "linear-gradient(45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(-45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%),linear-gradient(-45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%)";
+const transparentSampleStyle: CSSProperties = {
+  color: "var(--demo-transparent-text,#18181b)",
+  textShadow: "var(--demo-transparent-text-shadow,none)",
+  backgroundImage: checkerboardBackground,
+  backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
+  backgroundSize: "16px 16px",
+};
+
+function backgroundColorValue(row: GeneratedGuidanceRow) {
+  return row.css?.match(/background-color:([^;]+);/)?.[1]?.trim();
+}
+
+function backgroundColorInputRow(value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return {
+    className: `bg-color:${value}`,
+    css: `background-color:${cssValue};`,
+    guidance,
+    value,
+  };
+}
+
+const backgroundColorInputFormRows: GeneratedGuidanceRow[] = [
+  backgroundColorInputRow("#fff", "#fff", "Passes a raw hex color through unchanged."),
+  backgroundColorInputRow("rgb(0,0,0)", "rgb(0,0,0)", "Passes a raw CSS color function through unchanged."),
+  backgroundColorInputRow("[lab(50%_40_59.5)]", "lab(50% 40 59.5)", "Uses a bracketed arbitrary color; underscores become spaces inside the CSS value."),
+  backgroundColorInputRow("$value", "var(--value)", "Reads a value-side CSS variable without applying palette namespaces."),
+  backgroundColorInputRow("$value|white", "var(--value, white)", "Reads a CSS variable and falls back to white when the variable is unset."),
+  backgroundColorInputRow("$value|rgb(0,0,0)", "var(--value, rgb(0,0,0))", "Reads a CSS variable with a fallback that can be a complete CSS color function."),
+  backgroundColorInputRow("red-500/50", "color-mix(in oklab, var(--color-red-500) 50%, transparent)", "Applies TeaCSS opacity syntax to a palette color."),
+  backgroundColorInputRow("current/50", "color-mix(in oklab, currentColor 50%, transparent)", "Applies TeaCSS opacity syntax to currentColor."),
+  backgroundColorInputRow("$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", "Applies TeaCSS opacity syntax to a CSS variable color."),
+  backgroundColorInputRow("[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", "Applies TeaCSS opacity syntax to a bracketed arbitrary color."),
+];
+
+const backgroundColorCssKeywordRows: GeneratedGuidanceRow[] = [
+  ...backgroundColorPaletteGroups.special,
+  ...Array.from(cssNamedColors)
+    .filter((value) => !backgroundColorPaletteGroups.special.some((row) => row.value === value))
+    .map((value) => backgroundColorInputRow(value, value, `Passes the CSS ${value} color keyword through as a raw background-color value.`)),
+];
+
+const backgroundColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundColorInputRow(value, value, cascadeGuidance("background-color", value)));
+const backgroundColorSourceHint = "bg-color:black bg-color:white";
+
+function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: backgroundColorValue(row) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function BackgroundColorInputFormExamples() {
+  const samples = [
+    ...backgroundColorPaletteGroups.special.map((row): BackgroundSample => {
+      if (row.value === "transparent") {
+        return {
+          className: row.className,
+          sampleClassName: row.className,
+          children: "transparent",
+          style: transparentSampleStyle,
+        };
+      }
+
+      if (row.value === "current") {
+        return {
+          className: row.className,
+          sampleClassName: row.className,
+          children: <span style={{ color: "#fff" }}>currentColor</span>,
+          style: { backgroundColor: "currentColor", color: "#0f766e" },
+        };
+      }
+
+      return {
+        className: row.className,
+        sampleClassName: row.className,
+        children: row.value,
+        style: { backgroundColor: backgroundColorValue(row), color: row.value === "white" ? "#18181b" : "#fff", outline: `1px solid ${hairline}` },
+      };
+    }),
+    {
+      className: "bg-color:red",
+      sampleClassName: "bg-color:red",
+      children: "named color",
+      style: { backgroundColor: "red" },
+    },
+    {
+      className: "bg-color:rgb(0,0,0)",
+      sampleClassName: "bg-color:rgb(0,0,0)",
+      children: "color fn",
+      style: { backgroundColor: "rgb(0,0,0)" },
+    },
+    {
+      className: "bg-color:[lab(50%_40_59.5)]",
+      sampleClassName: "bg-color:[lab(50%_40_59.5)]",
+      children: "arbitrary",
+      style: { color: "#fff" },
+    },
+    {
+      className: "bg-color:$surface|white",
+      sampleClassName: "bg-color:$surface|white",
+      children: "var fallback",
+      style: { "--surface": "#ccfbf1", color: "#18181b", outline: `1px solid ${hairline}` } as CSSProperties,
+    },
+  ];
+
+  return (
+    <div style={colorStack}>
+      <div style={compactHeader}>
+        <h3 style={compactTitle}>Input form examples</h3>
+        <p style={compactNote}>Representative non-palette forms are shown here; the All tokens reference below splits CSS color keywords, TeaCSS-supported forms, and global keywords.</p>
+      </div>
+      <BackgroundSamples samples={samples} />
+      <span hidden data-source={backgroundColorSourceHint} />
+    </div>
+  );
+}
+
+function BackgroundColorTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    ...backgroundColorPaletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ColorRampPreview rows={group.rows} />,
+      tokenColumns: 6,
+      rows: group.rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance })),
+    })),
+    {
+      title: "CSS color keywords",
+      dataValue: "css-color-keywords",
+      rows: backgroundColorCssKeywordRows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance })),
+    },
+    {
+      title: "Supported forms",
+      dataValue: "supported-forms",
+      rows: backgroundColorInputFormRows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance })),
+    },
+    {
+      title: "Global keywords",
+      dataValue: "global-keywords",
+      rows: backgroundColorGlobalKeywordRows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance })),
+    },
+  ];
+
+  return <RuleReferenceSection title="All tokens" note="Palette families, CSS color keywords, TeaCSS-supported forms, and global keywords grouped for quick scanning. Hover or focus a token to inspect CSS." groups={groups} anchorPrefix="bg-color" groupDataAttribute="data-family" />;
+}
+
+function BackgroundColorSection() {
+  const paletteCount = backgroundColorPaletteGroups.palettes.length;
+  const stepCount = Math.max(...backgroundColorPaletteGroups.palettes.map((group) => group.rows.length));
+
+  return (
+    <DemoSection label="bg-color:" note="Use palette tokens for fixed fills, /NN for alpha, and $name|fallback when the fill should come from a CSS variable with a clear default.">
+      <div style={colorStack}>
+        <div style={statRow}>
+          <span style={statPill}>{backgroundColorGuidanceRows.length} generated values</span>
+          <span style={statPill}>{paletteCount} palettes</span>
+          <span style={statPill}>{stepCount} steps each</span>
+          <span style={statPill}>{backgroundColorCssKeywordRows.length} CSS keywords</span>
+          <span style={statPill}>{backgroundColorInputFormRows.length} supported forms</span>
+          <span style={statPill}>{backgroundColorGlobalKeywordRows.length} global keywords</span>
+        </div>
+        <div style={colorStack}>
+          <div style={compactHeader}>
+            <h3 style={compactTitle}>Common forms</h3>
+            <p style={compactNote}>A small set of authored examples covers the forms you reach for most often before the exhaustive generated palette.</p>
+          </div>
+          <BackgroundSamples samples={backgroundColorSamples} />
+        </div>
+        <BackgroundColorInputFormExamples />
+        <BackgroundColorTokenReference />
+      </div>
+    </DemoSection>
+  );
+}
+
 const backgroundColorSamples = [
-  { className: "bg-color:blue-500", sampleClassName: "bg-color:blue-500", children: "palette" },
-  { className: "bg-color:violet-500", sampleClassName: "bg-color:violet-500", children: "palette" },
-  { className: "bg-color:blue-500/50", sampleClassName: "bg-color:blue-500/50", children: "50% alpha", style: { color: "#1e1b4b" } },
+  { className: "bg-color:blue-500", sampleClassName: "bg-color:blue-500", children: "palette", style: { color: "var(--demo-on-palette-fill,#18181b)" } },
+  { className: "bg-color:teal-500", sampleClassName: "bg-color:teal-500", children: "palette", style: { color: "var(--demo-on-palette-fill,#18181b)" } },
+  { className: "bg-color:blue-500/50", sampleClassName: "bg-color:blue-500/50", children: "50% alpha", style: { color: "var(--demo-on-soft-fill,#1e1b4b)" } },
   {
     className: "bg-color:$surface|white",
     sampleClassName: "bg-color:$surface|white",
@@ -121,18 +353,13 @@ const backgroundColorSamples = [
     className: "bg-color:transparent",
     sampleClassName: "bg-color:transparent",
     children: "transparent",
-    style: {
-      color: "#18181b",
-      backgroundImage: "linear-gradient(45deg,#e4e4e7 25%,transparent 25%),linear-gradient(-45deg,#e4e4e7 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#e4e4e7 75%),linear-gradient(-45deg,transparent 75%,#e4e4e7 75%)",
-      backgroundPosition: "0 0,0 8px,8px -8px,-8px 0",
-      backgroundSize: "16px 16px",
-    },
+    style: transparentSampleStyle,
   },
   {
     className: "bg-color:current",
     sampleClassName: "bg-color:current",
     children: <span style={{ color: "#fff" }}>currentColor</span>,
-    style: { color: "#7c3aed" },
+    style: { color: "#0f766e" },
   },
 ] as const;
 
@@ -180,7 +407,7 @@ const backgroundClipSamples = [
   { className: "bg-clip:border", sampleClassName: "bg-clip:border" },
   { className: "bg-clip:padding", sampleClassName: "bg-clip:padding" },
   { className: "bg-clip:content", sampleClassName: "bg-clip:content" },
-  { className: "bg-clip:text", sampleClassName: "bg-clip:text text-color:transparent bg-image:[linear-gradient(90deg,#7c3aed,#ec4899)]", children: "text", style: { width: "auto", height: "auto", fontSize: 36, fontWeight: 800 } },
+  { className: "bg-clip:text", sampleClassName: "bg-clip:text text-color:transparent bg-image:[linear-gradient(90deg,#0f766e,#ec4899)]", children: "text", style: { width: "auto", height: "auto", fontSize: 36, fontWeight: 800 } },
 ] as const;
 
 const backgroundOriginSamples = [
@@ -193,9 +420,9 @@ const backgroundOriginSamples = [
 ] as const;
 
 const backgroundImageSamples = [
-  { className: "bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]", sampleClassName: "bg-image:[linear-gradient(135deg,#7c3aed,#ec4899)]", children: "linear-gradient" },
-  { className: "bg-image:[radial-gradient(circle,#7c3aed,#22d3ee)]", sampleClassName: "bg-image:[radial-gradient(circle,#7c3aed,#22d3ee)]", children: "radial-gradient" },
-  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:violet-500", children: "none" },
+  { className: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", sampleClassName: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", children: "linear-gradient" },
+  { className: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", sampleClassName: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", children: "radial-gradient" },
+  { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:teal-500", children: "none" },
 ] as const;
 
 const backgroundAttachmentSamples = [
@@ -209,10 +436,8 @@ const backgroundAttachmentSamples = [
 
 export function BackgroundColorDemo() {
   return (
-    <DemoCanvas title="background-color" intro="Solid fill from the palette, plus alpha, CSS variable fallback, transparent, and currentColor forms. The full palette lives in the shared Colors section.">
-      <GuidedBackgroundSection property="background-color" label="bg-color:" note="Use palette tokens for fixed fills, /NN for alpha, and $name|fallback when the fill should come from a CSS variable with a clear default.">
-        <BackgroundSamples samples={backgroundColorSamples} />
-      </GuidedBackgroundSection>
+    <DemoCanvas title="background-color" intro="Solid fill from the palette, plus alpha, CSS variable fallback, transparent, and currentColor forms. The sections below show common examples, input form examples, and the grouped token reference.">
+      <BackgroundColorSection />
     </DemoCanvas>
   );
 }

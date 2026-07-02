@@ -2,11 +2,11 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { type RuleReferenceGroup, RuleReferenceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
+const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
 const implicitTrackFrame = { ...frame, overflow: "auto" } as const;
 const longBox = { ...box, maxWidth: 150, whiteSpace: "normal" } as const;
 const gridTable = tables.grids as GeneratedVocabTable;
@@ -108,6 +108,16 @@ function GridGuidance({ property, note }: { property: string; note: string }) {
   return <GeneratedRuleGuidanceSection table={gridTable} property={property} label={`${property}:`} note={note} guidance={(value) => gridGuidance(property, value)} anchorPrefix={`grid-${property}`} />;
 }
 
+function gridReferenceGroups(property: string): RuleReferenceGroup[] {
+  return [
+    {
+      title: property,
+      dataValue: property,
+      rows: rowsForGeneratedGuidance(gridTable, property, (value) => gridGuidance(property, value)),
+    },
+  ];
+}
+
 // CSS Grid demos: each property starts with its generated token guidance, then
 // shows concrete layout examples below.
 
@@ -181,7 +191,6 @@ function RowTrackPreview({ className, children, height, style }: { className: st
 export function GridColumnsDemo() {
   return (
     <DemoCanvas title="grid-columns" intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list.">
-      <GridGuidance property="grid-columns" note="Use grid-columns on the grid container when you know the explicit column structure before items are placed." />
       <DemoSection label="grid-columns:1 through grid-columns:9" note="The numeric scale creates equal-width explicit columns. More columns make each track narrower inside the same container.">
         <GridColumnScalePreview />
       </DemoSection>
@@ -205,6 +214,7 @@ export function GridColumnsDemo() {
           <Boxes n={3} />
         </div>
       </DemoSection>
+      <RuleReferenceSection title="All tokens" note="Complete generated reference. Grid column tokens are grouped as a compact token list; hover or focus any token to inspect the emitted CSS." groups={gridReferenceGroups("grid-columns")} anchorPrefix="grid-columns-all-tokens" />
     </DemoCanvas>
   );
 }

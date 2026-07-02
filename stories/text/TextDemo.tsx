@@ -405,9 +405,9 @@ export function TextDecorationColorDemo() {
   return (
     <DemoCanvas title="text-decoration-color" intro="Tints the decoration line independently of the text color.">
       <TextGuidance property="text-decoration-color" label="decoration-color:" note="Decoration color affects underline, overline, and line-through color, not the glyph fill." />
-      <DemoSection label="decoration-color:violet-500" note="A palette token colors the underline.">
-        <p className="decoration-line:underline decoration-color:violet-500" style={frame}>
-          violet underline
+      <DemoSection label="decoration-color:teal-500" note="A palette token colors the underline.">
+        <p className="decoration-line:underline decoration-color:teal-500" style={frame}>
+          teal underline
         </p>
       </DemoSection>
       <DemoSection label="decoration-color:red-500" note="Any palette token works.">
@@ -506,17 +506,17 @@ export function TextStrokeWidthDemo() {
     <DemoCanvas title="text-stroke-width" intro="Sets how thick the outline drawn around each glyph is.">
       <TextGuidance property="text-stroke-width" label="text-stroke-width:" note="Stroke width outlines glyphs; keep it small unless the text is large display type." />
       <DemoSection label="text-stroke-width:1" note="A thin 1px glyph outline.">
-        <p className="text-stroke-width:1 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+        <p className="text-stroke-width:1 text-stroke-color:teal-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           THIN
         </p>
       </DemoSection>
       <DemoSection label="text-stroke-width:2" note="A 2px glyph outline.">
-        <p className="text-stroke-width:2 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+        <p className="text-stroke-width:2 text-stroke-color:teal-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           BOLD
         </p>
       </DemoSection>
       <DemoSection label="text-stroke-width:4" note="A heavy 4px glyph outline.">
-        <p className="text-stroke-width:4 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+        <p className="text-stroke-width:4 text-stroke-color:teal-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           HEAVY
         </p>
       </DemoSection>
@@ -528,8 +528,8 @@ export function TextStrokeColorDemo() {
   return (
     <DemoCanvas title="text-stroke-color" intro="Tints the outline drawn around each glyph.">
       <TextGuidance property="text-stroke-color" label="text-stroke-color:" note="Stroke color affects the glyph outline; pair it with a non-zero text-stroke-width." />
-      <DemoSection label="text-stroke-color:violet-500" note="A palette token colors the glyph outline.">
-        <p className="text-stroke-width:2 text-stroke-color:violet-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
+      <DemoSection label="text-stroke-color:teal-500" note="A palette token colors the glyph outline.">
+        <p className="text-stroke-width:2 text-stroke-color:teal-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           VIOLET
         </p>
       </DemoSection>

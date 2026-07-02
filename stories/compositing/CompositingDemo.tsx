@@ -6,8 +6,8 @@ import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared
 
 type CompositingRow = RuleGuidanceRow;
 
-const box: CSSProperties = { width: 120, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" };
-const chip: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "6px 10px" };
+const box: CSSProperties = { width: 120, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" };
+const chip: CSSProperties = { background: "#0f766e", color: "#fff", padding: "6px 10px" };
 const frame: CSSProperties = { ...ruleFrame, padding: 8 };
 const swatch: CSSProperties = { width: 160, minHeight: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace", fontSize: 12, textAlign: "center" };
 const opacityValues = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"] as const;

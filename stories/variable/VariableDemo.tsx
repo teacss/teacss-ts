@@ -12,7 +12,7 @@ export function VariableDemo() {
         note="Variables are most useful when a parent defines the token and multiple children consume it through different properties."
         anchorPrefix="variable"
         rows={[
-          { className: "$brand:#7c3aed", guidance: "Define a local CSS custom property on the current element.", css: "--brand:#7c3aed;" },
+          { className: "$brand:#0f766e", guidance: "Define a local CSS custom property on the current element.", css: "--brand:#0f766e;" },
           { className: "$gap:1rem", guidance: "Use a semantic spacing variable when children should share one measurement.", css: "--gap:1rem;" },
           { className: "$x:$gap", guidance: "Define one custom property from another custom property.", css: "--x:var(--gap);" },
           { className: "p:$gap", guidance: "Reference a spacing variable as padding.", css: "padding:var(--gap);" },
@@ -20,7 +20,7 @@ export function VariableDemo() {
           { className: "w:$gap", guidance: "Reference a spacing variable as width.", css: "width:var(--gap);" },
         ]}
       >
-        <div className="$brand:#7c3aed" style={{ ...frame, ...wrap }}>
+        <div className="$brand:#0f766e" style={{ ...frame, ...wrap }}>
           <span className="bg-color:$brand text-color:white" style={chip}>
             bg-color:$brand
           </span>
@@ -34,23 +34,23 @@ export function VariableDemo() {
 
         <div className="$gap:1rem" style={frame}>
           <div className="p:$gap gap:$gap" style={{ display: "flex", flexWrap: "wrap" }}>
-            <span className="bg-color:violet-700 text-color:white" style={chip}>
+            <span className="bg-color:teal-700 text-color:white" style={chip}>
               p:$gap
             </span>
-            <span className="bg-color:violet-700 text-color:white" style={chip}>
+            <span className="bg-color:teal-700 text-color:white" style={chip}>
               gap:$gap
             </span>
           </div>
         </div>
 
         <div className="$gap:1rem" style={frame}>
-          <span className="m:$gap bg-color:violet-700 text-color:white" style={chip}>
+          <span className="m:$gap bg-color:teal-700 text-color:white" style={chip}>
             m:$gap
           </span>
         </div>
 
         <div className="$gap:8rem" style={frame}>
-          <span className="w:$gap bg-color:violet-700 text-color:white" style={{ ...chip, textAlign: "center" }}>
+          <span className="w:$gap bg-color:teal-700 text-color:white" style={{ ...chip, textAlign: "center" }}>
             w:$gap
           </span>
         </div>

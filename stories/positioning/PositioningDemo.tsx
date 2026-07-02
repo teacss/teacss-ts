@@ -2,7 +2,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { PositioningGuidance } from "./positioningGuidance";
 
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
+const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 
 // Per-property demos keep reference tokens and visual examples together; each
 // token carries its specific usage explanation in the hover card.
@@ -83,7 +83,7 @@ export function PositionDemo() {
           </div>
           <div style={{ padding: 8, display: "grid", gap: 6 }}>
             {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} style={{ ...box, background: "#a78bfa" }}>
+              <div key={i} style={{ ...box, background: "#2dd4bf" }}>
                 row {i + 1}
               </div>
             ))}
@@ -180,7 +180,7 @@ export function BoxSizingDemo() {
       <PositioningGuidance property="box-sizing" label="box-sizing:" note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are grouped separately below." bareGroupTitle="bare values">
         <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
           <div style={frame}>
-            <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
+            <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
               declared 160px
             </div>
           </div>
@@ -188,7 +188,7 @@ export function BoxSizingDemo() {
 
         <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
           <div style={frame}>
-            <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
+            <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
               declared 160px
             </div>
           </div>
@@ -196,7 +196,7 @@ export function BoxSizingDemo() {
 
         <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
           <div style={frame}>
-            <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #4c1d95" }}>
+            <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
               declared 160px → wider
             </div>
           </div>
@@ -229,10 +229,10 @@ export function ZIndexDemo() {
     <DemoCanvas title="z-index" intro="Controls stacking order of positioned, overlapping boxes.">
       <PositioningGuidance property="z-index" label="z:" note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements.">
         <div className="relative" style={{ ...frame, height: 84 }}>
-          <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#c4b5fd" }}>
+          <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#5eead4" }}>
             z:1
           </span>
-          <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#a78bfa" }}>
+          <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#2dd4bf" }}>
             z:10
           </span>
           <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>

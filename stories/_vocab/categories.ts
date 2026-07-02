@@ -91,7 +91,7 @@ const animationNames = Object.keys(animation.keyframes);
 
 export const categories: Record<string, VocabGroup[]> = {
   bases: [
-    { property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#7c3aed", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
+    { property: "variable", bare: true, prefixes: [], values: ["$gap:1rem", "$brand:#0f766e", "$x:$gap", "m:$gap", "p:$gap", "w:$gap"] },
     { property: "reset", prefixes: ["all"], values: [...c.allValues, "$reset"] },
   ],
 

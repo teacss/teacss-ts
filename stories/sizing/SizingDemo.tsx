@@ -1,20 +1,20 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
-import { type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { type RuleGuidanceRow, RuleGuidanceSection, type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
 
 const track: CSSProperties = { ...ruleFrame, padding: 8, overflow: "hidden" };
 const previewGrid: CSSProperties = { display: "grid", gap: 8 };
 const previewColumns: CSSProperties = { ...rulePreviewRow, alignItems: "flex-start" };
-const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#7c3aed", whiteSpace: "nowrap" };
+const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
 const sampleRow: CSSProperties = { display: "grid", gridTemplateColumns: "max-content minmax(0, 1fr)", gap: 10, alignItems: "center" };
 const sampleColumn: CSSProperties = { display: "grid", gap: 6, justifyItems: "center" };
 const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const horizontalBar: CSSProperties = { display: "block", minInlineSize: 2, blockSize: 24, background: "#7c3aed", boxSizing: "border-box", overflow: "hidden" };
+const horizontalBar: CSSProperties = { display: "block", minInlineSize: 2, blockSize: 24, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const verticalBar: CSSProperties = { display: "block", inlineSize: 42, minBlockSize: 2, background: "#7c3aed", boxSizing: "border-box", overflow: "hidden" };
+const verticalBar: CSSProperties = { display: "block", inlineSize: 42, minBlockSize: 2, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const squareRail: CSSProperties = { ...ruleFrame, inlineSize: 96, blockSize: 96, padding: 6, display: "grid", placeItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const squareBox: CSSProperties = { display: "block", minInlineSize: 2, minBlockSize: 2, background: "#7c3aed", boxSizing: "border-box", overflow: "hidden" };
-const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #7c3aed 0 10px, #6d28d9 10px 20px)" };
+const squareBox: CSSProperties = { display: "block", minInlineSize: 2, minBlockSize: 2, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
+const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
 
 const sizeThemeValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const sizeOtherValues = ["0", "0.5", "1/2", "10", "10px", "auto", "full", "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "$value", "[2px]", "$x|2px"] as const;
@@ -121,6 +121,21 @@ function sizingGuidanceRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[
   });
 }
 
+function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReferenceGroup[] {
+  return groups.map((group) => {
+    const target = readableTarget(group.title);
+    return {
+      title: group.title,
+      dataValue: group.title,
+      rows: group.rows.map((row) => ({
+        className: row.className,
+        css: row.css,
+        guidance: sizeValueGuidance(valueFromClassName(row.className), target),
+      })),
+    };
+  });
+}
+
 function sizeStyle(property: SizeStyleProperty, value: SizeValue, axis: SizeAxis): CSSProperties {
   return { [property]: sizeValueCss(value, axis) } as CSSProperties;
 }
@@ -169,7 +184,18 @@ function SquareSizeSample({ className, value, mode }: { className: string; value
   );
 }
 
-function SizingPage({ title, intro, label, note, groups, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode }) {
+function SizingPage({ title, intro, label, note, groups, children, referencePlacement = "before" }: { title: string; intro: ReactNode; label: string; note: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode; referencePlacement?: "before" | "after" }) {
+  if (referencePlacement === "after") {
+    return (
+      <DemoCanvas title={title} intro={intro}>
+        <DemoSection label={label} note={note}>
+          {children}
+        </DemoSection>
+        <RuleReferenceSection title="All tokens" note="Complete generated reference. Sizing tokens are grouped by property; hover or focus any token to inspect the emitted CSS." groups={sizingReferenceGroups(groups)} anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")} />
+      </DemoCanvas>
+    );
+  }
+
   return (
     <DemoCanvas title={title} intro={intro}>
       <RuleGuidanceSection label={label} note={note} rows={sizingGuidanceRows(groups)} guidanceHeader="Description" anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")}>
@@ -325,6 +351,7 @@ export function WidthDemo() {
       label="w:"
       note="Use width when the element needs an explicit inline size, percentage, content keyword, viewport size, or custom value."
       groups={sizeGroups("width", "w", [{ property: "width", axis: "w" }])}
+      referencePlacement="after"
     >
       <WidthPreview />
     </SizingPage>

@@ -21,7 +21,7 @@ const box: CSSProperties = {
   display: "grid",
   placeItems: "center",
   color: "#fff",
-  background: "#7c3aed",
+  background: "#0f766e",
   borderRadius: 8,
   fontFamily: "ui-monospace, monospace",
   fontSize: 12,
@@ -49,14 +49,14 @@ const scrollRail: CSSProperties = {
   display: "grid",
   alignItems: "center",
   gap: 8,
-  background: "linear-gradient(90deg, color-mix(in oklab, #7c3aed 24%, transparent), color-mix(in oklab, #22d3ee 18%, transparent))",
+  background: "linear-gradient(90deg, color-mix(in oklab, #0f766e 24%, transparent), color-mix(in oklab, #22d3ee 18%, transparent))",
   padding: 10,
 };
 
 const scrollMarker: CSSProperties = {
   height: 10,
   borderRadius: 999,
-  background: "#7c3aed",
+  background: "#0f766e",
 };
 
 const sampleText = (className: string) => {

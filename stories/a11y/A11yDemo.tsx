@@ -71,7 +71,7 @@ export function ForcedColorAdjustDemo() {
       note="Use this sparingly; forced-colors overrides usually improve accessibility for users who enabled them."
       guidance={forcedColorAdjustGuidance}
     >
-      <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#7c3aed,#ec4899)", forcedColorAdjust: "none" }}>
+      <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#0f766e,#ec4899)", forcedColorAdjust: "none" }}>
         keeps this gradient when forced-colors overrides are disabled
       </div>
     </A11yGuidedDemo>

@@ -14,7 +14,7 @@ export type VocabRow = { class: string; css: string };
 // Plain `vt-*` class names (no colon) are ignored by the TeaCSS scanner.
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const sans = "ui-sans-serif, system-ui, -apple-system, sans-serif";
-const accent = "#7c3aed";
+const accent = "var(--teacss-accent, #0f766e)";
 const styles = `
 .vt-root { color: var(--color-foreground); padding: 18px 20px 20px; background: color-mix(in oklab, currentColor 3%, transparent); border: 1px solid color-mix(in oklab, currentColor 8%, transparent); }
 .vt-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 14px; font-family: ${sans}; }

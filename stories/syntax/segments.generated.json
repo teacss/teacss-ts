@@ -482,7 +482,7 @@
         ]
       },
       {
-        "text": "$brand:#7c3aed",
+        "text": "$brand:#0f766e",
         "segments": [
           {
             "text": "$",
@@ -497,7 +497,7 @@
             "role": "separator"
           },
           {
-            "text": "#7c3aed",
+            "text": "#0f766e",
             "role": "value"
           }
         ]

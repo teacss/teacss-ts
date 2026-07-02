@@ -33,10 +33,10 @@ const preview: Preview = {
       panelPosition: "right",
       storySort: {
         order: [
-          "started",
+          "using",
           ["installation", "editors"],
           "concepts",
-          ["philosophy", "syntax", "variable", "palette", "conditions", "responsive", "preflights"],
+          ["philosophy", "syntax", "palette", "preflights"],
           "standard",
           [
             "bases",

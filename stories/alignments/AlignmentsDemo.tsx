@@ -5,7 +5,7 @@ import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedG
 import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
+const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";

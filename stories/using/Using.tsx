@@ -1,4 +1,4 @@
-// started/installation - install, configure the CSS entry, add the build
+// using/installation - install, configure the CSS entry, add the build
 // plugin, write classes.
 
 import { cssEntryExample, GuideCard, GuideCode, GuidePage, GuideStep, packageEntryExample } from "../_shared/GuideDocs";

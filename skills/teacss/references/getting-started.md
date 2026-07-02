@@ -70,11 +70,11 @@ first, then `./index.css`, then `./src/index.css`.
 @preset "teacss/preset-standard";
 @source "./src/**/*.{ts,tsx,html}";
 @custom {
-  --color-brand-500: #7c3aed;
+  --color-brand-500: #0f766e;
   --spacing: 0.25rem;
 }
 @custom dark {
-  --color-brand-500: #a78bfa;
+  --color-brand-500: #2dd4bf;
 }
 @teacss;
 ```

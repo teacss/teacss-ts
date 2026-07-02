@@ -23,9 +23,9 @@ test("gradient border type demos explain direction, shape, anchors, and interpol
 
 test("gradient border color stops cover palette, css variable fallback, and arbitrary values", () => {
   const from = renderToStaticMarkup(<BorderFromDemo />);
-  expect(from).toContain("border-from:violet-500");
+  expect(from).toContain("border-from:teal-500");
   expect(from).toContain("border-from:transparent");
-  expect(from).toContain("border-from:$brand|#7c3aed");
+  expect(from).toContain("border-from:$brand|#0f766e");
   expect(from).toContain("border-from-position:[10px]");
 
   const via = renderToStaticMarkup(<BorderViaDemo />);

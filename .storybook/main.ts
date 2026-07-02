@@ -23,7 +23,7 @@ const config: StorybookConfig = {
 
   previewBody: (body) => `
     <style>
-      .sb-show-main {background: var(--color-background);}
+      .sb-show-main {background: var(--color-background, #ffffff);}
     </style>
     ${body}
   `,

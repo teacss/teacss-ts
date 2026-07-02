@@ -40,6 +40,67 @@ test("background repeat explains tiling values in beginner terms", () => {
   expect(html).toContain("Disables image tiling");
 });
 
+test("background color leads with examples and split input references before the token reference", () => {
+  const html = renderToStaticMarkup(<BackgroundColorDemo />);
+
+  expect(html).toContain("376 generated values");
+  expect(html).toContain("31 palettes");
+  expect(html).toContain("12 steps each");
+  expect(html).toContain("150 CSS keywords");
+  expect(html).toContain("10 supported forms");
+  expect(html).toContain("5 global keywords");
+  expect(html).not.toContain("Palette matrix");
+  expect(html).not.toContain("matrix below");
+  expect(html).not.toContain("Palette colors");
+  expect(html).not.toContain("31 colors / 12 steps");
+  expect(html).toContain("Input form examples");
+  expect(html).toContain("CSS color keywords");
+  expect(html).toContain("Supported forms");
+  expect(html).toContain("Global keywords");
+  expect(html).not.toContain("Supported input forms");
+  expect(html).not.toContain("CSS keyword values");
+  expect(html).toContain("All tokens");
+  expect(html).toContain("Palette families, CSS color keywords, TeaCSS-supported forms, and global keywords grouped for quick scanning");
+  expect(html).toContain("data-reference-preview");
+  expect(html).toContain('data-token-columns="6"');
+  expect(html).toContain('data-step="500"');
+  expect(html).toContain("--demo-checker-color");
+  expect(html).toContain("--demo-on-palette-fill");
+  expect(html).toContain("--demo-on-soft-fill");
+  expect(html).toContain("--demo-transparent-text");
+  expect(html).toContain("border-top:1px dashed");
+  expect(html).toContain('aria-label="blue"');
+  expect(html).toContain('data-family="blue"');
+  expect(html).toContain('data-family="css-color-keywords"');
+  expect(html).toContain('data-family="supported-forms"');
+  expect(html).toContain('data-family="global-keywords"');
+  expect(html).not.toContain('data-family="supported-input-forms"');
+  expect(html).not.toContain(">blue</p>");
+  expect(html).toContain(">CSS color keywords</p>");
+  expect(html).toContain(">Supported forms</p>");
+  expect(html).toContain(">Global keywords</p>");
+  expect(html.indexOf(">Common forms</h3>")).toBeLessThan(html.indexOf(">Input form examples</h3>"));
+  expect(html.indexOf(">Input form examples</h3>")).toBeLessThan(html.indexOf(">All tokens</h3>"));
+  expect(html.indexOf('data-family="blue"')).toBeLessThan(html.indexOf('data-token="bg-color:blue-100"'));
+  expect(html.indexOf('data-family="css-color-keywords"')).toBeLessThan(html.indexOf('data-token="bg-color:red"'));
+  expect(html.indexOf('data-family="supported-forms"')).toBeLessThan(html.indexOf('data-token="bg-color:$value"'));
+  expect(html.indexOf('data-family="global-keywords"')).toBeLessThan(html.indexOf('data-token="bg-color:inherit"'));
+  expect(html.indexOf("bg-color:blue-500/50")).toBeLessThan(html.indexOf("All tokens"));
+  expect(html).toContain('data-token="bg-color:red"');
+  expect(html).toContain('data-token="bg-color:#fff"');
+  expect(html).toContain('data-token="bg-color:rgb(0,0,0)"');
+  expect(html).toContain('data-token="bg-color:[lab(50%_40_59.5)]"');
+  expect(html).toContain('data-token="bg-color:$value"');
+  expect(html).toContain('data-token="bg-color:$value|white"');
+  expect(html).toContain('data-token="bg-color:$value|rgb(0,0,0)"');
+  expect(html).toContain('data-token="bg-color:red-500/50"');
+  expect(html).toContain('data-token="bg-color:current/50"');
+  expect(html).toContain('data-token="bg-color:$value/50"');
+  expect(html).toContain('data-token="bg-color:[#abc]/30"');
+  expect(html).toContain('data-token="bg-color:inherit"');
+  expect(html).toContain('data-token="bg-color:revert-layer"');
+});
+
 test("background color and image demos teach palette, alpha, variables, arbitrary images, and reset", () => {
   const color = renderToStaticMarkup(<BackgroundColorDemo />);
   expect(color).toContain("bg-color:blue-500");

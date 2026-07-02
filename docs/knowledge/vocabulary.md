@@ -68,7 +68,7 @@ Group order:
 | 名称 | 结果 |
 |---|---|
 | `$gap:1rem` | `--gap:1rem;` |
-| `$brand:#7c3aed` | `--brand:#7c3aed;` |
+| `$brand:#0f766e` | `--brand:#0f766e;` |
 | `$x:$gap` | `--x:var(--gap);` |
 | `m:$gap` | `margin:var(--gap);` |
 | `p:$gap` | `padding:var(--gap);` |

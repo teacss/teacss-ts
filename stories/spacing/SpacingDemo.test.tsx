@@ -73,6 +73,10 @@ test("padding demo keeps original examples in grouped order", () => {
 
   expect(positions.every((position) => position !== -1)).toBe(true);
   expect(positions).toEqual([...positions].sort((a, b) => a - b));
+  expect(html.indexOf("pbs: / pbe:")).toBeLessThan(html.indexOf("All tokens"));
+  expect(html).toContain('data-reference-group="padding"');
+  expect(html).toContain('data-reference-group="padding-inline"');
+  expect(html).toContain("border-top:1px dashed");
 });
 
 test("space demo groups tokens with the matching axis examples", () => {

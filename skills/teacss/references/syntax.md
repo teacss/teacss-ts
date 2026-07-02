@@ -93,8 +93,8 @@ when you need local distribution in markup.
 ```css
 @preset "teacss/preset-standard";
 @source "./src/**/*.{ts,tsx,html}";
-@custom { --color-brand-500: #7c3aed; }
-@custom dark { --color-brand-500: #a78bfa; }
+@custom { --color-brand-500: #0f766e; }
+@custom dark { --color-brand-500: #2dd4bf; }
 @teacss;
 ```
 

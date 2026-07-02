@@ -6,8 +6,8 @@
         "css": "--gap:1rem;"
       },
       {
-        "class": "$brand:#7c3aed",
-        "css": "--brand:#7c3aed;"
+        "class": "$brand:#0f766e",
+        "css": "--brand:#0f766e;"
       },
       {
         "class": "$x:$gap",

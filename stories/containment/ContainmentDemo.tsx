@@ -23,7 +23,7 @@ const overflowingChip: CSSProperties = {
   width: 110,
   padding: "8px 10px",
   color: "#fff",
-  background: "#7c3aed",
+  background: "#0f766e",
 };
 const intrinsicBox: CSSProperties = {
   ...ruleFrame,
@@ -101,10 +101,10 @@ export function ContainerTypeDemo() {
       <ContainmentGuidanceSection property="container-type" label="container-type:" note="The child switches from column to row at @container-sm because the parent is an inline-size query container.">
         <div className="container-type:inline-size" style={{ ...frame, resize: "horizontal", overflow: "auto", width: 420, minWidth: 220, maxWidth: "100%" }}>
           <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
-            <span className="bg-color:violet-700 text-color:white" style={chip}>
+            <span className="bg-color:teal-700 text-color:white" style={chip}>
               item one
             </span>
-            <span className="bg-color:violet-700 text-color:white" style={chip}>
+            <span className="bg-color:teal-700 text-color:white" style={chip}>
               item two
             </span>
           </div>

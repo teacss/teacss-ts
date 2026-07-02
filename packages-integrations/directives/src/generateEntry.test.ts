@@ -8,7 +8,7 @@ const PRESET = "@teacss/preset-standard";
 const ENTRY = `
 @preset "${PRESET}";
 @custom {
-  --color-brand-500: #7c3aed;
+  --color-brand-500: #0f766e;
   --spacing: 0.5rem;
 }
 @custom dark { --color-slate-500: #94a3b8; }
@@ -20,7 +20,7 @@ describe("generateEntry (e2e)", () => {
     const { layers, matched, hasTeacss } = await generateEntry(ENTRY, { base: here, contents: ["bg-color:brand-500"] });
     expect(hasTeacss).toBe(true);
     expect(layers).toContain("var(--color-brand-500)"); // utility uses the registered var
-    expect(layers).toContain("--color-brand-500:#7c3aed"); // preflight :root emits the value
+    expect(layers).toContain("--color-brand-500:#0f766e"); // preflight :root emits the value
     expect(matched).toBeGreaterThan(0);
   });
 

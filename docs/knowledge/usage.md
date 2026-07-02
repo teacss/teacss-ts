@@ -60,7 +60,7 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 ```css
 @preset "@teacss/preset-standard";       /* 选 preset(必须显式声明,无隐含默认) */
 @source "./src/**/*.{ts,tsx}";           /* 扫描内容(! 前缀排除) */
-@custom { --color-brand-500: #7c3aed; }  /* 主题,见下 */
+@custom { --color-brand-500: #0f766e; }  /* 主题,见下 */
 @teacss;                                  /* 占位符 → 生成的工具类 */
 ```
 
@@ -76,7 +76,7 @@ app 配置全在 CSS 入口文件(`index.css`),无 `teacss.config.ts`:
 
 ```css
 @custom {
-  --color-brand-500: #7c3aed;   /* 新增/覆盖调色板档(bg-color:brand-500 → var(--color-brand-500)) */
+  --color-brand-500: #0f766e;   /* 新增/覆盖调色板档(bg-color:brand-500 → var(--color-brand-500)) */
   --spacing: 0.25rem;           /* 裸前缀 = DEFAULT */
 }
 @custom dark { --color-slate-500: #94a3b8; }   /* 模式覆盖 → .dark(class 触发) */

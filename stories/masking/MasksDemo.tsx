@@ -1,7 +1,7 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { MaskGuidance } from "./maskingGuidance";
 
-const filled = { width: 140, height: 140, background: "linear-gradient(135deg,#7c3aed,#ec4899)" } as const;
+const filled = { width: 140, height: 140, background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
 // A small tiled disc mask so repeat / size / position have something to act on.
 const tile = "mask-image:[radial-gradient(circle_at_center,black_45%,transparent_55%)]";
 
@@ -129,7 +129,7 @@ export function MaskOriginDemo() {
 
 // mask-border longhands: a border-image acting as a mask. The visible effect needs an
 // actual mask-border-source, so each demo pairs the longhand under test with a gradient source.
-const borderedBox = { width: 140, height: 140, border: "20px solid #7c3aed", background: "linear-gradient(135deg,#7c3aed,#ec4899)" } as const;
+const borderedBox = { width: 140, height: 140, border: "20px solid #0f766e", background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
 const maskSrc = "mask-border-source:[linear-gradient(45deg,black,transparent)]";
 
 export function MaskBorderSourceDemo() {

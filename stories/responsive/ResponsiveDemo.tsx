@@ -11,7 +11,7 @@ const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const muted = "color-mix(in oklab, currentColor 56%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 12%, transparent)";
 const chipBg = "color-mix(in oklab, currentColor 7%, transparent)";
-const accent = "#7c3aed";
+const accent = "#0f766e";
 const STORY_BREAKPOINTS = {
   xs: "520px",
   sm: "768px",

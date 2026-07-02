@@ -167,7 +167,7 @@ function MarkerDefs() {
         <circle cx="5" cy="5" r="4" fill="#db2777" />
       </marker>
       <marker id="arrow-end" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto">
-        <path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed" />
+        <path d="M0 0 L10 5 L0 10 Z" fill="#0f766e" />
       </marker>
     </defs>
   );
@@ -237,11 +237,11 @@ const clipRuleWideRows: SvgDemoRow[] = [
 ];
 
 const paintOrderWideRows: SvgDemoRow[] = [
-  { className: "paint-order:inherit", css: "paint-order:inherit;", guidance: cssWideKeywordGuidance("paint-order", "inherit"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:inherit" /> },
-  { className: "paint-order:initial", css: "paint-order:initial;", guidance: cssWideKeywordGuidance("paint-order", "initial"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:initial" /> },
-  { className: "paint-order:revert", css: "paint-order:revert;", guidance: cssWideKeywordGuidance("paint-order", "revert"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:revert" /> },
-  { className: "paint-order:revert-layer", css: "paint-order:revert-layer;", guidance: cssWideKeywordGuidance("paint-order", "revert-layer"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:revert-layer" /> },
-  { className: "paint-order:unset", css: "paint-order:unset;", guidance: cssWideKeywordGuidance("paint-order", "unset"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:unset" /> },
+  { className: "paint-order:inherit", css: "paint-order:inherit;", guidance: cssWideKeywordGuidance("paint-order", "inherit"), sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:inherit" /> },
+  { className: "paint-order:initial", css: "paint-order:initial;", guidance: cssWideKeywordGuidance("paint-order", "initial"), sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:initial" /> },
+  { className: "paint-order:revert", css: "paint-order:revert;", guidance: cssWideKeywordGuidance("paint-order", "revert"), sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:revert" /> },
+  { className: "paint-order:revert-layer", css: "paint-order:revert-layer;", guidance: cssWideKeywordGuidance("paint-order", "revert-layer"), sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:revert-layer" /> },
+  { className: "paint-order:unset", css: "paint-order:unset;", guidance: cssWideKeywordGuidance("paint-order", "unset"), sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:unset" /> },
 ];
 
 const markerStartRows: SvgDemoRow[] = [
@@ -289,10 +289,10 @@ function MarkerDemo({ property, intro, rows }: { property: "marker-start" | "mar
 export function FillDemo() {
   const rows: SvgDemoRow[] = [
     {
-      className: "fill-color:violet-500",
-      css: "fill:var(--color-violet-500);",
+      className: "fill-color:teal-500",
+      css: "fill:var(--color-teal-500);",
       guidance: "Fills the inside of a closed shape with a palette color.",
-      sample: <CircleSample className="fill-color:violet-500" />,
+      sample: <CircleSample className="fill-color:teal-500" />,
     },
     {
       className: "fill-color:transparent",
@@ -354,7 +354,7 @@ export function StrokeOpacityDemo() {
       className,
       css: `stroke-opacity:${value}%;`,
       guidance: opacityGuidance("stroke", value),
-      sample: <StrokeCircleSample className={`stroke-color:violet-500 stroke-width:8 ${className} fill-color:transparent`} />,
+      sample: <StrokeCircleSample className={`stroke-color:teal-500 stroke-width:8 ${className} fill-color:transparent`} />,
     };
   });
   return <SvgGuidedDemo title="stroke-opacity" intro="Stroke opacity changes only the outline paint." label="stroke-opacity:" note="Use stroke-opacity when the line should fade but the fill should keep its own opacity." rows={rows} />;
@@ -391,10 +391,10 @@ export function StrokeDashoffsetDemo() {
 
 export function StrokeLinecapDemo() {
   const rows: SvgDemoRow[] = [
-    { className: "stroke-linecap:butt", css: "stroke-linecap:butt;", guidance: "Cuts open stroke endpoints exactly at the path end.", sample: <LineSample className="stroke-color:violet-500 stroke-width:14 stroke-linecap:butt" /> },
-    { className: "stroke-linecap:round", css: "stroke-linecap:round;", guidance: "Rounds open stroke endpoints for friendlier icon strokes.", sample: <LineSample className="stroke-color:violet-500 stroke-width:14 stroke-linecap:round" /> },
-    { className: "stroke-linecap:square", css: "stroke-linecap:square;", guidance: "Extends endpoints by half the stroke width with a square cap.", sample: <LineSample className="stroke-color:violet-500 stroke-width:14 stroke-linecap:square" /> },
-    ...svgWideRows(strokeLinecapWideClasses, "stroke-linecap", (className) => <LineSample className={`stroke-color:violet-500 stroke-width:14 ${className}`} />),
+    { className: "stroke-linecap:butt", css: "stroke-linecap:butt;", guidance: "Cuts open stroke endpoints exactly at the path end.", sample: <LineSample className="stroke-color:teal-500 stroke-width:14 stroke-linecap:butt" /> },
+    { className: "stroke-linecap:round", css: "stroke-linecap:round;", guidance: "Rounds open stroke endpoints for friendlier icon strokes.", sample: <LineSample className="stroke-color:teal-500 stroke-width:14 stroke-linecap:round" /> },
+    { className: "stroke-linecap:square", css: "stroke-linecap:square;", guidance: "Extends endpoints by half the stroke width with a square cap.", sample: <LineSample className="stroke-color:teal-500 stroke-width:14 stroke-linecap:square" /> },
+    ...svgWideRows(strokeLinecapWideClasses, "stroke-linecap", (className) => <LineSample className={`stroke-color:teal-500 stroke-width:14 ${className}`} />),
   ];
   return <SvgGuidedDemo title="stroke-linecap" intro="Stroke linecap shapes the ends of open SVG paths." label="stroke-linecap:" note="The value only matters on open stroke endpoints; closed shapes have no loose end to cap." rows={rows} />;
 }
@@ -437,7 +437,7 @@ export function StrokeWidthDemo() {
       className,
       css: `stroke-width:${value};`,
       guidance: value === "1" ? "A hairline SVG stroke for fine icon details." : value === "9" ? "A heavy stroke for bold symbols or visible chart traces." : `Sets the SVG stroke thickness to ${value}.`,
-      sample: <StrokeCircleSample className={`stroke-color:violet-500 ${className} fill-color:transparent`} />,
+      sample: <StrokeCircleSample className={`stroke-color:teal-500 ${className} fill-color:transparent`} />,
     };
   });
   return <SvgGuidedDemo title="stroke-width" intro="Stroke width sets the thickness of SVG outlines." label="stroke-width:" note="SVG stroke-width is unitless by default; the number is interpreted in the SVG coordinate system." rows={rows} />;
@@ -454,11 +454,11 @@ export function ClipRuleDemo() {
 
 export function PaintOrderDemo() {
   const rows: SvgDemoRow[] = [
-    { className: "paint-order:normal", css: "paint-order:normal;", guidance: "The normal SVG order paints fill, stroke, markers.", sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:normal" /> },
-    { className: "paint-order:fill", css: "paint-order:fill;", guidance: "Paints fill first, then the remaining phases follow their normal relative order.", sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:fill" /> },
-    { className: "paint-order:stroke", css: "paint-order:stroke;", guidance: "Paints stroke first so the fill can sit on top of the inner edge.", sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:stroke" /> },
-    { className: "paint-order:markers", css: "paint-order:markers;", guidance: "Paints markers before the other phases, useful for arrowheads and path endpoints.", sample: <LineSample className="stroke-color:violet-500 stroke-width:8 stroke-linecap:round paint-order:markers" markerId="paint-order-markers" /> },
-    { className: "paint-order:[stroke_fill]", css: "paint-order:stroke fill;", guidance: "An explicit bracketed combination: stroke first, then fill.", sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:[stroke_fill]" /> },
+    { className: "paint-order:normal", css: "paint-order:normal;", guidance: "The normal SVG order paints fill, stroke, markers.", sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:normal" /> },
+    { className: "paint-order:fill", css: "paint-order:fill;", guidance: "Paints fill first, then the remaining phases follow their normal relative order.", sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:fill" /> },
+    { className: "paint-order:stroke", css: "paint-order:stroke;", guidance: "Paints stroke first so the fill can sit on top of the inner edge.", sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:stroke" /> },
+    { className: "paint-order:markers", css: "paint-order:markers;", guidance: "Paints markers before the other phases, useful for arrowheads and path endpoints.", sample: <LineSample className="stroke-color:teal-500 stroke-width:8 stroke-linecap:round paint-order:markers" markerId="paint-order-markers" /> },
+    { className: "paint-order:[stroke_fill]", css: "paint-order:stroke fill;", guidance: "An explicit bracketed combination: stroke first, then fill.", sample: <StrokeCircleSample className="fill-color:teal-500 stroke-color:white stroke-width:8 paint-order:[stroke_fill]" /> },
     ...paintOrderWideRows,
   ];
   return <SvgGuidedDemo title="paint-order" intro="Paint order controls the sequence of SVG fill, stroke, and markers." label="paint-order:" note="Use paint-order when a thick stroke hides too much fill or when markers need a different stacking order." rows={rows} />;

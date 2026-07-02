@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { RuleExample, RuleGuidanceList, type RuleGuidanceRow, type RuleTokenGroup, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { RuleExample, RuleGuidanceList, type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
 
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const inner: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "4px 8px" };
+const inner: CSSProperties = { background: "#0f766e", color: "#fff", padding: "4px 8px" };
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14, alignItems: "start" };
 const previewSurface: CSSProperties = { ...frame, padding: 14, overflow: "auto" };
@@ -11,7 +11,7 @@ const previewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, 
 const paddingTarget: CSSProperties = { ...frame, display: "inline-block", minWidth: 92, boxSizing: "border-box" };
 const paddingScaleTarget: CSSProperties = { ...paddingTarget, boxSizing: "content-box" };
 const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "vertical-rl" };
-const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#7c3aed", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
+const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#0f766e", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
 const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
 const scaleExampleStack: CSSProperties = { display: "grid", gap: 14 };
 const marginScalePreviewGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 10, alignItems: "stretch" };
@@ -296,12 +296,20 @@ function guidanceRowsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "
   );
 }
 
-function DescriptionGuidanceGroups({ groups, anchorPrefix, kind }: { groups: readonly RuleTokenGroup[]; anchorPrefix: string; kind: "padding" | "margin" | "space" }) {
-  return <RuleGuidanceList rows={guidanceRowsForSpacingGroups(groups, kind)} guidanceHeader="Description" anchorPrefix={anchorPrefix} />;
+function referenceGroupsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "padding" | "margin" | "space"): RuleReferenceGroup[] {
+  return groups.map((group) => ({
+    title: group.title,
+    dataValue: group.title,
+    rows: group.rows.map((row) => ({
+      className: row.className,
+      css: row.css,
+      guidance: spacingValueGuidance(tokenValue(row.className), group.title, kind),
+    })),
+  }));
 }
 
-function PaddingClassGroups({ groups, anchorPrefix }: { groups: readonly { title: string; prefix: string; property: string }[]; anchorPrefix: string }) {
-  return <DescriptionGuidanceGroups groups={paddingClassGroups(groups)} anchorPrefix={anchorPrefix} kind="padding" />;
+function DescriptionGuidanceGroups({ groups, anchorPrefix, kind }: { groups: readonly RuleTokenGroup[]; anchorPrefix: string; kind: "padding" | "margin" | "space" }) {
+  return <RuleGuidanceList rows={guidanceRowsForSpacingGroups(groups, kind)} guidanceHeader="Description" anchorPrefix={anchorPrefix} />;
 }
 
 function paddingScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
@@ -358,6 +366,15 @@ function PaddingBlockScalePreview() {
     </div>
   );
 }
+
+const paddingReferenceGroups: RuleReferenceGroup[] = [
+  ...referenceGroupsForSpacingGroups(allSidesPaddingGroups, "padding"),
+  ...referenceGroupsForSpacingGroups(inlineAxisPaddingRichGroups, "padding"),
+  ...referenceGroupsForSpacingGroups(blockAxisPaddingRichGroups, "padding"),
+  ...referenceGroupsForSpacingGroups(paddingClassGroups(physicalPaddingGroups), "padding"),
+  ...referenceGroupsForSpacingGroups(paddingClassGroups(logicalInlinePaddingGroups), "padding"),
+  ...referenceGroupsForSpacingGroups(paddingClassGroups(logicalBlockPaddingGroups), "padding"),
+];
 
 function marginScaleTargetStyle(value: string): CSSProperties {
   return { ...marginScaleTarget, margin: `var(--spacing-${value})` };
@@ -420,28 +437,24 @@ export function PaddingDemo() {
     <DemoCanvas title="padding" intro="Padding is the space inside an element, between its content and border. Use `p:*` for all sides, axis and edge prefixes for specific directions, and logical prefixes when layout should follow writing direction. CSS padding cannot be negative; use margin for outside spacing.">
       <PaddingExample label="p:" note="All-sides padding grows outward from the content box.">
         <div style={scaleExampleStack}>
-          <DescriptionGuidanceGroups groups={allSidesPaddingGroups} anchorPrefix="padding-all" kind="padding" />
           <PaddingScalePreview />
         </div>
       </PaddingExample>
 
       <PaddingExample label="px:" note="Inline-axis padding applies equally to inline start and inline end.">
         <div style={scaleExampleStack}>
-          <DescriptionGuidanceGroups groups={inlineAxisPaddingRichGroups} anchorPrefix="axis-inline" kind="padding" />
           <PaddingInlineScalePreview />
         </div>
       </PaddingExample>
 
       <PaddingExample label="py:" note="Block-axis padding applies equally to block start and block end.">
         <div style={scaleExampleStack}>
-          <DescriptionGuidanceGroups groups={blockAxisPaddingRichGroups} anchorPrefix="axis-block" kind="padding" />
           <PaddingBlockScalePreview />
         </div>
       </PaddingExample>
 
       <PaddingExample label="pt: / pr: / pb: / pl:" note="Physical edge padding targets top, right, bottom, or left directly.">
         <div style={scaleExampleStack}>
-          <PaddingClassGroups groups={physicalPaddingGroups} anchorPrefix="edge" />
           <div style={previewRow}>
             <div className="pt:6x" style={paddingTarget}>
               <span style={paddingContent}>pt:6x</span>
@@ -461,7 +474,6 @@ export function PaddingDemo() {
 
       <PaddingExample label="pis: / pie:" note="Logical inline padding follows the element direction.">
         <div style={scaleExampleStack}>
-          <PaddingClassGroups groups={logicalInlinePaddingGroups} anchorPrefix="logical-inline" />
           <div style={exampleGrid}>
             <div>
               <p style={directionLabel}>dir=ltr</p>
@@ -491,7 +503,6 @@ export function PaddingDemo() {
 
       <PaddingExample label="pbs: / pbe:" note="Logical block padding follows the element writing mode.">
         <div style={scaleExampleStack}>
-          <PaddingClassGroups groups={logicalBlockPaddingGroups} anchorPrefix="logical-block" />
           <div style={exampleGrid}>
             <div>
               <p style={directionLabel}>writing-mode=horizontal-tb</p>
@@ -518,6 +529,8 @@ export function PaddingDemo() {
           </div>
         </div>
       </PaddingExample>
+
+      <RuleReferenceSection title="All tokens" note="Complete generated reference. Padding tokens are grouped by side, axis, and logical direction; hover or focus any token to inspect the emitted CSS." groups={paddingReferenceGroups} anchorPrefix="padding-all-tokens" />
     </DemoCanvas>
   );
 }

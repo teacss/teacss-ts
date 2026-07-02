@@ -13,7 +13,7 @@ const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 10%, transparent)";
-const accent = "#7c3aed";
+const accent = "var(--teacss-accent, #0f766e)";
 
 const canvasStyle: CSSProperties = { display: "grid", gap: 20, color: fg, fontFamily: sans, fontSize: 14, lineHeight: 1.5 };
 const headerStyle: CSSProperties = { display: "grid", gap: 5, paddingBottom: 16, borderBottom: `1px solid ${hairline}` };
