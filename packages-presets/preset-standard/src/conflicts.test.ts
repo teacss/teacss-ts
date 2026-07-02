@@ -39,6 +39,7 @@ function overlapProbe(prefix: string): string {
     "column-count": "column-count:2",
     "column-width": "column-width:20",
     "column-fill": "column-fill:balance",
+    page: "page:invoice",
     "margin-trim": "margin-trim:block",
     orphans: "orphans:2",
     widows: "widows:2",

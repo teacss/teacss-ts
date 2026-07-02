@@ -30,6 +30,12 @@ function resolvePositiveInteger(value: string): string | number | undefined {
   if (/^[1-9]\d*$/.test(value)) return Number.parseInt(value, 10);
 }
 
+function resolvePageName(value: string): string | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  return /^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/.test(value) ? value : undefined;
+}
+
 function resolveColumnWidth(value: string, theme: Theme): string | number | undefined {
   const escaped = h.bracket.cssvar.global(value);
   if (escaped != null) return escaped;
@@ -67,6 +73,15 @@ export const layout: Rule<Theme>[] = [
   ...makeStaticRules("break-before", constants.breakBeforeValues),
   ...makeStaticRules("break-after", constants.breakAfterValues),
   ...makeStaticRules("break-inside", constants.breakInsideValues),
+  ...makeStaticRules("page", constants.pageValues),
+  [
+    /^page:(.+)$/,
+    ([, v]) => {
+      const page = resolvePageName(v);
+      if (page != null) return { page };
+    },
+    { autocomplete: ["page:auto", "page:<custom-ident>", "page:[]"] },
+  ],
   ...makeStaticRules("margin-trim", constants.marginTrimValues),
   [/^margin-trim:(.+)$/, ([, v]) => ({ "margin-trim": h.bracket.cssvar.global(v) }), { autocomplete: ["margin-trim:none", "margin-trim:block", "margin-trim:[]"] }],
   [/^orphans:(.+)$/, ([, v]) => ({ orphans: resolvePositiveInteger(v) }), { autocomplete: ["orphans:<integer>"] }],

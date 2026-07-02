@@ -616,6 +616,15 @@
 | `break-inside:auto` / `avoid` | `break-inside: <值>` | + `avoid-page` / `avoid-column` / `avoid-region` |
 | `break-inside:<global>` | `break-inside: <值>` | 全局关键字 |
 
+### `page:` → CSS Paged Media named page
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `page:auto` | `page: auto` | 使用最近非 `auto` 祖先的命名页面;没有时回到默认页面 |
+| `page:invoice` / `page:appendix` | `page: <custom-ident>` | 把元素分配到命名页面类型,配合 `@page invoice { … }` 等打印规则 |
+| `page:$page` / `page:[narrow]` / 全局关键字 | `page: …` | css-var / 任意值 / 全局兜底;复杂或转义 ident 用 `[…]` |
+| `page:123` / `page:chapter()` | （无输出） | 裸值只接受简单 CSS identifier;函数或复杂值需显式 `[…]` |
+
 ### `margin-trim:` → `margin-trim`
 
 | 名称 | 结果 | 说明 |

@@ -160,6 +160,7 @@ const overlaps: Overlaps = {
   "column-count": ["column-count"],
   "column-width": ["column-width"],
   "column-fill": ["column-fill"],
+  page: ["page"],
   "margin-trim": ["margin-trim"],
   orphans: ["orphans"],
   widows: ["widows"],

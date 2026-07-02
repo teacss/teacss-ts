@@ -99,6 +99,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "break-before", prefixes: ["break-before"], values: c.breakBeforeValues },
     { property: "break-after", prefixes: ["break-after"], values: c.breakAfterValues },
     { property: "break-inside", prefixes: ["break-inside"], values: c.breakInsideValues },
+    { property: "page", prefixes: ["page"], values: [...c.pageValues, "invoice", "appendix", "$page", "[narrow]"] },
     { property: "margin-trim", prefixes: ["margin-trim"], values: [...c.marginTrimValues, "[block_inline]"] },
     { property: "orphans", prefixes: ["orphans"], values: ["1", "2", "3", "$lines"] },
     { property: "widows", prefixes: ["widows"], values: ["1", "2", "3", "$lines"] },

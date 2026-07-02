@@ -16,6 +16,7 @@ import {
   OverflowAnchorDemo,
   OverflowClipMarginDemo,
   OverflowDemo,
+  PageDemo,
   ShapeImageThresholdDemo,
   ShapeInsideDemo,
   ShapeMarginDemo,
@@ -33,6 +34,7 @@ const layoutDemos: [string, ComponentType][] = [
   ["break-before", BreakBeforeDemo],
   ["break-after", BreakAfterDemo],
   ["break-inside", BreakInsideDemo],
+  ["page", PageDemo],
   ["overflow", OverflowDemo],
   ["overflow-anchor", OverflowAnchorDemo],
   ["overflow-clip-margin", OverflowClipMarginDemo],
@@ -61,6 +63,7 @@ test("layout demos explain where visual effects require a specific layout contex
       <BreakBeforeDemo />
       <BreakAfterDemo />
       <BreakInsideDemo />
+      <PageDemo />
       <ShapeOutsideDemo />
       <ShapeInsideDemo />
       <ShapeImageThresholdDemo />
@@ -71,6 +74,7 @@ test("layout demos explain where visual effects require a specific layout contex
   );
 
   expect(html).toContain("fragmentation");
+  expect(html).toContain("named page");
   expect(html).toContain("floated");
   expect(html).toContain("round display");
   expect(html).toContain("alpha cutoff");

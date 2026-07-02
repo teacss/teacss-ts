@@ -125,6 +125,20 @@ describe("break-inside (CSS Fragmentation L4 full value set)", () => {
   assertRule("break-inside:page", "");
 });
 
+describe("page (CSS Paged Media named page)", () => {
+  assertRule("page:auto", ".page\\:auto{page:auto;}");
+  assertRule("page:invoice", ".page\\:invoice{page:invoice;}");
+  assertRule("page:-appendix", ".page\\:-appendix{page:-appendix;}");
+  assertRule("page:--print-page", ".page\\:--print-page{page:--print-page;}");
+  assertRule("page:[narrow]", ".page\\:\\[narrow\\]{page:narrow;}");
+  assertRule("page:$page", ".page\\:\\$page{page:var(--page);}");
+  assertRule("page:inherit", ".page\\:inherit{page:inherit;}");
+  assertRule("page:123", "");
+  assertRule("page:chapter()", "");
+
+  assertMerge(["page:invoice", "page:appendix"], "page:appendix");
+});
+
 describe("margin-trim", () => {
   assertRule("margin-trim:none", ".margin-trim\\:none{margin-trim:none;}");
   assertRule("margin-trim:block", ".margin-trim\\:block{margin-trim:block;}");

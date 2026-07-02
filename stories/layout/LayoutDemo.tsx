@@ -51,6 +51,13 @@ function breakGuidance(property: "break-before" | "break-after" | "break-inside"
   return cascadeGuidance(property, value);
 }
 
+function pageGuidance(value: string) {
+  if (value === "auto") return "Uses the nearest ancestor's named page, or the default page when no ancestor names one.";
+  if (value.startsWith("[")) return "Uses an exact named page value for paged media.";
+  if (value.startsWith("$")) return "Reads the named page from a CSS variable.";
+  return cascadeGuidance("page", value) || `Assigns this element to the ${value} named page type.`;
+}
+
 function overflowGuidance(value: string, className: string) {
   const axis = className.startsWith("overflow-x") ? "inline axis" : className.startsWith("overflow-y") ? "block axis" : "both axes";
   if (value === "visible") return `Lets overflow paint outside the box on ${axis}.`;
@@ -213,6 +220,23 @@ function FragmentationSample({ className, children }: { className: string; child
   );
 }
 
+function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} style={{ ...frame, width: 168, minHeight: 196, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px color-mix(in oklab, currentColor 15%, transparent), 0 12px 30px rgb(15 23 42 / 0.12)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 6, marginBottom: 10, fontSize: 11, textTransform: "uppercase" }}>
+          <span>{label}</span>
+          <span>@page</span>
+        </div>
+        <div style={{ display: "grid", gap: 8, fontSize: 12, lineHeight: 1.35 }}>
+          {children}
+          <div style={{ height: 54, border: "1px dashed #9ca3af", background: "repeating-linear-gradient(0deg, #f3f4f6 0 5px, #fff 5px 10px)" }} />
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
 function ShapeWrapSample({ className, shapeStyle, children }: { className: string; shapeStyle: CSSProperties; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
@@ -306,6 +330,33 @@ export function BreakInsideDemo() {
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-inside:avoid">kept together</FragmentationSample>
         <FragmentationSample className="break-inside:avoid-column">kept out of column splits</FragmentationSample>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function PageDemo() {
+  const rows = rowsFor("page", pageGuidance);
+  return (
+    <GuidedLayoutDemo
+      title="page"
+      intro="Assigns an element to a named page type in paged media, so print-oriented CSS can choose a matching @page rule."
+      note="The visual effect appears when printing or rendering paged output. Pair page:invoice with an @page invoice rule for page size, margins, headers, or footers."
+      rows={rows}
+    >
+      <div style={demoSampleGrid}>
+        <PageSheetSample className="page:auto" label="default">
+          <strong>auto page</strong>
+          <span>Follows the surrounding paged-media context.</span>
+        </PageSheetSample>
+        <PageSheetSample className="page:invoice" label="invoice">
+          <strong>named page</strong>
+          <span>Targets @page invoice for print layout.</span>
+        </PageSheetSample>
+        <PageSheetSample className="page:appendix" label="appendix">
+          <strong>named page</strong>
+          <span>Starts content on the appendix page type when needed.</span>
+        </PageSheetSample>
       </div>
     </GuidedLayoutDemo>
   );

@@ -453,6 +453,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "break-inside") return `Controls fragmentation behavior inside the box with ${decl.value}.`;
   if (decl.property === "margin-trim") return `Trims child margins at container edges using ${decl.value}.`;
   if (decl.property === "orphans") return `Requires at least ${decl.value} line boxes before a fragmentation break.`;
+  if (decl.property === "page") {
+    if (decl.value === "auto") return "Uses the nearest non-auto named page in the paged-media ancestor chain.";
+    return `Assigns this element to the ${decl.value} named page type.`;
+  }
   if (decl.property === "widows") return `Requires at least ${decl.value} line boxes after a fragmentation break.`;
   if (decl.property === "column-span") return `Controls whether a multi-column element spans columns with ${decl.value}.`;
   if (decl.property === "all") return `Resets almost all properties with ${decl.value}.`;

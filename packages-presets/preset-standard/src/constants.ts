@@ -346,6 +346,7 @@ export const blockEllipsisValues = ["no-ellipsis", "auto", ...globalKeywords] as
 export const continueValues = ["auto", "discard", "collapse", ...globalKeywords] as const;
 export const wrapFlowValues = ["auto", "both", "start", "end", "minimum", "maximum", "clear", ...globalKeywords] as const;
 export const wrapThroughValues = ["wrap", "none", ...globalKeywords] as const;
+export const pageValues = ["auto", ...globalKeywords] as const;
 export const overlayValues = ["auto", "none", ...globalKeywords] as const;
 export const anchorScopeValues = ["none", "all", ...globalKeywords] as const;
 export const positionTryOrderValues = ["normal", "most-width", "most-height", "most-block-size", "most-inline-size", ...globalKeywords] as const;

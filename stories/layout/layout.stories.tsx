@@ -13,6 +13,7 @@ import {
   OverflowAnchorDemo,
   OverflowClipMarginDemo,
   OverflowDemo,
+  PageDemo,
   ShapeImageThresholdDemo,
   ShapeInsideDemo,
   ShapeMarginDemo,
@@ -36,6 +37,7 @@ export const ColumnSpan: Story = { name: "column-span", render: propRender("layo
 export const BreakBefore: Story = { name: "break-before", render: propRender("layout", "break-before", BreakBeforeDemo) };
 export const BreakAfter: Story = { name: "break-after", render: propRender("layout", "break-after", BreakAfterDemo) };
 export const BreakInside: Story = { name: "break-inside", render: propRender("layout", "break-inside", BreakInsideDemo) };
+export const Page: Story = { name: "page", render: propRender("layout", "page", PageDemo) };
 export const MarginTrim: Story = { name: "margin-trim", render: propRender("layout", "margin-trim") };
 export const Orphans: Story = { name: "orphans", render: propRender("layout", "orphans") };
 export const Widows: Story = { name: "widows", render: propRender("layout", "widows") };

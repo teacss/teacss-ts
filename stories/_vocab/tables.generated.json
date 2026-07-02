@@ -5212,6 +5212,48 @@
         "css": "break-inside:unset;"
       }
     ],
+    "page": [
+      {
+        "class": "page:auto",
+        "css": "page:auto;"
+      },
+      {
+        "class": "page:inherit",
+        "css": "page:inherit;"
+      },
+      {
+        "class": "page:initial",
+        "css": "page:initial;"
+      },
+      {
+        "class": "page:revert",
+        "css": "page:revert;"
+      },
+      {
+        "class": "page:revert-layer",
+        "css": "page:revert-layer;"
+      },
+      {
+        "class": "page:unset",
+        "css": "page:unset;"
+      },
+      {
+        "class": "page:invoice",
+        "css": "page:invoice;"
+      },
+      {
+        "class": "page:appendix",
+        "css": "page:appendix;"
+      },
+      {
+        "class": "page:$page",
+        "css": "page:var(--page);"
+      },
+      {
+        "class": "page:[narrow]",
+        "css": "page:narrow;"
+      }
+    ],
     "margin-trim": [
       {
         "class": "margin-trim:none",

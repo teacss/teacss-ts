@@ -130,6 +130,7 @@ const directIntros: Record<string, string> = {
   "overflow-anchor": "Controls whether the browser may use the element to stabilize scroll position when content changes.",
   "overflow-clip-margin": "Extends the clip edge used when overflow is clipped, giving effects a little room to paint.",
   "overflow-wrap": "Controls whether long words may break to avoid overflowing their line.",
+  page: "Assigns an element to a named page type for paged media and print output.",
   padding: "Adds inside spacing between the content and border edges.",
   "paint-order": "Controls the order in which SVG fill, stroke, and markers are painted.",
   position: "Chooses how the element participates in layout and whether inset offsets can move it.",
