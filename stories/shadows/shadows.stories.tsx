@@ -1,6 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { BoxShadowDemo, InsetRingColorDemo, InsetRingWidthDemo, InsetShadowColorDemo, InsetShadowDemo, RingColorDemo, RingOffsetColorDemo, RingOffsetDemo, RingWidthDemo, ShadowColorDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
+import {
+  BoxShadowBlurDemo,
+  BoxShadowColorDemo,
+  BoxShadowDemo,
+  BoxShadowOffsetDemo,
+  BoxShadowPositionDemo,
+  BoxShadowSpreadDemo,
+  InsetRingColorDemo,
+  InsetRingWidthDemo,
+  InsetShadowColorDemo,
+  InsetShadowDemo,
+  RingColorDemo,
+  RingOffsetColorDemo,
+  RingOffsetDemo,
+  RingWidthDemo,
+  ShadowColorDemo,
+  TextShadowColorDemo,
+  TextShadowDemo,
+} from "./ShadowDemo";
 
 const meta = {
   title: "standard/shadows",
@@ -10,6 +28,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const BoxShadow: Story = { name: "box-shadow", render: propRender("shadows", "box-shadow", BoxShadowDemo) };
+export const BoxShadowColor: Story = { name: "box-shadow-color", render: propRender("shadows", "box-shadow-color", BoxShadowColorDemo) };
+export const BoxShadowOffset: Story = { name: "box-shadow-offset", render: propRender("shadows", "box-shadow-offset", BoxShadowOffsetDemo) };
+export const BoxShadowBlur: Story = { name: "box-shadow-blur", render: propRender("shadows", "box-shadow-blur", BoxShadowBlurDemo) };
+export const BoxShadowSpread: Story = { name: "box-shadow-spread", render: propRender("shadows", "box-shadow-spread", BoxShadowSpreadDemo) };
+export const BoxShadowPosition: Story = { name: "box-shadow-position", render: propRender("shadows", "box-shadow-position", BoxShadowPositionDemo) };
 export const InsetShadow: Story = { name: "inset-shadow", render: propRender("shadows", "inset-shadow", InsetShadowDemo) };
 export const TextShadow: Story = { name: "text-shadow", render: propRender("shadows", "text-shadow", TextShadowDemo) };
 export const RingWidth: Story = { name: "ring-width", render: propRender("shadows", "ring-width", RingWidthDemo) };

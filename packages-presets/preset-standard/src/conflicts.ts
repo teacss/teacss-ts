@@ -354,6 +354,11 @@ const overlaps: Overlaps = {
   ...aliases(backdropComponentAtoms["backdrop-saturate"], ["backdrop-saturate"]),
   ...aliases(backdropComponentAtoms["backdrop-sepia"], ["backdrop-sepia"]),
 
+  "box-shadow-color": ["box-shadow-color"],
+  "box-shadow-offset": ["box-shadow-offset"],
+  "box-shadow-blur": ["box-shadow-blur"],
+  "box-shadow-spread": ["box-shadow-spread"],
+  "box-shadow-position": ["box-shadow-position"],
   "ring-width": ["ring-width"],
   "inset-ring-width": ["inset-ring-width"],
 

@@ -1,4 +1,5 @@
 import type { CSSObject, CSSValueInput, Rule, RuleContext } from "@teacss/core";
+import * as constants from "../constants";
 import { applyOpacity, colorHandler, defineProperty, h } from "../helpers";
 import { camelToKebab } from "../helpers/camelToKebab";
 import type { Theme } from "../types";
@@ -26,6 +27,24 @@ const GLOBAL_RE = /^(inherit|initial|unset|revert|revert-layer)$/;
 const RING_OFFSET_SHADOW = "0 0 0 var(--T-ring-offset-width, 0px) var(--T-ring-offset-color, #fff)";
 const RING_PROPS: CSSValueInput[] = [defineProperty("--T-ring-color"), defineProperty("--T-ring-offset-width", { syntax: "<length>", initialValue: "0px" }), defineProperty("--T-ring-offset-color", { syntax: "<color>", initialValue: "#fff" })];
 const INSET_RING_PROPS: CSSValueInput[] = [defineProperty("--T-inset-ring-color")];
+
+function boxShadowLength(value: string, { allowNegative = true } = {}): string | number | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  if (!allowNegative && value.startsWith("-")) return undefined;
+  return h.px(value);
+}
+
+function boxShadowOffset(value: string): string | number | undefined {
+  if (value === "none") return "none";
+  return boxShadowLength(value);
+}
+
+function boxShadowPosition(value: string): string | number | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  return (constants.boxShadowPositionValues as readonly string[]).includes(value) ? value : undefined;
+}
 
 /** ring / inset-ring (+ their length/color/offset rules) — each writes a layer var into the composed box-shadow. */
 function ring(): Rule<Theme>[] {
@@ -90,6 +109,41 @@ export const shadows: Rule<Theme>[] = [
   // value; color goes through the explicit `shadow-color:` / `inset-shadow-color:` prefixes.
   [/^box-shadow:(.+)$/, shadowRule("shadow", "box-shadow", "--T-shadow", "--T-shadow-color"), { autocomplete: ["box-shadow:$shadow", "box-shadow:[]"] }],
   [/^shadow-color:(.+)$/, colorHandler("--T-shadow-color"), { autocomplete: "shadow-color:$colors" }],
+  // CSS Borders 4 drop-shadow longhands. These emit real CSS properties; `shadow-color:`
+  // remains the TeaCSS custom-property color for the composed theme shadow layer above.
+  [/^box-shadow-color:(.+)$/, colorHandler("box-shadow-color"), { autocomplete: "box-shadow-color:$colors" }],
+  [
+    /^box-shadow-offset:(.+)$/,
+    ([, d]) => {
+      const value = boxShadowOffset(d);
+      if (value != null) return { "box-shadow-offset": value };
+    },
+    { autocomplete: ["box-shadow-offset:none", "box-shadow-offset:<length>", "box-shadow-offset:[]"] },
+  ],
+  [
+    /^box-shadow-blur:(.+)$/,
+    ([, d]) => {
+      const value = boxShadowLength(d, { allowNegative: false });
+      if (value != null) return { "box-shadow-blur": value };
+    },
+    { autocomplete: ["box-shadow-blur:<length>", "box-shadow-blur:[]"] },
+  ],
+  [
+    /^box-shadow-spread:(.+)$/,
+    ([, d]) => {
+      const value = boxShadowLength(d);
+      if (value != null) return { "box-shadow-spread": value };
+    },
+    { autocomplete: ["box-shadow-spread:<length>", "box-shadow-spread:[]"] },
+  ],
+  [
+    /^box-shadow-position:(.+)$/,
+    ([, d]) => {
+      const value = boxShadowPosition(d);
+      if (value != null) return { "box-shadow-position": value };
+    },
+    { autocomplete: ["box-shadow-position:(outset|inset)", "box-shadow-position:[]"] },
+  ],
   [/^inset-shadow:(.+)$/, shadowRule("insetShadow", "box-shadow", "--T-inset-shadow", "--T-inset-shadow-color"), { autocomplete: ["inset-shadow:$inset-shadow", "inset-shadow:[]"] }],
   [/^inset-shadow-color:(.+)$/, colorHandler("--T-inset-shadow-color"), { autocomplete: "inset-shadow-color:$colors" }],
 

@@ -403,6 +403,38 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   const token = designTokenExplanation(decl);
   if (token) return token;
 
+  if (decl.property === "box-shadow-color") {
+    if (decl.value.includes(",")) return "Sets the comma-separated color list for layered CSS box shadows.";
+    return `Sets CSS box-shadow layer color to ${decl.value}.`;
+  }
+
+  if (decl.property === "box-shadow-offset") {
+    if (decl.value === "none") return "Disables the matching shadow layer.";
+    if (decl.value.includes(",")) return "Sets a comma-separated offset list for layered CSS box shadows.";
+    if (decl.value.includes(" ")) return "Sets separate horizontal and vertical offsets for the CSS box shadow.";
+    return `Sets both CSS box-shadow offsets to ${decl.value}.`;
+  }
+
+  if (decl.property === "box-shadow-blur") {
+    if (decl.value === "0px") return "Keeps the CSS box-shadow edge sharp.";
+    if (decl.value.includes(",")) return "Sets a comma-separated blur-radius list for layered CSS box shadows.";
+    return `Blurs the CSS box-shadow edge by ${decl.value}.`;
+  }
+
+  if (decl.property === "box-shadow-spread") {
+    if (decl.value === "0px") return "Keeps the CSS box-shadow shape at its offset outline.";
+    if (decl.value.includes(",")) return "Sets a comma-separated spread-distance list for layered CSS box shadows.";
+    if (decl.value.startsWith("-")) return `Contracts the CSS box-shadow shape by ${decl.value.slice(1)}.`;
+    return `Expands the CSS box-shadow shape by ${decl.value}.`;
+  }
+
+  if (decl.property === "box-shadow-position") {
+    if (decl.value === "outset") return "Draws the CSS box shadow outside the element.";
+    if (decl.value === "inset") return "Draws the CSS box shadow inside the element.";
+    if (decl.value.includes(",")) return "Sets a comma-separated outer/inset position list for layered CSS box shadows.";
+    return `Sets CSS box-shadow position to ${decl.value}.`;
+  }
+
   const spacing = decl.value.match(/^var\(--spacing-([^)]+)\)$/);
   if (spacing) return `Applies the ${spacing[1]} spacing token to ${humanizeProperty(decl.property)}.`;
 

@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 559 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 60 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 564 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 55 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 105 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 559 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 60 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 564 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 55 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 41 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -182,7 +182,7 @@ td:last-child {
 | [`background-size`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-size) | ✓ | FPWD | `bg-size:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-tbd`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-tbd) | × | FPWD | 不提供: W3C 草案占位项,不是稳定可教学 property。 |
 
-### css-borders-4 (60/120)
+### css-borders-4 (55/120)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -267,11 +267,11 @@ td:last-child {
 | [`border-top-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-width) | ✓ | WD | `border-t-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-width) | ✓ | WD | `border-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`box-shadow`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow) | ✓ | WD | `box-shadow:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`box-shadow-blur`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-blur) | 待提供 | WD | 建议名称: `box-shadow-blur:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-color`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-color) | 待提供 | WD | 建议名称: `box-shadow-color:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-offset`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-offset) | 待提供 | WD | 建议名称: `box-shadow-offset:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-position`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-position) | 待提供 | WD | 建议名称: `box-shadow-position:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-spread`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-spread) | 待提供 | WD | 建议名称: `box-shadow-spread:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
+| [`box-shadow-blur`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-blur) | ✓ | WD | `box-shadow-blur:`; CSS Borders 4 shadow longhand,支持裸数字→px、任意逗号列表、`$var` 和 CSS-wide keywords;负的裸 blur 不输出。 |
+| [`box-shadow-color`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-color) | ✓ | WD | `box-shadow-color:`; 真实 CSS longhand,区别于 TeaCSS 组合层色变量 `shadow-color:`。 |
+| [`box-shadow-offset`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-offset) | ✓ | WD | `box-shadow-offset:`; 支持 `none`、裸数字→px、负 offset、任意逗号列表、`$var` 和 CSS-wide keywords。 |
+| [`box-shadow-position`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-position) | ✓ | WD | `box-shadow-position:`; 支持 `outset`/`inset`、任意逗号列表、`$var` 和 CSS-wide keywords。 |
+| [`box-shadow-spread`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-spread) | ✓ | WD | `box-shadow-spread:`; 支持裸数字→px、负 spread、任意逗号列表、`$var` 和 CSS-wide keywords。 |
 | [`corner`](https://www.w3.org/TR/css-borders-4/#propdef-corner) | 待提供 | WD | 建议名称: `corner:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`corner-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end) | 待提供 | WD | 建议名称: `corner-be:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`corner-block-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end-shape) | 待提供 | WD | 建议名称: `corner-be-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |

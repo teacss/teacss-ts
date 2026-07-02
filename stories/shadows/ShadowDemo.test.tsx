@@ -3,13 +3,35 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { BoxShadowDemo, InsetRingColorDemo, InsetRingWidthDemo, InsetShadowColorDemo, InsetShadowDemo, RingColorDemo, RingOffsetColorDemo, RingOffsetDemo, RingWidthDemo, ShadowColorDemo, TextShadowColorDemo, TextShadowDemo } from "./ShadowDemo";
+import {
+  BoxShadowBlurDemo,
+  BoxShadowColorDemo,
+  BoxShadowDemo,
+  BoxShadowOffsetDemo,
+  BoxShadowPositionDemo,
+  BoxShadowSpreadDemo,
+  InsetRingColorDemo,
+  InsetRingWidthDemo,
+  InsetShadowColorDemo,
+  InsetShadowDemo,
+  RingColorDemo,
+  RingOffsetColorDemo,
+  RingOffsetDemo,
+  RingWidthDemo,
+  ShadowColorDemo,
+  TextShadowColorDemo,
+  TextShadowDemo,
+} from "./ShadowDemo";
 
 const shadowTable = tables.shadows as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => shadowTable[property]?.map((row) => row.class) ?? [];
 
 const scaleDemos: [string, ComponentType][] = [
   ["box-shadow", BoxShadowDemo],
+  ["box-shadow-offset", BoxShadowOffsetDemo],
+  ["box-shadow-blur", BoxShadowBlurDemo],
+  ["box-shadow-spread", BoxShadowSpreadDemo],
+  ["box-shadow-position", BoxShadowPositionDemo],
   ["inset-shadow", InsetShadowDemo],
   ["text-shadow", TextShadowDemo],
   ["ring-width", RingWidthDemo],
@@ -18,6 +40,7 @@ const scaleDemos: [string, ComponentType][] = [
 ];
 
 const colorDemos: [string, ComponentType][] = [
+  ["box-shadow-color", BoxShadowColorDemo],
   ["shadow-color", ShadowColorDemo],
   ["inset-shadow-color", InsetShadowColorDemo],
   ["text-shadow-color", TextShadowColorDemo],
@@ -57,6 +80,26 @@ test("shadow demos explain the difference between outer, inner, text, ring, and 
   expect(html).toContain("glyph");
   expect(html).toContain("ring");
   expect(html).toContain("gap");
+});
+
+test("box-shadow longhand demos distinguish CSS longhands from TeaCSS shadow-color", () => {
+  const longhandHtml = renderToStaticMarkup(
+    <>
+      <BoxShadowColorDemo />
+      <BoxShadowOffsetDemo />
+      <BoxShadowBlurDemo />
+      <BoxShadowSpreadDemo />
+      <BoxShadowPositionDemo />
+    </>,
+  );
+  const themeColorHtml = renderToStaticMarkup(<ShadowColorDemo />);
+
+  expect(longhandHtml).toContain("real CSS longhand");
+  expect(longhandHtml).toContain("single length applies to both axes");
+  expect(longhandHtml).toContain("negative blur radii invalid");
+  expect(longhandHtml).toContain("Positive values expand the shadow");
+  expect(longhandHtml).toContain("outset and inset");
+  expect(themeColorHtml).toContain("recolors the themed box-shadow layer");
 });
 
 test("shadow guidance explains reset, elevation, ring, and offset values in beginner terms", () => {

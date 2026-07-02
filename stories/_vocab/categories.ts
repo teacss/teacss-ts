@@ -35,6 +35,11 @@ const gapRuleInsetEndpointValues = ["0", "1", "1x", "2", "[10%]", "[-5px]", "$in
 const gapRuleColorValues = [...colorValues, "[red,_blue]", "[repeat(2,_red,_blue)]", "$ruleColor"] as const;
 const gapRuleStyleValues = [...c.borderStyleValues, "[solid,_dashed]", "[repeat(auto,_solid,_dashed)]", "$ruleStyle"] as const;
 const gapRuleWidthValues = [...c.gapRuleWidthValues, "1", "2", "[1px,_2px]", "[repeat(2,_1px,_3px)]", "$ruleWidth"] as const;
+const boxShadowColorValues = [...colorValues, "[red,_blue]", "$shadowColors"] as const;
+const boxShadowOffsetValues = ["none", "0", "1", "2", "-1", "[2px_4px]", "[2px_4px,_0_1px]", "$shadowOffset", ...c.globalKeywords] as const;
+const boxShadowBlurValues = ["0", "1", "2", "4", "[4px,_8px]", "$shadowBlur", ...c.globalKeywords] as const;
+const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSpread", ...c.globalKeywords] as const;
+const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
@@ -440,6 +445,11 @@ export const categories: Record<string, VocabGroup[]> = {
 
   shadows: [
     { property: "box-shadow", prefixes: ["box-shadow"], values: c.boxShadowSizeValues },
+    { property: "box-shadow-color", prefixes: ["box-shadow-color"], values: boxShadowColorValues },
+    { property: "box-shadow-offset", prefixes: ["box-shadow-offset"], values: boxShadowOffsetValues },
+    { property: "box-shadow-blur", prefixes: ["box-shadow-blur"], values: boxShadowBlurValues },
+    { property: "box-shadow-spread", prefixes: ["box-shadow-spread"], values: boxShadowSpreadValues },
+    { property: "box-shadow-position", prefixes: ["box-shadow-position"], values: boxShadowPositionValues },
     { property: "inset-shadow", prefixes: ["inset-shadow"], values: c.boxShadowSizeValues },
     { property: "text-shadow", prefixes: ["text-shadow"], values: c.boxShadowSizeValues },
     { property: "ring-width", prefixes: ["ring-width"], values: c.borderWidthValues },

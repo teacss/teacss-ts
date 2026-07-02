@@ -195,6 +195,11 @@ function overlapProbe(prefix: string): string {
     "divide-y-width": "divide-y-width:1",
     filter: "filter:none",
     "backdrop-filter": "backdrop-filter:none",
+    "box-shadow-color": "box-shadow-color:red-800",
+    "box-shadow-offset": "box-shadow-offset:1",
+    "box-shadow-blur": "box-shadow-blur:1",
+    "box-shadow-spread": "box-shadow-spread:1",
+    "box-shadow-position": "box-shadow-position:outset",
     "ring-width": "ring-width:1",
     "inset-ring-width": "inset-ring-width:1",
     translate: "translate:1",
@@ -388,6 +393,11 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["text-box-trim"]).toEqual(["text-box-trim"]);
     expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
     expect(conflicts.overlaps.cue).toEqual(["cue-before", "cue-after"]);
+    expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
+    expect(conflicts.overlaps["box-shadow-offset"]).toEqual(["box-shadow-offset"]);
+    expect(conflicts.overlaps["box-shadow-blur"]).toEqual(["box-shadow-blur"]);
+    expect(conflicts.overlaps["box-shadow-spread"]).toEqual(["box-shadow-spread"]);
+    expect(conflicts.overlaps["box-shadow-position"]).toEqual(["box-shadow-position"]);
   });
 
   it("keeps footprints unique and non-empty", () => {

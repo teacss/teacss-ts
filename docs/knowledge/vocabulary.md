@@ -2102,6 +2102,18 @@ TeaCSS 使用 `list-marker-side:` 前缀,避免与既有 `marker-*` 标记伪元
 
 层变量组合:`box-shadow` 始终写成 `var(--T-inset-shadow,…), var(--T-inset-ring-shadow,…), var(--T-ring-shadow,…), var(--T-shadow,…)`,inset-shadow / ring / inset-ring 各写自己的层变量,因此可叠加而非互相覆盖;色变量以 `@property`(`inherits:false`)注册,父级阴影色不渗入子级。
 
+### `box-shadow-*:` → CSS Borders 4 `box-shadow` longhands
+
+这些前缀写真实 CSS longhand,不碰 TeaCSS 的组合层变量。`box-shadow-color:` 与 `shadow-color:` 名字接近但语义不同:前者输出 `box-shadow-color`,后者输出 `--T-shadow-color`。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `box-shadow-color:red-800` / `current` / `[red,_blue]` / `$shadowColors` | `box-shadow-color: <color>#` | CSS Borders 4 颜色 longhand;逗号列表用任意值表达 |
+| `box-shadow-offset:none` / `2` / `-2` / `[2px_4px,_0_1px]` / `$shadowOffset` | `box-shadow-offset: <none-or-length-list>` | `none` 禁用对应层;裸数字→px;单长度同时设置水平/垂直 offset |
+| `box-shadow-blur:4` / `[4px,_8px]` / `$shadowBlur` | `box-shadow-blur: <length-list>` | 裸数字→px;负的裸 blur 不输出,因为 CSS 规定负 blur 无效 |
+| `box-shadow-spread:4` / `-2` / `[2px,_-1px]` / `$shadowSpread` | `box-shadow-spread: <length-list>` | 正值扩张阴影形状,负值收缩 |
+| `box-shadow-position:outset` / `inset` / `[outset,_inset]` / `$shadowPosition` | `box-shadow-position: <outset-inset-list>` | `outset` 外阴影,`inset` 内阴影;逗号列表逐层对应 |
+
 ### `shadow-color:` → 阴影色(`--T-shadow-color`)
 
 | 名称 | 结果 | 说明 |
