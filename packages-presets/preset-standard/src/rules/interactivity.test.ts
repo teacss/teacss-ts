@@ -239,6 +239,18 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret:red-500", "");
 });
 
+describe("dynamic-range-limit", () => {
+  assertRule("dynamic-range-limit:standard", ".dynamic-range-limit\\:standard{dynamic-range-limit:standard;}");
+  assertRule("dynamic-range-limit:no-limit", ".dynamic-range-limit\\:no-limit{dynamic-range-limit:no-limit;}");
+  assertRule("dynamic-range-limit:constrained", ".dynamic-range-limit\\:constrained{dynamic-range-limit:constrained;}");
+  assertRule("dynamic-range-limit:inherit", ".dynamic-range-limit\\:inherit{dynamic-range-limit:inherit;}");
+  assertRule("dynamic-range-limit:$hdr", ".dynamic-range-limit\\:\\$hdr{dynamic-range-limit:var(--hdr);}");
+  assertRule("dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]", ".dynamic-range-limit\\:\\[dynamic-range-limit-mix\\(standard_40\\%\\,no-limit_60\\%\\)\\]{dynamic-range-limit:dynamic-range-limit-mix(standard 40%,no-limit 60%);}");
+
+  assertRule("dynamic-range-limit:auto", "");
+  assertRule("dynamic-range-limit:dynamic-range-limit-mix(standard_40%,no-limit_60%)", "");
+});
+
 describe("v00.52 UI interaction properties", () => {
   assertRule("caret-animation:auto", ".caret-animation\\:auto{caret-animation:auto;}");
   assertRule("caret-animation:manual", ".caret-animation\\:manual{caret-animation:manual;}");
@@ -322,6 +334,7 @@ describe("merge behavior", () => {
   assertMerge(["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"], "spatial-navigation-contain:contain");
   assertMerge(["spatial-navigation-action:auto", "spatial-navigation-action:focus"], "spatial-navigation-action:focus");
   assertMerge(["spatial-navigation-function:normal", "spatial-navigation-function:grid"], "spatial-navigation-function:grid");
+  assertMerge(["dynamic-range-limit:standard", "dynamic-range-limit:constrained"], "dynamic-range-limit:constrained");
 
   assertMerge(["cursor:pointer!", "cursor:wait"], "cursor:pointer!");
   assertMerge(["cursor:pointer@hover", "cursor:wait"], "cursor:pointer@hover cursor:wait");

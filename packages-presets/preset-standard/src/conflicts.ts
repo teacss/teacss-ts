@@ -382,6 +382,7 @@ const overlaps: Overlaps = {
   "spatial-navigation-contain": ["spatial-navigation-contain"],
   "spatial-navigation-action": ["spatial-navigation-action"],
   "spatial-navigation-function": ["spatial-navigation-function"],
+  "dynamic-range-limit": ["dynamic-range-limit"],
   "image-resolution": ["image-resolution"],
   "view-transition-class": ["view-transition-class"],
   "view-transition-group": ["view-transition-group"],

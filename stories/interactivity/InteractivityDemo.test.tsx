@@ -10,6 +10,7 @@ import {
   CaretShapeDemo,
   ColorSchemeDemo,
   CursorDemo,
+  DynamicRangeLimitDemo,
   FieldSizingDemo,
   PointerEventsDemo,
   PrintColorAdjustDemo,
@@ -38,6 +39,7 @@ const guidedDemos: [string, ComponentType][] = [
   ["spatial-navigation-contain", SpatialNavigationContainDemo],
   ["spatial-navigation-action", SpatialNavigationActionDemo],
   ["spatial-navigation-function", SpatialNavigationFunctionDemo],
+  ["dynamic-range-limit", DynamicRangeLimitDemo],
   ["print-color-adjust", PrintColorAdjustDemo],
   ["accent-color", AccentColorDemo],
   ["caret-color", CaretColorDemo],
@@ -113,6 +115,15 @@ test("spatial navigation demos explain containers, scrolling, and grid algorithm
   expect(html).toContain("directional focus");
   expect(html).toContain("scroll container");
   expect(html).toContain("grid-oriented");
+});
+
+test("dynamic-range-limit demo explains SDR, HDR headroom, and mix values", () => {
+  const html = renderToStaticMarkup(<DynamicRangeLimitDemo />);
+
+  expectTokens(html, ["dynamic-range-limit:standard", "dynamic-range-limit:constrained", "dynamic-range-limit:no-limit", "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"]);
+  expect(html).toContain("HDR");
+  expect(html).toContain("headroom");
+  expect(html).toContain("dynamic-range-limit-mix");
 });
 
 test("appearance demo pairs every generated token with beginner descriptions", () => {

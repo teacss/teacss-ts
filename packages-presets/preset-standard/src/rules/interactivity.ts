@@ -29,6 +29,7 @@ export const interactivity: Rule<Theme>[] = [
   ...makeStaticRules("spatial-navigation-contain", constants.spatialNavigationContainValues),
   ...makeStaticRules("spatial-navigation-action", constants.spatialNavigationActionValues),
   ...makeStaticRules("spatial-navigation-function", constants.spatialNavigationFunctionValues),
+  ...makeStaticRules("dynamic-range-limit", constants.dynamicRangeLimitValues),
 
   // Dynamic arbitrary-value / css-var fallbacks. Static enums above win first
   // (exact rulesStaticMap match); these only run when no enum matched. A null
@@ -53,6 +54,7 @@ export const interactivity: Rule<Theme>[] = [
   [/^spatial-navigation-contain:(.+)$/, ([, v]) => ({ "spatial-navigation-contain": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"] }],
   [/^spatial-navigation-action:(.+)$/, ([, v]) => ({ "spatial-navigation-action": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll"] }],
   [/^spatial-navigation-function:(.+)$/, ([, v]) => ({ "spatial-navigation-function": h.bracket.cssvar.global(v) }), { autocomplete: ["spatial-navigation-function:normal", "spatial-navigation-function:grid"] }],
+  [/^dynamic-range-limit:(.+)$/, ([, v]) => ({ "dynamic-range-limit": h.bracket.cssvar.global(v) }), { autocomplete: ["dynamic-range-limit:standard", "dynamic-range-limit:no-limit", "dynamic-range-limit:constrained", "dynamic-range-limit:[]"] }],
 
   // accent-color (full + `accent:` shorthand). A color rule: reuses the shared
   // color grammar (palette `name-NN`, `[…]`, `$var`, `current`, `/NN` opacity,

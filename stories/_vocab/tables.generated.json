@@ -67414,6 +67414,44 @@
         "css": "spatial-navigation-function:unset;"
       }
     ],
+    "dynamic-range-limit": [
+      {
+        "class": "dynamic-range-limit:standard",
+        "css": "dynamic-range-limit:standard;"
+      },
+      {
+        "class": "dynamic-range-limit:no-limit",
+        "css": "dynamic-range-limit:no-limit;"
+      },
+      {
+        "class": "dynamic-range-limit:constrained",
+        "css": "dynamic-range-limit:constrained;"
+      },
+      {
+        "class": "dynamic-range-limit:inherit",
+        "css": "dynamic-range-limit:inherit;"
+      },
+      {
+        "class": "dynamic-range-limit:initial",
+        "css": "dynamic-range-limit:initial;"
+      },
+      {
+        "class": "dynamic-range-limit:revert",
+        "css": "dynamic-range-limit:revert;"
+      },
+      {
+        "class": "dynamic-range-limit:revert-layer",
+        "css": "dynamic-range-limit:revert-layer;"
+      },
+      {
+        "class": "dynamic-range-limit:unset",
+        "css": "dynamic-range-limit:unset;"
+      },
+      {
+        "class": "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]",
+        "css": "dynamic-range-limit:dynamic-range-limit-mix(standard 40%,no-limit 60%);"
+      }
+    ],
     "window-drag": [
       {
         "class": "window-drag:none",

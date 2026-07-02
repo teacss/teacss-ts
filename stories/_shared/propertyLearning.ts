@@ -43,6 +43,7 @@ const directIntros: Record<string, string> = {
   cursor: "Chooses the mouse cursor shown when the pointer is over the element.",
   direction: "Sets the base writing direction for inline content, such as left-to-right or right-to-left.",
   display: "Chooses the element's outer and inner layout mode, such as block, inline, flex, grid, or none.",
+  "dynamic-range-limit": "Limits how much HDR headroom descendants may use when rendering high dynamic range colors.",
   "empty-cells": "Controls whether borders and backgrounds are drawn for empty table cells.",
   "field-sizing": "Controls whether form controls keep a fixed size or grow to fit their contents.",
   "fill-rule": "Chooses the algorithm that decides which parts of an SVG shape count as the inside of the fill.",

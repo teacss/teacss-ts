@@ -227,6 +227,7 @@ function overlapProbe(prefix: string): string {
     "spatial-navigation-contain": "spatial-navigation-contain:auto",
     "spatial-navigation-action": "spatial-navigation-action:auto",
     "spatial-navigation-function": "spatial-navigation-function:normal",
+    "dynamic-range-limit": "dynamic-range-limit:standard",
     "image-resolution": "image-resolution:300dpi",
     "view-transition-class": "view-transition-class:none",
     "view-transition-group": "view-transition-group:normal",

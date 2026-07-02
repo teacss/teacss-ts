@@ -186,6 +186,13 @@ function interactivityGuidance(property: string, value: string, className: strin
     if (value === "grid") return "Uses a grid-oriented algorithm that favors aligned candidates in the requested direction.";
   }
 
+  if (property === "dynamic-range-limit") {
+    if (value === "standard") return "Maps the brightest rendered color back to HDR reference white, matching standard dynamic range.";
+    if (value === "no-limit") return "Lets HDR content use the available display headroom above reference white.";
+    if (value === "constrained") return "Allows some HDR highlight headroom while keeping mixed SDR and HDR content comfortable.";
+    if (value.startsWith("[dynamic-range-limit-mix(")) return "Uses the bracket escape for the HDR dynamic-range-limit-mix() function.";
+  }
+
   if (property === "print-color-adjust") {
     if (value === "economy") return "Allow the browser to simplify colors and backgrounds for printing.";
     if (value === "exact") return "Ask the browser to preserve colors and backgrounds exactly when printing.";
@@ -481,6 +488,34 @@ export function PrintColorAdjustDemo() {
       <GuidedInteractivitySection property="print-color-adjust" label="print-color-adjust:" note="Print color adjustment only affects printed output. Use exact when color is part of the information, not just decoration.">
         <div className="print-color-adjust:exact bg-color:violet-500" style={{ ...frame, color: "#fff" }}>
           prints its background exactly
+        </div>
+      </GuidedInteractivitySection>
+    </DemoCanvas>
+  );
+}
+
+export function DynamicRangeLimitDemo() {
+  const panels = [
+    { token: "dynamic-range-limit:standard", label: "standard", caption: "Clamp highlights to reference white.", background: "#fef3c7", color: "#713f12" },
+    { token: "dynamic-range-limit:constrained", label: "constrained", caption: "Keep highlights moderated in mixed media.", background: "#ccfbf1", color: "#134e4a" },
+    { token: "dynamic-range-limit:no-limit", label: "no-limit", caption: "Allow the display's HDR headroom.", background: "#dbeafe", color: "#1e3a8a" },
+  ] as const;
+
+  return (
+    <DemoCanvas title="dynamic-range-limit" intro="Controls how much HDR highlight range descendants may use.">
+      <GuidedInteractivitySection property="dynamic-range-limit" label="dynamic-range-limit:" note="Dynamic range limit is inherited. Use the keywords for broad SDR/HDR policy, or a bracketed dynamic-range-limit-mix() function when a gradual mix is needed.">
+        <div style={{ ...frame, display: "grid", gap: 8, maxWidth: 620 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
+            {panels.map((panel) => (
+              <div key={panel.token} className={panel.token} style={{ border: "1px solid #d4d4d8", background: panel.background, color: panel.color, padding: 12 }}>
+                <strong style={{ display: "block", marginBottom: 6 }}>{panel.label}</strong>
+                <span style={{ fontSize: 13, lineHeight: 1.35 }}>{panel.caption}</span>
+              </div>
+            ))}
+          </div>
+          <code className="dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]" style={{ display: "block", padding: "8px 10px", background: "#f4f4f5", border: "1px solid #d4d4d8", whiteSpace: "normal" }}>
+            dynamic-range-limit: dynamic-range-limit-mix(standard 40%, no-limit 60%)
+          </code>
         </div>
       </GuidedInteractivitySection>
     </DemoCanvas>

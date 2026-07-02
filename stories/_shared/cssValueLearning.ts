@@ -444,6 +444,12 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "outline-offset") return `Offsets the outline by ${decl.value} from the border edge.`;
   if (decl.property === "-webkit-text-stroke-width") return `Draws text stroke with ${decl.value} width where supported.`;
   if (decl.property === "mix-blend-mode") return `Blends the element with its backdrop using the ${decl.value} blend mode.`;
+  if (decl.property === "dynamic-range-limit") {
+    if (decl.value === "standard") return "Keeps rendered HDR highlights at standard dynamic range white.";
+    if (decl.value === "no-limit") return "Allows HDR content to use the available display headroom.";
+    if (decl.value === "constrained") return "Keeps HDR highlights above white but moderated for mixed SDR and HDR content.";
+    return `Uses ${decl.value} as the dynamic range limit.`;
+  }
   if (decl.property === "background-blend-mode") return `Blends background layers using the ${decl.value} blend mode.`;
   if (decl.property === "box-decoration-break") return `Renders fragmented inline box decorations with ${decl.value}.`;
   if (decl.property === "scroll-snap-type") return `Controls scroll snapping with the ${decl.value} mode.`;

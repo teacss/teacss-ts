@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 526 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 115 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 527 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 114 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 526 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 115 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 527 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 114 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -357,11 +357,11 @@ td:last-child {
 | [`forced-color-adjust`](https://www.w3.org/TR/css-color-adjust-1/#propdef-forced-color-adjust) | ✓ | CR | `forced-color-adjust:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`print-color-adjust`](https://www.w3.org/TR/css-color-adjust-1/#propdef-print-color-adjust) | ✓ | CR | `print-color-adjust:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 
-### css-color-hdr-1 (0/1)
+### css-color-hdr-1 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`dynamic-range-limit`](https://www.w3.org/TR/css-color-hdr-1/#propdef-dynamic-range-limit) | 待提供 | WD | 建议名称: `dynamic-range-limit:`; 建议提供: HDR 色彩控制属于新显示能力,先低优先级纳入以便文档覆盖完整。 |
+| [`dynamic-range-limit`](https://www.w3.org/TR/css-color-hdr-1/#propdef-dynamic-range-limit) | ✓ | WD | `dynamic-range-limit:`; 建议保留: HDR 色彩控制属于新显示能力,覆盖 `standard`/`no-limit`/`constrained` 和 bracketed `dynamic-range-limit-mix()`。 |
 
 ### css-conditional-5 (2/3)
 

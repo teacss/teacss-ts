@@ -2887,6 +2887,16 @@ translate 组合 `var(--T-translate-x,0) var(--T-translate-y,0) var(--T-translat
 | `spatial-navigation-function:normal` / `grid` | `spatial-navigation-function: <值>` | 选择普通距离算法或网格导向算法 |
 | `$x` / 全局关键字 | `<property>: …` | css-var / 全局兜底 |
 
+### `dynamic-range-limit:` → CSS Color HDR dynamic range
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `dynamic-range-limit:standard` | `dynamic-range-limit: standard` | 把 HDR 高光限制到 reference white,接近 SDR 输出 |
+| `dynamic-range-limit:no-limit` | `dynamic-range-limit: no-limit` | 允许 HDR 内容使用可用显示 headroom |
+| `dynamic-range-limit:constrained` | `dynamic-range-limit: constrained` | 保留部分 HDR 高光,让 SDR/HDR 混合内容更舒适 |
+| `dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]` | `dynamic-range-limit: dynamic-range-limit-mix(standard 40%,no-limit 60%)` | 函数/组合值用 bracket escape;`_` → 空格 |
+| `dynamic-range-limit:$hdr` / 全局关键字 | `dynamic-range-limit: var(--hdr)` / `inherit` | css-var / 全局兜底 |
+
 ### `window-drag:` → `window-drag`
 
 | 名称 | 结果 | 说明 |

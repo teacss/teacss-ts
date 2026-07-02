@@ -562,6 +562,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "spatial-navigation-contain", prefixes: ["spatial-navigation-contain"], values: c.spatialNavigationContainValues },
     { property: "spatial-navigation-action", prefixes: ["spatial-navigation-action"], values: c.spatialNavigationActionValues },
     { property: "spatial-navigation-function", prefixes: ["spatial-navigation-function"], values: c.spatialNavigationFunctionValues },
+    { property: "dynamic-range-limit", prefixes: ["dynamic-range-limit"], values: [...c.dynamicRangeLimitValues, "[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"] },
     { property: "window-drag", prefixes: ["window-drag"], values: c.windowDragValues },
     { property: "print-color-adjust", prefixes: ["print-color-adjust"], values: c.printColorAdjustValues },
     { property: "accent-color", prefixes: ["accent-color"], values: colorValues },
