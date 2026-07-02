@@ -13,6 +13,7 @@
 ## 索引
 
 - [语言架构](language-architecture.md):TeaCSS 的机制/词汇分层、token 管线、包边界与语法方向。
+- [Rule 分组结构](rule-groups.md):`presetStandard` rules、Storybook 画廊和词汇文档的目标 flat group taxonomy。
 - [使用指南](usage.md):已实现语法的实用上手指南。
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
 - [W3C Property 覆盖](w3c-property-coverage.md):W3C property 总表按 W3C spec/module 分组;用 `✓` 标记 TeaCSS 已提供项,`待提供` 标记建议提供项,`×` 标记建议不提供项,当前无空白待决策项,并在备注列记录已提供名、保留/复核建议、待提供建议名称、建议理由或不提供理由。

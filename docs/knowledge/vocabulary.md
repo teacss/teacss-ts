@@ -2,6 +2,7 @@
 
 `presetStandard` 的词条总表,**每个 CSS 属性一节**(对齐 Storybook 画廊的属性页)。每条记录 **名称 → 结果 → 说明**。
 
+- Rule group 的目标结构见 [Rule 分组结构](rule-groups.md)。本文件仍以详细 property page 为主,迁移期间不把分组变化混同为语法变化。
 - 语法以 v00 为准(冒号 `property:value`、`@cond` 条件、`!` important)。
 - 每节列**代表性示例**(关键枚举、任意值 `[]`、`$var`、以及重载/scale/歧义等行为),不穷举所有值;完整逐值枚举见 Storybook 画廊。
 - 所有词条均支持 `@cond` 与 `!important`(走现有管线),下表不再逐条标注。

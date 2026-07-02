@@ -19,6 +19,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 
 - [**v00.51** — Blend mode utility 重命名](v00.51-rename-existing-utilities.md):Accepted / P1. 在新增 W3C 属性前先硬切两个已确认不够可预测的现有名称:`bg-blend:` → `bg-blend-mode:`、`mix-blend:` → `mix-blend-mode:`;旧名不保留 alias。
 - [**v00.52** — W3C 待提供属性覆盖](v00.52-w3c-pending-properties.md):Draft / P1. 依赖 v00.51;把 W3C coverage 中当前 263 个 `待提供` property 固化为实现契约;要求每项补 `presetStandard` 规则、测试、词汇文档和 Storybook 教学材料,完成后再从 coverage 标记为 `✓`。
+- [**v00.53** — Rule 分组对齐](v00.53-rule-group-alignment.md):Draft / P1. 以 `docs/knowledge/rule-groups.md` 的 48 组为单一来源,要求 `presetStandard` rules、Storybook `standard/<group>` 画廊、generated vocab、`vocabulary.md` 和相关文档全部按同一 group/order 对齐,且不改变 public utility 行为。
 - [**v00.49** — 生成热路径复用编译产物](v00.49-generation-reuse-cache.md):Accepted / P1. Phase A(condition descriptor cache)已落地并把 HEAVY 100k 推到 0.89× Tailwind;Phase B-E 作为后续 profile-driven 候选保留,要求输出字节级不变。
 
 实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
