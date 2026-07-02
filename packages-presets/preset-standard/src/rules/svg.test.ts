@@ -110,6 +110,36 @@ describe("fill-opacity / stroke-opacity", () => {
   assertRule("stroke-opacity:75", ".stroke-opacity\\:75{stroke-opacity:75%;}");
 });
 
+describe("filter effects presentation attributes", () => {
+  assertRule("color-interpolation-filters:auto", ".color-interpolation-filters\\:auto{color-interpolation-filters:auto;}");
+  assertRule("color-interpolation-filters:sRGB", ".color-interpolation-filters\\:sRGB{color-interpolation-filters:sRGB;}");
+  assertRule("color-interpolation-filters:linearRGB", ".color-interpolation-filters\\:linearRGB{color-interpolation-filters:linearRGB;}");
+  assertRule("color-interpolation-filters:inherit", ".color-interpolation-filters\\:inherit{color-interpolation-filters:inherit;}");
+  assertRule("color-interpolation-filters:$space", ".color-interpolation-filters\\:\\$space{color-interpolation-filters:var(--space);}");
+  assertRule("color-interpolation-filters:[linearRGB]", ".color-interpolation-filters\\:\\[linearRGB\\]{color-interpolation-filters:linearRGB;}");
+  assertRule("color-interpolation-filters:lab", "");
+
+  assertRule("flood-color:red-800", ".flood-color\\:red-800{flood-color:var(--color-red-800);}");
+  assertRule("flood-color:#38bdf8", ".flood-color\\:\\#38bdf8{flood-color:#38bdf8;}");
+  assertRule("flood-color:rgb(0,0,0)", ".flood-color\\:rgb\\(0\\,0\\,0\\){flood-color:rgb(0,0,0);}");
+  assertRule("flood-color:red-800/40", ".flood-color\\:red-800\\/40{flood-color:color-mix(in oklab, var(--color-red-800) 40%, transparent);}");
+  assertRule("flood-color:[oklch(70%_0.2_250)]", ".flood-color\\:\\[oklch\\(70\\%_0\\.2_250\\)\\]{flood-color:oklch(70% 0.2 250);}");
+  assertRule("flood-color:$flood", ".flood-color\\:\\$flood{flood-color:var(--flood);}");
+  assertRule("flood-color:inherit", ".flood-color\\:inherit{flood-color:inherit;}");
+
+  assertRule("flood-opacity:0.5", ".flood-opacity\\:0\\.5{flood-opacity:0.5;}");
+  assertRule("flood-opacity:50", ".flood-opacity\\:50{flood-opacity:50%;}");
+  assertRule("flood-opacity:[1]", ".flood-opacity\\:\\[1\\]{flood-opacity:1;}");
+  assertRule("flood-opacity:$flood-opacity", ".flood-opacity\\:\\$flood-opacity{flood-opacity:var(--flood-opacity);}");
+  assertRule("flood-opacity:inherit", ".flood-opacity\\:inherit{flood-opacity:inherit;}");
+
+  assertRule("lighting-color:white", ".lighting-color\\:white{lighting-color:white;}");
+  assertRule("lighting-color:amber-300", ".lighting-color\\:amber-300{lighting-color:var(--color-amber-300);}");
+  assertRule("lighting-color:#fff/70", ".lighting-color\\:\\#fff\\/70{lighting-color:color-mix(in oklab, #fff 70%, transparent);}");
+  assertRule("lighting-color:[color(display-p3_1_0.8_0.2)]", ".lighting-color\\:\\[color\\(display-p3_1_0\\.8_0\\.2\\)\\]{lighting-color:color(display-p3 1 0.8 0.2);}");
+  assertRule("lighting-color:$light", ".lighting-color\\:\\$light{lighting-color:var(--light);}");
+});
+
 describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("fill-rule:nonzero", ".fill-rule\\:nonzero{fill-rule:nonzero;}");
   assertRule("fill-rule:evenodd", ".fill-rule\\:evenodd{fill-rule:evenodd;}");
@@ -129,6 +159,27 @@ describe("fill-rule / clip-rule / paint-order / stroke-miterlimit", () => {
   assertRule("stroke-miterlimit:inherit", ".stroke-miterlimit\\:inherit{stroke-miterlimit:inherit;}");
 });
 
+describe("SVG marker presentation attributes", () => {
+  assertRule("svg-marker-start:none", ".svg-marker-start\\:none{marker-start:none;}");
+  assertRule("svg-marker-start:url(#arrow-start)", ".svg-marker-start\\:url\\(\\#arrow-start\\){marker-start:url(#arrow-start);}");
+  assertRule("svg-marker-start:[url(#arrow-start)]", ".svg-marker-start\\:\\[url\\(\\#arrow-start\\)\\]{marker-start:url(#arrow-start);}");
+  assertRule("svg-marker-start:$start-marker", ".svg-marker-start\\:\\$start-marker{marker-start:var(--start-marker);}");
+  assertRule("svg-marker-start:inherit", ".svg-marker-start\\:inherit{marker-start:inherit;}");
+  assertRule("svg-marker-start:arrow", "");
+
+  assertRule("svg-marker-mid:none", ".svg-marker-mid\\:none{marker-mid:none;}");
+  assertRule("svg-marker-mid:url(#dot)", ".svg-marker-mid\\:url\\(\\#dot\\){marker-mid:url(#dot);}");
+  assertRule("svg-marker-mid:[url(#dot)]", ".svg-marker-mid\\:\\[url\\(\\#dot\\)\\]{marker-mid:url(#dot);}");
+  assertRule("svg-marker-mid:$mid-marker", ".svg-marker-mid\\:\\$mid-marker{marker-mid:var(--mid-marker);}");
+  assertRule("svg-marker-mid:dot", "");
+
+  assertRule("svg-marker-end:none", ".svg-marker-end\\:none{marker-end:none;}");
+  assertRule("svg-marker-end:url(#arrow-end)", ".svg-marker-end\\:url\\(\\#arrow-end\\){marker-end:url(#arrow-end);}");
+  assertRule("svg-marker-end:[url(#arrow-end)]", ".svg-marker-end\\:\\[url\\(\\#arrow-end\\)\\]{marker-end:url(#arrow-end);}");
+  assertRule("svg-marker-end:$end-marker", ".svg-marker-end\\:\\$end-marker{marker-end:var(--end-marker);}");
+  assertRule("svg-marker-end:arrow", "");
+});
+
 describe("v00.02: 裸 fill/stroke 删除(改名为 fill-color/stroke-color)", () => {
   assertRule("fill:red-800", "");
   assertRule("stroke:red-800", "");
@@ -144,10 +195,19 @@ describe("merge behavior", () => {
   assertMerge(["stroke-linejoin:miter", "stroke-linejoin:bevel"], "stroke-linejoin:bevel");
   assertMerge(["fill-opacity:50", "fill-opacity:75"], "fill-opacity:75");
   assertMerge(["stroke-opacity:0.25", "stroke-opacity:75"], "stroke-opacity:75");
+  assertMerge(["color-interpolation-filters:auto", "color-interpolation-filters:sRGB"], "color-interpolation-filters:sRGB");
+  assertMerge(["flood-color:red-800", "flood-color:blue-800"], "flood-color:blue-800");
+  assertMerge(["flood-opacity:0.5", "flood-opacity:75"], "flood-opacity:75");
+  assertMerge(["lighting-color:white", "lighting-color:amber-300"], "lighting-color:amber-300");
+  assertMerge(["flood-color:red-800", "lighting-color:amber-300"], "flood-color:red-800 lighting-color:amber-300");
   assertMerge(["fill-rule:nonzero", "fill-rule:evenodd"], "fill-rule:evenodd");
   assertMerge(["clip-rule:evenodd", "clip-rule:nonzero"], "clip-rule:nonzero");
   assertMerge(["paint-order:normal", "paint-order:stroke"], "paint-order:stroke");
   assertMerge(["stroke-miterlimit:4", "stroke-miterlimit:[2.5]"], "stroke-miterlimit:[2.5]");
+  assertMerge(["svg-marker-start:none", "svg-marker-start:url(#arrow-start)"], "svg-marker-start:url(#arrow-start)");
+  assertMerge(["svg-marker-mid:none", "svg-marker-mid:url(#dot)"], "svg-marker-mid:url(#dot)");
+  assertMerge(["svg-marker-end:none", "svg-marker-end:url(#arrow-end)"], "svg-marker-end:url(#arrow-end)");
+  assertMerge(["svg-marker-start:url(#arrow-start)", "svg-marker-end:url(#arrow-end)"], "svg-marker-start:url(#arrow-start) svg-marker-end:url(#arrow-end)");
 
   assertMerge(["fill-color:red-800!", "fill-color:blue-800"], "fill-color:red-800!");
   assertMerge(["fill-color:red-800@hover", "fill-color:blue-800"], "fill-color:red-800@hover fill-color:blue-800");

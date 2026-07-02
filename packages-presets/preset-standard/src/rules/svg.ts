@@ -8,6 +8,7 @@ import type { Theme } from "../types";
 // `stroke:` accepts only a paint: <color> / url() / `context-*` keyword / escape hatch (`[…]` / `$var` /
 // global). Anything else (a bare width like `stroke:2`, or an unknown ident) emits nothing.
 const SVG_PAINT_KEYWORDS = new Set(["context-fill", "context-stroke"]);
+const rawUrlRe = /^url\(.+\)$/i;
 const strokePaint = (() => {
   const emit = colorHandler("stroke");
   return ((m: RegExpMatchArray, ctx: RuleContext<Theme>) => {
@@ -17,6 +18,9 @@ const strokePaint = (() => {
     return undefined;
   }) as never;
 })();
+
+const alphaValue = (value: string) => (/^\d*\.\d+$/.test(value) ? value : h.bracket.global.percent.cssvar(value));
+const markerValue = (value: string) => h.bracket.cssvar.global(value) ?? (rawUrlRe.test(value) ? value : undefined);
 
 export const svg: Rule<Theme>[] = [
   // fill
@@ -40,8 +44,8 @@ export const svg: Rule<Theme>[] = [
   [/^stroke-miterlimit:(.+)$/, ([, s]) => ({ "stroke-miterlimit": h.bracket.cssvar.global.number(s) }), { autocomplete: "stroke-miterlimit:<num>" }],
 
   // fill-opacity / stroke-opacity — `<alpha-value>`: a bare decimal stays as-is, otherwise number → `%` (same as `opacity:`).
-  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: "fill-opacity:<percent>" }],
-  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": /^\d*\.\d+$/.test(d) ? d : h.bracket.global.percent.cssvar(d) }), { autocomplete: "stroke-opacity:<percent>" }],
+  [/^fill-opacity:(.+)$/, ([, d]) => ({ "fill-opacity": alphaValue(d) }), { autocomplete: "fill-opacity:<percent>" }],
+  [/^stroke-opacity:(.+)$/, ([, d]) => ({ "stroke-opacity": alphaValue(d) }), { autocomplete: "stroke-opacity:<percent>" }],
 
   // fill-rule / clip-rule — `nonzero | evenodd`; paint-order — `normal | [fill || stroke || markers]` (combos via `[…]`).
   ...makeStaticRules("fill-rule", constants.fillRuleValues),
@@ -50,4 +54,19 @@ export const svg: Rule<Theme>[] = [
   [/^clip-rule:(.+)$/, ([, s]) => ({ "clip-rule": h.bracket.cssvar.global(s) }), { autocomplete: "clip-rule:[]" }],
   ...makeStaticRules("paint-order", constants.paintOrderValues),
   [/^paint-order:(.+)$/, ([, s]) => ({ "paint-order": h.bracket.cssvar.global(s) }), { autocomplete: "paint-order:[]" }],
+
+  // SVG marker presentation attributes.
+  ...makeStaticRules("svg-marker-start", constants.markerValues, { property: "marker-start" }),
+  [/^svg-marker-start:(.+)$/, ([, s]) => ({ "marker-start": markerValue(s) }), { autocomplete: ["svg-marker-start:none", "svg-marker-start:url(#arrow)", "svg-marker-start:[]"] }],
+  ...makeStaticRules("svg-marker-mid", constants.markerValues, { property: "marker-mid" }),
+  [/^svg-marker-mid:(.+)$/, ([, s]) => ({ "marker-mid": markerValue(s) }), { autocomplete: ["svg-marker-mid:none", "svg-marker-mid:url(#dot)", "svg-marker-mid:[]"] }],
+  ...makeStaticRules("svg-marker-end", constants.markerValues, { property: "marker-end" }),
+  [/^svg-marker-end:(.+)$/, ([, s]) => ({ "marker-end": markerValue(s) }), { autocomplete: ["svg-marker-end:none", "svg-marker-end:url(#arrow)", "svg-marker-end:[]"] }],
+
+  // SVG filter effects presentation attributes.
+  ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
+  [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
+  [/^flood-color:(.+)$/, colorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
+  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": alphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
+  [/^lighting-color:(.+)$/, colorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],
 ];

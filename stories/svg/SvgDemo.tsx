@@ -157,6 +157,33 @@ function LineSample({ className, markerId }: { className: string; markerId?: str
   );
 }
 
+function MarkerDefs() {
+  return (
+    <defs>
+      <marker id="arrow-start" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="1" refY="5" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#0f766e" />
+      </marker>
+      <marker id="marker-dot" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="5" refY="5">
+        <circle cx="5" cy="5" r="4" fill="#db2777" />
+      </marker>
+      <marker id="arrow-end" viewBox="0 0 10 10" markerWidth="8" markerHeight="8" refX="9" refY="5" orient="auto">
+        <path d="M0 0 L10 5 L0 10 Z" fill="#7c3aed" />
+      </marker>
+    </defs>
+  );
+}
+
+function MarkerPathSample({ className }: { className: string }) {
+  return (
+    <SvgFrame>
+      <svg style={svgViewport} viewBox="0 0 92 92" aria-hidden="true">
+        <MarkerDefs />
+        <path className={`fill-color:transparent stroke-color:slate-800 stroke-width:5 stroke-linejoin:round ${className}`} d="M12 72 L32 24 L54 58 L78 18" />
+      </svg>
+    </SvgFrame>
+  );
+}
+
 function CornerSample({ className }: { className: string }) {
   return (
     <SvgFrame>
@@ -216,6 +243,48 @@ const paintOrderWideRows: SvgDemoRow[] = [
   { className: "paint-order:revert-layer", css: "paint-order:revert-layer;", guidance: cssWideKeywordGuidance("paint-order", "revert-layer"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:revert-layer" /> },
   { className: "paint-order:unset", css: "paint-order:unset;", guidance: cssWideKeywordGuidance("paint-order", "unset"), sample: <StrokeCircleSample className="fill-color:violet-500 stroke-color:white stroke-width:8 paint-order:unset" /> },
 ];
+
+const markerStartRows: SvgDemoRow[] = [
+  { className: "svg-marker-start:none", css: "marker-start:none;", guidance: "Draws no marker at the path's first vertex.", sample: <MarkerPathSample className="svg-marker-start:none svg-marker-mid:url(#marker-dot) svg-marker-end:url(#arrow-end)" /> },
+  { className: "svg-marker-start:url(#arrow-start)", css: "marker-start:url(#arrow-start);", guidance: "References an SVG marker for the first vertex of the path.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:url(#marker-dot) svg-marker-end:url(#arrow-end)" /> },
+  { className: "svg-marker-start:[url(#arrow-start)]", css: "marker-start:url(#arrow-start);", guidance: "Uses bracket syntax for an explicit marker reference value.", sample: <MarkerPathSample className="svg-marker-start:[url(#arrow-start)] svg-marker-mid:url(#marker-dot) svg-marker-end:url(#arrow-end)" /> },
+];
+
+const markerMidRows: SvgDemoRow[] = [
+  { className: "svg-marker-mid:none", css: "marker-mid:none;", guidance: "Draws no markers on the path's middle vertices.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:none svg-marker-end:url(#arrow-end)" /> },
+  { className: "svg-marker-mid:url(#marker-dot)", css: "marker-mid:url(#marker-dot);", guidance: "References an SVG marker for every middle vertex.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:url(#marker-dot) svg-marker-end:url(#arrow-end)" /> },
+  { className: "svg-marker-mid:[url(#marker-dot)]", css: "marker-mid:url(#marker-dot);", guidance: "Uses bracket syntax for an explicit middle-vertex marker reference.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:[url(#marker-dot)] svg-marker-end:url(#arrow-end)" /> },
+];
+
+const markerEndRows: SvgDemoRow[] = [
+  { className: "svg-marker-end:none", css: "marker-end:none;", guidance: "Draws no marker at the path's final vertex.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:url(#marker-dot) svg-marker-end:none" /> },
+  { className: "svg-marker-end:url(#arrow-end)", css: "marker-end:url(#arrow-end);", guidance: "References an SVG marker for the final vertex of the path.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:url(#marker-dot) svg-marker-end:url(#arrow-end)" /> },
+  { className: "svg-marker-end:[url(#arrow-end)]", css: "marker-end:url(#arrow-end);", guidance: "Uses bracket syntax for an explicit final-vertex marker reference.", sample: <MarkerPathSample className="svg-marker-start:url(#arrow-start) svg-marker-mid:url(#marker-dot) svg-marker-end:[url(#arrow-end)]" /> },
+];
+
+function markerGuidance(property: string, value: string) {
+  if (value === "none") return `Draws no SVG marker for ${property}.`;
+  if (value.startsWith("$")) return `Reads the ${property} marker reference from a CSS variable.`;
+  if (value.startsWith("[") || value.startsWith("url(")) return `References a marker element with ${value}; the referenced marker is drawn on the matching path vertex.`;
+  return cssWideKeywordGuidance(property, value as CssWideKeyword);
+}
+
+function MarkerDemo({ property, intro, rows }: { property: "marker-start" | "marker-mid" | "marker-end"; intro: ReactNode; rows: readonly SvgDemoRow[] }) {
+  return (
+    <DemoCanvas title={property} intro={intro}>
+      <GeneratedRuleGuidanceSection
+        table={svgTable}
+        property={property}
+        label={`${property}:`}
+        note="SVG markers are reusable arrowheads or symbols defined in a <marker> element, then attached to vertices with a url(#id) reference."
+        guidance={(value) => markerGuidance(property, value)}
+        anchorPrefix={`svg-${property}`}
+      >
+        <SvgSamples rows={rows} />
+      </GeneratedRuleGuidanceSection>
+    </DemoCanvas>
+  );
+}
 
 export function FillDemo() {
   const rows: SvgDemoRow[] = [
@@ -393,4 +462,16 @@ export function PaintOrderDemo() {
     ...paintOrderWideRows,
   ];
   return <SvgGuidedDemo title="paint-order" intro="Paint order controls the sequence of SVG fill, stroke, and markers." label="paint-order:" note="Use paint-order when a thick stroke hides too much fill or when markers need a different stacking order." rows={rows} />;
+}
+
+export function MarkerStartDemo() {
+  return <MarkerDemo property="marker-start" intro="Marker start attaches a reusable SVG marker to the first vertex of a shape or path." rows={markerStartRows} />;
+}
+
+export function MarkerMidDemo() {
+  return <MarkerDemo property="marker-mid" intro="Marker mid attaches reusable SVG markers to every middle vertex of a shape or path." rows={markerMidRows} />;
+}
+
+export function MarkerEndDemo() {
+  return <MarkerDemo property="marker-end" intro="Marker end attaches a reusable SVG marker to the final vertex of a shape or path." rows={markerEndRows} />;
 }

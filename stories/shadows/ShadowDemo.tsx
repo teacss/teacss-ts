@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { width: 140, height: 56, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
@@ -26,6 +26,7 @@ function tokenValue(className: string) {
 }
 
 function shadowColorTarget(property: string) {
+  if (property === "box-shadow-color") return "CSS box-shadow longhand";
   if (property === "shadow-color") return "outer box shadow";
   if (property === "inset-shadow-color") return "inset shadow";
   if (property === "text-shadow-color") return "glyph shadow";
@@ -36,6 +37,8 @@ function shadowColorTarget(property: string) {
 }
 
 function shadowColorGuidance(target: string, value: string) {
+  if (value.startsWith("[")) return `Sets a custom comma-separated color list for the ${target}.`;
+  if (value.startsWith("$")) return `Reads the ${target} color list from a CSS variable.`;
   if (value === "transparent") return `Makes the ${target} transparent while keeping the layer available for composition.`;
   if (value === "current") return `Uses currentColor so the ${target} follows the element's text color.`;
   if (value === "black" || value === "white") return `Uses literal ${value} for the ${target}.`;
@@ -57,6 +60,9 @@ function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly Shado
 }
 
 function shadowGuidance(property: string, value: string, className: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+
   const colorTarget = shadowColorTarget(property);
   if (colorTarget) return shadowColorGuidance(colorTarget, value);
 
@@ -71,6 +77,33 @@ function shadowGuidance(property: string, value: string, className: string) {
   if (property === "text-shadow") {
     if (value === "none") return "Removes the text shadow layer.";
     return `Uses text shadow step ${value}, casting shade behind glyphs.`;
+  }
+  if (property === "box-shadow-offset") {
+    if (value === "none") return "Suppresses that shadow layer; the matching color, blur, spread, and position entries have no visible effect.";
+    if (value.startsWith("[")) return "Sets a custom offset list, usually horizontal and vertical lengths per shadow layer.";
+    if (value.startsWith("$")) return "Reads the shadow offset list from a CSS variable.";
+    if (value.startsWith("-")) return `Offsets both axes by ${value}px, pulling the shadow left and upward.`;
+    if (value === "0") return "Keeps the shadow centered on the box edge.";
+    return `Offsets both axes by ${value}px; use brackets for separate horizontal and vertical lengths.`;
+  }
+  if (property === "box-shadow-blur") {
+    if (value.startsWith("[")) return "Sets a custom comma-separated blur-radius list for layered shadows.";
+    if (value.startsWith("$")) return "Reads the blur-radius list from a CSS variable.";
+    if (value === "0") return "Leaves the shadow edge sharp.";
+    return `Blurs the shadow edge with a ${value}px radius.`;
+  }
+  if (property === "box-shadow-spread") {
+    if (value.startsWith("[")) return "Sets a custom comma-separated spread-distance list for layered shadows.";
+    if (value.startsWith("$")) return "Reads the spread-distance list from a CSS variable.";
+    if (value.startsWith("-")) return `Contracts the shadow shape by ${value.slice(1)}px.`;
+    if (value === "0") return "Keeps the shadow at the offset shape with no spread adjustment.";
+    return `Expands the shadow shape by ${value}px before blur is applied.`;
+  }
+  if (property === "box-shadow-position") {
+    if (value === "outset") return "Draws an outer box shadow, as if the box is lifted from the canvas.";
+    if (value === "inset") return "Draws an inner shadow, as if the box is recessed into the canvas.";
+    if (value.startsWith("[")) return "Sets a custom comma-separated position list for layered outer and inner shadows.";
+    if (value.startsWith("$")) return "Reads the shadow position list from a CSS variable.";
   }
   if (property === "ring-width") {
     if (className === "ring") return "Bare ring applies the default 1px outside ring.";
@@ -101,6 +134,39 @@ function GuidedShadowSection({ property, label, note, children }: { property: st
 }
 
 const boxShadowSamples = [{ className: "box-shadow:none" }, { className: "box-shadow:1x" }, { className: "box-shadow:2x" }, { className: "box-shadow:3x" }, { className: "box-shadow:4x" }, { className: "box-shadow:5x" }, { className: "box-shadow:6x" }] as const;
+
+const boxShadowColorSamples = [
+  { className: "box-shadow-color:red-800", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:12 box-shadow-spread:0 box-shadow-color:red-800", children: "red" },
+  { className: "box-shadow-color:blue-800", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:12 box-shadow-spread:0 box-shadow-color:blue-800", children: "blue" },
+  { className: "box-shadow-color:[red,_blue]", sampleClassName: "box-shadow-offset:[8px_8px,_-8px_8px] box-shadow-blur:[12px,_12px] box-shadow-spread:0 box-shadow-color:[red,_blue]", children: "layers" },
+] as const;
+
+const boxShadowOffsetSamples = [
+  { className: "box-shadow-offset:none", sampleClassName: "box-shadow-offset:none box-shadow-blur:12 box-shadow-color:black/35", children: "none" },
+  { className: "box-shadow-offset:2", sampleClassName: "box-shadow-offset:2 box-shadow-blur:12 box-shadow-color:black/35", children: "2" },
+  { className: "box-shadow-offset:-1", sampleClassName: "box-shadow-offset:-1 box-shadow-blur:12 box-shadow-color:black/35", children: "-1" },
+  { className: "box-shadow-offset:[12px_6px]", sampleClassName: "box-shadow-offset:[12px_6px] box-shadow-blur:12 box-shadow-color:black/35", children: "x y" },
+] as const;
+
+const boxShadowBlurSamples = [
+  { className: "box-shadow-blur:0", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:0 box-shadow-color:black/35", children: "sharp" },
+  { className: "box-shadow-blur:2", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:2 box-shadow-color:black/35", children: "2" },
+  { className: "box-shadow-blur:4", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:4 box-shadow-color:black/35", children: "4" },
+  { className: "box-shadow-blur:[4px,_8px]", sampleClassName: "box-shadow-offset:[8px_8px,_-8px_8px] box-shadow-blur:[4px,_8px] box-shadow-color:[red,_blue]", children: "list" },
+] as const;
+
+const boxShadowSpreadSamples = [
+  { className: "box-shadow-spread:0", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:10 box-shadow-spread:0 box-shadow-color:black/35", children: "0" },
+  { className: "box-shadow-spread:2", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:10 box-shadow-spread:2 box-shadow-color:black/35", children: "2" },
+  { className: "box-shadow-spread:-1", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:10 box-shadow-spread:-1 box-shadow-color:black/35", children: "-1" },
+  { className: "box-shadow-spread:[2px,_-1px]", sampleClassName: "box-shadow-offset:[8px_8px,_-8px_8px] box-shadow-blur:[10px,_10px] box-shadow-spread:[2px,_-1px] box-shadow-color:[red,_blue]", children: "list" },
+] as const;
+
+const boxShadowPositionSamples = [
+  { className: "box-shadow-position:outset", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:12 box-shadow-color:black/35 box-shadow-position:outset", children: "outset" },
+  { className: "box-shadow-position:inset", sampleClassName: "box-shadow-offset:[8px_8px] box-shadow-blur:12 box-shadow-color:black/35 box-shadow-position:inset", children: "inset" },
+  { className: "box-shadow-position:[outset,_inset]", sampleClassName: "box-shadow-offset:[8px_8px,_8px_8px] box-shadow-blur:[12px,_12px] box-shadow-color:[black,_red] box-shadow-position:[outset,_inset]", children: "both" },
+] as const;
 
 const insetShadowSamples = [
   { className: "inset-shadow:none", sampleClassName: "inset-shadow:none" },
@@ -177,6 +243,56 @@ export function BoxShadowDemo() {
           tinted
         </div>
       </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BoxShadowColorDemo() {
+  return (
+    <DemoCanvas title="box-shadow-color" intro="box-shadow-color is the real CSS longhand for the color list inside box-shadow. It is separate from TeaCSS shadow-color, which only tints the generated theme shadow layer.">
+      <GuidedShadowSection property="box-shadow-color" label="box-shadow-color:" note="Use this longhand when you are teaching or composing CSS Borders 4 shadow parts directly. Comma lists line up with the other box-shadow longhands.">
+        <ShadowSamples samples={boxShadowColorSamples} />
+      </GuidedShadowSection>
+    </DemoCanvas>
+  );
+}
+
+export function BoxShadowOffsetDemo() {
+  return (
+    <DemoCanvas title="box-shadow-offset" intro="box-shadow-offset sets the horizontal and vertical distance for each CSS box-shadow layer. A single length applies to both axes; bracket values can express separate axes or comma-separated layers.">
+      <GuidedShadowSection property="box-shadow-offset" label="box-shadow-offset:" note="The offset longhand accepts none, one length, two lengths, or a comma-separated list of those layer entries.">
+        <ShadowSamples samples={boxShadowOffsetSamples} />
+      </GuidedShadowSection>
+    </DemoCanvas>
+  );
+}
+
+export function BoxShadowBlurDemo() {
+  return (
+    <DemoCanvas title="box-shadow-blur" intro="box-shadow-blur sets the blur radius for each CSS box-shadow layer. Zero stays sharp, and larger non-negative values soften the edge.">
+      <GuidedShadowSection property="box-shadow-blur" label="box-shadow-blur:" note="Bare numbers become px. Negative bare values are rejected because CSS Borders 4 marks negative blur radii invalid.">
+        <ShadowSamples samples={boxShadowBlurSamples} />
+      </GuidedShadowSection>
+    </DemoCanvas>
+  );
+}
+
+export function BoxShadowSpreadDemo() {
+  return (
+    <DemoCanvas title="box-shadow-spread" intro="box-shadow-spread grows or shrinks the shadow shape before blur is applied. Positive values expand the shadow; negative values contract it.">
+      <GuidedShadowSection property="box-shadow-spread" label="box-shadow-spread:" note="Spread can be negative, and comma-list arbitrary values let layered shadows use different spread distances.">
+        <ShadowSamples samples={boxShadowSpreadSamples} />
+      </GuidedShadowSection>
+    </DemoCanvas>
+  );
+}
+
+export function BoxShadowPositionDemo() {
+  return (
+    <DemoCanvas title="box-shadow-position" intro="box-shadow-position chooses whether each CSS box-shadow layer is outside the box or inset inside it. The W3C keywords are outset and inset.">
+      <GuidedShadowSection property="box-shadow-position" label="box-shadow-position:" note="Use comma lists when one shadow stack mixes outer and inner layers.">
+        <ShadowSamples samples={boxShadowPositionSamples} sampleStyle={wellBox} />
+      </GuidedShadowSection>
     </DemoCanvas>
   );
 }

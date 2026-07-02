@@ -10,8 +10,11 @@ import {
   BorderImageWidthDemo,
   BorderRadiusDemo,
   BorderRepeatDemo,
+  BorderShapeDemo,
   BorderStyleDemo,
   BorderWidthDemo,
+  CornerDemo,
+  CornerShapeDemo,
   DivideColorDemo,
   DivideStyleDemo,
   DivideWidthDemo,
@@ -32,6 +35,9 @@ export const BorderWidth: Story = { name: "border-width", render: propRender("bo
 export const BorderColor: Story = { name: "border-color", render: propRender("borders", "border-color", BorderColorDemo) };
 export const BorderStyle: Story = { name: "border-style", render: propRender("borders", "border-style", BorderStyleDemo) };
 export const BorderRadius: Story = { name: "border-radius", render: propRender("borders", "border-radius", BorderRadiusDemo) };
+export const CornerShape: Story = { name: "corner-shape", render: propRender("borders", "corner-shape", CornerShapeDemo) };
+export const Corner: Story = { name: "corner", render: propRender("borders", "corner", CornerDemo) };
+export const BorderShape: Story = { name: "border-shape", render: propRender("borders", "border-shape", BorderShapeDemo) };
 export const OutlineWidth: Story = { name: "outline-width", render: propRender("borders", "outline-width", OutlineWidthDemo) };
 export const OutlineStyle: Story = { name: "outline-style", render: propRender("borders", "outline-style", OutlineStyleDemo) };
 export const OutlineColor: Story = { name: "outline-color", render: propRender("borders", "outline-color", OutlineColorDemo) };

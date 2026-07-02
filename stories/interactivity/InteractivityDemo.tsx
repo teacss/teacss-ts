@@ -170,6 +170,29 @@ function interactivityGuidance(property: string, value: string, className: strin
     if (value === "underscore") return "Render the caret as an underscore below the text.";
   }
 
+  if (property === "spatial-navigation-contain") {
+    if (value === "auto") return "Keeps the browser default: scroll containers become spatial navigation containers.";
+    if (value === "contain") return "Forces this element to become a spatial navigation container, keeping directional focus search local first.";
+  }
+
+  if (property === "spatial-navigation-action") {
+    if (value === "auto") return "Lets the browser decide whether a direction key should move focus or scroll the container.";
+    if (value === "focus") return "Moves focus to the nearest candidate in the direction, even if the container could scroll.";
+    if (value === "scroll") return "When the focused element is the scroll container, scrolls it instead of moving focus to descendants.";
+  }
+
+  if (property === "spatial-navigation-function") {
+    if (value === "normal") return "Uses the default distance-based spatial navigation algorithm.";
+    if (value === "grid") return "Uses a grid-oriented algorithm that favors aligned candidates in the requested direction.";
+  }
+
+  if (property === "dynamic-range-limit") {
+    if (value === "standard") return "Maps the brightest rendered color back to HDR reference white, matching standard dynamic range.";
+    if (value === "no-limit") return "Lets HDR content use the available display headroom above reference white.";
+    if (value === "constrained") return "Allows some HDR highlight headroom while keeping mixed SDR and HDR content comfortable.";
+    if (value.startsWith("[dynamic-range-limit-mix(")) return "Uses the bracket escape for the HDR dynamic-range-limit-mix() function.";
+  }
+
   if (property === "print-color-adjust") {
     if (value === "economy") return "Allow the browser to simplify colors and backgrounds for printing.";
     if (value === "exact") return "Ask the browser to preserve colors and backgrounds exactly when printing.";
@@ -183,6 +206,24 @@ function GuidedInteractivitySection({ property, label = `${property}:`, note, ch
     <GeneratedRuleGuidanceSection table={interactivityTable} property={property} label={label} note={note} guidance={(value, className) => interactivityGuidance(property, value, className)} anchorPrefix={`interactivity-${property}`}>
       {children}
     </GeneratedRuleGuidanceSection>
+  );
+}
+
+function SpatialNavGrid({ className, label, caption, activeIndex = 4 }: { className: string; label: string; caption: string; activeIndex?: number }) {
+  const cells = ["A", "B", "C", "D", "E", "F"];
+
+  return (
+    <div className={className} style={{ ...frame, display: "grid", gap: 8, minWidth: 210 }}>
+      <strong>{label}</strong>
+      <span style={{ color: "#52525b", fontSize: 13 }}>{caption}</span>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(38px, 1fr))", gap: 6 }}>
+        {cells.map((cell, index) => (
+          <button key={cell} type="button" style={{ ...chip, borderColor: index === activeIndex ? "#7c3aed" : "#d4d4d8", boxShadow: index === activeIndex ? "0 0 0 2px #ede9fe" : undefined }}>
+            {cell}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
 
@@ -447,6 +488,100 @@ export function PrintColorAdjustDemo() {
       <GuidedInteractivitySection property="print-color-adjust" label="print-color-adjust:" note="Print color adjustment only affects printed output. Use exact when color is part of the information, not just decoration.">
         <div className="print-color-adjust:exact bg-color:violet-500" style={{ ...frame, color: "#fff" }}>
           prints its background exactly
+        </div>
+      </GuidedInteractivitySection>
+    </DemoCanvas>
+  );
+}
+
+export function DynamicRangeLimitDemo() {
+  const panels = [
+    { token: "dynamic-range-limit:standard", label: "standard", caption: "Clamp highlights to reference white.", background: "#fef3c7", color: "#713f12" },
+    { token: "dynamic-range-limit:constrained", label: "constrained", caption: "Keep highlights moderated in mixed media.", background: "#ccfbf1", color: "#134e4a" },
+    { token: "dynamic-range-limit:no-limit", label: "no-limit", caption: "Allow the display's HDR headroom.", background: "#dbeafe", color: "#1e3a8a" },
+  ] as const;
+
+  return (
+    <DemoCanvas title="dynamic-range-limit" intro="Controls how much HDR highlight range descendants may use.">
+      <GuidedInteractivitySection property="dynamic-range-limit" label="dynamic-range-limit:" note="Dynamic range limit is inherited. Use the keywords for broad SDR/HDR policy, or a bracketed dynamic-range-limit-mix() function when a gradual mix is needed.">
+        <div style={{ ...frame, display: "grid", gap: 8, maxWidth: 620 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
+            {panels.map((panel) => (
+              <div key={panel.token} className={panel.token} style={{ border: "1px solid #d4d4d8", background: panel.background, color: panel.color, padding: 12 }}>
+                <strong style={{ display: "block", marginBottom: 6 }}>{panel.label}</strong>
+                <span style={{ fontSize: 13, lineHeight: 1.35 }}>{panel.caption}</span>
+              </div>
+            ))}
+          </div>
+          <code className="dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]" style={{ display: "block", padding: "8px 10px", background: "#f4f4f5", border: "1px solid #d4d4d8", whiteSpace: "normal" }}>
+            dynamic-range-limit: dynamic-range-limit-mix(standard 40%, no-limit 60%)
+          </code>
+        </div>
+      </GuidedInteractivitySection>
+    </DemoCanvas>
+  );
+}
+
+export function SpatialNavigationContainDemo() {
+  return (
+    <DemoCanvas title="spatial-navigation-contain" intro="Creates a boundary for directional focus navigation.">
+      <GuidedInteractivitySection property="spatial-navigation-contain" label="spatial-navigation-contain:" note="Use contain when a related grid, menu, or remote-control surface should search its own focusable items before jumping to surrounding controls.">
+        <div style={rulePreviewRow}>
+          <SpatialNavGrid className="spatial-navigation-contain:auto" label="auto" caption="Uses default container discovery." />
+          <SpatialNavGrid className="spatial-navigation-contain:contain" label="contain" caption="Keeps directional focus local first." />
+        </div>
+      </GuidedInteractivitySection>
+    </DemoCanvas>
+  );
+}
+
+export function SpatialNavigationActionDemo() {
+  return (
+    <DemoCanvas title="spatial-navigation-action" intro="Chooses whether directional navigation moves focus or scrolls a scroll container.">
+      <GuidedInteractivitySection property="spatial-navigation-action" label="spatial-navigation-action:" note="Set action on a scroll container when a direction key should consistently favor focus movement, scrolling, or the browser default.">
+        <div style={rulePreviewRow}>
+          <div className="spatial-navigation-action:auto" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+            <strong>auto</strong>
+            <span>browser chooses focus or scroll</span>
+            <button type="button" style={chip}>
+              first item
+            </button>
+            <button type="button" style={chip}>
+              second item
+            </button>
+          </div>
+          <div className="spatial-navigation-action:focus" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+            <strong>focus</strong>
+            <span>move to the next focus target</span>
+            <button type="button" style={chip}>
+              nearby item
+            </button>
+            <button type="button" style={chip}>
+              aligned item
+            </button>
+          </div>
+          <div className="spatial-navigation-action:scroll" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+            <strong>scroll</strong>
+            <span>scroll container first</span>
+            <div style={{ height: 88, display: "grid", alignContent: "end" }}>
+              <button type="button" style={chip}>
+                lower item
+              </button>
+            </div>
+          </div>
+        </div>
+      </GuidedInteractivitySection>
+    </DemoCanvas>
+  );
+}
+
+export function SpatialNavigationFunctionDemo() {
+  return (
+    <DemoCanvas title="spatial-navigation-function" intro="Chooses the algorithm used to pick the next directional focus target.">
+      <GuidedInteractivitySection property="spatial-navigation-function" label="spatial-navigation-function:" note="Use normal for distance-based selection, or grid when aligned rows and columns should be favored by directional focus navigation.">
+        <div style={rulePreviewRow}>
+          <SpatialNavGrid className="spatial-navigation-function:normal" label="normal" caption="Nearest candidate wins by distance." activeIndex={1} />
+          <SpatialNavGrid className="spatial-navigation-function:grid" label="grid" caption="Grid-oriented movement favors alignment." activeIndex={3} />
         </div>
       </GuidedInteractivitySection>
     </DemoCanvas>

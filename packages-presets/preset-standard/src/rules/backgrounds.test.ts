@@ -42,6 +42,25 @@ describe("background-position (bg-position)", () => {
   assertRule("background-position:center", "");
 });
 
+describe("background-position-x / background-position-y", () => {
+  assertRule("bg-position-x:center", ".bg-position-x\\:center{background-position-x:center;}");
+  assertRule("bg-position-x:left", ".bg-position-x\\:left{background-position-x:left;}");
+  assertRule("bg-position-x:[left_2rem]", ".bg-position-x\\:\\[left_2rem\\]{background-position-x:left 2rem;}");
+  assertRule("bg-position-x:$x", ".bg-position-x\\:\\$x{background-position-x:var(--x);}");
+  assertRule("bg-position-x:inherit", ".bg-position-x\\:inherit{background-position-x:inherit;}");
+  assertRule("bg-position-x:foo", "");
+
+  assertRule("bg-position-y:bottom", ".bg-position-y\\:bottom{background-position-y:bottom;}");
+  assertRule("bg-position-y:center", ".bg-position-y\\:center{background-position-y:center;}");
+  assertRule("bg-position-y:[top_10%]", ".bg-position-y\\:\\[top_10\\%\\]{background-position-y:top 10%;}");
+  assertRule("bg-position-y:$y", ".bg-position-y\\:\\$y{background-position-y:var(--y);}");
+  assertRule("bg-position-y:unset", ".bg-position-y\\:unset{background-position-y:unset;}");
+  assertRule("bg-position-y:foo", "");
+
+  assertMerge(["bg-position-x:left", "bg-position-x:center"], "bg-position-x:center");
+  assertMerge(["bg-position-y:top", "bg-position-y:bottom"], "bg-position-y:bottom");
+});
+
 describe("bg: overload removed (v00.01) — no `background` shorthand; every bg:<value> emits nothing", () => {
   assertRule("bg:red-500", "");
 });

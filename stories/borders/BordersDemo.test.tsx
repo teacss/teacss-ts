@@ -13,8 +13,11 @@ import {
   BorderImageWidthDemo,
   BorderRadiusDemo,
   BorderRepeatDemo,
+  BorderShapeDemo,
   BorderStyleDemo,
   BorderWidthDemo,
+  CornerDemo,
+  CornerShapeDemo,
   DivideColorDemo,
   DivideStyleDemo,
   DivideWidthDemo,
@@ -32,6 +35,9 @@ const guidedDemos: [string, ComponentType][] = [
   ["border-color", BorderColorDemo],
   ["border-style", BorderStyleDemo],
   ["border-radius", BorderRadiusDemo],
+  ["corner-shape", CornerShapeDemo],
+  ["corner", CornerDemo],
+  ["border-shape", BorderShapeDemo],
   ["outline-width", OutlineWidthDemo],
   ["outline-style", OutlineStyleDemo],
   ["outline-color", OutlineColorDemo],
@@ -76,4 +82,28 @@ test("border repeat explains every border-image tiling mode", () => {
   expect(html).toContain("Stretches each border-image slice until it fills the edge.");
   expect(html).toContain("Tiles the border-image slices along the edge and clips partial tiles.");
   expect(html).toContain("Distributes leftover space between whole border-image tiles.");
+});
+
+test("border radius demo distinguishes rounded helpers from W3C side-radius shorthands", () => {
+  const html = renderToStaticMarkup(<BorderRadiusDemo />);
+
+  expect(html).toContain("rounded:* writes corner longhands");
+  expect(html).toContain("Direct border-*-radius: prefixes emit the W3C side-radius shorthand");
+  expect(html).toContain("border-top-radius:[10px_28px]");
+  expect(html).toContain("border-block-start-radius:[10px_28px/16px_32px]");
+  expect(html).toContain("the two values map to the two corners on that side");
+  expect(html).toContain("W3C slash syntax");
+});
+
+test("corner demos distinguish radius, shape, shorthand, and border path", () => {
+  const cornerShapeHtml = renderToStaticMarkup(<CornerShapeDemo />);
+  const cornerHtml = renderToStaticMarkup(<CornerDemo />);
+  const borderShapeHtml = renderToStaticMarkup(<BorderShapeDemo />);
+
+  expect(cornerShapeHtml).toContain("corner-shape needs a nonzero radius");
+  expect(cornerShapeHtml).toContain("corner-top-left-shape:superellipse(2)");
+  expect(cornerHtml).toContain("corner:* combines the radius value and the corner-shape value");
+  expect(cornerHtml).toContain("corner-top:[10px_26px_scoop_notch]");
+  expect(borderShapeHtml).toContain("border-radius and corner-shape are ignored");
+  expect(borderShapeHtml).toContain("border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]");
 });

@@ -33,13 +33,17 @@ export const physicalDirectionMap: Record<PhysicalDirectionKey, readonly Physica
   be: ["bottom"],
 };
 
-export const insetEdgeKeys = ["inset", "inset-x", "inset-y", "top", "right", "bottom", "left", "start", "end"] as const;
+export const insetEdgeKeys = ["inset", "inset-x", "inset-y", "inset-block", "inset-block-start", "inset-block-end", "inset-inline", "top", "right", "bottom", "left", "start", "end"] as const;
 export type InsetEdgeKey = (typeof insetEdgeKeys)[number];
 
 export const insetEdgeMap: Record<InsetEdgeKey, string[]> = {
   inset: ["inset"],
   "inset-x": ["left", "right"],
   "inset-y": ["top", "bottom"],
+  "inset-block": ["inset-block"],
+  "inset-block-start": ["inset-block-start"],
+  "inset-block-end": ["inset-block-end"],
+  "inset-inline": ["inset-inline"],
   top: ["top"],
   right: ["right"],
   bottom: ["bottom"],
@@ -52,6 +56,10 @@ export const physicalInsetEdgeMap: Record<InsetEdgeKey, string[]> = {
   inset: ["inset-top", "inset-right", "inset-bottom", "inset-left"],
   "inset-x": ["inset-left", "inset-right"],
   "inset-y": ["inset-top", "inset-bottom"],
+  "inset-block": ["inset-top", "inset-bottom"],
+  "inset-block-start": ["inset-top"],
+  "inset-block-end": ["inset-bottom"],
+  "inset-inline": ["inset-left", "inset-right"],
   top: ["inset-top"],
   right: ["inset-right"],
   bottom: ["inset-bottom"],

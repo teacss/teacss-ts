@@ -101,6 +101,24 @@ describe("inset edges", () => {
   assertMerge(["top:8@hover", "inset:4@hover"], "inset:4@hover");
 });
 
+describe("W3C logical inset longhands", () => {
+  assertRule("inset-block:4", ".inset-block\\:4{inset-block:calc(var(--spacing) * 4);}");
+  assertRule("inset-block-start:auto", ".inset-block-start\\:auto{inset-block-start:auto;}");
+  assertRule("inset-block-end:full", ".inset-block-end\\:full{inset-block-end:100%;}");
+  assertRule("inset-inline:1/2", ".inset-inline\\:1\\/2{inset-inline:50%;}");
+  assertRule("inset-inline:[2ch]", ".inset-inline\\:\\[2ch\\]{inset-inline:2ch;}");
+  assertRule("inset-block:$gap", ".inset-block\\:\\$gap{inset-block:var(--gap);}");
+  assertRule("inset-inline:inherit", ".inset-inline\\:inherit{inset-inline:inherit;}");
+  assertRule("inset-block:foo", "");
+
+  assertMerge(["inset:4", "inset-block:8"], "inset:4 inset-block:8");
+  assertMerge(["inset-block:8", "inset:4"], "inset:4");
+  assertMerge(["inset-block:4", "inset-block-start:8"], "inset-block:4 inset-block-start:8");
+  assertMerge(["inset-block-start:8", "inset-block:4"], "inset-block:4");
+  assertMerge(["inset-inline:4", "start:8"], "inset-inline:4 start:8");
+  assertMerge(["start:8", "inset-inline:4"], "inset-inline:4");
+});
+
 describe("anchor positioning (anchor-name / position-anchor / position-area)", () => {
   assertRule("anchor-name:none", ".anchor-name\\:none{anchor-name:none;}");
   assertRule("anchor-name:--btn", ".anchor-name\\:--btn{anchor-name:--btn;}");
@@ -116,6 +134,43 @@ describe("anchor positioning (anchor-name / position-anchor / position-area)", (
   assertRule("position-area:$x", ".position-area\\:\\$x{position-area:var(--x);}");
   assertRule("position-area:inherit", ".position-area\\:inherit{position-area:inherit;}");
   assertRule("position-area:tpo", "");
+});
+
+describe("v00.52 anchor positioning overflow controls", () => {
+  assertRule("anchor-scope:none", ".anchor-scope\\:none{anchor-scope:none;}");
+  assertRule("anchor-scope:all", ".anchor-scope\\:all{anchor-scope:all;}");
+  assertRule("anchor-scope:--card", ".anchor-scope\\:--card{anchor-scope:--card;}");
+  assertRule("anchor-scope:[--card,_--menu]", ".anchor-scope\\:\\[--card\\,_--menu\\]{anchor-scope:--card, --menu;}");
+  assertRule("anchor-scope:$scope", ".anchor-scope\\:\\$scope{anchor-scope:var(--scope);}");
+  assertRule("anchor-scope:inherit", ".anchor-scope\\:inherit{anchor-scope:inherit;}");
+  assertRule("anchor-scope:card", "");
+
+  assertRule("position-try-fallbacks:none", ".position-try-fallbacks\\:none{position-try-fallbacks:none;}");
+  assertRule("position-try-fallbacks:flip-inline", ".position-try-fallbacks\\:flip-inline{position-try-fallbacks:flip-inline;}");
+  assertRule("position-try-fallbacks:top", ".position-try-fallbacks\\:top{position-try-fallbacks:top;}");
+  assertRule("position-try-fallbacks:--menu", ".position-try-fallbacks\\:--menu{position-try-fallbacks:--menu;}");
+  assertRule("position-try-fallbacks:[flip-inline_flip-block,_--shift]", ".position-try-fallbacks\\:\\[flip-inline_flip-block\\,_--shift\\]{position-try-fallbacks:flip-inline flip-block, --shift;}");
+  assertRule("position-try-fallbacks:$fallbacks", ".position-try-fallbacks\\:\\$fallbacks{position-try-fallbacks:var(--fallbacks);}");
+  assertRule("position-try-fallbacks:inherit", ".position-try-fallbacks\\:inherit{position-try-fallbacks:inherit;}");
+  assertRule("position-try-fallbacks:foo", "");
+
+  assertRule("position-try-order:normal", ".position-try-order\\:normal{position-try-order:normal;}");
+  assertRule("position-try-order:most-inline-size", ".position-try-order\\:most-inline-size{position-try-order:most-inline-size;}");
+  assertRule("position-try-order:$order", ".position-try-order\\:\\$order{position-try-order:var(--order);}");
+  assertRule("position-try-order:inherit", ".position-try-order\\:inherit{position-try-order:inherit;}");
+  assertRule("position-try-order:wide", "");
+
+  assertRule("position-vis:always", ".position-vis\\:always{position-visibility:always;}");
+  assertRule("position-vis:anchors-visible", ".position-vis\\:anchors-visible{position-visibility:anchors-visible;}");
+  assertRule("position-vis:[anchors-valid_no-overflow]", ".position-vis\\:\\[anchors-valid_no-overflow\\]{position-visibility:anchors-valid no-overflow;}");
+  assertRule("position-vis:$vis", ".position-vis\\:\\$vis{position-visibility:var(--vis);}");
+  assertRule("position-vis:inherit", ".position-vis\\:inherit{position-visibility:inherit;}");
+  assertRule("position-vis:hidden", "");
+
+  assertRule("overlay:auto", ".overlay\\:auto{overlay:auto;}");
+  assertRule("overlay:none", ".overlay\\:none{overlay:none;}");
+  assertRule("overlay:inherit", ".overlay\\:inherit{overlay:inherit;}");
+  assertRule("overlay:foo", "");
 });
 
 describe("v00.02 layouts 规范名(留短/中间名)", () => {
@@ -196,6 +251,30 @@ describe("visibility", () => {
   assertMerge(["visible!", "invisible"], "visible!");
   assertMerge(["visible@hover", "invisible"], "visible@hover invisible");
   assertMerge(["visible@hover", "invisible@hover"], "invisible@hover");
+});
+
+describe("reading flow and reading order", () => {
+  assertRule("reading-flow:normal", ".reading-flow\\:normal{reading-flow:normal;}");
+  assertRule("reading-flow:source-order", ".reading-flow\\:source-order{reading-flow:source-order;}");
+  assertRule("reading-flow:flex-visual", ".reading-flow\\:flex-visual{reading-flow:flex-visual;}");
+  assertRule("reading-flow:flex-flow", ".reading-flow\\:flex-flow{reading-flow:flex-flow;}");
+  assertRule("reading-flow:grid-rows", ".reading-flow\\:grid-rows{reading-flow:grid-rows;}");
+  assertRule("reading-flow:grid-columns", ".reading-flow\\:grid-columns{reading-flow:grid-columns;}");
+  assertRule("reading-flow:grid-order", ".reading-flow\\:grid-order{reading-flow:grid-order;}");
+  assertRule("reading-flow:$flow", ".reading-flow\\:\\$flow{reading-flow:var(--flow);}");
+  assertRule("reading-flow:inherit", ".reading-flow\\:inherit{reading-flow:inherit;}");
+  assertRule("reading-flow:visual", "");
+
+  assertRule("reading-order:0", ".reading-order\\:0{reading-order:0;}");
+  assertRule("reading-order:3", ".reading-order\\:3{reading-order:3;}");
+  assertRule("reading-order:-1", ".reading-order\\:-1{reading-order:-1;}");
+  assertRule("reading-order:$order", ".reading-order\\:\\$order{reading-order:var(--order);}");
+  assertRule("reading-order:inherit", ".reading-order\\:inherit{reading-order:inherit;}");
+  assertRule("reading-order:1.5", "");
+  assertRule("reading-order:first", "");
+
+  assertMerge(["reading-flow:normal", "reading-flow:grid-rows"], "reading-flow:grid-rows");
+  assertMerge(["reading-order:0", "reading-order:-1"], "reading-order:-1");
 });
 
 describe("v00.02 layouts 规范名(留短/中间名)", () => {

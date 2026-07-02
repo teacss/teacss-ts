@@ -103,6 +103,72 @@ function lineClampGuidance(value: string, className: string) {
   return `Limits the block to ${value} visible line${value === "1" ? "" : "s"} and clips the rest.`;
 }
 
+function lineGridGuidance(value: string) {
+  if (value === "match-parent") return "Uses the parent element's baseline grid for descendants.";
+  if (value === "create") return "Creates a new baseline grid from this element's own font and line layout settings.";
+  return cascadeGuidance("line-grid", value);
+}
+
+function lineSnapGuidance(value: string) {
+  if (value === "none") return "Leaves line boxes on normal line stacking, without snapping to the grid.";
+  if (value === "baseline") return "Moves each line box so its dominant baseline aligns with the line grid.";
+  if (value === "contain") return "Centers the line box between grid edges so the whole line is contained by the rhythm.";
+  return cascadeGuidance("line-snap", value);
+}
+
+function boxSnapGuidance(value: string) {
+  if (value === "none") return "Leaves block boxes at their normal position instead of snapping to the grid.";
+  if (value === "block-start") return "Snaps the block-start edge to the nearest line grid position.";
+  if (value === "block-end") return "Snaps the block-end edge to the nearest line grid position.";
+  if (value === "center") return "Centers the block between grid positions.";
+  if (value === "first-baseline") return "Snaps the first line's dominant baseline to the line grid.";
+  if (value === "last-baseline") return "Snaps the last line's dominant baseline to the line grid.";
+  return cascadeGuidance("box-snap", value);
+}
+
+function blockStepSizeGuidance(value: string) {
+  if (value === "none") return "Lets the block keep its natural outer height and restart rhythm afterward.";
+  if (value.startsWith("[")) return "Uses an exact CSS length expression as the block rhythm step.";
+  return `Rounds the block's outer height to a multiple of ${value}.`;
+}
+
+function blockStepInsertGuidance(value: string) {
+  if (value === "margin-box") return "Adds rhythm adjustment outside the border as extra margin.";
+  if (value === "padding-box") return "Adds rhythm adjustment inside the border as extra padding.";
+  if (value === "content-box") return "Adds rhythm adjustment to the content box height.";
+  return cascadeGuidance("block-step-insert", value);
+}
+
+function blockStepAlignGuidance(value: string) {
+  if (value === "auto") return "Chooses alignment from align-self when possible, otherwise centers the adjustment.";
+  if (value === "center") return "Splits extra rhythm space evenly before and after the block.";
+  if (value === "start") return "Places extra rhythm space on the block-end side.";
+  if (value === "end") return "Places extra rhythm space on the block-start side.";
+  return cascadeGuidance("block-step-align", value);
+}
+
+function blockStepRoundGuidance(value: string) {
+  if (value === "up") return "Only grows the block to reach the next rhythm step.";
+  if (value === "down") return "Only shrinks the block to reach a rhythm step.";
+  if (value === "nearest") return "Uses whichever step is closest, growing on a tie.";
+  return cascadeGuidance("block-step-round", value);
+}
+
+function blockStepGuidance(value: string) {
+  if (value === "none") return "Resets block rhythm adjustment for this interruption.";
+  if (value.startsWith("[")) return "Sets size, insertion, alignment, and rounding in one exact shorthand value.";
+  if (["margin-box", "padding-box", "content-box"].includes(value)) return blockStepInsertGuidance(value);
+  if (["auto", "center", "start", "end"].includes(value)) return blockStepAlignGuidance(value);
+  if (["up", "down", "nearest"].includes(value)) return blockStepRoundGuidance(value);
+  return blockStepSizeGuidance(value);
+}
+
+function lineHeightStepGuidance(value: string) {
+  if (value === "0") return "Disables line-height stepping so lines use their normal line-height.";
+  if (value.startsWith("[")) return "Uses an exact CSS length expression as the line box step.";
+  return `Rounds each line box to a ${value} vertical rhythm step.`;
+}
+
 function initialLetterGuidance(value: string) {
   if (value === "normal") return "Uses the normal first-letter size.";
   if (value.startsWith("[")) return "Sets both drop-cap size and sink depth explicitly.";
@@ -115,6 +181,72 @@ function verticalAlignGuidance(value: string) {
   if (value === "super") return "Raises the inline box to superscript position.";
   if (value === "text-top" || value === "text-bottom") return `Aligns to the ${value.replace("-", " ")} edge of the parent text.`;
   return `Aligns the inline box to the line box's ${value} reference.`;
+}
+
+function dominantBaselineGuidance(value: string) {
+  if (value === "auto") return "Lets the browser choose the dominant baseline from the writing mode and script.";
+  return `Uses the ${value} baseline as the dominant baseline for aligned text.`;
+}
+
+function baselineSourceGuidance(value: string) {
+  if (value === "auto") return "Uses the browser's default baseline set for this formatting context.";
+  return `Uses the ${value} baseline set when an inline box exposes more than one baseline.`;
+}
+
+function alignmentBaselineGuidance(value: string) {
+  if (value === "baseline") return "Aligns this box to the dominant baseline of its alignment context.";
+  if (value.startsWith("[")) return "Uses an exact legacy or experimental baseline keyword.";
+  return `Aligns this box using the ${value} baseline.`;
+}
+
+function baselineShiftGuidance(value: string) {
+  if (value === "sub") return "Moves the inline box down to subscript position.";
+  if (value === "super") return "Moves the inline box up to superscript position.";
+  if (value === "top" || value === "center" || value === "bottom") return `Aligns the shifted subtree to the line box ${value}.`;
+  return `Offsets the inline box after baseline alignment by ${value}.`;
+}
+
+function lineFitEdgeGuidance(value: string) {
+  if (value === "leading") return "Measures the inline box with ascent/descent plus positive half-leading.";
+  if (value.startsWith("[")) return "Uses two exact text-edge metrics, one for the over edge and one for the under edge.";
+  return `Measures inline layout bounds with the ${value} text edge metric.`;
+}
+
+function textBoxTrimGuidance(value: string) {
+  if (value === "none") return "Leaves the start and end leading space intact.";
+  if (value === "trim-start") return "Trims leading space at the block-start edge.";
+  if (value === "trim-end") return "Trims leading space at the block-end edge.";
+  return cascadeGuidance("text-box-trim", value) || "Trims leading space at both block edges.";
+}
+
+function textBoxEdgeGuidance(value: string) {
+  if (value === "auto") return "Copies the relevant line-fit-edge metric for text-box trimming.";
+  if (value.startsWith("[")) return "Uses exact over and under metrics for text-box trimming.";
+  return `Uses the ${value} metric for text-box trimming.`;
+}
+
+function inlineSizingGuidance(value: string) {
+  if (value === "normal") return "Sizes inline boxes from the chosen font metrics.";
+  if (value === "stretch") return "Stretches the inline box to the full line box height.";
+  return cascadeGuidance("inline-sizing", value);
+}
+
+function initialLetterAlignGuidance(value: string) {
+  if (value === "alphabetic") return "Aligns a drop cap with Latin-style cap height and alphabetic baselines.";
+  if (value === "ideographic") return "Aligns a drop cap with ideographic ink metrics.";
+  if (value === "hanging") return "Uses hanging-script alignment metrics.";
+  if (value === "leading") return "Aligns against the line leading edges.";
+  if (value === "border-box") return "Uses the initial-letter box border edges as the alignment points.";
+  if (value.startsWith("[")) return "Combines border-box alignment with a script-specific metric.";
+  return cascadeGuidance("initial-letter-align", value);
+}
+
+function initialLetterWrapGuidance(value: string) {
+  if (value === "none") return "Keeps impacted lines aligned to the initial letter's rectangular margin edge.";
+  if (value === "first") return "Lets only the first affected line contour toward the initial letter glyph.";
+  if (value === "all") return "Lets every affected line contour around the initial letter glyph.";
+  if (value === "grid") return "Expands the exclusion area to align with a character grid.";
+  return `Offsets the contour area by ${value}.`;
 }
 
 function directionGuidance(value: string) {
@@ -163,6 +295,25 @@ function TextSample({ label, className, children, style }: { label: string; clas
       <p className={className} style={{ ...frame, ...style }}>
         {children}
       </p>
+    </LabeledSample>
+  );
+}
+
+function GridRhythmSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={label}>
+      <div
+        className={className}
+        style={{
+          ...frame,
+          backgroundImage: "linear-gradient(to bottom, transparent 23px, color-mix(in oklab, currentColor 24%, transparent) 24px)",
+          backgroundSize: "100% 24px",
+          minHeight: 104,
+          ...style,
+        }}
+      >
+        {children}
+      </div>
     </LabeledSample>
   );
 }
@@ -421,6 +572,193 @@ export function LineClampDemo() {
   );
 }
 
+export function LineGridDemo() {
+  const rows = rowsFor("line-grid", lineGridGuidance);
+  return (
+    <GuidedTypographyDemo title="line-grid" intro="Defines where a baseline grid comes from for the block's descendants." note="Line-grid creates the rhythm source; line-snap and box-snap decide which boxes align to that rhythm." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="line-grid:match-parent" className="line-grid:match-parent line-height:4x">
+          <p>match-parent follows the surrounding baseline rhythm.</p>
+          <p>Descendant lines stay on the inherited grid.</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-grid:create" className="line-grid:create line-height:4x">
+          <p>create starts a new rhythm from this block.</p>
+          <p>Use it when a section needs its own grid.</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineSnapDemo() {
+  const rows = rowsFor("line-snap", lineSnapGuidance);
+  return (
+    <GuidedTypographyDemo title="line-snap" intro="Controls whether line boxes snap to a line grid." note="Line-snap is inherited, so setting it on a text container can align all directly contained line boxes." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="line-snap:none" className="line-grid:create line-snap:none line-height:3x">
+          <p>normal line stacking</p>
+          <p>does not seek grid lines</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-snap:baseline" className="line-grid:create line-snap:baseline line-height:3x">
+          <p>dominant baselines</p>
+          <p>snap to the grid</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-snap:contain" className="line-grid:create line-snap:contain line-height:3x">
+          <p>whole line boxes</p>
+          <p>fit between grid edges</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BoxSnapDemo() {
+  const rows = rowsFor("box-snap", boxSnapGuidance);
+  return (
+    <GuidedTypographyDemo title="box-snap" intro="Controls how block boxes align to a baseline grid." note="Use box-snap for replaced blocks, side notes, tables, or callouts that should keep vertical rhythm with surrounding text." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="box-snap:none" className="line-grid:create line-height:3x">
+          <section className="box-snap:none" style={{ border: "1px solid currentColor", padding: 6 }}>
+            no block snapping
+          </section>
+        </GridRhythmSample>
+        <GridRhythmSample label="box-snap:block-start" className="line-grid:create line-height:3x">
+          <section className="box-snap:block-start" style={{ border: "1px solid currentColor", padding: 6 }}>
+            start edge snaps
+          </section>
+        </GridRhythmSample>
+        <GridRhythmSample label="box-snap:center" className="line-grid:create line-height:3x">
+          <section className="box-snap:center" style={{ border: "1px solid currentColor", padding: 6 }}>
+            block is centered on rhythm
+          </section>
+        </GridRhythmSample>
+        <GridRhythmSample label="box-snap:first-baseline" className="line-grid:create line-height:3x">
+          <section className="box-snap:first-baseline" style={{ border: "1px solid currentColor", padding: 6 }}>
+            first baseline aligns
+          </section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepSizeDemo() {
+  const rows = rowsFor("block-step-size", blockStepSizeGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-size" intro="Sets the step unit used to round a block's outer height." note="Use it on block-level interruptions that should land back on a vertical rhythm after their content." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-size:none" className="block-step-size:none line-height:4x">
+          <p>natural block height</p>
+          <p>does not force a rhythm step</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-size:6" className="block-step-size:6 line-height:4x">
+          <p>outer height rounds</p>
+          <p>to a TeaCSS length step</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-size:24px" className="block-step-size:24px line-height:4x">
+          <p>explicit CSS length</p>
+          <p>sets the rhythm unit</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepInsertDemo() {
+  const rows = rowsFor("block-step-insert", blockStepInsertGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-insert" intro="Chooses where block-step adjustment space is inserted." note="The same rhythm step can feel different depending on whether the extra space behaves like margin, padding, or content height." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-insert:margin-box" className="block-step-size:6 block-step-insert:margin-box">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space outside the border</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-insert:padding-box" className="block-step-size:6 block-step-insert:padding-box">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space inside the border</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-insert:content-box" className="block-step-size:6 block-step-insert:content-box">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>content box absorbs the step</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepAlignDemo() {
+  const rows = rowsFor("block-step-align", blockStepAlignGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-align" intro="Chooses which side receives extra block rhythm space." note="Start and end are logical sides, so they follow the writing mode rather than fixed physical top or bottom." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-align:start" className="block-step-size:6 block-step-align:start">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands after the block</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-align:center" className="block-step-size:6 block-step-align:center">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>space splits around the block</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-align:end" className="block-step-size:6 block-step-align:end">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands before the block</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepRoundDemo() {
+  const rows = rowsFor("block-step-round", blockStepRoundGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step-round" intro="Chooses how a block rounds to the nearest rhythm step." note="Most layouts use up to avoid clipping; down and nearest are explicit when the design can tolerate shrinking." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step-round:up" className="block-step-size:6 block-step-round:up">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>grow to the next step</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-round:down" className="block-step-size:6 block-step-round:down">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>shrink to a step</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step-round:nearest" className="block-step-size:6 block-step-round:nearest">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>choose the closest step</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BlockStepDemo() {
+  const rows = rowsFor("block-step", blockStepGuidance);
+  return (
+    <GuidedTypographyDemo title="block-step" intro="Sets block rhythm size, insertion, alignment, and rounding as a shorthand." note="Use bracket values when more than one longhand belongs in the same block-step declaration." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="block-step:none" className="block-step:none">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>natural interruption</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step:6" className="block-step:6">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>step-sized interruption</section>
+        </GridRhythmSample>
+        <GridRhythmSample label="block-step:[24px_padding-box_start_nearest]" className="block-step:[24px_padding-box_start_nearest]">
+          <section style={{ border: "1px solid currentColor", padding: 6 }}>combined shorthand</section>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineHeightStepDemo() {
+  const rows = rowsFor("line-height-step", lineHeightStepGuidance);
+  return (
+    <GuidedTypographyDemo title="line-height-step" intro="Rounds line boxes up to a fixed vertical rhythm step." note="This is the line-box side of CSS Rhythm; block-step handles block interruptions around the text." rows={rows}>
+      <div style={demoSampleGrid}>
+        <GridRhythmSample label="line-height-step:0" className="line-height-step:0 line-height:3x" style={{ width: 240 }}>
+          <p>{textBlock}</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-height-step:6" className="line-height-step:6 line-height:3x" style={{ width: 240 }}>
+          <p>{textBlock}</p>
+        </GridRhythmSample>
+        <GridRhythmSample label="line-height-step:24px" className="line-height-step:24px line-height:3x" style={{ width: 240 }}>
+          <p>{textBlock}</p>
+        </GridRhythmSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
 export function InitialLetterDemo() {
   const rows = rowsFor("initial-letter", initialLetterGuidance);
   return (
@@ -525,6 +863,256 @@ export function VerticalAlignDemo() {
               bottom
             </span>{" "}
             base
+          </p>
+        </LabeledSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+function SvgBaselineSample({ label, className, children }: { label: string; className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={label}>
+      <svg viewBox="0 0 260 86" role="img" aria-label={label} style={{ ...frame, width: 260, height: 86, display: "block" }}>
+        <line x1="14" x2="246" y1="48" y2="48" stroke="currentColor" strokeOpacity={0.35} strokeDasharray="4 4" />
+        <text x="22" y="48" style={{ fontSize: 12, fill: "currentColor", opacity: 0.7 }}>
+          baseline
+        </text>
+        <text className={className} x="118" y="48" style={{ fontSize: 28, fill: "currentColor", fontWeight: 700 }}>
+          {children}
+        </text>
+      </svg>
+    </LabeledSample>
+  );
+}
+
+export function DominantBaselineDemo() {
+  const rows = rowsFor("dominant-baseline", dominantBaselineGuidance);
+  return (
+    <GuidedTypographyDemo title="dominant-baseline" intro="Chooses the baseline table used to align inline and SVG text." note="Dominant baseline is easiest to inspect in SVG text and mixed-script typography." rows={rows}>
+      <div style={demoSampleGrid}>
+        <SvgBaselineSample label="dominant-baseline:auto" className="dominant-baseline:auto">
+          Auto
+        </SvgBaselineSample>
+        <SvgBaselineSample label="dominant-baseline:central" className="dominant-baseline:central">
+          Central
+        </SvgBaselineSample>
+        <SvgBaselineSample label="dominant-baseline:hanging" className="dominant-baseline:hanging">
+          Hanging
+        </SvgBaselineSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BaselineSourceDemo() {
+  const rows = rowsFor("baseline-source", baselineSourceGuidance);
+  return (
+    <GuidedTypographyDemo title="baseline-source" intro="Chooses whether baseline alignment reads from the first or last baseline set." note="Baseline source matters most for multi-line inline boxes and layout engines that expose several baselines." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="baseline-source:auto" className="baseline-source:auto">
+          Auto baseline source follows the formatting context.
+        </TextSample>
+        <TextSample label="baseline-source:first" className="baseline-source:first">
+          First baseline source aligns from the first baseline set.
+        </TextSample>
+        <TextSample label="baseline-source:last" className="baseline-source:last">
+          Last baseline source aligns from the last baseline set.
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function AlignmentBaselineDemo() {
+  const rows = rowsFor("alignment-baseline", alignmentBaselineGuidance);
+  return (
+    <GuidedTypographyDemo title="alignment-baseline" intro="Chooses which baseline of this inline box aligns to its context." note="Use alignment-baseline when vertical-align's shorthand value needs to be split into explicit longhands." rows={rows}>
+      <div style={demoSampleGrid}>
+        <SvgBaselineSample label="alignment-baseline:baseline" className="alignment-baseline:baseline">
+          Base
+        </SvgBaselineSample>
+        <SvgBaselineSample label="alignment-baseline:middle" className="alignment-baseline:middle">
+          Middle
+        </SvgBaselineSample>
+        <SvgBaselineSample label="alignment-baseline:mathematical" className="alignment-baseline:mathematical">
+          Math
+        </SvgBaselineSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function BaselineShiftDemo() {
+  const rows = rowsFor("baseline-shift", baselineShiftGuidance);
+  return (
+    <GuidedTypographyDemo title="baseline-shift" intro="Offsets inline content after its baseline has been aligned." note="Baseline-shift covers subscript, superscript, line-relative positions, and exact length or percentage offsets." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="baseline-shift:sub">
+          <p style={{ ...frame, fontSize: 22 }}>
+            H
+            <span className="baseline-shift:sub" style={{ ...chip, fontSize: 12 }}>
+              2
+            </span>
+            O
+          </p>
+        </LabeledSample>
+        <LabeledSample label="baseline-shift:super">
+          <p style={{ ...frame, fontSize: 22 }}>
+            x
+            <span className="baseline-shift:super" style={{ ...chip, fontSize: 12 }}>
+              2
+            </span>
+          </p>
+        </LabeledSample>
+        <LabeledSample label="baseline-shift:10px">
+          <p style={{ ...frame, fontSize: 22 }}>
+            base{" "}
+            <span className="baseline-shift:10px" style={{ ...chip, fontSize: 12 }}>
+              10px
+            </span>{" "}
+            base
+          </p>
+        </LabeledSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function LineFitEdgeDemo() {
+  const rows = rowsFor("line-fit-edge", lineFitEdgeGuidance);
+  return (
+    <GuidedTypographyDemo title="line-fit-edge" intro="Chooses which font metrics contribute to inline box height." note="Text-edge values make line-box sizing explicit instead of relying only on font ascent and descent." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="line-fit-edge:leading" className="line-fit-edge:leading" style={{ border: "1px solid currentColor" }}>
+          leading keeps normal line gap metrics
+        </TextSample>
+        <TextSample label="line-fit-edge:text" className="line-fit-edge:text" style={{ border: "1px solid currentColor" }}>
+          text measures against text over and under edges
+        </TextSample>
+        <TextSample label="line-fit-edge:[cap_alphabetic]" className="line-fit-edge:[cap_alphabetic]" style={{ border: "1px solid currentColor" }}>
+          cap to alphabetic uses exact over and under metrics
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function TextBoxTrimDemo() {
+  const rows = rowsFor("text-box-trim", textBoxTrimGuidance);
+  return (
+    <GuidedTypographyDemo title="text-box-trim" intro="Trims leading space from the start or end of a text box." note="Pair text-box-trim with text-box-edge when box edges need to hug the visible text metrics." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="text-box-trim:none" className="text-box-trim:none" style={{ border: "1px solid currentColor" }}>
+          Leading remains part of the box.
+        </TextSample>
+        <TextSample label="text-box-trim:trim-start" className="text-box-trim:trim-start" style={{ border: "1px solid currentColor" }}>
+          Start leading may be trimmed.
+        </TextSample>
+        <TextSample label="text-box-trim:trim-both" className="text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          Both block edges may trim leading.
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function TextBoxEdgeDemo() {
+  const rows = rowsFor("text-box-edge", textBoxEdgeGuidance);
+  return (
+    <GuidedTypographyDemo title="text-box-edge" intro="Chooses the font metric used when text-box trimming runs." note="The current W3C grammar uses bracket values for two-part text-edge pairs such as cap alphabetic." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="text-box-edge:auto" className="text-box-edge:auto text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          auto follows line-fit-edge.
+        </TextSample>
+        <TextSample label="text-box-edge:text" className="text-box-edge:text text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          text uses text over and under metrics.
+        </TextSample>
+        <TextSample label="text-box-edge:[cap_alphabetic]" className="text-box-edge:[cap_alphabetic] text-box-trim:trim-both" style={{ border: "1px solid currentColor" }}>
+          cap alphabetic sets exact over and under metrics.
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function InlineSizingDemo() {
+  const rows = rowsFor("inline-sizing", inlineSizingGuidance);
+  return (
+    <GuidedTypographyDemo title="inline-sizing" intro="Chooses how an inline box contributes to line height." note="Inline sizing is a draft control for whether the inline box keeps normal metrics or stretches to the line box." rows={rows}>
+      <div style={demoSampleGrid}>
+        <TextSample label="inline-sizing:normal" className="inline-sizing:normal" style={{ border: "1px solid currentColor" }}>
+          normal inline sizing follows text metrics
+        </TextSample>
+        <TextSample label="inline-sizing:stretch" className="inline-sizing:stretch" style={{ border: "1px solid currentColor" }}>
+          stretch inline sizing fills the line box
+        </TextSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function InitialLetterAlignDemo() {
+  const rows = rowsFor("initial-letter-align", initialLetterAlignGuidance);
+  return (
+    <GuidedTypographyDemo title="initial-letter-align" intro="Chooses the metrics used to align a CSS initial letter." note="Different scripts need different over and under alignment points, so this longhand keeps that decision explicit." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="initial-letter-align:alphabetic">
+          <p style={{ ...frame, width: 280 }}>
+            <span className="initial-letter:2 initial-letter-align:alphabetic" style={{ fontWeight: 700, paddingRight: 6 }}>
+              A
+            </span>
+            lphabetic alignment fits Latin drop caps.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-align:ideographic">
+          <p style={{ ...frame, width: 280 }}>
+            <span className="initial-letter:2 initial-letter-align:ideographic" style={{ fontWeight: 700, paddingRight: 6 }}>
+              字
+            </span>
+            ideographic alignment fits CJK initial letters.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-align:border-box">
+          <p style={{ ...frame, width: 280 }}>
+            <span className="initial-letter:2 initial-letter-align:border-box" style={{ border: "1px solid currentColor", fontWeight: 700, paddingRight: 6 }}>
+              B
+            </span>
+            order-box alignment uses box edges.
+          </p>
+        </LabeledSample>
+      </div>
+    </GuidedTypographyDemo>
+  );
+}
+
+export function InitialLetterWrapDemo() {
+  const rows = rowsFor("initial-letter-wrap", initialLetterWrapGuidance);
+  return (
+    <GuidedTypographyDemo title="initial-letter-wrap" intro="Controls how lines wrap beside an initial-letter box." note="This W3C feature is marked at-risk, but the longhand is useful for teaching the drop-cap exclusion model." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="initial-letter-wrap:none">
+          <p style={{ ...frame, width: 290 }}>
+            <span className="initial-letter:3 initial-letter-wrap:none" style={{ fontWeight: 700, paddingRight: 8 }}>
+              A
+            </span>
+            rectangular exclusion keeps the following lines aligned to the margin edge.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-wrap:all">
+          <p style={{ ...frame, width: 290 }}>
+            <span className="initial-letter:3 initial-letter-wrap:all" style={{ fontWeight: 700, paddingRight: 8 }}>
+              A
+            </span>
+            contour wrapping lets every impacted line approach the glyph outline.
+          </p>
+        </LabeledSample>
+        <LabeledSample label="initial-letter-wrap:-40%">
+          <p style={{ ...frame, width: 290 }}>
+            <span className="initial-letter:3 initial-letter-wrap:-40%" style={{ fontWeight: 700, paddingRight: 8 }}>
+              V
+            </span>
+            a percentage offset can tune the contour fallback around a particular glyph.
           </p>
         </LabeledSample>
       </div>

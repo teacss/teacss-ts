@@ -168,12 +168,30 @@ describe("border-radius (rounded)", () => {
   assertRule("rounded:none", ".rounded\\:none{border-radius:0px;}");
   assertRule("rounded-t:2x", ".rounded-t\\:2x{border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);}");
   assertRule("rounded-r:2x", ".rounded-r\\:2x{border-top-right-radius:var(--radius-2x);border-bottom-right-radius:var(--radius-2x);}");
+  assertRule("rounded-b:2x", ".rounded-b\\:2x{border-bottom-left-radius:var(--radius-2x);border-bottom-right-radius:var(--radius-2x);}");
+  assertRule("rounded-l:2x", ".rounded-l\\:2x{border-top-left-radius:var(--radius-2x);border-bottom-left-radius:var(--radius-2x);}");
   assertRule("rounded-tl:1x", ".rounded-tl\\:1x{border-top-left-radius:var(--radius-1x);}");
   assertRule("rounded-br:1x", ".rounded-br\\:1x{border-bottom-right-radius:var(--radius-1x);}");
+  assertRule("rounded-bs:2x", ".rounded-bs\\:2x{border-start-start-radius:var(--radius-2x);border-start-end-radius:var(--radius-2x);}");
+  assertRule("rounded-be:2x", ".rounded-be\\:2x{border-end-start-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
+  assertRule("rounded-is:2x", ".rounded-is\\:2x{border-end-start-radius:var(--radius-2x);border-start-start-radius:var(--radius-2x);}");
+  assertRule("rounded-ie:2x", ".rounded-ie\\:2x{border-start-end-radius:var(--radius-2x);border-end-end-radius:var(--radius-2x);}");
   assertRule("rounded:[10px]", ".rounded\\:\\[10px\\]{border-radius:10px;}");
   assertRule("rounded:$x", ".rounded\\:\\$x{border-radius:var(--x);}");
   assertRule("rounded:1/2", ".rounded\\:1\\/2{border-radius:50%;}");
   assertRule("rounded:inherit", ".rounded\\:inherit{border-radius:inherit;}");
+  assertRule("border-top-radius:2x", ".border-top-radius\\:2x{border-top-radius:var(--radius-2x);}");
+  assertRule("border-right-radius:2x", ".border-right-radius\\:2x{border-right-radius:var(--radius-2x);}");
+  assertRule("border-bottom-radius:2x", ".border-bottom-radius\\:2x{border-bottom-radius:var(--radius-2x);}");
+  assertRule("border-left-radius:2x", ".border-left-radius\\:2x{border-left-radius:var(--radius-2x);}");
+  assertRule("border-block-start-radius:2x", ".border-block-start-radius\\:2x{border-block-start-radius:var(--radius-2x);}");
+  assertRule("border-block-end-radius:2x", ".border-block-end-radius\\:2x{border-block-end-radius:var(--radius-2x);}");
+  assertRule("border-inline-start-radius:2x", ".border-inline-start-radius\\:2x{border-inline-start-radius:var(--radius-2x);}");
+  assertRule("border-inline-end-radius:2x", ".border-inline-end-radius\\:2x{border-inline-end-radius:var(--radius-2x);}");
+  assertRule("border-top-radius:[10px_20px]", ".border-top-radius\\:\\[10px_20px\\]{border-top-radius:10px 20px;}");
+  assertRule("border-block-start-radius:[10px_20px/30px_40px]", ".border-block-start-radius\\:\\[10px_20px\\/30px_40px\\]{border-block-start-radius:10px 20px/30px 40px;}");
+  assertRule("border-inline-start-radius:$edge-radius", ".border-inline-start-radius\\:\\$edge-radius{border-inline-start-radius:var(--edge-radius);}");
+  assertRule("border-bottom-radius:inherit", ".border-bottom-radius\\:inherit{border-bottom-radius:inherit;}");
 
   for (const narrow of ["rounded-x:4x", "rounded-y:4x"]) {
     assertMerge(["rounded:2x", narrow], narrow);
@@ -202,6 +220,53 @@ describe("border-radius (rounded)", () => {
   assertMerge(["rounded-t:4x", "rounded:2x!"], "rounded:2x!");
   assertMerge(["rounded:2x@hover", "rounded-t:4x"], "rounded:2x@hover rounded-t:4x");
   assertMerge(["rounded-t:4x@hover", "rounded:2x@hover"], "rounded:2x@hover");
+  assertMerge(["border-top-radius:2x", "rounded-tl:4x"], "border-top-radius:2x rounded-tl:4x");
+  assertMerge(["rounded-tl:4x", "border-top-radius:2x"], "border-top-radius:2x");
+  assertMerge(["border-block-start-radius:2x", "rounded-bs-is:4x"], "border-block-start-radius:2x rounded-bs-is:4x");
+  assertMerge(["rounded-bs-is:4x", "border-block-start-radius:2x"], "border-block-start-radius:2x");
+});
+
+describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
+  assertRule("corner-shape:bevel", ".corner-shape\\:bevel{corner-shape:bevel;}");
+  assertRule("corner-shape:[round_scoop_bevel_notch]", ".corner-shape\\:\\[round_scoop_bevel_notch\\]{corner-shape:round scoop bevel notch;}");
+  assertRule("corner-top-shape:scoop", ".corner-top-shape\\:scoop{corner-top-shape:scoop;}");
+  assertRule("corner-right-shape:[round_bevel]", ".corner-right-shape\\:\\[round_bevel\\]{corner-right-shape:round bevel;}");
+  assertRule("corner-block-start-shape:notch", ".corner-block-start-shape\\:notch{corner-block-start-shape:notch;}");
+  assertRule("corner-inline-end-shape:[squircle_square]", ".corner-inline-end-shape\\:\\[squircle_square\\]{corner-inline-end-shape:squircle square;}");
+  assertRule("corner-top-left-shape:superellipse(2)", ".corner-top-left-shape\\:superellipse\\(2\\){corner-top-left-shape:superellipse(2);}");
+  assertRule("corner-bottom-right-shape:[superellipse(-1)]", ".corner-bottom-right-shape\\:\\[superellipse\\(-1\\)\\]{corner-bottom-right-shape:superellipse(-1);}");
+  assertRule("corner-start-start-shape:$cornerShape", ".corner-start-start-shape\\:\\$cornerShape{corner-start-start-shape:var(--cornerShape);}");
+  assertRule("corner-end-end-shape:inherit", ".corner-end-end-shape\\:inherit{corner-end-end-shape:inherit;}");
+  assertRule("corner-top-left-shape:none", "");
+
+  assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
+  assertRule("corner:bevel", ".corner\\:bevel{corner:bevel;}");
+  assertRule("corner:[10px_bevel]", ".corner\\:\\[10px_bevel\\]{corner:10px bevel;}");
+  assertRule("corner:inherit", ".corner\\:inherit{corner:inherit;}");
+  assertRule("corner-top:[10px_20px_scoop_notch]", ".corner-top\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");
+  assertRule("corner-inline-start:2x", ".corner-inline-start\\:2x{corner-inline-start:var(--radius-2x);}");
+  assertRule("corner-start-end:[12px_superellipse(2)]", ".corner-start-end\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
+  assertRule("corner-bottom-left:$corner", ".corner-bottom-left\\:\\$corner{corner-bottom-left:var(--corner);}");
+  assertRule("corner-top-left:none", ".corner-top-left\\:none{corner-top-left:0px;}");
+
+  assertRule("border-shape:none", ".border-shape\\:none{border-shape:none;}");
+  assertRule("border-shape:[circle(50%)]", ".border-shape\\:\\[circle\\(50\\%\\)\\]{border-shape:circle(50%);}");
+  assertRule("border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]", ".border-shape\\:\\[circle\\(50\\%\\)_padding-box\\,_inset\\(10\\%\\)_content-box\\]{border-shape:circle(50%) padding-box, inset(10%) content-box;}");
+  assertRule("border-shape:$shape", ".border-shape\\:\\$shape{border-shape:var(--shape);}");
+  assertRule("border-shape:inherit", ".border-shape\\:inherit{border-shape:inherit;}");
+  assertRule("border-shape:circle(50%)", "");
+
+  assertMerge(["corner-top-shape:bevel", "corner-top-left-shape:scoop"], "corner-top-shape:bevel corner-top-left-shape:scoop");
+  assertMerge(["corner-top-left-shape:scoop", "corner-top-shape:bevel"], "corner-top-shape:bevel");
+  assertMerge(["corner-top:2x", "corner-top-left-shape:scoop"], "corner-top:2x corner-top-left-shape:scoop");
+  assertMerge(["corner-top-left-shape:scoop", "corner-top:2x"], "corner-top:2x");
+  assertMerge(["corner-top-left:2x", "corner-top-left-shape:bevel"], "corner-top-left:2x corner-top-left-shape:bevel");
+  assertMerge(["corner-top-left-shape:bevel", "corner-top-left:2x"], "corner-top-left:2x");
+  assertMerge(["corner-top-left:bevel", "rounded-tl:2x"], "corner-top-left:bevel rounded-tl:2x");
+  assertMerge(["rounded-tl:2x", "corner-top-left:bevel"], "corner-top-left:bevel");
+  assertMerge(["corner-top-left:2x", "corner-shape:bevel"], "corner-top-left:2x corner-shape:bevel");
+  assertMerge(["corner-shape:bevel", "corner-top-left:2x"], "corner-shape:bevel corner-top-left:2x");
+  assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
 });
 
 describe("outline (--T-outline-style mechanism, no value overload — v00.01)", () => {

@@ -51,6 +51,13 @@ function scrollSpacingGuidance(kind: "margin" | "padding", className: string, va
 }
 
 function timelineGuidance(property: string, value: string) {
+  if (property === "timeline-scope") {
+    if (value === "none") return "Does not extend any named timeline lookup from this element.";
+    if (value === "--reveal") return "Makes a descendant --reveal timeline name available across this subtree.";
+    if (value === "--page") return "Makes a descendant --page timeline name available across this subtree.";
+    if (value.startsWith("[")) return "Declares multiple timeline names as scoped lookup names.";
+    return `Uses ${value} as the timeline scope name.`;
+  }
   if (value === "none") return `Removes the named ${property.replace("-", " ")}.`;
   if (value === "--reveal") return "Uses --reveal as a readable example timeline name for scroll-driven reveal effects.";
   if (value === "--page") return "Uses --page as a readable example timeline name for page-level scroll progress.";
@@ -105,7 +112,15 @@ function scrollingGuidance(property: string, value: string, className: string) {
     if (value === "x") return "Track progress along the physical horizontal axis.";
     if (value === "y") return "Track progress along the physical vertical axis.";
   }
-  if (property === "scroll-timeline-name" || property === "scroll-timeline" || property === "view-timeline-name" || property === "view-timeline" || property === "view-timeline-inset") return timelineGuidance(property, value);
+  if (property === "scroll-timeline-name" || property === "timeline-scope" || property === "scroll-timeline" || property === "view-timeline-name" || property === "view-timeline" || property === "view-timeline-inset") return timelineGuidance(property, value);
+  if (property === "scroll-start-target") {
+    if (value === "none") return "Leaves this element out of first-layout scroll target selection.";
+    if (value === "auto") return "Marks this element as the scroll start target in the FPWD spelling.";
+  }
+  if (property === "scroll-initial-target") {
+    if (value === "none") return "Leaves this element out of initial scroll target selection.";
+    if (value === "nearest") return "Marks this element as a candidate for its nearest scroll container's initial scroll position.";
+  }
 
   return `Uses ${className} to set ${property} to ${value}.`;
 }
@@ -328,6 +343,38 @@ export function ScrollSnapStopDemo() {
   );
 }
 
+export function ScrollStartTargetDemo() {
+  return (
+    <DemoCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout.">
+      <GuidedScrollingSection property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
+        <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
+          {["intro", "setup", "start", "details"].map((item) => (
+            <div key={item} className={item === "start" ? "snap-align:start scroll-start-target:auto" : "snap-align:start scroll-start-target:none"} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </GuidedScrollingSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollInitialTargetDemo() {
+  return (
+    <DemoCanvas title="scroll-initial-target" intro="Marks the child that the nearest scroll container should initially scroll to.">
+      <GuidedScrollingSection property="scroll-initial-target" label="scroll-initial-target:" note="The current Editor's Draft name uses nearest to mark the initial target for its nearest scroll container.">
+        <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
+          {["one", "two", "origin", "four"].map((item) => (
+            <div key={item} className={item === "origin" ? "snap-align:start scroll-initial-target:nearest" : "snap-align:start scroll-initial-target:none"} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </GuidedScrollingSection>
+    </DemoCanvas>
+  );
+}
+
 export function ScrollTimelineAxisDemo() {
   return (
     <DemoCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks.">
@@ -358,6 +405,23 @@ export function ScrollTimelineNameDemo() {
       <GuidedScrollingSection property="scroll-timeline-name" label="scroll-timeline-name:" note="Timeline names are custom identifiers that animations can reference. The demo values use readable names instead of anonymous timelines.">
         <div className="scroll-timeline-name:--reveal" style={{ ...box, height: 60, overflowY: "auto" }}>
           <div style={{ height: 200 }}>names a --reveal scroll-timeline</div>
+        </div>
+      </GuidedScrollingSection>
+    </DemoCanvas>
+  );
+}
+
+export function TimelineScopeDemo() {
+  return (
+    <DemoCanvas title="timeline-scope" intro="Extends where a named scroll or view timeline can be referenced.">
+      <GuidedScrollingSection property="timeline-scope" label="timeline-scope:" note="Use timeline-scope on a shared ancestor when an animation needs to reference a timeline defined by a sibling, cousin, or descendant. Timeline names are dashed identifiers such as --reveal.">
+        <div className="timeline-scope:--reveal" style={{ ...box, display: "grid", gap: 8 }}>
+          <div className="animation-timeline:--reveal" style={{ padding: 8, background: "color-mix(in oklab, currentColor 8%, transparent)" }}>
+            animation can look up --reveal inside this scope
+          </div>
+          <div className="scroll-timeline-name:--reveal" style={{ height: 56, overflowY: "auto", padding: 8, background: "color-mix(in oklab, currentColor 6%, transparent)" }}>
+            <div style={{ height: 140 }}>descendant declares the scroll timeline</div>
+          </div>
         </div>
       </GuidedScrollingSection>
     </DemoCanvas>

@@ -11,6 +11,8 @@ test("propRender keeps large vocab pages as token coverage", () => {
   expect(html).toContain("Full token set. Hover a token for usage and emitted CSS.");
   expect(html).toContain("border-color:gray-100");
   expect(html).toContain(`data-token="border-color:gray-100"`);
+  expect(html).toContain("Read TeaCSS tokens left to right");
+  expect(html).toContain("border-color: var(--color-gray-100)");
   expect(html).toContain("Applies a design-system color token as the border color.");
   expect(html).toContain("rg-token");
   expect(html).not.toContain("vt-root");
@@ -29,6 +31,8 @@ test("propRender injects compact class references before DemoCanvas examples wit
   expect(html).toContain("space-x:1x");
   expect(html).toContain(`data-token="space-x:1x"`);
   expect(html).toContain("Hover a token for usage and emitted CSS.");
+  expect(html).toContain("space-x:1x</code> emits <code>margin-inline-start:");
+  expect(html).not.toContain("space-x:1x</code> emits <code>--T-space-x-reverse:");
   expect(html).toContain("Sets margin-inline-start and margin-inline-end together.");
   expect(html).toContain("rg-token");
   expect(html).not.toContain("Sets <code>space</code>");

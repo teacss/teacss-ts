@@ -187,6 +187,39 @@ function backdropStyle(value: string): CSSProperties {
   return { backdropFilter: value, WebkitBackdropFilter: value } as CSSProperties;
 }
 
+function safeSvgId(prefix: string, value: string) {
+  return `${prefix}-${value.replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
+}
+
+function svgFilterBox(children: ReactNode): ReactNode {
+  return (
+    <svg viewBox="0 0 132 72" width="132" height="72" role="img" aria-label="SVG filter primitive preview" style={{ display: "block", background: "#0f172a" }}>
+      {children}
+    </svg>
+  );
+}
+
+function filterColorGuidance(property: "flood-color" | "lighting-color", value: string) {
+  const target = property === "flood-color" ? "the rectangle produced by a flood filter primitive" : "the light used by a lighting filter primitive";
+  if (value === "transparent") return `Makes ${target} transparent.`;
+  if (value === "current") return `Uses currentColor for ${target}, so it can follow inherited text color.`;
+  if (value === "black" || value === "white") return `Uses literal ${value} for ${target}.`;
+  return `Uses the ${value} palette color for ${target}.`;
+}
+
+function floodOpacityGuidance(value: string) {
+  if (value === "0") return "Makes the flood filter primitive fully transparent.";
+  if (value === "100") return "Uses the flood filter primitive at full opacity.";
+  return `Sets the flood filter primitive to ${value}% opacity.`;
+}
+
+function colorInterpolationFiltersGuidance(value: string) {
+  if (value === "auto") return "Lets the browser choose the color space for filter primitive operations.";
+  if (value === "sRGB") return "Runs filter primitive color operations in sRGB, matching common screen color math.";
+  if (value === "linearRGB") return "Runs filter primitive color operations in linear RGB, the W3C initial value for SVG filter effects.";
+  return cascadeGuidance("color-interpolation-filters", value);
+}
+
 function FilterGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly FilterDemoRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
@@ -194,6 +227,84 @@ function FilterGuidedDemo({ title, intro, label, note, rows, children }: { title
         {children}
       </RuleGuidanceSection>
     </DemoCanvas>
+  );
+}
+
+function FloodPreview({ className, label }: { className: string; label: string }) {
+  const id = safeSvgId("flood", className);
+  return (
+    <LabeledSample label={className}>
+      {svgFilterBox(
+        <>
+          <defs>
+            <filter id={id} x="0" y="0" width="1" height="1">
+              <feFlood className={className} result="flood" />
+              <feComposite in="flood" in2="SourceGraphic" operator="in" />
+            </filter>
+          </defs>
+          <rect x="12" y="12" width="108" height="48" rx="8" fill="#e2e8f0" />
+          <circle cx="44" cy="36" r="20" fill="#fff" filter={`url(#${id})`} />
+          <rect x="64" y="20" width="42" height="32" rx="6" fill="#fff" filter={`url(#${id})`} />
+          <text x="66" y="40" fill="#e2e8f0" fontFamily={mono} fontSize="10">
+            {label}
+          </text>
+        </>,
+      )}
+    </LabeledSample>
+  );
+}
+
+function LightingPreview({ className, label }: { className: string; label: string }) {
+  const id = safeSvgId("lighting", className);
+  return (
+    <LabeledSample label={className}>
+      {svgFilterBox(
+        <>
+          <defs>
+            <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="1" result="blur" />
+              <feDiffuseLighting className={className} in="blur" surfaceScale="5" diffuseConstant="1.1" result="light">
+                <feDistantLight azimuth="235" elevation="45" />
+              </feDiffuseLighting>
+              <feComposite in="light" in2="SourceAlpha" operator="in" result="lit" />
+              <feMerge>
+                <feMergeNode in="lit" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <rect x="20" y="12" width="92" height="48" rx="12" fill="#334155" filter={`url(#${id})`} />
+          <text x="38" y="40" fill="#e2e8f0" fontFamily={mono} fontSize="10">
+            {label}
+          </text>
+        </>,
+      )}
+    </LabeledSample>
+  );
+}
+
+function ColorInterpolationPreview({ className, value }: { className: string; value: string }) {
+  const id = safeSvgId("interpolation", className);
+  return (
+    <LabeledSample label={className}>
+      {svgFilterBox(
+        <>
+          <defs>
+            <linearGradient id={`${id}-gradient`} x1="0" x2="1">
+              <stop offset="0" stopColor="#38bdf8" />
+              <stop offset="1" stopColor="#f97316" />
+            </linearGradient>
+            <filter id={id}>
+              <feColorMatrix className={className} type="saturate" values="1.8" />
+            </filter>
+          </defs>
+          <rect x="12" y="12" width="108" height="48" rx="8" fill={`url(#${id}-gradient)`} filter={`url(#${id})`} />
+          <text x="28" y="40" fill="#fff" fontFamily={mono} fontSize="10">
+            {labelValue(value)}
+          </text>
+        </>,
+      )}
+    </LabeledSample>
   );
 }
 
@@ -205,6 +316,60 @@ function ForegroundSamples({ property, rows, baseStyle = tonal }: { property: st
           <div style={{ ...baseStyle, ...filterStyle(foregroundFilterValue(property, row.value)) }}>{labelValue(row.value)}</div>
         </LabeledSample>
       ))}
+    </div>
+  );
+}
+
+const colorInterpolationFilterSamples = [
+  { className: "color-interpolation-filters:auto", value: "auto" },
+  { className: "color-interpolation-filters:sRGB", value: "sRGB" },
+  { className: "color-interpolation-filters:linearRGB", value: "linearRGB" },
+] as const;
+
+function ColorInterpolationFiltersSamples() {
+  return (
+    <div style={demoSampleGrid}>
+      {colorInterpolationFilterSamples.map((sample) => (
+        <ColorInterpolationPreview key={sample.className} className={sample.className} value={sample.value} />
+      ))}
+    </div>
+  );
+}
+
+function FloodColorSamples() {
+  return (
+    <div style={demoSampleGrid}>
+      <FloodPreview className="flood-color:sky-500" label="sky" />
+      <FloodPreview className="flood-color:amber-400" label="amber" />
+      <FloodPreview className="flood-color:transparent" label="clear" />
+    </div>
+  );
+}
+
+const floodOpacitySamples = [
+  { className: "flood-color:sky-500 flood-opacity:0", label: "0%" },
+  { className: "flood-color:sky-500 flood-opacity:25", label: "25%" },
+  { className: "flood-color:sky-500 flood-opacity:50", label: "50%" },
+  { className: "flood-color:sky-500 flood-opacity:75", label: "75%" },
+  { className: "flood-color:sky-500 flood-opacity:100", label: "100%" },
+] as const;
+
+function FloodOpacitySamples() {
+  return (
+    <div style={demoSampleGrid}>
+      {floodOpacitySamples.map((row) => (
+        <FloodPreview key={row.className} className={row.className} label={row.label} />
+      ))}
+    </div>
+  );
+}
+
+function LightingColorSamples() {
+  return (
+    <div style={demoSampleGrid}>
+      <LightingPreview className="lighting-color:white" label="white" />
+      <LightingPreview className="lighting-color:amber-300" label="amber" />
+      <LightingPreview className="lighting-color:sky-300" label="sky" />
     </div>
   );
 }
@@ -399,6 +564,42 @@ export function BackdropFilterDemo() {
       rows={rows}
     >
       <BackdropKeywordSamples rows={rows} />
+    </FilterGuidedDemo>
+  );
+}
+
+export function ColorInterpolationFiltersDemo() {
+  const rows = rowsFor("color-interpolation-filters", colorInterpolationFiltersGuidance);
+  return (
+    <FilterGuidedDemo title="color-interpolation-filters" intro="color-interpolation-filters chooses the color space used by SVG filter primitive operations." note="Use this when an SVG filter needs predictable color math; the W3C initial value is linearRGB." rows={rows}>
+      <ColorInterpolationFiltersSamples />
+    </FilterGuidedDemo>
+  );
+}
+
+export function FloodColorDemo() {
+  const rows = rowsFor("flood-color", (value) => filterColorGuidance("flood-color", value));
+  return (
+    <FilterGuidedDemo title="flood-color" intro="flood-color fills the rectangle generated by an feFlood filter primitive." note="Pair it with flood-opacity when the flood should tint another shape without fully covering it." rows={rows}>
+      <FloodColorSamples />
+    </FilterGuidedDemo>
+  );
+}
+
+export function FloodOpacityDemo() {
+  const rows = rowsFor("flood-opacity", floodOpacityGuidance);
+  return (
+    <FilterGuidedDemo title="flood-opacity" intro="flood-opacity controls how strongly an feFlood filter primitive contributes its color." note="TeaCSS follows the same SVG opacity convention as fill-opacity: decimals pass through, while bare whole numbers become percentages." rows={rows}>
+      <FloodOpacitySamples />
+    </FilterGuidedDemo>
+  );
+}
+
+export function LightingColorDemo() {
+  const rows = rowsFor("lighting-color", (value) => filterColorGuidance("lighting-color", value));
+  return (
+    <FilterGuidedDemo title="lighting-color" intro="lighting-color sets the light color used by SVG diffuse and specular lighting filter primitives." note="Use it on feDiffuseLighting or feSpecularLighting when the filter should cast tinted highlights." rows={rows}>
+      <LightingColorSamples />
     </FilterGuidedDemo>
   );
 }

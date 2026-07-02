@@ -3,7 +3,25 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { AccentColorDemo, AppearanceDemo, CaretColorDemo, CaretShapeDemo, ColorSchemeDemo, CursorDemo, FieldSizingDemo, PointerEventsDemo, PrintColorAdjustDemo, ResizeDemo, TouchActionDemo, UserDragDemo, UserSelectDemo } from "./InteractivityDemo";
+import {
+  AccentColorDemo,
+  AppearanceDemo,
+  CaretColorDemo,
+  CaretShapeDemo,
+  ColorSchemeDemo,
+  CursorDemo,
+  DynamicRangeLimitDemo,
+  FieldSizingDemo,
+  PointerEventsDemo,
+  PrintColorAdjustDemo,
+  ResizeDemo,
+  SpatialNavigationActionDemo,
+  SpatialNavigationContainDemo,
+  SpatialNavigationFunctionDemo,
+  TouchActionDemo,
+  UserDragDemo,
+  UserSelectDemo,
+} from "./InteractivityDemo";
 
 const interactivityTable = tables.interactivity as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => interactivityTable[property]?.map((row) => row.class) ?? [];
@@ -18,6 +36,10 @@ const guidedDemos: [string, ComponentType][] = [
   ["user-select", UserSelectDemo],
   ["user-drag", UserDragDemo],
   ["caret-shape", CaretShapeDemo],
+  ["spatial-navigation-contain", SpatialNavigationContainDemo],
+  ["spatial-navigation-action", SpatialNavigationActionDemo],
+  ["spatial-navigation-function", SpatialNavigationFunctionDemo],
+  ["dynamic-range-limit", DynamicRangeLimitDemo],
   ["print-color-adjust", PrintColorAdjustDemo],
   ["accent-color", AccentColorDemo],
   ["caret-color", CaretColorDemo],
@@ -78,6 +100,30 @@ test("user-select demo teaches auto, text, none, contain, and all", () => {
 
   expectTokens(html, ["user-select:auto", "user-select:text", "user-select:none", "user-select:contain", "user-select:all"]);
   expect(html).toContain("selection");
+});
+
+test("spatial navigation demos explain containers, scrolling, and grid algorithm", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <SpatialNavigationContainDemo />
+      <SpatialNavigationActionDemo />
+      <SpatialNavigationFunctionDemo />
+    </>,
+  );
+
+  expectTokens(html, ["spatial-navigation-contain:auto", "spatial-navigation-contain:contain", "spatial-navigation-action:auto", "spatial-navigation-action:focus", "spatial-navigation-action:scroll", "spatial-navigation-function:normal", "spatial-navigation-function:grid"]);
+  expect(html).toContain("directional focus");
+  expect(html).toContain("scroll container");
+  expect(html).toContain("grid-oriented");
+});
+
+test("dynamic-range-limit demo explains SDR, HDR headroom, and mix values", () => {
+  const html = renderToStaticMarkup(<DynamicRangeLimitDemo />);
+
+  expectTokens(html, ["dynamic-range-limit:standard", "dynamic-range-limit:constrained", "dynamic-range-limit:no-limit", "dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]"]);
+  expect(html).toContain("HDR");
+  expect(html).toContain("headroom");
+  expect(html).toContain("dynamic-range-limit-mix");
 });
 
 test("appearance demo pairs every generated token with beginner descriptions", () => {

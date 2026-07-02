@@ -8,7 +8,7 @@
 - TeaCSS 覆盖状态以 `packages-presets/preset-standard/src/rules` 为主:从规则静态项、动态规则 `autocomplete` 样例、`rules/*.test.ts` 断言 token 生成 CSS,提取实际 emitted CSS declaration property,并补入规则代码明确实现的 W3C property 概念(例如 `line-clamp` 的兼容输出、`transition` 的 longhand 组合输出)。Storybook vocab 只作为辅助参考,不能作为覆盖上限。
 - `FPWD`/`ED` 证据门槛参考 MDN Web Docs、Can I Use、Chrome Platform Status 等公开实现/生态信号;没有足够证据时默认不进入 `presetStandard`。
 
-统计时间:2026-07-01。
+统计时间:2026-07-02。
 
 <style>
 table {
@@ -41,7 +41,7 @@ td:last-child {
 
 - `TeaCSS` 列出现 `✓` 表示 `presetStandard` 当前已经提供该 W3C property 的规则支持或明确等价实现。
 - `TeaCSS` 列出现 `待提供` 表示 TeaCSS 已经决定需要提供,但当前 `presetStandard` 还没有对应规则支持。
-- `TeaCSS` 列出现 `×` 表示 TeaCSS 已经明确不提供。当前包括已定下不新增规则的 unsupported W3C shorthand、已经决定不提供的历史/遗留风险项,以及未通过 FPWD 证据门槛的旧草案命名项。
+- `TeaCSS` 列出现 `×` 表示 TeaCSS 已经明确不提供。当前包括已定下不新增规则的 unsupported W3C shorthand、已经决定不提供的历史/遗留风险项、W3C 正文明确标为不应实现的草案项,以及未通过 FPWD 证据门槛的旧草案命名项。
 - `TeaCSS` 列为空表示还没有最终决策;当前快照已经把所有 property 补成了 `✓`、`待提供` 或 `×`。
 - `W3C 状态` 是 W3C property index 的阶段码,例如 `REC`、`CR`、`CRD`、`WD`、`FPWD`、`ED`、`NOTE`;它不随 TeaCSS 是否已提供而改变。
 - `备注` 列在 `✓` 行保留当前可用于学习或实现该 W3C property 的最直接 TeaCSS utility 前缀,并补充保留/复核/删除降级建议。如果同一 property 还能被方向/组合工具间接输出,总属性行只记录最直接入口,方向/子属性入口放在对应 W3C property 行。若已有重命名 spec,备注同时写当前名称和目标名称。`待提供` 行写明建议名称和建议提供理由;`×` 行写明不提供理由。
@@ -51,9 +51,9 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 378 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 263 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
-| TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
+| TeaCSS 已提供 | 607 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 0 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险、fixed unsupported shorthand 和 W3C not-ready 草案项后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 明确不提供 | 117 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项、W3C 正文明确标为不应实现的草案项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
 ## W3C 状态统计
@@ -76,14 +76,11 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供且建议保留 | 373 | 当前删除收益低于学习价值和迁移成本 |
-| 已提供但建议复核 | 4 | 兼容输出、既有 shorthand 或复合工具间接输出,删除前需确认替代 |
-| 已提供可考虑删除或降级 | 1 | 当前是 `zoom`,如需压缩 `presetStandard` 可优先评估 |
-| shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
+| 已提供 | 607 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 0 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| shorthand 固定不新增 | 41 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
-| FPWD/ED 证据门槛通过 | 19 | 有实现/生态证据且适合教学,建议进入 `待提供` |
-| FPWD/ED/NOTE 证据门槛未通过 | 43 | 旧命名、占位项、NOTE、实现证据弱或与现有 public utility 冲突 |
-| 冷门/专项待提供 | 60 | 已决定需要提供,但实现批次可按专项场景和教学价值排序 |
+| FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 55 | 旧命名、占位项、NOTE、W3C not-ready 草案项、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
 
 ## W3C 标准矩阵
 
@@ -126,20 +123,20 @@ td:last-child {
 | [`place-items`](https://www.w3.org/TR/css-align-3/#propdef-place-items) | ✓ | WD | `place-items:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 | [`place-self`](https://www.w3.org/TR/css-align-3/#propdef-place-self) | ✓ | WD | `place-self:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 
-### css-anchor-position-1 (5/10)
+### css-anchor-position-1 (9/10)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`align-self`](https://www.w3.org/TR/css-anchor-position-1/#propdef-align-self) | ✓ | WD | `align-self:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`anchor-name`](https://www.w3.org/TR/css-anchor-position-1/#propdef-anchor-name) | ✓ | WD | `anchor-name:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
-| [`anchor-scope`](https://www.w3.org/TR/css-anchor-position-1/#propdef-anchor-scope) | 待提供 | WD | 建议名称: `anchor-scope:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
+| [`anchor-scope`](https://www.w3.org/TR/css-anchor-position-1/#propdef-anchor-scope) | ✓ | WD | `anchor-scope:`; Anchor Positioning 成组补齐,含 `none`/`all`/dashed-ident/任意列表/变量/全局关键字。 |
 | [`justify-self`](https://www.w3.org/TR/css-anchor-position-1/#propdef-justify-self) | ✓ | WD | `justify-self:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`position-anchor`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-anchor) | ✓ | WD | `position-anchor:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`position-area`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-area) | ✓ | WD | `position-area:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`position-try`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try) | × | WD | 不提供: shorthand 固定不新增;由 `position-try-fallbacks:` 和 `position-try-order:` 承接。 |
-| [`position-try-fallbacks`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-fallbacks) | 待提供 | WD | 建议名称: `position-try-fallbacks:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
-| [`position-try-order`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-order) | 待提供 | WD | 建议名称: `position-try-order:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
-| [`position-visibility`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-visibility) | 待提供 | WD | 建议名称: `position-vis:`; 建议提供: Anchor Positioning 是现代浮层定位能力,可与现有 `anchor-*` / `position-*` 规则成组教学。 |
+| [`position-try-fallbacks`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-fallbacks) | ✓ | WD | `position-try-fallbacks:`; 支持 try-tactic、position-area 单值、dashed-ident、任意列表、变量和全局关键字。 |
+| [`position-try-order`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-try-order) | ✓ | WD | `position-try-order:`; 支持 `normal` / `most-*` 枚举、变量和全局关键字。 |
+| [`position-visibility`](https://www.w3.org/TR/css-anchor-position-1/#propdef-position-visibility) | ✓ | WD | `position-vis:`; 映射 `position-visibility`,支持枚举、组合任意值、变量和全局关键字。 |
 
 ### css-animations-1 (8/8)
 
@@ -162,7 +159,7 @@ td:last-child {
 | [`animation-duration`](https://www.w3.org/TR/css-animations-2/#propdef-animation-duration) | ✓ | WD | `animation-duration:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`animation-timeline`](https://www.w3.org/TR/css-animations-2/#propdef-animation-timeline) | ✓ | WD | `animation-timeline:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### css-backgrounds-4 (8/18)
+### css-backgrounds-4 (10/18)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -175,8 +172,8 @@ td:last-child {
 | [`background-position`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position) | ✓ | FPWD | `bg-position:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-position-block`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-block) | × | FPWD | 不提供: 逻辑轴背景位置仍偏实验;先用 `bg-position:` 教学和实现。 |
 | [`background-position-inline`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-inline) | × | FPWD | 不提供: 逻辑轴背景位置仍偏实验;先用 `bg-position:` 教学和实现。 |
-| [`background-position-x`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-x) | 待提供 | FPWD | 建议名称: `bg-position-x:`; 建议提供: 物理轴背景位置已有 MDN/生态证据,适合作为 `bg-position-x:`。 |
-| [`background-position-y`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-y) | 待提供 | FPWD | 建议名称: `bg-position-y:`; 建议提供: 物理轴背景位置已有 MDN/生态证据,适合作为 `bg-position-y:`。 |
+| [`background-position-x`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-x) | ✓ | FPWD | `bg-position-x:`; 物理水平轴 longhand,支持有限关键字、任意值、变量和全局关键字。 |
+| [`background-position-y`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-position-y) | ✓ | FPWD | `bg-position-y:`; 物理垂直轴 longhand,支持有限关键字、任意值、变量和全局关键字。 |
 | [`background-repeat`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-repeat) | ✓ | FPWD | `bg-repeat:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-repeat-block`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-repeat-block) | × | FPWD | 不提供: 逻辑轴背景 repeat 证据不足;`bg-repeat:` 已覆盖可教学的 repeat 语义。 |
 | [`background-repeat-inline`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-repeat-inline) | × | FPWD | 不提供: 逻辑轴背景 repeat 证据不足;`bg-repeat:` 已覆盖可教学的 repeat 语义。 |
@@ -185,37 +182,37 @@ td:last-child {
 | [`background-size`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-size) | ✓ | FPWD | `bg-size:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-tbd`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-tbd) | × | FPWD | 不提供: W3C 草案占位项,不是稳定可教学 property。 |
 
-### css-borders-4 (60/120)
+### css-borders-4 (0/120)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`border`](https://www.w3.org/TR/css-borders-4/#propdef-border) | ✓ | WD | `border:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`border-block`](https://www.w3.org/TR/css-borders-4/#propdef-border-block) | ✓ | WD | `border-y:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-block-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-clip) | 待提供 | WD | 建议名称: `border-y-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-block-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-block-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-color) | ✓ | WD | `border-y-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end) | ✓ | WD | `border-be:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-block-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-clip) | 待提供 | WD | 建议名称: `border-be-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-block-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-block-end-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-color) | ✓ | WD | `border-be-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-block-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-radius) | 待提供 | WD | 建议名称: `rounded-be:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-block-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-radius) | ✓ | WD | `border-block-end-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-be:` 保持角 longhand helper 语义。 |
 | [`border-block-end-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-style) | ✓ | WD | `border-be-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-end-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-width) | ✓ | WD | `border-be-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-start`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start) | ✓ | WD | `border-bs:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-block-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-clip) | 待提供 | WD | 建议名称: `border-bs-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-block-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-block-start-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-color) | ✓ | WD | `border-bs-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-block-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-radius) | 待提供 | WD | 建议名称: `rounded-bs:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-block-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-radius) | ✓ | WD | `border-block-start-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-bs:` 保持角 longhand helper 语义。 |
 | [`border-block-start-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-style) | ✓ | WD | `border-bs-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-start-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-width) | ✓ | WD | `border-bs-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-style) | ✓ | WD | `border-y-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-width) | ✓ | WD | `border-y-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom) | ✓ | WD | `border-b:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-bottom-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-clip) | 待提供 | WD | 建议名称: `border-b-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-bottom-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-bottom-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-color) | ✓ | WD | `border-b-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-left-radius) | ✓ | WD | `rounded-bl:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-bottom-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-radius) | 待提供 | WD | 建议名称: `rounded-b:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-bottom-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-radius) | ✓ | WD | `border-bottom-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-b:` 保持角 longhand helper 语义。 |
 | [`border-bottom-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-right-radius) | ✓ | WD | `rounded-br:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-style) | ✓ | WD | `border-b-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-width) | ✓ | WD | `border-b-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-clip) | 待提供 | WD | 建议名称: `border-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-color) | ✓ | WD | `border-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-end-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-end-end-radius) | ✓ | WD | `rounded-be-ie:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-end-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-end-start-radius) | ✓ | WD | `rounded-be-is:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
@@ -226,91 +223,91 @@ td:last-child {
 | [`border-image-source`](https://www.w3.org/TR/css-borders-4/#propdef-border-image-source) | ✓ | WD | `border-image-source:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-image-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-image-width) | ✓ | WD | `border-image-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline) | ✓ | WD | `border-x:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-inline-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-clip) | 待提供 | WD | 建议名称: `border-x-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-inline-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-inline-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-color) | ✓ | WD | `border-x-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-end`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end) | ✓ | WD | `border-ie:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-inline-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-clip) | 待提供 | WD | 建议名称: `border-ie-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-inline-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-inline-end-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-color) | ✓ | WD | `border-ie-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-inline-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-radius) | 待提供 | WD | 建议名称: `rounded-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-inline-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-radius) | ✓ | WD | `border-inline-end-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-ie:` 保持角 longhand helper 语义。 |
 | [`border-inline-end-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-style) | ✓ | WD | `border-ie-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-end-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-width) | ✓ | WD | `border-ie-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-start`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start) | ✓ | WD | `border-is:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-inline-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-clip) | 待提供 | WD | 建议名称: `border-is-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-inline-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-inline-start-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-color) | ✓ | WD | `border-is-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-inline-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-radius) | 待提供 | WD | 建议名称: `rounded-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-inline-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-radius) | ✓ | WD | `border-inline-start-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-is:` 保持角 longhand helper 语义。 |
 | [`border-inline-start-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-style) | ✓ | WD | `border-is-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-start-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-width) | ✓ | WD | `border-is-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-style) | ✓ | WD | `border-x-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-width) | ✓ | WD | `border-x-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-left`](https://www.w3.org/TR/css-borders-4/#propdef-border-left) | ✓ | WD | `border-l:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-left-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-clip) | 待提供 | WD | 建议名称: `border-l-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-left-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-left-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-color) | ✓ | WD | `border-l-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-radius) | 待提供 | WD | 建议名称: `rounded-l:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-radius) | ✓ | WD | `border-left-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-l:` 保持角 longhand helper 语义。 |
 | [`border-left-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-style) | ✓ | WD | `border-l-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-left-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-width) | ✓ | WD | `border-l-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-limit`](https://www.w3.org/TR/css-borders-4/#propdef-border-limit) | 待提供 | WD | 建议名称: `border-limit:`; 建议提供: Borders Level 4 视觉属性,与现有 border 体系成组,可低优先级实现。 |
+| [`border-limit`](https://www.w3.org/TR/css-borders-4/#propdef-border-limit) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-radius) | ✓ | WD | `rounded:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-right`](https://www.w3.org/TR/css-borders-4/#propdef-border-right) | ✓ | WD | `border-r:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-right-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-clip) | 待提供 | WD | 建议名称: `border-r-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-right-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-right-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-color) | ✓ | WD | `border-r-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-radius) | 待提供 | WD | 建议名称: `rounded-r:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-radius) | ✓ | WD | `border-right-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-r:` 保持角 longhand helper 语义。 |
 | [`border-right-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-style) | ✓ | WD | `border-r-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-right-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-width) | ✓ | WD | `border-r-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-shape`](https://www.w3.org/TR/css-borders-4/#propdef-border-shape) | 待提供 | WD | 建议名称: `border-shape:`; 建议提供: Borders Level 4 视觉属性,与现有 border 体系成组,可低优先级实现。 |
+| [`border-shape`](https://www.w3.org/TR/css-borders-4/#propdef-border-shape) | ✓ | WD | `border-shape:`; 直接输出 CSS Borders 4 border path property,支持 `none`、`[…]` basic-shape/双路径值、`$var` 和全局关键字;非 `none` 时按规范绘制时忽略 `border-radius`/`corner-shape`。 |
 | [`border-start-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-start-end-radius) | ✓ | WD | `rounded-bs-ie:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-start-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-start-start-radius) | ✓ | WD | `rounded-bs-is:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-style) | ✓ | WD | `border-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top`](https://www.w3.org/TR/css-borders-4/#propdef-border-top) | ✓ | WD | `border-t:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-top-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-clip) | 待提供 | WD | 建议名称: `border-t-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-top-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-top-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-color) | ✓ | WD | `border-t-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-left-radius) | ✓ | WD | `rounded-tl:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-top-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-radius) | 待提供 | WD | 建议名称: `rounded-t:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`border-top-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-radius) | ✓ | WD | `border-top-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-t:` 保持角 longhand helper 语义。 |
 | [`border-top-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-right-radius) | ✓ | WD | `rounded-tr:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-style) | ✓ | WD | `border-t-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-width) | ✓ | WD | `border-t-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-width) | ✓ | WD | `border-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`box-shadow`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow) | ✓ | WD | `box-shadow:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`box-shadow-blur`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-blur) | 待提供 | WD | 建议名称: `box-shadow-blur:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-color`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-color) | 待提供 | WD | 建议名称: `box-shadow-color:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-offset`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-offset) | 待提供 | WD | 建议名称: `box-shadow-offset:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-position`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-position) | 待提供 | WD | 建议名称: `box-shadow-position:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`box-shadow-spread`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-spread) | 待提供 | WD | 建议名称: `box-shadow-spread:`; 建议提供: `box-shadow` longhand 有助于拆解阴影模型,可与现有 shadow 规则成组补齐。 |
-| [`corner`](https://www.w3.org/TR/css-borders-4/#propdef-corner) | 待提供 | WD | 建议名称: `corner:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end) | 待提供 | WD | 建议名称: `corner-be:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end-shape) | 待提供 | WD | 建议名称: `corner-be-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start) | 待提供 | WD | 建议名称: `corner-bs:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start-shape) | 待提供 | WD | 建议名称: `corner-bs-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom) | 待提供 | WD | 建议名称: `corner-b:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left) | 待提供 | WD | 建议名称: `corner-bl:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left-shape) | 待提供 | WD | 建议名称: `corner-bl-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right) | 待提供 | WD | 建议名称: `corner-br:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right-shape) | 待提供 | WD | 建议名称: `corner-br-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-shape) | 待提供 | WD | 建议名称: `corner-b-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end) | 待提供 | WD | 建议名称: `corner-be-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end-shape) | 待提供 | WD | 建议名称: `corner-be-ie-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start) | 待提供 | WD | 建议名称: `corner-be-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start-shape) | 待提供 | WD | 建议名称: `corner-be-is-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end) | 待提供 | WD | 建议名称: `corner-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end-shape) | 待提供 | WD | 建议名称: `corner-ie-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start) | 待提供 | WD | 建议名称: `corner-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start-shape) | 待提供 | WD | 建议名称: `corner-is-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left) | 待提供 | WD | 建议名称: `corner-l:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left-shape) | 待提供 | WD | 建议名称: `corner-l-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right) | 待提供 | WD | 建议名称: `corner-r:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right-shape) | 待提供 | WD | 建议名称: `corner-r-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-shape) | 待提供 | WD | 建议名称: `corner-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end) | 待提供 | WD | 建议名称: `corner-bs-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end-shape) | 待提供 | WD | 建议名称: `corner-bs-ie-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start) | 待提供 | WD | 建议名称: `corner-bs-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start-shape) | 待提供 | WD | 建议名称: `corner-bs-is-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top) | 待提供 | WD | 建议名称: `corner-t:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left) | 待提供 | WD | 建议名称: `corner-tl:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left-shape) | 待提供 | WD | 建议名称: `corner-tl-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right) | 待提供 | WD | 建议名称: `corner-tr:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right-shape) | 待提供 | WD | 建议名称: `corner-tr-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-shape) | 待提供 | WD | 建议名称: `corner-t-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`box-shadow-blur`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-blur) | ✓ | WD | `box-shadow-blur:`; CSS Borders 4 shadow longhand,支持裸数字→px、任意逗号列表、`$var` 和 CSS-wide keywords;负的裸 blur 不输出。 |
+| [`box-shadow-color`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-color) | ✓ | WD | `box-shadow-color:`; 真实 CSS longhand,区别于 TeaCSS 组合层色变量 `shadow-color:`。 |
+| [`box-shadow-offset`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-offset) | ✓ | WD | `box-shadow-offset:`; 支持 `none`、裸数字→px、负 offset、任意逗号列表、`$var` 和 CSS-wide keywords。 |
+| [`box-shadow-position`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-position) | ✓ | WD | `box-shadow-position:`; 支持 `outset`/`inset`、任意逗号列表、`$var` 和 CSS-wide keywords。 |
+| [`box-shadow-spread`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-spread) | ✓ | WD | `box-shadow-spread:`; 支持裸数字→px、负 spread、任意逗号列表、`$var` 和 CSS-wide keywords。 |
+| [`corner`](https://www.w3.org/TR/css-borders-4/#propdef-corner) | ✓ | WD | `corner:`; CSS Borders 4 radius+shape 总简写,支持 radius scale/`none`/`full`、shape 关键字、`superellipse()`、`[…]` 多值、`$var` 和全局关键字。 |
+| [`corner-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end) | ✓ | WD | `corner-block-end:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-block-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end-shape) | ✓ | WD | `corner-block-end-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-block-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start) | ✓ | WD | `corner-block-start:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-block-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start-shape) | ✓ | WD | `corner-block-start-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-bottom`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom) | ✓ | WD | `corner-bottom:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-bottom-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left) | ✓ | WD | `corner-bottom-left:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-bottom-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left-shape) | ✓ | WD | `corner-bottom-left-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-bottom-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right) | ✓ | WD | `corner-bottom-right:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-bottom-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right-shape) | ✓ | WD | `corner-bottom-right-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-bottom-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-shape) | ✓ | WD | `corner-bottom-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-end-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end) | ✓ | WD | `corner-end-end:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-end-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end-shape) | ✓ | WD | `corner-end-end-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-end-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start) | ✓ | WD | `corner-end-start:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-end-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start-shape) | ✓ | WD | `corner-end-start-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-inline-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end) | ✓ | WD | `corner-inline-end:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-inline-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end-shape) | ✓ | WD | `corner-inline-end-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-inline-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start) | ✓ | WD | `corner-inline-start:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-inline-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start-shape) | ✓ | WD | `corner-inline-start-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left) | ✓ | WD | `corner-left:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left-shape) | ✓ | WD | `corner-left-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right) | ✓ | WD | `corner-right:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right-shape) | ✓ | WD | `corner-right-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-shape) | ✓ | WD | `corner-shape:`; CSS Borders 4 总 corner-shape 简写,支持 `round`/`scoop`/`bevel`/`notch`/`square`/`squircle`、`superellipse()`、`[…]` 多值、`$var` 和全局关键字。 |
+| [`corner-start-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end) | ✓ | WD | `corner-start-end:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-start-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end-shape) | ✓ | WD | `corner-start-end-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-start-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start) | ✓ | WD | `corner-start-start:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-start-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start-shape) | ✓ | WD | `corner-start-start-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-top`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top) | ✓ | WD | `corner-top:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-top-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left) | ✓ | WD | `corner-top-left:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-top-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left-shape) | ✓ | WD | `corner-top-left-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-top-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right) | ✓ | WD | `corner-top-right:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-top-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right-shape) | ✓ | WD | `corner-top-right-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-top-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-shape) | ✓ | WD | `corner-top-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
 
-### css-box-4 (10/11)
+### css-box-4 (11/11)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -319,14 +316,14 @@ td:last-child {
 | [`margin-left`](https://www.w3.org/TR/css-box-4/#propdef-margin-left) | ✓ | WD | `ml:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`margin-right`](https://www.w3.org/TR/css-box-4/#propdef-margin-right) | ✓ | WD | `mr:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`margin-top`](https://www.w3.org/TR/css-box-4/#propdef-margin-top) | ✓ | WD | `mt:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
-| [`margin-trim`](https://www.w3.org/TR/css-box-4/#propdef-margin-trim) | 待提供 | WD | 建议名称: `margin-trim:`; 建议提供: Margin trimming 是布局边界常见需求,与 spacing 和版面教学关联高。 |
+| [`margin-trim`](https://www.w3.org/TR/css-box-4/#propdef-margin-trim) | ✓ | WD | `margin-trim:`; 建议保留: Margin trimming 是布局边界常见需求,与 spacing 和版面教学关联高。 |
 | [`padding`](https://www.w3.org/TR/css-box-4/#propdef-padding) | ✓ | WD | `p:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-bottom`](https://www.w3.org/TR/css-box-4/#propdef-padding-bottom) | ✓ | WD | `pb:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-left`](https://www.w3.org/TR/css-box-4/#propdef-padding-left) | ✓ | WD | `pl:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-right`](https://www.w3.org/TR/css-box-4/#propdef-padding-right) | ✓ | WD | `pr:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`padding-top`](https://www.w3.org/TR/css-box-4/#propdef-padding-top) | ✓ | WD | `pt:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 
-### css-break-4 (4/7)
+### css-break-4 (6/7)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -335,14 +332,14 @@ td:last-child {
 | [`break-before`](https://www.w3.org/TR/css-break-4/#propdef-break-before) | ✓ | FPWD | `break-before:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
 | [`break-inside`](https://www.w3.org/TR/css-break-4/#propdef-break-inside) | ✓ | FPWD | `break-inside:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
 | [`margin-break`](https://www.w3.org/TR/css-break-4/#propdef-margin-break) | × | FPWD | 不提供: 分页边距控制实现证据弱,新手教学价值低。 |
-| [`orphans`](https://www.w3.org/TR/css-break-4/#propdef-orphans) | 待提供 | FPWD | 建议名称: `orphans:`; 建议提供: 排版/分页概念稳定,值模型简单,适合与 `widows` 成对教学。 |
-| [`widows`](https://www.w3.org/TR/css-break-4/#propdef-widows) | 待提供 | FPWD | 建议名称: `widows:`; 建议提供: 排版/分页概念稳定,值模型简单,适合与 `orphans` 成对教学。 |
+| [`orphans`](https://www.w3.org/TR/css-break-4/#propdef-orphans) | ✓ | FPWD | `orphans:`; 建议保留: 排版/分页概念稳定,值模型简单,适合与 `widows` 成对教学。 |
+| [`widows`](https://www.w3.org/TR/css-break-4/#propdef-widows) | ✓ | FPWD | `widows:`; 建议保留: 排版/分页概念稳定,值模型简单,适合与 `orphans` 成对教学。 |
 
-### css-cascade-5 (0/1)
+### css-cascade-5 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`all`](https://www.w3.org/TR/css-cascade-5/#propdef-all) | 待提供 | CR | 建议名称: `all:`; 建议提供: `all` 能教学 cascade 重置和全局关键字,适合补一个显式规则。 |
+| [`all`](https://www.w3.org/TR/css-cascade-5/#propdef-all) | ✓ | CR | `all:`; 建议保留: `all` 能教学 cascade 重置和全局关键字,适合补一个显式规则。 |
 
 ### css-color-4 (2/2)
 
@@ -360,11 +357,11 @@ td:last-child {
 | [`forced-color-adjust`](https://www.w3.org/TR/css-color-adjust-1/#propdef-forced-color-adjust) | ✓ | CR | `forced-color-adjust:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`print-color-adjust`](https://www.w3.org/TR/css-color-adjust-1/#propdef-print-color-adjust) | ✓ | CR | `print-color-adjust:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 
-### css-color-hdr-1 (0/1)
+### css-color-hdr-1 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`dynamic-range-limit`](https://www.w3.org/TR/css-color-hdr-1/#propdef-dynamic-range-limit) | 待提供 | WD | 建议名称: `dynamic-range-limit:`; 建议提供: HDR 色彩控制属于新显示能力,先低优先级纳入以便文档覆盖完整。 |
+| [`dynamic-range-limit`](https://www.w3.org/TR/css-color-hdr-1/#propdef-dynamic-range-limit) | ✓ | WD | `dynamic-range-limit:`; 建议保留: HDR 色彩控制属于新显示能力,覆盖 `standard`/`no-limit`/`constrained` 和 bracketed `dynamic-range-limit-mix()`。 |
 
 ### css-conditional-5 (2/3)
 
@@ -386,16 +383,16 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`content-visibility`](https://www.w3.org/TR/css-contain-2/#propdef-content-visibility) | ✓ | WD | `content-vis:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 
-### css-content-3 (2/6)
+### css-content-3 (6/6)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`bookmark-label`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-label) | 待提供 | WD | 建议名称: `bookmark-label:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
-| [`bookmark-level`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-level) | 待提供 | WD | 建议名称: `bookmark-level:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
-| [`bookmark-state`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-state) | 待提供 | WD | 建议名称: `bookmark-state:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
+| [`bookmark-label`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-label) | ✓ | WD | `bookmark-label:`; Generated Content / paged media 书签标签 longhand,支持 content-list 任意值、变量和全局关键字。 |
+| [`bookmark-level`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-level) | ✓ | WD | `bookmark-level:`; Generated Content / paged media 书签层级 longhand,支持 `none`、正整数、变量和全局关键字。 |
+| [`bookmark-state`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-state) | ✓ | WD | `bookmark-state:`; Generated Content / paged media 书签展开状态 longhand,支持 `open`/`closed`、变量和全局关键字。 |
 | [`content`](https://www.w3.org/TR/css-content-3/#propdef-content) | ✓ | WD | `content:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
 | [`quotes`](https://www.w3.org/TR/css-content-3/#propdef-quotes) | ✓ | WD | `quotes:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
-| [`string-set`](https://www.w3.org/TR/css-content-3/#propdef-string-set) | 待提供 | WD | 建议名称: `string-set:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
+| [`string-set`](https://www.w3.org/TR/css-content-3/#propdef-string-set) | ✓ | WD | `string-set:`; Generated Content named strings,支持 `none`、bracketed content-list、变量和全局关键字。 |
 
 ### css-display-3 (3/3)
 
@@ -405,12 +402,12 @@ td:last-child {
 | [`order`](https://www.w3.org/TR/css-display-3/#propdef-order) | ✓ | CRD | `order:`; 建议保留: 已提供且属于 CRD 覆盖项,当前没有删除收益高于迁移成本的证据。 |
 | [`visibility`](https://www.w3.org/TR/css-display-3/#propdef-visibility) | ✓ | CRD | `vis:`; 建议保留: 已提供且属于 CRD 覆盖项,当前没有删除收益高于迁移成本的证据。 |
 
-### css-display-4 (0/2)
+### css-display-4 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`reading-flow`](https://www.w3.org/TR/css-display-4/#propdef-reading-flow) | 待提供 | WD | 建议名称: `reading-flow:`; 建议提供: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
-| [`reading-order`](https://www.w3.org/TR/css-display-4/#propdef-reading-order) | 待提供 | WD | 建议名称: `reading-order:`; 建议提供: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
+| [`reading-flow`](https://www.w3.org/TR/css-display-4/#propdef-reading-flow) | ✓ | WD | `reading-flow:`; 建议保留: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
+| [`reading-order`](https://www.w3.org/TR/css-display-4/#propdef-reading-order) | ✓ | WD | `reading-order:`; 建议保留: reading order 属性服务无障碍阅读顺序,与 display/layout 教学相关。 |
 
 ### css-flexbox-1 (6/7)
 
@@ -430,7 +427,7 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`font-stretch`](https://www.w3.org/TR/css-fonts-3/#propdef-font-stretch) | ✓ | REC | `font-stretch:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
-### css-fonts-4 (15/26)
+### css-fonts-4 (23/26)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -438,28 +435,28 @@ td:last-child {
 | [`font-family`](https://www.w3.org/TR/css-fonts-4/#propdef-font-family) | ✓ | WD | `font-family:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-feature-settings`](https://www.w3.org/TR/css-fonts-4/#propdef-font-feature-settings) | ✓ | WD | `font-feature:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-kerning`](https://www.w3.org/TR/css-fonts-4/#propdef-font-kerning) | ✓ | WD | `font-kerning:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-language-override`](https://www.w3.org/TR/css-fonts-4/#propdef-font-language-override) | 待提供 | WD | 建议名称: `font-language-override:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-language-override`](https://www.w3.org/TR/css-fonts-4/#propdef-font-language-override) | ✓ | WD | `font-language-override:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-optical-sizing`](https://www.w3.org/TR/css-fonts-4/#propdef-font-optical-sizing) | ✓ | WD | `font-optical-sizing:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-palette`](https://www.w3.org/TR/css-fonts-4/#propdef-font-palette) | 待提供 | WD | 建议名称: `font-palette:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-palette`](https://www.w3.org/TR/css-fonts-4/#propdef-font-palette) | ✓ | WD | `font-palette:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-size`](https://www.w3.org/TR/css-fonts-4/#propdef-font-size) | ✓ | WD | `font-size:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-size-adjust`](https://www.w3.org/TR/css-fonts-4/#propdef-font-size-adjust) | ✓ | WD | `font-size-adjust:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-style`](https://www.w3.org/TR/css-fonts-4/#propdef-font-style) | ✓ | WD | `font-style:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-synthesis`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis) | × | WD | 不提供: W3C 明确定义为 shorthand,按固定决策不新增并建议后续从 `presetStandard` 移除;由 `font-synthesis-weight:`、`font-synthesis-style:`、`font-synthesis-small-caps:`、`font-synthesis-position:` 承接。 |
-| [`font-synthesis-position`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-position) | 待提供 | WD | 建议名称: `font-synthesis-position:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
-| [`font-synthesis-small-caps`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-small-caps) | 待提供 | WD | 建议名称: `font-synthesis-small-caps:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
-| [`font-synthesis-style`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-style) | 待提供 | WD | 建议名称: `font-synthesis-style:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
-| [`font-synthesis-weight`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-weight) | 待提供 | WD | 建议名称: `font-synthesis-weight:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-position`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-position) | ✓ | WD | `font-synthesis-position:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-small-caps`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-small-caps) | ✓ | WD | `font-synthesis-small-caps:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-style`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-style) | ✓ | WD | `font-synthesis-style:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-synthesis-weight`](https://www.w3.org/TR/css-fonts-4/#propdef-font-synthesis-weight) | ✓ | WD | `font-synthesis-weight:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-variant`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant) | × | WD | 不提供: shorthand 固定不新增;由 `font-variant-*` longhand 项承接或单独评审。 |
 | [`font-variant-alternates`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-alternates) | ✓ | WD | `font-variant-alternates:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-caps`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-caps) | ✓ | WD | `font-variant-caps:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-east-asian`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-east-asian) | ✓ | WD | `font-variant-east-asian:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-variant-emoji`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-emoji) | 待提供 | WD | 建议名称: `font-variant-emoji:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-variant-emoji`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-emoji) | ✓ | WD | `font-variant-emoji:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 | [`font-variant-ligatures`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-ligatures) | ✓ | WD | `font-variant-ligatures:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-numeric`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-numeric) | ✓ | WD | `font-variant-numeric:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variant-position`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variant-position) | ✓ | WD | `font-variant-position:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-variation-settings`](https://www.w3.org/TR/css-fonts-4/#propdef-font-variation-settings) | ✓ | WD | `font-variation:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`font-weight`](https://www.w3.org/TR/css-fonts-4/#propdef-font-weight) | ✓ | WD | `font-weight:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`font-width`](https://www.w3.org/TR/css-fonts-4/#propdef-font-width) | 待提供 | WD | 建议名称: `font-width:`; 建议提供: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
+| [`font-width`](https://www.w3.org/TR/css-fonts-4/#propdef-font-width) | ✓ | WD | `font-width:`; 建议保留: 字体渲染与可变字体相关 longhand,与现有 font 规则成组补齐。 |
 
 ### css-forms-1 (1/3)
 
@@ -469,63 +466,63 @@ td:last-child {
 | [`input-security`](https://drafts.csswg.org/css-forms-1/#propdef-input-security) | × | ED | 不提供: 标准名仍在编辑草案,实际生态主要是非标准 `-webkit-text-security`。 |
 | [`slider-orientation`](https://www.w3.org/TR/css-forms-1/#propdef-slider-orientation) | × | FPWD | 不提供: 表单控件专项属性,实现与教学证据不足。 |
 
-### css-gaps-1 (3/45)
+### css-gaps-1 (22/45)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`column-gap`](https://www.w3.org/TR/css-gaps-1/#propdef-column-gap) | ✓ | WD | `gap-x:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`column-rule`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule) | × | WD | 不提供: shorthand 固定不新增;由 `column-rule-*` longhand 项单独评审。 |
-| [`column-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-break) | 待提供 | WD | 建议名称: `column-rule-break:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-color) | 待提供 | WD | 建议名称: `column-rule-color:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset) | 待提供 | WD | 建议名称: `column-rule-inset:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap) | 待提供 | WD | 建议名称: `column-rule-inset-cap:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end) | 待提供 | WD | 建议名称: `column-rule-inset-cap-end:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start) | 待提供 | WD | 建议名称: `column-rule-inset-cap-start:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-end) | 待提供 | WD | 建议名称: `column-rule-inset-end:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction) | 待提供 | WD | 建议名称: `column-rule-inset-junction:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end) | 待提供 | WD | 建议名称: `column-rule-inset-junction-end:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start) | 待提供 | WD | 建议名称: `column-rule-inset-junction-start:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-start) | 待提供 | WD | 建议名称: `column-rule-inset-start:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-style) | 待提供 | WD | 建议名称: `column-rule-style:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-visibility-items) | 待提供 | WD | 建议名称: `column-rule-visibility-items:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-width) | 待提供 | WD | 建议名称: `column-rule-width:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
+| [`column-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-break) | ✓ | WD | `column-rule-break:`; CSS Gaps decoration break longhand,支持 `normal`/`none`/`intersection`、变量和全局关键字。 |
+| [`column-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-color) | ✓ | WD | `column-rule-color:`; column-direction gap decoration color list,复用 color grammar,复杂 list/repeat 用 `[…]`。 |
+| [`column-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset) | × | WD | 不提供: W3C shorthand;由 endpoint longhand `column-rule-inset-(cap|junction)-(start|end):` 表达。 |
+| [`column-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-inset-cap-start`/`column-rule-inset-cap-end`。 |
+| [`column-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end) | ✓ | WD | `column-rule-inset-cap-end:`; column gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start) | ✓ | WD | `column-rule-inset-cap-start:`; column gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-end) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-end` endpoint longhand。 |
+| [`column-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-inset-junction-start`/`column-rule-inset-junction-end`。 |
+| [`column-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end) | ✓ | WD | `column-rule-inset-junction-end:`; column gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start) | ✓ | WD | `column-rule-inset-junction-start:`; column gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-start) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-start` endpoint longhand。 |
+| [`column-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-style) | ✓ | WD | `column-rule-style:`; column-direction gap decoration style list,支持 border-style 关键字、变量、全局和 `[…]` list/repeat。 |
+| [`column-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-visibility-items) | ✓ | WD | `column-rule-visibility-items:`; item-based column decoration visibility longhand,支持 `all`/`around`/`between`/`normal`、变量和全局关键字。 |
+| [`column-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-width) | ✓ | WD | `column-rule-width:`; column-direction gap decoration width list,支持 `thin`/`medium`/`thick`、px 数值、变量、全局和 `[…]` list/repeat。 |
 | [`gap`](https://www.w3.org/TR/css-gaps-1/#propdef-gap) | ✓ | WD | `gap:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`row-gap`](https://www.w3.org/TR/css-gaps-1/#propdef-row-gap) | ✓ | WD | `gap-y:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`row-rule`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule) | × | WD | 不提供: shorthand 固定不新增;由 `row-rule-*` longhand 项单独评审。 |
-| [`row-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-break) | 待提供 | WD | 建议名称: `row-rule-break:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-color) | 待提供 | WD | 建议名称: `row-rule-color:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset) | 待提供 | WD | 建议名称: `row-rule-inset:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap) | 待提供 | WD | 建议名称: `row-rule-inset-cap:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end) | 待提供 | WD | 建议名称: `row-rule-inset-cap-end:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start) | 待提供 | WD | 建议名称: `row-rule-inset-cap-start:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-end) | 待提供 | WD | 建议名称: `row-rule-inset-end:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction) | 待提供 | WD | 建议名称: `row-rule-inset-junction:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end) | 待提供 | WD | 建议名称: `row-rule-inset-junction-end:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start) | 待提供 | WD | 建议名称: `row-rule-inset-junction-start:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-start) | 待提供 | WD | 建议名称: `row-rule-inset-start:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-style) | 待提供 | WD | 建议名称: `row-rule-style:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-visibility-items) | 待提供 | WD | 建议名称: `row-rule-visibility-items:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-width) | 待提供 | WD | 建议名称: `row-rule-width:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
+| [`row-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-break) | ✓ | WD | `row-rule-break:`; CSS Gaps decoration break longhand,支持 `normal`/`none`/`intersection`、变量和全局关键字。 |
+| [`row-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-color) | ✓ | WD | `row-rule-color:`; row-direction gap decoration color list,复用 color grammar,复杂 list/repeat 用 `[…]`。 |
+| [`row-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset) | × | WD | 不提供: W3C shorthand;由 endpoint longhand `row-rule-inset-(cap|junction)-(start|end):` 表达。 |
+| [`row-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap) | × | WD | 不提供: W3C shorthand,展开到 `row-rule-inset-cap-start`/`row-rule-inset-cap-end`。 |
+| [`row-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end) | ✓ | WD | `row-rule-inset-cap-end:`; row gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start) | ✓ | WD | `row-rule-inset-cap-start:`; row gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-end) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-end` endpoint longhand。 |
+| [`row-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction) | × | WD | 不提供: W3C shorthand,展开到 `row-rule-inset-junction-start`/`row-rule-inset-junction-end`。 |
+| [`row-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end) | ✓ | WD | `row-rule-inset-junction-end:`; row gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start) | ✓ | WD | `row-rule-inset-junction-start:`; row gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-start) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-start` endpoint longhand。 |
+| [`row-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-style) | ✓ | WD | `row-rule-style:`; row-direction gap decoration style list,支持 border-style 关键字、变量、全局和 `[…]` list/repeat。 |
+| [`row-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-visibility-items) | ✓ | WD | `row-rule-visibility-items:`; item-based row decoration visibility longhand,支持 `all`/`around`/`between`/`normal`、变量和全局关键字。 |
+| [`row-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-width) | ✓ | WD | `row-rule-width:`; row-direction gap decoration width list,支持 `thin`/`medium`/`thick`、px 数值、变量、全局和 `[…]` list/repeat。 |
 | [`rule`](https://www.w3.org/TR/css-gaps-1/#propdef-rule) | × | WD | 不提供: shorthand 固定不新增;由 `rule-*` longhand 项单独评审。 |
-| [`rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-break) | 待提供 | WD | 建议名称: `rule-break:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-color) | 待提供 | WD | 建议名称: `rule-color:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset) | 待提供 | WD | 建议名称: `rule-inset:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-cap) | 待提供 | WD | 建议名称: `rule-inset-cap:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-end) | 待提供 | WD | 建议名称: `rule-inset-end:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-junction) | 待提供 | WD | 建议名称: `rule-inset-junction:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-start) | 待提供 | WD | 建议名称: `rule-inset-start:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-overlap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-overlap) | 待提供 | WD | 建议名称: `rule-overlap:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-style) | 待提供 | WD | 建议名称: `rule-style:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-visibility-items) | 待提供 | WD | 建议名称: `rule-visibility-items:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-width) | 待提供 | WD | 建议名称: `rule-width:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
+| [`rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-break) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-break` 和 `row-rule-break`。 |
+| [`rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-color) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-color` 和 `row-rule-color`。 |
+| [`rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset) | × | WD | 不提供: W3C shorthand,展开到 column/row rule inset shorthands及其 endpoint longhand。 |
+| [`rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-cap) | × | WD | 不提供: W3C shorthand,展开到 column/row cap inset shorthands。 |
+| [`rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-end) | × | WD | 不提供: W3C shorthand,展开到 column/row `*-end` endpoint longhand。 |
+| [`rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-junction) | × | WD | 不提供: W3C shorthand,展开到 column/row junction inset shorthands。 |
+| [`rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-start) | × | WD | 不提供: W3C shorthand,展开到 column/row `*-start` endpoint longhand。 |
+| [`rule-overlap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-overlap) | ✓ | WD | `rule-overlap:`; gap decoration intersection paint order longhand,支持 `row-over-column`/`column-over-row`、变量和全局关键字。 |
+| [`rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-style) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-style` 和 `row-rule-style`。 |
+| [`rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-visibility-items) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-visibility-items` 和 `row-rule-visibility-items`。 |
+| [`rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-width) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-width` 和 `row-rule-width`。 |
 
-### css-gcpm-3 (0/3)
+### css-gcpm-3 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`footnote-display`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-display) | 待提供 | WD | 建议名称: `footnote-display:`; 建议提供: GCPM 是分页/出版专项 WD,适合低优先级覆盖以保持 W3C 学习完整性。 |
-| [`footnote-policy`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-policy) | 待提供 | WD | 建议名称: `footnote-policy:`; 建议提供: GCPM 是分页/出版专项 WD,适合低优先级覆盖以保持 W3C 学习完整性。 |
-| [`running`](https://www.w3.org/TR/css-gcpm-3/#propdef-running) | 待提供 | WD | 建议名称: `running:`; 建议提供: GCPM 是分页/出版专项 WD,适合低优先级覆盖以保持 W3C 学习完整性。 |
+| [`footnote-display`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-display) | ✓ | WD | `footnote-display:`; GCPM footnote 布局 longhand,支持 `block`/`inline`/`compact`、变量和全局关键字。 |
+| [`footnote-policy`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-policy) | ✓ | WD | `footnote-policy:`; GCPM footnote keep policy,支持 `auto`/`line`/`block`、变量和全局关键字。 |
+| [`running`](https://www.w3.org/TR/css-gcpm-3/#propdef-running) | ✓ | WD | `running:`; GCPM running element 来源名,支持 `none`、custom-ident、变量和全局关键字。 |
 
 ### css-grid-2 (13/15)
 
@@ -547,17 +544,17 @@ td:last-child {
 | [`grid-template-columns`](https://www.w3.org/TR/css-grid-2/#propdef-grid-template-columns) | ✓ | CRD | `grid-columns:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 | [`grid-template-rows`](https://www.w3.org/TR/css-grid-2/#propdef-grid-template-rows) | ✓ | CRD | `grid-rows:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 
-### css-grid-3 (0/7)
+### css-grid-3 (6/7)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`flow-tolerance`](https://www.w3.org/TR/css-grid-3/#propdef-flow-tolerance) | 待提供 | WD | 建议名称: `flow-tolerance:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-cross`](https://www.w3.org/TR/css-grid-3/#propdef-item-cross) | 待提供 | WD | 建议名称: `item-cross:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-direction`](https://www.w3.org/TR/css-grid-3/#propdef-item-direction) | 待提供 | WD | 建议名称: `item-direction:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-flow`](https://www.w3.org/TR/css-grid-3/#propdef-item-flow) | 待提供 | WD | 建议名称: `item-flow:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-pack`](https://www.w3.org/TR/css-grid-3/#propdef-item-pack) | 待提供 | WD | 建议名称: `item-pack:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-track`](https://www.w3.org/TR/css-grid-3/#propdef-item-track) | 待提供 | WD | 建议名称: `item-track:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-wrap`](https://www.w3.org/TR/css-grid-3/#propdef-item-wrap) | 待提供 | WD | 建议名称: `item-wrap:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
+| [`flow-tolerance`](https://www.w3.org/TR/css-grid-3/#propdef-flow-tolerance) | ✓ | WD | `flow-tolerance:`; 支持 `normal`、`infinite`、长度/百分比任意值、变量和全局关键字。 |
+| [`item-cross`](https://www.w3.org/TR/css-grid-3/#propdef-item-cross) | ✓ | WD | `item-cross:`; 与 `item-wrap:` 同一草案语法,支持 wrapping/cross-axis 关键词、组合任意值、变量和全局关键字;合并时与 `item-wrap:` 互斥。 |
+| [`item-direction`](https://www.w3.org/TR/css-grid-3/#propdef-item-direction) | ✓ | WD | `item-direction:`; flow-oriented 草案名称,支持 `auto`、row/column/reverse 关键词、变量和全局关键字;合并时与 `item-track:` 互斥。 |
+| [`item-flow`](https://www.w3.org/TR/css-grid-3/#propdef-item-flow) | × | WD | 不提供: W3C shorthand 固定不新增;由 `item-direction:`/`item-track:`、`item-wrap:`/`item-cross:`、`item-pack:` 和 `flow-tolerance:` 承接。 |
+| [`item-pack`](https://www.w3.org/TR/css-grid-3/#propdef-item-pack) | ✓ | WD | `item-pack:`; 支持 `normal`、`dense`、`balance`、`dense-balance`(映射 `dense balance`)、任意组合值、变量和全局关键字。 |
+| [`item-track`](https://www.w3.org/TR/css-grid-3/#propdef-item-track) | ✓ | WD | `item-track:`; track-oriented 草案名称,支持与 `item-direction:` 相同的轴关键词、变量和全局关键字;合并时与 `item-direction:` 互斥。 |
+| [`item-wrap`](https://www.w3.org/TR/css-grid-3/#propdef-item-wrap) | ✓ | WD | `item-wrap:`; 支持 `auto`、`nowrap`、`wrap`、`normal`、`reverse`、`wrap-reverse`、组合任意值、变量和全局关键字;合并时与 `item-cross:` 互斥。 |
 
 ### css-image-animation-1 (0/1)
 
@@ -573,41 +570,41 @@ td:last-child {
 | [`image-rendering`](https://www.w3.org/TR/css-images-3/#propdef-image-rendering) | ✓ | CRD | `image-rendering:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 | [`object-position`](https://www.w3.org/TR/css-images-3/#propdef-object-position) | ✓ | CRD | `object-position:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 
-### css-images-4 (1/2)
+### css-images-4 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`image-resolution`](https://www.w3.org/TR/css-images-4/#propdef-image-resolution) | 待提供 | WD | 建议名称: `image-resolution:`; 建议提供: image-resolution 是图片渲染控制 longhand,与 image rendering 教学相关。 |
+| [`image-resolution`](https://www.w3.org/TR/css-images-4/#propdef-image-resolution) | ✓ | WD | `image-resolution:`; 支持 `from-image`、常见 `<resolution>`、带 `snap` 的 bracket 组合值、变量和全局关键字。 |
 | [`object-fit`](https://www.w3.org/TR/css-images-4/#propdef-object-fit) | ✓ | WD | `object-fit:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 
-### css-inline-3 (3/14)
+### css-inline-3 (13/14)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`alignment-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-alignment-baseline) | 待提供 | WD | 建议名称: `alignment-baseline:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`baseline-shift`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-shift) | 待提供 | WD | 建议名称: `baseline-shift:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`baseline-source`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-source) | 待提供 | WD | 建议名称: `baseline-source:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`dominant-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-dominant-baseline) | 待提供 | WD | 建议名称: `dominant-baseline:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
+| [`alignment-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-alignment-baseline) | ✓ | WD | `alignment-baseline:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
+| [`baseline-shift`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-shift) | ✓ | WD | `baseline-shift:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
+| [`baseline-source`](https://www.w3.org/TR/css-inline-3/#propdef-baseline-source) | ✓ | WD | `baseline-source:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
+| [`dominant-baseline`](https://www.w3.org/TR/css-inline-3/#propdef-dominant-baseline) | ✓ | WD | `dominant-baseline:`; 建议保留: Inline layout baseline longhand 已成组实现,适合排版专项 Story。 |
 | [`initial-letter`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter) | ✓ | WD | `initial-letter:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`initial-letter-align`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-align) | 待提供 | WD | 建议名称: `initial-letter-align:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`initial-letter-wrap`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-wrap) | 待提供 | WD | 建议名称: `initial-letter-wrap:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`inline-sizing`](https://www.w3.org/TR/css-inline-3/#propdef-inline-sizing) | 待提供 | WD | 建议名称: `inline-sizing:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`line-fit-edge`](https://www.w3.org/TR/css-inline-3/#propdef-line-fit-edge) | 待提供 | WD | 建议名称: `line-fit-edge:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
+| [`initial-letter-align`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-align) | ✓ | WD | `initial-letter-align:`; 建议保留: Initial letter metric longhand 已成组实现,适合排版专项 Story。 |
+| [`initial-letter-wrap`](https://www.w3.org/TR/css-inline-3/#propdef-initial-letter-wrap) | ✓ | WD | `initial-letter-wrap:`; 建议保留: W3C 标记 at-risk,但作为 longhand 已成组实现,适合排版专项 Story。 |
+| [`inline-sizing`](https://www.w3.org/TR/css-inline-3/#propdef-inline-sizing) | ✓ | WD | `inline-sizing:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
+| [`line-fit-edge`](https://www.w3.org/TR/css-inline-3/#propdef-line-fit-edge) | ✓ | WD | `line-fit-edge:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`line-height`](https://www.w3.org/TR/css-inline-3/#propdef-line-height) | ✓ | WD | `line-height:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-box`](https://www.w3.org/TR/css-inline-3/#propdef-text-box) | 待提供 | WD | 建议名称: `text-box:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`text-box-edge`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-edge) | 待提供 | WD | 建议名称: `text-box-edge:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
-| [`text-box-trim`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-trim) | 待提供 | WD | 建议名称: `text-box-trim:`; 建议提供: Inline layout 属性解释基线、首字和 text-box,适合排版专项 Story。 |
+| [`text-box`](https://www.w3.org/TR/css-inline-3/#propdef-text-box) | × | WD | 不提供: W3C 定义为 `text-box-trim` + `text-box-edge` shorthand;按 v00.52 边界固定不新增 shorthand,由 `text-box-trim:` 和 `text-box-edge:` 承接。 |
+| [`text-box-edge`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-edge) | ✓ | WD | `text-box-edge:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
+| [`text-box-trim`](https://www.w3.org/TR/css-inline-3/#propdef-text-box-trim) | ✓ | WD | `text-box-trim:`; 建议保留: Inline layout text-edge longhand 已成组实现,适合排版专项 Story。 |
 | [`vertical-align`](https://www.w3.org/TR/css-inline-3/#propdef-vertical-align) | ✓ | WD | `vertical-align:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
-### css-line-grid-1 (0/3)
+### css-line-grid-1 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`box-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-box-snap) | 待提供 | WD | 建议名称: `box-snap:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
-| [`line-grid`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid) | 待提供 | WD | 建议名称: `line-grid:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
-| [`line-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap) | 待提供 | WD | 建议名称: `line-snap:`; 建议提供: Line grid 是版式网格专项能力,低优先级补齐可帮助理解行盒对齐。 |
+| [`box-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-box-snap) | ✓ | WD | `box-snap:`; 支持 `none`、`block-start`、`block-end`、`center`、`first-baseline`、`last-baseline`、任意值、变量和全局关键字。 |
+| [`line-grid`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-grid) | ✓ | WD | `line-grid:`; 支持 `match-parent`、`create`、任意值、变量和全局关键字。 |
+| [`line-snap`](https://www.w3.org/TR/css-line-grid-1/#propdef-line-snap) | ✓ | WD | `line-snap:`; 支持 `none`、`baseline`、`contain`、任意值、变量和全局关键字。 |
 
-### css-lists-3 (6/8)
+### css-lists-3 (7/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -618,19 +615,19 @@ td:last-child {
 | [`list-style-image`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-image) | ✓ | WD | `list-style-image:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`list-style-position`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-position) | ✓ | WD | `list-style-position:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`list-style-type`](https://www.w3.org/TR/css-lists-3/#propdef-list-style-type) | ✓ | WD | `list-style-type:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`marker-side`](https://www.w3.org/TR/css-lists-3/#propdef-marker-side) | 待提供 | WD | 建议名称: `marker-side:`; 建议提供: marker-side 与列表标记位置相关,可与 list/counter 规则成组。 |
+| [`marker-side`](https://www.w3.org/TR/css-lists-3/#propdef-marker-side) | ✓ | WD | `list-marker-side:` → `marker-side`; 避免与既有 `marker-*` 标记伪元素/位置 token 族混淆,支持 `match-self`、`match-parent`、任意值、变量和全局关键字。 |
 
-### css-logical-1 (21/25)
+### css-logical-1 (25/25)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`block-size`](https://www.w3.org/TR/css-logical-1/#propdef-block-size) | ✓ | WD | `block-size:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`inline-size`](https://www.w3.org/TR/css-logical-1/#propdef-inline-size) | ✓ | WD | `inline-size:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`inset`](https://www.w3.org/TR/css-logical-1/#propdef-inset) | ✓ | WD | `inset:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
-| [`inset-block`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block) | 待提供 | WD | 建议名称: `inset-block:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
-| [`inset-block-end`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-end) | 待提供 | WD | 建议名称: `inset-block-end:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
-| [`inset-block-start`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-start) | 待提供 | WD | 建议名称: `inset-block-start:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
-| [`inset-inline`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline) | 待提供 | WD | 建议名称: `inset-inline:`; 建议提供: logical inset 直接对应书写模式方向,与 `start:` / `end:` 规则成组。 |
+| [`inset-block`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block) | ✓ | WD | `inset-block:`; 逻辑轴定位,取值解析与 `inset:`/`top:` 一致。 |
+| [`inset-block-end`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-end) | ✓ | WD | `inset-block-end:`; 逻辑块轴结束边,取值解析与定位边一致。 |
+| [`inset-block-start`](https://www.w3.org/TR/css-logical-1/#propdef-inset-block-start) | ✓ | WD | `inset-block-start:`; 逻辑块轴起始边,取值解析与定位边一致。 |
+| [`inset-inline`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline) | ✓ | WD | `inset-inline:`; 逻辑行轴定位,取值解析与 `inset:`/`start:` 一致。 |
 | [`inset-inline-end`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline-end) | ✓ | WD | `end:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`inset-inline-start`](https://www.w3.org/TR/css-logical-1/#propdef-inset-inline-start) | ✓ | WD | `start:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`margin-block`](https://www.w3.org/TR/css-logical-1/#propdef-margin-block) | ✓ | WD | `my:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
@@ -675,81 +672,81 @@ td:last-child {
 | [`mask-size`](https://www.w3.org/TR/css-masking-1/#propdef-mask-size) | ✓ | CRD | `mask-size:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 | [`mask-type`](https://www.w3.org/TR/css-masking-1/#propdef-mask-type) | ✓ | CRD | `mask-type:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
 
-### css-multicol-2 (2/7)
+### css-multicol-2 (5/7)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`column-count`](https://www.w3.org/TR/css-multicol-2/#propdef-column-count) | 待提供 | FPWD | 建议名称: `column-count:`; 建议提供: 多列布局基础 longhand,MDN 标为 widely available。 |
-| [`column-fill`](https://www.w3.org/TR/css-multicol-2/#propdef-column-fill) | 待提供 | FPWD | 建议名称: `column-fill:`; 建议提供: 多列布局基础 longhand,可与 `columns:` 分开教学。 |
+| [`column-count`](https://www.w3.org/TR/css-multicol-2/#propdef-column-count) | ✓ | FPWD | `column-count:`; 建议保留: 多列布局基础 longhand,MDN 标为 widely available。 |
+| [`column-fill`](https://www.w3.org/TR/css-multicol-2/#propdef-column-fill) | ✓ | FPWD | `column-fill:`; 建议保留: 多列布局基础 longhand,可与 `columns:` 分开教学。 |
 | [`column-height`](https://drafts.csswg.org/css-multicol-2/#propdef-column-height) | × | ED | 不提供: 编辑草案中的新多列控制,实现证据不足。 |
 | [`column-span`](https://www.w3.org/TR/css-multicol-2/#propdef-column-span) | ✓ | FPWD | `column-span:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
-| [`column-width`](https://www.w3.org/TR/css-multicol-2/#propdef-column-width) | 待提供 | FPWD | 建议名称: `column-width:`; 建议提供: 多列布局基础 longhand,MDN 标为 widely available。 |
+| [`column-width`](https://www.w3.org/TR/css-multicol-2/#propdef-column-width) | ✓ | FPWD | `column-width:`; 建议保留: 多列布局基础 longhand,MDN 标为 widely available。 |
 | [`column-wrap`](https://drafts.csswg.org/css-multicol-2/#propdef-column-wrap) | × | ED | 不提供: 编辑草案中的新多列控制,实现证据不足。 |
 | [`columns`](https://www.w3.org/TR/css-multicol-2/#propdef-columns) | ✓ | FPWD | `columns:`; 建议复核: W3C shorthand 已提供;在 `column-count:` / `column-width:` 补齐前建议保留,补齐后可再决定是否弃用 shorthand。 |
 
-### css-nav-1 (0/3)
+### css-nav-1 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`spatial-navigation-action`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-action) | 待提供 | WD | 建议名称: `spatial-navigation-action:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
-| [`spatial-navigation-contain`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-contain) | 待提供 | WD | 建议名称: `spatial-navigation-contain:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
-| [`spatial-navigation-function`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-function) | 待提供 | WD | 建议名称: `spatial-navigation-function:`; 建议提供: Spatial Navigation 属于键盘/遥控导航能力,适合无障碍交互专项低优先级覆盖。 |
+| [`spatial-navigation-action`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-action) | ✓ | WD | `spatial-navigation-action:`; 支持 `auto`/`focus`/`scroll`、变量和全局关键字。 |
+| [`spatial-navigation-contain`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-contain) | ✓ | WD | `spatial-navigation-contain:`; 支持 `auto`/`contain`、变量和全局关键字。 |
+| [`spatial-navigation-function`](https://www.w3.org/TR/css-nav-1/#propdef-spatial-navigation-function) | ✓ | WD | `spatial-navigation-function:`; 支持 `normal`/`grid`、变量和全局关键字。 |
 
-### css-overflow-3 (6/8)
+### css-overflow-3 (8/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`overflow`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow) | ✓ | WD | `overflow:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`overflow-block`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-block) | 待提供 | WD | 建议名称: `overflow-block:`; 建议提供: logical overflow 轴能补全横纵/书写模式教学,与现有 overflow 规则一致。 |
+| [`overflow-block`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-block) | ✓ | WD | `overflow-block:`; 逻辑块轴 overflow,值集与 `overflow:` 一致。 |
 | [`overflow-clip-margin`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-clip-margin) | ✓ | WD | `overflow-clip-margin:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
-| [`overflow-inline`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-inline) | 待提供 | WD | 建议名称: `overflow-inline:`; 建议提供: logical overflow 轴能补全横纵/书写模式教学,与现有 overflow 规则一致。 |
+| [`overflow-inline`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-inline) | ✓ | WD | `overflow-inline:`; 逻辑行轴 overflow,值集与 `overflow:` 一致。 |
 | [`overflow-x`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-x) | ✓ | WD | `overflow-x:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`overflow-y`](https://www.w3.org/TR/css-overflow-3/#propdef-overflow-y) | ✓ | WD | `overflow-y:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`scroll-behavior`](https://www.w3.org/TR/css-overflow-3/#propdef-scroll-behavior) | ✓ | WD | `scroll-behavior:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`scrollbar-gutter`](https://www.w3.org/TR/css-overflow-3/#propdef-scrollbar-gutter) | ✓ | WD | `scrollbar-gutter:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 
-### css-overflow-4 (2/15)
+### css-overflow-4 (15/15)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`-webkit-line-clamp`](https://www.w3.org/TR/css-overflow-4/#propdef--webkit-line-clamp) | ✓ | WD | `line-clamp:`; 建议复核: 仅作为 `line-clamp:` 的兼容输出保留;不建议暴露独立入口。 |
-| [`block-ellipsis`](https://www.w3.org/TR/css-overflow-4/#propdef-block-ellipsis) | 待提供 | WD | 建议名称: `block-ellipsis:`; 建议提供: overflow continuation/ellipsis 能补充多行裁剪与延续模型,适合专项 Story。 |
-| [`continue`](https://www.w3.org/TR/css-overflow-4/#propdef-continue) | 待提供 | WD | 建议名称: `continue:`; 建议提供: overflow continuation/ellipsis 能补充多行裁剪与延续模型,适合专项 Story。 |
+| [`block-ellipsis`](https://www.w3.org/TR/css-overflow-4/#propdef-block-ellipsis) | ✓ | WD | `block-ellipsis:`; 支持 `no-ellipsis`/`auto`、quoted 任意值、变量和全局关键字。 |
+| [`continue`](https://www.w3.org/TR/css-overflow-4/#propdef-continue) | ✓ | WD | `continue:`; 支持 `auto`/`discard`/`collapse`、变量和全局关键字。 |
 | [`line-clamp`](https://www.w3.org/TR/css-overflow-4/#propdef-line-clamp) | ✓ | WD | `line-clamp:`; 建议保留: 多行截断是高频 UI 能力,兼容输出由同一规则处理。 |
-| [`max-lines`](https://www.w3.org/TR/css-overflow-4/#propdef-max-lines) | 待提供 | WD | 建议名称: `max-lines:`; 建议提供: overflow continuation/ellipsis 能补充多行裁剪与延续模型,适合专项 Story。 |
-| [`overflow-clip-margin-block`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block) | 待提供 | WD | 建议名称: `overflow-clip-my:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-block-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-end) | 待提供 | WD | 建议名称: `overflow-clip-mbe:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-block-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-start) | 待提供 | WD | 建议名称: `overflow-clip-mbs:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-bottom`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-bottom) | 待提供 | WD | 建议名称: `overflow-clip-mb:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-inline`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline) | 待提供 | WD | 建议名称: `overflow-clip-mx:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-inline-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-end) | 待提供 | WD | 建议名称: `overflow-clip-mie:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-inline-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-start) | 待提供 | WD | 建议名称: `overflow-clip-mis:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-left`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-left) | 待提供 | WD | 建议名称: `overflow-clip-ml:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-right`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-right) | 待提供 | WD | 建议名称: `overflow-clip-mr:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
-| [`overflow-clip-margin-top`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-top) | 待提供 | WD | 建议名称: `overflow-clip-mt:`; 建议提供: overflow clip margin logical/side longhand 沿用 margin 的 `m` 族缩写,与现有 `overflow-clip-margin:` 成组。 |
+| [`max-lines`](https://www.w3.org/TR/css-overflow-4/#propdef-max-lines) | ✓ | WD | `max-lines:`; 支持 `none`、正整数、变量和全局关键字。 |
+| [`overflow-clip-margin-block`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block) | ✓ | WD | `overflow-clip-my:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-block-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-end) | ✓ | WD | `overflow-clip-mbe:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-block-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-block-start) | ✓ | WD | `overflow-clip-mbs:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-bottom`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-bottom) | ✓ | WD | `overflow-clip-mb:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-inline`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline) | ✓ | WD | `overflow-clip-mx:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-inline-end`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-end) | ✓ | WD | `overflow-clip-mie:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-inline-start`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-inline-start) | ✓ | WD | `overflow-clip-mis:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-left`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-left) | ✓ | WD | `overflow-clip-ml:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-right`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-right) | ✓ | WD | `overflow-clip-mr:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
+| [`overflow-clip-margin-top`](https://www.w3.org/TR/css-overflow-4/#propdef-overflow-clip-margin-top) | ✓ | WD | `overflow-clip-mt:`; 方向族与现有 `overflow-clip-margin:` 同值解析。 |
 
-### css-overflow-5 (0/2)
+### css-overflow-5 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`scroll-marker-group`](https://www.w3.org/TR/css-overflow-5/#propdef-scroll-marker-group) | 待提供 | FPWD | 建议名称: `scroll-marker-group:`; 建议提供: CSS carousel/scroll marker 已有 MDN 与 Can I Use 实验数据,适合教学。 |
-| [`scroll-target-group`](https://drafts.csswg.org/css-overflow-5/#propdef-scroll-target-group) | 待提供 | ED | 建议名称: `scroll-target-group:`; 建议提供: 虽为 ED,但已有 MDN/平台实验证据,与 `scroll-marker-group` 成组教学。 |
+| [`scroll-marker-group`](https://www.w3.org/TR/css-overflow-5/#propdef-scroll-marker-group) | ✓ | FPWD | `scroll-marker-group:`; 支持 `none`/`before`/`after`/`links`/`tabs`、组合任意值、变量和全局关键字。 |
+| [`scroll-target-group`](https://drafts.csswg.org/css-overflow-5/#propdef-scroll-target-group) | ✓ | ED | `scroll-target-group:`; 支持 `auto`/`none`、变量和全局关键字。 |
 
-### css-overscroll-1 (3/5)
+### css-overscroll-1 (5/5)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`overscroll-behavior`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior) | ✓ | FPWD | `overscroll-behavior:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`overscroll-behavior-block`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-block) | 待提供 | FPWD | 建议名称: `overscroll-behavior-block:`; 建议提供: 逻辑轴 overscroll longhand,与现有 x/y 轴规则一致。 |
-| [`overscroll-behavior-inline`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-inline) | 待提供 | FPWD | 建议名称: `overscroll-behavior-inline:`; 建议提供: 逻辑轴 overscroll longhand,与现有 x/y 轴规则一致。 |
+| [`overscroll-behavior-block`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-block) | ✓ | FPWD | `overscroll-behavior-block:`; 值集与现有 overscroll 规则一致。 |
+| [`overscroll-behavior-inline`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-inline) | ✓ | FPWD | `overscroll-behavior-inline:`; 值集与现有 overscroll 规则一致。 |
 | [`overscroll-behavior-x`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-x) | ✓ | FPWD | `overscroll-behavior-x:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`overscroll-behavior-y`](https://www.w3.org/TR/css-overscroll-1/#propdef-overscroll-behavior-y) | ✓ | FPWD | `overscroll-behavior-y:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 
-### css-page-3 (0/1)
+### css-page-3 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`page`](https://www.w3.org/TR/css-page-3/#propdef-page) | 待提供 | WD | 建议名称: `page:`; 建议提供: `page` 是分页媒体命名入口,低优先级但有助于 print/paged media 教学。 |
+| [`page`](https://www.w3.org/TR/css-page-3/#propdef-page) | ✓ | WD | `page:`; CSS Paged Media 命名页入口,支持 `auto`、简单 `<custom-ident>`、任意值、变量和全局关键字。 |
 
 ### css-page-floats-3 (2/5)
 
@@ -771,11 +768,11 @@ td:last-child {
 | [`right`](https://www.w3.org/TR/css-position-3/#propdef-right) | ✓ | WD | `right:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`top`](https://www.w3.org/TR/css-position-3/#propdef-top) | ✓ | WD | `top:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 
-### css-position-4 (0/1)
+### css-position-4 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`overlay`](https://www.w3.org/TR/css-position-4/#propdef-overlay) | 待提供 | WD | 建议名称: `overlay:`; 建议提供: `overlay` 属于 top layer/定位相关控制,可与现代弹层能力一起评审实现。 |
+| [`overlay`](https://www.w3.org/TR/css-position-4/#propdef-overlay) | ✓ | WD | `overlay:`; 支持 `auto`/`none`、变量和全局关键字。 |
 
 ### css-regions-1 (0/3)
 
@@ -785,32 +782,32 @@ td:last-child {
 | [`flow-into`](https://www.w3.org/TR/css-regions-1/#propdef-flow-into) | × | WD | 不提供: CSS Regions 历史/遗留风险,互操作与教学价值不足。 |
 | [`region-fragment`](https://www.w3.org/TR/css-regions-1/#propdef-region-fragment) | × | WD | 不提供: CSS Regions 历史/遗留风险,互操作与教学价值不足。 |
 
-### css-rhythm-1 (0/6)
+### css-rhythm-1 (6/6)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`block-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step) | 待提供 | WD | 建议名称: `block-step:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-align`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-align) | 待提供 | WD | 建议名称: `block-step-align:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-insert`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-insert) | 待提供 | WD | 建议名称: `block-step-insert:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-round`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-round) | 待提供 | WD | 建议名称: `block-step-round:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`block-step-size`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-size) | 待提供 | WD | 建议名称: `block-step-size:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
-| [`line-height-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-line-height-step) | 待提供 | WD | 建议名称: `line-height-step:`; 建议提供: Rhythm 属性用于垂直节奏排版,低优先级但适合排版学习完整性。 |
+| [`block-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step) | ✓ | WD | `block-step:`; 支持单项 size/insert/align/round 值、bracket 组合 shorthand、变量和全局关键字。 |
+| [`block-step-align`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-align) | ✓ | WD | `block-step-align:`; 支持 `auto`/`center`/`start`/`end`、变量和全局关键字。 |
+| [`block-step-insert`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-insert) | ✓ | WD | `block-step-insert:`; 支持 `margin-box`/`padding-box`/`content-box`、变量和全局关键字。 |
+| [`block-step-round`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-round) | ✓ | WD | `block-step-round:`; 支持 `up`/`down`/`nearest`、变量和全局关键字。 |
+| [`block-step-size`](https://www.w3.org/TR/css-rhythm-1/#propdef-block-step-size) | ✓ | WD | `block-step-size:`; 支持 `none`、非负长度、变量、bracket 任意值和全局关键字。 |
+| [`line-height-step`](https://www.w3.org/TR/css-rhythm-1/#propdef-line-height-step) | ✓ | WD | `line-height-step:`; 支持非负长度、变量、bracket 任意值和全局关键字。 |
 
-### css-round-display-1 (0/2)
-
-| W3C property | TeaCSS | W3C 状态 | 备注 |
-|---|:---:|:---:|---|
-| [`border-boundary`](https://www.w3.org/TR/css-round-display-1/#propdef-border-boundary) | 待提供 | WD | 建议名称: `border-boundary:`; 建议提供: Round Display 属性面向圆形屏幕专项,低优先级覆盖即可。 |
-| [`shape-inside`](https://www.w3.org/TR/css-round-display-1/#propdef-shape-inside) | 待提供 | WD | 建议名称: `shape-inside:`; 建议提供: Round Display 属性面向圆形屏幕专项,低优先级覆盖即可。 |
-
-### css-ruby-1 (0/4)
+### css-round-display-1 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`ruby-align`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-align) | 待提供 | WD | 建议名称: `ruby-align:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
-| [`ruby-merge`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-merge) | 待提供 | WD | 建议名称: `ruby-merge:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
-| [`ruby-overhang`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-overhang) | 待提供 | WD | 建议名称: `ruby-overhang:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
-| [`ruby-position`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-position) | 待提供 | WD | 建议名称: `ruby-position:`; 建议提供: Ruby 排版是东亚文字基础能力,适合 typography 专项 Story。 |
+| [`border-boundary`](https://www.w3.org/TR/css-round-display-1/#propdef-border-boundary) | ✓ | WD | `border-boundary:`; 支持 `none`/`parent`/`display`、变量、bracket 任意值和全局关键字。 |
+| [`shape-inside`](https://www.w3.org/TR/css-round-display-1/#propdef-shape-inside) | ✓ | WD | `shape-inside:`; 支持 `auto`/`outside-shape`/`display`、shape-box、bracket 基础形状/图片、变量和全局关键字。 |
+
+### css-ruby-1 (4/4)
+
+| W3C property | TeaCSS | W3C 状态 | 备注 |
+|---|:---:|:---:|---|
+| [`ruby-align`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-align) | ✓ | WD | `ruby-align:`; 支持枚举、变量和全局关键字。 |
+| [`ruby-merge`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-merge) | ✓ | WD | `ruby-merge:`; 支持枚举、变量和全局关键字。 |
+| [`ruby-overhang`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-overhang) | ✓ | WD | `ruby-overhang:`; 支持枚举、变量和全局关键字。 |
+| [`ruby-position`](https://www.w3.org/TR/css-ruby-1/#propdef-ruby-position) | ✓ | WD | `ruby-position:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
 ### css-scroll-anchoring-1 (1/1)
 
@@ -848,12 +845,12 @@ td:last-child {
 | [`scroll-snap-stop`](https://www.w3.org/TR/css-scroll-snap-1/#propdef-scroll-snap-stop) | ✓ | CR | `snap-stop:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 | [`scroll-snap-type`](https://www.w3.org/TR/css-scroll-snap-1/#propdef-scroll-snap-type) | ✓ | CR | `snap-type:`; 建议保留: 滚动、裁剪和滚动条是常见 UI 行为,现有覆盖值得保留。 |
 
-### css-scroll-snap-2 (0/2)
+### css-scroll-snap-2 (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`scroll-initial-target`](https://drafts.csswg.org/css-scroll-snap-2/#propdef-scroll-initial-target) | 待提供 | ED | 建议名称: `scroll-initial-target:`; 建议提供: 虽为 ED,但已有 MDN/Chrome 平台证据,适合 scroll snap 初始目标教学。 |
-| [`scroll-start-target`](https://www.w3.org/TR/css-scroll-snap-2/#propdef-scroll-start-target) | 待提供 | FPWD | 建议名称: `scroll-start-target:`; 建议提供: 与 `scroll-initial-target` 同一学习主题,可成组实现。 |
+| [`scroll-initial-target`](https://drafts.csswg.org/css-scroll-snap-2/#propdef-scroll-initial-target) | ✓ | ED | `scroll-initial-target:`; 支持 `none`/`nearest`、变量和全局关键字。 |
+| [`scroll-start-target`](https://www.w3.org/TR/css-scroll-snap-2/#propdef-scroll-start-target) | ✓ | FPWD | `scroll-start-target:`; 支持 `none`/`auto`、变量和全局关键字。 |
 
 ### css-scrollbars-1 (2/2)
 
@@ -881,7 +878,7 @@ td:last-child {
 | [`min-width`](https://www.w3.org/TR/css-sizing-3/#propdef-min-width) | ✓ | WD | `min-w:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`width`](https://www.w3.org/TR/css-sizing-3/#propdef-width) | ✓ | WD | `w:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 
-### css-sizing-4 (6/8)
+### css-sizing-4 (7/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -892,31 +889,31 @@ td:last-child {
 | [`contain-intrinsic-size`](https://www.w3.org/TR/css-sizing-4/#propdef-contain-intrinsic-size) | ✓ | WD | `contain-intrinsic-size:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`contain-intrinsic-width`](https://www.w3.org/TR/css-sizing-4/#propdef-contain-intrinsic-width) | ✓ | WD | `contain-intrinsic-width:`; 建议保留: 盒模型、尺寸和定位基础属性,删除会降低新手学习完整性。 |
 | [`frame-sizing`](https://drafts.csswg.org/css-sizing-4/#propdef-frame-sizing) | × | ED | 不提供: 编辑草案属性,实现和教学证据不足。 |
-| [`min-intrinsic-sizing`](https://www.w3.org/TR/css-sizing-4/#propdef-min-intrinsic-sizing) | 待提供 | WD | 建议名称: `min-intrinsic-sizing:`; 建议提供: intrinsic sizing 控制有助于解释自动尺寸,与 sizing 规则成组。 |
+| [`min-intrinsic-sizing`](https://www.w3.org/TR/css-sizing-4/#propdef-min-intrinsic-sizing) | ✓ | WD | `min-intrinsic-sizing:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
-### css-speech-1 (0/19)
+### css-speech-1 (19/19)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`cue`](https://www.w3.org/TR/css-speech-1/#propdef-cue) | 待提供 | CRD | 建议名称: `cue:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`cue-after`](https://www.w3.org/TR/css-speech-1/#propdef-cue-after) | 待提供 | CRD | 建议名称: `cue-after:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`cue-before`](https://www.w3.org/TR/css-speech-1/#propdef-cue-before) | 待提供 | CRD | 建议名称: `cue-before:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`pause`](https://www.w3.org/TR/css-speech-1/#propdef-pause) | 待提供 | CRD | 建议名称: `pause:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`pause-after`](https://www.w3.org/TR/css-speech-1/#propdef-pause-after) | 待提供 | CRD | 建议名称: `pause-after:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`pause-before`](https://www.w3.org/TR/css-speech-1/#propdef-pause-before) | 待提供 | CRD | 建议名称: `pause-before:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`rest`](https://www.w3.org/TR/css-speech-1/#propdef-rest) | 待提供 | CRD | 建议名称: `rest:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`rest-after`](https://www.w3.org/TR/css-speech-1/#propdef-rest-after) | 待提供 | CRD | 建议名称: `rest-after:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`rest-before`](https://www.w3.org/TR/css-speech-1/#propdef-rest-before) | 待提供 | CRD | 建议名称: `rest-before:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`speak`](https://www.w3.org/TR/css-speech-1/#propdef-speak) | 待提供 | CRD | 建议名称: `speak:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`speak-as`](https://www.w3.org/TR/css-speech-1/#propdef-speak-as) | 待提供 | CRD | 建议名称: `speak-as:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-balance`](https://www.w3.org/TR/css-speech-1/#propdef-voice-balance) | 待提供 | CRD | 建议名称: `voice-balance:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-duration`](https://www.w3.org/TR/css-speech-1/#propdef-voice-duration) | 待提供 | CRD | 建议名称: `voice-duration:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-family`](https://www.w3.org/TR/css-speech-1/#propdef-voice-family) | 待提供 | CRD | 建议名称: `voice-family:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-pitch`](https://www.w3.org/TR/css-speech-1/#propdef-voice-pitch) | 待提供 | CRD | 建议名称: `voice-pitch:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-range`](https://www.w3.org/TR/css-speech-1/#propdef-voice-range) | 待提供 | CRD | 建议名称: `voice-range:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-rate`](https://www.w3.org/TR/css-speech-1/#propdef-voice-rate) | 待提供 | CRD | 建议名称: `voice-rate:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-stress`](https://www.w3.org/TR/css-speech-1/#propdef-voice-stress) | 待提供 | CRD | 建议名称: `voice-stress:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
-| [`voice-volume`](https://www.w3.org/TR/css-speech-1/#propdef-voice-volume) | 待提供 | CRD | 建议名称: `voice-volume:`; 建议提供: CSS Speech 是无障碍/语音媒体 WD,与已剔除 CSS2 aural 不同,可低优先级专项提供。 |
+| [`cue`](https://www.w3.org/TR/css-speech-1/#propdef-cue) | ✓ | CRD | `cue:`; 建议保留: CSS Speech aural cue shorthand,与 longhand 同批提供便于学习 aural box model。 |
+| [`cue-after`](https://www.w3.org/TR/css-speech-1/#propdef-cue-after) | ✓ | CRD | `cue-after:`; 建议保留: CSS Speech cue longhand。 |
+| [`cue-before`](https://www.w3.org/TR/css-speech-1/#propdef-cue-before) | ✓ | CRD | `cue-before:`; 建议保留: CSS Speech cue longhand。 |
+| [`pause`](https://www.w3.org/TR/css-speech-1/#propdef-pause) | ✓ | CRD | `pause:`; 建议保留: CSS Speech aural pause shorthand,与 longhand 同批提供便于学习 aural box model。 |
+| [`pause-after`](https://www.w3.org/TR/css-speech-1/#propdef-pause-after) | ✓ | CRD | `pause-after:`; 建议保留: CSS Speech pause longhand。 |
+| [`pause-before`](https://www.w3.org/TR/css-speech-1/#propdef-pause-before) | ✓ | CRD | `pause-before:`; 建议保留: CSS Speech pause longhand。 |
+| [`rest`](https://www.w3.org/TR/css-speech-1/#propdef-rest) | ✓ | CRD | `rest:`; 建议保留: CSS Speech aural rest shorthand,与 longhand 同批提供便于学习 aural box model。 |
+| [`rest-after`](https://www.w3.org/TR/css-speech-1/#propdef-rest-after) | ✓ | CRD | `rest-after:`; 建议保留: CSS Speech rest longhand。 |
+| [`rest-before`](https://www.w3.org/TR/css-speech-1/#propdef-rest-before) | ✓ | CRD | `rest-before:`; 建议保留: CSS Speech rest longhand。 |
+| [`speak`](https://www.w3.org/TR/css-speech-1/#propdef-speak) | ✓ | CRD | `speak:`; 建议保留: CSS Speech speech-tree participation control。 |
+| [`speak-as`](https://www.w3.org/TR/css-speech-1/#propdef-speak-as) | ✓ | CRD | `speak-as:`; 建议保留: CSS Speech pronunciation mode control。 |
+| [`voice-balance`](https://www.w3.org/TR/css-speech-1/#propdef-voice-balance) | ✓ | CRD | `voice-balance:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-duration`](https://www.w3.org/TR/css-speech-1/#propdef-voice-duration) | ✓ | CRD | `voice-duration:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-family`](https://www.w3.org/TR/css-speech-1/#propdef-voice-family) | ✓ | CRD | `voice-family:`; 建议保留: CSS Speech generic voice 和 named voice family 入口。 |
+| [`voice-pitch`](https://www.w3.org/TR/css-speech-1/#propdef-voice-pitch) | ✓ | CRD | `voice-pitch:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-range`](https://www.w3.org/TR/css-speech-1/#propdef-voice-range) | ✓ | CRD | `voice-range:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-rate`](https://www.w3.org/TR/css-speech-1/#propdef-voice-rate) | ✓ | CRD | `voice-rate:`; 建议保留: CSS Speech synthesis rate control。 |
+| [`voice-stress`](https://www.w3.org/TR/css-speech-1/#propdef-voice-stress) | ✓ | CRD | `voice-stress:`; 建议保留: 已按 CSS Speech 1 CRD 提供,at-risk 状态不阻塞已决策覆盖。 |
+| [`voice-volume`](https://www.w3.org/TR/css-speech-1/#propdef-voice-volume) | ✓ | CRD | `voice-volume:`; 建议保留: CSS Speech synthesis volume control。 |
 
 ### css-tables-3 (5/5)
 
@@ -935,46 +932,46 @@ td:last-child {
 | [`chains`](https://www.w3.org/TR/css-template-3/#chains0) | × | NOTE | 不提供: W3C Note 信息性条目,不是推荐轨道 property。 |
 | [`flow`](https://www.w3.org/TR/css-template-3/#flow0) | × | NOTE | 不提供: W3C Note 信息性条目,不是推荐轨道 property。 |
 
-### css-text-4 (19/34)
+### css-text-4 (34/34)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`hanging-punctuation`](https://www.w3.org/TR/css-text-4/#propdef-hanging-punctuation) | ✓ | WD | `hanging-punctuation:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`hyphenate-character`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-character) | ✓ | WD | `hyphenate-character:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`hyphenate-limit-chars`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-chars) | 待提供 | WD | 建议名称: `hyphenate-limit-chars:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`hyphenate-limit-last`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-last) | 待提供 | WD | 建议名称: `hyphenate-limit-last:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`hyphenate-limit-lines`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-lines) | 待提供 | WD | 建议名称: `hyphenate-limit-lines:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`hyphenate-limit-zone`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-zone) | 待提供 | WD | 建议名称: `hyphenate-limit-zone:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`hyphenate-limit-chars`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-chars) | ✓ | WD | `hyphenate-limit-chars:`; 支持 `auto`、正整数、组合任意值、变量和全局关键字。 |
+| [`hyphenate-limit-last`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-last) | ✓ | WD | `hyphenate-limit-last:`; 支持枚举、变量和全局关键字。 |
+| [`hyphenate-limit-lines`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-lines) | ✓ | WD | `hyphenate-limit-lines:`; 支持 `no-limit`、正整数、变量和全局关键字。 |
+| [`hyphenate-limit-zone`](https://www.w3.org/TR/css-text-4/#propdef-hyphenate-limit-zone) | ✓ | WD | `hyphenate-limit-zone:`; 支持长度/百分比、变量和全局关键字。 |
 | [`hyphens`](https://www.w3.org/TR/css-text-4/#propdef-hyphens) | ✓ | WD | `hyphens:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`letter-spacing`](https://www.w3.org/TR/css-text-4/#propdef-letter-spacing) | ✓ | WD | `letter-spacing:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`line-break`](https://www.w3.org/TR/css-text-4/#propdef-line-break) | ✓ | WD | `line-break:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`line-padding`](https://www.w3.org/TR/css-text-4/#propdef-line-padding) | 待提供 | WD | 建议名称: `line-padding:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`line-padding`](https://www.w3.org/TR/css-text-4/#propdef-line-padding) | ✓ | WD | `line-padding:`; 支持长度、变量和全局关键字。 |
 | [`overflow-wrap`](https://www.w3.org/TR/css-text-4/#propdef-overflow-wrap) | ✓ | WD | `overflow-wrap:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`tab-size`](https://www.w3.org/TR/css-text-4/#propdef-tab-size) | ✓ | WD | `tab-size:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-align`](https://www.w3.org/TR/css-text-4/#propdef-text-align) | ✓ | WD | `text-align:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-align-all`](https://www.w3.org/TR/css-text-4/#propdef-text-align-all) | 待提供 | WD | 建议名称: `text-align-all:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`text-align-all`](https://www.w3.org/TR/css-text-4/#propdef-text-align-all) | ✓ | WD | `text-align-all:`; 支持枚举、任意值、变量和全局关键字。 |
 | [`text-align-last`](https://www.w3.org/TR/css-text-4/#propdef-text-align-last) | ✓ | WD | `text-align-last:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-autospace`](https://www.w3.org/TR/css-text-4/#propdef-text-autospace) | 待提供 | WD | 建议名称: `text-autospace:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`text-group-align`](https://www.w3.org/TR/css-text-4/#propdef-text-group-align) | 待提供 | WD | 建议名称: `text-group-align:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`text-autospace`](https://www.w3.org/TR/css-text-4/#propdef-text-autospace) | ✓ | WD | `text-autospace:`; 支持枚举、组合任意值、变量和全局关键字。 |
+| [`text-group-align`](https://www.w3.org/TR/css-text-4/#propdef-text-group-align) | ✓ | WD | `text-group-align:`; 支持枚举、任意值、变量和全局关键字。 |
 | [`text-indent`](https://www.w3.org/TR/css-text-4/#propdef-text-indent) | ✓ | WD | `text-indent:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-justify`](https://www.w3.org/TR/css-text-4/#propdef-text-justify) | ✓ | WD | `text-justify:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-spacing`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing) | 待提供 | WD | 建议名称: `text-spacing:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`text-spacing-trim`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing-trim) | 待提供 | WD | 建议名称: `text-spacing-trim:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`text-spacing`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing) | ✓ | WD | `text-spacing:`; 支持枚举、组合任意值、变量和全局关键字。 |
+| [`text-spacing-trim`](https://www.w3.org/TR/css-text-4/#propdef-text-spacing-trim) | ✓ | WD | `text-spacing-trim:`; 支持枚举、任意值、变量和全局关键字。 |
 | [`text-transform`](https://www.w3.org/TR/css-text-4/#propdef-text-transform) | ✓ | WD | `text-transform:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-wrap`](https://www.w3.org/TR/css-text-4/#propdef-text-wrap) | ✓ | WD | `text-wrap:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-wrap-mode`](https://www.w3.org/TR/css-text-4/#propdef-text-wrap-mode) | ✓ | WD | `text-wrap-mode:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-wrap-style`](https://www.w3.org/TR/css-text-4/#propdef-text-wrap-style) | ✓ | WD | `text-wrap-style:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`white-space`](https://www.w3.org/TR/css-text-4/#propdef-white-space) | ✓ | WD | `white-space:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`white-space-collapse`](https://www.w3.org/TR/css-text-4/#propdef-white-space-collapse) | ✓ | WD | `white-space-collapse:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`white-space-trim`](https://www.w3.org/TR/css-text-4/#propdef-white-space-trim) | 待提供 | WD | 建议名称: `white-space-trim:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`white-space-trim`](https://www.w3.org/TR/css-text-4/#propdef-white-space-trim) | ✓ | WD | `white-space-trim:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`word-break`](https://www.w3.org/TR/css-text-4/#propdef-word-break) | ✓ | WD | `word-break:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`word-space-transform`](https://www.w3.org/TR/css-text-4/#propdef-word-space-transform) | 待提供 | WD | 建议名称: `word-space-transform:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`word-space-transform`](https://www.w3.org/TR/css-text-4/#propdef-word-space-transform) | ✓ | WD | `word-space-transform:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`word-spacing`](https://www.w3.org/TR/css-text-4/#propdef-word-spacing) | ✓ | WD | `word-spacing:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`wrap-after`](https://www.w3.org/TR/css-text-4/#propdef-wrap-after) | 待提供 | WD | 建议名称: `wrap-after:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`wrap-before`](https://www.w3.org/TR/css-text-4/#propdef-wrap-before) | 待提供 | WD | 建议名称: `wrap-before:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
-| [`wrap-inside`](https://www.w3.org/TR/css-text-4/#propdef-wrap-inside) | 待提供 | WD | 建议名称: `wrap-inside:`; 建议提供: Text Level 4 排版 longhand,适合和现有 text/white-space/hyphenation 规则成组。 |
+| [`wrap-after`](https://www.w3.org/TR/css-text-4/#propdef-wrap-after) | ✓ | WD | `wrap-after:`; 支持枚举、任意值、变量和全局关键字。 |
+| [`wrap-before`](https://www.w3.org/TR/css-text-4/#propdef-wrap-before) | ✓ | WD | `wrap-before:`; 支持枚举、任意值、变量和全局关键字。 |
+| [`wrap-inside`](https://www.w3.org/TR/css-text-4/#propdef-wrap-inside) | ✓ | WD | `wrap-inside:`; 支持枚举、任意值、变量和全局关键字。 |
 
-### css-text-decor-3 (8/10)
+### css-text-decor-3 (9/10)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -987,21 +984,21 @@ td:last-child {
 | [`text-emphasis-position`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-emphasis-position) | ✓ | CRD | 当前 `emphasis-position:`; 建议改名为 `text-emphasis-position:`; 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-emphasis-style`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-emphasis-style) | ✓ | CRD | 当前 `emphasis-style:`; 建议改名为 `text-emphasis-style:`; 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-shadow`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-shadow) | ✓ | CRD | `text-shadow:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-underline-position`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-underline-position) | 待提供 | CRD | 建议名称: `text-underline-position:`; 建议提供: underline position 是常用文本装饰 longhand,与 underline/decoration 规则成组。 |
+| [`text-underline-position`](https://www.w3.org/TR/css-text-decor-3/#propdef-text-underline-position) | ✓ | CRD | `text-underline-position:`; 支持枚举、组合任意值、变量和全局关键字。 |
 
-### css-text-decor-4 (3/10)
+### css-text-decor-4 (10/10)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`text-decoration-inset`](https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-inset) | 待提供 | ED | 建议名称: `text-decoration-inset:`; 建议提供: 已有 Chrome 平台信号,可与 text-decoration longhand 组一起教学。 |
-| [`text-decoration-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip) | 待提供 | WD | 建议名称: `text-decoration-skip:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
-| [`text-decoration-skip-box`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-box) | 待提供 | WD | 建议名称: `text-decoration-skip-box:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
+| [`text-decoration-inset`](https://drafts.csswg.org/css-text-decor-4/#propdef-text-decoration-inset) | ✓ | ED | `text-decoration-inset:`; 支持 `auto`、长度、变量和全局关键字。 |
+| [`text-decoration-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip) | ✓ | WD | `text-decoration-skip:`; 支持枚举、变量和全局关键字。 |
+| [`text-decoration-skip-box`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-box) | ✓ | WD | `text-decoration-skip-box:`; 支持枚举、变量和全局关键字。 |
 | [`text-decoration-skip-ink`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-ink) | ✓ | WD | `text-decoration-skip-ink:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-decoration-skip-inset`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-inset) | 待提供 | WD | 建议名称: `text-decoration-skip-inset:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
-| [`text-decoration-skip-self`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-self) | 待提供 | WD | 建议名称: `text-decoration-skip-self:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
-| [`text-decoration-skip-spaces`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-spaces) | 待提供 | WD | 建议名称: `text-decoration-skip-spaces:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
+| [`text-decoration-skip-inset`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-inset) | ✓ | WD | `text-decoration-skip-inset:`; 支持枚举、变量和全局关键字。 |
+| [`text-decoration-skip-self`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-self) | ✓ | WD | `text-decoration-skip-self:`; 支持枚举、组合任意值、变量和全局关键字。 |
+| [`text-decoration-skip-spaces`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-skip-spaces) | ✓ | WD | `text-decoration-skip-spaces:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`text-decoration-thickness`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-decoration-thickness) | ✓ | WD | `decoration-thickness:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`text-emphasis-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-emphasis-skip) | 待提供 | WD | 建议名称: `text-emphasis-skip:`; 建议提供: Text Decoration Level 4 skip/inset longhand 可补充下划线避让教学,低优先级实现。 |
+| [`text-emphasis-skip`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-emphasis-skip) | ✓ | WD | `text-emphasis-skip:`; 支持枚举、组合任意值、变量和全局关键字。 |
 | [`text-underline-offset`](https://www.w3.org/TR/css-text-decor-4/#propdef-text-underline-offset) | ✓ | WD | `underline-offset:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
 ### css-transforms-1 (3/3)
@@ -1055,32 +1052,32 @@ td:last-child {
 | [`resize`](https://www.w3.org/TR/css-ui-3/#propdef-resize) | ✓ | REC | `resize:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`text-overflow`](https://www.w3.org/TR/css-ui-3/#propdef-text-overflow) | ✓ | REC | `text-overflow:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 
-### css-ui-4 (5/16)
+### css-ui-4 (15/16)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`accent-color`](https://www.w3.org/TR/css-ui-4/#propdef-accent-color) | ✓ | WD | `accent-color:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`appearance`](https://www.w3.org/TR/css-ui-4/#propdef-appearance) | ✓ | WD | `appearance:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`caret`](https://www.w3.org/TR/css-ui-4/#propdef-caret) | × | WD | 不提供: shorthand 固定不新增;由 `caret-color`、`caret-shape`、`caret-animation` 承接或单独评审。 |
-| [`caret-animation`](https://www.w3.org/TR/css-ui-4/#propdef-caret-animation) | 待提供 | WD | 建议名称: `caret-animation:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
+| [`caret-animation`](https://www.w3.org/TR/css-ui-4/#propdef-caret-animation) | ✓ | WD | `caret-animation:`; 支持 `auto`/`manual`、变量和全局关键字。 |
 | [`caret-shape`](https://www.w3.org/TR/css-ui-4/#propdef-caret-shape) | ✓ | WD | `caret-shape:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
-| [`interactivity`](https://www.w3.org/TR/css-ui-4/#propdef-interactivity) | 待提供 | WD | 建议名称: `interactivity:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`interest-delay`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay) | 待提供 | WD | 建议名称: `interest-delay:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`interest-delay-end`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-end) | 待提供 | WD | 建议名称: `interest-delay-end:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`interest-delay-start`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-start) | 待提供 | WD | 建议名称: `interest-delay-start:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-down`](https://www.w3.org/TR/css-ui-4/#propdef-nav-down) | 待提供 | WD | 建议名称: `nav-down:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-left`](https://www.w3.org/TR/css-ui-4/#propdef-nav-left) | 待提供 | WD | 建议名称: `nav-left:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-right`](https://www.w3.org/TR/css-ui-4/#propdef-nav-right) | 待提供 | WD | 建议名称: `nav-right:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
-| [`nav-up`](https://www.w3.org/TR/css-ui-4/#propdef-nav-up) | 待提供 | WD | 建议名称: `nav-up:`; 建议提供: UI 交互属性与光标、焦点、导航相关,适合 interactivity 专项批次。 |
+| [`interactivity`](https://www.w3.org/TR/css-ui-4/#propdef-interactivity) | ✓ | WD | `interactivity:`; 支持 `auto`/`inert`、变量和全局关键字。 |
+| [`interest-delay`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay) | ✓ | WD | `interest-delay:`; 支持 `normal`、时间、组合任意值、变量和全局关键字。 |
+| [`interest-delay-end`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-end) | ✓ | WD | `interest-delay-end:`; 支持 `normal`、时间、变量和全局关键字。 |
+| [`interest-delay-start`](https://www.w3.org/TR/css-ui-4/#propdef-interest-delay-start) | ✓ | WD | `interest-delay-start:`; 支持 `normal`、时间、变量和全局关键字。 |
+| [`nav-down`](https://www.w3.org/TR/css-ui-4/#propdef-nav-down) | ✓ | WD | `nav-down:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
+| [`nav-left`](https://www.w3.org/TR/css-ui-4/#propdef-nav-left) | ✓ | WD | `nav-left:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
+| [`nav-right`](https://www.w3.org/TR/css-ui-4/#propdef-nav-right) | ✓ | WD | `nav-right:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
+| [`nav-up`](https://www.w3.org/TR/css-ui-4/#propdef-nav-up) | ✓ | WD | `nav-up:`; 支持 `auto`、任意目标表达式、变量和全局关键字。 |
 | [`pointer-events`](https://www.w3.org/TR/css-ui-4/#propdef-pointer-events) | ✓ | WD | `pointer-events:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 | [`user-select`](https://www.w3.org/TR/css-ui-4/#propdef-user-select) | ✓ | WD | `user-select:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
-| [`window-drag`](https://drafts.csswg.org/css-ui-4/#propdef-window-drag) | 待提供 | ED | 建议名称: `window-drag:`; 建议提供: 桌面 WebView / PWA / app shell 标题栏拖拽有实际场景,可作为 interactivity 专项低优先级补齐。 |
+| [`window-drag`](https://drafts.csswg.org/css-ui-4/#propdef-window-drag) | ✓ | ED | `window-drag:`; 支持 `none`/`move`、变量和全局关键字。 |
 
-### css-values-5 (0/1)
+### css-values-5 (1/1)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`interpolate-size`](https://www.w3.org/TR/css-values-5/#propdef-interpolate-size) | 待提供 | WD | 建议名称: `interpolate-size:`; 建议提供: `interpolate-size` 已有生态关注,能教学 auto 尺寸动画过渡。 |
+| [`interpolate-size`](https://www.w3.org/TR/css-values-5/#propdef-interpolate-size) | ✓ | WD | `interpolate-size:`; 支持 `numeric-only`/`allow-keywords`、变量和全局关键字。 |
 
 ### css-variables-1 (1/1)
 
@@ -1094,13 +1091,13 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`view-transition-name`](https://www.w3.org/TR/css-view-transitions-1/#propdef-view-transition-name) | ✓ | CRD | `view-transition-name:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### css-view-transitions-2 (0/3)
+### css-view-transitions-2 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`view-transition-class`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-class) | 待提供 | WD | 建议名称: `view-transition-class:`; 建议提供: View Transitions L2 与现有 `view-transition-name:` 成组,适合现代页面过渡教学。 |
-| [`view-transition-group`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-group) | 待提供 | WD | 建议名称: `view-transition-group:`; 建议提供: View Transitions L2 与现有 `view-transition-name:` 成组,适合现代页面过渡教学。 |
-| [`view-transition-scope`](https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-scope) | 待提供 | ED | 建议名称: `view-transition-scope:`; 建议提供: View Transitions L2 已有生态/Can I Use 信号,与现有 view-transition 规则成组。 |
+| [`view-transition-class`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-class) | ✓ | WD | `view-transition-class:`; 支持 `none`、自定义 ident、任意列表、变量和全局关键字。 |
+| [`view-transition-group`](https://www.w3.org/TR/css-view-transitions-2/#propdef-view-transition-group) | ✓ | WD | `view-transition-group:`; 支持枚举、自定义 ident、变量和全局关键字。 |
+| [`view-transition-scope`](https://drafts.csswg.org/css-view-transitions-2/#propdef-view-transition-scope) | ✓ | ED | `view-transition-scope:`; 支持 `none`/`all`、变量和全局关键字。 |
 
 ### css-viewport (1/1)
 
@@ -1114,7 +1111,7 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`will-change`](https://www.w3.org/TR/css-will-change-1/#propdef-will-change) | ✓ | CRD | `will-change:`; 建议保留: 已提供且属于 CRD 覆盖项,当前没有删除收益高于迁移成本的证据。 |
 
-### css-writing-modes-3 (4/6)
+### css-writing-modes-3 (5/6)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -1122,7 +1119,7 @@ td:last-child {
 | [`glyph-orientation-vertical`](https://www.w3.org/TR/css-writing-modes-3/#propdef-glyph-orientation-vertical) | × | REC | 不提供: SVG/CSS 历史遗留;使用 `writing-mode:` 或 `text-orientation:`。 |
 | [`text-combine-upright`](https://www.w3.org/TR/css-writing-modes-3/#propdef-text-combine-upright) | ✓ | REC | `text-combine-upright:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 | [`text-orientation`](https://www.w3.org/TR/css-writing-modes-3/#propdef-text-orientation) | ✓ | REC | `text-orientation:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
-| [`unicode-bidi`](https://www.w3.org/TR/css-writing-modes-3/#propdef-unicode-bidi) | 待提供 | REC | 建议名称: `unicode-bidi:`; 建议提供: `unicode-bidi` 是双向文本基础属性,与 writing-mode/direction 成组。 |
+| [`unicode-bidi`](https://www.w3.org/TR/css-writing-modes-3/#propdef-unicode-bidi) | ✓ | REC | `unicode-bidi:`; 支持枚举、变量和全局关键字。 |
 | [`writing-mode`](https://www.w3.org/TR/css-writing-modes-3/#propdef-writing-mode) | ✓ | REC | `writing-mode:`; 建议保留: 文字排版和国际化学习价值高,适合 Storybook 教学。 |
 
 ### css2 (1/5)
@@ -1135,12 +1132,12 @@ td:last-child {
 | [`property-name`](https://drafts.csswg.org/css2/#propdef-property-name) | × | ED | 不提供: W3C index 占位/历史条目,非实际可教学 CSS property。 |
 | [`z-index`](https://drafts.csswg.org/css2/#propdef-z-index) | ✓ | ED | `z:`; 建议保留: 经典层叠属性;ED 来源只是索引指向 CSS2 draft,不建议删除。 |
 
-### css3-exclusions (0/2)
+### css3-exclusions (2/2)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`wrap-flow`](https://www.w3.org/TR/css3-exclusions/#propdef-wrap-flow) | 待提供 | WD | 建议名称: `wrap-flow:`; 建议提供: Exclusions wrap 属性是布局专项 WD,低优先级但可保留学习入口。 |
-| [`wrap-through`](https://www.w3.org/TR/css3-exclusions/#propdef-wrap-through) | 待提供 | WD | 建议名称: `wrap-through:`; 建议提供: Exclusions wrap 属性是布局专项 WD,低优先级但可保留学习入口。 |
+| [`wrap-flow`](https://www.w3.org/TR/css3-exclusions/#propdef-wrap-flow) | ✓ | WD | `wrap-flow:`; 支持 `auto`/`both`/`start`/`end`/`minimum`/`maximum`/`clear`、变量、bracket 任意值和全局关键字。 |
+| [`wrap-through`](https://www.w3.org/TR/css3-exclusions/#propdef-wrap-through) | ✓ | WD | `wrap-through:`; 支持 `wrap`/`none`、变量、bracket 任意值和全局关键字。 |
 
 ### fill-stroke-3 (11/28)
 
@@ -1175,15 +1172,15 @@ td:last-child {
 | [`stroke-size`](https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-size) | × | FPWD | 不提供: Fill/Stroke 新草案 paint layer longhand,浏览器证据不足。 |
 | [`stroke-width`](https://www.w3.org/TR/fill-stroke-3/#propdef-stroke-width) | ✓ | FPWD | `stroke-width:`; 建议保留: SVG paint/stroke 基础属性,学习价值明确,删除收益低。 |
 
-### filter-effects-1 (1/5)
+### filter-effects-1 (5/5)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`color-interpolation-filters`](https://www.w3.org/TR/filter-effects-1/#propdef-color-interpolation-filters) | 待提供 | WD | 建议名称: `color-interpolation-filters:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
+| [`color-interpolation-filters`](https://www.w3.org/TR/filter-effects-1/#propdef-color-interpolation-filters) | ✓ | WD | `color-interpolation-filters:`; 建议保留: SVG/filter 色彩属性已成组实现,补全 filter effects 学习面。 |
 | [`filter`](https://www.w3.org/TR/filter-effects-1/#propdef-filter) | ✓ | WD | `filter:`; 建议保留: 视觉效果属性已成组实现,能支撑完整 CSS 学习路径。 |
-| [`flood-color`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-color) | 待提供 | WD | 建议名称: `flood-color:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
-| [`flood-opacity`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-opacity) | 待提供 | WD | 建议名称: `flood-opacity:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
-| [`lighting-color`](https://www.w3.org/TR/filter-effects-1/#propdef-lighting-color) | 待提供 | WD | 建议名称: `lighting-color:`; 建议提供: SVG/filter 色彩属性可补全 filter effects 学习面,适合视觉专项批次。 |
+| [`flood-color`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-color) | ✓ | WD | `flood-color:`; 建议保留: SVG/filter 色彩属性已成组实现,补全 filter effects 学习面。 |
+| [`flood-opacity`](https://www.w3.org/TR/filter-effects-1/#propdef-flood-opacity) | ✓ | WD | `flood-opacity:`; 建议保留: SVG/filter alpha 属性已成组实现,补全 filter effects 学习面。 |
+| [`lighting-color`](https://www.w3.org/TR/filter-effects-1/#propdef-lighting-color) | ✓ | WD | `lighting-color:`; 建议保留: SVG/filter 光源颜色属性已成组实现,补全 filter effects 学习面。 |
 
 ### motion-1 (5/6)
 
@@ -1196,7 +1193,7 @@ td:last-child {
 | [`offset-position`](https://www.w3.org/TR/motion-1/#propdef-offset-position) | ✓ | WD | `offset-position:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`offset-rotate`](https://www.w3.org/TR/motion-1/#propdef-offset-rotate) | ✓ | WD | `offset-rotate:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### scroll-animations-1 (10/11)
+### scroll-animations-1 (11/11)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -1206,24 +1203,24 @@ td:last-child {
 | [`scroll-timeline`](https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline) | ✓ | WD | `scroll-timeline:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`scroll-timeline-axis`](https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline-axis) | ✓ | WD | `scroll-timeline-axis:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`scroll-timeline-name`](https://www.w3.org/TR/scroll-animations-1/#propdef-scroll-timeline-name) | ✓ | WD | `scroll-timeline-name:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
-| [`timeline-scope`](https://www.w3.org/TR/scroll-animations-1/#propdef-timeline-scope) | 待提供 | WD | 建议名称: `timeline-scope:`; 建议提供: `timeline-scope` 与 scroll/view timeline 成组,便于讲解命名时间线作用域。 |
+| [`timeline-scope`](https://www.w3.org/TR/scroll-animations-1/#propdef-timeline-scope) | ✓ | WD | `timeline-scope:`; 支持 `none`、dashed-ident 列表、变量、bracket 任意值和全局关键字。 |
 | [`view-timeline`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline) | ✓ | WD | `view-timeline:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`view-timeline-axis`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-axis) | ✓ | WD | `view-timeline-axis:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`view-timeline-inset`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-inset) | ✓ | WD | `view-timeline-inset:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 | [`view-timeline-name`](https://www.w3.org/TR/scroll-animations-1/#propdef-view-timeline-name) | ✓ | WD | `view-timeline-name:`; 建议保留: 动效和变换学习价值高,且已按属性拆分维护。 |
 
-### svg-markers (0/8)
+### svg-markers (3/8)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`marker`](https://www.w3.org/TR/svg-markers/#MarkerProperty) | × | FPWD | 不提供: shorthand 固定不新增;由 `marker-start`、`marker-mid`、`marker-end` 承接。 |
-| [`marker-end`](https://www.w3.org/TR/svg-markers/#MarkerEndProperty) | 待提供 | FPWD | 建议名称: `marker-end:`; 建议提供: SVG marker start/mid/end 是基础 marker 定位入口,比 knockout/pattern 更稳定可教。 |
+| [`marker-end`](https://www.w3.org/TR/svg-markers/#MarkerEndProperty) | ✓ | FPWD | `svg-marker-end:` → `marker-end`; 建议保留: SVG vertex marker longhand,支持 `none`、`url(...)`、任意值、变量和全局关键字。 |
 | [`marker-knockout-left`](https://www.w3.org/TR/svg-markers/#MarkerKnockoutLeftProperty) | × | FPWD | 不提供: SVG marker knockout 专项能力,浏览器/教学证据不足。 |
 | [`marker-knockout-right`](https://www.w3.org/TR/svg-markers/#MarkerKnockoutRightProperty) | × | FPWD | 不提供: SVG marker knockout 专项能力,浏览器/教学证据不足。 |
-| [`marker-mid`](https://www.w3.org/TR/svg-markers/#MarkerMidProperty) | 待提供 | FPWD | 建议名称: `marker-mid:`; 建议提供: SVG marker start/mid/end 是基础 marker 定位入口,比 knockout/pattern 更稳定可教。 |
+| [`marker-mid`](https://www.w3.org/TR/svg-markers/#MarkerMidProperty) | ✓ | FPWD | `svg-marker-mid:` → `marker-mid`; 建议保留: SVG vertex marker longhand,支持 `none`、`url(...)`、任意值、变量和全局关键字。 |
 | [`marker-pattern`](https://www.w3.org/TR/svg-markers/#MarkerPatternProperty) | × | FPWD | 不提供: SVG marker pattern 专项能力,浏览器/教学证据不足。 |
 | [`marker-segment`](https://www.w3.org/TR/svg-markers/#MarkerSegmentProperty) | × | FPWD | 不提供: SVG marker segment 专项能力,浏览器/教学证据不足。 |
-| [`marker-start`](https://www.w3.org/TR/svg-markers/#MarkerStartProperty) | 待提供 | FPWD | 建议名称: `marker-start:`; 建议提供: SVG marker start/mid/end 是基础 marker 定位入口,比 knockout/pattern 更稳定可教。 |
+| [`marker-start`](https://www.w3.org/TR/svg-markers/#MarkerStartProperty) | ✓ | FPWD | `svg-marker-start:` → `marker-start`; 建议保留: SVG vertex marker longhand,支持 `none`、`url(...)`、任意值、变量和全局关键字。 |
 
 ### svg-strokes (0/3)
 

@@ -10,7 +10,7 @@ function overlapProbe(prefix: string): string {
   if (new RegExp(`^(p|m)${directions}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
   if (/^(?:min-|max-)?(?:square|w|h|inline-size|block-size)$/.test(prefix)) return `${prefix}:1`;
-  if (/^(?:inset|inset-x|inset-y|top|right|bottom|left|start|end)$/.test(prefix)) return `${prefix}:1`;
+  if (/^(?:inset|inset-x|inset-y|inset-block|inset-block-start|inset-block-end|inset-inline|top|right|bottom|left|start|end)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:gap|gap-x|gap-y)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
 
@@ -23,6 +23,25 @@ function overlapProbe(prefix: string): string {
     "flex-wrap": "flex-wrap:wrap",
     "border-collapse": "border-collapse:collapse",
     "grid-columns": "grid-columns:3",
+    "column-rule-break": "column-rule-break:normal",
+    "row-rule-break": "row-rule-break:normal",
+    "column-rule-inset-cap-start": "column-rule-inset-cap-start:1",
+    "column-rule-inset-cap-end": "column-rule-inset-cap-end:1",
+    "column-rule-inset-junction-start": "column-rule-inset-junction-start:1",
+    "column-rule-inset-junction-end": "column-rule-inset-junction-end:1",
+    "row-rule-inset-cap-start": "row-rule-inset-cap-start:1",
+    "row-rule-inset-cap-end": "row-rule-inset-cap-end:1",
+    "row-rule-inset-junction-start": "row-rule-inset-junction-start:1",
+    "row-rule-inset-junction-end": "row-rule-inset-junction-end:1",
+    "column-rule-visibility-items": "column-rule-visibility-items:between",
+    "row-rule-visibility-items": "row-rule-visibility-items:between",
+    "rule-overlap": "rule-overlap:row-over-column",
+    "column-rule-color": "column-rule-color:red-800",
+    "row-rule-color": "row-rule-color:red-800",
+    "column-rule-style": "column-rule-style:solid",
+    "row-rule-style": "row-rule-style:solid",
+    "column-rule-width": "column-rule-width:1",
+    "row-rule-width": "row-rule-width:1",
     "grid-template-columns": "grid-template-columns:3",
     "grid-rows": "grid-rows:2",
     "grid-template-rows": "grid-template-rows:2",
@@ -35,32 +54,130 @@ function overlapProbe(prefix: string): string {
     "grid-row-start": "grid-row-start:2",
     "grid-row-end": "grid-row-end:3",
     "grid-area": "grid-area:auto",
+    "item-direction": "item-direction:row",
+    "item-track": "item-track:column",
+    "item-wrap": "item-wrap:wrap",
+    "item-cross": "item-cross:nowrap",
+    "item-pack": "item-pack:dense",
+    "flow-tolerance": "flow-tolerance:normal",
+    columns: "columns:2",
+    "column-count": "column-count:2",
+    "column-width": "column-width:20",
+    "column-fill": "column-fill:balance",
+    page: "page:invoice",
+    "margin-trim": "margin-trim:block",
+    orphans: "orphans:2",
+    widows: "widows:2",
+    all: "all:initial",
+    "shape-inside": "shape-inside:display",
+    "border-boundary": "border-boundary:display",
+    "wrap-flow": "wrap-flow:both",
+    "wrap-through": "wrap-through:wrap",
+    "bg-position": "bg-position:center",
+    "bg-position-x": "bg-position-x:center",
+    "bg-position-y": "bg-position-y:center",
     overflow: "overflow:hidden",
     "overflow-x": "overflow-x:hidden",
     "overflow-y": "overflow-y:hidden",
+    "overflow-block": "overflow-block:hidden",
+    "overflow-inline": "overflow-inline:hidden",
+    "overflow-clip-margin": "overflow-clip-margin:1",
+    "block-ellipsis": "block-ellipsis:auto",
+    continue: "continue:auto",
+    "max-lines": "max-lines:2",
     "overscroll-behavior": "overscroll-behavior:contain",
     "overscroll-behavior-x": "overscroll-behavior-x:contain",
     "overscroll-behavior-y": "overscroll-behavior-y:contain",
+    "overscroll-behavior-block": "overscroll-behavior-block:contain",
+    "overscroll-behavior-inline": "overscroll-behavior-inline:contain",
+    "scroll-marker-group": "scroll-marker-group:before",
+    "scroll-target-group": "scroll-target-group:auto",
+    "scroll-start-target": "scroll-start-target:auto",
+    "scroll-initial-target": "scroll-initial-target:nearest",
+    "list-marker-side": "list-marker-side:match-self",
     "line-clamp": "line-clamp:2",
     sr: "sr:only",
     "text-overflow": "text-overflow:ellipsis",
     "text-wrap": "text-wrap:wrap",
     "text-wrap-mode": "text-wrap-mode:wrap",
     "text-wrap-style": "text-wrap-style:balance",
+    "text-align": "text-align:center",
+    "text-align-all": "text-align-all:center",
+    "text-align-last": "text-align-last:center",
+    "text-group-align": "text-group-align:center",
+    "text-justify": "text-justify:auto",
+    "text-autospace": "text-autospace:normal",
+    "text-spacing-trim": "text-spacing-trim:trim-both",
+    "text-spacing": "text-spacing:auto",
     "white-space": "white-space:nowrap",
     "white-space-collapse": "white-space-collapse:collapse",
+    "white-space-trim": "white-space-trim:none",
+    "word-space-transform": "word-space-transform:none",
+    "line-padding": "line-padding:1",
+    "vertical-align": "vertical-align:top",
+    "dominant-baseline": "dominant-baseline:auto",
+    "baseline-source": "baseline-source:first",
+    "alignment-baseline": "alignment-baseline:baseline",
+    "baseline-shift": "baseline-shift:super",
+    "line-fit-edge": "line-fit-edge:leading",
+    "line-grid": "line-grid:create",
+    "line-snap": "line-snap:baseline",
+    "box-snap": "box-snap:center",
+    "block-step": "block-step:6",
+    "block-step-size": "block-step-size:6",
+    "block-step-insert": "block-step-insert:padding-box",
+    "block-step-align": "block-step-align:center",
+    "block-step-round": "block-step-round:nearest",
+    "line-height-step": "line-height-step:6",
+    "text-box-trim": "text-box-trim:none",
+    "text-box-edge": "text-box-edge:auto",
+    "inline-sizing": "inline-sizing:normal",
+    "initial-letter": "initial-letter:2",
+    "initial-letter-align": "initial-letter-align:alphabetic",
+    "initial-letter-wrap": "initial-letter-wrap:none",
+    "wrap-before": "wrap-before:auto",
+    "wrap-after": "wrap-after:auto",
+    "wrap-inside": "wrap-inside:auto",
+    "hyphenate-limit-zone": "hyphenate-limit-zone:1",
+    "hyphenate-limit-chars": "hyphenate-limit-chars:6",
+    "hyphenate-limit-lines": "hyphenate-limit-lines:2",
+    "hyphenate-limit-last": "hyphenate-limit-last:none",
+    "unicode-bidi": "unicode-bidi:normal",
+    "ruby-position": "ruby-position:alternate",
+    "ruby-merge": "ruby-merge:auto",
+    "ruby-align": "ruby-align:center",
+    "ruby-overhang": "ruby-overhang:auto",
     "font-variant-caps": "font-variant-caps:small-caps",
     "font-variant-ligatures": "font-variant-ligatures:none",
     "font-variant-numeric": "font-variant-numeric:tabular-nums",
     "font-variant-east-asian": "font-variant-east-asian:jis78",
     "font-variant-alternates": "font-variant-alternates:normal",
     "font-variant-position": "font-variant-position:sub",
+    "font-stretch": "font-stretch:condensed",
+    "font-width": "font-width:condensed",
+    "font-language-override": "font-language-override:normal",
+    "font-palette": "font-palette:light",
+    "font-synthesis-weight": "font-synthesis-weight:auto",
+    "font-synthesis-style": "font-synthesis-style:auto",
+    "font-synthesis-small-caps": "font-synthesis-small-caps:auto",
+    "font-synthesis-position": "font-synthesis-position:auto",
+    "font-variant-emoji": "font-variant-emoji:emoji",
     "text-stroke": "text-stroke:1",
     "text-stroke-width": "text-stroke-width:1",
     "text-stroke-color": "text-stroke-color:red-800",
+    "text-underline-position": "text-underline-position:auto",
+    "text-decoration-inset": "text-decoration-inset:auto",
+    "text-decoration-skip": "text-decoration-skip:auto",
+    "text-decoration-skip-box": "text-decoration-skip-box:all",
+    "text-decoration-skip-inset": "text-decoration-skip-inset:auto",
+    "text-decoration-skip-self": "text-decoration-skip-self:skip-all",
+    "text-decoration-skip-spaces": "text-decoration-skip-spaces:all",
+    "text-decoration-skip-ink": "text-decoration-skip-ink:auto",
     "text-emphasis": "text-emphasis:none",
     "emphasis-style": "emphasis-style:dot",
     "emphasis-color": "emphasis-color:red-800",
+    "emphasis-position": "emphasis-position:over",
+    "text-emphasis-skip": "text-emphasis-skip:spaces",
     outline: "outline:[1px_solid_red]",
     "outline-width": "outline-width:1",
     "outline-style": "outline-style:solid",
@@ -71,6 +188,7 @@ function overlapProbe(prefix: string): string {
     "border-image-width": "border-image-width:1",
     "border-image-outset": "border-image-outset:1",
     "border-repeat": "border-repeat:stretch",
+    "border-shape": "border-shape:none",
     "border-spacing": "border-spacing:1",
     "border-spacing-x": "border-spacing-x:1",
     "border-spacing-y": "border-spacing-y:1",
@@ -78,6 +196,11 @@ function overlapProbe(prefix: string): string {
     "divide-y-width": "divide-y-width:1",
     filter: "filter:none",
     "backdrop-filter": "backdrop-filter:none",
+    "box-shadow-color": "box-shadow-color:red-800",
+    "box-shadow-offset": "box-shadow-offset:1",
+    "box-shadow-blur": "box-shadow-blur:1",
+    "box-shadow-spread": "box-shadow-spread:1",
+    "box-shadow-position": "box-shadow-position:outset",
     "ring-width": "ring-width:1",
     "inset-ring-width": "inset-ring-width:1",
     translate: "translate:1",
@@ -108,12 +231,69 @@ function overlapProbe(prefix: string): string {
     "animation-range": "animation-range:normal",
     "animation-range-start": "animation-range-start:normal",
     "animation-range-end": "animation-range-end:normal",
+    "anchor-scope": "anchor-scope:none",
+    "position-try-fallbacks": "position-try-fallbacks:none",
+    "position-try-order": "position-try-order:normal",
+    "position-vis": "position-vis:always",
+    overlay: "overlay:auto",
+    "reading-flow": "reading-flow:normal",
+    "reading-order": "reading-order:0",
     "scroll-timeline": "scroll-timeline:main",
     "scroll-timeline-name": "scroll-timeline-name:none",
     "scroll-timeline-axis": "scroll-timeline-axis:block",
+    "timeline-scope": "timeline-scope:--reveal",
     "view-timeline": "view-timeline:main",
     "view-timeline-name": "view-timeline-name:none",
     "view-timeline-axis": "view-timeline-axis:block",
+    "caret-animation": "caret-animation:auto",
+    interactivity: "interactivity:auto",
+    "interest-delay": "interest-delay:100",
+    "interest-delay-start": "interest-delay-start:100",
+    "interest-delay-end": "interest-delay-end:100",
+    "nav-up": "nav-up:auto",
+    "nav-right": "nav-right:auto",
+    "nav-down": "nav-down:auto",
+    "nav-left": "nav-left:auto",
+    "window-drag": "window-drag:none",
+    "spatial-navigation-contain": "spatial-navigation-contain:auto",
+    "spatial-navigation-action": "spatial-navigation-action:auto",
+    "spatial-navigation-function": "spatial-navigation-function:normal",
+    "dynamic-range-limit": "dynamic-range-limit:standard",
+    "string-set": "string-set:none",
+    "bookmark-level": "bookmark-level:1",
+    "bookmark-label": "bookmark-label:[content(text)]",
+    "bookmark-state": "bookmark-state:open",
+    running: "running:chapter",
+    "footnote-display": "footnote-display:block",
+    "footnote-policy": "footnote-policy:auto",
+    "image-resolution": "image-resolution:300dpi",
+    "view-transition-class": "view-transition-class:none",
+    "view-transition-group": "view-transition-group:normal",
+    "view-transition-scope": "view-transition-scope:none",
+    "svg-marker-start": "svg-marker-start:none",
+    "svg-marker-mid": "svg-marker-mid:none",
+    "svg-marker-end": "svg-marker-end:none",
+    pause: "pause:none",
+    "pause-before": "pause-before:none",
+    "pause-after": "pause-after:none",
+    rest: "rest:none",
+    "rest-before": "rest-before:none",
+    "rest-after": "rest-after:none",
+    cue: "cue:none",
+    "cue-before": "cue-before:none",
+    "cue-after": "cue-after:none",
+    speak: "speak:auto",
+    "speak-as": "speak-as:normal",
+    "voice-balance": "voice-balance:center",
+    "voice-duration": "voice-duration:auto",
+    "voice-family": "voice-family:male",
+    "voice-pitch": "voice-pitch:medium",
+    "voice-range": "voice-range:medium",
+    "voice-rate": "voice-rate:normal",
+    "voice-stress": "voice-stress:normal",
+    "voice-volume": "voice-volume:medium",
+    "min-intrinsic-sizing": "min-intrinsic-sizing:legacy",
+    "interpolate-size": "interpolate-size:numeric-only",
     "contain-intrinsic-size": "contain-intrinsic-size:1",
     "contain-intrinsic-width": "contain-intrinsic-width:1",
     "contain-intrinsic-height": "contain-intrinsic-height:1",
@@ -123,10 +303,13 @@ function overlapProbe(prefix: string): string {
   if (exact[prefix]) return exact[prefix];
 
   if (/^rounded(?:-|$)/.test(prefix)) return `${prefix}:1x`;
+  if (/^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-radius$/.test(prefix)) return `${prefix}:1x`;
+  if (/^corner(?:-[a-z]+(?:-[a-z]+)*)?(?:-shape)?$/.test(prefix)) return `${prefix}:bevel`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?$/.test(prefix)) return `${prefix}:[1px_solid_red]`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-width$/.test(prefix)) return `${prefix}:1`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-style$/.test(prefix)) return `${prefix}:solid`;
   if (/^border(?:-(?:x|y|t|r|b|l|is|ie|bs|be))?-color$/.test(prefix)) return `${prefix}:red-800`;
+  if (/^overflow-clip-m(?:x|y|t|r|b|l|is|ie|bs|be)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:filter-)?blur$|^backdrop-blur$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:filter-)?(?:brightness|contrast|saturate)$|^backdrop-(?:brightness|contrast|saturate)$/.test(prefix)) return `${prefix}:50`;
   if (/^(?:filter-)?hue-rotate$|^backdrop-hue-rotate$/.test(prefix)) return `${prefix}:90`;
@@ -155,9 +338,12 @@ describe("standard conflict table", () => {
       "margin-left",
       "overflow-x",
       "overflow-y",
+      "overflow-block",
+      "overflow-inline",
       "clip",
       "white-space-collapse",
       "text-wrap-mode",
+      "white-space-trim",
       "border-width-top",
       "border-width-right",
       "border-width-bottom",
@@ -191,6 +377,53 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["border-s"]).toBeUndefined();
     expect(conflicts.overlaps["border-e"]).toBeUndefined();
     expect(conflicts.overlaps.transition).toEqual(["transition-property", "transition-timing-function", "transition-duration"]);
+    expect(conflicts.overlaps.columns).toEqual(["column-width", "column-count"]);
+    expect(conflicts.overlaps["column-count"]).toEqual(["column-count"]);
+    expect(conflicts.overlaps["column-width"]).toEqual(["column-width"]);
+    expect(conflicts.overlaps["reading-flow"]).toEqual(["reading-flow"]);
+    expect(conflicts.overlaps["reading-order"]).toEqual(["reading-order"]);
+    expect(conflicts.overlaps["font-width"]).toEqual(["font-width"]);
+    expect(conflicts.overlaps["font-stretch"]).toEqual(["font-width"]);
+    expect(conflicts.overlaps["font-synthesis-style"]).toEqual(["font-synthesis-style"]);
+    expect(conflicts.overlaps["item-direction"]).toEqual(["item-direction"]);
+    expect(conflicts.overlaps["item-track"]).toEqual(["item-direction"]);
+    expect(conflicts.overlaps["item-wrap"]).toEqual(["item-wrap"]);
+    expect(conflicts.overlaps["item-cross"]).toEqual(["item-wrap"]);
+    expect(conflicts.overlaps["item-pack"]).toEqual(["item-pack"]);
+    expect(conflicts.overlaps["flow-tolerance"]).toEqual(["flow-tolerance"]);
+    expect(conflicts.overlaps["vertical-align"]).toEqual(["baseline-source", "alignment-baseline", "baseline-shift"]);
+    expect(conflicts.overlaps["baseline-shift"]).toEqual(["baseline-shift"]);
+    expect(conflicts.overlaps["text-box-trim"]).toEqual(["text-box-trim"]);
+    expect(conflicts.overlaps.pause).toEqual(["pause-before", "pause-after"]);
+    expect(conflicts.overlaps.cue).toEqual(["cue-before", "cue-after"]);
+    expect(conflicts.overlaps["box-shadow-color"]).toEqual(["box-shadow-color"]);
+    expect(conflicts.overlaps["box-shadow-offset"]).toEqual(["box-shadow-offset"]);
+    expect(conflicts.overlaps["box-shadow-blur"]).toEqual(["box-shadow-blur"]);
+    expect(conflicts.overlaps["box-shadow-spread"]).toEqual(["box-shadow-spread"]);
+    expect(conflicts.overlaps["box-shadow-position"]).toEqual(["box-shadow-position"]);
+    expect(conflicts.overlaps["border-top-radius"]).toEqual(["border-top-left-radius", "border-top-right-radius"]);
+    expect(conflicts.overlaps["border-right-radius"]).toEqual(["border-top-right-radius", "border-bottom-right-radius"]);
+    expect(conflicts.overlaps["border-bottom-radius"]).toEqual(["border-bottom-right-radius", "border-bottom-left-radius"]);
+    expect(conflicts.overlaps["border-left-radius"]).toEqual(["border-top-left-radius", "border-bottom-left-radius"]);
+    expect(conflicts.overlaps["border-block-start-radius"]).toEqual(["border-start-start-radius", "border-start-end-radius"]);
+    expect(conflicts.overlaps["border-block-end-radius"]).toEqual(["border-end-start-radius", "border-end-end-radius"]);
+    expect(conflicts.overlaps["border-inline-start-radius"]).toEqual(["border-start-start-radius", "border-end-start-radius"]);
+    expect(conflicts.overlaps["border-inline-end-radius"]).toEqual(["border-start-end-radius", "border-end-end-radius"]);
+    expect(conflicts.overlaps["corner-top-left-shape"]).toEqual(["corner-top-left-shape"]);
+    expect(conflicts.overlaps["corner-start-start-shape"]).toEqual(["corner-start-start-shape"]);
+    expect(conflicts.overlaps["corner-top-shape"]).toEqual(["corner-top-left-shape", "corner-top-right-shape"]);
+    expect(conflicts.overlaps["corner-right-shape"]).toEqual(["corner-top-right-shape", "corner-bottom-right-shape"]);
+    expect(conflicts.overlaps["corner-bottom-shape"]).toEqual(["corner-bottom-right-shape", "corner-bottom-left-shape"]);
+    expect(conflicts.overlaps["corner-left-shape"]).toEqual(["corner-top-left-shape", "corner-bottom-left-shape"]);
+    expect(conflicts.overlaps["corner-block-start-shape"]).toEqual(["corner-start-start-shape", "corner-start-end-shape"]);
+    expect(conflicts.overlaps["corner-inline-end-shape"]).toEqual(["corner-start-end-shape", "corner-end-end-shape"]);
+    expect(conflicts.overlaps["corner-shape"]).toEqual(["corner-top-left-shape", "corner-top-right-shape", "corner-bottom-right-shape", "corner-bottom-left-shape"]);
+    expect(conflicts.overlaps["corner-top-left"]).toEqual(["border-top-left-radius", "corner-top-left-shape"]);
+    expect(conflicts.overlaps["corner-start-start"]).toEqual(["border-start-start-radius", "corner-start-start-shape"]);
+    expect(conflicts.overlaps["corner-top"]).toEqual(["border-top-left-radius", "border-top-right-radius", "corner-top-left-shape", "corner-top-right-shape"]);
+    expect(conflicts.overlaps["corner-block-start"]).toEqual(["border-start-start-radius", "border-start-end-radius", "corner-start-start-shape", "corner-start-end-shape"]);
+    expect(conflicts.overlaps.corner).toEqual(["border-top-left-radius", "border-top-right-radius", "border-bottom-right-radius", "border-bottom-left-radius", "corner-top-left-shape", "corner-top-right-shape", "corner-bottom-right-shape", "corner-bottom-left-shape"]);
+    expect(conflicts.overlaps["border-shape"]).toEqual(["border-shape"]);
   });
 
   it("keeps footprints unique and non-empty", () => {

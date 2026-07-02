@@ -38,6 +38,23 @@ function edgeRule(token: string, properties: string[]): Rule<Theme> {
   ];
 }
 
+function dashedIdent(value: string): string | undefined {
+  return /^--[A-Za-z0-9_-]+$/.test(value) ? value : undefined;
+}
+
+function bracketDashedIdentList(value: string): string | undefined {
+  if (!value.startsWith("[") || !value.endsWith("]")) return;
+  const body = value.slice(1, -1);
+  if (!/^--[A-Za-z0-9_,-]+$/.test(body)) return;
+  return body.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
+}
+
+function resolveInteger(value: string): string | number | undefined {
+  const escaped = h.bracket.cssvar.global(value);
+  if (escaped != null) return escaped;
+  if (/^-?\d+$/.test(value)) return Number.parseInt(value, 10);
+}
+
 export const positioning: Rule<Theme>[] = [
   // ── display (CSS Display module): display, box-sizing, box-decoration-break, visibility ──
   ...makeStaticRules("box-decoration", constants.boxDecorationValues, { property: "box-decoration-break" }),
@@ -48,6 +65,9 @@ export const positioning: Rule<Theme>[] = [
   // `false` adds the bare single-value mode: `flex` / `block` / `grid` / `hidden`(→none) / … set display directly.
   // `none` is excluded from the bare form — its prefix-less class is `hidden`.
   ...makeStaticRules(["display", false], constants.displayValues, { valueMap: { hidden: "none" }, bareExclude: ["none"] }),
+  ...makeStaticRules("reading-flow", constants.readingFlowValues),
+  [/^reading-flow:(.+)$/, ([, v]) => ({ "reading-flow": h.bracket.cssvar.global(v) }), { autocomplete: ["reading-flow:normal", "reading-flow:source-order", "reading-flow:grid-rows"] }],
+  [/^reading-order:(.+)$/, ([, v]) => ({ "reading-order": resolveInteger(v) }), { autocomplete: ["reading-order:<integer>"] }],
   ...makeStaticRules("vis", constants.visibilityValues, { property: "visibility" }),
   // bare visibility values: `visible` / `invisible`(→hidden) / `collapse`. `invisible`
   // is the bare-only alias for `visibility:hidden`, because bare `hidden` is `display:none`.
@@ -72,8 +92,18 @@ export const positioning: Rule<Theme>[] = [
   // anchor positioning: anchor-name `none | <dashed-ident>`; position-anchor `auto | <ident>`.
   [/^anchor-name:(.+)$/, ([, v]) => ({ "anchor-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["anchor-name:none", "anchor-name:[]"] }],
   [/^position-anchor:(.+)$/, ([, v]) => ({ "position-anchor": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["position-anchor:auto", "position-anchor:[]"] }],
+  ...makeStaticRules("anchor-scope", constants.anchorScopeValues),
+  [/^anchor-scope:(.+)$/, ([, v]) => ({ "anchor-scope": bracketDashedIdentList(v) ?? h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["anchor-scope:none", "anchor-scope:all", "anchor-scope:[]"] }],
   // position-area: enumerated single keywords (`position-area:top`); two-keyword
   // combinations via `[…]`; `none`/`$var`/global. No blind ident passthrough.
   ...makeStaticRules("position-area", constants.positionAreaValues),
   [/^position-area:(.+)$/, ([, v]) => ({ "position-area": h.bracket.cssvar.none.global(v) }), { autocomplete: ["position-area:top", "position-area:none", "position-area:[]"] }],
+  ...makeStaticRules("position-try-fallbacks", constants.positionTryFallbackValues),
+  [/^position-try-fallbacks:(.+)$/, ([, v]) => ({ "position-try-fallbacks": h.bracket.cssvar.none.global(v) ?? dashedIdent(v) }), { autocomplete: ["position-try-fallbacks:none", "position-try-fallbacks:flip-inline", "position-try-fallbacks:[]"] }],
+  ...makeStaticRules("position-try-order", constants.positionTryOrderValues),
+  [/^position-try-order:(.+)$/, ([, v]) => ({ "position-try-order": h.bracket.cssvar.global(v) }), { autocomplete: ["position-try-order:normal", "position-try-order:most-inline-size", "position-try-order:[]"] }],
+  ...makeStaticRules("position-vis", constants.positionVisibilityValues, { property: "position-visibility" }),
+  [/^position-vis:(.+)$/, ([, v]) => ({ "position-visibility": h.bracket.cssvar.global(v) }), { autocomplete: ["position-vis:always", "position-vis:anchors-visible", "position-vis:[]"] }],
+  ...makeStaticRules("overlay", constants.overlayValues),
+  [/^overlay:(.+)$/, ([, v]) => ({ overlay: h.bracket.cssvar.global(v) }), { autocomplete: ["overlay:auto", "overlay:none"] }],
 ];

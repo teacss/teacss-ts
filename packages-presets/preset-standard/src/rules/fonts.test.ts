@@ -131,6 +131,19 @@ describe("font-stretch (font-stretch / fsr)", () => {
   assertRule("font-stretch:unset", ".font-stretch\\:unset{font-stretch:unset;}");
 });
 
+describe("font-width", () => {
+  assertRule("font-width:normal", ".font-width\\:normal{font-width:normal;}");
+  assertRule("font-width:condensed", ".font-width\\:condensed{font-width:condensed;}");
+  assertRule("font-width:expanded", ".font-width\\:expanded{font-width:expanded;}");
+  assertRule("font-width:[75%]", ".font-width\\:\\[75\\%\\]{font-width:75%;}");
+  assertRule("font-width:$x", ".font-width\\:\\$x{font-width:var(--x);}");
+  assertRule("font-width:inherit", ".font-width\\:inherit{font-width:inherit;}");
+  assertRule("font-width:wide", "");
+
+  assertMerge(["font-stretch:condensed", "font-width:expanded"], "font-width:expanded");
+  assertMerge(["font-width:expanded", "font-stretch:condensed"], "font-stretch:condensed");
+});
+
 describe("font-variant-numeric (font-variant-numeric / fvn — no long prefix, no bare values)", () => {
   assertRule("font-variant-numeric:normal-nums", ".font-variant-numeric\\:normal-nums{font-variant-numeric:normal;}");
   assertRule("font-variant-numeric:ordinal-nums", ".font-variant-numeric\\:ordinal-nums{font-variant-numeric:ordinal;}");
@@ -200,6 +213,27 @@ describe("font-synthesis (font-synthesis / fsn)", () => {
   assertRule("font-synthesis:$x", ".font-synthesis\\:\\$x{font-synthesis:var(--x);}");
   assertRule("font-synthesis:inherit", ".font-synthesis\\:inherit{font-synthesis:inherit;}");
   assertRule("font-synthesis:unset", ".font-synthesis\\:unset{font-synthesis:unset;}");
+});
+
+describe("font-synthesis longhands", () => {
+  for (const prefix of ["font-synthesis-weight", "font-synthesis-small-caps", "font-synthesis-position"]) {
+    assertRule(`${prefix}:auto`, `.${prefix}\\:auto{${prefix}:auto;}`);
+    assertRule(`${prefix}:none`, `.${prefix}\\:none{${prefix}:none;}`);
+    assertRule(`${prefix}:$x`, `.${prefix}\\:\\$x{${prefix}:var(--x);}`);
+    assertRule(`${prefix}:inherit`, `.${prefix}\\:inherit{${prefix}:inherit;}`);
+    assertRule(`${prefix}:style`, "");
+
+    assertMerge([`${prefix}:auto`, `${prefix}:none`], `${prefix}:none`);
+  }
+
+  assertRule("font-synthesis-style:auto", ".font-synthesis-style\\:auto{font-synthesis-style:auto;}");
+  assertRule("font-synthesis-style:none", ".font-synthesis-style\\:none{font-synthesis-style:none;}");
+  assertRule("font-synthesis-style:oblique-only", ".font-synthesis-style\\:oblique-only{font-synthesis-style:oblique-only;}");
+  assertRule("font-synthesis-style:$x", ".font-synthesis-style\\:\\$x{font-synthesis-style:var(--x);}");
+  assertRule("font-synthesis-style:inherit", ".font-synthesis-style\\:inherit{font-synthesis-style:inherit;}");
+  assertRule("font-synthesis-style:weight", "");
+
+  assertMerge(["font-synthesis-style:auto", "font-synthesis-style:oblique-only"], "font-synthesis-style:oblique-only");
 });
 
 describe("font-kerning", () => {
@@ -331,4 +365,33 @@ describe("font-size-adjust", () => {
   assertRule("font-size-adjust:revert", ".font-size-adjust\\:revert{font-size-adjust:revert;}");
   assertRule("font-size-adjust:revert-layer", ".font-size-adjust\\:revert-layer{font-size-adjust:revert-layer;}");
   assertRule("font-size-adjust:unset", ".font-size-adjust\\:unset{font-size-adjust:unset;}");
+});
+
+describe("font palette, language override, and emoji variant", () => {
+  assertRule("font-language-override:normal", ".font-language-override\\:normal{font-language-override:normal;}");
+  assertRule('font-language-override:["SRB"]', '.font-language-override\\:\\[\\"SRB\\"\\]{font-language-override:"SRB";}');
+  assertRule("font-language-override:$lang", ".font-language-override\\:\\$lang{font-language-override:var(--lang);}");
+  assertRule("font-language-override:inherit", ".font-language-override\\:inherit{font-language-override:inherit;}");
+  assertRule("font-language-override:SRB", "");
+
+  assertRule("font-palette:normal", ".font-palette\\:normal{font-palette:normal;}");
+  assertRule("font-palette:light", ".font-palette\\:light{font-palette:light;}");
+  assertRule("font-palette:dark", ".font-palette\\:dark{font-palette:dark;}");
+  assertRule("font-palette:[--brand]", ".font-palette\\:\\[--brand\\]{font-palette:--brand;}");
+  assertRule("font-palette:[palette-mix(in_oklab,normal_40%,dark)]", ".font-palette\\:\\[palette-mix\\(in_oklab\\,normal_40\\%\\,dark\\)\\]{font-palette:palette-mix(in oklab,normal 40%,dark);}");
+  assertRule("font-palette:$palette", ".font-palette\\:\\$palette{font-palette:var(--palette);}");
+  assertRule("font-palette:inherit", ".font-palette\\:inherit{font-palette:inherit;}");
+  assertRule("font-palette:brand", "");
+
+  assertRule("font-variant-emoji:normal", ".font-variant-emoji\\:normal{font-variant-emoji:normal;}");
+  assertRule("font-variant-emoji:text", ".font-variant-emoji\\:text{font-variant-emoji:text;}");
+  assertRule("font-variant-emoji:emoji", ".font-variant-emoji\\:emoji{font-variant-emoji:emoji;}");
+  assertRule("font-variant-emoji:unicode", ".font-variant-emoji\\:unicode{font-variant-emoji:unicode;}");
+  assertRule("font-variant-emoji:$emoji", ".font-variant-emoji\\:\\$emoji{font-variant-emoji:var(--emoji);}");
+  assertRule("font-variant-emoji:inherit", ".font-variant-emoji\\:inherit{font-variant-emoji:inherit;}");
+  assertRule("font-variant-emoji:color", "");
+
+  assertMerge(["font-palette:light", "font-palette:dark"], "font-palette:dark");
+  assertMerge(["font-language-override:normal", 'font-language-override:["SRB"]'], 'font-language-override:["SRB"]');
+  assertMerge(["font-variant-emoji:text", "font-variant-emoji:emoji"], "font-variant-emoji:emoji");
 });

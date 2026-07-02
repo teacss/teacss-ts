@@ -18,11 +18,22 @@ const fontWeightKeywordSet = new Set<string>(constants.fontWeightKeywords);
 const fontFamilyKeywordSet = new Set<string>(constants.fontFamilyKeywords);
 const fontStyleKeywordSet = new Set<string>(constants.fontStyleValues);
 const fontStretchKeywordSet = new Set<string>(constants.fontStretchValues);
+const fontWidthKeywordSet = new Set<string>(constants.fontWidthValues);
 const fontSynthesisKeywordSet = new Set<string>(constants.fontSynthesisValues);
+
+function resolveFontPalette(value: string): string | undefined {
+  if (value.startsWith("[") && value.endsWith("]")) {
+    const body = value.slice(1, -1);
+    if (body.startsWith("--")) return body.replace(/(^|[^\\])_/g, "$1 ").replace(/\\_/g, "_");
+  }
+  return h.bracket.cssvar.global(value);
+}
 
 export const fonts: Rule<Theme>[] = [
   // `font-stretch:` — keyword (normal / *-condensed / *-expanded), `<percentage>` via `[75%]`, else var/global. (删 fsr)
   [/^font-stretch:(.+)$/, ([, s]) => ({ "font-stretch": fontStretchKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-stretch:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)"] }],
+  // `font-width:` is the CSS Fonts 4 standard name; `font-stretch:` remains the legacy alias.
+  [/^font-width:(.+)$/, ([, s]) => ({ "font-width": fontWidthKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-width:(normal|condensed|expanded|semi-condensed|semi-expanded|ultra-condensed|ultra-expanded)", "font-width:[75%]"] }],
   // `font-variant-numeric:` longhand (keeps its full W3C name) — enum; combinations via `[…]`.
   ...makeStaticRules("font-variant-numeric", constants.fontNumericValues, { valueMap: { "normal-nums": "normal", "ordinal-nums": "ordinal" } }),
   [/^font-variant-numeric:(.+)$/, ([, s]) => ({ "font-variant-numeric": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-numeric:[lining-nums_tabular-nums]"] }],
@@ -66,6 +77,14 @@ export const fonts: Rule<Theme>[] = [
   }),
   // `font-synthesis:` — keyword (none | weight | style | small-caps | position), combinations via `[weight_style]`. (删 fsn)
   [/^font-synthesis:(.+)$/, ([, s]) => ({ "font-synthesis": fontSynthesisKeywordSet.has(s) ? s : h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis:(none|weight|style|small-caps|position)"] }],
+  ...makeStaticRules("font-synthesis-weight", constants.fontSynthesisBooleanValues),
+  [/^font-synthesis-weight:(.+)$/, ([, s]) => ({ "font-synthesis-weight": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-weight:(auto|none)"] }],
+  ...makeStaticRules("font-synthesis-style", constants.fontSynthesisStyleValues),
+  [/^font-synthesis-style:(.+)$/, ([, s]) => ({ "font-synthesis-style": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-style:(auto|none|oblique-only)"] }],
+  ...makeStaticRules("font-synthesis-small-caps", constants.fontSynthesisBooleanValues),
+  [/^font-synthesis-small-caps:(.+)$/, ([, s]) => ({ "font-synthesis-small-caps": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-small-caps:(auto|none)"] }],
+  ...makeStaticRules("font-synthesis-position", constants.fontSynthesisBooleanValues),
+  [/^font-synthesis-position:(.+)$/, ([, s]) => ({ "font-synthesis-position": h.bracket.cssvar.global(s) }), { autocomplete: ["font-synthesis-position:(auto|none)"] }],
   // `font-kerning:` — `auto | normal | none`; `[…]`/`$var`/globals via fallback.
   ...makeStaticRules("font-kerning", constants.fontKerningValues),
   [/^font-kerning:(.+)$/, ([, s]) => ({ "font-kerning": h.bracket.cssvar.global(s) }), { autocomplete: ["font-kerning:(auto|normal|none)"] }],
@@ -76,4 +95,11 @@ export const fonts: Rule<Theme>[] = [
   [/^font-variation:(.+)$/, ([, s]) => ({ "font-variation-settings": s === "normal" ? "normal" : h.bracket.cssvar.global(s) }), { autocomplete: ["font-variation:normal", "font-variation:[wght_700]"] }],
   // `font-size-adjust:` — `none | <number> | [<metric> <number>|from-font]`; none/global direct, number passes through, metric pairs via `[ex-height_0.5]`; `$var`. (`from-font` keyword passes through.)
   [/^font-size-adjust:(.+)$/, ([, s]) => ({ "font-size-adjust": h.bracket.cssvar.none.global(s) ?? s }), { autocomplete: ["font-size-adjust:none", "font-size-adjust:<num>", "font-size-adjust:[ex-height_0.5]"] }],
+  // `font-language-override:` takes `normal` or a string language-system tag; custom strings use `["SRB"]`.
+  ...makeStaticRules("font-language-override", ["normal", ...constants.globalKeywords]),
+  [/^font-language-override:(.+)$/, ([, s]) => ({ "font-language-override": h.bracket.cssvar.global(s) }), { autocomplete: ["font-language-override:normal", 'font-language-override:["SRB"]'] }],
+  ...makeStaticRules("font-palette", constants.fontPaletteValues),
+  [/^font-palette:(.+)$/, ([, s]) => ({ "font-palette": resolveFontPalette(s) }), { autocomplete: ["font-palette:(normal|light|dark)", "font-palette:[--name]", "font-palette:[palette-mix(in_oklab,normal_40%,dark)]"] }],
+  ...makeStaticRules("font-variant-emoji", constants.fontVariantEmojiValues),
+  [/^font-variant-emoji:(.+)$/, ([, s]) => ({ "font-variant-emoji": h.bracket.cssvar.global(s) }), { autocomplete: ["font-variant-emoji:(normal|text|emoji|unicode)"] }],
 ];

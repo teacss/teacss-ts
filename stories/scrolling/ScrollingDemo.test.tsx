@@ -11,14 +11,17 @@ import {
   ScrollbarThumbDemo,
   ScrollbarTrackDemo,
   ScrollbarWidthDemo,
+  ScrollInitialTargetDemo,
   ScrollMarginDemo,
   ScrollPaddingDemo,
   ScrollSnapAlignDemo,
   ScrollSnapStopDemo,
   ScrollSnapTypeDemo,
+  ScrollStartTargetDemo,
   ScrollTimelineAxisDemo,
   ScrollTimelineDemo,
   ScrollTimelineNameDemo,
+  TimelineScopeDemo,
   ViewTimelineAxisDemo,
   ViewTimelineDemo,
   ViewTimelineInsetDemo,
@@ -40,8 +43,11 @@ const guidedDemos: [string, ComponentType][] = [
   ["scroll-snap-type", ScrollSnapTypeDemo],
   ["scroll-snap-align", ScrollSnapAlignDemo],
   ["scroll-snap-stop", ScrollSnapStopDemo],
+  ["scroll-start-target", ScrollStartTargetDemo],
+  ["scroll-initial-target", ScrollInitialTargetDemo],
   ["scroll-timeline-axis", ScrollTimelineAxisDemo],
   ["scroll-timeline-name", ScrollTimelineNameDemo],
+  ["timeline-scope", TimelineScopeDemo],
   ["scroll-timeline", ScrollTimelineDemo],
   ["view-timeline-axis", ViewTimelineAxisDemo],
   ["view-timeline-inset", ViewTimelineInsetDemo],
@@ -103,4 +109,26 @@ test("scroll-padding and scroll-margin demos teach scale and direction variants"
   expectTokens(marginHtml, ["scroll-m:1x", "scroll-m:4x", "scroll-m:8x", "scroll-mx:4x", "scroll-my:4x", "scroll-mt:4x", "scroll-ml:4x"]);
   expect(marginHtml).toContain("snap area");
   expect(marginHtml).toContain("directional");
+});
+
+test("scroll start and initial target demos teach first layout target selection", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ScrollStartTargetDemo />
+      <ScrollInitialTargetDemo />
+    </>,
+  );
+
+  expectTokens(html, ["scroll-start-target:none", "scroll-start-target:auto", "scroll-initial-target:none", "scroll-initial-target:nearest"]);
+  expect(html).toContain("first layout");
+  expect(html).toContain("nearest scroll container");
+});
+
+test("timeline-scope demo teaches scoped named timeline lookup", () => {
+  const html = renderToStaticMarkup(<TimelineScopeDemo />);
+
+  expectTokens(html, ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:--page", "timeline-scope:[--reveal,--page]"]);
+  expect(html).toContain("shared ancestor");
+  expect(html).toContain("sibling");
+  expect(html).toContain("--reveal");
 });

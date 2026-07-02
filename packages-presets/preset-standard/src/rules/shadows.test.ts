@@ -38,6 +38,50 @@ describe("shadow-color: (color escape)", () => {
   assertMerge(["box-shadow:2x", "shadow-color:red-800/50"], "box-shadow:2x shadow-color:red-800/50");
 });
 
+describe("CSS Borders 4 box-shadow longhands", () => {
+  assertRule("box-shadow-color:red-800", ".box-shadow-color\\:red-800{box-shadow-color:var(--color-red-800);}");
+  assertRule("box-shadow-color:current", ".box-shadow-color\\:current{box-shadow-color:currentColor;}");
+  assertRule("box-shadow-color:[red,_blue]", ".box-shadow-color\\:\\[red\\,_blue\\]{box-shadow-color:red, blue;}");
+  assertRule("box-shadow-color:$shadow-colors", ".box-shadow-color\\:\\$shadow-colors{box-shadow-color:var(--shadow-colors);}");
+  assertRule("box-shadow-color:red-800/50", ".box-shadow-color\\:red-800\\/50{box-shadow-color:color-mix(in oklab, var(--color-red-800) 50%, transparent);}");
+  assertRule(["box-shadow-color:red-800", "shadow-color:blue-800"], ".shadow-color\\:blue-800{--T-shadow-color:var(--color-blue-800);}.box-shadow-color\\:red-800{box-shadow-color:var(--color-red-800);}");
+
+  assertRule("box-shadow-offset:none", ".box-shadow-offset\\:none{box-shadow-offset:none;}");
+  assertRule("box-shadow-offset:2", ".box-shadow-offset\\:2{box-shadow-offset:2px;}");
+  assertRule("box-shadow-offset:-2", ".box-shadow-offset\\:-2{box-shadow-offset:-2px;}");
+  assertRule("box-shadow-offset:[2px_4px,_0_1px]", ".box-shadow-offset\\:\\[2px_4px\\,_0_1px\\]{box-shadow-offset:2px 4px, 0 1px;}");
+  assertRule("box-shadow-offset:$shadow-offset", ".box-shadow-offset\\:\\$shadow-offset{box-shadow-offset:var(--shadow-offset);}");
+  assertRule("box-shadow-offset:inherit", ".box-shadow-offset\\:inherit{box-shadow-offset:inherit;}");
+
+  assertRule("box-shadow-blur:0", ".box-shadow-blur\\:0{box-shadow-blur:0px;}");
+  assertRule("box-shadow-blur:4", ".box-shadow-blur\\:4{box-shadow-blur:4px;}");
+  assertRule("box-shadow-blur:[4px,_8px]", ".box-shadow-blur\\:\\[4px\\,_8px\\]{box-shadow-blur:4px, 8px;}");
+  assertRule("box-shadow-blur:$shadow-blur", ".box-shadow-blur\\:\\$shadow-blur{box-shadow-blur:var(--shadow-blur);}");
+  assertRule("box-shadow-blur:inherit", ".box-shadow-blur\\:inherit{box-shadow-blur:inherit;}");
+  assertRule("box-shadow-blur:-1", "");
+
+  assertRule("box-shadow-spread:0", ".box-shadow-spread\\:0{box-shadow-spread:0px;}");
+  assertRule("box-shadow-spread:4", ".box-shadow-spread\\:4{box-shadow-spread:4px;}");
+  assertRule("box-shadow-spread:-2", ".box-shadow-spread\\:-2{box-shadow-spread:-2px;}");
+  assertRule("box-shadow-spread:[4px,_-2px]", ".box-shadow-spread\\:\\[4px\\,_-2px\\]{box-shadow-spread:4px, -2px;}");
+  assertRule("box-shadow-spread:$shadow-spread", ".box-shadow-spread\\:\\$shadow-spread{box-shadow-spread:var(--shadow-spread);}");
+  assertRule("box-shadow-spread:inherit", ".box-shadow-spread\\:inherit{box-shadow-spread:inherit;}");
+
+  assertRule("box-shadow-position:outset", ".box-shadow-position\\:outset{box-shadow-position:outset;}");
+  assertRule("box-shadow-position:inset", ".box-shadow-position\\:inset{box-shadow-position:inset;}");
+  assertRule("box-shadow-position:[outset,_inset]", ".box-shadow-position\\:\\[outset\\,_inset\\]{box-shadow-position:outset, inset;}");
+  assertRule("box-shadow-position:$shadow-position", ".box-shadow-position\\:\\$shadow-position{box-shadow-position:var(--shadow-position);}");
+  assertRule("box-shadow-position:inherit", ".box-shadow-position\\:inherit{box-shadow-position:inherit;}");
+  assertRule("box-shadow-position:center", "");
+
+  assertMerge(["box-shadow-color:red-800", "box-shadow-color:blue-800"], "box-shadow-color:blue-800");
+  assertMerge(["box-shadow-offset:2", "box-shadow-offset:4"], "box-shadow-offset:4");
+  assertMerge(["box-shadow-blur:2", "box-shadow-blur:4"], "box-shadow-blur:4");
+  assertMerge(["box-shadow-spread:2", "box-shadow-spread:4"], "box-shadow-spread:4");
+  assertMerge(["box-shadow-position:outset", "box-shadow-position:inset"], "box-shadow-position:inset");
+  assertMerge(["box-shadow-color:red-800", "shadow-color:blue-800"], "box-shadow-color:red-800 shadow-color:blue-800");
+});
+
 describe("inset-shadow: (value prefix) — themed key → var(--inset-shadow-<key>), composed; color via inset-shadow-color:", () => {
   assertRule("inset-shadow:none", `.inset-shadow\\:none{--T-inset-shadow:var(--inset-shadow-none);${BOX}}`);
   assertRule("inset-shadow:px", `.inset-shadow\\:px{--T-inset-shadow:var(--inset-shadow-px);${BOX}}`);

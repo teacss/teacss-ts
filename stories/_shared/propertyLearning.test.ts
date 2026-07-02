@@ -9,8 +9,9 @@ test("learningIntroForProperty explains min-width in beginner terms", () => {
   const intro = learningIntroForProperty("sizing", "min-width", [{ class: "min-w:1x", css: "min-width:var(--spacing-1x);" }]);
 
   expect(intro).toContain("Sets the smallest width an element may shrink to");
-  expect(intro).toContain("TeaCSS exposes it through min-w:.");
+  expect(intro).toContain("TeaCSS exposes it through the min-w: token prefix.");
   expect(intro).toContain("Hover tokens for exact CSS.");
+  expect(intro).not.toContain(":.");
 });
 
 test("learningIntroForProperty keeps long prefix lists readable", () => {
@@ -23,8 +24,25 @@ test("learningIntroForProperty keeps long prefix lists readable", () => {
   ]);
 
   expect(intro).toContain("Sets the thickness of the border line.");
-  expect(intro).toContain("TeaCSS exposes it through prefixes such as border-width:, border-t-width:, and border-r-width:.");
+  expect(intro).toContain("TeaCSS exposes it through several token prefixes, including the border-width:, border-t-width:, and border-r-width: forms.");
   expect(intro).not.toContain("and border-b-width: and related prefixes");
+  expect(intro).not.toContain(":.");
+});
+
+test("learningIntroForProperty explains border-radius helper and side shorthand split", () => {
+  const intro = learningIntroForProperty("borders", "border-radius", [
+    { class: "rounded-t:2x", css: "border-top-left-radius:var(--radius-2x);border-top-right-radius:var(--radius-2x);" },
+    { class: "border-top-radius:[10px_20px]", css: "border-top-radius:10px 20px;" },
+  ]);
+
+  expect(intro).toContain("rounded-* helpers write corner longhands");
+  expect(intro).toContain("direct border-*-radius prefixes expose CSS side-radius shorthands");
+});
+
+test("learningIntroForProperty explains corner and border shape pages", () => {
+  expect(learningIntroForProperty("borders", "corner-shape", [{ class: "corner-shape:bevel", css: "corner-shape:bevel;" }])).toContain("Changes the curve used inside nonzero border-radius corners");
+  expect(learningIntroForProperty("borders", "corner", [{ class: "corner:[10px_bevel]", css: "corner:10px bevel;" }])).toContain("Sets corner radius and corner shape together");
+  expect(learningIntroForProperty("borders", "border-shape", [{ class: "border-shape:[circle(50%)]", css: "border-shape:circle(50%);" }])).toContain("Replaces the normal rectangular border path");
 });
 
 test("learningIntroForProperty gives common reference-only pages concrete beginner explanations", () => {

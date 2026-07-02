@@ -51,6 +51,13 @@ function breakGuidance(property: "break-before" | "break-after" | "break-inside"
   return cascadeGuidance(property, value);
 }
 
+function pageGuidance(value: string) {
+  if (value === "auto") return "Uses the nearest ancestor's named page, or the default page when no ancestor names one.";
+  if (value.startsWith("[")) return "Uses an exact named page value for paged media.";
+  if (value.startsWith("$")) return "Reads the named page from a CSS variable.";
+  return cascadeGuidance("page", value) || `Assigns this element to the ${value} named page type.`;
+}
+
 function overflowGuidance(value: string, className: string) {
   const axis = className.startsWith("overflow-x") ? "inline axis" : className.startsWith("overflow-y") ? "block axis" : "both axes";
   if (value === "visible") return `Lets overflow paint outside the box on ${axis}.`;
@@ -100,6 +107,17 @@ function shapeOutsideGuidance(value: string) {
   return cascadeGuidance("shape-outside", value);
 }
 
+function shapeInsideGuidance(value: string) {
+  if (value === "auto") return "Keeps the normal rectangular content area.";
+  if (value === "outside-shape") return "Mirrors the outside shape so inside content uses the same contour.";
+  if (value === "display") return "Uses the round display edge as the inside content shape where supported.";
+  if (value.endsWith("box")) return `Uses the ${value.replace("-", " ")} as the inside reference box.`;
+  if (value === "[circle(50%)]") return "Uses a circular inside shape for content layout.";
+  if (value === "[circle(50%)_border-box]") return "Combines a circular basic shape with the border-box reference.";
+  if (value === "[url(mask.png)]") return "Uses an image alpha shape; replace mask.png with a real asset path in an application.";
+  return cascadeGuidance("shape-inside", value);
+}
+
 function shapeMarginGuidance(value: string) {
   if (value.startsWith("[")) return "Uses an exact CSS length for extra space around the shape contour.";
   return `Adds ${value} of distance between wrapped text and the shape contour.`;
@@ -111,6 +129,30 @@ function shapeImageThresholdGuidance(value: string) {
   return `Uses ${value} as the alpha cutoff for image-based shape wrapping.`;
 }
 
+function borderBoundaryGuidance(value: string) {
+  if (value === "none") return "Draws borders without an extra round-display boundary constraint.";
+  if (value === "parent") return "Constrains extra border drawing to the element's parent boundary.";
+  if (value === "display") return "Constrains extra border drawing to the round display edge.";
+  return cascadeGuidance("border-boundary", value);
+}
+
+function wrapFlowGuidance(value: string) {
+  if (value === "auto") return "Keeps normal layout; the element does not become an exclusion.";
+  if (value === "both") return "Allows inline content to flow on both sides of the exclusion area.";
+  if (value === "start") return "Allows inline content on the start side and keeps the end side empty.";
+  if (value === "end") return "Allows inline content on the end side and keeps the start side empty.";
+  if (value === "minimum") return "Uses the side with the smallest available inline space.";
+  if (value === "maximum") return "Uses the side with the largest available inline space.";
+  if (value === "clear") return "Keeps inline content before and after the exclusion in the block direction.";
+  return cascadeGuidance("wrap-flow", value);
+}
+
+function wrapThroughGuidance(value: string) {
+  if (value === "wrap") return "Inherits the parent wrapping context, so outside exclusions still affect descendants.";
+  if (value === "none") return "Starts a fresh wrapping context so outside exclusions do not affect descendants.";
+  return cascadeGuidance("wrap-through", value);
+}
+
 function GuidedLayoutDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly LayoutRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
@@ -118,6 +160,30 @@ function GuidedLayoutDemo({ title, intro, label, note, rows, children }: { title
         {children}
       </RuleGuidanceSection>
     </DemoCanvas>
+  );
+}
+
+function RoundDisplayShell({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div
+        className={className}
+        style={{
+          ...frame,
+          width: 184,
+          height: 184,
+          borderRadius: "50%",
+          border: "2px solid color-mix(in oklab, #14b8a6 70%, currentColor)",
+          display: "grid",
+          placeItems: "center",
+          overflow: "hidden",
+          padding: 22,
+          textAlign: "center",
+        }}
+      >
+        {children}
+      </div>
+    </LabeledSample>
   );
 }
 
@@ -154,12 +220,40 @@ function FragmentationSample({ className, children }: { className: string; child
   );
 }
 
+function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} style={{ ...frame, width: 168, minHeight: 196, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px color-mix(in oklab, currentColor 15%, transparent), 0 12px 30px rgb(15 23 42 / 0.12)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 6, marginBottom: 10, fontSize: 11, textTransform: "uppercase" }}>
+          <span>{label}</span>
+          <span>@page</span>
+        </div>
+        <div style={{ display: "grid", gap: 8, fontSize: 12, lineHeight: 1.35 }}>
+          {children}
+          <div style={{ height: 54, border: "1px dashed #9ca3af", background: "repeating-linear-gradient(0deg, #f3f4f6 0 5px, #fff 5px 10px)" }} />
+        </div>
+      </div>
+    </LabeledSample>
+  );
+}
+
 function ShapeWrapSample({ className, shapeStyle, children }: { className: string; shapeStyle: CSSProperties; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
       <div style={{ ...frame, maxWidth: 340 }}>
         <div className={className} style={{ float: "left", width: 88, height: 88, background: "#7c3aed", marginRight: 12, ...shapeStyle }} />
         <p style={{ margin: 0 }}>{children}</p>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function ExclusionSample({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div style={{ ...frame, position: "relative", width: 300, minHeight: 136, padding: 12, overflow: "hidden" }}>
+        <div className={className} style={{ position: "absolute", insetBlockStart: 36, insetInlineStart: 112, width: 72, height: 56, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
+        <p style={{ margin: 0, maxWidth: 280, lineHeight: 1.45 }}>{children}</p>
       </div>
     </LabeledSample>
   );
@@ -236,6 +330,33 @@ export function BreakInsideDemo() {
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-inside:avoid">kept together</FragmentationSample>
         <FragmentationSample className="break-inside:avoid-column">kept out of column splits</FragmentationSample>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function PageDemo() {
+  const rows = rowsFor("page", pageGuidance);
+  return (
+    <GuidedLayoutDemo
+      title="page"
+      intro="Assigns an element to a named page type in paged media, so print-oriented CSS can choose a matching @page rule."
+      note="The visual effect appears when printing or rendering paged output. Pair page:invoice with an @page invoice rule for page size, margins, headers, or footers."
+      rows={rows}
+    >
+      <div style={demoSampleGrid}>
+        <PageSheetSample className="page:auto" label="default">
+          <strong>auto page</strong>
+          <span>Follows the surrounding paged-media context.</span>
+        </PageSheetSample>
+        <PageSheetSample className="page:invoice" label="invoice">
+          <strong>named page</strong>
+          <span>Targets @page invoice for print layout.</span>
+        </PageSheetSample>
+        <PageSheetSample className="page:appendix" label="appendix">
+          <strong>named page</strong>
+          <span>Starts content on the appendix page type when needed.</span>
+        </PageSheetSample>
       </div>
     </GuidedLayoutDemo>
   );
@@ -442,6 +563,30 @@ export function ShapeOutsideDemo() {
   );
 }
 
+export function ShapeInsideDemo() {
+  const rows = rowsFor("shape-inside", shapeInsideGuidance);
+  return (
+    <GuidedLayoutDemo
+      title="shape-inside"
+      intro="Shapes content inside a block. Round Display adds display, which asks supporting browsers to fit descendants inside the screen edge."
+      note="This is a round-display and CSS Shapes teaching property; most desktop browsers still treat these examples as declared values."
+      rows={rows}
+    >
+      <div style={demoSampleGrid}>
+        <RoundDisplayShell className="shape-inside:auto">
+          <span>normal content box</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="shape-inside:display">
+          <span>content follows the display edge</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="shape-inside:[circle(50%)]">
+          <span>content follows a circular shape</span>
+        </RoundDisplayShell>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
 export function ShapeMarginDemo() {
   const rows = rowsFor("shape-margin", shapeMarginGuidance);
   return (
@@ -459,6 +604,69 @@ export function ShapeMarginDemo() {
         <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:[2px]" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
           The text keeps the declared shape-margin away from the circle.
         </ShapeWrapSample>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function BorderBoundaryDemo() {
+  const rows = rowsFor("border-boundary", borderBoundaryGuidance);
+  return (
+    <GuidedLayoutDemo title="border-boundary" intro="Constrains where extra borders are drawn when an element meets a parent or round display edge." note="Use parent for a containing boundary and display for a physical round screen boundary; none leaves borders unconstrained." rows={rows}>
+      <div style={demoSampleGrid}>
+        <RoundDisplayShell className="border-boundary:none">
+          <span style={{ border: "3px solid #7c3aed", padding: 8 }}>none</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="border-boundary:parent">
+          <span style={{ border: "3px solid #14b8a6", padding: 8 }}>parent</span>
+        </RoundDisplayShell>
+        <RoundDisplayShell className="border-boundary:display">
+          <span style={{ border: "3px solid #f59e0b", padding: 8 }}>display</span>
+        </RoundDisplayShell>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function WrapFlowDemo() {
+  const rows = rowsFor("wrap-flow", wrapFlowGuidance);
+  return (
+    <GuidedLayoutDemo
+      title="wrap-flow"
+      intro="Makes a block-level element contribute an exclusion area, so inline content in the same wrapping context can flow around it."
+      note="CSS Exclusions are draft-era layout controls; the examples show the intended relationship between an exclusion box and surrounding inline content."
+      rows={rows}
+    >
+      <div style={demoSampleGrid}>
+        <ExclusionSample className="wrap-flow:auto">With auto, the teal box is just another positioned element and does not define an exclusion.</ExclusionSample>
+        <ExclusionSample className="wrap-flow:both">With both, inline content may use available space on either side of the exclusion.</ExclusionSample>
+        <ExclusionSample className="wrap-flow:clear">With clear, inline content is kept before and after the exclusion in the block direction.</ExclusionSample>
+      </div>
+    </GuidedLayoutDemo>
+  );
+}
+
+export function WrapThroughDemo() {
+  const rows = rowsFor("wrap-through", wrapThroughGuidance);
+  return (
+    <GuidedLayoutDemo title="wrap-through" intro="Controls whether an element's descendants inherit exclusion areas from the parent wrapping context." note="Use wrap to keep outside exclusions active for descendants; use none to stop outside exclusions and only honor exclusions inside the element." rows={rows}>
+      <div style={demoSampleGrid}>
+        <LabeledSample label="wrap-through:wrap">
+          <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
+            <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
+            <p className="wrap-through:wrap" style={{ margin: 0, lineHeight: 1.45 }}>
+              Descendant text keeps the parent wrapping context.
+            </p>
+          </div>
+        </LabeledSample>
+        <LabeledSample label="wrap-through:none">
+          <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
+            <div className="wrap-flow:both" style={{ position: "absolute", insetBlockStart: 30, insetInlineStart: 114, width: 72, height: 52, background: "#14b8a6", opacity: 0.82, borderRadius: 4 }} />
+            <p className="wrap-through:none" style={{ margin: 0, lineHeight: 1.45 }}>
+              Descendant text ignores outside exclusions.
+            </p>
+          </div>
+        </LabeledSample>
       </div>
     </GuidedLayoutDemo>
   );

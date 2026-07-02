@@ -36,10 +36,15 @@ describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` sh
   assertRule("overscroll-behavior-y:none", ".overscroll-behavior-y\\:none{overscroll-behavior-y:none;}");
   assertRule("overscroll-y:auto", "");
 
+  assertRule("overscroll-behavior-block:contain", ".overscroll-behavior-block\\:contain{overscroll-behavior-block:contain;}");
+  assertRule("overscroll-behavior-inline:none", ".overscroll-behavior-inline\\:none{overscroll-behavior-inline:none;}");
+
   assertRule("overscroll-behavior:$x", ".overscroll-behavior\\:\\$x{overscroll-behavior:var(--x);}");
   assertRule("overscroll-behavior:[contain_auto]", ".overscroll-behavior\\:\\[contain_auto\\]{overscroll-behavior:contain auto;}");
   assertRule("overscroll-behavior-x:$x", ".overscroll-behavior-x\\:\\$x{overscroll-behavior-x:var(--x);}");
   assertRule("overscroll-behavior-y:[contain]", ".overscroll-behavior-y\\:\\[contain\\]{overscroll-behavior-y:contain;}");
+  assertRule("overscroll-behavior-block:$x", ".overscroll-behavior-block\\:\\$x{overscroll-behavior-block:var(--x);}");
+  assertRule("overscroll-behavior-inline:[auto]", ".overscroll-behavior-inline\\:\\[auto\\]{overscroll-behavior-inline:auto;}");
 
   assertRule("overscroll-behavior:inherit", ".overscroll-behavior\\:inherit{overscroll-behavior:inherit;}");
   assertRule("overscroll-behavior:initial", ".overscroll-behavior\\:initial{overscroll-behavior:initial;}");
@@ -48,16 +53,20 @@ describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` sh
   assertRule("overscroll-behavior:unset", ".overscroll-behavior\\:unset{overscroll-behavior:unset;}");
   assertRule("overscroll-behavior-x:inherit", ".overscroll-behavior-x\\:inherit{overscroll-behavior-x:inherit;}");
   assertRule("overscroll-behavior-y:unset", ".overscroll-behavior-y\\:unset{overscroll-behavior-y:unset;}");
+  assertRule("overscroll-behavior-block:inherit", ".overscroll-behavior-block\\:inherit{overscroll-behavior-block:inherit;}");
+  assertRule("overscroll-behavior-inline:unset", ".overscroll-behavior-inline\\:unset{overscroll-behavior-inline:unset;}");
 
   assertRule("overscroll-behavior:foo", "");
   assertRule("overscroll-behavior-x:foo", "");
+  assertRule("overscroll-behavior-block:foo", "");
 
-  for (const narrow of ["overscroll-behavior-x:none", "overscroll-behavior-y:none"]) {
+  for (const narrow of ["overscroll-behavior-x:none", "overscroll-behavior-y:none", "overscroll-behavior-block:none", "overscroll-behavior-inline:none"]) {
     assertMerge(["overscroll-behavior:contain", narrow], `overscroll-behavior:contain ${narrow}`);
     assertMerge([narrow, "overscroll-behavior:contain"], "overscroll-behavior:contain");
   }
   assertMerge(["overscroll-behavior:auto", "overscroll-behavior:none"], "overscroll-behavior:none");
   assertMerge(["overscroll-behavior-x:auto", "overscroll-behavior-x:none"], "overscroll-behavior-x:none");
+  assertMerge(["overscroll-behavior-block:auto", "overscroll-behavior-block:none"], "overscroll-behavior-block:none");
   assertMerge(["overscroll-behavior:auto!", "overscroll-behavior:none"], "overscroll-behavior:auto!");
   assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none"], "overscroll-behavior:auto@hover overscroll-behavior:none");
   assertMerge(["overscroll-behavior:auto@hover", "overscroll-behavior:none@hover"], "overscroll-behavior:none@hover");
@@ -197,6 +206,13 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertRule("scroll-timeline-name:none", ".scroll-timeline-name\\:none{scroll-timeline-name:none;}");
   assertRule("scroll-timeline-name:--t", ".scroll-timeline-name\\:--t{scroll-timeline-name:--t;}");
   assertRule("view-timeline-name:--v", ".view-timeline-name\\:--v{view-timeline-name:--v;}");
+  assertRule("timeline-scope:none", ".timeline-scope\\:none{timeline-scope:none;}");
+  assertRule("timeline-scope:--reveal", ".timeline-scope\\:--reveal{timeline-scope:--reveal;}");
+  assertRule("timeline-scope:--reveal,--page", ".timeline-scope\\:--reveal\\,--page{timeline-scope:--reveal,--page;}");
+  assertRule("timeline-scope:[--reveal,--page]", ".timeline-scope\\:\\[--reveal\\,--page\\]{timeline-scope:--reveal,--page;}");
+  assertRule("timeline-scope:$scope", ".timeline-scope\\:\\$scope{timeline-scope:var(--scope);}");
+  assertRule("timeline-scope:inherit", ".timeline-scope\\:inherit{timeline-scope:inherit;}");
+  assertRule("timeline-scope:main", "");
   assertRule("scroll-timeline-axis:block", ".scroll-timeline-axis\\:block{scroll-timeline-axis:block;}");
   assertRule("view-timeline-axis:inline", ".view-timeline-axis\\:inline{view-timeline-axis:inline;}");
   assertRule("scroll-timeline-axis:foo", "");
@@ -212,6 +228,7 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertMerge(["scroll-timeline:main", "scroll-timeline-name:none"], "scroll-timeline:main scroll-timeline-name:none");
   assertMerge(["scroll-timeline-name:none", "scroll-timeline:main"], "scroll-timeline:main");
   assertMerge(["scroll-timeline:main", "scroll-timeline:other"], "scroll-timeline:other");
+  assertMerge(["timeline-scope:--reveal", "timeline-scope:--page"], "timeline-scope:--page");
   assertMerge(["view-timeline:main", "view-timeline-axis:inline"], "view-timeline:main view-timeline-axis:inline");
   assertMerge(["view-timeline-axis:inline", "view-timeline:main"], "view-timeline:main");
   assertMerge(["view-timeline:main", "view-timeline-name:none"], "view-timeline:main view-timeline-name:none");
@@ -219,4 +236,41 @@ describe("scroll-timeline / view-timeline (definition side)", () => {
   assertMerge(["view-timeline:main", "view-timeline:other"], "view-timeline:other");
   assertMerge(["scroll-timeline:main!", "scroll-timeline-axis:inline"], "scroll-timeline:main!");
   assertMerge(["scroll-timeline:main@hover", "scroll-timeline-axis:inline@hover"], "scroll-timeline:main@hover scroll-timeline-axis:inline@hover");
+});
+
+describe("scroll-marker-group / scroll-target-group", () => {
+  assertRule("scroll-marker-group:none", ".scroll-marker-group\\:none{scroll-marker-group:none;}");
+  assertRule("scroll-marker-group:before", ".scroll-marker-group\\:before{scroll-marker-group:before;}");
+  assertRule("scroll-marker-group:after", ".scroll-marker-group\\:after{scroll-marker-group:after;}");
+  assertRule("scroll-marker-group:tabs", ".scroll-marker-group\\:tabs{scroll-marker-group:tabs;}");
+  assertRule("scroll-marker-group:[before_tabs]", ".scroll-marker-group\\:\\[before_tabs\\]{scroll-marker-group:before tabs;}");
+  assertRule("scroll-marker-group:$group", ".scroll-marker-group\\:\\$group{scroll-marker-group:var(--group);}");
+  assertRule("scroll-marker-group:inherit", ".scroll-marker-group\\:inherit{scroll-marker-group:inherit;}");
+  assertRule("scroll-marker-group:foo", "");
+
+  assertRule("scroll-target-group:none", ".scroll-target-group\\:none{scroll-target-group:none;}");
+  assertRule("scroll-target-group:auto", ".scroll-target-group\\:auto{scroll-target-group:auto;}");
+  assertRule("scroll-target-group:$group", ".scroll-target-group\\:\\$group{scroll-target-group:var(--group);}");
+  assertRule("scroll-target-group:inherit", ".scroll-target-group\\:inherit{scroll-target-group:inherit;}");
+  assertRule("scroll-target-group:tabs", "");
+
+  assertMerge(["scroll-marker-group:before", "scroll-marker-group:after"], "scroll-marker-group:after");
+  assertMerge(["scroll-target-group:none", "scroll-target-group:auto"], "scroll-target-group:auto");
+});
+
+describe("scroll-start-target / scroll-initial-target", () => {
+  assertRule("scroll-start-target:none", ".scroll-start-target\\:none{scroll-start-target:none;}");
+  assertRule("scroll-start-target:auto", ".scroll-start-target\\:auto{scroll-start-target:auto;}");
+  assertRule("scroll-start-target:$target", ".scroll-start-target\\:\\$target{scroll-start-target:var(--target);}");
+  assertRule("scroll-start-target:inherit", ".scroll-start-target\\:inherit{scroll-start-target:inherit;}");
+  assertRule("scroll-start-target:nearest", "");
+
+  assertRule("scroll-initial-target:none", ".scroll-initial-target\\:none{scroll-initial-target:none;}");
+  assertRule("scroll-initial-target:nearest", ".scroll-initial-target\\:nearest{scroll-initial-target:nearest;}");
+  assertRule("scroll-initial-target:$target", ".scroll-initial-target\\:\\$target{scroll-initial-target:var(--target);}");
+  assertRule("scroll-initial-target:inherit", ".scroll-initial-target\\:inherit{scroll-initial-target:inherit;}");
+  assertRule("scroll-initial-target:auto", "");
+
+  assertMerge(["scroll-start-target:none", "scroll-start-target:auto"], "scroll-start-target:auto");
+  assertMerge(["scroll-initial-target:none", "scroll-initial-target:nearest"], "scroll-initial-target:nearest");
 });

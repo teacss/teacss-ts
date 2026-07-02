@@ -3,25 +3,45 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, QuotesDemo } from "./CountersDemo";
+import { BookmarkLabelDemo, BookmarkLevelDemo, BookmarkStateDemo, ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, FootnoteDisplayDemo, FootnotePolicyDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, RunningDemo, StringSetDemo } from "./CountersDemo";
 
 const countersTable = tables.counters as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => countersTable[property]?.map((row) => row.class) ?? [];
 const assetBackedTokens = new Set(["list-style-image:[url(checkmark.png)]"]);
+const dataTokenMarkup = (token: string) => `data-token="${token.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`;
+const decodeHtmlAttr = (value: string) =>
+  value
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
 
 function hasClassToken(html: string, token: string) {
-  return Array.from(html.matchAll(/class="([^"]*)"/g)).some((match) => match[1]?.split(/\s+/).includes(token));
+  return Array.from(html.matchAll(/class="([^"]*)"/g)).some((match) =>
+    decodeHtmlAttr(match[1] ?? "")
+      .split(/\s+/)
+      .includes(token),
+  );
 }
 
 const counterDemos: [string, ComponentType][] = [
   ["list-style-position", ListStylePositionDemo],
   ["list-style-type", ListStyleTypeDemo],
   ["list-style-image", ListImageDemo],
+  ["marker-side", MarkerSideDemo],
   ["counter-increment", CounterIncrementDemo],
   ["counter-reset", CounterResetDemo],
   ["counter-set", CounterSetDemo],
   ["content", ContentDemo],
   ["quotes", QuotesDemo],
+  ["string-set", StringSetDemo],
+  ["bookmark-level", BookmarkLevelDemo],
+  ["bookmark-label", BookmarkLabelDemo],
+  ["bookmark-state", BookmarkStateDemo],
+  ["running", RunningDemo],
+  ["footnote-display", FootnoteDisplayDemo],
+  ["footnote-policy", FootnotePolicyDemo],
 ];
 
 const guidedDemos = counterDemos;
@@ -38,7 +58,7 @@ test.each(counterDemos)("%s demo teaches every generated counter token", (proper
 test.each(guidedDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
 
-  for (const token of generatedTokens(property)) expect(html).toContain(`data-token="${token}"`);
+  for (const token of generatedTokens(property)) expect(html).toContain(dataTokenMarkup(token));
   expect(html).toContain('aria-label="Description"');
 });
 
@@ -56,4 +76,21 @@ test("quotes demo explains locale, suppression, and custom variable values", () 
   expect(html).toContain("Suppresses quote glyphs produced by q elements and quote content values.");
   expect(html).toContain("locale-appropriate quote glyphs.");
   expect(html).toContain("Reads quote pairs from a CSS variable so a theme can provide custom glyphs.");
+});
+
+test("marker-side demo compares item and parent direction sources", () => {
+  const html = renderToStaticMarkup(<MarkerSideDemo />);
+
+  expect(html).toContain("list-marker-side:match-self");
+  expect(html).toContain("list-marker-side:match-parent");
+  expect(html).toContain("own text direction");
+  expect(html).toContain("parent list direction");
+});
+
+test("paged generated content demos explain named strings, PDF bookmarks, and footnotes", () => {
+  const html = [StringSetDemo, BookmarkLevelDemo, FootnotePolicyDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
+
+  expect(html).toContain("Named strings are for paged output");
+  expect(html).toContain("PDF bookmark");
+  expect(html).toContain("Footnote policy is a keep rule");
 });

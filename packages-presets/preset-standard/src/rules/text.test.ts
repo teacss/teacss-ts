@@ -39,6 +39,35 @@ describe("text-transform (text-transform)", () => {
   assertRule("text-transform:unset", ".text-transform\\:unset{text-transform:unset;}");
 });
 
+describe("v00.52 text level 4 alignment and spacing", () => {
+  assertRule("text-align-all:start", ".text-align-all\\:start{text-align-all:start;}");
+  assertRule("text-align-all:match-parent", ".text-align-all\\:match-parent{text-align-all:match-parent;}");
+  assertRule("text-align-all:[center]", ".text-align-all\\:\\[center\\]{text-align-all:center;}");
+  assertRule("text-align-all:$x", ".text-align-all\\:\\$x{text-align-all:var(--x);}");
+  assertRule("text-align-all:inherit", ".text-align-all\\:inherit{text-align-all:inherit;}");
+
+  assertRule("text-group-align:none", ".text-group-align\\:none{text-group-align:none;}");
+  assertRule("text-group-align:center", ".text-group-align\\:center{text-group-align:center;}");
+  assertRule("text-group-align:[end]", ".text-group-align\\:\\[end\\]{text-group-align:end;}");
+
+  assertRule("text-autospace:normal", ".text-autospace\\:normal{text-autospace:normal;}");
+  assertRule("text-autospace:ideograph-alpha", ".text-autospace\\:ideograph-alpha{text-autospace:ideograph-alpha;}");
+  assertRule("text-autospace:[ideograph-alpha_ideograph-numeric_replace]", ".text-autospace\\:\\[ideograph-alpha_ideograph-numeric_replace\\]{text-autospace:ideograph-alpha ideograph-numeric replace;}");
+  assertRule("text-autospace:$x", ".text-autospace\\:\\$x{text-autospace:var(--x);}");
+
+  assertRule("text-spacing-trim:trim-both", ".text-spacing-trim\\:trim-both{text-spacing-trim:trim-both;}");
+  assertRule("text-spacing-trim:space-all", ".text-spacing-trim\\:space-all{text-spacing-trim:space-all;}");
+  assertRule("text-spacing-trim:[trim-start]", ".text-spacing-trim\\:\\[trim-start\\]{text-spacing-trim:trim-start;}");
+
+  assertRule("text-spacing:auto", ".text-spacing\\:auto{text-spacing:auto;}");
+  assertRule("text-spacing:none", ".text-spacing\\:none{text-spacing:none;}");
+  assertRule("text-spacing:[trim-both_ideograph-alpha]", ".text-spacing\\:\\[trim-both_ideograph-alpha\\]{text-spacing:trim-both ideograph-alpha;}");
+
+  for (const prefix of ["text-align-all", "text-group-align", "text-autospace", "text-spacing-trim", "text-spacing"]) {
+    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
+  }
+});
+
 describe("text-wrap (text-wrap)", () => {
   assertRule("text-wrap:wrap", ".text-wrap\\:wrap{text-wrap:wrap;}");
   assertRule("text-wrap:nowrap", ".text-wrap\\:nowrap{text-wrap:nowrap;}");
@@ -183,6 +212,33 @@ describe("text-decoration-thickness (decoration-thickness / text-decoration-thic
   assertRule("decoration-thickness:inherit", ".decoration-thickness\\:inherit{text-decoration-thickness:inherit;}");
   assertRule("text-decoration-thickness:auto", "");
   assertRule("decoration:auto", "");
+});
+
+describe("v00.52 text decoration level 3/4 controls", () => {
+  assertRule("text-underline-position:auto", ".text-underline-position\\:auto{text-underline-position:auto;}");
+  assertRule("text-underline-position:under", ".text-underline-position\\:under{text-underline-position:under;}");
+  assertRule("text-underline-position:[under_left]", ".text-underline-position\\:\\[under_left\\]{text-underline-position:under left;}");
+  assertRule("text-underline-position:$x", ".text-underline-position\\:\\$x{text-underline-position:var(--x);}");
+
+  assertRule("text-decoration-inset:auto", ".text-decoration-inset\\:auto{text-decoration-inset:auto;}");
+  assertRule("text-decoration-inset:2", ".text-decoration-inset\\:2{text-decoration-inset:2px;}");
+  assertRule("text-decoration-inset:[1em_-1em]", ".text-decoration-inset\\:\\[1em_-1em\\]{text-decoration-inset:1em -1em;}");
+  assertRule("text-decoration-inset:$x", ".text-decoration-inset\\:\\$x{text-decoration-inset:var(--x);}");
+
+  assertRule("text-decoration-skip:auto", ".text-decoration-skip\\:auto{text-decoration-skip:auto;}");
+  assertRule("text-decoration-skip:none", ".text-decoration-skip\\:none{text-decoration-skip:none;}");
+  assertRule("text-decoration-skip-box:all", ".text-decoration-skip-box\\:all{text-decoration-skip-box:all;}");
+  assertRule("text-decoration-skip-inset:auto", ".text-decoration-skip-inset\\:auto{text-decoration-skip-inset:auto;}");
+  assertRule("text-decoration-skip-self:skip-all", ".text-decoration-skip-self\\:skip-all{text-decoration-skip-self:skip-all;}");
+  assertRule("text-decoration-skip-self:[skip-underline_skip-overline]", ".text-decoration-skip-self\\:\\[skip-underline_skip-overline\\]{text-decoration-skip-self:skip-underline skip-overline;}");
+  assertRule("text-decoration-skip-spaces:[start_end]", ".text-decoration-skip-spaces\\:\\[start_end\\]{text-decoration-skip-spaces:start end;}");
+
+  assertRule("text-emphasis-skip:spaces", ".text-emphasis-skip\\:spaces{text-emphasis-skip:spaces;}");
+  assertRule("text-emphasis-skip:[spaces_punctuation]", ".text-emphasis-skip\\:\\[spaces_punctuation\\]{text-emphasis-skip:spaces punctuation;}");
+
+  for (const prefix of ["text-underline-position", "text-decoration-inset", "text-decoration-skip", "text-decoration-skip-box", "text-decoration-skip-inset", "text-decoration-skip-self", "text-decoration-skip-spaces", "text-emphasis-skip"]) {
+    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
+  }
 });
 
 describe("text-underline-offset (text-underline-offset / underline-offset)", () => {

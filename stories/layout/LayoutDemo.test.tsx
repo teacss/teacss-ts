@@ -3,7 +3,27 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { AspectRatioDemo, BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnSpanDemo, ColumnsDemo, ObjectFitDemo, ObjectPositionDemo, OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo, ShapeImageThresholdDemo, ShapeMarginDemo, ShapeOutsideDemo } from "./LayoutDemo";
+import {
+  AspectRatioDemo,
+  BorderBoundaryDemo,
+  BreakAfterDemo,
+  BreakBeforeDemo,
+  BreakInsideDemo,
+  ColumnSpanDemo,
+  ColumnsDemo,
+  ObjectFitDemo,
+  ObjectPositionDemo,
+  OverflowAnchorDemo,
+  OverflowClipMarginDemo,
+  OverflowDemo,
+  PageDemo,
+  ShapeImageThresholdDemo,
+  ShapeInsideDemo,
+  ShapeMarginDemo,
+  ShapeOutsideDemo,
+  WrapFlowDemo,
+  WrapThroughDemo,
+} from "./LayoutDemo";
 
 const layoutTable = tables.layout as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => layoutTable[property]?.map((row) => row.class) ?? [];
@@ -14,6 +34,7 @@ const layoutDemos: [string, ComponentType][] = [
   ["break-before", BreakBeforeDemo],
   ["break-after", BreakAfterDemo],
   ["break-inside", BreakInsideDemo],
+  ["page", PageDemo],
   ["overflow", OverflowDemo],
   ["overflow-anchor", OverflowAnchorDemo],
   ["overflow-clip-margin", OverflowClipMarginDemo],
@@ -21,8 +42,12 @@ const layoutDemos: [string, ComponentType][] = [
   ["object-position", ObjectPositionDemo],
   ["aspect-ratio", AspectRatioDemo],
   ["shape-outside", ShapeOutsideDemo],
+  ["shape-inside", ShapeInsideDemo],
   ["shape-margin", ShapeMarginDemo],
   ["shape-image-threshold", ShapeImageThresholdDemo],
+  ["border-boundary", BorderBoundaryDemo],
+  ["wrap-flow", WrapFlowDemo],
+  ["wrap-through", WrapThroughDemo],
 ];
 
 test.each(layoutDemos)("%s demo teaches every generated layout token", (property, Demo) => {
@@ -38,12 +63,22 @@ test("layout demos explain where visual effects require a specific layout contex
       <BreakBeforeDemo />
       <BreakAfterDemo />
       <BreakInsideDemo />
+      <PageDemo />
       <ShapeOutsideDemo />
+      <ShapeInsideDemo />
       <ShapeImageThresholdDemo />
+      <BorderBoundaryDemo />
+      <WrapFlowDemo />
+      <WrapThroughDemo />
     </>,
   );
 
   expect(html).toContain("fragmentation");
+  expect(html).toContain("named page");
   expect(html).toContain("floated");
+  expect(html).toContain("round display");
   expect(html).toContain("alpha cutoff");
+  expect(html).toContain("physical round screen");
+  expect(html).toContain("exclusion area");
+  expect(html).toContain("wrapping context");
 });

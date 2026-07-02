@@ -1,5 +1,6 @@
 import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
-import { h, resolveThemeVariable } from "../helpers";
+import * as constants from "../constants";
+import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -50,6 +51,11 @@ function sizeProp(minmax: string, axis: "w" | "h"): string {
 }
 
 export const sizing: Rule<Theme>[] = [
+  ...makeStaticRules("min-intrinsic-sizing", constants.minIntrinsicSizingValues),
+  [/^min-intrinsic-sizing:(.+)$/, ([, v]) => ({ "min-intrinsic-sizing": h.bracket.cssvar.global(v) }), { autocomplete: ["min-intrinsic-sizing:legacy", "min-intrinsic-sizing:zero-if-scroll", "min-intrinsic-sizing:[]"] }],
+  ...makeStaticRules("interpolate-size", constants.interpolateSizeValues),
+  [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
+
   // square: / min-square: / max-square: — both axes at once (equal width + height).
   [
     /^(?:(min|max)-)?square:(.+)$/,

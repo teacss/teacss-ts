@@ -239,6 +239,77 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret:red-500", "");
 });
 
+describe("dynamic-range-limit", () => {
+  assertRule("dynamic-range-limit:standard", ".dynamic-range-limit\\:standard{dynamic-range-limit:standard;}");
+  assertRule("dynamic-range-limit:no-limit", ".dynamic-range-limit\\:no-limit{dynamic-range-limit:no-limit;}");
+  assertRule("dynamic-range-limit:constrained", ".dynamic-range-limit\\:constrained{dynamic-range-limit:constrained;}");
+  assertRule("dynamic-range-limit:inherit", ".dynamic-range-limit\\:inherit{dynamic-range-limit:inherit;}");
+  assertRule("dynamic-range-limit:$hdr", ".dynamic-range-limit\\:\\$hdr{dynamic-range-limit:var(--hdr);}");
+  assertRule("dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]", ".dynamic-range-limit\\:\\[dynamic-range-limit-mix\\(standard_40\\%\\,no-limit_60\\%\\)\\]{dynamic-range-limit:dynamic-range-limit-mix(standard 40%,no-limit 60%);}");
+
+  assertRule("dynamic-range-limit:auto", "");
+  assertRule("dynamic-range-limit:dynamic-range-limit-mix(standard_40%,no-limit_60%)", "");
+});
+
+describe("v00.52 UI interaction properties", () => {
+  assertRule("caret-animation:auto", ".caret-animation\\:auto{caret-animation:auto;}");
+  assertRule("caret-animation:manual", ".caret-animation\\:manual{caret-animation:manual;}");
+  assertRule("caret-animation:$mode", ".caret-animation\\:\\$mode{caret-animation:var(--mode);}");
+  assertRule("caret-animation:inherit", ".caret-animation\\:inherit{caret-animation:inherit;}");
+  assertRule("caret-animation:none", "");
+
+  assertRule("interactivity:auto", ".interactivity\\:auto{interactivity:auto;}");
+  assertRule("interactivity:inert", ".interactivity\\:inert{interactivity:inert;}");
+  assertRule("interactivity:$state", ".interactivity\\:\\$state{interactivity:var(--state);}");
+  assertRule("interactivity:inherit", ".interactivity\\:inherit{interactivity:inherit;}");
+  assertRule("interactivity:none", "");
+
+  assertRule("interest-delay:200", ".interest-delay\\:200{interest-delay:200ms;}");
+  assertRule("interest-delay:normal", ".interest-delay\\:normal{interest-delay:normal;}");
+  assertRule("interest-delay:[120ms_400ms]", ".interest-delay\\:\\[120ms_400ms\\]{interest-delay:120ms 400ms;}");
+  assertRule("interest-delay:$delay", ".interest-delay\\:\\$delay{interest-delay:var(--delay);}");
+  assertRule("interest-delay:inherit", ".interest-delay\\:inherit{interest-delay:inherit;}");
+  assertRule("interest-delay:fast", "");
+
+  assertRule("interest-delay-start:150", ".interest-delay-start\\:150{interest-delay-start:150ms;}");
+  assertRule("interest-delay-start:normal", ".interest-delay-start\\:normal{interest-delay-start:normal;}");
+  assertRule("interest-delay-start:$delay", ".interest-delay-start\\:\\$delay{interest-delay-start:var(--delay);}");
+  assertRule("interest-delay-end:[0.4s]", ".interest-delay-end\\:\\[0\\.4s\\]{interest-delay-end:0.4s;}");
+  assertRule("interest-delay-end:normal", ".interest-delay-end\\:normal{interest-delay-end:normal;}");
+  assertRule("interest-delay-end:inherit", ".interest-delay-end\\:inherit{interest-delay-end:inherit;}");
+
+  assertRule("nav-up:auto", ".nav-up\\:auto{nav-up:auto;}");
+  assertRule("nav-right:[#next_current]", ".nav-right\\:\\[\\#next_current\\]{nav-right:#next current;}");
+  assertRule("nav-down:$target", ".nav-down\\:\\$target{nav-down:var(--target);}");
+  assertRule("nav-left:inherit", ".nav-left\\:inherit{nav-left:inherit;}");
+  assertRule("nav-up:next", "");
+
+  assertRule("window-drag:none", ".window-drag\\:none{window-drag:none;}");
+  assertRule("window-drag:move", ".window-drag\\:move{window-drag:move;}");
+  assertRule("window-drag:$drag", ".window-drag\\:\\$drag{window-drag:var(--drag);}");
+  assertRule("window-drag:inherit", ".window-drag\\:inherit{window-drag:inherit;}");
+  assertRule("window-drag:auto", "");
+
+  assertRule("spatial-navigation-contain:auto", ".spatial-navigation-contain\\:auto{spatial-navigation-contain:auto;}");
+  assertRule("spatial-navigation-contain:contain", ".spatial-navigation-contain\\:contain{spatial-navigation-contain:contain;}");
+  assertRule("spatial-navigation-contain:$mode", ".spatial-navigation-contain\\:\\$mode{spatial-navigation-contain:var(--mode);}");
+  assertRule("spatial-navigation-contain:inherit", ".spatial-navigation-contain\\:inherit{spatial-navigation-contain:inherit;}");
+  assertRule("spatial-navigation-contain:none", "");
+
+  assertRule("spatial-navigation-action:auto", ".spatial-navigation-action\\:auto{spatial-navigation-action:auto;}");
+  assertRule("spatial-navigation-action:focus", ".spatial-navigation-action\\:focus{spatial-navigation-action:focus;}");
+  assertRule("spatial-navigation-action:scroll", ".spatial-navigation-action\\:scroll{spatial-navigation-action:scroll;}");
+  assertRule("spatial-navigation-action:$action", ".spatial-navigation-action\\:\\$action{spatial-navigation-action:var(--action);}");
+  assertRule("spatial-navigation-action:inherit", ".spatial-navigation-action\\:inherit{spatial-navigation-action:inherit;}");
+  assertRule("spatial-navigation-action:contain", "");
+
+  assertRule("spatial-navigation-function:normal", ".spatial-navigation-function\\:normal{spatial-navigation-function:normal;}");
+  assertRule("spatial-navigation-function:grid", ".spatial-navigation-function\\:grid{spatial-navigation-function:grid;}");
+  assertRule("spatial-navigation-function:$algorithm", ".spatial-navigation-function\\:\\$algorithm{spatial-navigation-function:var(--algorithm);}");
+  assertRule("spatial-navigation-function:inherit", ".spatial-navigation-function\\:inherit{spatial-navigation-function:inherit;}");
+  assertRule("spatial-navigation-function:focus", "");
+});
+
 describe("merge behavior", () => {
   assertMerge(["appearance:none", "appearance:auto"], "appearance:auto");
   assertMerge(["accent-color:blue-800", "accent-color:auto"], "accent-color:auto");
@@ -253,6 +324,17 @@ describe("merge behavior", () => {
   assertMerge(["user-drag:none", "user-drag:element"], "user-drag:element");
   assertMerge(["caret-shape:bar", "caret-shape:block"], "caret-shape:block");
   assertMerge(["print-color-adjust:exact", "print-color-adjust:economy"], "print-color-adjust:economy");
+  assertMerge(["caret-animation:auto", "caret-animation:manual"], "caret-animation:manual");
+  assertMerge(["interactivity:auto", "interactivity:inert"], "interactivity:inert");
+  assertMerge(["interest-delay:100", "interest-delay:200"], "interest-delay:200");
+  assertMerge(["interest-delay-start:100", "interest-delay-start:200"], "interest-delay-start:200");
+  assertMerge(["interest-delay-end:100", "interest-delay-end:200"], "interest-delay-end:200");
+  assertMerge(["nav-up:auto", "nav-up:[#next]"], "nav-up:[#next]");
+  assertMerge(["window-drag:none", "window-drag:move"], "window-drag:move");
+  assertMerge(["spatial-navigation-contain:auto", "spatial-navigation-contain:contain"], "spatial-navigation-contain:contain");
+  assertMerge(["spatial-navigation-action:auto", "spatial-navigation-action:focus"], "spatial-navigation-action:focus");
+  assertMerge(["spatial-navigation-function:normal", "spatial-navigation-function:grid"], "spatial-navigation-function:grid");
+  assertMerge(["dynamic-range-limit:standard", "dynamic-range-limit:constrained"], "dynamic-range-limit:constrained");
 
   assertMerge(["cursor:pointer!", "cursor:wait"], "cursor:pointer!");
   assertMerge(["cursor:pointer@hover", "cursor:wait"], "cursor:pointer@hover cursor:wait");

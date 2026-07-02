@@ -62,6 +62,25 @@ describe("image-orientation", () => {
   assertRule("image-orientation:unset", ".image-orientation\\:unset{image-orientation:unset;}");
 });
 
+describe("image-resolution", () => {
+  assertRule("image-resolution:from-image", ".image-resolution\\:from-image{image-resolution:from-image;}");
+  assertRule("image-resolution:1dppx", ".image-resolution\\:1dppx{image-resolution:1dppx;}");
+  assertRule("image-resolution:2dppx", ".image-resolution\\:2dppx{image-resolution:2dppx;}");
+  assertRule("image-resolution:96dpi", ".image-resolution\\:96dpi{image-resolution:96dpi;}");
+  assertRule("image-resolution:300dpi", ".image-resolution\\:300dpi{image-resolution:300dpi;}");
+  assertRule("image-resolution:118dpcm", ".image-resolution\\:118dpcm{image-resolution:118dpcm;}");
+  assertRule("image-resolution:2x", ".image-resolution\\:2x{image-resolution:2x;}");
+  assertRule("image-resolution:[from-image_300dpi]", ".image-resolution\\:\\[from-image_300dpi\\]{image-resolution:from-image 300dpi;}");
+  assertRule("image-resolution:[from-image_snap]", ".image-resolution\\:\\[from-image_snap\\]{image-resolution:from-image snap;}");
+  assertRule("image-resolution:[300dpi_snap]", ".image-resolution\\:\\[300dpi_snap\\]{image-resolution:300dpi snap;}");
+  assertRule("image-resolution:$resolution", ".image-resolution\\:\\$resolution{image-resolution:var(--resolution);}");
+  assertRule("image-resolution:inherit", ".image-resolution\\:inherit{image-resolution:inherit;}");
+  assertRule("image-resolution:snap", "");
+  assertRule("image-resolution:auto", "");
+  assertRule("image-resolution:fast", "");
+  assertRule("image-resolution:-1dppx", "");
+});
+
 describe("view-transition-name", () => {
   assertRule("view-transition-name:none", ".view-transition-name\\:none{view-transition-name:none;}");
   assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
@@ -74,12 +93,37 @@ describe("view-transition-name", () => {
   assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
 });
 
+describe("view-transition-class / group / scope", () => {
+  assertRule("view-transition-class:none", ".view-transition-class\\:none{view-transition-class:none;}");
+  assertRule("view-transition-class:card", ".view-transition-class\\:card{view-transition-class:card;}");
+  assertRule("view-transition-class:[card_featured]", ".view-transition-class\\:\\[card_featured\\]{view-transition-class:card featured;}");
+  assertRule("view-transition-class:$class", ".view-transition-class\\:\\$class{view-transition-class:var(--class);}");
+  assertRule("view-transition-class:inherit", ".view-transition-class\\:inherit{view-transition-class:inherit;}");
+
+  assertRule("view-transition-group:normal", ".view-transition-group\\:normal{view-transition-group:normal;}");
+  assertRule("view-transition-group:contain", ".view-transition-group\\:contain{view-transition-group:contain;}");
+  assertRule("view-transition-group:nearest", ".view-transition-group\\:nearest{view-transition-group:nearest;}");
+  assertRule("view-transition-group:gallery", ".view-transition-group\\:gallery{view-transition-group:gallery;}");
+  assertRule("view-transition-group:$group", ".view-transition-group\\:\\$group{view-transition-group:var(--group);}");
+  assertRule("view-transition-group:inherit", ".view-transition-group\\:inherit{view-transition-group:inherit;}");
+
+  assertRule("view-transition-scope:none", ".view-transition-scope\\:none{view-transition-scope:none;}");
+  assertRule("view-transition-scope:all", ".view-transition-scope\\:all{view-transition-scope:all;}");
+  assertRule("view-transition-scope:$scope", ".view-transition-scope\\:\\$scope{view-transition-scope:var(--scope);}");
+  assertRule("view-transition-scope:inherit", ".view-transition-scope\\:inherit{view-transition-scope:inherit;}");
+  assertRule("view-transition-scope:local", "");
+});
+
 describe("merge behavior", () => {
   assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
   assertMerge(["text-rendering:auto", "text-rendering:legibility"], "text-rendering:legibility");
   assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
   assertMerge(["image-orientation:none", "image-orientation:[90deg]"], "image-orientation:[90deg]");
+  assertMerge(["image-resolution:from-image", "image-resolution:300dpi"], "image-resolution:300dpi");
   assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
+  assertMerge(["view-transition-class:none", "view-transition-class:card"], "view-transition-class:card");
+  assertMerge(["view-transition-group:normal", "view-transition-group:contain"], "view-transition-group:contain");
+  assertMerge(["view-transition-scope:none", "view-transition-scope:all"], "view-transition-scope:all");
 
   assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
   assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");

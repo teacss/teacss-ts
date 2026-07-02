@@ -35,6 +35,20 @@ const scrollbarHalf =
     return { [`--T-scrollbar-${part}`]: color, "scrollbar-color": SCROLLBAR_COLOR_COMPOSITE };
   };
 
+function dashedIdentList(value: string): string | undefined {
+  if (value.startsWith("[") && value.endsWith("]")) {
+    return value
+      .slice(1, -1)
+      .replace(/(^|[^\\])_/g, "$1 ")
+      .replace(/\\_/g, "_");
+  }
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return cssVar;
+  if (value === "none" || (globalKeywords as readonly string[]).includes(value)) return value;
+  const parts = value.split(",");
+  return parts.every((part) => part.startsWith("--") && part.length > 2) ? value : undefined;
+}
+
 // `x-mandatory` → `x mandatory` (axis-strictness combos only; leaves single
 // axes and global keywords like `revert-layer` untouched).
 const snapTypeMap: Record<string, string> = {};
@@ -49,6 +63,8 @@ export const scrolling: Rule<Theme>[] = [
   ...makeStaticRules("overscroll-behavior", constants.overscrollBehaviorValues),
   ...makeStaticRules("overscroll-behavior-x", constants.overscrollBehaviorValues),
   ...makeStaticRules("overscroll-behavior-y", constants.overscrollBehaviorValues),
+  ...makeStaticRules("overscroll-behavior-block", constants.overscrollBehaviorValues),
+  ...makeStaticRules("overscroll-behavior-inline", constants.overscrollBehaviorValues),
   ...makeStaticRules("snap-type", constants.scrollSnapTypeValues, { valueMap: snapTypeMap, property: "scroll-snap-type" }),
   ...makeStaticRules("snap-align", constants.scrollSnapAlignValues, { property: "scroll-snap-align" }),
   ...makeStaticRules("snap-stop", constants.scrollSnapStopValues, { property: "scroll-snap-stop" }),
@@ -71,6 +87,8 @@ export const scrolling: Rule<Theme>[] = [
   [/^overscroll-behavior:(.+)$/, ([, v]) => ({ "overscroll-behavior": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior:[]" }],
   [/^overscroll-behavior-x:(.+)$/, ([, v]) => ({ "overscroll-behavior-x": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-x:[]" }],
   [/^overscroll-behavior-y:(.+)$/, ([, v]) => ({ "overscroll-behavior-y": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-y:[]" }],
+  [/^overscroll-behavior-block:(.+)$/, ([, v]) => ({ "overscroll-behavior-block": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-block:[]" }],
+  [/^overscroll-behavior-inline:(.+)$/, ([, v]) => ({ "overscroll-behavior-inline": h.bracket.cssvar(v) }), { autocomplete: "overscroll-behavior-inline:[]" }],
   [/^snap-type:(.+)$/, ([, v]) => ({ "scroll-snap-type": h.bracket.cssvar(v) }), { autocomplete: "snap-type:[]" }],
   [/^snap-align:(.+)$/, ([, v]) => ({ "scroll-snap-align": h.bracket.cssvar(v) }), { autocomplete: "snap-align:[]" }],
   [/^snap-stop:(.+)$/, ([, v]) => ({ "scroll-snap-stop": h.bracket.cssvar(v) }), { autocomplete: "snap-stop:[]" }],
@@ -81,6 +99,7 @@ export const scrolling: Rule<Theme>[] = [
   // *-timeline-name: `none | <dashed-ident>` (ident passthrough); *-timeline-axis: `block | inline | x | y`.
   [/^scroll-timeline-name:(.+)$/, ([, v]) => ({ "scroll-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["scroll-timeline-name:none", "scroll-timeline-name:[]"] }],
   [/^view-timeline-name:(.+)$/, ([, v]) => ({ "view-timeline-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-timeline-name:none", "view-timeline-name:[]"] }],
+  [/^timeline-scope:(.+)$/, ([, v]) => ({ "timeline-scope": dashedIdentList(v) }), { autocomplete: ["timeline-scope:none", "timeline-scope:--reveal", "timeline-scope:[--reveal,--page]"] }],
   ...makeStaticRules("scroll-timeline-axis", constants.timelineAxisValues),
   [/^scroll-timeline-axis:(.+)$/, ([, v]) => ({ "scroll-timeline-axis": h.bracket.cssvar.global(v) }), { autocomplete: "scroll-timeline-axis:[]" }],
   ...makeStaticRules("view-timeline-axis", constants.timelineAxisValues),
@@ -90,4 +109,14 @@ export const scrolling: Rule<Theme>[] = [
   // shorthands: `<name> <axis>?` (idents passthrough; combos via `[…]`).
   [/^scroll-timeline:(.+)$/, ([, v]) => ({ "scroll-timeline": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: "scroll-timeline:[]" }],
   [/^view-timeline:(.+)$/, ([, v]) => ({ "view-timeline": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: "view-timeline:[]" }],
+
+  // ── scroll marker / target grouping (Overflow L5) ────────────────────────────
+  ...makeStaticRules("scroll-marker-group", constants.scrollMarkerGroupValues),
+  [/^scroll-marker-group:(.+)$/, ([, v]) => ({ "scroll-marker-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-marker-group:before", "scroll-marker-group:after", "scroll-marker-group:[]"] }],
+  ...makeStaticRules("scroll-target-group", constants.scrollTargetGroupValues),
+  [/^scroll-target-group:(.+)$/, ([, v]) => ({ "scroll-target-group": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-target-group:auto", "scroll-target-group:none"] }],
+  ...makeStaticRules("scroll-start-target", constants.scrollStartTargetValues),
+  [/^scroll-start-target:(.+)$/, ([, v]) => ({ "scroll-start-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-start-target:none", "scroll-start-target:auto"] }],
+  ...makeStaticRules("scroll-initial-target", constants.scrollInitialTargetValues),
+  [/^scroll-initial-target:(.+)$/, ([, v]) => ({ "scroll-initial-target": h.bracket.cssvar.global(v) }), { autocomplete: ["scroll-initial-target:none", "scroll-initial-target:nearest"] }],
 ];

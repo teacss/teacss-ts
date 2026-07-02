@@ -4,17 +4,36 @@ import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import {
+  AlignmentBaselineDemo,
+  BaselineShiftDemo,
+  BaselineSourceDemo,
+  BlockStepAlignDemo,
+  BlockStepDemo,
+  BlockStepInsertDemo,
+  BlockStepRoundDemo,
+  BlockStepSizeDemo,
+  BoxSnapDemo,
   DirectionDemo,
+  DominantBaselineDemo,
   HangingPunctuationDemo,
   HyphenateCharacterDemo,
   HyphensDemo,
+  InitialLetterAlignDemo,
   InitialLetterDemo,
+  InitialLetterWrapDemo,
+  InlineSizingDemo,
   LetterSpacingDemo,
   LineBreakDemo,
   LineClampDemo,
+  LineFitEdgeDemo,
+  LineGridDemo,
   LineHeightDemo,
+  LineHeightStepDemo,
+  LineSnapDemo,
   OverflowWrapDemo,
   TabSizeDemo,
+  TextBoxEdgeDemo,
+  TextBoxTrimDemo,
   TextCombineUprightDemo,
   VerticalAlignDemo,
   WhiteSpaceCollapseDemo,
@@ -40,8 +59,27 @@ const typographyDemos: [string, ComponentType][] = [
   ["word-spacing", WordSpacingDemo],
   ["line-height", LineHeightDemo],
   ["line-clamp", LineClampDemo],
+  ["line-grid", LineGridDemo],
+  ["line-snap", LineSnapDemo],
+  ["box-snap", BoxSnapDemo],
+  ["block-step-size", BlockStepSizeDemo],
+  ["block-step-insert", BlockStepInsertDemo],
+  ["block-step-align", BlockStepAlignDemo],
+  ["block-step-round", BlockStepRoundDemo],
+  ["block-step", BlockStepDemo],
+  ["line-height-step", LineHeightStepDemo],
   ["initial-letter", InitialLetterDemo],
   ["vertical-align", VerticalAlignDemo],
+  ["dominant-baseline", DominantBaselineDemo],
+  ["baseline-source", BaselineSourceDemo],
+  ["alignment-baseline", AlignmentBaselineDemo],
+  ["baseline-shift", BaselineShiftDemo],
+  ["line-fit-edge", LineFitEdgeDemo],
+  ["text-box-trim", TextBoxTrimDemo],
+  ["text-box-edge", TextBoxEdgeDemo],
+  ["inline-sizing", InlineSizingDemo],
+  ["initial-letter-align", InitialLetterAlignDemo],
+  ["initial-letter-wrap", InitialLetterWrapDemo],
   ["direction", DirectionDemo],
   ["writing-mode", WritingModeDemo],
   ["text-combine-upright", TextCombineUprightDemo],
@@ -60,13 +98,28 @@ test("typography demos explain text layout contexts for beginners", () => {
     <>
       <WhiteSpaceDemo />
       <LineClampDemo />
+      <LineGridDemo />
+      <LineSnapDemo />
+      <BoxSnapDemo />
+      <BlockStepSizeDemo />
+      <BlockStepDemo />
+      <LineHeightStepDemo />
       <WritingModeDemo />
       <TextCombineUprightDemo />
       <InitialLetterDemo />
+      <DominantBaselineDemo />
+      <LineFitEdgeDemo />
+      <InitialLetterWrapDemo />
     </>,
   );
 
   expect(html).toContain("wrapping");
   expect(html).toContain("vertical text");
   expect(html).toContain("drop cap");
+  expect(html).toContain("baseline");
+  expect(html).toContain("baseline grid");
+  expect(html).toContain("vertical rhythm");
+  expect(html).toContain("step unit");
+  expect(html).toContain("text-edge");
+  expect(html).toContain("contour");
 });

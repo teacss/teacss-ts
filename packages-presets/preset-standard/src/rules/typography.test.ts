@@ -34,6 +34,99 @@ describe("line-clamp (line-clamp / line-c)", () => {
   assertMerge(["overflow:visible@hover", "line-clamp:2@hover"], "line-clamp:2@hover");
 });
 
+describe("CSS Line Grid properties", () => {
+  assertRule("line-grid:match-parent", ".line-grid\\:match-parent{line-grid:match-parent;}");
+  assertRule("line-grid:create", ".line-grid\\:create{line-grid:create;}");
+  assertRule("line-grid:$grid", ".line-grid\\:\\$grid{line-grid:var(--grid);}");
+  assertRule("line-grid:[create]", ".line-grid\\:\\[create\\]{line-grid:create;}");
+  assertRule("line-grid:inherit", ".line-grid\\:inherit{line-grid:inherit;}");
+  assertRule("line-grid:none", "");
+
+  assertRule("line-snap:none", ".line-snap\\:none{line-snap:none;}");
+  assertRule("line-snap:baseline", ".line-snap\\:baseline{line-snap:baseline;}");
+  assertRule("line-snap:contain", ".line-snap\\:contain{line-snap:contain;}");
+  assertRule("line-snap:$snap", ".line-snap\\:\\$snap{line-snap:var(--snap);}");
+  assertRule("line-snap:[baseline]", ".line-snap\\:\\[baseline\\]{line-snap:baseline;}");
+  assertRule("line-snap:inherit", ".line-snap\\:inherit{line-snap:inherit;}");
+  assertRule("line-snap:block-start", "");
+
+  assertRule("box-snap:none", ".box-snap\\:none{box-snap:none;}");
+  assertRule("box-snap:block-start", ".box-snap\\:block-start{box-snap:block-start;}");
+  assertRule("box-snap:block-end", ".box-snap\\:block-end{box-snap:block-end;}");
+  assertRule("box-snap:center", ".box-snap\\:center{box-snap:center;}");
+  assertRule("box-snap:first-baseline", ".box-snap\\:first-baseline{box-snap:first-baseline;}");
+  assertRule("box-snap:last-baseline", ".box-snap\\:last-baseline{box-snap:last-baseline;}");
+  assertRule("box-snap:$snap", ".box-snap\\:\\$snap{box-snap:var(--snap);}");
+  assertRule("box-snap:[first-baseline]", ".box-snap\\:\\[first-baseline\\]{box-snap:first-baseline;}");
+  assertRule("box-snap:inherit", ".box-snap\\:inherit{box-snap:inherit;}");
+  assertRule("box-snap:baseline", "");
+
+  assertMerge(["line-grid:match-parent", "line-grid:create"], "line-grid:create");
+  assertMerge(["line-snap:none", "line-snap:baseline"], "line-snap:baseline");
+  assertMerge(["box-snap:none", "box-snap:center"], "box-snap:center");
+});
+
+describe("CSS Rhythm properties", () => {
+  assertRule("block-step-size:none", ".block-step-size\\:none{block-step-size:none;}");
+  assertRule("block-step-size:6", ".block-step-size\\:6{block-step-size:1.5rem;}");
+  assertRule("block-step-size:24px", ".block-step-size\\:24px{block-step-size:24px;}");
+  assertRule("block-step-size:[calc(1lh+4px)]", ".block-step-size\\:\\[calc\\(1lh\\+4px\\)\\]{block-step-size:calc(1lh + 4px);}");
+  assertRule("block-step-size:$step", ".block-step-size\\:\\$step{block-step-size:var(--step);}");
+  assertRule("block-step-size:inherit", ".block-step-size\\:inherit{block-step-size:inherit;}");
+  assertRule("block-step-size:-4", "");
+  assertRule("block-step-size:50%", "");
+
+  assertRule("block-step-insert:margin-box", ".block-step-insert\\:margin-box{block-step-insert:margin-box;}");
+  assertRule("block-step-insert:padding-box", ".block-step-insert\\:padding-box{block-step-insert:padding-box;}");
+  assertRule("block-step-insert:content-box", ".block-step-insert\\:content-box{block-step-insert:content-box;}");
+  assertRule("block-step-insert:$insert", ".block-step-insert\\:\\$insert{block-step-insert:var(--insert);}");
+  assertRule("block-step-insert:inherit", ".block-step-insert\\:inherit{block-step-insert:inherit;}");
+  assertRule("block-step-insert:auto", "");
+
+  assertRule("block-step-align:auto", ".block-step-align\\:auto{block-step-align:auto;}");
+  assertRule("block-step-align:center", ".block-step-align\\:center{block-step-align:center;}");
+  assertRule("block-step-align:start", ".block-step-align\\:start{block-step-align:start;}");
+  assertRule("block-step-align:end", ".block-step-align\\:end{block-step-align:end;}");
+  assertRule("block-step-align:$align", ".block-step-align\\:\\$align{block-step-align:var(--align);}");
+  assertRule("block-step-align:margin-box", "");
+
+  assertRule("block-step-round:up", ".block-step-round\\:up{block-step-round:up;}");
+  assertRule("block-step-round:down", ".block-step-round\\:down{block-step-round:down;}");
+  assertRule("block-step-round:nearest", ".block-step-round\\:nearest{block-step-round:nearest;}");
+  assertRule("block-step-round:$round", ".block-step-round\\:\\$round{block-step-round:var(--round);}");
+  assertRule("block-step-round:center", "");
+
+  assertRule("block-step:none", ".block-step\\:none{block-step:none;}");
+  assertRule("block-step:6", ".block-step\\:6{block-step:1.5rem;}");
+  assertRule("block-step:24px", ".block-step\\:24px{block-step:24px;}");
+  assertRule("block-step:padding-box", ".block-step\\:padding-box{block-step:padding-box;}");
+  assertRule("block-step:start", ".block-step\\:start{block-step:start;}");
+  assertRule("block-step:nearest", ".block-step\\:nearest{block-step:nearest;}");
+  assertRule("block-step:[24px_padding-box_start_nearest]", ".block-step\\:\\[24px_padding-box_start_nearest\\]{block-step:24px padding-box start nearest;}");
+  assertRule("block-step:$step", ".block-step\\:\\$step{block-step:var(--step);}");
+  assertRule("block-step:inherit", ".block-step\\:inherit{block-step:inherit;}");
+  assertRule("block-step:-4", "");
+  assertRule("block-step:50%", "");
+
+  assertRule("line-height-step:0", ".line-height-step\\:0{line-height-step:0;}");
+  assertRule("line-height-step:6", ".line-height-step\\:6{line-height-step:1.5rem;}");
+  assertRule("line-height-step:24px", ".line-height-step\\:24px{line-height-step:24px;}");
+  assertRule("line-height-step:[calc(1lh+4px)]", ".line-height-step\\:\\[calc\\(1lh\\+4px\\)\\]{line-height-step:calc(1lh + 4px);}");
+  assertRule("line-height-step:$step", ".line-height-step\\:\\$step{line-height-step:var(--step);}");
+  assertRule("line-height-step:inherit", ".line-height-step\\:inherit{line-height-step:inherit;}");
+  assertRule("line-height-step:none", "");
+  assertRule("line-height-step:-4", "");
+  assertRule("line-height-step:50%", "");
+
+  assertMerge(["block-step-size:none", "block-step-size:6"], "block-step-size:6");
+  assertMerge(["block-step-insert:margin-box", "block-step-insert:padding-box"], "block-step-insert:padding-box");
+  assertMerge(["block-step-align:start", "block-step-align:end"], "block-step-align:end");
+  assertMerge(["block-step-round:up", "block-step-round:nearest"], "block-step-round:nearest");
+  assertMerge(["block-step:6", "block-step-size:24px"], "block-step:6 block-step-size:24px");
+  assertMerge(["block-step-size:24px", "block-step:6"], "block-step:6");
+  assertMerge(["line-height-step:0", "line-height-step:6"], "line-height-step:6");
+});
+
 describe("letter-spacing (letter-spacing / lsp)", () => {
   assertRule("letter-spacing:normal", ".letter-spacing\\:normal{letter-spacing:normal;}");
   assertRule("letter-spacing:1x", ".letter-spacing\\:1x{letter-spacing:var(--letter-spacing-1x);}");
@@ -63,6 +156,16 @@ describe("word-spacing (word-spacing / wsp)", () => {
   assertRule("word-spacing:[0.1em]", ".word-spacing\\:\\[0\\.1em\\]{word-spacing:0.1em;}");
   assertRule("word-spacing:$x", ".word-spacing\\:\\$x{word-spacing:var(--x);}");
   assertRule("word-spacing:inherit", ".word-spacing\\:inherit{word-spacing:inherit;}");
+});
+
+describe("line-padding", () => {
+  assertRule("line-padding:2", ".line-padding\\:2{line-padding:2px;}");
+  assertRule("line-padding:0.5em", ".line-padding\\:0\\.5em{line-padding:0.5em;}");
+  assertRule("line-padding:[0.5em]", ".line-padding\\:\\[0\\.5em\\]{line-padding:0.5em;}");
+  assertRule("line-padding:$x", ".line-padding\\:\\$x{line-padding:var(--x);}");
+  assertRule("line-padding:inherit", ".line-padding\\:inherit{line-padding:inherit;}");
+
+  assertMerge(["line-padding:inherit", "line-padding:unset"], "line-padding:unset");
 });
 
 describe("word-break (full keywords + all/keep abbrevs)", () => {
@@ -116,6 +219,81 @@ describe("vertical-align (vertical-align / align)", () => {
   assertRule("vertical-align:[middle]", ".vertical-align\\:\\[middle\\]{vertical-align:middle;}");
   assertRule("vertical-align:$x", ".vertical-align\\:\\$x{vertical-align:var(--x);}");
   assertRule("vertical-align:inherit", ".vertical-align\\:inherit{vertical-align:inherit;}");
+});
+
+describe("v00.52 CSS Inline 3 baseline controls", () => {
+  assertRule("dominant-baseline:auto", ".dominant-baseline\\:auto{dominant-baseline:auto;}");
+  assertRule("dominant-baseline:central", ".dominant-baseline\\:central{dominant-baseline:central;}");
+  assertRule("dominant-baseline:$x", ".dominant-baseline\\:\\$x{dominant-baseline:var(--x);}");
+  assertRule("dominant-baseline:inherit", ".dominant-baseline\\:inherit{dominant-baseline:inherit;}");
+
+  assertRule("baseline-source:auto", ".baseline-source\\:auto{baseline-source:auto;}");
+  assertRule("baseline-source:first", ".baseline-source\\:first{baseline-source:first;}");
+  assertRule("baseline-source:last", ".baseline-source\\:last{baseline-source:last;}");
+  assertRule("baseline-source:$x", ".baseline-source\\:\\$x{baseline-source:var(--x);}");
+
+  assertRule("alignment-baseline:baseline", ".alignment-baseline\\:baseline{alignment-baseline:baseline;}");
+  assertRule("alignment-baseline:alphabetic", ".alignment-baseline\\:alphabetic{alignment-baseline:alphabetic;}");
+  assertRule("alignment-baseline:mathematical", ".alignment-baseline\\:mathematical{alignment-baseline:mathematical;}");
+  assertRule("alignment-baseline:[text-before-edge]", ".alignment-baseline\\:\\[text-before-edge\\]{alignment-baseline:text-before-edge;}");
+  assertRule("alignment-baseline:unset", ".alignment-baseline\\:unset{alignment-baseline:unset;}");
+
+  assertRule("baseline-shift:sub", ".baseline-shift\\:sub{baseline-shift:sub;}");
+  assertRule("baseline-shift:super", ".baseline-shift\\:super{baseline-shift:super;}");
+  assertRule("baseline-shift:top", ".baseline-shift\\:top{baseline-shift:top;}");
+  assertRule("baseline-shift:10px", ".baseline-shift\\:10px{baseline-shift:10px;}");
+  assertRule("baseline-shift:-0.2em", ".baseline-shift\\:-0\\.2em{baseline-shift:-0.2em;}");
+  assertRule("baseline-shift:50%", ".baseline-shift\\:50\\%{baseline-shift:50%;}");
+  assertRule("baseline-shift:$x", ".baseline-shift\\:\\$x{baseline-shift:var(--x);}");
+
+  assertMerge(["vertical-align:top", "baseline-shift:super"], "vertical-align:top baseline-shift:super");
+  assertMerge(["baseline-shift:super", "vertical-align:top"], "vertical-align:top");
+  assertMerge(["vertical-align:baseline", "alignment-baseline:text-top"], "vertical-align:baseline alignment-baseline:text-top");
+  assertMerge(["alignment-baseline:text-top", "vertical-align:baseline"], "vertical-align:baseline");
+});
+
+describe("v00.52 CSS Inline 3 text edge controls", () => {
+  assertRule("line-fit-edge:leading", ".line-fit-edge\\:leading{line-fit-edge:leading;}");
+  assertRule("line-fit-edge:text", ".line-fit-edge\\:text{line-fit-edge:text;}");
+  assertRule("line-fit-edge:ideographic-ink", ".line-fit-edge\\:ideographic-ink{line-fit-edge:ideographic-ink;}");
+  assertRule("line-fit-edge:[cap_alphabetic]", ".line-fit-edge\\:\\[cap_alphabetic\\]{line-fit-edge:cap alphabetic;}");
+  assertRule("line-fit-edge:$x", ".line-fit-edge\\:\\$x{line-fit-edge:var(--x);}");
+  assertRule("line-fit-edge:revert-layer", ".line-fit-edge\\:revert-layer{line-fit-edge:revert-layer;}");
+
+  assertRule("text-box-trim:none", ".text-box-trim\\:none{text-box-trim:none;}");
+  assertRule("text-box-trim:trim-start", ".text-box-trim\\:trim-start{text-box-trim:trim-start;}");
+  assertRule("text-box-trim:trim-end", ".text-box-trim\\:trim-end{text-box-trim:trim-end;}");
+  assertRule("text-box-trim:trim-both", ".text-box-trim\\:trim-both{text-box-trim:trim-both;}");
+  assertRule("text-box-trim:inherit", ".text-box-trim\\:inherit{text-box-trim:inherit;}");
+
+  assertRule("text-box-edge:auto", ".text-box-edge\\:auto{text-box-edge:auto;}");
+  assertRule("text-box-edge:text", ".text-box-edge\\:text{text-box-edge:text;}");
+  assertRule("text-box-edge:ideographic", ".text-box-edge\\:ideographic{text-box-edge:ideographic;}");
+  assertRule("text-box-edge:[cap_alphabetic]", ".text-box-edge\\:\\[cap_alphabetic\\]{text-box-edge:cap alphabetic;}");
+  assertRule("text-box-edge:$x", ".text-box-edge\\:\\$x{text-box-edge:var(--x);}");
+
+  assertRule("inline-sizing:normal", ".inline-sizing\\:normal{inline-sizing:normal;}");
+  assertRule("inline-sizing:stretch", ".inline-sizing\\:stretch{inline-sizing:stretch;}");
+  assertRule("inline-sizing:$x", ".inline-sizing\\:\\$x{inline-sizing:var(--x);}");
+  assertRule("inline-sizing:unset", ".inline-sizing\\:unset{inline-sizing:unset;}");
+});
+
+describe("v00.52 CSS Inline 3 initial letter controls", () => {
+  assertRule("initial-letter-align:alphabetic", ".initial-letter-align\\:alphabetic{initial-letter-align:alphabetic;}");
+  assertRule("initial-letter-align:ideographic", ".initial-letter-align\\:ideographic{initial-letter-align:ideographic;}");
+  assertRule("initial-letter-align:hanging", ".initial-letter-align\\:hanging{initial-letter-align:hanging;}");
+  assertRule("initial-letter-align:leading", ".initial-letter-align\\:leading{initial-letter-align:leading;}");
+  assertRule("initial-letter-align:border-box", ".initial-letter-align\\:border-box{initial-letter-align:border-box;}");
+  assertRule("initial-letter-align:[border-box_ideographic]", ".initial-letter-align\\:\\[border-box_ideographic\\]{initial-letter-align:border-box ideographic;}");
+  assertRule("initial-letter-align:$x", ".initial-letter-align\\:\\$x{initial-letter-align:var(--x);}");
+
+  assertRule("initial-letter-wrap:none", ".initial-letter-wrap\\:none{initial-letter-wrap:none;}");
+  assertRule("initial-letter-wrap:first", ".initial-letter-wrap\\:first{initial-letter-wrap:first;}");
+  assertRule("initial-letter-wrap:all", ".initial-letter-wrap\\:all{initial-letter-wrap:all;}");
+  assertRule("initial-letter-wrap:grid", ".initial-letter-wrap\\:grid{initial-letter-wrap:grid;}");
+  assertRule("initial-letter-wrap:-40%", ".initial-letter-wrap\\:-40\\%{initial-letter-wrap:-40%;}");
+  assertRule("initial-letter-wrap:[0.1em]", ".initial-letter-wrap\\:\\[0\\.1em\\]{initial-letter-wrap:0.1em;}");
+  assertRule("initial-letter-wrap:$x", ".initial-letter-wrap\\:\\$x{initial-letter-wrap:var(--x);}");
 });
 
 describe("writing-mode (full name only — no abbrev)", () => {
@@ -201,6 +379,28 @@ describe("white-space-collapse", () => {
   assertMerge(["white-space-collapse:collapse@hover", "white-space-collapse:preserve@hover"], "white-space-collapse:preserve@hover");
 });
 
+describe("v00.52 white-space trim and text wrapping controls", () => {
+  assertRule("white-space-trim:none", ".white-space-trim\\:none{white-space-trim:none;}");
+  assertRule("white-space-trim:discard-before", ".white-space-trim\\:discard-before{white-space-trim:discard-before;}");
+  assertRule("white-space-trim:[discard-before_discard-after]", ".white-space-trim\\:\\[discard-before_discard-after\\]{white-space-trim:discard-before discard-after;}");
+  assertRule("white-space-trim:$x", ".white-space-trim\\:\\$x{white-space-trim:var(--x);}");
+  assertRule("white-space-collapse:discard", ".white-space-collapse\\:discard{white-space-collapse:discard;}");
+
+  assertRule("word-space-transform:none", ".word-space-transform\\:none{word-space-transform:none;}");
+  assertRule("word-space-transform:space", ".word-space-transform\\:space{word-space-transform:space;}");
+  assertRule("word-space-transform:[ideographic-space_auto-phrase]", ".word-space-transform\\:\\[ideographic-space_auto-phrase\\]{word-space-transform:ideographic-space auto-phrase;}");
+
+  assertRule("wrap-before:auto", ".wrap-before\\:auto{wrap-before:auto;}");
+  assertRule("wrap-before:avoid-line", ".wrap-before\\:avoid-line{wrap-before:avoid-line;}");
+  assertRule("wrap-after:flex", ".wrap-after\\:flex{wrap-after:flex;}");
+  assertRule("wrap-inside:avoid", ".wrap-inside\\:avoid{wrap-inside:avoid;}");
+  assertRule("wrap-before:[avoid-flex]", ".wrap-before\\:\\[avoid-flex\\]{wrap-before:avoid-flex;}");
+
+  for (const prefix of ["white-space-trim", "word-space-transform", "wrap-before", "wrap-after", "wrap-inside"]) {
+    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
+  }
+});
+
 describe("hyphenate-character", () => {
   assertRule("hyphenate-character:auto", ".hyphenate-character\\:auto{hyphenate-character:auto;}");
   assertRule("hyphenate-character:$hy", ".hyphenate-character\\:\\$hy{hyphenate-character:var(--hy);}");
@@ -209,6 +409,27 @@ describe("hyphenate-character", () => {
   assertRule("hyphenate-character:revert", ".hyphenate-character\\:revert{hyphenate-character:revert;}");
   assertRule("hyphenate-character:revert-layer", ".hyphenate-character\\:revert-layer{hyphenate-character:revert-layer;}");
   assertRule("hyphenate-character:unset", ".hyphenate-character\\:unset{hyphenate-character:unset;}");
+});
+
+describe("v00.52 hyphenate limit controls", () => {
+  assertRule("hyphenate-limit-zone:2", ".hyphenate-limit-zone\\:2{hyphenate-limit-zone:2px;}");
+  assertRule("hyphenate-limit-zone:25%", ".hyphenate-limit-zone\\:25\\%{hyphenate-limit-zone:25%;}");
+  assertRule("hyphenate-limit-zone:[4em]", ".hyphenate-limit-zone\\:\\[4em\\]{hyphenate-limit-zone:4em;}");
+  assertRule("hyphenate-limit-zone:$x", ".hyphenate-limit-zone\\:\\$x{hyphenate-limit-zone:var(--x);}");
+
+  assertRule("hyphenate-limit-chars:auto", ".hyphenate-limit-chars\\:auto{hyphenate-limit-chars:auto;}");
+  assertRule("hyphenate-limit-chars:6", ".hyphenate-limit-chars\\:6{hyphenate-limit-chars:6;}");
+  assertRule("hyphenate-limit-chars:[auto_3_4]", ".hyphenate-limit-chars\\:\\[auto_3_4\\]{hyphenate-limit-chars:auto 3 4;}");
+  assertRule("hyphenate-limit-lines:no-limit", ".hyphenate-limit-lines\\:no-limit{hyphenate-limit-lines:no-limit;}");
+  assertRule("hyphenate-limit-lines:2", ".hyphenate-limit-lines\\:2{hyphenate-limit-lines:2;}");
+  assertRule("hyphenate-limit-last:spread", ".hyphenate-limit-last\\:spread{hyphenate-limit-last:spread;}");
+
+  assertRule("hyphenate-limit-chars:0", "");
+  assertRule("hyphenate-limit-lines:0", "");
+
+  for (const prefix of ["hyphenate-limit-zone", "hyphenate-limit-chars", "hyphenate-limit-lines", "hyphenate-limit-last"]) {
+    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
+  }
 });
 
 describe("text-combine-upright", () => {
@@ -236,6 +457,23 @@ describe("hanging-punctuation", () => {
   assertRule("hanging-punctuation:revert-layer", ".hanging-punctuation\\:revert-layer{hanging-punctuation:revert-layer;}");
   assertRule("hanging-punctuation:unset", ".hanging-punctuation\\:unset{hanging-punctuation:unset;}");
   assertRule("hanging-punctuation:$x", ".hanging-punctuation\\:\\$x{hanging-punctuation:var(--x);}");
+});
+
+describe("v00.52 ruby and bidi typography controls", () => {
+  assertRule("unicode-bidi:normal", ".unicode-bidi\\:normal{unicode-bidi:normal;}");
+  assertRule("unicode-bidi:isolate-override", ".unicode-bidi\\:isolate-override{unicode-bidi:isolate-override;}");
+  assertRule("unicode-bidi:$x", ".unicode-bidi\\:\\$x{unicode-bidi:var(--x);}");
+
+  assertRule("ruby-position:alternate", ".ruby-position\\:alternate{ruby-position:alternate;}");
+  assertRule("ruby-position:inter-character", ".ruby-position\\:inter-character{ruby-position:inter-character;}");
+  assertRule("ruby-position:[alternate_under]", ".ruby-position\\:\\[alternate_under\\]{ruby-position:alternate under;}");
+  assertRule("ruby-merge:merge", ".ruby-merge\\:merge{ruby-merge:merge;}");
+  assertRule("ruby-align:space-around", ".ruby-align\\:space-around{ruby-align:space-around;}");
+  assertRule("ruby-overhang:none", ".ruby-overhang\\:none{ruby-overhang:none;}");
+
+  for (const prefix of ["unicode-bidi", "ruby-position", "ruby-merge", "ruby-align", "ruby-overhang"]) {
+    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
+  }
 });
 
 describe("initial-letter", () => {

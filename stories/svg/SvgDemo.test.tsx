@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { ClipRuleDemo, FillDemo, FillOpacityDemo, FillRuleDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDashoffsetDemo, StrokeDemo, StrokeLinecapDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
+import { ClipRuleDemo, FillDemo, FillOpacityDemo, FillRuleDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDashoffsetDemo, StrokeDemo, StrokeLinecapDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
 
 const svgTable = tables.svg as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => svgTable[property]?.map((row) => row.class) ?? [];
@@ -22,6 +22,9 @@ const svgDemos: [string, ComponentType][] = [
   ["fill-rule", FillRuleDemo],
   ["clip-rule", ClipRuleDemo],
   ["paint-order", PaintOrderDemo],
+  ["marker-start", MarkerStartDemo],
+  ["marker-mid", MarkerMidDemo],
+  ["marker-end", MarkerEndDemo],
 ];
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
@@ -114,4 +117,19 @@ test("SVG paint-order demo covers normal order, single paint phases, and bracket
   expectTokens(html, ["paint-order:normal", "paint-order:fill", "paint-order:stroke", "paint-order:markers", "paint-order:[stroke_fill]"]);
   expect(html).toContain("fill, stroke, markers");
   expect(html).toContain("stroke first");
+});
+
+test("SVG marker demos explain start, middle, and end vertices", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <MarkerStartDemo />
+      <MarkerMidDemo />
+      <MarkerEndDemo />
+    </>,
+  );
+
+  expectTokens(html, ["svg-marker-start:url(#arrow-start)", "svg-marker-mid:url(#marker-dot)", "svg-marker-end:url(#arrow-end)"]);
+  expect(html).toContain("first vertex");
+  expect(html).toContain("middle vertex");
+  expect(html).toContain("final vertex");
 });
