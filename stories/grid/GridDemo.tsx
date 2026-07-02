@@ -9,7 +9,7 @@ import tables from "../_vocab/tables.generated.json";
 const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
 const implicitTrackFrame = { ...frame, overflow: "auto" } as const;
 const longBox = { ...box, maxWidth: 150, whiteSpace: "normal" } as const;
-const gridTable = tables.grid as GeneratedVocabTable;
+const gridTable = tables.grids as GeneratedVocabTable;
 const gridColumnScaleClasses = ["grid-columns:1", "grid-columns:2", "grid-columns:3", "grid-columns:4", "grid-columns:5", "grid-columns:6", "grid-columns:7", "grid-columns:8", "grid-columns:9"] as const;
 const gridRowScaleClasses = ["grid-rows:1", "grid-rows:2", "grid-rows:3", "grid-rows:4", "grid-rows:5", "grid-rows:6", "grid-rows:7", "grid-rows:8", "grid-rows:9"] as const;
 

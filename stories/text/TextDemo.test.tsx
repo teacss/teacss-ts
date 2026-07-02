@@ -30,7 +30,7 @@ import {
   TextWrapStyleDemo,
 } from "./TextDemo";
 
-const textTable = tables.text as Record<string, VocabRow[]>;
+const textTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.overflows, ...tables.decorations, ...tables.writing } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => textTable[property]?.map((row) => row.class) ?? [];
 
 const beginnerTextDemos: [string, ComponentType][] = [

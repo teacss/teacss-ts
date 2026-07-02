@@ -11,7 +11,7 @@ type SvgDemoRow = RuleGuidanceRow & {
   sample: ReactNode;
 };
 
-const svgTable = tables.svg as GeneratedVocabTable;
+const svgTable = tables.svgs as GeneratedVocabTable;
 const svgViewport: CSSProperties = { display: "block", width: 92, height: 92, overflow: "visible" };
 const sampleSurface: CSSProperties = { ...demoFrame, width: 116, minHeight: 112, padding: 10, display: "grid", placeItems: "center" };
 const openLine = "M16 46 L76 46";

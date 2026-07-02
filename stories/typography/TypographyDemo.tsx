@@ -7,7 +7,7 @@ import tables from "../_vocab/tables.generated.json";
 
 type TypographyRow = GeneratedGuidanceRow;
 
-const typographyTable = tables.typography as GeneratedVocabTable;
+const typographyTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.hyphenation, ...tables.inlineflow, ...tables.writing, ...tables.overflows } as GeneratedVocabTable;
 const frame: CSSProperties = { ...ruleFrame, background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10, margin: 0, maxWidth: 380 };
 const chip: CSSProperties = { background: "#7c3aed", color: "#fff", padding: "5px 8px", display: "inline-block" };
 const textBlock = "A paragraph of running text long enough to wrap onto several lines so spacing, wrapping, and clipping behavior is easy to compare.";

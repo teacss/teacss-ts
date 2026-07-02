@@ -398,7 +398,12 @@ function compositeExplanationFor({ property, value }: CssLearningDeclaration) {
   return null;
 }
 
-function semanticExplanationFor(decl: CssLearningDeclaration) {
+function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
+  if (decl.value.endsWith("}")) {
+    const normalized = semanticExplanationFor({ ...decl, value: decl.value.replace(/\}+$/, "") });
+    if (normalized) return normalized;
+  }
+
   const exact = exactExplanationFor(decl);
   if (exact) return exact;
 
@@ -477,6 +482,10 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
 
   if (decl.property === "opacity" && /^\d+(?:\.\d+)?%$/.test(decl.value)) {
     return `Makes the element ${decl.value} opaque.`;
+  }
+
+  if (decl.property === "opacity" && /^\.?\d+(?:\.\d+)?\}?$/.test(decl.value)) {
+    return `Sets keyframe opacity to ${decl.value.replace(/\}+$/, "")}.`;
   }
 
   if (decl.property.endsWith("opacity") && /^\d+(?:\.\d+)?%$/.test(decl.value)) {

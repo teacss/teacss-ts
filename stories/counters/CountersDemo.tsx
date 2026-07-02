@@ -11,7 +11,7 @@ const compactListStyle: CSSProperties = { ...listStyle, paddingLeft: 18 };
 const counterListStyle: CSSProperties = { ...frame, margin: 0, paddingLeft: 0, listStyle: "none", minWidth: 180 };
 const textSampleStyle: CSSProperties = { ...frame, margin: 0, minWidth: 180 };
 const listStyleImageUrlToken = ["list-style-image", "[url(checkmark.png)]"].join(":");
-const countersTable = tables.counters as GeneratedVocabTable;
+const countersTable = { ...tables.contents, ...tables.publishing } as GeneratedVocabTable;
 
 function MarkerListSample({ className, extraClassName, ordered = false, children }: { className: string; extraClassName?: string; ordered?: boolean; children?: ReactNode }) {
   const Tag = ordered ? "ol" : "ul";

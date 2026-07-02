@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DemoCanvas } from "../_shared/DemoCanvas";
+import tables from "./tables.generated.json";
 import { propRender } from "./vocabRender";
 
 test("propRender keeps large vocab pages as token coverage", () => {
@@ -175,3 +176,18 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   expect(html).toContain("Scales the background image with cover.");
   expect(html).not.toContain("TeaCSS classes for background-size");
 });
+
+test("reference-only property pages include at least one rendered example token", () => {
+  const missing: string[] = [];
+
+  for (const [category, group] of Object.entries(tables)) {
+    for (const [property, rows] of Object.entries(group)) {
+      const Render = propRender(category, property);
+      const html = renderToStaticMarkup(<Render />);
+      const examples = rows.filter((row) => html.includes(`data-example-token="${row.class}"`));
+      if (examples.length === 0) missing.push(`${category}/${property}`);
+    }
+  }
+
+  expect(missing).toEqual([]);
+}, 20_000);

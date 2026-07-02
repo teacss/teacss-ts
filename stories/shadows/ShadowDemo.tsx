@@ -320,7 +320,7 @@ export function TextShadowDemo() {
 export function RingWidthDemo() {
   return (
     <DemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. Bare ring is the 1px default, while ring-width: sets an explicit width.">
-      <GuidedShadowSection property="ring-width" label="ring / ring-width:" note="The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
+      <GuidedShadowSection property="ring-width" label="ring / ring-width:" note="Bare ring applies the default 1px outside ring. The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
         <ShadowSamples samples={ringWidthSamples} sampleStyle={ringBox} />
       </GuidedShadowSection>
     </DemoCanvas>

@@ -6,7 +6,7 @@ import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedG
 import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, margin: 0 } as const;
-const textTable = tables.text as GeneratedVocabTable;
+const textTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.overflows, ...tables.decorations, ...tables.writing } as GeneratedVocabTable;
 
 type TextSample = {
   className: string;

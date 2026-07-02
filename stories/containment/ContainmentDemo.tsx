@@ -6,7 +6,7 @@ import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedG
 import { ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
-const containmentTable = tables.containment as GeneratedVocabTable;
+const containmentTable = tables.containments as GeneratedVocabTable;
 const paintBox: CSSProperties = {
   ...ruleFrame,
   position: "relative",

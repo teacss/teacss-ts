@@ -27,7 +27,7 @@ import {
   ItemWrapDemo,
 } from "./GridDemo";
 
-const gridTable = tables.grid as Record<string, VocabRow[]>;
+const gridTable = tables.grids as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => gridTable[property]?.map((row) => row.class) ?? [];
 
 const gridDemos: [string, ComponentType][] = [

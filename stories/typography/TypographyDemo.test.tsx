@@ -43,7 +43,7 @@ import {
   WritingModeDemo,
 } from "./TypographyDemo";
 
-const typographyTable = tables.typography as Record<string, VocabRow[]>;
+const typographyTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.hyphenation, ...tables.inlineflow, ...tables.writing, ...tables.overflows } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => typographyTable[property]?.map((row) => row.class) ?? [];
 
 const typographyDemos: [string, ComponentType][] = [

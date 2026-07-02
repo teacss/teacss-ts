@@ -4,7 +4,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { VariableDemo } from "./VariableDemo";
 
-const variableTable = tables.variable as Record<string, VocabRow[]>;
+const variableTable = tables.bases as Record<string, VocabRow[]>;
 const generatedTokens = variableTable.variable?.map((row) => row.class) ?? [];
 
 test("variable demo teaches every generated variable token", () => {

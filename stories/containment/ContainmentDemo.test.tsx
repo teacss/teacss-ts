@@ -5,7 +5,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicBlockSizeDemo, ContainIntrinsicHeightDemo, ContainIntrinsicInlineSizeDemo, ContainIntrinsicSizeDemo, ContainIntrinsicWidthDemo, ContentVisibilityDemo } from "./ContainmentDemo";
 
-const containmentTable = tables.containment as Record<string, VocabRow[]>;
+const containmentTable = tables.containments as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => containmentTable[property]?.map((row) => row.class) ?? [];
 
 const containmentDemos: [string, ComponentType][] = [

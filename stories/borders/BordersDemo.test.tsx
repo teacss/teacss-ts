@@ -27,7 +27,7 @@ import {
   OutlineWidthDemo,
 } from "./BordersDemo";
 
-const bordersTable = tables.borders as Record<string, VocabRow[]>;
+const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers, ...tables.gradients } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => bordersTable[property]?.map((row) => row.class) ?? [];
 
 const guidedDemos: [string, ComponentType][] = [

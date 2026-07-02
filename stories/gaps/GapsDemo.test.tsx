@@ -26,7 +26,7 @@ import {
   RuleOverlapDemo,
 } from "./GapsDemo";
 
-const gapsTable = tables.gaps as Record<string, VocabRow[]>;
+const gapsTable = tables.gutters as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => gapsTable[property]?.map((row) => row.class) ?? [];
 
 const gapsDemos: [string, ComponentType][] = [
@@ -52,7 +52,7 @@ const gapsDemos: [string, ComponentType][] = [
 ];
 
 test.each(gapsDemos)("%s demo teaches every generated CSS Gaps token", (property, Demo) => {
-  const Page = propRender("gaps", property, Demo);
+  const Page = propRender("gutters", property, Demo);
   const html = renderToStaticMarkup(<Page />);
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
