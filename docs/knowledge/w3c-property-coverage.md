@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 572 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 35 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险、fixed unsupported shorthand 和 W3C not-ready 草案项后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 607 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 0 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险、fixed unsupported shorthand 和 W3C not-ready 草案项后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 117 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项、W3C 正文明确标为不应实现的草案项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 572 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 35 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 607 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 0 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 41 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 55 | 旧命名、占位项、NOTE、W3C not-ready 草案项、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -182,7 +182,7 @@ td:last-child {
 | [`background-size`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-size) | ✓ | FPWD | `bg-size:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-tbd`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-tbd) | × | FPWD | 不提供: W3C 草案占位项,不是稳定可教学 property。 |
 
-### css-borders-4 (35/120)
+### css-borders-4 (0/120)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
@@ -253,7 +253,7 @@ td:last-child {
 | [`border-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-radius) | ✓ | WD | `border-right-radius:`; CSS Borders 4 侧边 radius 简写,直接输出真实 property,支持两角值、slash 语法、`$var` 和全局关键字;`rounded-r:` 保持角 longhand helper 语义。 |
 | [`border-right-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-style) | ✓ | WD | `border-r-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-right-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-width) | ✓ | WD | `border-r-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-shape`](https://www.w3.org/TR/css-borders-4/#propdef-border-shape) | 待提供 | WD | 建议名称: `border-shape:`; 建议提供: Borders Level 4 视觉属性,与现有 border 体系成组,可低优先级实现。 |
+| [`border-shape`](https://www.w3.org/TR/css-borders-4/#propdef-border-shape) | ✓ | WD | `border-shape:`; 直接输出 CSS Borders 4 border path property,支持 `none`、`[…]` basic-shape/双路径值、`$var` 和全局关键字;非 `none` 时按规范绘制时忽略 `border-radius`/`corner-shape`。 |
 | [`border-start-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-start-end-radius) | ✓ | WD | `rounded-bs-ie:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-start-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-start-start-radius) | ✓ | WD | `rounded-bs-is:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-style) | ✓ | WD | `border-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
@@ -272,40 +272,40 @@ td:last-child {
 | [`box-shadow-offset`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-offset) | ✓ | WD | `box-shadow-offset:`; 支持 `none`、裸数字→px、负 offset、任意逗号列表、`$var` 和 CSS-wide keywords。 |
 | [`box-shadow-position`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-position) | ✓ | WD | `box-shadow-position:`; 支持 `outset`/`inset`、任意逗号列表、`$var` 和 CSS-wide keywords。 |
 | [`box-shadow-spread`](https://www.w3.org/TR/css-borders-4/#propdef-box-shadow-spread) | ✓ | WD | `box-shadow-spread:`; 支持裸数字→px、负 spread、任意逗号列表、`$var` 和 CSS-wide keywords。 |
-| [`corner`](https://www.w3.org/TR/css-borders-4/#propdef-corner) | 待提供 | WD | 建议名称: `corner:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end) | 待提供 | WD | 建议名称: `corner-be:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end-shape) | 待提供 | WD | 建议名称: `corner-be-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start) | 待提供 | WD | 建议名称: `corner-bs:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-block-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start-shape) | 待提供 | WD | 建议名称: `corner-bs-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom) | 待提供 | WD | 建议名称: `corner-b:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left) | 待提供 | WD | 建议名称: `corner-bl:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left-shape) | 待提供 | WD | 建议名称: `corner-bl-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right) | 待提供 | WD | 建议名称: `corner-br:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right-shape) | 待提供 | WD | 建议名称: `corner-br-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-bottom-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-shape) | 待提供 | WD | 建议名称: `corner-b-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end) | 待提供 | WD | 建议名称: `corner-be-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end-shape) | 待提供 | WD | 建议名称: `corner-be-ie-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start) | 待提供 | WD | 建议名称: `corner-be-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-end-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start-shape) | 待提供 | WD | 建议名称: `corner-be-is-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end) | 待提供 | WD | 建议名称: `corner-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end-shape) | 待提供 | WD | 建议名称: `corner-ie-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start) | 待提供 | WD | 建议名称: `corner-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-inline-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start-shape) | 待提供 | WD | 建议名称: `corner-is-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left) | 待提供 | WD | 建议名称: `corner-l:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left-shape) | 待提供 | WD | 建议名称: `corner-l-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right) | 待提供 | WD | 建议名称: `corner-r:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right-shape) | 待提供 | WD | 建议名称: `corner-r-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-shape) | 待提供 | WD | 建议名称: `corner-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end) | 待提供 | WD | 建议名称: `corner-bs-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end-shape) | 待提供 | WD | 建议名称: `corner-bs-ie-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start) | 待提供 | WD | 建议名称: `corner-bs-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-start-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start-shape) | 待提供 | WD | 建议名称: `corner-bs-is-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top) | 待提供 | WD | 建议名称: `corner-t:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left) | 待提供 | WD | 建议名称: `corner-tl:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left-shape) | 待提供 | WD | 建议名称: `corner-tl-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right) | 待提供 | WD | 建议名称: `corner-tr:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right-shape) | 待提供 | WD | 建议名称: `corner-tr-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
-| [`corner-top-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-shape) | 待提供 | WD | 建议名称: `corner-t-shape:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
+| [`corner`](https://www.w3.org/TR/css-borders-4/#propdef-corner) | ✓ | WD | `corner:`; CSS Borders 4 radius+shape 总简写,支持 radius scale/`none`/`full`、shape 关键字、`superellipse()`、`[…]` 多值、`$var` 和全局关键字。 |
+| [`corner-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end) | ✓ | WD | `corner-block-end:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-block-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-end-shape) | ✓ | WD | `corner-block-end-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-block-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start) | ✓ | WD | `corner-block-start:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-block-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-block-start-shape) | ✓ | WD | `corner-block-start-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-bottom`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom) | ✓ | WD | `corner-bottom:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-bottom-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left) | ✓ | WD | `corner-bottom-left:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-bottom-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-left-shape) | ✓ | WD | `corner-bottom-left-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-bottom-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right) | ✓ | WD | `corner-bottom-right:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-bottom-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-right-shape) | ✓ | WD | `corner-bottom-right-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-bottom-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-bottom-shape) | ✓ | WD | `corner-bottom-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-end-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end) | ✓ | WD | `corner-end-end:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-end-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-end-shape) | ✓ | WD | `corner-end-end-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-end-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start) | ✓ | WD | `corner-end-start:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-end-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-end-start-shape) | ✓ | WD | `corner-end-start-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-inline-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end) | ✓ | WD | `corner-inline-end:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-inline-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-end-shape) | ✓ | WD | `corner-inline-end-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-inline-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start) | ✓ | WD | `corner-inline-start:`; 直接输出逻辑侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-inline-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-inline-start-shape) | ✓ | WD | `corner-inline-start-shape:`; 直接输出逻辑侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left) | ✓ | WD | `corner-left:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-left-shape) | ✓ | WD | `corner-left-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right) | ✓ | WD | `corner-right:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-right-shape) | ✓ | WD | `corner-right-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
+| [`corner-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-shape) | ✓ | WD | `corner-shape:`; CSS Borders 4 总 corner-shape 简写,支持 `round`/`scoop`/`bevel`/`notch`/`square`/`squircle`、`superellipse()`、`[…]` 多值、`$var` 和全局关键字。 |
+| [`corner-start-end`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end) | ✓ | WD | `corner-start-end:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-start-end-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-end-shape) | ✓ | WD | `corner-start-end-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-start-start`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start) | ✓ | WD | `corner-start-start:`; 直接输出逻辑单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-start-start-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-start-start-shape) | ✓ | WD | `corner-start-start-shape:`; 直接输出逻辑单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-top`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top) | ✓ | WD | `corner-top:`; 直接输出物理侧边 radius+shape 简写,支持两角/多值 `[…]`、shape 关键字、theme radius、`$var` 和全局关键字。 |
+| [`corner-top-left`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left) | ✓ | WD | `corner-top-left:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-top-left-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-left-shape) | ✓ | WD | `corner-top-left-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-top-right`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right) | ✓ | WD | `corner-top-right:`; 直接输出单角 radius+shape 简写,支持 theme radius、shape 关键字、`superellipse()`、`[…]` radius+shape、`$var` 和全局关键字。 |
+| [`corner-top-right-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-right-shape) | ✓ | WD | `corner-top-right-shape:`; 直接输出单角 corner-shape longhand,支持 W3C shape 关键字、`superellipse()`、`$var` 和全局关键字。 |
+| [`corner-top-shape`](https://www.w3.org/TR/css-borders-4/#propdef-corner-top-shape) | ✓ | WD | `corner-top-shape:`; 直接输出物理侧边 corner-shape 简写,支持 W3C shape 关键字、`superellipse()`、`[…]` 两值、`$var` 和全局关键字。 |
 
 ### css-box-4 (11/11)
 

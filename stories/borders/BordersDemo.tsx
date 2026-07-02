@@ -166,6 +166,59 @@ function borderRadiusGuidance(value: string, className: string) {
   return `Uses radius scale ${value} on ${target}.`;
 }
 
+function cornerTarget(className: string) {
+  const token = className.slice(0, className.indexOf(":"));
+  const key = token.replace(/^corner-?/, "").replace(/-shape$/, "");
+  if (key === "") return "all corners";
+  if (key === "top") return "the top corners";
+  if (key === "right") return "the right corners";
+  if (key === "bottom") return "the bottom corners";
+  if (key === "left") return "the left corners";
+  if (key === "block-start") return "the block-start corners";
+  if (key === "block-end") return "the block-end corners";
+  if (key === "inline-start") return "the inline-start corners";
+  if (key === "inline-end") return "the inline-end corners";
+  return `the ${key.replaceAll("-", " ")} corner`;
+}
+
+function cornerShapeGuidance(value: string, className: string) {
+  const token = className.slice(0, className.indexOf(":"));
+  const cascade = cascadeGuidance(token, value);
+  if (cascade) return cascade;
+  const target = cornerTarget(className);
+  if (value.startsWith("$")) return `Uses a custom property to choose the corner shape for ${target}.`;
+  if (value.startsWith("[") && value.includes("_")) return `Sets separate W3C corner-shape values for ${target}.`;
+  if (value.includes("superellipse")) return `Uses a custom superellipse curve for ${target}.`;
+  if (value === "round") return `Keeps the normal rounded ellipse curve for ${target}.`;
+  if (value === "bevel") return `Cuts ${target} with a straight diagonal bevel.`;
+  if (value === "notch") return `Cuts a concave right-angle notch into ${target}.`;
+  if (value === "scoop") return `Cuts a concave curved scoop into ${target}.`;
+  if (value === "square") return `Uses a square curve inside the radius area for ${target}.`;
+  if (value === "squircle") return `Uses a squircle curve between round and square for ${target}.`;
+  return `Sets the corner shape for ${target} to ${value}.`;
+}
+
+function cornerShorthandGuidance(value: string, className: string) {
+  const token = className.slice(0, className.indexOf(":"));
+  const cascade = cascadeGuidance(token, value);
+  if (cascade) return cascade;
+  const target = cornerTarget(className);
+  if (value === "none") return `Sets the radius part of ${target} to 0px.`;
+  if (value.startsWith("[") && value.includes("_")) return `Sets radius and corner-shape together for ${target}.`;
+  if (value.startsWith("$")) return `Uses a custom property for the full corner shorthand on ${target}.`;
+  if (["round", "scoop", "bevel", "notch", "square", "squircle"].includes(value)) return cornerShapeGuidance(value, className);
+  return `Uses radius scale ${value} in the corner shorthand for ${target}.`;
+}
+
+function borderShapeGuidance(value: string) {
+  const cascade = cascadeGuidance("border-shape", value);
+  if (cascade) return cascade;
+  if (value === "none") return "Uses the normal rectangular border path.";
+  if (value.startsWith("$")) return "Uses a custom property for the border-shape path.";
+  if (value.includes(",")) return "Draws the border between two explicit basic-shape paths.";
+  return "Draws the border along one explicit CSS basic shape.";
+}
+
 function borderImageGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
@@ -229,6 +282,9 @@ function borderGuidance(property: string, value: string, className: string) {
   if (property === "border-width") return borderWidthGuidance(value, className);
   if (property === "border-color") return colorGuidance(`${borderTarget(className, "-color")} border line`, value);
   if (property === "border-radius") return borderRadiusGuidance(value, className);
+  if (property === "corner-shape") return cornerShapeGuidance(value, className);
+  if (property === "corner") return cornerShorthandGuidance(value, className);
+  if (property === "border-shape") return borderShapeGuidance(value);
   if (property === "outline-width") return outlineWidthGuidance(value, className);
   if (property === "outline-color") return colorGuidance("the outline line", value);
   if (property === "outline-offset") return outlineOffsetGuidance(value);
@@ -378,6 +434,87 @@ export function BorderRadiusDemo() {
         <DemoSection label="border-block-start-radius:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
           <div className="border-block-start-radius:[10px_28px/16px_32px] border-width:2 border-color:violet-500" style={box}>
             logical side shorthand
+          </div>
+        </DemoSection>
+      </GuidedBorderSection>
+    </DemoCanvas>
+  );
+}
+
+export function CornerShapeDemo() {
+  const sample = { ...box, minWidth: 120, textAlign: "center" } as const;
+  return (
+    <DemoCanvas title="corner-shape" intro="Changes the curve inside corners that already have border-radius.">
+      <GuidedBorderSection property="corner-shape" label="corner-shape:" note="corner-shape needs a nonzero radius to be visible. Use corner-shape: for every corner, side shorthands for two corners, and corner-*-*-shape for one physical or logical corner.">
+        <DemoSection label="rounded:4x corner-shape:bevel" note="A bevel cuts the radius area with a straight diagonal line.">
+          <div className="rounded:4x corner-shape:bevel border-width:4 border-color:violet-500" style={sample}>
+            bevel
+          </div>
+        </DemoSection>
+
+        <DemoSection label="rounded:4x corner-top-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
+          <div className="rounded:4x corner-top-shape:[scoop_notch] border-width:4 border-color:violet-500" style={sample}>
+            scoop + notch
+          </div>
+        </DemoSection>
+
+        <DemoSection label="rounded:4x corner-top-left-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
+          <div className="rounded:4x corner-top-left-shape:superellipse(2) border-width:4 border-color:violet-500" style={sample}>
+            superellipse
+          </div>
+        </DemoSection>
+      </GuidedBorderSection>
+    </DemoCanvas>
+  );
+}
+
+export function CornerDemo() {
+  const sample = { ...box, minWidth: 140, textAlign: "center" } as const;
+  return (
+    <DemoCanvas title="corner" intro="Sets radius and corner shape together using the W3C corner shorthands.">
+      <GuidedBorderSection property="corner" label="corner:" note="corner:* combines the radius value and the corner-shape value. Use bracket values when the real CSS shorthand needs spaces, such as a radius plus bevel or separate values for two corners.">
+        <DemoSection label="corner:[14px_bevel]" note="All corners get a 14px radius and a bevel shape in one shorthand.">
+          <div className="corner:[14px_bevel] border-width:4 border-color:violet-500" style={sample}>
+            radius + bevel
+          </div>
+        </DemoSection>
+
+        <DemoSection label="corner-top:[10px_26px_scoop_notch]" note="The top side gets two radius values and two shape values.">
+          <div className="corner-top:[10px_26px_scoop_notch] border-width:4 border-color:violet-500" style={sample}>
+            top shorthand
+          </div>
+        </DemoSection>
+
+        <DemoSection label="corner-start-end:[18px_superellipse(2)]" note="Logical corner shorthands follow writing mode instead of physical top/left names.">
+          <div className="corner-start-end:[18px_superellipse(2)] border-width:4 border-color:violet-500" style={sample}>
+            logical corner
+          </div>
+        </DemoSection>
+      </GuidedBorderSection>
+    </DemoCanvas>
+  );
+}
+
+export function BorderShapeDemo() {
+  const sample = { ...box, width: 112, height: 112, display: "grid", placeItems: "center", textAlign: "center" } as const;
+  return (
+    <DemoCanvas title="border-shape" intro="Draws the border along one or two CSS basic-shape paths.">
+      <GuidedBorderSection property="border-shape" label="border-shape:" note="border-shape changes the whole border path. When it is not none, CSS Borders 4 says border-radius and corner-shape are ignored for painting that border.">
+        <DemoSection label="border-shape:[circle(50%)]" note="One basic shape paints the border as a stroked path.">
+          <div className="border-shape:[circle(50%)] border-width:4 border-color:violet-500" style={sample}>
+            circle
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-shape:[inset(10%)]" note="Inset shapes keep the path inside the border box.">
+          <div className="border-shape:[inset(10%)] border-width:4 border-color:violet-500" style={sample}>
+            inset
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]" note="Two shapes paint the area between an outer path and an inner path.">
+          <div className="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box] border-width:4 border-color:violet-500" style={sample}>
+            two paths
           </div>
         </DemoSection>
       </GuidedBorderSection>

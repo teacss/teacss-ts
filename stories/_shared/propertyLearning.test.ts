@@ -37,6 +37,12 @@ test("learningIntroForProperty explains border-radius helper and side shorthand 
   expect(intro).toContain("direct border-*-radius prefixes expose CSS side-radius shorthands");
 });
 
+test("learningIntroForProperty explains corner and border shape pages", () => {
+  expect(learningIntroForProperty("borders", "corner-shape", [{ class: "corner-shape:bevel", css: "corner-shape:bevel;" }])).toContain("Changes the curve used inside nonzero border-radius corners");
+  expect(learningIntroForProperty("borders", "corner", [{ class: "corner:[10px_bevel]", css: "corner:10px bevel;" }])).toContain("Sets corner radius and corner shape together");
+  expect(learningIntroForProperty("borders", "border-shape", [{ class: "border-shape:[circle(50%)]", css: "border-shape:circle(50%);" }])).toContain("Replaces the normal rectangular border path");
+});
+
 test("learningIntroForProperty gives common reference-only pages concrete beginner explanations", () => {
   const cases = [
     ["spacing", "space", "Adds space between sibling children on one axis"],

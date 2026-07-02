@@ -226,6 +226,49 @@ describe("border-radius (rounded)", () => {
   assertMerge(["rounded-bs-is:4x", "border-block-start-radius:2x"], "border-block-start-radius:2x");
 });
 
+describe("CSS Borders 4 corner shape, corner, and border-shape", () => {
+  assertRule("corner-shape:bevel", ".corner-shape\\:bevel{corner-shape:bevel;}");
+  assertRule("corner-shape:[round_scoop_bevel_notch]", ".corner-shape\\:\\[round_scoop_bevel_notch\\]{corner-shape:round scoop bevel notch;}");
+  assertRule("corner-top-shape:scoop", ".corner-top-shape\\:scoop{corner-top-shape:scoop;}");
+  assertRule("corner-right-shape:[round_bevel]", ".corner-right-shape\\:\\[round_bevel\\]{corner-right-shape:round bevel;}");
+  assertRule("corner-block-start-shape:notch", ".corner-block-start-shape\\:notch{corner-block-start-shape:notch;}");
+  assertRule("corner-inline-end-shape:[squircle_square]", ".corner-inline-end-shape\\:\\[squircle_square\\]{corner-inline-end-shape:squircle square;}");
+  assertRule("corner-top-left-shape:superellipse(2)", ".corner-top-left-shape\\:superellipse\\(2\\){corner-top-left-shape:superellipse(2);}");
+  assertRule("corner-bottom-right-shape:[superellipse(-1)]", ".corner-bottom-right-shape\\:\\[superellipse\\(-1\\)\\]{corner-bottom-right-shape:superellipse(-1);}");
+  assertRule("corner-start-start-shape:$cornerShape", ".corner-start-start-shape\\:\\$cornerShape{corner-start-start-shape:var(--cornerShape);}");
+  assertRule("corner-end-end-shape:inherit", ".corner-end-end-shape\\:inherit{corner-end-end-shape:inherit;}");
+  assertRule("corner-top-left-shape:none", "");
+
+  assertRule("corner:2x", ".corner\\:2x{corner:var(--radius-2x);}");
+  assertRule("corner:bevel", ".corner\\:bevel{corner:bevel;}");
+  assertRule("corner:[10px_bevel]", ".corner\\:\\[10px_bevel\\]{corner:10px bevel;}");
+  assertRule("corner:inherit", ".corner\\:inherit{corner:inherit;}");
+  assertRule("corner-top:[10px_20px_scoop_notch]", ".corner-top\\:\\[10px_20px_scoop_notch\\]{corner-top:10px 20px scoop notch;}");
+  assertRule("corner-inline-start:2x", ".corner-inline-start\\:2x{corner-inline-start:var(--radius-2x);}");
+  assertRule("corner-start-end:[12px_superellipse(2)]", ".corner-start-end\\:\\[12px_superellipse\\(2\\)\\]{corner-start-end:12px superellipse(2);}");
+  assertRule("corner-bottom-left:$corner", ".corner-bottom-left\\:\\$corner{corner-bottom-left:var(--corner);}");
+  assertRule("corner-top-left:none", ".corner-top-left\\:none{corner-top-left:0px;}");
+
+  assertRule("border-shape:none", ".border-shape\\:none{border-shape:none;}");
+  assertRule("border-shape:[circle(50%)]", ".border-shape\\:\\[circle\\(50\\%\\)\\]{border-shape:circle(50%);}");
+  assertRule("border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]", ".border-shape\\:\\[circle\\(50\\%\\)_padding-box\\,_inset\\(10\\%\\)_content-box\\]{border-shape:circle(50%) padding-box, inset(10%) content-box;}");
+  assertRule("border-shape:$shape", ".border-shape\\:\\$shape{border-shape:var(--shape);}");
+  assertRule("border-shape:inherit", ".border-shape\\:inherit{border-shape:inherit;}");
+  assertRule("border-shape:circle(50%)", "");
+
+  assertMerge(["corner-top-shape:bevel", "corner-top-left-shape:scoop"], "corner-top-shape:bevel corner-top-left-shape:scoop");
+  assertMerge(["corner-top-left-shape:scoop", "corner-top-shape:bevel"], "corner-top-shape:bevel");
+  assertMerge(["corner-top:2x", "corner-top-left-shape:scoop"], "corner-top:2x corner-top-left-shape:scoop");
+  assertMerge(["corner-top-left-shape:scoop", "corner-top:2x"], "corner-top:2x");
+  assertMerge(["corner-top-left:2x", "corner-top-left-shape:bevel"], "corner-top-left:2x corner-top-left-shape:bevel");
+  assertMerge(["corner-top-left-shape:bevel", "corner-top-left:2x"], "corner-top-left:2x");
+  assertMerge(["corner-top-left:bevel", "rounded-tl:2x"], "corner-top-left:bevel rounded-tl:2x");
+  assertMerge(["rounded-tl:2x", "corner-top-left:bevel"], "corner-top-left:bevel");
+  assertMerge(["corner-top-left:2x", "corner-shape:bevel"], "corner-top-left:2x corner-shape:bevel");
+  assertMerge(["corner-shape:bevel", "corner-top-left:2x"], "corner-shape:bevel corner-top-left:2x");
+  assertMerge(["border-shape:none", "border-shape:[circle(50%)]"], "border-shape:[circle(50%)]");
+});
+
 describe("outline (--T-outline-style mechanism, no value overload — v00.01)", () => {
   assertRule("outline", ".outline{outline-width:1px;outline-style:var(--T-outline-style, solid);}");
   assertRule("outline:[2px_solid_red]", ".outline\\:\\[2px_solid_red\\]{outline:2px solid red;}");

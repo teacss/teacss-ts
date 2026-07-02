@@ -55,6 +55,10 @@ function radiusAtoms(key: string): string[] {
   return radiusCornersForConflict(key).map((corner) => `border-${corner}-radius`);
 }
 
+function cornerShapeAtoms(key: string): string[] {
+  return radiusCornersForConflict(key).map((corner) => `corner-${corner}-shape`);
+}
+
 function roundedOverlaps(): Overlaps {
   const out: Overlaps = {};
   for (const key of radiusConflictKeys) out[`rounded${key ? `-${key}` : ""}`] = radiusAtoms(key);
@@ -72,6 +76,42 @@ function borderRadiusSideOverlaps(): Overlaps {
     "border-inline-start-radius": radiusAtoms("is"),
     "border-inline-end-radius": radiusAtoms("ie"),
   };
+}
+
+const cornerSideKeys: Record<string, string> = {
+  top: "t",
+  right: "r",
+  bottom: "b",
+  left: "l",
+  "block-start": "bs",
+  "block-end": "be",
+  "inline-start": "is",
+  "inline-end": "ie",
+};
+
+const cornerNameKeys: Record<string, string> = {
+  "top-left": "tl",
+  "top-right": "tr",
+  "bottom-right": "br",
+  "bottom-left": "bl",
+  "start-start": "bs-is",
+  "start-end": "bs-ie",
+  "end-start": "be-is",
+  "end-end": "be-ie",
+};
+
+function cornerShapeOverlaps(): Overlaps {
+  const out: Overlaps = { "corner-shape": cornerShapeAtoms("") };
+  for (const [side, key] of Object.entries(cornerSideKeys)) out[`corner-${side}-shape`] = cornerShapeAtoms(key);
+  for (const [corner, key] of Object.entries(cornerNameKeys)) out[`corner-${corner}-shape`] = cornerShapeAtoms(key);
+  return out;
+}
+
+function cornerOverlaps(): Overlaps {
+  const out: Overlaps = { corner: unique([...radiusAtoms(""), ...cornerShapeAtoms("")]) };
+  for (const [side, key] of Object.entries(cornerSideKeys)) out[`corner-${side}`] = unique([...radiusAtoms(key), ...cornerShapeAtoms(key)]);
+  for (const [corner, key] of Object.entries(cornerNameKeys)) out[`corner-${corner}`] = unique([...radiusAtoms(key), ...cornerShapeAtoms(key)]);
+  return out;
 }
 
 function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
@@ -331,6 +371,9 @@ const overlaps: Overlaps = {
   ...borderShorthand(),
   ...borderRadiusSideOverlaps(),
   ...roundedOverlaps(),
+  ...cornerShapeOverlaps(),
+  ...cornerOverlaps(),
+  "border-shape": ["border-shape"],
   outline: ["outline-width", "outline-style", "outline-color"],
   "outline-width": ["outline-width"],
   "outline-style": ["outline-style"],

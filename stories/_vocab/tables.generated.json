@@ -47506,6 +47506,2564 @@
         "css": "border-inline-end-radius:inherit;"
       }
     ],
+    "corner-shape": [
+      {
+        "class": "corner-shape:round",
+        "css": "corner-shape:round;"
+      },
+      {
+        "class": "corner-shape:scoop",
+        "css": "corner-shape:scoop;"
+      },
+      {
+        "class": "corner-shape:bevel",
+        "css": "corner-shape:bevel;"
+      },
+      {
+        "class": "corner-shape:notch",
+        "css": "corner-shape:notch;"
+      },
+      {
+        "class": "corner-shape:square",
+        "css": "corner-shape:square;"
+      },
+      {
+        "class": "corner-shape:squircle",
+        "css": "corner-shape:squircle;"
+      },
+      {
+        "class": "corner-shape:[round_scoop]",
+        "css": "corner-shape:round scoop;"
+      },
+      {
+        "class": "corner-shape:[superellipse(2)]",
+        "css": "corner-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-shape:$cornerShape",
+        "css": "corner-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-shape:inherit",
+        "css": "corner-shape:inherit;"
+      },
+      {
+        "class": "corner-shape:initial",
+        "css": "corner-shape:initial;"
+      },
+      {
+        "class": "corner-shape:revert",
+        "css": "corner-shape:revert;"
+      },
+      {
+        "class": "corner-shape:revert-layer",
+        "css": "corner-shape:revert-layer;"
+      },
+      {
+        "class": "corner-shape:unset",
+        "css": "corner-shape:unset;"
+      },
+      {
+        "class": "corner-top-shape:round",
+        "css": "corner-top-shape:round;"
+      },
+      {
+        "class": "corner-top-shape:scoop",
+        "css": "corner-top-shape:scoop;"
+      },
+      {
+        "class": "corner-top-shape:bevel",
+        "css": "corner-top-shape:bevel;"
+      },
+      {
+        "class": "corner-top-shape:notch",
+        "css": "corner-top-shape:notch;"
+      },
+      {
+        "class": "corner-top-shape:square",
+        "css": "corner-top-shape:square;"
+      },
+      {
+        "class": "corner-top-shape:squircle",
+        "css": "corner-top-shape:squircle;"
+      },
+      {
+        "class": "corner-top-shape:[round_scoop]",
+        "css": "corner-top-shape:round scoop;"
+      },
+      {
+        "class": "corner-top-shape:[superellipse(2)]",
+        "css": "corner-top-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-top-shape:$cornerShape",
+        "css": "corner-top-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-top-shape:inherit",
+        "css": "corner-top-shape:inherit;"
+      },
+      {
+        "class": "corner-top-shape:initial",
+        "css": "corner-top-shape:initial;"
+      },
+      {
+        "class": "corner-top-shape:revert",
+        "css": "corner-top-shape:revert;"
+      },
+      {
+        "class": "corner-top-shape:revert-layer",
+        "css": "corner-top-shape:revert-layer;"
+      },
+      {
+        "class": "corner-top-shape:unset",
+        "css": "corner-top-shape:unset;"
+      },
+      {
+        "class": "corner-right-shape:round",
+        "css": "corner-right-shape:round;"
+      },
+      {
+        "class": "corner-right-shape:scoop",
+        "css": "corner-right-shape:scoop;"
+      },
+      {
+        "class": "corner-right-shape:bevel",
+        "css": "corner-right-shape:bevel;"
+      },
+      {
+        "class": "corner-right-shape:notch",
+        "css": "corner-right-shape:notch;"
+      },
+      {
+        "class": "corner-right-shape:square",
+        "css": "corner-right-shape:square;"
+      },
+      {
+        "class": "corner-right-shape:squircle",
+        "css": "corner-right-shape:squircle;"
+      },
+      {
+        "class": "corner-right-shape:[round_scoop]",
+        "css": "corner-right-shape:round scoop;"
+      },
+      {
+        "class": "corner-right-shape:[superellipse(2)]",
+        "css": "corner-right-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-right-shape:$cornerShape",
+        "css": "corner-right-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-right-shape:inherit",
+        "css": "corner-right-shape:inherit;"
+      },
+      {
+        "class": "corner-right-shape:initial",
+        "css": "corner-right-shape:initial;"
+      },
+      {
+        "class": "corner-right-shape:revert",
+        "css": "corner-right-shape:revert;"
+      },
+      {
+        "class": "corner-right-shape:revert-layer",
+        "css": "corner-right-shape:revert-layer;"
+      },
+      {
+        "class": "corner-right-shape:unset",
+        "css": "corner-right-shape:unset;"
+      },
+      {
+        "class": "corner-bottom-shape:round",
+        "css": "corner-bottom-shape:round;"
+      },
+      {
+        "class": "corner-bottom-shape:scoop",
+        "css": "corner-bottom-shape:scoop;"
+      },
+      {
+        "class": "corner-bottom-shape:bevel",
+        "css": "corner-bottom-shape:bevel;"
+      },
+      {
+        "class": "corner-bottom-shape:notch",
+        "css": "corner-bottom-shape:notch;"
+      },
+      {
+        "class": "corner-bottom-shape:square",
+        "css": "corner-bottom-shape:square;"
+      },
+      {
+        "class": "corner-bottom-shape:squircle",
+        "css": "corner-bottom-shape:squircle;"
+      },
+      {
+        "class": "corner-bottom-shape:[round_scoop]",
+        "css": "corner-bottom-shape:round scoop;"
+      },
+      {
+        "class": "corner-bottom-shape:[superellipse(2)]",
+        "css": "corner-bottom-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-bottom-shape:$cornerShape",
+        "css": "corner-bottom-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-bottom-shape:inherit",
+        "css": "corner-bottom-shape:inherit;"
+      },
+      {
+        "class": "corner-bottom-shape:initial",
+        "css": "corner-bottom-shape:initial;"
+      },
+      {
+        "class": "corner-bottom-shape:revert",
+        "css": "corner-bottom-shape:revert;"
+      },
+      {
+        "class": "corner-bottom-shape:revert-layer",
+        "css": "corner-bottom-shape:revert-layer;"
+      },
+      {
+        "class": "corner-bottom-shape:unset",
+        "css": "corner-bottom-shape:unset;"
+      },
+      {
+        "class": "corner-left-shape:round",
+        "css": "corner-left-shape:round;"
+      },
+      {
+        "class": "corner-left-shape:scoop",
+        "css": "corner-left-shape:scoop;"
+      },
+      {
+        "class": "corner-left-shape:bevel",
+        "css": "corner-left-shape:bevel;"
+      },
+      {
+        "class": "corner-left-shape:notch",
+        "css": "corner-left-shape:notch;"
+      },
+      {
+        "class": "corner-left-shape:square",
+        "css": "corner-left-shape:square;"
+      },
+      {
+        "class": "corner-left-shape:squircle",
+        "css": "corner-left-shape:squircle;"
+      },
+      {
+        "class": "corner-left-shape:[round_scoop]",
+        "css": "corner-left-shape:round scoop;"
+      },
+      {
+        "class": "corner-left-shape:[superellipse(2)]",
+        "css": "corner-left-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-left-shape:$cornerShape",
+        "css": "corner-left-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-left-shape:inherit",
+        "css": "corner-left-shape:inherit;"
+      },
+      {
+        "class": "corner-left-shape:initial",
+        "css": "corner-left-shape:initial;"
+      },
+      {
+        "class": "corner-left-shape:revert",
+        "css": "corner-left-shape:revert;"
+      },
+      {
+        "class": "corner-left-shape:revert-layer",
+        "css": "corner-left-shape:revert-layer;"
+      },
+      {
+        "class": "corner-left-shape:unset",
+        "css": "corner-left-shape:unset;"
+      },
+      {
+        "class": "corner-block-start-shape:round",
+        "css": "corner-block-start-shape:round;"
+      },
+      {
+        "class": "corner-block-start-shape:scoop",
+        "css": "corner-block-start-shape:scoop;"
+      },
+      {
+        "class": "corner-block-start-shape:bevel",
+        "css": "corner-block-start-shape:bevel;"
+      },
+      {
+        "class": "corner-block-start-shape:notch",
+        "css": "corner-block-start-shape:notch;"
+      },
+      {
+        "class": "corner-block-start-shape:square",
+        "css": "corner-block-start-shape:square;"
+      },
+      {
+        "class": "corner-block-start-shape:squircle",
+        "css": "corner-block-start-shape:squircle;"
+      },
+      {
+        "class": "corner-block-start-shape:[round_scoop]",
+        "css": "corner-block-start-shape:round scoop;"
+      },
+      {
+        "class": "corner-block-start-shape:[superellipse(2)]",
+        "css": "corner-block-start-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-block-start-shape:$cornerShape",
+        "css": "corner-block-start-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-block-start-shape:inherit",
+        "css": "corner-block-start-shape:inherit;"
+      },
+      {
+        "class": "corner-block-start-shape:initial",
+        "css": "corner-block-start-shape:initial;"
+      },
+      {
+        "class": "corner-block-start-shape:revert",
+        "css": "corner-block-start-shape:revert;"
+      },
+      {
+        "class": "corner-block-start-shape:revert-layer",
+        "css": "corner-block-start-shape:revert-layer;"
+      },
+      {
+        "class": "corner-block-start-shape:unset",
+        "css": "corner-block-start-shape:unset;"
+      },
+      {
+        "class": "corner-block-end-shape:round",
+        "css": "corner-block-end-shape:round;"
+      },
+      {
+        "class": "corner-block-end-shape:scoop",
+        "css": "corner-block-end-shape:scoop;"
+      },
+      {
+        "class": "corner-block-end-shape:bevel",
+        "css": "corner-block-end-shape:bevel;"
+      },
+      {
+        "class": "corner-block-end-shape:notch",
+        "css": "corner-block-end-shape:notch;"
+      },
+      {
+        "class": "corner-block-end-shape:square",
+        "css": "corner-block-end-shape:square;"
+      },
+      {
+        "class": "corner-block-end-shape:squircle",
+        "css": "corner-block-end-shape:squircle;"
+      },
+      {
+        "class": "corner-block-end-shape:[round_scoop]",
+        "css": "corner-block-end-shape:round scoop;"
+      },
+      {
+        "class": "corner-block-end-shape:[superellipse(2)]",
+        "css": "corner-block-end-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-block-end-shape:$cornerShape",
+        "css": "corner-block-end-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-block-end-shape:inherit",
+        "css": "corner-block-end-shape:inherit;"
+      },
+      {
+        "class": "corner-block-end-shape:initial",
+        "css": "corner-block-end-shape:initial;"
+      },
+      {
+        "class": "corner-block-end-shape:revert",
+        "css": "corner-block-end-shape:revert;"
+      },
+      {
+        "class": "corner-block-end-shape:revert-layer",
+        "css": "corner-block-end-shape:revert-layer;"
+      },
+      {
+        "class": "corner-block-end-shape:unset",
+        "css": "corner-block-end-shape:unset;"
+      },
+      {
+        "class": "corner-inline-start-shape:round",
+        "css": "corner-inline-start-shape:round;"
+      },
+      {
+        "class": "corner-inline-start-shape:scoop",
+        "css": "corner-inline-start-shape:scoop;"
+      },
+      {
+        "class": "corner-inline-start-shape:bevel",
+        "css": "corner-inline-start-shape:bevel;"
+      },
+      {
+        "class": "corner-inline-start-shape:notch",
+        "css": "corner-inline-start-shape:notch;"
+      },
+      {
+        "class": "corner-inline-start-shape:square",
+        "css": "corner-inline-start-shape:square;"
+      },
+      {
+        "class": "corner-inline-start-shape:squircle",
+        "css": "corner-inline-start-shape:squircle;"
+      },
+      {
+        "class": "corner-inline-start-shape:[round_scoop]",
+        "css": "corner-inline-start-shape:round scoop;"
+      },
+      {
+        "class": "corner-inline-start-shape:[superellipse(2)]",
+        "css": "corner-inline-start-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-inline-start-shape:$cornerShape",
+        "css": "corner-inline-start-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-inline-start-shape:inherit",
+        "css": "corner-inline-start-shape:inherit;"
+      },
+      {
+        "class": "corner-inline-start-shape:initial",
+        "css": "corner-inline-start-shape:initial;"
+      },
+      {
+        "class": "corner-inline-start-shape:revert",
+        "css": "corner-inline-start-shape:revert;"
+      },
+      {
+        "class": "corner-inline-start-shape:revert-layer",
+        "css": "corner-inline-start-shape:revert-layer;"
+      },
+      {
+        "class": "corner-inline-start-shape:unset",
+        "css": "corner-inline-start-shape:unset;"
+      },
+      {
+        "class": "corner-inline-end-shape:round",
+        "css": "corner-inline-end-shape:round;"
+      },
+      {
+        "class": "corner-inline-end-shape:scoop",
+        "css": "corner-inline-end-shape:scoop;"
+      },
+      {
+        "class": "corner-inline-end-shape:bevel",
+        "css": "corner-inline-end-shape:bevel;"
+      },
+      {
+        "class": "corner-inline-end-shape:notch",
+        "css": "corner-inline-end-shape:notch;"
+      },
+      {
+        "class": "corner-inline-end-shape:square",
+        "css": "corner-inline-end-shape:square;"
+      },
+      {
+        "class": "corner-inline-end-shape:squircle",
+        "css": "corner-inline-end-shape:squircle;"
+      },
+      {
+        "class": "corner-inline-end-shape:[round_scoop]",
+        "css": "corner-inline-end-shape:round scoop;"
+      },
+      {
+        "class": "corner-inline-end-shape:[superellipse(2)]",
+        "css": "corner-inline-end-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-inline-end-shape:$cornerShape",
+        "css": "corner-inline-end-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-inline-end-shape:inherit",
+        "css": "corner-inline-end-shape:inherit;"
+      },
+      {
+        "class": "corner-inline-end-shape:initial",
+        "css": "corner-inline-end-shape:initial;"
+      },
+      {
+        "class": "corner-inline-end-shape:revert",
+        "css": "corner-inline-end-shape:revert;"
+      },
+      {
+        "class": "corner-inline-end-shape:revert-layer",
+        "css": "corner-inline-end-shape:revert-layer;"
+      },
+      {
+        "class": "corner-inline-end-shape:unset",
+        "css": "corner-inline-end-shape:unset;"
+      },
+      {
+        "class": "corner-top-left-shape:round",
+        "css": "corner-top-left-shape:round;"
+      },
+      {
+        "class": "corner-top-left-shape:scoop",
+        "css": "corner-top-left-shape:scoop;"
+      },
+      {
+        "class": "corner-top-left-shape:bevel",
+        "css": "corner-top-left-shape:bevel;"
+      },
+      {
+        "class": "corner-top-left-shape:notch",
+        "css": "corner-top-left-shape:notch;"
+      },
+      {
+        "class": "corner-top-left-shape:square",
+        "css": "corner-top-left-shape:square;"
+      },
+      {
+        "class": "corner-top-left-shape:squircle",
+        "css": "corner-top-left-shape:squircle;"
+      },
+      {
+        "class": "corner-top-left-shape:[round_scoop]",
+        "css": "corner-top-left-shape:round scoop;"
+      },
+      {
+        "class": "corner-top-left-shape:[superellipse(2)]",
+        "css": "corner-top-left-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-top-left-shape:$cornerShape",
+        "css": "corner-top-left-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-top-left-shape:inherit",
+        "css": "corner-top-left-shape:inherit;"
+      },
+      {
+        "class": "corner-top-left-shape:initial",
+        "css": "corner-top-left-shape:initial;"
+      },
+      {
+        "class": "corner-top-left-shape:revert",
+        "css": "corner-top-left-shape:revert;"
+      },
+      {
+        "class": "corner-top-left-shape:revert-layer",
+        "css": "corner-top-left-shape:revert-layer;"
+      },
+      {
+        "class": "corner-top-left-shape:unset",
+        "css": "corner-top-left-shape:unset;"
+      },
+      {
+        "class": "corner-top-right-shape:round",
+        "css": "corner-top-right-shape:round;"
+      },
+      {
+        "class": "corner-top-right-shape:scoop",
+        "css": "corner-top-right-shape:scoop;"
+      },
+      {
+        "class": "corner-top-right-shape:bevel",
+        "css": "corner-top-right-shape:bevel;"
+      },
+      {
+        "class": "corner-top-right-shape:notch",
+        "css": "corner-top-right-shape:notch;"
+      },
+      {
+        "class": "corner-top-right-shape:square",
+        "css": "corner-top-right-shape:square;"
+      },
+      {
+        "class": "corner-top-right-shape:squircle",
+        "css": "corner-top-right-shape:squircle;"
+      },
+      {
+        "class": "corner-top-right-shape:[round_scoop]",
+        "css": "corner-top-right-shape:round scoop;"
+      },
+      {
+        "class": "corner-top-right-shape:[superellipse(2)]",
+        "css": "corner-top-right-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-top-right-shape:$cornerShape",
+        "css": "corner-top-right-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-top-right-shape:inherit",
+        "css": "corner-top-right-shape:inherit;"
+      },
+      {
+        "class": "corner-top-right-shape:initial",
+        "css": "corner-top-right-shape:initial;"
+      },
+      {
+        "class": "corner-top-right-shape:revert",
+        "css": "corner-top-right-shape:revert;"
+      },
+      {
+        "class": "corner-top-right-shape:revert-layer",
+        "css": "corner-top-right-shape:revert-layer;"
+      },
+      {
+        "class": "corner-top-right-shape:unset",
+        "css": "corner-top-right-shape:unset;"
+      },
+      {
+        "class": "corner-bottom-right-shape:round",
+        "css": "corner-bottom-right-shape:round;"
+      },
+      {
+        "class": "corner-bottom-right-shape:scoop",
+        "css": "corner-bottom-right-shape:scoop;"
+      },
+      {
+        "class": "corner-bottom-right-shape:bevel",
+        "css": "corner-bottom-right-shape:bevel;"
+      },
+      {
+        "class": "corner-bottom-right-shape:notch",
+        "css": "corner-bottom-right-shape:notch;"
+      },
+      {
+        "class": "corner-bottom-right-shape:square",
+        "css": "corner-bottom-right-shape:square;"
+      },
+      {
+        "class": "corner-bottom-right-shape:squircle",
+        "css": "corner-bottom-right-shape:squircle;"
+      },
+      {
+        "class": "corner-bottom-right-shape:[round_scoop]",
+        "css": "corner-bottom-right-shape:round scoop;"
+      },
+      {
+        "class": "corner-bottom-right-shape:[superellipse(2)]",
+        "css": "corner-bottom-right-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-bottom-right-shape:$cornerShape",
+        "css": "corner-bottom-right-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-bottom-right-shape:inherit",
+        "css": "corner-bottom-right-shape:inherit;"
+      },
+      {
+        "class": "corner-bottom-right-shape:initial",
+        "css": "corner-bottom-right-shape:initial;"
+      },
+      {
+        "class": "corner-bottom-right-shape:revert",
+        "css": "corner-bottom-right-shape:revert;"
+      },
+      {
+        "class": "corner-bottom-right-shape:revert-layer",
+        "css": "corner-bottom-right-shape:revert-layer;"
+      },
+      {
+        "class": "corner-bottom-right-shape:unset",
+        "css": "corner-bottom-right-shape:unset;"
+      },
+      {
+        "class": "corner-bottom-left-shape:round",
+        "css": "corner-bottom-left-shape:round;"
+      },
+      {
+        "class": "corner-bottom-left-shape:scoop",
+        "css": "corner-bottom-left-shape:scoop;"
+      },
+      {
+        "class": "corner-bottom-left-shape:bevel",
+        "css": "corner-bottom-left-shape:bevel;"
+      },
+      {
+        "class": "corner-bottom-left-shape:notch",
+        "css": "corner-bottom-left-shape:notch;"
+      },
+      {
+        "class": "corner-bottom-left-shape:square",
+        "css": "corner-bottom-left-shape:square;"
+      },
+      {
+        "class": "corner-bottom-left-shape:squircle",
+        "css": "corner-bottom-left-shape:squircle;"
+      },
+      {
+        "class": "corner-bottom-left-shape:[round_scoop]",
+        "css": "corner-bottom-left-shape:round scoop;"
+      },
+      {
+        "class": "corner-bottom-left-shape:[superellipse(2)]",
+        "css": "corner-bottom-left-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-bottom-left-shape:$cornerShape",
+        "css": "corner-bottom-left-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-bottom-left-shape:inherit",
+        "css": "corner-bottom-left-shape:inherit;"
+      },
+      {
+        "class": "corner-bottom-left-shape:initial",
+        "css": "corner-bottom-left-shape:initial;"
+      },
+      {
+        "class": "corner-bottom-left-shape:revert",
+        "css": "corner-bottom-left-shape:revert;"
+      },
+      {
+        "class": "corner-bottom-left-shape:revert-layer",
+        "css": "corner-bottom-left-shape:revert-layer;"
+      },
+      {
+        "class": "corner-bottom-left-shape:unset",
+        "css": "corner-bottom-left-shape:unset;"
+      },
+      {
+        "class": "corner-start-start-shape:round",
+        "css": "corner-start-start-shape:round;"
+      },
+      {
+        "class": "corner-start-start-shape:scoop",
+        "css": "corner-start-start-shape:scoop;"
+      },
+      {
+        "class": "corner-start-start-shape:bevel",
+        "css": "corner-start-start-shape:bevel;"
+      },
+      {
+        "class": "corner-start-start-shape:notch",
+        "css": "corner-start-start-shape:notch;"
+      },
+      {
+        "class": "corner-start-start-shape:square",
+        "css": "corner-start-start-shape:square;"
+      },
+      {
+        "class": "corner-start-start-shape:squircle",
+        "css": "corner-start-start-shape:squircle;"
+      },
+      {
+        "class": "corner-start-start-shape:[round_scoop]",
+        "css": "corner-start-start-shape:round scoop;"
+      },
+      {
+        "class": "corner-start-start-shape:[superellipse(2)]",
+        "css": "corner-start-start-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-start-start-shape:$cornerShape",
+        "css": "corner-start-start-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-start-start-shape:inherit",
+        "css": "corner-start-start-shape:inherit;"
+      },
+      {
+        "class": "corner-start-start-shape:initial",
+        "css": "corner-start-start-shape:initial;"
+      },
+      {
+        "class": "corner-start-start-shape:revert",
+        "css": "corner-start-start-shape:revert;"
+      },
+      {
+        "class": "corner-start-start-shape:revert-layer",
+        "css": "corner-start-start-shape:revert-layer;"
+      },
+      {
+        "class": "corner-start-start-shape:unset",
+        "css": "corner-start-start-shape:unset;"
+      },
+      {
+        "class": "corner-start-end-shape:round",
+        "css": "corner-start-end-shape:round;"
+      },
+      {
+        "class": "corner-start-end-shape:scoop",
+        "css": "corner-start-end-shape:scoop;"
+      },
+      {
+        "class": "corner-start-end-shape:bevel",
+        "css": "corner-start-end-shape:bevel;"
+      },
+      {
+        "class": "corner-start-end-shape:notch",
+        "css": "corner-start-end-shape:notch;"
+      },
+      {
+        "class": "corner-start-end-shape:square",
+        "css": "corner-start-end-shape:square;"
+      },
+      {
+        "class": "corner-start-end-shape:squircle",
+        "css": "corner-start-end-shape:squircle;"
+      },
+      {
+        "class": "corner-start-end-shape:[round_scoop]",
+        "css": "corner-start-end-shape:round scoop;"
+      },
+      {
+        "class": "corner-start-end-shape:[superellipse(2)]",
+        "css": "corner-start-end-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-start-end-shape:$cornerShape",
+        "css": "corner-start-end-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-start-end-shape:inherit",
+        "css": "corner-start-end-shape:inherit;"
+      },
+      {
+        "class": "corner-start-end-shape:initial",
+        "css": "corner-start-end-shape:initial;"
+      },
+      {
+        "class": "corner-start-end-shape:revert",
+        "css": "corner-start-end-shape:revert;"
+      },
+      {
+        "class": "corner-start-end-shape:revert-layer",
+        "css": "corner-start-end-shape:revert-layer;"
+      },
+      {
+        "class": "corner-start-end-shape:unset",
+        "css": "corner-start-end-shape:unset;"
+      },
+      {
+        "class": "corner-end-start-shape:round",
+        "css": "corner-end-start-shape:round;"
+      },
+      {
+        "class": "corner-end-start-shape:scoop",
+        "css": "corner-end-start-shape:scoop;"
+      },
+      {
+        "class": "corner-end-start-shape:bevel",
+        "css": "corner-end-start-shape:bevel;"
+      },
+      {
+        "class": "corner-end-start-shape:notch",
+        "css": "corner-end-start-shape:notch;"
+      },
+      {
+        "class": "corner-end-start-shape:square",
+        "css": "corner-end-start-shape:square;"
+      },
+      {
+        "class": "corner-end-start-shape:squircle",
+        "css": "corner-end-start-shape:squircle;"
+      },
+      {
+        "class": "corner-end-start-shape:[round_scoop]",
+        "css": "corner-end-start-shape:round scoop;"
+      },
+      {
+        "class": "corner-end-start-shape:[superellipse(2)]",
+        "css": "corner-end-start-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-end-start-shape:$cornerShape",
+        "css": "corner-end-start-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-end-start-shape:inherit",
+        "css": "corner-end-start-shape:inherit;"
+      },
+      {
+        "class": "corner-end-start-shape:initial",
+        "css": "corner-end-start-shape:initial;"
+      },
+      {
+        "class": "corner-end-start-shape:revert",
+        "css": "corner-end-start-shape:revert;"
+      },
+      {
+        "class": "corner-end-start-shape:revert-layer",
+        "css": "corner-end-start-shape:revert-layer;"
+      },
+      {
+        "class": "corner-end-start-shape:unset",
+        "css": "corner-end-start-shape:unset;"
+      },
+      {
+        "class": "corner-end-end-shape:round",
+        "css": "corner-end-end-shape:round;"
+      },
+      {
+        "class": "corner-end-end-shape:scoop",
+        "css": "corner-end-end-shape:scoop;"
+      },
+      {
+        "class": "corner-end-end-shape:bevel",
+        "css": "corner-end-end-shape:bevel;"
+      },
+      {
+        "class": "corner-end-end-shape:notch",
+        "css": "corner-end-end-shape:notch;"
+      },
+      {
+        "class": "corner-end-end-shape:square",
+        "css": "corner-end-end-shape:square;"
+      },
+      {
+        "class": "corner-end-end-shape:squircle",
+        "css": "corner-end-end-shape:squircle;"
+      },
+      {
+        "class": "corner-end-end-shape:[round_scoop]",
+        "css": "corner-end-end-shape:round scoop;"
+      },
+      {
+        "class": "corner-end-end-shape:[superellipse(2)]",
+        "css": "corner-end-end-shape:superellipse(2);"
+      },
+      {
+        "class": "corner-end-end-shape:$cornerShape",
+        "css": "corner-end-end-shape:var(--cornerShape);"
+      },
+      {
+        "class": "corner-end-end-shape:inherit",
+        "css": "corner-end-end-shape:inherit;"
+      },
+      {
+        "class": "corner-end-end-shape:initial",
+        "css": "corner-end-end-shape:initial;"
+      },
+      {
+        "class": "corner-end-end-shape:revert",
+        "css": "corner-end-end-shape:revert;"
+      },
+      {
+        "class": "corner-end-end-shape:revert-layer",
+        "css": "corner-end-end-shape:revert-layer;"
+      },
+      {
+        "class": "corner-end-end-shape:unset",
+        "css": "corner-end-end-shape:unset;"
+      }
+    ],
+    "corner": [
+      {
+        "class": "corner:none",
+        "css": "corner:0px;"
+      },
+      {
+        "class": "corner:full",
+        "css": "corner:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner:1x",
+        "css": "corner:var(--radius-1x);"
+      },
+      {
+        "class": "corner:2x",
+        "css": "corner:var(--radius-2x);"
+      },
+      {
+        "class": "corner:3x",
+        "css": "corner:var(--radius-3x);"
+      },
+      {
+        "class": "corner:4x",
+        "css": "corner:var(--radius-4x);"
+      },
+      {
+        "class": "corner:5x",
+        "css": "corner:var(--radius-5x);"
+      },
+      {
+        "class": "corner:6x",
+        "css": "corner:var(--radius-6x);"
+      },
+      {
+        "class": "corner:round",
+        "css": "corner:round;"
+      },
+      {
+        "class": "corner:scoop",
+        "css": "corner:scoop;"
+      },
+      {
+        "class": "corner:bevel",
+        "css": "corner:bevel;"
+      },
+      {
+        "class": "corner:notch",
+        "css": "corner:notch;"
+      },
+      {
+        "class": "corner:square",
+        "css": "corner:square;"
+      },
+      {
+        "class": "corner:squircle",
+        "css": "corner:squircle;"
+      },
+      {
+        "class": "corner:[10px_bevel]",
+        "css": "corner:10px bevel;"
+      },
+      {
+        "class": "corner:[10px_20px_scoop_notch]",
+        "css": "corner:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner:[12px_superellipse(2)]",
+        "css": "corner:12px superellipse(2);"
+      },
+      {
+        "class": "corner:$corner",
+        "css": "corner:var(--corner);"
+      },
+      {
+        "class": "corner:inherit",
+        "css": "corner:inherit;"
+      },
+      {
+        "class": "corner:initial",
+        "css": "corner:initial;"
+      },
+      {
+        "class": "corner:revert",
+        "css": "corner:revert;"
+      },
+      {
+        "class": "corner:revert-layer",
+        "css": "corner:revert-layer;"
+      },
+      {
+        "class": "corner:unset",
+        "css": "corner:unset;"
+      },
+      {
+        "class": "corner-top:none",
+        "css": "corner-top:0px;"
+      },
+      {
+        "class": "corner-top:full",
+        "css": "corner-top:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-top:1x",
+        "css": "corner-top:var(--radius-1x);"
+      },
+      {
+        "class": "corner-top:2x",
+        "css": "corner-top:var(--radius-2x);"
+      },
+      {
+        "class": "corner-top:3x",
+        "css": "corner-top:var(--radius-3x);"
+      },
+      {
+        "class": "corner-top:4x",
+        "css": "corner-top:var(--radius-4x);"
+      },
+      {
+        "class": "corner-top:5x",
+        "css": "corner-top:var(--radius-5x);"
+      },
+      {
+        "class": "corner-top:6x",
+        "css": "corner-top:var(--radius-6x);"
+      },
+      {
+        "class": "corner-top:round",
+        "css": "corner-top:round;"
+      },
+      {
+        "class": "corner-top:scoop",
+        "css": "corner-top:scoop;"
+      },
+      {
+        "class": "corner-top:bevel",
+        "css": "corner-top:bevel;"
+      },
+      {
+        "class": "corner-top:notch",
+        "css": "corner-top:notch;"
+      },
+      {
+        "class": "corner-top:square",
+        "css": "corner-top:square;"
+      },
+      {
+        "class": "corner-top:squircle",
+        "css": "corner-top:squircle;"
+      },
+      {
+        "class": "corner-top:[10px_bevel]",
+        "css": "corner-top:10px bevel;"
+      },
+      {
+        "class": "corner-top:[10px_20px_scoop_notch]",
+        "css": "corner-top:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-top:[12px_superellipse(2)]",
+        "css": "corner-top:12px superellipse(2);"
+      },
+      {
+        "class": "corner-top:$corner",
+        "css": "corner-top:var(--corner);"
+      },
+      {
+        "class": "corner-top:inherit",
+        "css": "corner-top:inherit;"
+      },
+      {
+        "class": "corner-top:initial",
+        "css": "corner-top:initial;"
+      },
+      {
+        "class": "corner-top:revert",
+        "css": "corner-top:revert;"
+      },
+      {
+        "class": "corner-top:revert-layer",
+        "css": "corner-top:revert-layer;"
+      },
+      {
+        "class": "corner-top:unset",
+        "css": "corner-top:unset;"
+      },
+      {
+        "class": "corner-right:none",
+        "css": "corner-right:0px;"
+      },
+      {
+        "class": "corner-right:full",
+        "css": "corner-right:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-right:1x",
+        "css": "corner-right:var(--radius-1x);"
+      },
+      {
+        "class": "corner-right:2x",
+        "css": "corner-right:var(--radius-2x);"
+      },
+      {
+        "class": "corner-right:3x",
+        "css": "corner-right:var(--radius-3x);"
+      },
+      {
+        "class": "corner-right:4x",
+        "css": "corner-right:var(--radius-4x);"
+      },
+      {
+        "class": "corner-right:5x",
+        "css": "corner-right:var(--radius-5x);"
+      },
+      {
+        "class": "corner-right:6x",
+        "css": "corner-right:var(--radius-6x);"
+      },
+      {
+        "class": "corner-right:round",
+        "css": "corner-right:round;"
+      },
+      {
+        "class": "corner-right:scoop",
+        "css": "corner-right:scoop;"
+      },
+      {
+        "class": "corner-right:bevel",
+        "css": "corner-right:bevel;"
+      },
+      {
+        "class": "corner-right:notch",
+        "css": "corner-right:notch;"
+      },
+      {
+        "class": "corner-right:square",
+        "css": "corner-right:square;"
+      },
+      {
+        "class": "corner-right:squircle",
+        "css": "corner-right:squircle;"
+      },
+      {
+        "class": "corner-right:[10px_bevel]",
+        "css": "corner-right:10px bevel;"
+      },
+      {
+        "class": "corner-right:[10px_20px_scoop_notch]",
+        "css": "corner-right:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-right:[12px_superellipse(2)]",
+        "css": "corner-right:12px superellipse(2);"
+      },
+      {
+        "class": "corner-right:$corner",
+        "css": "corner-right:var(--corner);"
+      },
+      {
+        "class": "corner-right:inherit",
+        "css": "corner-right:inherit;"
+      },
+      {
+        "class": "corner-right:initial",
+        "css": "corner-right:initial;"
+      },
+      {
+        "class": "corner-right:revert",
+        "css": "corner-right:revert;"
+      },
+      {
+        "class": "corner-right:revert-layer",
+        "css": "corner-right:revert-layer;"
+      },
+      {
+        "class": "corner-right:unset",
+        "css": "corner-right:unset;"
+      },
+      {
+        "class": "corner-bottom:none",
+        "css": "corner-bottom:0px;"
+      },
+      {
+        "class": "corner-bottom:full",
+        "css": "corner-bottom:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-bottom:1x",
+        "css": "corner-bottom:var(--radius-1x);"
+      },
+      {
+        "class": "corner-bottom:2x",
+        "css": "corner-bottom:var(--radius-2x);"
+      },
+      {
+        "class": "corner-bottom:3x",
+        "css": "corner-bottom:var(--radius-3x);"
+      },
+      {
+        "class": "corner-bottom:4x",
+        "css": "corner-bottom:var(--radius-4x);"
+      },
+      {
+        "class": "corner-bottom:5x",
+        "css": "corner-bottom:var(--radius-5x);"
+      },
+      {
+        "class": "corner-bottom:6x",
+        "css": "corner-bottom:var(--radius-6x);"
+      },
+      {
+        "class": "corner-bottom:round",
+        "css": "corner-bottom:round;"
+      },
+      {
+        "class": "corner-bottom:scoop",
+        "css": "corner-bottom:scoop;"
+      },
+      {
+        "class": "corner-bottom:bevel",
+        "css": "corner-bottom:bevel;"
+      },
+      {
+        "class": "corner-bottom:notch",
+        "css": "corner-bottom:notch;"
+      },
+      {
+        "class": "corner-bottom:square",
+        "css": "corner-bottom:square;"
+      },
+      {
+        "class": "corner-bottom:squircle",
+        "css": "corner-bottom:squircle;"
+      },
+      {
+        "class": "corner-bottom:[10px_bevel]",
+        "css": "corner-bottom:10px bevel;"
+      },
+      {
+        "class": "corner-bottom:[10px_20px_scoop_notch]",
+        "css": "corner-bottom:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-bottom:[12px_superellipse(2)]",
+        "css": "corner-bottom:12px superellipse(2);"
+      },
+      {
+        "class": "corner-bottom:$corner",
+        "css": "corner-bottom:var(--corner);"
+      },
+      {
+        "class": "corner-bottom:inherit",
+        "css": "corner-bottom:inherit;"
+      },
+      {
+        "class": "corner-bottom:initial",
+        "css": "corner-bottom:initial;"
+      },
+      {
+        "class": "corner-bottom:revert",
+        "css": "corner-bottom:revert;"
+      },
+      {
+        "class": "corner-bottom:revert-layer",
+        "css": "corner-bottom:revert-layer;"
+      },
+      {
+        "class": "corner-bottom:unset",
+        "css": "corner-bottom:unset;"
+      },
+      {
+        "class": "corner-left:none",
+        "css": "corner-left:0px;"
+      },
+      {
+        "class": "corner-left:full",
+        "css": "corner-left:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-left:1x",
+        "css": "corner-left:var(--radius-1x);"
+      },
+      {
+        "class": "corner-left:2x",
+        "css": "corner-left:var(--radius-2x);"
+      },
+      {
+        "class": "corner-left:3x",
+        "css": "corner-left:var(--radius-3x);"
+      },
+      {
+        "class": "corner-left:4x",
+        "css": "corner-left:var(--radius-4x);"
+      },
+      {
+        "class": "corner-left:5x",
+        "css": "corner-left:var(--radius-5x);"
+      },
+      {
+        "class": "corner-left:6x",
+        "css": "corner-left:var(--radius-6x);"
+      },
+      {
+        "class": "corner-left:round",
+        "css": "corner-left:round;"
+      },
+      {
+        "class": "corner-left:scoop",
+        "css": "corner-left:scoop;"
+      },
+      {
+        "class": "corner-left:bevel",
+        "css": "corner-left:bevel;"
+      },
+      {
+        "class": "corner-left:notch",
+        "css": "corner-left:notch;"
+      },
+      {
+        "class": "corner-left:square",
+        "css": "corner-left:square;"
+      },
+      {
+        "class": "corner-left:squircle",
+        "css": "corner-left:squircle;"
+      },
+      {
+        "class": "corner-left:[10px_bevel]",
+        "css": "corner-left:10px bevel;"
+      },
+      {
+        "class": "corner-left:[10px_20px_scoop_notch]",
+        "css": "corner-left:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-left:[12px_superellipse(2)]",
+        "css": "corner-left:12px superellipse(2);"
+      },
+      {
+        "class": "corner-left:$corner",
+        "css": "corner-left:var(--corner);"
+      },
+      {
+        "class": "corner-left:inherit",
+        "css": "corner-left:inherit;"
+      },
+      {
+        "class": "corner-left:initial",
+        "css": "corner-left:initial;"
+      },
+      {
+        "class": "corner-left:revert",
+        "css": "corner-left:revert;"
+      },
+      {
+        "class": "corner-left:revert-layer",
+        "css": "corner-left:revert-layer;"
+      },
+      {
+        "class": "corner-left:unset",
+        "css": "corner-left:unset;"
+      },
+      {
+        "class": "corner-block-start:none",
+        "css": "corner-block-start:0px;"
+      },
+      {
+        "class": "corner-block-start:full",
+        "css": "corner-block-start:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-block-start:1x",
+        "css": "corner-block-start:var(--radius-1x);"
+      },
+      {
+        "class": "corner-block-start:2x",
+        "css": "corner-block-start:var(--radius-2x);"
+      },
+      {
+        "class": "corner-block-start:3x",
+        "css": "corner-block-start:var(--radius-3x);"
+      },
+      {
+        "class": "corner-block-start:4x",
+        "css": "corner-block-start:var(--radius-4x);"
+      },
+      {
+        "class": "corner-block-start:5x",
+        "css": "corner-block-start:var(--radius-5x);"
+      },
+      {
+        "class": "corner-block-start:6x",
+        "css": "corner-block-start:var(--radius-6x);"
+      },
+      {
+        "class": "corner-block-start:round",
+        "css": "corner-block-start:round;"
+      },
+      {
+        "class": "corner-block-start:scoop",
+        "css": "corner-block-start:scoop;"
+      },
+      {
+        "class": "corner-block-start:bevel",
+        "css": "corner-block-start:bevel;"
+      },
+      {
+        "class": "corner-block-start:notch",
+        "css": "corner-block-start:notch;"
+      },
+      {
+        "class": "corner-block-start:square",
+        "css": "corner-block-start:square;"
+      },
+      {
+        "class": "corner-block-start:squircle",
+        "css": "corner-block-start:squircle;"
+      },
+      {
+        "class": "corner-block-start:[10px_bevel]",
+        "css": "corner-block-start:10px bevel;"
+      },
+      {
+        "class": "corner-block-start:[10px_20px_scoop_notch]",
+        "css": "corner-block-start:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-block-start:[12px_superellipse(2)]",
+        "css": "corner-block-start:12px superellipse(2);"
+      },
+      {
+        "class": "corner-block-start:$corner",
+        "css": "corner-block-start:var(--corner);"
+      },
+      {
+        "class": "corner-block-start:inherit",
+        "css": "corner-block-start:inherit;"
+      },
+      {
+        "class": "corner-block-start:initial",
+        "css": "corner-block-start:initial;"
+      },
+      {
+        "class": "corner-block-start:revert",
+        "css": "corner-block-start:revert;"
+      },
+      {
+        "class": "corner-block-start:revert-layer",
+        "css": "corner-block-start:revert-layer;"
+      },
+      {
+        "class": "corner-block-start:unset",
+        "css": "corner-block-start:unset;"
+      },
+      {
+        "class": "corner-block-end:none",
+        "css": "corner-block-end:0px;"
+      },
+      {
+        "class": "corner-block-end:full",
+        "css": "corner-block-end:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-block-end:1x",
+        "css": "corner-block-end:var(--radius-1x);"
+      },
+      {
+        "class": "corner-block-end:2x",
+        "css": "corner-block-end:var(--radius-2x);"
+      },
+      {
+        "class": "corner-block-end:3x",
+        "css": "corner-block-end:var(--radius-3x);"
+      },
+      {
+        "class": "corner-block-end:4x",
+        "css": "corner-block-end:var(--radius-4x);"
+      },
+      {
+        "class": "corner-block-end:5x",
+        "css": "corner-block-end:var(--radius-5x);"
+      },
+      {
+        "class": "corner-block-end:6x",
+        "css": "corner-block-end:var(--radius-6x);"
+      },
+      {
+        "class": "corner-block-end:round",
+        "css": "corner-block-end:round;"
+      },
+      {
+        "class": "corner-block-end:scoop",
+        "css": "corner-block-end:scoop;"
+      },
+      {
+        "class": "corner-block-end:bevel",
+        "css": "corner-block-end:bevel;"
+      },
+      {
+        "class": "corner-block-end:notch",
+        "css": "corner-block-end:notch;"
+      },
+      {
+        "class": "corner-block-end:square",
+        "css": "corner-block-end:square;"
+      },
+      {
+        "class": "corner-block-end:squircle",
+        "css": "corner-block-end:squircle;"
+      },
+      {
+        "class": "corner-block-end:[10px_bevel]",
+        "css": "corner-block-end:10px bevel;"
+      },
+      {
+        "class": "corner-block-end:[10px_20px_scoop_notch]",
+        "css": "corner-block-end:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-block-end:[12px_superellipse(2)]",
+        "css": "corner-block-end:12px superellipse(2);"
+      },
+      {
+        "class": "corner-block-end:$corner",
+        "css": "corner-block-end:var(--corner);"
+      },
+      {
+        "class": "corner-block-end:inherit",
+        "css": "corner-block-end:inherit;"
+      },
+      {
+        "class": "corner-block-end:initial",
+        "css": "corner-block-end:initial;"
+      },
+      {
+        "class": "corner-block-end:revert",
+        "css": "corner-block-end:revert;"
+      },
+      {
+        "class": "corner-block-end:revert-layer",
+        "css": "corner-block-end:revert-layer;"
+      },
+      {
+        "class": "corner-block-end:unset",
+        "css": "corner-block-end:unset;"
+      },
+      {
+        "class": "corner-inline-start:none",
+        "css": "corner-inline-start:0px;"
+      },
+      {
+        "class": "corner-inline-start:full",
+        "css": "corner-inline-start:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-inline-start:1x",
+        "css": "corner-inline-start:var(--radius-1x);"
+      },
+      {
+        "class": "corner-inline-start:2x",
+        "css": "corner-inline-start:var(--radius-2x);"
+      },
+      {
+        "class": "corner-inline-start:3x",
+        "css": "corner-inline-start:var(--radius-3x);"
+      },
+      {
+        "class": "corner-inline-start:4x",
+        "css": "corner-inline-start:var(--radius-4x);"
+      },
+      {
+        "class": "corner-inline-start:5x",
+        "css": "corner-inline-start:var(--radius-5x);"
+      },
+      {
+        "class": "corner-inline-start:6x",
+        "css": "corner-inline-start:var(--radius-6x);"
+      },
+      {
+        "class": "corner-inline-start:round",
+        "css": "corner-inline-start:round;"
+      },
+      {
+        "class": "corner-inline-start:scoop",
+        "css": "corner-inline-start:scoop;"
+      },
+      {
+        "class": "corner-inline-start:bevel",
+        "css": "corner-inline-start:bevel;"
+      },
+      {
+        "class": "corner-inline-start:notch",
+        "css": "corner-inline-start:notch;"
+      },
+      {
+        "class": "corner-inline-start:square",
+        "css": "corner-inline-start:square;"
+      },
+      {
+        "class": "corner-inline-start:squircle",
+        "css": "corner-inline-start:squircle;"
+      },
+      {
+        "class": "corner-inline-start:[10px_bevel]",
+        "css": "corner-inline-start:10px bevel;"
+      },
+      {
+        "class": "corner-inline-start:[10px_20px_scoop_notch]",
+        "css": "corner-inline-start:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-inline-start:[12px_superellipse(2)]",
+        "css": "corner-inline-start:12px superellipse(2);"
+      },
+      {
+        "class": "corner-inline-start:$corner",
+        "css": "corner-inline-start:var(--corner);"
+      },
+      {
+        "class": "corner-inline-start:inherit",
+        "css": "corner-inline-start:inherit;"
+      },
+      {
+        "class": "corner-inline-start:initial",
+        "css": "corner-inline-start:initial;"
+      },
+      {
+        "class": "corner-inline-start:revert",
+        "css": "corner-inline-start:revert;"
+      },
+      {
+        "class": "corner-inline-start:revert-layer",
+        "css": "corner-inline-start:revert-layer;"
+      },
+      {
+        "class": "corner-inline-start:unset",
+        "css": "corner-inline-start:unset;"
+      },
+      {
+        "class": "corner-inline-end:none",
+        "css": "corner-inline-end:0px;"
+      },
+      {
+        "class": "corner-inline-end:full",
+        "css": "corner-inline-end:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-inline-end:1x",
+        "css": "corner-inline-end:var(--radius-1x);"
+      },
+      {
+        "class": "corner-inline-end:2x",
+        "css": "corner-inline-end:var(--radius-2x);"
+      },
+      {
+        "class": "corner-inline-end:3x",
+        "css": "corner-inline-end:var(--radius-3x);"
+      },
+      {
+        "class": "corner-inline-end:4x",
+        "css": "corner-inline-end:var(--radius-4x);"
+      },
+      {
+        "class": "corner-inline-end:5x",
+        "css": "corner-inline-end:var(--radius-5x);"
+      },
+      {
+        "class": "corner-inline-end:6x",
+        "css": "corner-inline-end:var(--radius-6x);"
+      },
+      {
+        "class": "corner-inline-end:round",
+        "css": "corner-inline-end:round;"
+      },
+      {
+        "class": "corner-inline-end:scoop",
+        "css": "corner-inline-end:scoop;"
+      },
+      {
+        "class": "corner-inline-end:bevel",
+        "css": "corner-inline-end:bevel;"
+      },
+      {
+        "class": "corner-inline-end:notch",
+        "css": "corner-inline-end:notch;"
+      },
+      {
+        "class": "corner-inline-end:square",
+        "css": "corner-inline-end:square;"
+      },
+      {
+        "class": "corner-inline-end:squircle",
+        "css": "corner-inline-end:squircle;"
+      },
+      {
+        "class": "corner-inline-end:[10px_bevel]",
+        "css": "corner-inline-end:10px bevel;"
+      },
+      {
+        "class": "corner-inline-end:[10px_20px_scoop_notch]",
+        "css": "corner-inline-end:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-inline-end:[12px_superellipse(2)]",
+        "css": "corner-inline-end:12px superellipse(2);"
+      },
+      {
+        "class": "corner-inline-end:$corner",
+        "css": "corner-inline-end:var(--corner);"
+      },
+      {
+        "class": "corner-inline-end:inherit",
+        "css": "corner-inline-end:inherit;"
+      },
+      {
+        "class": "corner-inline-end:initial",
+        "css": "corner-inline-end:initial;"
+      },
+      {
+        "class": "corner-inline-end:revert",
+        "css": "corner-inline-end:revert;"
+      },
+      {
+        "class": "corner-inline-end:revert-layer",
+        "css": "corner-inline-end:revert-layer;"
+      },
+      {
+        "class": "corner-inline-end:unset",
+        "css": "corner-inline-end:unset;"
+      },
+      {
+        "class": "corner-top-left:none",
+        "css": "corner-top-left:0px;"
+      },
+      {
+        "class": "corner-top-left:full",
+        "css": "corner-top-left:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-top-left:1x",
+        "css": "corner-top-left:var(--radius-1x);"
+      },
+      {
+        "class": "corner-top-left:2x",
+        "css": "corner-top-left:var(--radius-2x);"
+      },
+      {
+        "class": "corner-top-left:3x",
+        "css": "corner-top-left:var(--radius-3x);"
+      },
+      {
+        "class": "corner-top-left:4x",
+        "css": "corner-top-left:var(--radius-4x);"
+      },
+      {
+        "class": "corner-top-left:5x",
+        "css": "corner-top-left:var(--radius-5x);"
+      },
+      {
+        "class": "corner-top-left:6x",
+        "css": "corner-top-left:var(--radius-6x);"
+      },
+      {
+        "class": "corner-top-left:round",
+        "css": "corner-top-left:round;"
+      },
+      {
+        "class": "corner-top-left:scoop",
+        "css": "corner-top-left:scoop;"
+      },
+      {
+        "class": "corner-top-left:bevel",
+        "css": "corner-top-left:bevel;"
+      },
+      {
+        "class": "corner-top-left:notch",
+        "css": "corner-top-left:notch;"
+      },
+      {
+        "class": "corner-top-left:square",
+        "css": "corner-top-left:square;"
+      },
+      {
+        "class": "corner-top-left:squircle",
+        "css": "corner-top-left:squircle;"
+      },
+      {
+        "class": "corner-top-left:[10px_bevel]",
+        "css": "corner-top-left:10px bevel;"
+      },
+      {
+        "class": "corner-top-left:[10px_20px_scoop_notch]",
+        "css": "corner-top-left:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-top-left:[12px_superellipse(2)]",
+        "css": "corner-top-left:12px superellipse(2);"
+      },
+      {
+        "class": "corner-top-left:$corner",
+        "css": "corner-top-left:var(--corner);"
+      },
+      {
+        "class": "corner-top-left:inherit",
+        "css": "corner-top-left:inherit;"
+      },
+      {
+        "class": "corner-top-left:initial",
+        "css": "corner-top-left:initial;"
+      },
+      {
+        "class": "corner-top-left:revert",
+        "css": "corner-top-left:revert;"
+      },
+      {
+        "class": "corner-top-left:revert-layer",
+        "css": "corner-top-left:revert-layer;"
+      },
+      {
+        "class": "corner-top-left:unset",
+        "css": "corner-top-left:unset;"
+      },
+      {
+        "class": "corner-top-right:none",
+        "css": "corner-top-right:0px;"
+      },
+      {
+        "class": "corner-top-right:full",
+        "css": "corner-top-right:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-top-right:1x",
+        "css": "corner-top-right:var(--radius-1x);"
+      },
+      {
+        "class": "corner-top-right:2x",
+        "css": "corner-top-right:var(--radius-2x);"
+      },
+      {
+        "class": "corner-top-right:3x",
+        "css": "corner-top-right:var(--radius-3x);"
+      },
+      {
+        "class": "corner-top-right:4x",
+        "css": "corner-top-right:var(--radius-4x);"
+      },
+      {
+        "class": "corner-top-right:5x",
+        "css": "corner-top-right:var(--radius-5x);"
+      },
+      {
+        "class": "corner-top-right:6x",
+        "css": "corner-top-right:var(--radius-6x);"
+      },
+      {
+        "class": "corner-top-right:round",
+        "css": "corner-top-right:round;"
+      },
+      {
+        "class": "corner-top-right:scoop",
+        "css": "corner-top-right:scoop;"
+      },
+      {
+        "class": "corner-top-right:bevel",
+        "css": "corner-top-right:bevel;"
+      },
+      {
+        "class": "corner-top-right:notch",
+        "css": "corner-top-right:notch;"
+      },
+      {
+        "class": "corner-top-right:square",
+        "css": "corner-top-right:square;"
+      },
+      {
+        "class": "corner-top-right:squircle",
+        "css": "corner-top-right:squircle;"
+      },
+      {
+        "class": "corner-top-right:[10px_bevel]",
+        "css": "corner-top-right:10px bevel;"
+      },
+      {
+        "class": "corner-top-right:[10px_20px_scoop_notch]",
+        "css": "corner-top-right:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-top-right:[12px_superellipse(2)]",
+        "css": "corner-top-right:12px superellipse(2);"
+      },
+      {
+        "class": "corner-top-right:$corner",
+        "css": "corner-top-right:var(--corner);"
+      },
+      {
+        "class": "corner-top-right:inherit",
+        "css": "corner-top-right:inherit;"
+      },
+      {
+        "class": "corner-top-right:initial",
+        "css": "corner-top-right:initial;"
+      },
+      {
+        "class": "corner-top-right:revert",
+        "css": "corner-top-right:revert;"
+      },
+      {
+        "class": "corner-top-right:revert-layer",
+        "css": "corner-top-right:revert-layer;"
+      },
+      {
+        "class": "corner-top-right:unset",
+        "css": "corner-top-right:unset;"
+      },
+      {
+        "class": "corner-bottom-right:none",
+        "css": "corner-bottom-right:0px;"
+      },
+      {
+        "class": "corner-bottom-right:full",
+        "css": "corner-bottom-right:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-bottom-right:1x",
+        "css": "corner-bottom-right:var(--radius-1x);"
+      },
+      {
+        "class": "corner-bottom-right:2x",
+        "css": "corner-bottom-right:var(--radius-2x);"
+      },
+      {
+        "class": "corner-bottom-right:3x",
+        "css": "corner-bottom-right:var(--radius-3x);"
+      },
+      {
+        "class": "corner-bottom-right:4x",
+        "css": "corner-bottom-right:var(--radius-4x);"
+      },
+      {
+        "class": "corner-bottom-right:5x",
+        "css": "corner-bottom-right:var(--radius-5x);"
+      },
+      {
+        "class": "corner-bottom-right:6x",
+        "css": "corner-bottom-right:var(--radius-6x);"
+      },
+      {
+        "class": "corner-bottom-right:round",
+        "css": "corner-bottom-right:round;"
+      },
+      {
+        "class": "corner-bottom-right:scoop",
+        "css": "corner-bottom-right:scoop;"
+      },
+      {
+        "class": "corner-bottom-right:bevel",
+        "css": "corner-bottom-right:bevel;"
+      },
+      {
+        "class": "corner-bottom-right:notch",
+        "css": "corner-bottom-right:notch;"
+      },
+      {
+        "class": "corner-bottom-right:square",
+        "css": "corner-bottom-right:square;"
+      },
+      {
+        "class": "corner-bottom-right:squircle",
+        "css": "corner-bottom-right:squircle;"
+      },
+      {
+        "class": "corner-bottom-right:[10px_bevel]",
+        "css": "corner-bottom-right:10px bevel;"
+      },
+      {
+        "class": "corner-bottom-right:[10px_20px_scoop_notch]",
+        "css": "corner-bottom-right:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-bottom-right:[12px_superellipse(2)]",
+        "css": "corner-bottom-right:12px superellipse(2);"
+      },
+      {
+        "class": "corner-bottom-right:$corner",
+        "css": "corner-bottom-right:var(--corner);"
+      },
+      {
+        "class": "corner-bottom-right:inherit",
+        "css": "corner-bottom-right:inherit;"
+      },
+      {
+        "class": "corner-bottom-right:initial",
+        "css": "corner-bottom-right:initial;"
+      },
+      {
+        "class": "corner-bottom-right:revert",
+        "css": "corner-bottom-right:revert;"
+      },
+      {
+        "class": "corner-bottom-right:revert-layer",
+        "css": "corner-bottom-right:revert-layer;"
+      },
+      {
+        "class": "corner-bottom-right:unset",
+        "css": "corner-bottom-right:unset;"
+      },
+      {
+        "class": "corner-bottom-left:none",
+        "css": "corner-bottom-left:0px;"
+      },
+      {
+        "class": "corner-bottom-left:full",
+        "css": "corner-bottom-left:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-bottom-left:1x",
+        "css": "corner-bottom-left:var(--radius-1x);"
+      },
+      {
+        "class": "corner-bottom-left:2x",
+        "css": "corner-bottom-left:var(--radius-2x);"
+      },
+      {
+        "class": "corner-bottom-left:3x",
+        "css": "corner-bottom-left:var(--radius-3x);"
+      },
+      {
+        "class": "corner-bottom-left:4x",
+        "css": "corner-bottom-left:var(--radius-4x);"
+      },
+      {
+        "class": "corner-bottom-left:5x",
+        "css": "corner-bottom-left:var(--radius-5x);"
+      },
+      {
+        "class": "corner-bottom-left:6x",
+        "css": "corner-bottom-left:var(--radius-6x);"
+      },
+      {
+        "class": "corner-bottom-left:round",
+        "css": "corner-bottom-left:round;"
+      },
+      {
+        "class": "corner-bottom-left:scoop",
+        "css": "corner-bottom-left:scoop;"
+      },
+      {
+        "class": "corner-bottom-left:bevel",
+        "css": "corner-bottom-left:bevel;"
+      },
+      {
+        "class": "corner-bottom-left:notch",
+        "css": "corner-bottom-left:notch;"
+      },
+      {
+        "class": "corner-bottom-left:square",
+        "css": "corner-bottom-left:square;"
+      },
+      {
+        "class": "corner-bottom-left:squircle",
+        "css": "corner-bottom-left:squircle;"
+      },
+      {
+        "class": "corner-bottom-left:[10px_bevel]",
+        "css": "corner-bottom-left:10px bevel;"
+      },
+      {
+        "class": "corner-bottom-left:[10px_20px_scoop_notch]",
+        "css": "corner-bottom-left:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-bottom-left:[12px_superellipse(2)]",
+        "css": "corner-bottom-left:12px superellipse(2);"
+      },
+      {
+        "class": "corner-bottom-left:$corner",
+        "css": "corner-bottom-left:var(--corner);"
+      },
+      {
+        "class": "corner-bottom-left:inherit",
+        "css": "corner-bottom-left:inherit;"
+      },
+      {
+        "class": "corner-bottom-left:initial",
+        "css": "corner-bottom-left:initial;"
+      },
+      {
+        "class": "corner-bottom-left:revert",
+        "css": "corner-bottom-left:revert;"
+      },
+      {
+        "class": "corner-bottom-left:revert-layer",
+        "css": "corner-bottom-left:revert-layer;"
+      },
+      {
+        "class": "corner-bottom-left:unset",
+        "css": "corner-bottom-left:unset;"
+      },
+      {
+        "class": "corner-start-start:none",
+        "css": "corner-start-start:0px;"
+      },
+      {
+        "class": "corner-start-start:full",
+        "css": "corner-start-start:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-start-start:1x",
+        "css": "corner-start-start:var(--radius-1x);"
+      },
+      {
+        "class": "corner-start-start:2x",
+        "css": "corner-start-start:var(--radius-2x);"
+      },
+      {
+        "class": "corner-start-start:3x",
+        "css": "corner-start-start:var(--radius-3x);"
+      },
+      {
+        "class": "corner-start-start:4x",
+        "css": "corner-start-start:var(--radius-4x);"
+      },
+      {
+        "class": "corner-start-start:5x",
+        "css": "corner-start-start:var(--radius-5x);"
+      },
+      {
+        "class": "corner-start-start:6x",
+        "css": "corner-start-start:var(--radius-6x);"
+      },
+      {
+        "class": "corner-start-start:round",
+        "css": "corner-start-start:round;"
+      },
+      {
+        "class": "corner-start-start:scoop",
+        "css": "corner-start-start:scoop;"
+      },
+      {
+        "class": "corner-start-start:bevel",
+        "css": "corner-start-start:bevel;"
+      },
+      {
+        "class": "corner-start-start:notch",
+        "css": "corner-start-start:notch;"
+      },
+      {
+        "class": "corner-start-start:square",
+        "css": "corner-start-start:square;"
+      },
+      {
+        "class": "corner-start-start:squircle",
+        "css": "corner-start-start:squircle;"
+      },
+      {
+        "class": "corner-start-start:[10px_bevel]",
+        "css": "corner-start-start:10px bevel;"
+      },
+      {
+        "class": "corner-start-start:[10px_20px_scoop_notch]",
+        "css": "corner-start-start:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-start-start:[12px_superellipse(2)]",
+        "css": "corner-start-start:12px superellipse(2);"
+      },
+      {
+        "class": "corner-start-start:$corner",
+        "css": "corner-start-start:var(--corner);"
+      },
+      {
+        "class": "corner-start-start:inherit",
+        "css": "corner-start-start:inherit;"
+      },
+      {
+        "class": "corner-start-start:initial",
+        "css": "corner-start-start:initial;"
+      },
+      {
+        "class": "corner-start-start:revert",
+        "css": "corner-start-start:revert;"
+      },
+      {
+        "class": "corner-start-start:revert-layer",
+        "css": "corner-start-start:revert-layer;"
+      },
+      {
+        "class": "corner-start-start:unset",
+        "css": "corner-start-start:unset;"
+      },
+      {
+        "class": "corner-start-end:none",
+        "css": "corner-start-end:0px;"
+      },
+      {
+        "class": "corner-start-end:full",
+        "css": "corner-start-end:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-start-end:1x",
+        "css": "corner-start-end:var(--radius-1x);"
+      },
+      {
+        "class": "corner-start-end:2x",
+        "css": "corner-start-end:var(--radius-2x);"
+      },
+      {
+        "class": "corner-start-end:3x",
+        "css": "corner-start-end:var(--radius-3x);"
+      },
+      {
+        "class": "corner-start-end:4x",
+        "css": "corner-start-end:var(--radius-4x);"
+      },
+      {
+        "class": "corner-start-end:5x",
+        "css": "corner-start-end:var(--radius-5x);"
+      },
+      {
+        "class": "corner-start-end:6x",
+        "css": "corner-start-end:var(--radius-6x);"
+      },
+      {
+        "class": "corner-start-end:round",
+        "css": "corner-start-end:round;"
+      },
+      {
+        "class": "corner-start-end:scoop",
+        "css": "corner-start-end:scoop;"
+      },
+      {
+        "class": "corner-start-end:bevel",
+        "css": "corner-start-end:bevel;"
+      },
+      {
+        "class": "corner-start-end:notch",
+        "css": "corner-start-end:notch;"
+      },
+      {
+        "class": "corner-start-end:square",
+        "css": "corner-start-end:square;"
+      },
+      {
+        "class": "corner-start-end:squircle",
+        "css": "corner-start-end:squircle;"
+      },
+      {
+        "class": "corner-start-end:[10px_bevel]",
+        "css": "corner-start-end:10px bevel;"
+      },
+      {
+        "class": "corner-start-end:[10px_20px_scoop_notch]",
+        "css": "corner-start-end:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-start-end:[12px_superellipse(2)]",
+        "css": "corner-start-end:12px superellipse(2);"
+      },
+      {
+        "class": "corner-start-end:$corner",
+        "css": "corner-start-end:var(--corner);"
+      },
+      {
+        "class": "corner-start-end:inherit",
+        "css": "corner-start-end:inherit;"
+      },
+      {
+        "class": "corner-start-end:initial",
+        "css": "corner-start-end:initial;"
+      },
+      {
+        "class": "corner-start-end:revert",
+        "css": "corner-start-end:revert;"
+      },
+      {
+        "class": "corner-start-end:revert-layer",
+        "css": "corner-start-end:revert-layer;"
+      },
+      {
+        "class": "corner-start-end:unset",
+        "css": "corner-start-end:unset;"
+      },
+      {
+        "class": "corner-end-start:none",
+        "css": "corner-end-start:0px;"
+      },
+      {
+        "class": "corner-end-start:full",
+        "css": "corner-end-start:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-end-start:1x",
+        "css": "corner-end-start:var(--radius-1x);"
+      },
+      {
+        "class": "corner-end-start:2x",
+        "css": "corner-end-start:var(--radius-2x);"
+      },
+      {
+        "class": "corner-end-start:3x",
+        "css": "corner-end-start:var(--radius-3x);"
+      },
+      {
+        "class": "corner-end-start:4x",
+        "css": "corner-end-start:var(--radius-4x);"
+      },
+      {
+        "class": "corner-end-start:5x",
+        "css": "corner-end-start:var(--radius-5x);"
+      },
+      {
+        "class": "corner-end-start:6x",
+        "css": "corner-end-start:var(--radius-6x);"
+      },
+      {
+        "class": "corner-end-start:round",
+        "css": "corner-end-start:round;"
+      },
+      {
+        "class": "corner-end-start:scoop",
+        "css": "corner-end-start:scoop;"
+      },
+      {
+        "class": "corner-end-start:bevel",
+        "css": "corner-end-start:bevel;"
+      },
+      {
+        "class": "corner-end-start:notch",
+        "css": "corner-end-start:notch;"
+      },
+      {
+        "class": "corner-end-start:square",
+        "css": "corner-end-start:square;"
+      },
+      {
+        "class": "corner-end-start:squircle",
+        "css": "corner-end-start:squircle;"
+      },
+      {
+        "class": "corner-end-start:[10px_bevel]",
+        "css": "corner-end-start:10px bevel;"
+      },
+      {
+        "class": "corner-end-start:[10px_20px_scoop_notch]",
+        "css": "corner-end-start:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-end-start:[12px_superellipse(2)]",
+        "css": "corner-end-start:12px superellipse(2);"
+      },
+      {
+        "class": "corner-end-start:$corner",
+        "css": "corner-end-start:var(--corner);"
+      },
+      {
+        "class": "corner-end-start:inherit",
+        "css": "corner-end-start:inherit;"
+      },
+      {
+        "class": "corner-end-start:initial",
+        "css": "corner-end-start:initial;"
+      },
+      {
+        "class": "corner-end-start:revert",
+        "css": "corner-end-start:revert;"
+      },
+      {
+        "class": "corner-end-start:revert-layer",
+        "css": "corner-end-start:revert-layer;"
+      },
+      {
+        "class": "corner-end-start:unset",
+        "css": "corner-end-start:unset;"
+      },
+      {
+        "class": "corner-end-end:none",
+        "css": "corner-end-end:0px;"
+      },
+      {
+        "class": "corner-end-end:full",
+        "css": "corner-end-end:calc(infinity * 1px);"
+      },
+      {
+        "class": "corner-end-end:1x",
+        "css": "corner-end-end:var(--radius-1x);"
+      },
+      {
+        "class": "corner-end-end:2x",
+        "css": "corner-end-end:var(--radius-2x);"
+      },
+      {
+        "class": "corner-end-end:3x",
+        "css": "corner-end-end:var(--radius-3x);"
+      },
+      {
+        "class": "corner-end-end:4x",
+        "css": "corner-end-end:var(--radius-4x);"
+      },
+      {
+        "class": "corner-end-end:5x",
+        "css": "corner-end-end:var(--radius-5x);"
+      },
+      {
+        "class": "corner-end-end:6x",
+        "css": "corner-end-end:var(--radius-6x);"
+      },
+      {
+        "class": "corner-end-end:round",
+        "css": "corner-end-end:round;"
+      },
+      {
+        "class": "corner-end-end:scoop",
+        "css": "corner-end-end:scoop;"
+      },
+      {
+        "class": "corner-end-end:bevel",
+        "css": "corner-end-end:bevel;"
+      },
+      {
+        "class": "corner-end-end:notch",
+        "css": "corner-end-end:notch;"
+      },
+      {
+        "class": "corner-end-end:square",
+        "css": "corner-end-end:square;"
+      },
+      {
+        "class": "corner-end-end:squircle",
+        "css": "corner-end-end:squircle;"
+      },
+      {
+        "class": "corner-end-end:[10px_bevel]",
+        "css": "corner-end-end:10px bevel;"
+      },
+      {
+        "class": "corner-end-end:[10px_20px_scoop_notch]",
+        "css": "corner-end-end:10px 20px scoop notch;"
+      },
+      {
+        "class": "corner-end-end:[12px_superellipse(2)]",
+        "css": "corner-end-end:12px superellipse(2);"
+      },
+      {
+        "class": "corner-end-end:$corner",
+        "css": "corner-end-end:var(--corner);"
+      },
+      {
+        "class": "corner-end-end:inherit",
+        "css": "corner-end-end:inherit;"
+      },
+      {
+        "class": "corner-end-end:initial",
+        "css": "corner-end-end:initial;"
+      },
+      {
+        "class": "corner-end-end:revert",
+        "css": "corner-end-end:revert;"
+      },
+      {
+        "class": "corner-end-end:revert-layer",
+        "css": "corner-end-end:revert-layer;"
+      },
+      {
+        "class": "corner-end-end:unset",
+        "css": "corner-end-end:unset;"
+      }
+    ],
+    "border-shape": [
+      {
+        "class": "border-shape:none",
+        "css": "border-shape:none;"
+      },
+      {
+        "class": "border-shape:inherit",
+        "css": "border-shape:inherit;"
+      },
+      {
+        "class": "border-shape:initial",
+        "css": "border-shape:initial;"
+      },
+      {
+        "class": "border-shape:revert",
+        "css": "border-shape:revert;"
+      },
+      {
+        "class": "border-shape:revert-layer",
+        "css": "border-shape:revert-layer;"
+      },
+      {
+        "class": "border-shape:unset",
+        "css": "border-shape:unset;"
+      },
+      {
+        "class": "border-shape:[circle(50%)]",
+        "css": "border-shape:circle(50%);"
+      },
+      {
+        "class": "border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]",
+        "css": "border-shape:circle(50%) padding-box, inset(10%) content-box;"
+      },
+      {
+        "class": "border-shape:$borderShape",
+        "css": "border-shape:var(--borderShape);"
+      }
+    ],
     "outline-width": [
       {
         "class": "outline-width:px",

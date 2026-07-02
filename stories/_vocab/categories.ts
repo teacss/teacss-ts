@@ -42,6 +42,48 @@ const boxShadowSpreadValues = ["0", "1", "2", "-1", "[2px,_-1px]", "$shadowSprea
 const boxShadowPositionValues = [...c.boxShadowPositionValues, "[outset,_inset]", "$shadowPosition"] as const;
 const borderRadiusSidePrefixes = ["border-top-radius", "border-right-radius", "border-bottom-radius", "border-left-radius", "border-block-start-radius", "border-block-end-radius", "border-inline-start-radius", "border-inline-end-radius"];
 const borderRadiusSideValues = [...c.borderRadiusValues, "[10px_20px]", "[10px_20px/30px_40px]", "$edgeRadius", "inherit"] as const;
+const cornerShapePrefixes = [
+  "corner-shape",
+  "corner-top-shape",
+  "corner-right-shape",
+  "corner-bottom-shape",
+  "corner-left-shape",
+  "corner-block-start-shape",
+  "corner-block-end-shape",
+  "corner-inline-start-shape",
+  "corner-inline-end-shape",
+  "corner-top-left-shape",
+  "corner-top-right-shape",
+  "corner-bottom-right-shape",
+  "corner-bottom-left-shape",
+  "corner-start-start-shape",
+  "corner-start-end-shape",
+  "corner-end-start-shape",
+  "corner-end-end-shape",
+];
+const cornerPrefixes = [
+  "corner",
+  "corner-top",
+  "corner-right",
+  "corner-bottom",
+  "corner-left",
+  "corner-block-start",
+  "corner-block-end",
+  "corner-inline-start",
+  "corner-inline-end",
+  "corner-top-left",
+  "corner-top-right",
+  "corner-bottom-right",
+  "corner-bottom-left",
+  "corner-start-start",
+  "corner-start-end",
+  "corner-end-start",
+  "corner-end-end",
+];
+const cornerShapeCoreValues = ["round", "scoop", "bevel", "notch", "square", "squircle"] as const;
+const cornerShapeValues = [...cornerShapeCoreValues, "[round_scoop]", "[superellipse(2)]", "$cornerShape", ...c.globalKeywords] as const;
+const cornerValues = [...c.borderRadiusValues, ...cornerShapeCoreValues, "[10px_bevel]", "[10px_20px_scoop_notch]", "[12px_superellipse(2)]", "$corner", ...c.globalKeywords] as const;
+const borderShapeValues = [...c.borderShapeValues, "[circle(50%)]", "[circle(50%)_padding-box,_inset(10%)_content-box]", "$borderShape"] as const;
 
 // Opacity / filter percents are continuous; enumerate a finite representative ramp.
 const percentRamp = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70", "75", "80", "90", "95", "100"];
@@ -411,6 +453,9 @@ export const categories: Record<string, VocabGroup[]> = {
       prefixes: borderRadiusSidePrefixes,
       values: borderRadiusSideValues,
     },
+    { property: "corner-shape", prefixes: cornerShapePrefixes, values: cornerShapeValues },
+    { property: "corner", prefixes: cornerPrefixes, values: cornerValues },
+    { property: "border-shape", prefixes: ["border-shape"], values: borderShapeValues },
     { property: "outline-width", prefixes: ["outline-width"], values: c.borderWidthValues },
     { property: "outline-width", bare: true, prefixes: [], values: ["outline"] },
     { property: "outline-style", prefixes: ["outline-style"], values: c.outlineStyleValues },

@@ -75,6 +75,9 @@ describe("explainCssDeclarations", () => {
     expect(explainCssDeclarations("border-radius:var(--radius-3x);")).toBe("Rounds border radius with the 3x radius token. Emits border-radius: var(--radius-3x).");
     expect(explainCssDeclarations("border-block-start-radius:var(--radius-2x);")).toBe("Rounds border block start radius with the 2x radius token. Emits border-block-start-radius: var(--radius-2x).");
     expect(explainCssDeclarations("border-top-radius:10px 20px/30px 40px;")).toBe("Rounds border top radius with separate horizontal and vertical radius values. Emits border-top-radius: 10px 20px/30px 40px.");
+    expect(explainCssDeclarations("corner-shape:bevel;")).toBe("Shapes corner shape as bevel. Emits corner-shape: bevel.");
+    expect(explainCssDeclarations("corner-top:10px bevel;")).toBe("Sets radius and corner shape together for corner top. Emits corner-top: 10px bevel.");
+    expect(explainCssDeclarations("border-shape:circle(50%);")).toBe("Draws the border along the circle(50%) basic shape. Emits border-shape: circle(50%).");
     expect(explainCssDeclarations("text-shadow:var(--text-shadow-2x);")).toBe("Applies the 2x text-shadow token. Emits text-shadow: var(--text-shadow-2x).");
     expect(explainCssDeclarations("transition-timing-function:var(--timing-ease-in);")).toBe("Applies the ease-in timing-function token. Emits transition-timing-function: var(--timing-ease-in).");
   });

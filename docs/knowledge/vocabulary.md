@@ -1975,6 +1975,16 @@ TeaCSS 使用 `list-marker-side:` 前缀,避免与既有 `marker-*` 标记伪元
 | `border-top-radius:[10px_20px]` | `border-top-radius: 10px 20px` | W3C 两角值语义:按该侧边的两个 corner 分配,区别于 `rounded-t:[10px_20px]` 把同一个 radius 值写给两个角 |
 | `border-block-start-radius:[10px_20px/30px_40px]` / `$edgeRadius` / `inherit` | `border-block-start-radius: <值>` | 支持 slash 水平/垂直 radius 语法、任意值、`$var` 和全局关键字 |
 
+### `corner-shape:` / `corner:` / `border-shape:` → CSS Borders 4 corner shaping
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `corner-shape:bevel` / `corner-top-shape:[scoop_notch]` | `corner-shape: bevel` / `corner-top-shape: scoop notch` | 直接输出 CSS Borders 4 corner-shape property;值集为 `round`/`scoop`/`bevel`/`notch`/`square`/`squircle`、`superellipse()`、任意多值、`$var` 和全局关键字 |
+| `corner-top-left-shape:superellipse(2)` / `corner-start-start-shape:$x` | `corner-top-left-shape: superellipse(2)` / `corner-start-start-shape: var(--x)` | 单角 physical/logical longhand;`corner-shape:none` 不输出,因为 W3C shape 值没有 `none` |
+| `corner:2x` / `corner:none` / `corner:bevel` | `corner: var(--radius-2x)` / `corner: 0px` / `corner: bevel` | `corner*` 是 radius+shape 简写;单值可走 theme radius、`none`/`full`、shape 关键字、`superellipse()`、`$var` 或全局关键字 |
+| `corner:[10px_bevel]` / `corner-top:[10px_20px_scoop_notch]` | `corner: 10px bevel` / `corner-top: 10px 20px scoop notch` | 需要空格的真实 CSS shorthand 使用 `[…]`;侧边和单角前缀都保留 W3C 原 property 名 |
+| `border-shape:none` / `[circle(50%)]` / `[circle(50%)_padding-box,_inset(10%)_content-box]` | `border-shape: <值>` | `border-shape` 改变整条 border path;非 `none` 时规范绘制会忽略 `border-radius`/`corner-shape` |
+
 ### `outline` / `outline:` → `outline`(简写)
 
 | 名称 | 结果 | 说明 |

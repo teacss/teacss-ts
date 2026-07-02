@@ -316,6 +316,14 @@ function isRadiusProperty(property: string) {
   return property === "border-radius" || /^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end|start-start|start-end|end-start|end-end|top-left|top-right|bottom-left|bottom-right)-radius$/.test(property);
 }
 
+function isCornerShapeProperty(property: string) {
+  return property === "corner-shape" || /^corner-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end|top-left|top-right|bottom-right|bottom-left|start-start|start-end|end-start|end-end)-shape$/.test(property);
+}
+
+function isCornerShorthandProperty(property: string) {
+  return property === "corner" || /^corner-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end|top-left|top-right|bottom-right|bottom-left|start-start|start-end|end-start|end-end)$/.test(property);
+}
+
 function boxKeywordExplanation(property: string, value: string) {
   if (property === "background-clip" && value === "text") return "Clips the background painting area to the text shape.";
 
@@ -811,6 +819,24 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "max-lines") return `Keeps at most ${decl.value} block lines before overflow handling.`;
   if (decl.property.startsWith("interest-delay")) return `Controls interest-trigger delay timing with ${decl.value}.`;
   if (/^nav-(?:up|right|down|left)$/.test(decl.property)) return `Targets ${decl.value} for ${humanizeProperty(decl.property)} spatial navigation.`;
+
+  if (decl.property === "border-shape") {
+    if (decl.value === "none") return "Uses the normal rectangular border path.";
+    if (decl.value.includes(",")) return "Draws the border between two explicit basic-shape paths.";
+    return `Draws the border along the ${decl.value} basic shape.`;
+  }
+
+  if (isCornerShapeProperty(decl.property)) {
+    if (decl.value.includes(" ")) return `Shapes ${humanizeProperty(decl.property)} with separate values for each affected corner.`;
+    if (decl.value.startsWith("superellipse(")) return `Shapes ${humanizeProperty(decl.property)} with a custom superellipse curve.`;
+    return `Shapes ${humanizeProperty(decl.property)} as ${decl.value}.`;
+  }
+
+  if (isCornerShorthandProperty(decl.property)) {
+    if (decl.value.includes(" ")) return `Sets radius and corner shape together for ${humanizeProperty(decl.property)}.`;
+    if (decl.value.startsWith("var(") || decl.value.endsWith("px") || decl.value.endsWith("rem") || decl.value.endsWith("%")) return `Sets the radius part of ${humanizeProperty(decl.property)} to ${decl.value}.`;
+    return `Sets the shape part of ${humanizeProperty(decl.property)} to ${decl.value}.`;
+  }
 
   if (isRadiusProperty(decl.property)) {
     if (decl.value === "0px") return `Removes rounding from ${humanizeProperty(decl.property)}.`;
