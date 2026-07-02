@@ -18,7 +18,7 @@ const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const muted = "color-mix(in oklab, currentColor 56%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 12%, transparent)";
 const chipBg = "color-mix(in oklab, currentColor 7%, transparent)";
-const accent = "#7c3aed";
+const accent = "#0f766e";
 
 type Row = { token: string; out: string; note?: string };
 
@@ -153,7 +153,7 @@ export function ConditionsReference(): ReactNode {
   return (
     <section style={wrap}>
       <header style={{ display: "grid", gap: 6 }}>
-        <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>Conditions</h2>
+        <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>Condition</h2>
         <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "66ch" }}>
           The <code style={{ fontFamily: mono }}>@</code> condition axis — every selector / state / environment relative to the classed element. Append to any utility: <code style={{ fontFamily: mono }}>bg-color:red-500@hover@md</code>. Stack with more <code style={{ fontFamily: mono }}>@</code> (AND), negate with{" "}
           <code style={{ fontFamily: mono }}>@!</code>. <code style={{ fontFamily: mono }}>&</code> = the styled element. {total} conditions across {SECTIONS.length} groups.

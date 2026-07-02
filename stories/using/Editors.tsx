@@ -1,4 +1,4 @@
-// started/editors - editor setup and language tooling overview.
+// using/editors - editor setup and language tooling overview.
 
 import { GuideCard, GuideCode, GuidePage, GuideStep, minimalCssEntryExample, packageEntryExample } from "../_shared/GuideDocs";
 

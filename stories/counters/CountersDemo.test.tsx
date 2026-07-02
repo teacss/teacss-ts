@@ -5,7 +5,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { BookmarkLabelDemo, BookmarkLevelDemo, BookmarkStateDemo, ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, FootnoteDisplayDemo, FootnotePolicyDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, RunningDemo, StringSetDemo } from "./CountersDemo";
 
-const countersTable = tables.counters as Record<string, VocabRow[]>;
+const countersTable = { ...tables.contents, ...tables.publishing } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => countersTable[property]?.map((row) => row.class) ?? [];
 const assetBackedTokens = new Set(["list-style-image:[url(checkmark.png)]"]);
 const dataTokenMarkup = (token: string) => `data-token="${token.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`;

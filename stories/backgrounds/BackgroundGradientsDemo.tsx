@@ -70,20 +70,20 @@ function GradientCanvas({ property, intro, children }: { property: string; intro
 export function BgLinearDemo() {
   return (
     <GradientCanvas property="bg-linear" intro="Linear gradient — colors blend along a straight line. The direction is a side/corner keyword (`bg-linear-to:`) or a numeric angle (`bg-linear:<deg>`); pair with `bg-from:`/`bg-to:` color stops.">
-      <DemoSection label="bg-linear  bg-from:violet-500 bg-to:pink-500" note="Bare `bg-linear` defaults to top → bottom.">
-        <div className="bg-linear bg-from:violet-500 bg-to:pink-500" style={swatch}>
+      <DemoSection label="bg-linear  bg-from:teal-500 bg-to:pink-500" note="Bare `bg-linear` defaults to top → bottom.">
+        <div className="bg-linear bg-from:teal-500 bg-to:pink-500" style={swatch}>
           default ↓
         </div>
       </DemoSection>
 
       <DemoSection label="bg-linear-to:right  …" note="`bg-linear-to:` aims the line at a side — here, left → right.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500" style={swatch}>
           to right →
         </div>
       </DemoSection>
 
       <DemoSection label="bg-linear-to:bottom-right  …" note="The direction can be a corner, not just a side.">
-        <div className="bg-linear-to:bottom-right bg-from:cyan-500 bg-to:indigo-800" style={swatch}>
+        <div className="bg-linear-to:bottom-right bg-from:cyan-500 bg-to:teal-900" style={swatch}>
           to bottom-right ↘
         </div>
       </DemoSection>
@@ -95,13 +95,13 @@ export function BgLinearDemo() {
       </DemoSection>
 
       <DemoSection label="bg-linear:135  …" note="135° points down-and-to-the-right.">
-        <div className="bg-linear:135 bg-from:cyan-500 bg-to:violet-600" style={swatch}>
+        <div className="bg-linear:135 bg-from:cyan-500 bg-to:teal-600" style={swatch}>
           angle 135°
         </div>
       </DemoSection>
 
       <DemoSection label="bg-linear-to:right  bg-via:cyan-500  …" note="A `bg-via:` middle stop blends through a third color.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           from → via → to
         </div>
       </DemoSection>
@@ -118,8 +118,8 @@ export function BgLinearDemo() {
 export function BgRadialDemo() {
   return (
     <GradientCanvas property="bg-radial" intro="Radial gradient — colors blend outward from a center point. `bg-radial:` sets the shape (circle/ellipse) or size (closest-side, farthest-corner, …); `bg-radial-at:` anchors the center.">
-      <DemoSection label="bg-radial  bg-from:violet-500 bg-to:indigo-800" note="Bare `bg-radial` is an ellipse reaching the farthest corner, centered.">
-        <div className="bg-radial bg-from:violet-500 bg-to:indigo-800" style={swatch}>
+      <DemoSection label="bg-radial  bg-from:teal-500 bg-to:teal-900" note="Bare `bg-radial` is an ellipse reaching the farthest corner, centered.">
+        <div className="bg-radial bg-from:teal-500 bg-to:teal-900" style={swatch}>
           default ellipse
         </div>
       </DemoSection>
@@ -131,7 +131,7 @@ export function BgRadialDemo() {
       </DemoSection>
 
       <DemoSection label="bg-radial:closest-side  …" note="A size keyword controls how far the gradient reaches — `closest-side` ends at the nearest edge.">
-        <div className="bg-radial:closest-side bg-from:cyan-500 bg-to:indigo-800" style={swatch}>
+        <div className="bg-radial:closest-side bg-from:cyan-500 bg-to:teal-900" style={swatch}>
           closest-side
         </div>
       </DemoSection>
@@ -143,7 +143,7 @@ export function BgRadialDemo() {
       </DemoSection>
 
       <DemoSection label="bg-radial:circle  bg-radial-at:bottom-right  …" note="The same circle anchored at the opposite corner.">
-        <div className="bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-500 bg-to:indigo-800" style={swatch}>
+        <div className="bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-500 bg-to:teal-900" style={swatch}>
           at bottom-right
         </div>
       </DemoSection>
@@ -160,26 +160,26 @@ export function BgRadialDemo() {
 export function BgConicDemo() {
   return (
     <GradientCanvas property="bg-conic" intro="Conic gradient — colors sweep around a center point like a clock. `bg-conic:<deg>` rotates where the sweep starts; `bg-conic-at:` anchors the center.">
-      <DemoSection label="bg-conic  bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" note="Bare `bg-conic` sweeps clockwise starting from the top (0°), centered.">
-        <div className="bg-conic bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
+      <DemoSection label="bg-conic  bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" note="Bare `bg-conic` sweeps clockwise starting from the top (0°), centered.">
+        <div className="bg-conic bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           default sweep
         </div>
       </DemoSection>
 
       <DemoSection label="bg-conic:90  …" note="A numeric start angle rotates where the sweep begins — 90° starts from the right.">
-        <div className="bg-conic:90 bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
+        <div className="bg-conic:90 bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           start 90°
         </div>
       </DemoSection>
 
       <DemoSection label="bg-conic-at:top-left  …" note="`bg-conic-at:` moves the pivot off-center, here to the top-left.">
-        <div className="bg-conic bg-conic-at:top-left bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
+        <div className="bg-conic bg-conic-at:top-left bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           at top-left
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-from:amber-400 bg-via:pink-500 bg-to:indigo-800" note="Different palette — the from color reappears at the end of the sweep, so a seam shows unless the first and last colors match.">
-        <div className="bg-conic bg-from:amber-400 bg-via:pink-500 bg-to:indigo-800" style={swatch}>
+      <DemoSection label="bg-from:amber-400 bg-via:pink-500 bg-to:teal-900" note="Different palette — the from color reappears at the end of the sweep, so a seam shows unless the first and last colors match.">
+        <div className="bg-conic bg-from:amber-400 bg-via:pink-500 bg-to:teal-900" style={swatch}>
           warm sweep
         </div>
       </DemoSection>
@@ -190,38 +190,38 @@ export function BgConicDemo() {
 export function BgFromDemo() {
   return (
     <GradientCanvas property="bg-from" intro="The start color stop — where the gradient begins. `bg-from:<color>` sets the color (with optional `/NN` opacity); `bg-from-position:` moves where it sits.">
-      <DemoSection label="bg-from:violet-500  bg-to:pink-500" note="The from color anchors the start of the blend.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500" style={swatch}>
-          from violet
+      <DemoSection label="bg-from:teal-500  bg-to:pink-500" note="The from color anchors the start of the blend.">
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500" style={swatch}>
+          from teal
         </div>
       </DemoSection>
 
       <DemoSection label="bg-from:transparent  …" note="Starting from `transparent` fades the gradient in from nothing — useful over a background.">
-        <div className="bg-linear-to:right bg-from:transparent bg-to:violet-500" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+        <div className="bg-linear-to:right bg-from:transparent bg-to:teal-500" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
           transparent → solid
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-from:violet-500/50  …" note="A `/NN` suffix sets the stop's opacity (here 50%).">
-        <div className="bg-linear-to:right bg-from:violet-500/50 bg-to:pink-500" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+      <DemoSection label="bg-from:teal-500/50  …" note="A `/NN` suffix sets the stop's opacity (here 50%).">
+        <div className="bg-linear-to:right bg-from:teal-500/50 bg-to:pink-500" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
           50% opacity start
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-from:$brand|#7c3aed  …" note="A CSS variable can provide the color; the `|` fallback keeps the gradient visible when `--brand` is not set.">
-        <div className="bg-linear-to:right bg-from:$brand|#7c3aed bg-to:pink-500" style={swatch}>
+      <DemoSection label="bg-from:$brand|#0f766e  …" note="A CSS variable can provide the color; the `|` fallback keeps the gradient visible when `--brand` is not set.">
+        <div className="bg-linear-to:right bg-from:$brand|#0f766e bg-to:pink-500" style={swatch}>
           var fallback
         </div>
       </DemoSection>
 
-      <DemoSection label="bg-from-position:25%  …" note="Pushing the start stop in to 25% holds solid violet across the first quarter, then blends.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-from-position:25% bg-to:pink-500" style={swatch}>
+      <DemoSection label="bg-from-position:25%  …" note="Pushing the start stop in to 25% holds solid teal across the first quarter, then blends.">
+        <div className="bg-linear-to:right bg-from:teal-500 bg-from-position:25% bg-to:pink-500" style={swatch}>
           from @ 25%
         </div>
       </DemoSection>
 
       <DemoSection label="bg-from-position:[10px]  …" note="Bracket values pass through exact CSS, useful when the stop needs a length instead of a percentage.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-from-position:[10px] bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-from-position:[10px] bg-to:pink-500" style={swatch}>
           from @ 10px
         </div>
       </DemoSection>
@@ -232,38 +232,38 @@ export function BgFromDemo() {
 export function BgViaDemo() {
   return (
     <GradientCanvas property="bg-via" intro="The optional middle color stop — adding `bg-via:` makes a three-color gradient. `bg-via-position:` slides it along the axis.">
-      <DemoSection label="bg-from:violet-500  bg-via:cyan-500  bg-to:pink-500" note="The via color sits in the middle, so the blend passes through a third color.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
+      <DemoSection label="bg-from:teal-500  bg-via:cyan-500  bg-to:pink-500" note="The via color sits in the middle, so the blend passes through a third color.">
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
           from → via → to
         </div>
       </DemoSection>
 
       <DemoSection label="bg-via:$accent|#22d3ee  …" note="CSS variable fallback works for the middle stop too, keeping theme-driven gradients predictable.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:$accent|#22d3ee bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:$accent|#22d3ee bg-to:pink-500" style={swatch}>
           via var fallback
         </div>
       </DemoSection>
 
       <DemoSection label="bg-via:[color-mix(in_oklab,#22d3ee_70%,white)]  …" note="Bracket syntax allows a complete CSS color function; underscores become spaces inside the emitted value.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:[color-mix(in_oklab,#22d3ee_70%,white)] bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:[color-mix(in_oklab,#22d3ee_70%,white)] bg-to:pink-500" style={swatch}>
           mixed via stop
         </div>
       </DemoSection>
 
       <DemoSection label="bg-via-position:25%  …" note="Pulls the via stop in to 25%, so the cyan band sits near the start.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-via-position:25% bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:25% bg-to:pink-500" style={swatch}>
           via @ 25%
         </div>
       </DemoSection>
 
       <DemoSection label="bg-via-position:75%  …" note="Pushes the via stop out to 75%, so the cyan band sits near the end.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-via-position:75% bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:75% bg-to:pink-500" style={swatch}>
           via @ 75%
         </div>
       </DemoSection>
 
       <DemoSection label="bg-via-position:$stop|50%  …" note="A variable fallback lets a theme or component move the middle stop while keeping a clear default.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-via:cyan-500 bg-via-position:$stop|50% bg-to:pink-500" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:$stop|50% bg-to:pink-500" style={swatch}>
           via var position
         </div>
       </DemoSection>
@@ -274,44 +274,44 @@ export function BgViaDemo() {
 export function BgToDemo() {
   return (
     <GradientCanvas property="bg-to" intro="The end color stop — where the gradient finishes. `bg-to:<color>` sets the color; `bg-to-position:` moves where it sits.">
-      <DemoSection label="bg-from:violet-500  bg-to:pink-500" note="The to color anchors the end of the blend.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500" style={swatch}>
+      <DemoSection label="bg-from:teal-500  bg-to:pink-500" note="The to color anchors the end of the blend.">
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500" style={swatch}>
           to pink
         </div>
       </DemoSection>
 
       <DemoSection label="bg-to:transparent  …" note="Ending at `transparent` fades the gradient out to nothing.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
           solid → transparent
         </div>
       </DemoSection>
 
       <DemoSection label="bg-to:[rebeccapurple]  …" note="Bracket syntax accepts a named CSS color that is not part of the TeaCSS palette.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:[rebeccapurple]" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:[rebeccapurple]" style={swatch}>
           arbitrary color
         </div>
       </DemoSection>
 
       <DemoSection label="bg-to:$surface|transparent  …" note="When the variable is missing, the fallback color still makes the final stop explicit.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:$surface|transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:$surface|transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
           variable end stop
         </div>
       </DemoSection>
 
       <DemoSection label="bg-to-position:50%  …" note="Pulling the end stop in to 50% reaches solid pink by the middle, then holds it.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500 bg-to-position:50%" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:50%" style={swatch}>
           to @ 50%
         </div>
       </DemoSection>
 
       <DemoSection label="bg-to-position:100%  …" note="The end stop reaches the far edge — a full-width blend.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500 bg-to-position:100%" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:100%" style={swatch}>
           to @ 100%
         </div>
       </DemoSection>
 
       <DemoSection label="bg-to-position:[calc(100%-1rem)]  …" note="Arbitrary calc values work for precise offsets; TeaCSS restores the spacing in the emitted CSS.">
-        <div className="bg-linear-to:right bg-from:violet-500 bg-to:pink-500 bg-to-position:[calc(100%-1rem)]" style={swatch}>
+        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:[calc(100%-1rem)]" style={swatch}>
           to @ calc()
         </div>
       </DemoSection>

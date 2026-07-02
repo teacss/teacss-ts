@@ -92,13 +92,13 @@ it("emits semantic tokens for confirmed tokens", async () => {
 
 it("colors @custom declarations with TeaCSS semantic token roles", async () => {
   const { root, service } = await createWorkspace();
-  const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #7c3aed;\n  --spacing: 0.25rem;\n}\n@teacss;\n");
+  const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #0f766e;\n  --spacing: 0.25rem;\n}\n@teacss;\n");
 
   const segments = await semanticSegments(service, doc);
   expect(segments).toContainEqual({ text: "--", type: "operator", modifiers: ["variable", "teacss"] });
   expect(segments).toContainEqual({ text: "color-brand-500", type: "property", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: ":", type: "operator", modifiers: ["teacss"] });
-  expect(segments).toContainEqual({ text: "#7c3aed", type: "enumMember", modifiers: ["teacss"] });
+  expect(segments).toContainEqual({ text: "#0f766e", type: "enumMember", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "spacing", type: "property", modifiers: ["teacss"] });
   expect(segments).toContainEqual({ text: "0.25rem", type: "number", modifiers: ["teacss"] });
   expect(segments.some((segment) => segment.text.includes("\n  --color-brand-500"))).toBe(false);
@@ -275,7 +275,7 @@ it("suggests completions for a partial token", async () => {
 
 it("flags an unregistered @custom var in a CSS entry", async () => {
   const { root, service } = await createWorkspace();
-  const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #7c3aed;\n  --totally-random: 1;\n}\n@teacss;\n");
+  const doc = makeCssDoc(root, "@custom {\n  --color-brand-500: #0f766e;\n  --totally-random: 1;\n}\n@teacss;\n");
 
   const diags = await service.getDiagnostics(doc);
   expect(diags).toHaveLength(1);

@@ -51,10 +51,10 @@ test("gradient type demos explain direction, shape, anchors, and interpolation",
 
 test("color-stop demos cover palette, opacity, css variable fallback, and arbitrary colors", () => {
   const from = renderToStaticMarkup(<BgFromDemo />);
-  expect(from).toContain("bg-from:violet-500");
+  expect(from).toContain("bg-from:teal-500");
   expect(from).toContain("bg-from:transparent");
-  expect(from).toContain("bg-from:violet-500/50");
-  expect(from).toContain("bg-from:$brand|#7c3aed");
+  expect(from).toContain("bg-from:teal-500/50");
+  expect(from).toContain("bg-from:$brand|#0f766e");
   expect(from).toContain("bg-from-position:[10px]");
 
   const via = renderToStaticMarkup(<BgViaDemo />);

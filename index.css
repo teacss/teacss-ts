@@ -9,20 +9,85 @@
 @source "!./stories/syntax/syntax.examples.ts";
 @teacss;
 
+:root,
+:root.light,
+.light {
+  color-scheme: light;
+  --color-background: #ffffff;
+  --color-foreground: #18181b;
+  --teacss-accent: var(--color-teal-900, oklch(53% 0.124 179.04));
+  --teacss-accent-hover: var(--color-teal-950, oklch(32.7% 0.05 185.019));
+  --teacss-accent-on-dark: oklch(0.789 0.147 175.659);
+  --teacss-accent-soft: var(--color-teal-100, oklch(99.4% 0.005 177.549));
+  --code-attribute-color: #0f766e;
+  --code-comment-color: color-mix(in oklab, currentColor 52%, transparent);
+  --code-condition-color: #b45309;
+  --code-keyword-color: #0369a1;
+  --code-literal-color: #be123c;
+  --code-property-color: var(--teacss-accent);
+  --code-punctuation-color: color-mix(in oklab, currentColor 58%, transparent);
+  --code-string-color: #15803d;
+  --demo-checker-color: #e4e4e7;
+  --demo-on-palette-fill: #18181b;
+  --demo-on-soft-fill: #1e1b4b;
+  --demo-transparent-text: #18181b;
+  --demo-transparent-text-shadow: 0 1px 2px #ffffff;
+}
+
+:root.dark,
+.dark {
+  color-scheme: dark;
+  --color-background: #0a0a0b;
+  --color-foreground: #ededee;
+  --teacss-accent: var(--color-teal-900, oklch(0.789 0.147 175.659));
+  --teacss-accent-hover: var(--color-teal-950, oklch(0.905 0.072 175.256));
+  --teacss-accent-on-dark: var(--color-teal-900, oklch(0.789 0.147 175.659));
+  --teacss-accent-soft: var(--color-teal-200, oklch(0.274 0.038 186.349));
+  --code-attribute-color: #ffd479;
+  --code-comment-color: #a9a4ad;
+  --code-condition-color: #ffb86c;
+  --code-keyword-color: #8fd7ff;
+  --code-literal-color: #ff8fa3;
+  --code-property-color: var(--teacss-accent);
+  --code-punctuation-color: #d8d5db;
+  --code-string-color: #9adf9f;
+  --demo-checker-color: #3f3f46;
+  --demo-on-palette-fill: #ffffff;
+  --demo-on-soft-fill: #f8fafc;
+  --demo-transparent-text: #f8fafc;
+  --demo-transparent-text-shadow: 0 1px 3px #000000, 0 0 2px #000000;
+}
+
+html,
+body,
+#storybook-root {
+  min-height: 100%;
+}
+
+html,
+body {
+  background: var(--color-background, #ffffff);
+  color: var(--color-foreground, #18181b);
+}
+
+#storybook-root {
+  background: var(--color-background, #ffffff);
+}
+
 .syntax-comment {
-  color: color-mix(in oklab, currentColor 52%, transparent);
+  color: var(--code-comment-color);
 }
 
 .syntax-key,
 .syntax-property {
-  color: #7c3aed;
+  color: var(--code-property-color);
 }
 
 .syntax-at-rule,
 .syntax-keyword,
 .syntax-selector,
 .syntax-tag {
-  color: #0369a1;
+  color: var(--code-keyword-color);
   font-weight: 650;
 }
 
@@ -30,38 +95,50 @@
 .syntax-command,
 .syntax-function,
 .syntax-package {
-  color: #0f766e;
+  color: var(--code-attribute-color);
   font-weight: 650;
 }
 
 .syntax-condition,
 .syntax-flag,
 .syntax-subcommand {
-  color: #b45309;
+  color: var(--code-condition-color);
 }
 
 .syntax-literal,
 .syntax-number,
 .syntax-value,
 .syntax-variable {
-  color: #be123c;
+  color: var(--code-literal-color);
 }
 
 .syntax-string {
-  color: #15803d;
+  color: var(--code-string-color);
 }
 
 .syntax-punctuation {
-  color: color-mix(in oklab, currentColor 58%, transparent);
+  color: var(--code-punctuation-color);
 }
 
+.guide-code {
+  --code-attribute-color: #ffd479;
+  --code-comment-color: #a9a4ad;
+  --code-condition-color: #ffb86c;
+  --code-keyword-color: #8fd7ff;
+  --code-literal-color: #ff8fa3;
+  --code-property-color: var(--teacss-accent-on-dark);
+  --code-punctuation-color: #d8d5db;
+  --code-string-color: #9adf9f;
+}
+
+/* Keep the old guide-code selectors as an explicit fallback for static excerpts. */
 .guide-code .syntax-comment {
   color: #a9a4ad;
 }
 
 .guide-code .syntax-key,
 .guide-code .syntax-property {
-  color: #c4b5fd;
+  color: var(--teacss-accent-on-dark);
 }
 
 .guide-code .syntax-at-rule,
@@ -108,7 +185,7 @@
   border: 0;
   appearance: none;
   font: inherit;
-  color: #7c3aed;
+  color: var(--teacss-accent);
   background: transparent;
   cursor: default;
   outline: none;
@@ -122,12 +199,12 @@
 .rg-token:hover,
 .rg-token:focus,
 .rg-token:focus-visible {
-  color: #6d28d9;
-  background: color-mix(in oklab, #7c3aed 9%, transparent);
+  color: var(--teacss-accent-hover);
+  background: color-mix(in oklab, var(--teacss-accent) 9%, transparent);
 }
 
 .rg-token:focus-visible {
-  box-shadow: 0 0 0 2px color-mix(in oklab, #7c3aed 35%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--teacss-accent) 35%, transparent);
 }
 
 .rg-card {

@@ -3,9 +3,9 @@ import { DemoSection as BaseDemoSection, DemoCanvas } from "../_shared/DemoCanva
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { FlexboxGuidance } from "./flexboxGuidance";
 
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
-const softBox = { ...box, background: "color-mix(in oklab, #7c3aed 78%, white)" } as const;
-const rowLabel = { minWidth: 92, color: "#7c3aed", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12 } as const;
+const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
+const softBox = { ...box, background: "color-mix(in oklab, #0f766e 78%, white)" } as const;
+const rowLabel = { minWidth: 92, color: "#0f766e", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12 } as const;
 
 // Flexbox demos (flex-* / order / gap): each renders above its property's
 // reference list, illustrating its representative values.

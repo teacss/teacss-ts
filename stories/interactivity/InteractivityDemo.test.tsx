@@ -23,7 +23,7 @@ import {
   UserSelectDemo,
 } from "./InteractivityDemo";
 
-const interactivityTable = tables.interactivity as Record<string, VocabRow[]>;
+const interactivityTable = { ...tables.interactivity, ...tables.adjustments, ...tables.navigations } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => interactivityTable[property]?.map((row) => row.class) ?? [];
 const guidedDemos: [string, ComponentType][] = [
   ["appearance", AppearanceDemo],

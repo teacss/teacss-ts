@@ -7,8 +7,8 @@ import tables from "../_vocab/tables.generated.json";
 
 type LayoutRow = GeneratedGuidanceRow;
 
-const layoutTable = tables.layout as GeneratedVocabTable;
-const box = { background: "#7c3aed", color: "#fff", padding: "6px 10px" } as const;
+const layoutTable = { ...tables.bases, ...tables.fragmentation, ...tables.publishing, ...tables.overflows, ...tables.framing, ...tables.shapes, ...tables.exclusions } as GeneratedVocabTable;
+const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
 const thumb: CSSProperties = { width: 108, height: 72, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" };
@@ -241,7 +241,7 @@ function ShapeWrapSample({ className, shapeStyle, children }: { className: strin
   return (
     <LabeledSample label={className}>
       <div style={{ ...frame, maxWidth: 340 }}>
-        <div className={className} style={{ float: "left", width: 88, height: 88, background: "#7c3aed", marginRight: 12, ...shapeStyle }} />
+        <div className={className} style={{ float: "left", width: 88, height: 88, background: "#0f766e", marginRight: 12, ...shapeStyle }} />
         <p style={{ margin: 0 }}>{children}</p>
       </div>
     </LabeledSample>
@@ -615,7 +615,7 @@ export function BorderBoundaryDemo() {
     <GuidedLayoutDemo title="border-boundary" intro="Constrains where extra borders are drawn when an element meets a parent or round display edge." note="Use parent for a containing boundary and display for a physical round screen boundary; none leaves borders unconstrained." rows={rows}>
       <div style={demoSampleGrid}>
         <RoundDisplayShell className="border-boundary:none">
-          <span style={{ border: "3px solid #7c3aed", padding: 8 }}>none</span>
+          <span style={{ border: "3px solid #0f766e", padding: 8 }}>none</span>
         </RoundDisplayShell>
         <RoundDisplayShell className="border-boundary:parent">
           <span style={{ border: "3px solid #14b8a6", padding: 8 }}>parent</span>

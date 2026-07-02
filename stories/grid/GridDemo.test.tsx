@@ -27,7 +27,7 @@ import {
   ItemWrapDemo,
 } from "./GridDemo";
 
-const gridTable = tables.grid as Record<string, VocabRow[]>;
+const gridTable = tables.grids as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => gridTable[property]?.map((row) => row.class) ?? [];
 
 const gridDemos: [string, ComponentType][] = [
@@ -81,6 +81,8 @@ test("grid-columns teaches equal columns and custom track lists", () => {
   expect(html).toContain("grid-columns:$tracks");
   expect(html).toContain("--tracks");
   expect(html).toContain("72px 1fr 48px");
+  expect(html.indexOf("grid-columns:$tracks")).toBeLessThan(html.indexOf("All tokens"));
+  expect(html).toContain('data-reference-group="grid-columns"');
 });
 
 test("grid-rows teaches explicit row counts and custom track lists", () => {

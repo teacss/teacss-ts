@@ -4,7 +4,7 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
 
-const cell: CSSProperties = { border: "1px solid #c4b5fd", padding: "6px 10px", background: "#fff" };
+const cell: CSSProperties = { border: "1px solid #5eead4", padding: "6px 10px", background: "#fff" };
 const caption: CSSProperties = { padding: 4, color: "#71717a" };
 const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 

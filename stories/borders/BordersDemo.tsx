@@ -6,7 +6,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const box = { padding: "10px 14px", background: "color-mix(in oklab, currentColor 3%, transparent)", display: "inline-block" } as const;
 const surface = { background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
-const bordersTable = tables.borders as GeneratedVocabTable;
+const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers, ...tables.gradients } as GeneratedVocabTable;
 
 // Three stacked rows, used by the divide-* demos to show borders inserted
 // between children.
@@ -21,18 +21,18 @@ function Rows() {
 }
 
 // A solid gradient source shared by the border-image demos.
-const imgSource = "linear-gradient(45deg,#7c3aed,#ec4899)";
+const imgSource = "linear-gradient(45deg,#0f766e,#ec4899)";
 const borderStyleSamples = [
-  { className: "border-width:4 border-color:violet-500 border-style:solid", value: "solid" },
-  { className: "border-width:4 border-color:violet-500 border-style:dashed", value: "dashed" },
-  { className: "border-width:4 border-color:violet-500 border-style:dotted", value: "dotted" },
-  { className: "border-width:4 border-color:violet-500 border-style:double", value: "double" },
-  { className: "border-width:4 border-color:violet-500 border-style:groove", value: "groove" },
-  { className: "border-width:4 border-color:violet-500 border-style:ridge", value: "ridge" },
-  { className: "border-width:4 border-color:violet-500 border-style:inset", value: "inset" },
-  { className: "border-width:4 border-color:violet-500 border-style:outset", value: "outset" },
-  { className: "border-width:4 border-color:violet-500 border-style:hidden", value: "hidden" },
-  { className: "border-width:4 border-color:violet-500 border-style:none", value: "none" },
+  { className: "border-width:4 border-color:teal-500 border-style:solid", value: "solid" },
+  { className: "border-width:4 border-color:teal-500 border-style:dashed", value: "dashed" },
+  { className: "border-width:4 border-color:teal-500 border-style:dotted", value: "dotted" },
+  { className: "border-width:4 border-color:teal-500 border-style:double", value: "double" },
+  { className: "border-width:4 border-color:teal-500 border-style:groove", value: "groove" },
+  { className: "border-width:4 border-color:teal-500 border-style:ridge", value: "ridge" },
+  { className: "border-width:4 border-color:teal-500 border-style:inset", value: "inset" },
+  { className: "border-width:4 border-color:teal-500 border-style:outset", value: "outset" },
+  { className: "border-width:4 border-color:teal-500 border-style:hidden", value: "hidden" },
+  { className: "border-width:4 border-color:teal-500 border-style:none", value: "none" },
 ] as const;
 const outlineStyleSamples = [
   { className: "outline-style:auto outline-color:pink-500 outline-width:2", value: "auto" },
@@ -315,14 +315,14 @@ export function BorderWidthDemo() {
   return (
     <DemoCanvas title="border-width" intro="Uniform, per-edge, and per-axis border width (paired with a color so it is visible).">
       <GuidedBorderSection property="border-width" label="border-width:" note="Width tokens also initialize border-style to solid, so a new border becomes visible without a separate style token. Physical and logical edge prefixes target one side or axis.">
-        <DemoSection label="border-width:1 border-color:violet-500" note="A thin hairline border on all edges.">
-          <div className="border-width:1 border-color:violet-500" style={box}>
+        <DemoSection label="border-width:1 border-color:teal-500" note="A thin hairline border on all edges.">
+          <div className="border-width:1 border-color:teal-500" style={box}>
             width 1
           </div>
         </DemoSection>
 
-        <DemoSection label="border-width:4 border-color:violet-500" note="A thicker uniform border from the scale.">
-          <div className="border-width:4 border-color:violet-500" style={box}>
+        <DemoSection label="border-width:4 border-color:teal-500" note="A thicker uniform border from the scale.">
+          <div className="border-width:4 border-color:teal-500" style={box}>
             width 4
           </div>
         </DemoSection>
@@ -347,9 +347,9 @@ export function BorderColorDemo() {
   return (
     <DemoCanvas title="border-color" intro="Sets the border line color from the palette (paired with a width so it is visible).">
       <GuidedBorderSection property="border-color" label="border-color:" note="Color tokens can paint every side, one physical edge, or one logical edge. Pair them with a border width so the color is visible.">
-        <DemoSection label="border-color:violet-500 border-width:2" note="Colors every edge.">
-          <div className="border-color:violet-500 border-width:2" style={box}>
-            violet
+        <DemoSection label="border-color:teal-500 border-width:2" note="Colors every edge.">
+          <div className="border-color:teal-500 border-width:2" style={box}>
+            teal
           </div>
         </DemoSection>
 
@@ -359,8 +359,8 @@ export function BorderColorDemo() {
           </div>
         </DemoSection>
 
-        <DemoSection label="border-t-color:pink-500 border-width:2 border-color:violet-500" note="A per-edge color overrides one side of a uniform border.">
-          <div className="border-t-color:pink-500 border-width:2 border-color:violet-500" style={box}>
+        <DemoSection label="border-t-color:pink-500 border-width:2 border-color:teal-500" note="A per-edge color overrides one side of a uniform border.">
+          <div className="border-t-color:pink-500 border-width:2 border-color:teal-500" style={box}>
             pink top edge
           </div>
         </DemoSection>
@@ -390,49 +390,49 @@ export function BorderRadiusDemo() {
     <DemoCanvas title="border-radius" intro="Corner rounding from the scale, per-corner helpers, and direct CSS side-radius shorthands.">
       <GuidedBorderSection property="border-radius" label="rounded:" note="rounded:* writes corner longhands for the selected corner set. Direct border-*-radius: prefixes emit the W3C side-radius shorthand when one side needs two independent corner radii or slash syntax.">
         <DemoSection label="rounded:none" note="Square corners — no rounding.">
-          <div className="rounded:none border-width:2 border-color:violet-500" style={box}>
+          <div className="rounded:none border-width:2 border-color:teal-500" style={box}>
             none
           </div>
         </DemoSection>
 
         <DemoSection label="rounded:1x" note="A small radius from the scale.">
-          <div className="rounded:1x border-width:2 border-color:violet-500" style={box}>
+          <div className="rounded:1x border-width:2 border-color:teal-500" style={box}>
             1x
           </div>
         </DemoSection>
 
         <DemoSection label="rounded:3x" note="A larger radius from the scale.">
-          <div className="rounded:3x border-width:2 border-color:violet-500" style={box}>
+          <div className="rounded:3x border-width:2 border-color:teal-500" style={box}>
             3x
           </div>
         </DemoSection>
 
         <DemoSection label="rounded-t:3x" note="Rounds only the top two corners.">
-          <div className="rounded-t:3x border-width:2 border-color:violet-500" style={box}>
+          <div className="rounded-t:3x border-width:2 border-color:teal-500" style={box}>
             top corners
           </div>
         </DemoSection>
 
         <DemoSection label="rounded-tl:4x rounded-br:4x" note="Per-corner radii on opposite corners.">
-          <div className="rounded-tl:4x rounded-br:4x border-width:2 border-color:violet-500" style={box}>
+          <div className="rounded-tl:4x rounded-br:4x border-width:2 border-color:teal-500" style={box}>
             diagonal corners
           </div>
         </DemoSection>
 
         <DemoSection label="rounded:full" note="A full radius rounds the ends into a pill (or a circle when square).">
-          <div className="rounded:full border-width:2 border-color:violet-500" style={box}>
+          <div className="rounded:full border-width:2 border-color:teal-500" style={box}>
             pill
           </div>
         </DemoSection>
 
         <DemoSection label="border-top-radius:[10px_28px]" note="The direct W3C side shorthand maps the first value to the first corner on that side and the second value to the other corner.">
-          <div className="border-top-radius:[10px_28px] border-width:2 border-color:violet-500" style={box}>
+          <div className="border-top-radius:[10px_28px] border-width:2 border-color:teal-500" style={box}>
             top side shorthand
           </div>
         </DemoSection>
 
         <DemoSection label="border-block-start-radius:[10px_28px/16px_32px]" note="Slash syntax gives each block-start corner separate horizontal and vertical radii.">
-          <div className="border-block-start-radius:[10px_28px/16px_32px] border-width:2 border-color:violet-500" style={box}>
+          <div className="border-block-start-radius:[10px_28px/16px_32px] border-width:2 border-color:teal-500" style={box}>
             logical side shorthand
           </div>
         </DemoSection>
@@ -447,19 +447,19 @@ export function CornerShapeDemo() {
     <DemoCanvas title="corner-shape" intro="Changes the curve inside corners that already have border-radius.">
       <GuidedBorderSection property="corner-shape" label="corner-shape:" note="corner-shape needs a nonzero radius to be visible. Use corner-shape: for every corner, side shorthands for two corners, and corner-*-*-shape for one physical or logical corner.">
         <DemoSection label="rounded:4x corner-shape:bevel" note="A bevel cuts the radius area with a straight diagonal line.">
-          <div className="rounded:4x corner-shape:bevel border-width:4 border-color:violet-500" style={sample}>
+          <div className="rounded:4x corner-shape:bevel border-width:4 border-color:teal-500" style={sample}>
             bevel
           </div>
         </DemoSection>
 
         <DemoSection label="rounded:4x corner-top-shape:[scoop_notch]" note="Side shape shorthands can give the two corners on that side different curves.">
-          <div className="rounded:4x corner-top-shape:[scoop_notch] border-width:4 border-color:violet-500" style={sample}>
+          <div className="rounded:4x corner-top-shape:[scoop_notch] border-width:4 border-color:teal-500" style={sample}>
             scoop + notch
           </div>
         </DemoSection>
 
         <DemoSection label="rounded:4x corner-top-left-shape:superellipse(2)" note="superellipse() exposes the W3C curve parameter directly.">
-          <div className="rounded:4x corner-top-left-shape:superellipse(2) border-width:4 border-color:violet-500" style={sample}>
+          <div className="rounded:4x corner-top-left-shape:superellipse(2) border-width:4 border-color:teal-500" style={sample}>
             superellipse
           </div>
         </DemoSection>
@@ -474,19 +474,19 @@ export function CornerDemo() {
     <DemoCanvas title="corner" intro="Sets radius and corner shape together using the W3C corner shorthands.">
       <GuidedBorderSection property="corner" label="corner:" note="corner:* combines the radius value and the corner-shape value. Use bracket values when the real CSS shorthand needs spaces, such as a radius plus bevel or separate values for two corners.">
         <DemoSection label="corner:[14px_bevel]" note="All corners get a 14px radius and a bevel shape in one shorthand.">
-          <div className="corner:[14px_bevel] border-width:4 border-color:violet-500" style={sample}>
+          <div className="corner:[14px_bevel] border-width:4 border-color:teal-500" style={sample}>
             radius + bevel
           </div>
         </DemoSection>
 
         <DemoSection label="corner-top:[10px_26px_scoop_notch]" note="The top side gets two radius values and two shape values.">
-          <div className="corner-top:[10px_26px_scoop_notch] border-width:4 border-color:violet-500" style={sample}>
+          <div className="corner-top:[10px_26px_scoop_notch] border-width:4 border-color:teal-500" style={sample}>
             top shorthand
           </div>
         </DemoSection>
 
         <DemoSection label="corner-start-end:[18px_superellipse(2)]" note="Logical corner shorthands follow writing mode instead of physical top/left names.">
-          <div className="corner-start-end:[18px_superellipse(2)] border-width:4 border-color:violet-500" style={sample}>
+          <div className="corner-start-end:[18px_superellipse(2)] border-width:4 border-color:teal-500" style={sample}>
             logical corner
           </div>
         </DemoSection>
@@ -501,19 +501,19 @@ export function BorderShapeDemo() {
     <DemoCanvas title="border-shape" intro="Draws the border along one or two CSS basic-shape paths.">
       <GuidedBorderSection property="border-shape" label="border-shape:" note="border-shape changes the whole border path. When it is not none, CSS Borders 4 says border-radius and corner-shape are ignored for painting that border.">
         <DemoSection label="border-shape:[circle(50%)]" note="One basic shape paints the border as a stroked path.">
-          <div className="border-shape:[circle(50%)] border-width:4 border-color:violet-500" style={sample}>
+          <div className="border-shape:[circle(50%)] border-width:4 border-color:teal-500" style={sample}>
             circle
           </div>
         </DemoSection>
 
         <DemoSection label="border-shape:[inset(10%)]" note="Inset shapes keep the path inside the border box.">
-          <div className="border-shape:[inset(10%)] border-width:4 border-color:violet-500" style={sample}>
+          <div className="border-shape:[inset(10%)] border-width:4 border-color:teal-500" style={sample}>
             inset
           </div>
         </DemoSection>
 
         <DemoSection label="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]" note="Two shapes paint the area between an outer path and an inner path.">
-          <div className="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box] border-width:4 border-color:violet-500" style={sample}>
+          <div className="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box] border-width:4 border-color:teal-500" style={sample}>
             two paths
           </div>
         </DemoSection>
@@ -568,9 +568,9 @@ export function OutlineColorDemo() {
           </div>
         </DemoSection>
 
-        <DemoSection label="outline-color:violet-500 outline-width:2" note="A different hue from the same scale.">
-          <div className="outline-color:violet-500 outline-width:2" style={{ ...box, margin: 4 }}>
-            violet
+        <DemoSection label="outline-color:teal-500 outline-width:2" note="A different hue from the same scale.">
+          <div className="outline-color:teal-500 outline-width:2" style={{ ...box, margin: 4 }}>
+            teal
           </div>
         </DemoSection>
       </GuidedBorderSection>
@@ -608,14 +608,14 @@ export function DivideWidthDemo() {
   return (
     <DemoCanvas title="divide-width" intro="Borders inserted between stacked children, along an axis.">
       <GuidedBorderSection property="divide-width" label="divide-width:" note="divide-x-width inserts vertical separators between inline children; divide-y-width inserts horizontal separators between stacked children.">
-        <DemoSection label="divide-y-width:2 divide-color:violet-500" note="Horizontal dividers between vertically stacked children.">
-          <div className="divide-y-width:2 divide-color:violet-500" style={surface}>
+        <DemoSection label="divide-y-width:2 divide-color:teal-500" note="Horizontal dividers between vertically stacked children.">
+          <div className="divide-y-width:2 divide-color:teal-500" style={surface}>
             <Rows />
           </div>
         </DemoSection>
 
-        <DemoSection label="divide-x-width:2 divide-color:violet-500 flex" note="Vertical dividers between children laid out in a row.">
-          <div className="divide-x-width:2 divide-color:violet-500 flex" style={surface}>
+        <DemoSection label="divide-x-width:2 divide-color:teal-500 flex" note="Vertical dividers between children laid out in a row.">
+          <div className="divide-x-width:2 divide-color:teal-500 flex" style={surface}>
             <div style={{ padding: 8 }}>col one</div>
             <div style={{ padding: 8 }}>col two</div>
             <div style={{ padding: 8 }}>col three</div>
@@ -630,20 +630,20 @@ export function DivideStyleDemo() {
   return (
     <DemoCanvas title="divide-style" intro="Switches the line style of borders inserted between stacked children.">
       <GuidedBorderSection property="divide-style" label="divide-style:" note="Divider style uses the same CSS line-style vocabulary as border-style, but applies to the separators inserted between children.">
-        <DemoSection label="divide-style:solid divide-y-width:2 divide-color:violet-500" note="Solid divider lines.">
-          <div className="divide-style:solid divide-y-width:2 divide-color:violet-500" style={surface}>
+        <DemoSection label="divide-style:solid divide-y-width:2 divide-color:teal-500" note="Solid divider lines.">
+          <div className="divide-style:solid divide-y-width:2 divide-color:teal-500" style={surface}>
             <Rows />
           </div>
         </DemoSection>
 
-        <DemoSection label="divide-style:dashed divide-y-width:2 divide-color:violet-500" note="Dashed divider lines.">
-          <div className="divide-style:dashed divide-y-width:2 divide-color:violet-500" style={surface}>
+        <DemoSection label="divide-style:dashed divide-y-width:2 divide-color:teal-500" note="Dashed divider lines.">
+          <div className="divide-style:dashed divide-y-width:2 divide-color:teal-500" style={surface}>
             <Rows />
           </div>
         </DemoSection>
 
-        <DemoSection label="divide-style:dotted divide-y-width:2 divide-color:violet-500" note="Dotted divider lines.">
-          <div className="divide-style:dotted divide-y-width:2 divide-color:violet-500" style={surface}>
+        <DemoSection label="divide-style:dotted divide-y-width:2 divide-color:teal-500" note="Dotted divider lines.">
+          <div className="divide-style:dotted divide-y-width:2 divide-color:teal-500" style={surface}>
             <Rows />
           </div>
         </DemoSection>
@@ -656,8 +656,8 @@ export function DivideColorDemo() {
   return (
     <DemoCanvas title="divide-color" intro="Colors the borders inserted between stacked children.">
       <GuidedBorderSection property="divide-color" label="divide-color:" note="Divider color controls the separators inserted between children. Pair it with divide-x-width or divide-y-width so the line is visible.">
-        <DemoSection label="divide-color:violet-500 divide-y-width:2" note="Colors the divider lines between children.">
-          <div className="divide-color:violet-500 divide-y-width:2" style={surface}>
+        <DemoSection label="divide-color:teal-500 divide-y-width:2" note="Colors the divider lines between children.">
+          <div className="divide-color:teal-500 divide-y-width:2" style={surface}>
             <Rows />
           </div>
         </DemoSection>
@@ -683,7 +683,7 @@ export function BorderImageSourceDemo() {
         </DemoSection>
 
         <DemoSection label="border-image-source:none" note="Clears the source, falling back to the plain border color.">
-          <div className="border-image-source:none" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderColor: "#7c3aed" }}>
+          <div className="border-image-source:none" style={{ ...box, borderWidth: 8, borderStyle: "solid", borderColor: "#0f766e" }}>
             no image
           </div>
         </DemoSection>
@@ -761,7 +761,7 @@ export function BorderImageDemo() {
 }
 
 export function BorderRepeatDemo() {
-  const base = { ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: "repeating-linear-gradient(45deg,#7c3aed 0 8px,#ec4899 8px 16px)", borderImageSlice: 8 } as const;
+  const base = { ...box, borderWidth: 8, borderStyle: "solid", borderImageSource: "repeating-linear-gradient(45deg,#0f766e 0 8px,#ec4899 8px 16px)", borderImageSlice: 8 } as const;
   return (
     <DemoCanvas title="border-repeat" intro="Controls how a border-image tiles along the edges.">
       <GuidedBorderSection property="border-repeat" label="border-repeat:" note="border-repeat is TeaCSS's compact name for CSS border-image-repeat. It only affects borders painted from an image or gradient source.">

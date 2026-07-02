@@ -208,7 +208,7 @@ function fontPaletteGuidance(value: string) {
 function FontSample({ row }: { row: FontSampleRow }) {
   return (
     <p className={row.sampleClassName ?? row.className} style={{ ...sampleStyle, ...row.style }}>
-      <code style={{ display: "block", marginBottom: 4, color: "#7c3aed", fontFamily: ruleMono, fontSize: 12 }}>{row.className}</code>
+      <code style={{ display: "block", marginBottom: 4, color: "#0f766e", fontFamily: ruleMono, fontSize: 12 }}>{row.className}</code>
       {row.sample}
     </p>
   );

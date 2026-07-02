@@ -4,7 +4,7 @@ import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSe
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
-const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
+const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
 const stage = { display: "grid", placeItems: "center", height: 96, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
 const transformsTable = tables.transforms as GeneratedVocabTable;
 
@@ -565,7 +565,7 @@ export function TranslateZDemo() {
 // CSS Motion Path (offset-*): a dot rides along an offset-path. A small keyframe
 // animation drives offset-distance from 0% → 100% so the motion is actually visible.
 const motionStage = { display: "grid", placeItems: "center", height: 120, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
-const dot = { width: 16, height: 16, background: "#7c3aed" } as const;
+const dot = { width: 16, height: 16, background: "#0f766e" } as const;
 const motionKeyframes = "@keyframes T-offset-ride{from{offset-distance:0%}to{offset-distance:100%}}";
 
 export function OffsetPathDemo() {

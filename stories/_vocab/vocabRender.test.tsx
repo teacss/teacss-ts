@@ -1,7 +1,15 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { DemoCanvas } from "../_shared/DemoCanvas";
+import tables from "./tables.generated.json";
 import { propRender } from "./vocabRender";
+
+function dataExampleTokenAttribute(token: string) {
+  const html = renderToStaticMarkup(<span data-example-token={token} />);
+  const match = html.match(/data-example-token="[^"]*"/);
+  if (!match) throw new Error(`Could not render data-example-token for ${token}`);
+  return match[0];
+}
 
 test("propRender keeps large vocab pages as token coverage", () => {
   const Render = propRender("borders", "border-color");
@@ -92,6 +100,41 @@ test("propRender does not prepend duplicate references for grid learning demos",
   expect(html).not.toContain("Available grid-auto-flow classes");
 });
 
+test("propRender does not prepend duplicate references for restored current story groups", () => {
+  const samples = [
+    ["grids", "grid-auto-flow"],
+    ["gradients", "bg-linear"],
+    ["svgs", "fill-color"],
+  ] as const;
+
+  for (const [category, property] of samples) {
+    const Demo = () => (
+      <DemoCanvas title={property} intro="Restored authored examples already cover this property.">
+        <div>{`${category}:${property}`}</div>
+      </DemoCanvas>
+    );
+    const Render = propRender(category, property, Demo);
+    const html = renderToStaticMarkup(<Render />);
+
+    expect(html).toContain(`${category}:${property}`);
+    expect(html).not.toContain(`Available ${property} classes`);
+  }
+});
+
+test("propRender keeps references for restored current story groups that need token coverage", () => {
+  const Demo = () => (
+    <DemoCanvas title="column-rule-break" intro="Authored examples explain the layout context.">
+      <div>demo body</div>
+    </DemoCanvas>
+  );
+  const Render = propRender("gutters", "column-rule-break", Demo);
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain(`data-token="column-rule-break:normal"`);
+  expect(html).toContain("Hover a token for usage and emitted CSS.");
+  expect(html.indexOf("Hover a token for usage")).toBeLessThan(html.indexOf("demo body"));
+});
+
 test("propRender does not prepend duplicate references for text learning demos", () => {
   const Demo = () => (
     <DemoCanvas title="text-align" intro="Aligns inline text.">
@@ -175,3 +218,19 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   expect(html).toContain("Scales the background image with cover.");
   expect(html).not.toContain("TeaCSS classes for background-size");
 });
+
+test("reference-only property pages render every generated token as an example", () => {
+  const missing: string[] = [];
+
+  for (const [category, group] of Object.entries(tables)) {
+    for (const [property, rows] of Object.entries(group)) {
+      const Render = propRender(category, property);
+      const html = renderToStaticMarkup(<Render />);
+      for (const row of rows) {
+        if (!html.includes(dataExampleTokenAttribute(row.class))) missing.push(`${category}/${property}/${row.class}`);
+      }
+    }
+  }
+
+  expect(missing).toEqual([]);
+}, 30_000);

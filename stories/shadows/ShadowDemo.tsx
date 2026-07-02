@@ -10,7 +10,7 @@ const box = { width: 140, height: 56, display: "grid", placeItems: "center", bac
 const ringBox = { ...box, margin: 6 } as const;
 // Inset shadows read best on a slightly recessed surface.
 const wellBox = { ...box, background: "#f4f4f5" } as const;
-const textBox = { minWidth: 116, minHeight: 56, display: "grid", placeItems: "center", fontSize: 28, fontWeight: 800, color: "#7c3aed" } as const;
+const textBox = { minWidth: 116, minHeight: 56, display: "grid", placeItems: "center", fontSize: 28, fontWeight: 800, color: "#0f766e" } as const;
 const shadowsTable = tables.shadows as GeneratedVocabTable;
 
 type ShadowSample = {
@@ -185,18 +185,18 @@ const textShadowSamples = [
 ] as const;
 
 const ringWidthSamples = [
-  { className: "ring", sampleClassName: "ring ring-color:violet-500" },
-  { className: "ring-width:px", sampleClassName: "ring-width:px ring-color:violet-500" },
-  { className: "ring-width:0", sampleClassName: "ring-width:0 ring-color:violet-500" },
-  { className: "ring-width:1", sampleClassName: "ring-width:1 ring-color:violet-500" },
-  { className: "ring-width:2", sampleClassName: "ring-width:2 ring-color:violet-500" },
-  { className: "ring-width:3", sampleClassName: "ring-width:3 ring-color:violet-500" },
-  { className: "ring-width:4", sampleClassName: "ring-width:4 ring-color:violet-500" },
-  { className: "ring-width:5", sampleClassName: "ring-width:5 ring-color:violet-500" },
-  { className: "ring-width:6", sampleClassName: "ring-width:6 ring-color:violet-500" },
-  { className: "ring-width:7", sampleClassName: "ring-width:7 ring-color:violet-500" },
-  { className: "ring-width:8", sampleClassName: "ring-width:8 ring-color:violet-500" },
-  { className: "ring-width:9", sampleClassName: "ring-width:9 ring-color:violet-500" },
+  { className: "ring", sampleClassName: "ring ring-color:teal-500" },
+  { className: "ring-width:px", sampleClassName: "ring-width:px ring-color:teal-500" },
+  { className: "ring-width:0", sampleClassName: "ring-width:0 ring-color:teal-500" },
+  { className: "ring-width:1", sampleClassName: "ring-width:1 ring-color:teal-500" },
+  { className: "ring-width:2", sampleClassName: "ring-width:2 ring-color:teal-500" },
+  { className: "ring-width:3", sampleClassName: "ring-width:3 ring-color:teal-500" },
+  { className: "ring-width:4", sampleClassName: "ring-width:4 ring-color:teal-500" },
+  { className: "ring-width:5", sampleClassName: "ring-width:5 ring-color:teal-500" },
+  { className: "ring-width:6", sampleClassName: "ring-width:6 ring-color:teal-500" },
+  { className: "ring-width:7", sampleClassName: "ring-width:7 ring-color:teal-500" },
+  { className: "ring-width:8", sampleClassName: "ring-width:8 ring-color:teal-500" },
+  { className: "ring-width:9", sampleClassName: "ring-width:9 ring-color:teal-500" },
 ] as const;
 
 const insetRingWidthSamples = [
@@ -238,8 +238,8 @@ export function BoxShadowDemo() {
         <ShadowSamples samples={boxShadowSamples} />
       </GuidedShadowSection>
 
-      <DemoSection label="box-shadow:4x shadow-color:violet-700" note="A colored shadow — shadow-color tints the themed layer.">
-        <div className="box-shadow:4x shadow-color:violet-700" style={box}>
+      <DemoSection label="box-shadow:4x shadow-color:teal-700" note="A colored shadow — shadow-color tints the themed layer.">
+        <div className="box-shadow:4x shadow-color:teal-700" style={box}>
           tinted
         </div>
       </DemoSection>
@@ -320,7 +320,7 @@ export function TextShadowDemo() {
 export function RingWidthDemo() {
   return (
     <DemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. Bare ring is the 1px default, while ring-width: sets an explicit width.">
-      <GuidedShadowSection property="ring-width" label="ring / ring-width:" note="The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
+      <GuidedShadowSection property="ring-width" label="ring / ring-width:" note="Bare ring applies the default 1px outside ring. The samples pair each width with ring-color so the outside ring remains visible, including the zero-width reset.">
         <ShadowSamples samples={ringWidthSamples} sampleStyle={ringBox} />
       </GuidedShadowSection>
     </DemoCanvas>
@@ -353,9 +353,9 @@ export function RingColorDemo() {
       <GuidedShadowSection property="ring-color" label="ring-color:" note="Use ring-color to tint the outside ring independently from the box fill and shadow layers.">
         <ShadowSamples
           samples={[
-            { className: "ring-color:violet-500", sampleClassName: "ring-width:2 ring-color:violet-500", children: "violet" },
+            { className: "ring-color:teal-500", sampleClassName: "ring-width:2 ring-color:teal-500", children: "teal" },
             { className: "ring-color:sky-500", sampleClassName: "ring-width:2 ring-color:sky-500", children: "sky" },
-            { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:violet-500", children: "shadow + ring", style: { margin: 10 } },
+            { className: "box-shadow:4x", sampleClassName: "box-shadow:4x ring-width:2 ring-color:teal-500", children: "shadow + ring", style: { margin: 10 } },
           ]}
           sampleStyle={ringBox}
         />
@@ -370,7 +370,7 @@ export function ShadowColorDemo() {
       <GuidedShadowSection property="shadow-color" label="shadow-color:" note="Use shadow-color with a box-shadow scale token; the color changes the shadow layer, not the box fill.">
         <ShadowSamples
           samples={[
-            { className: "shadow-color:violet-700", sampleClassName: "box-shadow:4x shadow-color:violet-700", children: "violet" },
+            { className: "shadow-color:teal-700", sampleClassName: "box-shadow:4x shadow-color:teal-700", children: "teal" },
             { className: "shadow-color:sky-600", sampleClassName: "box-shadow:4x shadow-color:sky-600", children: "sky" },
           ]}
         />
@@ -385,7 +385,7 @@ export function InsetShadowColorDemo() {
       <GuidedShadowSection property="inset-shadow-color" label="inset-shadow-color:" note="Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.">
         <ShadowSamples
           samples={[
-            { className: "inset-shadow-color:violet-500", sampleClassName: "inset-shadow:3x inset-shadow-color:violet-500", children: "violet" },
+            { className: "inset-shadow-color:teal-500", sampleClassName: "inset-shadow:3x inset-shadow-color:teal-500", children: "teal" },
             { className: "inset-shadow-color:pink-500", sampleClassName: "inset-shadow:3x inset-shadow-color:pink-500", children: "pink" },
           ]}
           sampleStyle={wellBox}
@@ -402,7 +402,7 @@ export function TextShadowColorDemo() {
         <ShadowSamples
           samples={[
             { className: "text-shadow-color:pink-500", sampleClassName: "text-shadow:4x text-shadow-color:pink-500", children: "pink" },
-            { className: "text-shadow-color:violet-500", sampleClassName: "text-shadow:4x text-shadow-color:violet-500", children: "violet" },
+            { className: "text-shadow-color:teal-500", sampleClassName: "text-shadow:4x text-shadow-color:teal-500", children: "teal" },
           ]}
           sampleStyle={textBox}
         />
@@ -417,7 +417,7 @@ export function InsetRingColorDemo() {
       <GuidedShadowSection property="inset-ring-color" label="inset-ring-color:" note="Use inset-ring-color to tint the inside ring independently from outside rings and shadows.">
         <ShadowSamples
           samples={[
-            { className: "inset-ring-color:violet-500", sampleClassName: "inset-ring-width:3 inset-ring-color:violet-500", children: "violet" },
+            { className: "inset-ring-color:teal-500", sampleClassName: "inset-ring-width:3 inset-ring-color:teal-500", children: "teal" },
             { className: "inset-ring-color:jade-500", sampleClassName: "inset-ring-width:3 inset-ring-color:jade-500", children: "jade" },
           ]}
         />

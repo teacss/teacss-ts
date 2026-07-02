@@ -16,7 +16,7 @@ export const cssEntryExample = [
   '@preset "' + presetPackage + '";   /* required - no implicit default */',
   '@source "' + sourceGlob + '";       /* files TeaCSS scans for class strings */',
   "@custom {",
-  "  --color-brand-500: #7c3aed;",
+  "  --color-brand-500: #0f766e;",
   "}",
   "@teacss;                             /* placeholder -> generated utilities */",
 ].join("\n");
@@ -51,7 +51,7 @@ export const guideStyles = `
 .guide-card-text { margin: 0; font-size: 12.5px; color: color-mix(in oklab, currentColor 66%, transparent); }
 .guide-list { margin: 0 0 10px; padding-left: 18px; display: grid; gap: 5px; font-size: 13px; color: color-mix(in oklab, currentColor 72%, transparent); }
 .guide-list code { font-family: ${mono}; font-size: 12px; background: color-mix(in oklab, currentColor 9%, transparent); padding: 1px 5px; white-space: nowrap; }
-.guide-note { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid #7c3aed; background: color-mix(in oklab, #7c3aed 8%, transparent); font-size: 13px; color: color-mix(in oklab, currentColor 78%, transparent); }
+.guide-note { margin: 0 0 10px; padding: 10px 12px; border-left: 3px solid var(--teacss-accent, #0f766e); background: color-mix(in oklab, var(--teacss-accent, #0f766e) 8%, transparent); font-size: 13px; color: color-mix(in oklab, currentColor 78%, transparent); }
 .guide-note code { font-family: ${mono}; font-size: 12px; background: color-mix(in oklab, currentColor 9%, transparent); padding: 1px 5px; white-space: nowrap; }
 .guide-table { width: 100%; border-collapse: collapse; margin: 0 0 10px; font-size: 12.5px; }
 .guide-table th { text-align: left; font-weight: 650; color: color-mix(in oklab, currentColor 82%, transparent); border-bottom: 1px solid color-mix(in oklab, currentColor 14%, transparent); padding: 7px 8px; }

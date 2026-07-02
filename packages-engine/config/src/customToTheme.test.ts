@@ -10,8 +10,8 @@ function base(declarations: EntryCustomBlock["declarations"]): EntryCustomBlock[
 
 describe("customToTheme — base namespaces", () => {
   test("color → nested colors[name][step]", () => {
-    const { theme, unknown } = customToTheme(base([{ property: "--color-brand-500", value: "#7c3aed" }]), KEYS);
-    expect(theme).toEqual({ colors: { brand: { "500": "#7c3aed" } } });
+    const { theme, unknown } = customToTheme(base([{ property: "--color-brand-500", value: "#0f766e" }]), KEYS);
+    expect(theme).toEqual({ colors: { brand: { "500": "#0f766e" } } });
     expect(unknown).toEqual([]);
   });
   test("bare prefix → DEFAULT (--spacing)", () => {
@@ -59,12 +59,12 @@ describe("customToTheme — unknown / illegal (decision 11)", () => {
   test("valid + unknown in one block: valid registers, unknown collected", () => {
     const { theme, unknown } = customToTheme(
       base([
-        { property: "--color-brand-500", value: "#7c3aed" },
+        { property: "--color-brand-500", value: "#0f766e" },
         { property: "--nope-1", value: "x" },
       ]),
       KEYS,
     );
-    expect(theme).toEqual({ colors: { brand: { "500": "#7c3aed" } } });
+    expect(theme).toEqual({ colors: { brand: { "500": "#0f766e" } } });
     expect(unknown).toEqual(["--nope-1"]);
   });
 });

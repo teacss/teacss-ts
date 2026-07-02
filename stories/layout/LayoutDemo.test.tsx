@@ -25,7 +25,7 @@ import {
   WrapThroughDemo,
 } from "./LayoutDemo";
 
-const layoutTable = tables.layout as Record<string, VocabRow[]>;
+const layoutTable = { ...tables.bases, ...tables.fragmentation, ...tables.publishing, ...tables.overflows, ...tables.framing, ...tables.shapes, ...tables.exclusions } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => layoutTable[property]?.map((row) => row.class) ?? [];
 
 const layoutDemos: [string, ComponentType][] = [

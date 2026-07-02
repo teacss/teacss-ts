@@ -8,7 +8,7 @@ export interface EntrySource {
 export interface EntryCustomDecl {
   /** Custom-property name, e.g. `--color-brand-500`. */
   property: string;
-  /** Raw value text, e.g. `#7c3aed` or `0 1px 2px #0001, 0 2px 4px #0001`. */
+  /** Raw value text, e.g. `#0f766e` or `0 1px 2px #0001, 0 2px 4px #0001`. */
   value: string;
 }
 

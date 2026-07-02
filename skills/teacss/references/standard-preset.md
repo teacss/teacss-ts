@@ -25,7 +25,7 @@ context-dependent guessing.
 
 | Family | Examples |
 | --- | --- |
-| variable | `$gap:1rem`, `$brand:#7c3aed`, `$x:$y|1rem` |
+| variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
 | spacing | `p:4`, `px:4`, `pt:1x`, `m:auto`, `m:-4`, `space-x:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `square:4`, `inline-size:full` |
 | positioning | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `top:4` |

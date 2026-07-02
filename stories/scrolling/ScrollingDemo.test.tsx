@@ -28,7 +28,7 @@ import {
   ViewTimelineNameDemo,
 } from "./ScrollingDemo";
 
-const scrollingTable = tables.scrolling as Record<string, VocabRow[]>;
+const scrollingTable = { ...tables.scrolling, ...tables.scrollbars, ...tables.timelines } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => scrollingTable[property]?.map((row) => row.class) ?? [];
 const guidedDemos: [string, ComponentType][] = [
   ["scrollbar-width", ScrollbarWidthDemo],

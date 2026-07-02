@@ -3,6 +3,6 @@
 @source "../**/*.{astro,ts,tsx}";
 
 @theme {
-  --color-brand-500: #7c3aed;
-  --color-brand-850: #4c1d95;
+  --color-brand-500: #0f766e;
+  --color-brand-850: #134e4a;
 }

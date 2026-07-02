@@ -80,7 +80,7 @@ export function GapsSourceScanAnchors() {
   );
 }
 
-function GapBoard({ token, columnColor = "#7c3aed66", rowColor = "#0f766e66", children }: { token: string; columnColor?: string; rowColor?: string; children?: ReactNode }) {
+function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", children }: { token: string; columnColor?: string; rowColor?: string; children?: ReactNode }) {
   const style = {
     ...boardStyle,
     "--preview-column-rule": columnColor,
@@ -116,7 +116,7 @@ function Examples({ tokens, notes, columnColor, rowColor }: { tokens: readonly s
 }
 
 function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#7c3aed99" } : { rowColor: "#0f766e99" };
+  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   return (
     <DemoCanvas title={title} intro="Controls where visible gap decoration segments stop when items span across gaps.">
       <Examples tokens={tokens} notes={["Default segment breaks chosen by the layout mode.", "Keeps decorations continuous behind spanning items.", "Keeps each visible gap segment separated at intersections."]} {...color} />
@@ -133,7 +133,7 @@ function InsetDemo({ title, tokens }: { title: keyof typeof insetTokens; tokens:
 }
 
 function VisibilityDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
-  const color = axis === "column" ? { columnColor: "#7c3aed99" } : { rowColor: "#0f766e99" };
+  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   return (
     <DemoCanvas title={title} intro="Chooses which gap decoration segments are drawn around items versus only between neighboring items.">
       <Examples tokens={tokens} notes={["Draw every item-related segment.", "Focus decoration around item edges.", "Keep only decoration between neighboring items."]} {...color} />
@@ -144,13 +144,13 @@ function VisibilityDemo({ title, tokens, axis }: { title: string; tokens: readon
 function RuleOverlapDemoBase() {
   return (
     <DemoCanvas title="rule-overlap" intro="Controls paint order where row-direction and column-direction gap decorations cross.">
-      <Examples tokens={overlapTokens} notes={["Row-direction decoration paints above column-direction decoration.", "Column-direction decoration paints above row-direction decoration."]} columnColor="#7c3aed88" rowColor="#0f766e88" />
+      <Examples tokens={overlapTokens} notes={["Row-direction decoration paints above column-direction decoration.", "Column-direction decoration paints above row-direction decoration."]} columnColor="#0f766e88" rowColor="#0f766e88" />
     </DemoCanvas>
   );
 }
 
 function PaintDemo({ title, tokens, axis, kind }: { title: string; tokens: readonly string[]; axis: "column" | "row"; kind: "color" | "style" | "width" }) {
-  const color = axis === "column" ? { columnColor: "#7c3aed99" } : { rowColor: "#0f766e99" };
+  const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   const intro = kind === "color" ? "Sets the color list used by gap decorations in one direction." : kind === "style" ? "Sets the border-style-like line style list used by gap decorations in one direction." : "Sets the line width list used by gap decorations in one direction.";
   return (
     <DemoCanvas title={title} intro={intro}>

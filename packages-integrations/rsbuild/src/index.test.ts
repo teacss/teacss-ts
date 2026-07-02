@@ -85,7 +85,7 @@ describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
   const PRESET = "@teacss/preset-standard";
 
   it("parses the entry, registers @custom, generates, and splices back", async () => {
-    const entry = `@preset "${PRESET}";\n@source "./x/**";\n@custom { --color-brand-500: #7c3aed; }\n@teacss;`;
+    const entry = `@preset "${PRESET}";\n@source "./x/**";\n@custom { --color-brand-500: #0f766e; }\n@teacss;`;
     const readSources = async () => ({ files: ["/abs/a.tsx"], sources: [`<div class="bg-color:brand-500 p:4"></div>`] });
     const { css, files, matched } = await generateEntryCss(entry, { base: here, readSources });
 
@@ -100,7 +100,7 @@ describe("@teacss/rsbuild generateEntryCss (entry-driven)", () => {
   });
 
   it("surfaces unregistered @custom vars for a build-time warning", async () => {
-    const entry = `@preset "${PRESET}";\n@custom { --color-brand-500: #7c3aed; --totally-random: 1; }\n@teacss;`;
+    const entry = `@preset "${PRESET}";\n@custom { --color-brand-500: #0f766e; --totally-random: 1; }\n@teacss;`;
     const { unknown } = await generateEntryCss(entry, { base: here, contents: [] });
     expect(unknown).toEqual(["--totally-random"]); // valid one registers, unknown one reported
   });

@@ -6,9 +6,9 @@ import { rulePreviewRow } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
 const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
-const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#7c3aed" } as const;
+const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
 const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
-const scrollingTable = tables.scrolling as GeneratedVocabTable;
+const scrollingTable = { ...tables.scrolling, ...tables.scrollbars, ...tables.timelines } as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -211,7 +211,7 @@ export function ScrollBehaviorDemo() {
     <DemoCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping.">
       <GuidedScrollingSection property="scroll-behavior" label="scroll-behavior:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
         <div className="scroll-behavior:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
-          <a href="#scroll-bottom" style={{ color: "#7c3aed" }}>
+          <a href="#scroll-bottom" style={{ color: "#0f766e" }}>
             jump to bottom ↓
           </a>
           <div style={{ height: 220 }} />
@@ -266,7 +266,7 @@ export function ScrollbarColorDemo() {
   return (
     <DemoCanvas title="scrollbar-color" intro="Sets the scrollbar thumb (and track) color where supported.">
       <GuidedScrollingSection property="scrollbar-color" label="scrollbar-color:" note="Scrollbar color accepts the TeaCSS palette plus transparent, currentColor, black, and white. The single-token utility colors the thumb and leaves the track transparent.">
-        <div className="scrollbar-color:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
+        <div className="scrollbar-color:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
           <div style={{ height: 200 }}>colored scrollbar thumb</div>
         </div>
       </GuidedScrollingSection>
@@ -279,10 +279,10 @@ export function ScrollbarThumbDemo() {
     <DemoCanvas title="scrollbar-thumb" intro="The thumb half of the two-value `scrollbar-color`. Composable: pair with `scrollbar-track:` to set both; the unused half stays transparent. Firefox / Chromium.">
       <GuidedScrollingSection property="scrollbar-thumb" label="scrollbar-thumb:" note="Thumb utilities set the moving scrollbar part; compose with scrollbar-track:* when the groove needs its own color.">
         <div style={{ display: "grid", gap: 8 }}>
-          <div className="scrollbar-thumb:violet-500" style={{ ...box, height: 80, overflowY: "auto" }}>
-            <div style={{ height: 200 }}>violet thumb, transparent track</div>
+          <div className="scrollbar-thumb:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
+            <div style={{ height: 200 }}>teal thumb, transparent track</div>
           </div>
-          <div className="scrollbar-thumb:violet-500 scrollbar-track:violet-100" style={{ ...box, height: 80, overflowY: "auto" }}>
+          <div className="scrollbar-thumb:teal-500 scrollbar-track:teal-100" style={{ ...box, height: 80, overflowY: "auto" }}>
             <div style={{ height: 200 }}>thumb + track together</div>
           </div>
         </div>

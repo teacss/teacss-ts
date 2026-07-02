@@ -5,7 +5,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { ClipRuleDemo, FillDemo, FillOpacityDemo, FillRuleDemo, MarkerEndDemo, MarkerMidDemo, MarkerStartDemo, PaintOrderDemo, StrokeDasharrayDemo, StrokeDashoffsetDemo, StrokeDemo, StrokeLinecapDemo, StrokeLinejoinDemo, StrokeMiterlimitDemo, StrokeOpacityDemo, StrokeWidthDemo } from "./SvgDemo";
 
-const svgTable = tables.svg as Record<string, VocabRow[]>;
+const svgTable = tables.svgs as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => svgTable[property]?.map((row) => row.class) ?? [];
 
 const svgDemos: [string, ComponentType][] = [
@@ -46,7 +46,7 @@ test("SVG fill and stroke color demos distinguish shape paint from outline paint
     </>,
   );
 
-  expectTokens(html, ["fill-color:violet-500", "fill-color:transparent", "fill-color:current", "stroke-color:pink-500", "stroke-color:current"]);
+  expectTokens(html, ["fill-color:teal-500", "fill-color:transparent", "fill-color:current", "stroke-color:pink-500", "stroke-color:current"]);
   expect(html).toContain("inside of an SVG shape");
   expect(html).toContain("outline paint");
 });

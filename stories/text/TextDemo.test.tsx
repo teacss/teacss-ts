@@ -30,8 +30,9 @@ import {
   TextWrapStyleDemo,
 } from "./TextDemo";
 
-const textTable = tables.text as Record<string, VocabRow[]>;
+const textTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.overflows, ...tables.decorations, ...tables.writing } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => textTable[property]?.map((row) => row.class) ?? [];
+const dataTokenMarkup = (token: string) => `data-token="${token.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`;
 
 const beginnerTextDemos: [string, ComponentType][] = [
   ["text-align", TextAlignDemo],
@@ -63,12 +64,12 @@ const beginnerTextDemos: [string, ComponentType][] = [
 test.each(beginnerTextDemos)("%s demo renders every generated token as a visible example", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
 
-  for (const token of generatedTokens(property)) expect(html).toContain(`>${token}<`);
+  for (const token of generatedTokens(property)) expect(html).toContain(dataTokenMarkup(token));
 });
 
 test.each(beginnerTextDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
-  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(dataTokenMarkup(token)));
 
   expect(missingTokens).toEqual([]);
 });

@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
-import { PropertyIntro, RuleReferenceProvider } from "../_shared/DemoCanvas";
+import { DemoSection, PropertyIntro, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup } from "../_shared/RuleTokenGallery";
 import tables from "./tables.generated.json";
@@ -10,36 +10,66 @@ const data = tables as Record<string, Record<string, VocabRow[]>>;
 
 const pageStack: CSSProperties = { display: "grid", gap: 24 };
 const groupPreview: CSSProperties = { display: "grid", gap: 12 };
+const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 };
+const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
+const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--teacss-accent, #0f766e)", overflowWrap: "anywhere" };
+const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const compactClassLimit = 30;
 const authoredGuidanceCategories = new Set([
   "a11y",
+  "adjustments",
   "alignments",
   "animations",
   "backgrounds",
+  "bases",
   "borders",
+  "characters",
   "compositing",
   "containment",
+  "containments",
+  "contents",
   "counters",
+  "decorations",
+  "dividers",
+  "exclusions",
   "filters",
   "flexbox",
   "fonts",
+  "fragmentation",
+  "framing",
+  "gradients",
   "grid",
+  "grids",
+  "hyphenation",
+  "inlineflow",
   "interactivity",
   "layout",
   "masking",
+  "motions",
+  "navigations",
+  "outlines",
+  "overflows",
+  "paragraphs",
   "positioning",
+  "publishing",
   "rendering",
+  "scrollbars",
   "scrolling",
   "shadows",
+  "shapes",
   "sizing",
   "speech",
   "svg",
+  "svgs",
   "tables",
   "text",
+  "textflow",
+  "timelines",
   "transforms",
   "transitions",
   "typography",
   "variable",
+  "writing",
 ]);
 const authoredGuidanceProperties = new Set<string>();
 
@@ -116,6 +146,43 @@ function guidanceRowsFor(rows: VocabRow[]): RuleGuidanceRow[] {
   }));
 }
 
+function cssForExample(css: string) {
+  return css.replace(/\}+$/g, "");
+}
+
+function exampleOwner(category: string, property: string) {
+  return `${category}-${property}`.replace(/[^a-z0-9-]/g, "-");
+}
+
+function exampleCss(owner: string, rows: readonly VocabRow[]) {
+  const base = `.vr-example-subject { box-sizing: border-box; min-width: 56px; min-height: 36px; display: inline-grid; place-items: center; padding: 8px 10px; border: 1px solid color-mix(in oklab, currentColor 18%, transparent); background: Canvas; color: CanvasText; }`;
+  const scoped = rows.map((row, index) => `.vr-example-subject[data-example-owner="${owner}"][data-example-index="${index}"] { ${cssForExample(row.css)} }`);
+  return [base, ...scoped].join("\n");
+}
+
+function RuleExamplePreview({ category, property, rows }: { category: string; property: string; rows: VocabRow[] }) {
+  if (rows.length === 0) return null;
+  const owner = exampleOwner(category, property);
+
+  return (
+    <DemoSection label={`${property} examples`} note="Every generated value on this property page gets a rendered sample. Each sample applies its token to the preview box below it.">
+      <style>{exampleCss(owner, rows)}</style>
+      <div style={exampleGrid}>
+        {rows.map((row, index) => (
+          <div key={row.class} style={exampleCard}>
+            <code style={exampleLabel}>{row.class}</code>
+            <div style={exampleFrame}>
+              <span className="vr-example-subject" data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
+                Sample
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </DemoSection>
+  );
+}
+
 function labelFor(property: string, groups: RuleTokenGroup[]) {
   const prefixes = groups.map((group) => {
     const className = group.rows[0]?.className ?? "";
@@ -141,6 +208,7 @@ export function propRender(category: string, property: string, Demo?: ComponentT
   return () => (
     <div style={pageStack}>
       {!Demo ? <PropertyIntro title={property} intro={learningIntroForProperty(category, property, rows)} /> : null}
+      {!Demo ? <RuleExamplePreview category={category} property={property} rows={rows} /> : null}
       {Demo && compact ? (
         <RuleReferenceProvider reference={ruleCoverage}>
           <Demo />

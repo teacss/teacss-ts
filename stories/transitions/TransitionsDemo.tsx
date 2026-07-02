@@ -77,10 +77,10 @@ export function TransitionDemo() {
   return (
     <GuidedTransitionDemo title="transition" intro="The transition shorthand animates a state change with TeaCSS's common UI defaults." property="transition" label="transition" note="Put transition on the element whose hover, focus, active, or data-state styles will change." guidance={transitionGuidance}>
       <div style={demoRow}>
-        <div className="transition transition-duration:300 scale:110@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:300 scale:110@hover text-color:white bg-color:teal-700" style={box}>
           hover scale
         </div>
-        <div className="transition transition-property:colors transition-duration:300 bg-color:violet-700 bg-color:green-600@hover text-color:white" style={box}>
+        <div className="transition transition-property:colors transition-duration:300 bg-color:teal-700 bg-color:green-600@hover text-color:white" style={box}>
           hover color
         </div>
       </div>
@@ -99,19 +99,19 @@ export function TransitionPropertyDemo() {
       guidance={transitionPropertyGuidance}
     >
       <div style={demoRow}>
-        <div className="transition-property:none transition-duration:400 rotate:12@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition-property:none transition-duration:400 rotate:12@hover text-color:white bg-color:teal-700" style={box}>
           snaps
         </div>
-        <div className="transition-property:transform transition-duration:400 rotate:12@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition-property:transform transition-duration:400 rotate:12@hover text-color:white bg-color:teal-700" style={box}>
           transform
         </div>
-        <div className="transition-property:colors transition-duration:400 bg-color:violet-700 bg-color:pink-500@hover text-color:white" style={box}>
+        <div className="transition-property:colors transition-duration:400 bg-color:teal-700 bg-color:pink-500@hover text-color:white" style={box}>
           colors
         </div>
-        <div className="transition-property:opacity transition-duration:400 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition-property:opacity transition-duration:400 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           opacity
         </div>
-        <div className="transition-property:shadow transition-duration:400 box-shadow:4x@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition-property:shadow transition-duration:400 box-shadow:4x@hover text-color:white bg-color:teal-700" style={box}>
           shadow
         </div>
       </div>
@@ -130,10 +130,10 @@ export function TransitionBehaviorDemo() {
       guidance={transitionBehaviorGuidance}
     >
       <div style={demoRow}>
-        <div className="transition transition-duration:500 transition-behavior:normal display:none@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:500 transition-behavior:normal display:none@hover text-color:white bg-color:teal-700" style={box}>
           normal
         </div>
-        <div className="transition transition-duration:500 transition-behavior:discrete display:none@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:500 transition-behavior:discrete display:none@hover text-color:white bg-color:teal-700" style={box}>
           allow discrete
         </div>
       </div>
@@ -152,25 +152,25 @@ export function TransitionTimingFunctionDemo() {
       guidance={transitionTimingGuidance}
     >
       <div style={demoRow}>
-        <div className="transition transition-duration:700 transition-timing:linear translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:linear translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           linear
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           ease
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease-in translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease-in translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           ease-in
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease-out translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease-out translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           ease-out
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           ease-in-out
         </div>
-        <div className="transition transition-duration:700 transition-timing:step-start translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:step-start translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           step-start
         </div>
-        <div className="transition transition-duration:700 transition-timing:step-end translate:[18px,0]@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:step-end translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
           step-end
         </div>
       </div>
@@ -189,19 +189,19 @@ export function TransitionDurationDemo() {
       guidance={transitionDurationGuidance}
     >
       <div style={demoRow}>
-        <div className="transition transition-duration:75 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:75 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           75ms
         </div>
-        <div className="transition transition-duration:150 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:150 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           150ms
         </div>
-        <div className="transition transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           300ms
         </div>
-        <div className="transition transition-duration:700 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:700 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           700ms
         </div>
-        <div className="transition transition-duration:1000 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-duration:1000 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           1000ms
         </div>
       </div>
@@ -213,19 +213,19 @@ export function TransitionDelayDemo() {
   return (
     <GuidedTransitionDemo title="transition-delay" intro="transition-delay waits before a transition starts." property="transition-delay" label="transition-delay:" note="Delay can create staggered motion, but too much delay makes controls feel unresponsive." guidance={transitionDelayGuidance}>
       <div style={demoRow}>
-        <div className="transition transition-delay:75 transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-delay:75 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           delay 75
         </div>
-        <div className="transition transition-delay:150 transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-delay:150 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           delay 150
         </div>
-        <div className="transition transition-delay:300 transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-delay:300 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           delay 300
         </div>
-        <div className="transition transition-delay:700 transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-delay:700 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           delay 700
         </div>
-        <div className="transition transition-delay:1000 transition-duration:300 opacity:50@hover text-color:white bg-color:violet-700" style={box}>
+        <div className="transition transition-delay:1000 transition-duration:300 opacity:50@hover text-color:white bg-color:teal-700" style={box}>
           delay 1000
         </div>
       </div>

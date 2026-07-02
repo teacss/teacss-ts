@@ -8,7 +8,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
-const interactivityTable = tables.interactivity as GeneratedVocabTable;
+const interactivityTable = { ...tables.interactivity, ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -218,7 +218,7 @@ function SpatialNavGrid({ className, label, caption, activeIndex = 4 }: { classN
       <span style={{ color: "#52525b", fontSize: 13 }}>{caption}</span>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(38px, 1fr))", gap: 6 }}>
         {cells.map((cell, index) => (
-          <button key={cell} type="button" style={{ ...chip, borderColor: index === activeIndex ? "#7c3aed" : "#d4d4d8", boxShadow: index === activeIndex ? "0 0 0 2px #ede9fe" : undefined }}>
+          <button key={cell} type="button" style={{ ...chip, borderColor: index === activeIndex ? "#0f766e" : "#d4d4d8", boxShadow: index === activeIndex ? "0 0 0 2px #ccfbf1" : undefined }}>
             {cell}
           </button>
         ))}
@@ -280,14 +280,14 @@ export function AccentColorDemo() {
       <GuidedInteractivitySection property="accent-color" label="accent-color:" note="Accent color accepts TeaCSS palette values plus transparent, currentColor, black, and white. It affects native form controls that expose an accent.">
         <div style={{ display: "grid", gap: 8 }}>
           <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-            <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#7c3aed" }}>violet-500</span>
+            <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
             <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="accent-color:violet-500" type="checkbox" defaultChecked /> checkbox
+              <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
             </label>
             <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="accent-color:violet-500" type="radio" defaultChecked /> radio
+              <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
             </label>
-            <input className="accent-color:violet-500" type="range" defaultValue={60} />
+            <input className="accent-color:teal-500" type="range" defaultValue={60} />
           </div>
           <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
             <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
@@ -319,7 +319,7 @@ export function CaretShapeDemo() {
   return (
     <DemoCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
       <GuidedInteractivitySection property="caret-shape" label="caret-shape:" note="Caret shape changes the insertion marker in editable text fields where the browser supports it. Click into the field to inspect the representative block value.">
-        <input className="caret-shape:block caret-color:violet-500" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
+        <input className="caret-shape:block caret-color:teal-500" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
       </GuidedInteractivitySection>
     </DemoCanvas>
   );
@@ -358,7 +358,7 @@ export function PointerEventsDemo() {
           </button>
           <svg className="pointer-events:stroke" aria-label="SVG stroke click target" viewBox="0 0 120 64" style={{ ...frame, width: 160, height: 88 }}>
             <title>SVG stroke click target</title>
-            <circle cx="60" cy="32" r="22" fill="transparent" stroke="#7c3aed" strokeWidth="14" />
+            <circle cx="60" cy="32" r="22" fill="transparent" stroke="#0f766e" strokeWidth="14" />
           </svg>
         </div>
       </GuidedInteractivitySection>
@@ -389,7 +389,7 @@ export function AppearanceDemo() {
           <select className="appearance:auto" defaultValue="native" style={{ ...frame, width: 190 }}>
             <option value="native">appearance:auto</option>
           </select>
-          <select className="appearance:none" defaultValue="custom" style={{ ...frame, width: 190, borderRadius: 0, border: "2px solid #7c3aed" }}>
+          <select className="appearance:none" defaultValue="custom" style={{ ...frame, width: 190, borderRadius: 0, border: "2px solid #0f766e" }}>
             <option value="custom">appearance:none</option>
           </select>
           <input className="appearance:searchfield" type="search" defaultValue="searchfield" style={{ ...frame, width: 190 }} />
@@ -486,7 +486,7 @@ export function PrintColorAdjustDemo() {
   return (
     <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing.">
       <GuidedInteractivitySection property="print-color-adjust" label="print-color-adjust:" note="Print color adjustment only affects printed output. Use exact when color is part of the information, not just decoration.">
-        <div className="print-color-adjust:exact bg-color:violet-500" style={{ ...frame, color: "#fff" }}>
+        <div className="print-color-adjust:exact bg-color:teal-500" style={{ ...frame, color: "#fff" }}>
           prints its background exactly
         </div>
       </GuidedInteractivitySection>
