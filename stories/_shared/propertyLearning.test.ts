@@ -9,8 +9,9 @@ test("learningIntroForProperty explains min-width in beginner terms", () => {
   const intro = learningIntroForProperty("sizing", "min-width", [{ class: "min-w:1x", css: "min-width:var(--spacing-1x);" }]);
 
   expect(intro).toContain("Sets the smallest width an element may shrink to");
-  expect(intro).toContain("TeaCSS exposes it through min-w:.");
+  expect(intro).toContain("TeaCSS exposes it through the min-w: token prefix.");
   expect(intro).toContain("Hover tokens for exact CSS.");
+  expect(intro).not.toContain(":.");
 });
 
 test("learningIntroForProperty keeps long prefix lists readable", () => {
@@ -23,8 +24,9 @@ test("learningIntroForProperty keeps long prefix lists readable", () => {
   ]);
 
   expect(intro).toContain("Sets the thickness of the border line.");
-  expect(intro).toContain("TeaCSS exposes it through prefixes such as border-width:, border-t-width:, and border-r-width:.");
+  expect(intro).toContain("TeaCSS exposes it through several token prefixes, including the border-width:, border-t-width:, and border-r-width: forms.");
   expect(intro).not.toContain("and border-b-width: and related prefixes");
+  expect(intro).not.toContain(":.");
 });
 
 test("learningIntroForProperty explains border-radius helper and side shorthand split", () => {

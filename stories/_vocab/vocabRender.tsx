@@ -1,4 +1,4 @@
-import type { ComponentType, CSSProperties } from "react";
+import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { explainCssDeclarations } from "../_shared/cssValueLearning";
 import { PropertyIntro, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
@@ -46,9 +46,44 @@ const authoredGuidanceProperties = new Set<string>();
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");
 
+function firstDeclaration(css: string) {
+  const declarations = css
+    .split(";")
+    .map((part) => {
+      const match = part.match(/^\s*([-\w]+)\s*:\s*(.+?)\s*$/);
+      return match ? { property: match[1], value: match[2] } : null;
+    })
+    .filter((decl): decl is { property: string; value: string } => Boolean(decl));
+  return declarations.find((decl) => !decl.property.startsWith("--")) ?? declarations[0] ?? null;
+}
+
 function firstDeclarationProperty(css: string) {
-  const match = css.match(/^\s*([-\w]+)\s*:/);
-  return match?.[1];
+  return firstDeclaration(css)?.property;
+}
+
+function readableTokenHint(rows: VocabRow[], compact: boolean): ReactNode {
+  const sample = rows.find((row) => !isBare(row.class)) ?? rows[0];
+  const declaration = sample ? firstDeclaration(sample.css) : null;
+  const prefix = compact ? "" : "Full token set. ";
+  const hover = "Hover a token for usage and emitted CSS.";
+
+  if (!sample || !declaration) return `${prefix}${hover}`;
+
+  if (isBare(sample.class)) {
+    return (
+      <>
+        {prefix}
+        {hover} Named shorthands work the same way: <code>{sample.class}</code> emits <code>{`${declaration.property}: ${declaration.value}`}</code>.
+      </>
+    );
+  }
+
+  return (
+    <>
+      {prefix}
+      {hover} Read TeaCSS tokens left to right: property before the colon, value after it. For example, <code>{sample.class}</code> emits <code>{`${declaration.property}: ${declaration.value}`}</code>.
+    </>
+  );
 }
 
 function groupTitle(key: string, rows: VocabRow[]) {
@@ -99,7 +134,7 @@ function labelFor(property: string, groups: RuleTokenGroup[]) {
 function RuleCoverage({ category, property, rows, compact }: { category: string; property: string; rows: VocabRow[]; compact: boolean }) {
   const groups = groupsFor(rows);
   if (groups.length === 0) return null;
-  return <RuleGuidanceSection label={labelFor(property, groups)} note={compact ? "Hover a token for usage and emitted CSS." : "Full token set. Hover a token for usage and emitted CSS."} rows={guidanceRowsFor(rows)} guidanceHeader="Description" anchorPrefix={`${category}-${property}`} />;
+  return <RuleGuidanceSection label={labelFor(property, groups)} note={readableTokenHint(rows, compact)} rows={guidanceRowsFor(rows)} guidanceHeader="Description" anchorPrefix={`${category}-${property}`} />;
 }
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {

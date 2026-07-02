@@ -295,6 +295,17 @@ function formatList(values: readonly string[]) {
   return `${values.slice(0, -1).join(", ")}, and ${values[values.length - 1]}`;
 }
 
+function prefixSummaryFor(prefixes: readonly string[]) {
+  if (prefixes.length === 0) return "TeaCSS exposes the property as utility classes.";
+  if (prefixes.length === 1) {
+    const prefix = prefixes[0] ?? "";
+    if (prefix === "bare values") return "TeaCSS exposes it through bare values.";
+    return `TeaCSS exposes it through the ${prefix} token prefix.`;
+  }
+  if (prefixes.length > 4) return `TeaCSS exposes it through several token prefixes, including the ${formatList(prefixes.slice(0, 3))} forms.`;
+  return `TeaCSS exposes it through the ${formatList(prefixes)} token prefixes.`;
+}
+
 function introByPattern(category: string, property: string, cssProperties: readonly string[]) {
   if (directIntros[property]) return directIntros[property];
 
@@ -343,6 +354,5 @@ function introByPattern(category: string, property: string, cssProperties: reado
 export function learningIntroForProperty(category: string, property: string, rows: readonly LearningTokenRow[]) {
   const cssProperties = declaredProperties(rows);
   const prefixes = tokenPrefixes(rows);
-  const prefixSummary = prefixes.length > 4 ? `TeaCSS exposes it through prefixes such as ${formatList(prefixes.slice(0, 3))}.` : prefixes.length > 0 ? `TeaCSS exposes it through ${formatList(prefixes)}.` : "TeaCSS exposes the property as utility classes.";
-  return `${introByPattern(category, property, cssProperties)} ${prefixSummary} Hover tokens for exact CSS.`;
+  return `${introByPattern(category, property, cssProperties)} ${prefixSummaryFor(prefixes)} Hover tokens for exact CSS.`;
 }
