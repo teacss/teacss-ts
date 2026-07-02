@@ -4,6 +4,13 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import tables from "./tables.generated.json";
 import { propRender } from "./vocabRender";
 
+function dataExampleTokenAttribute(token: string) {
+  const html = renderToStaticMarkup(<span data-example-token={token} />);
+  const match = html.match(/data-example-token="[^"]*"/);
+  if (!match) throw new Error(`Could not render data-example-token for ${token}`);
+  return match[0];
+}
+
 test("propRender keeps large vocab pages as token coverage", () => {
   const Render = propRender("borders", "border-color");
   const html = renderToStaticMarkup(<Render />);
@@ -177,17 +184,18 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   expect(html).not.toContain("TeaCSS classes for background-size");
 });
 
-test("reference-only property pages include at least one rendered example token", () => {
+test("reference-only property pages render every generated token as an example", () => {
   const missing: string[] = [];
 
   for (const [category, group] of Object.entries(tables)) {
     for (const [property, rows] of Object.entries(group)) {
       const Render = propRender(category, property);
       const html = renderToStaticMarkup(<Render />);
-      const examples = rows.filter((row) => html.includes(`data-example-token="${row.class}"`));
-      if (examples.length === 0) missing.push(`${category}/${property}`);
+      for (const row of rows) {
+        if (!html.includes(dataExampleTokenAttribute(row.class))) missing.push(`${category}/${property}/${row.class}`);
+      }
     }
   }
 
   expect(missing).toEqual([]);
-}, 20_000);
+}, 30_000);

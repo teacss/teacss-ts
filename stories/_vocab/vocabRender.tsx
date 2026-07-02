@@ -15,7 +15,6 @@ const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
 const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "#7c3aed", overflowWrap: "anywhere" };
 const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const compactClassLimit = 30;
-const exampleLimit = 3;
 const authoredGuidanceCategories = new Set([
   "a11y",
   "alignments",
@@ -121,14 +120,6 @@ function guidanceRowsFor(rows: VocabRow[]): RuleGuidanceRow[] {
   }));
 }
 
-function safeExampleRows(rows: VocabRow[]) {
-  const preferred = rows.filter((row) => {
-    const css = row.css;
-    return !css.includes("display:none") && !css.includes("visibility:hidden") && !css.includes("content-visibility:hidden") && !css.includes("opacity:0") && !css.startsWith("all:");
-  });
-  return (preferred.length > 0 ? preferred : rows).slice(0, exampleLimit);
-}
-
 function cssForExample(css: string) {
   return css.replace(/\}+$/g, "");
 }
@@ -144,15 +135,14 @@ function exampleCss(owner: string, rows: readonly VocabRow[]) {
 }
 
 function RuleExamplePreview({ category, property, rows }: { category: string; property: string; rows: VocabRow[] }) {
-  const examples = safeExampleRows(rows);
-  if (examples.length === 0) return null;
+  if (rows.length === 0) return null;
   const owner = exampleOwner(category, property);
 
   return (
-    <DemoSection label={`${property} examples`} note="Representative rendered samples for this property page. Each sample applies one generated token to the preview box below it.">
-      <style>{exampleCss(owner, examples)}</style>
+    <DemoSection label={`${property} examples`} note="Every generated value on this property page gets a rendered sample. Each sample applies its token to the preview box below it.">
+      <style>{exampleCss(owner, rows)}</style>
       <div style={exampleGrid}>
-        {examples.map((row, index) => (
+        {rows.map((row, index) => (
           <div key={row.class} style={exampleCard}>
             <code style={exampleLabel}>{row.class}</code>
             <div style={exampleFrame}>
