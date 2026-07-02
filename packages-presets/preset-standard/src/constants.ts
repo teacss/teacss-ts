@@ -196,6 +196,12 @@ export const rubyOverhangValues = ["auto", "none", ...globalKeywords] as const;
 export const contentValues = ["normal", "none", "open-quote", "close-quote", "no-open-quote", "no-close-quote"] as const;
 // `quotes`: W3C `none | auto | [<string> <string>]+`. Custom quote-pair strings need quotes which `[…]` cannot emit, so they must come through a `$var`.
 export const quotesValues = ["none", "auto", ...globalKeywords] as const;
+export const stringSetValues = ["none", ...globalKeywords] as const;
+export const bookmarkLevelValues = ["none", ...globalKeywords] as const;
+export const bookmarkStateValues = ["open", "closed", ...globalKeywords] as const;
+export const runningValues = ["none", ...globalKeywords] as const;
+export const footnoteDisplayValues = ["block", "inline", "compact", ...globalKeywords] as const;
+export const footnotePolicyValues = ["auto", "line", "block", ...globalKeywords] as const;
 export const tabSizeValues = ["0", "1", "2", "4", "8"] as const;
 
 // backgrounds

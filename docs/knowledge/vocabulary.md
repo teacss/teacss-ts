@@ -1678,6 +1678,57 @@ TeaCSS 使用 `list-marker-side:` 前缀,避免与既有 `marker-*` 标记伪元
 | `counter-set:none` | `counter-set: none` | 字面关键字 |
 | `counter-set:[…]` / `$x` / 全局关键字 | `counter-set: …` | 任意值 / css-var / 全局兜底 |
 
+### `string-set:` → `string-set`
+
+> 用于分页媒体(named strings):把当前元素的文字或 content-list 捕获到命名字符串,再由页眉/页脚引用。复杂 `<content-list>` 必须用 `[…]`;不接受裸 `string-set:heading`,避免把不完整语法误当有效规则。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `string-set:none` | `string-set: none` | 清除命名字符串捕获 |
+| `string-set:[heading_content(text)]` | `string-set: heading content(text)` | 把元素文本捕获到 `heading` 命名字符串 |
+| `string-set:[chapter_'_'counter(chapter)]` | `string-set: chapter ' 'counter(chapter)` | content-list 任意值;`_` → 空格 |
+| `string-set:$strings` / 全局关键字 | `string-set: var(--strings)` / `inherit` | css-var / 全局兜底 |
+
+### `bookmark-level:` / `bookmark-label:` / `bookmark-state:` → document bookmarks
+
+> 这些 CSS Generated Content 属性用于生成文档/PDF 书签轮廓。TeaCSS 保持三个 longhand 前缀,方便教学和合并覆盖。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `bookmark-level:none` | `bookmark-level: none` | 不生成书签 |
+| `bookmark-level:1` / `2` / `3` | `bookmark-level: <integer>` | 正整数 outline 层级;`0`/负数不生成 |
+| `bookmark-level:$level` / 全局关键字 | `bookmark-level: var(--level)` / `inherit` | css-var / 全局兜底 |
+| `bookmark-label:[content(text)]` | `bookmark-label: content(text)` | 使用元素文本作为书签标签 |
+| `bookmark-label:[attr(title)]` | `bookmark-label: attr(title)` | 使用属性值作为书签标签 |
+| `bookmark-label:$label` / 全局关键字 | `bookmark-label: var(--label)` / `initial` | css-var / 全局兜底 |
+| `bookmark-state:open` / `closed` | `bookmark-state: open` / `closed` | 生成书签默认展开或折叠 |
+| `bookmark-state:$state` / 全局关键字 | `bookmark-state: var(--state)` / `inherit` | css-var / 全局兜底 |
+
+### `running:` → running
+
+> GCPM running elements 用真实元素作为分页页眉/页脚来源。`running:` 属性只接受 `none`、custom-ident、`$var`、`[…]` 或全局关键字;`running:running(header)` 是 `position:running(header)` 旧式写法,不会由本前缀生成。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `running:none` | `running: none` | 不捕获为 running element |
+| `running:chapter` / `running:--folio` | `running: chapter` / `--folio` | custom-ident 来源名 |
+| `running:$name` / 全局关键字 | `running: var(--name)` / `inherit` | css-var / 全局兜底 |
+
+### `footnote-display:` / `footnote-policy:` → footnotes
+
+> GCPM footnote 属性用于分页/出版排版。`footnote-display:` 决定脚注区布局方式;`footnote-policy:` 决定脚注引用与脚注内容跨页时要保留在一起的程度。
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `footnote-display:block` | `footnote-display: block` | 每条脚注单独成块 |
+| `footnote-display:inline` | `footnote-display: inline` | 短脚注可同行排布 |
+| `footnote-display:compact` | `footnote-display: compact` | 可行时 inline,否则 block |
+| `footnote-display:$display` / 全局关键字 | `footnote-display: var(--display)` / `inherit` | css-var / 全局兜底 |
+| `footnote-policy:auto` | `footnote-policy: auto` | 由 formatter 决定保留策略 |
+| `footnote-policy:line` | `footnote-policy: line` | 至少让脚注第一行跟随引用 |
+| `footnote-policy:block` | `footnote-policy: block` | 尽量让整块脚注跟随引用 |
+| `footnote-policy:$policy` / 全局关键字 | `footnote-policy: var(--policy)` / `inherit` | css-var / 全局兜底 |
+
 ---
 
 ## Backgrounds

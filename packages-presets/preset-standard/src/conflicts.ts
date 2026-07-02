@@ -193,6 +193,13 @@ const overlaps: Overlaps = {
   "scroll-start-target": ["scroll-start-target"],
   "scroll-initial-target": ["scroll-initial-target"],
   "list-marker-side": ["marker-side"],
+  "string-set": ["string-set"],
+  "bookmark-level": ["bookmark-level"],
+  "bookmark-label": ["bookmark-label"],
+  "bookmark-state": ["bookmark-state"],
+  running: ["running"],
+  "footnote-display": ["footnote-display"],
+  "footnote-policy": ["footnote-policy"],
 
   "line-clamp": ["-webkit-line-clamp", ...overflowAtoms, "display", "-webkit-box-orient"],
   sr: screenReaderAtoms,

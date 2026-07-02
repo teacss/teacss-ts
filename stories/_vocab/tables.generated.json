@@ -9805,6 +9805,128 @@
         "class": "quotes:$q",
         "css": "quotes:var(--q);"
       }
+    ],
+    "string-set": [
+      {
+        "class": "string-set:none",
+        "css": "string-set:none;"
+      },
+      {
+        "class": "string-set:[heading_content(text)]",
+        "css": "string-set:heading content(text);"
+      },
+      {
+        "class": "string-set:[chapter_'_'counter(chapter)]",
+        "css": "string-set:chapter ' 'counter(chapter);"
+      },
+      {
+        "class": "string-set:$strings",
+        "css": "string-set:var(--strings);"
+      }
+    ],
+    "bookmark-level": [
+      {
+        "class": "bookmark-level:none",
+        "css": "bookmark-level:none;"
+      },
+      {
+        "class": "bookmark-level:1",
+        "css": "bookmark-level:1;"
+      },
+      {
+        "class": "bookmark-level:2",
+        "css": "bookmark-level:2;"
+      },
+      {
+        "class": "bookmark-level:3",
+        "css": "bookmark-level:3;"
+      },
+      {
+        "class": "bookmark-level:$level",
+        "css": "bookmark-level:var(--level);"
+      }
+    ],
+    "bookmark-label": [
+      {
+        "class": "bookmark-label:[content(text)]",
+        "css": "bookmark-label:content(text);"
+      },
+      {
+        "class": "bookmark-label:[attr(title)]",
+        "css": "bookmark-label:attr(title);"
+      },
+      {
+        "class": "bookmark-label:$label",
+        "css": "bookmark-label:var(--label);"
+      }
+    ],
+    "bookmark-state": [
+      {
+        "class": "bookmark-state:open",
+        "css": "bookmark-state:open;"
+      },
+      {
+        "class": "bookmark-state:closed",
+        "css": "bookmark-state:closed;"
+      },
+      {
+        "class": "bookmark-state:$state",
+        "css": "bookmark-state:var(--state);"
+      }
+    ],
+    "running": [
+      {
+        "class": "running:none",
+        "css": "running:none;"
+      },
+      {
+        "class": "running:chapter",
+        "css": "running:chapter;"
+      },
+      {
+        "class": "running:--folio",
+        "css": "running:--folio;"
+      },
+      {
+        "class": "running:$name",
+        "css": "running:var(--name);"
+      }
+    ],
+    "footnote-display": [
+      {
+        "class": "footnote-display:block",
+        "css": "footnote-display:block;"
+      },
+      {
+        "class": "footnote-display:inline",
+        "css": "footnote-display:inline;"
+      },
+      {
+        "class": "footnote-display:compact",
+        "css": "footnote-display:compact;"
+      },
+      {
+        "class": "footnote-display:$display",
+        "css": "footnote-display:var(--display);"
+      }
+    ],
+    "footnote-policy": [
+      {
+        "class": "footnote-policy:auto",
+        "css": "footnote-policy:auto;"
+      },
+      {
+        "class": "footnote-policy:line",
+        "css": "footnote-policy:line;"
+      },
+      {
+        "class": "footnote-policy:block",
+        "css": "footnote-policy:block;"
+      },
+      {
+        "class": "footnote-policy:$policy",
+        "css": "footnote-policy:var(--policy);"
+      }
     ]
   },
   "text": {

@@ -94,6 +94,57 @@ describe("quotes", () => {
   assertRule("quotes:unset", ".quotes\\:unset{quotes:unset;}");
 });
 
+describe("generated content for paged media", () => {
+  assertRule("string-set:none", ".string-set\\:none{string-set:none;}");
+  assertRule("string-set:[heading_content(text)]", ".string-set\\:\\[heading_content\\(text\\)\\]{string-set:heading content(text);}");
+  assertRule("string-set:[chapter_'_'counter(chapter)]", ".string-set\\:\\[chapter_\\'_\\'counter\\(chapter\\)\\]{string-set:chapter ' 'counter(chapter);}");
+  assertRule("string-set:$strings", ".string-set\\:\\$strings{string-set:var(--strings);}");
+  assertRule("string-set:inherit", ".string-set\\:inherit{string-set:inherit;}");
+  assertRule("string-set:heading", "");
+
+  assertRule("bookmark-level:none", ".bookmark-level\\:none{bookmark-level:none;}");
+  assertRule("bookmark-level:1", ".bookmark-level\\:1{bookmark-level:1;}");
+  assertRule("bookmark-level:3", ".bookmark-level\\:3{bookmark-level:3;}");
+  assertRule("bookmark-level:$level", ".bookmark-level\\:\\$level{bookmark-level:var(--level);}");
+  assertRule("bookmark-level:inherit", ".bookmark-level\\:inherit{bookmark-level:inherit;}");
+  assertRule("bookmark-level:0", "");
+  assertRule("bookmark-level:-1", "");
+
+  assertRule("bookmark-label:[content(text)]", ".bookmark-label\\:\\[content\\(text\\)\\]{bookmark-label:content(text);}");
+  assertRule("bookmark-label:[attr(title)]", ".bookmark-label\\:\\[attr\\(title\\)\\]{bookmark-label:attr(title);}");
+  assertRule("bookmark-label:$label", ".bookmark-label\\:\\$label{bookmark-label:var(--label);}");
+  assertRule("bookmark-label:initial", ".bookmark-label\\:initial{bookmark-label:initial;}");
+  assertRule("bookmark-label:content(text)", "");
+
+  assertRule("bookmark-state:open", ".bookmark-state\\:open{bookmark-state:open;}");
+  assertRule("bookmark-state:closed", ".bookmark-state\\:closed{bookmark-state:closed;}");
+  assertRule("bookmark-state:$state", ".bookmark-state\\:\\$state{bookmark-state:var(--state);}");
+  assertRule("bookmark-state:inherit", ".bookmark-state\\:inherit{bookmark-state:inherit;}");
+  assertRule("bookmark-state:auto", "");
+
+  assertRule("running:none", ".running\\:none{running:none;}");
+  assertRule("running:chapter", ".running\\:chapter{running:chapter;}");
+  assertRule("running:--folio", ".running\\:--folio{running:--folio;}");
+  assertRule("running:$name", ".running\\:\\$name{running:var(--name);}");
+  assertRule("running:inherit", ".running\\:inherit{running:inherit;}");
+  assertRule("running:123", "");
+  assertRule("running:running(header)", "");
+
+  assertRule("footnote-display:block", ".footnote-display\\:block{footnote-display:block;}");
+  assertRule("footnote-display:inline", ".footnote-display\\:inline{footnote-display:inline;}");
+  assertRule("footnote-display:compact", ".footnote-display\\:compact{footnote-display:compact;}");
+  assertRule("footnote-display:$display", ".footnote-display\\:\\$display{footnote-display:var(--display);}");
+  assertRule("footnote-display:inherit", ".footnote-display\\:inherit{footnote-display:inherit;}");
+  assertRule("footnote-display:auto", "");
+
+  assertRule("footnote-policy:auto", ".footnote-policy\\:auto{footnote-policy:auto;}");
+  assertRule("footnote-policy:line", ".footnote-policy\\:line{footnote-policy:line;}");
+  assertRule("footnote-policy:block", ".footnote-policy\\:block{footnote-policy:block;}");
+  assertRule("footnote-policy:$policy", ".footnote-policy\\:\\$policy{footnote-policy:var(--policy);}");
+  assertRule("footnote-policy:inherit", ".footnote-policy\\:inherit{footnote-policy:inherit;}");
+  assertRule("footnote-policy:compact", "");
+});
+
 describe("merge behavior", () => {
   assertMerge(["list-style-position:inside", "list-style-position:outside"], "list-style-position:outside");
   assertMerge(["list-style-type:disc", "list-style-type:decimal"], "list-style-type:decimal");
@@ -104,6 +155,13 @@ describe("merge behavior", () => {
   assertMerge(["counter-increment:[c_1]", "counter-increment:[c_2]"], "counter-increment:[c_2]");
   assertMerge(["counter-set:[c_0]", "counter-set:[c_1]"], "counter-set:[c_1]");
   assertMerge(["quotes:auto", "quotes:none"], "quotes:none");
+  assertMerge(["string-set:none", "string-set:[heading_content(text)]"], "string-set:[heading_content(text)]");
+  assertMerge(["bookmark-level:1", "bookmark-level:2"], "bookmark-level:2");
+  assertMerge(["bookmark-label:[content(text)]", "bookmark-label:[attr(title)]"], "bookmark-label:[attr(title)]");
+  assertMerge(["bookmark-state:open", "bookmark-state:closed"], "bookmark-state:closed");
+  assertMerge(["running:chapter", "running:appendix"], "running:appendix");
+  assertMerge(["footnote-display:block", "footnote-display:compact"], "footnote-display:compact");
+  assertMerge(["footnote-policy:auto", "footnote-policy:block"], "footnote-policy:block");
 
   assertMerge(["content:normal!", "content:empty"], "content:normal!");
   assertMerge(["content:normal@hover", "content:empty"], "content:normal@hover content:empty");

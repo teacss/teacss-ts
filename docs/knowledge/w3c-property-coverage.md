@@ -51,8 +51,8 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 527 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 114 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 已提供 | 534 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 107 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
 | TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
@@ -76,8 +76,8 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 527 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 114 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 已提供 | 534 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 107 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
@@ -383,16 +383,16 @@ td:last-child {
 |---|:---:|:---:|---|
 | [`content-visibility`](https://www.w3.org/TR/css-contain-2/#propdef-content-visibility) | ✓ | WD | `content-vis:`; 建议保留: 浏览器 UI、可访问性或渲染控制基础属性,保留价值高。 |
 
-### css-content-3 (2/6)
+### css-content-3 (6/6)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`bookmark-label`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-label) | 待提供 | WD | 建议名称: `bookmark-label:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
-| [`bookmark-level`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-level) | 待提供 | WD | 建议名称: `bookmark-level:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
-| [`bookmark-state`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-state) | 待提供 | WD | 建议名称: `bookmark-state:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
+| [`bookmark-label`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-label) | ✓ | WD | `bookmark-label:`; Generated Content / paged media 书签标签 longhand,支持 content-list 任意值、变量和全局关键字。 |
+| [`bookmark-level`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-level) | ✓ | WD | `bookmark-level:`; Generated Content / paged media 书签层级 longhand,支持 `none`、正整数、变量和全局关键字。 |
+| [`bookmark-state`](https://www.w3.org/TR/css-content-3/#propdef-bookmark-state) | ✓ | WD | `bookmark-state:`; Generated Content / paged media 书签展开状态 longhand,支持 `open`/`closed`、变量和全局关键字。 |
 | [`content`](https://www.w3.org/TR/css-content-3/#propdef-content) | ✓ | WD | `content:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
 | [`quotes`](https://www.w3.org/TR/css-content-3/#propdef-quotes) | ✓ | WD | `quotes:`; 建议保留: 版面、分页或内容控制属性,虽偏专项但已有规则可用于教学。 |
-| [`string-set`](https://www.w3.org/TR/css-content-3/#propdef-string-set) | 待提供 | WD | 建议名称: `string-set:`; 建议提供: Generated Content / paged media 属性属于 W3C WD,适合低优先级专项教学。 |
+| [`string-set`](https://www.w3.org/TR/css-content-3/#propdef-string-set) | ✓ | WD | `string-set:`; Generated Content named strings,支持 `none`、bracketed content-list、变量和全局关键字。 |
 
 ### css-display-3 (3/3)
 
@@ -516,13 +516,13 @@ td:last-child {
 | [`rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-visibility-items) | 待提供 | WD | 建议名称: `rule-visibility-items:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
 | [`rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-width) | 待提供 | WD | 建议名称: `rule-width:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
 
-### css-gcpm-3 (0/3)
+### css-gcpm-3 (3/3)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`footnote-display`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-display) | 待提供 | WD | 建议名称: `footnote-display:`; 建议提供: GCPM 是分页/出版专项 WD,适合低优先级覆盖以保持 W3C 学习完整性。 |
-| [`footnote-policy`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-policy) | 待提供 | WD | 建议名称: `footnote-policy:`; 建议提供: GCPM 是分页/出版专项 WD,适合低优先级覆盖以保持 W3C 学习完整性。 |
-| [`running`](https://www.w3.org/TR/css-gcpm-3/#propdef-running) | 待提供 | WD | 建议名称: `running:`; 建议提供: GCPM 是分页/出版专项 WD,适合低优先级覆盖以保持 W3C 学习完整性。 |
+| [`footnote-display`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-display) | ✓ | WD | `footnote-display:`; GCPM footnote 布局 longhand,支持 `block`/`inline`/`compact`、变量和全局关键字。 |
+| [`footnote-policy`](https://www.w3.org/TR/css-gcpm-3/#propdef-footnote-policy) | ✓ | WD | `footnote-policy:`; GCPM footnote keep policy,支持 `auto`/`line`/`block`、变量和全局关键字。 |
+| [`running`](https://www.w3.org/TR/css-gcpm-3/#propdef-running) | ✓ | WD | `running:`; GCPM running element 来源名,支持 `none`、custom-ident、变量和全局关键字。 |
 
 ### css-grid-2 (13/15)
 

@@ -59,6 +59,20 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     balance: "Balances content across columns as evenly as possible.",
     "balance-all": "Balances content across all fragments when fragmentation applies.",
   },
+  "bookmark-level": {
+    none: "Does not create a document bookmark from this element.",
+    "1": "Creates a top-level document bookmark.",
+    "2": "Creates a second-level document bookmark nested under level 1.",
+    "3": "Creates a third-level document bookmark nested under level 2.",
+  },
+  "bookmark-label": {
+    "content(text)": "Uses this element's text as the generated bookmark label.",
+    "attr(title)": "Uses the title attribute as the generated bookmark label.",
+  },
+  "bookmark-state": {
+    open: "Starts the generated bookmark expanded.",
+    closed: "Starts the generated bookmark collapsed.",
+  },
   "color-interpolation-filters": {
     auto: "Lets the browser choose the color space for SVG filter primitive operations.",
     sRGB: "Runs SVG filter primitive color operations in sRGB.",
@@ -157,6 +171,16 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     condensed: "Requests a condensed width face when the font supports it.",
     expanded: "Requests an expanded width face when the font supports it.",
   },
+  "footnote-display": {
+    block: "Lays each footnote as a separate block.",
+    inline: "Lays footnotes inline in the footnote area.",
+    compact: "Uses inline footnotes when they fit and block layout when they do not.",
+  },
+  "footnote-policy": {
+    auto: "Lets the formatter decide how much footnote content must stay with the reference.",
+    line: "Keeps at least the first line of the footnote with the reference.",
+    block: "Keeps the whole footnote block with the reference when possible.",
+  },
   "object-fit": {
     fill: "Stretches replaced content to fill the box, even if the aspect ratio changes.",
     contain: "Scales replaced content to fit inside the box without cropping.",
@@ -244,6 +268,16 @@ const exactValueExplanations: Record<string, Record<string, string>> = {
     "grid-rows": "Reads grid items by visual rows.",
     "grid-columns": "Reads grid items by visual columns.",
     "grid-order": "Reads grid items in order-modified document order.",
+  },
+  running: {
+    none: "Does not make this element a running header or footer source.",
+    chapter: "Names this element as the chapter running element source.",
+    "--folio": "Names this element as the --folio running element source.",
+  },
+  "string-set": {
+    none: "Clears named string capture on this element.",
+    "heading content(text)": "Stores this element's text in the heading named string.",
+    "chapter ' 'counter(chapter)": "Stores a chapter label built from text and a counter.",
   },
   "text-align": {
     left: "Aligns inline content to the left edge of the line box.",
@@ -437,6 +471,22 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "list-style-position") return `Places list item markers with the ${decl.value} position.`;
   if (decl.property === "list-style-image") return `Uses ${decl.value} as the list item marker image.`;
   if (decl.property === "marker-side") return `Positions outside list markers using the ${decl.value} direction source.`;
+  if (decl.property === "string-set") {
+    if (decl.value === "none") return "Clears named string capture for paged media.";
+    return `Captures generated text into a named string using ${decl.value}.`;
+  }
+  if (decl.property === "bookmark-level") {
+    if (decl.value === "none") return "Does not create a generated document bookmark.";
+    return `Creates a generated document bookmark at outline level ${decl.value}.`;
+  }
+  if (decl.property === "bookmark-label") return `Builds the generated document bookmark label from ${decl.value}.`;
+  if (decl.property === "bookmark-state") return `Starts the generated document bookmark ${decl.value}.`;
+  if (decl.property === "running") {
+    if (decl.value === "none") return "Does not capture this element as a running header or footer source.";
+    return `Captures this element as the ${decl.value} running element source for paged media.`;
+  }
+  if (decl.property === "footnote-display") return `Lays out footnotes with the ${decl.value} display mode.`;
+  if (decl.property === "footnote-policy") return `Keeps footnote references and notes together using the ${decl.value} policy.`;
   if (decl.property === "text-decoration-line") {
     if (decl.value === "none") return "Removes visible text decoration lines.";
     return `Draws the ${decl.value} text decoration line.`;

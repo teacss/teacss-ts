@@ -247,6 +247,13 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "counter-set", prefixes: ["counter-set"], values: ["[section]", "[section_1]", "none"] },
     { property: "content", prefixes: ["content"], values: c.contentValues },
     { property: "quotes", prefixes: ["quotes"], values: ["none", "auto", "$q"] },
+    { property: "string-set", prefixes: ["string-set"], values: ["none", "[heading_content(text)]", "[chapter_'_'counter(chapter)]", "$strings"] },
+    { property: "bookmark-level", prefixes: ["bookmark-level"], values: ["none", "1", "2", "3", "$level"] },
+    { property: "bookmark-label", prefixes: ["bookmark-label"], values: ["[content(text)]", "[attr(title)]", "$label"] },
+    { property: "bookmark-state", prefixes: ["bookmark-state"], values: ["open", "closed", "$state"] },
+    { property: "running", prefixes: ["running"], values: ["none", "chapter", "--folio", "$name"] },
+    { property: "footnote-display", prefixes: ["footnote-display"], values: ["block", "inline", "compact", "$display"] },
+    { property: "footnote-policy", prefixes: ["footnote-policy"], values: ["auto", "line", "block", "$policy"] },
   ],
 
   text: [

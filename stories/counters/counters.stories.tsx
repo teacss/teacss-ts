@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo } from "./CountersDemo";
+import { BookmarkLabelDemo, BookmarkLevelDemo, BookmarkStateDemo, ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, FootnoteDisplayDemo, FootnotePolicyDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, RunningDemo, StringSetDemo } from "./CountersDemo";
 
 const meta = {
   title: "standard/counters",
@@ -18,3 +18,10 @@ export const CounterReset: Story = { name: "counter-reset", render: propRender("
 export const CounterSet: Story = { name: "counter-set", render: propRender("counters", "counter-set", CounterSetDemo) };
 export const Content: Story = { name: "content", render: propRender("counters", "content", ContentDemo) };
 export const Quotes: Story = { name: "quotes", render: propRender("counters", "quotes", QuotesDemo) };
+export const StringSet: Story = { name: "string-set", render: propRender("counters", "string-set", StringSetDemo) };
+export const BookmarkLevel: Story = { name: "bookmark-level", render: propRender("counters", "bookmark-level", BookmarkLevelDemo) };
+export const BookmarkLabel: Story = { name: "bookmark-label", render: propRender("counters", "bookmark-label", BookmarkLabelDemo) };
+export const BookmarkState: Story = { name: "bookmark-state", render: propRender("counters", "bookmark-state", BookmarkStateDemo) };
+export const Running: Story = { name: "running", render: propRender("counters", "running", RunningDemo) };
+export const FootnoteDisplay: Story = { name: "footnote-display", render: propRender("counters", "footnote-display", FootnoteDisplayDemo) };
+export const FootnotePolicy: Story = { name: "footnote-policy", render: propRender("counters", "footnote-policy", FootnotePolicyDemo) };
