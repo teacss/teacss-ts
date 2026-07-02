@@ -1,5 +1,5 @@
 import type { ComponentType, CSSProperties, ReactNode } from "react";
-import { explainCssDeclarations } from "../_shared/cssValueLearning";
+import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
 import { PropertyIntro, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleGuidanceRow, RuleGuidanceSection, type RuleTokenGroup } from "../_shared/RuleTokenGallery";
@@ -47,13 +47,7 @@ const rowsFor = (category: string, property: string) => data[category]?.[propert
 const isBare = (className: string) => !className.includes(":");
 
 function firstDeclaration(css: string) {
-  const declarations = css
-    .split(";")
-    .map((part) => {
-      const match = part.match(/^\s*([-\w]+)\s*:\s*(.+?)\s*$/);
-      return match ? { property: match[1], value: match[2] } : null;
-    })
-    .filter((decl): decl is { property: string; value: string } => Boolean(decl));
+  const declarations = cssLearningDeclarations(css);
   return declarations.find((decl) => !decl.property.startsWith("--")) ?? declarations[0] ?? null;
 }
 
@@ -102,7 +96,9 @@ function groupsFor(rows: VocabRow[]) {
   const groups = new Map<string, VocabRow[]>();
   for (const row of rows) {
     const key = groupKey(row);
-    groups.set(key, [...(groups.get(key) ?? []), row]);
+    const groupRows = groups.get(key);
+    if (groupRows) groupRows.push(row);
+    else groups.set(key, [row]);
   }
   return Array.from(groups, ([key, groupRows]): RuleTokenGroup => {
     return {

@@ -1,3 +1,5 @@
+import { cssLearningDeclarations } from "./cssValueLearning";
+
 export type LearningTokenRow = {
   class: string;
   css: string;
@@ -274,7 +276,7 @@ const directIntros: Record<string, string> = {
 function declaredProperties(rows: readonly LearningTokenRow[]) {
   const properties = new Set<string>();
   for (const row of rows) {
-    for (const match of row.css.matchAll(/(^|;)\s*([-\w]+)\s*:/g)) properties.add(match[2]);
+    for (const declaration of cssLearningDeclarations(row.css)) properties.add(declaration.property);
   }
   return Array.from(properties);
 }

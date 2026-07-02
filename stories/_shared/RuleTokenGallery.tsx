@@ -146,10 +146,12 @@ export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly Rul
 }
 
 export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance", bareGroupTitle = "bare shorthands" }: { rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string; bareGroupTitle?: string }) {
-  const groups = new Map<string, readonly RuleGuidanceRow[]>();
+  const groups = new Map<string, RuleGuidanceRow[]>();
   for (const row of rows) {
     const key = guidanceGroupKey(row.className, bareGroupTitle);
-    groups.set(key, [...(groups.get(key) ?? []), row]);
+    const groupRows = groups.get(key);
+    if (groupRows) groupRows.push(row);
+    else groups.set(key, [row]);
   }
 
   return (
