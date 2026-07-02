@@ -522,6 +522,31 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "item-cross") return `Controls generic item cross-axis placement with ${decl.value}.`;
   if (decl.property === "item-pack") return `Packs generic layout items with ${decl.value}.`;
   if (decl.property === "flow-tolerance") return `Uses ${decl.value} as Grid 3 placement slack.`;
+  if (decl.property === "column-rule-break" || decl.property === "row-rule-break") {
+    if (decl.value === "normal") return `Uses the default gap decoration break behavior for ${humanizeProperty(decl.property)}.`;
+    if (decl.value === "none") return `Keeps ${humanizeProperty(decl.property)} decorations continuous behind spanning items.`;
+    if (decl.value === "intersection") return `Breaks ${humanizeProperty(decl.property)} decorations at each visible gap segment intersection.`;
+    return `Controls ${humanizeProperty(decl.property)} break behavior with ${decl.value}.`;
+  }
+  if (/^(?:column|row)-rule-inset-(?:cap|junction)-(?:start|end)$/.test(decl.property)) {
+    if (decl.value === "overlap-join") return `Lets ${humanizeProperty(decl.property)} overlap joining gap decoration segments.`;
+    return `Insets ${humanizeProperty(decl.property)} by ${decl.value}.`;
+  }
+  if (decl.property === "column-rule-visibility-items" || decl.property === "row-rule-visibility-items") {
+    if (decl.value === "all") return `Shows ${humanizeProperty(decl.property)} decorations around all relevant items.`;
+    if (decl.value === "around") return `Shows ${humanizeProperty(decl.property)} decorations around item edges.`;
+    if (decl.value === "between") return `Shows ${humanizeProperty(decl.property)} decorations only between neighboring items.`;
+    if (decl.value === "normal") return `Uses the default item visibility behavior for ${humanizeProperty(decl.property)}.`;
+    return `Controls item-based gap decoration visibility with ${decl.value}.`;
+  }
+  if (decl.property === "rule-overlap") {
+    if (decl.value === "row-over-column") return "Paints row-direction gap decorations above column-direction decorations at intersections.";
+    if (decl.value === "column-over-row") return "Paints column-direction gap decorations above row-direction decorations at intersections.";
+    return `Controls gap decoration paint order with ${decl.value}.`;
+  }
+  if (decl.property === "column-rule-color" || decl.property === "row-rule-color") return `Colors ${humanizeProperty(decl.property)} decorations with ${decl.value}.`;
+  if (decl.property === "column-rule-style" || decl.property === "row-rule-style") return `Draws ${humanizeProperty(decl.property)} decorations with the ${decl.value} style.`;
+  if (decl.property === "column-rule-width" || decl.property === "row-rule-width") return `Draws ${humanizeProperty(decl.property)} decorations with ${decl.value} width.`;
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
   if (decl.property === "anchor-scope") return `Limits anchor-name visibility with ${decl.value}.`;

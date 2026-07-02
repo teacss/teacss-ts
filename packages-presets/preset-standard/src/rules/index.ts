@@ -11,6 +11,7 @@ import { counters } from "./counters";
 import { filters } from "./filters";
 import { flexbox } from "./flexbox";
 import { fonts } from "./fonts";
+import { gaps } from "./gaps";
 import { grid } from "./grid";
 import { interactivity } from "./interactivity";
 import { layout } from "./layout";
@@ -37,6 +38,7 @@ export const rules: Rule<Theme>[] = [
   sizing,
   positioning,
   flexbox,
+  gaps,
   grid,
   alignments,
   layout,

@@ -387,6 +387,63 @@
 
 ---
 
+## CSS Gaps Decorations
+
+> CSS Gaps Level 1 的 gap decoration longhand。`gap:`/`gap-x:`/`gap-y:` 仍在 Flexbox 章节;这里仅记录 row/column gap rule 装饰线。W3C shorthand (`rule-*`, `column-rule-inset*`, `row-rule-inset*`) 暂不提供,保持 longhand 输出可预测。
+
+### `column-rule-break:` / `row-rule-break:` → gap decoration break behavior
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `column-rule-break:normal` / `row-rule-break:normal` | `<prop>: normal` | 默认 decoration segment break 行为 |
+| `column-rule-break:none` / `row-rule-break:none` | `<prop>: none` | 不因 spanning items 中断 decoration |
+| `column-rule-break:intersection` / `row-rule-break:intersection` | `<prop>: intersection` | 在 gap segment intersection 处中断 |
+| `column-rule-break:$mode` / 全局关键字 | `<prop>: …` | css-var / 全局兜底 |
+
+### inset endpoint longhands → `*-rule-inset-(cap|junction)-(start|end)`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `column-rule-inset-cap-start:2` | `column-rule-inset-cap-start: calc(var(--spacing) * 2)` | 数值走 spacing scale |
+| `column-rule-inset-cap-end:1x` | `column-rule-inset-cap-end: var(--spacing-1x)` | 命名 spacing key |
+| `row-rule-inset-junction-start:[-5px]` | `row-rule-inset-junction-start: -5px` | 任意 length/percentage/list grammar 用 `[…]` |
+| `row-rule-inset-junction-end:$inset` | `row-rule-inset-junction-end: var(--inset)` | 变量 |
+| `column-rule-inset-cap-start:overlap-join` | `overlap-join` | W3C endpoint join 关键字;另支持全局关键字 |
+
+支持的 endpoint 前缀: `column-rule-inset-cap-start:`, `column-rule-inset-cap-end:`, `column-rule-inset-junction-start:`, `column-rule-inset-junction-end:`, `row-rule-inset-cap-start:`, `row-rule-inset-cap-end:`, `row-rule-inset-junction-start:`, `row-rule-inset-junction-end:`。
+
+### `column-rule-visibility-items:` / `row-rule-visibility-items:` → item-based rule visibility
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `column-rule-visibility-items:all` | `column-rule-visibility-items: all` | 绘制全部相关 item decoration |
+| `column-rule-visibility-items:around` | `<prop>: around` | 围绕 item 边绘制 |
+| `row-rule-visibility-items:between` | `row-rule-visibility-items: between` | 仅在相邻 item 之间绘制 |
+| `row-rule-visibility-items:normal` | `<prop>: normal` | W3C 默认行为 |
+| `column-rule-visibility-items:$visibility` / 全局关键字 | `<prop>: …` | css-var / 全局兜底 |
+
+### `rule-overlap:` → gap decoration paint order
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `rule-overlap:row-over-column` | `rule-overlap: row-over-column` | row-direction decoration 在交叉处画在 column-direction 上方 |
+| `rule-overlap:column-over-row` | `rule-overlap: column-over-row` | column-direction decoration 画在 row-direction 上方 |
+| `rule-overlap:$paint` / 全局关键字 | `rule-overlap: …` | css-var / 全局兜底 |
+
+### color/style/width longhands → `column-rule-*` / `row-rule-*`
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `column-rule-color:red-800` / `row-rule-color:current` | `column-rule-color: var(--color-red-800)` / `row-rule-color: currentColor` | 复用 TeaCSS color grammar |
+| `column-rule-color:[red,_blue]` | `column-rule-color: red, blue` | W3C color list 用任意值携带 |
+| `row-rule-color:[repeat(2,_red,_blue)]` | `row-rule-color: repeat(2, red, blue)` | `repeat()` list grammar 用 `[…]` |
+| `column-rule-style:solid` / `row-rule-style:dotted` | `<prop>: solid` / `dotted` | 复用 border-style 关键字 |
+| `column-rule-style:[solid,_dashed]` | `column-rule-style: solid, dashed` | style list |
+| `column-rule-width:thin` / `row-rule-width:2` | `<prop>: thin` / `2px` | keyword 或 px 数值 |
+| `row-rule-width:[repeat(2,_1px,_3px)]` | `row-rule-width: repeat(2, 1px, 3px)` | width list / repeat grammar |
+
+---
+
 ## Grid
 
 ### `grid-columns:` / `grid-template-columns:` (+ `-rows`) → `grid-template-{columns,rows}`

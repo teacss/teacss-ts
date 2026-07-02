@@ -51,9 +51,9 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 540 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 99 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
-| TeaCSS 明确不提供 | 85 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
+| TeaCSS 已提供 | 559 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 60 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 明确不提供 | 105 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
 ## W3C 状态统计
@@ -76,9 +76,9 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 540 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 99 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
-| shorthand 固定不新增 | 21 | 当前明确不新增 TeaCSS 规则 |
+| 已提供 | 559 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 60 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| shorthand 固定不新增 | 41 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
 
@@ -466,55 +466,55 @@ td:last-child {
 | [`input-security`](https://drafts.csswg.org/css-forms-1/#propdef-input-security) | × | ED | 不提供: 标准名仍在编辑草案,实际生态主要是非标准 `-webkit-text-security`。 |
 | [`slider-orientation`](https://www.w3.org/TR/css-forms-1/#propdef-slider-orientation) | × | FPWD | 不提供: 表单控件专项属性,实现与教学证据不足。 |
 
-### css-gaps-1 (3/45)
+### css-gaps-1 (22/45)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`column-gap`](https://www.w3.org/TR/css-gaps-1/#propdef-column-gap) | ✓ | WD | `gap-x:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`column-rule`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule) | × | WD | 不提供: shorthand 固定不新增;由 `column-rule-*` longhand 项单独评审。 |
-| [`column-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-break) | 待提供 | WD | 建议名称: `column-rule-break:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-color) | 待提供 | WD | 建议名称: `column-rule-color:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset) | 待提供 | WD | 建议名称: `column-rule-inset:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap) | 待提供 | WD | 建议名称: `column-rule-inset-cap:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end) | 待提供 | WD | 建议名称: `column-rule-inset-cap-end:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start) | 待提供 | WD | 建议名称: `column-rule-inset-cap-start:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-end) | 待提供 | WD | 建议名称: `column-rule-inset-end:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction) | 待提供 | WD | 建议名称: `column-rule-inset-junction:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end) | 待提供 | WD | 建议名称: `column-rule-inset-junction-end:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start) | 待提供 | WD | 建议名称: `column-rule-inset-junction-start:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-start) | 待提供 | WD | 建议名称: `column-rule-inset-start:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-style) | 待提供 | WD | 建议名称: `column-rule-style:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-visibility-items) | 待提供 | WD | 建议名称: `column-rule-visibility-items:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
-| [`column-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-width) | 待提供 | WD | 建议名称: `column-rule-width:`; 建议提供: column rule longhand 可教学列间分隔线,与 gap/columns 规则成组。 |
+| [`column-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-break) | ✓ | WD | `column-rule-break:`; CSS Gaps decoration break longhand,支持 `normal`/`none`/`intersection`、变量和全局关键字。 |
+| [`column-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-color) | ✓ | WD | `column-rule-color:`; column-direction gap decoration color list,复用 color grammar,复杂 list/repeat 用 `[…]`。 |
+| [`column-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset) | × | WD | 不提供: W3C shorthand;由 endpoint longhand `column-rule-inset-(cap|junction)-(start|end):` 表达。 |
+| [`column-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-inset-cap-start`/`column-rule-inset-cap-end`。 |
+| [`column-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-end) | ✓ | WD | `column-rule-inset-cap-end:`; column gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-cap-start) | ✓ | WD | `column-rule-inset-cap-start:`; column gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-end) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-end` endpoint longhand。 |
+| [`column-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-inset-junction-start`/`column-rule-inset-junction-end`。 |
+| [`column-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-end) | ✓ | WD | `column-rule-inset-junction-end:`; column gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-junction-start) | ✓ | WD | `column-rule-inset-junction-start:`; column gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`column-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-inset-start) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-start` endpoint longhand。 |
+| [`column-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-style) | ✓ | WD | `column-rule-style:`; column-direction gap decoration style list,支持 border-style 关键字、变量、全局和 `[…]` list/repeat。 |
+| [`column-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-visibility-items) | ✓ | WD | `column-rule-visibility-items:`; item-based column decoration visibility longhand,支持 `all`/`around`/`between`/`normal`、变量和全局关键字。 |
+| [`column-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-column-rule-width) | ✓ | WD | `column-rule-width:`; column-direction gap decoration width list,支持 `thin`/`medium`/`thick`、px 数值、变量、全局和 `[…]` list/repeat。 |
 | [`gap`](https://www.w3.org/TR/css-gaps-1/#propdef-gap) | ✓ | WD | `gap:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`row-gap`](https://www.w3.org/TR/css-gaps-1/#propdef-row-gap) | ✓ | WD | `gap-y:`; 建议保留: 现代 CSS 架构能力或布局基础能力,与 TeaCSS 可预测语法契合。 |
 | [`row-rule`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule) | × | WD | 不提供: shorthand 固定不新增;由 `row-rule-*` longhand 项单独评审。 |
-| [`row-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-break) | 待提供 | WD | 建议名称: `row-rule-break:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-color) | 待提供 | WD | 建议名称: `row-rule-color:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset) | 待提供 | WD | 建议名称: `row-rule-inset:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap) | 待提供 | WD | 建议名称: `row-rule-inset-cap:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end) | 待提供 | WD | 建议名称: `row-rule-inset-cap-end:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start) | 待提供 | WD | 建议名称: `row-rule-inset-cap-start:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-end) | 待提供 | WD | 建议名称: `row-rule-inset-end:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction) | 待提供 | WD | 建议名称: `row-rule-inset-junction:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end) | 待提供 | WD | 建议名称: `row-rule-inset-junction-end:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start) | 待提供 | WD | 建议名称: `row-rule-inset-junction-start:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-start) | 待提供 | WD | 建议名称: `row-rule-inset-start:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-style) | 待提供 | WD | 建议名称: `row-rule-style:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-visibility-items) | 待提供 | WD | 建议名称: `row-rule-visibility-items:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
-| [`row-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-width) | 待提供 | WD | 建议名称: `row-rule-width:`; 建议提供: row rule longhand 可教学行间分隔线,与 gap 规则成组。 |
+| [`row-rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-break) | ✓ | WD | `row-rule-break:`; CSS Gaps decoration break longhand,支持 `normal`/`none`/`intersection`、变量和全局关键字。 |
+| [`row-rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-color) | ✓ | WD | `row-rule-color:`; row-direction gap decoration color list,复用 color grammar,复杂 list/repeat 用 `[…]`。 |
+| [`row-rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset) | × | WD | 不提供: W3C shorthand;由 endpoint longhand `row-rule-inset-(cap|junction)-(start|end):` 表达。 |
+| [`row-rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap) | × | WD | 不提供: W3C shorthand,展开到 `row-rule-inset-cap-start`/`row-rule-inset-cap-end`。 |
+| [`row-rule-inset-cap-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-end) | ✓ | WD | `row-rule-inset-cap-end:`; row gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-cap-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-cap-start) | ✓ | WD | `row-rule-inset-cap-start:`; row gap decoration cap endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-end) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-end` endpoint longhand。 |
+| [`row-rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction) | × | WD | 不提供: W3C shorthand,展开到 `row-rule-inset-junction-start`/`row-rule-inset-junction-end`。 |
+| [`row-rule-inset-junction-end`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-end) | ✓ | WD | `row-rule-inset-junction-end:`; row gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-junction-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-junction-start) | ✓ | WD | `row-rule-inset-junction-start:`; row gap decoration junction endpoint longhand,支持 spacing、length/percentage、`overlap-join`、变量和全局关键字。 |
+| [`row-rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-inset-start) | × | WD | 不提供: W3C shorthand,展开到 cap/junction 的 `*-start` endpoint longhand。 |
+| [`row-rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-style) | ✓ | WD | `row-rule-style:`; row-direction gap decoration style list,支持 border-style 关键字、变量、全局和 `[…]` list/repeat。 |
+| [`row-rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-visibility-items) | ✓ | WD | `row-rule-visibility-items:`; item-based row decoration visibility longhand,支持 `all`/`around`/`between`/`normal`、变量和全局关键字。 |
+| [`row-rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-row-rule-width) | ✓ | WD | `row-rule-width:`; row-direction gap decoration width list,支持 `thin`/`medium`/`thick`、px 数值、变量、全局和 `[…]` list/repeat。 |
 | [`rule`](https://www.w3.org/TR/css-gaps-1/#propdef-rule) | × | WD | 不提供: shorthand 固定不新增;由 `rule-*` longhand 项单独评审。 |
-| [`rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-break) | 待提供 | WD | 建议名称: `rule-break:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-color) | 待提供 | WD | 建议名称: `rule-color:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset) | 待提供 | WD | 建议名称: `rule-inset:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-cap) | 待提供 | WD | 建议名称: `rule-inset-cap:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-end) | 待提供 | WD | 建议名称: `rule-inset-end:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-junction) | 待提供 | WD | 建议名称: `rule-inset-junction:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-start) | 待提供 | WD | 建议名称: `rule-inset-start:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-overlap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-overlap) | 待提供 | WD | 建议名称: `rule-overlap:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-style) | 待提供 | WD | 建议名称: `rule-style:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-visibility-items) | 待提供 | WD | 建议名称: `rule-visibility-items:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
-| [`rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-width) | 待提供 | WD | 建议名称: `rule-width:`; 建议提供: rule longhand 可统一讲解行/列分隔线模型,实现优先级可低于常用布局。 |
+| [`rule-break`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-break) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-break` 和 `row-rule-break`。 |
+| [`rule-color`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-color) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-color` 和 `row-rule-color`。 |
+| [`rule-inset`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset) | × | WD | 不提供: W3C shorthand,展开到 column/row rule inset shorthands及其 endpoint longhand。 |
+| [`rule-inset-cap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-cap) | × | WD | 不提供: W3C shorthand,展开到 column/row cap inset shorthands。 |
+| [`rule-inset-end`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-end) | × | WD | 不提供: W3C shorthand,展开到 column/row `*-end` endpoint longhand。 |
+| [`rule-inset-junction`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-junction) | × | WD | 不提供: W3C shorthand,展开到 column/row junction inset shorthands。 |
+| [`rule-inset-start`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-inset-start) | × | WD | 不提供: W3C shorthand,展开到 column/row `*-start` endpoint longhand。 |
+| [`rule-overlap`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-overlap) | ✓ | WD | `rule-overlap:`; gap decoration intersection paint order longhand,支持 `row-over-column`/`column-over-row`、变量和全局关键字。 |
+| [`rule-style`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-style) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-style` 和 `row-rule-style`。 |
+| [`rule-visibility-items`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-visibility-items) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-visibility-items` 和 `row-rule-visibility-items`。 |
+| [`rule-width`](https://www.w3.org/TR/css-gaps-1/#propdef-rule-width) | × | WD | 不提供: W3C shorthand,展开到 `column-rule-width` 和 `row-rule-width`。 |
 
 ### css-gcpm-3 (3/3)
 

@@ -108,6 +108,27 @@ const backdropComponentAtoms = {
 const pauseAtoms = ["pause-before", "pause-after"];
 const restAtoms = ["rest-before", "rest-after"];
 const cueAtoms = ["cue-before", "cue-after"];
+const gapDecorationLonghandAtoms = [
+  "column-rule-break",
+  "row-rule-break",
+  "column-rule-inset-cap-start",
+  "column-rule-inset-cap-end",
+  "column-rule-inset-junction-start",
+  "column-rule-inset-junction-end",
+  "row-rule-inset-cap-start",
+  "row-rule-inset-cap-end",
+  "row-rule-inset-junction-start",
+  "row-rule-inset-junction-end",
+  "column-rule-visibility-items",
+  "row-rule-visibility-items",
+  "rule-overlap",
+  "column-rule-color",
+  "row-rule-color",
+  "column-rule-style",
+  "row-rule-style",
+  "column-rule-width",
+  "row-rule-width",
+] as const;
 
 const overlaps: Overlaps = {
   ...one("display"),
@@ -134,6 +155,7 @@ const overlaps: Overlaps = {
   gap: ["column-gap", "row-gap"],
   "gap-x": ["column-gap"],
   "gap-y": ["row-gap"],
+  ...Object.fromEntries(gapDecorationLonghandAtoms.map((property) => [property, [property]])),
   "place-content": ["align-content", "justify-content"],
   "align-content": ["align-content"],
   "justify-content": ["justify-content"],
