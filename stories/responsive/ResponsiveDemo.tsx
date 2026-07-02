@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { HighlightedCode } from "../_shared/CodeHighlight";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 
 // How to do responsive design in TeaCSS (mirrors tailwindcss.com/docs/responsive-design,
 // TeaCSS syntax). The demos use real TeaCSS classes — the PostCSS plugin scans this
@@ -49,17 +50,52 @@ function Section({ title, intro, children }: { title: string; intro?: ReactNode;
 
 const pill: CSSProperties = { fontFamily: mono, fontSize: 12, fontWeight: 600, color: "#fff", background: accent, padding: "4px 10px" };
 
+function ResponsiveReference() {
+  return (
+    <section style={{ display: "grid", gap: 24, fontFamily: sans, fontSize: 14, lineHeight: 1.5, maxWidth: 860 }}>
+      <Section title="Viewport breakpoints" intro="Each named breakpoint is a min-width condition. Use max-* or arbitrary min/max forms when a range needs an upper bound or a one-off value.">
+        <div style={{ display: "grid", gridTemplateColumns: "auto auto 1fr", gap: "4px 16px", fontFamily: mono, fontSize: 12.5, alignItems: "baseline" }}>
+          {Object.entries(STORY_BREAKPOINTS).map(([k, v]) => (
+            <div key={k} style={{ display: "contents" }}>
+              <span style={{ color: accent }}>@{k}</span>
+              <span style={{ color: muted }}>{v}</span>
+              <span style={{ color: muted }}>@media (min-width: {v})</span>
+            </div>
+          ))}
+          <span style={{ color: accent }}>@max-sm</span>
+          <span style={{ color: muted }}>768px</span>
+          <span style={{ color: muted }}>@media (max-width: 768px)</span>
+          <span style={{ color: accent }}>@min-[600px]</span>
+          <span style={{ color: muted }}>arbitrary</span>
+          <span style={{ color: muted }}>@media (min-width: 600px)</span>
+          <span style={{ color: accent }}>@max-[600px]</span>
+          <span style={{ color: muted }}>arbitrary</span>
+          <span style={{ color: muted }}>@media (max-width: 600px)</span>
+        </div>
+      </Section>
+      <Section title="Container conditions" intro="Container conditions follow the same suffix model, but resolve against the nearest query container instead of the viewport.">
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {["@container-sm", "@container-max-sm", "@container-sm/sidebar", "@container-min-[475px]"].map((token) => (
+            <Chip key={token}>{token}</Chip>
+          ))}
+        </div>
+      </Section>
+    </section>
+  );
+}
+
 export function ResponsiveDemo(): ReactNode {
   return (
-    <section style={{ display: "grid", gap: 30, fontFamily: sans, fontSize: 14, lineHeight: 1.5, maxWidth: 860 }}>
-      <header style={{ display: "grid", gap: 6 }}>
-        <h2 style={{ margin: 0, fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em" }}>Responsive design</h2>
-        <p style={{ margin: 0, fontSize: 13.5, color: muted, lineHeight: 1.6, maxWidth: "68ch" }}>
+    <DemoCanvasWithReference
+      title="responsive"
+      intro={
+        <>
           TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@xs</Chip> <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code style={{ fontFamily: mono }}>@</code>{" "}
           condition axis: <Chip>square:16 square:32@md</Chip>. Resize the window to watch the demos change.
-        </p>
-      </header>
-
+        </>
+      }
+      reference={<ResponsiveReference />}
+    >
       <Section title="Breakpoints" intro="Each breakpoint is a min-width media query. Bare @sm targets the viewport; component-level sizing uses @container-* (last section).">
         <div style={{ display: "grid", gridTemplateColumns: "auto auto 1fr", gap: "4px 16px", fontFamily: mono, fontSize: 12.5, alignItems: "baseline" }}>
           {Object.entries(STORY_BREAKPOINTS).map(([k, v]) => (
@@ -169,6 +205,6 @@ export function ResponsiveDemo(): ReactNode {
           </div>
         </Example>
       </Section>
-    </section>
+    </DemoCanvasWithReference>
   );
 }

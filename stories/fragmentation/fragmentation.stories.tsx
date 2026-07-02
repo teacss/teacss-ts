@@ -18,5 +18,5 @@ export const ColumnSpan: Story = { name: "column-span", render: propRender("frag
 export const BreakBefore: Story = { name: "break-before", render: propRender("fragmentation", "break-before", BreakBeforeDemo) };
 export const BreakAfter: Story = { name: "break-after", render: propRender("fragmentation", "break-after", BreakAfterDemo) };
 export const BreakInside: Story = { name: "break-inside", render: propRender("fragmentation", "break-inside", BreakInsideDemo) };
-export const BoxDecorationBreak: Story = { name: "box-decoration-break", render: () => <BoxDecorationBreakDemo /> };
+export const BoxDecorationBreak: Story = { name: "box-decoration-break", render: propRender("fragmentation", "box-decoration-break", BoxDecorationBreakDemo) };
 export const MarginTrim: Story = { name: "margin-trim", render: propRender("fragmentation", "margin-trim") };

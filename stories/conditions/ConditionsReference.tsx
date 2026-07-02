@@ -6,6 +6,7 @@ import { DEFAULT_BREAKPOINTS } from "../../packages-presets/preset-standard/src/
 import { DEFAULT_CONTAINERS } from "../../packages-presets/preset-standard/src/conditions/container";
 import { DIRECTIONS, MEDIA_FEATURES } from "../../packages-presets/preset-standard/src/conditions/media";
 import { PSEUDO_CLASSES, PSEUDO_FUNCTIONS, STATE_ATTRS } from "../../packages-presets/preset-standard/src/conditions/pseudo";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 
 // A reference for the whole `@` condition axis. Most rows are sourced directly
 // from the live vocabulary maps (pseudo / media / direction / supports / breakpoints
@@ -150,18 +151,39 @@ function Section({ title, intro, rows }: { title: string; intro: string; rows: R
 export function ConditionsReference(): ReactNode {
   const total = SECTIONS.reduce((n, s) => n + s.rows.length, 0);
   const wrap: CSSProperties = { display: "grid", gap: 24, fontFamily: sans, fontSize: 14, lineHeight: 1.5, maxWidth: 880 };
-  return (
+  const reference = (
     <section style={wrap}>
-      <header style={{ display: "grid", gap: 6 }}>
-        <h2 style={{ margin: 0, fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>Condition</h2>
-        <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "66ch" }}>
-          The <code style={{ fontFamily: mono }}>@</code> condition axis — every selector / state / environment relative to the classed element. Append to any utility: <code style={{ fontFamily: mono }}>bg-color:red-500@hover@md</code>. Stack with more <code style={{ fontFamily: mono }}>@</code> (AND), negate with{" "}
-          <code style={{ fontFamily: mono }}>@!</code>. <code style={{ fontFamily: mono }}>&</code> = the styled element. {total} conditions across {SECTIONS.length} groups.
-        </p>
-      </header>
       {SECTIONS.map((s) => (
         <Section key={s.title} {...s} />
       ))}
     </section>
+  );
+
+  return (
+    <DemoCanvasWithReference
+      title="condition"
+      intro={
+        <>
+          The <code style={{ fontFamily: mono }}>@</code> condition axis: every selector, state, or environment relative to the classed element. Stack conditions with more <code style={{ fontFamily: mono }}>@</code>, negate with <code style={{ fontFamily: mono }}>@!</code>, and read{" "}
+          <code style={{ fontFamily: mono }}>&</code> as the styled element.
+        </>
+      }
+      reference={reference}
+    >
+      <DemoSection label="bg-color:red-500@hover@md" note="A condition follows the utility it modifies. Read this as: apply the background color only when the hover state and the @md breakpoint both match.">
+        <div style={{ border: `1px solid ${hairline}`, padding: 14, background: "color-mix(in oklab, currentColor 3%, transparent)" }}>
+          <code style={{ fontFamily: mono }}>bg-color:red-500@hover@md</code>
+        </div>
+      </DemoSection>
+      <DemoSection label="@!disabled / @group-hover / @container-sm" note={`Open Token reference for ${total} condition forms across ${SECTIONS.length} groups, including negation, relation, media, breakpoint, and container conditions.`}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {["@!disabled", "@group-hover", "@container-sm", "@supports(display:grid)", "@[.parent_&]"].map((token) => (
+            <code key={token} style={{ fontFamily: mono, fontSize: 12, color: accent, background: chipBg, padding: "3px 8px" }}>
+              {token}
+            </code>
+          ))}
+        </div>
+      </DemoSection>
+    </DemoCanvasWithReference>
   );
 }

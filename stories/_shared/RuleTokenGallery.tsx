@@ -3,7 +3,7 @@ import { formatCss } from "../_vocab/formatCss";
 import { SYNTAX_COLOR_STYLE, SYNTAX_COLOR_VARS, type SyntaxColorRole } from "../syntax/syntaxColors";
 import { HighlightedCode } from "./CodeHighlight";
 import { explainCssDeclarations } from "./cssValueLearning";
-import { DemoSection } from "./DemoCanvas";
+import { DemoSection, useStandardExamplesContext } from "./DemoCanvas";
 
 export type RuleTokenRow = {
   className: string;
@@ -318,6 +318,9 @@ export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly Rul
 }
 
 export function RuleReferenceSection({ title = "All tokens", note, groups, anchorPrefix, groupDataAttribute }: { title?: ReactNode; note?: ReactNode; groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
+  const examplesContext = useStandardExamplesContext();
+  if (examplesContext?.suppressInlineReferences) return null;
+
   return (
     <section style={referenceSection} aria-label="Description">
       <RuleReferenceTheme />

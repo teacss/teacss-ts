@@ -10,7 +10,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Appearance: Story = { name: "appearance", render: () => <AppearanceDemo /> };
+export const Appearance: Story = { name: "appearance", render: propRender("adjustments", "appearance", AppearanceDemo) };
 export const FieldSizing: Story = { name: "field-sizing", render: propRender("adjustments", "field-sizing", FieldSizingDemo) };
 export const AccentColor: Story = { name: "accent-color", render: propRender("adjustments", "accent-color", AccentColorDemo) };
 export const CaretColor: Story = { name: "caret-color", render: propRender("adjustments", "caret-color", CaretColorDemo) };

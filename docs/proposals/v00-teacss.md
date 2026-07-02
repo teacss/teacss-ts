@@ -254,6 +254,8 @@ rules: [
 
 > **分组**:`rules/*.ts` 源码按 **28 个对齐 CSS 规范模块的分组**组织——一组一文件;`gallery-parity` 测试逐 class 校验词汇表与规则输出一致。`rules/index.ts` 的聚合顺序:variable · spacing · sizing · positioning · flexbox · grid · alignments · layout · containment · fonts · typography · text · counters · backgrounds · borders · shadows · filters · compositing · masking · transforms · transitions · animations · scrolling · tables · interactivity · svg · rendering · a11y。Storybook 画廊的词汇数据仍按这些 category 生成,但侧边栏把 `variable` 放在 `bases/variable`;画廊侧边栏与各属性页的排序独立维护(由 storySort 与各 `*.stories.tsx` 的 export 顺序控制,同样按 CSS 亲和度成组、非字母序),与聚合顺序未必逐项一致。
 
+> **Storybook 属性页格式**:所有 `standard/<group>` 属性页使用同一教学结构——标题区(含可用的 W3C/CSSWG 链接) → 默认展开的 `Core examples` → 默认收起的 `Token reference`。`propRender` 从 generated vocab 注入完整 reference,确保每个生成 token 都以 `data-token` 出现在 reference 中;手写 demo 只负责核心示例,需要特殊分组或文案时通过共享 `DemoCanvas` 定制 examples/reference note 与 reference 内容。`condition`/`responsive` 等 bases 手写页也套同一结构。视觉上依赖 `currentColor`、主题变量和 Storybook `theme` global 适配 light/dark,避免把解释性正文染成 accent。
+
 ## 简写属性策略:走 longhand,不做 CSS 简写
 
 **决策**:CSS 的**简写属性**(`font`、`grid`、`background`、`mask`、`text-decoration`、`list-style` 简写等)**既不提供工具类,也不支持 `[…]` 任意值简写**(即不做 `font:[…]`、`grid:[…]` 这类"整段简写值"入口)。提供的是各自的 longhand(`grid-template-columns:`、`bg-color:`、`list-style-type:` 等)。

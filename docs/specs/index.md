@@ -20,7 +20,6 @@ The record of what the current version **already implements** lives in [`docs/pr
 - [**v00.51** — Blend mode utility 重命名](v00.51-rename-existing-utilities.md):Accepted / P1. 在新增 W3C 属性前先硬切两个已确认不够可预测的现有名称:`bg-blend:` → `bg-blend-mode:`、`mix-blend:` → `mix-blend-mode:`;旧名不保留 alias。
 - [**v00.52** — W3C 待提供属性覆盖](v00.52-w3c-pending-properties.md):Draft / P1. 依赖 v00.51;把 W3C coverage 中当前 263 个 `待提供` property 固化为实现契约;要求每项补 `presetStandard` 规则、测试、词汇文档和 Storybook 教学材料,完成后再从 coverage 标记为 `✓`。
 - [**v00.53** — Rule 分组对齐](v00.53-rule-group-alignment.md):Draft / P1. 以 `docs/knowledge/rule-groups.md` 的 48 组为单一来源,要求 `presetStandard` rules、Storybook `standard/<group>` 画廊、generated vocab、`vocabulary.md` 和相关文档全部按同一 group/order 对齐,且不改变 public utility 行为。
-- [**v00.54** — Standard Story Format](v00.54-standard-story-format.md):Draft / P1. 以 `background-color` 为目标模板,把所有 `standard/<group>` 页面统一为标题区、默认展开的 Core examples、默认收起且完整枚举的 Token reference,并要求 light/dark、旧案例保留和 token 覆盖测试一起落地。
 - [**v00.49** — 生成热路径复用编译产物](v00.49-generation-reuse-cache.md):Accepted / P1. Phase A(condition descriptor cache)已落地并把 HEAVY 100k 推到 0.89× Tailwind;Phase B-E 作为后续 profile-driven 候选保留,要求输出字节级不变。
 
 实现并验证通过后关闭契约:把现状并入提案、删除契约文档(git 历史保留原文)。
@@ -28,6 +27,7 @@ The record of what the current version **already implements** lives in [`docs/pr
 已归档的批次(现状记录在 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md)):
 
 - **v00.50** — CSS 变量 fallback 分隔符 `,` → `|`:值侧 `$name` 保持引用,`$name|fallback` 输出 `var(--name, fallback)`,旧 `$name,fallback` 不再表示 fallback;`|` 只在 CSS var fallback 内有语义。现状并入提案 §值/符号速查表。
+- **v00.54** — Standard Story Format:所有 `standard/<group>` 属性页统一为标题区、默认展开的 `Core examples`、默认收起的 `Token reference`;reference 由 generated vocab 完整枚举每个 `data-token`,手写 demo 只负责核心教学示例并可通过共享 `DemoCanvas` 定制 examples/reference 文案或内容。`condition`/`responsive` 等 bases 手写页也使用同一折叠结构;light/dark 视觉依赖 theme-aware colors 和 Storybook theme global。现状并入提案 §规则/Storybook 画廊。
 - **v00.48** — 内建类名合并 `cn`:clsx 拆分拼接 + 语义合并(同前缀/条件后覆盖前);双射 → 前缀即冲突组,免维护冲突表,裸关键字(可映射单个或多个 atom)/重叠用 preset 的 **O(1)** 小表补;**非对称精确**重叠默认;保留输入序;`resolve` 成对钩子、tagged-template 调用点缓存。机制在 `@teacss/core`(`createMerger` + `conflicts` / `mergePlugins` 配置位 + `generator.merge`),词汇在 preset(内部 conflicts 小表、merge plugin + 预绑定 `cn` 的 `/merge`);运行期打包零引擎。参考 cnfast。现状并入提案 §二。
 
 - **v00.45** — 生成热路径去异步税(sync fast-path):每词条 async-over-sync → ~22% GC;三处同步快路径后生成 CPU −23%、变体匹配自身 −67%,输出字节级不变。现状并入提案 §五。

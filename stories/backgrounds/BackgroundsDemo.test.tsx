@@ -65,7 +65,7 @@ test("background color uses a title, examples, and collapsed token reference str
   expect(html).toContain(">Token reference</span>");
   expect(html).toContain("Complete list of theme palette tokens");
   expect(html).toContain("max-width:72ch");
-  expect(html.split("color:color-mix(in oklab, var(--color-foreground, #18181b) 55%, transparent);").length - 1).toBeGreaterThanOrEqual(2);
+  expect(html.split("color:color-mix(in oklab, currentColor 55%, transparent);").length - 1).toBeGreaterThanOrEqual(2);
   expect(html).not.toContain("Palette matrix");
   expect(html).not.toContain("matrix below");
   expect(html).not.toContain("Palette colors");

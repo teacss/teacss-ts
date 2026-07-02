@@ -1,6 +1,6 @@
 import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvas, DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
@@ -10,7 +10,6 @@ import tables from "../_vocab/tables.generated.json";
 const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
-const neutralMuted = "color-mix(in oklab, var(--color-foreground, #18181b) 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 
 // A small dotted source image, used to show how repeat / position / size / origin
@@ -155,24 +154,9 @@ const backgroundColorExampleList: CSSProperties = { display: "grid", gap: 0 };
 const backgroundColorExampleInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
 const backgroundColorExampleTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
 const backgroundColorExampleNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
-const collapsibleDetails: CSSProperties = {};
-const collapsibleSummary: CSSProperties = {
-  cursor: "pointer",
-  color: "var(--teacss-accent, #0f766e)",
-  fontSize: 13,
-  fontWeight: 650,
-  outlineOffset: 3,
-};
-const collapsibleTitle: CSSProperties = { fontWeight: 650 };
-const collapsibleNote: CSSProperties = { marginTop: 4, color: neutralMuted, fontSize: 12.5, fontWeight: 400, lineHeight: 1.45, maxWidth: "72ch" };
-const collapsibleBody: CSSProperties = { paddingTop: 8 };
 const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
 const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
 const backgroundColorCss = `
-[data-collapsible-reference]:not([open]) [data-collapsible-body] {
-  display: none !important;
-}
-
 [data-bgcolor-example-row] {
   display: grid;
   grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
@@ -249,6 +233,9 @@ function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
   );
 }
 
+const backgroundColorExamplesNote = "Each example focuses on one authoring form: theme palette colors, opacity, CSS variables, raw CSS colors, arbitrary values, and special color behavior.";
+const backgroundColorReferenceNote = "Complete list of theme palette tokens, CSS color keywords, TeaCSS-supported input forms, and global keywords. Open when you need the full generated surface.";
+
 function BackgroundColorTokenReference() {
   const groups: RuleReferenceGroup[] = [
     ...backgroundColorPaletteGroups.palettes.map((group) => ({
@@ -276,43 +263,25 @@ function BackgroundColorTokenReference() {
     },
   ];
 
-  return (
-    <details style={collapsibleDetails} data-collapsible-reference="" data-token-reference="collapsed">
-      <summary style={collapsibleSummary}>
-        <span style={collapsibleTitle}>Token reference</span>
-        <p style={collapsibleNote}>Complete list of theme palette tokens, CSS color keywords, TeaCSS-supported input forms, and global keywords. Open when you need the full generated surface.</p>
-      </summary>
-      <div style={collapsibleBody} data-collapsible-body="" data-token-reference-body="">
-        <RuleReferenceSection title="Theme tokens" groups={groups} anchorPrefix="bg-color" groupDataAttribute="data-family" />
-      </div>
-    </details>
-  );
+  return <RuleReferenceSection title="Theme tokens" groups={groups} anchorPrefix="bg-color" groupDataAttribute="data-family" />;
 }
 
 function BackgroundColorExamplesSection() {
   return (
-    <details open style={collapsibleDetails} data-collapsible-reference="" data-examples-reference="open">
-      <summary style={collapsibleSummary}>
-        <span style={collapsibleTitle}>Core examples</span>
-        <p style={collapsibleNote}>Each example focuses on one authoring form: theme palette colors, opacity, CSS variables, raw CSS colors, arbitrary values, and special color behavior.</p>
-      </summary>
-      <div style={collapsibleBody} data-collapsible-body="" data-examples-reference-body="">
-        <section style={colorStack} aria-label="Examples">
-          <div style={backgroundColorExampleList} data-bgcolor-example-list="">
-            {backgroundColorExampleGroups.map((group) => (
-              <article key={group.title} data-bgcolor-example-row="">
-                <div style={backgroundColorExampleInfo}>
-                  <h4 style={backgroundColorExampleTitle}>{group.title}</h4>
-                  <p style={backgroundColorExampleNote}>{group.note}</p>
-                </div>
-                <BackgroundSamples samples={group.samples} />
-              </article>
-            ))}
-          </div>
-          <span hidden data-source={backgroundColorSourceHint} />
-        </section>
+    <section style={colorStack} aria-label="Examples">
+      <div style={backgroundColorExampleList} data-bgcolor-example-list="">
+        {backgroundColorExampleGroups.map((group) => (
+          <article key={group.title} data-bgcolor-example-row="">
+            <div style={backgroundColorExampleInfo}>
+              <h4 style={backgroundColorExampleTitle}>{group.title}</h4>
+              <p style={backgroundColorExampleNote}>{group.note}</p>
+            </div>
+            <BackgroundSamples samples={group.samples} />
+          </article>
+        ))}
       </div>
-    </details>
+      <span hidden data-source={backgroundColorSourceHint} />
+    </section>
   );
 }
 
@@ -321,7 +290,6 @@ function BackgroundColorSection() {
     <>
       <BackgroundColorExamplesSection />
       <style>{backgroundColorCss}</style>
-      <BackgroundColorTokenReference />
     </>
   );
 }
@@ -488,9 +456,15 @@ const backgroundAttachmentSamples = [
 
 export function BackgroundColorDemo() {
   return (
-    <DemoCanvas title="background-color" intro="Solid fill from the palette, plus alpha, CSS variable fallback, transparent, and currentColor forms. The sections below show common examples, input form examples, and the grouped token reference.">
+    <DemoCanvasWithReference
+      title="background-color"
+      intro="Solid fill from the palette, plus alpha, CSS variable fallback, transparent, and currentColor forms. The sections below show common examples, input form examples, and the grouped token reference."
+      examplesNote={backgroundColorExamplesNote}
+      reference={<BackgroundColorTokenReference />}
+      referenceNote={backgroundColorReferenceNote}
+    >
       <BackgroundColorSection />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
 

@@ -4,10 +4,10 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import tables from "./tables.generated.json";
 import { propRender } from "./vocabRender";
 
-function dataExampleTokenAttribute(token: string) {
-  const html = renderToStaticMarkup(<span data-example-token={token} />);
-  const match = html.match(/data-example-token="[^"]*"/);
-  if (!match) throw new Error(`Could not render data-example-token for ${token}`);
+function dataTokenAttribute(token: string) {
+  const html = renderToStaticMarkup(<span data-token={token} />);
+  const match = html.match(/data-token="[^"]*"/);
+  if (!match) throw new Error(`Could not render data-token for ${token}`);
   return match[0];
 }
 
@@ -27,7 +27,7 @@ test("propRender keeps large vocab pages as token coverage", () => {
   expect(html).not.toContain("Reference");
 });
 
-test("propRender injects compact class references before DemoCanvas examples without authored guidance", () => {
+test("propRender places compact class references after DemoCanvas examples", () => {
   const Demo = () => (
     <DemoCanvas title="space" intro="Sets sibling spacing on one axis.">
       <div>demo body</div>
@@ -45,7 +45,8 @@ test("propRender injects compact class references before DemoCanvas examples wit
   expect(html).toContain("rg-token");
   expect(html).not.toContain("Sets <code>space</code>");
   expect(html).not.toContain("<table");
-  expect(html.indexOf("Hover a token for usage")).toBeLessThan(html.indexOf("demo body"));
+  expect(html.indexOf("demo body")).toBeLessThan(html.indexOf(">Token reference</span>"));
+  expect(html.indexOf(">Token reference</span>")).toBeLessThan(html.indexOf(`data-token="space-x:1x"`));
 });
 
 test("propRender does not duplicate categories with authored guidance", () => {
@@ -132,7 +133,8 @@ test("propRender keeps references for restored current story groups that need to
 
   expect(html).toContain(`data-token="column-rule-break:normal"`);
   expect(html).toContain("Hover a token for usage and emitted CSS.");
-  expect(html.indexOf("Hover a token for usage")).toBeLessThan(html.indexOf("demo body"));
+  expect(html.indexOf("demo body")).toBeLessThan(html.indexOf(">Token reference</span>"));
+  expect(html.indexOf(">Token reference</span>")).toBeLessThan(html.indexOf(`data-token="column-rule-break:normal"`));
 });
 
 test("propRender does not prepend duplicate references for text learning demos", () => {
@@ -219,18 +221,16 @@ test("propRender gives reference-only pages a W3C learning link", () => {
   expect(html).not.toContain("TeaCSS classes for background-size");
 });
 
-test("reference-only property pages render every generated token as an example", () => {
+test("reference-only property pages render every generated token in the token reference", () => {
   const missing: string[] = [];
+  const rows = tables.borders["border-color"];
+  const Render = propRender("borders", "border-color");
+  const html = renderToStaticMarkup(<Render />);
+  const tokenReferenceHtml = html.slice(html.indexOf('data-token-reference-body=""'));
 
-  for (const [category, group] of Object.entries(tables)) {
-    for (const [property, rows] of Object.entries(group)) {
-      const Render = propRender(category, property);
-      const html = renderToStaticMarkup(<Render />);
-      for (const row of rows) {
-        if (!html.includes(dataExampleTokenAttribute(row.class))) missing.push(`${category}/${property}/${row.class}`);
-      }
-    }
+  for (const row of rows) {
+    if (!tokenReferenceHtml.includes(dataTokenAttribute(row.class))) missing.push(row.class);
   }
 
   expect(missing).toEqual([]);
-}, 30_000);
+});

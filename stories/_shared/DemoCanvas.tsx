@@ -23,7 +23,23 @@ const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
 const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px" };
 const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
 const referenceLinkStyle: CSSProperties = { color: accent };
-const RuleReferenceContext = createContext<ReactNode>(null);
+const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNode } | null>(null);
+const StandardExamplesContext = createContext<{ suppressInlineReferences: boolean } | null>(null);
+
+const collapsibleDetails: CSSProperties = {};
+const collapsibleSummary: CSSProperties = {
+  cursor: "pointer",
+  color: accent,
+  fontSize: 13,
+  fontWeight: 650,
+  outlineOffset: 3,
+};
+const collapsibleTitle: CSSProperties = { fontWeight: 650 };
+const collapsibleNote: CSSProperties = { marginTop: 4, color: muted, fontSize: 12.5, fontWeight: 400, lineHeight: 1.45, maxWidth: "72ch" };
+const collapsibleBody: CSSProperties = { paddingTop: 8 };
+const collapsibleCss = `[data-collapsible-reference]:not([open]) [data-collapsible-body] {
+  display: none !important;
+}`;
 
 // Hairline divider between examples so each reads as a distinct block (the first
 // keeps no rule). `dc-*` names have no colon → ignored by the TeaCSS scanner.
@@ -53,22 +69,78 @@ export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: Reac
   );
 }
 
-export function DemoCanvas({ title, intro, children }: { title: ReactNode; intro?: ReactNode; children: ReactNode }) {
+export function DemoCanvas({ title, intro, examplesNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; children: ReactNode }) {
   const ruleReference = useContext(RuleReferenceContext);
+  const ruleReferenceContent = ruleReference?.content;
   return (
     <section style={canvasStyle}>
       <style>{sectionsCss}</style>
       <PropertyIntro title={title} intro={intro} />
-      <div className="dc-sections">
-        {ruleReference}
+      <CoreExamplesSection note={examplesNote} suppressInlineReferences={Boolean(ruleReferenceContent)}>
         {children}
-      </div>
+      </CoreExamplesSection>
+      {ruleReferenceContent ? <TokenReferenceSection note={ruleReference.note}>{ruleReferenceContent}</TokenReferenceSection> : null}
     </section>
   );
 }
 
-export function RuleReferenceProvider({ reference, children }: { reference: ReactNode; children: ReactNode }) {
-  return <RuleReferenceContext.Provider value={reference}>{children}</RuleReferenceContext.Provider>;
+export function RuleReferenceProvider({ reference, referenceNote, children }: { reference: ReactNode; referenceNote?: ReactNode; children: ReactNode }) {
+  return <RuleReferenceContext.Provider value={{ content: reference, note: referenceNote }}>{children}</RuleReferenceContext.Provider>;
+}
+
+export function DemoCanvasWithReference({ title, intro, examplesNote, reference, referenceNote, children }: { title: ReactNode; intro?: ReactNode; examplesNote?: ReactNode; reference: ReactNode; referenceNote?: ReactNode; children: ReactNode }) {
+  return (
+    <RuleReferenceProvider reference={reference} referenceNote={referenceNote}>
+      <DemoCanvas title={title} intro={intro} examplesNote={examplesNote}>
+        {children}
+      </DemoCanvas>
+    </RuleReferenceProvider>
+  );
+}
+
+export function useStandardExamplesContext() {
+  return useContext(StandardExamplesContext);
+}
+
+export function CoreExamplesSection({ note = "Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught.", suppressInlineReferences = false, children }: { note?: ReactNode; suppressInlineReferences?: boolean; children: ReactNode }) {
+  const parentContext = useContext(StandardExamplesContext);
+
+  if (parentContext) return <>{children}</>;
+
+  return (
+    <details open style={collapsibleDetails} data-collapsible-reference="" data-examples-reference="open">
+      <summary style={collapsibleSummary}>
+        <span style={collapsibleTitle}>Core examples</span>
+        <p style={collapsibleNote}>{note}</p>
+      </summary>
+      <div style={collapsibleBody} data-collapsible-body="" data-examples-reference-body="">
+        <StandardExamplesContext.Provider value={{ suppressInlineReferences }}>
+          <div className="dc-sections">{children}</div>
+        </StandardExamplesContext.Provider>
+      </div>
+    </details>
+  );
+}
+
+export function TokenReferenceSection({ note = "Complete generated token surface for this property, including theme tokens, supported value forms, and global keywords when generated.", children }: { note?: ReactNode; children: ReactNode }) {
+  const examplesContext = useContext(StandardExamplesContext);
+
+  if (examplesContext?.suppressInlineReferences) return null;
+
+  return (
+    <>
+      <style>{collapsibleCss}</style>
+      <details style={collapsibleDetails} data-collapsible-reference="" data-token-reference="collapsed">
+        <summary style={collapsibleSummary}>
+          <span style={collapsibleTitle}>Token reference</span>
+          <p style={collapsibleNote}>{note}</p>
+        </summary>
+        <div style={collapsibleBody} data-collapsible-body="" data-token-reference-body="">
+          {children}
+        </div>
+      </details>
+    </>
+  );
 }
 
 // `label` is the literal class string being demonstrated (e.g. "p:4x"), rendered

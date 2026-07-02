@@ -9,7 +9,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ScrollbarWidth: Story = { name: "scrollbar-width", render: () => <ScrollbarWidthDemo /> };
+export const ScrollbarWidth: Story = { name: "scrollbar-width", render: propRender("scrollbars", "scrollbar-width", ScrollbarWidthDemo) };
 export const ScrollbarColor: Story = { name: "scrollbar-color", render: propRender("scrollbars", "scrollbar-color", ScrollbarColorDemo) };
 export const ScrollbarThumb: Story = { name: "scrollbar-thumb", render: propRender("scrollbars", "scrollbar-thumb", ScrollbarThumbDemo) };
 export const ScrollbarTrack: Story = { name: "scrollbar-track", render: propRender("scrollbars", "scrollbar-track", ScrollbarTrackDemo) };

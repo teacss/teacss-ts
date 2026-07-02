@@ -9,10 +9,10 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const AnchorName: Story = { name: "anchor-name", render: () => <AnchorNameDemo /> };
+export const AnchorName: Story = { name: "anchor-name", render: propRender("anchors", "anchor-name", AnchorNameDemo) };
 export const AnchorScope: Story = { name: "anchor-scope", render: propRender("anchors", "anchor-scope") };
-export const PositionAnchor: Story = { name: "position-anchor", render: () => <PositionAnchorDemo /> };
-export const PositionArea: Story = { name: "position-area", render: () => <PositionAreaDemo /> };
+export const PositionAnchor: Story = { name: "position-anchor", render: propRender("anchors", "position-anchor", PositionAnchorDemo) };
+export const PositionArea: Story = { name: "position-area", render: propRender("anchors", "position-area", PositionAreaDemo) };
 export const PositionVisibility: Story = { name: "position-visibility", render: propRender("anchors", "position-visibility") };
 export const PositionTryFallbacks: Story = { name: "position-try-fallbacks", render: propRender("anchors", "position-try-fallbacks") };
 export const PositionTryOrder: Story = { name: "position-try-order", render: propRender("anchors", "position-try-order") };
