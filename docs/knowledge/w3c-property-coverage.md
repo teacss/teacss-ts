@@ -41,7 +41,7 @@ td:last-child {
 
 - `TeaCSS` 列出现 `✓` 表示 `presetStandard` 当前已经提供该 W3C property 的规则支持或明确等价实现。
 - `TeaCSS` 列出现 `待提供` 表示 TeaCSS 已经决定需要提供,但当前 `presetStandard` 还没有对应规则支持。
-- `TeaCSS` 列出现 `×` 表示 TeaCSS 已经明确不提供。当前包括已定下不新增规则的 unsupported W3C shorthand、已经决定不提供的历史/遗留风险项,以及未通过 FPWD 证据门槛的旧草案命名项。
+- `TeaCSS` 列出现 `×` 表示 TeaCSS 已经明确不提供。当前包括已定下不新增规则的 unsupported W3C shorthand、已经决定不提供的历史/遗留风险项、W3C 正文明确标为不应实现的草案项,以及未通过 FPWD 证据门槛的旧草案命名项。
 - `TeaCSS` 列为空表示还没有最终决策;当前快照已经把所有 property 补成了 `✓`、`待提供` 或 `×`。
 - `W3C 状态` 是 W3C property index 的阶段码,例如 `REC`、`CR`、`CRD`、`WD`、`FPWD`、`ED`、`NOTE`;它不随 TeaCSS 是否已提供而改变。
 - `备注` 列在 `✓` 行保留当前可用于学习或实现该 W3C property 的最直接 TeaCSS utility 前缀,并补充保留/复核/删除降级建议。如果同一 property 还能被方向/组合工具间接输出,总属性行只记录最直接入口,方向/子属性入口放在对应 W3C property 行。若已有重命名 spec,备注同时写当前名称和目标名称。`待提供` 行写明建议名称和建议提供理由;`×` 行写明不提供理由。
@@ -52,8 +52,8 @@ td:last-child {
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
 | TeaCSS 已提供 | 564 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 55 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
-| TeaCSS 明确不提供 | 105 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
+| TeaCSS 待提供 | 43 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险、fixed unsupported shorthand 和 W3C not-ready 草案项后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 明确不提供 | 117 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项、W3C 正文明确标为不应实现的草案项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
 ## W3C 状态统计
@@ -77,10 +77,10 @@ td:last-child {
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
 | 已提供 | 564 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 55 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| 待提供 | 43 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
 | shorthand 固定不新增 | 41 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
-| FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
+| FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 55 | 旧命名、占位项、NOTE、W3C not-ready 草案项、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
 
 ## W3C 标准矩阵
 
@@ -182,22 +182,22 @@ td:last-child {
 | [`background-size`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-size) | ✓ | FPWD | `bg-size:`; 建议保留: 背景 longhand 是 CSS 入门核心能力,与 Storybook 学习目标高度一致。 |
 | [`background-tbd`](https://www.w3.org/TR/css-backgrounds-4/#propdef-background-tbd) | × | FPWD | 不提供: W3C 草案占位项,不是稳定可教学 property。 |
 
-### css-borders-4 (55/120)
+### css-borders-4 (43/120)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
 | [`border`](https://www.w3.org/TR/css-borders-4/#propdef-border) | ✓ | WD | `border:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
 | [`border-block`](https://www.w3.org/TR/css-borders-4/#propdef-border-block) | ✓ | WD | `border-y:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-block-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-clip) | 待提供 | WD | 建议名称: `border-y-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-block-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-block-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-color) | ✓ | WD | `border-y-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-end`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end) | ✓ | WD | `border-be:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-block-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-clip) | 待提供 | WD | 建议名称: `border-be-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-block-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-block-end-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-color) | ✓ | WD | `border-be-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-radius) | 待提供 | WD | 建议名称: `rounded-be:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-block-end-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-style) | ✓ | WD | `border-be-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-end-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-end-width) | ✓ | WD | `border-be-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-start`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start) | ✓ | WD | `border-bs:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-block-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-clip) | 待提供 | WD | 建议名称: `border-bs-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-block-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-block-start-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-color) | ✓ | WD | `border-bs-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-radius) | 待提供 | WD | 建议名称: `rounded-bs:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-block-start-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-start-style) | ✓ | WD | `border-bs-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
@@ -205,14 +205,14 @@ td:last-child {
 | [`border-block-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-style) | ✓ | WD | `border-y-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-block-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-block-width) | ✓ | WD | `border-y-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom) | ✓ | WD | `border-b:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-bottom-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-clip) | 待提供 | WD | 建议名称: `border-b-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-bottom-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-bottom-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-color) | ✓ | WD | `border-b-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-left-radius) | ✓ | WD | `rounded-bl:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-radius) | 待提供 | WD | 建议名称: `rounded-b:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-bottom-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-right-radius) | ✓ | WD | `rounded-br:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-style) | ✓ | WD | `border-b-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-bottom-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-bottom-width) | ✓ | WD | `border-b-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-clip) | 待提供 | WD | 建议名称: `border-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-color) | ✓ | WD | `border-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-end-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-end-end-radius) | ✓ | WD | `rounded-be-ie:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-end-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-end-start-radius) | ✓ | WD | `rounded-be-is:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
@@ -223,16 +223,16 @@ td:last-child {
 | [`border-image-source`](https://www.w3.org/TR/css-borders-4/#propdef-border-image-source) | ✓ | WD | `border-image-source:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-image-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-image-width) | ✓ | WD | `border-image-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline) | ✓ | WD | `border-x:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-inline-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-clip) | 待提供 | WD | 建议名称: `border-x-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-inline-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-inline-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-color) | ✓ | WD | `border-x-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-end`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end) | ✓ | WD | `border-ie:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-inline-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-clip) | 待提供 | WD | 建议名称: `border-ie-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-inline-end-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-inline-end-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-color) | ✓ | WD | `border-ie-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-end-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-radius) | 待提供 | WD | 建议名称: `rounded-ie:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-inline-end-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-style) | ✓ | WD | `border-ie-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-end-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-end-width) | ✓ | WD | `border-ie-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-start`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start) | ✓ | WD | `border-is:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-inline-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-clip) | 待提供 | WD | 建议名称: `border-is-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-inline-start-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-inline-start-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-color) | ✓ | WD | `border-is-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-radius) | 待提供 | WD | 建议名称: `rounded-is:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-inline-start-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-start-style) | ✓ | WD | `border-is-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
@@ -240,15 +240,15 @@ td:last-child {
 | [`border-inline-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-style) | ✓ | WD | `border-x-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-inline-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-inline-width) | ✓ | WD | `border-x-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-left`](https://www.w3.org/TR/css-borders-4/#propdef-border-left) | ✓ | WD | `border-l:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-left-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-clip) | 待提供 | WD | 建议名称: `border-l-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-left-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-left-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-color) | ✓ | WD | `border-l-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-radius) | 待提供 | WD | 建议名称: `rounded-l:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-left-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-style) | ✓ | WD | `border-l-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-left-width`](https://www.w3.org/TR/css-borders-4/#propdef-border-left-width) | ✓ | WD | `border-l-width:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
-| [`border-limit`](https://www.w3.org/TR/css-borders-4/#propdef-border-limit) | 待提供 | WD | 建议名称: `border-limit:`; 建议提供: Borders Level 4 视觉属性,与现有 border 体系成组,可低优先级实现。 |
+| [`border-limit`](https://www.w3.org/TR/css-borders-4/#propdef-border-limit) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-radius) | ✓ | WD | `rounded:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-right`](https://www.w3.org/TR/css-borders-4/#propdef-border-right) | ✓ | WD | `border-r:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-right-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-clip) | 待提供 | WD | 建议名称: `border-r-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-right-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-right-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-color) | ✓ | WD | `border-r-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-right-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-radius) | 待提供 | WD | 建议名称: `rounded-r:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
 | [`border-right-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-right-style) | ✓ | WD | `border-r-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
@@ -258,7 +258,7 @@ td:last-child {
 | [`border-start-start-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-start-start-radius) | ✓ | WD | `rounded-bs-is:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-style`](https://www.w3.org/TR/css-borders-4/#propdef-border-style) | ✓ | WD | `border-style:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top`](https://www.w3.org/TR/css-borders-4/#propdef-border-top) | ✓ | WD | `border-t:`; 建议保留: 虽是已存在 shorthand/组合入口,但使用面和教学价值高;删除会带来明显迁移成本。 |
-| [`border-top-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-clip) | 待提供 | WD | 建议名称: `border-t-clip:`; 建议提供: border clipping 属于 Borders Level 4 长属性,可低优先级成组补齐。 |
+| [`border-top-clip`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-clip) | × | WD | 不提供: CSS Borders 4 partial borders 章节明确标为 Not Ready For Implementation,要求实现前联系 CSSWG;暂不发布公共语法。 |
 | [`border-top-color`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-color) | ✓ | WD | `border-t-color:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top-left-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-left-radius) | ✓ | WD | `rounded-tl:`; 建议保留: border/rounded/outline 基础视觉能力,当前规则体系已稳定。 |
 | [`border-top-radius`](https://www.w3.org/TR/css-borders-4/#propdef-border-top-radius) | 待提供 | WD | 建议名称: `rounded-t:`; 建议提供: corner/radius 扩展与现有 `rounded*` 规则相关,适合成组补齐。 |
