@@ -516,6 +516,12 @@ function semanticExplanationFor(decl: CssLearningDeclaration) {
   if (decl.property === "widows") return `Requires at least ${decl.value} line boxes after a fragmentation break.`;
   if (decl.property === "column-span") return `Controls whether a multi-column element spans columns with ${decl.value}.`;
   if (decl.property === "all") return `Resets almost all properties with ${decl.value}.`;
+  if (decl.property === "item-direction") return `Controls generic item flow direction with ${decl.value}.`;
+  if (decl.property === "item-track") return `Controls generic item track direction with ${decl.value}.`;
+  if (decl.property === "item-wrap") return `Controls generic item wrapping with ${decl.value}.`;
+  if (decl.property === "item-cross") return `Controls generic item cross-axis placement with ${decl.value}.`;
+  if (decl.property === "item-pack") return `Packs generic layout items with ${decl.value}.`;
+  if (decl.property === "flow-tolerance") return `Uses ${decl.value} as Grid 3 placement slack.`;
   if (decl.property === "position-area") return `Places an anchor-positioned element in the ${decl.value} position area.`;
   if (decl.property === "anchor-name") return `Names an anchor positioning target as ${decl.value}.`;
   if (decl.property === "anchor-scope") return `Limits anchor-name visibility with ${decl.value}.`;

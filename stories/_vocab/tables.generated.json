@@ -6968,6 +6968,274 @@
         "css": "grid-auto-flow:unset;"
       }
     ],
+    "item-direction": [
+      {
+        "class": "item-direction:auto",
+        "css": "item-direction:auto;"
+      },
+      {
+        "class": "item-direction:row",
+        "css": "item-direction:row;"
+      },
+      {
+        "class": "item-direction:column",
+        "css": "item-direction:column;"
+      },
+      {
+        "class": "item-direction:row-reverse",
+        "css": "item-direction:row-reverse;"
+      },
+      {
+        "class": "item-direction:column-reverse",
+        "css": "item-direction:column-reverse;"
+      },
+      {
+        "class": "item-direction:inherit",
+        "css": "item-direction:inherit;"
+      },
+      {
+        "class": "item-direction:initial",
+        "css": "item-direction:initial;"
+      },
+      {
+        "class": "item-direction:revert",
+        "css": "item-direction:revert;"
+      },
+      {
+        "class": "item-direction:revert-layer",
+        "css": "item-direction:revert-layer;"
+      },
+      {
+        "class": "item-direction:unset",
+        "css": "item-direction:unset;"
+      }
+    ],
+    "item-track": [
+      {
+        "class": "item-track:auto",
+        "css": "item-track:auto;"
+      },
+      {
+        "class": "item-track:row",
+        "css": "item-track:row;"
+      },
+      {
+        "class": "item-track:column",
+        "css": "item-track:column;"
+      },
+      {
+        "class": "item-track:row-reverse",
+        "css": "item-track:row-reverse;"
+      },
+      {
+        "class": "item-track:column-reverse",
+        "css": "item-track:column-reverse;"
+      },
+      {
+        "class": "item-track:inherit",
+        "css": "item-track:inherit;"
+      },
+      {
+        "class": "item-track:initial",
+        "css": "item-track:initial;"
+      },
+      {
+        "class": "item-track:revert",
+        "css": "item-track:revert;"
+      },
+      {
+        "class": "item-track:revert-layer",
+        "css": "item-track:revert-layer;"
+      },
+      {
+        "class": "item-track:unset",
+        "css": "item-track:unset;"
+      }
+    ],
+    "item-wrap": [
+      {
+        "class": "item-wrap:auto",
+        "css": "item-wrap:auto;"
+      },
+      {
+        "class": "item-wrap:nowrap",
+        "css": "item-wrap:nowrap;"
+      },
+      {
+        "class": "item-wrap:wrap",
+        "css": "item-wrap:wrap;"
+      },
+      {
+        "class": "item-wrap:normal",
+        "css": "item-wrap:normal;"
+      },
+      {
+        "class": "item-wrap:reverse",
+        "css": "item-wrap:reverse;"
+      },
+      {
+        "class": "item-wrap:wrap-reverse",
+        "css": "item-wrap:wrap-reverse;"
+      },
+      {
+        "class": "item-wrap:inherit",
+        "css": "item-wrap:inherit;"
+      },
+      {
+        "class": "item-wrap:initial",
+        "css": "item-wrap:initial;"
+      },
+      {
+        "class": "item-wrap:revert",
+        "css": "item-wrap:revert;"
+      },
+      {
+        "class": "item-wrap:revert-layer",
+        "css": "item-wrap:revert-layer;"
+      },
+      {
+        "class": "item-wrap:unset",
+        "css": "item-wrap:unset;"
+      },
+      {
+        "class": "item-wrap:[wrap_reverse]",
+        "css": "item-wrap:wrap reverse;"
+      }
+    ],
+    "item-cross": [
+      {
+        "class": "item-cross:auto",
+        "css": "item-cross:auto;"
+      },
+      {
+        "class": "item-cross:nowrap",
+        "css": "item-cross:nowrap;"
+      },
+      {
+        "class": "item-cross:wrap",
+        "css": "item-cross:wrap;"
+      },
+      {
+        "class": "item-cross:normal",
+        "css": "item-cross:normal;"
+      },
+      {
+        "class": "item-cross:reverse",
+        "css": "item-cross:reverse;"
+      },
+      {
+        "class": "item-cross:wrap-reverse",
+        "css": "item-cross:wrap-reverse;"
+      },
+      {
+        "class": "item-cross:inherit",
+        "css": "item-cross:inherit;"
+      },
+      {
+        "class": "item-cross:initial",
+        "css": "item-cross:initial;"
+      },
+      {
+        "class": "item-cross:revert",
+        "css": "item-cross:revert;"
+      },
+      {
+        "class": "item-cross:revert-layer",
+        "css": "item-cross:revert-layer;"
+      },
+      {
+        "class": "item-cross:unset",
+        "css": "item-cross:unset;"
+      },
+      {
+        "class": "item-cross:[nowrap_reverse]",
+        "css": "item-cross:nowrap reverse;"
+      }
+    ],
+    "item-pack": [
+      {
+        "class": "item-pack:normal",
+        "css": "item-pack:normal;"
+      },
+      {
+        "class": "item-pack:dense",
+        "css": "item-pack:dense;"
+      },
+      {
+        "class": "item-pack:balance",
+        "css": "item-pack:balance;"
+      },
+      {
+        "class": "item-pack:dense-balance",
+        "css": "item-pack:dense balance;"
+      },
+      {
+        "class": "item-pack:inherit",
+        "css": "item-pack:inherit;"
+      },
+      {
+        "class": "item-pack:initial",
+        "css": "item-pack:initial;"
+      },
+      {
+        "class": "item-pack:revert",
+        "css": "item-pack:revert;"
+      },
+      {
+        "class": "item-pack:revert-layer",
+        "css": "item-pack:revert-layer;"
+      },
+      {
+        "class": "item-pack:unset",
+        "css": "item-pack:unset;"
+      },
+      {
+        "class": "item-pack:[balance_dense]",
+        "css": "item-pack:balance dense;"
+      }
+    ],
+    "flow-tolerance": [
+      {
+        "class": "flow-tolerance:normal",
+        "css": "flow-tolerance:normal;"
+      },
+      {
+        "class": "flow-tolerance:infinite",
+        "css": "flow-tolerance:infinite;"
+      },
+      {
+        "class": "flow-tolerance:2",
+        "css": "flow-tolerance:0.5rem;"
+      },
+      {
+        "class": "flow-tolerance:[12%]",
+        "css": "flow-tolerance:12%;"
+      },
+      {
+        "class": "flow-tolerance:$slack",
+        "css": "flow-tolerance:var(--slack);"
+      },
+      {
+        "class": "flow-tolerance:inherit",
+        "css": "flow-tolerance:inherit;"
+      },
+      {
+        "class": "flow-tolerance:initial",
+        "css": "flow-tolerance:initial;"
+      },
+      {
+        "class": "flow-tolerance:revert",
+        "css": "flow-tolerance:revert;"
+      },
+      {
+        "class": "flow-tolerance:revert-layer",
+        "css": "flow-tolerance:revert-layer;"
+      },
+      {
+        "class": "flow-tolerance:unset",
+        "css": "flow-tolerance:unset;"
+      }
+    ],
     "grid-auto-columns": [
       {
         "class": "grid-auto-columns:auto",

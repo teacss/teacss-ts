@@ -407,6 +407,40 @@
 | `grid-auto-flow:row-dense` | `grid-auto-flow: row dense` | valueMap 拼接 |
 | `grid-auto-flow:column-dense` | `grid-auto-flow: column dense` | valueMap 拼接;另支持全局关键字 |
 
+### `item-direction:` / `item-track:` → Grid 3 generic item axis
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `item-direction:row` / `column` | `item-direction: row` / `column` | flow-oriented 草案名称,控制泛用 item placement 主方向 |
+| `item-direction:row-reverse` / `column-reverse` | `item-direction: <值>` | 反向放置顺序 |
+| `item-track:row` / `column` | `item-track: row` / `column` | track-oriented 草案名称,与 `item-direction:` 同一 W3C propdef 的配对命名 |
+| `item-direction:$axis` / `item-track:$track` | `var(--axis)` / `var(--track)` | 变量;另支持全局关键字 |
+
+> `item-direction:` 与 `item-track:` 在合并时互斥,因为 CSS Grid 3 当前把它们作为同一草案能力的两种命名方向讨论。
+
+### `item-wrap:` / `item-cross:` → Grid 3 generic item cross-axis placement
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `item-wrap:wrap` / `nowrap` / `auto` | `item-wrap: <值>` | flow-oriented wrapping 控制 |
+| `item-wrap:normal` / `reverse` / `wrap-reverse` | `item-wrap: <值>` | cross-axis 方向控制 |
+| `item-wrap:[wrap_reverse]` | `item-wrap: wrap reverse` | `||` 组合语法用 `[…]` 明确表达 |
+| `item-cross:wrap` / `item-cross:[nowrap_reverse]` | `item-cross: <值>` | track-oriented 配对命名;变量和全局关键字同样支持 |
+
+> `item-wrap:` 与 `item-cross:` 合并互斥;二者共享 W3C 当前草案语法。
+
+### `item-pack:` / `flow-tolerance:` → Grid 3 packing and placement slack
+
+| 名称 | 结果 | 说明 |
+|---|---|---|
+| `item-pack:normal` / `dense` / `balance` | `item-pack: <值>` | 控制泛用 item packing 策略 |
+| `item-pack:dense-balance` | `item-pack: dense balance` | TeaCSS 仅为常见组合提供可预测 dash value;其它组合用 `[…]` |
+| `item-pack:[balance_dense]` / `$pack` | 任意组合 / 变量 | 另支持全局关键字 |
+| `flow-tolerance:normal` / `infinite` | `flow-tolerance: <值>` | Grid 3 placement slack 阈值 |
+| `flow-tolerance:2` / `[12%]` / `$slack` | `0.5rem` / `12%` / `var(--slack)` | 长度/百分比、任意值、变量;另支持全局关键字 |
+
+> `item-flow:` 是 W3C shorthand,当前不新增 TeaCSS 规则;由上述 longhand-style controls 承接。
+
 ### `grid-auto-columns:` (+ `-rows`) → `grid-auto-{columns,rows}`
 
 | 名称 | 结果 | 说明 |

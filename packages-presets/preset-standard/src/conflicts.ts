@@ -155,6 +155,10 @@ const overlaps: Overlaps = {
   "grid-row-start": ["grid-row-start"],
   "grid-row-end": ["grid-row-end"],
   "grid-area": ["grid-row-start", "grid-column-start", "grid-row-end", "grid-column-end"],
+  ...aliases("item-direction", ["item-direction", "item-track"]),
+  ...aliases("item-wrap", ["item-wrap", "item-cross"]),
+  "item-pack": ["item-pack"],
+  "flow-tolerance": ["flow-tolerance"],
 
   columns: columnAtoms,
   "column-count": ["column-count"],

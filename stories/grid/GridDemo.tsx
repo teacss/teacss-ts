@@ -33,6 +33,35 @@ function gridGuidance(property: string, value: string) {
     return "Uses column flow plus dense backfilling for vertical packing gaps.";
   }
 
+  if (property === "item-direction" || property === "item-track") {
+    const label = property === "item-direction" ? "flow direction" : "track direction";
+    if (value === "auto") return `Lets the layout mode choose the ${label} automatically.`;
+    if (value === "row-reverse" || value === "column-reverse") return `Uses ${value} ${label}, placing items in reverse order along that axis.`;
+    return `Uses ${value} as the ${label} for generic item placement.`;
+  }
+
+  if (property === "item-wrap" || property === "item-cross") {
+    if (value === "auto") return "Lets the layout mode choose its default cross-axis wrapping behavior.";
+    if (value === "nowrap") return "Keeps placing items in the primary axis instead of wrapping to another track.";
+    if (value === "wrap") return "Allows items to wrap when the primary axis runs out of explicit space.";
+    if (value === "reverse") return "Places wrapped tracks in the reverse cross-axis direction.";
+    if (value === "wrap-reverse") return "Uses the familiar flex-style wrapped reverse cross-axis behavior.";
+    return "Uses a combined wrapping and cross-axis direction value.";
+  }
+
+  if (property === "item-pack") {
+    if (value === "normal") return "Uses the layout mode's default item packing strategy.";
+    if (value === "dense") return "Allows later items to backfill earlier spaces that were skipped.";
+    if (value === "balance") return "Balances content across tracks where the layout mode supports it.";
+    return "Combines dense backfilling with balanced track packing.";
+  }
+
+  if (property === "flow-tolerance") {
+    if (value === "normal") return "Uses the browser's normal placement slack threshold.";
+    if (value === "infinite") return "Treats all candidate positions as close enough for placement tie-breaking.";
+    return `Uses ${value} as the placement slack threshold.`;
+  }
+
   if (property === "grid-auto-columns" || property === "grid-auto-rows") {
     const track = property === "grid-auto-columns" ? "implicit columns" : "implicit rows";
     if (value === "auto") return `Lets the browser size ${track} from content and available space.`;
@@ -256,6 +285,150 @@ export function GridAutoFlowDemo() {
           <span style={box}>d</span>
           <span style={box}>e</span>
         </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+function ItemFlowPreview({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
+  return (
+    <div className={`grid grid-columns:3 gap:2x ${className}`} style={{ ...frame, ...style }}>
+      {children ?? <Boxes n={6} />}
+    </div>
+  );
+}
+
+export function ItemDirectionDemo() {
+  return (
+    <DemoCanvas title="item-direction" intro="Draft flow-oriented generic item placement control. It asks flex, grid, and grid-lanes style layouts whether items should flow as rows or columns, including reverse directions.">
+      <GridGuidance property="item-direction" note="Use item-direction as the flow-oriented draft name when the primary item placement axis should be explicit." />
+      <DemoSection label="item-direction:row" note="The flow-oriented row value matches the usual left-to-right row-primary mental model.">
+        <ItemFlowPreview className="item-direction:row" />
+      </DemoSection>
+      <DemoSection label="item-direction:column-reverse" note="Reverse values keep the same axis but place items from the opposite end.">
+        <ItemFlowPreview className="item-direction:column-reverse" style={{ gridAutoFlow: "column" }}>
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="item-direction:$axis" note="A CSS variable can carry the draft value while the TeaCSS prefix stays predictable.">
+        <ItemFlowPreview className="item-direction:$axis" style={{ "--axis": "row-reverse" } as CSSProperties}>
+          <Boxes n={4} />
+        </ItemFlowPreview>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ItemTrackDemo() {
+  return (
+    <DemoCanvas title="item-track" intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into.">
+      <GridGuidance property="item-track" note="Use item-track when following the track-oriented name from the Grid 3 draft discussion." />
+      <DemoSection label="item-track:column" note="The track-oriented column value describes placement into column-oriented tracks.">
+        <ItemFlowPreview className="item-track:column" />
+      </DemoSection>
+      <DemoSection label="item-track:row-reverse" note="Reverse values are available on the track-oriented spelling too.">
+        <ItemFlowPreview className="item-track:row-reverse">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="item-track:$track" note="Custom or future draft values can be supplied through a CSS variable.">
+        <ItemFlowPreview className="item-track:$track" style={{ "--track": "column-reverse" } as CSSProperties}>
+          <Boxes n={4} />
+        </ItemFlowPreview>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ItemWrapDemo() {
+  return (
+    <DemoCanvas title="item-wrap" intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use.">
+      <GridGuidance property="item-wrap" note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls." />
+      <DemoSection label="item-wrap:wrap" note="Wrap lets items move onto another track when the primary axis runs out of room.">
+        <ItemFlowPreview className="item-wrap:wrap" />
+      </DemoSection>
+      <DemoSection label="item-wrap:nowrap" note="Nowrap keeps adding implicit space in the primary placement axis instead of wrapping.">
+        <ItemFlowPreview className="item-wrap:nowrap" style={{ width: 360 }} />
+      </DemoSection>
+      <DemoSection label="item-wrap:[wrap_reverse]" note="Bracket values teach the grammar's two-keyword combinations without inventing extra dash aliases.">
+        <ItemFlowPreview className="item-wrap:[wrap_reverse]">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ItemCrossDemo() {
+  return (
+    <DemoCanvas title="item-cross" intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis.">
+      <GridGuidance property="item-cross" note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap." />
+      <DemoSection label="item-cross:nowrap" note="No wrapping means items keep occupying the primary placement axis.">
+        <ItemFlowPreview className="item-cross:nowrap" />
+      </DemoSection>
+      <DemoSection label="item-cross:normal" note="Normal keeps cross-axis placement in start-to-end order.">
+        <ItemFlowPreview className="item-cross:normal">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="item-cross:[nowrap_reverse]" note="Bracketed arbitrary values keep combined grammar explicit and readable.">
+        <ItemFlowPreview className="item-cross:[nowrap_reverse]">
+          <Boxes n={4} />
+        </ItemFlowPreview>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ItemPackDemo() {
+  return (
+    <DemoCanvas title="item-pack" intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form.">
+      <GridGuidance property="item-pack" note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls." />
+      <DemoSection label="item-pack:dense" note="Dense packing allows later items to fill earlier skipped spaces when they fit.">
+        <ItemFlowPreview className="item-pack:dense">
+          <span className="grid-column-span:2" style={box}>
+            wide
+          </span>
+          <Boxes n={4} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="item-pack:balance" note="Balance is for layouts that can distribute content more evenly across tracks.">
+        <ItemFlowPreview className="item-pack:balance">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="item-pack:dense-balance" note="TeaCSS maps dense-balance to the CSS value dense balance, preserving the draft grammar's space-separated pair.">
+        <ItemFlowPreview className="item-pack:dense-balance">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function FlowToleranceDemo() {
+  return (
+    <DemoCanvas title="flow-tolerance" intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied.">
+      <GridGuidance property="flow-tolerance" note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking." />
+      <DemoSection label="flow-tolerance:normal" note="Normal uses the browser's default placement slack.">
+        <ItemFlowPreview className="flow-tolerance:normal">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="flow-tolerance:infinite" note="Infinite makes placement slack so broad that all candidates can tie.">
+        <ItemFlowPreview className="flow-tolerance:infinite">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="flow-tolerance:[12%]" note="Arbitrary percentage values set a concrete placement slack threshold relative to the grid-axis content box.">
+        <ItemFlowPreview className="flow-tolerance:[12%]">
+          <Boxes n={5} />
+        </ItemFlowPreview>
+      </DemoSection>
+      <DemoSection label="flow-tolerance:$slack" note="A CSS variable can carry a design-specific placement slack value.">
+        <ItemFlowPreview className="flow-tolerance:$slack" style={{ "--slack": "1em" } as CSSProperties}>
+          <Boxes n={5} />
+        </ItemFlowPreview>
       </DemoSection>
     </DemoCanvas>
   );

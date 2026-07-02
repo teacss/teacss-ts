@@ -35,6 +35,12 @@ function overlapProbe(prefix: string): string {
     "grid-row-start": "grid-row-start:2",
     "grid-row-end": "grid-row-end:3",
     "grid-area": "grid-area:auto",
+    "item-direction": "item-direction:row",
+    "item-track": "item-track:column",
+    "item-wrap": "item-wrap:wrap",
+    "item-cross": "item-cross:nowrap",
+    "item-pack": "item-pack:dense",
+    "flow-tolerance": "flow-tolerance:normal",
     columns: "columns:2",
     "column-count": "column-count:2",
     "column-width": "column-width:20",
@@ -352,6 +358,12 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["font-width"]).toEqual(["font-width"]);
     expect(conflicts.overlaps["font-stretch"]).toEqual(["font-width"]);
     expect(conflicts.overlaps["font-synthesis-style"]).toEqual(["font-synthesis-style"]);
+    expect(conflicts.overlaps["item-direction"]).toEqual(["item-direction"]);
+    expect(conflicts.overlaps["item-track"]).toEqual(["item-direction"]);
+    expect(conflicts.overlaps["item-wrap"]).toEqual(["item-wrap"]);
+    expect(conflicts.overlaps["item-cross"]).toEqual(["item-wrap"]);
+    expect(conflicts.overlaps["item-pack"]).toEqual(["item-pack"]);
+    expect(conflicts.overlaps["flow-tolerance"]).toEqual(["flow-tolerance"]);
     expect(conflicts.overlaps["vertical-align"]).toEqual(["baseline-source", "alignment-baseline", "baseline-shift"]);
     expect(conflicts.overlaps["baseline-shift"]).toEqual(["baseline-shift"]);
     expect(conflicts.overlaps["text-box-trim"]).toEqual(["text-box-trim"]);

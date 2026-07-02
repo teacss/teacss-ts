@@ -3,7 +3,29 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { GridAreaDemo, GridAutoColumnsDemo, GridAutoFlowDemo, GridAutoRowsDemo, GridColumnDemo, GridColumnEndDemo, GridColumnSpanDemo, GridColumnStartDemo, GridColumnsDemo, GridRowDemo, GridRowEndDemo, GridRowSpanDemo, GridRowStartDemo, GridRowsDemo, GridTemplateAreasDemo } from "./GridDemo";
+import {
+  FlowToleranceDemo,
+  GridAreaDemo,
+  GridAutoColumnsDemo,
+  GridAutoFlowDemo,
+  GridAutoRowsDemo,
+  GridColumnDemo,
+  GridColumnEndDemo,
+  GridColumnSpanDemo,
+  GridColumnStartDemo,
+  GridColumnsDemo,
+  GridRowDemo,
+  GridRowEndDemo,
+  GridRowSpanDemo,
+  GridRowStartDemo,
+  GridRowsDemo,
+  GridTemplateAreasDemo,
+  ItemCrossDemo,
+  ItemDirectionDemo,
+  ItemPackDemo,
+  ItemTrackDemo,
+  ItemWrapDemo,
+} from "./GridDemo";
 
 const gridTable = tables.grid as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => gridTable[property]?.map((row) => row.class) ?? [];
@@ -24,6 +46,12 @@ const gridDemos: [string, ComponentType][] = [
   ["grid-row-start", GridRowStartDemo],
   ["grid-row-end", GridRowEndDemo],
   ["grid-template-areas", GridTemplateAreasDemo],
+  ["item-direction", ItemDirectionDemo],
+  ["item-track", ItemTrackDemo],
+  ["item-wrap", ItemWrapDemo],
+  ["item-cross", ItemCrossDemo],
+  ["item-pack", ItemPackDemo],
+  ["flow-tolerance", FlowToleranceDemo],
 ];
 
 function expectImplicitTrackDemo(html: string, property: "grid-auto-columns" | "grid-auto-rows", arbitraryValue: string) {
@@ -122,4 +150,26 @@ test("grid-template-areas teaches named templates and TeaCSS grid-area placement
   expect(html).toContain("grid-area:[main]");
   expect(html).toContain("grid-template-areas:none");
   expect(html).toContain("Clears any inherited named template");
+});
+
+test("CSS Grid 3 item flow demos teach draft paired names and packing controls", () => {
+  const directionHtml = renderToStaticMarkup(<ItemDirectionDemo />);
+  const trackHtml = renderToStaticMarkup(<ItemTrackDemo />);
+  const wrapHtml = renderToStaticMarkup(<ItemWrapDemo />);
+  const crossHtml = renderToStaticMarkup(<ItemCrossDemo />);
+  const packHtml = renderToStaticMarkup(<ItemPackDemo />);
+  const toleranceHtml = renderToStaticMarkup(<FlowToleranceDemo />);
+
+  expect(directionHtml).toContain("item-direction:row");
+  expect(directionHtml).toContain("flow-oriented");
+  expect(trackHtml).toContain("item-track:column");
+  expect(trackHtml).toContain("track-oriented");
+  expect(wrapHtml).toContain("item-wrap:wrap");
+  expect(wrapHtml).toContain("item-wrap:[wrap_reverse]");
+  expect(crossHtml).toContain("item-cross:nowrap");
+  expect(crossHtml).toContain("same grammar");
+  expect(packHtml).toContain("item-pack:dense-balance");
+  expect(packHtml).toContain("dense balance");
+  expect(toleranceHtml).toContain("flow-tolerance:[12%]");
+  expect(toleranceHtml).toContain("placement slack");
 });

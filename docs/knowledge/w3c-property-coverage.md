@@ -51,9 +51,9 @@ td:last-child {
 | 分类 | 数量 | 说明 |
 |---|---:|---|
 | W3C property 总数 | 724 | 来自 generated W3C property map |
-| TeaCSS 已提供 | 534 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
-| TeaCSS 待提供 | 107 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
-| TeaCSS 明确不提供 | 83 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
+| TeaCSS 已提供 | 540 | 表格中以 `✓` 标记;备注列同时给出保留、复核或删除降级建议 |
+| TeaCSS 待提供 | 100 | 表格中以 `待提供` 标记,来自 `WD`/`CRD`/`CR`/`REC` 中剔除历史/遗留风险和 fixed unsupported shorthand 后的未提供项,以及已通过证据门槛的 `FPWD`/`ED` 项 |
+| TeaCSS 明确不提供 | 84 | 表格中以 `×` 标记,包括 unsupported W3C shorthand、历史/遗留风险项和未通过证据门槛的 `FPWD`/`ED`/`NOTE` 项 |
 | 待决策 | 0 | 当前所有 property 都已有初步建议;如不同意某项,再按项调整 |
 
 ## W3C 状态统计
@@ -76,9 +76,9 @@ td:last-child {
 
 | 决策类别 | 数量 | 说明 |
 |---|---:|---|
-| 已提供 | 534 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
-| 待提供 | 107 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
-| shorthand 固定不新增 | 19 | 当前明确不新增 TeaCSS 规则 |
+| 已提供 | 540 | 当前已有最直接 utility 或已记录兼容/复核/降级备注 |
+| 待提供 | 100 | 已决定需要提供,但实现批次仍需按稳定性、生态和教学价值排序 |
+| shorthand 固定不新增 | 20 | 当前明确不新增 TeaCSS 规则 |
 | 历史/遗留风险 | 21 | 已明确不进入 `presetStandard` |
 | FPWD/ED/NOTE 证据门槛未通过或其它不提供 | 43 | 旧命名、占位项、NOTE、实现证据弱、与现有 public utility 冲突或其它不提供理由 |
 
@@ -544,17 +544,17 @@ td:last-child {
 | [`grid-template-columns`](https://www.w3.org/TR/css-grid-2/#propdef-grid-template-columns) | ✓ | CRD | `grid-columns:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 | [`grid-template-rows`](https://www.w3.org/TR/css-grid-2/#propdef-grid-template-rows) | ✓ | CRD | `grid-rows:`; 建议保留: 现代布局核心属性,应作为 `presetStandard` 基础覆盖。 |
 
-### css-grid-3 (0/7)
+### css-grid-3 (6/7)
 
 | W3C property | TeaCSS | W3C 状态 | 备注 |
 |---|:---:|:---:|---|
-| [`flow-tolerance`](https://www.w3.org/TR/css-grid-3/#propdef-flow-tolerance) | 待提供 | WD | 建议名称: `flow-tolerance:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-cross`](https://www.w3.org/TR/css-grid-3/#propdef-item-cross) | 待提供 | WD | 建议名称: `item-cross:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-direction`](https://www.w3.org/TR/css-grid-3/#propdef-item-direction) | 待提供 | WD | 建议名称: `item-direction:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-flow`](https://www.w3.org/TR/css-grid-3/#propdef-item-flow) | 待提供 | WD | 建议名称: `item-flow:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-pack`](https://www.w3.org/TR/css-grid-3/#propdef-item-pack) | 待提供 | WD | 建议名称: `item-pack:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-track`](https://www.w3.org/TR/css-grid-3/#propdef-item-track) | 待提供 | WD | 建议名称: `item-track:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
-| [`item-wrap`](https://www.w3.org/TR/css-grid-3/#propdef-item-wrap) | 待提供 | WD | 建议名称: `item-wrap:`; 建议提供: Grid Level 3 item-flow 系列属于新网格流能力,适合草案跟进批次。 |
+| [`flow-tolerance`](https://www.w3.org/TR/css-grid-3/#propdef-flow-tolerance) | ✓ | WD | `flow-tolerance:`; 支持 `normal`、`infinite`、长度/百分比任意值、变量和全局关键字。 |
+| [`item-cross`](https://www.w3.org/TR/css-grid-3/#propdef-item-cross) | ✓ | WD | `item-cross:`; 与 `item-wrap:` 同一草案语法,支持 wrapping/cross-axis 关键词、组合任意值、变量和全局关键字;合并时与 `item-wrap:` 互斥。 |
+| [`item-direction`](https://www.w3.org/TR/css-grid-3/#propdef-item-direction) | ✓ | WD | `item-direction:`; flow-oriented 草案名称,支持 `auto`、row/column/reverse 关键词、变量和全局关键字;合并时与 `item-track:` 互斥。 |
+| [`item-flow`](https://www.w3.org/TR/css-grid-3/#propdef-item-flow) | × | WD | 不提供: W3C shorthand 固定不新增;由 `item-direction:`/`item-track:`、`item-wrap:`/`item-cross:`、`item-pack:` 和 `flow-tolerance:` 承接。 |
+| [`item-pack`](https://www.w3.org/TR/css-grid-3/#propdef-item-pack) | ✓ | WD | `item-pack:`; 支持 `normal`、`dense`、`balance`、`dense-balance`(映射 `dense balance`)、任意组合值、变量和全局关键字。 |
+| [`item-track`](https://www.w3.org/TR/css-grid-3/#propdef-item-track) | ✓ | WD | `item-track:`; track-oriented 草案名称,支持与 `item-direction:` 相同的轴关键词、变量和全局关键字;合并时与 `item-direction:` 互斥。 |
+| [`item-wrap`](https://www.w3.org/TR/css-grid-3/#propdef-item-wrap) | ✓ | WD | `item-wrap:`; 支持 `auto`、`nowrap`、`wrap`、`normal`、`reverse`、`wrap-reverse`、组合任意值、变量和全局关键字;合并时与 `item-cross:` 互斥。 |
 
 ### css-image-animation-1 (0/1)
 
