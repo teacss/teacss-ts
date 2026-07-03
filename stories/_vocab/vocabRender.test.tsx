@@ -17,10 +17,13 @@ type StoryExport = {
 
 const data = tables as Record<string, Record<string, GeneratedRow[]>>;
 const colorStopProperties = /^(?:bg|border|mask)-(?:from|via|to)$/;
+const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
+const cssKeywordValues = new Set(["auto", "normal", "none", "full", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
 const lengthPropertyPattern =
-  /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|overflow-clip-margin|columns|column-width/;
+  /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|(?:^|-)blur$|(?:^|-)spread$|(?:^|-)outset$|(?:^|-)dashoffset$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|overflow-clip-margin|columns|column-width|hyphenate-limit-zone|baseline-shift|initial-letter-wrap/;
 const lengthValuePattern =
-  /var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius)-|\b\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax|%)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content)\b|100%|100vw|100vh/;
+  /-?\d+(?:\.\d+)?%|var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-|\b\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content)\b|100vw|100vh/;
+const numericValuePattern = /^-?\d+(?:\.\d+)?(?:\/\d+)?$/;
 
 async function storyModuleFor(category: string): Promise<Record<string, StoryExport>> {
   return await import(`../${category}/${category}.stories.tsx`);
@@ -44,6 +47,24 @@ function isColorReferencePage(property: string, rows: readonly GeneratedRow[]) {
 
 function isLengthReferencePage(property: string, rows: readonly GeneratedRow[]) {
   return lengthPropertyPattern.test(property) && rows.some((row) => lengthValuePattern.test(row.css));
+}
+
+function tokenValue(className: string) {
+  const colonIndex = className.indexOf(":");
+  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
+}
+
+function normalizedValue(value: string) {
+  return value.replace(/!$/, "").split("@")[0];
+}
+
+function hasNumericOrThemeLengthRows(rows: readonly GeneratedRow[]) {
+  return rows.some((row) => {
+    const value = normalizedValue(tokenValue(row.class));
+    if (globalKeywordValues.has(value) || cssKeywordValues.has(value)) return false;
+    if (value.startsWith("$") || value.startsWith("[") || value.includes("|")) return false;
+    return numericValuePattern.test(value) || lengthValuePattern.test(row.css);
+  });
 }
 
 function escapeRegExp(value: string) {
@@ -105,6 +126,14 @@ test("generic length references use padding style value groups", () => {
   expect(html).not.toContain('data-family="theme-tokens"');
 });
 
+test("generic length references group percentage lengths with numeric forms", () => {
+  const Render = propRender("typography", "initial-letter-wrap");
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain('data-family="numeric-and-length-forms"');
+  expect(html).toContain("initial-letter-wrap:-40%");
+});
+
 test("every generated preview sample applies the token as a real class", async () => {
   const misses: string[] = [];
 
@@ -144,6 +173,16 @@ test("color and length property references use the matching grouped template", a
         const hasLengthGrouping = html.includes('data-family="theme-scale"') || html.includes('data-family="numeric-and-length-forms"') || html.includes('data-family="css-keywords"') || html.includes('data-family="theme-size-scale"') || html.includes('data-family="all-sides-theme-scale"');
         if (!hasLengthGrouping) misses.push(`${category}/${property}: missing padding-style length grouping`);
         if (!html.includes('data-reference-preview=""') && !html.includes('data-family="theme-size-scale"') && !html.includes('data-family="all-sides-theme-scale"')) misses.push(`${category}/${property}: missing compact length reference preview`);
+        if (
+          hasNumericOrThemeLengthRows(rows) &&
+          !html.includes('data-family="numeric-and-length-forms"') &&
+          !html.includes('data-family="theme-scale"') &&
+          !html.includes('data-family="numeric-length-forms"') &&
+          !html.includes('data-family="theme-size-scale"') &&
+          !html.includes('data-family="all-sides-theme-scale"') &&
+          !html.includes('data-family="all-sides-absolute-lengths"')
+        )
+          misses.push(`${category}/${property}: missing numeric or theme length family`);
         if (html.includes('data-family="theme-tokens"')) misses.push(`${category}/${property}: still uses generic theme-token grouping`);
       }
     }
