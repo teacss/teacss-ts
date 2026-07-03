@@ -1,12 +1,14 @@
 import { expect, test } from "bun:test";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { BackgroundAttachmentDemo, BackgroundClipDemo, BackgroundColorDemo, BackgroundImageDemo, BackgroundOriginDemo, BackgroundPositionDemo, BackgroundRepeatDemo, BackgroundSizeDemo } from "./BackgroundsDemo";
+import * as backgroundStories from "./backgrounds.stories";
 
 const backgroundTable = tables.backgrounds as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => backgroundTable[property]?.map((row) => row.class) ?? [];
+type StoryExport = { name?: string; render?: (args?: unknown, context?: { globals: { theme: string } }) => ReactNode };
 
 const finiteDemos: [string, ComponentType][] = [
   ["background-color", BackgroundColorDemo],
@@ -19,17 +21,42 @@ const finiteDemos: [string, ComponentType][] = [
   ["background-attachment", BackgroundAttachmentDemo],
 ];
 
+const guidedFiniteDemos = finiteDemos.filter(([property]) => property !== "background-image");
+const twoColumnCoreExampleDemos: [string, string, ComponentType][] = [
+  ["background-repeat", "bg-repeat", BackgroundRepeatDemo],
+  ["background-position", "bg-position", BackgroundPositionDemo],
+  ["background-size", "bg-size", BackgroundSizeDemo],
+  ["background-clip", "bg-clip", BackgroundClipDemo],
+  ["background-origin", "bg-origin", BackgroundOriginDemo],
+  ["background-attachment", "bg-attachment", BackgroundAttachmentDemo],
+];
+
+function renderBackgroundStory(property: string) {
+  const story = Object.values(backgroundStories as Record<string, StoryExport>).find((value) => value?.name === property && typeof value.render === "function");
+  expect(story, `${property} story export`).toBeDefined();
+  return renderToStaticMarkup(story?.render?.({}, { globals: { theme: "light" } }) ?? null);
+}
+
 test.each(finiteDemos)("%s demo renders every generated token as a visible example", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
 
   for (const token of generatedTokens(property)) expect(html).toContain(token);
 });
 
-test.each(finiteDemos)("%s demo pairs every generated token with beginner descriptions", (property, Demo) => {
-  const html = renderToStaticMarkup(<Demo />);
+test.each(guidedFiniteDemos)("%s story pairs every generated token with beginner descriptions", (property) => {
+  const html = renderBackgroundStory(property);
 
   for (const token of generatedTokens(property)) expect(html).toContain(`data-token="${token}"`);
   expect(html).toContain('aria-label="Description"');
+});
+
+test.each(twoColumnCoreExampleDemos)("%s demo uses background-color style two-column example rows", (_property, prefix, Demo) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  expect(html).toContain('data-background-example-list=""');
+  expect(html).toContain('data-background-example-row=""');
+  expect(html).toContain("grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr)");
+  expect(html).not.toContain(`>${prefix}:</code>`);
 });
 
 test("background repeat explains tiling values in beginner terms", () => {
@@ -90,7 +117,7 @@ test("background color uses a title, examples, and collapsed token reference str
   expect(html).toContain("Global keywords");
   expect(html).not.toContain("Supported input forms");
   expect(html).not.toContain("CSS keyword values");
-  expect(html).toContain("Theme tokens");
+  expect(html).not.toContain(">Theme tokens</h3>");
   expect(html).not.toContain(">All tokens</h3>");
   expect(html).not.toContain("Palette families, CSS color keywords, TeaCSS-supported forms, and global keywords grouped for quick scanning");
   expect(html).toContain("data-reference-preview");
@@ -113,12 +140,12 @@ test("background color uses a title, examples, and collapsed token reference str
   expect(html).toContain(">Global keywords</p>");
   expect(html.indexOf("W3C CSS: background-color")).toBeLessThan(html.indexOf(">Core examples</span>"));
   expect(html.indexOf(">Core examples</span>")).toBeLessThan(html.indexOf(">Token reference</span>"));
-  expect(html.indexOf("Token reference")).toBeLessThan(html.indexOf(">Theme tokens</h3>"));
+  expect(html.indexOf("Token reference")).toBeLessThan(html.indexOf('data-family="blue"'));
   expect(html.indexOf('data-family="blue"')).toBeLessThan(html.indexOf('data-token="bg-color:blue-100"'));
   expect(html.indexOf('data-family="css-color-keywords"')).toBeLessThan(html.indexOf('data-token="bg-color:red"'));
   expect(html.indexOf('data-family="supported-forms"')).toBeLessThan(html.indexOf('data-token="bg-color:$value"'));
   expect(html.indexOf('data-family="global-keywords"')).toBeLessThan(html.indexOf('data-token="bg-color:inherit"'));
-  expect(html.indexOf("bg-color:blue-500/50")).toBeLessThan(html.indexOf("Theme tokens"));
+  expect(html.indexOf("bg-color:blue-500/50")).toBeLessThan(html.indexOf('data-family="blue"'));
   expect(html).toContain('data-token="bg-color:red"');
   expect(html).toContain('data-token="bg-color:#fff"');
   expect(html).toContain('data-token="bg-color:rgb(0,0,0)"');
@@ -132,6 +159,22 @@ test("background color uses a title, examples, and collapsed token reference str
   expect(html).toContain('data-token="bg-color:[#abc]/30"');
   expect(html).toContain('data-token="bg-color:inherit"');
   expect(html).toContain('data-token="bg-color:revert-layer"');
+});
+
+test("background image uses the background-color style two-column example rows", () => {
+  const html = renderToStaticMarkup(<BackgroundImageDemo />);
+
+  expect(html).toContain('data-bgimage-example-list=""');
+  expect(html).toContain('data-bgimage-example-row=""');
+  expect(html).toContain("grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr)");
+  expect(html).toContain(">CSS image functions</h4>");
+  expect(html).toContain(">Reset image layer</h4>");
+  expect(html).toContain("Use bracket syntax for complete CSS image functions");
+  expect(html).toContain("bg-image:none clears the image layer");
+  expect(html).toContain("bg-image:[linear-gradient");
+  expect(html).toContain("bg-image:[radial-gradient");
+  expect(html).toContain("bg-image:none");
+  expect(html).not.toContain(">bg-image:</code>");
 });
 
 test("background color and image demos teach palette, alpha, variables, arbitrary images, and reset", () => {

@@ -40,9 +40,6 @@ const classGroup: CSSProperties = { display: "grid", gap: 6 };
 const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: ruleMono, fontSize: 12, fontWeight: 600 };
 const classList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, fontFamily: ruleMono, fontSize: 12.5 };
 const referenceSection: CSSProperties = { display: "grid", gap: 12, paddingTop: 2 };
-const referenceHeader: CSSProperties = { display: "grid", gap: 3 };
-const referenceTitle: CSSProperties = { margin: 0, fontSize: 13, fontWeight: 650 };
-const referenceNote: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 55%, transparent)", fontSize: 12.5, lineHeight: 1.45, maxWidth: "64ch" };
 const referenceGroups: CSSProperties = { display: "grid", gap: 0 };
 const referenceGroup: CSSProperties = { display: "grid", gap: 5, alignItems: "start", minInlineSize: 0, margin: 0, border: 0, padding: "1px 0 7px" };
 const separatedReferenceGroup: CSSProperties = { ...referenceGroup, borderTop: "1px dashed color-mix(in oklab, currentColor 13%, transparent)", paddingTop: 9 };
@@ -317,17 +314,13 @@ export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly Rul
   );
 }
 
-export function RuleReferenceSection({ title = "All tokens", note, groups, anchorPrefix, groupDataAttribute }: { title?: ReactNode; note?: ReactNode; groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
+export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute }: { groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
   const examplesContext = useStandardExamplesContext();
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (
     <section style={referenceSection} aria-label="Description">
       <RuleReferenceTheme />
-      <div style={referenceHeader}>
-        <h3 style={referenceTitle}>{title}</h3>
-        {note ? <p style={referenceNote}>{note}</p> : null}
-      </div>
       <div style={referenceGroups}>
         {groups.map((group, groupIndex) => {
           const dataAttributes = groupDataAttribute ? { [groupDataAttribute]: group.dataValue ?? group.title } : { "data-reference-group": group.dataValue ?? group.title };

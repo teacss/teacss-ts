@@ -514,7 +514,7 @@ export function PaddingDemo() {
         </div>
       </PaddingExample>
 
-      <RuleReferenceSection title="All tokens" note="Complete generated reference. Padding tokens are grouped by side, axis, and logical direction; hover or focus any token to inspect the emitted CSS." groups={paddingReferenceGroups} anchorPrefix="padding-all-tokens" />
+      <RuleReferenceSection groups={paddingReferenceGroups} anchorPrefix="padding-theme-tokens" />
     </DemoCanvas>
   );
 }

@@ -81,7 +81,7 @@ test("grid-columns teaches equal columns and custom track lists", () => {
   expect(html).toContain("grid-columns:$tracks");
   expect(html).toContain("--tracks");
   expect(html).toContain("72px 1fr 48px");
-  expect(html.indexOf("grid-columns:$tracks")).toBeLessThan(html.indexOf("All tokens"));
+  expect(html.indexOf("grid-columns:$tracks")).toBeLessThan(html.indexOf('data-reference-group="grid-columns"'));
   expect(html).toContain('data-reference-group="grid-columns"');
 });
 

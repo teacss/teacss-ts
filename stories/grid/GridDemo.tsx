@@ -219,7 +219,7 @@ export function GridColumnsDemo() {
           <Boxes n={3} />
         </div>
       </DemoSection>
-      <RuleReferenceSection title="All tokens" note="Complete generated reference. Grid column tokens are grouped as a compact token list; hover or focus any token to inspect the emitted CSS." groups={gridReferenceGroups("grid-columns")} anchorPrefix="grid-columns-all-tokens" />
+      <RuleReferenceSection groups={gridReferenceGroups("grid-columns")} anchorPrefix="grid-columns-supported-forms" />
     </DemoCanvas>
   );
 }

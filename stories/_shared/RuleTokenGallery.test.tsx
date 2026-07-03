@@ -70,7 +70,7 @@ test("RuleTokenGroups colors token text with the Syntax role palette", () => {
   expect(html).toContain(`data-syntax-role="value" style="color:${SYNTAX_COLOR_VARS.value}">lab(50%</span>`);
 });
 
-test("RuleReferenceSection renders compact grouped all-token references", () => {
+test("RuleReferenceSection renders compact grouped semantic references", () => {
   const html = renderToStaticMarkup(
     <RuleReferenceSection
       anchorPrefix="reference-test"
@@ -89,12 +89,12 @@ test("RuleReferenceSection renders compact grouped all-token references", () => 
           rows: [{ className: "bg-color:transparent", css: "background-color:transparent;", guidance: "Makes the background transparent." }],
         },
       ]}
-      note="Complete generated reference."
     />,
   );
 
-  expect(html).toContain("All tokens");
-  expect(html).toContain("Complete generated reference.");
+  expect(html).not.toContain("Theme tokens");
+  expect(html).not.toContain("All tokens");
+  expect(html).not.toContain("Complete generated reference.");
   expect(html).toContain('aria-label="blue"');
   expect(html).toContain('data-family="blue"');
   expect(html).toContain('data-family="supported-forms"');

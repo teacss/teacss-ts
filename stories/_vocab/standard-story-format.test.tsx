@@ -11,6 +11,7 @@ type StoryExport = {
 };
 
 const data = tables as Record<string, Record<string, VocabRow[]>>;
+const neutralCollapsibleNoteColor = "color:color-mix(in oklab, var(--color-foreground, #18181b) 55%, transparent)";
 const extraContractPages: Record<string, string[]> = {
   bases: ["condition", "responsive"],
 };
@@ -78,11 +79,21 @@ describe("standard story format", () => {
 
         expect(html.slice(coreIndex, tokenIndex)).toContain(">Core examples</span>");
         expect(html.slice(tokenIndex)).toContain(">Token reference</span>");
+        expect(html.slice(coreIndex, coreBodyIndex)).toContain(neutralCollapsibleNoteColor);
+        expect(html.slice(tokenIndex, tokenBodyIndex)).toContain(neutralCollapsibleNoteColor);
 
         const reference = w3cCssPropertyReferenceForTitle(property);
         if (reference) expect(html).toContain(`W3C CSS: ${reference.property}`);
 
         const tokenReferenceHtml = html.slice(tokenBodyIndex);
+        expect(tokenReferenceHtml).not.toContain(">All tokens</h3>");
+        expect(tokenReferenceHtml).not.toContain(">Theme tokens</h3>");
+        expect(tokenReferenceHtml).not.toContain(">CSS keywords</h3>");
+        expect(tokenReferenceHtml).not.toContain(">Supported forms</h3>");
+        expect(tokenReferenceHtml).not.toContain(">Global keywords</h3>");
+        expect(tokenReferenceHtml).not.toContain("Full token set");
+        expect(tokenReferenceHtml).not.toContain("for this property. Hover or focus a token");
+
         for (const row of rows) {
           const tokenAttribute = dataTokenAttribute(row.class);
           if (!tokenReferenceHtml.includes(tokenAttribute)) missing.push(`${category}/${property}: missing ${row.class} from token reference`);

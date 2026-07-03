@@ -13,6 +13,9 @@ const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
 const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--teacss-accent, #0f766e)", overflowWrap: "anywhere" };
 const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const representativeExampleLimit = 18;
+const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
+const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
+const numericValuePattern = /^-?\d+(?:\.\d+)?(?:\/\d+)?$/;
 
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");
@@ -22,58 +25,79 @@ function firstDeclaration(css: string) {
   return declarations.find((decl) => !decl.property.startsWith("--")) ?? declarations[0] ?? null;
 }
 
-function firstDeclarationProperty(css: string) {
-  return firstDeclaration(css)?.property;
+const semanticReferenceGroups = [
+  { key: "theme-tokens", title: "Theme tokens" },
+  { key: "css-keywords", title: "CSS keywords" },
+  { key: "supported-forms", title: "Supported forms" },
+  { key: "global-keywords", title: "Global keywords" },
+] as const;
+
+type SemanticReferenceGroupKey = (typeof semanticReferenceGroups)[number]["key"];
+
+function tokenValue(className: string) {
+  const colonIndex = className.indexOf(":");
+  const rawValue = colonIndex === -1 ? className : className.slice(colonIndex + 1);
+  const conditionIndex = rawValue.indexOf("@");
+  return conditionIndex === -1 ? rawValue : rawValue.slice(0, conditionIndex);
 }
 
-function readableTokenHint(rows: VocabRow[], compact: boolean): ReactNode {
-  const sample = rows.find((row) => !isBare(row.class)) ?? rows[0];
-  const declaration = sample ? firstDeclaration(sample.css) : null;
-  const prefix = compact ? "" : "Full token set. ";
-  const hover = "Hover a token for usage and emitted CSS.";
-
-  if (!sample || !declaration) return `${prefix}${hover}`;
-
-  if (isBare(sample.class)) {
-    return (
-      <>
-        {prefix}
-        {hover} Named shorthands work the same way: <code>{sample.class}</code> emits <code>{`${declaration.property}: ${declaration.value}`}</code>.
-      </>
-    );
-  }
-
-  return (
-    <>
-      {prefix}
-      {hover} Read TeaCSS tokens left to right: property before the colon, value after it. For example, <code>{sample.class}</code> emits <code>{`${declaration.property}: ${declaration.value}`}</code>.
-    </>
-  );
+function normalizedValue(value: string) {
+  return value.trim().replace(/!$/, "");
 }
 
-function groupTitle(key: string, rows: VocabRow[]) {
-  const properties = Array.from(new Set(rows.map((row) => firstDeclarationProperty(row.css)).filter(Boolean)));
-  if (properties.length === 1) return properties[0] ?? key;
-  if (properties.length > 1 && properties.length <= 3) return properties.join(" + ");
-  return key;
+function isGlobalKeywordRow(row: VocabRow) {
+  return globalKeywordValues.has(normalizedValue(tokenValue(row.class)));
 }
 
-function groupKey(row: VocabRow) {
-  if (isBare(row.class)) return "bare shorthands";
-  return `${row.class.slice(0, row.class.indexOf(":"))}:`;
+function isThemeTokenRow(row: VocabRow) {
+  const value = normalizedValue(tokenValue(row.class));
+  if (value.startsWith("$") || value.startsWith("[")) return false;
+  return themeVariablePattern.test(row.css);
+}
+
+function isSupportedFormRow(row: VocabRow) {
+  const value = normalizedValue(tokenValue(row.class));
+  if (value.startsWith("$") || value.startsWith("[") || value.includes("|")) return true;
+  if (numericValuePattern.test(value) || value.includes("/") || value === "px" || value === "full") return true;
+
+  const declaration = firstDeclaration(row.css);
+  if (!declaration || isBare(row.class)) return false;
+
+  return value !== normalizedValue(declaration.value);
+}
+
+function semanticGroupKey(row: VocabRow): SemanticReferenceGroupKey {
+  if (isGlobalKeywordRow(row)) return "global-keywords";
+  if (isSupportedFormRow(row)) return "supported-forms";
+  if (isThemeTokenRow(row)) return "theme-tokens";
+  return "css-keywords";
+}
+
+function formattedList(items: readonly string[]) {
+  if (items.length <= 1) return items[0] ?? "Tokens";
+  if (items.length === 2) return `${items[0]} and ${items[1]}`;
+  return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
+}
+
+function referenceSummaryNoteFor(groups: readonly RuleReferenceGroup[]): ReactNode {
+  return `Complete list of ${formattedList(groups.map((group) => group.title))} for this property. Open when you need the generated surface.`;
 }
 
 function referenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
-  const groups = new Map<string, VocabRow[]>();
+  const groupedRows = new Map<SemanticReferenceGroupKey, VocabRow[]>();
   for (const row of rows) {
-    const key = groupKey(row);
-    const groupRows = groups.get(key);
-    if (groupRows) groupRows.push(row);
-    else groups.set(key, [row]);
+    const key = semanticGroupKey(row);
+    const rowsForGroup = groupedRows.get(key);
+    if (rowsForGroup) rowsForGroup.push(row);
+    else groupedRows.set(key, [row]);
   }
-  return Array.from(groups, ([key, groupRows]) => {
+
+  const groups: RuleReferenceGroup[] = semanticReferenceGroups.flatMap(({ key, title }) => {
+    const groupRows = groupedRows.get(key);
+    if (!groupRows) return [];
+
     return {
-      title: groupTitle(key, groupRows),
+      title,
       dataValue: key,
       rows: groupRows.map((row) => ({
         className: row.class,
@@ -82,6 +106,9 @@ function referenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
       })),
     };
   });
+
+  if (groups.length === 1) groups[0].hideTitle = true;
+  return groups;
 }
 
 function cssForExample(css: string) {
@@ -138,10 +165,11 @@ function anchorPrefixFor(category: string, property: string) {
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
-  const tokenReference = rows.length > 0 ? <RuleReferenceSection title="All tokens" note={readableTokenHint(rows, false)} groups={referenceGroupsFor(rows)} anchorPrefix={anchorPrefixFor(category, property)} /> : null;
+  const referenceGroups = referenceGroupsFor(rows);
+  const tokenReference = rows.length > 0 ? <RuleReferenceSection groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} /> : null;
 
   return () => (
-    <RuleReferenceProvider reference={tokenReference}>
+    <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceGroups) : undefined}>
       {Demo ? (
         <Demo />
       ) : (

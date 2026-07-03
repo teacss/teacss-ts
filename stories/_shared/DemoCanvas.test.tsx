@@ -27,3 +27,16 @@ test("DemoCanvasWithReference keeps custom examples and token reference notes", 
   expect(html.indexOf("demo body")).toBeLessThan(html.indexOf('data-token-reference="collapsed"'));
   expect(html).toContain('data-token="bg-color:blue-500"');
 });
+
+test("DemoCanvas keeps collapsible note copy neutral instead of accent colored", () => {
+  const html = renderToStaticMarkup(
+    <DemoCanvasWithReference title="background-color" examplesNote="Core note." reference={<div>token body</div>} referenceNote="Reference note.">
+      <div>demo body</div>
+    </DemoCanvasWithReference>,
+  );
+  const neutralNoteColor = "color:color-mix(in oklab, var(--color-foreground, #18181b) 55%, transparent)";
+
+  expect(html).toContain("color:var(--teacss-accent, #0f766e)");
+  expect(html).toContain(`<p style="margin-top:4px;${neutralNoteColor};font-size:12.5px;font-weight:400;line-height:1.45;max-width:72ch">Core note.</p>`);
+  expect(html).toContain(`<p style="margin-top:4px;${neutralNoteColor};font-size:12.5px;font-weight:400;line-height:1.45;max-width:72ch">Reference note.</p>`);
+});

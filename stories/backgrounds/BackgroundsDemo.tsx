@@ -2,7 +2,6 @@ import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
@@ -103,14 +102,6 @@ function backgroundGuidance(property: string, value: string, className: string) 
   return `Uses ${className} to set ${property} to ${value}.`;
 }
 
-function GuidedBackgroundSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
-  return (
-    <GeneratedRuleGuidanceSection table={backgroundsTable} property={property} label={label} note={note} guidance={(value, className) => backgroundGuidance(property, value, className)} anchorPrefix={`backgrounds-${property}`}>
-      {children}
-    </GeneratedRuleGuidanceSection>
-  );
-}
-
 const backgroundColorGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-color", (value, className) => backgroundGuidance("background-color", value, className));
 
 type PaletteSwatchRow = GeneratedGuidanceRow & {
@@ -156,8 +147,8 @@ const backgroundColorExampleTitle: CSSProperties = { margin: 0, fontSize: 12.5, 
 const backgroundColorExampleNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
 const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
 const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
-const backgroundColorCss = `
-[data-bgcolor-example-row] {
+const twoColumnExampleCss = (rowAttribute: string) => `
+[${rowAttribute}] {
   display: grid;
   grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
   gap: 16px;
@@ -166,17 +157,20 @@ const backgroundColorCss = `
   border-top: 1px dashed ${hairline};
 }
 
-[data-bgcolor-example-row]:first-child {
+[${rowAttribute}]:first-child {
   border-top: 0;
   padding-top: 0;
 }
 
 @media (max-width: 760px) {
-  [data-bgcolor-example-row] {
+  [${rowAttribute}] {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 `;
+const backgroundColorCss = twoColumnExampleCss("data-bgcolor-example-row");
+const backgroundImageCss = twoColumnExampleCss("data-bgimage-example-row");
+const backgroundExamplesCss = twoColumnExampleCss("data-background-example-row");
 const checkerboardBackground =
   "linear-gradient(45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(-45deg,var(--demo-checker-color,#e4e4e7) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%),linear-gradient(-45deg,transparent 75%,var(--demo-checker-color,#e4e4e7) 75%)";
 const transparentSampleStyle: CSSProperties = {
@@ -263,7 +257,7 @@ function BackgroundColorTokenReference() {
     },
   ];
 
-  return <RuleReferenceSection title="Theme tokens" groups={groups} anchorPrefix="bg-color" groupDataAttribute="data-family" />;
+  return <RuleReferenceSection groups={groups} anchorPrefix="bg-color" groupDataAttribute="data-family" />;
 }
 
 function BackgroundColorExamplesSection() {
@@ -383,6 +377,32 @@ const backgroundColorExampleGroups = [
   samples: readonly BackgroundSample[];
 }[];
 
+type BackgroundExampleGroup = {
+  title: string;
+  note: string;
+  samples: readonly BackgroundSample[];
+  sampleStyle?: CSSProperties;
+};
+
+function BackgroundExamplesSection({ groups, sampleStyle = swatch }: { groups: readonly BackgroundExampleGroup[]; sampleStyle?: CSSProperties }) {
+  return (
+    <section style={colorStack} aria-label="Examples">
+      <div style={backgroundColorExampleList} data-background-example-list="">
+        {groups.map((group) => (
+          <article key={group.title} data-background-example-row="">
+            <div style={backgroundColorExampleInfo}>
+              <h4 style={backgroundColorExampleTitle}>{group.title}</h4>
+              <p style={backgroundColorExampleNote}>{group.note}</p>
+            </div>
+            <BackgroundSamples samples={group.samples} sampleStyle={group.sampleStyle ?? sampleStyle} />
+          </article>
+        ))}
+      </div>
+      <style>{backgroundExamplesCss}</style>
+    </section>
+  );
+}
+
 const backgroundRepeatSamples = [
   { className: "bg-repeat:repeat", sampleClassName: "bg-repeat:repeat" },
   { className: "bg-repeat:repeat-x", sampleClassName: "bg-repeat:repeat-x" },
@@ -395,6 +415,29 @@ const backgroundRepeatSamples = [
   { className: "bg-repeat:y", sampleClassName: "bg-repeat:y" },
   { className: "bg-repeat:none", sampleClassName: "bg-repeat:none" },
 ] as const;
+
+const backgroundRepeatExampleGroups = [
+  {
+    title: "Both axes",
+    note: "repeat is the CSS value for tiling on both axes. both is the TeaCSS alias that emits the same behavior. Tiles the image on both axes.",
+    samples: [backgroundRepeatSamples[0], backgroundRepeatSamples[6]],
+  },
+  {
+    title: "Single axis",
+    note: "repeat-x and x repeat only across the inline axis. Repeats the image only across the inline axis. repeat-y and y repeat only down the block axis.",
+    samples: [backgroundRepeatSamples[1], backgroundRepeatSamples[2], backgroundRepeatSamples[7], backgroundRepeatSamples[8]],
+  },
+  {
+    title: "No tiling",
+    note: "no-repeat is the CSS value. none is the TeaCSS alias. Disables image tiling and draws the source once.",
+    samples: [backgroundRepeatSamples[3], backgroundRepeatSamples[9]],
+  },
+  {
+    title: "Tile fitting",
+    note: "space repeats whole tiles and distributes leftover room between them. round repeats tiles and scales them so the row fits cleanly.",
+    samples: [backgroundRepeatSamples[4], backgroundRepeatSamples[5]],
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
 
 const backgroundPositionSamples = [
   { className: "bg-position:top", sampleClassName: "bg-position:top" },
@@ -413,12 +456,43 @@ const backgroundPositionSamples = [
   { className: "bg-position:unset", sampleClassName: "bg-position:unset" },
 ] as const;
 
+const backgroundPositionExampleGroups = [
+  {
+    title: "Side anchors",
+    note: "Side values move the single background image to one edge of the positioning area. center keeps the image anchored in the middle.",
+    samples: backgroundPositionSamples.slice(0, 5),
+  },
+  {
+    title: "Corner anchors",
+    note: "Corner values combine block and inline edges, so the same image can sit in any corner without changing repeat or size.",
+    samples: backgroundPositionSamples.slice(5, 9),
+  },
+  {
+    title: "Global keywords",
+    note: "CSS-wide values reset or inherit the positioning behavior through the cascade.",
+    samples: backgroundPositionSamples.slice(9),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
+
 const backgroundSizeSamples = [
   { className: "bg-size:auto", sampleClassName: "bg-size:auto" },
   { className: "bg-size:cover", sampleClassName: "bg-size:cover" },
   { className: "bg-size:contain", sampleClassName: "bg-size:contain" },
   { className: "bg-size:full", sampleClassName: "bg-size:full" },
 ] as const;
+
+const backgroundSizeExampleGroups = [
+  {
+    title: "Intrinsic and fitted",
+    note: "auto keeps the image's own size. cover crops to fill the box, while contain fits the whole image inside the box.",
+    samples: backgroundSizeSamples.slice(0, 3),
+  },
+  {
+    title: "Two-axis stretch",
+    note: "full is the TeaCSS value for stretching the background image to 100% of both box axes.",
+    samples: backgroundSizeSamples.slice(3),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
 
 const backgroundClipSamples = [
   { className: "bg-clip:border-box", sampleClassName: "bg-clip:border-box" },
@@ -430,6 +504,24 @@ const backgroundClipSamples = [
   { className: "bg-clip:text", sampleClassName: "bg-clip:text text-color:transparent bg-image:[linear-gradient(90deg,#0f766e,#ec4899)]", children: "text", style: { width: "auto", height: "auto", fontSize: 36, fontWeight: 800 } },
 ] as const;
 
+const backgroundClipExampleGroups = [
+  {
+    title: "CSS box keywords",
+    note: "The *-box values are CSS names that stop background painting at the matching border, padding, or content edge.",
+    samples: backgroundClipSamples.slice(0, 3),
+  },
+  {
+    title: "TeaCSS box aliases",
+    note: "border, padding, and content are shorter TeaCSS aliases for the matching CSS box keywords.",
+    samples: backgroundClipSamples.slice(3, 6),
+  },
+  {
+    title: "Text clipping",
+    note: "text clips the background to glyph shapes. Pair it with transparent text color so the image becomes the visible fill.",
+    samples: backgroundClipSamples.slice(6),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
+
 const backgroundOriginSamples = [
   { className: "bg-origin:border-box", sampleClassName: "bg-origin:border-box" },
   { className: "bg-origin:padding-box", sampleClassName: "bg-origin:padding-box" },
@@ -439,17 +531,84 @@ const backgroundOriginSamples = [
   { className: "bg-origin:content", sampleClassName: "bg-origin:content" },
 ] as const;
 
+const backgroundOriginExampleGroups = [
+  {
+    title: "CSS box keywords",
+    note: "The *-box values choose which box edge background-position measures from.",
+    samples: backgroundOriginSamples.slice(0, 3),
+  },
+  {
+    title: "TeaCSS box aliases",
+    note: "border, padding, and content are aliases for the matching origin boxes, keeping authoring short while emitting the same CSS intent.",
+    samples: backgroundOriginSamples.slice(3),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
+
 const backgroundImageSamples = [
   { className: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", sampleClassName: "bg-image:[linear-gradient(135deg,#0f766e,#ec4899)]", children: "linear-gradient" },
   { className: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", sampleClassName: "bg-image:[radial-gradient(circle,#0f766e,#22d3ee)]", children: "radial-gradient" },
   { className: "bg-image:none", sampleClassName: "bg-image:none bg-color:teal-500", children: "none" },
 ] as const;
 
+const backgroundImageExampleGroups = [
+  {
+    title: "CSS image functions",
+    note: "Use bracket syntax for complete CSS image functions such as gradients. The whole function stays on the value side after bg-image:.",
+    samples: backgroundImageSamples.slice(0, 2),
+  },
+  {
+    title: "Reset image layer",
+    note: "bg-image:none clears the image layer while leaving background-color available for a fallback fill.",
+    samples: backgroundImageSamples.slice(2),
+  },
+] as const satisfies readonly {
+  title: string;
+  note: string;
+  samples: readonly BackgroundSample[];
+}[];
+
+function BackgroundImageSection() {
+  return (
+    <section style={colorStack} aria-label="Examples">
+      <div style={backgroundColorExampleList} data-bgimage-example-list="">
+        {backgroundImageExampleGroups.map((group) => (
+          <article key={group.title} data-bgimage-example-row="">
+            <div style={backgroundColorExampleInfo}>
+              <h4 style={backgroundColorExampleTitle}>{group.title}</h4>
+              <p style={backgroundColorExampleNote}>{group.note}</p>
+            </div>
+            <BackgroundSamples samples={group.samples} />
+          </article>
+        ))}
+      </div>
+      <style>{backgroundImageCss}</style>
+    </section>
+  );
+}
+
 const backgroundAttachmentSamples = [
   { className: "bg-attachment:fixed", sampleClassName: "bg-attachment:fixed bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>fixed to viewport while the scroll box moves</div> },
   { className: "bg-attachment:local", sampleClassName: "bg-attachment:local bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>local scrolls with the inner content</div> },
   { className: "bg-attachment:scroll", sampleClassName: "bg-attachment:scroll bg-repeat:no-repeat", children: <div style={{ height: 240, padding: 8 }}>scroll stays fixed to this element</div> },
 ] as const;
+
+const backgroundAttachmentExampleGroups = [
+  {
+    title: "Viewport attachment",
+    note: "fixed pins the background to the viewport while the scroll box moves over it.",
+    samples: backgroundAttachmentSamples.slice(0, 1),
+  },
+  {
+    title: "Scrollable content",
+    note: "local scrolls the background with the element's inner content, which makes the image feel attached to that scroll area.",
+    samples: backgroundAttachmentSamples.slice(1, 2),
+  },
+  {
+    title: "Element attachment",
+    note: "scroll keeps the background attached to the element box as page content scrolls.",
+    samples: backgroundAttachmentSamples.slice(2),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
 
 // Per-property demos: each renders above its property's reference list,
 // illustrating its representative values.
@@ -471,9 +630,7 @@ export function BackgroundColorDemo() {
 export function BackgroundRepeatDemo() {
   return (
     <DemoCanvas title="background-repeat" intro="Controls how a single source image tiles across the box.">
-      <GuidedBackgroundSection property="background-repeat" label="bg-repeat:" note="repeat/repeat-x/repeat-y are CSS values; both/x/y/none are TeaCSS aliases that keep the intent short while emitting the same property.">
-        <BackgroundSamples samples={backgroundRepeatSamples} sampleStyle={{ ...swatch, ...dot, color: "#18181b", backgroundColor: "#f8fafc" }} />
-      </GuidedBackgroundSection>
+      <BackgroundExamplesSection groups={backgroundRepeatExampleGroups} sampleStyle={{ ...swatch, ...dot, color: "#18181b", backgroundColor: "#f8fafc" }} />
     </DemoCanvas>
   );
 }
@@ -482,9 +639,7 @@ export function BackgroundPositionDemo() {
   const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto" } as const;
   return (
     <DemoCanvas title="background-position" intro="Anchors a single (non-repeating) background image within the box.">
-      <GuidedBackgroundSection property="background-position" label="bg-position:" note="Side and corner values move the image anchor. The CSS-wide values reset or inherit the positioning behavior through the cascade.">
-        <BackgroundSamples samples={backgroundPositionSamples} sampleStyle={base} />
-      </GuidedBackgroundSection>
+      <BackgroundExamplesSection groups={backgroundPositionExampleGroups} sampleStyle={base} />
     </DemoCanvas>
   );
 }
@@ -493,9 +648,7 @@ export function BackgroundSizeDemo() {
   const base = { ...swatch, ...dark, ...photo, backgroundRepeat: undefined } as const;
   return (
     <DemoCanvas title="background-size" intro="Scales the background image relative to the box.">
-      <GuidedBackgroundSection property="background-size" label="bg-size:" note="auto keeps the image's own size, cover crops to fill, contain fits the whole image, and full stretches it to both box axes.">
-        <BackgroundSamples samples={backgroundSizeSamples} sampleStyle={base} />
-      </GuidedBackgroundSection>
+      <BackgroundExamplesSection groups={backgroundSizeExampleGroups} sampleStyle={base} />
     </DemoCanvas>
   );
 }
@@ -504,9 +657,7 @@ export function BackgroundClipDemo() {
   const fill = { ...photo, backgroundRepeat: "no-repeat" } as const;
   return (
     <DemoCanvas title="background-clip" intro="Limits how far the background paints toward the box edges.">
-      <GuidedBackgroundSection property="background-clip" label="bg-clip:" note="The *-box values are CSS names; border/padding/content are TeaCSS aliases. text clips the background to the glyph shapes.">
-        <BackgroundSamples samples={backgroundClipSamples} sampleStyle={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)" }} />
-      </GuidedBackgroundSection>
+      <BackgroundExamplesSection groups={backgroundClipExampleGroups} sampleStyle={{ ...swatch, ...fill, width: 220, padding: 14, border: "8px dashed rgba(255,255,255,0.5)" }} />
     </DemoCanvas>
   );
 }
@@ -518,9 +669,7 @@ export function BackgroundOriginDemo() {
   const tile = { ...photo, backgroundRepeat: "no-repeat", backgroundSize: "64px 64px" } as const;
   return (
     <DemoCanvas title="background-origin" intro="Sets which box edge the background image is positioned from.">
-      <GuidedBackgroundSection property="background-origin" label="bg-origin:" note="The origin is the positioning area for background-position. border/padding/content are aliases for the matching *-box CSS values.">
-        <BackgroundSamples samples={backgroundOriginSamples} sampleStyle={{ ...frame, ...tile }} />
-      </GuidedBackgroundSection>
+      <BackgroundExamplesSection groups={backgroundOriginExampleGroups} sampleStyle={{ ...frame, ...tile }} />
     </DemoCanvas>
   );
 }
@@ -528,9 +677,7 @@ export function BackgroundOriginDemo() {
 export function BackgroundImageDemo() {
   return (
     <DemoCanvas title="background-image" intro="Sets the background image layer — an arbitrary CSS value such as a gradient.">
-      <GuidedBackgroundSection property="background-image" label="bg-image:" note="Use bracket syntax for complete CSS image functions. bg-image:none clears the image layer while leaving background-color available.">
-        <BackgroundSamples samples={backgroundImageSamples} />
-      </GuidedBackgroundSection>
+      <BackgroundImageSection />
     </DemoCanvas>
   );
 }
@@ -538,9 +685,7 @@ export function BackgroundImageDemo() {
 export function BackgroundAttachmentDemo() {
   return (
     <DemoCanvas title="background-attachment" intro="Controls whether the background scrolls with content, with the element, or stays fixed.">
-      <GuidedBackgroundSection property="background-attachment" label="bg-attachment:" note="Scroll each box: fixed follows the viewport, local follows the scrolled content, and scroll stays attached to the element's own box.">
-        <BackgroundSamples samples={backgroundAttachmentSamples} sampleStyle={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }} />
-      </GuidedBackgroundSection>
+      <BackgroundExamplesSection groups={backgroundAttachmentExampleGroups} sampleStyle={{ ...swatch, ...photo, width: 260, height: 96, overflowY: "auto", backgroundSize: "260px auto" }} />
     </DemoCanvas>
   );
 }

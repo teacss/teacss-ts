@@ -180,7 +180,7 @@ function SizingPage({ title, intro, label, note, groups, children, referencePlac
         <DemoSection label={label} note={note}>
           {children}
         </DemoSection>
-        <RuleReferenceSection title="All tokens" note="Complete generated reference. Sizing tokens are grouped by property; hover or focus any token to inspect the emitted CSS." groups={sizingReferenceGroups(groups)} anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")} />
+        <RuleReferenceSection groups={sizingReferenceGroups(groups)} anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")} />
       </DemoCanvas>
     );
   }

@@ -52,7 +52,7 @@ test("width preview renders every w:1x through w:9x spacing value", () => {
 
   expect(html).toContain(`class="w:1/2"`);
   expect(html).toContain(`class="w:full"`);
-  expect(html.indexOf(">w:</code>")).toBeLessThan(html.indexOf("All tokens"));
+  expect(html.indexOf(">w:</code>")).toBeLessThan(html.indexOf('data-reference-group="width"'));
   expect(html).toContain('data-reference-group="width"');
 });
 

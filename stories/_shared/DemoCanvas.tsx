@@ -12,6 +12,7 @@ const fg = "var(--color-foreground, #18181b)";
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const sans = "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
+const neutralMuted = "color-mix(in oklab, var(--color-foreground, #18181b) 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 10%, transparent)";
 const accent = "var(--teacss-accent, #0f766e)";
 
@@ -35,7 +36,7 @@ const collapsibleSummary: CSSProperties = {
   outlineOffset: 3,
 };
 const collapsibleTitle: CSSProperties = { fontWeight: 650 };
-const collapsibleNote: CSSProperties = { marginTop: 4, color: muted, fontSize: 12.5, fontWeight: 400, lineHeight: 1.45, maxWidth: "72ch" };
+const collapsibleNote: CSSProperties = { marginTop: 4, color: neutralMuted, fontSize: 12.5, fontWeight: 400, lineHeight: 1.45, maxWidth: "72ch" };
 const collapsibleBody: CSSProperties = { paddingTop: 8 };
 const collapsibleCss = `[data-collapsible-reference]:not([open]) [data-collapsible-body] {
   display: none !important;
@@ -122,7 +123,7 @@ export function CoreExamplesSection({ note = "Representative authored examples f
   );
 }
 
-export function TokenReferenceSection({ note = "Complete generated token surface for this property, including theme tokens, supported value forms, and global keywords when generated.", children }: { note?: ReactNode; children: ReactNode }) {
+export function TokenReferenceSection({ note = "Complete list of theme tokens, CSS keywords, supported forms, and global keywords when generated. Open when you need the generated surface.", children }: { note?: ReactNode; children: ReactNode }) {
   const examplesContext = useContext(StandardExamplesContext);
 
   if (examplesContext?.suppressInlineReferences) return null;
