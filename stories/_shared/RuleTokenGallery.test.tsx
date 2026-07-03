@@ -104,6 +104,8 @@ test("RuleReferenceSection renders compact grouped semantic references", () => {
   expect(html).toContain('data-step="500"');
   expect(html).toContain('data-token-columns="6"');
   expect(html).toContain("--rr-token-columns:6");
+  expect(html).toContain("overflow-wrap:anywhere");
+  expect(html).toContain("word-break:break-word");
   expect(html).toContain(".rr-token-list[data-token-columns]");
   expect(html).toContain("grid-template-columns: repeat(var(--rr-token-columns), max-content)");
   expect(html).toContain("@media (max-width: 720px)");

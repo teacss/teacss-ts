@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { BlockSizeDemo, HeightDemo, InlineSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinIntrinsicSizingDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
 
 const meta = {
   title: "standard/sizing",
@@ -24,5 +24,5 @@ export const MaxBlockSize: Story = { name: "max-block-size", render: propRender(
 export const Square: Story = { name: "square", render: propRender("sizing", "square", SquareDemo) };
 export const MinSquare: Story = { name: "min-square", render: propRender("sizing", "min-square", MinSquareDemo) };
 export const MaxSquare: Story = { name: "max-square", render: propRender("sizing", "max-square", MaxSquareDemo) };
-export const MinIntrinsicSizing: Story = { name: "min-intrinsic-sizing", render: propRender("sizing", "min-intrinsic-sizing") };
-export const InterpolateSize: Story = { name: "interpolate-size", render: propRender("sizing", "interpolate-size") };
+export const MinIntrinsicSizing: Story = { name: "min-intrinsic-sizing", render: propRender("sizing", "min-intrinsic-sizing", MinIntrinsicSizingDemo) };
+export const InterpolateSize: Story = { name: "interpolate-size", render: propRender("sizing", "interpolate-size", InterpolateSizeDemo) };

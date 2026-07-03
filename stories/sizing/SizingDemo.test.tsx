@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { BlockSizeDemo, HeightDemo, InlineSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinIntrinsicSizingDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
 
 const sizingTable = tables.sizing as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => sizingTable[property]?.map((row) => row.class) ?? [];
@@ -23,6 +23,14 @@ const sizingDemos: [string, ComponentType][] = [
   ["max-inline-size", MaxInlineSizeDemo],
   ["min-block-size", MinBlockSizeDemo],
   ["max-block-size", MaxBlockSizeDemo],
+  ["min-intrinsic-sizing", MinIntrinsicSizingDemo],
+  ["interpolate-size", InterpolateSizeDemo],
+];
+const dimensionalReferenceFamilies = ["theme-size-scale", "numeric-length-forms", "keyword-values", "viewport-units", "variables-and-arbitrary-values"] as const;
+const groupedSizingDemos: [string, ComponentType, readonly string[]][] = [
+  ...sizingDemos.slice(0, 15).map(([property, Demo]) => [property, Demo, dimensionalReferenceFamilies] as [string, ComponentType, readonly string[]]),
+  ["min-intrinsic-sizing", MinIntrinsicSizingDemo, ["keyword-values", "global-keywords", "arbitrary-values"]],
+  ["interpolate-size", InterpolateSizeDemo, ["keyword-values", "global-keywords"]],
 ];
 
 function styleForClass(html: string, className: string) {
@@ -43,6 +51,20 @@ test.each(sizingDemos)("%s demo pairs sizing tokens with beginner descriptions",
   expect(html).toContain(`aria-label="Description"`);
 });
 
+test.each(groupedSizingDemos)("%s demo uses padding-style example rows and grouped token reference", (property, Demo, families) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  expect(html.match(/data-sizing-example-row=""/g)?.length).toBe(1);
+  expect(html).toContain('data-sizing-example-list=""');
+  expect(html).toContain("grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr)");
+  expect(html).toContain(">Core examples</span>");
+  expect(html).toContain(">Token reference</span>");
+  expect(html).toContain("Complete list of");
+  for (const family of families) expect(html).toContain(`data-family="${family}"`);
+  expect(html).not.toContain("data-token-columns=");
+  expect(html).not.toContain(`data-reference-group="${property}"`);
+});
+
 test("width preview renders every w:1x through w:9x spacing value", () => {
   const html = renderToStaticMarkup(<WidthDemo />);
 
@@ -52,8 +74,8 @@ test("width preview renders every w:1x through w:9x spacing value", () => {
 
   expect(html).toContain(`class="w:1/2"`);
   expect(html).toContain(`class="w:full"`);
-  expect(html.indexOf(">w:</code>")).toBeLessThan(html.indexOf('data-reference-group="width"'));
-  expect(html).toContain('data-reference-group="width"');
+  expect(html).not.toContain(">w:</code>");
+  expect(html.indexOf('data-family="theme-size-scale"')).toBeLessThan(html.indexOf('data-token="w:1c"'));
 });
 
 test("square preview renders every square:1x through square:9x spacing value", () => {
@@ -74,7 +96,7 @@ test("sizing preview targets do not inline the sizing property they demonstrate"
     [MaxHeightDemo, "max-h:4x overflow:hidden", ["max-height:"]],
     [InlineSizeDemo, "inline-size:1c", ["inline-size:"]],
     [BlockSizeDemo, "block-size:4x", ["block-size:"]],
-    [MinInlineSizeDemo, "min-inline-size:1c", ["min-inline-size:"]],
+    [MinInlineSizeDemo, "min-inline-size:6x", ["min-inline-size:"]],
     [MaxInlineSizeDemo, "max-inline-size:1c", ["max-inline-size:"]],
     [MinBlockSizeDemo, "min-block-size:6x", ["min-block-size:"]],
     [MaxBlockSizeDemo, "max-block-size:4x overflow:hidden", ["max-block-size:"]],

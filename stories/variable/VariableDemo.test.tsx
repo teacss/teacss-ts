@@ -17,6 +17,16 @@ test("variable demo teaches every generated variable token", () => {
 test("variable demo explains parent definition and child consumption", () => {
   const html = renderToStaticMarkup(<VariableDemo />);
 
-  expect(html).toContain("parent defines");
-  expect(html).toContain("children consume");
+  expect(html).toContain("parent can define");
+  expect(html).toContain("consume on the children");
+});
+
+test("variable demo uses background-color style two-column example rows", () => {
+  const html = renderToStaticMarkup(<VariableDemo />);
+
+  expect(html.match(/data-variable-example-row=""/g)?.length).toBe(4);
+  expect(html).toContain("grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr)");
+  expect(html.indexOf("Define variables")).toBeLessThan(html.indexOf("Consume color variables"));
+  expect(html.indexOf("Consume color variables")).toBeLessThan(html.indexOf("Consume spacing variables"));
+  expect(html.indexOf("Consume spacing variables")).toBeLessThan(html.indexOf("Derived variables"));
 });

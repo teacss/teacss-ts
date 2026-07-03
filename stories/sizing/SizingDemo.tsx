@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { type RuleGuidanceRow, RuleGuidanceSection, type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
 
 const track: CSSProperties = { ...ruleFrame, padding: 8, overflow: "hidden" };
 const previewGrid: CSSProperties = { display: "grid", gap: 8 };
@@ -15,9 +15,50 @@ const verticalBar: CSSProperties = { display: "block", inlineSize: 42, backgroun
 const squareRail: CSSProperties = { ...ruleFrame, inlineSize: 96, blockSize: 96, padding: 6, display: "grid", placeItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const squareBox: CSSProperties = { display: "block", background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
+const muted = "color-mix(in oklab, currentColor 55%, transparent)";
+const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
+const sizingStack: CSSProperties = { display: "grid", gap: 18 };
+const sizingExampleList: CSSProperties = { display: "grid", gap: 0 };
+const sizingExampleInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
+const sizingExampleTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
+const sizingExampleNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
+const sizingReferencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3 };
+const sizingReferencePreviewChip: CSSProperties = { fontFamily: ruleMono, fontSize: 10.5, lineHeight: 1.3, color: "#fff", background: "#0f766e", padding: "1px 5px" };
+const sizingExamplesCss = `
+[data-sizing-example-row] {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
+  gap: 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px dashed ${hairline};
+}
 
-const sizeThemeValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
-const sizeOtherValues = ["0", "0.5", "1/2", "10", "10px", "auto", "full", "screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh", "min", "max", "fit", "stretch", "$value", "[2px]", "$x|2px"] as const;
+[data-sizing-example-row]:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+[data-sizing-example-samples] {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  [data-sizing-example-row] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+`;
+
+const sizeContainerScaleValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c"] as const;
+const sizeSpacingScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+const sizeThemeValues = [...sizeContainerScaleValues, ...sizeSpacingScaleValues] as const;
+const sizeNumericLengthValues = ["0", "0.5", "1/2", "10", "10px"] as const;
+const sizeKeywordValues = ["auto", "full", "min", "max", "fit", "stretch"] as const;
+const sizeViewportValues = ["screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh"] as const;
+const sizeVariableAndArbitraryValues = ["$value", "[2px]", "$x|2px"] as const;
+const sizeResetValues = ["none"] as const;
+const sizeOtherValues = [...sizeNumericLengthValues, "auto", "full", ...sizeViewportValues, "min", "max", "fit", "stretch", ...sizeVariableAndArbitraryValues] as const;
 const widthPreviewRows = [
   { className: "w:1x", value: "1x" },
   { className: "w:2x", value: "2x" },
@@ -42,6 +83,30 @@ const squarePreviewRows = [
   { className: "square:8x", value: "8x" },
   { className: "square:9x", value: "9x" },
 ] as const;
+const minIntrinsicSizingRows: RuleTokenRow[] = [
+  { className: "min-intrinsic-sizing:legacy", css: "min-intrinsic-sizing:legacy;" },
+  { className: "min-intrinsic-sizing:zero-if-scroll", css: "min-intrinsic-sizing:zero-if-scroll;" },
+  { className: "min-intrinsic-sizing:zero-if-extrinsic", css: "min-intrinsic-sizing:zero-if-extrinsic;" },
+  { className: "min-intrinsic-sizing:inherit", css: "min-intrinsic-sizing:inherit;" },
+  { className: "min-intrinsic-sizing:initial", css: "min-intrinsic-sizing:initial;" },
+  { className: "min-intrinsic-sizing:revert", css: "min-intrinsic-sizing:revert;" },
+  { className: "min-intrinsic-sizing:revert-layer", css: "min-intrinsic-sizing:revert-layer;" },
+  { className: "min-intrinsic-sizing:unset", css: "min-intrinsic-sizing:unset;" },
+  { className: "min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]", css: "min-intrinsic-sizing:zero-if-scroll zero-if-extrinsic;" },
+];
+const interpolateSizeRows: RuleTokenRow[] = [
+  { className: "interpolate-size:numeric-only", css: "interpolate-size:numeric-only;" },
+  { className: "interpolate-size:allow-keywords", css: "interpolate-size:allow-keywords;" },
+  { className: "interpolate-size:inherit", css: "interpolate-size:inherit;" },
+  { className: "interpolate-size:initial", css: "interpolate-size:initial;" },
+  { className: "interpolate-size:revert", css: "interpolate-size:revert;" },
+  { className: "interpolate-size:revert-layer", css: "interpolate-size:revert-layer;" },
+  { className: "interpolate-size:unset", css: "interpolate-size:unset;" },
+];
+const cssGlobalKeywordValues = ["inherit", "initial", "revert", "revert-layer", "unset"] as const;
+const minIntrinsicSizingKeywordValues = ["legacy", "zero-if-scroll", "zero-if-extrinsic"] as const;
+const interpolateSizeKeywordValues = ["numeric-only", "allow-keywords"] as const;
+const minIntrinsicSizingArbitraryValues = ["[zero-if-scroll_zero-if-extrinsic]"] as const;
 
 type SizeAxis = "w" | "h";
 type SizeValue = (typeof sizeThemeValues)[number] | (typeof sizeOtherValues)[number] | "none";
@@ -108,30 +173,121 @@ function sizeValueGuidance(value: string, target: string) {
   return `Sets ${target} to ${value}.`;
 }
 
-function sizingGuidanceRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[] {
-  return groups.flatMap((group) => {
-    const target = readableTarget(group.title);
-    return group.rows.map((row) => ({
+function sizingReferenceRowsForValues(group: RuleTokenGroup, values: readonly string[]) {
+  const valueSet = new Set(values);
+  const target = readableTarget(group.title);
+  return group.rows
+    .filter((row) => valueSet.has(valueFromClassName(row.className)))
+    .map((row) => ({
       className: row.className,
       css: row.css,
       guidance: sizeValueGuidance(valueFromClassName(row.className), target),
     }));
-  });
+}
+
+function SizingReferencePreview({ labels }: { labels: readonly string[] }) {
+  return (
+    <div style={sizingReferencePreview}>
+      {labels.map((label) => (
+        <code key={label} style={sizingReferencePreviewChip}>
+          {label}
+        </code>
+      ))}
+    </div>
+  );
 }
 
 function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReferenceGroup[] {
-  return groups.map((group) => {
-    const target = readableTarget(group.title);
-    return {
-      title: group.title,
-      dataValue: group.title,
-      rows: group.rows.map((row) => ({
-        className: row.className,
-        css: row.css,
-        guidance: sizeValueGuidance(valueFromClassName(row.className), target),
-      })),
-    };
-  });
+  const group = groups[0];
+  if (!group) return [];
+
+  const definitions: RuleReferenceGroup[] = [
+    {
+      title: "Theme size scale",
+      dataValue: "theme-size-scale",
+      preview: <SizingReferencePreview labels={["1c", "...", "9c", "1x", "...", "9x"]} />,
+      rows: sizingReferenceRowsForValues(group, sizeThemeValues),
+    },
+    {
+      title: "Numeric and length forms",
+      dataValue: "numeric-length-forms",
+      preview: <SizingReferencePreview labels={["0", "1/2", "10px"]} />,
+      rows: sizingReferenceRowsForValues(group, sizeNumericLengthValues),
+    },
+    {
+      title: "CSS keywords and TeaCSS aliases",
+      dataValue: "keyword-values",
+      preview: <SizingReferencePreview labels={["auto", "full", "min", "fit"]} />,
+      rows: sizingReferenceRowsForValues(group, sizeKeywordValues),
+    },
+    {
+      title: "Viewport units",
+      dataValue: "viewport-units",
+      preview: <SizingReferencePreview labels={["screen", "dvw", "svh"]} />,
+      rows: sizingReferenceRowsForValues(group, sizeViewportValues),
+    },
+    {
+      title: "Variables and arbitrary values",
+      dataValue: "variables-and-arbitrary-values",
+      preview: <SizingReferencePreview labels={["$value", "[2px]", "$x|2px"]} />,
+      rows: sizingReferenceRowsForValues(group, sizeVariableAndArbitraryValues),
+    },
+    {
+      title: "Reset values",
+      dataValue: "reset-values",
+      preview: <SizingReferencePreview labels={["none"]} />,
+      rows: sizingReferenceRowsForValues(group, sizeResetValues),
+    },
+  ];
+
+  return definitions.filter((definition) => definition.rows.length > 0);
+}
+
+function keywordSizingGuidance(property: string, value: string) {
+  if (cssGlobalKeywordValues.includes(value as (typeof cssGlobalKeywordValues)[number])) return `Uses the CSS global keyword ${value} for ${property}.`;
+  if (value.startsWith("[") && value.endsWith("]")) return `Uses an arbitrary ${property} value; underscores inside brackets become spaces.`;
+  if (property === "interpolate-size" && value === "numeric-only") return "Keeps interpolation numeric-only, so intrinsic size keywords do not animate.";
+  if (property === "interpolate-size" && value === "allow-keywords") return "Allows supported intrinsic size keywords to participate in interpolation.";
+  if (property === "min-intrinsic-sizing" && value === "legacy") return "Uses the legacy minimum intrinsic sizing behavior.";
+  if (property === "min-intrinsic-sizing" && value === "zero-if-scroll") return "Lets scroll-container conditions reduce minimum intrinsic sizing to zero.";
+  if (property === "min-intrinsic-sizing" && value === "zero-if-extrinsic") return "Lets extrinsic sizing conditions reduce minimum intrinsic sizing to zero.";
+  return `Sets ${property} to ${value}.`;
+}
+
+function keywordReferenceRowsForValues(property: string, rows: readonly RuleTokenRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows
+    .filter((row) => valueSet.has(valueFromClassName(row.className)))
+    .map((row) => ({
+      className: row.className,
+      css: row.css,
+      guidance: keywordSizingGuidance(property, valueFromClassName(row.className)),
+    }));
+}
+
+function keywordSizingReferenceGroups(property: string, rows: readonly RuleTokenRow[], keywordValues: readonly string[], arbitraryValues: readonly string[] = []): RuleReferenceGroup[] {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "CSS keyword values",
+      dataValue: "keyword-values",
+      preview: <SizingReferencePreview labels={keywordValues.slice(0, 3)} />,
+      rows: keywordReferenceRowsForValues(property, rows, keywordValues),
+    },
+    {
+      title: "Global keywords",
+      dataValue: "global-keywords",
+      preview: <SizingReferencePreview labels={["inherit", "initial", "unset"]} />,
+      rows: keywordReferenceRowsForValues(property, rows, cssGlobalKeywordValues),
+    },
+    {
+      title: "Arbitrary values",
+      dataValue: "arbitrary-values",
+      preview: <SizingReferencePreview labels={arbitraryValues} />,
+      rows: keywordReferenceRowsForValues(property, rows, arbitraryValues),
+    },
+  ];
+
+  return groups.filter((group) => group.rows.length > 0);
 }
 
 function PreviewLabel({ children }: { children: string }) {
@@ -173,24 +329,94 @@ function SquareSizeSample({ className, mode }: { className: string; mode: "size"
   );
 }
 
-function SizingPage({ title, intro, label, note, groups, children, referencePlacement = "before" }: { title: string; intro: ReactNode; label: string; note: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode; referencePlacement?: "before" | "after" }) {
-  if (referencePlacement === "after") {
-    return (
-      <DemoCanvas title={title} intro={intro}>
-        <DemoSection label={label} note={note}>
-          {children}
-        </DemoSection>
-        <RuleReferenceSection groups={sizingReferenceGroups(groups)} anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")} />
-      </DemoCanvas>
-    );
-  }
-
+function SizingExamplesSection({ label, note, children }: { label: string; note: ReactNode; children: ReactNode }) {
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label} note={note} rows={sizingGuidanceRows(groups)} guidanceHeader="Description" anchorPrefix={title.replace(/[^a-z0-9]+/g, "-")}>
+    <section style={sizingStack} aria-label="Examples">
+      <div style={sizingExampleList} data-sizing-example-list="">
+        <article data-sizing-example-row="">
+          <div style={sizingExampleInfo}>
+            <h4 style={sizingExampleTitle}>{label} representative values</h4>
+            <p style={sizingExampleNote}>{note}</p>
+          </div>
+          <div data-sizing-example-samples="">{children}</div>
+        </article>
+      </div>
+      <style>{sizingExamplesCss}</style>
+    </section>
+  );
+}
+
+const sizingReferenceNote = "Complete list of size scale tokens, CSS sizing keywords, viewport forms, variables, arbitrary values, and supported reset values. Open when you need the full generated surface.";
+const keywordSizingReferenceNote = "Complete list of CSS sizing keywords, global keywords, and supported arbitrary values. Open when you need the full generated surface.";
+
+function SizingPage({ title, intro, label, note, groups, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode }) {
+  const anchorPrefix = title.replace(/[^a-z0-9]+/g, "-");
+  return (
+    <DemoCanvasWithReference
+      title={title}
+      intro={intro}
+      examplesNote={`Each example focuses on representative ${title} authoring forms, with the complete token surface grouped below.`}
+      reference={<RuleReferenceSection groups={sizingReferenceGroups(groups)} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />}
+      referenceNote={sizingReferenceNote}
+    >
+      <SizingExamplesSection label={label} note={note}>
         {children}
-      </RuleGuidanceSection>
-    </DemoCanvas>
+      </SizingExamplesSection>
+    </DemoCanvasWithReference>
+  );
+}
+
+const keywordSampleGrid: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "stretch" };
+const keywordSampleCard: CSSProperties = { ...ruleFrame, display: "grid", alignContent: "center", gap: 8, minHeight: 76, minWidth: 176, padding: 12, background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const keywordSampleSubject: CSSProperties = { display: "inline-grid", placeItems: "center", minHeight: 32, padding: "5px 9px", background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 12, lineHeight: 1.2, textAlign: "center" };
+
+function KeywordSizingSamples({ rows }: { rows: readonly RuleTokenRow[] }) {
+  return (
+    <div style={keywordSampleGrid}>
+      {rows.map((row) => (
+        <div key={row.className} style={keywordSampleCard}>
+          <code style={previewLabel}>{row.className}</code>
+          <span className={row.className} style={keywordSampleSubject}>
+            {valueFromClassName(row.className)}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function KeywordSizingPage({
+  title,
+  intro,
+  label,
+  note,
+  rows,
+  keywordValues,
+  arbitraryValues = [],
+  sampleRows,
+}: {
+  title: string;
+  intro: ReactNode;
+  label: string;
+  note: ReactNode;
+  rows: readonly RuleTokenRow[];
+  keywordValues: readonly string[];
+  arbitraryValues?: readonly string[];
+  sampleRows: readonly RuleTokenRow[];
+}) {
+  const anchorPrefix = title.replace(/[^a-z0-9]+/g, "-");
+  return (
+    <DemoCanvasWithReference
+      title={title}
+      intro={intro}
+      examplesNote={`Each example focuses on representative ${title} keyword forms, with the complete token surface grouped below.`}
+      reference={<RuleReferenceSection groups={keywordSizingReferenceGroups(title, rows, keywordValues, arbitraryValues)} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />}
+      referenceNote={keywordSizingReferenceNote}
+    >
+      <SizingExamplesSection label={label} note={note}>
+        <KeywordSizingSamples rows={sampleRows} />
+      </SizingExamplesSection>
+    </DemoCanvasWithReference>
   );
 }
 
@@ -299,8 +525,8 @@ function BlockSizePreview() {
 function MinInlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="min-inline-size:1c" baseStyle={{ inlineSize: 12 }} />
-      <HorizontalSizeSample className="min-inline-size:2c" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-inline-size:6x" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-inline-size:9x" baseStyle={{ inlineSize: 12 }} />
     </div>
   );
 }
@@ -340,7 +566,6 @@ export function WidthDemo() {
       label="w:"
       note="Use width when the element needs an explicit inline size, percentage, content keyword, viewport size, or custom value."
       groups={sizeGroups("width", "w", [{ property: "width", axis: "w" }])}
-      referencePlacement="after"
     >
       <WidthPreview />
     </SizingPage>
@@ -548,5 +773,34 @@ export function MaxBlockSizeDemo() {
     >
       <MaxBlockSizePreview />
     </SizingPage>
+  );
+}
+
+export function MinIntrinsicSizingDemo() {
+  return (
+    <KeywordSizingPage
+      title="min-intrinsic-sizing"
+      intro="Min-intrinsic-sizing controls how scroll containers and extrinsic sizing affect minimum intrinsic size."
+      label="min-intrinsic-sizing:"
+      note="Use these keywords when minimum intrinsic sizing needs explicit scroll-container or extrinsic-size behavior."
+      rows={minIntrinsicSizingRows}
+      keywordValues={minIntrinsicSizingKeywordValues}
+      arbitraryValues={minIntrinsicSizingArbitraryValues}
+      sampleRows={minIntrinsicSizingRows.slice(0, 3)}
+    />
+  );
+}
+
+export function InterpolateSizeDemo() {
+  return (
+    <KeywordSizingPage
+      title="interpolate-size"
+      intro="Interpolate-size controls whether intrinsic size keywords can participate in CSS interpolation and transitions."
+      label="interpolate-size:"
+      note="Use numeric-only for the conservative default, or allow-keywords when intrinsic size keywords should animate where supported."
+      rows={interpolateSizeRows}
+      keywordValues={interpolateSizeKeywordValues}
+      sampleRows={interpolateSizeRows.slice(0, 2)}
+    />
   );
 }

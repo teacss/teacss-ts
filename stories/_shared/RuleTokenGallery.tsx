@@ -46,7 +46,8 @@ const separatedReferenceGroup: CSSProperties = { ...referenceGroup, borderTop: "
 const referenceGroupHeader: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", minWidth: 0 };
 const referenceGroupTitle: CSSProperties = { margin: 0, fontFamily: ruleMono, fontSize: 12, fontWeight: 650, color: "color-mix(in oklab, currentColor 55%, transparent)" };
 const referenceGroupPreview: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 3, minWidth: 0 };
-const referenceTokenList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, minWidth: 0, fontFamily: ruleMono, fontSize: 12.5, whiteSpace: "nowrap" };
+const referenceTokenList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, minWidth: 0, fontFamily: ruleMono, fontSize: 12.5, whiteSpace: "normal", overflowWrap: "anywhere" };
+const referenceTokenItem: CSSProperties = { maxWidth: "100%", minWidth: 0, overflowWrap: "anywhere", wordBreak: "break-word" };
 const referenceTokenGrid = (columns: number): CSSProperties => ({ ...referenceTokenList, "--rr-token-columns": columns, display: "grid", alignItems: "center" }) as CSSProperties;
 const referenceCss = `
 .rr-token-list[data-token-columns] {
@@ -225,7 +226,7 @@ export function RuleGuidanceToken({ row, anchor, tooltipId, guidance }: { row: R
     <button
       type="button"
       className="rg-token"
-      style={anchorName(anchor)}
+      style={{ ...anchorName(anchor), ...referenceTokenItem }}
       aria-label={row.className}
       aria-describedby={tooltipId}
       data-token={row.className}
@@ -253,7 +254,7 @@ export function RuleGuidanceToken({ row, anchor, tooltipId, guidance }: { row: R
 
 function StaticRuleToken({ className }: { className: string }) {
   return (
-    <span className="rg-token" data-token={className}>
+    <span className="rg-token" style={referenceTokenItem} data-token={className}>
       <code>
         <SyntaxTokenText token={className} />
       </code>
