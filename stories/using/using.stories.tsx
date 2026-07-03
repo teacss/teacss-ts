@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { Using } from "./Using";
 
-// Using guide: install, configure, use.
+// Started guide: install, configure, use.
 const meta = {
-  title: "using/installation",
+  title: "started/installation",
 } satisfies Meta;
 
 export default meta;
