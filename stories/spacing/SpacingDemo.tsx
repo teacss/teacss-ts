@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { RuleExample, RuleGuidanceList, type RuleGuidanceRow, RuleGuidanceToken, type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow, ruleStack } from "../_shared/RuleTokenGallery";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { TokenLabel } from "../_shared/DemoPrimitives";
+import { RuleExample, type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
 
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const inner: CSSProperties = { background: "#0f766e", color: "#fff", padding: "4px 8px" };
@@ -309,27 +310,15 @@ function paddingClassGroups(groups: readonly { title: string; prefix: string; pr
   }));
 }
 
-type GuidanceRowWithCss = RuleGuidanceRow & { css: string };
-
-function hasCss(row: RuleGuidanceRow): row is GuidanceRowWithCss {
-  return typeof row.css === "string";
+function PaddingToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
 }
 
-const paddingGuidanceLookupGroups: RuleTokenGroup[] = [...allSidesPaddingGroups, ...inlineAxisPaddingRichGroups, ...blockAxisPaddingRichGroups, ...paddingClassGroups(physicalPaddingGroups), ...paddingClassGroups(logicalInlinePaddingGroups), ...paddingClassGroups(logicalBlockPaddingGroups)];
-const paddingGuidanceRows = guidanceRowsForSpacingGroups(paddingGuidanceLookupGroups, "padding").filter(hasCss);
-const paddingRowByClass = new Map(paddingGuidanceRows.map((row) => [row.className, row]));
-
-function PaddingToken({ className, id }: { className: string; id: string }) {
-  const row = paddingRowByClass.get(className);
-  if (!row) return <code style={{ fontFamily: mono }}>{className}</code>;
-  return <RuleGuidanceToken row={{ className: row.className, css: row.css }} anchor={`--padding-${id}`} tooltipId={`padding-${id}`} guidance={row.guidance} />;
-}
-
-function PaddingSample({ className, id, children, targetStyle = paddingScaleTarget }: { className: string; id: string; children?: ReactNode; targetStyle?: CSSProperties }) {
+function PaddingSample({ className, children, targetStyle = paddingScaleTarget }: { className: string; id?: string; children?: ReactNode; targetStyle?: CSSProperties }) {
   return (
     <div style={paddingSample}>
       <p style={paddingSampleLabel}>
-        <PaddingToken className={className} id={id} />
+        <PaddingToken className={className} />
       </p>
       <div style={paddingSampleFrame}>
         <div className={className} style={targetStyle}>
@@ -443,21 +432,15 @@ function PaddingExamplesSection() {
   );
 }
 
-const marginGuidanceLookupGroups: RuleTokenGroup[] = [...allSidesMarginGroups, ...marginClassGroups(inlineAxisMarginGroups), ...marginClassGroups(blockAxisMarginGroups), ...marginClassGroups(physicalMarginGroups), ...marginClassGroups(logicalInlineMarginGroups), ...marginClassGroups(logicalBlockMarginGroups)];
-const marginGuidanceRows = guidanceRowsForSpacingGroups(marginGuidanceLookupGroups, "margin").filter(hasCss);
-const marginRowByClass = new Map(marginGuidanceRows.map((row) => [row.className, row]));
-
-function MarginToken({ className, id }: { className: string; id: string }) {
-  const row = marginRowByClass.get(className);
-  if (!row) return <code style={{ fontFamily: mono }}>{className}</code>;
-  return <RuleGuidanceToken row={{ className: row.className, css: row.css }} anchor={`--margin-${id}`} tooltipId={`margin-${id}`} guidance={row.guidance} />;
+function MarginToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
 }
 
-function MarginSample({ className, id, children, targetStyle = marginSampleTarget }: { className: string; id: string; children?: ReactNode; targetStyle?: CSSProperties }) {
+function MarginSample({ className, children, targetStyle = marginSampleTarget }: { className: string; id?: string; children?: ReactNode; targetStyle?: CSSProperties }) {
   return (
     <div style={paddingSample}>
       <p style={paddingSampleLabel}>
-        <MarginToken className={className} id={id} />
+        <MarginToken className={className} />
       </p>
       <div style={marginSampleFrame}>
         <div className={className} style={targetStyle}>
@@ -660,8 +643,8 @@ function marginReferenceRowsForValues(groups: readonly RuleTokenGroup[], values:
   return marginReferenceRows(scopedGroups);
 }
 
-function DescriptionGuidanceGroups({ groups, anchorPrefix, kind }: { groups: readonly RuleTokenGroup[]; anchorPrefix: string; kind: "padding" | "margin" | "space" }) {
-  return <RuleGuidanceList rows={guidanceRowsForSpacingGroups(groups, kind)} guidanceHeader="Description" anchorPrefix={anchorPrefix} />;
+function spaceReferenceRows(groups: readonly RuleTokenGroup[]) {
+  return guidanceRowsForSpacingGroups(groups, "space");
 }
 
 const paddingAxisGroups = [...inlineAxisPaddingRichGroups, ...blockAxisPaddingRichGroups];
@@ -798,6 +781,27 @@ function MarginTokenReference() {
   return <RuleReferenceSection groups={groups} anchorPrefix="margin-theme-tokens" groupDataAttribute="data-family" />;
 }
 
+const spaceReferenceNote = "Complete list of child-spacing scale tokens and reverse forms for inline and block axes. Open when you need the full generated surface.";
+
+function SpaceTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "Inline child spacing",
+      dataValue: "inline-child-spacing",
+      preview: <PaddingReferencePreview labels={["space-x:1x", "...", "space-x:9x"]} />,
+      rows: spaceReferenceRows(spaceXGroups),
+    },
+    {
+      title: "Block child spacing",
+      dataValue: "block-child-spacing",
+      preview: <PaddingReferencePreview labels={["space-y:1x", "...", "space-y:9x"]} />,
+      rows: spaceReferenceRows(spaceYGroups),
+    },
+  ];
+
+  return <RuleReferenceSection groups={groups} anchorPrefix="space-theme-tokens" groupDataAttribute="data-family" />;
+}
+
 export function PaddingDemo() {
   return (
     <DemoCanvasWithReference
@@ -828,42 +832,36 @@ export function MarginDemo() {
 
 export function SpaceDemo() {
   return (
-    <DemoCanvas title="space" intro="Gap inserted between stacked or inline children via the space-between utilities.">
+    <DemoCanvasWithReference title="space" intro="Gap inserted between stacked or inline children via the space-between utilities." reference={<SpaceTokenReference />} referenceNote={spaceReferenceNote}>
       <RuleExample label="space-y:" note="Vertical gap inserted between stacked children — wider value, wider gaps.">
-        <div style={ruleStack}>
-          <DescriptionGuidanceGroups groups={spaceYGroups} anchorPrefix="space-y" kind="space" />
-          <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-            <div className="space-y:2x" style={frame}>
-              <div style={inner}>one</div>
-              <div style={inner}>two</div>
-              <div style={inner}>three</div>
-            </div>
-            <div className="space-y:6x" style={frame}>
-              <div style={inner}>one</div>
-              <div style={inner}>two</div>
-              <div style={inner}>three</div>
-            </div>
+        <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+          <div className="space-y:2x" style={frame}>
+            <div style={inner}>one</div>
+            <div style={inner}>two</div>
+            <div style={inner}>three</div>
+          </div>
+          <div className="space-y:6x" style={frame}>
+            <div style={inner}>one</div>
+            <div style={inner}>two</div>
+            <div style={inner}>three</div>
           </div>
         </div>
       </RuleExample>
 
       <RuleExample label="space-x:" note="Horizontal gap inserted between inline children.">
-        <div style={ruleStack}>
-          <DescriptionGuidanceGroups groups={spaceXGroups} anchorPrefix="space-x" kind="space" />
-          <div style={{ display: "grid", gap: 8 }}>
-            <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
-              <div style={inner}>one</div>
-              <div style={inner}>two</div>
-              <div style={inner}>three</div>
-            </div>
-            <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
-              <div style={inner}>one</div>
-              <div style={inner}>two</div>
-              <div style={inner}>three</div>
-            </div>
+        <div style={{ display: "grid", gap: 8 }}>
+          <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
+            <div style={inner}>one</div>
+            <div style={inner}>two</div>
+            <div style={inner}>three</div>
+          </div>
+          <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
+            <div style={inner}>one</div>
+            <div style={inner}>two</div>
+            <div style={inner}>three</div>
           </div>
         </div>
       </RuleExample>
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }

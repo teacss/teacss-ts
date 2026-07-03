@@ -86,6 +86,9 @@ describe("standard story format", () => {
         if (reference) expect(html).toContain(`W3C CSS: ${reference.property}`);
 
         const tokenReferenceHtml = html.slice(tokenBodyIndex);
+        const coreExamplesHtml = html.slice(coreBodyIndex, tokenIndex);
+        expect(coreExamplesHtml, `${category}/${property} keeps token reference items out of Core examples`).not.toContain("data-token=");
+
         expect(tokenReferenceHtml).not.toContain(">All tokens</h3>");
         expect(tokenReferenceHtml).not.toContain(">Theme tokens</h3>");
         expect(tokenReferenceHtml).not.toContain(">CSS keywords</h3>");

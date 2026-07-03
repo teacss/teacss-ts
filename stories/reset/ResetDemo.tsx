@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
-import { demoLabeledSample, demoSampleGrid, demoSampleLabel, demoFrame as frame } from "../_shared/DemoPrimitives";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { demoLabeledSample, demoSampleGrid, demoSampleLabel, demoFrame as frame, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceToken } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
 const basesTable = tables.bases as GeneratedVocabTable;
@@ -74,11 +74,26 @@ const resetSubjectCss = [
   ...resetRows.map((row, index) => `[data-reset-subject="${index}"] { ${cssForExample(row.css)} }`),
 ].join("\n");
 
-function ResetToken({ row, id }: { row: ResetRow; id: string }) {
-  return <RuleGuidanceToken row={{ className: row.className, css: row.css }} anchor={`--reset-${id}`} tooltipId={`reset-${id}`} guidance={row.guidance} />;
+const resetReferenceNote = "Complete list of CSS-wide reset keywords and supported variable forms. Open when you need the generated surface.";
+
+function ResetTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "CSS-wide reset keywords",
+      dataValue: "css-wide-reset-keywords",
+      rows: resetRows.filter((row) => !row.className.includes("$")),
+    },
+    {
+      title: "Supported forms",
+      dataValue: "supported-forms",
+      rows: resetRows.filter((row) => row.className.includes("$")),
+    },
+  ];
+
+  return <RuleReferenceSection groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
 }
 
-function ResetSample({ className, id, resetValue }: { className: string; id: string; resetValue?: string }) {
+function ResetSample({ className, resetValue }: { className: string; resetValue?: string }) {
   const row = resetRowByClass.get(className);
   if (!row) return null;
   const index = resetRows.indexOf(row);
@@ -87,7 +102,7 @@ function ResetSample({ className, id, resetValue }: { className: string; id: str
   return (
     <div style={resetSample}>
       <p style={resetSampleLabel}>
-        <ResetToken row={row} id={id} />
+        <TokenLabel>{row.className}</TokenLabel>
       </p>
       <div style={resetPreviewFrame}>
         <span data-reset-subject={index} style={variableStyle}>
@@ -115,21 +130,21 @@ function ResetExamplesSection() {
     <section style={resetStack} aria-label="Examples">
       <div style={resetExampleList} data-reset-example-list="">
         <ResetExampleRow title="Inherited reset" note="inherit makes every resettable property inherit from the parent, including normally non-inherited properties.">
-          <ResetSample className="all:inherit" id="inherit" />
+          <ResetSample className="all:inherit" />
         </ResetExampleRow>
 
         <ResetExampleRow title="Initial and unset" note="initial returns properties to their CSS initial values. unset inherits inherited properties and initializes the rest.">
-          <ResetSample className="all:initial" id="initial" />
-          <ResetSample className="all:unset" id="unset" />
+          <ResetSample className="all:initial" />
+          <ResetSample className="all:unset" />
         </ResetExampleRow>
 
         <ResetExampleRow title="Cascade rollback" note="revert and revert-layer roll properties back through the cascade instead of choosing a literal initial value.">
-          <ResetSample className="all:revert" id="revert" />
-          <ResetSample className="all:revert-layer" id="revert-layer" />
+          <ResetSample className="all:revert" />
+          <ResetSample className="all:revert-layer" />
         </ResetExampleRow>
 
         <ResetExampleRow title="Variable reset value" note="Use all:$reset when the reset keyword is supplied by a component or runtime custom property.">
-          <ResetSample className="all:$reset" id="variable" resetValue="unset" />
+          <ResetSample className="all:$reset" resetValue="unset" />
         </ResetExampleRow>
       </div>
       <style>{`${resetExamplesCss}\n${resetSubjectCss}`}</style>
@@ -139,12 +154,14 @@ function ResetExamplesSection() {
 
 export function ResetDemo(): ReactNode {
   return (
-    <DemoCanvas
+    <DemoCanvasWithReference
       title="reset"
       intro="Resets nearly all CSS properties on the element through the CSS all property. TeaCSS exposes it through the all: token prefix. Hover tokens for exact CSS."
       examplesNote="Each example focuses on one reset authoring form: inheritance, initial/unset behavior, cascade rollback, and a variable-driven reset value."
+      reference={<ResetTokenReference />}
+      referenceNote={resetReferenceNote}
     >
       <ResetExamplesSection />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }

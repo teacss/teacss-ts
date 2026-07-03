@@ -13,6 +13,7 @@ export const demoSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: 
 export const demoLabeledSample: CSSProperties = { display: "grid", gap: 6 };
 export const demoSampleGrid: CSSProperties = { ...rulePreviewRow, gap: 12 };
 export const demoWrapRow: CSSProperties = { ...rulePreviewRow, gap: 10, alignItems: "center" };
+export const demoTokenLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", overflowWrap: "anywhere", wordBreak: "break-word" };
 
 export function LabeledSample({ label, children, style }: { label: ReactNode; children: ReactNode; style?: CSSProperties }) {
   return (
@@ -21,4 +22,8 @@ export function LabeledSample({ label, children, style }: { label: ReactNode; ch
       {children}
     </div>
   );
+}
+
+export function TokenLabel({ children }: { children: ReactNode }) {
+  return <code style={demoTokenLabel}>{children}</code>;
 }

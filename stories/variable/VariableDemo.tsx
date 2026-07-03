@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
-import { demoSampleGrid, demoFrame as frame, LabeledSample, demoWrapRow as wrap } from "../_shared/DemoPrimitives";
-import { type RuleGuidanceRow, RuleGuidanceToken } from "../_shared/RuleTokenGallery";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { demoSampleGrid, demoFrame as frame, LabeledSample, TokenLabel, demoWrapRow as wrap } from "../_shared/DemoPrimitives";
+import { type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
 
 const chip = { padding: "8px 12px", borderRadius: 6, display: "inline-block" } as const;
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
@@ -45,12 +45,27 @@ const variableRows = [
 
 type VariableClassName = (typeof variableRows)[number]["className"];
 
-const variableRowByClass = new Map(variableRows.map((row) => [row.className, row]));
+function VariableToken({ className }: { className: VariableClassName }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
 
-function VariableToken({ className, id }: { className: VariableClassName; id: string }) {
-  const row = variableRowByClass.get(className);
-  if (!row) return null;
-  return <RuleGuidanceToken row={{ className: row.className, css: row.css }} anchor={`--variable-${id}`} tooltipId={`variable-${id}`} guidance={row.guidance} />;
+const variableReferenceNote = "Complete list of variable definitions and variable consumers used by this page. Open when you need the generated surface.";
+
+function VariableTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: "Variable definitions",
+      dataValue: "variable-definitions",
+      rows: variableRows.filter((row) => row.className.startsWith("$")),
+    },
+    {
+      title: "Variable consumers",
+      dataValue: "variable-consumers",
+      rows: variableRows.filter((row) => !row.className.startsWith("$")),
+    },
+  ];
+
+  return <RuleReferenceSection groups={groups} anchorPrefix="variable" groupDataAttribute="data-family" />;
 }
 
 function VariableExampleRow({ title, note, children }: { title: string; note: ReactNode; children: ReactNode }) {
@@ -70,7 +85,7 @@ function VariableExamplesSection() {
     <section style={variableStack} aria-label="Examples">
       <div style={variableExampleList} data-variable-example-list="">
         <VariableExampleRow title="Define variables" note="$name:value writes a CSS custom property on the current element, so a parent can define semantic values once for its children.">
-          <LabeledSample label={<VariableToken className="$brand:#0f766e" id="define-brand" />}>
+          <LabeledSample label={<VariableToken className="$brand:#0f766e" />}>
             <div className="$brand:#0f766e" style={{ ...frame, ...wrap }}>
               <span className="bg-color:$brand text-color:white" style={chip}>
                 brand fill
@@ -80,7 +95,7 @@ function VariableExamplesSection() {
               </span>
             </div>
           </LabeledSample>
-          <LabeledSample label={<VariableToken className="$gap:1rem" id="define-gap" />}>
+          <LabeledSample label={<VariableToken className="$gap:1rem" />}>
             <div className="$gap:1rem" style={{ ...frame, ...wrap }}>
               <span className="p:$gap bg-color:teal-700 text-color:white" style={chip}>
                 shared spacing
@@ -90,7 +105,7 @@ function VariableExamplesSection() {
         </VariableExampleRow>
 
         <VariableExampleRow title="Consume color variables" note="A value-side $name reads var(--name), so different color properties can consume one parent-defined brand color.">
-          <LabeledSample label={<VariableToken className="$brand:#0f766e" id="consume-brand" />}>
+          <LabeledSample label={<VariableToken className="$brand:#0f766e" />}>
             <div className="$brand:#0f766e" style={{ ...frame, ...wrap }}>
               <span className="bg-color:$brand text-color:white" style={chip}>
                 bg-color:$brand
@@ -106,21 +121,21 @@ function VariableExamplesSection() {
         </VariableExampleRow>
 
         <VariableExampleRow title="Consume spacing variables" note="Children consume the same spacing variable through padding, margin, and width without repeating the raw length.">
-          <LabeledSample label={<VariableToken className="p:$gap" id="spacing-padding" />}>
+          <LabeledSample label={<VariableToken className="p:$gap" />}>
             <div className="$gap:1rem" style={frame}>
               <span className="p:$gap bg-color:teal-700 text-color:white" style={chip}>
                 p:$gap
               </span>
             </div>
           </LabeledSample>
-          <LabeledSample label={<VariableToken className="m:$gap" id="spacing-margin" />}>
+          <LabeledSample label={<VariableToken className="m:$gap" />}>
             <div className="$gap:1rem" style={frame}>
               <span className="m:$gap bg-color:teal-700 text-color:white" style={chip}>
                 m:$gap
               </span>
             </div>
           </LabeledSample>
-          <LabeledSample label={<VariableToken className="w:$gap" id="spacing-width" />}>
+          <LabeledSample label={<VariableToken className="w:$gap" />}>
             <div className="$gap:8rem" style={frame}>
               <span className="w:$gap bg-color:teal-700 text-color:white" style={valueChip}>
                 w:$gap
@@ -130,7 +145,7 @@ function VariableExamplesSection() {
         </VariableExampleRow>
 
         <VariableExampleRow title="Derived variables" note="A custom property can reference another custom property, keeping component aliases close to the place that uses them.">
-          <LabeledSample label={<VariableToken className="$x:$gap" id="derive-x" />}>
+          <LabeledSample label={<VariableToken className="$x:$gap" />}>
             <div className="$gap:8rem $x:$gap" style={{ ...frame, ...wrap }}>
               <span className="w:$x bg-color:teal-700 text-color:white" style={valueChip}>
                 w:$x
@@ -146,12 +161,14 @@ function VariableExamplesSection() {
 
 export function VariableDemo() {
   return (
-    <DemoCanvas
+    <DemoCanvasWithReference
       title="variable"
       intro="$name:value defines a CSS custom property on the element; a value-side $name references it. Define on a parent, then consume on the children."
       examplesNote="Each example focuses on one authoring form: defining variables, consuming shared color and spacing values, and deriving one variable from another."
+      reference={<VariableTokenReference />}
+      referenceNote={variableReferenceNote}
     >
       <VariableExamplesSection />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
