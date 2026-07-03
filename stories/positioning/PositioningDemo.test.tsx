@@ -61,9 +61,17 @@ test("position-area keeps its visual example inside the rule reference section",
 
   expect(html).toContain("position-area:</code>");
   expect(html).toContain(`aria-label="position-area:top"`);
-  expect(html).toContain(`class="position-area:top"`);
+  expect(html).toContain(`class="absolute position-anchor:--anchor position-area:top"`);
+  expect(html).toContain(`class="absolute position-anchor:--anchor position-area:bottom"`);
   expectCssDeclaration(html, "position-area", "top left");
   expect(html.indexOf(`aria-label="position-area:top"`)).toBeLessThan(html.indexOf("top region"));
+});
+
+test("position examples let TeaCSS own the position property", () => {
+  const html = renderToStaticMarkup(<PositionDemo />);
+  const sticky = html.match(/class="sticky top:0" style="([^"]*)"/);
+
+  expect(sticky?.[1]?.includes("position:")).toEqual(false);
 });
 
 test("clear keeps its visual example inside the rule reference section", () => {

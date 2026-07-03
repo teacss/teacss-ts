@@ -9,9 +9,11 @@ type TypographyRow = GeneratedGuidanceRow;
 
 const typographyTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.hyphenation, ...tables.inlineflow, ...tables.writing, ...tables.overflows } as GeneratedVocabTable;
 const frame: CSSProperties = { ...ruleFrame, background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10, margin: 0, maxWidth: 380 };
+const supportNote: CSSProperties = { margin: "10px 0 0", maxWidth: 680, fontSize: 13, lineHeight: 1.5, color: "color-mix(in oklab, currentColor 72%, transparent)" };
 const chip: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", display: "inline-block" };
 const textBlock = "A paragraph of running text long enough to wrap onto several lines so spacing, wrapping, and clipping behavior is easy to compare.";
 const longWord = "supercalifragilisticexpialidocious";
+const cjkLineBreakText = "「約物」や、句読点。禁則処理を比較します。";
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): TypographyRow[] {
   return rowsForGeneratedGuidance(typographyTable, property, guidance);
@@ -85,11 +87,11 @@ function tabSizeGuidance(value: string) {
 
 function letterSpacingGuidance(value: string) {
   if (value === "normal") return "Uses the font's natural letter spacing.";
-  return `Adds TeaCSS tracking step ${value} between letters.`;
+  return `Uses TeaCSS letter-spacing scale step ${value}; the theme decides whether that step is loose, neutral, or tight.`;
 }
 
 function wordSpacingGuidance(value: string) {
-  return `Adds TeaCSS spacing step ${value} between words.`;
+  return `Uses TeaCSS word-spacing scale step ${value}; lower steps can tighten and upper steps can loosen depending on the theme.`;
 }
 
 function lineHeightGuidance(value: string) {
@@ -299,6 +301,22 @@ function TextSample({ label, className, children, style }: { label: string; clas
   );
 }
 
+function BrowserGatedNote({ children }: { children: ReactNode }) {
+  return (
+    <p data-support="browser-gated" style={supportNote}>
+      {children}
+    </p>
+  );
+}
+
+function BrowserGatedCssNote({ property, value, effect }: { property: string; value: string; effect: string }) {
+  return (
+    <BrowserGatedNote>
+      Browser-gated draft reference: CSS.supports("{property}", "{value}") may be false in current browsers, so these cards keep the real TeaCSS classes inspectable instead of promising {effect}.
+    </BrowserGatedNote>
+  );
+}
+
 function GridRhythmSample({ label, className, children, style }: { label: string; className: string; children: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={label}>
@@ -392,16 +410,19 @@ export function LineBreakDemo() {
   return (
     <GuidedTypographyDemo title="line-break" intro="Controls how strict line breaking is, especially around CJK punctuation." note="Line-break differences are easiest to see in narrow CJK text, punctuation-heavy text, and vertical writing modes." rows={rows}>
       <div style={demoSampleGrid}>
-        <TextSample label="line-break:loose" className="line-break:loose" style={{ width: 180 }}>
-          約物の禁則処理をゆるく適用します。
+        <TextSample label="line-break:loose" className="line-break:loose" style={{ width: 112 }}>
+          {cjkLineBreakText}
         </TextSample>
-        <TextSample label="line-break:strict" className="line-break:strict" style={{ width: 180 }}>
-          約物の禁則処理を厳格に適用します。
+        <TextSample label="line-break:strict" className="line-break:strict" style={{ width: 112 }}>
+          {cjkLineBreakText}
         </TextSample>
-        <TextSample label="line-break:anywhere" className="line-break:anywhere" style={{ width: 180 }}>
+        <TextSample label="line-break:anywhere" className="line-break:anywhere" style={{ width: 112 }}>
           {longWord} can break anywhere
         </TextSample>
       </div>
+      <p data-support="comparison-context" style={supportNote}>
+        Comparison context: loose and strict use identical punctuation-heavy CJK copy in the same narrow box; similar line fragments can still happen depending on font metrics and browser line-breaking data.
+      </p>
     </GuidedTypographyDemo>
   );
 }
@@ -421,6 +442,17 @@ export function OverflowWrapDemo() {
           {longWord}
         </TextSample>
       </div>
+      <div data-min-content-comparison="overflow-wrap" style={{ display: "grid", gridTemplateColumns: "repeat(2, max-content)", gap: 12, alignItems: "start" }}>
+        <TextSample label="overflow-wrap:break-word min-content" className="overflow-wrap:break-word" style={{ width: "min-content", maxWidth: 160 }}>
+          {longWord}
+        </TextSample>
+        <TextSample label="overflow-wrap:anywhere min-content" className="overflow-wrap:anywhere" style={{ width: "min-content", maxWidth: 160 }}>
+          {longWord}
+        </TextSample>
+      </div>
+      <p data-support="comparison-context" style={supportNote}>
+        Min-content reference: anywhere contributes emergency break opportunities to intrinsic sizing, while break-word only breaks after overflow would otherwise occur.
+      </p>
     </GuidedTypographyDemo>
   );
 }
@@ -490,19 +522,19 @@ export function TabSizeDemo() {
 export function LetterSpacingDemo() {
   const rows = rowsFor("letter-spacing", letterSpacingGuidance);
   return (
-    <GuidedTypographyDemo title="letter-spacing" intro="Controls space between individual letters." note="Use small tracking changes for labels and all-caps text; large tracking can hurt readability." rows={rows}>
+    <GuidedTypographyDemo title="letter-spacing" intro="Controls space between individual letters." note="Theme letter-spacing steps are explicit scale choices: some are neutral or tighter, not guaranteed extra tracking." rows={rows}>
       <div style={demoSampleGrid}>
         <TextSample label="letter-spacing:normal" className="letter-spacing:normal">
-          NORMAL TRACKING
+          TRACKING SAMPLE
         </TextSample>
         <TextSample label="letter-spacing:2x" className="letter-spacing:2x">
-          SPACED OUT
+          TRACKING SAMPLE
         </TextSample>
         <TextSample label="letter-spacing:5x" className="letter-spacing:5x">
-          WIDE OPEN
+          TRACKING SAMPLE
         </TextSample>
         <TextSample label="letter-spacing:9x" className="letter-spacing:9x">
-          MAX TRACKING
+          TRACKING SAMPLE
         </TextSample>
       </div>
     </GuidedTypographyDemo>
@@ -512,16 +544,16 @@ export function LetterSpacingDemo() {
 export function WordSpacingDemo() {
   const rows = rowsFor("word-spacing", wordSpacingGuidance);
   return (
-    <GuidedTypographyDemo title="word-spacing" intro="Controls space between words." note="Word spacing can help short labels breathe, but too much spacing makes paragraphs hard to scan." rows={rows}>
+    <GuidedTypographyDemo title="word-spacing" intro="Controls space between words." note="Theme word-spacing steps can tighten, stay neutral, or loosen; use explicit arbitrary values when the direction must be guaranteed." rows={rows}>
       <div style={demoSampleGrid}>
         <TextSample label="word-spacing:1x" className="word-spacing:1x">
-          a little room between words
+          word spacing sample text
         </TextSample>
         <TextSample label="word-spacing:5x" className="word-spacing:5x">
-          more room between every word
+          word spacing sample text
         </TextSample>
         <TextSample label="word-spacing:9x" className="word-spacing:9x">
-          maximum room between words
+          word spacing sample text
         </TextSample>
       </div>
     </GuidedTypographyDemo>
@@ -576,6 +608,7 @@ export function LineGridDemo() {
   const rows = rowsFor("line-grid", lineGridGuidance);
   return (
     <GuidedTypographyDemo title="line-grid" intro="Defines where a baseline grid comes from for the block's descendants." note="Line-grid creates the rhythm source; line-snap and box-snap decide which boxes align to that rhythm." rows={rows}>
+      <BrowserGatedCssNote property="line-grid" value="create" effect="a guaranteed live baseline-grid source" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="line-grid:match-parent" className="line-grid:match-parent line-height:4x">
           <p>match-parent follows the surrounding baseline rhythm.</p>
@@ -594,6 +627,7 @@ export function LineSnapDemo() {
   const rows = rowsFor("line-snap", lineSnapGuidance);
   return (
     <GuidedTypographyDemo title="line-snap" intro="Controls whether line boxes snap to a line grid." note="Line-snap is inherited, so setting it on a text container can align all directly contained line boxes." rows={rows}>
+      <BrowserGatedCssNote property="line-snap" value="baseline" effect="guaranteed live line snapping" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="line-snap:none" className="line-grid:create line-snap:none line-height:3x">
           <p>normal line stacking</p>
@@ -616,6 +650,7 @@ export function BoxSnapDemo() {
   const rows = rowsFor("box-snap", boxSnapGuidance);
   return (
     <GuidedTypographyDemo title="box-snap" intro="Controls how block boxes align to a baseline grid." note="Use box-snap for replaced blocks, side notes, tables, or callouts that should keep vertical rhythm with surrounding text." rows={rows}>
+      <BrowserGatedCssNote property="box-snap" value="block-start" effect="guaranteed live block snapping" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="box-snap:none" className="line-grid:create line-height:3x">
           <section className="box-snap:none" style={{ border: "1px solid currentColor", padding: 6 }}>
@@ -646,6 +681,7 @@ export function BlockStepSizeDemo() {
   const rows = rowsFor("block-step-size", blockStepSizeGuidance);
   return (
     <GuidedTypographyDemo title="block-step-size" intro="Sets the step unit used to round a block's outer height." note="Use it on block-level interruptions that should land back on a vertical rhythm after their content." rows={rows}>
+      <BrowserGatedCssNote property="block-step-size" value="24px" effect="guaranteed live block-height rounding" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="block-step-size:none" className="block-step-size:none line-height:4x">
           <p>natural block height</p>
@@ -668,6 +704,7 @@ export function BlockStepInsertDemo() {
   const rows = rowsFor("block-step-insert", blockStepInsertGuidance);
   return (
     <GuidedTypographyDemo title="block-step-insert" intro="Chooses where block-step adjustment space is inserted." note="The same rhythm step can feel different depending on whether the extra space behaves like margin, padding, or content height." rows={rows}>
+      <BrowserGatedCssNote property="block-step-insert" value="margin-box" effect="guaranteed live block-step insertion" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="block-step-insert:margin-box" className="block-step-size:6 block-step-insert:margin-box">
           <section style={{ border: "1px solid currentColor", padding: 6 }}>extra space outside the border</section>
@@ -687,6 +724,7 @@ export function BlockStepAlignDemo() {
   const rows = rowsFor("block-step-align", blockStepAlignGuidance);
   return (
     <GuidedTypographyDemo title="block-step-align" intro="Chooses which side receives extra block rhythm space." note="Start and end are logical sides, so they follow the writing mode rather than fixed physical top or bottom." rows={rows}>
+      <BrowserGatedCssNote property="block-step-align" value="center" effect="guaranteed live block-step alignment" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="block-step-align:start" className="block-step-size:6 block-step-align:start">
           <section style={{ border: "1px solid currentColor", padding: 6 }}>space lands after the block</section>
@@ -706,6 +744,7 @@ export function BlockStepRoundDemo() {
   const rows = rowsFor("block-step-round", blockStepRoundGuidance);
   return (
     <GuidedTypographyDemo title="block-step-round" intro="Chooses how a block rounds to the nearest rhythm step." note="Most layouts use up to avoid clipping; down and nearest are explicit when the design can tolerate shrinking." rows={rows}>
+      <BrowserGatedCssNote property="block-step-round" value="nearest" effect="guaranteed live block-step rounding" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="block-step-round:up" className="block-step-size:6 block-step-round:up">
           <section style={{ border: "1px solid currentColor", padding: 6 }}>grow to the next step</section>
@@ -725,6 +764,7 @@ export function BlockStepDemo() {
   const rows = rowsFor("block-step", blockStepGuidance);
   return (
     <GuidedTypographyDemo title="block-step" intro="Sets block rhythm size, insertion, alignment, and rounding as a shorthand." note="Use bracket values when more than one longhand belongs in the same block-step declaration." rows={rows}>
+      <BrowserGatedCssNote property="block-step" value="24px padding-box start nearest" effect="guaranteed live block-rhythm shorthand behavior" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="block-step:none" className="block-step:none">
           <section style={{ border: "1px solid currentColor", padding: 6 }}>natural interruption</section>
@@ -744,6 +784,7 @@ export function LineHeightStepDemo() {
   const rows = rowsFor("line-height-step", lineHeightStepGuidance);
   return (
     <GuidedTypographyDemo title="line-height-step" intro="Rounds line boxes up to a fixed vertical rhythm step." note="This is the line-box side of CSS Rhythm; block-step handles block interruptions around the text." rows={rows}>
+      <BrowserGatedCssNote property="line-height-step" value="24px" effect="guaranteed live line-box step rounding" />
       <div style={demoSampleGrid}>
         <GridRhythmSample label="line-height-step:0" className="line-height-step:0 line-height:3x" style={{ width: 240 }}>
           <p>{textBlock}</p>
@@ -763,6 +804,7 @@ export function InitialLetterDemo() {
   const rows = rowsFor("initial-letter", initialLetterGuidance);
   return (
     <GuidedTypographyDemo title="initial-letter" intro="Creates a large first letter, also known as a drop cap." note="Initial-letter works best on the first letter of real body copy, not as a decorative floating box." rows={rows}>
+      <BrowserGatedNote>Browser-gated reference: CSS.supports("initial-letter", "2") may vary by engine and the live drop-cap effect depends on a valid first formatted letter context, so these rows show the real classes without promising identical geometry everywhere.</BrowserGatedNote>
       <div style={demoSampleGrid}>
         <TextSample label="initial-letter:normal" className="initial-letter:normal" style={{ width: 280 }}>
           This paragraph starts normally.
@@ -983,6 +1025,7 @@ export function LineFitEdgeDemo() {
   const rows = rowsFor("line-fit-edge", lineFitEdgeGuidance);
   return (
     <GuidedTypographyDemo title="line-fit-edge" intro="Chooses which font metrics contribute to inline box height." note="Text-edge values make line-box sizing explicit instead of relying only on font ascent and descent." rows={rows}>
+      <BrowserGatedCssNote property="line-fit-edge" value="text" effect="guaranteed live inline metric changes" />
       <div style={demoSampleGrid}>
         <TextSample label="line-fit-edge:leading" className="line-fit-edge:leading" style={{ border: "1px solid currentColor" }}>
           leading keeps normal line gap metrics
@@ -1040,6 +1083,7 @@ export function InlineSizingDemo() {
   const rows = rowsFor("inline-sizing", inlineSizingGuidance);
   return (
     <GuidedTypographyDemo title="inline-sizing" intro="Chooses how an inline box contributes to line height." note="Inline sizing is a draft control for whether the inline box keeps normal metrics or stretches to the line box." rows={rows}>
+      <BrowserGatedCssNote property="inline-sizing" value="stretch" effect="a guaranteed live inline sizing effect" />
       <div style={demoSampleGrid}>
         <TextSample label="inline-sizing:normal" className="inline-sizing:normal" style={{ border: "1px solid currentColor" }}>
           normal inline sizing follows text metrics
@@ -1056,6 +1100,7 @@ export function InitialLetterAlignDemo() {
   const rows = rowsFor("initial-letter-align", initialLetterAlignGuidance);
   return (
     <GuidedTypographyDemo title="initial-letter-align" intro="Chooses the metrics used to align a CSS initial letter." note="Different scripts need different over and under alignment points, so this longhand keeps that decision explicit." rows={rows}>
+      <BrowserGatedCssNote property="initial-letter-align" value="alphabetic" effect="guaranteed live initial-letter alignment" />
       <div style={demoSampleGrid}>
         <LabeledSample label="initial-letter-align:alphabetic">
           <p style={{ ...frame, width: 280 }}>
@@ -1090,6 +1135,7 @@ export function InitialLetterWrapDemo() {
   const rows = rowsFor("initial-letter-wrap", initialLetterWrapGuidance);
   return (
     <GuidedTypographyDemo title="initial-letter-wrap" intro="Controls how lines wrap beside an initial-letter box." note="This W3C feature is marked at-risk, but the longhand is useful for teaching the drop-cap exclusion model." rows={rows}>
+      <BrowserGatedCssNote property="initial-letter-wrap" value="all" effect="guaranteed live initial-letter contour wrapping" />
       <div style={demoSampleGrid}>
         <LabeledSample label="initial-letter-wrap:none">
           <p style={{ ...frame, width: 290 }}>
@@ -1182,6 +1228,7 @@ export function HangingPunctuationDemo() {
   const rows = rowsFor("hanging-punctuation", hangingPunctuationGuidance);
   return (
     <GuidedTypographyDemo title="hanging-punctuation" intro="Lets punctuation hang outside the text box edge for cleaner optical margins." note="Browser support varies, but the mental model is simple: punctuation can borrow space from the margin instead of disturbing text edges." rows={rows}>
+      <BrowserGatedNote>Browser-gated reference: CSS.supports("hanging-punctuation", "first") may be false in current browsers, so these rows keep the real TeaCSS classes inspectable while documenting fallback behavior.</BrowserGatedNote>
       <div style={demoSampleGrid}>
         <TextSample label="hanging-punctuation:none" className="hanging-punctuation:none" style={{ width: 240 }}>
           "No hanging punctuation keeps quotes inside the box."

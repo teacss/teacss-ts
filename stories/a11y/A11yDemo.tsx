@@ -7,7 +7,6 @@ import { ruleFrame } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
 const a11yTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
-const srOnlyStyle: CSSProperties = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 };
 const buttonStyle: CSSProperties = { justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" };
 
 function screenReaderGuidance(_value: string, className: string) {
@@ -43,15 +42,11 @@ export function ScreenReaderDemo() {
       guidance={screenReaderGuidance}
     >
       <p style={{ ...ruleFrame, padding: 12, margin: 0, lineHeight: 1.6 }}>
-        <span className="sr:only" style={srOnlyStyle}>
-          Screen reader only:{" "}
-        </span>
+        <span className="sr:only">Screen reader only: </span>
         <strong>Published</strong>
       </p>
       <button type="button" style={buttonStyle}>
-        <span className="sr:only" style={srOnlyStyle}>
-          Open account settings:{" "}
-        </span>
+        <span className="sr:only">Open account settings: </span>
         Edit profile
       </button>
       <p className="sr:only sr:visible" style={{ ...ruleFrame, padding: 12, margin: 0, lineHeight: 1.6 }}>
@@ -71,7 +66,7 @@ export function ForcedColorAdjustDemo() {
       note="Use this sparingly; forced-colors overrides usually improve accessibility for users who enabled them."
       guidance={forcedColorAdjustGuidance}
     >
-      <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#0f766e,#ec4899)", forcedColorAdjust: "none" }}>
+      <div className="forced-color-adjust:none" style={{ padding: 12, color: "#fff", background: "linear-gradient(135deg,#0f766e,#ec4899)" }}>
         keeps this gradient when forced-colors overrides are disabled
       </div>
     </A11yGuidedDemo>

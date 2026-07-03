@@ -37,6 +37,8 @@ test.each(speechDemos)("%s demo teaches every generated CSS Speech token", (prop
   expect(generatedTokens(property).length).toBeGreaterThan(0);
   expect(missingTokens).toEqual([]);
   expect(html).toContain("aural");
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
 });
 
 test("speech demos explain the aural box and voice controls for beginners", () => {

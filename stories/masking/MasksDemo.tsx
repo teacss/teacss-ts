@@ -1,4 +1,5 @@
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import { MaskGuidance } from "./maskingGuidance";
 
 const filled = { width: 140, height: 140, background: "linear-gradient(135deg,#0f766e,#ec4899)" } as const;
@@ -57,8 +58,8 @@ export function MaskCompositeDemo() {
   return (
     <DemoCanvas title="mask-composite" intro="Controls how stacked mask layers combine.">
       <MaskGuidance property="mask-composite" note="Composite utilities explain how multiple mask layers combine before the final visible area is drawn." />
-      <DemoSection label="mask-composite:exclude mask-image:[radial-gradient(circle,black_50%,transparent_55%)] mask-image:[linear-gradient(black,black)]" note="Composite controls how stacked mask layers combine (here, exclude punches a hole).">
-        <div className="mask-composite:exclude mask-image:[radial-gradient(circle,black_50%,transparent_55%)]" style={filled} />
+      <DemoSection label="mask-composite:exclude mask-image:[radial-gradient(...),linear-gradient(...)]" note="Composite controls how stacked mask layers combine; the single arbitrary mask-image token emits two comma-separated layers.">
+        <div className="mask-composite:exclude mask-image:[radial-gradient(circle,black_50%,transparent_55%),linear-gradient(black,black)]" style={filled} />
       </DemoSection>
     </DemoCanvas>
   );
@@ -194,6 +195,7 @@ export function MaskBorderModeDemo() {
   return (
     <DemoCanvas title="mask-border-mode" intro="Whether the source's luminance or its alpha channel defines the mask.">
       <MaskGuidance property="mask-border-mode" note="Mode values choose whether mask-border-source uses alpha or brightness to create the mask." />
+      <BrowserGatedCssNote property="mask-border-mode" value="luminance" effect="a guaranteed live alpha-vs-luminance comparison" />
       <DemoSection label="mask-border-mode:luminance" note="Bright source pixels keep the border; dark ones hide it.">
         <div className={`${maskSrc} mask-border-slice:[20_fill] mask-border-mode:luminance`} style={borderedBox} />
       </DemoSection>

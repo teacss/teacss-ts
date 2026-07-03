@@ -4,6 +4,7 @@ import { demoSampleGrid as exampleGrid } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 type FontSampleRow = {
@@ -207,14 +208,14 @@ function fontPaletteGuidance(value: string) {
 
 function FontSample({ row }: { row: FontSampleRow }) {
   return (
-    <p className={row.sampleClassName ?? row.className} style={{ ...sampleStyle, ...row.style }}>
+    <p data-font-sample={row.className} className={row.sampleClassName ?? row.className} style={{ ...sampleStyle, ...row.style }}>
       <code style={{ display: "block", marginBottom: 4, color: "#0f766e", fontFamily: ruleMono, fontSize: 12 }}>{row.className}</code>
       {row.sample}
     </p>
   );
 }
 
-function FontGuidedDemo({ title, intro, property, label, note, guidance, samples }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; samples: readonly FontSampleRow[] }) {
+function FontGuidedDemo({ title, intro, property, label, note, guidance, samples, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; guidance: (value: string, className: string) => ReactNode; samples: readonly FontSampleRow[]; children?: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
       <GeneratedRuleGuidanceSection table={fontsTable} property={property} label={label} note={note} guidance={guidance} anchorPrefix={`fonts-${title}`}>
@@ -224,74 +225,77 @@ function FontGuidedDemo({ title, intro, property, label, note, guidance, samples
           ))}
         </div>
       </GeneratedRuleGuidanceSection>
+      {children}
     </DemoCanvas>
   );
 }
 
 export function FontSizeDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-size:1x", sample: "tiny text", style: { fontSize: "var(--font-size-1x)" } },
-    { className: "font-size:3x", sample: "body text", style: { fontSize: "var(--font-size-3x)" } },
-    { className: "font-size:6x", sample: "heading text", style: { fontSize: "var(--font-size-6x)" } },
-    { className: "font-size:9x", sample: "display", style: { fontSize: "var(--font-size-9x)" } },
+    { className: "font-size:1x", sample: "tiny text" },
+    { className: "font-size:3x", sample: "body text" },
+    { className: "font-size:6x", sample: "heading text" },
+    { className: "font-size:9x", sample: "display" },
   ];
   return <FontGuidedDemo title="font-size" intro="Font size steps through the type scale and CSS keyword sizes." property="font-size" label="font-size:" note="Pick a scale step or keyword that matches the text role, then let layout handle surrounding space." guidance={fontSizeGuidance} samples={samples} />;
 }
 
 export function FontWeightDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-weight:1x", sample: "thin text", style: { fontWeight: "var(--font-weight-1x)" } },
-    { className: "font-weight:normal", sample: "normal text", style: { fontWeight: "normal" } },
-    { className: "font-weight:bold", sample: "bold text", style: { fontWeight: "bold" } },
-    { className: "font-weight:9x", sample: "black text", style: { fontWeight: "var(--font-weight-9x)" } },
+    { className: "font-weight:1x", sample: "thin text" },
+    { className: "font-weight:normal", sample: "normal text" },
+    { className: "font-weight:bold", sample: "bold text" },
+    { className: "font-weight:9x", sample: "black text" },
   ];
   return <FontGuidedDemo title="font-weight" intro="Font weight controls glyph stroke weight." property="font-weight" label="font-weight:" note="Use weight to establish hierarchy without changing the text size." guidance={fontWeightGuidance} samples={samples} />;
 }
 
 export function FontFamilyDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-family:sans", sample: "sans-serif text", style: { fontFamily: "var(--font-family-sans)" } },
-    { className: "font-family:serif", sample: "serif text", style: { fontFamily: "serif" } },
-    { className: "font-family:mono", sample: "monospaced text", style: { fontFamily: "var(--font-family-mono)" } },
+    { className: "font-family:sans", sample: "sans-serif text" },
+    { className: "font-family:serif", sample: "serif text" },
+    { className: "font-family:mono", sample: "monospaced text" },
   ];
   return <FontGuidedDemo title="font-family" intro="Font family switches between configured stacks and CSS generic fallback families." property="font-family" label="font-family:" note="Choose the stack by content role, not decoration alone." guidance={fontFamilyGuidance} samples={samples} />;
 }
 
 export function FontStyleDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-style:normal", sample: "normal text", style: { fontStyle: "normal" } },
-    { className: "font-style:italic", sample: "italic text", style: { fontStyle: "italic" } },
-    { className: "font-style:oblique", sample: "oblique text", style: { fontStyle: "oblique" } },
+    { className: "font-style:normal", sample: "normal text" },
+    { className: "font-style:italic", sample: "italic text" },
+    { className: "font-style:oblique", sample: "oblique text" },
   ];
   return <FontGuidedDemo title="font-style" intro="Font style toggles upright and slanted glyphs." property="font-style" label="font-style:" note="Use style for semantic emphasis or a controlled typographic voice." guidance={fontStyleGuidance} samples={samples} />;
 }
 
 export function FontStretchDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-stretch:condensed", sample: "condensed text", style: { fontStretch: "condensed" } },
-    { className: "font-stretch:normal", sample: "normal width text", style: { fontStretch: "normal" } },
-    { className: "font-stretch:expanded", sample: "expanded text", style: { fontStretch: "expanded" } },
+    { className: "font-stretch:condensed", sample: "condensed text" },
+    { className: "font-stretch:normal", sample: "normal width text" },
+    { className: "font-stretch:expanded", sample: "expanded text" },
   ];
   return <FontGuidedDemo title="font-stretch" intro="Font stretch selects a wider or narrower face when the font supports it." property="font-stretch" label="font-stretch:" note="Use stretch only when the chosen font family actually exposes width variants." guidance={fontStretchGuidance} samples={samples} />;
 }
 
 export function FontWidthDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-width:condensed", sample: "condensed width request", style: { ...({ fontWidth: "condensed" } as CSSProperties) } },
-    { className: "font-width:normal", sample: "normal width request", style: { ...({ fontWidth: "normal" } as CSSProperties) } },
-    { className: "font-width:expanded", sample: "expanded width request", style: { ...({ fontWidth: "expanded" } as CSSProperties) } },
+    { className: "font-width:condensed", sample: "condensed width request" },
+    { className: "font-width:normal", sample: "normal width request" },
+    { className: "font-width:expanded", sample: "expanded width request" },
   ];
   return (
-    <FontGuidedDemo title="font-width" intro="Font width is the CSS Fonts 4 standard name for selecting condensed or expanded faces." property="font-width" label="font-width:" note="Use font-width for new code; font-stretch remains a legacy alias for the same concept." guidance={fontWidthGuidance} samples={samples} />
+    <FontGuidedDemo title="font-width" intro="Font width is the CSS Fonts 4 standard name for selecting condensed or expanded faces." property="font-width" label="font-width:" note="Use font-width for new code; font-stretch remains a legacy alias for the same concept." guidance={fontWidthGuidance} samples={samples}>
+      <BrowserGatedCssNote property="font-width" value="normal" effect="a visible width change" />
+    </FontGuidedDemo>
   );
 }
 
 export function FontVariantNumericDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-numeric:tabular-nums", sample: "1234567890", style: { ...numericSample, fontVariantNumeric: "tabular-nums" } },
-    { className: "font-variant-numeric:oldstyle-nums", sample: "0123456789", style: { fontVariantNumeric: "oldstyle-nums" } },
-    { className: "font-variant-numeric:slashed-zero", sample: "0 vs O", style: { fontVariantNumeric: "slashed-zero" } },
-    { className: "font-variant-numeric:diagonal-fractions", sample: "1/2 3/4", style: { fontVariantNumeric: "diagonal-fractions" } },
+    { className: "font-variant-numeric:tabular-nums", sample: "1234567890", style: numericSample },
+    { className: "font-variant-numeric:oldstyle-nums", sample: "0123456789" },
+    { className: "font-variant-numeric:slashed-zero", sample: "0 vs O" },
+    { className: "font-variant-numeric:diagonal-fractions", sample: "1/2 3/4" },
   ];
   return (
     <FontGuidedDemo
@@ -307,20 +311,18 @@ export function FontVariantNumericDemo() {
 }
 
 export function FontSmoothingDemo() {
-  const antialiased = { WebkitFontSmoothing: "antialiased", MozOsxFontSmoothing: "grayscale" } as CSSProperties;
-  const subpixel = { WebkitFontSmoothing: "auto", MozOsxFontSmoothing: "auto" } as CSSProperties;
   const samples: FontSampleRow[] = [
-    { className: "font-smoothing:antialiased", sample: "antialiased text", style: antialiased },
-    { className: "font-smoothing:subpixel-antialiased", sample: "subpixel-smoothed text", style: subpixel },
+    { className: "font-smoothing:antialiased", sample: "antialiased text" },
+    { className: "font-smoothing:subpixel-antialiased", sample: "subpixel-smoothed text" },
   ];
   return <FontGuidedDemo title="font-smoothing" intro="Font smoothing hints platform glyph rendering." property="font-smoothing" label="font-smoothing:" note="The effect is browser and operating-system dependent, so use it sparingly." guidance={fontSmoothingGuidance} samples={samples} />;
 }
 
 export function FontFeatureSettingsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-feature:[liga_1]", sample: "office film ligatures", style: { fontFeatureSettings: '"liga" 1' } },
-    { className: "font-feature:[smcp]", sample: "small caps feature", style: { fontFeatureSettings: '"smcp"' } },
-    { className: "font-feature:[tnum]", sample: "1234567890", style: { ...numericSample, fontFeatureSettings: '"tnum"' } },
+    { className: "font-feature:[liga_1]", sample: "office film ligatures" },
+    { className: "font-feature:[smcp]", sample: "small caps feature" },
+    { className: "font-feature:[tnum]", sample: "1234567890", style: numericSample },
   ];
   return (
     <FontGuidedDemo
@@ -339,15 +341,13 @@ export function FontSynthesisDemo() {
   const samples: FontSampleRow[] = [
     {
       className: "font-synthesis:none",
-      sampleClassName: "font-synthesis:none font-weight:700",
+      sampleClassName: "font-synthesis:none font-weight:700 font-style:italic",
       sample: "no synthesized bold or italic",
-      style: { fontSynthesis: "none", fontWeight: 700, fontStyle: "italic" },
     },
     {
       className: "font-synthesis:weight",
-      sampleClassName: "font-synthesis:weight font-weight:700",
+      sampleClassName: "font-synthesis:weight font-weight:700 font-style:italic",
       sample: "synthesized weight only",
-      style: { fontSynthesis: "weight", fontWeight: 700, fontStyle: "italic" },
     },
   ];
   return <FontGuidedDemo title="font-synthesis" intro="Font synthesis controls whether the browser may fake missing font faces." property="font-synthesis" label="font-synthesis:" note="Use it to prevent low-quality faux faces when type fidelity matters." guidance={fontSynthesisGuidance} samples={samples} />;
@@ -355,8 +355,8 @@ export function FontSynthesisDemo() {
 
 export function FontSynthesisWeightDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-weight:auto", sample: "synthetic bold may be used", sampleClassName: "font-synthesis-weight:auto font-weight:700", style: { ...({ fontSynthesisWeight: "auto" } as CSSProperties), fontWeight: 700 } },
-    { className: "font-synthesis-weight:none", sample: "synthetic bold is blocked", sampleClassName: "font-synthesis-weight:none font-weight:700", style: { ...({ fontSynthesisWeight: "none" } as CSSProperties), fontWeight: 700 } },
+    { className: "font-synthesis-weight:auto", sample: "synthetic bold may be used", sampleClassName: "font-synthesis-weight:auto font-weight:700" },
+    { className: "font-synthesis-weight:none", sample: "synthetic bold is blocked", sampleClassName: "font-synthesis-weight:none font-weight:700" },
   ];
   return (
     <FontGuidedDemo
@@ -373,9 +373,9 @@ export function FontSynthesisWeightDemo() {
 
 export function FontSynthesisStyleDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-style:auto", sample: "synthetic italic or oblique may be used", sampleClassName: "font-synthesis-style:auto font-style:italic", style: { ...({ fontSynthesisStyle: "auto" } as CSSProperties), fontStyle: "italic" } },
-    { className: "font-synthesis-style:oblique-only", sample: "only synthetic oblique may be used", sampleClassName: "font-synthesis-style:oblique-only font-style:oblique", style: { ...({ fontSynthesisStyle: "oblique-only" } as unknown as CSSProperties), fontStyle: "oblique" } },
-    { className: "font-synthesis-style:none", sample: "synthetic slanting is blocked", sampleClassName: "font-synthesis-style:none font-style:italic", style: { ...({ fontSynthesisStyle: "none" } as CSSProperties), fontStyle: "italic" } },
+    { className: "font-synthesis-style:auto", sample: "synthetic italic or oblique may be used", sampleClassName: "font-synthesis-style:auto font-style:italic" },
+    { className: "font-synthesis-style:oblique-only", sample: "only synthetic oblique may be used", sampleClassName: "font-synthesis-style:oblique-only font-style:oblique" },
+    { className: "font-synthesis-style:none", sample: "synthetic slanting is blocked", sampleClassName: "font-synthesis-style:none font-style:italic" },
   ];
   return (
     <FontGuidedDemo
@@ -386,14 +386,16 @@ export function FontSynthesisStyleDemo() {
       note="Use oblique-only when fake oblique is acceptable but fake italic is not."
       guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-style", value)}
       samples={samples}
-    />
+    >
+      <BrowserGatedCssNote property="font-synthesis-style" value="oblique-only" effect="a guaranteed synthetic-style distinction" />
+    </FontGuidedDemo>
   );
 }
 
 export function FontSynthesisSmallCapsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-small-caps:auto", sample: "small caps may be synthesized", sampleClassName: "font-synthesis-small-caps:auto font-variant-caps:small-caps", style: { ...({ fontSynthesisSmallCaps: "auto" } as CSSProperties), fontVariantCaps: "small-caps" } },
-    { className: "font-synthesis-small-caps:none", sample: "synthetic small caps are blocked", sampleClassName: "font-synthesis-small-caps:none font-variant-caps:small-caps", style: { ...({ fontSynthesisSmallCaps: "none" } as CSSProperties), fontVariantCaps: "small-caps" } },
+    { className: "font-synthesis-small-caps:auto", sample: "small caps may be synthesized", sampleClassName: "font-synthesis-small-caps:auto font-variant-caps:small-caps" },
+    { className: "font-synthesis-small-caps:none", sample: "synthetic small caps are blocked", sampleClassName: "font-synthesis-small-caps:none font-variant-caps:small-caps" },
   ];
   return (
     <FontGuidedDemo
@@ -410,8 +412,8 @@ export function FontSynthesisSmallCapsDemo() {
 
 export function FontSynthesisPositionDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-synthesis-position:auto", sample: "x2 may synthesize superscript", sampleClassName: "font-synthesis-position:auto font-variant-position:super", style: { ...({ fontSynthesisPosition: "auto" } as CSSProperties), fontVariantPosition: "super" } },
-    { className: "font-synthesis-position:none", sample: "x2 avoids synthetic superscript", sampleClassName: "font-synthesis-position:none font-variant-position:super", style: { ...({ fontSynthesisPosition: "none" } as CSSProperties), fontVariantPosition: "super" } },
+    { className: "font-synthesis-position:auto", sample: "x2 may synthesize superscript", sampleClassName: "font-synthesis-position:auto font-variant-position:super" },
+    { className: "font-synthesis-position:none", sample: "x2 avoids synthetic superscript", sampleClassName: "font-synthesis-position:none font-variant-position:super" },
   ];
   return (
     <FontGuidedDemo
@@ -422,24 +424,26 @@ export function FontSynthesisPositionDemo() {
       note="Use it when chemical formulas, math, or references need real designed glyphs."
       guidance={(value) => fontSynthesisLonghandGuidance("font-synthesis-position", value)}
       samples={samples}
-    />
+    >
+      <BrowserGatedCssNote property="font-synthesis-position" value="auto" effect="a guaranteed subscript or superscript synthesis difference" />
+    </FontGuidedDemo>
   );
 }
 
 export function FontVariantCapsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-caps:small-caps", sample: "Small Caps Heading", style: { fontVariantCaps: "small-caps" } },
-    { className: "font-variant-caps:all-small-caps", sample: "All Small Caps", style: { fontVariantCaps: "all-small-caps" } },
-    { className: "font-variant-caps:titling-caps", sample: "TITLING CAPS", style: { fontVariantCaps: "titling-caps" } },
+    { className: "font-variant-caps:small-caps", sample: "Small Caps Heading" },
+    { className: "font-variant-caps:all-small-caps", sample: "All Small Caps" },
+    { className: "font-variant-caps:titling-caps", sample: "TITLING CAPS" },
   ];
   return <FontGuidedDemo title="font-variant-caps" intro="Font variant caps controls capital glyph forms." property="font-variant-caps" label="font-variant-caps:" note="Caps variants depend on font support and should be chosen for text role." guidance={fontVariantCapsGuidance} samples={samples} />;
 }
 
 export function FontVariantLigaturesDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-ligatures:none", sample: "office film waffle", style: { fontVariantLigatures: "none" } },
-    { className: "font-variant-ligatures:common-ligatures", sample: "office film waffle", style: { fontVariantLigatures: "common-ligatures" } },
-    { className: "font-variant-ligatures:no-contextual", sample: "office film waffle", style: { fontVariantLigatures: "no-contextual" } },
+    { className: "font-variant-ligatures:none", sample: "office film waffle" },
+    { className: "font-variant-ligatures:common-ligatures", sample: "office film waffle" },
+    { className: "font-variant-ligatures:no-contextual", sample: "office film waffle" },
   ];
   return (
     <FontGuidedDemo
@@ -456,9 +460,9 @@ export function FontVariantLigaturesDemo() {
 
 export function FontVariantEastAsianDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-east-asian:traditional", sample: "traditional CJK glyph forms", style: { fontVariantEastAsian: "traditional" } },
-    { className: "font-variant-east-asian:full-width", sample: "ABC 123 full-width", style: { fontVariantEastAsian: "full-width" } },
-    { className: "font-variant-east-asian:ruby", sample: "ruby annotation forms", style: { fontVariantEastAsian: "ruby" } },
+    { className: "font-variant-east-asian:traditional", sample: "traditional CJK glyph forms" },
+    { className: "font-variant-east-asian:full-width", sample: "ABC 123 full-width" },
+    { className: "font-variant-east-asian:ruby", sample: "ruby annotation forms" },
   ];
   return (
     <FontGuidedDemo
@@ -475,9 +479,9 @@ export function FontVariantEastAsianDemo() {
 
 export function FontVariantAlternatesDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-alternates:normal", sample: "default forms", style: { fontVariantAlternates: "normal" } },
-    { className: "font-variant-alternates:historical-forms", sample: "historical forms", style: { fontVariantAlternates: "historical-forms" } },
-    { className: "font-variant-alternates:[styleset(my-set)]", sample: "styleset alternates", style: { fontVariantAlternates: "styleset(my-set)" } },
+    { className: "font-variant-alternates:normal", sample: "default forms" },
+    { className: "font-variant-alternates:historical-forms", sample: "historical forms" },
+    { className: "font-variant-alternates:[styleset(my-set)]", sample: "styleset alternates" },
   ];
   return (
     <FontGuidedDemo
@@ -494,9 +498,9 @@ export function FontVariantAlternatesDemo() {
 
 export function FontVariantPositionDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-position:normal", sample: "x2 normal baseline", style: { fontVariantPosition: "normal" } },
-    { className: "font-variant-position:sub", sample: "H2O subscript", style: { fontVariantPosition: "sub" } },
-    { className: "font-variant-position:super", sample: "x2 superscript", style: { fontVariantPosition: "super" } },
+    { className: "font-variant-position:normal", sample: "x2 normal baseline" },
+    { className: "font-variant-position:sub", sample: "H2O subscript" },
+    { className: "font-variant-position:super", sample: "x2 superscript" },
   ];
   return (
     <FontGuidedDemo
@@ -513,9 +517,9 @@ export function FontVariantPositionDemo() {
 
 export function FontVariantEmojiDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variant-emoji:text", sample: "text presentation: * # 0 1", style: { ...({ fontVariantEmoji: "text" } as CSSProperties) } },
-    { className: "font-variant-emoji:emoji", sample: "emoji presentation: * # 0 1", style: { ...({ fontVariantEmoji: "emoji" } as CSSProperties) } },
-    { className: "font-variant-emoji:unicode", sample: "unicode presentation defaults", style: { ...({ fontVariantEmoji: "unicode" } as CSSProperties) } },
+    { className: "font-variant-emoji:text", sample: "text presentation: * # 0 1" },
+    { className: "font-variant-emoji:emoji", sample: "emoji presentation: * # 0 1" },
+    { className: "font-variant-emoji:unicode", sample: "unicode presentation defaults" },
   ];
   return (
     <FontGuidedDemo
@@ -532,10 +536,10 @@ export function FontVariantEmojiDemo() {
 
 export function FontVariationSettingsDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-variation:normal", sample: "normal axes", style: { fontVariationSettings: "normal" } },
-    { className: "font-variation:[wght_300]", sample: "variable weight 300", style: { fontVariationSettings: '"wght" 300' } },
-    { className: "font-variation:[wght_700]", sample: "variable weight 700", style: { fontVariationSettings: '"wght" 700' } },
-    { className: "font-variation:[opsz_48]", sample: "optical size 48", style: { fontVariationSettings: '"opsz" 48' } },
+    { className: "font-variation:normal", sample: "normal axes" },
+    { className: "font-variation:[wght_300]", sample: "variable weight 300" },
+    { className: "font-variation:[wght_700]", sample: "variable weight 700" },
+    { className: "font-variation:[opsz_48]", sample: "optical size 48" },
   ];
   return (
     <FontGuidedDemo
@@ -552,17 +556,17 @@ export function FontVariationSettingsDemo() {
 
 export function FontKerningDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-kerning:auto", sample: "AVATAR To Wave", style: { fontKerning: "auto", fontSize: 28 } },
-    { className: "font-kerning:none", sample: "AVATAR To Wave", style: { fontKerning: "none", fontSize: 28 } },
-    { className: "font-kerning:normal", sample: "AVATAR To Wave", style: { fontKerning: "normal", fontSize: 28 } },
+    { className: "font-kerning:auto", sample: "AVATAR To Wave", style: { fontSize: 28 } },
+    { className: "font-kerning:none", sample: "AVATAR To Wave", style: { fontSize: 28 } },
+    { className: "font-kerning:normal", sample: "AVATAR To Wave", style: { fontSize: 28 } },
   ];
   return <FontGuidedDemo title="font-kerning" intro="Font kerning controls whether the font's kerning pairs are applied." property="font-kerning" label="font-kerning:" note="Kerning differences are easiest to see in large text with pairs such as AV or To." guidance={fontKerningGuidance} samples={samples} />;
 }
 
 export function FontOpticalSizingDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-optical-sizing:auto", sample: "Optical sizing auto", style: { fontOpticalSizing: "auto", fontSize: 32 } },
-    { className: "font-optical-sizing:none", sample: "Optical sizing none", style: { fontOpticalSizing: "none", fontSize: 32 } },
+    { className: "font-optical-sizing:auto", sample: "Optical sizing auto", style: { fontSize: 32 } },
+    { className: "font-optical-sizing:none", sample: "Optical sizing none", style: { fontSize: 32 } },
   ];
   return (
     <FontGuidedDemo title="font-optical-sizing" intro="Font optical sizing controls whether a variable font adapts to the rendered size." property="font-optical-sizing" label="font-optical-sizing:" note="The effect depends on fonts with an optical-size axis." guidance={fontOpticalSizingGuidance} samples={samples} />
@@ -571,9 +575,9 @@ export function FontOpticalSizingDemo() {
 
 export function FontSizeAdjustDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-size-adjust:none", sample: "unadjusted fallback", style: { fontFamily: "Times, serif", fontSizeAdjust: "none" } },
-    { className: "font-size-adjust:0.5", sample: "x-height held at 0.5", style: { fontFamily: "Times, serif", fontSizeAdjust: "0.5" } },
-    { className: "font-size-adjust:from-font", sample: "metric from font", style: { fontFamily: "Times, serif", fontSizeAdjust: "from-font" } },
+    { className: "font-size-adjust:none", sample: "unadjusted fallback", style: { fontFamily: "Times, serif" } },
+    { className: "font-size-adjust:0.5", sample: "x-height held at 0.5", style: { fontFamily: "Times, serif" } },
+    { className: "font-size-adjust:from-font", sample: "metric from font", style: { fontFamily: "Times, serif" } },
   ];
   return (
     <FontGuidedDemo
@@ -590,8 +594,8 @@ export function FontSizeAdjustDemo() {
 
 export function FontLanguageOverrideDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-language-override:normal", sample: "language follows the element", style: { ...({ fontLanguageOverride: "normal" } as CSSProperties) } },
-    { className: 'font-language-override:["SRB"]', sample: "OpenType language system SRB", style: { ...({ fontLanguageOverride: '"SRB"' } as CSSProperties) } },
+    { className: "font-language-override:normal", sample: "language follows the element" },
+    { className: 'font-language-override:["SRB"]', sample: "OpenType language system SRB" },
   ];
   return (
     <FontGuidedDemo
@@ -608,10 +612,10 @@ export function FontLanguageOverrideDemo() {
 
 export function FontPaletteDemo() {
   const samples: FontSampleRow[] = [
-    { className: "font-palette:normal", sample: "default color-font palette", style: { ...({ fontPalette: "normal" } as CSSProperties) } },
-    { className: "font-palette:light", sample: "palette for light backgrounds", style: { ...({ fontPalette: "light" } as CSSProperties) } },
-    { className: "font-palette:dark", sample: "palette for dark backgrounds", style: { ...({ fontPalette: "dark" } as CSSProperties) } },
-    { className: "font-palette:[--brand]", sample: "named brand palette", style: { ...({ fontPalette: "--brand" } as CSSProperties) } },
+    { className: "font-palette:normal", sample: "default color-font palette" },
+    { className: "font-palette:light", sample: "palette for light backgrounds" },
+    { className: "font-palette:dark", sample: "palette for dark backgrounds" },
+    { className: "font-palette:[--brand]", sample: "named brand palette" },
   ];
   return <FontGuidedDemo title="font-palette" intro="Font palette selects a color palette from a color font." property="font-palette" label="font-palette:" note="The visible result depends on using a color font that exposes palettes." guidance={fontPaletteGuidance} samples={samples} />;
 }

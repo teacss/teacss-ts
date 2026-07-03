@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
@@ -197,8 +198,8 @@ export function TranslateDemo() {
       <DemoSection label="translate:" note="translate:full shifts by the element's own size; bracket values can provide explicit x/y offsets.">
         <div style={row}>
           <TransformSampleCell className="translate:full" withGhost stageStyle={{ height: 150 }} />
-          <TransformSampleCell className="translate:[8px,4px]" withGhost />
-          <TransformSampleCell className="translate:[14px,6px]" withGhost />
+          <TransformSampleCell className="translate:[8px_4px]" withGhost />
+          <TransformSampleCell className="translate:[14px_6px]" withGhost />
         </div>
       </DemoSection>
     </TransformCanvas>
@@ -212,7 +213,7 @@ export function TransformDemo() {
         <TransformSampleGrid
           samples={[
             { className: "transform:none", label: "transform:none", children: "none", withGhost: true },
-            { className: "rotate:12 scale:110 translate:[6px,0]", label: "rotate + scale + translate", children: "combo", withGhost: true },
+            { className: "rotate:12 scale:110 translate:[6px_0]", label: "rotate + scale + translate", children: "combo", withGhost: true },
           ]}
         />
       </DemoSection>
@@ -348,6 +349,7 @@ export function TransformBoxDemo() {
   return (
     <TransformCanvas property="transform-box" intro="transform-box sets which box a transform's reference frame is taken from — mostly relevant for SVG fill-box / stroke-box.">
       <DemoSection label="transform-box:" note="Each value uses the same rotate:12 so the reference box choice can be inspected from the emitted CSS. SVG-oriented values are included for completeness.">
+        <BrowserGatedCssNote property="transform-box" value="fill-box" effect="a visible difference on ordinary HTML boxes" />
         <TransformSampleGrid
           withGhost
           samples={[
@@ -367,6 +369,7 @@ export function TransformStyleDemo() {
   return (
     <TransformCanvas property="transform-style" intro="transform-style:3d keeps children in their own 3D space so depth reads through; flat collapses them onto the parent's plane.">
       <DemoSection label="transform-style:3d vs flat (same perspective + rotate-y:45)" note="3d preserves the child's depth; flat projects it onto the parent, losing the perspective.">
+        <BrowserGatedCssNote property="transform-style" value="preserve-3d" effect="a guaranteed visible flat-vs-3d geometry difference in this compact static card" />
         <div style={row}>
           <div style={cellStage}>
             <div className="perspective:300 transform-style:3d" style={{ display: "grid", placeItems: "center" }}>

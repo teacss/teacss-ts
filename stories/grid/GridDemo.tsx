@@ -4,6 +4,7 @@ import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, RuleReferenceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
@@ -106,6 +107,10 @@ function gridGuidance(property: string, value: string) {
 
 function GridGuidance({ property, note }: { property: string; note: string }) {
   return <GeneratedRuleGuidanceSection table={gridTable} property={property} label={`${property}:`} note={note} guidance={(value) => gridGuidance(property, value)} anchorPrefix={`grid-${property}`} />;
+}
+
+function GridDraftSupportNote({ property, value }: { property: string; value: string }) {
+  return <BrowserGatedCssNote property={property} value={value} effect="a guaranteed Grid 3 live layout effect" />;
 }
 
 function gridReferenceGroups(property: string): RuleReferenceGroup[] {
@@ -259,27 +264,31 @@ export function GridAutoFlowDemo() {
           <Boxes n={6} />
         </div>
       </DemoSection>
-      <DemoSection label="grid-auto-flow:dense" note="Backfills earlier gaps so a wide item doesn't leave holes behind it.">
-        <div className="grid grid-columns:3 grid-auto-flow:dense gap:2x" style={frame}>
-          <span className="grid-column-span:2" style={box}>
-            wide
+      <DemoSection label="grid-auto-flow:dense" note="Two wide items create a first-row hole; dense lets the later one-cell item backfill it.">
+        <div data-dense-fixture="dense" className="grid grid-columns:3 grid-auto-flow:dense gap:2x" style={frame}>
+          <span data-grid-item="wide-a" className="grid-column-span:2" style={box}>
+            wide a
           </span>
-          <span style={box}>b</span>
-          <span style={box}>c</span>
-          <span style={box}>d</span>
+          <span data-grid-item="wide-b" className="grid-column-span:2" style={box}>
+            wide b
+          </span>
+          <span data-grid-item="later-single" style={box}>
+            fills first-row hole
+          </span>
           <span style={box}>e</span>
         </div>
       </DemoSection>
       <DemoSection label="grid-auto-flow:row-dense" note="Combines row flow with dense packing: row dense still fills rows first, then backfills earlier gaps when later items fit.">
-        <div className="grid grid-columns:3 grid-auto-flow:row-dense gap:2x" style={frame}>
-          <span className="grid-column-span:2" style={box}>
-            wide
+        <div data-dense-fixture="row-dense" className="grid grid-columns:3 grid-auto-flow:row-dense gap:2x" style={frame}>
+          <span data-grid-item="row-wide-a" className="grid-column-span:2" style={box}>
+            wide a
           </span>
-          <span style={box}>b</span>
-          <span className="grid-column-span:2" style={box}>
-            wide
+          <span data-grid-item="row-wide-b" className="grid-column-span:2" style={box}>
+            wide b
           </span>
-          <span style={box}>d</span>
+          <span data-grid-item="row-later-single" style={box}>
+            fills first-row hole
+          </span>
           <span style={box}>e</span>
         </div>
       </DemoSection>
@@ -312,6 +321,7 @@ export function ItemDirectionDemo() {
   return (
     <DemoCanvas title="item-direction" intro="Draft flow-oriented generic item placement control. It asks flex, grid, and grid-lanes style layouts whether items should flow as rows or columns, including reverse directions.">
       <GridGuidance property="item-direction" note="Use item-direction as the flow-oriented draft name when the primary item placement axis should be explicit." />
+      <GridDraftSupportNote property="item-direction" value="row" />
       <DemoSection label="item-direction:row" note="The flow-oriented row value matches the usual left-to-right row-primary mental model.">
         <ItemFlowPreview className="item-direction:row" />
       </DemoSection>
@@ -333,6 +343,7 @@ export function ItemTrackDemo() {
   return (
     <DemoCanvas title="item-track" intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into.">
       <GridGuidance property="item-track" note="Use item-track when following the track-oriented name from the Grid 3 draft discussion." />
+      <GridDraftSupportNote property="item-track" value="column" />
       <DemoSection label="item-track:column" note="The track-oriented column value describes placement into column-oriented tracks.">
         <ItemFlowPreview className="item-track:column" />
       </DemoSection>
@@ -354,6 +365,7 @@ export function ItemWrapDemo() {
   return (
     <DemoCanvas title="item-wrap" intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use.">
       <GridGuidance property="item-wrap" note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls." />
+      <GridDraftSupportNote property="item-wrap" value="wrap" />
       <DemoSection label="item-wrap:wrap" note="Wrap lets items move onto another track when the primary axis runs out of room.">
         <ItemFlowPreview className="item-wrap:wrap" />
       </DemoSection>
@@ -373,6 +385,7 @@ export function ItemCrossDemo() {
   return (
     <DemoCanvas title="item-cross" intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis.">
       <GridGuidance property="item-cross" note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap." />
+      <GridDraftSupportNote property="item-cross" value="nowrap" />
       <DemoSection label="item-cross:nowrap" note="No wrapping means items keep occupying the primary placement axis.">
         <ItemFlowPreview className="item-cross:nowrap" />
       </DemoSection>
@@ -394,6 +407,7 @@ export function ItemPackDemo() {
   return (
     <DemoCanvas title="item-pack" intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form.">
       <GridGuidance property="item-pack" note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls." />
+      <GridDraftSupportNote property="item-pack" value="dense" />
       <DemoSection label="item-pack:dense" note="Dense packing allows later items to fill earlier skipped spaces when they fit.">
         <ItemFlowPreview className="item-pack:dense">
           <span className="grid-column-span:2" style={box}>
@@ -420,6 +434,7 @@ export function FlowToleranceDemo() {
   return (
     <DemoCanvas title="flow-tolerance" intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied.">
       <GridGuidance property="flow-tolerance" note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking." />
+      <GridDraftSupportNote property="flow-tolerance" value="infinite" />
       <DemoSection label="flow-tolerance:normal" note="Normal uses the browser's default placement slack.">
         <ItemFlowPreview className="flow-tolerance:normal">
           <Boxes n={5} />

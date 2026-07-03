@@ -86,3 +86,13 @@ test("CSS Gaps paint demos include list values, repeat notation, and variables",
   expect(columnStyle).toContain("column-rule-style:[solid,_dashed]");
   expect(rowWidth).toContain("row-rule-width:[repeat(2,_1px,_3px)]");
 });
+
+test("advanced gap endpoint and visibility demos are marked as computed-reference previews", () => {
+  const html = [ColumnRuleInsetCapStartDemo, RowRuleInsetJunctionStartDemo, ColumnRuleVisibilityItemsDemo, RowRuleVisibilityItemsDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
+
+  expect(html).toContain('data-example-mode="computed-reference"');
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("Computed-reference preview");
+  expect(html).toContain("static background guide lines");
+  expect(html).toContain("computed-value proof");
+});

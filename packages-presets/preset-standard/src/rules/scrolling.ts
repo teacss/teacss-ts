@@ -1,7 +1,7 @@
 import type { Rule, RuleContext } from "@teacss/core";
 import { globalKeywords } from "@teacss/rule-helpers";
 import * as constants from "../constants";
-import { colorHandler, directionSize, h, makeStaticRules, resolveStopColor } from "../helpers";
+import { directionSize, h, makeStaticRules, resolveStopColor } from "../helpers";
 import type { Theme } from "../types";
 
 /**
@@ -26,6 +26,17 @@ const directionPattern = "(?:bs|be|is|ie|x|y|r|l|t|b)?";
 // through a component var; the unused half falls back to `transparent`, so the two compose when used
 // together (`scrollbar-thumb:X scrollbar-track:Y` → `scrollbar-color: X Y`).
 const SCROLLBAR_COLOR_COMPOSITE = "var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent)";
+const scrollbarColor = ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
+  if (value === "auto" || (globalKeywords as readonly string[]).includes(value)) return { "scrollbar-color": value };
+
+  const cssVar = h.cssvar(value);
+  if (cssVar != null) return { "scrollbar-color": cssVar };
+
+  const color = resolveStopColor(value, theme);
+  if (color == null) return undefined;
+  if (value.startsWith("[") && value.endsWith("]")) return { "scrollbar-color": color };
+  return { "--T-scrollbar-thumb": color, "scrollbar-color": SCROLLBAR_COLOR_COMPOSITE };
+};
 const scrollbarHalf =
   (part: "thumb" | "track") =>
   ([, value]: RegExpMatchArray, { theme }: RuleContext<Theme>) => {
@@ -72,7 +83,7 @@ export const scrolling: Rule<Theme>[] = [
   // scrollbar: width / gutter / color (thumb).
   ...makeStaticRules("scrollbar-width", ["auto", "thin", "none", ...globalKeywords]),
   ...makeStaticRules("scrollbar-gutter", ["auto", "stable", "both-edges", ...globalKeywords], { valueMap: { "both-edges": "stable both-edges" } }),
-  [/^scrollbar-color:(.+)$/, colorHandler("scrollbar-color"), { autocomplete: "scrollbar-color:$colors" }],
+  [/^scrollbar-color:(.+)$/, scrollbarColor, { autocomplete: "scrollbar-color:$colors" }],
   // Composable halves of `scrollbar-color: <thumb> <track>` — each sets one component var; unused half → transparent.
   [/^scrollbar-thumb:(.+)$/, scrollbarHalf("thumb"), { autocomplete: "scrollbar-thumb:$colors" }],
   [/^scrollbar-track:(.+)$/, scrollbarHalf("track"), { autocomplete: "scrollbar-track:$colors" }],

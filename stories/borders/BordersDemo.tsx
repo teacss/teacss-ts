@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { padding: "10px 14px", background: "color-mix(in oklab, currentColor 3%, transparent)", display: "inline-block" } as const;
@@ -473,6 +474,7 @@ export function CornerDemo() {
   return (
     <DemoCanvas title="corner" intro="Sets radius and corner shape together using the W3C corner shorthands.">
       <GuidedBorderSection property="corner" label="corner:" note="corner:* combines the radius value and the corner-shape value. Use bracket values when the real CSS shorthand needs spaces, such as a radius plus bevel or separate values for two corners.">
+        <BrowserGatedCssNote property="corner" value="14px bevel" effect="a guaranteed live corner shorthand rendering" />
         <DemoSection label="corner:[14px_bevel]" note="All corners get a 14px radius and a bevel shape in one shorthand.">
           <div className="corner:[14px_bevel] border-width:4 border-color:teal-500" style={sample}>
             radius + bevel
@@ -513,6 +515,7 @@ export function BorderShapeDemo() {
         </DemoSection>
 
         <DemoSection label="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]" note="Two shapes paint the area between an outer path and an inner path.">
+          <BrowserGatedCssNote property="border-shape" value="circle(50%) padding-box, inset(10%) content-box" effect="a guaranteed live two-path border-shape rendering" />
           <div className="border-shape:[circle(50%)_padding-box,_inset(10%)_content-box] border-width:4 border-color:teal-500" style={sample}>
             two paths
           </div>
@@ -608,14 +611,14 @@ export function DivideWidthDemo() {
   return (
     <DemoCanvas title="divide-width" intro="Borders inserted between stacked children, along an axis.">
       <GuidedBorderSection property="divide-width" label="divide-width:" note="divide-x-width inserts vertical separators between inline children; divide-y-width inserts horizontal separators between stacked children.">
-        <DemoSection label="divide-y-width:2 divide-color:teal-500" note="Horizontal dividers between vertically stacked children.">
-          <div className="divide-y-width:2 divide-color:teal-500" style={surface}>
+        <DemoSection label="divide-y-width:2 divide-style:solid divide-color:teal-500" note="Horizontal dividers between vertically stacked children.">
+          <div className="divide-y-width:2 divide-style:solid divide-color:teal-500" style={surface}>
             <Rows />
           </div>
         </DemoSection>
 
-        <DemoSection label="divide-x-width:2 divide-color:teal-500 flex" note="Vertical dividers between children laid out in a row.">
-          <div className="divide-x-width:2 divide-color:teal-500 flex" style={surface}>
+        <DemoSection label="divide-x-width:2 divide-style:solid divide-color:teal-500 flex" note="Vertical dividers between children laid out in a row.">
+          <div className="divide-x-width:2 divide-style:solid divide-color:teal-500 flex" style={surface}>
             <div style={{ padding: 8 }}>col one</div>
             <div style={{ padding: 8 }}>col two</div>
             <div style={{ padding: 8 }}>col three</div>
@@ -656,14 +659,14 @@ export function DivideColorDemo() {
   return (
     <DemoCanvas title="divide-color" intro="Colors the borders inserted between stacked children.">
       <GuidedBorderSection property="divide-color" label="divide-color:" note="Divider color controls the separators inserted between children. Pair it with divide-x-width or divide-y-width so the line is visible.">
-        <DemoSection label="divide-color:teal-500 divide-y-width:2" note="Colors the divider lines between children.">
-          <div className="divide-color:teal-500 divide-y-width:2" style={surface}>
+        <DemoSection label="divide-color:teal-500 divide-style:solid divide-y-width:2" note="Colors the divider lines between children.">
+          <div className="divide-color:teal-500 divide-style:solid divide-y-width:2" style={surface}>
             <Rows />
           </div>
         </DemoSection>
 
-        <DemoSection label="divide-color:pink-500 divide-y-width:2" note="A different hue from the same scale.">
-          <div className="divide-color:pink-500 divide-y-width:2" style={surface}>
+        <DemoSection label="divide-color:pink-500 divide-style:solid divide-y-width:2" note="A different hue from the same scale.">
+          <div className="divide-color:pink-500 divide-style:solid divide-y-width:2" style={surface}>
             <Rows />
           </div>
         </DemoSection>

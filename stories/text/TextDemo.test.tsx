@@ -73,3 +73,27 @@ test.each(beginnerTextDemos)("%s demo pairs every generated token with beginner 
 
   expect(missingTokens).toEqual([]);
 });
+
+test("text demos mark unsupported visual rows as browser-gated references", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <TextAlignDemo />
+      <TextTransformDemo />
+    </>,
+  );
+
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("justify-all");
+  expect(html).toContain("full-width");
+  expect(html).toContain("full-size-kana");
+});
+
+test("text wrapping demos compare the same prose across subtle wrap values", () => {
+  const comparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
+  const wrapHtml = renderToStaticMarkup(<TextWrapDemo />);
+  const styleHtml = renderToStaticMarkup(<TextWrapStyleDemo />);
+
+  expect(wrapHtml.split(comparisonText).length - 1).toBe(5);
+  expect(styleHtml.split(comparisonText).length - 1).toBe(2);
+});

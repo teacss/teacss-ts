@@ -82,3 +82,24 @@ test("layout demos explain where visual effects require a specific layout contex
   expect(html).toContain("exclusion area");
   expect(html).toContain("wrapping context");
 });
+
+test("draft shape and exclusion demos are marked as browser-gated references", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ShapeInsideDemo />
+      <BorderBoundaryDemo />
+      <WrapFlowDemo />
+      <WrapThroughDemo />
+      <ShapeImageThresholdDemo />
+    </>,
+  );
+
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("shape-inside");
+  expect(html).toContain("border-boundary");
+  expect(html).toContain("wrap-flow");
+  expect(html).toContain("wrap-through");
+  expect(html).toContain("Image-shape context reference");
+  expect(html).toContain("image-based shape-outside");
+});

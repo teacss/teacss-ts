@@ -3,6 +3,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, maxWidth: 360 } as const;
@@ -39,10 +40,10 @@ function BidiMarkerSideSample({ className }: { className: string }) {
   );
 }
 
-function ContentValueSample({ className, children }: { className: string; children: ReactNode }) {
+function ContentValueSample({ className, mode, children }: { className: string; mode?: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
-      <p className={className} style={textSampleStyle}>
+      <p data-example-mode={mode} className={className} style={textSampleStyle}>
         {children}
       </p>
     </LabeledSample>
@@ -62,7 +63,7 @@ function QuoteSample({ className, style, children }: { className: string; style?
 function PagedMediaSample({ className, title, detail, style }: { className: string; title: string; detail: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <section className={className} style={{ ...textSampleStyle, display: "grid", gap: 4, minHeight: 92, ...style }}>
+      <section data-example-mode="paged-output-diagram" className={className} style={{ ...textSampleStyle, display: "grid", gap: 4, minHeight: 92, ...style }}>
         <strong>{title}</strong>
         <span>{detail}</span>
       </section>
@@ -194,6 +195,10 @@ function GuidedCounterSection({ property, label, note, children }: { property: s
   );
 }
 
+function PagedFormatterSupportNote({ property, value }: { property: string; value: string }) {
+  return <BrowserGatedCssNote property={property} value={value} effect="live in-browser paged-output rendering" />;
+}
+
 // Per-property demos: each renders above its property's reference list,
 // illustrating values as real class examples.
 
@@ -262,6 +267,7 @@ export function MarkerSideDemo() {
           <BidiMarkerSideSample className="list-marker-side:unset" />
         </div>
       </GuidedCounterSection>
+      <BrowserGatedCssNote property="marker-side" value="match-self" effect="a visible marker-side comparison" />
     </DemoCanvas>
   );
 }
@@ -272,7 +278,9 @@ export function ContentDemo() {
       <GuidedCounterSection property="content" label="content:" note="The direct content:* samples document the generated values; the before/after samples show the common pseudo-element pattern where content becomes visible.">
         <div style={demoSampleGrid}>
           <ContentValueSample className="content:normal">normal keeps the default generated content behavior</ContentValueSample>
-          <ContentValueSample className="content:none">none suppresses generated content</ContentValueSample>
+          <ContentValueSample className="content:none" mode="pseudo-element-reference">
+            none suppresses generated content on ::before or ::after; direct element computed values can fall back in browsers
+          </ContentValueSample>
           <ContentValueSample className="content:open-quote">open-quote inserts the current opening quote on pseudo-elements</ContentValueSample>
           <ContentValueSample className="content:close-quote">close-quote inserts the current closing quote on pseudo-elements</ContentValueSample>
           <ContentValueSample className="content:no-open-quote">no-open-quote changes quote nesting without drawing a glyph</ContentValueSample>
@@ -370,13 +378,14 @@ export function ListImageDemo() {
             regular fallback marker
           </MarkerListSample>
           <LabeledSample label={listStyleImageUrlToken}>
-            <ul className="list-style-image:none list-style-type:disc" style={compactListStyle}>
+            <ul data-example-mode="asset-placeholder" className="list-style-image:none list-style-type:disc" style={compactListStyle}>
               <li>replace checkmark.png with a real asset path</li>
               <li>keep list-style-type as the fallback marker</li>
             </ul>
           </LabeledSample>
         </div>
       </GuidedCounterSection>
+      <BrowserGatedNote>Asset placeholder reference: {listStyleImageUrlToken} is documented for emitted CSS, while the visible list keeps list-style-image:none until a project supplies a real asset path.</BrowserGatedNote>
     </DemoCanvas>
   );
 }
@@ -392,6 +401,7 @@ export function StringSetDemo() {
           <PagedMediaSample className="string-set:$strings" title="Theme string recipe" detail="A variable can hold the capture recipe for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="string-set" value="heading content(text)" />
     </DemoCanvas>
   );
 }
@@ -408,6 +418,7 @@ export function BookmarkLevelDemo() {
           <PagedMediaSample className="bookmark-level:$level" title="Template level" detail="The outline depth comes from a CSS variable." style={{ ["--level" as string]: "2" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="bookmark-level" value="1" />
     </DemoCanvas>
   );
 }
@@ -422,6 +433,7 @@ export function BookmarkLabelDemo() {
           <PagedMediaSample className="bookmark-label:$label" title="Template label" detail="The label content recipe comes from a CSS variable." style={{ ["--label" as string]: "content(text)" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="bookmark-label" value="content(text)" />
     </DemoCanvas>
   );
 }
@@ -436,6 +448,7 @@ export function BookmarkStateDemo() {
           <PagedMediaSample className="bookmark-state:$state" title="Template state" detail="The open or closed state comes from a CSS variable." style={{ ["--state" as string]: "closed" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="bookmark-state" value="open" />
     </DemoCanvas>
   );
 }
@@ -451,6 +464,7 @@ export function RunningDemo() {
           <PagedMediaSample className="running:$name" title="Template source" detail="The running element name comes from a CSS variable." style={{ ["--name" as string]: "chapter" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="position" value="running(chapter)" />
     </DemoCanvas>
   );
 }
@@ -466,6 +480,7 @@ export function FootnoteDisplayDemo() {
           <PagedMediaSample className="footnote-display:$display" title="Template note" detail="The display mode comes from a CSS variable." style={{ ["--display" as string]: "compact" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="footnote-display" value="block" />
     </DemoCanvas>
   );
 }
@@ -481,6 +496,7 @@ export function FootnotePolicyDemo() {
           <PagedMediaSample className="footnote-policy:$policy" title="Template policy" detail="The keep policy comes from a CSS variable." style={{ ["--policy" as string]: "line" }} />
         </div>
       </GuidedCounterSection>
+      <PagedFormatterSupportNote property="footnote-policy" value="line" />
     </DemoCanvas>
   );
 }

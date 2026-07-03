@@ -68,6 +68,8 @@ test("image-resolution demo teaches metadata, explicit density, snap, and combin
   ]);
   expect(html).toContain("pixel density");
   expect(html).toContain("metadata or 300dpi");
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
 });
 
 test("will-change demo teaches preparation hints plus cascade globals", () => {
@@ -122,4 +124,38 @@ test("image orientation and view transition demos expose their generated values"
   ]);
   expect(html).toContain("EXIF");
   expect(html).toContain("View Transitions API");
+  expect(html).toContain('data-support="browser-gated"');
+});
+
+test("view-transition-name examples do not inline the target property", () => {
+  const html = renderToStaticMarkup(<ViewTransitionNameDemo />);
+  const samples = Array.from(html.matchAll(/class="[^"]*view-transition-name:[^"]*" style="([^"]*)"/g));
+
+  expect(samples.length).toEqual(3);
+  for (const sample of samples) expect(sample[1]?.includes("view-transition-name:")).toEqual(false);
+});
+
+test("rendering examples do not inline the target rendering property", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <WillChangeDemo />
+      <TextRenderingDemo />
+      <ImageRenderingDemo />
+      <ImageOrientationDemo />
+      <ImageResolutionDemo />
+    </>,
+  );
+  const checks = [
+    [/class="[^"]*will-change:[^"]*" style="([^"]*)"/g, "will-change:"],
+    [/class="[^"]*text-rendering:[^"]*" style="([^"]*)"/g, "text-rendering:"],
+    [/class="[^"]*image-rendering:[^"]*" style="([^"]*)"/g, "image-rendering:"],
+    [/class="[^"]*image-orientation:[^"]*" style="([^"]*)"/g, "image-orientation:"],
+    [/class="[^"]*image-resolution:[^"]*" style="([^"]*)"/g, "image-resolution:"],
+  ] as const;
+
+  for (const [pattern, property] of checks) {
+    const samples = Array.from(html.matchAll(pattern));
+    expect(samples.length).toBeGreaterThan(0);
+    for (const sample of samples) expect(sample[1]?.includes(property)).toEqual(false);
+  }
 });

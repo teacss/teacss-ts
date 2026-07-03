@@ -3,6 +3,7 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const speechTable = tables.speech as GeneratedVocabTable;
@@ -34,6 +35,7 @@ function speechGuidance(property: string, value: string) {
 function GuidedSpeechSection({ property, note, children }: { property: string; note: ReactNode; children: ReactNode }) {
   return (
     <GeneratedRuleGuidanceSection table={speechTable} property={property} note={note} guidance={(value) => speechGuidance(property, value)} anchorPrefix={`speech-${property}`}>
+      <BrowserGatedNote>Browser-gated non-visual reference: current browsers may return false for CSS.supports on CSS Speech values, so these rows keep the real TeaCSS classes inspectable and describe expected aural semantics instead of promising visible output.</BrowserGatedNote>
       {children}
     </GeneratedRuleGuidanceSection>
   );

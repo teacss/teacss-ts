@@ -115,6 +115,17 @@ test("spatial navigation demos explain containers, scrolling, and grid algorithm
   expect(html).toContain("directional focus");
   expect(html).toContain("scroll container");
   expect(html).toContain("grid-oriented");
+  expect(html.split('data-support="browser-gated"').length - 1).toBe(3);
+  expect(html).toContain("CSS.supports");
+});
+
+test("user-drag demo is marked as browser-gated WebKit behavior", () => {
+  const html = renderToStaticMarkup(<UserDragDemo />);
+
+  expectTokens(html, ["user-drag:none"]);
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("WebKit");
 });
 
 test("dynamic-range-limit demo explains SDR, HDR headroom, and mix values", () => {

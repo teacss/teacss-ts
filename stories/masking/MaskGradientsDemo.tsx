@@ -72,8 +72,8 @@ export function MaskRadialDemo() {
         <div className="mask-radial:farthest-corner mask-radial-from:black mask-radial-to:transparent" style={filled} />
       </DemoSection>
 
-      <DemoSection label="mask-radial:[120px]  …" note="Bracketed values let you teach exact CSS sizes, here a fixed 120px radial reach.">
-        <div className="mask-radial:[120px] mask-radial-from:black mask-radial-to:transparent" style={filled} />
+      <DemoSection label="mask-radial:circle mask-radial:[120px]  …" note="Shape and size are separate tokens: circle plus a fixed 120px reach emits a valid radial-gradient size.">
+        <div className="mask-radial:circle mask-radial:[120px] mask-radial-from:black mask-radial-to:transparent" style={filled} />
       </DemoSection>
 
       <DemoSection label="mask-radial:circle  mask-radial-at:top-left  …" note="`mask-radial-at:` moves the center — here to the top-left corner.">

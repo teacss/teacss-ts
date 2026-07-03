@@ -3,6 +3,7 @@ import { cssWideGuidanceRows } from "../_shared/cssWideKeywords";
 import { DemoCanvas } from "../_shared/DemoCanvas";
 import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 
 type RenderingRow = RuleGuidanceRow & {
   sample: ReactNode;
@@ -26,7 +27,7 @@ function KeywordSample({ label, className, children, style }: { label: ReactNode
   );
 }
 
-function ImageSample({ label, className, style }: { label: ReactNode; className: string; style: CSSProperties }) {
+function ImageSample({ label, className, style }: { label: ReactNode; className: string; style?: CSSProperties }) {
   return (
     <LabeledSample label={label}>
       <div className={className} style={{ ...imageBox, backgroundImage: tinyChecker, ...style }} />
@@ -34,7 +35,7 @@ function ImageSample({ label, className, style }: { label: ReactNode; className:
   );
 }
 
-function ImageResolutionSample({ label, className, value, children }: { label: ReactNode; className: string; value: string; children: ReactNode }) {
+function ImageResolutionSample({ label, className, children }: { label: ReactNode; className: string; children: ReactNode }) {
   return (
     <LabeledSample label={label}>
       <div
@@ -45,7 +46,6 @@ function ImageResolutionSample({ label, className, value, children }: { label: R
             alignContent: "center",
             backgroundImage: tinyChecker,
             backgroundSize: "32px 32px",
-            imageResolution: value,
             minHeight: 88,
           } as unknown as CSSProperties
         }
@@ -56,10 +56,10 @@ function ImageResolutionSample({ label, className, value, children }: { label: R
   );
 }
 
-function TextSample({ label, className, textRendering }: { label: ReactNode; className: string; textRendering: string }) {
+function TextSample({ label, className }: { label: ReactNode; className: string }) {
   return (
     <LabeledSample label={label}>
-      <p className={className} style={{ ...textFrame, textRendering } as CSSProperties}>
+      <p className={className} style={textFrame}>
         Affluent typography - fi fl ffi
       </p>
     </LabeledSample>
@@ -77,10 +77,11 @@ function cssWideRenderingRows(prefix: string, property: string): RenderingRow[] 
   }));
 }
 
-function RenderingGuidedDemo({ title, intro, label, note, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly RenderingRow[] }) {
+function RenderingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly RenderingRow[]; children?: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
       <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`rendering-${title}`}>
+        {children}
         <div style={sampleGrid}>{rows.map((row) => row.sample)}</div>
       </RuleGuidanceSection>
     </DemoCanvas>
@@ -93,37 +94,37 @@ export function ImageRenderingDemo() {
       className: "image-rendering:auto",
       guidance: "Use the browser default interpolation for ordinary images.",
       css: "image-rendering:auto;",
-      sample: <ImageSample key="auto" label="auto" className="image-rendering:auto" style={{ imageRendering: "auto" } as CSSProperties} />,
+      sample: <ImageSample key="auto" label="auto" className="image-rendering:auto" />,
     },
     {
       className: "image-rendering:edge",
       guidance: "TeaCSS alias for crisp-edges; use when crisp pixel art should keep hard contrast.",
       css: "image-rendering:crisp-edges;",
-      sample: <ImageSample key="edge" label="edge alias" className="image-rendering:edge" style={{ imageRendering: "crisp-edges" } as CSSProperties} />,
+      sample: <ImageSample key="edge" label="edge alias" className="image-rendering:edge" />,
     },
     {
       className: "image-rendering:crisp-edges",
       guidance: "Use the canonical crisp-edges value for sharp upscaled icons or pixel art where supported.",
       css: "image-rendering:crisp-edges;",
-      sample: <ImageSample key="crisp-edges" label="crisp-edges" className="image-rendering:crisp-edges" style={{ imageRendering: "crisp-edges" } as CSSProperties} />,
+      sample: <ImageSample key="crisp-edges" label="crisp-edges" className="image-rendering:crisp-edges" />,
     },
     {
       className: "image-rendering:pixelated",
       guidance: "Preserves blocky pixel edges when a tiny bitmap is scaled up.",
       css: "image-rendering:pixelated;",
-      sample: <ImageSample key="pixelated" label="pixelated" className="image-rendering:pixelated" style={{ imageRendering: "pixelated" } as CSSProperties} />,
+      sample: <ImageSample key="pixelated" label="pixelated" className="image-rendering:pixelated" />,
     },
     {
       className: "image-rendering:smooth",
       guidance: "Use for smooth photos or illustrations that should avoid jagged scaling where supported.",
       css: "image-rendering:smooth;",
-      sample: <ImageSample key="smooth" label="smooth" className="image-rendering:smooth" style={{ imageRendering: "smooth" } as CSSProperties} />,
+      sample: <ImageSample key="smooth" label="smooth" className="image-rendering:smooth" />,
     },
     {
       className: "image-rendering:high-quality",
       guidance: "Requests higher-quality interpolation where supported; browsers may treat it like auto.",
       css: "image-rendering:high-quality;",
-      sample: <ImageSample key="high-quality" label="high-quality" className="image-rendering:high-quality" style={{ imageRendering: "high-quality" } as unknown as CSSProperties} />,
+      sample: <ImageSample key="high-quality" label="high-quality" className="image-rendering:high-quality" />,
     },
     ...cssWideRenderingRows("image-rendering", "image-rendering"),
   ];
@@ -137,7 +138,7 @@ export function WillChangeDemo() {
       guidance: "Use the default when no rendering hint is needed.",
       css: "will-change:auto;",
       sample: (
-        <KeywordSample key="auto" label="auto" className="will-change:auto" style={{ willChange: "auto" }}>
+        <KeywordSample key="auto" label="auto" className="will-change:auto">
           default
         </KeywordSample>
       ),
@@ -147,7 +148,7 @@ export function WillChangeDemo() {
       guidance: "TeaCSS alias for scroll-position; use shortly before scroll position is expected to change.",
       css: "will-change:scroll-position;",
       sample: (
-        <KeywordSample key="scroll" label="scroll" className="will-change:scroll" style={{ willChange: "scroll-position" }}>
+        <KeywordSample key="scroll" label="scroll" className="will-change:scroll">
           scroll position
         </KeywordSample>
       ),
@@ -157,7 +158,7 @@ export function WillChangeDemo() {
       guidance: "Use when the element's contents are about to change in a way the browser can prepare for.",
       css: "will-change:contents;",
       sample: (
-        <KeywordSample key="contents" label="contents" className="will-change:contents" style={{ willChange: "contents" }}>
+        <KeywordSample key="contents" label="contents" className="will-change:contents">
           contents
         </KeywordSample>
       ),
@@ -167,7 +168,7 @@ export function WillChangeDemo() {
       guidance: "Hints that transform will change soon so the browser can prepare rendering work ahead of time.",
       css: "will-change:transform;",
       sample: (
-        <KeywordSample key="transform" label="transform" className="will-change:transform" style={{ willChange: "transform" }}>
+        <KeywordSample key="transform" label="transform" className="will-change:transform">
           promoted layer
         </KeywordSample>
       ),
@@ -183,43 +184,43 @@ export function TextRenderingDemo() {
       className: "text-rendering:auto",
       guidance: "Use the browser default balance of speed, legibility, and geometric precision.",
       css: "text-rendering:auto;",
-      sample: <TextSample key="auto" label="auto" className="text-rendering:auto" textRendering="auto" />,
+      sample: <TextSample key="auto" label="auto" className="text-rendering:auto" />,
     },
     {
       className: "text-rendering:optimizeSpeed",
       guidance: "Prioritizes faster text drawing over expensive typographic refinements.",
       css: "text-rendering:optimizeSpeed;",
-      sample: <TextSample key="optimizeSpeed" label="optimizeSpeed" className="text-rendering:optimizeSpeed" textRendering="optimizeSpeed" />,
+      sample: <TextSample key="optimizeSpeed" label="optimizeSpeed" className="text-rendering:optimizeSpeed" />,
     },
     {
       className: "text-rendering:speed",
       guidance: "Aliases optimizeSpeed for a shorter TeaCSS value when speed is the intent.",
       css: "text-rendering:optimizeSpeed;",
-      sample: <TextSample key="speed" label="speed alias" className="text-rendering:speed" textRendering="optimizeSpeed" />,
+      sample: <TextSample key="speed" label="speed alias" className="text-rendering:speed" />,
     },
     {
       className: "text-rendering:optimizeLegibility",
       guidance: "Requests legibility optimizations such as kerning and ligatures where the browser supports them.",
       css: "text-rendering:optimizeLegibility;",
-      sample: <TextSample key="optimizeLegibility" label="optimizeLegibility" className="text-rendering:optimizeLegibility" textRendering="optimizeLegibility" />,
+      sample: <TextSample key="optimizeLegibility" label="optimizeLegibility" className="text-rendering:optimizeLegibility" />,
     },
     {
       className: "text-rendering:legibility",
       guidance: "Aliases optimizeLegibility for copy where readable typography matters more than paint speed.",
       css: "text-rendering:optimizeLegibility;",
-      sample: <TextSample key="legibility" label="legibility alias" className="text-rendering:legibility" textRendering="optimizeLegibility" />,
+      sample: <TextSample key="legibility" label="legibility alias" className="text-rendering:legibility" />,
     },
     {
       className: "text-rendering:geometricPrecision",
       guidance: "Preserves geometric accuracy for text paths and transforms where supported.",
       css: "text-rendering:geometricPrecision;",
-      sample: <TextSample key="geometricPrecision" label="geometricPrecision" className="text-rendering:geometricPrecision" textRendering="geometricPrecision" />,
+      sample: <TextSample key="geometricPrecision" label="geometricPrecision" className="text-rendering:geometricPrecision" />,
     },
     {
       className: "text-rendering:precision",
       guidance: "Aliases geometricPrecision for places where exact glyph geometry is the intent.",
       css: "text-rendering:geometricPrecision;",
-      sample: <TextSample key="precision" label="precision alias" className="text-rendering:precision" textRendering="geometricPrecision" />,
+      sample: <TextSample key="precision" label="precision alias" className="text-rendering:precision" />,
     },
     ...cssWideRenderingRows("text-rendering", "text-rendering"),
   ];
@@ -240,23 +241,27 @@ export function ImageOrientationDemo() {
       className: "image-orientation:from-image",
       guidance: "Respects EXIF orientation metadata from the source image when such metadata exists.",
       css: "image-orientation:from-image;",
-      sample: <ImageSample key="from-image" label="from-image" className="image-orientation:from-image" style={{ imageOrientation: "from-image" } as CSSProperties} />,
+      sample: <ImageSample key="from-image" label="from-image" className="image-orientation:from-image" />,
     },
     {
       className: "image-orientation:none",
       guidance: "Ignores source image orientation metadata and renders from the encoded pixel data.",
       css: "image-orientation:none;",
-      sample: <ImageSample key="none" label="none" className="image-orientation:none" style={{ imageOrientation: "none" } as CSSProperties} />,
+      sample: <ImageSample key="none" label="none" className="image-orientation:none" />,
     },
     ...cssWideRenderingRows("image-orientation", "image-orientation"),
     {
       className: "image-orientation:[90deg_flip]",
       guidance: "Applies a manual orientation value; underscores become spaces inside arbitrary values.",
       css: "image-orientation:90deg flip;",
-      sample: <ImageSample key="manual" label="[90deg_flip]" className="image-orientation:[90deg_flip]" style={{ imageOrientation: "90deg flip" } as CSSProperties} />,
+      sample: <ImageSample key="manual" label="[90deg_flip]" className="image-orientation:[90deg_flip]" />,
     },
   ];
-  return <RenderingGuidedDemo title="image-orientation" intro="Image orientation controls whether an image honors source metadata or a manual rotation/flip." label="image-orientation:" note="The visible effect requires image orientation data or a source where rotation and flip are meaningful." rows={rows} />;
+  return (
+    <RenderingGuidedDemo title="image-orientation" intro="Image orientation controls whether an image honors source metadata or a manual rotation/flip." label="image-orientation:" note="The visible effect requires image orientation data or a source where rotation and flip are meaningful." rows={rows}>
+      <BrowserGatedCssNote property="image-orientation" value="90deg flip" effect="a guaranteed live manual rotation/flip rendering" />
+    </RenderingGuidedDemo>
+  );
 }
 
 export function ImageResolutionDemo() {
@@ -266,7 +271,7 @@ export function ImageResolutionDemo() {
       guidance: "Uses the image file's own density metadata when it exists, otherwise falls back to the default 1dppx.",
       css: "image-resolution:from-image;",
       sample: (
-        <ImageResolutionSample key="from-image" label="from-image" className="image-resolution:from-image" value="from-image">
+        <ImageResolutionSample key="from-image" label="from-image" className="image-resolution:from-image">
           metadata
         </ImageResolutionSample>
       ),
@@ -276,7 +281,7 @@ export function ImageResolutionDemo() {
       guidance: "Uses image metadata, then rounds that density so image pixels map cleanly to device pixels.",
       css: "image-resolution:from-image snap;",
       sample: (
-        <ImageResolutionSample key="from-image-snap" label="[from-image_snap]" className="image-resolution:[from-image_snap]" value="from-image snap">
+        <ImageResolutionSample key="from-image-snap" label="[from-image_snap]" className="image-resolution:[from-image_snap]">
           metadata snapped
         </ImageResolutionSample>
       ),
@@ -286,7 +291,7 @@ export function ImageResolutionDemo() {
       guidance: "Treats one image pixel as one CSS px, matching the initial CSS assumption.",
       css: "image-resolution:1dppx;",
       sample: (
-        <ImageResolutionSample key="1dppx" label="1dppx" className="image-resolution:1dppx" value="1dppx">
+        <ImageResolutionSample key="1dppx" label="1dppx" className="image-resolution:1dppx">
           default density
         </ImageResolutionSample>
       ),
@@ -296,7 +301,7 @@ export function ImageResolutionDemo() {
       guidance: "Treats the raster as a two-device-pixel-density image, useful for high-density screen assets.",
       css: "image-resolution:2dppx;",
       sample: (
-        <ImageResolutionSample key="2dppx" label="2dppx" className="image-resolution:2dppx" value="2dppx">
+        <ImageResolutionSample key="2dppx" label="2dppx" className="image-resolution:2dppx">
           retina asset
         </ImageResolutionSample>
       ),
@@ -306,7 +311,7 @@ export function ImageResolutionDemo() {
       guidance: "Uses the CSS screen reference density: 96 dots per inch.",
       css: "image-resolution:96dpi;",
       sample: (
-        <ImageResolutionSample key="96dpi" label="96dpi" className="image-resolution:96dpi" value="96dpi">
+        <ImageResolutionSample key="96dpi" label="96dpi" className="image-resolution:96dpi">
           screen reference
         </ImageResolutionSample>
       ),
@@ -316,7 +321,7 @@ export function ImageResolutionDemo() {
       guidance: "Sizes a high-resolution print image from a 300 dots-per-inch density.",
       css: "image-resolution:300dpi;",
       sample: (
-        <ImageResolutionSample key="300dpi" label="300dpi" className="image-resolution:300dpi" value="300dpi">
+        <ImageResolutionSample key="300dpi" label="300dpi" className="image-resolution:300dpi">
           print asset
         </ImageResolutionSample>
       ),
@@ -327,7 +332,7 @@ export function ImageResolutionDemo() {
       guidance: "Combines metadata with a fallback resolution; underscores become spaces inside bracket values.",
       css: "image-resolution:from-image 300dpi;",
       sample: (
-        <ImageResolutionSample key="metadata-fallback" label="[from-image_300dpi]" className="image-resolution:[from-image_300dpi]" value="from-image 300dpi">
+        <ImageResolutionSample key="metadata-fallback" label="[from-image_300dpi]" className="image-resolution:[from-image_300dpi]">
           metadata or 300dpi
         </ImageResolutionSample>
       ),
@@ -337,7 +342,7 @@ export function ImageResolutionDemo() {
       guidance: "Combines an explicit resolution with snap when the image should align to device pixels.",
       css: "image-resolution:300dpi snap;",
       sample: (
-        <ImageResolutionSample key="snap-fallback" label="[300dpi_snap]" className="image-resolution:[300dpi_snap]" value="300dpi snap">
+        <ImageResolutionSample key="snap-fallback" label="[300dpi_snap]" className="image-resolution:[300dpi_snap]">
           300dpi snapped
         </ImageResolutionSample>
       ),
@@ -350,7 +355,9 @@ export function ImageResolutionDemo() {
       label="image-resolution:"
       note="This affects raster images, including content images and decorative image layers; vector formats do not have a natural pixel density to override."
       rows={rows}
-    />
+    >
+      <BrowserGatedCssNote property="image-resolution" value="1dppx" effect="a guaranteed live raster density effect in current Chromium" />
+    </RenderingGuidedDemo>
   );
 }
 
@@ -361,7 +368,7 @@ export function ViewTransitionNameDemo() {
       guidance: "Opts the element out of having its own named view transition group.",
       css: "view-transition-name:none;",
       sample: (
-        <KeywordSample key="none" label="none" className="view-transition-name:none" style={{ viewTransitionName: "none" } as CSSProperties}>
+        <KeywordSample key="none" label="none" className="view-transition-name:none">
           untagged
         </KeywordSample>
       ),
@@ -371,7 +378,7 @@ export function ViewTransitionNameDemo() {
       guidance: "Names the element as the header transition group for the View Transitions API.",
       css: "view-transition-name:header;",
       sample: (
-        <KeywordSample key="header" label="header" className="view-transition-name:header" style={{ viewTransitionName: "header" } as CSSProperties}>
+        <KeywordSample key="header" label="header" className="view-transition-name:header">
           tagged: header
         </KeywordSample>
       ),
@@ -381,7 +388,7 @@ export function ViewTransitionNameDemo() {
       guidance: "Uses an arbitrary custom identifier when the transition name should come from a local convention.",
       css: "view-transition-name:a;",
       sample: (
-        <KeywordSample key="arbitrary" label="[a]" className="view-transition-name:[a]" style={{ viewTransitionName: "a" } as CSSProperties}>
+        <KeywordSample key="arbitrary" label="[a]" className="view-transition-name:[a]">
           tagged: a
         </KeywordSample>
       ),

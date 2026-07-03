@@ -108,15 +108,20 @@ function RuleExamplePreview({ category, property, rows }: { category: string; pr
   const previewRows = representativeRows(rows);
   const owner = exampleOwner(category, property);
 
+  const note =
+    rows.length === previewRows.length
+      ? "Each sample injects the emitted CSS for its token into the preview box below it; use the Token reference section for the real class contract."
+      : `Representative emitted-CSS previews from ${rows.length} generated tokens. The complete token surface is in the Token reference section below.`;
+
   return (
-    <DemoSection label={`${property} examples`} note={rows.length === previewRows.length ? "Each sample applies its real TeaCSS token to the preview box below it." : `Representative samples from ${rows.length} generated tokens. The complete token surface is in the Token reference section below.`}>
+    <DemoSection label={`${property} examples`} note={note}>
       <style>{exampleCss(owner, previewRows)}</style>
       <div style={exampleGrid}>
         {previewRows.map((row, index) => (
           <div key={row.class} style={exampleCard}>
             <code style={exampleLabel}>{row.class}</code>
             <div style={exampleFrame}>
-              <span className="vr-example-subject" data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
+              <span className="vr-example-subject" data-example-mode="emitted-css-proof" data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
                 Sample
               </span>
             </div>

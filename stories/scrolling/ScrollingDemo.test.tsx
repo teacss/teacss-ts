@@ -73,6 +73,8 @@ test("scroll-snap-type demo teaches snap axes and strictness values", () => {
   expectTokens(html, ["snap-type:none", "snap-type:x", "snap-type:y", "snap-type:both", "snap-type:block", "snap-type:inline", "snap-type:x-mandatory", "snap-type:y-mandatory", "snap-type:x-proximity", "snap-type:both-proximity"]);
   expect(html).toContain("axis");
   expect(html).toContain("strictness");
+  expect(html).toContain("max-width:360px");
+  expect(html).toContain("overflow-x:auto");
 });
 
 test("overscroll-behavior demo teaches shorthand values and x/y axis locks", () => {
@@ -96,6 +98,21 @@ test("scrollbar-width demo pairs every generated token with beginner description
   const missingTokens = generatedTokens("scrollbar-width").filter((token) => !html.includes(`data-token="${token}"`));
   expect(missingTokens).toEqual([]);
   expect(html).toContain(`aria-label="Description"`);
+});
+
+test("platform-dependent scrollbar geometry demos are labeled as computed references", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ScrollbarWidthDemo />
+      <ScrollbarGutterDemo />
+    </>,
+  );
+
+  expect(html).toContain('data-example-mode="platform-dependent"');
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("Platform-dependent reference");
+  expect(html).toContain("overlay-scrollbar platforms");
+  expect(html).toContain("matching box metrics");
 });
 
 test("scroll-padding and scroll-margin demos teach scale and direction variants", () => {
@@ -122,6 +139,8 @@ test("scroll start and initial target demos teach first layout target selection"
   expectTokens(html, ["scroll-start-target:none", "scroll-start-target:auto", "scroll-initial-target:none", "scroll-initial-target:nearest"]);
   expect(html).toContain("first layout");
   expect(html).toContain("nearest scroll container");
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
 });
 
 test("timeline-scope demo teaches scoped named timeline lookup", () => {

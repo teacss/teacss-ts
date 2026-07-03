@@ -312,25 +312,13 @@ function DescriptionGuidanceGroups({ groups, anchorPrefix, kind }: { groups: rea
   return <RuleGuidanceList rows={guidanceRowsForSpacingGroups(groups, kind)} guidanceHeader="Description" anchorPrefix={anchorPrefix} />;
 }
 
-function paddingScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
-  return { ...paddingScaleTarget, padding: `var(--spacing-${value})` };
-}
-
-function paddingInlineScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
-  return { ...paddingScaleTarget, paddingInline: `var(--spacing-${value})` };
-}
-
-function paddingBlockScaleTargetStyle(value: (typeof paddingScalePreviewValues)[number]): CSSProperties {
-  return { ...paddingScaleTarget, paddingBlock: `var(--spacing-${value})` };
-}
-
 function PaddingScalePreview() {
   return (
     <div style={previewRow}>
       {paddingScalePreviewValues.map((value) => {
         const className = `p:${value}`;
         return (
-          <div key={className} className={className} style={paddingScaleTargetStyle(value)}>
+          <div key={className} className={className} style={paddingScaleTarget}>
             <span style={paddingContent}>{className}</span>
           </div>
         );
@@ -342,9 +330,9 @@ function PaddingScalePreview() {
 function PaddingInlineScalePreview() {
   return (
     <div style={previewRow}>
-      {paddingInlineScalePreviewRows.map(({ className, value }) => {
+      {paddingInlineScalePreviewRows.map(({ className }) => {
         return (
-          <div key={className} className={className} style={paddingInlineScaleTargetStyle(value)}>
+          <div key={className} className={className} style={paddingScaleTarget}>
             <span style={paddingContent}>{className}</span>
           </div>
         );
@@ -356,9 +344,9 @@ function PaddingInlineScalePreview() {
 function PaddingBlockScalePreview() {
   return (
     <div style={previewRow}>
-      {paddingBlockScalePreviewRows.map(({ className, value }) => {
+      {paddingBlockScalePreviewRows.map(({ className }) => {
         return (
-          <div key={className} className={className} style={paddingBlockScaleTargetStyle(value)}>
+          <div key={className} className={className} style={paddingScaleTarget}>
             <span style={paddingContent}>{className}</span>
           </div>
         );
@@ -376,55 +364,51 @@ const paddingReferenceGroups: RuleReferenceGroup[] = [
   ...referenceGroupsForSpacingGroups(paddingClassGroups(logicalBlockPaddingGroups), "padding"),
 ];
 
-function marginScaleTargetStyle(value: string): CSSProperties {
-  return { ...marginScaleTarget, margin: `var(--spacing-${value})` };
-}
-
 function MarginScalePreview() {
   return (
     <div style={marginScalePreviewGrid}>
       <div style={marginScaleFrame}>
-        <div className="m:1x" style={marginScaleTargetStyle("1x")}>
+        <div className="m:1x" style={marginScaleTarget}>
           m:1x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:2x" style={marginScaleTargetStyle("2x")}>
+        <div className="m:2x" style={marginScaleTarget}>
           m:2x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:3x" style={marginScaleTargetStyle("3x")}>
+        <div className="m:3x" style={marginScaleTarget}>
           m:3x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:4x" style={marginScaleTargetStyle("4x")}>
+        <div className="m:4x" style={marginScaleTarget}>
           m:4x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:5x" style={marginScaleTargetStyle("5x")}>
+        <div className="m:5x" style={marginScaleTarget}>
           m:5x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:6x" style={marginScaleTargetStyle("6x")}>
+        <div className="m:6x" style={marginScaleTarget}>
           m:6x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:7x" style={marginScaleTargetStyle("7x")}>
+        <div className="m:7x" style={marginScaleTarget}>
           m:7x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:8x" style={marginScaleTargetStyle("8x")}>
+        <div className="m:8x" style={marginScaleTarget}>
           m:8x
         </div>
       </div>
       <div style={marginScaleFrame}>
-        <div className="m:9x" style={marginScaleTargetStyle("9x")}>
+        <div className="m:9x" style={marginScaleTarget}>
           m:9x
         </div>
       </div>

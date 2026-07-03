@@ -94,3 +94,34 @@ test("paged generated content demos explain named strings, PDF bookmarks, and fo
   expect(html).toContain("PDF bookmark");
   expect(html).toContain("Footnote policy is a keep rule");
 });
+
+test("browser-gated generated content demos identify formatter-only CSS", () => {
+  const html = [MarkerSideDemo, StringSetDemo, BookmarkLevelDemo, BookmarkLabelDemo, BookmarkStateDemo, RunningDemo, FootnoteDisplayDemo, FootnotePolicyDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
+
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("marker-side");
+  expect(html).toContain("string-set");
+  expect(html).toContain("bookmark-level");
+  expect(html).toContain("bookmark-label");
+  expect(html).toContain("bookmark-state");
+  expect(html).toContain("running(chapter)");
+  expect(html).toContain("footnote-display");
+  expect(html).toContain("footnote-policy");
+  expect(html).toContain('data-example-mode="paged-output-diagram"');
+});
+
+test("list-style-image URL token is marked as an asset placeholder instead of a live marker", () => {
+  const html = renderToStaticMarkup(<ListImageDemo />);
+
+  expect(html).toContain("list-style-image:[url(checkmark.png)]");
+  expect(html).toContain('data-example-mode="asset-placeholder"');
+  expect(html).toContain("Asset placeholder reference");
+});
+
+test("content:none direct sample is marked as a pseudo-element reference", () => {
+  const html = renderToStaticMarkup(<ContentDemo />);
+
+  expect(html).toContain('data-example-mode="pseudo-element-reference"');
+  expect(html).toContain("direct element computed values can fall back");
+});

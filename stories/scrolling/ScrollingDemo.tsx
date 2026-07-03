@@ -3,9 +3,10 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
-const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
+const scroller = { display: "flex", gap: 12, overflowX: "auto", padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", width: "100%", maxWidth: 360, minWidth: 0, boxSizing: "border-box" } as const;
 const card = { minWidth: 120, height: 80, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
 const box = { padding: 8, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)" } as const;
 const scrollingTable = { ...tables.scrolling, ...tables.scrollbars, ...tables.timelines } as GeneratedVocabTable;
@@ -133,6 +134,10 @@ function GuidedScrollingSection({ property, label, note, children }: { property:
   );
 }
 
+function PlatformScrollbarNote({ property }: { property: string }) {
+  return <BrowserGatedNote>Platform-dependent reference: {property} computes on the scroll containers, but overlay-scrollbar platforms can report matching box metrics and show little or no static geometry difference.</BrowserGatedNote>;
+}
+
 export function ScrollSnapTypeDemo() {
   return (
     <DemoCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis and strictness.">
@@ -247,17 +252,18 @@ export function ScrollbarWidthDemo() {
     <DemoCanvas title="scrollbar-width" intro="Selects a thin scrollbar, hides it, or keeps the default width.">
       <GuidedScrollingSection property="scrollbar-width" label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling.">
         <div style={rulePreviewRow}>
-          <div className="scrollbar-width:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div data-example-mode="platform-dependent" className="scrollbar-width:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>auto scrollbar</div>
           </div>
-          <div className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div data-example-mode="platform-dependent" className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>thin scrollbar</div>
           </div>
-          <div className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div data-example-mode="platform-dependent" className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>hidden scrollbar, still scrolls</div>
           </div>
         </div>
       </GuidedScrollingSection>
+      <PlatformScrollbarNote property="scrollbar-width" />
     </DemoCanvas>
   );
 }
@@ -308,17 +314,18 @@ export function ScrollbarGutterDemo() {
     <DemoCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears.">
       <GuidedScrollingSection property="scrollbar-gutter" label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges.">
         <div style={rulePreviewRow}>
-          <div className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div data-example-mode="platform-dependent" className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>auto gutter</div>
           </div>
-          <div className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div data-example-mode="platform-dependent" className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>stable gutter</div>
           </div>
-          <div className="scrollbar-gutter:both-edges" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div data-example-mode="platform-dependent" className="scrollbar-gutter:both-edges" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
             <div style={{ height: 200 }}>stable both-edges</div>
           </div>
         </div>
       </GuidedScrollingSection>
+      <PlatformScrollbarNote property="scrollbar-gutter" />
     </DemoCanvas>
   );
 }
@@ -347,6 +354,9 @@ export function ScrollStartTargetDemo() {
   return (
     <DemoCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout.">
       <GuidedScrollingSection property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
+        <p data-support="browser-gated" style={{ margin: 0, maxWidth: 620 }}>
+          Browser-gated FPWD reference: CSS.supports(&quot;scroll-start-target&quot;, &quot;auto&quot;) may be false, so this static row verifies emitted classes and fallback behavior instead of claiming a guaranteed first-layout scroll offset.
+        </p>
         <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
           {["intro", "setup", "start", "details"].map((item) => (
             <div key={item} className={item === "start" ? "snap-align:start scroll-start-target:auto" : "snap-align:start scroll-start-target:none"} style={card}>

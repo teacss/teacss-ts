@@ -96,6 +96,8 @@ test("SVG linecap and linejoin demos teach every standard endpoint and corner va
   expectTokens(html, ["stroke-linecap:butt", "stroke-linecap:round", "stroke-linecap:square", "stroke-linejoin:miter", "stroke-linejoin:round", "stroke-linejoin:bevel", "stroke-linejoin:arcs", "stroke-linejoin:miter-clip"]);
   expect(html).toContain("open stroke endpoints");
   expect(html).toContain("corner shape");
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
 });
 
 test("SVG fill-rule and clip-rule demos compare nonzero with evenodd", () => {

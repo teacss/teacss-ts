@@ -5,6 +5,7 @@ import { demoFrame, demoSampleGrid, LabeledSample } from "../_shared/DemoPrimiti
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 type SvgDemoRow = RuleGuidanceRow & {
@@ -74,10 +75,11 @@ function SvgSamples({ rows }: { rows: readonly SvgDemoRow[] }) {
   );
 }
 
-function SvgGuidedDemo({ title, intro, label, note, rows }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly SvgDemoRow[] }) {
+function SvgGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly SvgDemoRow[]; children?: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
       <RuleGuidanceSection label={label} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`svg-${title}`}>
+        {children}
         <SvgSamples rows={rows} />
       </RuleGuidanceSection>
     </DemoCanvas>
@@ -408,7 +410,11 @@ export function StrokeLinejoinDemo() {
     { className: "stroke-linejoin:miter-clip", css: "stroke-linejoin:miter-clip;", guidance: "Keeps a miter-like corner but clips overly long spikes.", sample: <CornerSample className="stroke-color:cyan-700 stroke-width:12 stroke-linejoin:miter-clip" /> },
     ...svgWideRows(strokeLinejoinWideClasses, "stroke-linejoin", (className) => <CornerSample className={`stroke-color:cyan-700 stroke-width:12 ${className}`} />),
   ];
-  return <SvgGuidedDemo title="stroke-linejoin" intro="Stroke linejoin shapes the corner where stroked SVG segments meet." label="stroke-linejoin:" note="Use this when icon corners need to feel sharp, rounded, or deliberately clipped." rows={rows} />;
+  return (
+    <SvgGuidedDemo title="stroke-linejoin" intro="Stroke linejoin shapes the corner where stroked SVG segments meet." label="stroke-linejoin:" note="Use this when icon corners need to feel sharp, rounded, or deliberately clipped." rows={rows}>
+      <BrowserGatedCssNote property="stroke-linejoin" value="arcs" effect="distinct arcs or miter-clip corner geometry in every browser" />
+    </SvgGuidedDemo>
+  );
 }
 
 export function StrokeMiterlimitDemo() {

@@ -99,7 +99,26 @@ test("box-shadow longhand demos distinguish CSS longhands from TeaCSS shadow-col
   expect(longhandHtml).toContain("negative blur radii invalid");
   expect(longhandHtml).toContain("Positive values expand the shadow");
   expect(longhandHtml).toContain("outset and inset");
+  expect(longhandHtml.split('data-support="browser-gated"').length - 1).toBe(5);
+  expect(longhandHtml).toContain("CSS.supports");
   expect(themeColorHtml).toContain("recolors the themed box-shadow layer");
+  expect(themeColorHtml).toContain("Computed-style reference");
+  expect(themeColorHtml).toContain('data-support="browser-gated"');
+});
+
+test("shadow color variable demos explain emitted CSS proof for composed shadow colors", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <ShadowColorDemo />
+      <InsetShadowColorDemo />
+      <TextShadowColorDemo />
+    </>,
+  );
+
+  expect(html.split("Computed-style reference").length - 1).toBe(3);
+  expect(html).toContain("shadow-color:*");
+  expect(html).toContain("inset-shadow-color:*");
+  expect(html).toContain("text-shadow-color:*");
 });
 
 test("shadow guidance explains reset, elevation, ring, and offset values in beginner terms", () => {

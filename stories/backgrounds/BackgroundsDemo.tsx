@@ -20,7 +20,7 @@ const dot = {
 } as const;
 // A single decorative tile (no repeat), used for position / size demos.
 const photo = { backgroundImage: "linear-gradient(135deg,#0f766e,#22d3ee,#facc15)" } as const;
-const dark = { background: "#1e1b4b" } as const;
+const dark = { backgroundColor: "#1e1b4b" } as const;
 
 type BackgroundSample = {
   className: string;

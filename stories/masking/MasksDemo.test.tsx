@@ -38,3 +38,19 @@ test.each(maskingDemos)("%s demo teaches every generated masking token", (proper
 
   expect(missingTokens).toEqual([]);
 });
+
+test("mask-composite demo uses one emitted two-layer mask-image token", () => {
+  const html = renderToStaticMarkup(<MaskCompositeDemo />);
+
+  expect(html).toContain("mask-composite:exclude");
+  expect(html).toContain("mask-image:[radial-gradient(circle,black_50%,transparent_55%),linear-gradient(black,black)]");
+  expect(html).toContain("two comma-separated layers");
+});
+
+test("mask-border-mode demo is marked as browser-gated", () => {
+  const html = renderToStaticMarkup(<MaskBorderModeDemo />);
+
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("mask-border-mode");
+});

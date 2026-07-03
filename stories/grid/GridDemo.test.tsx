@@ -104,6 +104,20 @@ test("grid-auto-flow teaches direction and dense packing values", () => {
   expect(html).toContain("row dense");
   expect(html).toContain("column dense");
   expect(html).toContain("backfills earlier gaps");
+  expect(html).toContain('data-dense-fixture="dense"');
+  expect(html).toContain('data-dense-fixture="row-dense"');
+  expect(html).toContain("fills first-row hole");
+});
+
+test("dense grid-auto-flow fixtures include a later single-cell item after the spanning item that creates a hole", () => {
+  const html = renderToStaticMarkup(<GridAutoFlowDemo />);
+  const denseStart = html.indexOf('data-dense-fixture="dense"');
+  const rowDenseStart = html.indexOf('data-dense-fixture="row-dense"');
+
+  expect(denseStart).toBeGreaterThanOrEqual(0);
+  expect(html.indexOf('data-grid-item="wide-b"', denseStart)).toBeLessThan(html.indexOf('data-grid-item="later-single"', denseStart));
+  expect(rowDenseStart).toBeGreaterThanOrEqual(0);
+  expect(html.indexOf('data-grid-item="row-wide-b"', rowDenseStart)).toBeLessThan(html.indexOf('data-grid-item="row-later-single"', rowDenseStart));
 });
 
 test("grid-auto-columns explains each implicit column track size value", () => {
@@ -174,4 +188,17 @@ test("CSS Grid 3 item flow demos teach draft paired names and packing controls",
   expect(packHtml).toContain("dense balance");
   expect(toleranceHtml).toContain("flow-tolerance:[12%]");
   expect(toleranceHtml).toContain("placement slack");
+});
+
+test("CSS Grid 3 item flow demos are marked as browser-gated references", () => {
+  const html = [ItemDirectionDemo, ItemTrackDemo, ItemWrapDemo, ItemCrossDemo, ItemPackDemo, FlowToleranceDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
+
+  expect(html).toContain('data-support="browser-gated"');
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("item-direction");
+  expect(html).toContain("item-track");
+  expect(html).toContain("item-wrap");
+  expect(html).toContain("item-cross");
+  expect(html).toContain("item-pack");
+  expect(html).toContain("flow-tolerance");
 });

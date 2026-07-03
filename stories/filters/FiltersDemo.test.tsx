@@ -102,3 +102,34 @@ test("filter demos explain foreground composition and backdrop composition", () 
   expect(html).toContain("Filters compose");
   expect(html).toContain("backdrop-filter composes");
 });
+
+test("filter samples apply TeaCSS classes instead of inline filter properties", () => {
+  const foregroundHtml = renderToStaticMarkup(
+    <>
+      <BlurDemo />
+      <FilterDemo />
+    </>,
+  );
+  const foregroundSamples = Array.from(foregroundHtml.matchAll(/class="[^"]*(?:blur:|filter|brightness:150)[^"]*" style="([^"]*)"/g));
+
+  expect(foregroundSamples.length > 0).toEqual(true);
+  for (const sample of foregroundSamples) expect(sample[1]?.includes("filter:")).toEqual(false);
+  expect(foregroundHtml).toContain('class="filter blur:3x brightness:150 saturate:150"');
+
+  const backdropHtml = renderToStaticMarkup(
+    <>
+      <BackdropBlurDemo />
+      <BackdropOpacityDemo />
+      <BackdropFilterDemo />
+    </>,
+  );
+  const backdropSamples = Array.from(backdropHtml.matchAll(/class="[^"]*backdrop-[^"]*" style="([^"]*)"/g));
+
+  expect(backdropSamples.length > 0).toEqual(true);
+  for (const sample of backdropSamples) {
+    expect(sample[1]?.includes("backdrop-filter")).toEqual(false);
+    expect(sample[1]?.includes("-webkit-backdrop-filter")).toEqual(false);
+  }
+  expect(backdropHtml).toContain('class="backdrop-filter backdrop-blur:4x backdrop-saturate:150"');
+  expect(backdropHtml).toContain('class="backdrop-blur:4x backdrop-opacity:50"');
+});

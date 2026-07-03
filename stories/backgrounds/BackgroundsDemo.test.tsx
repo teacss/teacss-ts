@@ -40,6 +40,18 @@ test("background repeat explains tiling values in beginner terms", () => {
   expect(html).toContain("Disables image tiling");
 });
 
+test("background-size samples do not inline a background shorthand that resets size", () => {
+  const html = renderToStaticMarkup(<BackgroundSizeDemo />);
+  const samples = Array.from(html.matchAll(/class="bg-size:[^"]*" style="([^"]*)"/g));
+
+  expect(samples.length).toEqual(4);
+  for (const sample of samples) {
+    expect(sample[1]?.includes("background:")).toEqual(false);
+    expect(sample[1]?.includes("background-size")).toEqual(false);
+    expect(sample[1]?.includes("background-color:#1e1b4b")).toEqual(true);
+  }
+});
+
 test("background color uses a title, examples, and collapsed token reference structure", () => {
   const html = renderToStaticMarkup(<BackgroundColorDemo />);
 

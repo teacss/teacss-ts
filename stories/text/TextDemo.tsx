@@ -6,6 +6,7 @@ import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedG
 import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, margin: 0 } as const;
+const supportNote = { margin: "8px 0 0", maxWidth: 640, fontSize: 13, lineHeight: 1.5, color: "color-mix(in oklab, currentColor 72%, transparent)" } as const;
 const textTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.overflows, ...tables.decorations, ...tables.writing } as GeneratedVocabTable;
 
 type TextSample = {
@@ -124,6 +125,16 @@ function TextGuidance({ property, label, note }: { property: string; label: stri
   return <GeneratedRuleGuidanceSection table={textTable} property={property} label={label} note={note} guidance={(value, className) => textGuidance(property, value, className)} anchorPrefix={`text-${property}`} />;
 }
 
+function BrowserGatedNote({ children }: { children: ReactNode }) {
+  return (
+    <p data-support="browser-gated" style={supportNote}>
+      {children}
+    </p>
+  );
+}
+
+const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
+
 const textAlignSamples = [
   { className: "text-align:left", children: "Left edge alignment" },
   { className: "text-align:center", children: "Centered inline text" },
@@ -146,11 +157,11 @@ const textTransformSamples = [
 ] as const;
 
 const textWrapSamples = [
-  { className: "text-wrap:wrap", children: "Wrap allows this sentence to break across multiple lines in a narrow box." },
-  { className: "text-wrap:nowrap", sampleClassName: "text-wrap:nowrap overflow:hidden", children: "Nowrap keeps this sentence on one single line.", style: { textOverflow: "clip" } },
-  { className: "text-wrap:balance", children: "Balanced wrapping keeps heading lines a similar length." },
-  { className: "text-wrap:pretty", children: "Pretty wrapping avoids leaving one lonely word on the final line." },
-  { className: "text-wrap:stable", children: "Stable wrapping favors less surprising line changes while editing." },
+  { className: "text-wrap:wrap", children: wrapComparisonText },
+  { className: "text-wrap:nowrap", sampleClassName: "text-wrap:nowrap overflow:hidden", children: wrapComparisonText, style: { textOverflow: "clip" } },
+  { className: "text-wrap:balance", children: wrapComparisonText },
+  { className: "text-wrap:pretty", children: wrapComparisonText },
+  { className: "text-wrap:stable", children: wrapComparisonText },
 ] as const;
 
 // Per-property demos: each renders above its property's reference list,
@@ -162,6 +173,7 @@ export function TextAlignDemo() {
       <TextGuidance property="text-align" label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads full lines." />
       <DemoSection label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads words so full lines touch both sides.">
         <TextSamples samples={textAlignSamples} />
+        <BrowserGatedNote>Browser-gated reference: CSS.supports("text-align", "justify-all") may be false, so unsupported browsers compute a fallback instead of proving every-line justification visually.</BrowserGatedNote>
       </DemoSection>
     </DemoCanvas>
   );
@@ -173,6 +185,7 @@ export function TextTransformDemo() {
       <TextGuidance property="text-transform" label="text-transform:" note="Use these values for visual casing only; the DOM text stays exactly as authored." />
       <DemoSection label="text-transform:" note="Use this for visual casing only: the DOM text stays the same, while the browser changes how it is painted.">
         <TextSamples samples={textTransformSamples} />
+        <BrowserGatedNote>Browser-gated reference: CSS.supports("text-transform", "full-width") and CSS.supports("text-transform", "full-size-kana") may be false, so those rows keep the real classes visible while documenting fallback behavior.</BrowserGatedNote>
       </DemoSection>
     </DemoCanvas>
   );
@@ -615,12 +628,12 @@ export function TextWrapStyleDemo() {
       <TextGuidance property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed." />
       <DemoSection label="text-wrap-style:balance" note="Evens out the length of each wrapped line (best for short headings).">
         <p className="text-wrap-style:balance" style={{ ...frame, maxWidth: 260 }}>
-          A balanced heading that avoids a lonely last word
+          {wrapComparisonText}
         </p>
       </DemoSection>
       <DemoSection label="text-wrap-style:pretty" note="Tunes the last lines to avoid orphans in longer copy.">
         <p className="text-wrap-style:pretty" style={{ ...frame, maxWidth: 260 }}>
-          A pretty-wrapped paragraph keeps its final lines from leaving a single orphan word behind.
+          {wrapComparisonText}
         </p>
       </DemoSection>
     </DemoCanvas>

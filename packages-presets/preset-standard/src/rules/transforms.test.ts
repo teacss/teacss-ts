@@ -99,6 +99,11 @@ describe("translate", () => {
   assertRule("translate-x:[10px]", `.translate-x\\:\\[10px\\]{--T-translate-x:10px;translate:${TR};}`);
   assertRule("translate-x:$x", `.translate-x\\:\\$x{--T-translate-x:var(--x);translate:${TR};}`);
   assertRule("translate:[10px]", `.translate\\:\\[10px\\]{--T-translate-x:10px;--T-translate-y:10px;translate:${TR};}`);
+  assertRule("translate:[8px_4px]", `.translate\\:\\[8px_4px\\]{--T-translate-x:8px;--T-translate-y:4px;translate:${TR};}`);
+  assertRule("translate:[8px_4px_2px]", `.translate\\:\\[8px_4px_2px\\]{--T-translate-x:8px;--T-translate-y:4px;--T-translate-z:2px;translate:${TR};}`);
+  assertRule("translate:[calc(100%_-_1rem)_4px]", `.translate\\:\\[calc\\(100\\%_-_1rem\\)_4px\\]{--T-translate-x:calc(100% - 1rem);--T-translate-y:4px;translate:${TR};}`);
+  assertRule("translate:[8px,4px]", "");
+  assertRule("translate-x:[8px_4px]", "");
   assertRule(["translate-x:4", "translate-y:8"], `.translate-x\\:4{--T-translate-x:calc(var(--spacing) * 4);translate:${TR};}.translate-y\\:8{--T-translate-y:calc(var(--spacing) * 8);translate:${TR};}`);
   assertRule("translate:none", ".translate\\:none{translate:none;}");
   assertRule("translate:foo", "");

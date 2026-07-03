@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
+import { BrowserGatedNote } from "../_shared/SupportNotes";
 
 const cellStyle: CSSProperties = {
   display: "grid",
@@ -80,7 +81,7 @@ export function GapsSourceScanAnchors() {
   );
 }
 
-function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", children }: { token: string; columnColor?: string; rowColor?: string; children?: ReactNode }) {
+function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mode, children }: { token: string; columnColor?: string; rowColor?: string; mode?: string; children?: ReactNode }) {
   const style = {
     ...boardStyle,
     "--preview-column-rule": columnColor,
@@ -93,7 +94,7 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", ch
   const classes = ["display:grid", "gap:3x", token].join(" ");
 
   return (
-    <div className={classes} style={style} role="img" aria-label={token}>
+    <div data-example-mode={mode} className={classes} style={style} role="img" aria-label={token}>
       {Array.from({ length: 9 }, (_, index) => (
         <span key={index} style={cellStyle}>
           {children ?? index + 1}
@@ -103,16 +104,20 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", ch
   );
 }
 
-function Examples({ tokens, notes, columnColor, rowColor }: { tokens: readonly string[]; notes: readonly string[]; columnColor?: string; rowColor?: string }) {
+function Examples({ tokens, notes, columnColor, rowColor, mode }: { tokens: readonly string[]; notes: readonly string[]; columnColor?: string; rowColor?: string; mode?: string }) {
   return (
     <div style={toneStyle}>
       {tokens.map((token, index) => (
         <DemoSection key={token} label={token} note={notes[index] ?? "Applies this longhand directly to the grid, flex, or multicol container."}>
-          <GapBoard token={token} columnColor={columnColor} rowColor={rowColor} />
+          <GapBoard token={token} columnColor={columnColor} rowColor={rowColor} mode={mode} />
         </DemoSection>
       ))}
     </div>
   );
+}
+
+function GapDecorationComputedNote() {
+  return <BrowserGatedNote>Computed-reference preview: the board uses static background guide lines while the real TeaCSS class remains inspectable, so treat this as emitted CSS and computed-value proof rather than browser-painted gap-decoration geometry.</BrowserGatedNote>;
 }
 
 function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
@@ -127,7 +132,8 @@ function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly st
 function InsetDemo({ title, tokens }: { title: keyof typeof insetTokens; tokens: readonly string[] }) {
   return (
     <DemoCanvas title={title} intro="Adjusts one endpoint family for gap decoration segments, so caps and junctions can be shortened, extended, or joined.">
-      <Examples tokens={tokens} notes={["Length values move that endpoint inward or outward.", "Use overlap-join, variables, or arbitrary lengths when the endpoint needs exact draft CSS grammar."]} />
+      <Examples tokens={tokens} notes={["Length values move that endpoint inward or outward.", "Use overlap-join, variables, or arbitrary lengths when the endpoint needs exact draft CSS grammar."]} mode="computed-reference" />
+      <GapDecorationComputedNote />
     </DemoCanvas>
   );
 }
@@ -136,7 +142,8 @@ function VisibilityDemo({ title, tokens, axis }: { title: string; tokens: readon
   const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   return (
     <DemoCanvas title={title} intro="Chooses which gap decoration segments are drawn around items versus only between neighboring items.">
-      <Examples tokens={tokens} notes={["Draw every item-related segment.", "Focus decoration around item edges.", "Keep only decoration between neighboring items."]} {...color} />
+      <Examples tokens={tokens} notes={["Draw every item-related segment.", "Focus decoration around item edges.", "Keep only decoration between neighboring items."]} mode="computed-reference" {...color} />
+      <GapDecorationComputedNote />
     </DemoCanvas>
   );
 }

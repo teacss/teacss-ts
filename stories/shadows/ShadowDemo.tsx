@@ -3,6 +3,7 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { width: 140, height: 56, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
@@ -133,6 +134,10 @@ function GuidedShadowSection({ property, label, note, children }: { property: st
   );
 }
 
+function ShadowColorProofNote({ token }: { token: string }) {
+  return <BrowserGatedNote>Computed-style reference: {token} writes a TeaCSS custom property consumed by a generated shadow token; inspect the emitted CSS variables if the browser serializes the composed shadow with fallback colors.</BrowserGatedNote>;
+}
+
 const boxShadowSamples = [{ className: "box-shadow:none" }, { className: "box-shadow:1x" }, { className: "box-shadow:2x" }, { className: "box-shadow:3x" }, { className: "box-shadow:4x" }, { className: "box-shadow:5x" }, { className: "box-shadow:6x" }] as const;
 
 const boxShadowColorSamples = [
@@ -251,6 +256,7 @@ export function BoxShadowColorDemo() {
   return (
     <DemoCanvas title="box-shadow-color" intro="box-shadow-color is the real CSS longhand for the color list inside box-shadow. It is separate from TeaCSS shadow-color, which only tints the generated theme shadow layer.">
       <GuidedShadowSection property="box-shadow-color" label="box-shadow-color:" note="Use this longhand when you are teaching or composing CSS Borders 4 shadow parts directly. Comma lists line up with the other box-shadow longhands.">
+        <BrowserGatedCssNote property="box-shadow-color" value="red" effect="a guaranteed live CSS box-shadow longhand rendering" />
         <ShadowSamples samples={boxShadowColorSamples} />
       </GuidedShadowSection>
     </DemoCanvas>
@@ -261,6 +267,7 @@ export function BoxShadowOffsetDemo() {
   return (
     <DemoCanvas title="box-shadow-offset" intro="box-shadow-offset sets the horizontal and vertical distance for each CSS box-shadow layer. A single length applies to both axes; bracket values can express separate axes or comma-separated layers.">
       <GuidedShadowSection property="box-shadow-offset" label="box-shadow-offset:" note="The offset longhand accepts none, one length, two lengths, or a comma-separated list of those layer entries.">
+        <BrowserGatedCssNote property="box-shadow-offset" value="8px 8px" effect="a guaranteed live CSS box-shadow longhand rendering" />
         <ShadowSamples samples={boxShadowOffsetSamples} />
       </GuidedShadowSection>
     </DemoCanvas>
@@ -271,6 +278,7 @@ export function BoxShadowBlurDemo() {
   return (
     <DemoCanvas title="box-shadow-blur" intro="box-shadow-blur sets the blur radius for each CSS box-shadow layer. Zero stays sharp, and larger non-negative values soften the edge.">
       <GuidedShadowSection property="box-shadow-blur" label="box-shadow-blur:" note="Bare numbers become px. Negative bare values are rejected because CSS Borders 4 marks negative blur radii invalid.">
+        <BrowserGatedCssNote property="box-shadow-blur" value="12px" effect="a guaranteed live CSS box-shadow longhand rendering" />
         <ShadowSamples samples={boxShadowBlurSamples} />
       </GuidedShadowSection>
     </DemoCanvas>
@@ -281,6 +289,7 @@ export function BoxShadowSpreadDemo() {
   return (
     <DemoCanvas title="box-shadow-spread" intro="box-shadow-spread grows or shrinks the shadow shape before blur is applied. Positive values expand the shadow; negative values contract it.">
       <GuidedShadowSection property="box-shadow-spread" label="box-shadow-spread:" note="Spread can be negative, and comma-list arbitrary values let layered shadows use different spread distances.">
+        <BrowserGatedCssNote property="box-shadow-spread" value="2px" effect="a guaranteed live CSS box-shadow longhand rendering" />
         <ShadowSamples samples={boxShadowSpreadSamples} />
       </GuidedShadowSection>
     </DemoCanvas>
@@ -291,6 +300,7 @@ export function BoxShadowPositionDemo() {
   return (
     <DemoCanvas title="box-shadow-position" intro="box-shadow-position chooses whether each CSS box-shadow layer is outside the box or inset inside it. The W3C keywords are outset and inset.">
       <GuidedShadowSection property="box-shadow-position" label="box-shadow-position:" note="Use comma lists when one shadow stack mixes outer and inner layers.">
+        <BrowserGatedCssNote property="box-shadow-position" value="inset" effect="a guaranteed live CSS box-shadow longhand rendering" />
         <ShadowSamples samples={boxShadowPositionSamples} sampleStyle={wellBox} />
       </GuidedShadowSection>
     </DemoCanvas>
@@ -368,6 +378,7 @@ export function ShadowColorDemo() {
   return (
     <DemoCanvas title="shadow-color" intro="shadow-color recolors the themed box-shadow layer.">
       <GuidedShadowSection property="shadow-color" label="shadow-color:" note="Use shadow-color with a box-shadow scale token; the color changes the shadow layer, not the box fill.">
+        <ShadowColorProofNote token="shadow-color:*" />
         <ShadowSamples
           samples={[
             { className: "shadow-color:teal-700", sampleClassName: "box-shadow:4x shadow-color:teal-700", children: "teal" },
@@ -383,6 +394,7 @@ export function InsetShadowColorDemo() {
   return (
     <DemoCanvas title="inset-shadow-color" intro="inset-shadow-color recolors the inward-cast inset shadow layer.">
       <GuidedShadowSection property="inset-shadow-color" label="inset-shadow-color:" note="Use inset-shadow-color with an inset-shadow scale token; the color is cast inward from the edge.">
+        <ShadowColorProofNote token="inset-shadow-color:*" />
         <ShadowSamples
           samples={[
             { className: "inset-shadow-color:teal-500", sampleClassName: "inset-shadow:3x inset-shadow-color:teal-500", children: "teal" },
@@ -399,6 +411,7 @@ export function TextShadowColorDemo() {
   return (
     <DemoCanvas title="text-shadow-color" intro="text-shadow-color recolors the text-shadow layer on glyphs.">
       <GuidedShadowSection property="text-shadow-color" label="text-shadow-color:" note="Use text-shadow-color with a text-shadow scale token; the color follows the glyph shadow, not the text fill.">
+        <ShadowColorProofNote token="text-shadow-color:*" />
         <ShadowSamples
           samples={[
             { className: "text-shadow-color:pink-500", sampleClassName: "text-shadow:4x text-shadow-color:pink-500", children: "pink" },

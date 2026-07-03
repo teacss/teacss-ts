@@ -6,6 +6,7 @@ import { type RuleGuidanceRow, RuleGuidanceSection } from "../_shared/RuleTokenG
 import tables from "../_vocab/tables.generated.json";
 
 type AnimationDemoRow = RuleGuidanceRow & {
+  preview?: boolean;
   sampleClassName?: string;
   sampleLabel?: ReactNode;
   sampleStyle?: CSSProperties;
@@ -76,8 +77,9 @@ function animationRows(property: string, rows: readonly AuthoredAnimationRow[]):
     const authored = authoredRows.get(row.className);
     return {
       ...row,
+      preview: Boolean(authored),
       guidance: authored?.guidance ?? row.guidance,
-      sampleClassName: authored ? authored.sampleClassName : "",
+      sampleClassName: authored?.sampleClassName,
       sampleLabel: authored?.sampleLabel,
       sampleStyle: authored?.sampleStyle,
     };
@@ -85,9 +87,10 @@ function animationRows(property: string, rows: readonly AuthoredAnimationRow[]):
 }
 
 function AnimationSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
+  const previewRows = rows.filter((row) => row.preview);
   return (
     <div style={demoSampleGrid}>
-      {rows.map((row) => (
+      {previewRows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
           <div style={{ ...stage, ...row.sampleStyle }}>
             <div className={row.sampleClassName ?? row.className} style={box}>
@@ -101,9 +104,10 @@ function AnimationSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
 }
 
 function ScrollDrivenSamples({ rows }: { rows: readonly AnimationDemoRow[] }) {
+  const previewRows = rows.filter((row) => row.preview);
   return (
     <div style={demoSampleGrid}>
-      {rows.map((row) => (
+      {previewRows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
           <div style={scrollStage}>
             <div className={row.sampleClassName ?? row.className} style={scrollRail}>

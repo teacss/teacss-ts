@@ -8,7 +8,6 @@ import tables from "../_vocab/tables.generated.json";
 const transitionTable = tables.transitions as GeneratedVocabTable;
 
 const box: CSSProperties = {
-  display: "inline-block",
   minWidth: 128,
   padding: "10px 14px",
   borderRadius: 6,
@@ -152,25 +151,25 @@ export function TransitionTimingFunctionDemo() {
       guidance={transitionTimingGuidance}
     >
       <div style={demoRow}>
-        <div className="transition transition-duration:700 transition-timing:linear translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:linear translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           linear
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           ease
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease-in translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease-in translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           ease-in
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease-out translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease-out translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           ease-out
         </div>
-        <div className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:ease-in-out translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           ease-in-out
         </div>
-        <div className="transition transition-duration:700 transition-timing:step-start translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:step-start translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           step-start
         </div>
-        <div className="transition transition-duration:700 transition-timing:step-end translate:[18px,0]@hover text-color:white bg-color:teal-700" style={box}>
+        <div className="transition transition-duration:700 transition-timing:step-end translate:[18px_0]@hover text-color:white bg-color:teal-700" style={box}>
           step-end
         </div>
       </div>

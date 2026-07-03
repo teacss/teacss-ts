@@ -14,12 +14,18 @@ const opacityValues = ["0", "5", "10", "20", "25", "30", "40", "50", "60", "70",
 const blendModes = ["normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light", "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity", "plus-darker", "plus-lighter"] as const;
 const backgroundBlendModes = blendModes.filter((mode) => mode !== "plus-darker" && mode !== "plus-lighter");
 type BlendMode = (typeof blendModes)[number];
+const compositingSourceHint = [
+  "opacity:0 opacity:5 opacity:10 opacity:20 opacity:25 opacity:30 opacity:40 opacity:50 opacity:60 opacity:70 opacity:75 opacity:80 opacity:90 opacity:95 opacity:100",
+  "mix-blend-mode:normal mix-blend-mode:multiply mix-blend-mode:screen mix-blend-mode:overlay mix-blend-mode:darken mix-blend-mode:lighten mix-blend-mode:color-dodge mix-blend-mode:color-burn mix-blend-mode:hard-light mix-blend-mode:soft-light mix-blend-mode:difference mix-blend-mode:exclusion mix-blend-mode:hue mix-blend-mode:saturation mix-blend-mode:color mix-blend-mode:luminosity mix-blend-mode:plus-darker mix-blend-mode:plus-lighter",
+  "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity",
+].join(" ");
 
 function CompositingGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; rows: readonly CompositingRow[]; children: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
       <RuleGuidanceSection label={label} note={note} rows={rows} anchorPrefix={`compositing-${title}`} guidanceHeader="Description">
         <div style={sampleGrid}>{children}</div>
+        <span hidden data-source={compositingSourceHint} />
       </RuleGuidanceSection>
     </DemoCanvas>
   );
@@ -59,7 +65,9 @@ function blendGuidance(mode: BlendMode, target: "element" | "background") {
 function OpacitySample({ value }: { value: (typeof opacityValues)[number] }) {
   return (
     <LabeledSample label={`opacity:${value}`}>
-      <div style={{ ...box, opacity: Number(value) / 100 }}>{value}%</div>
+      <div data-compositing-subject={`opacity:${value}`} className={`opacity:${value}`} style={box}>
+        {value}%
+      </div>
     </LabeledSample>
   );
 }
@@ -69,7 +77,9 @@ function MixBlendSample({ mode }: { mode: BlendMode }) {
     <LabeledSample label={`mix-blend-mode:${mode}`}>
       <div style={{ position: "relative", width: 148, height: 80, background: "linear-gradient(135deg, #fde68a, #38bdf8)" }}>
         <div style={{ ...box, position: "absolute", left: 0, top: 0, background: "#ec4899" }} />
-        <div style={{ ...box, position: "absolute", left: 30, top: 18, background: "#22d3ee", mixBlendMode: mode } as CSSProperties}>{mode}</div>
+        <div data-compositing-subject={`mix-blend-mode:${mode}`} className={`mix-blend-mode:${mode}`} style={{ ...box, position: "absolute", left: 30, top: 18, background: "#22d3ee" }}>
+          {mode}
+        </div>
       </div>
     </LabeledSample>
   );
@@ -78,7 +88,9 @@ function MixBlendSample({ mode }: { mode: BlendMode }) {
 function BackgroundBlendSample({ mode }: { mode: Exclude<BlendMode, "plus-darker" | "plus-lighter"> }) {
   return (
     <LabeledSample label={`bg-blend-mode:${mode}`}>
-      <div style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)", backgroundBlendMode: mode } as CSSProperties}>{mode}</div>
+      <div data-compositing-subject={`bg-blend-mode:${mode}`} className={`bg-blend-mode:${mode}`} style={{ ...swatch, backgroundColor: "#3b82f6", backgroundImage: "linear-gradient(135deg,#ec4899,#facc15)" }}>
+        {mode}
+      </div>
     </LabeledSample>
   );
 }
@@ -113,12 +125,12 @@ export function IsolationDemo() {
   ];
   return (
     <CompositingGuidedDemo title="isolation" intro="Isolation controls whether an element creates a new stacking context for compositing." label="isolation:" note="It has no standalone visual effect; it matters when descendants blend, overlap, or stack." rows={rows}>
-      <div className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative", isolation: "auto" }}>
+      <div data-compositing-subject="isolation:auto" className="isolation:auto relative" style={{ ...frame, height: 48, position: "relative" }}>
         <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
           auto
         </span>
       </div>
-      <div className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative", isolation: "isolate" }}>
+      <div data-compositing-subject="isolation:isolate" className="isolation:isolate relative" style={{ ...frame, height: 48, position: "relative" }}>
         <span className="absolute top:2x left:2x" style={{ ...chip, position: "absolute", top: 8, left: 8 }}>
           isolated
         </span>

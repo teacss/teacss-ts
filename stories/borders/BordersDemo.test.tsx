@@ -104,6 +104,19 @@ test("corner demos distinguish radius, shape, shorthand, and border path", () =>
   expect(cornerShapeHtml).toContain("corner-top-left-shape:superellipse(2)");
   expect(cornerHtml).toContain("corner:* combines the radius value and the corner-shape value");
   expect(cornerHtml).toContain("corner-top:[10px_26px_scoop_notch]");
+  expect(cornerHtml).toContain('data-support="browser-gated"');
   expect(borderShapeHtml).toContain("border-radius and corner-shape are ignored");
   expect(borderShapeHtml).toContain("border-shape:[circle(50%)_padding-box,_inset(10%)_content-box]");
+  expect(borderShapeHtml).toContain('data-support="browser-gated"');
+  expect(borderShapeHtml).toContain("CSS.supports");
+});
+
+test("divide width and color demos include a visible divider style", () => {
+  const widthHtml = renderToStaticMarkup(<DivideWidthDemo />);
+  const colorHtml = renderToStaticMarkup(<DivideColorDemo />);
+
+  expect(widthHtml).toContain("divide-y-width:2 divide-style:solid divide-color:teal-500");
+  expect(widthHtml).toContain("divide-x-width:2 divide-style:solid divide-color:teal-500 flex");
+  expect(colorHtml).toContain("divide-color:teal-500 divide-style:solid divide-y-width:2");
+  expect(colorHtml).toContain("divide-color:pink-500 divide-style:solid divide-y-width:2");
 });

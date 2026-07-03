@@ -19,6 +19,9 @@ const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
 };
 
+const escapeRegExp = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const compositingSubjectTags = (html: string) => [...html.matchAll(/<[^>]+data-compositing-subject="([^"]+)"[^>]*>/g)].map((match) => ({ token: match[1] ?? "", tag: match[0] }));
+
 const opacityTokens = ["opacity:0", "opacity:5", "opacity:10", "opacity:20", "opacity:25", "opacity:30", "opacity:40", "opacity:50", "opacity:60", "opacity:70", "opacity:75", "opacity:80", "opacity:90", "opacity:95", "opacity:100"] as const;
 const mixBlendTokens = [
   "mix-blend-mode:normal",
@@ -78,4 +81,21 @@ test("isolation demo teaches normal, isolated, and cascade reset values", () => 
 
   expectTokens(html, ["isolation:auto", "isolation:isolate", "isolation:inherit", "isolation:initial", "isolation:revert", "isolation:revert-layer", "isolation:unset"]);
   expect(html).toContain("stacking context");
+});
+
+const liveCompositingSamples: [string, ComponentType, string][] = [
+  ["opacity", OpacityDemo, "opacity"],
+  ["mix-blend-mode", MixBlendModeDemo, "mix-blend-mode"],
+  ["background-blend-mode", BackgroundBlendModeDemo, "background-blend-mode"],
+  ["isolation", IsolationDemo, "isolation"],
+];
+
+test.each(liveCompositingSamples)("%s live samples use the target class without inline target CSS", (_, Demo, targetProperty) => {
+  const subjects = compositingSubjectTags(renderToStaticMarkup(<Demo />));
+
+  expect(subjects.length).toBeGreaterThan(0);
+  for (const { token, tag } of subjects) {
+    expect(tag).toMatch(new RegExp(`\\bclass="[^"]*${escapeRegExp(token)}(?:\\s|")`));
+    expect(tag.match(/\sstyle="([^"]*)"/)?.[1] ?? "").not.toContain(`${targetProperty}:`);
+  }
 });

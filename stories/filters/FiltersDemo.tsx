@@ -49,16 +49,8 @@ const backdropPanel: CSSProperties = {
   fontWeight: 600,
   textAlign: "center",
 };
-
-const blurPx: Record<string, number> = { none: 0, "1x": 1, "2x": 2, "3x": 4, "4x": 8, "5x": 12, "6x": 16 };
-const shadowStops: Record<string, string> = {
-  none: "none",
-  "1x": "drop-shadow(0 2px 2px rgb(0 0 0 / 0.22))",
-  "2x": "drop-shadow(0 4px 4px rgb(0 0 0 / 0.25))",
-  "3x": "drop-shadow(0 7px 8px rgb(0 0 0 / 0.3))",
-  "4x": "drop-shadow(0 10px 12px rgb(0 0 0 / 0.34))",
-  "5x": "drop-shadow(0 14px 18px rgb(0 0 0 / 0.38))",
-};
+const filterSourceHint =
+  "blur:none blur:1x blur:2x blur:3x blur:4x blur:5x blur:6x brightness:0 brightness:5 brightness:10 brightness:20 brightness:25 brightness:30 brightness:40 brightness:50 brightness:60 brightness:70 brightness:75 brightness:80 brightness:90 brightness:95 brightness:100 contrast:0 contrast:5 contrast:10 contrast:20 contrast:25 contrast:30 contrast:40 contrast:50 contrast:60 contrast:70 contrast:75 contrast:80 contrast:90 contrast:95 contrast:100 drop-shadow:none drop-shadow:1x drop-shadow:2x drop-shadow:3x drop-shadow:4x drop-shadow:5x grayscale:0 grayscale:5 grayscale:10 grayscale:20 grayscale:25 grayscale:30 grayscale:40 grayscale:50 grayscale:60 grayscale:70 grayscale:75 grayscale:80 grayscale:90 grayscale:95 grayscale:100 hue-rotate:0 hue-rotate:45 hue-rotate:90 hue-rotate:180 hue-rotate:270 invert:0 invert:5 invert:10 invert:20 invert:25 invert:30 invert:40 invert:50 invert:60 invert:70 invert:75 invert:80 invert:90 invert:95 invert:100 saturate:0 saturate:5 saturate:10 saturate:20 saturate:25 saturate:30 saturate:40 saturate:50 saturate:60 saturate:70 saturate:75 saturate:80 saturate:90 saturate:95 saturate:100 sepia:0 sepia:5 sepia:10 sepia:20 sepia:25 sepia:30 sepia:40 sepia:50 sepia:60 sepia:70 sepia:75 sepia:80 sepia:90 sepia:95 sepia:100 filter:none filter:inherit filter:initial filter:revert filter:revert-layer filter:unset filter backdrop-blur:none backdrop-blur:1x backdrop-blur:2x backdrop-blur:3x backdrop-blur:4x backdrop-blur:5x backdrop-blur:6x backdrop-brightness:0 backdrop-brightness:5 backdrop-brightness:10 backdrop-brightness:20 backdrop-brightness:25 backdrop-brightness:30 backdrop-brightness:40 backdrop-brightness:50 backdrop-brightness:60 backdrop-brightness:70 backdrop-brightness:75 backdrop-brightness:80 backdrop-brightness:90 backdrop-brightness:95 backdrop-brightness:100 backdrop-contrast:0 backdrop-contrast:5 backdrop-contrast:10 backdrop-contrast:20 backdrop-contrast:25 backdrop-contrast:30 backdrop-contrast:40 backdrop-contrast:50 backdrop-contrast:60 backdrop-contrast:70 backdrop-contrast:75 backdrop-contrast:80 backdrop-contrast:90 backdrop-contrast:95 backdrop-contrast:100 backdrop-grayscale:0 backdrop-grayscale:5 backdrop-grayscale:10 backdrop-grayscale:20 backdrop-grayscale:25 backdrop-grayscale:30 backdrop-grayscale:40 backdrop-grayscale:50 backdrop-grayscale:60 backdrop-grayscale:70 backdrop-grayscale:75 backdrop-grayscale:80 backdrop-grayscale:90 backdrop-grayscale:95 backdrop-grayscale:100 backdrop-hue-rotate:0 backdrop-hue-rotate:45 backdrop-hue-rotate:90 backdrop-hue-rotate:180 backdrop-hue-rotate:270 backdrop-invert:0 backdrop-invert:5 backdrop-invert:10 backdrop-invert:20 backdrop-invert:25 backdrop-invert:30 backdrop-invert:40 backdrop-invert:50 backdrop-invert:60 backdrop-invert:70 backdrop-invert:75 backdrop-invert:80 backdrop-invert:90 backdrop-invert:95 backdrop-invert:100 backdrop-opacity:0 backdrop-opacity:5 backdrop-opacity:10 backdrop-opacity:20 backdrop-opacity:25 backdrop-opacity:30 backdrop-opacity:40 backdrop-opacity:50 backdrop-opacity:60 backdrop-opacity:70 backdrop-opacity:75 backdrop-opacity:80 backdrop-opacity:90 backdrop-opacity:95 backdrop-opacity:100 backdrop-saturate:0 backdrop-saturate:5 backdrop-saturate:10 backdrop-saturate:20 backdrop-saturate:25 backdrop-saturate:30 backdrop-saturate:40 backdrop-saturate:50 backdrop-saturate:60 backdrop-saturate:70 backdrop-saturate:75 backdrop-saturate:80 backdrop-saturate:90 backdrop-saturate:95 backdrop-saturate:100 backdrop-sepia:0 backdrop-sepia:5 backdrop-sepia:10 backdrop-sepia:20 backdrop-sepia:25 backdrop-sepia:30 backdrop-sepia:40 backdrop-sepia:50 backdrop-sepia:60 backdrop-sepia:70 backdrop-sepia:75 backdrop-sepia:80 backdrop-sepia:90 backdrop-sepia:95 backdrop-sepia:100 backdrop-filter:none backdrop-filter:inherit backdrop-filter:initial backdrop-filter:revert backdrop-filter:revert-layer backdrop-filter:unset backdrop-filter";
 
 const labelValue = (value: string) => {
   if (value === "filter" || value === "backdrop-filter") return "composed";
@@ -151,42 +143,6 @@ function backdropFilterKeywordGuidance(value: string) {
   return cascadeGuidance("backdrop-filter", value);
 }
 
-function foregroundFilterValue(property: string, value: string) {
-  if (property === "blur") return `blur(${blurPx[value] ?? 0}px)`;
-  if (property === "brightness") return `brightness(${value}%)`;
-  if (property === "contrast") return `contrast(${value}%)`;
-  if (property === "drop-shadow") return shadowStops[value] ?? "none";
-  if (property === "grayscale") return `grayscale(${value}%)`;
-  if (property === "hue-rotate") return `hue-rotate(${value}deg)`;
-  if (property === "invert") return `invert(${value}%)`;
-  if (property === "saturate") return `saturate(${value}%)`;
-  if (property === "sepia") return `sepia(${value}%)`;
-  if (value === "filter") return "blur(3px) brightness(115%) saturate(140%)";
-  return value;
-}
-
-function backdropFilterValue(property: string, value: string) {
-  if (property === "backdrop-blur") return `blur(${blurPx[value] ?? 0}px)`;
-  if (property === "backdrop-brightness") return `brightness(${value}%)`;
-  if (property === "backdrop-contrast") return `contrast(${value}%)`;
-  if (property === "backdrop-grayscale") return `grayscale(${value}%)`;
-  if (property === "backdrop-hue-rotate") return `hue-rotate(${value}deg)`;
-  if (property === "backdrop-invert") return `invert(${value}%)`;
-  if (property === "backdrop-opacity") return `blur(8px) opacity(${value}%)`;
-  if (property === "backdrop-saturate") return `saturate(${value}%)`;
-  if (property === "backdrop-sepia") return `sepia(${value}%)`;
-  if (value === "backdrop-filter") return "blur(8px) saturate(140%)";
-  return value;
-}
-
-function filterStyle(value: string): CSSProperties {
-  return { filter: value };
-}
-
-function backdropStyle(value: string): CSSProperties {
-  return { backdropFilter: value, WebkitBackdropFilter: value } as CSSProperties;
-}
-
 function safeSvgId(prefix: string, value: string) {
   return `${prefix}-${value.replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
 }
@@ -225,6 +181,7 @@ function FilterGuidedDemo({ title, intro, label, note, rows, children }: { title
     <DemoCanvas title={title} intro={intro}>
       <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`filters-${title}`}>
         {children}
+        <span hidden data-source={filterSourceHint} />
       </RuleGuidanceSection>
     </DemoCanvas>
   );
@@ -308,12 +265,14 @@ function ColorInterpolationPreview({ className, value }: { className: string; va
   );
 }
 
-function ForegroundSamples({ property, rows, baseStyle = tonal }: { property: string; rows: readonly FilterDemoRow[]; baseStyle?: CSSProperties }) {
+function ForegroundSamples({ rows, baseStyle = tonal }: { rows: readonly FilterDemoRow[]; baseStyle?: CSSProperties }) {
   return (
     <div style={demoSampleGrid}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <div style={{ ...baseStyle, ...filterStyle(foregroundFilterValue(property, row.value)) }}>{labelValue(row.value)}</div>
+          <div className={row.className} style={baseStyle}>
+            {labelValue(row.value)}
+          </div>
         </LabeledSample>
       ))}
     </div>
@@ -379,7 +338,9 @@ function FilterKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
     <div style={demoSampleGrid}>
       {rows.map((row) => (
         <LabeledSample key={row.className} label={row.className}>
-          <div style={{ ...swatch, ...filterStyle(foregroundFilterValue("filter", row.value)) }}>{labelValue(row.value)}</div>
+          <div className={row.value === "filter" ? "filter blur:3x brightness:150 saturate:150" : row.className} style={swatch}>
+            {labelValue(row.value)}
+          </div>
         </LabeledSample>
       ))}
       <LabeledSample label="brightness:150 contrast:200 saturate:150">
@@ -392,11 +353,13 @@ function FilterKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
 }
 
 function BackdropSample({ row, property }: { row: FilterDemoRow; property: string }) {
-  const effect = backdropFilterValue(property, row.value);
+  const sampleClassName = property === "backdrop-opacity" ? `backdrop-blur:4x ${row.className}` : row.className;
   return (
     <LabeledSample label={row.className}>
       <div style={backdropStage}>
-        <div style={{ ...backdropPanel, ...backdropStyle(effect) }}>{labelValue(row.value)}</div>
+        <div className={sampleClassName} style={backdropPanel}>
+          {labelValue(row.value)}
+        </div>
       </div>
     </LabeledSample>
   );
@@ -416,11 +379,17 @@ function BackdropKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   return (
     <div style={demoSampleGrid}>
       {rows.map((row) => (
-        <BackdropSample key={row.className} row={row} property="backdrop-filter" />
+        <LabeledSample key={row.className} label={row.className}>
+          <div style={backdropStage}>
+            <div className={row.value === "backdrop-filter" ? "backdrop-filter backdrop-blur:4x backdrop-saturate:150" : row.className} style={backdropPanel}>
+              {labelValue(row.value)}
+            </div>
+          </div>
+        </LabeledSample>
       ))}
       <LabeledSample label="backdrop-filter:[blur(4px)]">
         <div style={{ ...backdropStage, ...ruleFrame }}>
-          <div className="backdrop-filter:[blur(4px)]" style={{ ...backdropPanel, ...backdropStyle("blur(4px)") }}>
+          <div className="backdrop-filter:[blur(4px)]" style={backdropPanel}>
             arbitrary
           </div>
         </div>
@@ -433,7 +402,7 @@ function PercentForegroundDemo({ property, kind, intro, note }: { property: stri
   const rows = rowsFor(property, (value) => percentGuidance(kind, value, "foreground"));
   return (
     <FilterGuidedDemo title={property} intro={intro} note={note} rows={rows}>
-      <ForegroundSamples property={property} rows={rows} />
+      <ForegroundSamples rows={rows} />
     </FilterGuidedDemo>
   );
 }
@@ -451,7 +420,7 @@ export function BlurDemo() {
   const rows = rowsFor("blur", (value) => blurGuidance(value, "foreground"));
   return (
     <FilterGuidedDemo title="blur" intro="Gaussian blur softens the whole element. Larger steps spread pixels farther from their original edge." note="Use blur for foreground effects; use backdrop-blur when the page behind a translucent panel should soften." rows={rows}>
-      <ForegroundSamples property="blur" rows={rows} baseStyle={swatch} />
+      <ForegroundSamples rows={rows} baseStyle={swatch} />
     </FilterGuidedDemo>
   );
 }
@@ -484,7 +453,7 @@ export function HueRotateDemo() {
   const rows = rowsFor("hue-rotate", (value) => hueGuidance(value, "foreground"));
   return (
     <FilterGuidedDemo title="hue-rotate" intro="Hue rotation moves colors around the color wheel without directly changing brightness." note="The generated examples use common angles; arbitrary angle values can be used when a precise rotation is needed." rows={rows}>
-      <ForegroundSamples property="hue-rotate" rows={rows} baseStyle={swatch} />
+      <ForegroundSamples rows={rows} baseStyle={swatch} />
     </FilterGuidedDemo>
   );
 }
@@ -493,7 +462,7 @@ export function DropShadowDemo() {
   const rows = rowsFor("drop-shadow", dropShadowGuidance);
   return (
     <FilterGuidedDemo title="drop-shadow" intro="Drop shadow is a filter shadow that follows the rendered alpha shape, not the element's rectangular box." note="Use box-shadow for layout boxes. Use drop-shadow for transparent PNGs, clipped shapes, and icons." rows={rows}>
-      <ForegroundSamples property="drop-shadow" rows={rows} baseStyle={shapeSwatch} />
+      <ForegroundSamples rows={rows} baseStyle={shapeSwatch} />
     </FilterGuidedDemo>
   );
 }

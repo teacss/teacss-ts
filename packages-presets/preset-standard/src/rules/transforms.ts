@@ -12,6 +12,85 @@ function translateValue(b: string): string | number | undefined {
   return h.bracket.cssvar.global.none.fraction.rem(b);
 }
 
+function splitTopLevelWhitespace(value: string): string[] {
+  const parts: string[] = [];
+  let current = "";
+  let depth = 0;
+  let quote: string | undefined;
+
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+
+    if (quote) {
+      current += char;
+      if (char === "\\") {
+        index++;
+        current += value[index] ?? "";
+      } else if (char === quote) {
+        quote = undefined;
+      }
+      continue;
+    }
+
+    if (char === "'" || char === '"') {
+      quote = char;
+      current += char;
+      continue;
+    }
+
+    if (char === "(") {
+      depth++;
+      current += char;
+      continue;
+    }
+
+    if (char === ")") {
+      depth = Math.max(0, depth - 1);
+      current += char;
+      continue;
+    }
+
+    if (/\s/.test(char) && depth === 0) {
+      if (current) {
+        parts.push(current);
+        current = "";
+      }
+      continue;
+    }
+
+    current += char;
+  }
+
+  if (current) parts.push(current);
+  return parts;
+}
+
+function hasTopLevelComma(value: string): boolean {
+  let depth = 0;
+  let quote: string | undefined;
+
+  for (let index = 0; index < value.length; index++) {
+    const char = value[index];
+
+    if (quote) {
+      if (char === "\\") index++;
+      else if (char === quote) quote = undefined;
+      continue;
+    }
+
+    if (char === "'" || char === '"') {
+      quote = char;
+      continue;
+    }
+
+    if (char === "(") depth++;
+    else if (char === ")") depth = Math.max(0, depth - 1);
+    else if (char === "," && depth === 0) return true;
+  }
+
+  return false;
+}
+
 // translate is composed from per-axis vars so `translate-x` / `-y` / `-z` stack
 // instead of overwriting each other. The vars are
 // @property-registered (inherits: false) so a parent's axis never bleeds into a child;
@@ -55,6 +134,14 @@ export const transforms: Rule<Theme>[] = [
       const v = translateValue(b);
       if (v == null) return;
       if (typeof v === "string" && (globalKeywords as readonly string[]).includes(v)) return { translate: v };
+      if (typeof v === "string" && hasTopLevelComma(v)) return;
+      const parts = typeof v === "string" ? splitTopLevelWhitespace(v) : [];
+      if (axis && parts.length > 1) return;
+      if (!axis && parts.length > 1) {
+        if (parts.length > 3) return;
+        const vars = { "--T-translate-x": parts[0], "--T-translate-y": parts[1], ...(parts[2] ? { "--T-translate-z": parts[2] } : {}) };
+        return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];
+      }
       // axis-less `translate:` sets both x and y; otherwise just the named axis. Unset axes fall back to 0.
       const vars = axis ? { [`--T-translate-${axis}`]: v } : { "--T-translate-x": v, "--T-translate-y": v };
       return [{ ...vars, translate: TRANSLATE_CSS }, ...translateProps];

@@ -37,3 +37,15 @@ test("transition demos explain state changes, easing, and discrete behavior", ()
   expect(html).toContain("easing");
   expect(html).toContain("discrete");
 });
+
+test("transition behavior and timing examples let TeaCSS own the changed property", () => {
+  const behaviorHtml = renderToStaticMarkup(<TransitionBehaviorDemo />);
+  const behaviorSamples = Array.from(behaviorHtml.matchAll(/class="[^"]*display:none@hover[^"]*" style="([^"]*)"/g));
+
+  expect(behaviorSamples.length).toEqual(2);
+  for (const sample of behaviorSamples) expect(sample[1]?.includes("display:")).toEqual(false);
+
+  const timingHtml = renderToStaticMarkup(<TransitionTimingFunctionDemo />);
+  expect(timingHtml).toContain("translate:[18px_0]@hover");
+  expect(timingHtml).not.toContain("translate:[18px,0]@hover");
+});

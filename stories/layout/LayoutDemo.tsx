@@ -3,6 +3,7 @@ import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
+import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 type LayoutRow = GeneratedGuidanceRow;
@@ -153,12 +154,13 @@ function wrapThroughGuidance(value: string) {
   return cascadeGuidance("wrap-through", value);
 }
 
-function GuidedLayoutDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly LayoutRow[]; children: ReactNode }) {
+function GuidedLayoutDemo({ title, intro, label, note, rows, children, support }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly LayoutRow[]; children: ReactNode; support?: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
       <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`layout-${title}`}>
         {children}
       </RuleGuidanceSection>
+      {support}
     </DemoCanvas>
   );
 }
@@ -571,6 +573,7 @@ export function ShapeInsideDemo() {
       intro="Shapes content inside a block. Round Display adds display, which asks supporting browsers to fit descendants inside the screen edge."
       note="This is a round-display and CSS Shapes teaching property; most desktop browsers still treat these examples as declared values."
       rows={rows}
+      support={<BrowserGatedCssNote property="shape-inside" value="display" effect="a guaranteed inside-shape layout" />}
     >
       <div style={demoSampleGrid}>
         <RoundDisplayShell className="shape-inside:auto">
@@ -612,7 +615,13 @@ export function ShapeMarginDemo() {
 export function BorderBoundaryDemo() {
   const rows = rowsFor("border-boundary", borderBoundaryGuidance);
   return (
-    <GuidedLayoutDemo title="border-boundary" intro="Constrains where extra borders are drawn when an element meets a parent or round display edge." note="Use parent for a containing boundary and display for a physical round screen boundary; none leaves borders unconstrained." rows={rows}>
+    <GuidedLayoutDemo
+      title="border-boundary"
+      intro="Constrains where extra borders are drawn when an element meets a parent or round display edge."
+      note="Use parent for a containing boundary and display for a physical round screen boundary; none leaves borders unconstrained."
+      rows={rows}
+      support={<BrowserGatedCssNote property="border-boundary" value="parent" effect="a guaranteed boundary-clipped border" />}
+    >
       <div style={demoSampleGrid}>
         <RoundDisplayShell className="border-boundary:none">
           <span style={{ border: "3px solid #0f766e", padding: 8 }}>none</span>
@@ -636,6 +645,7 @@ export function WrapFlowDemo() {
       intro="Makes a block-level element contribute an exclusion area, so inline content in the same wrapping context can flow around it."
       note="CSS Exclusions are draft-era layout controls; the examples show the intended relationship between an exclusion box and surrounding inline content."
       rows={rows}
+      support={<BrowserGatedCssNote property="wrap-flow" value="both" effect="a guaranteed exclusion flow comparison" />}
     >
       <div style={demoSampleGrid}>
         <ExclusionSample className="wrap-flow:auto">With auto, the teal box is just another positioned element and does not define an exclusion.</ExclusionSample>
@@ -649,7 +659,13 @@ export function WrapFlowDemo() {
 export function WrapThroughDemo() {
   const rows = rowsFor("wrap-through", wrapThroughGuidance);
   return (
-    <GuidedLayoutDemo title="wrap-through" intro="Controls whether an element's descendants inherit exclusion areas from the parent wrapping context." note="Use wrap to keep outside exclusions active for descendants; use none to stop outside exclusions and only honor exclusions inside the element." rows={rows}>
+    <GuidedLayoutDemo
+      title="wrap-through"
+      intro="Controls whether an element's descendants inherit exclusion areas from the parent wrapping context."
+      note="Use wrap to keep outside exclusions active for descendants; use none to stop outside exclusions and only honor exclusions inside the element."
+      rows={rows}
+      support={<BrowserGatedCssNote property="wrap-through" value="none" effect="a guaranteed descendant wrapping-context difference" />}
+    >
       <div style={demoSampleGrid}>
         <LabeledSample label="wrap-through:wrap">
           <div style={{ ...frame, position: "relative", width: 300, minHeight: 124, padding: 12 }}>
@@ -675,7 +691,13 @@ export function WrapThroughDemo() {
 export function ShapeImageThresholdDemo() {
   const rows = rowsFor("shape-image-threshold", shapeImageThresholdGuidance);
   return (
-    <GuidedLayoutDemo title="shape-image-threshold" intro="Sets the alpha cutoff for image-based shape-outside wrapping." note="The value only affects an image shape. It decides which pixels are solid enough to count as the wrap contour." rows={rows}>
+    <GuidedLayoutDemo
+      title="shape-image-threshold"
+      intro="Sets the alpha cutoff for image-based shape-outside wrapping."
+      note="The value only affects an image shape. It decides which pixels are solid enough to count as the wrap contour."
+      rows={rows}
+      support={<BrowserGatedNote>Image-shape context reference: these rows keep the real TeaCSS classes inspectable, but a visible wrap-contour change requires pairing shape-image-threshold with an image-based shape-outside value.</BrowserGatedNote>}
+    >
       <div style={demoSampleGrid}>
         <LabeledSample label="shape-image-threshold:0">
           <div className="shape-image-threshold:0" style={{ ...frame, display: "inline-block", width: 136 }}>

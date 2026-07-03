@@ -78,7 +78,7 @@ export function PositionDemo() {
 
       <DemoSection label="sticky" note="The header sticks to the top of the scroll container as the list scrolls under it.">
         <div style={{ ...frame, height: 120, overflow: "auto", padding: 0 }}>
-          <div className="sticky top:0" style={{ ...box, position: "sticky" }}>
+          <div className="sticky top:0" style={box}>
             sticky header
           </div>
           <div style={{ padding: 8, display: "grid", gap: 6 }}>
@@ -304,8 +304,16 @@ export function PositionAreaDemo() {
   return (
     <DemoCanvas title="position-area" intro="Places an anchor-positioned element on a region of the anchor's grid.">
       <PositioningGuidance property="position-area" label="position-area:" note="Position area chooses the preferred region around an anchor; arbitrary pairs use bracket syntax when the area needs two words.">
-        <div className="position-area:top" style={box}>
-          top region
+        <div style={{ ...frame, position: "relative", minHeight: 148, display: "grid", placeItems: "center", overflow: "hidden" }}>
+          <div className="anchor-name:--anchor" style={{ ...box, background: "#134e4a" }}>
+            anchor
+          </div>
+          <div className="absolute position-anchor:--anchor position-area:top" style={box}>
+            top region
+          </div>
+          <div className="absolute position-anchor:--anchor position-area:bottom" style={{ ...box, background: "#14b8a6" }}>
+            bottom region
+          </div>
         </div>
       </PositioningGuidance>
     </DemoCanvas>

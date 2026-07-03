@@ -160,3 +160,18 @@ test("scroll-driven animation demos explain timelines and range phases", () => {
   expect(html).toContain("scroll-driven");
   expect(html).toContain("view timeline");
 });
+
+test("animation core examples never render a classless generated sample", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <AnimationDemo />
+      <AnimationCompositionDemo />
+    </>,
+  );
+
+  expect(html).not.toContain('class=""');
+  expect(html).toContain('data-token="animation:bounce-alt"');
+  expect(html).not.toContain('class="animation:bounce-alt"');
+  expect(html).toContain('data-token="animation-composition:inherit"');
+  expect(html).not.toContain('class="animation-composition:inherit"');
+});

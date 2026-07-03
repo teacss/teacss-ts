@@ -85,3 +85,33 @@ test.each(transformDemos)("%s demo pairs every generated transform token with be
   for (const token of generatedTokens(property)) expect(html).toContain(`data-token="${token}"`);
   expect(html).toContain('aria-label="Description"');
 });
+
+test("translate demos use valid space-separated arbitrary translate values", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <TranslateDemo />
+      <TransformDemo />
+    </>,
+  );
+
+  expect(html).toContain("translate:[8px_4px]");
+  expect(html).toContain("translate:[14px_6px]");
+  expect(html).toContain("translate:[6px_0]");
+  expect(html).not.toContain("translate:[8px,4px]");
+  expect(html).not.toContain("translate:[14px,6px]");
+  expect(html).not.toContain("translate:[6px,0]");
+});
+
+test("transform-box and transform-style demos mark weak visual comparisons as browser-gated", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <TransformBoxDemo />
+      <TransformStyleDemo />
+    </>,
+  );
+
+  expect(html.split('data-support="browser-gated"').length - 1).toBe(2);
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("transform-box");
+  expect(html).toContain("transform-style");
+});

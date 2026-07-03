@@ -123,3 +123,70 @@ test("typography demos explain text layout contexts for beginners", () => {
   expect(html).toContain("text-edge");
   expect(html).toContain("contour");
 });
+
+test("letter and word spacing demos avoid implying every scale step adds room", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <LetterSpacingDemo />
+      <WordSpacingDemo />
+    </>,
+  );
+
+  expect(html).toContain("Theme letter-spacing steps");
+  expect(html).toContain("Theme word-spacing steps");
+  expect(html).toContain("TRACKING SAMPLE");
+  expect(html).toContain("word spacing sample text");
+  expect(html).not.toContain("SPACED OUT");
+  expect(html).not.toContain("WIDE OPEN");
+  expect(html).not.toContain("MAX TRACKING");
+  expect(html).not.toContain("a little room between words");
+  expect(html).not.toContain("more room between every word");
+  expect(html).not.toContain("maximum room between words");
+});
+
+test("draft rhythm, inline sizing, initial letter, and hanging punctuation demos are browser-gated", () => {
+  const html = renderToStaticMarkup(
+    <>
+      <LineGridDemo />
+      <LineSnapDemo />
+      <BoxSnapDemo />
+      <BlockStepSizeDemo />
+      <BlockStepInsertDemo />
+      <BlockStepAlignDemo />
+      <BlockStepRoundDemo />
+      <BlockStepDemo />
+      <LineHeightStepDemo />
+      <LineFitEdgeDemo />
+      <InlineSizingDemo />
+      <InitialLetterDemo />
+      <InitialLetterAlignDemo />
+      <InitialLetterWrapDemo />
+      <HangingPunctuationDemo />
+    </>,
+  );
+
+  expect(html.split('data-support="browser-gated"').length - 1).toBe(15);
+  expect(html).toContain("CSS.supports");
+  expect(html).toContain("line-grid");
+  expect(html).toContain("line-snap");
+  expect(html).toContain("block-step-size");
+  expect(html).toContain("line-fit-edge");
+  expect(html).toContain("inline-sizing");
+  expect(html).toContain("initial-letter-align");
+  expect(html).toContain("hanging-punctuation");
+});
+
+test("line-break and overflow-wrap demos isolate subtle wrapping differences", () => {
+  const lineBreakHtml = renderToStaticMarkup(<LineBreakDemo />);
+  const overflowWrapHtml = renderToStaticMarkup(<OverflowWrapDemo />);
+
+  expect(lineBreakHtml.split("「約物」や、句読点。禁則処理を比較します。").length - 1).toBe(2);
+  expect(lineBreakHtml).toContain("width:112px");
+  expect(lineBreakHtml).toContain('data-support="comparison-context"');
+  expect(lineBreakHtml).toContain("identical punctuation-heavy CJK copy");
+
+  expect(overflowWrapHtml).toContain('data-min-content-comparison="overflow-wrap"');
+  expect(overflowWrapHtml).toContain("width:min-content");
+  expect(overflowWrapHtml).toContain("Min-content reference");
+  expect(overflowWrapHtml).toContain("intrinsic sizing");
+});

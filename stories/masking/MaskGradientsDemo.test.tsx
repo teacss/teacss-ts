@@ -13,6 +13,7 @@ test("mask gradient demos cover angle units, fallback stops, radial sizing, and 
   const radial = renderToStaticMarkup(<MaskRadialDemo />);
   expect(radial).toContain("mask-radial:closest-side");
   expect(radial).toContain("mask-radial:farthest-corner");
+  expect(radial).toContain("mask-radial:circle mask-radial:[120px]");
   expect(radial).toContain("mask-radial:[120px]");
   expect(radial).toContain("mask-radial-at:bottom-right");
   expect(radial).toContain("mask-radial-via:$mid|black");

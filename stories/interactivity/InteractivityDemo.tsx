@@ -4,6 +4,7 @@ import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
@@ -471,6 +472,7 @@ export function UserDragDemo() {
   return (
     <DemoCanvas title="user-drag" intro="Controls whether an element can be picked up and dragged with the mouse (WebKit).">
       <GuidedInteractivitySection property="user-drag" label="user-drag:" note="User drag is WebKit-specific. It controls whether an element itself can become the dragged item.">
+        <BrowserGatedCssNote property="user-drag" value="none" effect="a guaranteed drag-disable behavior outside WebKit-compatible implementations" />
         <div style={{ ...frame, display: "flex", gap: 8 }}>
           <span style={chip}>draggable (default)</span>
           <span className="user-drag:none" style={chip}>
@@ -526,6 +528,7 @@ export function SpatialNavigationContainDemo() {
   return (
     <DemoCanvas title="spatial-navigation-contain" intro="Creates a boundary for directional focus navigation.">
       <GuidedInteractivitySection property="spatial-navigation-contain" label="spatial-navigation-contain:" note="Use contain when a related grid, menu, or remote-control surface should search its own focusable items before jumping to surrounding controls.">
+        <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
         <div style={rulePreviewRow}>
           <SpatialNavGrid className="spatial-navigation-contain:auto" label="auto" caption="Uses default container discovery." />
           <SpatialNavGrid className="spatial-navigation-contain:contain" label="contain" caption="Keeps directional focus local first." />
@@ -539,6 +542,7 @@ export function SpatialNavigationActionDemo() {
   return (
     <DemoCanvas title="spatial-navigation-action" intro="Chooses whether directional navigation moves focus or scrolls a scroll container.">
       <GuidedInteractivitySection property="spatial-navigation-action" label="spatial-navigation-action:" note="Set action on a scroll container when a direction key should consistently favor focus movement, scrolling, or the browser default.">
+        <BrowserGatedCssNote property="spatial-navigation-action" value="focus" effect="guaranteed live keyboard directional navigation behavior" />
         <div style={rulePreviewRow}>
           <div className="spatial-navigation-action:auto" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
             <strong>auto</strong>
@@ -579,6 +583,7 @@ export function SpatialNavigationFunctionDemo() {
   return (
     <DemoCanvas title="spatial-navigation-function" intro="Chooses the algorithm used to pick the next directional focus target.">
       <GuidedInteractivitySection property="spatial-navigation-function" label="spatial-navigation-function:" note="Use normal for distance-based selection, or grid when aligned rows and columns should be favored by directional focus navigation.">
+        <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="a guaranteed live spatial-navigation algorithm change" />
         <div style={rulePreviewRow}>
           <SpatialNavGrid className="spatial-navigation-function:normal" label="normal" caption="Nearest candidate wins by distance." activeIndex={1} />
           <SpatialNavGrid className="spatial-navigation-function:grid" label="grid" caption="Grid-oriented movement favors alignment." activeIndex={3} />

@@ -23,7 +23,7 @@ function expectAxisPaddingDemo(html: string, prefix: "px" | "py", property: "pad
   for (const value of ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]) {
     expect(html).toContain(`aria-label="${prefix}:${value}"`);
     expect(html).toContain(`class="${prefix}:${value}"`);
-    expect(html).toContain(`${property}:var(--spacing-${value})`);
+    expect(html).toContain(`data-token="${prefix}:${value}"`);
   }
 
   for (const value of ["0.5", "1/2", "10px", "10dvw", "[--my-var]", "[2px_4px]", "$value", "$x|2px"]) {
@@ -46,12 +46,30 @@ test("padding scale preview applies every p:* spacing value visibly", () => {
 
   for (const value of ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]) {
     expect(html).toContain(`class="p:${value}"`);
-    expect(html).toContain(`padding:var(--spacing-${value})`);
+    expect(html).toContain(`data-token="p:${value}"`);
   }
   expect(html).toContain("Uses TeaCSS spacing token 1x for padding inside the border.");
   expect(html).toContain("Reads padding from --x and falls back to 2px when the variable is unset.");
   expect(html).toContain("Uses an exact CSS value for padding; underscores inside brackets become spaces.");
   expect(html).toContain("box-sizing:content-box");
+});
+
+test("spacing scale preview targets do not inline the spacing property under test", () => {
+  const paddingHtml = renderToStaticMarkup(<PaddingDemo />);
+  const paddingTargets = Array.from(paddingHtml.matchAll(/class="(p|px|py):[1-9]x" style="([^"]*)"/g));
+
+  expect(paddingTargets.length).toEqual(27);
+  for (const target of paddingTargets) {
+    expect(target[2]?.includes("padding:")).toEqual(false);
+    expect(target[2]?.includes("padding-inline")).toEqual(false);
+    expect(target[2]?.includes("padding-block")).toEqual(false);
+  }
+
+  const marginHtml = renderToStaticMarkup(<MarginDemo />);
+  const marginTargets = Array.from(marginHtml.matchAll(/class="m:[1-9]x" style="([^"]*)"/g));
+
+  expect(marginTargets.length).toEqual(9);
+  for (const target of marginTargets) expect(target[1]?.includes("margin:")).toEqual(false);
 });
 
 test("padding-inline demo mirrors the p:* value examples", () => {

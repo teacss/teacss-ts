@@ -9,11 +9,11 @@ const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, colo
 const sampleRow: CSSProperties = { display: "grid", gridTemplateColumns: "max-content minmax(0, 1fr)", gap: 10, alignItems: "center" };
 const sampleColumn: CSSProperties = { display: "grid", gap: 6, justifyItems: "center" };
 const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const horizontalBar: CSSProperties = { display: "block", minInlineSize: 2, blockSize: 24, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
+const horizontalBar: CSSProperties = { display: "block", blockSize: 24, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const verticalBar: CSSProperties = { display: "block", inlineSize: 42, minBlockSize: 2, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
+const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const squareRail: CSSProperties = { ...ruleFrame, inlineSize: 96, blockSize: 96, padding: 6, display: "grid", placeItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const squareBox: CSSProperties = { display: "block", minInlineSize: 2, minBlockSize: 2, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
+const squareBox: CSSProperties = { display: "block", background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
 
 const sizeThemeValues = ["1c", "2c", "3c", "4c", "5c", "6c", "7c", "8c", "9c", "1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
@@ -46,8 +46,6 @@ const squarePreviewRows = [
 type SizeAxis = "w" | "h";
 type SizeValue = (typeof sizeThemeValues)[number] | (typeof sizeOtherValues)[number] | "none";
 type SizeDeclaration = { property: string; axis: SizeAxis };
-type SizeStyleProperty = "width" | "minWidth" | "maxWidth" | "height" | "minHeight" | "maxHeight" | "inlineSize" | "minInlineSize" | "maxInlineSize" | "blockSize" | "minBlockSize" | "maxBlockSize";
-
 function sizeValueCss(value: SizeValue, axis: SizeAxis) {
   if (/^\d+c$/.test(value)) return `var(--container-${value})`;
   if (/^\d+x$/.test(value)) return `var(--spacing-${value})`;
@@ -136,43 +134,34 @@ function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReference
   });
 }
 
-function sizeStyle(property: SizeStyleProperty, value: SizeValue, axis: SizeAxis): CSSProperties {
-  return { [property]: sizeValueCss(value, axis) } as CSSProperties;
-}
-
 function PreviewLabel({ children }: { children: string }) {
   return <code style={previewLabel}>{children}</code>;
 }
 
-function HorizontalSizeSample({ className, property, value, baseStyle }: { className: string; property: SizeStyleProperty; value: SizeValue; baseStyle?: CSSProperties }) {
+function HorizontalSizeSample({ className, baseStyle }: { className: string; baseStyle?: CSSProperties }) {
   return (
     <div style={sampleRow}>
       <PreviewLabel>{className}</PreviewLabel>
       <div style={horizontalRail}>
-        <span className={className} style={{ ...horizontalBar, ...baseStyle, ...sizeStyle(property, value, "w") }} />
+        <span className={className} style={{ ...horizontalBar, ...baseStyle }} />
       </div>
     </div>
   );
 }
 
-function VerticalSizeSample({ className, property, value, baseStyle }: { className: string; property: SizeStyleProperty; value: SizeValue; baseStyle?: CSSProperties }) {
+function VerticalSizeSample({ className, baseStyle }: { className: string; baseStyle?: CSSProperties }) {
   return (
     <div style={sampleColumn}>
       <PreviewLabel>{className}</PreviewLabel>
       <div style={verticalRail}>
-        <span className={className} style={{ ...verticalBar, ...baseStyle, ...sizeStyle(property, value, "h") }} />
+        <span className={className} style={{ ...verticalBar, ...baseStyle }} />
       </div>
     </div>
   );
 }
 
-function SquareSizeSample({ className, value, mode }: { className: string; value: SizeValue; mode: "size" | "min" | "max" }) {
-  const style =
-    mode === "size"
-      ? { ...sizeStyle("width", value, "w"), ...sizeStyle("height", value, "h") }
-      : mode === "min"
-        ? { width: 12, height: 12, ...sizeStyle("minWidth", value, "w"), ...sizeStyle("minHeight", value, "h") }
-        : { width: 120, height: 120, ...sizeStyle("maxWidth", value, "w"), ...sizeStyle("maxHeight", value, "h") };
+function SquareSizeSample({ className, mode }: { className: string; mode: "size" | "min" | "max" }) {
+  const style = mode === "min" ? { width: 12, height: 12 } : mode === "max" ? { width: 120, height: 120 } : undefined;
 
   return (
     <div style={sampleColumn}>
@@ -209,7 +198,7 @@ function WidthPreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
       {widthPreviewRows.map((row) => (
-        <HorizontalSizeSample key={row.className} className={row.className} property="width" value={row.value} />
+        <HorizontalSizeSample key={row.className} className={row.className} />
       ))}
     </div>
   );
@@ -218,8 +207,8 @@ function WidthPreview() {
 function MinWidthPreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="min-w:6x" property="minWidth" value="6x" baseStyle={{ width: 12 }} />
-      <HorizontalSizeSample className="min-w:9x" property="minWidth" value="9x" baseStyle={{ width: 12 }} />
+      <HorizontalSizeSample className="min-w:6x" baseStyle={{ width: 12 }} />
+      <HorizontalSizeSample className="min-w:9x" baseStyle={{ width: 12 }} />
     </div>
   );
 }
@@ -227,8 +216,8 @@ function MinWidthPreview() {
 function MaxWidthPreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="max-w:10" property="maxWidth" value="10" baseStyle={{ width: "100%" }} />
-      <HorizontalSizeSample className="max-w:1c" property="maxWidth" value="1c" baseStyle={{ width: "100%" }} />
+      <HorizontalSizeSample className="max-w:10" baseStyle={{ width: "100%" }} />
+      <HorizontalSizeSample className="max-w:1c" baseStyle={{ width: "100%" }} />
     </div>
   );
 }
@@ -236,9 +225,9 @@ function MaxWidthPreview() {
 function HeightPreview() {
   return (
     <div style={previewColumns}>
-      <VerticalSizeSample className="h:4x" property="height" value="4x" />
-      <VerticalSizeSample className="h:6x" property="height" value="6x" />
-      <VerticalSizeSample className="h:9x" property="height" value="9x" />
+      <VerticalSizeSample className="h:4x" />
+      <VerticalSizeSample className="h:6x" />
+      <VerticalSizeSample className="h:9x" />
     </div>
   );
 }
@@ -246,8 +235,8 @@ function HeightPreview() {
 function MinHeightPreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="min-h:6x" property="minHeight" value="6x" baseStyle={{ height: 12 }} />
-      <VerticalSizeSample className="min-h:9x" property="minHeight" value="9x" baseStyle={{ height: 12 }} />
+      <VerticalSizeSample className="min-h:6x" baseStyle={{ height: 12 }} />
+      <VerticalSizeSample className="min-h:9x" baseStyle={{ height: 12 }} />
     </div>
   );
 }
@@ -255,8 +244,8 @@ function MinHeightPreview() {
 function MaxHeightPreview() {
   return (
     <div style={previewColumns}>
-      <VerticalSizeSample className="max-h:4x overflow:hidden" property="maxHeight" value="4x" baseStyle={{ height: 112, ...clippedFill }} />
-      <VerticalSizeSample className="max-h:8x overflow:hidden" property="maxHeight" value="8x" baseStyle={{ height: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-h:4x overflow:hidden" baseStyle={{ height: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-h:8x overflow:hidden" baseStyle={{ height: 112, ...clippedFill }} />
     </div>
   );
 }
@@ -265,7 +254,7 @@ function SquarePreview() {
   return (
     <div style={previewColumns}>
       {squarePreviewRows.map((row) => (
-        <SquareSizeSample key={row.className} className={row.className} value={row.value} mode="size" />
+        <SquareSizeSample key={row.className} className={row.className} mode="size" />
       ))}
     </div>
   );
@@ -274,8 +263,8 @@ function SquarePreview() {
 function MinSquarePreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <SquareSizeSample className="min-square:6x" value="6x" mode="min" />
-      <SquareSizeSample className="min-square:9x" value="9x" mode="min" />
+      <SquareSizeSample className="min-square:6x" mode="min" />
+      <SquareSizeSample className="min-square:9x" mode="min" />
     </div>
   );
 }
@@ -283,8 +272,8 @@ function MinSquarePreview() {
 function MaxSquarePreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <SquareSizeSample className="max-square:6x" value="6x" mode="max" />
-      <SquareSizeSample className="max-square:9x" value="9x" mode="max" />
+      <SquareSizeSample className="max-square:6x" mode="max" />
+      <SquareSizeSample className="max-square:9x" mode="max" />
     </div>
   );
 }
@@ -292,8 +281,8 @@ function MaxSquarePreview() {
 function InlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="inline-size:1c" property="inlineSize" value="1c" />
-      <HorizontalSizeSample className="inline-size:2c" property="inlineSize" value="2c" />
+      <HorizontalSizeSample className="inline-size:1c" />
+      <HorizontalSizeSample className="inline-size:2c" />
     </div>
   );
 }
@@ -301,8 +290,8 @@ function InlineSizePreview() {
 function BlockSizePreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="block-size:4x" property="blockSize" value="4x" />
-      <VerticalSizeSample className="block-size:8x" property="blockSize" value="8x" />
+      <VerticalSizeSample className="block-size:4x" />
+      <VerticalSizeSample className="block-size:8x" />
     </div>
   );
 }
@@ -310,8 +299,8 @@ function BlockSizePreview() {
 function MinInlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="min-inline-size:1c" property="minInlineSize" value="1c" baseStyle={{ inlineSize: 12 }} />
-      <HorizontalSizeSample className="min-inline-size:2c" property="minInlineSize" value="2c" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-inline-size:1c" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-inline-size:2c" baseStyle={{ inlineSize: 12 }} />
     </div>
   );
 }
@@ -319,8 +308,8 @@ function MinInlineSizePreview() {
 function MaxInlineSizePreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="max-inline-size:1c" property="maxInlineSize" value="1c" baseStyle={{ inlineSize: "100%" }} />
-      <HorizontalSizeSample className="max-inline-size:2c" property="maxInlineSize" value="2c" baseStyle={{ inlineSize: "100%" }} />
+      <HorizontalSizeSample className="max-inline-size:1c" baseStyle={{ inlineSize: "100%" }} />
+      <HorizontalSizeSample className="max-inline-size:2c" baseStyle={{ inlineSize: "100%" }} />
     </div>
   );
 }
@@ -328,8 +317,8 @@ function MaxInlineSizePreview() {
 function MinBlockSizePreview() {
   return (
     <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="min-block-size:6x" property="minBlockSize" value="6x" baseStyle={{ blockSize: 12 }} />
-      <VerticalSizeSample className="min-block-size:9x" property="minBlockSize" value="9x" baseStyle={{ blockSize: 12 }} />
+      <VerticalSizeSample className="min-block-size:6x" baseStyle={{ blockSize: 12 }} />
+      <VerticalSizeSample className="min-block-size:9x" baseStyle={{ blockSize: 12 }} />
     </div>
   );
 }
@@ -337,8 +326,8 @@ function MinBlockSizePreview() {
 function MaxBlockSizePreview() {
   return (
     <div style={previewColumns}>
-      <VerticalSizeSample className="max-block-size:4x overflow:hidden" property="maxBlockSize" value="4x" baseStyle={{ blockSize: 112, ...clippedFill }} />
-      <VerticalSizeSample className="max-block-size:8x overflow:hidden" property="maxBlockSize" value="8x" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-block-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-block-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
     </div>
   );
 }
