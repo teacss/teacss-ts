@@ -4,6 +4,7 @@ import { demoSampleGrid, demoFrame as frame, LabeledSample, TokenLabel, demoWrap
 import { type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
 
 const chip = { padding: "8px 12px", borderRadius: 6, display: "inline-block" } as const;
+const unpaddedChip = { borderRadius: 6, display: "inline-block" } as const;
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const variableStack: CSSProperties = { display: "grid", gap: 18 };
@@ -97,7 +98,7 @@ function VariableExamplesSection() {
           </LabeledSample>
           <LabeledSample label={<VariableToken className="$gap:1rem" />}>
             <div className="$gap:1rem" style={{ ...frame, ...wrap }}>
-              <span className="p:$gap bg-color:teal-700 text-color:white" style={chip}>
+              <span className="p:$gap bg-color:teal-700 text-color:white" style={unpaddedChip}>
                 shared spacing
               </span>
             </div>
@@ -123,7 +124,7 @@ function VariableExamplesSection() {
         <VariableExampleRow title="Consume spacing variables" note="Children consume the same spacing variable through padding, margin, and width without repeating the raw length.">
           <LabeledSample label={<VariableToken className="p:$gap" />}>
             <div className="$gap:1rem" style={frame}>
-              <span className="p:$gap bg-color:teal-700 text-color:white" style={chip}>
+              <span className="p:$gap bg-color:teal-700 text-color:white" style={unpaddedChip}>
                 p:$gap
               </span>
             </div>

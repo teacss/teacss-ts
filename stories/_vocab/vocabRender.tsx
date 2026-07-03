@@ -43,6 +43,15 @@ const representativeExampleLimit = 18;
 const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
 const numericValuePattern = /^-?\d+(?:\.\d+)?(?:\/\d+)?$/;
+const colorVariablePattern = /var\(--color-([a-z0-9-]+)-(\d+)\)/;
+const colorValuePattern = /var\(--color-|currentColor|color-mix\(|#[0-9a-fA-F]{3,8}\b|(?:rgb|hsl|lab|lch|oklab|oklch)\(/;
+const lengthValuePattern =
+  /var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius)-|\b\d+(?:\.\d+)?(?:px|pt|pc|in|cm|mm|rpx|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|vw|vh|vi|vb|vmin|vmax|svw|svh|svi|svb|svmin|svmax|lvw|lvh|lvi|lvb|lvmin|lvmax|dvw|dvh|dvi|dvb|dvmin|dvmax|cqw|cqh|cqi|cqb|cqmin|cqmax|%)\b|calc\(var\(--spacing\)|\b(?:min-content|max-content|fit-content)\b|100%|100vw|100vh/;
+const lengthPropertyPattern =
+  /(?:^|-)width$|(?:^|-)height$|(?:^|-)size$|(?:^|-)gap$|(?:^|-)margin$|(?:^|-)padding$|(?:^|-)inset$|(?:^|-)offset$|(?:^|-)radius$|(?:^|-)spacing$|(?:^|-)basis$|(?:^|-)indent$|line-height|line-padding|tab-size|border-spacing|translate|perspective|distance|stroke-width|outline-width|rule-width|block-step-size|view-timeline-inset|shape-margin|overflow-clip-margin|columns|column-width/;
+const cssKeywordValues = new Set(["auto", "normal", "none", "full", "min", "max", "fit", "stretch", "thin", "medium", "thick", "contain", "cover"]);
+
+type ReferenceProfile = "color" | "length" | "semantic";
 
 const rowsFor = (category: string, property: string) => data[category]?.[property] ?? [];
 const isBare = (className: string) => !className.includes(":");
@@ -50,6 +59,18 @@ const isBare = (className: string) => !className.includes(":");
 function firstDeclaration(css: string) {
   const declarations = cssLearningDeclarations(css);
   return declarations.find((decl) => !decl.property.startsWith("--")) ?? declarations[0] ?? null;
+}
+
+function declarationValue(row: VocabRow) {
+  return firstDeclaration(row.css)?.value ?? "";
+}
+
+function referenceRow(row: VocabRow) {
+  return {
+    className: row.class,
+    css: row.css,
+    guidance: explainCssDeclarations(row.css),
+  };
 }
 
 const semanticReferenceGroups = [
@@ -76,6 +97,11 @@ function isGlobalKeywordRow(row: VocabRow) {
   return globalKeywordValues.has(normalizedValue(tokenValue(row.class)));
 }
 
+function isVariableOrArbitraryRow(row: VocabRow) {
+  const value = normalizedValue(tokenValue(row.class));
+  return value.startsWith("$") || value.startsWith("[") || value.includes("|");
+}
+
 function isThemeTokenRow(row: VocabRow) {
   const value = normalizedValue(tokenValue(row.class));
   if (value.startsWith("$") || value.startsWith("[")) return false;
@@ -100,17 +126,223 @@ function semanticGroupKey(row: VocabRow): SemanticReferenceGroupKey {
   return "css-keywords";
 }
 
+type ColorPaletteRow = VocabRow & {
+  family: string;
+  step: string;
+};
+
+const colorRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const colorRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+const referencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const referencePreviewChip: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 10.5, lineHeight: 1.3, color: "#fff", background: "#0f766e", padding: "1px 5px" };
+
+function ColorRampPreview({ rows }: { rows: readonly ColorPaletteRow[] }) {
+  const seenSteps = new Set<string>();
+  const swatches = rows.filter((row) => {
+    if (seenSteps.has(row.step)) return false;
+    seenSteps.add(row.step);
+    return true;
+  });
+
+  return (
+    <div style={colorRamp}>
+      {swatches.map((row) => (
+        <span key={row.class} style={{ ...colorRampSwatch, backgroundColor: declarationValue(row) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function ReferencePreview({ labels }: { labels: readonly string[] }) {
+  return (
+    <div style={referencePreview}>
+      {labels.map((label) => (
+        <code key={label} style={referencePreviewChip}>
+          {label}
+        </code>
+      ))}
+    </div>
+  );
+}
+
+function colorPaletteRow(row: VocabRow): ColorPaletteRow | null {
+  const value = normalizedValue(tokenValue(row.class)).replace(/\/\d+$/, "");
+  const dash = value.lastIndexOf("-");
+  if (dash <= 0) return null;
+
+  const family = value.slice(0, dash);
+  const step = value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+
+  const colorVariable = row.css.match(colorVariablePattern);
+  if (!colorVariable || colorVariable[1] !== family || colorVariable[2] !== step) return null;
+  return { ...row, family, step };
+}
+
+function isColorReferenceRow(row: VocabRow) {
+  if (isGlobalKeywordRow(row)) return false;
+  const value = normalizedValue(tokenValue(row.class));
+  return colorValuePattern.test(row.css) || value === "transparent" || value === "current" || value === "black" || value === "white";
+}
+
+function isColorReferencePage(property: string, rows: readonly VocabRow[]) {
+  if (!rows.some(isColorReferenceRow)) return false;
+  if (property.includes("color")) return true;
+  if (/^(?:bg|border|mask)-(?:from|via|to)$/.test(property)) return true;
+  return false;
+}
+
+function isSupportedColorFormRow(row: VocabRow) {
+  const value = normalizedValue(tokenValue(row.class));
+  return isVariableOrArbitraryRow(row) || value.includes("/") || row.css.includes("color-mix(");
+}
+
+function colorReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
+  const palettes = new Map<string, ColorPaletteRow[]>();
+  const cssKeywords: VocabRow[] = [];
+  const supportedForms: VocabRow[] = [];
+  const globalKeywords: VocabRow[] = [];
+
+  for (const row of rows) {
+    if (isGlobalKeywordRow(row)) {
+      globalKeywords.push(row);
+      continue;
+    }
+
+    const palette = colorPaletteRow(row);
+    if (palette) {
+      const rowsForFamily = palettes.get(palette.family);
+      if (rowsForFamily) rowsForFamily.push(palette);
+      else palettes.set(palette.family, [palette]);
+      continue;
+    }
+
+    if (isSupportedColorFormRow(row)) supportedForms.push(row);
+    else cssKeywords.push(row);
+  }
+
+  return [
+    ...Array.from(palettes, ([family, paletteRows]) => ({
+      title: family,
+      dataValue: family,
+      hideTitle: true,
+      preview: <ColorRampPreview rows={paletteRows} />,
+      tokenColumns: 6,
+      rows: paletteRows.map(referenceRow),
+    })),
+    cssKeywords.length
+      ? {
+          title: "CSS color keywords",
+          dataValue: "css-color-keywords",
+          rows: cssKeywords.map(referenceRow),
+        }
+      : null,
+    supportedForms.length
+      ? {
+          title: "Supported forms",
+          dataValue: "supported-forms",
+          rows: supportedForms.map(referenceRow),
+        }
+      : null,
+    globalKeywords.length
+      ? {
+          title: "Global keywords",
+          dataValue: "global-keywords",
+          rows: globalKeywords.map(referenceRow),
+        }
+      : null,
+  ].filter(Boolean) as RuleReferenceGroup[];
+}
+
+function isLengthReferenceRow(row: VocabRow) {
+  if (isGlobalKeywordRow(row)) return false;
+  const value = normalizedValue(tokenValue(row.class));
+  return lengthValuePattern.test(row.css) || isVariableOrArbitraryRow(row) || numericValuePattern.test(value) || cssKeywordValues.has(value);
+}
+
+function isLengthReferencePage(property: string, rows: readonly VocabRow[]) {
+  if (!lengthPropertyPattern.test(property)) return false;
+  return rows.some(isLengthReferenceRow);
+}
+
+type LengthReferenceKey = "theme-scale" | "numeric-and-length-forms" | "css-keywords" | "supported-forms" | "global-keywords";
+
+const lengthReferenceDefinitions: readonly { key: LengthReferenceKey; title: string; preview: readonly string[] }[] = [
+  { key: "theme-scale", title: "Theme scale", preview: ["1x", "...", "9x"] },
+  { key: "numeric-and-length-forms", title: "Numeric and length forms", preview: ["0", "1/2", "10px"] },
+  { key: "css-keywords", title: "CSS keywords", preview: ["auto", "normal", "none"] },
+  { key: "supported-forms", title: "Supported forms", preview: ["$value", "[...]", "$x|2px"] },
+  { key: "global-keywords", title: "Global keywords", preview: ["inherit", "unset"] },
+];
+
+function lengthGroupKey(row: VocabRow): LengthReferenceKey {
+  if (isGlobalKeywordRow(row)) return "global-keywords";
+  if (isVariableOrArbitraryRow(row)) return "supported-forms";
+
+  const value = normalizedValue(tokenValue(row.class));
+  if (/var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius)-/.test(row.css)) return "theme-scale";
+  if (cssKeywordValues.has(value)) return "css-keywords";
+  if (numericValuePattern.test(value) || lengthValuePattern.test(row.css)) return "numeric-and-length-forms";
+  return "css-keywords";
+}
+
+function lengthReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
+  const groupedRows = new Map<LengthReferenceKey, VocabRow[]>();
+  for (const row of rows) {
+    const key = lengthGroupKey(row);
+    const rowsForGroup = groupedRows.get(key);
+    if (rowsForGroup) rowsForGroup.push(row);
+    else groupedRows.set(key, [row]);
+  }
+
+  return lengthReferenceDefinitions.flatMap(({ key, title, preview }) => {
+    const rowsForGroup = groupedRows.get(key);
+    if (!rowsForGroup) return [];
+    return {
+      title,
+      dataValue: key,
+      preview: <ReferencePreview labels={preview} />,
+      rows: rowsForGroup.map(referenceRow),
+    };
+  });
+}
+
+function referenceProfileFor(property: string, rows: readonly VocabRow[]): ReferenceProfile {
+  if (isColorReferencePage(property, rows)) return "color";
+  if (isLengthReferencePage(property, rows)) return "length";
+  return "semantic";
+}
+
 function formattedList(items: readonly string[]) {
   if (items.length <= 1) return items[0] ?? "Tokens";
   if (items.length === 2) return `${items[0]} and ${items[1]}`;
   return `${items.slice(0, -1).join(", ")}, and ${items.at(-1)}`;
 }
 
-function referenceSummaryNoteFor(groups: readonly RuleReferenceGroup[]): ReactNode {
+function referenceSummaryNoteFor(profile: ReferenceProfile, groups: readonly RuleReferenceGroup[]): ReactNode {
+  if (profile === "color") {
+    const labels: string[] = [];
+    if (groups.some((group) => !["css-color-keywords", "supported-forms", "global-keywords"].includes(group.dataValue ?? ""))) labels.push("theme palette tokens");
+    if (groups.some((group) => group.dataValue === "css-color-keywords")) labels.push("CSS color keywords");
+    if (groups.some((group) => group.dataValue === "supported-forms")) labels.push("supported forms");
+    if (groups.some((group) => group.dataValue === "global-keywords")) labels.push("global keywords");
+    return `Complete list of ${formattedList(labels)}. Open when you need the generated surface.`;
+  }
+  if (profile === "length") {
+    const labels = groups.map((group) => {
+      if (group.dataValue === "theme-scale") return "theme scale tokens";
+      if (group.dataValue === "numeric-and-length-forms") return "numeric and CSS length forms";
+      if (group.dataValue === "css-keywords") return "supported keywords";
+      if (group.dataValue === "supported-forms") return "variables and arbitrary values";
+      if (group.dataValue === "global-keywords") return "global keywords";
+      return group.title;
+    });
+    return `Complete list of ${formattedList(labels)}. Open when you need the generated surface.`;
+  }
   return `Complete list of ${formattedList(groups.map((group) => group.title))} for this property. Open when you need the generated surface.`;
 }
 
-function referenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
+function semanticReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
   const groupedRows = new Map<SemanticReferenceGroupKey, VocabRow[]>();
   for (const row of rows) {
     const key = semanticGroupKey(row);
@@ -126,16 +358,18 @@ function referenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
     return {
       title,
       dataValue: key,
-      rows: groupRows.map((row) => ({
-        className: row.class,
-        css: row.css,
-        guidance: explainCssDeclarations(row.css),
-      })),
+      rows: groupRows.map(referenceRow),
     };
   });
 
   if (groups.length === 1) groups[0].hideTitle = true;
   return groups;
+}
+
+function referenceGroupsFor(profile: ReferenceProfile, rows: VocabRow[]): RuleReferenceGroup[] {
+  if (profile === "color") return colorReferenceGroupsFor(rows);
+  if (profile === "length") return lengthReferenceGroupsFor(rows);
+  return semanticReferenceGroupsFor(rows);
 }
 
 function cssForExample(css: string) {
@@ -147,7 +381,9 @@ function exampleOwner(category: string, property: string) {
 }
 
 function exampleCss(owner: string, rows: readonly VocabRow[]) {
-  const base = `.vr-example-subject { box-sizing: border-box; min-width: 56px; min-height: 36px; display: inline-grid; place-items: center; padding: 8px 10px; border: 1px solid color-mix(in oklab, currentColor 18%, transparent); background: Canvas; color: CanvasText; }`;
+  const base = `.vr-example-subject { box-sizing: border-box; min-width: 56px; min-height: 36px; display: inline-grid; place-items: center; padding: 8px 10px; border: 1px solid color-mix(in oklab, currentColor 18%, transparent); background: Canvas; color: CanvasText; }
+.vr-example-color { min-width: 76px; min-height: 48px; border-width: 3px; outline: 4px solid currentColor; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 4px; }
+.vr-example-length { min-width: 84px; min-height: 42px; justify-self: start; }`;
   const scoped = rows.map((row, index) => `.vr-example-subject[data-example-owner="${owner}"][data-example-index="${index}"] { ${cssForExample(row.css)} }`);
   return [base, ...scoped].join("\n");
 }
@@ -157,12 +393,18 @@ function representativeRows(rows: VocabRow[]) {
   return rows.slice(0, representativeExampleLimit);
 }
 
-function RuleExamplePreview({ category, property, rows }: { category: string; property: string; rows: VocabRow[] }) {
+function exampleNote(profile: ReferenceProfile, rows: readonly VocabRow[], previewRows: readonly VocabRow[]) {
+  if (rows.length !== previewRows.length) return `Representative samples from ${rows.length} generated tokens. Open Token reference for the complete grouped surface.`;
+  if (profile === "color") return "Each sample focuses on one color authoring form while the full palette and CSS color surface stays in Token reference.";
+  if (profile === "length") return "Each sample focuses on one length or size authoring form while the full generated surface stays in Token reference.";
+  return "Each sample focuses on one generated token form for this property.";
+}
+
+function RuleExamplePreview({ category, property, profile, rows }: { category: string; property: string; profile: ReferenceProfile; rows: VocabRow[] }) {
   if (rows.length === 0) return null;
   const previewRows = representativeRows(rows);
   const owner = exampleOwner(category, property);
-
-  const note = rows.length === previewRows.length ? "Each sample focuses on one generated token form for this property." : `Representative samples from ${rows.length} generated tokens. Open Token reference for the complete grouped surface.`;
+  const note = exampleNote(profile, rows, previewRows);
 
   return (
     <section aria-label="Examples">
@@ -179,7 +421,7 @@ function RuleExamplePreview({ category, property, rows }: { category: string; pr
               <div key={row.class} style={exampleCard}>
                 <code style={exampleLabel}>{row.class}</code>
                 <div style={exampleFrame}>
-                  <span className="vr-example-subject" data-example-mode="generated-preview" data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
+                  <span className={`vr-example-subject vr-example-${profile} ${row.class}`} data-example-mode="generated-preview" data-example-profile={profile} data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
                     Sample
                   </span>
                 </div>
@@ -198,16 +440,17 @@ function anchorPrefixFor(category: string, property: string) {
 
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
-  const referenceGroups = referenceGroupsFor(rows);
+  const referenceProfile = referenceProfileFor(property, rows);
+  const referenceGroups = referenceGroupsFor(referenceProfile, rows);
   const tokenReference = rows.length > 0 ? <RuleReferenceSection groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} groupDataAttribute="data-family" /> : null;
 
   return () => (
-    <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceGroups) : undefined}>
+    <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>
       {Demo ? (
         <Demo />
       ) : (
         <DemoCanvas title={property} intro={learningIntroForProperty(category, property, rows)}>
-          <RuleExamplePreview category={category} property={property} rows={rows} />
+          <RuleExamplePreview category={category} property={property} profile={referenceProfile} rows={rows} />
         </DemoCanvas>
       )}
     </RuleReferenceProvider>

@@ -30,3 +30,15 @@ test("variable demo uses background-color style two-column example rows", () => 
   expect(html.indexOf("Consume color variables")).toBeLessThan(html.indexOf("Consume spacing variables"));
   expect(html.indexOf("Consume spacing variables")).toBeLessThan(html.indexOf("Derived variables"));
 });
+
+test("variable spacing consumers let the variable class own spacing properties", () => {
+  const html = renderToStaticMarkup(<VariableDemo />);
+  const paddingTargets = Array.from(html.matchAll(/class="p:\$gap[^"]*" style="([^"]*)"/g));
+  const widthTargets = Array.from(html.matchAll(/class="w:\$gap[^"]*" style="([^"]*)"/g));
+
+  expect(paddingTargets.length).toBeGreaterThan(0);
+  for (const target of paddingTargets) expect(target[1]).not.toMatch(/(?:^|;)padding:/);
+
+  expect(widthTargets.length).toBeGreaterThan(0);
+  for (const target of widthTargets) expect(target[1]).not.toMatch(/(?:^|;)width:/);
+});

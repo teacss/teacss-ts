@@ -88,6 +88,7 @@ describe("standard story format", () => {
         const tokenReferenceHtml = html.slice(tokenBodyIndex);
         const coreExamplesHtml = html.slice(coreBodyIndex, tokenIndex);
         expect(coreExamplesHtml, `${category}/${property} keeps token reference items out of Core examples`).not.toContain("data-token=");
+        expect(coreExamplesHtml, `${category}/${property} renders Core examples as authored left-right example rows`).toMatch(/data-(?:demo-section|generated|[a-z0-9-]+-example)-row/);
 
         expect(tokenReferenceHtml).not.toContain(">All tokens</h3>");
         expect(tokenReferenceHtml).not.toContain(">Theme tokens</h3>");

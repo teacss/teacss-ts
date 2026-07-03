@@ -140,6 +140,21 @@ function renderedTooltipRows(html) {
   }));
 }
 
+function renderedGeneratedPreviewClassTokens(html) {
+  const tokens = [];
+  for (const m of html.matchAll(/<[^>]+>/g)) {
+    const tag = m[0];
+    if (!tag.includes('data-example-mode="generated-preview"')) continue;
+    const classMatch = tag.match(/\bclass="([^"]+)"/);
+    const tokenMatch = tag.match(/\bdata-example-token="([^"]+)"/);
+    if (!classMatch || !tokenMatch) continue;
+    const token = decodeHtmlAttr(tokenMatch[1]).trim();
+    const classTokens = decodeHtmlAttr(classMatch[1]).trim().split(/\s+/);
+    if (classTokens.includes(token)) tokens.push(token);
+  }
+  return tokens;
+}
+
 async function createStorybookGenerator() {
   const cwd = process.cwd();
   const entryPath = resolve(cwd, "index.css");
@@ -201,6 +216,7 @@ for (const [token, file] of sourceTokens) {
 // 2. Render every Storybook story so dynamic className values are checked too.
 const renderedClassTokens = new Map(); // class token -> first story
 const renderedReferenceTokens = new Map(); // data-token -> first story
+const generatedPreviewClassTokens = new Map(); // class token -> first story
 const invalidRenderedReferenceTokens = [];
 const invalidRenderedTooltips = [];
 const storyFiles = globFiles(["stories/**/*.stories.tsx"], { cwd: process.cwd(), absolute: true });
@@ -218,6 +234,9 @@ for (const file of storyFiles) {
     }
     for (const value of renderedAttrValues(html, "class")) {
       for (const token of value.split(/\s+/)) addToken(renderedClassTokens, token, location);
+    }
+    for (const token of renderedGeneratedPreviewClassTokens(html)) {
+      addToken(generatedPreviewClassTokens, token, location);
     }
     for (const token of renderedAttrValues(html, "data-token")) {
       if (!token) continue;
@@ -246,7 +265,7 @@ for (const [token, location] of renderedClassTokens) {
     if (token.includes(":") || token.startsWith("$")) invalidRenderedClassTokens.push(`${token}   (${location})`);
     continue;
   }
-  if (!scanned.has(token)) missingScannedClassTokens.push(`${token}   (${location})`);
+  if (!scanned.has(token) && !generatedPreviewClassTokens.has(token)) missingScannedClassTokens.push(`${token}   (${location})`);
 }
 
 printFailures("demo source className token(s) emit no CSS", invalidSourceTokens);
