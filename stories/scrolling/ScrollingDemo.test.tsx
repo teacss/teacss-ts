@@ -28,16 +28,11 @@ import {
   ViewTimelineNameDemo,
 } from "./ScrollingDemo";
 
-const scrollingTable = { ...tables.scrolling, ...tables.scrollbars, ...tables.timelines } as Record<string, VocabRow[]>;
+const scrollingTable = { ...tables.scrolling, ...tables.scrollbars } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => scrollingTable[property]?.map((row) => row.class) ?? [];
 const guidedDemos: [string, ComponentType][] = [
-  ["scrollbar-width", ScrollbarWidthDemo],
-  ["scrollbar-color", ScrollbarColorDemo],
-  ["scrollbar-thumb", ScrollbarThumbDemo],
-  ["scrollbar-track", ScrollbarTrackDemo],
-  ["scrollbar-gutter", ScrollbarGutterDemo],
-  ["overscroll-behavior", OverscrollBehaviorDemo],
   ["scroll-behavior", ScrollBehaviorDemo],
+  ["overscroll-behavior", OverscrollBehaviorDemo],
   ["scroll-margin", ScrollMarginDemo],
   ["scroll-padding", ScrollPaddingDemo],
   ["scroll-snap-type", ScrollSnapTypeDemo],
@@ -45,14 +40,19 @@ const guidedDemos: [string, ComponentType][] = [
   ["scroll-snap-stop", ScrollSnapStopDemo],
   ["scroll-start-target", ScrollStartTargetDemo],
   ["scroll-initial-target", ScrollInitialTargetDemo],
-  ["scroll-timeline-axis", ScrollTimelineAxisDemo],
-  ["scroll-timeline-name", ScrollTimelineNameDemo],
-  ["timeline-scope", TimelineScopeDemo],
   ["scroll-timeline", ScrollTimelineDemo],
+  ["scroll-timeline-name", ScrollTimelineNameDemo],
+  ["scroll-timeline-axis", ScrollTimelineAxisDemo],
+  ["view-timeline", ViewTimelineDemo],
+  ["view-timeline-name", ViewTimelineNameDemo],
   ["view-timeline-axis", ViewTimelineAxisDemo],
   ["view-timeline-inset", ViewTimelineInsetDemo],
-  ["view-timeline-name", ViewTimelineNameDemo],
-  ["view-timeline", ViewTimelineDemo],
+  ["timeline-scope", TimelineScopeDemo],
+  ["scrollbar-width", ScrollbarWidthDemo],
+  ["scrollbar-color", ScrollbarColorDemo],
+  ["scrollbar-thumb", ScrollbarThumbDemo],
+  ["scrollbar-track", ScrollbarTrackDemo],
+  ["scrollbar-gutter", ScrollbarGutterDemo],
 ];
 
 function expectTokens(html: string, tokens: readonly string[]) {

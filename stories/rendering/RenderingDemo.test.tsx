@@ -5,7 +5,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, ViewTransitionNameDemo, WillChangeDemo } from "./RenderingDemo";
 
-const renderingTable = tables.rendering as Record<string, VocabRow[]>;
+const renderingTable = tables.graphics as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => renderingTable[property]?.map((row) => row.class) ?? [];
 
 const renderingDemos: [string, ComponentType][] = [

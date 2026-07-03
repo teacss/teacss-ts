@@ -7,7 +7,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, margin: 0 } as const;
 const supportNote = { margin: "8px 0 0", maxWidth: 640, fontSize: 13, lineHeight: 1.5, color: "color-mix(in oklab, currentColor 72%, transparent)" } as const;
-const textTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.overflows, ...tables.decorations, ...tables.writing } as GeneratedVocabTable;
+const textTable = { ...tables.typography, ...tables.overflows, ...tables.decorations } as GeneratedVocabTable;
 
 type TextSample = {
   className: string;

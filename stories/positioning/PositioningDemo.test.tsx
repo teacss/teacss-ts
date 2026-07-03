@@ -5,7 +5,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { AnchorNameDemo, BoxDecorationBreakDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
 
-const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.fragmentation, ...tables.navigations } as Record<string, VocabRow[]>;
+const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.publishing, ...tables.navigations } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => positioningTable[property]?.map((row) => row.class) ?? [];
 const positioningDemos: [string, ComponentType][] = [
   ["display", DisplayDemo],

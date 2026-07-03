@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
+import { BgConicDemo, BgFromDemo, BgLinearDemo, BgRadialDemo, BgToDemo, BgViaDemo } from "./BackgroundGradientsDemo";
 import { BackgroundAttachmentDemo, BackgroundClipDemo, BackgroundColorDemo, BackgroundImageDemo, BackgroundOriginDemo, BackgroundPositionDemo, BackgroundRepeatDemo, BackgroundSizeDemo } from "./BackgroundsDemo";
 
 const meta = {
@@ -19,3 +20,9 @@ export const BackgroundRepeat: Story = { name: "background-repeat", render: prop
 export const BackgroundAttachment: Story = { name: "background-attachment", render: propRender("backgrounds", "background-attachment", BackgroundAttachmentDemo) };
 export const BackgroundOrigin: Story = { name: "background-origin", render: propRender("backgrounds", "background-origin", BackgroundOriginDemo) };
 export const BackgroundClip: Story = { name: "background-clip", render: propRender("backgrounds", "background-clip", BackgroundClipDemo) };
+export const BgLinear: Story = { name: "bg-linear", render: propRender("backgrounds", "bg-linear", BgLinearDemo) };
+export const BgRadial: Story = { name: "bg-radial", render: propRender("backgrounds", "bg-radial", BgRadialDemo) };
+export const BgConic: Story = { name: "bg-conic", render: propRender("backgrounds", "bg-conic", BgConicDemo) };
+export const BgFrom: Story = { name: "bg-from", render: propRender("backgrounds", "bg-from", BgFromDemo) };
+export const BgVia: Story = { name: "bg-via", render: propRender("backgrounds", "bg-via", BgViaDemo) };
+export const BgTo: Story = { name: "bg-to", render: propRender("backgrounds", "bg-to", BgToDemo) };

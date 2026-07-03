@@ -3,7 +3,7 @@ import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSe
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
 
-const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.fragmentation, ...tables.navigations } as GeneratedVocabTable;
+const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.publishing, ...tables.navigations } as GeneratedVocabTable;
 
 function displayGuidance(value: string, className: string) {
   const prefix = className.includes(":") ? "" : "Bare shorthand: ";

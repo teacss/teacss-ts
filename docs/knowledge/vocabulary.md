@@ -21,32 +21,22 @@ Group order:
 - [gutters](#gutters)
 - [containments](#containments)
 - [tables](#tables)
-- [fragmentation](#fragmentation)
 - [publishing](#publishing)
-- [shapes](#shapes)
-- [exclusions](#exclusions)
+- [wrapping](#wrapping)
 - [overflows](#overflows)
 - [scrolling](#scrolling)
 - [scrollbars](#scrollbars)
-- [timelines](#timelines)
 - [fonts](#fonts)
-- [paragraphs](#paragraphs)
-- [textflow](#textflow)
-- [characters](#characters)
-- [hyphenation](#hyphenation)
-- [inlineflow](#inlineflow)
+- [typography](#typography)
 - [decorations](#decorations)
-- [writing](#writing)
 - [contents](#contents)
 - [speech](#speech)
 - [backgrounds](#backgrounds)
-- [gradients](#gradients)
 - [borders](#borders)
 - [outlines](#outlines)
 - [dividers](#dividers)
 - [shadows](#shadows)
-- [framing](#framing)
-- [rendering](#rendering)
+- [graphics](#graphics)
 - [svgs](#svgs)
 - [filters](#filters)
 - [compositing](#compositing)
@@ -56,7 +46,6 @@ Group order:
 - [transitions](#transitions)
 - [animations](#animations)
 - [interactivity](#interactivity)
-- [adjustments](#adjustments)
 - [navigations](#navigations)
 
 ---
@@ -1309,7 +1298,7 @@ Group order:
 | … | Storybook 展示剩余 1 条生成示例 |
 
 
-## fragmentation
+## publishing
 
 ### columns
 
@@ -1428,9 +1417,6 @@ Group order:
 | `margin-trim:block-end` | `margin-trim:block-end;` |
 | … | Storybook 展示剩余 7 条生成示例 |
 
-
-## publishing
-
 ### page
 
 | 名称 | 结果 |
@@ -1515,7 +1501,7 @@ Group order:
 | `footnote-policy:$policy` | `footnote-policy:var(--policy);` |
 
 
-## shapes
+## wrapping
 
 ### shape-outside
 
@@ -1559,8 +1545,6 @@ Group order:
 | `shape-image-threshold:1` | `shape-image-threshold:1;` |
 | `shape-image-threshold:50%` | `shape-image-threshold:50%;` |
 
-
-## exclusions
 
 ### border-boundary
 
@@ -1691,18 +1675,6 @@ Group order:
 
 ## scrolling
 
-### overscroll-behavior
-
-| 名称 | 结果 |
-|---|---|
-| `overscroll-behavior:auto` | `overscroll-behavior:auto;` |
-| `overscroll-behavior:contain` | `overscroll-behavior:contain;` |
-| `overscroll-behavior:none` | `overscroll-behavior:none;` |
-| `overscroll-behavior:inherit` | `overscroll-behavior:inherit;` |
-| `overscroll-behavior:initial` | `overscroll-behavior:initial;` |
-| `overscroll-behavior:revert` | `overscroll-behavior:revert;` |
-| … | Storybook 展示剩余 34 条生成示例 |
-
 ### scroll-behavior
 
 | 名称 | 结果 |
@@ -1714,6 +1686,18 @@ Group order:
 | `scroll-behavior:revert` | `scroll-behavior:revert;` |
 | `scroll-behavior:revert-layer` | `scroll-behavior:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
+
+### overscroll-behavior
+
+| 名称 | 结果 |
+|---|---|
+| `overscroll-behavior:auto` | `overscroll-behavior:auto;` |
+| `overscroll-behavior:contain` | `overscroll-behavior:contain;` |
+| `overscroll-behavior:none` | `overscroll-behavior:none;` |
+| `overscroll-behavior:inherit` | `overscroll-behavior:inherit;` |
+| `overscroll-behavior:initial` | `overscroll-behavior:initial;` |
+| `overscroll-behavior:revert` | `overscroll-behavior:revert;` |
+| … | Storybook 展示剩余 34 条生成示例 |
 
 ### scroll-margin
 
@@ -1823,64 +1807,6 @@ Group order:
 | `scroll-initial-target:revert-layer` | `scroll-initial-target:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-
-## scrollbars
-
-### scrollbar-width
-
-| 名称 | 结果 |
-|---|---|
-| `scrollbar-width:auto` | `scrollbar-width:auto;` |
-| `scrollbar-width:thin` | `scrollbar-width:thin;` |
-| `scrollbar-width:none` | `scrollbar-width:none;` |
-
-### scrollbar-color
-
-| 名称 | 结果 |
-|---|---|
-| `scrollbar-color:gray-100` | `scrollbar-color:var(--color-gray-100);` |
-| `scrollbar-color:gray-150` | `scrollbar-color:var(--color-gray-150);` |
-| `scrollbar-color:gray-200` | `scrollbar-color:var(--color-gray-200);` |
-| `scrollbar-color:gray-300` | `scrollbar-color:var(--color-gray-300);` |
-| `scrollbar-color:gray-400` | `scrollbar-color:var(--color-gray-400);` |
-| `scrollbar-color:gray-500` | `scrollbar-color:var(--color-gray-500);` |
-| … | Storybook 展示剩余 370 条生成示例 |
-
-### scrollbar-thumb
-
-| 名称 | 结果 |
-|---|---|
-| `scrollbar-thumb:gray-100` | `--T-scrollbar-thumb:var(--color-gray-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-thumb:gray-150` | `--T-scrollbar-thumb:var(--color-gray-150);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-thumb:gray-200` | `--T-scrollbar-thumb:var(--color-gray-200);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-thumb:gray-300` | `--T-scrollbar-thumb:var(--color-gray-300);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-thumb:gray-400` | `--T-scrollbar-thumb:var(--color-gray-400);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-thumb:gray-500` | `--T-scrollbar-thumb:var(--color-gray-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| … | Storybook 展示剩余 370 条生成示例 |
-
-### scrollbar-track
-
-| 名称 | 结果 |
-|---|---|
-| `scrollbar-track:gray-100` | `--T-scrollbar-track:var(--color-gray-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-track:gray-150` | `--T-scrollbar-track:var(--color-gray-150);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-track:gray-200` | `--T-scrollbar-track:var(--color-gray-200);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-track:gray-300` | `--T-scrollbar-track:var(--color-gray-300);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-track:gray-400` | `--T-scrollbar-track:var(--color-gray-400);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| `scrollbar-track:gray-500` | `--T-scrollbar-track:var(--color-gray-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
-| … | Storybook 展示剩余 370 条生成示例 |
-
-### scrollbar-gutter
-
-| 名称 | 结果 |
-|---|---|
-| `scrollbar-gutter:auto` | `scrollbar-gutter:auto;` |
-| `scrollbar-gutter:stable` | `scrollbar-gutter:stable;` |
-| `scrollbar-gutter:both-edges` | `scrollbar-gutter:stable both-edges;` |
-
-
-## timelines
-
 ### scroll-timeline
 
 | 名称 | 结果 |
@@ -1957,6 +1883,61 @@ Group order:
 | `timeline-scope:$scope` | `timeline-scope:var(--scope);` |
 | `timeline-scope:inherit` | `timeline-scope:inherit;` |
 | … | Storybook 展示剩余 4 条生成示例 |
+
+
+## scrollbars
+
+### scrollbar-width
+
+| 名称 | 结果 |
+|---|---|
+| `scrollbar-width:auto` | `scrollbar-width:auto;` |
+| `scrollbar-width:thin` | `scrollbar-width:thin;` |
+| `scrollbar-width:none` | `scrollbar-width:none;` |
+
+### scrollbar-color
+
+| 名称 | 结果 |
+|---|---|
+| `scrollbar-color:gray-100` | `scrollbar-color:var(--color-gray-100);` |
+| `scrollbar-color:gray-150` | `scrollbar-color:var(--color-gray-150);` |
+| `scrollbar-color:gray-200` | `scrollbar-color:var(--color-gray-200);` |
+| `scrollbar-color:gray-300` | `scrollbar-color:var(--color-gray-300);` |
+| `scrollbar-color:gray-400` | `scrollbar-color:var(--color-gray-400);` |
+| `scrollbar-color:gray-500` | `scrollbar-color:var(--color-gray-500);` |
+| … | Storybook 展示剩余 370 条生成示例 |
+
+### scrollbar-thumb
+
+| 名称 | 结果 |
+|---|---|
+| `scrollbar-thumb:gray-100` | `--T-scrollbar-thumb:var(--color-gray-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-thumb:gray-150` | `--T-scrollbar-thumb:var(--color-gray-150);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-thumb:gray-200` | `--T-scrollbar-thumb:var(--color-gray-200);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-thumb:gray-300` | `--T-scrollbar-thumb:var(--color-gray-300);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-thumb:gray-400` | `--T-scrollbar-thumb:var(--color-gray-400);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-thumb:gray-500` | `--T-scrollbar-thumb:var(--color-gray-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| … | Storybook 展示剩余 370 条生成示例 |
+
+### scrollbar-track
+
+| 名称 | 结果 |
+|---|---|
+| `scrollbar-track:gray-100` | `--T-scrollbar-track:var(--color-gray-100);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-track:gray-150` | `--T-scrollbar-track:var(--color-gray-150);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-track:gray-200` | `--T-scrollbar-track:var(--color-gray-200);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-track:gray-300` | `--T-scrollbar-track:var(--color-gray-300);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-track:gray-400` | `--T-scrollbar-track:var(--color-gray-400);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| `scrollbar-track:gray-500` | `--T-scrollbar-track:var(--color-gray-500);scrollbar-color:var(--T-scrollbar-thumb, transparent) var(--T-scrollbar-track, transparent);` |
+| … | Storybook 展示剩余 370 条生成示例 |
+
+### scrollbar-gutter
+
+| 名称 | 结果 |
+|---|---|
+| `scrollbar-gutter:auto` | `scrollbar-gutter:auto;` |
+| `scrollbar-gutter:stable` | `scrollbar-gutter:stable;` |
+| `scrollbar-gutter:both-edges` | `scrollbar-gutter:stable both-edges;` |
 
 
 ## fonts
@@ -2257,7 +2238,7 @@ Group order:
 | … | Storybook 展示剩余 5 条生成示例 |
 
 
-## paragraphs
+## typography
 
 ### text-align
 
@@ -2371,8 +2352,6 @@ Group order:
 | `initial-letter-wrap:initial` | `initial-letter-wrap:initial;` |
 | … | Storybook 展示剩余 5 条生成示例 |
 
-
-## textflow
 
 ### text-box-trim
 
@@ -2537,8 +2516,6 @@ Group order:
 | … | Storybook 展示剩余 1 条生成示例 |
 
 
-## characters
-
 ### text-color
 
 | 名称 | 结果 |
@@ -2658,8 +2635,6 @@ Group order:
 | … | Storybook 展示剩余 5 条生成示例 |
 
 
-## hyphenation
-
 ### hyphens
 
 | 名称 | 结果 |
@@ -2716,8 +2691,6 @@ Group order:
 | `hyphenate-limit-last:inherit` | `hyphenate-limit-last:inherit;` |
 | … | Storybook 展示剩余 4 条生成示例 |
 
-
-## inlineflow
 
 ### vertical-align
 
@@ -2919,6 +2892,112 @@ Group order:
 | `inline-sizing:initial` | `inline-sizing:initial;` |
 | `inline-sizing:revert` | `inline-sizing:revert;` |
 | `inline-sizing:revert-layer` | `inline-sizing:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
+
+
+### writing-mode
+
+| 名称 | 结果 |
+|---|---|
+| `writing-mode:horizontal-tb` | `writing-mode:horizontal-tb;` |
+| `writing-mode:vertical-rl` | `writing-mode:vertical-rl;` |
+| `writing-mode:vertical-lr` | `writing-mode:vertical-lr;` |
+| `writing-mode:sideways-rl` | `writing-mode:sideways-rl;` |
+| `writing-mode:sideways-lr` | `writing-mode:sideways-lr;` |
+| `writing-mode:normal` | `writing-mode:horizontal-tb;` |
+
+### direction
+
+| 名称 | 结果 |
+|---|---|
+| `direction:ltr` | `direction:ltr;` |
+| `direction:rtl` | `direction:rtl;` |
+| `direction:inherit` | `direction:inherit;` |
+| `direction:initial` | `direction:initial;` |
+| `direction:revert` | `direction:revert;` |
+| `direction:revert-layer` | `direction:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
+
+### unicode-bidi
+
+| 名称 | 结果 |
+|---|---|
+| `unicode-bidi:normal` | `unicode-bidi:normal;` |
+| `unicode-bidi:embed` | `unicode-bidi:embed;` |
+| `unicode-bidi:isolate` | `unicode-bidi:isolate;` |
+| `unicode-bidi:bidi-override` | `unicode-bidi:bidi-override;` |
+| `unicode-bidi:isolate-override` | `unicode-bidi:isolate-override;` |
+| `unicode-bidi:plaintext` | `unicode-bidi:plaintext;` |
+| … | Storybook 展示剩余 5 条生成示例 |
+
+### text-orientation
+
+| 名称 | 结果 |
+|---|---|
+| `text-orientation:mixed` | `text-orientation:mixed;` |
+| `text-orientation:upright` | `text-orientation:upright;` |
+| `text-orientation:sideways` | `text-orientation:sideways;` |
+| `text-orientation:sideways-right` | `text-orientation:sideways-right;` |
+| `text-orientation:use-glyph-orientation` | `text-orientation:use-glyph-orientation;` |
+
+### text-combine-upright
+
+| 名称 | 结果 |
+|---|---|
+| `text-combine-upright:none` | `text-combine-upright:none;` |
+| `text-combine-upright:all` | `text-combine-upright:all;` |
+| `text-combine-upright:inherit` | `text-combine-upright:inherit;` |
+| `text-combine-upright:initial` | `text-combine-upright:initial;` |
+| `text-combine-upright:revert` | `text-combine-upright:revert;` |
+| `text-combine-upright:revert-layer` | `text-combine-upright:revert-layer;` |
+| … | Storybook 展示剩余 1 条生成示例 |
+
+### ruby-position
+
+| 名称 | 结果 |
+|---|---|
+| `ruby-position:alternate` | `ruby-position:alternate;` |
+| `ruby-position:over` | `ruby-position:over;` |
+| `ruby-position:under` | `ruby-position:under;` |
+| `ruby-position:inter-character` | `ruby-position:inter-character;` |
+| `ruby-position:inherit` | `ruby-position:inherit;` |
+| `ruby-position:initial` | `ruby-position:initial;` |
+| … | Storybook 展示剩余 4 条生成示例 |
+
+### ruby-align
+
+| 名称 | 结果 |
+|---|---|
+| `ruby-align:start` | `ruby-align:start;` |
+| `ruby-align:center` | `ruby-align:center;` |
+| `ruby-align:space-between` | `ruby-align:space-between;` |
+| `ruby-align:space-around` | `ruby-align:space-around;` |
+| `ruby-align:inherit` | `ruby-align:inherit;` |
+| `ruby-align:initial` | `ruby-align:initial;` |
+| … | Storybook 展示剩余 3 条生成示例 |
+
+### ruby-merge
+
+| 名称 | 结果 |
+|---|---|
+| `ruby-merge:separate` | `ruby-merge:separate;` |
+| `ruby-merge:merge` | `ruby-merge:merge;` |
+| `ruby-merge:auto` | `ruby-merge:auto;` |
+| `ruby-merge:inherit` | `ruby-merge:inherit;` |
+| `ruby-merge:initial` | `ruby-merge:initial;` |
+| `ruby-merge:revert` | `ruby-merge:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
+
+### ruby-overhang
+
+| 名称 | 结果 |
+|---|---|
+| `ruby-overhang:auto` | `ruby-overhang:auto;` |
+| `ruby-overhang:none` | `ruby-overhang:none;` |
+| `ruby-overhang:inherit` | `ruby-overhang:inherit;` |
+| `ruby-overhang:initial` | `ruby-overhang:initial;` |
+| `ruby-overhang:revert` | `ruby-overhang:revert;` |
+| `ruby-overhang:revert-layer` | `ruby-overhang:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
 
@@ -3156,114 +3235,6 @@ Group order:
 | `text-stroke-color:gray-400` | `-webkit-text-stroke-color:var(--color-gray-400);` |
 | `text-stroke-color:gray-500` | `-webkit-text-stroke-color:var(--color-gray-500);` |
 | … | Storybook 展示剩余 370 条生成示例 |
-
-
-## writing
-
-### writing-mode
-
-| 名称 | 结果 |
-|---|---|
-| `writing-mode:horizontal-tb` | `writing-mode:horizontal-tb;` |
-| `writing-mode:vertical-rl` | `writing-mode:vertical-rl;` |
-| `writing-mode:vertical-lr` | `writing-mode:vertical-lr;` |
-| `writing-mode:sideways-rl` | `writing-mode:sideways-rl;` |
-| `writing-mode:sideways-lr` | `writing-mode:sideways-lr;` |
-| `writing-mode:normal` | `writing-mode:horizontal-tb;` |
-
-### direction
-
-| 名称 | 结果 |
-|---|---|
-| `direction:ltr` | `direction:ltr;` |
-| `direction:rtl` | `direction:rtl;` |
-| `direction:inherit` | `direction:inherit;` |
-| `direction:initial` | `direction:initial;` |
-| `direction:revert` | `direction:revert;` |
-| `direction:revert-layer` | `direction:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
-### unicode-bidi
-
-| 名称 | 结果 |
-|---|---|
-| `unicode-bidi:normal` | `unicode-bidi:normal;` |
-| `unicode-bidi:embed` | `unicode-bidi:embed;` |
-| `unicode-bidi:isolate` | `unicode-bidi:isolate;` |
-| `unicode-bidi:bidi-override` | `unicode-bidi:bidi-override;` |
-| `unicode-bidi:isolate-override` | `unicode-bidi:isolate-override;` |
-| `unicode-bidi:plaintext` | `unicode-bidi:plaintext;` |
-| … | Storybook 展示剩余 5 条生成示例 |
-
-### text-orientation
-
-| 名称 | 结果 |
-|---|---|
-| `text-orientation:mixed` | `text-orientation:mixed;` |
-| `text-orientation:upright` | `text-orientation:upright;` |
-| `text-orientation:sideways` | `text-orientation:sideways;` |
-| `text-orientation:sideways-right` | `text-orientation:sideways-right;` |
-| `text-orientation:use-glyph-orientation` | `text-orientation:use-glyph-orientation;` |
-
-### text-combine-upright
-
-| 名称 | 结果 |
-|---|---|
-| `text-combine-upright:none` | `text-combine-upright:none;` |
-| `text-combine-upright:all` | `text-combine-upright:all;` |
-| `text-combine-upright:inherit` | `text-combine-upright:inherit;` |
-| `text-combine-upright:initial` | `text-combine-upright:initial;` |
-| `text-combine-upright:revert` | `text-combine-upright:revert;` |
-| `text-combine-upright:revert-layer` | `text-combine-upright:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
-
-### ruby-position
-
-| 名称 | 结果 |
-|---|---|
-| `ruby-position:alternate` | `ruby-position:alternate;` |
-| `ruby-position:over` | `ruby-position:over;` |
-| `ruby-position:under` | `ruby-position:under;` |
-| `ruby-position:inter-character` | `ruby-position:inter-character;` |
-| `ruby-position:inherit` | `ruby-position:inherit;` |
-| `ruby-position:initial` | `ruby-position:initial;` |
-| … | Storybook 展示剩余 4 条生成示例 |
-
-### ruby-align
-
-| 名称 | 结果 |
-|---|---|
-| `ruby-align:start` | `ruby-align:start;` |
-| `ruby-align:center` | `ruby-align:center;` |
-| `ruby-align:space-between` | `ruby-align:space-between;` |
-| `ruby-align:space-around` | `ruby-align:space-around;` |
-| `ruby-align:inherit` | `ruby-align:inherit;` |
-| `ruby-align:initial` | `ruby-align:initial;` |
-| … | Storybook 展示剩余 3 条生成示例 |
-
-### ruby-merge
-
-| 名称 | 结果 |
-|---|---|
-| `ruby-merge:separate` | `ruby-merge:separate;` |
-| `ruby-merge:merge` | `ruby-merge:merge;` |
-| `ruby-merge:auto` | `ruby-merge:auto;` |
-| `ruby-merge:inherit` | `ruby-merge:inherit;` |
-| `ruby-merge:initial` | `ruby-merge:initial;` |
-| `ruby-merge:revert` | `ruby-merge:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
-### ruby-overhang
-
-| 名称 | 结果 |
-|---|---|
-| `ruby-overhang:auto` | `ruby-overhang:auto;` |
-| `ruby-overhang:none` | `ruby-overhang:none;` |
-| `ruby-overhang:inherit` | `ruby-overhang:inherit;` |
-| `ruby-overhang:initial` | `ruby-overhang:initial;` |
-| `ruby-overhang:revert` | `ruby-overhang:revert;` |
-| `ruby-overhang:revert-layer` | `ruby-overhang:revert-layer;` |
-| … | Storybook 展示剩余 1 条生成示例 |
 
 
 ## contents
@@ -3698,9 +3669,6 @@ Group order:
 | `bg-clip:padding` | `background-clip:padding-box;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-
-## gradients
-
 ### bg-linear
 
 | 名称 | 结果 |
@@ -3773,6 +3741,8 @@ Group order:
 | `bg-to:gray-500` | `--T-bg-gradient-to:var(--color-gray-500);--T-bg-gradient-stops:var(--T-bg-gradient-via-stops, var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab), var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position));` |
 | … | Storybook 展示剩余 373 条生成示例 |
 
+## borders
+
 ### border-linear
 
 | 名称 | 结果 |
@@ -3844,9 +3814,6 @@ Group order:
 | `border-to:gray-400` | `--T-border-gradient-to:var(--color-gray-400);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
 | `border-to:gray-500` | `--T-border-gradient-to:var(--color-gray-500);--T-border-gradient-stops:var(--T-border-gradient-via-stops, var(--T-border-gradient-position,) var(--T-border-gradient-shape,) var(--T-border-gradient-size,) var(--T-border-gradient-at,) var(--T-border-gradient-interp, in oklab), var(--T-border-gradient-from) var(--T-border-gradient-from-position), var(--T-border-gradient-to) var(--T-border-gradient-to-position));` |
 | … | Storybook 展示剩余 373 条生成示例 |
-
-
-## borders
 
 ### border
 
@@ -4318,7 +4285,7 @@ Group order:
 | … | Storybook 展示剩余 370 条生成示例 |
 
 
-## framing
+## graphics
 
 ### aspect-ratio
 
@@ -4362,8 +4329,6 @@ Group order:
 | `image-orientation:revert-layer` | `image-orientation:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-
-## rendering
 
 ### will-change
 
@@ -5809,8 +5774,6 @@ Group order:
 | `window-drag:revert-layer` | `window-drag:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-
-## adjustments
 
 ### appearance
 

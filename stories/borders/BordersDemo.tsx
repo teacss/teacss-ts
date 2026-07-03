@@ -7,7 +7,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const box = { padding: "10px 14px", background: "color-mix(in oklab, currentColor 3%, transparent)", display: "inline-block" } as const;
 const surface = { background: "color-mix(in oklab, currentColor 3%, transparent)" } as const;
-const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers, ...tables.gradients } as GeneratedVocabTable;
+const bordersTable = { ...tables.borders, ...tables.outlines, ...tables.dividers } as GeneratedVocabTable;
 
 // Three stacked rows, used by the divide-* demos to show borders inserted
 // between children.

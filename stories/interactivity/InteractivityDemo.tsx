@@ -9,7 +9,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
-const interactivityTable = { ...tables.interactivity, ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
+const interactivityTable = { ...tables.interactivity, ...tables.navigations } as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 

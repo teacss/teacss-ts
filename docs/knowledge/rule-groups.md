@@ -20,10 +20,10 @@
 
 - 常用优先:新手高频会找的 box、layout、text、paint 基础能力靠前,低频出版、语音、HDR、空间导航等能力靠后。
 - 依赖优先:先放会影响后续理解的基础概念,例如 `layouts` 先于 `flexbox` / `grids`,layout 先于 `overflows` / `scrolling`,`transforms` 先于 `transitions` / `animations`。
-- 相邻相关:经常一起学习或一起使用的 group 靠近,例如 `borders` / `outlines` / `shadows`,以及 `overflows` / `scrolling` / `scrollbars` / `timelines`。
+- 相邻相关:经常一起学习或一起使用的 group 靠近,例如 `borders` / `outlines` / `shadows`,以及 `overflows` / `scrolling` / `scrollbars`。
 - 家族内也按学习顺序排:先常用 shorthand/核心 longhand,再方向/轴向变体,最后实验性或专业属性。
 - 前缀优先:同一明确功能前缀的 rules 尽量放在同一 group 或相邻位置,例如 `text-decoration-*`、`block-step-*`、`backdrop-*`;`min-*` / `max-*` 这类通用修饰前缀优先跟随它修饰的功能族。
-- 语义例外:当前缀相同但功能边界更强时,优先按语义归属,例如 `text-overflow` 归 `overflows/`,`text-shadow` 归 `shadows/`,`line-height` 归 `paragraphs/`,`line-height-step` 归 `inlineflow/`,`border-collapse` 归 `tables/`。
+- 语义例外:当前缀相同但功能边界更强时,优先按语义归属,例如 `text-overflow` 归 `overflows/`,`text-shadow` 归 `shadows/`,`line-height` / `line-height-step` 归 `typography/`,`border-collapse` 归 `tables/`。
 - W3C module 决定语义参考和归属解释,但不单独决定排序;排序首先服务新手学习和 LLM 预测。
 
 ## 目录树
@@ -162,7 +162,7 @@ tables/  # W3C: CSS Tables
   caption-side
   empty-cells
 
-fragmentation/  # W3C: CSS Multi-column Layout, CSS Fragmentation
+publishing/  # W3C: CSS Multi-column Layout, CSS Fragmentation, CSS Paged Media, CSS Generated Content for Paged Media
   columns
   column-count
   column-width
@@ -173,8 +173,6 @@ fragmentation/  # W3C: CSS Multi-column Layout, CSS Fragmentation
   break-inside
   box-decoration-break
   margin-trim
-
-publishing/  # W3C: CSS Paged Media, CSS Generated Content for Paged Media
   page
   orphans
   widows
@@ -185,13 +183,11 @@ publishing/  # W3C: CSS Paged Media, CSS Generated Content for Paged Media
   footnote-display
   footnote-policy
 
-shapes/  # W3C: CSS Shapes
+wrapping/  # W3C: CSS Shapes, CSS Exclusions
   shape-outside
   shape-inside
   shape-margin
   shape-image-threshold
-
-exclusions/  # W3C: CSS Exclusions
   border-boundary
   wrap-flow
   wrap-through
@@ -207,9 +203,9 @@ overflows/  # W3C: CSS Overflow
   max-lines
   continue
 
-scrolling/  # W3C: CSS Overflow, CSS Overscroll Behavior
-  overscroll-behavior
+scrolling/  # W3C: CSS Overflow, CSS Overscroll Behavior, CSS Scroll Snap, CSS Scroll-driven Animations
   scroll-behavior
+  overscroll-behavior
   scroll-margin
   scroll-padding
   scroll-snap-type
@@ -219,15 +215,6 @@ scrolling/  # W3C: CSS Overflow, CSS Overscroll Behavior
   scroll-target-group
   scroll-start-target
   scroll-initial-target
-
-scrollbars/  # W3C: CSS Scrollbars
-  scrollbar-width
-  scrollbar-color
-  scrollbar-thumb
-  scrollbar-track
-  scrollbar-gutter
-
-timelines/  # W3C: CSS Scroll-driven Animations
   scroll-timeline
   scroll-timeline-name
   scroll-timeline-axis
@@ -236,6 +223,13 @@ timelines/  # W3C: CSS Scroll-driven Animations
   view-timeline-axis
   view-timeline-inset
   timeline-scope
+
+scrollbars/  # W3C: CSS Scrollbars
+  scrollbar-width
+  scrollbar-color
+  scrollbar-thumb
+  scrollbar-track
+  scrollbar-gutter
 
 fonts/  # W3C: CSS Fonts
   font-family
@@ -265,7 +259,7 @@ fonts/  # W3C: CSS Fonts
   font-language-override
   font-palette
 
-paragraphs/  # W3C: CSS Text, CSS Inline Layout, CSS Rhythmic Sizing
+typography/  # W3C: CSS Text, CSS Inline Layout, CSS Rhythmic Sizing, CSS Writing Modes, CSS Ruby
   text-align
   text-align-last
   text-align-all
@@ -276,8 +270,6 @@ paragraphs/  # W3C: CSS Text, CSS Inline Layout, CSS Rhythmic Sizing
   initial-letter
   initial-letter-align
   initial-letter-wrap
-
-textflow/  # W3C: CSS Text, CSS Inline Layout
   text-box-trim
   text-box-edge
   text-wrap
@@ -292,8 +284,6 @@ textflow/  # W3C: CSS Text, CSS Inline Layout
   line-break
   overflow-wrap
   word-break
-
-characters/  # W3C: CSS Color, CSS Text
   text-color
   text-transform
   text-autospace
@@ -304,16 +294,12 @@ characters/  # W3C: CSS Color, CSS Text
   word-space-transform
   tab-size
   hanging-punctuation
-
-hyphenation/  # W3C: CSS Text
   hyphens
   hyphenate-character
   hyphenate-limit-zone
   hyphenate-limit-chars
   hyphenate-limit-lines
   hyphenate-limit-last
-
-inlineflow/  # W3C: CSS Inline Layout, CSS Line Grid
   vertical-align
   line-grid
   line-snap
@@ -331,6 +317,15 @@ inlineflow/  # W3C: CSS Inline Layout, CSS Line Grid
   block-step-align
   block-step-round
   inline-sizing
+  writing-mode
+  direction
+  unicode-bidi
+  text-orientation
+  text-combine-upright
+  ruby-position
+  ruby-align
+  ruby-merge
+  ruby-overhang
 
 decorations/  # W3C: CSS Text Decoration, CSS Fill and Stroke
   text-decoration-line
@@ -354,17 +349,6 @@ decorations/  # W3C: CSS Text Decoration, CSS Fill and Stroke
   text-stroke
   text-stroke-width
   text-stroke-color
-
-writing/  # W3C: CSS Writing Modes, CSS Ruby
-  writing-mode
-  direction
-  unicode-bidi
-  text-orientation
-  text-combine-upright
-  ruby-position
-  ruby-align
-  ruby-merge
-  ruby-overhang
 
 contents/  # W3C: CSS Generated Content, CSS Lists and Counters
   content
@@ -410,20 +394,12 @@ backgrounds/  # W3C: CSS Backgrounds and Borders
   background-attachment
   background-origin
   background-clip
-
-gradients/  # W3C: CSS Images, CSS Backgrounds and Borders
   bg-linear
   bg-radial
   bg-conic
   bg-from
   bg-via
   bg-to
-  border-linear
-  border-radial
-  border-conic
-  border-from
-  border-via
-  border-to
 
 borders/  # W3C: CSS Backgrounds and Borders, CSS Borders
   border
@@ -437,6 +413,12 @@ borders/  # W3C: CSS Backgrounds and Borders, CSS Borders
   border-image-width
   border-image-outset
   border-repeat
+  border-linear
+  border-radial
+  border-conic
+  border-from
+  border-via
+  border-to
   border-radius
   corner
   corner-shape
@@ -474,13 +456,11 @@ shadows/  # W3C: CSS Borders, CSS Text Decoration, CSS Basic User Interface, Tea
   text-shadow
   text-shadow-color
 
-framing/  # W3C: CSS Sizing, CSS Images, CSS Replaced Content
+graphics/  # W3C: CSS Sizing, CSS Images, CSS Replaced Content, CSS Will Change, CSS Color HDR, SVG rendering properties
   aspect-ratio
   object-fit
   object-position
   image-orientation
-
-rendering/  # W3C: CSS Will Change, CSS Color HDR, CSS Images, SVG rendering properties
   will-change
   dynamic-range-limit
   text-rendering
@@ -620,7 +600,7 @@ animations/  # W3C: CSS Animations
   animation-range-start
   animation-range-end
 
-interactivity/  # W3C: CSS Basic User Interface, Pointer Events
+interactivity/  # W3C: CSS Basic User Interface, Pointer Events, CSS Color Adjustment, CSS Color
   cursor
   pointer-events
   user-select
@@ -632,8 +612,6 @@ interactivity/  # W3C: CSS Basic User Interface, Pointer Events
   interest-delay-start
   interest-delay-end
   window-drag
-
-adjustments/  # W3C: CSS Basic User Interface, CSS Color Adjustment, CSS Color
   appearance
   field-sizing
   accent-color
@@ -677,18 +655,18 @@ parse -> condition resolution -> normalization -> rule matching -> generation ->
 |---|---|
 | `variable` | `bases/variable` |
 | `positioning` | `layouts`, `anchors`, `navigations` |
-| `layout` | `fragmentation`, `bases/reset`, `overflows`, `framing`, `sizing`, `shapes`, `exclusions` |
-| `typography` | `paragraphs`, `textflow`, `characters`, `hyphenation`, `inlineflow`, `writing` |
-| `text` | `paragraphs`, `textflow`, `characters`, `hyphenation`, `inlineflow`, `decorations`, `writing` |
+| `layout` | `publishing`, `bases/reset`, `wrapping`, `graphics`, `overflows`, `sizing` |
+| `typography` | `typography` |
+| `text` | `typography`, `decorations` |
 | `gaps` | `gutters` |
 | `counters` | `contents`, `publishing` |
-| `backgrounds` | `backgrounds`, `gradients` |
-| `borders` | `borders`, `outlines`, `dividers`, `gradients` |
+| `backgrounds` | `backgrounds` |
+| `borders` | `borders`, `outlines`, `dividers` |
 | `shadows` | `shadows` |
 | `filters` | `filters` |
 | `compositing` | `compositing` |
 | `transforms` | `transforms`, `motions` |
-| `rendering` | `rendering`, `transitions` |
-| `scrolling` | `scrolling`, `scrollbars`, `timelines` |
-| `interactivity` | `interactivity`, `adjustments`, `navigations`, `rendering` |
-| `a11y` | `navigations`, `adjustments` |
+| `rendering` | `graphics`, `transitions` |
+| `scrolling` | `scrolling`, `scrollbars` |
+| `interactivity` | `interactivity`, `navigations`, `graphics` |
+| `a11y` | `navigations`, `interactivity` |

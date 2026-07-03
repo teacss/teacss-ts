@@ -8,7 +8,7 @@ import tables from "../_vocab/tables.generated.json";
 
 type LayoutRow = GeneratedGuidanceRow;
 
-const layoutTable = { ...tables.bases, ...tables.fragmentation, ...tables.publishing, ...tables.overflows, ...tables.framing, ...tables.shapes, ...tables.exclusions } as GeneratedVocabTable;
+const layoutTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";

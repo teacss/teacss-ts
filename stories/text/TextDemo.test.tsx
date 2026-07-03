@@ -30,7 +30,7 @@ import {
   TextWrapStyleDemo,
 } from "./TextDemo";
 
-const textTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.overflows, ...tables.decorations, ...tables.writing } as Record<string, VocabRow[]>;
+const textTable = { ...tables.typography, ...tables.overflows, ...tables.decorations } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => textTable[property]?.map((row) => row.class) ?? [];
 const dataTokenMarkup = (token: string) => `data-token="${token.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`;
 

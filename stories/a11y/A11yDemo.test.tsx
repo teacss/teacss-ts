@@ -5,7 +5,7 @@ import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { ForcedColorAdjustDemo, ScreenReaderDemo } from "./A11yDemo";
 
-const a11yTable = { ...tables.adjustments, ...tables.navigations } as Record<string, VocabRow[]>;
+const a11yTable = { ...tables.interactivity, ...tables.navigations } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => a11yTable[property]?.map((row) => row.class) ?? [];
 
 const a11yDemos: [string, ComponentType][] = [

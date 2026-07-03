@@ -42,32 +42,22 @@ export const alignments: Rule<Theme>[] = alignmentRules;
 export const gutters: Rule<Theme>[] = gapRules;
 export const containments: Rule<Theme>[] = containmentRules;
 export const tables: Rule<Theme>[] = tableRules;
-export const fragmentation: Rule<Theme>[] = layoutRules;
-export const publishing: Rule<Theme>[] = [];
-export const shapes: Rule<Theme>[] = [];
-export const exclusions: Rule<Theme>[] = [];
+export const publishing: Rule<Theme>[] = layoutRules;
+export const wrapping: Rule<Theme>[] = [];
 export const overflows: Rule<Theme>[] = [];
 export const scrolling: Rule<Theme>[] = scrollingRules;
 export const scrollbars: Rule<Theme>[] = [];
-export const timelines: Rule<Theme>[] = [];
 export const fonts: Rule<Theme>[] = fontRules;
-export const paragraphs: Rule<Theme>[] = typographyRules;
-export const textflow: Rule<Theme>[] = [];
-export const characters: Rule<Theme>[] = [];
-export const hyphenation: Rule<Theme>[] = [];
-export const inlineflow: Rule<Theme>[] = [];
+export const typography: Rule<Theme>[] = typographyRules;
 export const decorations: Rule<Theme>[] = textRules;
-export const writing: Rule<Theme>[] = [];
 export const contents: Rule<Theme>[] = counterRules;
 export const speech: Rule<Theme>[] = speechRules;
 export const backgrounds: Rule<Theme>[] = backgroundRules;
-export const gradients: Rule<Theme>[] = [];
 export const borders: Rule<Theme>[] = borderRules;
 export const outlines: Rule<Theme>[] = [];
 export const dividers: Rule<Theme>[] = [];
 export const shadows: Rule<Theme>[] = shadowRules;
-export const framing: Rule<Theme>[] = [];
-export const rendering: Rule<Theme>[] = renderingRules;
+export const graphics: Rule<Theme>[] = renderingRules;
 export const svgs: Rule<Theme>[] = svgRules;
 export const filters: Rule<Theme>[] = filterRules;
 export const compositing: Rule<Theme>[] = compositingRules;
@@ -76,8 +66,7 @@ export const transforms: Rule<Theme>[] = transformRules;
 export const motions: Rule<Theme>[] = [];
 export const transitions: Rule<Theme>[] = transitionRules;
 export const animations: Rule<Theme>[] = animationRules;
-export const interactivity: Rule<Theme>[] = interactivityRules;
-export const adjustments: Rule<Theme>[] = a11yRules;
+export const interactivity: Rule<Theme>[] = [...interactivityRules, ...a11yRules];
 export const navigations: Rule<Theme>[] = [];
 
 export const rules: Rule<Theme>[] = [
@@ -92,32 +81,22 @@ export const rules: Rule<Theme>[] = [
   gutters,
   containments,
   tables,
-  fragmentation,
   publishing,
-  shapes,
-  exclusions,
+  wrapping,
   overflows,
   scrolling,
   scrollbars,
-  timelines,
   fonts,
-  paragraphs,
-  textflow,
-  characters,
-  hyphenation,
-  inlineflow,
+  typography,
   decorations,
-  writing,
   contents,
   speech,
   backgrounds,
-  gradients,
   borders,
   outlines,
   dividers,
   shadows,
-  framing,
-  rendering,
+  graphics,
   svgs,
   filters,
   compositing,
@@ -127,6 +106,5 @@ export const rules: Rule<Theme>[] = [
   transitions,
   animations,
   interactivity,
-  adjustments,
   navigations,
 ].flat(1);

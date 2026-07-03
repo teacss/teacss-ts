@@ -7,7 +7,7 @@ import tables from "../_vocab/tables.generated.json";
 
 type TypographyRow = GeneratedGuidanceRow;
 
-const typographyTable = { ...tables.paragraphs, ...tables.textflow, ...tables.characters, ...tables.hyphenation, ...tables.inlineflow, ...tables.writing, ...tables.overflows } as GeneratedVocabTable;
+const typographyTable = { ...tables.typography, ...tables.overflows } as GeneratedVocabTable;
 const frame: CSSProperties = { ...ruleFrame, background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10, margin: 0, maxWidth: 380 };
 const supportNote: CSSProperties = { margin: "10px 0 0", maxWidth: 680, fontSize: 13, lineHeight: 1.5, color: "color-mix(in oklab, currentColor 72%, transparent)" };
 const chip: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", display: "inline-block" };
