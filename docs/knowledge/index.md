@@ -13,6 +13,7 @@
 ## 索引
 
 - [语言架构](language-architecture.md):TeaCSS 的机制/词汇分层、token 管线、包边界与语法方向。
+- [当前实现面](current-implementation.md):v0 当前实现的包入口、CSS 入口配置、主题、复用层、Storybook、编辑器与验证方式。
 - [Rule 分组结构](rule-groups.md):`presetStandard` rules、Storybook 画廊和词汇文档的目标 flat group taxonomy。
 - [使用指南](usage.md):已实现语法的实用上手指南。
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。

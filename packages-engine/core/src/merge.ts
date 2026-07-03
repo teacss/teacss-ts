@@ -4,7 +4,7 @@
  * Pure algorithm (clsx-style join + semantic conflict merge); the conflict table
  * (`ConflictMeta`) is supplied by the caller / preset. Reuses core's own pure
  * `parseClassToken` / `expandGroups` — no generator, no rule engine, so the
- * runtime bundle tree-shakes engine-free. Spec: docs/specs/v00.48-class-resolution.md.
+ * runtime bundle tree-shakes engine-free. See docs/proposals/v00-teacss.md.
  *
  * Merge rule: among tokens sharing a condition set, a token is dropped when a
  * later token "covers" its property footprint and wins the cascade (important

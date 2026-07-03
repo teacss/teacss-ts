@@ -2,7 +2,7 @@
 
 已实现 TeaCSS 语法的实用上手指南。
 
-权威的语言定义见 [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md) —— 已实现的原子语言、shortcuts 的单一记录。本文是它的快速实用版。
+语言和设计总览见 [docs/proposals/v00-teacss.md](../proposals/v00-teacss.md);更具体的当前实现面见 [当前实现面](current-implementation.md)。本文是已实现语法的快速实用版。
 
 > 语法用冒号、不用连字符:写 `p:4`、`bg-color:red-500`,而不是 `p-4`。
 

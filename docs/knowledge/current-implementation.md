@@ -1,0 +1,154 @@
+# 当前实现面
+
+这篇知识库文档承接 [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md) 中不适合放在核心提案里的具体实现细节。提案只讲 v0 的设计理念、核心语法和当前状态;这里记录实现面、包入口、工具链和验证方式。
+
+## 文档分工
+
+| 文档 | 角色 |
+| --- | --- |
+| [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md) | v0 核心语法、设计理念、当前状态。 |
+| [`usage.md`](usage.md) | 使用者上手与已实现语法速查。 |
+| [`language-architecture.md`](language-architecture.md) | core / preset / tooling 的架构边界。 |
+| [`vocabulary.md`](vocabulary.md) | `presetStandard` 生成词汇的完整参考。 |
+| [`rule-groups.md`](rule-groups.md) | canonical rule group 和 Storybook / vocab 对齐。 |
+| [`../guides/storybook-gallery.md`](../guides/storybook-gallery.md) | Storybook 标准属性页的作者规则。 |
+
+## 包与入口
+
+| 包 | 当前职责 |
+| --- | --- |
+| `teacss` | all-in-one 入口;暴露 runtime `cn` 和集成子路径。 |
+| `teacss/core` | 引擎 API 和 merger extension types。 |
+| `teacss/preset-standard` | 标准 preset 与配置 API。 |
+| `teacss/vite` | Vite plugin pair。 |
+| `teacss/rsbuild` | Rsbuild 插件。 |
+| `teacss/astro` | Astro integration。 |
+| `teacss/postcss` | PostCSS 插件。 |
+| `teacss/bun` | Bun build plugin。 |
+| `@teacss/cli` | standalone CSS 输出和 watch。 |
+| `@teacss/language-service` | 编辑器智能库。 |
+| `@teacss/language-server` | LSP 适配。 |
+| `@teacss/vscode` | VS Code extension bundle。 |
+
+## CSS 入口配置
+
+应用配置当前只来自 CSS entry:
+
+```css
+@preset "@teacss/preset-standard";
+@source "./src/**/*.{ts,tsx}";
+@custom { --color-brand-500: #0f766e; }
+@teacss;
+```
+
+实现规则:
+
+- `@preset` 必须显式声明;缺失时不生成工具类并给出警告。
+- 默认入口发现顺序是 `./index.css` → `./src/index.css`。
+- `package.json` 的 `"teacss": { "entry": "..." }` 可以覆盖入口路径。
+- `@source` 配置扫描内容,`!` 前缀表示排除。
+- `@custom` 负责 theme 数据;未注册或非法变量照发 CSS var,但不注册成 theme token。
+- `@teacss` 是生成样式的占位符。
+- `@import` 保持原生 CSS 语义。
+
+## 主题和值
+
+标准 preset 通过 CSS custom properties 暴露 theme token:
+
+- 颜色 token 形如 `--color-red-500`。
+- 间距基数是 `--spacing`。
+- JS theme 的 camelCase key 在 CSS var 中转为 kebab-case,如 `fontFamily` → `--font-family-*`。
+- `@custom dark { ... }` 和 `@custom light { ... }` 生成模式覆盖,默认由 `.dark` / `.light` 触发。
+
+值侧约定:
+
+- scale 是否启用由具体 rule 决定。
+- 颜色 palette 使用 `100…950` 色阶。
+- 颜色后 `/NN` 表示透明度。
+- `$name` 是 value-side CSS var 引用,`$name|fallback` 是 CSS var fallback。
+- `$name:value` 是 property-side CSS var 定义。
+- `[]` 是任意值和多值逃生口。
+
+## 复用层
+
+### 分组
+
+`{decl;decl}@cond` 是局部展开语法,不生成独立 CSS。它适合在 class 字符串里少写重复条件。
+
+### `@apply`
+
+`@apply` 当前在任意 `.css` 文件内就地内联:
+
+```css
+.btn {
+  @apply inline-flex p:4 rounded:2x bg-color:red-500;
+}
+```
+
+带条件 token 会生成宿主作用域的兄弟规则:
+
+- `@apply p:4@hover` → `.btn:hover { ... }`
+- `@apply m:2@md` → media query 包裹 `.btn { ... }`
+
+同一变换器也处理 `@screen`、`theme()` 和 `icon()`。CSS-in-JS 还没有集成。
+
+### `cn`
+
+`cn` 做 clsx-style 拼接和 TeaCSS 语义合并。标准 preset 预绑定冲突元数据,所以调用方可以覆盖组件默认 class:
+
+```tsx
+import { cn } from "teacss";
+
+<div className={cn("p:4 flex", props.className)} />;
+```
+
+核心原则是同属性 / 同条件后写覆盖先写;不同条件并存;`!important` 参与裁决。
+
+## 标准 preset 与 Storybook
+
+`presetStandard` 的词汇按 canonical group 组织。生成链路要保持一致:
+
+```txt
+preset rules → generated vocab → docs/knowledge/vocabulary.md → Storybook Token reference
+```
+
+当前 Storybook 标准属性页统一结构:
+
+1. 标题区,含必要的 W3C/CSSWG 链接。
+2. 默认展开的 `Core examples`。
+3. 默认收起的 `Token reference`。
+
+reference 必须来自 generated vocab,保证每个生成 token 都出现在页面中。手写 demo 只负责核心示例和解释。
+
+## 编辑器智能
+
+`@teacss/language-service` 是框架无关的能力库,提供:
+
+- semantic tokens
+- hover 输出 CSS
+- completion
+- document colors
+- matched positions
+- CSS entry context / diagnostics
+
+`@teacss/language-server` 只负责把这些能力适配成 LSP。VS Code extension bundle 使用这个 server。
+
+## 性能与验证
+
+性能基线以 `bench/` 为准,对比 TeaCSS 与 Tailwind v4 的冷启动生成、压缩体积和 gzip 体积。历史优化包括:
+
+- sync fast path
+- dynamic rule prefix buckets
+- GC allocation reduction
+- condition descriptor cache
+
+当前提交前常用验证:
+
+```bash
+bun run typecheck
+bun test
+bun run test:rules
+bun run verify
+```
+
+`bun run verify` 是 release-style 覆盖,包含 lint、typecheck、dependency-ordered build、packaging checks、example builds、`bun test` 和 `test:rules`。

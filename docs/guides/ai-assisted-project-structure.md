@@ -41,7 +41,7 @@ Do not treat AI collaboration as a one-off chat. Treat it as a repository system
 | `AGENTS.md` | Actionable AI operating rules: orientation, submit workflow, docs map, skills rules, verification. |
 | `docs/knowledge/` | Background, reusable project knowledge, domain context, design rationale, and retrospectives. |
 | `docs/memory/` | Short durable rules and decisions future agents should remember. |
-| `docs/proposals/` | Direction, tradeoffs, and the consolidated implemented-feature record. |
+| `docs/proposals/` | Direction, tradeoffs, and current design/status records. |
 | `docs/specs/` | Executable SDD contracts (requirements, behavior, verification, acceptance criteria) for future behavior. |
 | `docs/guides/` | Operational material (doc-editing conventions, verification workflow) kept out of `AGENTS.md`. |
 | `skills/` | Publishable agent-facing instructions (`llms.md`, `teacss/SKILL.md`) and compact usage references. |

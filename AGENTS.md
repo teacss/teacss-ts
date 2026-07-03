@@ -25,7 +25,7 @@ Keep concerns separated along the pipeline: parse → condition resolution → n
 ## Orientation
 
 - Start from [README.md](README.md), then [docs/knowledge/index.md](docs/knowledge/index.md) and [docs/memory/index.md](docs/memory/index.md); [skills/llms.md](skills/llms.md) is the compact contract.
-- Read [vocabulary.md](docs/knowledge/vocabulary.md) before changing preset rules; [docs/proposals/v00-teacss.md](docs/proposals/v00-teacss.md) (the implemented-feature record) before changing syntax or behavior; [skills/teacss/SKILL.md](skills/teacss/SKILL.md) before changing agent-facing usage.
+- Read [vocabulary.md](docs/knowledge/vocabulary.md) before changing preset rules; [docs/proposals/v00-teacss.md](docs/proposals/v00-teacss.md) before changing syntax or behavior; [skills/teacss/SKILL.md](skills/teacss/SKILL.md) before changing agent-facing usage.
 - When syntax, package API, CLI, config, or docs entry points change, check whether README / `docs/**` / `skills/**` / package READMEs need updating too. Doc conventions: [docs/guides/maintaining.md](docs/guides/maintaining.md).
 
 ## Submitting & verifying
