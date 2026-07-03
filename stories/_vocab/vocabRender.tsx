@@ -1,6 +1,6 @@
 import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
-import { DemoCanvas, DemoSection, RuleReferenceProvider } from "../_shared/DemoCanvas";
+import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
 import { type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
 import tables from "./tables.generated.json";
@@ -8,10 +8,37 @@ import type { VocabRow } from "./VocabTable";
 
 const data = tables as Record<string, Record<string, VocabRow[]>>;
 
-const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10 };
+const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
+const muted = "color-mix(in oklab, currentColor 55%, transparent)";
+const exampleRowList: CSSProperties = { display: "grid", gap: 0 };
+const exampleRowInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
+const exampleRowTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
+const exampleRowNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
+const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, minWidth: 0 };
 const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
 const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--teacss-accent, #0f766e)", overflowWrap: "anywhere" };
 const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const exampleRowsCss = `
+[data-generated-example-row] {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
+  gap: 16px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px dashed ${hairline};
+}
+
+[data-generated-example-row]:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+@media (max-width: 760px) {
+  [data-generated-example-row] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+`;
 const representativeExampleLimit = 18;
 const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
@@ -135,27 +162,33 @@ function RuleExamplePreview({ category, property, rows }: { category: string; pr
   const previewRows = representativeRows(rows);
   const owner = exampleOwner(category, property);
 
-  const note =
-    rows.length === previewRows.length
-      ? "Each sample injects the emitted CSS for its token into the preview box below it; use the Token reference section for the real class contract."
-      : `Representative emitted-CSS previews from ${rows.length} generated tokens. The complete token surface is in the Token reference section below.`;
+  const note = rows.length === previewRows.length ? "Each sample focuses on one generated token form for this property." : `Representative samples from ${rows.length} generated tokens. Open Token reference for the complete grouped surface.`;
 
   return (
-    <DemoSection label={`${property} examples`} note={note}>
+    <section aria-label="Examples">
+      <style>{exampleRowsCss}</style>
       <style>{exampleCss(owner, previewRows)}</style>
-      <div style={exampleGrid}>
-        {previewRows.map((row, index) => (
-          <div key={row.class} style={exampleCard}>
-            <code style={exampleLabel}>{row.class}</code>
-            <div style={exampleFrame}>
-              <span className="vr-example-subject" data-example-mode="emitted-css-proof" data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
-                Sample
-              </span>
-            </div>
+      <div style={exampleRowList} data-generated-example-list="">
+        <article data-generated-example-row="">
+          <div style={exampleRowInfo}>
+            <h4 style={exampleRowTitle}>Representative tokens</h4>
+            <p style={exampleRowNote}>{note}</p>
           </div>
-        ))}
+          <div style={exampleGrid} data-generated-example-samples="">
+            {previewRows.map((row, index) => (
+              <div key={row.class} style={exampleCard}>
+                <code style={exampleLabel}>{row.class}</code>
+                <div style={exampleFrame}>
+                  <span className="vr-example-subject" data-example-mode="generated-preview" data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
+                    Sample
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </article>
       </div>
-    </DemoSection>
+    </section>
   );
 }
 
@@ -166,7 +199,7 @@ function anchorPrefixFor(category: string, property: string) {
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
   const referenceGroups = referenceGroupsFor(rows);
-  const tokenReference = rows.length > 0 ? <RuleReferenceSection groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} /> : null;
+  const tokenReference = rows.length > 0 ? <RuleReferenceSection groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} groupDataAttribute="data-family" /> : null;
 
   return () => (
     <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceGroups) : undefined}>

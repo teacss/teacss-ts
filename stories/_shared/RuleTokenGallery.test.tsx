@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { SYNTAX_COLOR_VARS } from "../syntax/syntaxColors";
+import { DemoCanvas, RuleReferenceProvider } from "./DemoCanvas";
 import { RuleGuidanceSection, RuleReferenceSection, RuleTokenGroups } from "./RuleTokenGallery";
 
 test("RuleTokenGroups explains each token's emitted CSS in the tooltip", () => {
@@ -43,6 +44,34 @@ test("RuleGuidanceSection keeps per-token guidance in the hover card only", () =
   expect(html).toContain(`data-token="stroke-linecap:round"`);
   expect(html).toContain(`data-explain="${guidance}"`);
   expect(html.split(guidance).length - 1).toBe(1);
+});
+
+test("RuleGuidanceSection suppresses inline token lists when a page-level reference exists", () => {
+  const html = renderToStaticMarkup(
+    <RuleReferenceProvider reference={<span data-reference-token="">reference</span>}>
+      <DemoCanvas title="guided" intro="Guided page">
+        <RuleGuidanceSection
+          anchorPrefix="guided-test"
+          label="display:"
+          note="Container display examples."
+          rows={[
+            {
+              className: "display:flex",
+              css: "display:flex;",
+              guidance: "Creates a flex container.",
+            },
+          ]}
+        >
+          <div data-visual-example="">visual</div>
+        </RuleGuidanceSection>
+      </DemoCanvas>
+    </RuleReferenceProvider>,
+  );
+
+  expect(html).toContain('data-demo-section-row=""');
+  expect(html).toContain('data-visual-example=""');
+  expect(html).toContain('data-reference-token=""');
+  expect(html).not.toContain('data-token="display:flex"');
 });
 
 test("RuleTokenGroups colors token text with the Syntax role palette", () => {

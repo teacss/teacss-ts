@@ -20,8 +20,11 @@ const canvasStyle: CSSProperties = { display: "grid", gap: 20, color: fg, fontFa
 const headerStyle: CSSProperties = { display: "grid", gap: 5, paddingBottom: 16, borderBottom: `1px solid ${hairline}` };
 const titleStyle: CSSProperties = { margin: 0, fontFamily: sans, fontSize: 16, fontWeight: 600, letterSpacing: 0, color: fg };
 const introStyle: CSSProperties = { margin: 0, fontSize: 13.5, lineHeight: 1.6, color: muted, maxWidth: "67ch" };
-const sectionStyle: CSSProperties = { display: "grid", gap: 8 };
-const labelStyle: CSSProperties = { margin: 0, justifySelf: "start", fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px" };
+const sectionStyle: CSSProperties = { display: "grid", gap: 16, alignItems: "start", minWidth: 0 };
+const sectionInfoStyle: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
+const sectionTitleStyle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
+const sectionSampleStyle: CSSProperties = { minWidth: 0 };
+const labelStyle: CSSProperties = { fontFamily: mono, fontSize: 12.5, color: accent, background: "color-mix(in oklab, currentColor 7%, transparent)", padding: "2px 7px", overflowWrap: "anywhere", wordBreak: "break-word" };
 const noteStyle: CSSProperties = { margin: 0, fontSize: 12.5, lineHeight: 1.5, color: muted };
 const referenceLinkStyle: CSSProperties = { color: accent };
 const RuleReferenceContext = createContext<{ content: ReactNode; note?: ReactNode } | null>(null);
@@ -46,7 +49,11 @@ const collapsibleCss = `[data-collapsible-reference]:not([open]) [data-collapsib
 // keeps no rule). `dc-*` names have no colon → ignored by the TeaCSS scanner.
 const sectionsCss = `.dc-sections { display: grid; }
 .dc-sections > * { padding-top: 18px; margin-top: 18px; border-top: 1px solid ${hairline}; }
-.dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }`;
+.dc-sections > *:first-child { padding-top: 0; margin-top: 0; border-top: 0; }
+[data-demo-section-row] { grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr); }
+@media (max-width: 760px) {
+  [data-demo-section-row] { grid-template-columns: minmax(0, 1fr); }
+}`;
 
 export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: ReactNode }) {
   const w3cReference = w3cCssPropertyReferenceForTitle(title);
@@ -148,10 +155,16 @@ export function TokenReferenceSection({ note = "Complete list of theme tokens, C
 // as a code chip; the same string is applied as a className on `children`.
 export function DemoSection({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
   return (
-    <div style={sectionStyle}>
-      <code style={labelStyle}>{label}</code>
-      {note ? <p style={noteStyle}>{note}</p> : null}
-      {children}
-    </div>
+    <article style={sectionStyle} data-demo-section-row="">
+      <div style={sectionInfoStyle}>
+        <h4 style={sectionTitleStyle}>
+          <code style={labelStyle}>{label}</code>
+        </h4>
+        {note ? <p style={noteStyle}>{note}</p> : null}
+      </div>
+      <div style={sectionSampleStyle} data-demo-section-samples="">
+        {children}
+      </div>
+    </article>
   );
 }

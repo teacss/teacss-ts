@@ -287,6 +287,15 @@ export function RuleGuidanceSection({
   bareGroupTitle?: string;
   children?: ReactNode;
 }) {
+  const examplesContext = useStandardExamplesContext();
+  if (examplesContext?.suppressInlineReferences) {
+    return children ? (
+      <DemoSection label={label} note={note}>
+        {children}
+      </DemoSection>
+    ) : null;
+  }
+
   return (
     <DemoSection label={label} note={note}>
       <div style={ruleStack}>
