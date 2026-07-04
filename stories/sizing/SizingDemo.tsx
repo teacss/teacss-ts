@@ -6,10 +6,10 @@ const track: CSSProperties = { ...ruleFrame, padding: 8, overflow: "hidden" };
 const previewGrid: CSSProperties = { display: "grid", gap: 8 };
 const previewColumns: CSSProperties = { ...rulePreviewRow, alignItems: "flex-start" };
 const previewLabel: CSSProperties = { fontFamily: ruleMono, fontSize: 12.5, color: "#0f766e", whiteSpace: "nowrap" };
-const sampleRow: CSSProperties = { display: "grid", gridTemplateColumns: "max-content minmax(0, 1fr)", gap: 10, alignItems: "center" };
+const sampleRow: CSSProperties = { display: "grid", gap: 10, alignItems: "center" };
 const sampleColumn: CSSProperties = { display: "grid", gap: 6, justifyItems: "center" };
 const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6, display: "flex", alignItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const horizontalBar: CSSProperties = { display: "block", blockSize: 24, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
+const horizontalBar: CSSProperties = { display: "inline-grid", alignItems: "center", blockSize: 24, paddingInline: 4, background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 10, lineHeight: 1, whiteSpace: "nowrap", boxSizing: "border-box", overflow: "hidden" };
 const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
@@ -57,19 +57,6 @@ const sizeViewportValues = ["screen", "dvw", "dvh", "lvw", "lvh", "svw", "svh"] 
 const sizeVariableAndArbitraryValues = ["$value", "[2px]", "$x|2px"] as const;
 const sizeResetValues = ["none"] as const;
 const sizeOtherValues = [...sizeNumericLengthValues, "auto", "full", ...sizeViewportValues, "min", "max", "fit", "stretch", ...sizeVariableAndArbitraryValues] as const;
-const widthPreviewRows = [
-  { className: "w:1x", value: "1x" },
-  { className: "w:2x", value: "2x" },
-  { className: "w:3x", value: "3x" },
-  { className: "w:4x", value: "4x" },
-  { className: "w:5x", value: "5x" },
-  { className: "w:6x", value: "6x" },
-  { className: "w:7x", value: "7x" },
-  { className: "w:8x", value: "8x" },
-  { className: "w:9x", value: "9x" },
-  { className: "w:1/2", value: "1/2" },
-  { className: "w:full", value: "full" },
-] as const;
 const minIntrinsicSizingRows: RuleTokenRow[] = [
   { className: "min-intrinsic-sizing:legacy", css: "min-intrinsic-sizing:legacy;" },
   { className: "min-intrinsic-sizing:zero-if-scroll", css: "min-intrinsic-sizing:zero-if-scroll;" },
@@ -285,9 +272,10 @@ function PreviewLabel({ children }: { children: string }) {
 function HorizontalSizeSample({ className, baseStyle }: { className: string; baseStyle?: CSSProperties }) {
   return (
     <div style={sampleRow}>
-      <PreviewLabel>{className}</PreviewLabel>
       <div style={horizontalRail}>
-        <span className={className} style={{ ...horizontalBar, ...baseStyle }} />
+        <span className={className} style={{ ...horizontalBar, ...baseStyle }}>
+          {className}
+        </span>
       </div>
     </div>
   );
@@ -304,17 +292,26 @@ function VerticalSizeSample({ className, baseStyle }: { className: string; baseS
   );
 }
 
-function SizingExamplesSection({ label, note, children }: { label: string; note: ReactNode; children: ReactNode }) {
+function SizingExample({ label, title = "representative values", note, children }: { label: string; title?: ReactNode; note: ReactNode; children: ReactNode }) {
+  return (
+    <article data-sizing-example-row="">
+      <div style={sizingExampleInfo}>
+        <h4 style={sizingExampleTitle}>
+          {label}
+          {title ? <> {title}</> : null}
+        </h4>
+        <p style={sizingExampleNote}>{note}</p>
+      </div>
+      <div data-sizing-example-samples="">{children}</div>
+    </article>
+  );
+}
+
+function SizingExamplesSection({ children }: { children: ReactNode }) {
   return (
     <section style={sizingStack} aria-label="Examples">
       <div style={sizingExampleList} data-sizing-example-list="">
-        <article data-sizing-example-row="">
-          <div style={sizingExampleInfo}>
-            <h4 style={sizingExampleTitle}>{label} representative values</h4>
-            <p style={sizingExampleNote}>{note}</p>
-          </div>
-          <div data-sizing-example-samples="">{children}</div>
-        </article>
+        {children}
       </div>
       <style>{sizingExamplesCss}</style>
     </section>
@@ -324,7 +321,7 @@ function SizingExamplesSection({ label, note, children }: { label: string; note:
 const sizingReferenceNote = "Complete list of size scale tokens, CSS sizing keywords, viewport forms, variables, arbitrary values, and supported reset values. Open when you need the full generated surface.";
 const keywordSizingReferenceNote = "Complete list of CSS sizing keywords, global keywords, and supported arbitrary values. Open when you need the full generated surface.";
 
-function SizingPage({ title, intro, label, note, groups, children }: { title: string; intro: ReactNode; label: string; note: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode }) {
+function SizingPage({ title, intro, groups, children }: { title: string; intro: ReactNode; groups: readonly RuleTokenGroup[]; children: ReactNode }) {
   const anchorPrefix = title.replace(/[^a-z0-9]+/g, "-");
   return (
     <DemoCanvasWithReference
@@ -334,9 +331,7 @@ function SizingPage({ title, intro, label, note, groups, children }: { title: st
       reference={<RuleReferenceSection groups={sizingReferenceGroups(groups)} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />}
       referenceNote={sizingReferenceNote}
     >
-      <SizingExamplesSection label={label} note={note}>
-        {children}
-      </SizingExamplesSection>
+      <SizingExamplesSection>{children}</SizingExamplesSection>
     </DemoCanvasWithReference>
   );
 }
@@ -388,20 +383,22 @@ function KeywordSizingPage({
       reference={<RuleReferenceSection groups={keywordSizingReferenceGroups(title, rows, keywordValues, arbitraryValues)} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />}
       referenceNote={keywordSizingReferenceNote}
     >
-      <SizingExamplesSection label={label} note={note}>
-        <KeywordSizingSamples rows={sampleRows} />
+      <SizingExamplesSection>
+        <SizingExample label={label} note={note}>
+          <KeywordSizingSamples rows={sampleRows} />
+        </SizingExample>
       </SizingExamplesSection>
     </DemoCanvasWithReference>
   );
 }
 
-function WidthPreview() {
+function WidthValueExample({ className, note }: { className: string; note: ReactNode }) {
   return (
-    <div style={{ ...track, ...previewGrid }}>
-      {widthPreviewRows.map((row) => (
-        <HorizontalSizeSample key={row.className} className={row.className} />
-      ))}
-    </div>
+    <SizingExample label={className} title={null} note={note}>
+      <div style={{ ...track, ...previewGrid }}>
+        <HorizontalSizeSample className={className} />
+      </div>
+    </SizingExample>
   );
 }
 
@@ -417,8 +414,8 @@ function MinWidthPreview() {
 function MaxWidthPreview() {
   return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="max-w:10" baseStyle={{ width: "100%" }} />
       <HorizontalSizeSample className="max-w:1c" baseStyle={{ width: "100%" }} />
+      <HorizontalSizeSample className="max-w:2c" baseStyle={{ width: "100%" }} />
     </div>
   );
 }
@@ -512,60 +509,74 @@ const ySizeGroups = [sizeGroup("block-size", "y-size", [{ property: "block-size"
 
 export function WidthDemo() {
   return (
-    <SizingPage
-      title="width"
-      intro="Width groups the physical inline-size controls for horizontal writing modes: direct width, lower bound, and upper bound."
-      label="w: / min-w: / max-w:"
-      note="Use w: for an explicit width, min-w: when the element needs a readable floor, and max-w: when it should stop growing."
-      groups={widthGroups}
-    >
-      <div style={sizingStack}>
-        <WidthPreview />
+    <SizingPage title="width" intro="Width groups the physical inline-size controls for horizontal writing modes: direct width, lower bound, and upper bound." groups={widthGroups}>
+      <WidthValueExample className="w:1c" note="Sets the actual width from the container size scale before min/max constraints are applied." />
+      <WidthValueExample className="w:9x" note="Sets the actual width from the spacing scale, useful for fixed rails and compact UI pieces." />
+      <WidthValueExample className="w:1/2" note="Sets the actual width to half of the available parent size." />
+      <WidthValueExample className="w:full" note="Sets the actual width to the full available parent size." />
+      <WidthValueExample className="w:fit" note="Lets the content decide the actual width while still respecting the available space." />
+
+      <SizingExample label="min-w:" title="sets the minimum width" note="Protects content from becoming too narrow. The element may grow wider, but flex, grid, or viewport changes cannot shrink it below this floor.">
         <MinWidthPreview />
+      </SizingExample>
+
+      <SizingExample label="max-w:" title="sets the maximum width" note="Caps growth after the normal width is resolved. Use it for readable text lines, cards, and media that should not stretch across the whole container.">
         <MaxWidthPreview />
-      </div>
+      </SizingExample>
     </SizingPage>
   );
 }
 
 export function HeightDemo() {
   return (
-    <SizingPage
-      title="height"
-      intro="Height groups the physical block-size controls for horizontal writing modes: direct height, lower bound, and upper bound."
-      label="h: / min-h: / max-h:"
-      note="Use h: for an explicit height, min-h: for stable panels or empty states, and max-h: for bounded scroll or clipped regions."
-      groups={heightGroups}
-    >
-      <div style={sizingStack}>
+    <SizingPage title="height" intro="Height groups the physical block-size controls for horizontal writing modes: direct height, lower bound, and upper bound." groups={heightGroups}>
+      <SizingExample label="h:" note="Use h: for an explicit physical block size when a region needs a fixed height.">
         <HeightPreview />
+      </SizingExample>
+
+      <SizingExample label="min-h:" note="Use min-h: for stable panels, empty states, and layouts that need a minimum height.">
         <MinHeightPreview />
+      </SizingExample>
+
+      <SizingExample label="max-h:" note="Use max-h: for bounded scroll regions, clipped previews, and content that should stop growing vertically.">
         <MaxHeightPreview />
-      </div>
+      </SizingExample>
     </SizingPage>
   );
 }
 
 export function InlineSizeDemo() {
   return (
-    <SizingPage title="inline-size" intro="Inline-size groups the logical inline-size controls, following the element's writing mode." label="x-size: / min-x-size: / max-x-size:" note="Use x-size: for logical inline size, min-x-size: for an inline floor, and max-x-size: for an inline ceiling." groups={xSizeGroups}>
-      <div style={sizingStack}>
+    <SizingPage title="inline-size" intro="Inline-size groups the logical inline-size controls, following the element's writing mode." groups={xSizeGroups}>
+      <SizingExample label="x-size:" note="Use x-size: for the element's logical inline size, so the axis follows the writing mode.">
         <XSizePreview />
+      </SizingExample>
+
+      <SizingExample label="min-x-size:" note="Use min-x-size: for a logical inline floor when content must keep enough readable space.">
         <MinXSizePreview />
+      </SizingExample>
+
+      <SizingExample label="max-x-size:" note="Use max-x-size: for a logical inline ceiling when the element should stop expanding.">
         <MaxXSizePreview />
-      </div>
+      </SizingExample>
     </SizingPage>
   );
 }
 
 export function BlockSizeDemo() {
   return (
-    <SizingPage title="block-size" intro="Block-size groups the logical block-size controls, following the element's writing mode." label="y-size: / min-y-size: / max-y-size:" note="Use y-size: for logical block size, min-y-size: for a block floor, and max-y-size: for a block ceiling." groups={ySizeGroups}>
-      <div style={sizingStack}>
+    <SizingPage title="block-size" intro="Block-size groups the logical block-size controls, following the element's writing mode." groups={ySizeGroups}>
+      <SizingExample label="y-size:" note="Use y-size: for the element's logical block size, so vertical and horizontal writing modes stay predictable.">
         <YSizePreview />
+      </SizingExample>
+
+      <SizingExample label="min-y-size:" note="Use min-y-size: for a logical block floor when a component needs stable depth.">
         <MinYSizePreview />
+      </SizingExample>
+
+      <SizingExample label="max-y-size:" note="Use max-y-size: for a logical block ceiling when overflow or clipping should begin after a limit.">
         <MaxYSizePreview />
-      </div>
+      </SizingExample>
     </SizingPage>
   );
 }
