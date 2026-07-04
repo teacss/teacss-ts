@@ -57,9 +57,9 @@ function previewStandardOrder() {
   return [...standardBlock.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 }
 
-function previewStartsWithStartedThenConcept() {
+function previewStartsWithConceptWithoutStarted() {
   const source = readFileSync(".storybook/preview.tsx", "utf8");
-  return /order:\s*\[\s*"started",\s*\[[\s\S]*?\],\s*"concept",/.test(source);
+  return /order:\s*\[\s*"concept",/.test(source) && !/order:\s*\[[\s\S]*"started"/.test(source);
 }
 
 function rulesIndexOrder() {
@@ -98,8 +98,8 @@ describe("canonical rule group alignment", () => {
     expect(previewStandardOrder()).toEqual(canonicalGroupIds);
   });
 
-  test("Storybook top-level sort puts concept directly after started", () => {
-    expect(previewStartsWithStartedThenConcept()).toBe(true);
+  test("Storybook top-level sort starts with concept and has no started group", () => {
+    expect(previewStartsWithConceptWithoutStarted()).toBe(true);
   });
 
   test("vocabulary docs use canonical group headings in canonical order", () => {

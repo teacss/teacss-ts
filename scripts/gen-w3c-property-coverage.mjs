@@ -1,0 +1,207 @@
+// Generate the concept/W3C properties coverage matrix from the maintained
+// knowledge snapshot. This keeps the Storybook reference page tied to the same
+// source used for TeaCSS coverage decisions.
+
+import { readFileSync, writeFileSync } from "node:fs";
+
+const SOURCE = "docs/knowledge/w3c-property-coverage.md";
+const OUT = "stories/concept/w3cPropertyCoverage.generated.ts";
+const check = process.argv.includes("--check");
+
+function splitMarkdownTableRow(line) {
+  const trimmed = line.trim();
+  let body = trimmed;
+  if (body.startsWith("|")) body = body.slice(1);
+  if (body.endsWith("|")) body = body.slice(0, -1);
+
+  const cells = [];
+  let current = "";
+  let inCode = false;
+  let escaped = false;
+
+  for (const char of body) {
+    if (char === "`" && !escaped) inCode = !inCode;
+    if (char === "|" && !inCode) {
+      cells.push(current.trim());
+      current = "";
+    } else {
+      current += char;
+    }
+    escaped = char === "\\" && !escaped;
+    if (char !== "\\") escaped = false;
+  }
+
+  cells.push(current.trim());
+  return cells;
+}
+
+function coverageFromCell(cell) {
+  if (cell === "✓") return "supported";
+  if (cell === "待提供") return "planned";
+  if (cell === "×") return "unsupported";
+  if (!cell) return "pending";
+  throw new Error(`Unknown TeaCSS coverage marker: ${cell}`);
+}
+
+function stripMarkdown(value) {
+  return value
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/<[^>]+>/g, "")
+    .trim();
+}
+
+function syntaxFromNote(note, teacss) {
+  if (teacss !== "supported") return [];
+
+  const firstClause = note.split(/[;；。]/u)[0] ?? note;
+  const codes = [...firstClause.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
+  if (!codes.length) return [];
+
+  return [codes[0], ...codes.slice(1).filter((code) => code.includes(":") || code.includes("@") || code.includes("$"))];
+}
+
+function noteFromCell(cell, teacss) {
+  const note = stripMarkdown(cell);
+  if (teacss !== "supported") return note;
+  return note.replace(/^[^;；。]+[;；]\s*/u, "");
+}
+
+function parseOverviewCount(markdown, label) {
+  const match = markdown.match(new RegExp(`\\|\\s*${label}\\s*\\|\\s*(\\d+)\\s*\\|`));
+  if (!match) throw new Error(`Missing overview count: ${label}`);
+  return Number(match[1]);
+}
+
+function parseCoverage(markdown) {
+  const generatedAt = markdown.match(/统计时间:([^。\n]+)。/)?.[1]?.trim();
+  if (!generatedAt) throw new Error("Missing coverage snapshot date");
+
+  const groups = [];
+  let current = null;
+
+  for (const line of markdown.split("\n")) {
+    const section = line.match(/^###\s+(.+?)\s+\((\d+)\/(\d+)\)$/);
+    if (section) {
+      current = {
+        module: section[1],
+        rows: [],
+      };
+      groups.push(current);
+      continue;
+    }
+
+    if (!current || !line.startsWith("| [`")) continue;
+
+    const cells = splitMarkdownTableRow(line);
+    if (cells.length !== 4) throw new Error(`Expected 4 table cells in row: ${line}`);
+
+    const propertyMatch = cells[0].match(/^\[`([^`]+)`\]\(([^)]+)\)$/);
+    if (!propertyMatch) throw new Error(`Could not parse property cell: ${cells[0]}`);
+
+    const teacss = coverageFromCell(cells[1]);
+    const note = noteFromCell(cells[3], teacss);
+
+    current.rows.push({
+      property: propertyMatch[1],
+      url: propertyMatch[2],
+      teacss,
+      w3cStatus: cells[2],
+      syntax: syntaxFromNote(cells[3], teacss),
+      note,
+    });
+  }
+
+  const groupsWithCounts = groups.map((group) => {
+    const counts = {
+      supported: group.rows.filter((row) => row.teacss === "supported").length,
+      planned: group.rows.filter((row) => row.teacss === "planned").length,
+      unsupported: group.rows.filter((row) => row.teacss === "unsupported").length,
+      pending: group.rows.filter((row) => row.teacss === "pending").length,
+    };
+
+    return {
+      ...group,
+      ...counts,
+      total: group.rows.length,
+    };
+  });
+
+  const summary = groupsWithCounts.reduce(
+    (acc, group) => ({
+      total: acc.total + group.total,
+      supported: acc.supported + group.supported,
+      planned: acc.planned + group.planned,
+      unsupported: acc.unsupported + group.unsupported,
+      pending: acc.pending + group.pending,
+      groups: acc.groups + 1,
+    }),
+    { total: 0, supported: 0, planned: 0, unsupported: 0, pending: 0, groups: 0 },
+  );
+
+  const expected = {
+    total: parseOverviewCount(markdown, "W3C property 总数"),
+    supported: parseOverviewCount(markdown, "TeaCSS 已提供"),
+    planned: parseOverviewCount(markdown, "TeaCSS 待提供"),
+    unsupported: parseOverviewCount(markdown, "TeaCSS 明确不提供"),
+    pending: parseOverviewCount(markdown, "待决策"),
+  };
+
+  for (const [key, value] of Object.entries(expected)) {
+    if (summary[key] !== value) {
+      throw new Error(`Coverage summary mismatch for ${key}: parsed ${summary[key]}, overview says ${value}`);
+    }
+  }
+
+  return { generatedAt, groups: groupsWithCounts, summary };
+}
+
+function serialize({ generatedAt, groups, summary }) {
+  return `// Generated by scripts/gen-w3c-property-coverage.mjs from ${SOURCE}.
+// Do not edit by hand.
+// biome-ignore-all format: generated matrix keeps W3C module/property order stable.
+
+export type W3cTeaCssCoverage = "supported" | "planned" | "unsupported" | "pending";
+
+export type W3cPropertyCoverageRow = {
+  readonly property: string;
+  readonly url: string;
+  readonly teacss: W3cTeaCssCoverage;
+  readonly w3cStatus: string;
+  readonly syntax: readonly string[];
+  readonly note: string;
+};
+
+export type W3cPropertyCoverageGroup = {
+  readonly module: string;
+  readonly supported: number;
+  readonly planned: number;
+  readonly unsupported: number;
+  readonly pending: number;
+  readonly total: number;
+  readonly rows: readonly W3cPropertyCoverageRow[];
+};
+
+export const w3cPropertyCoverageGeneratedAt = ${JSON.stringify(generatedAt)};
+
+export const w3cPropertyCoverageSummary = ${JSON.stringify(summary, null, 2)} as const;
+
+export const w3cPropertyCoverageGroups = ${JSON.stringify(groups, null, 2)} as const satisfies readonly W3cPropertyCoverageGroup[];
+`;
+}
+
+const markdown = readFileSync(SOURCE, "utf8");
+const coverage = parseCoverage(markdown);
+const serialized = serialize(coverage);
+
+if (check) {
+  const current = readFileSync(OUT, "utf8");
+  if (current !== serialized) {
+    console.error(`✖ ${OUT} is stale. Run: bun run gen:w3c-coverage`);
+    process.exit(1);
+  }
+} else {
+  writeFileSync(OUT, serialized);
+}
+
+console.log(`gen:w3c-coverage${check ? " --check" : ""} — ${coverage.summary.total} properties across ${coverage.summary.groups} W3C modules -> ${OUT}`);

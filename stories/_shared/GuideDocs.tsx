@@ -103,9 +103,9 @@ export const guideStyles = `
 }
 `;
 
-export function GuidePage({ children }: { children: ReactNode }) {
+export function GuidePage({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className="guide-root">
+    <div className={className ? `guide-root ${className}` : "guide-root"}>
       <style>{guideStyles}</style>
       {children}
     </div>

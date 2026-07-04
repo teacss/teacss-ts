@@ -38,7 +38,7 @@ stories/
    ],
    ```
 
-4. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; `bun run docs:build` refreshes both generated files. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
+4. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is generated with `bun run gen:w3c-coverage` from `docs/knowledge/w3c-property-coverage.md`; `bun run docs:build` refreshes the generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 
 5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Always render generated property pages through `propRender`. Pass the property's demo component as the third arg, or omit it for reference-only pages:
    ```tsx
@@ -63,6 +63,7 @@ stories/
 
 - `bun run gen:vocab` — deterministic, every property page non-empty.
 - `bun run gen:syntax` — deterministic syntax-highlighting segments for `concept/syntax`.
+- `bun run gen:w3c-coverage` — deterministic W3C property coverage data for `concept/coverage`.
 - `bun run gen:w3c-css` — refreshes Storybook's local W3C/CSSWG property definition links from the official W3C CSS property index JSON.
 - `bun run check:generated` — verifies committed generated Storybook data is fresh.
 - `bun test stories/_vocab` — checks canonical group alignment, no empty pages, story exports matching property keys, and gallery CSS parity.

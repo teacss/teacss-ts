@@ -35,6 +35,7 @@ if (spawnSync("bun", ["run", "build"], { stdio: "inherit" }).status !== 0) proce
 // reflect current rules and editor tokenization.
 if (spawnSync("bun", ["run", "gen:vocab"], { stdio: "inherit" }).status !== 0) process.exit(1);
 if (spawnSync("bun", ["run", "gen:syntax"], { stdio: "inherit" }).status !== 0) process.exit(1);
+if (spawnSync("bun", ["run", "gen:w3c-coverage"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
 // 2. Build the Storybook gallery — under the Bun runtime (`bunx --bun`).
 // The build loads @teacss/postcss, whose dist files import sibling workspace

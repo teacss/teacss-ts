@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Editors as EditorsView } from "./Editors";
 
 const meta = {
-  title: "started/editors",
+  title: "concept/editors",
 } satisfies Meta;
 
 export default meta;
