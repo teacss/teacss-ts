@@ -15,4 +15,5 @@
 - [语言架构](language-architecture.md):TeaCSS 的机制/词汇分层、token 管线、包边界与语法方向。
 - [当前实现面](current-implementation.md):v0 当前实现的包入口、CSS 入口配置、主题、复用层、Storybook、编辑器与验证方式。
 - [词汇表](vocabulary.md):`presetStandard` 工具词汇的详细参考。
+- [x/y 轴向别名与家族局部语义](axis-alias-discussion.md):记录 `x/y` 在 spacing、sizing、border、radius 等家族里的局部轴向词汇设计。
 - [Tailwind → TeaCSS](tailwind-to-teacss.md):Tailwind v4 工具类到 TeaCSS 写法的逐族对照。
