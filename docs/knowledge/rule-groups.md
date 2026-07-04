@@ -2,7 +2,7 @@
 
 本文件记录 `presetStandard` rules、Storybook 画廊和词汇文档的目标分组结构。当前源码和生成词汇仍可能暂时保留旧分组;迁移时以这里的 group 名和 rule 归属为准。
 
-分组参考 [W3C Property 覆盖](w3c-property-coverage.md) 中的 CSS spec/module,但不机械照搬 W3C module 名。W3C module 负责定义 property 语义;TeaCSS group 负责让人和 LLM 更快判断“这个 rule 应该在哪里”。
+分组参考 W3C CSS spec/module,但不机械照搬 W3C module 名。W3C module 负责定义 property 语义;TeaCSS group 负责让人和 LLM 更快判断“这个 rule 应该在哪里”。当前 W3C property 覆盖状态以 Storybook 的 `concept/coverage` 页面和 `stories/concept/w3cPropertyCoverage.ts` 为准。
 
 ## 阅读方式
 

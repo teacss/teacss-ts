@@ -32,10 +32,10 @@ const DONE = "build completed successfully";
 if (spawnSync("bun", ["run", "build"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
 // 1b. Regenerate Storybook's generated reference data so the docs pages always
-// reflect current rules and editor tokenization.
+// reflect current rules and editor tokenization. W3C coverage is maintained in
+// stories/concept/w3cPropertyCoverage.ts and is not generated during docs builds.
 if (spawnSync("bun", ["run", "gen:vocab"], { stdio: "inherit" }).status !== 0) process.exit(1);
 if (spawnSync("bun", ["run", "gen:syntax"], { stdio: "inherit" }).status !== 0) process.exit(1);
-if (spawnSync("bun", ["run", "gen:w3c-coverage"], { stdio: "inherit" }).status !== 0) process.exit(1);
 
 // 2. Build the Storybook gallery — under the Bun runtime (`bunx --bun`).
 // The build loads @teacss/postcss, whose dist files import sibling workspace

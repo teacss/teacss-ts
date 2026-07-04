@@ -1,7 +1,8 @@
 // concept/coverage - W3C CSS property coverage matrix for TeaCSS.
 
+import type { ReactNode } from "react";
 import { GuidePage } from "../_shared/GuideDocs";
-import { type W3cTeaCssCoverage, w3cPropertyCoverageGeneratedAt, w3cPropertyCoverageGroups, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage.generated";
+import { type W3cTeaCssCoverage, w3cPropertyCoverageGroups, w3cPropertyCoverageSnapshotAt, w3cPropertyCoverageSummary } from "./w3cPropertyCoverage";
 
 const statusLabels: Record<W3cTeaCssCoverage, string> = {
   supported: "Supported",
@@ -101,14 +102,13 @@ const w3cStyles = `
   font-size: 11px;
 }
 .w3c-table-wrap {
-  overflow-x: auto;
-  overflow-y: visible;
+  overflow: visible;
   border: 1px solid var(--guide-line);
   background: color-mix(in oklab, currentColor 1.5%, transparent);
 }
 .w3c-table {
   width: 100%;
-  min-width: 780px;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 12px;
   line-height: 1.45;
@@ -128,22 +128,20 @@ const w3cStyles = `
   position: relative;
   padding: 8px 9px;
   border-bottom: 1px solid color-mix(in oklab, currentColor 8%, transparent);
+  overflow-wrap: anywhere;
   vertical-align: top;
 }
 .w3c-table tbody tr:last-child td {
   border-bottom: 0;
 }
 .w3c-col-property {
-  width: 220px;
+  width: 34%;
 }
 .w3c-col-teacss {
-  width: 138px;
-}
-.w3c-col-syntax {
-  width: 300px;
+  width: 48%;
 }
 .w3c-col-status {
-  width: 86px;
+  width: 18%;
 }
 .w3c-property-link {
   color: var(--guide-accent);
@@ -176,14 +174,12 @@ const w3cStyles = `
 .w3c-status-wrap {
   position: relative;
   display: inline-flex;
-  width: max-content;
   max-width: 100%;
   outline: 0;
 }
 .w3c-status-trigger {
   all: unset;
   display: inline-flex;
-  width: max-content;
   max-width: 100%;
 }
 .w3c-status-trigger .w3c-status {
@@ -207,6 +203,11 @@ const w3cStyles = `
   color: #9f1239;
   background: color-mix(in oklab, #be123c 9%, transparent);
   border-color: color-mix(in oklab, #be123c 28%, transparent);
+}
+.w3c-status.w3c-status-writing {
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 .w3c-hovercard {
   position: absolute;
@@ -262,9 +263,12 @@ const w3cStyles = `
   gap: 4px;
 }
 .w3c-syntax {
+  max-width: 100%;
   background: color-mix(in oklab, var(--guide-accent) 11%, transparent);
   color: var(--guide-accent);
   font-weight: 650;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 .w3c-syntax-empty {
   color: var(--guide-muted);
@@ -293,8 +297,8 @@ function noteIdFor(property: string, status: W3cTeaCssCoverage) {
   return `coverage-note-${status}-${property.replace(/[^a-z0-9]+/gi, "-")}`;
 }
 
-function CoverageBadge({ note, property, status }: { status: W3cTeaCssCoverage; note?: string; property?: string }) {
-  const badge = <span className={`w3c-status w3c-status-${status}`}>{statusLabels[status]}</span>;
+function CoverageBadge({ children, note, property, status }: { status: W3cTeaCssCoverage; children?: ReactNode; note?: string; property?: string }) {
+  const badge = <span className={`w3c-status w3c-status-${status}${children ? " w3c-status-writing" : ""}`}>{children ?? statusLabels[status]}</span>;
   if (!note || !property) return badge;
 
   const noteId = noteIdFor(property, status);
@@ -326,6 +330,18 @@ function SyntaxList({ syntax }: { syntax: readonly string[] }) {
   );
 }
 
+function TeaCssCoverageCell({ note, property, status, syntax }: { status: W3cTeaCssCoverage; note?: string; property: string; syntax: readonly string[] }) {
+  if (status === "supported" && syntax.length > 0) {
+    return (
+      <CoverageBadge note={note} property={property} status={status}>
+        <SyntaxList syntax={syntax} />
+      </CoverageBadge>
+    );
+  }
+
+  return <CoverageBadge note={note} property={property} status={status} />;
+}
+
 export function W3cProperties() {
   return (
     <GuidePage className="w3c-root">
@@ -334,7 +350,7 @@ export function W3cProperties() {
       <header className="guide-header">
         <p className="guide-eyebrow">concept / coverage</p>
         <h1 className="guide-title">Coverage</h1>
-        <p className="guide-lead">A grouped index of W3C CSS properties, TeaCSS coverage decisions, and the primary TeaCSS writing form for supported entries. The matrix follows the W3C spec/module grouping from the knowledge base snapshot.</p>
+        <p className="guide-lead">A grouped index of W3C CSS properties, TeaCSS coverage decisions, and the primary TeaCSS writing form for supported entries. The matrix follows the W3C spec/module grouping maintained by the Storybook coverage data.</p>
         <div className="guide-summary">
           <div className="guide-summary-item">
             <span className="guide-summary-label">W3C properties</span>
@@ -365,7 +381,7 @@ export function W3cProperties() {
       </header>
 
       <div className="w3c-toolbar">
-        <p className="w3c-source">Knowledge snapshot: {w3cPropertyCoverageGeneratedAt}. Coverage state is generated from docs/knowledge/w3c-property-coverage.md.</p>
+        <p className="w3c-source">Coverage snapshot: {w3cPropertyCoverageSnapshotAt}. Storybook is the maintained source for W3C property coverage status.</p>
         <div className="w3c-legend">
           {statusOrder.map((status) => (
             <CoverageBadge key={status} status={status} />
@@ -404,7 +420,6 @@ export function W3cProperties() {
                   <tr>
                     <th className="w3c-col-property">W3C property</th>
                     <th className="w3c-col-teacss">TeaCSS</th>
-                    <th className="w3c-col-syntax">TeaCSS writing</th>
                     <th className="w3c-col-status">W3C status</th>
                   </tr>
                 </thead>
@@ -417,10 +432,7 @@ export function W3cProperties() {
                         </a>
                       </td>
                       <td>
-                        <CoverageBadge note={row.note} property={row.property} status={row.teacss} />
-                      </td>
-                      <td>
-                        <SyntaxList syntax={row.syntax} />
+                        <TeaCssCoverageCell note={row.note} property={row.property} status={row.teacss} syntax={row.syntax} />
                       </td>
                       <td>
                         <span className="w3c-spec-status">{row.w3cStatus || "-"}</span>
