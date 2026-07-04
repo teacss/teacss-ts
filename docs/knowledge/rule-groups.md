@@ -600,7 +600,7 @@ animations/  # W3C: CSS Animations
   animation-range-start
   animation-range-end
 
-adjustment/  # W3C: CSS Basic User Interface, Pointer Events, CSS Color Adjustment, CSS Color
+adjustments/  # W3C: CSS Basic User Interface, Pointer Events, CSS Color Adjustment, CSS Color
   cursor
   pointer-events
   user-select
@@ -668,5 +668,5 @@ parse -> condition resolution -> normalization -> rule matching -> generation ->
 | `transforms` | `transforms`, `motions` |
 | `rendering` | `graphics`, `transitions` |
 | `scrolling` | `scrolling`, `scrollbars` |
-| `interactivity` | `adjustment`, `navigations`, `graphics` |
-| `a11y` | `navigations`, `adjustment` |
+| `interactivity` | `adjustments`, `navigations`, `graphics` |
+| `a11y` | `navigations`, `adjustments` |

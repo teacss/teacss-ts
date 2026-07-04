@@ -431,7 +431,7 @@ function exampleSceneFor(category: string, property: string, profile: ReferenceP
   if (category === "backgrounds" && property.startsWith("background-position")) return "background-position";
   if (category === "borders" || category === "outlines" || category === "shadows" || property === "border" || property === "outline" || property.includes("ring")) return "edge-boundary";
   if (category === "transitions" || category === "animations" || property === "keyframes" || property.startsWith("view-transition")) return "motion-state";
-  if (category === "adjustment") return "control-state";
+  if (category === "adjustments") return "control-state";
   if (category === "navigations") return "navigation-path";
   if (category === "typography" || category === "decorations" || category === "fonts" || category === "contents" || category === "speech") return "type-sample";
   if (profile === "color") return "color-swatch";

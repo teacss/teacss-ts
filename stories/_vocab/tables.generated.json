@@ -87319,7 +87319,7 @@
       }
     ]
   },
-  "adjustment": {
+  "adjustments": {
     "cursor": [
       {
         "class": "cursor:auto",

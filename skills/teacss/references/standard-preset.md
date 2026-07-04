@@ -35,7 +35,7 @@ context-dependent guessing.
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `rounded:2x`, `border-color:red-500` |
 | shadows/filters/transforms | `box-shadow:md`, `blur:sm`, `scale:110`, `rotate:-12` |
 | transitions/animations | `transition:colors`, `duration:200`, `animation:spin` |
-| scrolling/tables/adjustment/svg/a11y | `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `fill-color:red-500`, `sr-only` |
+| scrolling/tables/adjustments/svg/a11y | `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `fill-color:red-500`, `sr-only` |
 
 ## Colors
 

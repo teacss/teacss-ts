@@ -45,7 +45,7 @@ Group order:
 - [motions](#motions)
 - [transitions](#transitions)
 - [animations](#animations)
-- [adjustment](#adjustment)
+- [adjustments](#adjustments)
 - [navigations](#navigations)
 
 ---
@@ -5649,7 +5649,7 @@ Group order:
 | `animation-range-end:[exit]` | `animation-range-end:exit;` |
 
 
-## adjustment
+## adjustments
 
 ### cursor
 

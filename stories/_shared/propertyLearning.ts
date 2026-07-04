@@ -370,7 +370,7 @@ function introByPattern(category: string, property: string, cssProperties: reado
   if (property.startsWith("transition")) return `Controls ${readable}, one part of how property changes animate between states.`;
   if (category === "alignments") return `Controls ${readable}, positioning items or tracks along an alignment axis.`;
   if (category === "containment") return `Controls ${readable}, helping the browser isolate layout, paint, size, or rendering work.`;
-  if (category === "adjustment") return `Controls ${readable}, changing how users can interact with the element.`;
+  if (category === "adjustments") return `Controls ${readable}, changing how users can interact with the element.`;
   if (category === "speech") return `Controls ${readable}, one part of CSS Speech aural rendering and speech synthesis.`;
 
   return `Controls CSS ${cssTarget}. Use these classes when that property needs to be set directly from markup.`;

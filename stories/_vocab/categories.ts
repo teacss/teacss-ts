@@ -743,7 +743,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
-  adjustment: [
+  adjustments: [
     { property: "cursor", prefixes: ["cursor"], values: c.cursorValues },
     { property: "pointer-events", prefixes: ["pointer-events"], values: c.pointerEventsValues },
     { property: "user-select", prefixes: ["user-select"], values: c.userSelectValues },

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { DynamicRangeLimitDemo } from "../adjustment/InteractivityDemo";
+import { DynamicRangeLimitDemo } from "../adjustments/InteractivityDemo";
 import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../layout/LayoutDemo";
 import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "../rendering/RenderingDemo";
 

@@ -74,7 +74,7 @@ const preview: Preview = {
             "motions",
             "transitions",
             "animations",
-            "adjustment",
+            "adjustments",
             "navigations",
           ],
           "shortcuts",

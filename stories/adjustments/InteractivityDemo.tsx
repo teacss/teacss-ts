@@ -9,7 +9,7 @@ import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
-const adjustmentTable = { ...tables.adjustment, ...tables.navigations } as GeneratedVocabTable;
+const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -204,7 +204,7 @@ function interactivityGuidance(property: string, value: string, className: strin
 
 function GuidedInteractivitySection({ property, label = `${property}:`, note, children }: { property: string; label?: string; note: ReactNode; children: ReactNode }) {
   return (
-    <GeneratedRuleGuidanceSection table={adjustmentTable} property={property} label={label} note={note} guidance={(value, className) => interactivityGuidance(property, value, className)} anchorPrefix={`adjustment-${property}`}>
+    <GeneratedRuleGuidanceSection table={adjustmentsTable} property={property} label={label} note={note} guidance={(value, className) => interactivityGuidance(property, value, className)} anchorPrefix={`adjustments-${property}`}>
       {children}
     </GeneratedRuleGuidanceSection>
   );

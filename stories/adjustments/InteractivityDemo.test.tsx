@@ -24,8 +24,8 @@ import {
 } from "./InteractivityAuthoredDemo";
 import { AccentColorDemo, CaretColorDemo, ColorSchemeDemo, DynamicRangeLimitDemo, SpatialNavigationActionDemo, SpatialNavigationContainDemo, SpatialNavigationFunctionDemo } from "./InteractivityDemo";
 
-const adjustmentTable = { ...tables.adjustment, ...tables.navigations } as Record<string, VocabRow[]>;
-const generatedTokens = (property: string) => adjustmentTable[property]?.map((row) => row.class) ?? [];
+const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => adjustmentsTable[property]?.map((row) => row.class) ?? [];
 const guidedDemos: [string, ComponentType][] = [
   ["color-scheme", ColorSchemeDemo],
   ["spatial-navigation-contain", SpatialNavigationContainDemo],
@@ -73,7 +73,7 @@ test.each(guidedDemos)("%s demo pairs every generated token with beginner descri
   expect(html).toContain(`aria-label="Description"`);
 });
 
-test.each(authoredDemos)("%s adjustment demo renders authored cases instead of generated token cards", (property, Demo, markers) => {
+test.each(authoredDemos)("%s adjustments demo renders authored cases instead of generated token cards", (property, Demo, markers) => {
   const html = renderToStaticMarkup(<Demo />);
 
   for (const marker of markers) expect(html).toContain(marker);
@@ -82,8 +82,8 @@ test.each(authoredDemos)("%s adjustment demo renders authored cases instead of g
   expect(html).not.toContain('data-example-mode="generated-preview"');
 });
 
-test.each(authoredDemos)("%s adjustment story keeps generated tokens in token reference", (property, Demo) => {
-  const Render = propRender("adjustment", property, Demo);
+test.each(authoredDemos)("%s adjustments story keeps generated tokens in token reference", (property, Demo) => {
+  const Render = propRender("adjustments", property, Demo);
   const html = renderToStaticMarkup(<Render />);
   const coreHtml = coreExamplesHtml(html);
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token.replace(/"/g, "&quot;")}`));
