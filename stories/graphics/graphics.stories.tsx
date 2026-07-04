@@ -1,22 +1,20 @@
-import type { Meta, StoryObj } from "@storybook/react";
+import type { StoryObj } from "@storybook/react";
 import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../_shared/LayoutContextDemos";
-import { propRender } from "../_vocab/vocabRender";
+import { standardMeta, standardStory } from "../_vocab/standardStory";
 import { DynamicRangeLimitDemo } from "../adjustments/InteractivityDemo";
 import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
 
-const meta = {
-  title: "standard/graphics",
-} satisfies Meta;
+const meta = standardMeta("graphics");
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const AspectRatio: Story = { name: "aspect-ratio", render: propRender("graphics", "aspect-ratio", AspectRatioDemo) };
-export const ObjectFit: Story = { name: "object-fit", render: propRender("graphics", "object-fit", ObjectFitDemo) };
-export const ObjectPosition: Story = { name: "object-position", render: propRender("graphics", "object-position", ObjectPositionDemo) };
-export const ImageOrientation: Story = { name: "image-orientation", render: propRender("graphics", "image-orientation", ImageOrientationDemo) };
-export const WillChange: Story = { name: "will-change", render: propRender("graphics", "will-change", WillChangeDemo) };
-export const DynamicRangeLimit: Story = { name: "dynamic-range-limit", render: propRender("graphics", "dynamic-range-limit", DynamicRangeLimitDemo) };
-export const TextRendering: Story = { name: "text-rendering", render: propRender("graphics", "text-rendering", TextRenderingDemo) };
-export const ImageRendering: Story = { name: "image-rendering", render: propRender("graphics", "image-rendering", ImageRenderingDemo) };
-export const ImageResolution: Story = { name: "image-resolution", render: propRender("graphics", "image-resolution", ImageResolutionDemo) };
+export const AspectRatio: Story = standardStory("graphics", "aspect-ratio", AspectRatioDemo);
+export const ObjectFit: Story = standardStory("graphics", "object-fit", ObjectFitDemo);
+export const ObjectPosition: Story = standardStory("graphics", "object-position", ObjectPositionDemo);
+export const ImageOrientation: Story = standardStory("graphics", "image-orientation", ImageOrientationDemo);
+export const WillChange: Story = standardStory("graphics", "will-change", WillChangeDemo);
+export const DynamicRangeLimit: Story = standardStory("graphics", "dynamic-range-limit", DynamicRangeLimitDemo);
+export const TextRendering: Story = standardStory("graphics", "text-rendering", TextRenderingDemo);
+export const ImageRendering: Story = standardStory("graphics", "image-rendering", ImageRenderingDemo);
+export const ImageResolution: Story = standardStory("graphics", "image-resolution", ImageResolutionDemo);

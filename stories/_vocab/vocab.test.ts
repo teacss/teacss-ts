@@ -13,6 +13,14 @@ const extraStoryNamesByCategory: Record<string, string[]> = {
 };
 
 const storyFile = (category: string) => `stories/${category}/${category}.stories.tsx`;
+const quotedStoryNames = (src: string) => [...src.matchAll(/name:\s*"([^"]+)"/g)].map((match) => match[1]);
+const standardStoryNames = (src: string) => [...src.matchAll(/standardStory\(\s*"[^"]+"\s*,\s*"([^"]+)"/g)].map((match) => match[1]);
+
+function storyNames(src: string) {
+  const names = new Set([...quotedStoryNames(src), ...standardStoryNames(src)]);
+  names.delete("demo");
+  return names;
+}
 
 describe("vocab gallery data ↔ stories", () => {
   test("no empty property pages", () => {
@@ -27,8 +35,7 @@ describe("vocab gallery data ↔ stories", () => {
   for (const [category, pages] of Object.entries(data)) {
     test(`${category}: story exports match property keys`, () => {
       const src = readFileSync(storyFile(category), "utf8");
-      const names = new Set([...src.matchAll(/name:\s*"([^"]+)"/g)].map((m) => m[1]));
-      names.delete("demo");
+      const names = storyNames(src);
       expect([...names].sort()).toEqual([...Object.keys(pages), ...(extraStoryNamesByCategory[category] ?? [])].sort());
     });
   }

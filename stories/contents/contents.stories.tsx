@@ -1,21 +1,19 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { propRender } from "../_vocab/vocabRender";
+import type { StoryObj } from "@storybook/react";
+import { standardMeta, standardStory } from "../_vocab/standardStory";
 import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, StringSetDemo } from "./CountersDemo";
 
-const meta = {
-  title: "standard/contents",
-} satisfies Meta;
+const meta = standardMeta("contents");
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Content: Story = { name: "content", render: propRender("contents", "content", ContentDemo) };
-export const Quotes: Story = { name: "quotes", render: propRender("contents", "quotes", QuotesDemo) };
-export const StringSet: Story = { name: "string-set", render: propRender("contents", "string-set", StringSetDemo) };
-export const ListStyleType: Story = { name: "list-style-type", render: propRender("contents", "list-style-type", ListStyleTypeDemo) };
-export const ListStylePosition: Story = { name: "list-style-position", render: propRender("contents", "list-style-position", ListStylePositionDemo) };
-export const ListStyleImage: Story = { name: "list-style-image", render: propRender("contents", "list-style-image", ListImageDemo) };
-export const MarkerSide: Story = { name: "marker-side", render: propRender("contents", "marker-side", MarkerSideDemo) };
-export const CounterIncrement: Story = { name: "counter-increment", render: propRender("contents", "counter-increment", CounterIncrementDemo) };
-export const CounterReset: Story = { name: "counter-reset", render: propRender("contents", "counter-reset", CounterResetDemo) };
-export const CounterSet: Story = { name: "counter-set", render: propRender("contents", "counter-set", CounterSetDemo) };
+export const Content: Story = standardStory("contents", "content", ContentDemo);
+export const Quotes: Story = standardStory("contents", "quotes", QuotesDemo);
+export const StringSet: Story = standardStory("contents", "string-set", StringSetDemo);
+export const ListStyleType: Story = standardStory("contents", "list-style-type", ListStyleTypeDemo);
+export const ListStylePosition: Story = standardStory("contents", "list-style-position", ListStylePositionDemo);
+export const ListStyleImage: Story = standardStory("contents", "list-style-image", ListImageDemo);
+export const MarkerSide: Story = standardStory("contents", "marker-side", MarkerSideDemo);
+export const CounterIncrement: Story = standardStory("contents", "counter-increment", CounterIncrementDemo);
+export const CounterReset: Story = standardStory("contents", "counter-reset", CounterResetDemo);
+export const CounterSet: Story = standardStory("contents", "counter-set", CounterSetDemo);

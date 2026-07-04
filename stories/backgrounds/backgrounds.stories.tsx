@@ -1,28 +1,26 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { propRender } from "../_vocab/vocabRender";
+import type { StoryObj } from "@storybook/react";
+import { standardMeta, standardStory } from "../_vocab/standardStory";
 import { BgConicDemo, BgFromDemo, BgLinearDemo, BgRadialDemo, BgToDemo, BgViaDemo } from "./BackgroundGradientsDemo";
 import { BackgroundAttachmentDemo, BackgroundClipDemo, BackgroundColorDemo, BackgroundImageDemo, BackgroundOriginDemo, BackgroundPositionDemo, BackgroundRepeatDemo, BackgroundSizeDemo } from "./BackgroundsDemo";
 
-const meta = {
-  title: "standard/backgrounds",
-} satisfies Meta;
+const meta = standardMeta("backgrounds");
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const BackgroundColor: Story = { name: "background-color", render: propRender("backgrounds", "background-color", BackgroundColorDemo) };
-export const BackgroundImage: Story = { name: "background-image", render: propRender("backgrounds", "background-image", BackgroundImageDemo) };
-export const BackgroundPosition: Story = { name: "background-position", render: propRender("backgrounds", "background-position", BackgroundPositionDemo) };
-export const BackgroundPositionX: Story = { name: "background-position-x", render: propRender("backgrounds", "background-position-x") };
-export const BackgroundPositionY: Story = { name: "background-position-y", render: propRender("backgrounds", "background-position-y") };
-export const BackgroundSize: Story = { name: "background-size", render: propRender("backgrounds", "background-size", BackgroundSizeDemo) };
-export const BackgroundRepeat: Story = { name: "background-repeat", render: propRender("backgrounds", "background-repeat", BackgroundRepeatDemo) };
-export const BackgroundAttachment: Story = { name: "background-attachment", render: propRender("backgrounds", "background-attachment", BackgroundAttachmentDemo) };
-export const BackgroundOrigin: Story = { name: "background-origin", render: propRender("backgrounds", "background-origin", BackgroundOriginDemo) };
-export const BackgroundClip: Story = { name: "background-clip", render: propRender("backgrounds", "background-clip", BackgroundClipDemo) };
-export const BgLinear: Story = { name: "bg-linear", render: propRender("backgrounds", "bg-linear", BgLinearDemo) };
-export const BgRadial: Story = { name: "bg-radial", render: propRender("backgrounds", "bg-radial", BgRadialDemo) };
-export const BgConic: Story = { name: "bg-conic", render: propRender("backgrounds", "bg-conic", BgConicDemo) };
-export const BgFrom: Story = { name: "bg-from", render: propRender("backgrounds", "bg-from", BgFromDemo) };
-export const BgVia: Story = { name: "bg-via", render: propRender("backgrounds", "bg-via", BgViaDemo) };
-export const BgTo: Story = { name: "bg-to", render: propRender("backgrounds", "bg-to", BgToDemo) };
+export const BackgroundColor: Story = standardStory("backgrounds", "background-color", BackgroundColorDemo);
+export const BackgroundImage: Story = standardStory("backgrounds", "background-image", BackgroundImageDemo);
+export const BackgroundPosition: Story = standardStory("backgrounds", "background-position", BackgroundPositionDemo);
+export const BackgroundPositionX: Story = standardStory("backgrounds", "background-position-x");
+export const BackgroundPositionY: Story = standardStory("backgrounds", "background-position-y");
+export const BackgroundSize: Story = standardStory("backgrounds", "background-size", BackgroundSizeDemo);
+export const BackgroundRepeat: Story = standardStory("backgrounds", "background-repeat", BackgroundRepeatDemo);
+export const BackgroundAttachment: Story = standardStory("backgrounds", "background-attachment", BackgroundAttachmentDemo);
+export const BackgroundOrigin: Story = standardStory("backgrounds", "background-origin", BackgroundOriginDemo);
+export const BackgroundClip: Story = standardStory("backgrounds", "background-clip", BackgroundClipDemo);
+export const BgLinear: Story = standardStory("backgrounds", "bg-linear", BgLinearDemo);
+export const BgRadial: Story = standardStory("backgrounds", "bg-radial", BgRadialDemo);
+export const BgConic: Story = standardStory("backgrounds", "bg-conic", BgConicDemo);
+export const BgFrom: Story = standardStory("backgrounds", "bg-from", BgFromDemo);
+export const BgVia: Story = standardStory("backgrounds", "bg-via", BgViaDemo);
+export const BgTo: Story = standardStory("backgrounds", "bg-to", BgToDemo);

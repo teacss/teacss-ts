@@ -40,15 +40,15 @@ stories/
 
 4. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 
-5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Always render generated property pages through `propRender`. Pass the property's demo component as the third arg, or omit it for reference-only pages:
+5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Use the shared `standardMeta` and `standardStory` helpers so every standard page gets the same title, story name, and generated render wiring. Pass the property's demo component as the third arg, or omit it for reference-only pages:
    ```tsx
-   const meta = { title: "standard/sizing" } satisfies Meta;
+   const meta = standardMeta("sizing");
    export default meta;
-   export const Width: Story = { name: "width", render: propRender("sizing", "width", WidthDemo) };
-   export const Height: Story = { name: "height", render: propRender("sizing", "height") };
+   export const Width: Story = standardStory("sizing", "width", WidthDemo);
+   export const Height: Story = standardStory("sizing", "height");
    ```
 
-   `propRender` wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows from `tables.generated.json` render inside the default-collapsed `Token reference`.
+   `standardStory` delegates to `propRender`, which wires the page into the standard format: `DemoCanvas` provides the title and default-open `Core examples`, while the generated rows from `tables.generated.json` render inside the default-collapsed `Token reference`.
 
 6. **storySort**: keep the `standard` order array in `.storybook/preview.tsx` identical to the top-level key order in `stories/_vocab/categories.ts`.
 

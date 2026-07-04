@@ -1,16 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { propRender } from "../_vocab/vocabRender";
+import type { StoryObj } from "@storybook/react";
+import { standardMeta, standardStory } from "../_vocab/standardStory";
 import { OutlineColorDemo, OutlineOffsetDemo, OutlineStyleDemo, OutlineWidthDemo } from "../borders/BordersDemo";
 
-const meta = {
-  title: "standard/outlines",
-} satisfies Meta;
+const meta = standardMeta("outlines");
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Outline: Story = { name: "outline", render: propRender("outlines", "outline") };
-export const OutlineWidth: Story = { name: "outline-width", render: propRender("outlines", "outline-width", OutlineWidthDemo) };
-export const OutlineStyle: Story = { name: "outline-style", render: propRender("outlines", "outline-style", OutlineStyleDemo) };
-export const OutlineColor: Story = { name: "outline-color", render: propRender("outlines", "outline-color", OutlineColorDemo) };
-export const OutlineOffset: Story = { name: "outline-offset", render: propRender("outlines", "outline-offset", OutlineOffsetDemo) };
+export const Outline: Story = standardStory("outlines", "outline");
+export const OutlineWidth: Story = standardStory("outlines", "outline-width", OutlineWidthDemo);
+export const OutlineStyle: Story = standardStory("outlines", "outline-style", OutlineStyleDemo);
+export const OutlineColor: Story = standardStory("outlines", "outline-color", OutlineColorDemo);
+export const OutlineOffset: Story = standardStory("outlines", "outline-offset", OutlineOffsetDemo);

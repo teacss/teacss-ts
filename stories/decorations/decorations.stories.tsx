@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { propRender } from "../_vocab/vocabRender";
+import type { StoryObj } from "@storybook/react";
+import { standardMeta, standardStory } from "../_vocab/standardStory";
 import {
   TextDecorationColorDemo,
   TextDecorationLineDemo,
@@ -16,31 +16,29 @@ import {
   TextUnderlineOffsetDemo,
 } from "../typography/TextDemo";
 
-const meta = {
-  title: "standard/decorations",
-} satisfies Meta;
+const meta = standardMeta("decorations");
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const TextDecorationLine: Story = { name: "text-decoration-line", render: propRender("decorations", "text-decoration-line", TextDecorationLineDemo) };
-export const TextDecorationColor: Story = { name: "text-decoration-color", render: propRender("decorations", "text-decoration-color", TextDecorationColorDemo) };
-export const TextDecorationStyle: Story = { name: "text-decoration-style", render: propRender("decorations", "text-decoration-style", TextDecorationStyleDemo) };
-export const TextDecorationThickness: Story = { name: "text-decoration-thickness", render: propRender("decorations", "text-decoration-thickness", TextDecorationThicknessDemo) };
-export const TextDecorationInset: Story = { name: "text-decoration-inset", render: propRender("decorations", "text-decoration-inset") };
-export const TextDecorationSkip: Story = { name: "text-decoration-skip", render: propRender("decorations", "text-decoration-skip") };
-export const TextDecorationSkipInk: Story = { name: "text-decoration-skip-ink", render: propRender("decorations", "text-decoration-skip-ink", TextDecorationSkipInkDemo) };
-export const TextDecorationSkipBox: Story = { name: "text-decoration-skip-box", render: propRender("decorations", "text-decoration-skip-box") };
-export const TextDecorationSkipInset: Story = { name: "text-decoration-skip-inset", render: propRender("decorations", "text-decoration-skip-inset") };
-export const TextDecorationSkipSelf: Story = { name: "text-decoration-skip-self", render: propRender("decorations", "text-decoration-skip-self") };
-export const TextDecorationSkipSpaces: Story = { name: "text-decoration-skip-spaces", render: propRender("decorations", "text-decoration-skip-spaces") };
-export const TextUnderlineOffset: Story = { name: "text-underline-offset", render: propRender("decorations", "text-underline-offset", TextUnderlineOffsetDemo) };
-export const TextUnderlinePosition: Story = { name: "text-underline-position", render: propRender("decorations", "text-underline-position") };
-export const TextEmphasis: Story = { name: "text-emphasis", render: propRender("decorations", "text-emphasis", TextEmphasisDemo) };
-export const TextEmphasisStyle: Story = { name: "text-emphasis-style", render: propRender("decorations", "text-emphasis-style", TextEmphasisStyleDemo) };
-export const TextEmphasisColor: Story = { name: "text-emphasis-color", render: propRender("decorations", "text-emphasis-color", TextEmphasisColorDemo) };
-export const TextEmphasisPosition: Story = { name: "text-emphasis-position", render: propRender("decorations", "text-emphasis-position", TextEmphasisPositionDemo) };
-export const TextEmphasisSkip: Story = { name: "text-emphasis-skip", render: propRender("decorations", "text-emphasis-skip") };
-export const TextStroke: Story = { name: "text-stroke", render: propRender("decorations", "text-stroke", TextStrokeDemo) };
-export const TextStrokeWidth: Story = { name: "text-stroke-width", render: propRender("decorations", "text-stroke-width", TextStrokeWidthDemo) };
-export const TextStrokeColor: Story = { name: "text-stroke-color", render: propRender("decorations", "text-stroke-color", TextStrokeColorDemo) };
+export const TextDecorationLine: Story = standardStory("decorations", "text-decoration-line", TextDecorationLineDemo);
+export const TextDecorationColor: Story = standardStory("decorations", "text-decoration-color", TextDecorationColorDemo);
+export const TextDecorationStyle: Story = standardStory("decorations", "text-decoration-style", TextDecorationStyleDemo);
+export const TextDecorationThickness: Story = standardStory("decorations", "text-decoration-thickness", TextDecorationThicknessDemo);
+export const TextDecorationInset: Story = standardStory("decorations", "text-decoration-inset");
+export const TextDecorationSkip: Story = standardStory("decorations", "text-decoration-skip");
+export const TextDecorationSkipInk: Story = standardStory("decorations", "text-decoration-skip-ink", TextDecorationSkipInkDemo);
+export const TextDecorationSkipBox: Story = standardStory("decorations", "text-decoration-skip-box");
+export const TextDecorationSkipInset: Story = standardStory("decorations", "text-decoration-skip-inset");
+export const TextDecorationSkipSelf: Story = standardStory("decorations", "text-decoration-skip-self");
+export const TextDecorationSkipSpaces: Story = standardStory("decorations", "text-decoration-skip-spaces");
+export const TextUnderlineOffset: Story = standardStory("decorations", "text-underline-offset", TextUnderlineOffsetDemo);
+export const TextUnderlinePosition: Story = standardStory("decorations", "text-underline-position");
+export const TextEmphasis: Story = standardStory("decorations", "text-emphasis", TextEmphasisDemo);
+export const TextEmphasisStyle: Story = standardStory("decorations", "text-emphasis-style", TextEmphasisStyleDemo);
+export const TextEmphasisColor: Story = standardStory("decorations", "text-emphasis-color", TextEmphasisColorDemo);
+export const TextEmphasisPosition: Story = standardStory("decorations", "text-emphasis-position", TextEmphasisPositionDemo);
+export const TextEmphasisSkip: Story = standardStory("decorations", "text-emphasis-skip");
+export const TextStroke: Story = standardStory("decorations", "text-stroke", TextStrokeDemo);
+export const TextStrokeWidth: Story = standardStory("decorations", "text-stroke-width", TextStrokeWidthDemo);
+export const TextStrokeColor: Story = standardStory("decorations", "text-stroke-color", TextStrokeColorDemo);

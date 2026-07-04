@@ -1,18 +1,16 @@
-import type { Meta, StoryObj } from "@storybook/react";
-import { propRender } from "../_vocab/vocabRender";
+import type { StoryObj } from "@storybook/react";
+import { standardMeta, standardStory } from "../_vocab/standardStory";
 import { FlexBasisDemo, FlexDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, OrderDemo } from "./FlexboxDemo";
 
-const meta = {
-  title: "standard/flexbox",
-} satisfies Meta;
+const meta = standardMeta("flexbox");
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Flex: Story = { name: "flex", render: propRender("flexbox", "flex", FlexDemo) };
-export const FlexDirection: Story = { name: "flex-direction", render: propRender("flexbox", "flex-direction", FlexDirectionDemo) };
-export const FlexWrap: Story = { name: "flex-wrap", render: propRender("flexbox", "flex-wrap", FlexWrapDemo) };
-export const FlexBasis: Story = { name: "flex-basis", render: propRender("flexbox", "flex-basis", FlexBasisDemo) };
-export const FlexGrow: Story = { name: "flex-grow", render: propRender("flexbox", "flex-grow", FlexGrowDemo) };
-export const FlexShrink: Story = { name: "flex-shrink", render: propRender("flexbox", "flex-shrink", FlexShrinkDemo) };
-export const Order: Story = { name: "order", render: propRender("flexbox", "order", OrderDemo) };
+export const Flex: Story = standardStory("flexbox", "flex", FlexDemo);
+export const FlexDirection: Story = standardStory("flexbox", "flex-direction", FlexDirectionDemo);
+export const FlexWrap: Story = standardStory("flexbox", "flex-wrap", FlexWrapDemo);
+export const FlexBasis: Story = standardStory("flexbox", "flex-basis", FlexBasisDemo);
+export const FlexGrow: Story = standardStory("flexbox", "flex-grow", FlexGrowDemo);
+export const FlexShrink: Story = standardStory("flexbox", "flex-shrink", FlexShrinkDemo);
+export const Order: Story = standardStory("flexbox", "order", OrderDemo);
