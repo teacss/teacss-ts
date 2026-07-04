@@ -1,6 +1,6 @@
 # Tailwind v4 → TeaCSS 对照表
 
-把 Tailwind v4 的工具类逐族映射到 TeaCSS 写法(核心语言总览见 `../proposals/v00-teacss.md`,实用语法见 `usage.md`)。
+把 Tailwind v4 的工具类逐族映射到 TeaCSS 写法(核心语言总览见 `../proposals/v00-teacss.md`,完整词汇见 `vocabulary.md`)。
 
 ## 约定
 
@@ -270,4 +270,4 @@ TeaCSS:    rotate:90@_svg@group-hover          # selector-first:目标 @_svg 在
 - 颜色色阶:TeaCSS `100…950`(12 档,含半档 `150`/`850`)号段与 Tailwind `50–950` 相近但非同一 ramp,迁移时按号段对应,色值以 preset 调色板为准。
 - 凡 Tailwind 用"自定义属性协调"的族(渐变 `from/via/to`、`ring`、`shadow` 叠加、`filter`/`backdrop`、`transform`),TeaCSS 都靠 **rule** 实现(token 写法已给出),输出多声明 / 协调变量;语法层无障碍。
 - 别名(`p`/`bg`/`c`/`r`/`text`/`font`…)与是否启用 scale、`/` 是否解析分数,均由 preset 的 rule 决定;本表用常用约定。
-- 核心语言总览见 `../proposals/v00-teacss.md`;已实现语法速查见 `usage.md`。
+- 核心语言总览见 `../proposals/v00-teacss.md`;完整已实现词汇见 `vocabulary.md`。

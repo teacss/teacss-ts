@@ -1,30 +1,29 @@
 # TeaCSS
 
-**An LLM-friendly atomic CSS framework.**
+**An LLM-friendly atomic CSS toolkit.**
 
 Readable utilities for humans. Predictable syntax for AI agents.
 
-TeaCSS is an atomic CSS framework designed around a simple idea: utility classes should read like CSS declarations. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that is easy for developers to read and easy for AI agents to generate, validate, and reason about.
+TeaCSS is an atomic CSS toolkit designed around a simple idea: utility classes should read like CSS declarations. Its primary audience is large language models, so every language and design tradeoff is judged first by whether a model can reliably predict the output. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that remains easy for developers to read and easy for AI agents to generate, validate, and reason about. Predictability takes precedence over brevity.
 
 ## Philosophy
 
-TeaCSS is LLM-friendly by design.
+TeaCSS keeps three principles in view:
 
-The primary design principle is:
-
-**Predictability over brevity. Clarity over cleverness.**
-
-When compact syntax conflicts with predictable output, TeaCSS chooses predictable output.
-
-This means:
-
-* A utility should follow a readable `property:value` shape.
-* A prefix should map to one CSS property.
-* A CSS property should have one canonical prefix.
-* State, responsive behavior, relations, and arbitrary selectors should share one condition model.
-* Output should be inferable from the source token without relying on hidden exceptions.
+* **Predictability over brevity.** A model should be able to infer the emitted CSS from the source token.
+* **Clarity over cleverness.** Classes should be readable first, compact only when that does not hide intent.
+* **One model over exceptions.** State, responsive behavior, relations, and arbitrary selectors all use the same `@` condition axis.
 
 ## Usage
+
+Install or update the optional TeaCSS skill:
+
+```sh
+skills add teacss/skills --skill teacss
+skills update teacss
+```
+
+Restart Codex after installing the skill.
 
 Install the all-in-one package:
 

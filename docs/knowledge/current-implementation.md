@@ -7,10 +7,8 @@
 | 文档 | 角色 |
 | --- | --- |
 | [`docs/proposals/v00-teacss.md`](../proposals/v00-teacss.md) | v0 核心语法、设计理念、当前状态。 |
-| [`usage.md`](usage.md) | 使用者上手与已实现语法速查。 |
 | [`language-architecture.md`](language-architecture.md) | core / preset / tooling 的架构边界。 |
 | [`vocabulary.md`](vocabulary.md) | `presetStandard` 生成词汇的完整参考。 |
-| [`rule-groups.md`](rule-groups.md) | canonical rule group 和 Storybook / vocab 对齐。 |
 | [`../guides/storybook-gallery.md`](../guides/storybook-gallery.md) | Storybook 标准属性页的作者规则。 |
 
 ## 包与入口

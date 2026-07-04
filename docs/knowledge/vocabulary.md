@@ -1,6 +1,6 @@
 # TeaCSS preset-standard 词汇表
 
-`presetStandard` 的词汇参考按 [Rule 分组结构](rule-groups.md) 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 rule / property。
+`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 rule / property。
 
 - 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。
 - 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。

@@ -73,7 +73,7 @@ imports(-200) properties(-150) preflights(-100) shortcuts(-10) dynamic(-1) defau
 
 改动语法或行为时,顺手更新相邻测试和相关文档:
 
-- `docs/knowledge/usage.md` —— 已实现语法的实用指南。
+- `docs/proposals/v00-teacss.md` —— v0 核心语法、设计理念与当前状态。
 - `docs/knowledge/vocabulary.md` —— 标准 preset 的工具词汇。
 - `docs/proposals/` —— 语言方向、取舍与当前设计状态记录。
 - `skills/llms.md` 与 `skills/teacss/SKILL.md` —— 面向 AI 的约束。

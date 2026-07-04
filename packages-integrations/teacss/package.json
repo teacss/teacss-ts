@@ -1,8 +1,8 @@
 {
   "name": "teacss",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "The all-in-one entry for TeaCSS. `import { cn } from \"teacss\"` is the runtime class merger; `teacss/core` is the engine, plus the standard preset and build integrations (Vite, PostCSS, Astro, Rsbuild, Bun) under one install.",
-  "homepage": "https://teasim.com/teacss",
+  "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",

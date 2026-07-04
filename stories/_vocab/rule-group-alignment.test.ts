@@ -7,32 +7,13 @@ type RuleGroup = {
   rules: string[];
 };
 
-const taxonomy = readCanonicalRuleGroups();
+const taxonomy = readCanonicalRuleGroupsFromCategories();
 const canonicalGroupIds = taxonomy.map((group) => group.id);
 const categoryEntries = Object.entries(categories);
 const categoryIds = categoryEntries.map(([id]) => id);
 
-function readCanonicalRuleGroups(): RuleGroup[] {
-  const source = readFileSync("docs/knowledge/rule-groups.md", "utf8");
-  const tree = source.match(/```txt\n([\s\S]*?)```/)?.[1];
-  if (!tree) throw new Error("Could not find rule group tree in docs/knowledge/rule-groups.md");
-
-  const groups: RuleGroup[] = [];
-  let current: RuleGroup | undefined;
-
-  for (const line of tree.split("\n")) {
-    const group = line.match(/^([a-z][a-z0-9-]*)\/\s*(?:#.*)?$/);
-    if (group) {
-      current = { id: group[1], rules: [] };
-      groups.push(current);
-      continue;
-    }
-
-    const rule = line.match(/^ {2}([a-z][a-z0-9-]*)\s*$/);
-    if (rule && current) current.rules.push(rule[1]);
-  }
-
-  return groups;
+function readCanonicalRuleGroupsFromCategories(): RuleGroup[] {
+  return Object.entries(categories).map(([id]) => ({ id, rules: uniquePropertiesFor(id) }));
 }
 
 function uniquePropertiesFor(groupId: string) {

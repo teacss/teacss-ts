@@ -1,17 +1,12 @@
 import { describe, expect, test } from "bun:test";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { categories } from "../../../../stories/_vocab/categories";
 
 const rulesDir = "packages-presets/preset-standard/src/rules";
 const allowedSupportFiles = new Set(["group-structure.test.ts", "index.ts", "tw4-gaps.test.ts"]);
 
 function canonicalGroups() {
-  const source = readFileSync("docs/knowledge/rule-groups.md", "utf8");
-  const tree = source.match(/```txt\n([\s\S]*?)```/)?.[1];
-  if (!tree) throw new Error("Could not find rule group tree in docs/knowledge/rule-groups.md");
-  return tree
-    .split("\n")
-    .map((line) => line.match(/^([a-z][a-z0-9-]*)\/\s*(?:#.*)?$/)?.[1])
-    .filter((group): group is string => Boolean(group));
+  return Object.keys(categories);
 }
 
 function ruleFiles() {

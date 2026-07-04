@@ -1,7 +1,7 @@
 {
   "name": "@example/react-tailwind",
   "private": true,
-  "homepage": "https://teasim.com/teacss",
+  "homepage": "https://css.teasim.com",
   "type": "module",
   "scripts": {
     "build": "vite build",

@@ -1,8 +1,8 @@
 {
   "name": "@teacss/rsbuild",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Rsbuild integration for TeaCSS — generate utilities and optimize with lightningcss, no PostCSS.",
-  "homepage": "https://teasim.com/teacss",
+  "homepage": "https://css.teasim.com",
   "bugs": "https://github.com/teacss/teacss/issues",
   "repository": "git+ssh://git@github.com:teacss/teacss.git",
   "funding": "https://github.com/sponsors/billgo",

@@ -1,6 +1,6 @@
 # TeaCSS LLM Contract
 
-TeaCSS is a colon-syntax atomic CSS toolkit with a unified `@` condition axis.
+TeaCSS is an LLM-friendly atomic CSS toolkit with a unified `@` condition axis.
 
 ## Current Status
 
@@ -52,7 +52,7 @@ Do not hard-code standard preset vocabulary into `@teacss/core` parsing behavior
 ## Documentation Contract
 
 - Read `AGENTS.md` before modifying the repository.
-- Read `docs/knowledge/usage.md` for implemented syntax.
+- Read `docs/proposals/v00-teacss.md` for implemented core syntax and design intent.
 - Read `docs/knowledge/vocabulary.md` before changing `@teacss/preset-standard` rules.
 - Read `docs/proposals/index.md` and `docs/proposals/v00-teacss.md` before changing language direction or locked behavior.
 - Read `skills/teacss/SKILL.md` before changing agent-facing instructions.

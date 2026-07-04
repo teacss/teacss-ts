@@ -1,31 +1,82 @@
-# teacss
+# TeaCSS
 
-**The all-in-one public package for TeaCSS.**
+**An LLM-friendly atomic CSS toolkit.**
 
-The root entry exports the runtime `cn` merger. Build integrations and presets
-are available through subpath imports such as `teacss/vite`,
-`teacss/rsbuild`, and `teacss/preset-standard`.
+Readable utilities for humans. Predictable syntax for AI agents.
+
+TeaCSS is an atomic CSS toolkit designed around a simple idea: utility classes should read like CSS declarations. Its primary audience is large language models, so every language and design tradeoff is judged first by whether a model can reliably predict the output. Instead of compressing meaning into short aliases, TeaCSS uses an explicit `property:value` syntax that remains easy for developers to read and easy for AI agents to generate, validate, and reason about. Predictability takes precedence over brevity.
+
+## Philosophy
+
+TeaCSS keeps three principles in view:
+
+* **Predictability over brevity.** A model should be able to infer the emitted CSS from the source token.
+* **Clarity over cleverness.** Classes should be readable first, compact only when that does not hide intent.
+* **One model over exceptions.** State, responsive behavior, relations, and arbitrary selectors all use the same `@` condition axis.
 
 ## Usage
+
+Install or update the optional TeaCSS skill:
+
+```sh
+skills add teacss/skills --skill teacss
+skills update teacss
+```
+
+Restart Codex after installing the skill.
+
+Install the all-in-one package:
 
 ```sh
 bun add teacss
 ```
 
-```ts
-import { cn } from "teacss";
-import { pluginTeacss } from "teacss/vite";
+Use the Vite integration:
 
-cn("p:4 flex", props.className);
+```ts
+import { pluginTeacss } from "teacss/vite";
 
 export default {
   plugins: [pluginTeacss()],
 };
 ```
 
-Configuration is resolved from `index.css` or `src/index.css` with `@preset`,
-`@source`, `@custom`, and `@teacss`.
+Create a TeaCSS entry at `index.css` or `src/index.css`:
+
+```css
+@preset "teacss/preset-standard";
+@source "./src/**/*.{ts,tsx}";
+@teacss;
+```
+
+Import the generated stylesheet once from your app entry:
+
+```ts
+import "virtual:teacss.css";
+```
+
+Then write TeaCSS utilities in your markup:
+
+```html
+<button class="p:4 bg-color:red-500 text-color:white bg-color:red-600@hover">
+  Submit
+</button>
+```
+
+Grouped utilities can share the same condition:
+
+```html
+<button class="{p:4;text-color:white;bg-color:red-500}@hover">
+  Submit
+</button>
+```
 
 ## Status
 
-Pre-1.0. Prefer this package for app-level installs.
+TeaCSS is currently pre-1.0 and under active development.
+
+Syntax, configuration, package boundaries, and public APIs may change before the first stable release.
+
+## License
+
+MIT. See [LICENSE](./LICENSE).

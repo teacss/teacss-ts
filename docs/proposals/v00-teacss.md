@@ -17,7 +17,6 @@ p:4@md
 | 入口 | 内容 |
 | --- | --- |
 | [`docs/knowledge/current-implementation.md`](../knowledge/current-implementation.md) | 当前实现面、包入口、构建集成、Storybook、编辑器、性能与验证。 |
-| [`docs/knowledge/usage.md`](../knowledge/usage.md) | 已实现语法的实用上手指南。 |
 | [`docs/knowledge/language-architecture.md`](../knowledge/language-architecture.md) | core / preset / tooling 的架构边界。 |
 | [`docs/knowledge/vocabulary.md`](../knowledge/vocabulary.md) | `presetStandard` 的完整工具词汇。 |
 | [`docs/guides/storybook-gallery.md`](../guides/storybook-gallery.md) | Storybook 标准属性页的具体写法。 |
