@@ -28,6 +28,22 @@ function box(prefix: string, family: string): Overlaps {
   return out;
 }
 
+function spacingBox(prefix: string, family: string): Overlaps {
+  return {
+    [`${prefix}`]: sideAtoms(family, physicalDirectionMap[""]),
+    [`${prefix}x`]: sideAtoms(family, physicalDirectionMap.x),
+    [`${prefix}y`]: sideAtoms(family, physicalDirectionMap.y),
+    [`${prefix}t`]: sideAtoms(family, physicalDirectionMap.t),
+    [`${prefix}r`]: sideAtoms(family, physicalDirectionMap.r),
+    [`${prefix}b`]: sideAtoms(family, physicalDirectionMap.b),
+    [`${prefix}l`]: sideAtoms(family, physicalDirectionMap.l),
+    [`${prefix}x-start`]: sideAtoms(family, physicalDirectionMap.is),
+    [`${prefix}x-end`]: sideAtoms(family, physicalDirectionMap.ie),
+    [`${prefix}y-start`]: sideAtoms(family, physicalDirectionMap.bs),
+    [`${prefix}y-end`]: sideAtoms(family, physicalDirectionMap.be),
+  };
+}
+
 function directional(prefixFor: (direction: string) => string, family: string): Overlaps {
   const out: Overlaps = {};
   for (const key of physicalDirectionKeys) out[prefixFor(key)] = sideAtoms(family, physicalDirectionMap[key]);
@@ -116,11 +132,10 @@ function cornerOverlaps(): Overlaps {
 
 function size(prefix: "" | "min-" | "max-", atomPrefix: "" | "min-" | "max-"): Overlaps {
   return {
-    [`${prefix}square`]: [`${atomPrefix}width`, `${atomPrefix}height`],
     [`${prefix}w`]: [`${atomPrefix}width`],
     [`${prefix}h`]: [`${atomPrefix}height`],
-    [`${prefix}inline-size`]: [`${atomPrefix}width`],
-    [`${prefix}block-size`]: [`${atomPrefix}height`],
+    [`${prefix}x-size`]: [`${atomPrefix}width`],
+    [`${prefix}y-size`]: [`${atomPrefix}height`],
   };
 }
 
@@ -192,8 +207,8 @@ const overlaps: Overlaps = {
   ...one("flex-wrap"),
   ...one("border-collapse"),
 
-  ...box("p", "padding"),
-  ...box("m", "margin"),
+  ...spacingBox("p", "padding"),
+  ...spacingBox("m", "margin"),
   ...box("scroll-m", "scroll-margin"),
   ...box("scroll-p", "scroll-padding"),
 

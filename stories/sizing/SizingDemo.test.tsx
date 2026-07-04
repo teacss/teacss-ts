@@ -3,7 +3,7 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, MaxBlockSizeDemo, MaxHeightDemo, MaxInlineSizeDemo, MaxSquareDemo, MaxWidthDemo, MinBlockSizeDemo, MinHeightDemo, MinInlineSizeDemo, MinIntrinsicSizingDemo, MinSquareDemo, MinWidthDemo, SquareDemo, WidthDemo } from "./SizingDemo";
+import { HeightDemo, InterpolateSizeDemo, MaxHeightDemo, MaxWidthDemo, MaxXSizeDemo, MaxYSizeDemo, MinHeightDemo, MinIntrinsicSizingDemo, MinWidthDemo, MinXSizeDemo, MinYSizeDemo, WidthDemo, XSizeDemo, YSizeDemo } from "./SizingDemo";
 
 const sizingTable = tables.sizing as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => sizingTable[property]?.map((row) => row.class) ?? [];
@@ -14,21 +14,18 @@ const sizingDemos: [string, ComponentType][] = [
   ["height", HeightDemo],
   ["min-height", MinHeightDemo],
   ["max-height", MaxHeightDemo],
-  ["square", SquareDemo],
-  ["min-square", MinSquareDemo],
-  ["max-square", MaxSquareDemo],
-  ["inline-size", InlineSizeDemo],
-  ["block-size", BlockSizeDemo],
-  ["min-inline-size", MinInlineSizeDemo],
-  ["max-inline-size", MaxInlineSizeDemo],
-  ["min-block-size", MinBlockSizeDemo],
-  ["max-block-size", MaxBlockSizeDemo],
+  ["x-size", XSizeDemo],
+  ["y-size", YSizeDemo],
+  ["min-x-size", MinXSizeDemo],
+  ["max-x-size", MaxXSizeDemo],
+  ["min-y-size", MinYSizeDemo],
+  ["max-y-size", MaxYSizeDemo],
   ["min-intrinsic-sizing", MinIntrinsicSizingDemo],
   ["interpolate-size", InterpolateSizeDemo],
 ];
 const dimensionalReferenceFamilies = ["theme-size-scale", "numeric-length-forms", "keyword-values", "viewport-units", "variables-and-arbitrary-values"] as const;
 const groupedSizingDemos: [string, ComponentType, readonly string[]][] = [
-  ...sizingDemos.slice(0, 15).map(([property, Demo]) => [property, Demo, dimensionalReferenceFamilies] as [string, ComponentType, readonly string[]]),
+  ...sizingDemos.slice(0, 12).map(([property, Demo]) => [property, Demo, dimensionalReferenceFamilies] as [string, ComponentType, readonly string[]]),
   ["min-intrinsic-sizing", MinIntrinsicSizingDemo, ["keyword-values", "global-keywords", "arbitrary-values"]],
   ["interpolate-size", InterpolateSizeDemo, ["keyword-values", "global-keywords"]],
 ];
@@ -78,11 +75,17 @@ test("width preview renders every w:1x through w:9x spacing value", () => {
   expect(html.indexOf('data-family="theme-size-scale"')).toBeLessThan(html.indexOf('data-token="w:1c"'));
 });
 
-test("square preview renders every square:1x through square:9x spacing value", () => {
-  const html = renderToStaticMarkup(<SquareDemo />);
+test("logical size previews render x/y aliases and token references", () => {
+  const html = [renderToStaticMarkup(<XSizeDemo />), renderToStaticMarkup(<YSizeDemo />), renderToStaticMarkup(<MinXSizeDemo />), renderToStaticMarkup(<MaxXSizeDemo />), renderToStaticMarkup(<MinYSizeDemo />), renderToStaticMarkup(<MaxYSizeDemo />)].join("");
 
-  for (const value of ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]) {
-    expect(html).toContain(`class="square:${value}"`);
+  for (const token of ["x-size:1c", "y-size:4x", "min-x-size:6x", "max-x-size:1c", "min-y-size:6x", "max-y-size:4x"]) {
+    expect(html).toContain(`class="${token}`);
+    expect(html).toContain(`data-token="${token}"`);
+  }
+
+  for (const oldPrefix of ["inline-size", "block-size", "min-inline-size", "max-inline-size", "min-block-size", "max-block-size", "square", "min-square", "max-square"]) {
+    expect(html).not.toContain(`data-token="${oldPrefix}:`);
+    expect(html).not.toContain(`class="${oldPrefix}:`);
   }
 });
 
@@ -94,15 +97,12 @@ test("sizing preview targets do not inline the sizing property they demonstrate"
     [HeightDemo, "h:4x", ["height:"]],
     [MinHeightDemo, "min-h:6x", ["min-height:"]],
     [MaxHeightDemo, "max-h:4x overflow:hidden", ["max-height:"]],
-    [InlineSizeDemo, "inline-size:1c", ["inline-size:"]],
-    [BlockSizeDemo, "block-size:4x", ["block-size:"]],
-    [MinInlineSizeDemo, "min-inline-size:6x", ["min-inline-size:"]],
-    [MaxInlineSizeDemo, "max-inline-size:1c", ["max-inline-size:"]],
-    [MinBlockSizeDemo, "min-block-size:6x", ["min-block-size:"]],
-    [MaxBlockSizeDemo, "max-block-size:4x overflow:hidden", ["max-block-size:"]],
-    [SquareDemo, "square:1x", ["width:", "height:"]],
-    [MinSquareDemo, "min-square:6x", ["min-width:", "min-height:"]],
-    [MaxSquareDemo, "max-square:6x", ["max-width:", "max-height:"]],
+    [XSizeDemo, "x-size:1c", ["inline-size:"]],
+    [YSizeDemo, "y-size:4x", ["block-size:"]],
+    [MinXSizeDemo, "min-x-size:6x", ["min-inline-size:"]],
+    [MaxXSizeDemo, "max-x-size:1c", ["max-inline-size:"]],
+    [MinYSizeDemo, "min-y-size:6x", ["min-block-size:"]],
+    [MaxYSizeDemo, "max-y-size:4x overflow:hidden", ["max-block-size:"]],
   ];
 
   for (const [Demo, className, forbiddenProperties] of cases) {

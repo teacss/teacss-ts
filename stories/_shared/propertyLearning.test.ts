@@ -48,7 +48,7 @@ test("learningIntroForProperty explains corner and border shape pages", () => {
 test("learningIntroForProperty gives common reference-only pages concrete beginner explanations", () => {
   const cases = [
     ["spacing", "space", "Adds space between sibling children on one axis"],
-    ["sizing", "square", "Sets width and height together"],
+    ["sizing", "x-size", "Sets the element's logical inline dimension"],
     ["positioning", "box-sizing", "Chooses whether width and height include padding and border"],
     ["flexbox", "gap", "Sets gutters between grid or flex items"],
     ["typography", "line-clamp", "Limits text to a fixed number of lines"],

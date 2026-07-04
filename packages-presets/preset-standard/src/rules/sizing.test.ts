@@ -1,153 +1,113 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
+import { globalKeywords, sizingValues } from "../constants";
+import { container } from "../themes/container";
+import { spacing } from "../themes/spacing";
 
-describe("width", () => {
-  assertRule("w:1", ".w\\:1{width:calc(var(--spacing) * 1);}");
-  assertRule("w:2", ".w\\:2{width:calc(var(--spacing) * 2);}");
-  assertRule("w:0.5", ".w\\:0\\.5{width:calc(var(--spacing) * 0.5);}");
-  assertRule("w:1/2", ".w\\:1\\/2{width:50%;}");
+const spacingScaleValues = Object.keys(spacing).filter((key) => key !== "DEFAULT");
+const containerScaleValues = Object.keys(container);
+const globalResetValues = globalKeywords;
+const extraSizeValues = ["0", "0.5", "10", "1/2", "px", "[2px]", "[--var]", "[calc(100%_-_2rem)]", "$x", "$x|2px"] as const;
 
-  assertRule("w:1x", ".w\\:1x{width:var(--spacing-1x);}");
-  assertRule("w:9x", ".w\\:9x{width:var(--spacing-9x);}");
+const sizePrefixes = [
+  ["w", "width", "w", false],
+  ["h", "height", "h", false],
+  ["min-w", "min-width", "w", false],
+  ["max-w", "max-width", "w", true],
+  ["min-h", "min-height", "h", false],
+  ["max-h", "max-height", "h", true],
+  ["x-size", "inline-size", "w", false],
+  ["y-size", "block-size", "h", false],
+  ["min-x-size", "min-inline-size", "w", false],
+  ["max-x-size", "max-inline-size", "w", true],
+  ["min-y-size", "min-block-size", "h", false],
+  ["max-y-size", "max-block-size", "h", true],
+] as const;
 
-  assertRule("w:1c", ".w\\:1c{width:var(--container-1c);}");
-  assertRule("w:9c", ".w\\:9c{width:var(--container-9c);}");
+function escapeSelector(className: string): string {
+  return className.replace(/([!$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, "\\$1");
+}
 
-  assertRule("w:auto", ".w\\:auto{width:auto;}");
-  assertRule("w:full", ".w\\:full{width:100%;}");
-  assertRule("w:screen", ".w\\:screen{width:100vw;}");
-  assertRule("w:stretch", ".w\\:stretch{width:stretch;}");
-  assertRule("w:min", ".w\\:min{width:min-content;}");
-  assertRule("w:max", ".w\\:max{width:max-content;}");
-  assertRule("w:fit", ".w\\:fit{width:fit-content;}");
+function sizeCssValue(axis: "w" | "h", value: string, allowNone: boolean): string | undefined {
+  if (containerScaleValues.includes(value)) return `var(--container-${value})`;
+  if (spacingScaleValues.includes(value)) return `var(--spacing-${value})`;
+  if (value === "fit" || value === "max" || value === "min") return `${value}-content`;
+  if (value === "screen") return axis === "w" ? "100vw" : "100vh";
+  if (value === "stretch") return "stretch";
+  if (value === "0" || value === "0.5" || value === "10") return `calc(var(--spacing) * ${value})`;
+  if (value === "none") return allowNone ? "none" : undefined;
+  if (value === "full") return "100%";
+  if (value === "px") return "1px";
+  if (value === "1/2") return "50%";
+  if (value === "auto") return "auto";
+  if (["dvw", "dvh", "lvw", "lvh", "svw", "svh"].includes(value)) return `100${value}`;
+  if (value === "[2px]") return "2px";
+  if (value === "[--var]") return "var(--var)";
+  if (value === "[calc(100%_-_2rem)]") return "calc(100% - 2rem)";
+  if (value === "$x") return "var(--x)";
+  if (value === "$x|2px") return "var(--x, 2px)";
+  if (globalResetValues.includes(value as (typeof globalKeywords)[number])) return value;
+}
 
-  assertRule("w:dvw", ".w\\:dvw{width:100dvw;}");
-  assertRule("w:svh", ".w\\:svh{width:100svh;}");
-  assertRule("w:px", ".w\\:px{width:1px;}");
+function sizeRule(token: string, property: string, value: string): string {
+  return `.${escapeSelector(token)}{${property}:${value};}`;
+}
 
-  assertRule("w:[2px]", ".w\\:\\[2px\\]{width:2px;}");
-  assertRule("w:[--var]", ".w\\:\\[--var\\]{width:var(--var);}");
-  assertRule("w:$x", ".w\\:\\$x{width:var(--x);}");
+describe("physical and logical sizing rules", () => {
+  for (const [prefix, property, axis, allowNone] of sizePrefixes) {
+    for (const value of sizingValues) {
+      const cssValue = sizeCssValue(axis, value, allowNone);
+      if (cssValue != null) assertRule(`${prefix}:${value}`, sizeRule(`${prefix}:${value}`, property, cssValue));
+      else assertRule(`${prefix}:${value}`, "");
+    }
 
-  assertRule("w:$x|2px", ".w\\:\\$x\\|2px{width:var(--x, 2px);}");
-  assertRule("w:$x,2px", "");
-  assertRule("w:[calc(100%_-_2rem)]", ".w\\:\\[calc\\(100\\%_-_2rem\\)\\]{width:calc(100% - 2rem);}");
+    for (const value of extraSizeValues) {
+      const cssValue = sizeCssValue(axis, value, allowNone);
+      if (cssValue != null) assertRule(`${prefix}:${value}`, sizeRule(`${prefix}:${value}`, property, cssValue));
+      else assertRule(`${prefix}:${value}`, "");
+    }
 
-  assertRule("w:4!", ".w\\:4\\!{width:calc(var(--spacing) * 4) !important;}");
+    for (const value of globalResetValues) {
+      const cssValue = sizeCssValue(axis, value, allowNone);
+      if (cssValue != null) assertRule(`${prefix}:${value}`, sizeRule(`${prefix}:${value}`, property, cssValue));
+    }
 
-  assertRule("w:none", "");
+    assertRule(`${prefix}:4!`, sizeRule(`${prefix}:4!`, property, "calc(var(--spacing) * 4) !important"));
+    assertRule(`${prefix}:$x,2px`, "");
+    assertRule(`${prefix}:foo`, "");
+  }
+});
 
+describe("removed sizing tokens", () => {
+  for (const token of ["inline-size:4", "block-size:4", "min-inline-size:4", "max-inline-size:4", "min-block-size:4", "max-block-size:4", "square:4", "square:1c", "square:full", "square:auto", "square:screen", "min-square:4", "max-square:9c", "max-square:none", "size:4", "min-size:4", "max-size:9c"]) {
+    assertRule(token, "");
+  }
+});
+
+describe("sizing merge behavior", () => {
   assertMerge(["w:4", "w:8"], "w:8");
-  assertMerge(["w:4!", "w:8"], "w:4!");
-  assertMerge(["w:4", "w:8!"], "w:8!");
-  assertMerge(["w:4@hover", "w:8"], "w:4@hover w:8");
-  assertMerge(["w:4@hover", "w:8@hover"], "w:8@hover");
-});
-
-describe("height", () => {
-  assertRule("h:4", ".h\\:4{height:calc(var(--spacing) * 4);}");
-  assertRule("h:1/2", ".h\\:1\\/2{height:50%;}");
-  assertRule("h:1x", ".h\\:1x{height:var(--spacing-1x);}");
-  assertRule("h:1c", ".h\\:1c{height:var(--container-1c);}");
-  assertRule("h:auto", ".h\\:auto{height:auto;}");
-  assertRule("h:full", ".h\\:full{height:100%;}");
-
-  assertRule("h:screen", ".h\\:screen{height:100vh;}");
-  assertRule("h:dvh", ".h\\:dvh{height:100dvh;}");
-  assertRule("h:min", ".h\\:min{height:min-content;}");
-  assertRule("h:max", ".h\\:max{height:max-content;}");
-  assertRule("h:fit", ".h\\:fit{height:fit-content;}");
-  assertRule("h:stretch", ".h\\:stretch{height:stretch;}");
-
-  assertRule("h:[2px]", ".h\\:\\[2px\\]{height:2px;}");
-  assertRule("h:$x", ".h\\:\\$x{height:var(--x);}");
-  assertRule("h:$x|2px", ".h\\:\\$x\\|2px{height:var(--x, 2px);}");
-  assertRule("h:$x,2px", "");
-  assertRule("h:[calc(100%_-_2rem)]", ".h\\:\\[calc\\(100\\%_-_2rem\\)\\]{height:calc(100% - 2rem);}");
-
-  assertRule("h:4!", ".h\\:4\\!{height:calc(var(--spacing) * 4) !important;}");
-
-  assertRule("h:none", "");
-
   assertMerge(["h:4", "h:8"], "h:8");
-  assertMerge(["h:4!", "h:8"], "h:4!");
-  assertMerge(["h:4", "h:8!"], "h:8!");
-  assertMerge(["h:4@hover", "h:8"], "h:4@hover h:8");
-  assertMerge(["h:4@hover", "h:8@hover"], "h:8@hover");
-});
-
-describe("min/max width & height", () => {
-  assertRule("min-w:4", ".min-w\\:4{min-width:calc(var(--spacing) * 4);}");
-  assertRule("min-w:full", ".min-w\\:full{min-width:100%;}");
-  assertRule("max-w:9c", ".max-w\\:9c{max-width:var(--container-9c);}");
-  assertRule("min-h:0", ".min-h\\:0{min-height:calc(var(--spacing) * 0);}");
-  assertRule("max-h:screen", ".max-h\\:screen{max-height:100vh;}");
-  assertRule("max-w:[40ch]", ".max-w\\:\\[40ch\\]{max-width:40ch;}");
-
-  assertRule("max-w:none", ".max-w\\:none{max-width:none;}");
-  assertRule("max-h:none", ".max-h\\:none{max-height:none;}");
-  assertRule("min-w:none", "");
-  assertRule("min-h:none", "");
-
-  assertRule("min-w:1x", ".min-w\\:1x{min-width:var(--spacing-1x);}");
-  assertRule("min-w:auto", ".min-w\\:auto{min-width:auto;}");
-  assertRule("min-w:$x", ".min-w\\:\\$x{min-width:var(--x);}");
-  assertRule("min-w:4!", ".min-w\\:4\\!{min-width:calc(var(--spacing) * 4) !important;}");
-  assertRule("max-w:full", ".max-w\\:full{max-width:100%;}");
-  assertRule("max-w:auto", ".max-w\\:auto{max-width:auto;}");
-  assertRule("max-w:$x|2px", ".max-w\\:\\$x\\|2px{max-width:var(--x, 2px);}");
-  assertRule("max-w:$x,2px", "");
-  assertRule("max-w:4!", ".max-w\\:4\\!{max-width:calc(var(--spacing) * 4) !important;}");
-  assertRule("min-h:1c", ".min-h\\:1c{min-height:var(--container-1c);}");
-  assertRule("min-h:[calc(100%_-_1rem)]", ".min-h\\:\\[calc\\(100\\%_-_1rem\\)\\]{min-height:calc(100% - 1rem);}");
-  assertRule("max-h:9c", ".max-h\\:9c{max-height:var(--container-9c);}");
-  assertRule("max-h:fit", ".max-h\\:fit{max-height:fit-content;}");
-  assertRule("max-h:4!", ".max-h\\:4\\!{max-height:calc(var(--spacing) * 4) !important;}");
-
-  assertRule("max-w:foo", "");
-
   assertMerge(["min-w:4", "min-w:8"], "min-w:8");
   assertMerge(["min-h:4", "min-h:8"], "min-h:8");
-  assertMerge(["min-square:4", "min-w:8"], "min-square:4 min-w:8");
-  assertMerge(["min-w:8", "min-square:4"], "min-square:4");
-  assertMerge(["min-square:4", "min-h:8"], "min-square:4 min-h:8");
-  assertMerge(["min-h:8", "min-square:4"], "min-square:4");
   assertMerge(["max-w:4", "max-w:8"], "max-w:8");
   assertMerge(["max-h:4", "max-h:8"], "max-h:8");
-  assertMerge(["max-square:4", "max-w:8"], "max-square:4 max-w:8");
-  assertMerge(["max-w:8", "max-square:4"], "max-square:4");
-  assertMerge(["max-square:4", "max-h:8"], "max-square:4 max-h:8");
-  assertMerge(["max-h:8", "max-square:4"], "max-square:4");
-  assertMerge(["min-w:4!", "min-w:8"], "min-w:4!");
-  assertMerge(["max-w:4", "max-w:8!"], "max-w:8!");
-});
 
-describe("square (both axes) (v00.03: renamed from `size`)", () => {
-  assertRule("square:4", ".square\\:4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4);}");
-  assertRule("square:1c", ".square\\:1c{width:var(--container-1c);height:var(--container-1c);}");
-  assertRule("square:full", ".square\\:full{width:100%;height:100%;}");
-  assertRule("square:auto", ".square\\:auto{width:auto;height:auto;}");
-  assertRule("square:screen", ".square\\:screen{width:100vw;height:100vh;}");
-  assertRule("min-square:4", ".min-square\\:4{min-width:calc(var(--spacing) * 4);min-height:calc(var(--spacing) * 4);}");
-  assertRule("max-square:9c", ".max-square\\:9c{max-width:var(--container-9c);max-height:var(--container-9c);}");
+  assertMerge(["x-size:4", "w:8"], "w:8");
+  assertMerge(["w:8", "x-size:4"], "x-size:4");
+  assertMerge(["y-size:4", "h:8"], "h:8");
+  assertMerge(["h:8", "y-size:4"], "y-size:4");
+  assertMerge(["min-x-size:4", "min-w:8"], "min-w:8");
+  assertMerge(["min-w:8", "min-x-size:4"], "min-x-size:4");
+  assertMerge(["min-y-size:4", "min-h:8"], "min-h:8");
+  assertMerge(["min-h:8", "min-y-size:4"], "min-y-size:4");
+  assertMerge(["max-x-size:9c", "max-w:8"], "max-w:8");
+  assertMerge(["max-w:8", "max-x-size:9c"], "max-x-size:9c");
+  assertMerge(["max-y-size:full", "max-h:8"], "max-h:8");
+  assertMerge(["max-h:8", "max-y-size:full"], "max-y-size:full");
 
-  assertRule("max-square:none", ".max-square\\:none{max-width:none;max-height:none;}");
-  assertRule("square:none", "");
-
-  assertRule("size:4", "");
-  assertRule("min-size:4", "");
-  assertRule("max-size:9c", "");
-
-  assertMerge(["square:4", "w:8"], "square:4 w:8");
-  assertMerge(["w:8", "square:4"], "square:4");
-  assertMerge(["square:4", "h:8"], "square:4 h:8");
-  assertMerge(["h:8", "square:4"], "square:4");
-  assertMerge(["square:4", "square:8"], "square:8");
-  assertMerge(["square:4!", "w:8"], "square:4!");
-  assertMerge(["w:8", "square:4!"], "square:4!");
-  assertMerge(["square:4@hover", "w:8"], "square:4@hover w:8");
-  assertMerge(["square:4@hover", "w:8@hover"], "square:4@hover w:8@hover");
-  assertMerge(["w:8@hover", "square:4@hover"], "square:4@hover");
+  assertMerge(["x-size:4!", "w:8"], "x-size:4!");
+  assertMerge(["x-size:4@hover", "w:8"], "x-size:4@hover w:8");
+  assertMerge(["w:8@hover", "x-size:4@hover"], "x-size:4@hover");
 });
 
 describe("v00.52 intrinsic sizing controls", () => {

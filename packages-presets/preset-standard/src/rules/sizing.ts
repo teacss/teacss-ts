@@ -5,7 +5,8 @@ import type { Theme } from "../types";
 
 /**
  * Sizing utilities: `w:` `h:` plus the
- * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps and `square:` (sets both axes equal).
+ * `min-w:` / `max-w:` / `min-h:` / `max-h:` clamps plus logical
+ * `x-size:` / `y-size:` aliases.
  *
  * Value resolution:
  * 1. container key `1c`–`9c` → `var(--container-Nc)`
@@ -56,22 +57,6 @@ export const sizing: Rule<Theme>[] = [
   ...makeStaticRules("interpolate-size", constants.interpolateSizeValues),
   [/^interpolate-size:(.+)$/, ([, v]) => ({ "interpolate-size": h.bracket.cssvar.global(v) }), { autocomplete: ["interpolate-size:numeric-only", "interpolate-size:allow-keywords"] }],
 
-  // square: / min-square: / max-square: — both axes at once (equal width + height).
-  [
-    /^(?:(min|max)-)?square:(.+)$/,
-    (([, mm, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const allowNone = mm === "max";
-      const v = resolveSize(theme, "w", s, allowNone);
-      if (v == null) return;
-      const prefix = mm ? `${mm}-` : "";
-      return [
-        [sizeProp(prefix, "w"), v],
-        [sizeProp(prefix, "h"), resolveSize(theme, "h", s, allowNone) ?? v],
-      ];
-    }) as never,
-    { autocomplete: ["square:<num>", "square:$container", "square:(full|screen|fit|min|max|auto)", "(min|max)-square:<num>"] },
-  ],
-
   // w: / h: / min-w: / max-w: / min-h: / max-h:
   [
     /^(?:(min|max)-)?([wh]):(.+)$/,
@@ -85,17 +70,16 @@ export const sizing: Rule<Theme>[] = [
     },
   ],
 
-  // logical sizes: inline-size / block-size (full W3C names, no shorthand — the
-  // short `inline:`/`block:` were dropped to avoid the display/`block` double
-  // meaning and keep the property name maximally predictable). (+ min/max)
+  // logical sizes: x-size / y-size are family-local aliases for
+  // inline-size / block-size. (+ min/max)
   [
-    /^(?:(min|max)-)?(inline|block)-size:(.+)$/,
+    /^(?:(min|max)-)?([xy])-size:(.+)$/,
     (([, mm, axis, s]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
       // resolve via the inline (w) or block (h) screen axis
-      const v = resolveSize(theme, axis === "inline" ? "w" : "h", s, mm === "max");
+      const v = resolveSize(theme, axis === "x" ? "w" : "h", s, mm === "max");
       if (v == null) return;
-      return [[`${mm ? `${mm}-` : ""}${axis}-size`, v]];
+      return [[`${mm ? `${mm}-` : ""}${axis === "x" ? "inline" : "block"}-size`, v]];
     }) as never,
-    { autocomplete: ["(inline|block)-size:<num>", "(min|max)-(inline|block)-size:<num>"] },
+    { autocomplete: ["(x|y)-size:<num>", "(min|max)-(x|y)-size:<num>"] },
   ],
 ];

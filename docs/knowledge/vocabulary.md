@@ -188,112 +188,76 @@ Group order:
 | `max-h:4c` | `max-height:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
-### inline-size
+### x-size
 
 | 名称 | 结果 |
 |---|---|
-| `inline-size:auto` | `inline-size:auto;` |
-| `inline-size:full` | `inline-size:100%;` |
-| `inline-size:1c` | `inline-size:var(--container-1c);` |
-| `inline-size:2c` | `inline-size:var(--container-2c);` |
-| `inline-size:3c` | `inline-size:var(--container-3c);` |
-| `inline-size:4c` | `inline-size:var(--container-4c);` |
+| `x-size:auto` | `inline-size:auto;` |
+| `x-size:full` | `inline-size:100%;` |
+| `x-size:1c` | `inline-size:var(--container-1c);` |
+| `x-size:2c` | `inline-size:var(--container-2c);` |
+| `x-size:3c` | `inline-size:var(--container-3c);` |
+| `x-size:4c` | `inline-size:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
-### block-size
+### y-size
 
 | 名称 | 结果 |
 |---|---|
-| `block-size:auto` | `block-size:auto;` |
-| `block-size:full` | `block-size:100%;` |
-| `block-size:1c` | `block-size:var(--container-1c);` |
-| `block-size:2c` | `block-size:var(--container-2c);` |
-| `block-size:3c` | `block-size:var(--container-3c);` |
-| `block-size:4c` | `block-size:var(--container-4c);` |
+| `y-size:auto` | `block-size:auto;` |
+| `y-size:full` | `block-size:100%;` |
+| `y-size:1c` | `block-size:var(--container-1c);` |
+| `y-size:2c` | `block-size:var(--container-2c);` |
+| `y-size:3c` | `block-size:var(--container-3c);` |
+| `y-size:4c` | `block-size:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
-### min-inline-size
+### min-x-size
 
 | 名称 | 结果 |
 |---|---|
-| `min-inline-size:auto` | `min-inline-size:auto;` |
-| `min-inline-size:full` | `min-inline-size:100%;` |
-| `min-inline-size:1c` | `min-inline-size:var(--container-1c);` |
-| `min-inline-size:2c` | `min-inline-size:var(--container-2c);` |
-| `min-inline-size:3c` | `min-inline-size:var(--container-3c);` |
-| `min-inline-size:4c` | `min-inline-size:var(--container-4c);` |
+| `min-x-size:auto` | `min-inline-size:auto;` |
+| `min-x-size:full` | `min-inline-size:100%;` |
+| `min-x-size:1c` | `min-inline-size:var(--container-1c);` |
+| `min-x-size:2c` | `min-inline-size:var(--container-2c);` |
+| `min-x-size:3c` | `min-inline-size:var(--container-3c);` |
+| `min-x-size:4c` | `min-inline-size:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
-### max-inline-size
+### max-x-size
 
 | 名称 | 结果 |
 |---|---|
-| `max-inline-size:auto` | `max-inline-size:auto;` |
-| `max-inline-size:full` | `max-inline-size:100%;` |
-| `max-inline-size:1c` | `max-inline-size:var(--container-1c);` |
-| `max-inline-size:2c` | `max-inline-size:var(--container-2c);` |
-| `max-inline-size:3c` | `max-inline-size:var(--container-3c);` |
-| `max-inline-size:4c` | `max-inline-size:var(--container-4c);` |
+| `max-x-size:auto` | `max-inline-size:auto;` |
+| `max-x-size:full` | `max-inline-size:100%;` |
+| `max-x-size:1c` | `max-inline-size:var(--container-1c);` |
+| `max-x-size:2c` | `max-inline-size:var(--container-2c);` |
+| `max-x-size:3c` | `max-inline-size:var(--container-3c);` |
+| `max-x-size:4c` | `max-inline-size:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
-### min-block-size
+### min-y-size
 
 | 名称 | 结果 |
 |---|---|
-| `min-block-size:auto` | `min-block-size:auto;` |
-| `min-block-size:full` | `min-block-size:100%;` |
-| `min-block-size:1c` | `min-block-size:var(--container-1c);` |
-| `min-block-size:2c` | `min-block-size:var(--container-2c);` |
-| `min-block-size:3c` | `min-block-size:var(--container-3c);` |
-| `min-block-size:4c` | `min-block-size:var(--container-4c);` |
+| `min-y-size:auto` | `min-block-size:auto;` |
+| `min-y-size:full` | `min-block-size:100%;` |
+| `min-y-size:1c` | `min-block-size:var(--container-1c);` |
+| `min-y-size:2c` | `min-block-size:var(--container-2c);` |
+| `min-y-size:3c` | `min-block-size:var(--container-3c);` |
+| `min-y-size:4c` | `min-block-size:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
-### max-block-size
+### max-y-size
 
 | 名称 | 结果 |
 |---|---|
-| `max-block-size:auto` | `max-block-size:auto;` |
-| `max-block-size:full` | `max-block-size:100%;` |
-| `max-block-size:1c` | `max-block-size:var(--container-1c);` |
-| `max-block-size:2c` | `max-block-size:var(--container-2c);` |
-| `max-block-size:3c` | `max-block-size:var(--container-3c);` |
-| `max-block-size:4c` | `max-block-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### square
-
-| 名称 | 结果 |
-|---|---|
-| `square:auto` | `width:auto;height:auto;` |
-| `square:full` | `width:100%;height:100%;` |
-| `square:1c` | `width:var(--container-1c);height:var(--container-1c);` |
-| `square:2c` | `width:var(--container-2c);height:var(--container-2c);` |
-| `square:3c` | `width:var(--container-3c);height:var(--container-3c);` |
-| `square:4c` | `width:var(--container-4c);height:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### min-square
-
-| 名称 | 结果 |
-|---|---|
-| `min-square:auto` | `min-width:auto;min-height:auto;` |
-| `min-square:full` | `min-width:100%;min-height:100%;` |
-| `min-square:1c` | `min-width:var(--container-1c);min-height:var(--container-1c);` |
-| `min-square:2c` | `min-width:var(--container-2c);min-height:var(--container-2c);` |
-| `min-square:3c` | `min-width:var(--container-3c);min-height:var(--container-3c);` |
-| `min-square:4c` | `min-width:var(--container-4c);min-height:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### max-square
-
-| 名称 | 结果 |
-|---|---|
-| `max-square:auto` | `max-width:auto;max-height:auto;` |
-| `max-square:full` | `max-width:100%;max-height:100%;` |
-| `max-square:1c` | `max-width:var(--container-1c);max-height:var(--container-1c);` |
-| `max-square:2c` | `max-width:var(--container-2c);max-height:var(--container-2c);` |
-| `max-square:3c` | `max-width:var(--container-3c);max-height:var(--container-3c);` |
-| `max-square:4c` | `max-width:var(--container-4c);max-height:var(--container-4c);` |
+| `max-y-size:auto` | `max-block-size:auto;` |
+| `max-y-size:full` | `max-block-size:100%;` |
+| `max-y-size:1c` | `max-block-size:var(--container-1c);` |
+| `max-y-size:2c` | `max-block-size:var(--container-2c);` |
+| `max-y-size:3c` | `max-block-size:var(--container-3c);` |
+| `max-y-size:4c` | `max-block-size:var(--container-4c);` |
 | … | Storybook 展示剩余 25 条生成示例 |
 
 ### min-intrinsic-sizing

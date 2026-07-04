@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { h } from "@teacss/rule-helpers";
+import { cssLengthUnits, h } from "@teacss/rule-helpers";
 
 describe("value handler", () => {
   it("bracket math function", () => {
@@ -63,62 +63,7 @@ describe("value handler", () => {
     expect(h.numberWithUnit("10")).toEqual(undefined);
 
     // units
-    const units = [
-      "pt",
-      "pc",
-      "%",
-
-      "rem",
-      "em",
-      "rex",
-      "ex",
-      "rcap",
-      "cap",
-      "rch",
-      "ch",
-      "ric",
-      "ic",
-      "rlh",
-      "lh",
-
-      "vw",
-      "vh",
-      "vi",
-      "vb",
-      "vmin",
-      "vmax",
-      "svw",
-      "svh",
-      "svi",
-      "svb",
-      "svmin",
-      "svmax",
-      "lvw",
-      "lvh",
-      "lvi",
-      "lvb",
-      "lvmin",
-      "lvmax",
-      "dvw",
-      "dvh",
-      "dvi",
-      "dvb",
-      "dvmin",
-      "dvmax",
-      "cqw",
-      "cqh",
-      "cqi",
-      "cqb",
-      "cqmin",
-      "cqmax",
-
-      "in",
-      "cm",
-      "mm",
-      "rpx",
-    ];
-
-    expect(units.map((y) => h.numberWithUnit(`12.34${y}`))).toEqual(units.map((y) => `12.34${y}`));
+    expect(cssLengthUnits.map((y) => h.numberWithUnit(`12.34${y}`))).toEqual(cssLengthUnits.map((y) => `12.34${y}`));
   });
 
   it("handler resolves numbers using time", () => {

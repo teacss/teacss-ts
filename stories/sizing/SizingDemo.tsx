@@ -12,8 +12,6 @@ const horizontalRail: CSSProperties = { ...ruleFrame, minHeight: 38, padding: 6,
 const horizontalBar: CSSProperties = { display: "block", blockSize: 24, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const verticalRail: CSSProperties = { ...ruleFrame, inlineSize: 74, blockSize: 136, padding: 6, display: "flex", alignItems: "flex-end", justifyContent: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const verticalBar: CSSProperties = { display: "block", inlineSize: 42, background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
-const squareRail: CSSProperties = { ...ruleFrame, inlineSize: 96, blockSize: 96, padding: 6, display: "grid", placeItems: "center", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const squareBox: CSSProperties = { display: "block", background: "#0f766e", boxSizing: "border-box", overflow: "hidden" };
 const clippedFill: CSSProperties = { backgroundImage: "repeating-linear-gradient(180deg, #0f766e 0 10px, #0d9488 10px 20px)" };
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
 const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
@@ -71,17 +69,6 @@ const widthPreviewRows = [
   { className: "w:9x", value: "9x" },
   { className: "w:1/2", value: "1/2" },
   { className: "w:full", value: "full" },
-] as const;
-const squarePreviewRows = [
-  { className: "square:1x", value: "1x" },
-  { className: "square:2x", value: "2x" },
-  { className: "square:3x", value: "3x" },
-  { className: "square:4x", value: "4x" },
-  { className: "square:5x", value: "5x" },
-  { className: "square:6x", value: "6x" },
-  { className: "square:7x", value: "7x" },
-  { className: "square:8x", value: "8x" },
-  { className: "square:9x", value: "9x" },
 ] as const;
 const minIntrinsicSizingRows: RuleTokenRow[] = [
   { className: "min-intrinsic-sizing:legacy", css: "min-intrinsic-sizing:legacy;" },
@@ -316,19 +303,6 @@ function VerticalSizeSample({ className, baseStyle }: { className: string; baseS
   );
 }
 
-function SquareSizeSample({ className, mode }: { className: string; mode: "size" | "min" | "max" }) {
-  const style = mode === "min" ? { width: 12, height: 12 } : mode === "max" ? { width: 120, height: 120 } : undefined;
-
-  return (
-    <div style={sampleColumn}>
-      <PreviewLabel>{className}</PreviewLabel>
-      <div style={squareRail}>
-        <span className={className} style={{ ...squareBox, ...style }} />
-      </div>
-    </div>
-  );
-}
-
 function SizingExamplesSection({ label, note, children }: { label: string; note: ReactNode; children: ReactNode }) {
   return (
     <section style={sizingStack} aria-label="Examples">
@@ -476,84 +450,56 @@ function MaxHeightPreview() {
   );
 }
 
-function SquarePreview() {
+function XSizePreview() {
+  return (
+    <div style={{ ...track, ...previewGrid }}>
+      <HorizontalSizeSample className="x-size:1c" />
+      <HorizontalSizeSample className="x-size:2c" />
+    </div>
+  );
+}
+
+function YSizePreview() {
+  return (
+    <div style={{ ...track, ...previewColumns }}>
+      <VerticalSizeSample className="y-size:4x" />
+      <VerticalSizeSample className="y-size:8x" />
+    </div>
+  );
+}
+
+function MinXSizePreview() {
+  return (
+    <div style={{ ...track, ...previewGrid }}>
+      <HorizontalSizeSample className="min-x-size:6x" baseStyle={{ inlineSize: 12 }} />
+      <HorizontalSizeSample className="min-x-size:9x" baseStyle={{ inlineSize: 12 }} />
+    </div>
+  );
+}
+
+function MaxXSizePreview() {
+  return (
+    <div style={{ ...track, ...previewGrid }}>
+      <HorizontalSizeSample className="max-x-size:1c" baseStyle={{ inlineSize: "100%" }} />
+      <HorizontalSizeSample className="max-x-size:2c" baseStyle={{ inlineSize: "100%" }} />
+    </div>
+  );
+}
+
+function MinYSizePreview() {
+  return (
+    <div style={{ ...track, ...previewColumns }}>
+      <VerticalSizeSample className="min-y-size:6x" baseStyle={{ blockSize: 12 }} />
+      <VerticalSizeSample className="min-y-size:9x" baseStyle={{ blockSize: 12 }} />
+    </div>
+  );
+}
+
+function MaxYSizePreview() {
   return (
     <div style={previewColumns}>
-      {squarePreviewRows.map((row) => (
-        <SquareSizeSample key={row.className} className={row.className} mode="size" />
-      ))}
-    </div>
-  );
-}
-
-function MinSquarePreview() {
-  return (
-    <div style={{ ...track, ...previewColumns }}>
-      <SquareSizeSample className="min-square:6x" mode="min" />
-      <SquareSizeSample className="min-square:9x" mode="min" />
-    </div>
-  );
-}
-
-function MaxSquarePreview() {
-  return (
-    <div style={{ ...track, ...previewColumns }}>
-      <SquareSizeSample className="max-square:6x" mode="max" />
-      <SquareSizeSample className="max-square:9x" mode="max" />
-    </div>
-  );
-}
-
-function InlineSizePreview() {
-  return (
-    <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="inline-size:1c" />
-      <HorizontalSizeSample className="inline-size:2c" />
-    </div>
-  );
-}
-
-function BlockSizePreview() {
-  return (
-    <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="block-size:4x" />
-      <VerticalSizeSample className="block-size:8x" />
-    </div>
-  );
-}
-
-function MinInlineSizePreview() {
-  return (
-    <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="min-inline-size:6x" baseStyle={{ inlineSize: 12 }} />
-      <HorizontalSizeSample className="min-inline-size:9x" baseStyle={{ inlineSize: 12 }} />
-    </div>
-  );
-}
-
-function MaxInlineSizePreview() {
-  return (
-    <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className="max-inline-size:1c" baseStyle={{ inlineSize: "100%" }} />
-      <HorizontalSizeSample className="max-inline-size:2c" baseStyle={{ inlineSize: "100%" }} />
-    </div>
-  );
-}
-
-function MinBlockSizePreview() {
-  return (
-    <div style={{ ...track, ...previewColumns }}>
-      <VerticalSizeSample className="min-block-size:6x" baseStyle={{ blockSize: 12 }} />
-      <VerticalSizeSample className="min-block-size:9x" baseStyle={{ blockSize: 12 }} />
-    </div>
-  );
-}
-
-function MaxBlockSizePreview() {
-  return (
-    <div style={previewColumns}>
-      <VerticalSizeSample className="max-block-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
-      <VerticalSizeSample className="max-block-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-y-size:4x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
+      <VerticalSizeSample className="max-y-size:8x overflow:hidden" baseStyle={{ blockSize: 112, ...clippedFill }} />
     </div>
   );
 }
@@ -636,142 +582,50 @@ export function MaxHeightDemo() {
   );
 }
 
-export function SquareDemo() {
+export function XSizeDemo() {
   return (
-    <SizingPage
-      title="square"
-      intro="Square sets width and height together using the same value."
-      label="square:"
-      note="Use square for icons, avatars, swatches, and fixed equal-axis surfaces."
-      groups={sizeGroups("width + height", "square", [
-        { property: "width", axis: "w" },
-        { property: "height", axis: "h" },
-      ])}
-    >
-      <SquarePreview />
+    <SizingPage title="x-size" intro="X-size sets the logical inline dimension, following the element's writing mode." label="x-size:" note="Use x-size when layout should adapt across horizontal and vertical writing modes." groups={sizeGroups("x-size", "x-size", [{ property: "inline-size", axis: "w" }])}>
+      <XSizePreview />
     </SizingPage>
   );
 }
 
-export function MinSquareDemo() {
+export function YSizeDemo() {
   return (
-    <SizingPage
-      title="min-square"
-      intro="Min-square floors width and height together using the same value."
-      label="min-square:"
-      note="Use min-square when both axes need the same minimum size while content can still grow."
-      groups={sizeGroups("min-width + min-height", "min-square", [
-        { property: "min-width", axis: "w" },
-        { property: "min-height", axis: "h" },
-      ])}
-    >
-      <MinSquarePreview />
+    <SizingPage title="y-size" intro="Y-size sets the logical block dimension, following the element's writing mode." label="y-size:" note="Use y-size when the block axis matters more than the physical height property." groups={sizeGroups("y-size", "y-size", [{ property: "block-size", axis: "h" }])}>
+      <YSizePreview />
     </SizingPage>
   );
 }
 
-export function MaxSquareDemo() {
+export function MinXSizeDemo() {
   return (
-    <SizingPage
-      title="max-square"
-      intro="Max-square caps width and height together using the same value."
-      label="max-square:"
-      note="Use max-square when both axes need the same upper bound."
-      groups={sizeGroups(
-        "max-width + max-height",
-        "max-square",
-        [
-          { property: "max-width", axis: "w" },
-          { property: "max-height", axis: "h" },
-        ],
-        true,
-      )}
-    >
-      <MaxSquarePreview />
+    <SizingPage title="min-x-size" intro="Min-x-size floors the logical inline dimension." label="min-x-size:" note="Use min-x-size for writing-mode-aware controls and columns that need a readable inline floor." groups={sizeGroups("min-x-size", "min-x-size", [{ property: "min-inline-size", axis: "w" }])}>
+      <MinXSizePreview />
     </SizingPage>
   );
 }
 
-export function InlineSizeDemo() {
+export function MaxXSizeDemo() {
   return (
-    <SizingPage
-      title="inline-size"
-      intro="Inline-size sets the logical inline dimension, following the element's writing mode."
-      label="inline-size:"
-      note="Use inline-size when layout should adapt across horizontal and vertical writing modes."
-      groups={sizeGroups("inline-size", "inline-size", [{ property: "inline-size", axis: "w" }])}
-    >
-      <InlineSizePreview />
+    <SizingPage title="max-x-size" intro="Max-x-size caps the logical inline dimension." label="max-x-size:" note="Use max-x-size for writing-mode-aware content measures and containers with an inline ceiling." groups={sizeGroups("max-x-size", "max-x-size", [{ property: "max-inline-size", axis: "w" }], true)}>
+      <MaxXSizePreview />
     </SizingPage>
   );
 }
 
-export function BlockSizeDemo() {
+export function MinYSizeDemo() {
   return (
-    <SizingPage
-      title="block-size"
-      intro="Block-size sets the logical block dimension, following the element's writing mode."
-      label="block-size:"
-      note="Use block-size when the block axis matters more than the physical height property."
-      groups={sizeGroups("block-size", "block-size", [{ property: "block-size", axis: "h" }])}
-    >
-      <BlockSizePreview />
+    <SizingPage title="min-y-size" intro="Min-y-size floors the logical block dimension." label="min-y-size:" note="Use min-y-size for writing-mode-aware panels, regions, and empty states with a stable block floor." groups={sizeGroups("min-y-size", "min-y-size", [{ property: "min-block-size", axis: "h" }])}>
+      <MinYSizePreview />
     </SizingPage>
   );
 }
 
-export function MinInlineSizeDemo() {
+export function MaxYSizeDemo() {
   return (
-    <SizingPage
-      title="min-inline-size"
-      intro="Min-inline-size floors the logical inline dimension."
-      label="min-inline-size:"
-      note="Use min-inline-size for writing-mode-aware controls and columns that need a readable inline floor."
-      groups={sizeGroups("min-inline-size", "min-inline-size", [{ property: "min-inline-size", axis: "w" }])}
-    >
-      <MinInlineSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MaxInlineSizeDemo() {
-  return (
-    <SizingPage
-      title="max-inline-size"
-      intro="Max-inline-size caps the logical inline dimension."
-      label="max-inline-size:"
-      note="Use max-inline-size for writing-mode-aware content measures and containers with an inline ceiling."
-      groups={sizeGroups("max-inline-size", "max-inline-size", [{ property: "max-inline-size", axis: "w" }], true)}
-    >
-      <MaxInlineSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MinBlockSizeDemo() {
-  return (
-    <SizingPage
-      title="min-block-size"
-      intro="Min-block-size floors the logical block dimension."
-      label="min-block-size:"
-      note="Use min-block-size for writing-mode-aware panels, regions, and empty states with a stable block floor."
-      groups={sizeGroups("min-block-size", "min-block-size", [{ property: "min-block-size", axis: "h" }])}
-    >
-      <MinBlockSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MaxBlockSizeDemo() {
-  return (
-    <SizingPage
-      title="max-block-size"
-      intro="Max-block-size caps the logical block dimension."
-      label="max-block-size:"
-      note="Use max-block-size for writing-mode-aware scroll regions, popovers, and previews with a block ceiling."
-      groups={sizeGroups("max-block-size", "max-block-size", [{ property: "max-block-size", axis: "h" }], true)}
-    >
-      <MaxBlockSizePreview />
+    <SizingPage title="max-y-size" intro="Max-y-size caps the logical block dimension." label="max-y-size:" note="Use max-y-size for writing-mode-aware scroll regions, popovers, and previews with a block ceiling." groups={sizeGroups("max-y-size", "max-y-size", [{ property: "max-block-size", axis: "h" }], true)}>
+      <MaxYSizePreview />
     </SizingPage>
   );
 }

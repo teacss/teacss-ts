@@ -26,8 +26,8 @@ context-dependent guessing.
 | Family | Examples |
 | --- | --- |
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
-| spacing | `p:4`, `px:4`, `pt:1x`, `m:auto`, `m:-4`, `space-x:4` |
-| sizing | `w:4`, `w:1/2`, `h:screen`, `square:4`, `inline-size:full` |
+| spacing | `p:4`, `px:4`, `px-start:1x`, `m:auto`, `m:-4`, `space-x:4` |
+| sizing | `w:4`, `w:1/2`, `h:screen`, `x-size:full`, `min-y-size:4` |
 | layouts/anchors | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `top:4`, `anchor-name:--menu` |
 | flexbox/grids/gutters | `flex-row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
@@ -59,8 +59,8 @@ Spacing and many size rules consume the spacing scale:
 
 ```txt
 p:4 px:4 py:2 pt:1 pb:1
-m:4 mx:auto mt:-2 mis:4
-w:4 w:1/2 w:full h:screen square:4
+m:4 mx:auto mt:-2 mx-start:4
+w:4 w:1/2 w:full h:screen x-size:full
 ```
 
 Named spacing keys such as `1x` through `9x` and container keys such as `1c`
@@ -90,7 +90,7 @@ text-slate-950      -> text-color:slate-950
 hover:bg-red-600    -> bg-color:red-600@hover
 md:p-4              -> p:4@md
 w-[50%]             -> w:[50%]
-size-4              -> square:4
+size-4              -> w:4 h:4
 ```
 
 Never copy Tailwind syntax directly into TeaCSS.

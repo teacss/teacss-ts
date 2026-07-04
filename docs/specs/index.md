@@ -15,4 +15,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 
 ## Index
 
-No active spec documents are currently tracked in this folder.
+- [v00.01 Spacing and sizing axis aliases](v00.01-spacing-sizing-axis-aliases.md) - Accepted / P1: locks the spacing and sizing vocabulary changes from the family-local `x/y` decision.

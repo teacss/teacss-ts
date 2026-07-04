@@ -4,12 +4,13 @@ import { conflicts } from "./conflicts";
 import { presetStandard } from "./index";
 import { cn } from "./merge";
 
+const spacingDirections = "(?:x-start|x-end|y-start|y-end|x|y|t|r|b|l)?";
 const directions = "(?:x|y|t|r|b|l|is|ie|bs|be)?";
 
 function overlapProbe(prefix: string): string {
-  if (new RegExp(`^(p|m)${directions}$`).test(prefix)) return `${prefix}:1`;
+  if (new RegExp(`^(p|m)${spacingDirections}$`).test(prefix)) return `${prefix}:1`;
   if (new RegExp(`^scroll-[mp]${directions}$`).test(prefix)) return `${prefix}:1`;
-  if (/^(?:min-|max-)?(?:square|w|h|inline-size|block-size)$/.test(prefix)) return `${prefix}:1`;
+  if (/^(?:min-|max-)?(?:w|h|x-size|y-size)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:inset|inset-x|inset-y|inset-block|inset-block-start|inset-block-end|inset-inline|top|right|bottom|left|start|end)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:gap|gap-x|gap-y)$/.test(prefix)) return `${prefix}:1`;
   if (/^(?:place|align|justify)-(?:content|items|self)$/.test(prefix)) return `${prefix}:center`;
@@ -352,14 +353,14 @@ describe("standard conflict table", () => {
     expect(conflicts.keywords["text-truncate"]).toContain("text-overflow");
     expect(conflicts.overlaps.p).toContain("padding-left");
     expect(conflicts.overlaps.px).toEqual(["padding-left", "padding-right"]);
-    expect(conflicts.overlaps.pis).toEqual(["padding-left"]);
-    expect(conflicts.overlaps.pie).toEqual(["padding-right"]);
-    expect(conflicts.overlaps.pbs).toEqual(["padding-top"]);
-    expect(conflicts.overlaps.pbe).toEqual(["padding-bottom"]);
-    expect(conflicts.overlaps.mis).toEqual(["margin-left"]);
-    expect(conflicts.overlaps.mie).toEqual(["margin-right"]);
-    expect(conflicts.overlaps.mbs).toEqual(["margin-top"]);
-    expect(conflicts.overlaps.mbe).toEqual(["margin-bottom"]);
+    expect(conflicts.overlaps["px-start"]).toEqual(["padding-left"]);
+    expect(conflicts.overlaps["px-end"]).toEqual(["padding-right"]);
+    expect(conflicts.overlaps["py-start"]).toEqual(["padding-top"]);
+    expect(conflicts.overlaps["py-end"]).toEqual(["padding-bottom"]);
+    expect(conflicts.overlaps["mx-start"]).toEqual(["margin-left"]);
+    expect(conflicts.overlaps["mx-end"]).toEqual(["margin-right"]);
+    expect(conflicts.overlaps["my-start"]).toEqual(["margin-top"]);
+    expect(conflicts.overlaps["my-end"]).toEqual(["margin-bottom"]);
     expect(conflicts.overlaps["scroll-mis"]).toEqual(["scroll-margin-left"]);
     expect(conflicts.overlaps["scroll-mie"]).toEqual(["scroll-margin-right"]);
     expect(conflicts.overlaps["scroll-pis"]).toEqual(["scroll-padding-left"]);
@@ -368,8 +369,16 @@ describe("standard conflict table", () => {
     expect(conflicts.overlaps["border-ie"]).toContain("border-width-right");
     expect(conflicts.overlaps.ps).toBeUndefined();
     expect(conflicts.overlaps.pe).toBeUndefined();
+    expect(conflicts.overlaps.pis).toBeUndefined();
+    expect(conflicts.overlaps.pie).toBeUndefined();
+    expect(conflicts.overlaps.pbs).toBeUndefined();
+    expect(conflicts.overlaps.pbe).toBeUndefined();
     expect(conflicts.overlaps.ms).toBeUndefined();
     expect(conflicts.overlaps.me).toBeUndefined();
+    expect(conflicts.overlaps.mis).toBeUndefined();
+    expect(conflicts.overlaps.mie).toBeUndefined();
+    expect(conflicts.overlaps.mbs).toBeUndefined();
+    expect(conflicts.overlaps.mbe).toBeUndefined();
     expect(conflicts.overlaps["scroll-ms"]).toBeUndefined();
     expect(conflicts.overlaps["scroll-me"]).toBeUndefined();
     expect(conflicts.overlaps["scroll-ps"]).toBeUndefined();

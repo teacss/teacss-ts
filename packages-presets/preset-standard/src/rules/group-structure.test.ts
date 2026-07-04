@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { categories } from "../../../../stories/_vocab/categories";
 
 const rulesDir = "packages-presets/preset-standard/src/rules";
-const allowedSupportFiles = new Set(["group-structure.test.ts", "index.ts", "tw4-gaps.test.ts"]);
+const allowedSupportFiles = new Set(["group-structure.test.ts", "index.ts"]);
 
 function canonicalGroups() {
   return Object.keys(categories);

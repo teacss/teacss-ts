@@ -149,9 +149,9 @@ function ResponsiveExamplesSection() {
         </ResponsiveExampleRow>
 
         <ResponsiveExampleRow title="Mobile-first overrides" note="Start with the smallest-size utility, then add larger breakpoint variants that override from that viewport upward.">
-          <ResponsiveLabeledSample label="square:16 square:32@md square:48@lg">
+          <ResponsiveLabeledSample label="w:16 h:16 w:32@md h:32@md w:48@lg h:48@lg">
             <div style={responsiveSurface}>
-              <div className="square:16 square:32@md square:48@lg" style={{ background: accent }} />
+              <div className="w:16 h:16 w:32@md h:32@md w:48@lg h:48@lg" style={{ background: accent }} />
             </div>
           </ResponsiveLabeledSample>
         </ResponsiveExampleRow>
@@ -173,7 +173,7 @@ function ResponsiveExamplesSection() {
           <ResponsiveLabeledSample label="flex flex-column flex-row@md">
             <div style={responsiveSurface}>
               <div className="flex flex-column flex-row@md" style={{ gap: 14, border: `1px solid ${hairline}`, overflow: "hidden" }}>
-                <div className="square:24 square:32@md" style={{ background: accent, flexShrink: 0, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
+                <div className="w:24 h:24 w:32@md h:32@md" style={{ background: accent, flexShrink: 0, display: "grid", placeItems: "center", color: "#fff", fontFamily: mono, fontSize: 12 }}>
                   media
                 </div>
                 <div className="p:5x" style={{ display: "grid", gap: 4, alignContent: "center" }}>
@@ -230,7 +230,7 @@ function ResponsiveExamplesSection() {
             <div style={responsiveSurface}>
               <div className="container-type:inline-size" style={{ resize: "horizontal", overflow: "auto", border: `1px dashed ${hairline}`, padding: 12, minWidth: 180, maxWidth: "100%", width: 320 }}>
                 <div className="flex flex-column flex-row@container-sm" style={{ gap: 10 }}>
-                  <div className="square:14" style={{ background: accent, flexShrink: 0 }} />
+                  <div className="w:14 h:14" style={{ background: accent, flexShrink: 0 }} />
                   <div style={{ fontSize: 12.5, color: muted }}>Stacks while the container is narrow; rows once it passes @container-sm.</div>
                 </div>
               </div>
@@ -280,7 +280,7 @@ export function ResponsiveDemo(): ReactNode {
       intro={
         <>
           TeaCSS is <strong>mobile-first</strong>. A bare utility applies at every size; append a breakpoint condition — <Chip>@xs</Chip> <Chip>@sm</Chip> <Chip>@md</Chip> <Chip>@lg</Chip> <Chip>@xl</Chip> — and it takes effect at that width <em>and up</em>. It's just the <code style={{ fontFamily: mono }}>@</code>{" "}
-          condition axis: <Chip>square:16 square:32@md</Chip>. Resize the window to watch the demos change.
+          condition axis: <Chip>w:16 h:16 w:32@md h:32@md</Chip>. Resize the window to watch the demos change.
         </>
       }
       examplesNote="Each example focuses on one responsive authoring form: viewport breakpoints, mobile-first overrides, ranges, arbitrary widths, CSS entry configuration, and container conditions."

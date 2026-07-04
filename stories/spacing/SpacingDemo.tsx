@@ -104,8 +104,7 @@ const marginExamplesCss = `
 }
 `;
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
-const allSidesMarginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "[2px]", "$value", "$x|2px"] as const;
-const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "$value", "[2px]", "$x|2px"] as const;
+const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
 const spaceValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const paddingThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const paddingNumericScaleValues = ["0", "0.5", "1/2", "10"] as const;
@@ -115,8 +114,25 @@ const paddingViewportLengthValues = ["10vw", "10vh", "10vi", "10vb", "10vmin", "
 const paddingContainerLengthValues = ["10cqw", "10cqh", "10cqi", "10cqb", "10cqmin", "10cqmax"] as const;
 const paddingVariableAndArbitraryValues = ["[--my-var]", "[2px_4px]", "[calc(1rem_+_2px)]", "$value", "$x|2px", "4!"] as const;
 const marginThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+const marginNumericScaleValues = paddingNumericScaleValues;
+const marginAbsoluteLengthValues = paddingAbsoluteLengthValues;
+const marginFontRelativeLengthValues = paddingFontRelativeLengthValues;
+const marginViewportLengthValues = paddingViewportLengthValues;
+const marginContainerLengthValues = paddingContainerLengthValues;
 const marginCssKeywordValues = ["auto"] as const;
-const marginSupportedFormValues = ["0", "-1x", "-4", "[2px]", "$value", "$x|2px"] as const;
+const marginNegativeValues = ["-1x", "-4", "-0.5"] as const;
+const marginVariableAndArbitraryValues = paddingVariableAndArbitraryValues;
+const allSidesMarginReferenceValues = [
+  ...marginThemeScaleValues,
+  ...marginNumericScaleValues,
+  ...marginAbsoluteLengthValues,
+  ...marginFontRelativeLengthValues,
+  ...marginViewportLengthValues,
+  ...marginContainerLengthValues,
+  ...marginCssKeywordValues,
+  ...marginNegativeValues,
+  ...marginVariableAndArbitraryValues,
+] as const;
 const physicalPaddingGroups = [
   { title: "padding-top", prefix: "pt", property: "padding-top" },
   { title: "padding-right", prefix: "pr", property: "padding-right" },
@@ -124,12 +140,12 @@ const physicalPaddingGroups = [
   { title: "padding-left", prefix: "pl", property: "padding-left" },
 ] as const;
 const logicalInlinePaddingGroups = [
-  { title: "padding-inline-start", prefix: "pis", property: "padding-inline-start" },
-  { title: "padding-inline-end", prefix: "pie", property: "padding-inline-end" },
+  { title: "padding-inline-start", prefix: "px-start", property: "padding-inline-start" },
+  { title: "padding-inline-end", prefix: "px-end", property: "padding-inline-end" },
 ] as const;
 const logicalBlockPaddingGroups = [
-  { title: "padding-block-start", prefix: "pbs", property: "padding-block-start" },
-  { title: "padding-block-end", prefix: "pbe", property: "padding-block-end" },
+  { title: "padding-block-start", prefix: "py-start", property: "padding-block-start" },
+  { title: "padding-block-end", prefix: "py-end", property: "padding-block-end" },
 ] as const;
 const physicalMarginGroups = [
   { title: "margin-top", prefix: "mt", property: "margin-top" },
@@ -137,15 +153,13 @@ const physicalMarginGroups = [
   { title: "margin-bottom", prefix: "mb", property: "margin-bottom" },
   { title: "margin-left", prefix: "ml", property: "margin-left" },
 ] as const;
-const inlineAxisMarginGroups = [{ title: "margin-inline", prefix: "mx", property: "margin-inline" }] as const;
-const blockAxisMarginGroups = [{ title: "margin-block", prefix: "my", property: "margin-block" }] as const;
 const logicalInlineMarginGroups = [
-  { title: "margin-inline-start", prefix: "mis", property: "margin-inline-start" },
-  { title: "margin-inline-end", prefix: "mie", property: "margin-inline-end" },
+  { title: "margin-inline-start", prefix: "mx-start", property: "margin-inline-start" },
+  { title: "margin-inline-end", prefix: "mx-end", property: "margin-inline-end" },
 ] as const;
 const logicalBlockMarginGroups = [
-  { title: "margin-block-start", prefix: "mbs", property: "margin-block-start" },
-  { title: "margin-block-end", prefix: "mbe", property: "margin-block-end" },
+  { title: "margin-block-start", prefix: "my-start", property: "margin-block-start" },
+  { title: "margin-block-end", prefix: "my-end", property: "margin-block-end" },
 ] as const;
 const allSidesPaddingRows = [
   { className: "p:1x", css: "padding:var(--spacing-1x);" },
@@ -253,17 +267,31 @@ function paddingEdgeCss(property: string, value: (typeof paddingEdgeValues)[numb
 }
 
 function marginCss(property: string, value: string) {
-  if (value === "0") return property + ":0;";
-  if (value === "auto") return property + ":auto;";
-  if (value === "$value") return property + ":var(--value);";
-  if (value === "$x|2px") return property + ":var(--x, 2px);";
-  if (value === "[2px]") return property + ":2px;";
-  if (value.startsWith("-")) {
-    const raw = value.slice(1);
+  const important = value.endsWith("!");
+  const rawValue = important ? value.slice(0, -1) : value;
+  let resolved: string | undefined;
+
+  if (rawValue === "0") resolved = "0";
+  else if (rawValue === "0.5" || rawValue === "1/2") resolved = "calc(var(--spacing) * 0.5)";
+  else if (/^\d+(?:\.\d+)?$/.test(rawValue)) resolved = `calc(var(--spacing) * ${rawValue})`;
+  else if (rawValue === "auto") resolved = "auto";
+  else if (rawValue === "$value") resolved = "var(--value)";
+  else if (rawValue === "$x|2px") resolved = "var(--x, 2px)";
+  else if (rawValue === "[--my-var]") resolved = "var(--my-var)";
+  else if (rawValue === "[2px]") resolved = "2px";
+  else if (rawValue === "[2px_4px]") resolved = "2px 4px";
+  else if (rawValue === "[calc(1rem_+_2px)]") resolved = "calc(1rem + 2px)";
+  else if (rawValue.startsWith("-")) {
+    const raw = rawValue.slice(1);
     if (raw.endsWith("x")) return property + ":calc(var(--spacing-" + raw + ") * -1);";
-    return property + ":calc(var(--spacing) * -" + raw + ");";
+    resolved = "calc(var(--spacing) * -" + raw + ")";
+  } else if (/^10(?:px|pt|pc|in|cm|mm|rpx|%|em|rem|ex|rex|ch|rch|cap|rcap|ic|ric|lh|rlh|(?:s|l|d)?v(?:w|h|i|b|min|max)|cq(?:w|h|i|b|min|max))$/.test(rawValue)) {
+    resolved = rawValue;
+  } else if (/^\d+x$/.test(rawValue)) {
+    resolved = "var(--spacing-" + rawValue + ")";
   }
-  return property + ":var(--spacing-" + value + ");";
+
+  return property + ":" + (resolved ?? "var(--spacing-" + rawValue + ")") + (important ? " !important" : "") + ";";
 }
 
 function spaceCss(axis: "x" | "y", value: (typeof spaceValues)[number]) {
@@ -275,7 +303,7 @@ function spaceCss(axis: "x" | "y", value: (typeof spaceValues)[number]) {
 const allSidesMarginGroups: RuleTokenGroup[] = [
   {
     title: "margin",
-    rows: allSidesMarginValues.map((value): RuleTokenRow => ({ className: `m:${value}`, css: marginCss("margin", value) })),
+    rows: allSidesMarginReferenceValues.map((value): RuleTokenRow => ({ className: `m:${value}`, css: marginCss("margin", value) })),
   },
 ];
 
@@ -297,6 +325,13 @@ function marginClassGroups(groups: readonly { title: string; prefix: string; pro
   return groups.map((group) => ({
     title: group.title,
     rows: marginValues.map((value): RuleTokenRow => ({ className: `${group.prefix}:${value}`, css: marginCss(group.property, value) })),
+  }));
+}
+
+function remapMarginRows(prefix: string, property: string): RuleTokenRow[] {
+  return allSidesMarginGroups[0].rows.map(({ className, css }) => ({
+    className: `${prefix}:${className.slice(2)}`,
+    css: css.replace(/^margin:/, `${property}:`),
   }));
 }
 
@@ -374,47 +409,47 @@ function PaddingExamplesSection() {
           <PaddingSample className="pl:6x" id="physical-left" />
         </PaddingExampleRow>
 
-        <PaddingExampleRow title="Logical inline edges" note="pis and pie follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.">
+        <PaddingExampleRow title="Logical inline edges" note="px-start and px-end follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.">
           <PaddingScenario label="dir=ltr">
             <div dir="ltr" style={previewRow}>
-              <div className="pis:8x" style={paddingTarget}>
-                <span style={paddingContent}>pis:8x</span>
+              <div className="px-start:8x" style={paddingTarget}>
+                <span style={paddingContent}>px-start:8x</span>
               </div>
-              <div className="pie:8x" style={paddingTarget}>
-                <span style={paddingContent}>pie:8x</span>
+              <div className="px-end:8x" style={paddingTarget}>
+                <span style={paddingContent}>px-end:8x</span>
               </div>
             </div>
           </PaddingScenario>
           <PaddingScenario label="dir=rtl">
             <div dir="rtl" style={previewRow}>
-              <div className="pis:8x" style={paddingTarget}>
-                <span style={paddingContent}>pis:8x</span>
+              <div className="px-start:8x" style={paddingTarget}>
+                <span style={paddingContent}>px-start:8x</span>
               </div>
-              <div className="pie:8x" style={paddingTarget}>
-                <span style={paddingContent}>pie:8x</span>
+              <div className="px-end:8x" style={paddingTarget}>
+                <span style={paddingContent}>px-end:8x</span>
               </div>
             </div>
           </PaddingScenario>
         </PaddingExampleRow>
 
-        <PaddingExampleRow title="Logical block edges" note="pbs and pbe follow block start/end. They become especially useful when writing-mode changes.">
+        <PaddingExampleRow title="Logical block edges" note="py-start and py-end follow block start/end. They become especially useful when writing-mode changes.">
           <PaddingScenario label="writing-mode=horizontal-tb">
             <div style={previewRow}>
-              <div className="pbs:8x" style={paddingTarget}>
-                <span style={paddingContent}>pbs:8x</span>
+              <div className="py-start:8x" style={paddingTarget}>
+                <span style={paddingContent}>py-start:8x</span>
               </div>
-              <div className="pbe:8x" style={paddingTarget}>
-                <span style={paddingContent}>pbe:8x</span>
+              <div className="py-end:8x" style={paddingTarget}>
+                <span style={paddingContent}>py-end:8x</span>
               </div>
             </div>
           </PaddingScenario>
           <PaddingScenario label="writing-mode=vertical-rl">
             <div style={previewRow}>
-              <div className="pbs:8x" style={verticalPaddingTarget}>
-                <span style={paddingContent}>pbs:8x</span>
+              <div className="py-start:8x" style={verticalPaddingTarget}>
+                <span style={paddingContent}>py-start:8x</span>
               </div>
-              <div className="pbe:8x" style={verticalPaddingTarget}>
-                <span style={paddingContent}>pbe:8x</span>
+              <div className="py-end:8x" style={verticalPaddingTarget}>
+                <span style={paddingContent}>py-end:8x</span>
               </div>
             </div>
           </PaddingScenario>
@@ -496,47 +531,47 @@ function MarginExamplesSection() {
           <MarginSample className="ml:6x" id="physical-left" />
         </MarginExampleRow>
 
-        <MarginExampleRow title="Logical inline edges" note="mis and mie follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.">
+        <MarginExampleRow title="Logical inline edges" note="mx-start and mx-end follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.">
           <MarginScenario label="dir=ltr">
             <div dir="ltr" style={previewRow}>
-              <div className="mis:6x" style={marginSampleTarget}>
-                mis:6x
+              <div className="mx-start:6x" style={marginSampleTarget}>
+                mx-start:6x
               </div>
-              <div className="mie:6x" style={marginSampleTarget}>
-                mie:6x
+              <div className="mx-end:6x" style={marginSampleTarget}>
+                mx-end:6x
               </div>
             </div>
           </MarginScenario>
           <MarginScenario label="dir=rtl">
             <div dir="rtl" style={previewRow}>
-              <div className="mis:6x" style={marginSampleTarget}>
-                mis:6x
+              <div className="mx-start:6x" style={marginSampleTarget}>
+                mx-start:6x
               </div>
-              <div className="mie:6x" style={marginSampleTarget}>
-                mie:6x
+              <div className="mx-end:6x" style={marginSampleTarget}>
+                mx-end:6x
               </div>
             </div>
           </MarginScenario>
         </MarginExampleRow>
 
-        <MarginExampleRow title="Logical block edges" note="mbs and mbe follow block start/end. They become useful when writing-mode changes.">
+        <MarginExampleRow title="Logical block edges" note="my-start and my-end follow block start/end. They become useful when writing-mode changes.">
           <MarginScenario label="writing-mode=horizontal-tb">
             <div style={previewRow}>
-              <div className="mbs:6x" style={marginSampleTarget}>
-                mbs:6x
+              <div className="my-start:6x" style={marginSampleTarget}>
+                my-start:6x
               </div>
-              <div className="mbe:6x" style={marginSampleTarget}>
-                mbe:6x
+              <div className="my-end:6x" style={marginSampleTarget}>
+                my-end:6x
               </div>
             </div>
           </MarginScenario>
           <MarginScenario label="writing-mode=vertical-rl">
             <div style={previewRow}>
-              <div className="mbs:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                mbs:6x
+              <div className="my-start:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                my-start:6x
               </div>
-              <div className="mbe:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                mbe:6x
+              <div className="my-end:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                my-end:6x
               </div>
             </div>
           </MarginScenario>
@@ -712,13 +747,13 @@ function PaddingTokenReference() {
     {
       title: "Logical inline edges",
       dataValue: "logical-inline-edges",
-      preview: <PaddingReferencePreview labels={["pis:*", "pie:*"]} />,
+      preview: <PaddingReferencePreview labels={["px-start:*", "px-end:*"]} />,
       rows: paddingReferenceRows(paddingLogicalInlineGroups),
     },
     {
       title: "Logical block edges",
       dataValue: "logical-block-edges",
-      preview: <PaddingReferencePreview labels={["pbs:*", "pbe:*"]} />,
+      preview: <PaddingReferencePreview labels={["py-start:*", "py-end:*"]} />,
       rows: paddingReferenceRows(paddingLogicalBlockGroups),
     },
   ];
@@ -726,11 +761,20 @@ function PaddingTokenReference() {
   return <RuleReferenceSection groups={groups} anchorPrefix="padding-theme-tokens" groupDataAttribute="data-family" />;
 }
 
-const marginAxisGroups = [...marginClassGroups(inlineAxisMarginGroups), ...marginClassGroups(blockAxisMarginGroups)];
+const marginAxisGroups: RuleTokenGroup[] = [
+  {
+    title: "margin-inline",
+    rows: remapMarginRows("mx", "margin-inline"),
+  },
+  {
+    title: "margin-block",
+    rows: remapMarginRows("my", "margin-block"),
+  },
+];
 const marginPhysicalGroups = marginClassGroups(physicalMarginGroups);
 const marginLogicalInlineGroups = marginClassGroups(logicalInlineMarginGroups);
 const marginLogicalBlockGroups = marginClassGroups(logicalBlockMarginGroups);
-const marginReferenceNote = "Complete list of spacing scale tokens, margin CSS keywords, edge prefixes, negative values, variables, and arbitrary values. Open when you need the full generated surface.";
+const marginReferenceNote = "Complete list of spacing scale tokens, numeric values, CSS length forms, margin CSS keywords, edge prefixes, negative values, variables, arbitrary values, and supported important forms. Open when you need the full generated surface.";
 
 function MarginTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -741,16 +785,52 @@ function MarginTokenReference() {
       rows: marginReferenceRowsForValues(allSidesMarginGroups, marginThemeScaleValues),
     },
     {
+      title: "Numeric scale values",
+      dataValue: "all-sides-numeric-scale",
+      preview: <PaddingReferencePreview labels={["m:0", "m:0.5", "m:1/2", "m:10"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginNumericScaleValues),
+    },
+    {
+      title: "Absolute CSS lengths",
+      dataValue: "all-sides-absolute-lengths",
+      preview: <PaddingReferencePreview labels={["px", "pt", "cm"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginAbsoluteLengthValues),
+    },
+    {
+      title: "Font and percent units",
+      dataValue: "all-sides-font-percent-units",
+      preview: <PaddingReferencePreview labels={["%", "em", "lh"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginFontRelativeLengthValues),
+    },
+    {
+      title: "Viewport units",
+      dataValue: "all-sides-viewport-units",
+      preview: <PaddingReferencePreview labels={["vw", "svh", "dvi"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginViewportLengthValues),
+    },
+    {
+      title: "Container query units",
+      dataValue: "all-sides-container-units",
+      preview: <PaddingReferencePreview labels={["cqw", "cqi", "cqmax"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginContainerLengthValues),
+    },
+    {
       title: "CSS keyword values",
       dataValue: "all-sides-css-keywords",
       preview: <PaddingReferencePreview labels={["auto"]} />,
       rows: marginReferenceRowsForValues(allSidesMarginGroups, marginCssKeywordValues),
     },
     {
-      title: "Negative, variables, and arbitrary values",
+      title: "Negative values",
+      dataValue: "all-sides-negative-values",
+      preview: <PaddingReferencePreview labels={["-1x", "-4", "-0.5"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginNegativeValues),
+    },
+    {
+      title: "Variables, arbitrary values, and important",
       dataValue: "all-sides-supported-forms",
-      preview: <PaddingReferencePreview labels={["0", "-1x", "$value", "[2px]"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginSupportedFormValues),
+      preview: <PaddingReferencePreview labels={["$value", "[...]", "!"]} />,
+      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginVariableAndArbitraryValues),
     },
     {
       title: "Axis shorthands",
@@ -767,13 +847,13 @@ function MarginTokenReference() {
     {
       title: "Logical inline edges",
       dataValue: "logical-inline-edges",
-      preview: <PaddingReferencePreview labels={["mis:*", "mie:*"]} />,
+      preview: <PaddingReferencePreview labels={["mx-start:*", "mx-end:*"]} />,
       rows: marginReferenceRows(marginLogicalInlineGroups),
     },
     {
       title: "Logical block edges",
       dataValue: "logical-block-edges",
-      preview: <PaddingReferencePreview labels={["mbs:*", "mbe:*"]} />,
+      preview: <PaddingReferencePreview labels={["my-start:*", "my-end:*"]} />,
       rows: marginReferenceRows(marginLogicalBlockGroups),
     },
   ];

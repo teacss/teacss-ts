@@ -6,6 +6,7 @@ TeaCSS is a Bun workspace for an LLM-friendly atomic CSS toolkit. `CLAUDE.md` po
 
 - Use colon syntax: `p:4`, `pt:2`, `m:2`, never `p-4`. Adapt ported utilities to TeaCSS syntax, runtime, and CLI.
 - Tests use `bun:test`. Import from `"bun:test"` and use `expect().toEqual()`.
+- Keep rule tests explicit and direct. Prefer individual `assertRule` / `assertMerge` / `assertMatched` assertions over `for`, `forEach`, or `map` loops; when coverage can be simplified, choose representative direct assertions instead of generated matrices inside the test file.
 - Inspect relevant files first and make the smallest correct change. Avoid unrelated refactors and broad renames.
 - Do not silently change public syntax, emitted CSS, exports, CLI flags, config shape, dependencies, or release defaults.
 - Document only real behavior, approved proposals, or clearly marked pending decisions. Do not invent aliases, utilities, flags, exports, or config fields.

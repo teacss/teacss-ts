@@ -59,8 +59,8 @@
 
 | Tailwind | TeaCSS |
 | --- | --- |
-| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `px:4` `py:2` `pt:1` `pis:3` `pie:3` |
-| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `mx:auto` `mt:-2` `mis:4` |
+| `p-4` `px-4` `py-2` `pt-1` `ps-3` `pe-3` | `p:4` `px:4` `py:2` `pt:1` `px-start:3` `px-end:3` |
+| `m-4` `mx-auto` `-mt-2` `ms-4` | `m:4` `mx:auto` `mt:-2` `mx-start:4` |
 | `space-x-4` / `space-y-2` / `-space-x-2` | `space-x:4` / `space-y:2` / `space-x:-2`(rule 输出 `& > * + *`) |
 
 ## Sizing
@@ -71,7 +71,7 @@
 | `min-w-0` `max-w-md` `max-w-prose` | `min-w:0` `max-w:md` `max-w:prose` |
 | `h-4` `h-full` `h-dvh` | `h:4` `h:full` `h:dvh` |
 | `min-h-screen` `max-h-96` | `min-h:screen` `max-h:96` |
-| `size-4` `size-full` | `square:4` `square:full` |
+| `size-4` `size-full` | `w:4 h:4` `w:full h:full` |
 
 ## Typography
 
