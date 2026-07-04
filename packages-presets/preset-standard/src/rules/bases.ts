@@ -1,5 +1,6 @@
 import type { Rule, RuleContext } from "@teacss/core";
-import { h } from "../helpers";
+import * as constants from "../constants";
+import { h, makeStaticRules } from "../helpers";
 import type { Theme } from "../types";
 
 // `$name:value` — name is everything after `$` up to the first `:` (the token
@@ -12,4 +13,4 @@ function variableDefine([, name, value]: RegExpMatchArray, _ctx: RuleContext<The
   return { [`--${name}`]: h.bracket.cssvar(value) ?? value };
 }
 
-export const variable: Rule<Theme>[] = [[variableDefineRE, variableDefine]];
+export const bases: Rule<Theme>[] = [[variableDefineRE, variableDefine], ...makeStaticRules("all", constants.allValues), [/^all:(.+)$/, ([, v]) => ({ all: h.cssvar(v) }), { autocomplete: ["all:initial", "all:unset", "all:revert-layer"] }]];

@@ -1,31 +1,7 @@
 import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
-import {
-  applyColor,
-  colorHandler,
-  cornerMap,
-  defineProperty,
-  directionMap,
-  gradientAnglePattern,
-  gradientRadialShapeSizes,
-  gradientRadialShapes,
-  h,
-  isGradientAngle,
-  makeStaticRules,
-  notLastChildSelector,
-  resolveGradientAngle,
-  resolveGradientDirective,
-  resolveGradientInterpolation,
-  resolveStopColor,
-  resolveThemeVariable,
-} from "../helpers";
+import { applyColor, cornerMap, defineProperty, directionMap, gradientAnglePattern, gradientRadialShapeSizes, gradientRadialShapes, h, isGradientAngle, makeStaticRules, resolveGradientAngle, resolveGradientDirective, resolveGradientInterpolation, resolveStopColor, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
-
-// outline default-style mechanism: width-only utilities emit `outline-style: var(--T-outline-style, solid)`
-// so they're visible; `outline-style:` overrides the var. @property (inherits:false) stops it inheriting;
-// the default ("solid") lives in the var() fallback (universal `@property` syntax can't carry an initial-value).
-const OUTLINE_STYLE_VAR = "var(--T-outline-style, solid)";
-const OUTLINE_STYLE_PROP = defineProperty("--T-outline-style");
 
 // border default-style mechanism (mirrors outline): width-side utilities emit
 // `border-style: var(--T-border-style, solid)` so "width only" is visible; `border-style:` sets the
@@ -263,68 +239,6 @@ export const borders: Rule<Theme>[] = [
     { autocomplete: ["rounded:$radius", "rounded:full", "rounded:none"] },
   ],
 
-  // ── outline (1:1 prefixes + `--T-outline-style` default-style mechanism; no value overload, v00.01) ──
-  // A width-only utility (or bare `outline`) emits `outline-style: var(--T-outline-style, solid)` so it's
-  // visible; `outline-style:` sets the var (so a sibling width util picks it up). @property keeps the var
-  // from inheriting; the default lives in the var() fallback.
-  // bare `outline` → 1px + default style var.
-  ["outline", [{ "outline-width": "1px", "outline-style": OUTLINE_STYLE_VAR }, OUTLINE_STYLE_PROP] as never],
-  // outline-width: keyword (thin|medium|thick) / px / arbitrary / $var / global → width + style var.
-  [
-    /^outline-width:(.+)$/,
-    (([, d]: string[]) => {
-      const w = (constants.outlineWidthKeywords as readonly string[]).includes(d) ? d : h.bracket.cssvar.global.px(d);
-      return w == null ? undefined : [{ "outline-width": w, "outline-style": OUTLINE_STYLE_VAR }, OUTLINE_STYLE_PROP];
-    }) as never,
-    { autocomplete: ["outline-width:<num>", "outline-width:(thin|medium|thick)"] },
-  ],
-  // outline-style: enum (incl. globals) / arbitrary / $var → set the --T var AND the property.
-  [
-    /^outline-style:(.+)$/,
-    (([, s]: string[]) => {
-      const v = (constants.outlineStyleValues as readonly string[]).includes(s) ? s : h.bracket.cssvar(s);
-      return v == null ? undefined : [{ "--T-outline-style": v, "outline-style": v }, OUTLINE_STYLE_PROP];
-    }) as never,
-    { autocomplete: "outline-style:[]" },
-  ],
-  [/^outline-offset:(.+)$/, ([, d]) => ({ "outline-offset": h.bracket.cssvar.global.px(d) }), { autocomplete: "outline-offset:<num>" }],
-  [/^outline-color:(.+)$/, colorHandler("outline-color"), { autocomplete: "outline-color:$colors" }],
-  // `outline:` is the raw `outline` shorthand escape — only `[…]` / `$var` / globals resolve (others → use the longhands).
-  [
-    /^outline:(.+)$/,
-    ([, v]) => {
-      const out = h.bracket.cssvar.global(v);
-      return out == null ? undefined : { outline: out };
-    },
-    { autocomplete: "outline:[]" },
-  ],
-
-  // ── divide (child borders, x/y) — `divide-x:`/`divide-y:` overloaded like border-<dir>: ───────
-  // all-edges escapes: divide-color: / divide-style: (apply to every edge of the non-last children).
-  [/^divide-color:(.+)$/, (([, v]: string[], ctx: RuleContext<Theme>) => divideColor(v, ctx)) as never, { autocomplete: "divide-color:$colors" }],
-  [
-    /^divide-style:(.+)$/,
-    (([, s]: string[], { symbols }: RuleContext<Theme>): Record<string, string> | undefined => {
-      if (!(constants.borderStyleValues as readonly string[]).includes(s)) return;
-      return { [symbols.selector]: notLastChildSelector, "border-style": s };
-    }) as never,
-    { autocomplete: "divide-style:(solid|dashed|dotted|double)" },
-  ],
-  // axis width escape — `divide-x-width:`/`divide-y-width:` (px / arbitrary / $var / global).
-  [
-    /^divide-([xy])-width:(.+)$/,
-    (([, axis, s]: string[], { symbols }: RuleContext<Theme>) => {
-      let v = h.bracket.cssvar.global.px(s);
-      if (v === "0") v = "0px";
-      if (v == null) return;
-      return divideWidth(axis, v, symbols.selector);
-    }) as never,
-    { autocomplete: ["divide-(x|y)-width:<num>"] },
-  ],
-  // bare `divide-x` / `divide-y` → 1px between children. No value overload (v00.01) — use
-  // divide-(x|y)-width: / divide-color: / divide-style: for width / color / style.
-  [/^divide-([xy])$/, (([, axis]: string[], { symbols }: RuleContext<Theme>) => divideWidth(axis, "1px", symbols.selector)) as never, { autocomplete: ["divide-(x|y)"] }],
-
   // ── border-image (source / slice / width / outset / repeat + shorthand) ──────
   // Mostly arbitrary-value territory: `[…]` (underscores → spaces) carries the multi-value forms.
   [/^border-image-source:(.+)$/, ([, s]) => ({ "border-image-source": h.bracket.cssvar.none.global(s) }), { autocomplete: ["border-image-source:none", "border-image-source:[]"] }],
@@ -407,14 +321,6 @@ export const borders: Rule<Theme>[] = [
   [/^border-(from|via|to)-position:(.+)$/, (([, pos, v]: string[]) => ({ [`--T-border-gradient-${pos}-position`]: h.bracket.cssvar.percent(v) })) as never, { autocomplete: ["border-(from|via|to)-position:<percent>"] }],
 ];
 
-/** Axis edges for a divide axis: x → left/right, y → top/bottom. */
-const divideSides = (axis: string): string[] => (axis === "x" ? ["-left", "-right"] : ["-top", "-bottom"]);
-
-/** divide width: set the inner axis edges' border-width on all but the last child. */
-function divideWidth(axis: string, v: string | number, selector: PropertyKey) {
-  return { [selector]: notLastChildSelector, ...Object.fromEntries(divideSides(axis).map((side) => [`border${side}-width`, v])) };
-}
-
 // Apply a color to one-or-more border-direction color properties.
 function colorHandlerForDirs(dir: string, value: string, ctx: RuleContext<Theme>) {
   const dirs = directionMap[dir];
@@ -425,10 +331,4 @@ function colorHandlerForDirs(dir: string, value: string, ctx: RuleContext<Theme>
     if (r) Object.assign(out, r);
   }
   return Object.keys(out).length ? out : undefined;
-}
-
-function divideColor(value: string, ctx: RuleContext<Theme>) {
-  const r = applyColor("border-color", value, ctx.theme);
-  if (!r) return;
-  return { [ctx.symbols.selector]: notLastChildSelector, ...r };
 }

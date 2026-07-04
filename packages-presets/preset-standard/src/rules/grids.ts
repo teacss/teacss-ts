@@ -17,7 +17,7 @@ function gridTemplateValue(v: string): string | number | undefined {
   return h.bracket.cssvar.global(v);
 }
 
-export const grid: Rule<Theme>[] = [
+export const grids: Rule<Theme>[] = [
   // ── grid templates ─────────────────────────────────────────────────────────
   [
     /^(grid-columns|grid-rows|grid-template-columns|grid-template-rows):(.+)$/,

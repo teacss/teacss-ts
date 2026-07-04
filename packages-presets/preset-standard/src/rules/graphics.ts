@@ -18,7 +18,10 @@ function imageResolutionValue(value: string) {
   return h.bracket.cssvar.global(value) ?? (resolutionRe.test(value) ? value : undefined);
 }
 
-export const rendering: Rule<Theme>[] = [
+export const graphics: Rule<Theme>[] = [
+  [/^aspect-ratio:(.+)$/, ([, v]) => ({ "aspect-ratio": h.square.video.cssvar.bracket(v) ?? v }), { autocomplete: ["aspect-ratio:square", "aspect-ratio:video", "aspect-ratio:<num>/<num>"] }],
+  ...makeStaticRules("object-fit", constants.objectFitValues),
+  ...makeStaticRules("object-position", constants.objectPositionValues, { valueMap: { "top-left": "top left", "top-right": "top right", "bottom-left": "bottom left", "bottom-right": "bottom right" } }),
   ...makeStaticRules("will-change", constants.willChangeValues, { valueMap: { scroll: "scroll-position" } }),
   ...makeStaticRules("text-rendering", constants.textRenderingValues, { valueMap: { speed: "optimizeSpeed", legibility: "optimizeLegibility", precision: "geometricPrecision" } }),
   ...makeStaticRules("image-rendering", constants.imageRenderingValues, { valueMap: { edge: "crisp-edges" } }),
@@ -26,19 +29,16 @@ export const rendering: Rule<Theme>[] = [
   ...makeStaticRules("image-orientation", constants.imageOrientationValues),
   // image-resolution: single keywords/resolutions direct; combinations like `from-image 300dpi` use arbitrary brackets.
   ...makeStaticRules("image-resolution", constants.imageResolutionValues),
+  ...makeStaticRules("dynamic-range-limit", constants.dynamicRangeLimitValues),
 
   // Dynamic arbitrary-value / css-var fallbacks (static enums above win first).
   // will-change values are <custom-ident> (property names) — pass bare idents through (e.g. opacity, scroll-position).
   [/^will-change:(.+)$/, ([, v]) => ({ "will-change": h.bracket.cssvar(v) ?? v }), { autocomplete: "will-change:[]" }],
+  [/^object-fit:(.+)$/, ([, v]) => ({ "object-fit": h.bracket.cssvar.global(v) }), { autocomplete: "object-fit:[]" }],
+  [/^object-position:(.+)$/, ([, v]) => ({ "object-position": h.bracket.cssvar.global(v) }), { autocomplete: "object-position:[]" }],
   [/^text-rendering:(.+)$/, ([, v]) => ({ "text-rendering": h.bracket.cssvar(v) }), { autocomplete: "text-rendering:[]" }],
   [/^image-rendering:(.+)$/, ([, v]) => ({ "image-rendering": h.bracket.cssvar(v) }), { autocomplete: "image-rendering:[]" }],
   [/^image-orientation:(.+)$/, ([, v]) => ({ "image-orientation": h.bracket.cssvar.global(v) }), { autocomplete: ["image-orientation:from-image", "image-orientation:none", "image-orientation:[flip]"] }],
   [/^image-resolution:(.+)$/, ([, v]) => ({ "image-resolution": imageResolutionValue(v) }), { autocomplete: ["image-resolution:from-image", "image-resolution:300dpi", "image-resolution:[from-image_300dpi]"] }],
-  // view-transition-name: `none | <custom-ident>`. `none`/`$var`/globals direct; custom idents (e.g. `header`) pass through via `?? v`.
-  [/^view-transition-name:(.+)$/, ([, v]) => ({ "view-transition-name": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-name:none", "view-transition-name:[]"] }],
-  [/^view-transition-class:(.+)$/, ([, v]) => ({ "view-transition-class": h.bracket.cssvar.none.global(v) ?? v }), { autocomplete: ["view-transition-class:none", "view-transition-class:[]"] }],
-  ...makeStaticRules("view-transition-group", constants.viewTransitionGroupValues),
-  [/^view-transition-group:(.+)$/, ([, v]) => ({ "view-transition-group": h.bracket.cssvar.global(v) ?? v }), { autocomplete: ["view-transition-group:normal", "view-transition-group:contain", "view-transition-group:[]"] }],
-  ...makeStaticRules("view-transition-scope", constants.viewTransitionScopeValues),
-  [/^view-transition-scope:(.+)$/, ([, v]) => ({ "view-transition-scope": h.bracket.cssvar.global(v) }), { autocomplete: ["view-transition-scope:none", "view-transition-scope:all"] }],
+  [/^dynamic-range-limit:(.+)$/, ([, v]) => ({ "dynamic-range-limit": h.bracket.cssvar.global(v) }), { autocomplete: ["dynamic-range-limit:standard", "dynamic-range-limit:no-limit", "dynamic-range-limit:constrained", "dynamic-range-limit:[]"] }],
 ];

@@ -1,4 +1,4 @@
-import type { CSSEntries, Rule, RuleContext } from "@teacss/core";
+import type { Rule } from "@teacss/core";
 import * as constants from "../constants";
 import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -10,10 +10,6 @@ import type { Theme } from "../types";
  *
  * Core value semantics only (as with sizing) — no bare-value `flex`→CSS-var convention.
  */
-
-function spacingScale(theme: Theme, size: string): string | number | undefined {
-  return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
-}
 
 // flex-basis intrinsic-sizing keywords (mirrors sizing): fit/min/max → `*-content`; content/stretch pass through.
 function basisKeyword(value: string): string | undefined {
@@ -54,17 +50,4 @@ export const flexbox: Rule<Theme>[] = [
   ["order:last", { order: "calc(infinity)" }],
   ["order:none", { order: "0" }],
   [/^order:(.+)$/, ([, v]) => ({ order: h.bracket.cssvar.global.number(v) }), { autocomplete: ["order:<num>", "order:first", "order:last", "order:none"] }],
-
-  // ── gap (`gap:` / `gap-x:` → column-gap / `gap-y:` → row-gap). No `column-gap:`/`row-gap:`
-  // full-name forms — the `column`/`row` prefixes are reserved for grid utilities.
-  [
-    /^(gap|gap-x|gap-y):(.+)$/,
-    (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
-      const v = size === "normal" ? "normal" : spacingScale(theme, size);
-      if (v == null) return;
-      const prop = prefix === "gap-x" ? "column-gap" : prefix === "gap-y" ? "row-gap" : "gap";
-      return [[prop, v]];
-    }) as never,
-    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y):<num>"] },
-  ],
 ];

@@ -6,7 +6,7 @@ import type { Theme } from "../types";
 const textColor = colorHandler("color");
 const decorationColor = colorHandler("text-decoration-color");
 
-export const text: Rule<Theme>[] = [
+export const decorations: Rule<Theme>[] = [
   // ── text-* longhands — each maps 1:1 to its property (no `text:` overload, v00.01) ──────────────
   // text-align: `text-align:` (the full prefix takes enums + globals/arbitrary).
   ...makeStaticRules("text-align", constants.textAlignValues),
@@ -44,10 +44,6 @@ export const text: Rule<Theme>[] = [
   // text-orientation: `text-orientation:`.
   ...makeStaticRules("text-orientation", constants.textOrientationValues),
   [/^text-orientation:(.+)$/, ([, s]) => ({ "text-orientation": h.bracket.cssvar.global(s) }), { autocomplete: "text-orientation:[]" }],
-  // text-overflow: `text-overflow:` (`truncate`→`ellipsis`).
-  ...makeStaticRules("text-overflow", constants.textOverflowValues, { valueMap: { truncate: "ellipsis" } }),
-  [/^text-overflow:(.+)$/, ([, s]) => ({ "text-overflow": h.bracket.cssvar.global(s) }), { autocomplete: "text-overflow:[]" }],
-  ["text-truncate", { overflow: "hidden", "text-overflow": "ellipsis", "white-space": "nowrap" }],
   // color: `text-color:` only (no `text:` overload — v00.01); set alignment via `text-align:`, transform via `text-transform:`, etc.
   [/^text-color:(.+)$/, textColor, { autocomplete: "text-color:$colors" }],
   [/^text-indent:(.+)$/, ([, s]) => ({ "text-indent": h.bracket.cssvar.global.fraction.rem(s) }), { autocomplete: "text-indent:<num>" }],

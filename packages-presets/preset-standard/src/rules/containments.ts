@@ -10,7 +10,7 @@ import type { Theme } from "../types";
  *
  * The enums carry a dynamic `[…]` / `$x` fallback, with static enums winning first.
  */
-export const containment: Rule<Theme>[] = [
+export const containments: Rule<Theme>[] = [
   // contain: `size | layout | style | paint | strict | content | none` (+ combinations via `[…]`).
   ...makeStaticRules("contain", constants.containValues),
   [/^contain:(.+)$/, ([, v]) => ({ contain: h.bracket.cssvar(v) }), { autocomplete: "contain:[]" }],

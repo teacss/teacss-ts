@@ -1,4 +1,4 @@
-import type { CSSValueInput, Rule, RuleContext } from "@teacss/core";
+import type { CSSEntries, CSSValueInput, Rule, RuleContext } from "@teacss/core";
 import * as constants from "../constants";
 import { colorHandler, h, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
@@ -17,6 +17,10 @@ function enumOrEscape(values: readonly string[], value: string): string | undefi
 function insetValue(value: string, theme: Theme): string | number | undefined {
   if ((constants.gapRuleInsetValues as readonly string[]).includes(value)) return value;
   return resolveThemeVariable(theme, "spacing", value) ?? h.bracket.cssvar.spacing.global.rem(value);
+}
+
+function spacingScale(theme: Theme, size: string): string | number | undefined {
+  return resolveThemeVariable(theme, "spacing", size) ?? h.bracket.cssvar.spacing.global.rem(size);
 }
 
 function widthValue(value: string): string | undefined {
@@ -41,7 +45,18 @@ function singlePropertyRule(property: string, autocomplete: string, resolve: (va
  * W3C aggregate forms such as `rule-color` and `column-rule-inset` are shorthands
  * and intentionally stay out of presetStandard.
  */
-export const gaps: Rule<Theme>[] = [
+export const gutters: Rule<Theme>[] = [
+  [
+    /^(gap|gap-x|gap-y):(.+)$/,
+    (([, prefix, size]: string[], { theme }: RuleContext<Theme>): CSSEntries | undefined => {
+      const v = size === "normal" ? "normal" : spacingScale(theme, size);
+      if (v == null) return;
+      const prop = prefix === "gap-x" ? "column-gap" : prefix === "gap-y" ? "row-gap" : "gap";
+      return [[prop, v]];
+    }) as never,
+    { autocomplete: ["gap:$spacing", "gap:<num>", "gap:normal", "(gap-x|gap-y):<num>"] },
+  ],
+
   ...breakProperties.map((property) => singlePropertyRule(property, `${property}:(normal|none|intersection)`, (value) => enumOrEscape(constants.gapRuleBreakValues, value))),
 
   ...insetEndpointProperties.map((property) => singlePropertyRule(property, `${property}:<num>`, (value, { theme }) => insetValue(value, theme))),

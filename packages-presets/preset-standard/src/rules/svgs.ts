@@ -22,7 +22,7 @@ const strokePaint = (() => {
 const alphaValue = (value: string) => (/^\d*\.\d+$/.test(value) ? value : h.bracket.global.percent.cssvar(value));
 const markerValue = (value: string) => h.bracket.cssvar.global(value) ?? (rawUrlRe.test(value) ? value : undefined);
 
-export const svg: Rule<Theme>[] = [
+export const svgs: Rule<Theme>[] = [
   // fill
   // fill-color (v00.02: renamed `fill:`→`fill-color:` for color-family consistency, pairs with fill-opacity).
   ["fill-color:none", { fill: "none" }],
@@ -62,11 +62,4 @@ export const svg: Rule<Theme>[] = [
   [/^svg-marker-mid:(.+)$/, ([, s]) => ({ "marker-mid": markerValue(s) }), { autocomplete: ["svg-marker-mid:none", "svg-marker-mid:url(#dot)", "svg-marker-mid:[]"] }],
   ...makeStaticRules("svg-marker-end", constants.markerValues, { property: "marker-end" }),
   [/^svg-marker-end:(.+)$/, ([, s]) => ({ "marker-end": markerValue(s) }), { autocomplete: ["svg-marker-end:none", "svg-marker-end:url(#arrow)", "svg-marker-end:[]"] }],
-
-  // SVG filter effects presentation attributes.
-  ...makeStaticRules("color-interpolation-filters", constants.colorInterpolationFiltersValues),
-  [/^color-interpolation-filters:(.+)$/, ([, s]) => ({ "color-interpolation-filters": h.bracket.cssvar.global(s) }), { autocomplete: ["color-interpolation-filters:auto", "color-interpolation-filters:sRGB", "color-interpolation-filters:linearRGB"] }],
-  [/^flood-color:(.+)$/, colorHandler("flood-color"), { autocomplete: "flood-color:$colors" }],
-  [/^flood-opacity:(.+)$/, ([, d]) => ({ "flood-opacity": alphaValue(d) }), { autocomplete: "flood-opacity:<percent>" }],
-  [/^lighting-color:(.+)$/, colorHandler("lighting-color"), { autocomplete: "lighting-color:$colors" }],
 ];
