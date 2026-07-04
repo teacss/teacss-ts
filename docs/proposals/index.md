@@ -12,4 +12,4 @@ This folder records language and package direction.
 
 ## Index
 
-- [TeaCSS v0 — 核心语言与当前现状](v00-teacss.md) — Implemented / current: the v0 design and status overview covering the first principle, core token syntax, configuration boundary, package boundary, and links into knowledge-base implementation details.
+- [TeaCSS v0 - Core Record](v00-teacss.md) - Implemented / current: the short v0 record covering the first principle, minimal token syntax, configuration boundary, architecture boundary, current status, and links into knowledge-base implementation details.
