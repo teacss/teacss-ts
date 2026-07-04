@@ -16,6 +16,7 @@
     "packages-integrations/*"
   ],
   "scripts": {
+    "audit:stories": "bun run scripts/audit-standard-stories.mjs",
     "bench": "bun run build && cd bench && bun install && bun run bench.mjs",
     "build": "node scripts/build.mjs",
     "check:examples": "node scripts/check-examples.mjs",

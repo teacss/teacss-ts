@@ -78,6 +78,21 @@ function textGuidance(property: string, value: string, className: string): React
     if (value === "clip") return "Clips overflowing inline text without adding a marker.";
     return "Shows an ellipsis marker when overflowing inline text is clipped.";
   }
+  if (property === "text-truncate") return "Bare shortcut for single-line truncation: nowrap, hidden overflow, and an ellipsis together.";
+  if (property === "block-ellipsis") {
+    if (value === "no-ellipsis") return "Suppresses the block overflow marker when fragmented content is clipped.";
+    if (value === "auto") return "Lets the browser choose a block overflow marker for clipped block content.";
+    return "Uses an explicit quoted marker for clipped block content.";
+  }
+  if (property === "max-lines") {
+    if (value === "none") return "Removes the maximum line count so the block can grow naturally.";
+    return `Limits fragmented block content to ${value} visible line${value === "1" ? "" : "s"}.`;
+  }
+  if (property === "continue") {
+    if (value === "auto") return "Uses the browser's default continuation behavior for overflowed fragmented content.";
+    if (value === "discard") return "Discards overflowing fragmented content after the fragmentainer limit.";
+    if (value === "collapse") return "Collapses continuation after the fragmentainer limit where supported.";
+  }
   if (property === "text-orientation") {
     if (value === "mixed") return "Keeps CJK glyphs upright and rotates Latin text in vertical writing.";
     if (value === "upright") return "Forces each glyph upright in vertical writing mode.";
@@ -93,14 +108,45 @@ function textGuidance(property: string, value: string, className: string): React
   if (property === "text-decoration-style") return `Draws the existing decoration line with a ${value} style.`;
   if (property === "text-decoration-color") return colorGuidance("decoration line", value);
   if (property === "text-decoration-thickness") return value === "from-font" ? "Uses underline thickness from the active font metrics." : "Lets the browser choose the decoration thickness.";
+  if (property === "text-decoration-inset") {
+    if (value === "auto") return "Lets the browser choose decoration inset behavior.";
+    if (value.startsWith("[")) return "Uses an explicit pair of decoration insets from bracket syntax.";
+    if (value.startsWith("$")) return "Reads the decoration inset from a CSS variable.";
+    return `Sets text-decoration-inset to ${value}.`;
+  }
+  if (property === "text-decoration-skip") return value === "auto" ? "Lets the browser choose which decoration parts to skip." : "Controls whether text decoration skips are disabled or inherited through the cascade.";
   if (property === "text-underline-offset") return "Lets the browser choose the underline distance from the baseline.";
+  if (property === "text-underline-position") {
+    if (value === "auto") return "Lets the browser choose underline placement from writing mode and font metrics.";
+    if (value === "under") return "Places the underline under the whole text instead of near the alphabetic baseline.";
+    if (value === "left" || value === "right") return `Places the underline on the ${value} side in vertical writing modes.`;
+    if (value.startsWith("[")) return "Combines underline placement keywords in one explicit value.";
+  }
   if (property === "text-decoration-skip-ink") return value === "auto" ? "Lets underlines skip descenders such as g, j, p, and y." : "Draws the underline straight through descenders.";
+  if (property === "text-decoration-skip-box") return value === "all" ? "Skips decoration over inline atomic boxes where supported." : "Controls whether decoration skips inline boxes.";
+  if (property === "text-decoration-skip-inset") return value === "auto" ? "Lets the browser decide inset skipping behavior for decoration lines." : "Controls whether inset decoration skipping is disabled or inherited.";
+  if (property === "text-decoration-skip-self") {
+    if (value === "auto") return "Lets the browser choose self-skipping behavior for decoration lines.";
+    if (value === "no-skip") return "Draws decoration lines through this element normally.";
+    if (value.startsWith("[")) return "Combines several self-skip keywords in one explicit value.";
+    return `Requests ${value.replaceAll("-", " ")} for decorations crossing this element.`;
+  }
+  if (property === "text-decoration-skip-spaces") {
+    if (value === "none") return "Draws decoration through spaces.";
+    if (value === "all") return "Skips all spaces when drawing decoration lines.";
+    if (value.startsWith("[")) return "Combines start/end space skipping in one explicit value.";
+    return `Skips spaces at the ${value} side of decoration runs.`;
+  }
   if (property === "text-emphasis-style") {
     if (value === "none") return "Removes emphasis marks.";
     if (value === "filled" || value === "open") return `Uses ${value} emphasis marks.`;
     return `Uses a ${value} mark shape for emphasis.`;
   }
   if (property === "text-emphasis-position") return `Places emphasis marks on the ${value} side of the text.`;
+  if (property === "text-emphasis-skip") {
+    if (value.startsWith("[")) return "Combines multiple emphasis-skip categories in one explicit value.";
+    return `Skips emphasis marks over ${value}.`;
+  }
   if (property === "text-emphasis-color") return colorGuidance("emphasis marks", value);
   if (property === "text-emphasis") {
     if (value === "none") return "Clears the full text-emphasis shorthand.";
@@ -134,6 +180,7 @@ function BrowserGatedNote({ children }: { children: ReactNode }) {
 }
 
 const wrapComparisonText = "A well-composed heading needs enough words to wrap into several readable lines without leaving a lonely final word.";
+const textBlock = "Readable interface copy often needs a predictable line budget, but the underlying content should stay available for layout, indexing, and assistive technology.";
 
 const textAlignSamples = [
   { className: "text-align:left", children: "Left edge alignment" },
@@ -163,6 +210,25 @@ const textWrapSamples = [
   { className: "text-wrap:pretty", children: wrapComparisonText },
   { className: "text-wrap:stable", children: wrapComparisonText },
 ] as const;
+
+type TextDemoSample = {
+  className: string;
+  sampleClassName?: string;
+  children: ReactNode;
+  style?: CSSProperties;
+};
+
+function DecorationPropertyDemo({ title, intro, note, samples, supportNote }: { title: string; intro: ReactNode; note: ReactNode; samples: readonly TextDemoSample[]; supportNote?: ReactNode }) {
+  return (
+    <DemoCanvas title={title} intro={intro}>
+      <TextGuidance property={title} label={`${title}:`} note={note} />
+      <DemoSection label={`${title}:`} note={note}>
+        <TextSamples samples={samples} />
+        {supportNote ? <BrowserGatedNote>{supportNote}</BrowserGatedNote> : null}
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
 
 // Per-property demos: each renders above its property's reference list,
 // illustrating a few representative values side by side.
@@ -215,6 +281,95 @@ export function TextOverflowDemo() {
         <p className="text-overflow:clip" style={{ ...frame, maxWidth: 220, overflow: "hidden", whiteSpace: "nowrap" }}>
           This sentence is far too long to fit on a single line here.
         </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function TextTruncateDemo() {
+  return (
+    <DemoCanvas title="text-truncate" intro="text-truncate is a bare one-line overflow shortcut. It combines no wrapping, hidden overflow, and an ellipsis marker.">
+      <TextGuidance property="text-truncate" label="text-truncate" note="Use this for compact labels, table cells, and navigation items where one line is the desired limit." />
+      <DemoSection label="text-truncate" note="The full sentence remains in the DOM, but the visual box stays on one line and marks overflow with an ellipsis.">
+        <p className="text-truncate" style={{ ...frame, maxWidth: 220 }}>
+          This filename is intentionally long so it demonstrates single-line truncation.
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function BlockEllipsisDemo() {
+  return (
+    <DemoCanvas title="block-ellipsis" intro="block-ellipsis controls the marker used when block fragmentation clips text. It pairs with max-lines-style behavior rather than single-line inline overflow.">
+      <TextGuidance property="block-ellipsis" label="block-ellipsis:" note="Use no-ellipsis to suppress the marker, auto for the browser marker, or an arbitrary quoted marker when the design needs explicit copy." />
+      <DemoSection label="block-ellipsis:auto max-lines:3" note="auto lets the browser choose the block overflow marker.">
+        <p className="block-ellipsis:auto max-lines:3" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock} {textBlock}
+        </p>
+      </DemoSection>
+
+      <DemoSection label="block-ellipsis:no-ellipsis max-lines:3" note="no-ellipsis clips without adding a visible continuation marker.">
+        <p className="block-ellipsis:no-ellipsis max-lines:3" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock} {textBlock}
+        </p>
+      </DemoSection>
+
+      <DemoSection label="block-ellipsis:[quoted:more] max-lines:3" note="Arbitrary syntax keeps the marker value on the token's value side.">
+        <p className="block-ellipsis:[quoted:more] max-lines:3" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock} {textBlock}
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MaxLinesDemo() {
+  return (
+    <DemoCanvas title="max-lines" intro="max-lines limits how many lines of fragmented block content remain visible. It is a block-fragmentation control, not the single-line text-truncate shortcut.">
+      <TextGuidance property="max-lines" label="max-lines:" note="Use none to clear the limit, or a positive number when a block should stop after a fixed number of lines." />
+      <DemoSection label="max-lines:2 block-ellipsis:auto" note="Two visible lines, then the block overflow behavior takes over.">
+        <p className="max-lines:2 block-ellipsis:auto" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock} {textBlock}
+        </p>
+      </DemoSection>
+
+      <DemoSection label="max-lines:4 block-ellipsis:auto" note="A larger line budget shows more content before clipping.">
+        <p className="max-lines:4 block-ellipsis:auto" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock} {textBlock}
+        </p>
+      </DemoSection>
+
+      <DemoSection label="max-lines:none" note="none removes the line budget and lets the paragraph use its natural height.">
+        <p className="max-lines:none" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock} {textBlock}
+        </p>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ContinueDemo() {
+  return (
+    <DemoCanvas title="continue" intro="continue controls what happens to fragmented content after the available fragmentainer ends. Browser support is still uneven, so examples keep the real tokens visible and explain intent.">
+      <TextGuidance property="continue" label="continue:" note="Use auto for default continuation, discard to drop overflow fragments, and collapse where the CSS fragmentation behavior is supported." />
+      <DemoSection label="continue:auto" note="Default continuation behavior for fragmented content.">
+        <p className="continue:auto" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock}
+        </p>
+      </DemoSection>
+
+      <DemoSection label="continue:discard" note="Requests discarding content that overflows the fragmentainer.">
+        <p className="continue:discard" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock}
+        </p>
+      </DemoSection>
+
+      <DemoSection label="continue:collapse" note="Requests collapsed continuation where the browser implements this draft behavior.">
+        <p className="continue:collapse" style={{ ...frame, maxWidth: 260 }}>
+          {textBlock}
+        </p>
+        <BrowserGatedNote>Browser-gated reference: CSS fragmentation support for continue values varies, so visual rendering may fall back even though the TeaCSS tokens emit the correct declarations.</BrowserGatedNote>
       </DemoSection>
     </DemoCanvas>
   );
@@ -304,6 +459,38 @@ export function TextDecorationStyleDemo() {
   );
 }
 
+export function TextDecorationInsetDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-decoration-inset"
+      intro="Moves decoration lines inward or outward where the browser supports CSS Text Decoration inset controls."
+      note="Use auto for browser behavior, numbers for simple offsets, bracket syntax for paired insets, and variables when the value comes from design state."
+      samples={[
+        { className: "text-decoration-inset:auto", sampleClassName: "decoration-line:underline text-decoration-inset:auto", children: "auto inset" },
+        { className: "text-decoration-inset:2", sampleClassName: "decoration-line:underline text-decoration-inset:2", children: "numeric inset" },
+        { className: "text-decoration-inset:[1em_-1em]", sampleClassName: "decoration-line:underline text-decoration-inset:[1em_-1em]", children: "paired inset" },
+      ]}
+      supportNote="Browser-gated reference: text-decoration-inset is not uniformly implemented, so examples keep the emitted tokens inspectable even when visual rendering falls back."
+    />
+  );
+}
+
+export function TextDecorationSkipDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-decoration-skip"
+      intro="Controls whether decoration lines skip parts of the text decoration area."
+      note="Use auto for browser-selected skipping, none to draw continuously, and global keywords for cascade behavior."
+      samples={[
+        { className: "text-decoration-skip:auto", sampleClassName: "decoration-line:underline text-decoration-skip:auto", children: "auto skip" },
+        { className: "text-decoration-skip:none", sampleClassName: "decoration-line:underline text-decoration-skip:none", children: "no skip" },
+        { className: "text-decoration-skip:inherit", sampleClassName: "decoration-line:underline text-decoration-skip:inherit", children: "inherit" },
+      ]}
+      supportNote="Browser-gated reference: CSS Text Decoration skip controls vary by engine; the tokens still document the emitted declarations."
+    />
+  );
+}
+
 export function TextUnderlineOffsetDemo() {
   return (
     <DemoCanvas title="text-underline-offset" intro="Distances the underline from the baseline.">
@@ -324,6 +511,83 @@ export function TextUnderlineOffsetDemo() {
         </p>
       </DemoSection>
     </DemoCanvas>
+  );
+}
+
+export function TextDecorationSkipBoxDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-decoration-skip-box"
+      intro="Controls whether decoration lines skip inline boxes such as images or atomic inline content."
+      note="Use all when decorations should jump over inline boxes, or none when the line should pass through."
+      samples={[
+        { className: "text-decoration-skip-box:all", sampleClassName: "decoration-line:underline text-decoration-skip-box:all", children: "skip inline box" },
+        { className: "text-decoration-skip-box:none", sampleClassName: "decoration-line:underline text-decoration-skip-box:none", children: "draw through" },
+      ]}
+      supportNote="Browser-gated reference: inline-box skipping support is uneven, so examples emphasize token intent."
+    />
+  );
+}
+
+export function TextDecorationSkipInsetDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-decoration-skip-inset"
+      intro="Controls inset-related skipping behavior for text decoration lines."
+      note="Use auto for browser-selected behavior or none to disable inset skipping."
+      samples={[
+        { className: "text-decoration-skip-inset:auto", sampleClassName: "decoration-line:underline text-decoration-skip-inset:auto", children: "auto inset skip" },
+        { className: "text-decoration-skip-inset:none", sampleClassName: "decoration-line:underline text-decoration-skip-inset:none", children: "no inset skip" },
+      ]}
+      supportNote="Browser-gated reference: text-decoration-skip-inset is draft-oriented; emitted CSS remains the source of truth."
+    />
+  );
+}
+
+export function TextDecorationSkipSelfDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-decoration-skip-self"
+      intro="Controls whether decoration lines crossing this element should skip this element's own underline, overline, or line-through area."
+      note="Use skip-* values for targeted self-skipping, no-skip to draw through, or bracket syntax to combine skip categories."
+      samples={[
+        { className: "text-decoration-skip-self:auto", sampleClassName: "decoration-line:underline text-decoration-skip-self:auto", children: "auto" },
+        { className: "text-decoration-skip-self:skip-underline", sampleClassName: "decoration-line:underline text-decoration-skip-self:skip-underline", children: "skip underline" },
+        { className: "text-decoration-skip-self:[skip-underline_skip-overline]", sampleClassName: "decoration-line:underline text-decoration-skip-self:[skip-underline_skip-overline]", children: "combined" },
+      ]}
+      supportNote="Browser-gated reference: self-skipping is not a common production CSS surface yet; examples keep the generated tokens learnable."
+    />
+  );
+}
+
+export function TextDecorationSkipSpacesDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-decoration-skip-spaces"
+      intro="Controls whether decoration lines draw through spaces at the start, end, or across the full text run."
+      note="Use all to skip spaces throughout the run, start/end for edge spaces, and bracket syntax to combine start and end."
+      samples={[
+        { className: "text-decoration-skip-spaces:none", sampleClassName: "decoration-line:underline text-decoration-skip-spaces:none", children: " spaces stay decorated " },
+        { className: "text-decoration-skip-spaces:all", sampleClassName: "decoration-line:underline text-decoration-skip-spaces:all", children: " spaces may skip " },
+        { className: "text-decoration-skip-spaces:[start_end]", sampleClassName: "decoration-line:underline text-decoration-skip-spaces:[start_end]", children: " edge spaces " },
+      ]}
+      supportNote="Browser-gated reference: space skipping support varies; inspect the token CSS for exact emitted declarations."
+    />
+  );
+}
+
+export function TextUnderlinePositionDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-underline-position"
+      intro="Places the underline relative to the text baseline or vertical writing side."
+      note="Use under for readable underlines beneath complex scripts, and left/right for vertical writing modes."
+      samples={[
+        { className: "text-underline-position:auto", sampleClassName: "decoration-line:underline text-underline-position:auto", children: "auto underline" },
+        { className: "text-underline-position:under", sampleClassName: "decoration-line:underline text-underline-position:under", children: "under text" },
+        { className: "text-underline-position:[under_left]", sampleClassName: "decoration-line:underline text-underline-position:[under_left]", children: "vertical combo", style: { writingMode: "vertical-rl" } },
+      ]}
+    />
   );
 }
 
@@ -475,6 +739,22 @@ export function TextEmphasisPositionDemo() {
         </p>
       </DemoSection>
     </DemoCanvas>
+  );
+}
+
+export function TextEmphasisSkipDemo() {
+  return (
+    <DecorationPropertyDemo
+      title="text-emphasis-skip"
+      intro="Controls which characters should not receive emphasis marks."
+      note="Use spaces, punctuation, symbols, and narrow to keep emphasis marks away from categories that would clutter the line."
+      samples={[
+        { className: "text-emphasis-skip:spaces", sampleClassName: "emphasis-style:dot text-emphasis-skip:spaces", children: "marks skip spaces" },
+        { className: "text-emphasis-skip:punctuation", sampleClassName: "emphasis-style:dot text-emphasis-skip:punctuation", children: "marks, skip punctuation." },
+        { className: "text-emphasis-skip:[spaces_punctuation]", sampleClassName: "emphasis-style:dot text-emphasis-skip:[spaces_punctuation]", children: "combined skip, here." },
+      ]}
+      supportNote="Browser-gated reference: emphasis skip behavior depends on CSS Text support, but the token surface remains explicit."
+    />
   );
 }
 

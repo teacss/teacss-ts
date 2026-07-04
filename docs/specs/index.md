@@ -16,3 +16,4 @@ The current v0 language and status overview lives in [`docs/proposals/v00-teacss
 ## Index
 
 - [v00.01 Spacing and sizing axis aliases](v00.01-spacing-sizing-axis-aliases.md) - Accepted / P1: locks the spacing and sizing vocabulary changes from the family-local `x/y` decision.
+- [v00.02 Standard Story learning gallery](v00.02-standard-story-learning-gallery.md) - In Progress / P1: tracks the full Standard Storybook rewrite toward padding/background-color quality.

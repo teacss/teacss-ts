@@ -5,11 +5,13 @@ import {
   ScrollBehaviorDemo,
   ScrollInitialTargetDemo,
   ScrollMarginDemo,
+  ScrollMarkerGroupDemo,
   ScrollPaddingDemo,
   ScrollSnapAlignDemo,
   ScrollSnapStopDemo,
   ScrollSnapTypeDemo,
   ScrollStartTargetDemo,
+  ScrollTargetGroupDemo,
   ScrollTimelineAxisDemo,
   ScrollTimelineDemo,
   ScrollTimelineNameDemo,
@@ -34,8 +36,8 @@ export const ScrollPadding: Story = standardStory("scrolling", "scroll-padding",
 export const ScrollSnapType: Story = standardStory("scrolling", "scroll-snap-type", ScrollSnapTypeDemo);
 export const ScrollSnapAlign: Story = standardStory("scrolling", "scroll-snap-align", ScrollSnapAlignDemo);
 export const ScrollSnapStop: Story = standardStory("scrolling", "scroll-snap-stop", ScrollSnapStopDemo);
-export const ScrollMarkerGroup: Story = standardStory("scrolling", "scroll-marker-group");
-export const ScrollTargetGroup: Story = standardStory("scrolling", "scroll-target-group");
+export const ScrollMarkerGroup: Story = standardStory("scrolling", "scroll-marker-group", ScrollMarkerGroupDemo);
+export const ScrollTargetGroup: Story = standardStory("scrolling", "scroll-target-group", ScrollTargetGroupDemo);
 export const ScrollStartTarget: Story = standardStory("scrolling", "scroll-start-target", ScrollStartTargetDemo);
 export const ScrollInitialTarget: Story = standardStory("scrolling", "scroll-initial-target", ScrollInitialTargetDemo);
 export const ScrollTimeline: Story = standardStory("scrolling", "scroll-timeline", ScrollTimelineDemo);

@@ -280,12 +280,14 @@ function borderGradientGuidance(property: string, value: string, className: stri
 }
 
 function borderGuidance(property: string, value: string, className: string) {
+  if (property === "border") return `Bare shorthand: turns on a 1px solid border on ${borderTarget(className, "-width")}.`;
   if (property === "border-width") return borderWidthGuidance(value, className);
   if (property === "border-color") return colorGuidance(`${borderTarget(className, "-color")} border line`, value);
   if (property === "border-radius") return borderRadiusGuidance(value, className);
   if (property === "corner-shape") return cornerShapeGuidance(value, className);
   if (property === "corner") return cornerShorthandGuidance(value, className);
   if (property === "border-shape") return borderShapeGuidance(value);
+  if (property === "outline") return "Bare shorthand: turns on a 1px solid outline around the element without changing layout size.";
   if (property === "outline-width") return outlineWidthGuidance(value, className);
   if (property === "outline-color") return colorGuidance("the outline line", value);
   if (property === "outline-offset") return outlineOffsetGuidance(value);
@@ -311,6 +313,44 @@ export function GuidedBorderSection({ property, label, note, children }: { prope
 
 // Per-property demos: each renders above its property's reference list,
 // illustrating its representative values.
+
+export function BorderDemo() {
+  return (
+    <DemoCanvas title="border" intro="Bare border shorthands turn on a 1px solid border without choosing a color separately. Use them when the default currentColor border is enough, or combine them with border-color tokens.">
+      <GuidedBorderSection property="border" label="border / border-x / border-y / edges" note="Bare forms are edge shorthands: all edges, axis pairs, physical sides, and logical sides.">
+        <DemoSection label="border" note="All four edges.">
+          <div className="border" style={box}>
+            all edges
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-x border-color:teal-500" note="Inline physical pair: left and right edges.">
+          <div className="border-x border-color:teal-500" style={box}>
+            x axis
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-y border-color:blue-500" note="Block physical pair: top and bottom edges.">
+          <div className="border-y border-color:blue-500" style={box}>
+            y axis
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-t border-r border-color:pink-500" note="Physical edges can be combined when two specific sides need a line.">
+          <div className="border-t border-r border-color:pink-500" style={box}>
+            top + right
+          </div>
+        </DemoSection>
+
+        <DemoSection label="border-is border-be border-color:jade-500" note="Logical edges follow the writing mode: inline-start and block-end here.">
+          <div className="border-is border-be border-color:jade-500" style={box}>
+            logical
+          </div>
+        </DemoSection>
+      </GuidedBorderSection>
+    </DemoCanvas>
+  );
+}
 
 export function BorderWidthDemo() {
   return (
@@ -668,6 +708,32 @@ export function DivideColorDemo() {
         <DemoSection label="divide-color:pink-500 divide-style:solid divide-y-width:2" note="A different hue from the same scale.">
           <div className="divide-color:pink-500 divide-style:solid divide-y-width:2" style={surface}>
             <Rows />
+          </div>
+        </DemoSection>
+      </GuidedBorderSection>
+    </DemoCanvas>
+  );
+}
+
+export function OutlineDemo() {
+  return (
+    <DemoCanvas title="outline" intro="Bare outline turns on a 1px solid outline. Unlike border, outline draws outside the box and does not take layout space.">
+      <GuidedBorderSection property="outline" label="outline" note="Use the bare form for a quick visible outline, then add outline-color or outline-offset when the focus ring needs more contrast or breathing room.">
+        <DemoSection label="outline" note="The default outline surrounds the element without changing its measured size.">
+          <div className="outline" style={box}>
+            outline
+          </div>
+        </DemoSection>
+
+        <DemoSection label="outline outline-color:teal-500" note="Pair with outline-color when the default currentColor is not specific enough.">
+          <div className="outline outline-color:teal-500" style={box}>
+            colored
+          </div>
+        </DemoSection>
+
+        <DemoSection label="outline outline-offset:2" note="Offset moves the outline away from the border edge.">
+          <div className="outline outline-offset:2" style={box}>
+            offset
           </div>
         </DemoSection>
       </GuidedBorderSection>

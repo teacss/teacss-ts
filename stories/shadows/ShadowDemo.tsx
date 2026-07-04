@@ -106,12 +106,14 @@ function shadowGuidance(property: string, value: string, className: string) {
     if (value.startsWith("[")) return "Sets a custom comma-separated position list for layered outer and inner shadows.";
     if (value.startsWith("$")) return "Reads the shadow position list from a CSS variable.";
   }
+  if (property === "ring") return "Bare ring applies the default 1px outside ring. Add ring-color and ring-offset tokens when the ring needs explicit color or separation.";
   if (property === "ring-width") {
     if (className === "ring") return "Bare ring applies the default 1px outside ring.";
     if (value === "px") return "Draws a 1px outside ring.";
     if (value === "0") return "Removes the outside ring width.";
     return `Draws an outside ring ${value}px wide.`;
   }
+  if (property === "inset-ring") return "Bare inset-ring applies the default 1px inside ring. Add inset-ring-color when the inner line needs an explicit color.";
   if (property === "inset-ring-width") {
     if (className === "inset-ring") return "Bare inset-ring applies the default 1px inside ring.";
     if (value === "px") return "Draws a 1px inside ring.";
@@ -327,6 +329,32 @@ export function TextShadowDemo() {
   );
 }
 
+export function RingDemo() {
+  return (
+    <DemoCanvas title="ring" intro="Bare ring draws the default 1px outside ring. It is a fast visible focus-ring primitive that composes with ring-color, ring-width, and ring-offset.">
+      <GuidedShadowSection property="ring" label="ring" note="The bare token writes the default outside ring width; the examples show it alone and combined with the rest of the ring family.">
+        <DemoSection label="ring" note="Default 1px outside ring using the current ring color.">
+          <div className="ring" style={ringBox}>
+            ring
+          </div>
+        </DemoSection>
+
+        <DemoSection label="ring ring-color:teal-500" note="Color the outside ring without changing its default width.">
+          <div className="ring ring-color:teal-500" style={ringBox}>
+            color
+          </div>
+        </DemoSection>
+
+        <DemoSection label="ring ring-color:teal-500 ring-offset:2 ring-offset-color:white" note="Offset creates a visible gap between the element and the outside ring.">
+          <div className="ring ring-color:teal-500 ring-offset:2 ring-offset-color:white" style={{ ...ringBox, margin: 14 }}>
+            offset
+          </div>
+        </DemoSection>
+      </GuidedShadowSection>
+    </DemoCanvas>
+  );
+}
+
 export function RingWidthDemo() {
   return (
     <DemoCanvas title="ring-width" intro="A ring is drawn outside the box through the box-shadow stack. Bare ring is the 1px default, while ring-width: sets an explicit width.">
@@ -342,6 +370,32 @@ export function InsetRingWidthDemo() {
     <DemoCanvas title="inset-ring-width" intro="Inset ring is drawn inside the box edge. Bare inset-ring is the 1px default, while inset-ring-width: sets an explicit inner width.">
       <GuidedShadowSection property="inset-ring-width" label="inset-ring / inset-ring-width:" note="The samples pair each width with inset-ring-color so the inside ring remains visible.">
         <ShadowSamples samples={insetRingWidthSamples} sampleStyle={box} />
+      </GuidedShadowSection>
+    </DemoCanvas>
+  );
+}
+
+export function InsetRingDemo() {
+  return (
+    <DemoCanvas title="inset-ring" intro="Bare inset-ring draws the default 1px ring inside the box edge. It is useful when an outside ring would collide with nearby layout.">
+      <GuidedShadowSection property="inset-ring" label="inset-ring" note="The bare token writes the default inside ring width; pair it with inset-ring-color for explicit color.">
+        <DemoSection label="inset-ring" note="Default 1px inside ring.">
+          <div className="inset-ring" style={box}>
+            inset
+          </div>
+        </DemoSection>
+
+        <DemoSection label="inset-ring inset-ring-color:pink-500" note="Color the inner ring while keeping the default width.">
+          <div className="inset-ring inset-ring-color:pink-500" style={box}>
+            color
+          </div>
+        </DemoSection>
+
+        <DemoSection label="inset-ring inset-ring-width:4 inset-ring-color:pink-500" note="Use inset-ring-width when the inner ring should be stronger than the bare default.">
+          <div className="inset-ring inset-ring-width:4 inset-ring-color:pink-500" style={box}>
+            width
+          </div>
+        </DemoSection>
       </GuidedShadowSection>
     </DemoCanvas>
   );

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
@@ -94,6 +94,17 @@ function scrollingGuidance(property: string, value: string, className: string) {
   if (property === "scroll-snap-stop") {
     if (value === "normal") return "Allow fast scrolling to skip over snap points when momentum carries past them.";
     if (value === "always") return "Force scrolling to stop at this snap point before continuing.";
+  }
+  if (property === "scroll-marker-group") {
+    if (value === "none") return "Does not create a generated marker group for this scroll container.";
+    if (value === "before" || value === "after") return `Places the generated marker group ${value} the scroll container where supported.`;
+    if (value === "links") return "Requests link-style markers for the scroll container's marker group.";
+    if (value === "tabs") return "Requests tab-style markers for the scroll container's marker group.";
+    if (value.startsWith("[")) return "Combines marker-group keywords in one explicit value.";
+  }
+  if (property === "scroll-target-group") {
+    if (value === "auto") return "Lets the browser include this element in scroll target grouping where the feature is supported.";
+    if (value === "none") return "Opt this element out of scroll target grouping.";
   }
   if (property === "scroll-behavior") {
     if (value === "auto") return "Use the browser's default instant scroll behavior.";
@@ -346,6 +357,86 @@ export function ScrollSnapStopDemo() {
           ))}
         </div>
       </GuidedScrollingSection>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollMarkerGroupDemo() {
+  return (
+    <DemoCanvas title="scroll-marker-group" intro="Controls generated scroll marker groups for scroll containers where the draft feature is supported.">
+      <GuidedScrollingSection property="scroll-marker-group" label="scroll-marker-group:" note="Use these on the scroll container when a component wants generated marker controls such as before, after, links, or tabs.">
+        <DemoSection label="scroll-marker-group:none" note="Leaves the scroller without a generated marker group.">
+          <section className="scroll-marker-group:none" style={scroller} aria-label="scroll-marker-group none">
+            {["one", "two", "three"].map((item) => (
+              <div key={item} style={card}>
+                {item}
+              </div>
+            ))}
+          </section>
+        </DemoSection>
+
+        <DemoSection label="scroll-marker-group:before" note="Requests the marker group before the scroll container.">
+          <section className="scroll-marker-group:before" style={scroller} aria-label="scroll-marker-group before">
+            {["intro", "setup", "done"].map((item) => (
+              <div key={item} style={card}>
+                {item}
+              </div>
+            ))}
+          </section>
+        </DemoSection>
+
+        <DemoSection label="scroll-marker-group:after" note="Requests the marker group after the scroll container.">
+          <section className="scroll-marker-group:after" style={scroller} aria-label="scroll-marker-group after">
+            {["start", "middle", "end"].map((item) => (
+              <div key={item} style={card}>
+                {item}
+              </div>
+            ))}
+          </section>
+        </DemoSection>
+
+        <DemoSection label="scroll-marker-group:[before_tabs]" note="Bracket syntax keeps a combined marker-group value as one token.">
+          <section className="scroll-marker-group:[before_tabs]" style={scroller} aria-label="scroll-marker-group before tabs">
+            {["plan", "build", "ship"].map((item) => (
+              <div key={item} style={card}>
+                {item}
+              </div>
+            ))}
+          </section>
+        </DemoSection>
+      </GuidedScrollingSection>
+      <BrowserGatedNote>Browser-gated reference: generated scroll marker rendering depends on draft CSS support, so the examples focus on emitted classes and placement intent.</BrowserGatedNote>
+    </DemoCanvas>
+  );
+}
+
+export function ScrollTargetGroupDemo() {
+  return (
+    <DemoCanvas title="scroll-target-group" intro="Controls whether descendants participate in scroll target grouping where the draft feature is supported.">
+      <GuidedScrollingSection property="scroll-target-group" label="scroll-target-group:" note="Use auto for the browser's grouping behavior, or none when a subtree should not participate.">
+        <DemoSection label="scroll-target-group:auto" note="Allows the browser to group scroll targets for this subtree.">
+          <nav className="scroll-target-group:auto" aria-label="scroll target group auto" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <a href="#target-auto-a" style={{ color: "#0f766e" }}>
+              target a
+            </a>
+            <a href="#target-auto-b" style={{ color: "#0f766e" }}>
+              target b
+            </a>
+          </nav>
+        </DemoSection>
+
+        <DemoSection label="scroll-target-group:none" note="Opts this subtree out of scroll target grouping.">
+          <nav className="scroll-target-group:none" aria-label="scroll target group none" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
+            <a href="#target-none-a" style={{ color: "#0f766e" }}>
+              target a
+            </a>
+            <a href="#target-none-b" style={{ color: "#0f766e" }}>
+              target b
+            </a>
+          </nav>
+        </DemoSection>
+      </GuidedScrollingSection>
+      <BrowserGatedNote>Browser-gated reference: scroll target grouping is still draft behavior, so support can vary by browser.</BrowserGatedNote>
     </DemoCanvas>
   );
 }

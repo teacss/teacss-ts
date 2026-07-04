@@ -84,6 +84,13 @@ function anchorNameGuidance(value: string) {
   return `Registers this element as CSS anchor ${value} so positioned elements can reference it.`;
 }
 
+function anchorScopeGuidance(value: string) {
+  if (value === "none") return "Keeps anchor-name lookup at the default scope.";
+  if (value === "all") return "Scopes all descendant anchor names to this subtree.";
+  if (value.startsWith("[")) return "Scopes multiple named anchors at once; underscores become separators in the emitted CSS.";
+  return `Scopes anchor lookup for ${value} to this subtree.`;
+}
+
 function positionAnchorGuidance(value: string) {
   if (value === "auto") return "Uses the default anchor lookup behavior instead of binding to a specific anchor name.";
   return `Binds the positioned element to CSS anchor ${value}.`;
@@ -121,6 +128,7 @@ function positioningGuidance(property: string, value: string, className: string)
   if (property === "float") return floatGuidance(value);
   if (property === "clear") return clearGuidance(value);
   if (property === "anchor-name") return anchorNameGuidance(value);
+  if (property === "anchor-scope") return anchorScopeGuidance(value);
   if (property === "position-anchor") return positionAnchorGuidance(value);
   if (property === "position-area") return positionAreaGuidance(value);
   if (property === "position-visibility") return positionVisibilityGuidance(value);

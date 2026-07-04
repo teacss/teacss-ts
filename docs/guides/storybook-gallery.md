@@ -66,6 +66,7 @@ stories/
 - `bun run gen:syntax` — deterministic syntax-highlighting segments for `concept/syntax`.
 - `bun run gen:w3c-css` — refreshes Storybook's local W3C/CSSWG property definition links from the official W3C CSS property index JSON.
 - `bun run check:generated` — verifies committed generated Storybook data is fresh.
+- `bun run audit:stories` — reports Standard category/page/token counts, static story alignment, and pages that still need authored `Core examples`.
 - `bun run scripts/check-demo-classes.mjs` — renders Storybook stories and checks authored/generated demo tokens still emit CSS and tooltip CSS stays aligned.
 - `bunx tsc -p tsconfig.json --noEmit` — clean.
 - `bun run docs:start` (`:3000`) — `standard/<group>` shows one page per property, each with its demo (if any) above its token reference, no console errors.

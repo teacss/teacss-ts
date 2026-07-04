@@ -474,6 +474,60 @@ const backgroundPositionExampleGroups = [
   },
 ] as const satisfies readonly BackgroundExampleGroup[];
 
+const backgroundPositionXSamples = [
+  { className: "bg-position-x:left", sampleClassName: "bg-position-x:left" },
+  { className: "bg-position-x:center", sampleClassName: "bg-position-x:center" },
+  { className: "bg-position-x:right", sampleClassName: "bg-position-x:right" },
+  { className: "bg-position-x:[left_2rem]", sampleClassName: "bg-position-x:[left_2rem]" },
+  { className: "bg-position-x:inherit", sampleClassName: "bg-position-x:inherit" },
+  { className: "bg-position-x:initial", sampleClassName: "bg-position-x:initial" },
+] as const;
+
+const backgroundPositionXExampleGroups = [
+  {
+    title: "Inline-axis anchors",
+    note: "left, center, and right move only the inline coordinate. The block coordinate can still come from background-position-y or the browser default.",
+    samples: backgroundPositionXSamples.slice(0, 3),
+  },
+  {
+    title: "Offset from an edge",
+    note: "Bracket syntax keeps the CSS two-part x-position grammar together, such as left plus a fixed offset.",
+    samples: backgroundPositionXSamples.slice(3, 4),
+  },
+  {
+    title: "Global keywords",
+    note: "CSS-wide values inherit or reset only the inline coordinate.",
+    samples: backgroundPositionXSamples.slice(4),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
+
+const backgroundPositionYSamples = [
+  { className: "bg-position-y:top", sampleClassName: "bg-position-y:top" },
+  { className: "bg-position-y:center", sampleClassName: "bg-position-y:center" },
+  { className: "bg-position-y:bottom", sampleClassName: "bg-position-y:bottom" },
+  { className: "bg-position-y:[top_10%]", sampleClassName: "bg-position-y:[top_10%]" },
+  { className: "bg-position-y:inherit", sampleClassName: "bg-position-y:inherit" },
+  { className: "bg-position-y:initial", sampleClassName: "bg-position-y:initial" },
+] as const;
+
+const backgroundPositionYExampleGroups = [
+  {
+    title: "Block-axis anchors",
+    note: "top, center, and bottom move only the block coordinate. The inline coordinate can still come from background-position-x or the browser default.",
+    samples: backgroundPositionYSamples.slice(0, 3),
+  },
+  {
+    title: "Offset from an edge",
+    note: "Bracket syntax keeps the CSS y-position grammar together, such as top plus a percentage offset.",
+    samples: backgroundPositionYSamples.slice(3, 4),
+  },
+  {
+    title: "Global keywords",
+    note: "CSS-wide values inherit or reset only the block coordinate.",
+    samples: backgroundPositionYSamples.slice(4),
+  },
+] as const satisfies readonly BackgroundExampleGroup[];
+
 const backgroundSizeSamples = [
   { className: "bg-size:auto", sampleClassName: "bg-size:auto" },
   { className: "bg-size:cover", sampleClassName: "bg-size:cover" },
@@ -640,6 +694,24 @@ export function BackgroundPositionDemo() {
   return (
     <DemoCanvas title="background-position" intro="Anchors a single (non-repeating) background image within the box.">
       <BackgroundExamplesSection groups={backgroundPositionExampleGroups} sampleStyle={base} />
+    </DemoCanvas>
+  );
+}
+
+export function BackgroundPositionXDemo() {
+  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto", backgroundPositionY: "center" } as const;
+  return (
+    <DemoCanvas title="background-position-x" intro="Moves only the inline-axis coordinate of a background image. Pair it with background-position-y when both axes need explicit control.">
+      <BackgroundExamplesSection groups={backgroundPositionXExampleGroups} sampleStyle={base} />
+    </DemoCanvas>
+  );
+}
+
+export function BackgroundPositionYDemo() {
+  const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto", backgroundPositionX: "center" } as const;
+  return (
+    <DemoCanvas title="background-position-y" intro="Moves only the block-axis coordinate of a background image. Pair it with background-position-x when both axes need explicit control.">
+      <BackgroundExamplesSection groups={backgroundPositionYExampleGroups} sampleStyle={base} />
     </DemoCanvas>
   );
 }

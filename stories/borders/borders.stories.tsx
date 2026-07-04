@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { standardStory } from "../_vocab/standardStory";
 import { BorderConicDemo, BorderFromDemo, BorderLinearDemo, BorderRadialDemo, BorderToDemo, BorderViaDemo } from "./BorderGradientsDemo";
-import { BorderColorDemo, BorderImageDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageSourceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderRepeatDemo, BorderShapeDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo } from "./BordersDemo";
+import { BorderColorDemo, BorderDemo, BorderImageDemo, BorderImageOutsetDemo, BorderImageSliceDemo, BorderImageSourceDemo, BorderImageWidthDemo, BorderRadiusDemo, BorderRepeatDemo, BorderShapeDemo, BorderStyleDemo, BorderWidthDemo, CornerDemo, CornerShapeDemo } from "./BordersDemo";
 
 const meta = {
   title: "standard/borders",
@@ -10,7 +10,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Border: Story = standardStory("borders", "border");
+export const Border: Story = standardStory("borders", "border", BorderDemo);
 export const BorderWidth: Story = standardStory("borders", "border-width", BorderWidthDemo);
 export const BorderStyle: Story = standardStory("borders", "border-style", BorderStyleDemo);
 export const BorderColor: Story = standardStory("borders", "border-color", BorderColorDemo);

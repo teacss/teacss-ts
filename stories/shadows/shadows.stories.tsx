@@ -8,10 +8,12 @@ import {
   BoxShadowPositionDemo,
   BoxShadowSpreadDemo,
   InsetRingColorDemo,
+  InsetRingDemo,
   InsetRingWidthDemo,
   InsetShadowColorDemo,
   InsetShadowDemo,
   RingColorDemo,
+  RingDemo,
   RingOffsetColorDemo,
   RingOffsetDemo,
   RingWidthDemo,
@@ -36,12 +38,12 @@ export const BoxShadowSpread: Story = standardStory("shadows", "box-shadow-sprea
 export const BoxShadowPosition: Story = standardStory("shadows", "box-shadow-position", BoxShadowPositionDemo);
 export const InsetShadow: Story = standardStory("shadows", "inset-shadow", InsetShadowDemo);
 export const InsetShadowColor: Story = standardStory("shadows", "inset-shadow-color", InsetShadowColorDemo);
-export const Ring: Story = standardStory("shadows", "ring");
+export const Ring: Story = standardStory("shadows", "ring", RingDemo);
 export const RingWidth: Story = standardStory("shadows", "ring-width", RingWidthDemo);
 export const RingColor: Story = standardStory("shadows", "ring-color", RingColorDemo);
 export const RingOffset: Story = standardStory("shadows", "ring-offset", RingOffsetDemo);
 export const RingOffsetColor: Story = standardStory("shadows", "ring-offset-color", RingOffsetColorDemo);
-export const InsetRing: Story = standardStory("shadows", "inset-ring");
+export const InsetRing: Story = standardStory("shadows", "inset-ring", InsetRingDemo);
 export const InsetRingWidth: Story = standardStory("shadows", "inset-ring-width", InsetRingWidthDemo);
 export const InsetRingColor: Story = standardStory("shadows", "inset-ring-color", InsetRingColorDemo);
 export const TextShadow: Story = standardStory("shadows", "text-shadow", TextShadowDemo);

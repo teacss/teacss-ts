@@ -327,6 +327,49 @@ export function AnchorNameDemo() {
   );
 }
 
+export function AnchorScopeDemo() {
+  return (
+    <DemoCanvas title="anchor-scope" intro="Limits which named anchors can be found from a subtree, so repeated component anchors do not leak into sibling layouts.">
+      <PositioningGuidance property="anchor-scope" label="anchor-scope:" note="Use anchor scope on a component boundary when its internal anchor names should stay local to that subtree." />
+
+      <DemoSection label="anchor-scope:none" note="Default lookup behavior; anchor names are not locally scoped by this element.">
+        <div className="anchor-scope:none" style={{ ...frame, display: "grid", gap: 8 }}>
+          <span className="anchor-name:--anchor" style={box}>
+            --anchor remains globally discoverable
+          </span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="anchor-scope:all" note="Scopes every descendant anchor name to this subtree.">
+        <div className="anchor-scope:all" style={{ ...frame, display: "grid", gap: 8 }}>
+          <span className="anchor-name:--anchor" style={box}>
+            all local anchors
+          </span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="anchor-scope:--anchor" note="Scopes one named anchor while leaving other names to normal lookup.">
+        <div className="anchor-scope:--anchor" style={{ ...frame, display: "grid", gap: 8 }}>
+          <span className="anchor-name:--anchor" style={box}>
+            scoped --anchor
+          </span>
+        </div>
+      </DemoSection>
+
+      <DemoSection label="anchor-scope:[--anchor,_--tooltip]" note="Bracket syntax keeps a multi-name scope list as one TeaCSS value.">
+        <div className="anchor-scope:[--anchor,_--tooltip]" style={{ ...frame, display: "grid", gap: 8 }}>
+          <span className="anchor-name:--anchor" style={box}>
+            scoped anchor list
+          </span>
+          <span className="anchor-name:--tooltip" style={{ ...box, background: "#14b8a6" }}>
+            scoped tooltip list
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function PositionAnchorDemo() {
   return (
     <DemoCanvas title="position-anchor" intro="Binds a positioned element to a named anchor for anchor positioning.">
