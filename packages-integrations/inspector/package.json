@@ -27,13 +27,13 @@
   },
   "dependencies": {
     "@teacss/core": "workspace:*",
-    "sirv": "^3.0.0"
+    "sirv": "^3.0.2"
   },
   "devDependencies": {
     "@teacss/preset-standard": "workspace:*",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",
-    "@vitejs/devtools-kit": "^0.3.3",
+    "@vitejs/devtools-kit": "^0.3.4",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "vite": "catalog:"

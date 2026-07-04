@@ -1,6 +1,6 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { commands, type Disposable, type ExtensionContext, type OutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
+import { commands, type Disposable, type ExtensionContext, type LogOutputChannel, StatusBarAlignment, type StatusBarItem, window, workspace } from "vscode";
 import { LanguageClient, type LanguageClientOptions, type ServerOptions, TransportKind } from "vscode-languageclient/node";
 import { activateSyntaxHighlightDecorations } from "./highlight";
 
@@ -13,11 +13,11 @@ const DOCUMENT_SELECTOR = ["html", "vue", "svelte", "astro", "javascript", "java
 
 let client: LanguageClient | undefined;
 let syntaxHighlightDecorations: Disposable | undefined;
-let output: OutputChannel | undefined;
+let output: LogOutputChannel | undefined;
 let status: StatusBarItem | undefined;
 
 export async function activate(context: ExtensionContext): Promise<void> {
-  output = window.createOutputChannel("TeaCSS");
+  output = window.createOutputChannel("TeaCSS", { log: true });
   context.subscriptions.push(output);
 
   status = window.createStatusBarItem(StatusBarAlignment.Right, 200);

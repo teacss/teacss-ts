@@ -1,9 +1,10 @@
 import clsx from "clsx";
 import { createMerger } from "../packages-engine/core/dist/index.js";
-import { conflicts } from "../packages-presets/preset-standard/dist/conflicts.js";
+import { cn } from "../packages-presets/preset-standard/dist/merge.js";
+import { conflicts } from "../packages-presets/preset-standard/src/conflicts.ts";
+import { standardMergePlugin } from "../packages-presets/preset-standard/src/merge-plugin.ts";
 
-const cn = createMerger({ conflicts });
-const cnCold = createMerger({ conflicts, cache: false });
+const cnCold = createMerger({ conflicts, plugins: [standardMergePlugin], cache: false });
 
 const BASE = "inline-flex align-items:center p:4 px:6 m:2 bg-color:slate-100 text-color:slate-900 rounded:2x border-width:1 gap:2";
 const OVERRIDES = ["p:8 bg-color:blue-600 text-color:white", "px:8 m:4 rounded:3x", "flex bg-color:red-500", "p:2 gap:4 border-width:2", "hidden"];

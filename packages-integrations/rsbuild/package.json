@@ -34,7 +34,7 @@
     "tinyglobby": "catalog:"
   },
   "devDependencies": {
-    "@rsbuild/core": "^2.0.15",
+    "@rsbuild/core": "^2.1.4",
     "@teacss/preset-standard": "workspace:*"
   },
   "peerDependencies": {
