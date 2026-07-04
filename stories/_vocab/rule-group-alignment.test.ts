@@ -57,6 +57,11 @@ function previewStandardOrder() {
   return [...standardBlock.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
 }
 
+function previewStartsWithStartedThenConcept() {
+  const source = readFileSync(".storybook/preview.tsx", "utf8");
+  return /order:\s*\[\s*"started",\s*\[[\s\S]*?\],\s*"concept",/.test(source);
+}
+
 function rulesIndexOrder() {
   const source = readFileSync("packages-presets/preset-standard/src/rules/index.ts", "utf8");
   const rulesBlock = source.match(/export const rules:[\s\S]*?=\s*\[([\s\S]*?)\]\.flat\(1\);/)?.[1];
@@ -91,6 +96,10 @@ describe("canonical rule group alignment", () => {
 
   test("Storybook standard sort order is canonical", () => {
     expect(previewStandardOrder()).toEqual(canonicalGroupIds);
+  });
+
+  test("Storybook top-level sort puts concept directly after started", () => {
+    expect(previewStartsWithStartedThenConcept()).toBe(true);
   });
 
   test("vocabulary docs use canonical group headings in canonical order", () => {

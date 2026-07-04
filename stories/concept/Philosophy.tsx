@@ -1,4 +1,4 @@
-// concepts/philosophy - beginner mental model for TeaCSS.
+// concept/philosophy - beginner mental model for TeaCSS.
 
 import { cssEntryExample, GuideCard, GuideCode, GuidePage, GuideStep } from "../_shared/GuideDocs";
 

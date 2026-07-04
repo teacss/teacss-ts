@@ -35,7 +35,7 @@ const preview: Preview = {
         order: [
           "started",
           ["installation", "editors"],
-          "concepts",
+          "concept",
           ["philosophy", "syntax", "palette", "preflights"],
           "standard",
           [

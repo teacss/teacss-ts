@@ -1,4 +1,4 @@
-// concepts/Syntax — the editor token-highlighting design, rendered from the real
+// concept/Syntax — the editor token-highlighting design, rendered from the real
 // language-service tokenizer output (segments.generated.json, produced by
 // scripts/gen-syntax.mjs). Each example is decomposed into its grammatical parts
 // and colored by role, matching the TeaCSS VS Code extension's active light/dark palette.
