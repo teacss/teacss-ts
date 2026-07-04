@@ -69,7 +69,7 @@ function vocabularyGroupHeadings() {
   return [...source.matchAll(/^## ([a-z][a-z0-9-]*)$/gm)].map((match) => match[1]);
 }
 
-describe("v00.53 rule group alignment", () => {
+describe("canonical rule group alignment", () => {
   test("vocabulary categories use canonical group ids in canonical order", () => {
     expect(categoryIds).toEqual(canonicalGroupIds);
   });

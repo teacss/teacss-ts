@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { ForcedColorAdjustDemo } from "../a11y/A11yDemo";
+import { ForcedColorAdjustDemo } from "../navigations/A11yDemo";
 import {
   AppearanceDemo,
   CaretAnimationDemo,

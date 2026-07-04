@@ -21,7 +21,7 @@ import {
   RowRuleVisibilityItemsDemo,
   RowRuleWidthDemo,
   RuleOverlapDemo,
-} from "../gaps/GapsDemo";
+} from "./GapsDemo";
 
 const meta = {
   title: "standard/gutters",

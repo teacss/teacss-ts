@@ -22,7 +22,7 @@ import {
   ItemPackDemo,
   ItemTrackDemo,
   ItemWrapDemo,
-} from "../grid/GridDemo";
+} from "./GridDemo";
 
 const meta = {
   title: "standard/grids",

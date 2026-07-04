@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { FootnoteDisplayDemo, FootnotePolicyDemo } from "../counters/CountersDemo";
-import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "../layout/LayoutDemo";
-import { BoxDecorationBreakDemo } from "../positioning/PositioningDemo";
+import { FootnoteDisplayDemo, FootnotePolicyDemo } from "../contents/CountersDemo";
+import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "../layouts/LayoutDemo";
+import { BoxDecorationBreakDemo } from "../layouts/PositioningDemo";
 import { BookmarkLabelPublishingDemo, BookmarkLevelPublishingDemo, BookmarkStatePublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo, OrphansDemo, PagePublishingDemo, RunningPublishingDemo, WidowsDemo } from "./PublishingDemo";
 
 const meta = {

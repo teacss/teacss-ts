@@ -74,8 +74,6 @@ export const motions: Rule<Theme>[] = motionRules;
 export const transitions: Rule<Theme>[] = transitionRules;
 export const animations: Rule<Theme>[] = animationRules;
 export const adjustments: Rule<Theme>[] = adjustmentRules;
-export const adjustment: Rule<Theme>[] = adjustments;
-export const interactivity: Rule<Theme>[] = adjustments;
 export const navigations: Rule<Theme>[] = navigationRules;
 
 export const rules: Rule<Theme>[] = [

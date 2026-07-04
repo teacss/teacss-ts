@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { TextAlignDemo, TextAlignLastDemo, TextColorDemo, TextIndentDemo, TextJustifyDemo, TextOrientationDemo, TextTransformDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "../text/TextDemo";
+import { TextAlignDemo, TextAlignLastDemo, TextColorDemo, TextIndentDemo, TextJustifyDemo, TextOrientationDemo, TextTransformDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
 import {
   AlignmentBaselineDemo,
   BaselineShiftDemo,

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../layout/LayoutDemo";
-import { TextOverflowDemo } from "../text/TextDemo";
+import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../layouts/LayoutDemo";
+import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo } from "../typography/TypographyDemo";
 
 const meta = {

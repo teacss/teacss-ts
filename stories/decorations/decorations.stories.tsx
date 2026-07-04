@@ -14,7 +14,7 @@ import {
   TextStrokeDemo,
   TextStrokeWidthDemo,
   TextUnderlineOffsetDemo,
-} from "../text/TextDemo";
+} from "../typography/TextDemo";
 
 const meta = {
   title: "standard/decorations",

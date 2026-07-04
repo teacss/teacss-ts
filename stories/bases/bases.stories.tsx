@@ -3,7 +3,7 @@ import { propRender } from "../_vocab/vocabRender";
 import { ConditionsReference } from "../conditions/ConditionsReference";
 import { ResetDemo } from "../reset/ResetDemo";
 import { ResponsiveDemo } from "../responsive/ResponsiveDemo";
-import { VariableDemo } from "../variable/VariableDemo";
+import { VariableDemo } from "./VariableDemo";
 
 const meta = {
   title: "standard/bases",
