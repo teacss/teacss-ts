@@ -1,22 +1,22 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
-import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection } from "../_shared/RuleTokenGallery";
-import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
+import { DemoCanvas } from "./DemoCanvas";
+import { demoSampleGrid, LabeledSample } from "./DemoPrimitives";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
+import { RuleGuidanceSection } from "./RuleTokenGallery";
+import { BrowserGatedCssNote, BrowserGatedNote } from "./SupportNotes";
 
-type LayoutRow = GeneratedGuidanceRow;
+type ContextRow = GeneratedGuidanceRow;
 
-const layoutTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
+const contextTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8 } as const;
 const photo = "https://images.unsplash.com/photo-1518791841217-8f162f1e1131?w=320&q=70";
 const thumb: CSSProperties = { width: 108, height: 72, display: "block", background: "color-mix(in oklab, currentColor 6%, transparent)" };
 const sampleText = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen";
 
-function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): LayoutRow[] {
-  return rowsForGeneratedGuidance(layoutTable, property, guidance);
+function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): ContextRow[] {
+  return rowsForGeneratedGuidance(contextTable, property, guidance);
 }
 
 function cascadeGuidance(property: string, value: string) {
@@ -154,10 +154,10 @@ function wrapThroughGuidance(value: string) {
   return cascadeGuidance("wrap-through", value);
 }
 
-function GuidedLayoutDemo({ title, intro, label, note, rows, children, support }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly LayoutRow[]; children: ReactNode; support?: ReactNode }) {
+function GuidedContextDemo({ title, intro, label, note, rows, children, support }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly ContextRow[]; children: ReactNode; support?: ReactNode }) {
   return (
     <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`layout-${title}`}>
+      <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`context-${title}`}>
         {children}
       </RuleGuidanceSection>
       {support}
@@ -264,21 +264,21 @@ function ExclusionSample({ className, children }: { className: string; children:
 export function ColumnsDemo() {
   const rows = rowsFor("columns", columnsGuidance);
   return (
-    <GuidedLayoutDemo title="columns" intro="Flows text into multiple columns. A number chooses the column count; container-scale values act as preferred column widths." note="Use columns for article-like text, not for core app layout where grid or flexbox gives stronger control." rows={rows}>
+    <GuidedContextDemo title="columns" intro="Flows text into multiple columns. A number chooses the column count; container-scale values act as preferred column widths." note="Use columns for article-like text, not for core app layout where grid or flexbox gives stronger control." rows={rows}>
       <div style={demoSampleGrid}>
         <ColumnSample className="columns:auto" />
         <ColumnSample className="columns:2" />
         <ColumnSample className="columns:4" />
         <ColumnSample className="columns:4c" />
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ColumnSpanDemo() {
   const rows = rowsFor("column-span", columnSpanGuidance);
   return (
-    <GuidedLayoutDemo title="column-span" intro="Lets an element inside multi-column text stay in one column or span across all columns." note="The useful value is usually all, for headings that should interrupt the full column set." rows={rows}>
+    <GuidedContextDemo title="column-span" intro="Lets an element inside multi-column text stay in one column or span across all columns." note="The useful value is usually all, for headings that should interrupt the full column set." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="column-span:all">
           <div className="columns:3" style={{ ...frame, columnGap: 12, width: 300 }}>
@@ -297,50 +297,50 @@ export function ColumnSpanDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function BreakBeforeDemo() {
   const rows = rowsFor("break-before", (value) => breakGuidance("break-before", value));
   return (
-    <GuidedLayoutDemo title="break-before" intro="Controls fragmentation before an element: column breaks, page breaks, and region breaks." note="Fragmentation values only become visible in multi-column or paged contexts; outside those contexts they still document print/column intent." rows={rows}>
+    <GuidedContextDemo title="break-before" intro="Controls fragmentation before an element: column breaks, page breaks, and region breaks." note="Fragmentation values only become visible in multi-column or paged contexts; outside those contexts they still document print/column intent." rows={rows}>
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-before:column">starts a new column before this box</FragmentationSample>
         <FragmentationSample className="break-before:avoid-column">tries to avoid a column break before this box</FragmentationSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function BreakAfterDemo() {
   const rows = rowsFor("break-after", (value) => breakGuidance("break-after", value));
   return (
-    <GuidedLayoutDemo title="break-after" intro="Controls fragmentation after an element: column breaks, page breaks, and region breaks." note="Fragmentation values are most useful for print, generated documents, and multi-column text." rows={rows}>
+    <GuidedContextDemo title="break-after" intro="Controls fragmentation after an element: column breaks, page breaks, and region breaks." note="Fragmentation values are most useful for print, generated documents, and multi-column text." rows={rows}>
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-after:column">starts a new column after this box</FragmentationSample>
         <FragmentationSample className="break-after:avoid-column">tries to keep following content with this box</FragmentationSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function BreakInsideDemo() {
   const rows = rowsFor("break-inside", (value) => breakGuidance("break-inside", value));
   return (
-    <GuidedLayoutDemo title="break-inside" intro="Controls whether an element may be split across fragmentation boundaries." note="Use break-inside values when cards, figures, or code blocks should not be split across columns or printed pages." rows={rows}>
+    <GuidedContextDemo title="break-inside" intro="Controls whether an element may be split across fragmentation boundaries." note="Use break-inside values when cards, figures, or code blocks should not be split across columns or printed pages." rows={rows}>
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-inside:avoid">kept together</FragmentationSample>
         <FragmentationSample className="break-inside:avoid-column">kept out of column splits</FragmentationSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function PageDemo() {
   const rows = rowsFor("page", pageGuidance);
   return (
-    <GuidedLayoutDemo
+    <GuidedContextDemo
       title="page"
       intro="Assigns an element to a named page type in paged media, so print-oriented CSS can choose a matching @page rule."
       note="The visual effect appears when printing or rendering paged output. Pair page:invoice with an @page invoice rule for page size, margins, headers, or footers."
@@ -360,14 +360,14 @@ export function PageDemo() {
           <span>Starts content on the appendix page type when needed.</span>
         </PageSheetSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function OverflowDemo() {
   const rows = rowsFor("overflow", overflowGuidance);
   return (
-    <GuidedLayoutDemo title="overflow" intro="Controls how content past the box edge is clipped, scrollable, or allowed to paint outside." note="Use the shorthand for both axes, or overflow-x / overflow-y when only one axis needs a different behavior." rows={rows}>
+    <GuidedContextDemo title="overflow" intro="Controls how content past the box edge is clipped, scrollable, or allowed to paint outside." note="Use the shorthand for both axes, or overflow-x / overflow-y when only one axis needs a different behavior." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="overflow:visible">
           <div className="overflow:visible" style={{ ...frame, width: 128, height: 44, whiteSpace: "nowrap" }}>
@@ -400,14 +400,14 @@ export function OverflowDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function OverflowAnchorDemo() {
   const rows = rowsFor("overflow-anchor", overflowAnchorGuidance);
   return (
-    <GuidedLayoutDemo title="overflow-anchor" intro="Controls scroll anchoring: whether the browser tries to keep the viewport stable when content above changes." note="This property has no visible standalone effect; it matters in long scroll containers with dynamic content." rows={rows}>
+    <GuidedContextDemo title="overflow-anchor" intro="Controls scroll anchoring: whether the browser tries to keep the viewport stable when content above changes." note="This property has no visible standalone effect; it matters in long scroll containers with dynamic content." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="overflow-anchor:auto">
           <div className="overflow-anchor:auto" style={box}>
@@ -420,14 +420,14 @@ export function OverflowAnchorDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function OverflowClipMarginDemo() {
   const rows = rowsFor("overflow-clip-margin", overflowClipMarginGuidance);
   return (
-    <GuidedLayoutDemo title="overflow-clip-margin" intro="Extends the paintable area past the overflow clip edge." note="Only visible with overflow:clip; it gives clipped visual effects a little room before being cut off." rows={rows}>
+    <GuidedContextDemo title="overflow-clip-margin" intro="Extends the paintable area past the overflow clip edge." note="Only visible with overflow:clip; it gives clipped visual effects a little room before being cut off." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="overflow-clip-margin:0">
           <div className="overflow:clip overflow-clip-margin:0" style={{ ...frame, width: 132, height: 42, whiteSpace: "nowrap" }}>
@@ -455,14 +455,14 @@ export function OverflowClipMarginDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ObjectFitDemo() {
   const rows = rowsFor("object-fit", objectFitGuidance);
   return (
-    <GuidedLayoutDemo title="object-fit" intro="Sizes replaced content, such as images or videos, inside a fixed box." note="Use cover for crop-to-fill thumbnails, contain when the whole image must stay visible, and fill only when distortion is acceptable." rows={rows}>
+    <GuidedContextDemo title="object-fit" intro="Sizes replaced content, such as images or videos, inside a fixed box." note="Use cover for crop-to-fill thumbnails, contain when the whole image must stay visible, and fill only when distortion is acceptable." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="object-fit:contain">
           <FigureImage className="object-fit:contain" caption="contain" />
@@ -480,14 +480,14 @@ export function ObjectFitDemo() {
           <FigureImage className="object-fit:scale-down" caption="scale-down" />
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ObjectPositionDemo() {
   const rows = rowsFor("object-position", objectPositionGuidance);
   return (
-    <GuidedLayoutDemo title="object-position" intro="Moves replaced content inside its box after object-fit has sized it." note="Most useful with object-fit:cover, where part of the image is cropped and the focal area matters." rows={rows}>
+    <GuidedContextDemo title="object-position" intro="Moves replaced content inside its box after object-fit has sized it." note="Most useful with object-fit:cover, where part of the image is cropped and the focal area matters." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="object-position:top">
           <FigureImage className="object-fit:cover object-position:top" caption="top" />
@@ -517,14 +517,14 @@ export function ObjectPositionDemo() {
           <FigureImage className="object-fit:cover object-position:bottom-right" caption="bottom-right" />
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function AspectRatioDemo() {
   const rows = rowsFor("aspect-ratio", aspectRatioGuidance);
   return (
-    <GuidedLayoutDemo title="aspect-ratio" intro="Gives an element a preferred width-to-height ratio even before content has loaded." note="Aspect ratio is excellent for reserving media space and preventing layout shift." rows={rows}>
+    <GuidedContextDemo title="aspect-ratio" intro="Gives an element a preferred width-to-height ratio even before content has loaded." note="Aspect ratio is excellent for reserving media space and preventing layout shift." rows={rows}>
       <div style={demoSampleGrid}>
         <LabeledSample label="aspect-ratio:auto">
           <div className="aspect-ratio:auto" style={{ ...box, width: 96, display: "grid", placeItems: "center" }}>
@@ -542,14 +542,14 @@ export function AspectRatioDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ShapeOutsideDemo() {
   const rows = rowsFor("shape-outside", shapeOutsideGuidance);
   return (
-    <GuidedLayoutDemo title="shape-outside" intro="Changes the shape that inline content wraps around a floated element." note="A shape only affects layout when the element is floated; otherwise it is just a declared shape value." rows={rows}>
+    <GuidedContextDemo title="shape-outside" intro="Changes the shape that inline content wraps around a floated element." note="A shape only affects layout when the element is floated; otherwise it is just a declared shape value." rows={rows}>
       <div style={demoSampleGrid}>
         <ShapeWrapSample className="shape-outside:none" shapeStyle={{ width: 72, height: 72 }}>
           Without a custom shape, text wraps around the float's rectangle.
@@ -561,14 +561,14 @@ export function ShapeOutsideDemo() {
           A circular shape makes the wrapped lines curve around the floated element.
         </ShapeWrapSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ShapeInsideDemo() {
   const rows = rowsFor("shape-inside", shapeInsideGuidance);
   return (
-    <GuidedLayoutDemo
+    <GuidedContextDemo
       title="shape-inside"
       intro="Shapes content inside a block. Round Display adds display, which asks supporting browsers to fit descendants inside the screen edge."
       note="This is a round-display and CSS Shapes teaching property; most desktop browsers still treat these examples as declared values."
@@ -586,14 +586,14 @@ export function ShapeInsideDemo() {
           <span>content follows a circular shape</span>
         </RoundDisplayShell>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ShapeMarginDemo() {
   const rows = rowsFor("shape-margin", shapeMarginGuidance);
   return (
-    <GuidedLayoutDemo title="shape-margin" intro="Adds space around a shape-outside contour before text wraps against it." note="Use shape-margin to keep wrapped text from crowding a custom floated shape." rows={rows}>
+    <GuidedContextDemo title="shape-margin" intro="Adds space around a shape-outside contour before text wraps against it." note="Use shape-margin to keep wrapped text from crowding a custom floated shape." rows={rows}>
       <div style={demoSampleGrid}>
         <ShapeWrapSample className="shape-outside:[circle(50%)] shape-margin:8" shapeStyle={{ borderRadius: "50%", clipPath: "circle(50%)" }}>
           The text keeps the declared shape-margin away from the circle.
@@ -608,14 +608,14 @@ export function ShapeMarginDemo() {
           The text keeps the declared shape-margin away from the circle.
         </ShapeWrapSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function BorderBoundaryDemo() {
   const rows = rowsFor("border-boundary", borderBoundaryGuidance);
   return (
-    <GuidedLayoutDemo
+    <GuidedContextDemo
       title="border-boundary"
       intro="Constrains where extra borders are drawn when an element meets a parent or round display edge."
       note="Use parent for a containing boundary and display for a physical round screen boundary; none leaves borders unconstrained."
@@ -633,14 +633,14 @@ export function BorderBoundaryDemo() {
           <span style={{ border: "3px solid #f59e0b", padding: 8 }}>display</span>
         </RoundDisplayShell>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function WrapFlowDemo() {
   const rows = rowsFor("wrap-flow", wrapFlowGuidance);
   return (
-    <GuidedLayoutDemo
+    <GuidedContextDemo
       title="wrap-flow"
       intro="Makes a block-level element contribute an exclusion area, so inline content in the same wrapping context can flow around it."
       note="CSS Exclusions are draft-era layout controls; the examples show the intended relationship between an exclusion box and surrounding inline content."
@@ -652,14 +652,14 @@ export function WrapFlowDemo() {
         <ExclusionSample className="wrap-flow:both">With both, inline content may use available space on either side of the exclusion.</ExclusionSample>
         <ExclusionSample className="wrap-flow:clear">With clear, inline content is kept before and after the exclusion in the block direction.</ExclusionSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function WrapThroughDemo() {
   const rows = rowsFor("wrap-through", wrapThroughGuidance);
   return (
-    <GuidedLayoutDemo
+    <GuidedContextDemo
       title="wrap-through"
       intro="Controls whether an element's descendants inherit exclusion areas from the parent wrapping context."
       note="Use wrap to keep outside exclusions active for descendants; use none to stop outside exclusions and only honor exclusions inside the element."
@@ -684,14 +684,14 @@ export function WrapThroughDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }
 
 export function ShapeImageThresholdDemo() {
   const rows = rowsFor("shape-image-threshold", shapeImageThresholdGuidance);
   return (
-    <GuidedLayoutDemo
+    <GuidedContextDemo
       title="shape-image-threshold"
       intro="Sets the alpha cutoff for image-based shape-outside wrapping."
       note="The value only affects an image shape. It decides which pixels are solid enough to count as the wrap contour."
@@ -720,6 +720,6 @@ export function ShapeImageThresholdDemo() {
           </div>
         </LabeledSample>
       </div>
-    </GuidedLayoutDemo>
+    </GuidedContextDemo>
   );
 }

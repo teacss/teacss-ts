@@ -24,3 +24,15 @@ describe("theme variables (#14)", () => {
   assertMerge(["$gap:1rem@hover", "$gap:2rem@hover"], "$gap:2rem@hover");
   assertMerge(["$size:2.5rem", "$gap:1rem", "$color-card-red:#f00"], "$size:2.5rem $gap:1rem $color-card-red:#f00");
 });
+
+describe("reset cascade-wide all", () => {
+  assertRule("all:initial", ".all\\:initial{all:initial;}");
+  assertRule("all:inherit", ".all\\:inherit{all:inherit;}");
+  assertRule("all:unset", ".all\\:unset{all:unset;}");
+  assertRule("all:revert", ".all\\:revert{all:revert;}");
+  assertRule("all:revert-layer", ".all\\:revert-layer{all:revert-layer;}");
+  assertRule("all:$reset", ".all\\:\\$reset{all:var(--reset);}");
+  assertRule("all:none", "");
+
+  assertMerge(["all:initial", "all:unset"], "all:unset");
+});

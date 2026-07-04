@@ -23,12 +23,12 @@ import {
   ShapeOutsideDemo,
   WrapFlowDemo,
   WrapThroughDemo,
-} from "./LayoutDemo";
+} from "./LayoutContextDemos";
 
-const layoutTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as Record<string, VocabRow[]>;
-const generatedTokens = (property: string) => layoutTable[property]?.map((row) => row.class) ?? [];
+const contextTable = { ...tables.bases, ...tables.publishing, ...tables.wrapping, ...tables.graphics, ...tables.overflows } as Record<string, VocabRow[]>;
+const generatedTokens = (property: string) => contextTable[property]?.map((row) => row.class) ?? [];
 
-const layoutDemos: [string, ComponentType][] = [
+const contextDemos: [string, ComponentType][] = [
   ["columns", ColumnsDemo],
   ["column-span", ColumnSpanDemo],
   ["break-before", BreakBeforeDemo],
@@ -50,14 +50,14 @@ const layoutDemos: [string, ComponentType][] = [
   ["wrap-through", WrapThroughDemo],
 ];
 
-test.each(layoutDemos)("%s demo teaches every generated layout token", (property, Demo) => {
+test.each(contextDemos)("%s demo teaches every generated context token", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
   expect(missingTokens).toEqual([]);
 });
 
-test("layout demos explain where visual effects require a specific layout context", () => {
+test("context demos explain where visual effects require a specific layout context", () => {
   const html = renderToStaticMarkup(
     <>
       <BreakBeforeDemo />

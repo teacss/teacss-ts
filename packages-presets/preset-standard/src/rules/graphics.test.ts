@@ -1,6 +1,49 @@
 import { describe } from "bun:test";
 import { assertMerge, assertRule } from "../../tests/testers";
 
+describe("aspect-ratio", () => {
+  assertRule("aspect:square", "");
+
+  assertRule("aspect-ratio:16/9", ".aspect-ratio\\:16\\/9{aspect-ratio:16/9;}");
+  assertRule("aspect-ratio:square", ".aspect-ratio\\:square{aspect-ratio:1/1;}");
+  assertRule("aspect-ratio:video", ".aspect-ratio\\:video{aspect-ratio:16/9;}");
+  assertRule("aspect-ratio:$x", ".aspect-ratio\\:\\$x{aspect-ratio:var(--x);}");
+});
+
+describe("object-fit / object-position (no `object:` overload — v00.01)", () => {
+  assertRule("object-fit:contain", ".object-fit\\:contain{object-fit:contain;}");
+  assertRule("object-fit:cover", ".object-fit\\:cover{object-fit:cover;}");
+  assertRule("object-fit:fill", ".object-fit\\:fill{object-fit:fill;}");
+  assertRule("object-fit:none", ".object-fit\\:none{object-fit:none;}");
+  assertRule("object-fit:scale-down", ".object-fit\\:scale-down{object-fit:scale-down;}");
+
+  assertRule("object-fit:inherit", ".object-fit\\:inherit{object-fit:inherit;}");
+  assertRule("object-fit:initial", ".object-fit\\:initial{object-fit:initial;}");
+  assertRule("object-fit:revert", ".object-fit\\:revert{object-fit:revert;}");
+  assertRule("object-fit:revert-layer", ".object-fit\\:revert-layer{object-fit:revert-layer;}");
+  assertRule("object-fit:unset", ".object-fit\\:unset{object-fit:unset;}");
+
+  assertRule("object-fit:[cover]", ".object-fit\\:\\[cover\\]{object-fit:cover;}");
+  assertRule("object-fit:$x", ".object-fit\\:\\$x{object-fit:var(--x);}");
+  assertRule("object-fit:foo", "");
+
+  assertRule("object-position:top", ".object-position\\:top{object-position:top;}");
+  assertRule("object-position:bottom", ".object-position\\:bottom{object-position:bottom;}");
+  assertRule("object-position:left", ".object-position\\:left{object-position:left;}");
+  assertRule("object-position:right", ".object-position\\:right{object-position:right;}");
+  assertRule("object-position:center", ".object-position\\:center{object-position:center;}");
+  assertRule("object-position:top-left", ".object-position\\:top-left{object-position:top left;}");
+  assertRule("object-position:top-right", ".object-position\\:top-right{object-position:top right;}");
+  assertRule("object-position:bottom-left", ".object-position\\:bottom-left{object-position:bottom left;}");
+  assertRule("object-position:bottom-right", ".object-position\\:bottom-right{object-position:bottom right;}");
+
+  assertRule("object-position:[50%_50%]", ".object-position\\:\\[50\\%_50\\%\\]{object-position:50% 50%;}");
+  assertRule("object-position:$x", ".object-position\\:\\$x{object-position:var(--x);}");
+  assertRule("object-position:inherit", ".object-position\\:inherit{object-position:inherit;}");
+
+  assertRule("object:cover", "");
+});
+
 describe("will-change", () => {
   assertRule("will-change:inherit", ".will-change\\:inherit{will-change:inherit;}");
   assertRule("will-change:initial", ".will-change\\:initial{will-change:initial;}");
@@ -81,49 +124,12 @@ describe("image-resolution", () => {
   assertRule("image-resolution:-1dppx", "");
 });
 
-describe("view-transition-name", () => {
-  assertRule("view-transition-name:none", ".view-transition-name\\:none{view-transition-name:none;}");
-  assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
-  assertRule("view-transition-name:[a]", ".view-transition-name\\:\\[a\\]{view-transition-name:a;}");
-  assertRule("view-transition-name:$x", ".view-transition-name\\:\\$x{view-transition-name:var(--x);}");
-  assertRule("view-transition-name:inherit", ".view-transition-name\\:inherit{view-transition-name:inherit;}");
-  assertRule("view-transition-name:initial", ".view-transition-name\\:initial{view-transition-name:initial;}");
-  assertRule("view-transition-name:revert", ".view-transition-name\\:revert{view-transition-name:revert;}");
-  assertRule("view-transition-name:revert-layer", ".view-transition-name\\:revert-layer{view-transition-name:revert-layer;}");
-  assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
-});
-
-describe("view-transition-class / group / scope", () => {
-  assertRule("view-transition-class:none", ".view-transition-class\\:none{view-transition-class:none;}");
-  assertRule("view-transition-class:card", ".view-transition-class\\:card{view-transition-class:card;}");
-  assertRule("view-transition-class:[card_featured]", ".view-transition-class\\:\\[card_featured\\]{view-transition-class:card featured;}");
-  assertRule("view-transition-class:$class", ".view-transition-class\\:\\$class{view-transition-class:var(--class);}");
-  assertRule("view-transition-class:inherit", ".view-transition-class\\:inherit{view-transition-class:inherit;}");
-
-  assertRule("view-transition-group:normal", ".view-transition-group\\:normal{view-transition-group:normal;}");
-  assertRule("view-transition-group:contain", ".view-transition-group\\:contain{view-transition-group:contain;}");
-  assertRule("view-transition-group:nearest", ".view-transition-group\\:nearest{view-transition-group:nearest;}");
-  assertRule("view-transition-group:gallery", ".view-transition-group\\:gallery{view-transition-group:gallery;}");
-  assertRule("view-transition-group:$group", ".view-transition-group\\:\\$group{view-transition-group:var(--group);}");
-  assertRule("view-transition-group:inherit", ".view-transition-group\\:inherit{view-transition-group:inherit;}");
-
-  assertRule("view-transition-scope:none", ".view-transition-scope\\:none{view-transition-scope:none;}");
-  assertRule("view-transition-scope:all", ".view-transition-scope\\:all{view-transition-scope:all;}");
-  assertRule("view-transition-scope:$scope", ".view-transition-scope\\:\\$scope{view-transition-scope:var(--scope);}");
-  assertRule("view-transition-scope:inherit", ".view-transition-scope\\:inherit{view-transition-scope:inherit;}");
-  assertRule("view-transition-scope:local", "");
-});
-
 describe("merge behavior", () => {
   assertMerge(["will-change:auto", "will-change:transform"], "will-change:transform");
   assertMerge(["text-rendering:auto", "text-rendering:legibility"], "text-rendering:legibility");
   assertMerge(["image-rendering:auto", "image-rendering:pixelated"], "image-rendering:pixelated");
   assertMerge(["image-orientation:none", "image-orientation:[90deg]"], "image-orientation:[90deg]");
   assertMerge(["image-resolution:from-image", "image-resolution:300dpi"], "image-resolution:300dpi");
-  assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
-  assertMerge(["view-transition-class:none", "view-transition-class:card"], "view-transition-class:card");
-  assertMerge(["view-transition-group:normal", "view-transition-group:contain"], "view-transition-group:contain");
-  assertMerge(["view-transition-scope:none", "view-transition-scope:all"], "view-transition-scope:all");
 
   assertMerge(["will-change:auto!", "will-change:transform"], "will-change:auto!");
   assertMerge(["will-change:auto@hover", "will-change:transform"], "will-change:auto@hover will-change:transform");

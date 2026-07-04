@@ -28,14 +28,14 @@ context-dependent guessing.
 | variable | `$gap:1rem`, `$brand:#0f766e`, `$x:$y|1rem` |
 | spacing | `p:4`, `px:4`, `pt:1x`, `m:auto`, `m:-4`, `space-x:4` |
 | sizing | `w:4`, `w:1/2`, `h:screen`, `square:4`, `inline-size:full` |
-| positioning | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `top:4` |
-| flexbox/grid | `flex-row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
+| layouts/anchors | `display:flex`, `hidden`, `box-sizing:border`, `float:left`, `z:10`, `top:4`, `anchor-name:--menu` |
+| flexbox/grids/gutters | `flex-row`, `flex:1`, `gap:4`, `grid-columns:3`, `grid-area:[a]` |
 | alignments | `justify-content:center`, `align-items:center`, `place-self:end` |
-| typography/fonts/text | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `truncate` |
+| fonts/typography/decorations/contents | `text:sm`, `font-weight:bold`, `text-color:red-800`, `underline`, `content:[attr(data-label)]` |
 | backgrounds/borders | `bg-color:red-500`, `bg-image:[url(/x.png)]`, `rounded:2x`, `border-color:red-500` |
-| shadows/filters/transforms | `box-shadow:md`, `blur:sm`, `scale:110`, `rotate:-12` |
-| transitions/animations | `transition:colors`, `duration:200`, `animation:spin` |
-| scrolling/tables/adjustments/svg/a11y | `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `fill-color:red-500`, `sr-only` |
+| shadows/graphics/svgs/filters/transforms | `box-shadow:md`, `will-change:transform`, `fill-color:red-500`, `blur:sm`, `scale:110` |
+| transitions/motions/animations | `transition:colors`, `duration:200`, `view-transition-name:card`, `animation:spin` |
+| scrolling/scrollbars/tables/adjustments/navigations | `overscroll:auto`, `scrollbar-width:thin`, `border-collapse`, `cursor:pointer`, `sr-only` |
 
 ## Colors
 

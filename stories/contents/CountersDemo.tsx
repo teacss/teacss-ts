@@ -12,7 +12,7 @@ const compactListStyle: CSSProperties = { ...listStyle, paddingLeft: 18 };
 const counterListStyle: CSSProperties = { ...frame, margin: 0, paddingLeft: 0, listStyle: "none", minWidth: 180 };
 const textSampleStyle: CSSProperties = { ...frame, margin: 0, minWidth: 180 };
 const listStyleImageUrlToken = ["list-style-image", "[url(checkmark.png)]"].join(":");
-const countersTable = { ...tables.contents, ...tables.publishing } as GeneratedVocabTable;
+const countersTable = tables.contents as GeneratedVocabTable;
 
 function MarkerListSample({ className, extraClassName, ordered = false, children }: { className: string; extraClassName?: string; ordered?: boolean; children?: ReactNode }) {
   const Tag = ordered ? "ol" : "ul";
@@ -143,45 +143,6 @@ function counterGuidance(property: string, value: string) {
     if (value === "[heading_content(text)]") return "Captures this element's text into a named string called heading for page headers or footers.";
     if (value === "[chapter_'_'counter(chapter)]") return "Builds a named string from a chapter label and the current chapter counter.";
     return "Reads the named string capture recipe from a CSS variable.";
-  }
-
-  if (property === "bookmark-level") {
-    if (value === "none") return "Prevents this element from creating a document or PDF bookmark.";
-    if (value.startsWith("$")) return "Reads the bookmark outline level from a CSS variable.";
-    return `Creates a generated document or PDF bookmark at outline level ${value}.`;
-  }
-
-  if (property === "bookmark-label") {
-    if (value === "[content(text)]") return "Uses this element's text as the generated document bookmark label.";
-    if (value === "[attr(title)]") return "Uses the title attribute as the generated document bookmark label.";
-    return "Reads the generated bookmark label recipe from a CSS variable.";
-  }
-
-  if (property === "bookmark-state") {
-    if (value === "open") return "Starts the generated bookmark expanded in a document outline.";
-    if (value === "closed") return "Starts the generated bookmark collapsed in a document outline.";
-    return "Reads the generated bookmark open/closed state from a CSS variable.";
-  }
-
-  if (property === "running") {
-    if (value === "none") return "Does not capture this element for a running page header or footer.";
-    if (value === "chapter") return "Names this element as the chapter running element source.";
-    if (value === "--folio") return "Names this element as a custom --folio running element source.";
-    return "Reads the running element name from a CSS variable.";
-  }
-
-  if (property === "footnote-display") {
-    if (value === "block") return "Lays each footnote as a separate block in the footnote area.";
-    if (value === "inline") return "Lays footnotes inline so short notes can share a line.";
-    if (value === "compact") return "Uses inline layout when notes fit and block layout when they do not.";
-    return "Reads the footnote display mode from a CSS variable.";
-  }
-
-  if (property === "footnote-policy") {
-    if (value === "auto") return "Lets the formatter decide how much of the note must stay with the reference.";
-    if (value === "line") return "Keeps at least the first line of the footnote with its reference.";
-    if (value === "block") return "Keeps the whole footnote block with its reference when possible.";
-    return "Reads the footnote keep policy from a CSS variable.";
   }
 
   return `Sets ${property} to ${value}.`;
@@ -402,101 +363,6 @@ export function StringSetDemo() {
         </div>
       </GuidedCounterSection>
       <PagedFormatterSupportNote property="string-set" value="heading content(text)" />
-    </DemoCanvas>
-  );
-}
-
-export function BookmarkLevelDemo() {
-  return (
-    <DemoCanvas title="bookmark-level" intro="Creates generated document or PDF bookmarks and chooses their outline depth.">
-      <GuidedCounterSection property="bookmark-level" label="bookmark-level:" note="Use bookmark levels like a table of contents: level 1 for chapters, level 2 for sections, and none for headings that should not appear in the exported outline.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="bookmark-level:none" title="Preface label" detail="Not included in the generated PDF bookmark outline." />
-          <PagedMediaSample className="bookmark-level:1" title="1. Chapter" detail="Top-level PDF bookmark." />
-          <PagedMediaSample className="bookmark-level:2" title="1.1 Section" detail="Nested below a level 1 bookmark." />
-          <PagedMediaSample className="bookmark-level:3" title="1.1.1 Detail" detail="Nested below level 2." />
-          <PagedMediaSample className="bookmark-level:$level" title="Template level" detail="The outline depth comes from a CSS variable." style={{ ["--level" as string]: "2" }} />
-        </div>
-      </GuidedCounterSection>
-      <PagedFormatterSupportNote property="bookmark-level" value="1" />
-    </DemoCanvas>
-  );
-}
-
-export function BookmarkLabelDemo() {
-  return (
-    <DemoCanvas title="bookmark-label" intro="Chooses the label text used by a generated document or PDF bookmark.">
-      <GuidedCounterSection property="bookmark-label" label="bookmark-label:" note="A bookmark can use visible text, an attribute such as title, or a variable-driven content recipe when exported to a paged document.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="bookmark-label:[content(text)]" title="Visible title" detail="Uses the element's own text as the PDF bookmark label." />
-          <PagedMediaSample className="bookmark-label:[attr(title)]" title="Attribute title" detail="Uses a title attribute for the bookmark label." />
-          <PagedMediaSample className="bookmark-label:$label" title="Template label" detail="The label content recipe comes from a CSS variable." style={{ ["--label" as string]: "content(text)" }} />
-        </div>
-      </GuidedCounterSection>
-      <PagedFormatterSupportNote property="bookmark-label" value="content(text)" />
-    </DemoCanvas>
-  );
-}
-
-export function BookmarkStateDemo() {
-  return (
-    <DemoCanvas title="bookmark-state" intro="Chooses whether generated document or PDF bookmarks start expanded or collapsed.">
-      <GuidedCounterSection property="bookmark-state" label="bookmark-state:" note="Open states help readers scan short outlines; closed states keep long generated PDF bookmark trees compact.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="bookmark-state:open" title="Expanded chapter" detail="Children are visible in the generated bookmark tree." />
-          <PagedMediaSample className="bookmark-state:closed" title="Collapsed appendix" detail="Children start hidden until the reader expands the outline." />
-          <PagedMediaSample className="bookmark-state:$state" title="Template state" detail="The open or closed state comes from a CSS variable." style={{ ["--state" as string]: "closed" }} />
-        </div>
-      </GuidedCounterSection>
-      <PagedFormatterSupportNote property="bookmark-state" value="open" />
-    </DemoCanvas>
-  );
-}
-
-export function RunningDemo() {
-  return (
-    <DemoCanvas title="running" intro="Names an element as the source for a running header or footer in paged media.">
-      <GuidedCounterSection property="running" label="running:" note="Running elements let a formatter reuse real document content, such as the current chapter title or folio label, in page margin boxes.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="running:none" title="Normal heading" detail="This element is not captured for page headers or footers." />
-          <PagedMediaSample className="running:chapter" title="Chapter source" detail="Captures this element as the chapter running element." />
-          <PagedMediaSample className="running:--folio" title="Folio source" detail="Uses a custom identifier for a running footer source." />
-          <PagedMediaSample className="running:$name" title="Template source" detail="The running element name comes from a CSS variable." style={{ ["--name" as string]: "chapter" }} />
-        </div>
-      </GuidedCounterSection>
-      <PagedFormatterSupportNote property="position" value="running(chapter)" />
-    </DemoCanvas>
-  );
-}
-
-export function FootnoteDisplayDemo() {
-  return (
-    <DemoCanvas title="footnote-display" intro="Chooses how footnotes are laid out in the footnote area of paged media.">
-      <GuidedCounterSection property="footnote-display" label="footnote-display:" note="Block footnotes are easiest to read, inline footnotes save space, and compact lets the formatter switch between them when the page has room.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="footnote-display:block" title="Block note" detail="Each footnote starts as its own block." />
-          <PagedMediaSample className="footnote-display:inline" title="Inline note" detail="Short notes can sit on the same line." />
-          <PagedMediaSample className="footnote-display:compact" title="Compact note" detail="Inline when it fits, block when it needs room." />
-          <PagedMediaSample className="footnote-display:$display" title="Template note" detail="The display mode comes from a CSS variable." style={{ ["--display" as string]: "compact" }} />
-        </div>
-      </GuidedCounterSection>
-      <PagedFormatterSupportNote property="footnote-display" value="block" />
-    </DemoCanvas>
-  );
-}
-
-export function FootnotePolicyDemo() {
-  return (
-    <DemoCanvas title="footnote-policy" intro="Controls how footnote calls and footnote content stay together across page breaks.">
-      <GuidedCounterSection property="footnote-policy" label="footnote-policy:" note="Footnote policy is a keep rule for paged output: auto is flexible, line keeps the first note line nearby, and block tries to keep the full note with its reference.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="footnote-policy:auto" title="Flexible keep" detail="The formatter decides how much note content must stay nearby." />
-          <PagedMediaSample className="footnote-policy:line" title="First line keep" detail="At least the first footnote line stays with the reference." />
-          <PagedMediaSample className="footnote-policy:block" title="Whole note keep" detail="The whole footnote block stays with the reference when possible." />
-          <PagedMediaSample className="footnote-policy:$policy" title="Template policy" detail="The keep policy comes from a CSS variable." style={{ ["--policy" as string]: "line" }} />
-        </div>
-      </GuidedCounterSection>
-      <PagedFormatterSupportNote property="footnote-policy" value="line" />
     </DemoCanvas>
   );
 }

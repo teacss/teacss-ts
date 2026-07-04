@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { BorderBoundaryDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "../_shared/LayoutContextDemos";
 import { propRender } from "../_vocab/vocabRender";
-import { BorderBoundaryDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "../layouts/LayoutDemo";
 
 const meta = {
   title: "standard/wrapping",

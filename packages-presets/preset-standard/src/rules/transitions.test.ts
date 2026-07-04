@@ -116,3 +116,42 @@ describe("transition-timing (transition-timing-function)", () => {
   assertMerge(["transition-timing:ease-in@hover", "transition-timing:linear"], "transition-timing:ease-in@hover transition-timing:linear");
   assertMerge(["transition-timing:ease-in@hover", "transition-timing:linear@hover"], "transition-timing:linear@hover");
 });
+
+describe("view-transition-name", () => {
+  assertRule("view-transition-name:none", ".view-transition-name\\:none{view-transition-name:none;}");
+  assertRule("view-transition-name:header", ".view-transition-name\\:header{view-transition-name:header;}");
+  assertRule("view-transition-name:[a]", ".view-transition-name\\:\\[a\\]{view-transition-name:a;}");
+  assertRule("view-transition-name:$x", ".view-transition-name\\:\\$x{view-transition-name:var(--x);}");
+  assertRule("view-transition-name:inherit", ".view-transition-name\\:inherit{view-transition-name:inherit;}");
+  assertRule("view-transition-name:initial", ".view-transition-name\\:initial{view-transition-name:initial;}");
+  assertRule("view-transition-name:revert", ".view-transition-name\\:revert{view-transition-name:revert;}");
+  assertRule("view-transition-name:revert-layer", ".view-transition-name\\:revert-layer{view-transition-name:revert-layer;}");
+  assertRule("view-transition-name:unset", ".view-transition-name\\:unset{view-transition-name:unset;}");
+
+  assertMerge(["view-transition-name:none", "view-transition-name:header"], "view-transition-name:header");
+});
+
+describe("view-transition-class / group / scope", () => {
+  assertRule("view-transition-class:none", ".view-transition-class\\:none{view-transition-class:none;}");
+  assertRule("view-transition-class:card", ".view-transition-class\\:card{view-transition-class:card;}");
+  assertRule("view-transition-class:[card_featured]", ".view-transition-class\\:\\[card_featured\\]{view-transition-class:card featured;}");
+  assertRule("view-transition-class:$class", ".view-transition-class\\:\\$class{view-transition-class:var(--class);}");
+  assertRule("view-transition-class:inherit", ".view-transition-class\\:inherit{view-transition-class:inherit;}");
+
+  assertRule("view-transition-group:normal", ".view-transition-group\\:normal{view-transition-group:normal;}");
+  assertRule("view-transition-group:contain", ".view-transition-group\\:contain{view-transition-group:contain;}");
+  assertRule("view-transition-group:nearest", ".view-transition-group\\:nearest{view-transition-group:nearest;}");
+  assertRule("view-transition-group:gallery", ".view-transition-group\\:gallery{view-transition-group:gallery;}");
+  assertRule("view-transition-group:$group", ".view-transition-group\\:\\$group{view-transition-group:var(--group);}");
+  assertRule("view-transition-group:inherit", ".view-transition-group\\:inherit{view-transition-group:inherit;}");
+
+  assertRule("view-transition-scope:none", ".view-transition-scope\\:none{view-transition-scope:none;}");
+  assertRule("view-transition-scope:all", ".view-transition-scope\\:all{view-transition-scope:all;}");
+  assertRule("view-transition-scope:$scope", ".view-transition-scope\\:\\$scope{view-transition-scope:var(--scope);}");
+  assertRule("view-transition-scope:inherit", ".view-transition-scope\\:inherit{view-transition-scope:inherit;}");
+  assertRule("view-transition-scope:local", "");
+
+  assertMerge(["view-transition-class:none", "view-transition-class:card"], "view-transition-class:card");
+  assertMerge(["view-transition-group:normal", "view-transition-group:contain"], "view-transition-group:contain");
+  assertMerge(["view-transition-scope:none", "view-transition-scope:all"], "view-transition-scope:all");
+});

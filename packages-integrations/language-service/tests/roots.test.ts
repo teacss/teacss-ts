@@ -5,7 +5,7 @@ import { resolveWorkspaceRoots } from "../src/utils/roots";
 
 describe("resolveWorkspaceRoots", () => {
   it("defaults to all workspace folders when no root is configured", () => {
-    // Multi-root workspace, no unocss.root set → scan every folder
+    // Multi-root workspace, no teacss.root set → scan every folder
     //
     // t:/projects/
     // ├── proj-a/   ← workspace folder 1 (returned)
@@ -20,7 +20,7 @@ describe("resolveWorkspaceRoots", () => {
   });
 
   it("defaults to all workspace folders when root is an empty array", () => {
-    // unocss.root = [] is treated the same as unconfigured
+    // teacss.root = [] is treated the same as unconfigured
     //
     // t:/projects/
     // ├── proj-a/   ← workspace folder 1 (returned)
@@ -35,7 +35,7 @@ describe("resolveWorkspaceRoots", () => {
   });
 
   it("falls back to workspaceRootPath when no folder paths and no root configured", () => {
-    // Single-folder window (no .code-workspace file), no unocss.root
+    // Single-folder window (no .code-workspace file), no teacss.root
     //
     // /home/user/project/   ← the only root (returned)
 
@@ -47,11 +47,11 @@ describe("resolveWorkspaceRoots", () => {
   });
 
   it("keeps absolute configured roots as-is", () => {
-    // unocss.root points to a subpackage via its full absolute path
+    // teacss.root points to a subpackage via its full absolute path
     //
     // d:/mono/
     // ├── packages/
-    // │   ├── app/    ← unocss.root = "d:/mono/packages/app" (returned)
+    // │   ├── app/    ← teacss.root = "d:/mono/packages/app" (returned)
     // │   └── docs/   ← workspace folder, not targeted
     // └── (workspace root)
 
@@ -66,7 +66,7 @@ describe("resolveWorkspaceRoots", () => {
   it("keeps windows absolute roots as-is on non-windows runtimes", () => {
     // Team shares settings with a Windows-style absolute path; server runs on POSIX
     //
-    // C:/workspace/packages/app/   ← unocss.root (Windows path, returned as-is)
+    // C:/workspace/packages/app/   ← teacss.root (Windows path, returned as-is)
     // /home/runner/workspace/
     // └── app/                     ← workspace folder on POSIX host
 
@@ -79,7 +79,7 @@ describe("resolveWorkspaceRoots", () => {
   });
 
   it("matches a configured name to a known workspace folder by path suffix", () => {
-    // unocss.root is just the folder name; matched against workspace folder paths
+    // teacss.root is just the folder name; matched against workspace folder paths
     //
     // d:/mono/               ← workspaceFileDir (.code-workspace lives here)
     // ├── app/               ← workspace folder 1, not targeted
@@ -95,7 +95,7 @@ describe("resolveWorkspaceRoots", () => {
   });
 
   it("matches multiple configured names to known workspace folders", () => {
-    // unocss.root lists folder names; each is matched against workspace folder paths
+    // teacss.root lists folder names; each is matched against workspace folder paths
     //
     // t:/projects/           ← workspaceFileDir (.code-workspace lives here)
     // ├── proj-a/            ← workspace folder, matched by "proj-a" (returned)
@@ -113,12 +113,12 @@ describe("resolveWorkspaceRoots", () => {
   it("falls back to first resolved candidate when relative root does not exist on disk", () => {
     // Monorepo with a subpackage path that hasn't been created yet (or is just a typo)
     //
-    // <tmpdir>/unocss-roots-test/    ← workspace root
+    // <tmpdir>/teacss-roots-test/    ← workspace root
     // └── packages/
-    //     └── app/           ← unocss.root = "packages/app", no name match found,
+    //     └── app/           ← teacss.root = "packages/app", no name match found,
     //                           path doesn't exist → resolved candidate returned as-is
 
-    const base = path.join(os.tmpdir(), "unocss-roots-test");
+    const base = path.join(os.tmpdir(), "teacss-roots-test");
 
     const root = resolveWorkspaceRoots("packages/app", {
       workspaceRootPath: base,

@@ -3,7 +3,23 @@ import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { propRender } from "../_vocab/vocabRender";
-import { BookmarkLabelPublishingDemo, BookmarkLevelPublishingDemo, BookmarkStatePublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo, OrphansDemo, PagePublishingDemo, RunningPublishingDemo, WidowsDemo } from "./PublishingDemo";
+import {
+  BookmarkLabelPublishingDemo,
+  BookmarkLevelPublishingDemo,
+  BookmarkStatePublishingDemo,
+  BoxDecorationBreakPublishingDemo,
+  ColumnCountDemo,
+  ColumnFillDemo,
+  ColumnSpanPublishingDemo,
+  ColumnWidthDemo,
+  FootnoteDisplayPublishingDemo,
+  FootnotePolicyPublishingDemo,
+  MarginTrimDemo,
+  OrphansDemo,
+  PagePublishingDemo,
+  RunningPublishingDemo,
+  WidowsDemo,
+} from "./PublishingDemo";
 
 const publishingTable = tables.publishing as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => publishingTable[property]?.map((row) => row.class) ?? [];
@@ -13,6 +29,7 @@ const publishingDemos = [
   ["column-width", ColumnWidthDemo, ["column-width:[20ch]", "preferred measure"]],
   ["column-fill", ColumnFillDemo, ["column-fill:balance", "balanced columns"]],
   ["column-span", ColumnSpanPublishingDemo, ["column-span:all", "spans all columns"]],
+  ["box-decoration-break", BoxDecorationBreakPublishingDemo, ["box-decoration:clone", "wrapped line fragments"]],
   ["margin-trim", MarginTrimDemo, ["margin-trim:block", "trimmed edge"]],
   ["page", PagePublishingDemo, ["page:invoice", "named page"]],
   ["orphans", OrphansDemo, ["orphans:3", "keeps lines before break"]],
@@ -21,6 +38,8 @@ const publishingDemos = [
   ["bookmark-level", BookmarkLevelPublishingDemo, ["bookmark-level:2", "nested outline"]],
   ["bookmark-label", BookmarkLabelPublishingDemo, ["bookmark-label:[attr(title)]", "attribute title"]],
   ["bookmark-state", BookmarkStatePublishingDemo, ["bookmark-state:closed", "collapsed outline"]],
+  ["footnote-display", FootnoteDisplayPublishingDemo, ["footnote-display:compact", "Compact note"]],
+  ["footnote-policy", FootnotePolicyPublishingDemo, ["footnote-policy:line", "First line keep"]],
 ] as const;
 
 function coreExamplesHtml(html: string) {

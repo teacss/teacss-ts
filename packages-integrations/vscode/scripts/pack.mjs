@@ -2,8 +2,8 @@
 //
 // The workspace package name is the scoped `@teacss/vscode` (consistent with the
 // other `@teacss/*` packages), but VS Code / `@vscode/vsce` reject scoped
-// extension names. So — same pattern as `@unocss/vscode` → published `unocss` —
-// temporarily rewrite the manifest to the unscoped marketplace name (`teacss`,
+// extension names. Temporarily rewrite the manifest to the unscoped marketplace
+// name (`teacss`,
 // giving the extension id `yiqilaitech.teacss`) for the `vsce package` run, then
 // restore the scoped name.
 //

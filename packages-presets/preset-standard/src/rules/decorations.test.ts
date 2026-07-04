@@ -93,21 +93,6 @@ describe("text-wrap (text-wrap)", () => {
   assertMerge(["text-wrap-mode:nowrap@hover", "text-wrap:balance@hover"], "text-wrap:balance@hover");
 });
 
-describe("text-overflow (text-overflow)", () => {
-  assertRule("text-overflow:clip", ".text-overflow\\:clip{text-overflow:clip;}");
-  assertRule("text-overflow:ellipsis", ".text-overflow\\:ellipsis{text-overflow:ellipsis;}");
-  assertRule("text-overflow:truncate", ".text-overflow\\:truncate{text-overflow:ellipsis;}");
-  assertRule("text:clip", "");
-  assertRule("text-overflow:$x", ".text-overflow\\:\\$x{text-overflow:var(--x);}");
-  assertRule("text-overflow:inherit", ".text-overflow\\:inherit{text-overflow:inherit;}");
-  assertRule("text-overflow:unset", ".text-overflow\\:unset{text-overflow:unset;}");
-
-  assertMerge(["text-overflow:clip", "text-overflow:ellipsis"], "text-overflow:ellipsis");
-  assertMerge(["text-overflow:clip!", "text-overflow:ellipsis"], "text-overflow:clip!");
-  assertMerge(["text-overflow:clip@hover", "text-overflow:ellipsis"], "text-overflow:clip@hover text-overflow:ellipsis");
-  assertMerge(["text-overflow:clip@hover", "text-overflow:ellipsis@hover"], "text-overflow:ellipsis@hover");
-});
-
 describe("text-orientation (text-orientation)", () => {
   assertRule("text-orientation:mixed", ".text-orientation\\:mixed{text-orientation:mixed;}");
   assertRule("text-orientation:upright", ".text-orientation\\:upright{text-orientation:upright;}");
@@ -129,19 +114,6 @@ describe("text-color (text-color)", () => {
   assertRule("text-color:$x", ".text-color\\:\\$x{color:var(--x);}");
   assertRule("text-color:blue-800/50", ".text-color\\:blue-800\\/50{color:color-mix(in oklab, var(--color-blue-800) 50%, transparent);}");
   assertRule("text:red-800", "");
-});
-
-describe("text-truncate (single-line ellipsis helper)", () => {
-  assertRule("text-truncate", ".text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}");
-
-  for (const narrow of ["overflow:visible", "overflow-x:scroll", "text-overflow:clip", "white-space:normal"]) {
-    assertMerge(["text-truncate", narrow], `text-truncate ${narrow}`);
-    assertMerge([narrow, "text-truncate"], "text-truncate");
-  }
-  assertMerge(["text-truncate!", "overflow:visible"], "text-truncate!");
-  assertMerge(["overflow:visible", "text-truncate!"], "text-truncate!");
-  assertMerge(["text-truncate@hover", "overflow:visible"], "text-truncate@hover overflow:visible");
-  assertMerge(["overflow:visible@hover", "text-truncate@hover"], "text-truncate@hover");
 });
 
 describe("text-indent", () => {

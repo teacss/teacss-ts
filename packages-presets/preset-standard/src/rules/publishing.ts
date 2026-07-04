@@ -4,12 +4,9 @@ import { h, makeStaticRules, resolveThemeVariable } from "../helpers";
 import type { Theme } from "../types";
 
 /**
- * Layout utilities that don't belong to a more specific module: `aspect-ratio`,
- * multicol (`columns`, `column-span`), fragmentation (`break-before/after/inside`),
- * `overflow` (+ -x/-y, `overflow-anchor`, `overflow-clip-margin`), and replaced-element
- * box fitting (`object-fit`, `object-position`).
- *
- * `aspect-ratio` keywords reuse the `square`/`video`/fraction handlers.
+ * Publishing and paged-output utilities: multicol, fragmentation, named pages,
+ * margin trimming, pagination line controls, bookmarks, running elements, and
+ * footnotes.
  */
 
 const customIdentRe = /^(?:-?[_A-Za-z]|--[_A-Za-z])[-_A-Za-z0-9]*$/;

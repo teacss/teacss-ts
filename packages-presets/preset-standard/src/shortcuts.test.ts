@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { createGenerator } from "@teacss/core";
 
 /**
- * #18 Shortcuts — confirm UnoCSS-aligned behavior: a shortcut compiles to a
+ * #18 Shortcuts — confirm TeaCSS shortcut behavior: a shortcut compiles to a
  * same-named class (merged styles), not inlined atomic utilities. Uses small
  * inline rules so the assertions don't depend on the preset's evolving ruleset.
  */

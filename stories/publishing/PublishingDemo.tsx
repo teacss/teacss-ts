@@ -234,6 +234,27 @@ export function WidowsDemo() {
   );
 }
 
+export function BoxDecorationBreakPublishingDemo() {
+  return (
+    <DemoCanvas title="box-decoration-break" intro="Controls how borders/backgrounds render when an inline box wraps lines.">
+      <DemoSection label="box-decoration:slice" note="The border and background are sliced across wrapped line fragments.">
+        <div style={{ ...frame, width: 180 }}>
+          <span className="box-decoration:slice" style={{ ...box, lineHeight: 2.2 }}>
+            this highlighted phrase wraps onto two lines
+          </span>
+        </div>
+      </DemoSection>
+      <DemoSection label="box-decoration:clone" note="Each wrapped line fragment gets its own full border/background.">
+        <div style={{ ...frame, width: 180 }}>
+          <span className="box-decoration:clone" style={{ ...box, lineHeight: 2.2 }}>
+            this highlighted phrase wraps onto two lines
+          </span>
+        </div>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function RunningPublishingDemo() {
   return (
     <DemoCanvas title="running" intro="Names an element as the source for a running header or footer in paged media.">
@@ -298,6 +319,40 @@ export function BookmarkStatePublishingDemo() {
         <PagedMediaCard className="bookmark-state:$state" title="Template state" detail="Variable-driven outline state." style={{ ["--state" as string]: "closed" }} />
       </DemoSection>
       <BrowserGatedCssNote property="bookmark-state" value="open" effect="live PDF outline state generation" />
+    </DemoCanvas>
+  );
+}
+
+export function FootnoteDisplayPublishingDemo() {
+  return (
+    <DemoCanvas title="footnote-display" intro="Chooses how footnotes are laid out in the footnote area of paged media.">
+      <DemoSection label="footnote-display:block" note="Each footnote starts as its own block.">
+        <PagedMediaCard className="footnote-display:block" title="Block note" detail="Each footnote starts as its own block." />
+      </DemoSection>
+      <DemoSection label="footnote-display:inline" note="Short notes can sit on the same line.">
+        <PagedMediaCard className="footnote-display:inline" title="Inline note" detail="Short notes can share one line." />
+      </DemoSection>
+      <DemoSection label="footnote-display:compact" note="The formatter may use inline layout when notes fit and block layout when they do not.">
+        <PagedMediaCard className="footnote-display:compact" title="Compact note" detail="Inline when it fits, block when it needs room." />
+      </DemoSection>
+      <BrowserGatedCssNote property="footnote-display" value="block" effect="live paged-media footnote layout" />
+    </DemoCanvas>
+  );
+}
+
+export function FootnotePolicyPublishingDemo() {
+  return (
+    <DemoCanvas title="footnote-policy" intro="Controls how footnote calls and footnote content stay together across page breaks.">
+      <DemoSection label="footnote-policy:auto" note="Lets the formatter decide how much of the note must stay with the reference.">
+        <PagedMediaCard className="footnote-policy:auto" title="Flexible keep" detail="The formatter decides the keep strength." />
+      </DemoSection>
+      <DemoSection label="footnote-policy:line" note="Keeps at least the first footnote line with its reference.">
+        <PagedMediaCard className="footnote-policy:line" title="First line keep" detail="The first line stays near the call." />
+      </DemoSection>
+      <DemoSection label="footnote-policy:block" note="Tries to keep the whole footnote block with its reference.">
+        <PagedMediaCard className="footnote-policy:block" title="Whole note keep" detail="The full note stays nearby when possible." />
+      </DemoSection>
+      <BrowserGatedCssNote property="footnote-policy" value="line" effect="live paged-media footnote keep behavior" />
     </DemoCanvas>
   );
 }

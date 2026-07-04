@@ -14,26 +14,6 @@ describe("line-height (line-height / line-h)", () => {
   assertRule("line-h:none", "");
 });
 
-describe("line-clamp (line-clamp / line-c)", () => {
-  assertRule("line-clamp:3", ".line-clamp\\:3{-webkit-line-clamp:3;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
-  assertRule("line-clamp:none", ".line-clamp\\:none{-webkit-line-clamp:unset;overflow:visible;display:block;-webkit-box-orient:horizontal;}");
-
-  assertRule("line-c:3", "");
-  assertRule("line-clamp:[5]", ".line-clamp\\:\\[5\\]{-webkit-line-clamp:5;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
-  assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
-  assertRule("line-clamp:$x|3", ".line-clamp\\:\\$x\\|3{-webkit-line-clamp:var(--x, 3);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
-
-  for (const narrow of ["overflow:visible", "overflow-x:scroll", "display:block"]) {
-    assertMerge(["line-clamp:2", narrow], `line-clamp:2 ${narrow}`);
-    assertMerge([narrow, "line-clamp:2"], "line-clamp:2");
-  }
-  assertMerge(["line-clamp:2", "line-clamp:3"], "line-clamp:3");
-  assertMerge(["line-clamp:2!", "overflow:visible"], "line-clamp:2!");
-  assertMerge(["overflow:visible", "line-clamp:2!"], "line-clamp:2!");
-  assertMerge(["line-clamp:2@hover", "overflow:visible"], "line-clamp:2@hover overflow:visible");
-  assertMerge(["overflow:visible@hover", "line-clamp:2@hover"], "line-clamp:2@hover");
-});
-
 describe("CSS Line Grid properties", () => {
   assertRule("line-grid:match-parent", ".line-grid\\:match-parent{line-grid:match-parent;}");
   assertRule("line-grid:create", ".line-grid\\:create{line-grid:create;}");

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../_shared/LayoutContextDemos";
 import { propRender } from "../_vocab/vocabRender";
 import { DynamicRangeLimitDemo } from "../adjustments/InteractivityDemo";
-import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../layouts/LayoutDemo";
 import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
 
 const meta = {

@@ -239,6 +239,40 @@ describe("caret-shape / print-color-adjust", () => {
   assertRule("caret:red-500", "");
 });
 
+describe("forced-color-adjust", () => {
+  assertRule("forced-color-adjust:inherit", ".forced-color-adjust\\:inherit{forced-color-adjust:inherit;}");
+  assertRule("forced-color-adjust:initial", ".forced-color-adjust\\:initial{forced-color-adjust:initial;}");
+  assertRule("forced-color-adjust:revert", ".forced-color-adjust\\:revert{forced-color-adjust:revert;}");
+  assertRule("forced-color-adjust:revert-layer", ".forced-color-adjust\\:revert-layer{forced-color-adjust:revert-layer;}");
+  assertRule("forced-color-adjust:unset", ".forced-color-adjust\\:unset{forced-color-adjust:unset;}");
+  assertRule("forced-color-adjust:auto", ".forced-color-adjust\\:auto{forced-color-adjust:auto;}");
+  assertRule("forced-color-adjust:none", ".forced-color-adjust\\:none{forced-color-adjust:none;}");
+  assertRule("forced-color-adjust:preserve-parent-color", ".forced-color-adjust\\:preserve-parent-color{forced-color-adjust:preserve-parent-color;}");
+  assertRule("forced-color-adjust:inherit!", ".forced-color-adjust\\:inherit\\!{forced-color-adjust:inherit !important;}");
+  assertRule("forced-color-adjust:initial!", ".forced-color-adjust\\:initial\\!{forced-color-adjust:initial !important;}");
+  assertRule("forced-color-adjust:revert!", ".forced-color-adjust\\:revert\\!{forced-color-adjust:revert !important;}");
+  assertRule("forced-color-adjust:revert-layer!", ".forced-color-adjust\\:revert-layer\\!{forced-color-adjust:revert-layer !important;}");
+  assertRule("forced-color-adjust:unset!", ".forced-color-adjust\\:unset\\!{forced-color-adjust:unset !important;}");
+  assertRule("forced-color-adjust:auto!", ".forced-color-adjust\\:auto\\!{forced-color-adjust:auto !important;}");
+  assertRule("forced-color-adjust:none!", ".forced-color-adjust\\:none\\!{forced-color-adjust:none !important;}");
+  assertRule("forced-color-adjust:preserve-parent-color!", ".forced-color-adjust\\:preserve-parent-color\\!{forced-color-adjust:preserve-parent-color !important;}");
+
+  assertMerge(["forced-color-adjust:inherit", "forced-color-adjust:initial"], "forced-color-adjust:initial");
+  assertMerge(["forced-color-adjust:initial", "forced-color-adjust:revert"], "forced-color-adjust:revert");
+  assertMerge(["forced-color-adjust:revert", "forced-color-adjust:revert-layer"], "forced-color-adjust:revert-layer");
+  assertMerge(["forced-color-adjust:revert-layer", "forced-color-adjust:unset"], "forced-color-adjust:unset");
+  assertMerge(["forced-color-adjust:unset", "forced-color-adjust:auto"], "forced-color-adjust:auto");
+  assertMerge(["forced-color-adjust:auto", "forced-color-adjust:none"], "forced-color-adjust:none");
+  assertMerge(["forced-color-adjust:none", "forced-color-adjust:preserve-parent-color"], "forced-color-adjust:preserve-parent-color");
+  assertMerge(["forced-color-adjust:preserve-parent-color", "forced-color-adjust:inherit"], "forced-color-adjust:inherit");
+  assertMerge(["forced-color-adjust:auto!", "forced-color-adjust:none"], "forced-color-adjust:auto!");
+  assertMerge(["forced-color-adjust:auto", "forced-color-adjust:none!"], "forced-color-adjust:none!");
+  assertMerge(["forced-color-adjust:auto!", "forced-color-adjust:none!"], "forced-color-adjust:none!");
+  assertMerge(["forced-color-adjust:auto@hover", "forced-color-adjust:none"], "forced-color-adjust:auto@hover forced-color-adjust:none");
+  assertMerge(["forced-color-adjust:auto@hover", "forced-color-adjust:none@hover"], "forced-color-adjust:none@hover");
+  assertMerge(["forced-color-adjust:none", "sr:only"], "forced-color-adjust:none sr:only");
+});
+
 describe("dynamic-range-limit", () => {
   assertRule("dynamic-range-limit:standard", ".dynamic-range-limit\\:standard{dynamic-range-limit:standard;}");
   assertRule("dynamic-range-limit:no-limit", ".dynamic-range-limit\\:no-limit{dynamic-range-limit:no-limit;}");

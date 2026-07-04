@@ -4,14 +4,13 @@ import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
 import { propRender } from "../_vocab/vocabRender";
-import { AnchorNameDemo, BoxDecorationBreakDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningDemo";
+import { AnchorNameDemo, BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, VisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
-const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.publishing, ...tables.navigations } as Record<string, VocabRow[]>;
+const positioningTable = { ...tables.layouts, ...tables.anchors } as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => positioningTable[property]?.map((row) => row.class) ?? [];
 const positioningDemos: [string, ComponentType][] = [
   ["display", DisplayDemo],
   ["box-sizing", BoxSizingDemo],
-  ["box-decoration-break", BoxDecorationBreakDemo],
   ["visibility", VisibilityDemo],
   ["position", PositionDemo],
   ["inset", InsetDemo],

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import tables from "../_vocab/tables.generated.json";
+import { GeneratedRuleGuidanceSection } from "./GeneratedRuleGuidanceSection";
+import { cascadeGuidance, type GeneratedVocabTable } from "./generatedGuidance";
 
-const positioningTable = { ...tables.layouts, ...tables.anchors, ...tables.publishing, ...tables.navigations } as GeneratedVocabTable;
+const positioningTable = { ...tables.layouts, ...tables.anchors } as GeneratedVocabTable;
 
 function displayGuidance(value: string, className: string) {
   const prefix = className.includes(":") ? "" : "Bare shorthand: ";
@@ -109,11 +109,6 @@ function positionVisibilityGuidance(value: string) {
 function positioningGuidance(property: string, value: string, className: string): ReactNode {
   if (property === "display") return displayGuidance(value, className);
   if (property === "box-sizing") return boxSizingGuidance(value, className);
-  if (property === "box-decoration-break") {
-    if (value === "slice") return "Draws one continuous border/background across wrapped inline fragments.";
-    if (value === "clone") return "Draws a complete border/background around each wrapped inline fragment.";
-    return cascadeGuidance("box-decoration-break", value);
-  }
   if (property === "visibility") {
     if (value === "visible") return "Paints the element normally.";
     if (value === "hidden") return "Hides the element while keeping its layout space.";

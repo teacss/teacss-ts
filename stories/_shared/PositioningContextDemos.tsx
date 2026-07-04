@@ -1,6 +1,6 @@
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
-import { PositioningGuidance } from "./positioningGuidance";
+import { DemoCanvas, DemoSection } from "./DemoCanvas";
+import { demoCompactFrame as frame } from "./DemoPrimitives";
+import { PositioningGuidance } from "./PositioningGuidance";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 
@@ -153,22 +153,6 @@ export function FloatDemo() {
           </span>
           Surrounding text flows around the floated element, wrapping below once it clears the box.
         </div>
-      </PositioningGuidance>
-    </DemoCanvas>
-  );
-}
-
-export function BoxDecorationBreakDemo() {
-  return (
-    <DemoCanvas title="box-decoration-break" intro="Controls how borders/backgrounds render when an inline box wraps lines.">
-      <PositioningGuidance property="box-decoration-break" label="box-decoration:" note="Controls whether borders and backgrounds slice across wrapped inline fragments or clone onto each fragment.">
-        <DemoSection label="box-decoration:clone" note="Each wrapped line fragment gets its own full border/background instead of one continuous box.">
-          <div style={{ ...frame, width: 180 }}>
-            <span className="box-decoration:clone" style={{ ...box, lineHeight: 2.2 }}>
-              this highlighted phrase wraps onto two lines
-            </span>
-          </div>
-        </DemoSection>
       </PositioningGuidance>
     </DemoCanvas>
   );

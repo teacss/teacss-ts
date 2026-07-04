@@ -3,9 +3,9 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { BookmarkLabelDemo, BookmarkLevelDemo, BookmarkStateDemo, ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, FootnoteDisplayDemo, FootnotePolicyDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, RunningDemo, StringSetDemo } from "./CountersDemo";
+import { ContentDemo, CounterIncrementDemo, CounterResetDemo, CounterSetDemo, ListImageDemo, ListStylePositionDemo, ListStyleTypeDemo, MarkerSideDemo, QuotesDemo, StringSetDemo } from "./CountersDemo";
 
-const countersTable = { ...tables.contents, ...tables.publishing } as Record<string, VocabRow[]>;
+const countersTable = tables.contents as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => countersTable[property]?.map((row) => row.class) ?? [];
 const assetBackedTokens = new Set(["list-style-image:[url(checkmark.png)]"]);
 const dataTokenMarkup = (token: string) => `data-token="${token.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#x27;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}"`;
@@ -36,12 +36,6 @@ const counterDemos: [string, ComponentType][] = [
   ["content", ContentDemo],
   ["quotes", QuotesDemo],
   ["string-set", StringSetDemo],
-  ["bookmark-level", BookmarkLevelDemo],
-  ["bookmark-label", BookmarkLabelDemo],
-  ["bookmark-state", BookmarkStateDemo],
-  ["running", RunningDemo],
-  ["footnote-display", FootnoteDisplayDemo],
-  ["footnote-policy", FootnotePolicyDemo],
 ];
 
 const guidedDemos = counterDemos;
@@ -87,27 +81,20 @@ test("marker-side demo compares item and parent direction sources", () => {
   expect(html).toContain("parent list direction");
 });
 
-test("paged generated content demos explain named strings, PDF bookmarks, and footnotes", () => {
-  const html = [StringSetDemo, BookmarkLevelDemo, FootnotePolicyDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
+test("paged generated content demos explain named strings", () => {
+  const html = renderToStaticMarkup(<StringSetDemo />);
 
   expect(html).toContain("Named strings are for paged output");
-  expect(html).toContain("PDF bookmark");
-  expect(html).toContain("Footnote policy is a keep rule");
+  expect(html).toContain("running headers");
 });
 
 test("browser-gated generated content demos identify formatter-only CSS", () => {
-  const html = [MarkerSideDemo, StringSetDemo, BookmarkLevelDemo, BookmarkLabelDemo, BookmarkStateDemo, RunningDemo, FootnoteDisplayDemo, FootnotePolicyDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
+  const html = [MarkerSideDemo, StringSetDemo].map((Demo) => renderToStaticMarkup(<Demo />)).join("");
 
   expect(html).toContain('data-support="browser-gated"');
   expect(html).toContain("CSS.supports");
   expect(html).toContain("marker-side");
   expect(html).toContain("string-set");
-  expect(html).toContain("bookmark-level");
-  expect(html).toContain("bookmark-label");
-  expect(html).toContain("bookmark-state");
-  expect(html).toContain("running(chapter)");
-  expect(html).toContain("footnote-display");
-  expect(html).toContain("footnote-policy");
   expect(html).toContain('data-example-mode="paged-output-diagram"');
 });
 
