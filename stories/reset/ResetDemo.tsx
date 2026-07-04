@@ -106,7 +106,7 @@ function ResetSample({ className, resetValue }: { className: string; resetValue?
       </p>
       <div style={resetPreviewFrame}>
         <span data-reset-subject={index} style={variableStyle}>
-          Sample
+          Reset target
         </span>
       </div>
     </div>

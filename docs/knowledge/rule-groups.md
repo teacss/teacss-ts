@@ -506,16 +506,16 @@ filters/  # W3C: Filter Effects
   backdrop-hue-rotate
   backdrop-opacity
   backdrop-filter
-  color-interpolation-filters
-  flood-color
-  flood-opacity
-  lighting-color
 
 compositing/  # W3C: Compositing and Blending, CSS Color
   opacity
   mix-blend-mode
   background-blend-mode
   isolation
+  color-interpolation-filters
+  flood-color
+  flood-opacity
+  lighting-color
 
 masking/  # W3C: CSS Masking
   clip-path
@@ -600,7 +600,7 @@ animations/  # W3C: CSS Animations
   animation-range-start
   animation-range-end
 
-interactivity/  # W3C: CSS Basic User Interface, Pointer Events, CSS Color Adjustment, CSS Color
+adjustment/  # W3C: CSS Basic User Interface, Pointer Events, CSS Color Adjustment, CSS Color
   cursor
   pointer-events
   user-select
@@ -668,5 +668,5 @@ parse -> condition resolution -> normalization -> rule matching -> generation ->
 | `transforms` | `transforms`, `motions` |
 | `rendering` | `graphics`, `transitions` |
 | `scrolling` | `scrolling`, `scrollbars` |
-| `interactivity` | `interactivity`, `navigations`, `graphics` |
-| `a11y` | `navigations`, `interactivity` |
+| `interactivity` | `adjustment`, `navigations`, `graphics` |
+| `a11y` | `navigations`, `adjustment` |

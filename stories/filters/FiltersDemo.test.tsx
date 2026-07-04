@@ -16,16 +16,12 @@ import {
   BackdropSepiaDemo,
   BlurDemo,
   BrightnessDemo,
-  ColorInterpolationFiltersDemo,
   ContrastDemo,
   DropShadowDemo,
   FilterDemo,
-  FloodColorDemo,
-  FloodOpacityDemo,
   GrayscaleDemo,
   HueRotateDemo,
   InvertDemo,
-  LightingColorDemo,
   SaturateDemo,
   SepiaDemo,
 } from "./FiltersDemo";
@@ -62,13 +58,6 @@ const backdropDemos: [string, ComponentType][] = [
   ["backdrop-filter", BackdropFilterDemo],
 ];
 
-const filterEffectDemos: [string, ComponentType][] = [
-  ["color-interpolation-filters", ColorInterpolationFiltersDemo],
-  ["flood-color", FloodColorDemo],
-  ["flood-opacity", FloodOpacityDemo],
-  ["lighting-color", LightingColorDemo],
-];
-
 test.each(foregroundDemos)("%s demo teaches every generated foreground filter token", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
 
@@ -80,15 +69,6 @@ test.each(backdropDemos)("%s demo teaches every generated backdrop filter token"
 
   expectGuidanceTokens(html, generatedTokens(property));
   expect(html).toContain("content behind");
-});
-
-test.each(filterEffectDemos)("%s demo teaches every generated SVG filter-effects token", (property, Demo) => {
-  const html = renderToStaticMarkup(<Demo />);
-  const tokens = generatedTokens(property);
-
-  expect(tokens.length).toBeGreaterThan(0);
-  expectGuidanceTokens(html, tokens);
-  expect(html).toContain("filter primitive");
 });
 
 test("filter demos explain foreground composition and backdrop composition", () => {

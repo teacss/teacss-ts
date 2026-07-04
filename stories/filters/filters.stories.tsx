@@ -13,16 +13,12 @@ import {
   BackdropSepiaDemo,
   BlurDemo,
   BrightnessDemo,
-  ColorInterpolationFiltersDemo,
   ContrastDemo,
   DropShadowDemo,
   FilterDemo,
-  FloodColorDemo,
-  FloodOpacityDemo,
   GrayscaleDemo,
   HueRotateDemo,
   InvertDemo,
-  LightingColorDemo,
   SaturateDemo,
   SepiaDemo,
 } from "./FiltersDemo";
@@ -54,7 +50,3 @@ export const BackdropSepia: Story = { name: "backdrop-sepia", render: propRender
 export const BackdropHueRotate: Story = { name: "backdrop-hue-rotate", render: propRender("filters", "backdrop-hue-rotate", BackdropHueRotateDemo) };
 export const BackdropOpacity: Story = { name: "backdrop-opacity", render: propRender("filters", "backdrop-opacity", BackdropOpacityDemo) };
 export const BackdropFilter: Story = { name: "backdrop-filter", render: propRender("filters", "backdrop-filter", BackdropFilterDemo) };
-export const ColorInterpolationFilters: Story = { name: "color-interpolation-filters", render: propRender("filters", "color-interpolation-filters", ColorInterpolationFiltersDemo) };
-export const FloodColor: Story = { name: "flood-color", render: propRender("filters", "flood-color", FloodColorDemo) };
-export const FloodOpacity: Story = { name: "flood-opacity", render: propRender("filters", "flood-opacity", FloodOpacityDemo) };
-export const LightingColor: Story = { name: "lighting-color", render: propRender("filters", "lighting-color", LightingColorDemo) };

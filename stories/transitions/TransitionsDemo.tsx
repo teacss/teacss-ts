@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
@@ -16,6 +17,10 @@ const box: CSSProperties = {
 };
 
 const demoRow: CSSProperties = { ...rulePreviewRow, gap: 12 };
+const viewFrame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
+const viewMuted = "color-mix(in oklab, currentColor 58%, transparent)";
+const viewAccent = "#0f766e";
+const viewSoft = "color-mix(in oklab, #0f766e 15%, transparent)";
 
 function transitionGuidance() {
   return "Use for common interactive UI where color, opacity, shadow, and transform state change should animate instead of snapping.";
@@ -229,5 +234,95 @@ export function TransitionDelayDemo() {
         </div>
       </div>
     </GuidedTransitionDemo>
+  );
+}
+
+function ViewTransitionPanel({ className, title, detail, children, style }: { className: string; title: ReactNode; detail: ReactNode; children?: ReactNode; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={className}>
+      <section className={className} style={{ ...viewFrame, width: 300, minHeight: 132, display: "grid", gap: 8, alignContent: "start", ...style }}>
+        <strong>{title}</strong>
+        <span style={{ color: viewMuted, fontSize: 12 }}>{detail}</span>
+        {children}
+      </section>
+    </LabeledSample>
+  );
+}
+
+function MiniPage({ active = false }: { active?: boolean }) {
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "80px 1fr", gap: 8, alignItems: "stretch" }}>
+      <div style={{ background: active ? viewAccent : "color-mix(in oklab, currentColor 9%, transparent)", minHeight: 58 }} />
+      <div style={{ display: "grid", gap: 5 }}>
+        <span style={{ height: 8, background: active ? viewAccent : "color-mix(in oklab, currentColor 16%, transparent)" }} />
+        <span style={{ height: 8, width: "70%", background: "color-mix(in oklab, currentColor 12%, transparent)" }} />
+        <span style={{ height: 8, width: "52%", background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
+      </div>
+    </div>
+  );
+}
+
+export function ViewTransitionScopeDemo() {
+  return (
+    <DemoCanvas title="view-transition-scope" intro="Limits which subtree contributes to a View Transition capture.">
+      <DemoSection label="view-transition-scope:none" note="Keeps this subtree out of the View Transition capture.">
+        <ViewTransitionPanel className="view-transition-scope:none" title="local update only" detail="no transition capture">
+          <MiniPage />
+        </ViewTransitionPanel>
+      </DemoSection>
+      <DemoSection label="view-transition-scope:all" note="Lets the page shell participate in the shared transition capture.">
+        <ViewTransitionPanel className="view-transition-scope:all" title="captures the page shell" detail="full transition scope">
+          <MiniPage active />
+        </ViewTransitionPanel>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTransitionGroupDemo() {
+  return (
+    <DemoCanvas title="view-transition-group" intro="Controls how an element participates in View Transition grouping.">
+      <DemoSection label="view-transition-group:normal" note="Uses the default grouping behavior for the captured element.">
+        <ViewTransitionPanel className="view-transition-group:normal" title="normal group" detail="default transition group">
+          <MiniPage />
+        </ViewTransitionPanel>
+      </DemoSection>
+      <DemoSection label="view-transition-group:contain" note="Keeps a component transition grouped inside its own captured boundary.">
+        <ViewTransitionPanel className="view-transition-group:contain" title="contained card group" detail="card animates as one unit" style={{ background: viewSoft }}>
+          <MiniPage active />
+        </ViewTransitionPanel>
+      </DemoSection>
+      <DemoSection label="view-transition-group:gallery" note="Names a shared group for related gallery items.">
+        <ViewTransitionPanel className="view-transition-group:gallery" title="gallery group" detail="related cards transition together">
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
+            <span style={{ height: 42, background: viewAccent }} />
+            <span style={{ height: 42, background: viewSoft, outline: `1px solid ${viewAccent}` }} />
+            <span style={{ height: 42, background: viewSoft, outline: `1px solid ${viewAccent}` }} />
+          </div>
+        </ViewTransitionPanel>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ViewTransitionClassDemo() {
+  return (
+    <DemoCanvas title="view-transition-class" intro="Assigns one or more classes to generated View Transition pseudo-elements.">
+      <DemoSection label="view-transition-class:none" note="Does not add an extra transition class to the generated pseudo-elements.">
+        <ViewTransitionPanel className="view-transition-class:none" title="unclassified transition" detail="default pseudo-element styling">
+          <MiniPage />
+        </ViewTransitionPanel>
+      </DemoSection>
+      <DemoSection label="view-transition-class:card" note="Adds a card transition class for shared pseudo-element styling.">
+        <ViewTransitionPanel className="view-transition-class:card" title="card transition class" detail="shared card animation style">
+          <MiniPage active />
+        </ViewTransitionPanel>
+      </DemoSection>
+      <DemoSection label="view-transition-class:[card_featured]" note="Adds multiple classes so a featured card can receive more specific transition styling.">
+        <ViewTransitionPanel className="view-transition-class:[card_featured]" title="featured transition class" detail="card + featured classes">
+          <div style={{ padding: 10, background: viewAccent, color: "#fff", fontWeight: 700 }}>featured card</div>
+        </ViewTransitionPanel>
+      </DemoSection>
+    </DemoCanvas>
   );
 }

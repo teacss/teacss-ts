@@ -18,6 +18,9 @@ const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repe
 const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
 const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--teacss-accent, #0f766e)", overflowWrap: "anywhere" };
 const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems: "center", padding: 12, overflow: "hidden", outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
+const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "border-box" };
+const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
+const sceneAccentBox: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
 const exampleRowsCss = `
 [data-generated-example-row] {
   display: grid;
@@ -400,6 +403,175 @@ function exampleNote(profile: ReferenceProfile, rows: readonly VocabRow[], previ
   return "Each sample focuses on one generated token form for this property.";
 }
 
+function previewLabelForRow(row: VocabRow) {
+  const value = normalizedValue(tokenValue(row.class));
+  if (!value) return row.class;
+  if (value.startsWith("--") || value.startsWith("$")) return value.includes("|") ? value.replace("|", " fallback ") : value;
+  if (value.startsWith("[") && value.endsWith("]")) return value.slice(1, -1).replace(/_/g, " ").replace(/-/g, " ");
+  return value.replace(/_/g, " ").replace(/-/g, " ");
+}
+
+function exampleSubjectProps(category: string, property: string, profile: ReferenceProfile, owner: string, index: number, row: VocabRow, extraClassName = "") {
+  return {
+    className: `vr-example-subject vr-example-${profile}${extraClassName ? ` ${extraClassName}` : ""} ${row.class}`,
+    "data-example-mode": "generated-preview",
+    "data-example-profile": profile,
+    "data-example-owner": owner,
+    "data-example-index": index,
+    "data-example-token": row.class,
+    "data-example-property": `${category}/${property}`,
+  };
+}
+
+function exampleSceneFor(category: string, property: string, profile: ReferenceProfile) {
+  if (category === "anchors" || property.startsWith("position-try") || property === "position-visibility" || property === "anchor-scope") return "anchor-placement";
+  if (category === "publishing" || property.startsWith("column") || property === "margin-trim" || property === "orphans" || property === "widows") return "article-flow";
+  if (category === "overflows" || property.includes("ellipsis") || property.includes("truncate") || property === "max-lines" || property === "continue") return "text-flow";
+  if (category === "scrolling" && property.includes("group")) return "scroll-flow";
+  if (category === "backgrounds" && property.startsWith("background-position")) return "background-position";
+  if (category === "borders" || category === "outlines" || category === "shadows" || property === "border" || property === "outline" || property.includes("ring")) return "edge-boundary";
+  if (category === "transitions" || category === "animations" || property === "keyframes" || property.startsWith("view-transition")) return "motion-state";
+  if (category === "adjustment") return "control-state";
+  if (category === "navigations") return "navigation-path";
+  if (category === "typography" || category === "decorations" || category === "fonts" || category === "contents" || category === "speech") return "type-sample";
+  if (profile === "color") return "color-swatch";
+  if (profile === "length") return "length-measure";
+  return "property-state";
+}
+
+function ExampleScene({ category, property, profile, row, owner, index }: { category: string; property: string; profile: ReferenceProfile; row: VocabRow; owner: string; index: number }) {
+  const label = previewLabelForRow(row);
+  const attrs = exampleSubjectProps(category, property, profile, owner, index, row);
+  const scene = exampleSceneFor(category, property, profile);
+
+  if (scene === "anchor-placement") {
+    return (
+      <div data-example-scene={scene} style={{ ...sceneShell, position: "relative", minHeight: 132, padding: 10, background: "linear-gradient(135deg, color-mix(in oklab, currentColor 5%, transparent), color-mix(in oklab, currentColor 1%, transparent))" }}>
+        <div style={{ ...sceneAccentBox, width: "fit-content" }}>anchor target</div>
+        <div {...attrs} style={{ position: "absolute", insetInlineEnd: 10, insetBlockEnd: 12, width: 106, minHeight: 54, alignContent: "center", justifyItems: "center", gap: 3, textAlign: "center" }}>
+          <strong style={{ fontSize: 12 }}>floating panel</strong>
+          <span style={sceneFineText}>{label}</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (scene === "article-flow") {
+    return (
+      <article {...attrs} data-example-scene={scene} style={{ ...sceneShell, width: "100%", minHeight: 132, padding: 10, fontSize: 12, lineHeight: 1.35 }}>
+        <strong>Article layout</strong>
+        <p style={{ margin: "6px 0 0" }}>A compact story block shows how this value changes columns, page breaks, and editorial flow.</p>
+        <p style={{ margin: "6px 0 0", color: muted }}>Continuation text keeps enough copy for the browser to reveal the layout behavior.</p>
+      </article>
+    );
+  }
+
+  if (scene === "text-flow") {
+    return (
+      <p {...attrs} data-example-scene={scene} style={{ ...sceneShell, width: "100%", minHeight: 108, margin: 0, padding: 10, fontSize: 12.5, lineHeight: 1.35 }}>
+        <strong>Release notes</strong>: this long paragraph is intentionally constrained so overflow, ellipsis, and line limits have real copy to act on.
+      </p>
+    );
+  }
+
+  if (scene === "scroll-flow") {
+    return (
+      <div {...attrs} data-example-scene={scene} style={{ ...sceneShell, minHeight: 120, padding: 8, overflow: "auto", display: "grid", gap: 6 }}>
+        <span style={sceneAccentBox}>scroll target</span>
+        <span style={sceneFineText}>marker group</span>
+        <span style={{ ...sceneFineText, minHeight: 40 }}>extra scrollable content</span>
+      </div>
+    );
+  }
+
+  if (scene === "background-position") {
+    return (
+      <div
+        {...attrs}
+        data-example-scene={scene}
+        style={{
+          ...sceneShell,
+          minHeight: 112,
+          backgroundImage: "radial-gradient(circle at center, #0f766e 0 10px, transparent 11px), linear-gradient(135deg, color-mix(in oklab, currentColor 9%, transparent), color-mix(in oklab, currentColor 2%, transparent))",
+          backgroundSize: "48px 48px, auto",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <span style={{ ...sceneFineText, display: "inline-block", padding: 8 }}>{label}</span>
+      </div>
+    );
+  }
+
+  if (scene === "edge-boundary") {
+    return (
+      <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", placeItems: "center", padding: 12 }}>
+        <div {...attrs} style={{ minWidth: 92, minHeight: 58, display: "grid", placeItems: "center", padding: 10, background: "color-mix(in oklab, currentColor 4%, transparent)", fontSize: 12, fontWeight: 650 }}>
+          edge box
+        </div>
+      </div>
+    );
+  }
+
+  if (scene === "motion-state") {
+    return (
+      <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", placeItems: "center", padding: 12 }}>
+        <div {...attrs} style={{ minWidth: 96, minHeight: 48, display: "grid", placeItems: "center", background: "#0f766e", color: "#fff", fontSize: 12, fontWeight: 650 }}>
+          motion state
+        </div>
+      </div>
+    );
+  }
+
+  if (scene === "control-state") {
+    return (
+      <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", placeItems: "center", padding: 12 }}>
+        <button {...attrs} type="button" style={{ border: 0, background: "#0f766e", color: "#fff", padding: "8px 10px", font: "inherit", fontSize: 12, fontWeight: 650 }}>
+          control state
+        </button>
+      </div>
+    );
+  }
+
+  if (scene === "navigation-path") {
+    return (
+      <div data-example-scene={scene} style={{ ...sceneShell, minHeight: 112, display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 5, padding: 8 }}>
+        {["up", "current", "right", "left", "next", "down"].map((item) => (
+          <span key={item} {...(item === "current" ? attrs : {})} style={{ display: "grid", placeItems: "center", minHeight: 28, background: item === "current" ? "#0f766e" : "color-mix(in oklab, currentColor 7%, transparent)", color: item === "current" ? "#fff" : undefined, fontSize: 11.5 }}>
+            {item}
+          </span>
+        ))}
+      </div>
+    );
+  }
+
+  if (scene === "type-sample") {
+    return (
+      <p {...attrs} data-example-scene={scene} style={{ ...sceneShell, margin: 0, minHeight: 112, padding: 10, fontSize: 13, lineHeight: 1.45, textDecorationLine: category === "decorations" ? "underline" : undefined }}>
+        Type sample with{" "}
+        <ruby>
+          漢<rt>kan</rt>
+        </ruby>
+        , wrapped words, and punctuation for the browser to shape.
+      </p>
+    );
+  }
+
+  if (scene === "color-swatch" || scene === "length-measure") {
+    return (
+      <span {...attrs} data-example-scene={scene}>
+        {label}
+      </span>
+    );
+  }
+
+  return (
+    <div {...attrs} data-example-scene={scene} style={{ ...sceneShell, minHeight: 96, display: "grid", placeItems: "center", padding: 12, textAlign: "center" }}>
+      <strong style={{ fontSize: 12 }}>property state</strong>
+      <span style={sceneFineText}>{label}</span>
+    </div>
+  );
+}
+
 function RuleExamplePreview({ category, property, profile, rows }: { category: string; property: string; profile: ReferenceProfile; rows: VocabRow[] }) {
   if (rows.length === 0) return null;
   const previewRows = representativeRows(rows);
@@ -421,9 +593,7 @@ function RuleExamplePreview({ category, property, profile, rows }: { category: s
               <div key={row.class} style={exampleCard}>
                 <code style={exampleLabel}>{row.class}</code>
                 <div style={exampleFrame}>
-                  <span className={`vr-example-subject vr-example-${profile} ${row.class}`} data-example-mode="generated-preview" data-example-profile={profile} data-example-owner={owner} data-example-index={index} data-example-token={row.class}>
-                    Sample
-                  </span>
+                  <ExampleScene category={category} property={property} profile={profile} row={row} owner={owner} index={index} />
                 </div>
               </div>
             ))}

@@ -1,21 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import {
-  AnimationCompositionDemo,
-  AnimationDelayDemo,
-  AnimationDemo,
-  AnimationDirectionDemo,
-  AnimationDurationDemo,
-  AnimationFillModeDemo,
-  AnimationIterationCountDemo,
-  AnimationNameDemo,
-  AnimationPlayStateDemo,
-  AnimationRangeDemo,
-  AnimationRangeEndDemo,
-  AnimationRangeStartDemo,
-  AnimationTimelineDemo,
-  AnimationTimingFunctionDemo,
-} from "./AnimationsDemo";
+import { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
+import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 
 const meta = {
   title: "standard/animations",
@@ -25,7 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Animation: Story = { name: "animation", render: propRender("animations", "animation", AnimationDemo) };
-export const Keyframes: Story = { name: "keyframes", render: propRender("animations", "keyframes") };
+export const Keyframes: Story = { name: "keyframes", render: propRender("animations", "keyframes", KeyframesDemo) };
 export const AnimationName: Story = { name: "animation-name", render: propRender("animations", "animation-name", AnimationNameDemo) };
 export const AnimationDuration: Story = { name: "animation-duration", render: propRender("animations", "animation-duration", AnimationDurationDemo) };
 export const AnimationTimingFunction: Story = { name: "animation-timing-function", render: propRender("animations", "animation-timing-function", AnimationTimingFunctionDemo) };

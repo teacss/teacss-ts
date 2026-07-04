@@ -97,6 +97,15 @@ function positionAreaGuidance(value: string) {
   return `Targets the ${value} region of the anchor positioning grid.`;
 }
 
+function positionVisibilityGuidance(value: string) {
+  if (value === "always") return "Keeps the anchor-positioned element represented regardless of anchor validity, visibility, or overflow checks.";
+  if (value === "anchors-valid") return "Hides the positioned element when its anchor references cannot be resolved.";
+  if (value === "anchors-visible") return "Hides the positioned element when every referenced anchor is not visibly represented.";
+  if (value === "no-overflow") return "Hides the positioned element when its anchor positioning would overflow the relevant viewport or scrollport.";
+  if (value === "[anchors-valid_no-overflow]") return "Combines anchor validity and overflow checks; underscores become spaces in the emitted CSS.";
+  return cascadeGuidance("position-visibility", value);
+}
+
 function positioningGuidance(property: string, value: string, className: string): ReactNode {
   if (property === "display") return displayGuidance(value, className);
   if (property === "box-sizing") return boxSizingGuidance(value, className);
@@ -119,6 +128,7 @@ function positioningGuidance(property: string, value: string, className: string)
   if (property === "anchor-name") return anchorNameGuidance(value);
   if (property === "position-anchor") return positionAnchorGuidance(value);
   if (property === "position-area") return positionAreaGuidance(value);
+  if (property === "position-visibility") return positionVisibilityGuidance(value);
   return `Sets ${property} to ${value}.`;
 }
 

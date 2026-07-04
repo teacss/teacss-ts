@@ -3,22 +3,9 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import {
-  AnimationCompositionDemo,
-  AnimationDelayDemo,
-  AnimationDemo,
-  AnimationDirectionDemo,
-  AnimationDurationDemo,
-  AnimationFillModeDemo,
-  AnimationIterationCountDemo,
-  AnimationNameDemo,
-  AnimationPlayStateDemo,
-  AnimationRangeDemo,
-  AnimationRangeEndDemo,
-  AnimationRangeStartDemo,
-  AnimationTimelineDemo,
-  AnimationTimingFunctionDemo,
-} from "./AnimationsDemo";
+import { propRender } from "../_vocab/vocabRender";
+import { AnimationRangeDemo, AnimationRangeEndDemo, AnimationRangeStartDemo, AnimationTimelineDemo, KeyframesDemo } from "./AnimationAuthoredDemo";
+import { AnimationCompositionDemo, AnimationDelayDemo, AnimationDemo, AnimationDirectionDemo, AnimationDurationDemo, AnimationFillModeDemo, AnimationIterationCountDemo, AnimationNameDemo, AnimationPlayStateDemo, AnimationTimingFunctionDemo } from "./AnimationsDemo";
 
 const animationsTable = tables.animations as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => animationsTable[property]?.map((row) => row.class) ?? [];
@@ -34,21 +21,53 @@ const animationDemos: [string, ComponentType][] = [
   ["animation-composition", AnimationCompositionDemo],
   ["animation-delay", AnimationDelayDemo],
   ["animation-duration", AnimationDurationDemo],
-  ["animation-timeline", AnimationTimelineDemo],
-  ["animation-range", AnimationRangeDemo],
-  ["animation-range-start", AnimationRangeStartDemo],
-  ["animation-range-end", AnimationRangeEndDemo],
 ];
+
+const authoredAnimationDemos = [
+  ["keyframes", KeyframesDemo, ["keyframes:spin", "named keyframes"]],
+  ["animation-timeline", AnimationTimelineDemo, ["animation-timeline:[scroll()]", "scroll progress"]],
+  ["animation-range", AnimationRangeDemo, ["animation-range:[entry]", "entry phase"]],
+  ["animation-range-start", AnimationRangeStartDemo, ["animation-range-start:[entry]", "start boundary"]],
+  ["animation-range-end", AnimationRangeEndDemo, ["animation-range-end:[exit]", "end boundary"]],
+] as const;
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
   for (const token of tokens) expect(html).toContain(token);
 };
+
+function coreExamplesHtml(html: string) {
+  const examplesStart = html.indexOf('data-examples-reference="open"');
+  const referenceStart = html.indexOf('data-token-reference="collapsed"');
+  return referenceStart === -1 ? html.slice(examplesStart) : html.slice(examplesStart, referenceStart);
+}
 
 test.each(animationDemos)("%s demo teaches every generated animation token", (property, Demo) => {
   const html = renderToStaticMarkup(<Demo />);
   const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
 
   expect(missingTokens).toEqual([]);
+});
+
+test.each(authoredAnimationDemos)("%s animation demo renders authored cases instead of generated token cards", (property, Demo, markers) => {
+  const html = renderToStaticMarkup(<Demo />);
+
+  for (const marker of markers) expect(html).toContain(marker);
+  expect(html).not.toContain("Representative tokens");
+  expect(html).not.toContain(`${property}:</code>`);
+  expect(html).not.toContain('data-example-mode="generated-preview"');
+});
+
+test.each(authoredAnimationDemos)("%s animation story keeps generated tokens in token reference", (property, Demo) => {
+  const Render = propRender("animations", property, Demo);
+  const html = renderToStaticMarkup(<Render />);
+  const coreHtml = coreExamplesHtml(html);
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token.replace(/"/g, "&quot;")}`));
+
+  expect(missingTokens).toEqual([]);
+  expect(coreHtml).not.toContain("Representative tokens");
+  expect(coreHtml).not.toContain(`${property}:</code>`);
+  expect(coreHtml).not.toContain('data-example-mode="generated-preview"');
+  expect(html).toContain('data-token-reference="collapsed"');
 });
 
 test("animation demos teach named animations, keyframe names, and timing controls", () => {

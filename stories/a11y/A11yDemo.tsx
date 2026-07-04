@@ -6,7 +6,7 @@ import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedG
 import { ruleFrame } from "../_shared/RuleTokenGallery";
 import tables from "../_vocab/tables.generated.json";
 
-const a11yTable = { ...tables.interactivity, ...tables.navigations } as GeneratedVocabTable;
+const a11yTable = { ...tables.adjustment, ...tables.navigations } as GeneratedVocabTable;
 const buttonStyle: CSSProperties = { justifySelf: "start", padding: "10px 14px", border: "1px solid color-mix(in oklab, currentColor 18%, transparent)", background: "color-mix(in oklab, currentColor 5%, transparent)", color: "inherit", font: "inherit" };
 
 function screenReaderGuidance(_value: string, className: string) {

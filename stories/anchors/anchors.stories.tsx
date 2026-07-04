@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { AnchorNameDemo, PositionAnchorDemo, PositionAreaDemo } from "../positioning/PositioningDemo";
+import { AnchorNameDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo } from "../positioning/PositioningDemo";
 
 const meta = {
   title: "standard/anchors",
@@ -13,6 +13,6 @@ export const AnchorName: Story = { name: "anchor-name", render: propRender("anch
 export const AnchorScope: Story = { name: "anchor-scope", render: propRender("anchors", "anchor-scope") };
 export const PositionAnchor: Story = { name: "position-anchor", render: propRender("anchors", "position-anchor", PositionAnchorDemo) };
 export const PositionArea: Story = { name: "position-area", render: propRender("anchors", "position-area", PositionAreaDemo) };
-export const PositionVisibility: Story = { name: "position-visibility", render: propRender("anchors", "position-visibility") };
-export const PositionTryFallbacks: Story = { name: "position-try-fallbacks", render: propRender("anchors", "position-try-fallbacks") };
-export const PositionTryOrder: Story = { name: "position-try-order", render: propRender("anchors", "position-try-order") };
+export const PositionVisibility: Story = { name: "position-visibility", render: propRender("anchors", "position-visibility", PositionVisibilityDemo) };
+export const PositionTryFallbacks: Story = { name: "position-try-fallbacks", render: propRender("anchors", "position-try-fallbacks", PositionTryFallbacksDemo) };
+export const PositionTryOrder: Story = { name: "position-try-order", render: propRender("anchors", "position-try-order", PositionTryOrderDemo) };

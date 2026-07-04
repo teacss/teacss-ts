@@ -3,9 +3,11 @@ import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
+import { ColorInterpolationFiltersDemo, FloodColorDemo, FloodOpacityDemo, LightingColorDemo } from "../filters/FiltersDemo";
 import { BackgroundBlendModeDemo, IsolationDemo, MixBlendModeDemo, OpacityDemo } from "./CompositingDemo";
 
 const compositingTable = tables.compositing as Record<string, VocabRow[]>;
+const filterTable = tables.filters as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => compositingTable[property]?.map((row) => row.class) ?? [];
 
 const compositingDemos: [string, ComponentType][] = [
@@ -13,6 +15,10 @@ const compositingDemos: [string, ComponentType][] = [
   ["mix-blend-mode", MixBlendModeDemo],
   ["background-blend-mode", BackgroundBlendModeDemo],
   ["opacity", OpacityDemo],
+  ["color-interpolation-filters", ColorInterpolationFiltersDemo],
+  ["flood-color", FloodColorDemo],
+  ["flood-opacity", FloodOpacityDemo],
+  ["lighting-color", LightingColorDemo],
 ];
 
 const expectTokens = (html: string, tokens: readonly string[]) => {
@@ -81,6 +87,13 @@ test("isolation demo teaches normal, isolated, and cascade reset values", () => 
 
   expectTokens(html, ["isolation:auto", "isolation:isolate", "isolation:inherit", "isolation:initial", "isolation:revert", "isolation:revert-layer", "isolation:unset"]);
   expect(html).toContain("stacking context");
+});
+
+test("SVG filter color primitives belong to compositing", () => {
+  for (const property of ["color-interpolation-filters", "flood-color", "flood-opacity", "lighting-color"]) {
+    expect(compositingTable[property]?.length).toBeGreaterThan(0);
+    expect(filterTable[property]).toBeUndefined();
+  }
 });
 
 const liveCompositingSamples: [string, ComponentType, string][] = [

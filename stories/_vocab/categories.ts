@@ -634,10 +634,6 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "backdrop-opacity", prefixes: ["backdrop-opacity"], values: percentRamp },
     { property: "backdrop-filter", prefixes: ["backdrop-filter"], values: c.filterValues },
     { property: "backdrop-filter", bare: true, prefixes: [], values: ["backdrop-filter"] },
-    { property: "color-interpolation-filters", prefixes: ["color-interpolation-filters"], values: c.colorInterpolationFiltersValues },
-    { property: "flood-color", prefixes: ["flood-color"], values: colorValues },
-    { property: "flood-opacity", prefixes: ["flood-opacity"], values: percentRamp },
-    { property: "lighting-color", prefixes: ["lighting-color"], values: colorValues },
   ],
 
   compositing: [
@@ -645,6 +641,10 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "mix-blend-mode", prefixes: ["mix-blend-mode"], values: c.mixBlendModeValues },
     { property: "background-blend-mode", prefixes: ["bg-blend-mode"], values: c.backgroundBlendModeValues },
     { property: "isolation", prefixes: ["isolation"], values: c.isolationValues },
+    { property: "color-interpolation-filters", prefixes: ["color-interpolation-filters"], values: c.colorInterpolationFiltersValues },
+    { property: "flood-color", prefixes: ["flood-color"], values: colorValues },
+    { property: "flood-opacity", prefixes: ["flood-opacity"], values: percentRamp },
+    { property: "lighting-color", prefixes: ["lighting-color"], values: colorValues },
   ],
 
   masking: [
@@ -743,7 +743,7 @@ export const categories: Record<string, VocabGroup[]> = {
     { property: "animation-range-end", prefixes: ["animation-range-end"], values: ["normal", "[cover]", "[entry]", "[exit]"] },
   ],
 
-  interactivity: [
+  adjustment: [
     { property: "cursor", prefixes: ["cursor"], values: c.cursorValues },
     { property: "pointer-events", prefixes: ["pointer-events"], values: c.pointerEventsValues },
     { property: "user-select", prefixes: ["user-select"], values: c.userSelectValues },

@@ -1,0 +1,303 @@
+import type { CSSProperties, ReactNode } from "react";
+import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { LabeledSample } from "../_shared/DemoPrimitives";
+import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+
+const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
+const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
+const articleText = "TeaCSS documents long-form layouts with stable, explicit utilities so generated articles, manuals, and paged output stay predictable across templates.";
+
+function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} style={{ ...frame, width: 320, columnGap: 14, lineHeight: 1.45, ...style }}>
+        {children ?? articleText}
+      </div>
+    </LabeledSample>
+  );
+}
+
+function ColumnFillBlock({ className, label }: { className: string; label: string }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} style={{ ...frame, width: 300, minHeight: 132, columnCount: 3, columnGap: 12, lineHeight: 1.35 }}>
+        <strong style={{ display: "block", marginBottom: 6 }}>{label}</strong>
+        alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
+      </div>
+    </LabeledSample>
+  );
+}
+
+function PageSheet({ className, label, children, style }: { className: string; label: string; children: ReactNode; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={className}>
+      <section className={className} style={{ ...frame, width: 174, minHeight: 196, padding: 12, background: "#fff", color: "#111827", boxShadow: "0 0 0 1px rgb(17 24 39 / 0.12), 0 12px 30px rgb(15 23 42 / 0.12)", ...style }}>
+        <div style={{ display: "flex", justifyContent: "space-between", borderBottom: "1px solid #d1d5db", paddingBottom: 6, marginBottom: 10, fontSize: 11, textTransform: "uppercase" }}>
+          <span>{label}</span>
+          <span>@page</span>
+        </div>
+        <div style={{ display: "grid", gap: 8, fontSize: 12, lineHeight: 1.35 }}>
+          {children}
+          <div style={{ height: 54, border: "1px dashed #9ca3af", background: "repeating-linear-gradient(0deg, #f3f4f6 0 5px, #fff 5px 10px)" }} />
+        </div>
+      </section>
+    </LabeledSample>
+  );
+}
+
+function TrimCard({ className, label, block = false }: { className: string; label: string; block?: boolean }) {
+  return (
+    <LabeledSample label={className}>
+      <div className={className} style={{ ...frame, width: 260, display: "grid", gap: block ? 0 : 8 }}>
+        <p style={{ margin: block ? "18px 0" : "0 12px", padding: "5px 7px", background: "color-mix(in oklab, currentColor 6%, transparent)" }}>first child margin</p>
+        <p style={{ margin: block ? "18px 0" : "0 12px", padding: "5px 7px", background: "color-mix(in oklab, currentColor 6%, transparent)" }}>{label}</p>
+      </div>
+    </LabeledSample>
+  );
+}
+
+function LineKeepBlock({ className, title, detail, beforeLines, afterLines }: { className: string; title: string; detail: string; beforeLines: number; afterLines: number }) {
+  return (
+    <LabeledSample label={className}>
+      <section style={{ ...frame, width: 300, display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, alignItems: "stretch" }}>
+        <div style={{ border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", padding: 8, minHeight: 120 }}>
+          <strong style={{ fontSize: 12 }}>{title}</strong>
+          <div style={{ display: "grid", gap: 4, marginTop: 8 }}>
+            {Array.from({ length: beforeLines }, (_, index) => (
+              <span key={index} style={{ height: 7, background: "color-mix(in oklab, #0f766e 55%, transparent)" }} />
+            ))}
+          </div>
+        </div>
+        <div style={{ border: "1px dashed color-mix(in oklab, currentColor 18%, transparent)", padding: 8, minHeight: 120 }}>
+          <p className={className} style={{ margin: 0, fontSize: 12, lineHeight: 1.4 }}>
+            {detail}
+          </p>
+          <div style={{ display: "grid", gap: 4, marginTop: 8 }}>
+            {Array.from({ length: afterLines }, (_, index) => (
+              <span key={index} style={{ height: 7, background: "color-mix(in oklab, currentColor 16%, transparent)" }} />
+            ))}
+          </div>
+        </div>
+      </section>
+    </LabeledSample>
+  );
+}
+
+function PagedMediaCard({ className, title, detail, style }: { className: string; title: string; detail: ReactNode; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={className}>
+      <section data-example-mode="paged-output-diagram" className={className} style={{ ...frame, margin: 0, minWidth: 184, maxWidth: 260, minHeight: 94, display: "grid", gap: 4, alignContent: "start", ...style }}>
+        <strong>{title}</strong>
+        <span>{detail}</span>
+      </section>
+    </LabeledSample>
+  );
+}
+
+export function ColumnCountDemo() {
+  return (
+    <DemoCanvas title="column-count" intro="Sets the preferred number of columns for multi-column content.">
+      <DemoSection label="column-count:2" note="Splits article copy into two balanced reading columns.">
+        <MultiColumnBlock className="column-count:2" />
+      </DemoSection>
+      <DemoSection label="column-count:3" note="Adds another column for denser magazine-style copy.">
+        <MultiColumnBlock className="column-count:3" />
+      </DemoSection>
+      <DemoSection label="column-count:auto" note="Lets column-width and available inline size choose the count.">
+        <MultiColumnBlock className="column-count:auto column-width:[20ch]" />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ColumnWidthDemo() {
+  return (
+    <DemoCanvas title="column-width" intro="Sets the preferred width of columns in a multi-column container.">
+      <DemoSection label="column-width:12" note="Creates narrow columns when the container has room.">
+        <MultiColumnBlock className="column-width:12" style={{ width: 300 }} />
+      </DemoSection>
+      <DemoSection label="column-width:1c" note="Uses the theme container scale as a preferred measure.">
+        <MultiColumnBlock className="column-width:1c" style={{ width: 340 }} />
+      </DemoSection>
+      <DemoSection label="column-width:[20ch]" note="Uses an exact readable measure for prose columns.">
+        <MultiColumnBlock className="column-width:[20ch]" style={{ width: 360 }}>
+          <strong>preferred measure</strong> {articleText}
+        </MultiColumnBlock>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ColumnFillDemo() {
+  return (
+    <DemoCanvas title="column-fill" intro="Chooses whether multi-column content is balanced across columns or filled sequentially.">
+      <DemoSection label="column-fill:balance" note="Balances content so columns end at similar heights.">
+        <ColumnFillBlock className="column-fill:balance" label="balanced columns" />
+      </DemoSection>
+      <DemoSection label="column-fill:auto" note="Fills one column before continuing into the next, useful for paged or fixed-height contexts.">
+        <ColumnFillBlock className="column-fill:auto" label="sequential fill" />
+      </DemoSection>
+      <DemoSection label="column-fill:balance-all" note="Asks the formatter to balance all columns, including fragmented/paged output.">
+        <ColumnFillBlock className="column-fill:balance-all" label="balanced all fragments" />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function ColumnSpanPublishingDemo() {
+  return (
+    <DemoCanvas title="column-span" intro="Controls whether an element stays in one column or spans across all columns in a multi-column layout.">
+      <DemoSection label="column-span:all" note="A heading can interrupt the full column set before prose continues below it.">
+        <MultiColumnBlock className="columns:3" style={{ width: 340 }}>
+          <h3 className="column-span:all" style={{ ...box, margin: "0 0 8px" }}>
+            spans all columns
+          </h3>
+          {articleText}
+        </MultiColumnBlock>
+      </DemoSection>
+      <DemoSection label="column-span:none" note="The marker remains inside the current column flow.">
+        <MultiColumnBlock className="columns:3" style={{ width: 340 }}>
+          <strong className="column-span:none" style={box}>
+            stays in flow
+          </strong>{" "}
+          {articleText}
+        </MultiColumnBlock>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function MarginTrimDemo() {
+  return (
+    <DemoCanvas title="margin-trim" intro="Lets a container trim child margins at its own block or inline edges.">
+      <DemoSection label="margin-trim:block" note="Trims the first and last child block margins at the container edges.">
+        <TrimCard className="margin-trim:block" label="trimmed edge" block />
+      </DemoSection>
+      <DemoSection label="margin-trim:inline" note="Trims inline-side child margins so the content aligns with the container edge.">
+        <TrimCard className="margin-trim:inline" label="inline margins trimmed" />
+      </DemoSection>
+      <DemoSection label="margin-trim:[block_inline]" note="Combines block and inline trimming when both edges need cleanup.">
+        <TrimCard className="margin-trim:[block_inline]" label="block and inline trim" block />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function PagePublishingDemo() {
+  return (
+    <DemoCanvas title="page" intro="Assigns an element to a named page type in paged media and print output.">
+      <DemoSection label="page:auto" note="Follows the surrounding paged-media context.">
+        <PageSheet className="page:auto" label="default">
+          <strong>auto page</strong>
+          <span>Uses the default @page rule.</span>
+        </PageSheet>
+      </DemoSection>
+      <DemoSection label="page:invoice" note="Targets an @page invoice rule for generated documents.">
+        <PageSheet className="page:invoice" label="invoice">
+          <strong>named page</strong>
+          <span>Uses invoice margins and headers.</span>
+        </PageSheet>
+      </DemoSection>
+      <DemoSection label="page:appendix" note="Targets a separate appendix page template.">
+        <PageSheet className="page:appendix" label="appendix">
+          <strong>named page</strong>
+          <span>Switches to appendix page furniture.</span>
+        </PageSheet>
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function OrphansDemo() {
+  return (
+    <DemoCanvas title="orphans" intro="Sets the minimum number of lines that must remain before a page or column break.">
+      <DemoSection label="orphans:2" note="Keeps at least two lines before the break when possible.">
+        <LineKeepBlock className="orphans:2" title="keeps lines before break" detail="The last fragment needs enough lines before it can break." beforeLines={2} afterLines={3} />
+      </DemoSection>
+      <DemoSection label="orphans:3" note="Requires a stronger keep before the fragment break.">
+        <LineKeepBlock className="orphans:3" title="keeps lines before break" detail="Three lines must stay in the earlier fragment." beforeLines={3} afterLines={2} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function WidowsDemo() {
+  return (
+    <DemoCanvas title="widows" intro="Sets the minimum number of lines that must remain after a page or column break.">
+      <DemoSection label="widows:2" note="Keeps at least two lines after the break when possible.">
+        <LineKeepBlock className="widows:2" title="keeps lines after break" detail="The next fragment starts with enough lines to read." beforeLines={3} afterLines={2} />
+      </DemoSection>
+      <DemoSection label="widows:3" note="Requires a stronger keep after the fragment break.">
+        <LineKeepBlock className="widows:3" title="keeps lines after break" detail="Three lines must start the next fragment." beforeLines={2} afterLines={3} />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+export function RunningPublishingDemo() {
+  return (
+    <DemoCanvas title="running" intro="Names an element as the source for a running header or footer in paged media.">
+      <DemoSection label="running:none" note="Leaves a heading as normal content rather than capturing it for page furniture.">
+        <PagedMediaCard className="running:none" title="Normal heading" detail="Not captured for page headers or footers." />
+      </DemoSection>
+      <DemoSection label="running:chapter" note="Captures this heading as the chapter source for running headers.">
+        <PagedMediaCard className="running:chapter" title="Chapter source" detail="running header source" />
+      </DemoSection>
+      <DemoSection label="running:--folio" note="Uses a custom identifier for a footer or folio source.">
+        <PagedMediaCard className="running:--folio" title="Folio source" detail="Custom running footer source." />
+      </DemoSection>
+      <BrowserGatedCssNote property="position" value="running(chapter)" effect="live paged-media margin box rendering" />
+    </DemoCanvas>
+  );
+}
+
+export function BookmarkLevelPublishingDemo() {
+  return (
+    <DemoCanvas title="bookmark-level" intro="Creates generated document or PDF bookmarks and chooses their outline depth.">
+      <DemoSection label="bookmark-level:none" note="Keeps a heading out of the generated bookmark outline.">
+        <PagedMediaCard className="bookmark-level:none" title="Preface label" detail="Not included in the outline." />
+      </DemoSection>
+      <DemoSection label="bookmark-level:1" note="Creates a top-level bookmark.">
+        <PagedMediaCard className="bookmark-level:1" title="1. Chapter" detail="Top-level PDF bookmark." />
+      </DemoSection>
+      <DemoSection label="bookmark-level:2" note="Creates a nested bookmark below the level 1 chapter.">
+        <PagedMediaCard className="bookmark-level:2" title="1.1 Section" detail="nested outline" />
+      </DemoSection>
+      <BrowserGatedCssNote property="bookmark-level" value="1" effect="live PDF outline generation" />
+    </DemoCanvas>
+  );
+}
+
+export function BookmarkLabelPublishingDemo() {
+  return (
+    <DemoCanvas title="bookmark-label" intro="Chooses the label text used by a generated document or PDF bookmark.">
+      <DemoSection label="bookmark-label:[content(text)]" note="Uses the element's visible text as the bookmark label.">
+        <PagedMediaCard className="bookmark-label:[content(text)]" title="Visible title" detail="Uses content(text)." />
+      </DemoSection>
+      <DemoSection label="bookmark-label:[attr(title)]" note="Uses an attribute value as the generated bookmark label.">
+        <PagedMediaCard className="bookmark-label:[attr(title)]" title="Attribute title" detail="attribute title" />
+      </DemoSection>
+      <DemoSection label="bookmark-label:$label" note="Reads the label recipe from a CSS variable.">
+        <PagedMediaCard className="bookmark-label:$label" title="Template label" detail="Variable-driven label recipe." style={{ ["--label" as string]: "content(text)" }} />
+      </DemoSection>
+      <BrowserGatedCssNote property="bookmark-label" value="content(text)" effect="live PDF outline label generation" />
+    </DemoCanvas>
+  );
+}
+
+export function BookmarkStatePublishingDemo() {
+  return (
+    <DemoCanvas title="bookmark-state" intro="Chooses whether generated document or PDF bookmarks start expanded or collapsed.">
+      <DemoSection label="bookmark-state:open" note="Starts a short outline branch expanded for scanning.">
+        <PagedMediaCard className="bookmark-state:open" title="Expanded chapter" detail="Children are visible in the outline." />
+      </DemoSection>
+      <DemoSection label="bookmark-state:closed" note="Starts a long outline branch collapsed.">
+        <PagedMediaCard className="bookmark-state:closed" title="Collapsed appendix" detail="collapsed outline" />
+      </DemoSection>
+      <DemoSection label="bookmark-state:$state" note="Reads the open or closed state from a CSS variable.">
+        <PagedMediaCard className="bookmark-state:$state" title="Template state" detail="Variable-driven outline state." style={{ ["--state" as string]: "closed" }} />
+      </DemoSection>
+      <BrowserGatedCssNote property="bookmark-state" value="open" effect="live PDF outline state generation" />
+    </DemoCanvas>
+  );
+}

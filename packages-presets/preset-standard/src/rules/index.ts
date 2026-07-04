@@ -66,7 +66,8 @@ export const transforms: Rule<Theme>[] = transformRules;
 export const motions: Rule<Theme>[] = [];
 export const transitions: Rule<Theme>[] = transitionRules;
 export const animations: Rule<Theme>[] = animationRules;
-export const interactivity: Rule<Theme>[] = [...interactivityRules, ...a11yRules];
+export const adjustment: Rule<Theme>[] = [...interactivityRules, ...a11yRules];
+export const interactivity: Rule<Theme>[] = adjustment;
 export const navigations: Rule<Theme>[] = [];
 
 export const rules: Rule<Theme>[] = [
@@ -105,6 +106,6 @@ export const rules: Rule<Theme>[] = [
   motions,
   transitions,
   animations,
-  interactivity,
+  adjustment,
   navigations,
 ].flat(1);

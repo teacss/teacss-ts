@@ -45,7 +45,7 @@ Group order:
 - [motions](#motions)
 - [transitions](#transitions)
 - [animations](#animations)
-- [interactivity](#interactivity)
+- [adjustment](#adjustment)
 - [navigations](#navigations)
 
 ---
@@ -4820,55 +4820,6 @@ Group order:
 | `backdrop-filter:unset` | `backdrop-filter:unset;` |
 | … | Storybook 展示剩余 1 条生成示例 |
 
-### color-interpolation-filters
-
-| 名称 | 结果 |
-|---|---|
-| `color-interpolation-filters:auto` | `color-interpolation-filters:auto;` |
-| `color-interpolation-filters:sRGB` | `color-interpolation-filters:sRGB;` |
-| `color-interpolation-filters:linearRGB` | `color-interpolation-filters:linearRGB;` |
-| `color-interpolation-filters:inherit` | `color-interpolation-filters:inherit;` |
-| `color-interpolation-filters:initial` | `color-interpolation-filters:initial;` |
-| `color-interpolation-filters:revert` | `color-interpolation-filters:revert;` |
-| … | Storybook 展示剩余 2 条生成示例 |
-
-### flood-color
-
-| 名称 | 结果 |
-|---|---|
-| `flood-color:gray-100` | `flood-color:var(--color-gray-100);` |
-| `flood-color:gray-150` | `flood-color:var(--color-gray-150);` |
-| `flood-color:gray-200` | `flood-color:var(--color-gray-200);` |
-| `flood-color:gray-300` | `flood-color:var(--color-gray-300);` |
-| `flood-color:gray-400` | `flood-color:var(--color-gray-400);` |
-| `flood-color:gray-500` | `flood-color:var(--color-gray-500);` |
-| … | Storybook 展示剩余 370 条生成示例 |
-
-### flood-opacity
-
-| 名称 | 结果 |
-|---|---|
-| `flood-opacity:0` | `flood-opacity:0%;` |
-| `flood-opacity:5` | `flood-opacity:5%;` |
-| `flood-opacity:10` | `flood-opacity:10%;` |
-| `flood-opacity:20` | `flood-opacity:20%;` |
-| `flood-opacity:25` | `flood-opacity:25%;` |
-| `flood-opacity:30` | `flood-opacity:30%;` |
-| … | Storybook 展示剩余 9 条生成示例 |
-
-### lighting-color
-
-| 名称 | 结果 |
-|---|---|
-| `lighting-color:gray-100` | `lighting-color:var(--color-gray-100);` |
-| `lighting-color:gray-150` | `lighting-color:var(--color-gray-150);` |
-| `lighting-color:gray-200` | `lighting-color:var(--color-gray-200);` |
-| `lighting-color:gray-300` | `lighting-color:var(--color-gray-300);` |
-| `lighting-color:gray-400` | `lighting-color:var(--color-gray-400);` |
-| `lighting-color:gray-500` | `lighting-color:var(--color-gray-500);` |
-| … | Storybook 展示剩余 370 条生成示例 |
-
-
 ## compositing
 
 ### opacity
@@ -4918,6 +4869,54 @@ Group order:
 | `isolation:revert` | `isolation:revert;` |
 | `isolation:revert-layer` | `isolation:revert-layer;` |
 | … | Storybook 展示剩余 1 条生成示例 |
+
+### color-interpolation-filters
+
+| 名称 | 结果 |
+|---|---|
+| `color-interpolation-filters:auto` | `color-interpolation-filters:auto;` |
+| `color-interpolation-filters:sRGB` | `color-interpolation-filters:sRGB;` |
+| `color-interpolation-filters:linearRGB` | `color-interpolation-filters:linearRGB;` |
+| `color-interpolation-filters:inherit` | `color-interpolation-filters:inherit;` |
+| `color-interpolation-filters:initial` | `color-interpolation-filters:initial;` |
+| `color-interpolation-filters:revert` | `color-interpolation-filters:revert;` |
+| … | Storybook 展示剩余 2 条生成示例 |
+
+### flood-color
+
+| 名称 | 结果 |
+|---|---|
+| `flood-color:gray-100` | `flood-color:var(--color-gray-100);` |
+| `flood-color:gray-150` | `flood-color:var(--color-gray-150);` |
+| `flood-color:gray-200` | `flood-color:var(--color-gray-200);` |
+| `flood-color:gray-300` | `flood-color:var(--color-gray-300);` |
+| `flood-color:gray-400` | `flood-color:var(--color-gray-400);` |
+| `flood-color:gray-500` | `flood-color:var(--color-gray-500);` |
+| … | Storybook 展示剩余 370 条生成示例 |
+
+### flood-opacity
+
+| 名称 | 结果 |
+|---|---|
+| `flood-opacity:0` | `flood-opacity:0%;` |
+| `flood-opacity:5` | `flood-opacity:5%;` |
+| `flood-opacity:10` | `flood-opacity:10%;` |
+| `flood-opacity:20` | `flood-opacity:20%;` |
+| `flood-opacity:25` | `flood-opacity:25%;` |
+| `flood-opacity:30` | `flood-opacity:30%;` |
+| … | Storybook 展示剩余 9 条生成示例 |
+
+### lighting-color
+
+| 名称 | 结果 |
+|---|---|
+| `lighting-color:gray-100` | `lighting-color:var(--color-gray-100);` |
+| `lighting-color:gray-150` | `lighting-color:var(--color-gray-150);` |
+| `lighting-color:gray-200` | `lighting-color:var(--color-gray-200);` |
+| `lighting-color:gray-300` | `lighting-color:var(--color-gray-300);` |
+| `lighting-color:gray-400` | `lighting-color:var(--color-gray-400);` |
+| `lighting-color:gray-500` | `lighting-color:var(--color-gray-500);` |
+| … | Storybook 展示剩余 370 条生成示例 |
 
 
 ## masking
@@ -5650,7 +5649,7 @@ Group order:
 | `animation-range-end:[exit]` | `animation-range-end:exit;` |
 
 
-## interactivity
+## adjustment
 
 ### cursor
 

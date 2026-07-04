@@ -102,6 +102,35 @@ test("generic generated previews also apply the real TeaCSS class", () => {
   expect(html).toContain('data-example-token="column-width:auto"');
 });
 
+test("generic anchor positioning previews use an anchor placement scene", () => {
+  const Render = propRender("anchors", "position-try-order");
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain('data-example-scene="anchor-placement"');
+  expect(html).toContain("anchor target");
+  expect(html).toContain("floating panel");
+  expect(html).toContain('data-example-token="position-try-order:most-width"');
+});
+
+test("generic text overflow previews use constrained copy instead of standalone boxes", () => {
+  const Render = propRender("overflows", "max-lines");
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain('data-example-scene="text-flow"');
+  expect(html).toContain("Release notes");
+  expect(html).toContain("long paragraph");
+  expect(html).toContain('data-example-token="max-lines:2"');
+});
+
+test("generic boundary previews use an edge-focused box scene", () => {
+  const Render = propRender("borders", "border");
+  const html = renderToStaticMarkup(<Render />);
+
+  expect(html).toContain('data-example-scene="edge-boundary"');
+  expect(html).toContain("edge box");
+  expect(html).toContain('data-example-token="border"');
+});
+
 test("generic color references use background-color style palette groups", () => {
   const Render = propRender("outlines", "outline-color");
   const html = renderToStaticMarkup(<Render />);
@@ -148,6 +177,23 @@ test("every generated preview sample applies the token as a real class", async (
       for (const [, className, token] of previewSamples) {
         if (!className.split(/\s+/).includes(token)) misses.push(`${category}/${property}: ${token}`);
       }
+    }
+  }
+
+  expect(misses).toEqual([]);
+}, 60_000);
+
+test("standard story demos do not render generic Sample placeholders", async () => {
+  const misses: string[] = [];
+
+  for (const [category, pages] of Object.entries(data)) {
+    const module = await storyModuleFor(category);
+    for (const property of Object.keys(pages)) {
+      const story = storyFor(module, property);
+      if (!story) continue;
+
+      const html = renderStory(story);
+      if (html.includes(">Sample<")) misses.push(`${category}/${property}`);
     }
   }
 

@@ -9,6 +9,7 @@ type FilterTarget = "foreground" | "backdrop";
 type FilterDemoRow = GeneratedGuidanceRow;
 
 const filterTable = tables.filters as GeneratedVocabTable;
+const generatedTables = tables as Record<string, GeneratedVocabTable>;
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 const swatch: CSSProperties = {
   width: 132,
@@ -59,7 +60,8 @@ const labelValue = (value: string) => {
 };
 
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
-  return rowsForGeneratedGuidance(filterTable, property, guidance);
+  const sourceTable = Object.values(generatedTables).find((table) => Object.hasOwn(table, property)) ?? filterTable;
+  return rowsForGeneratedGuidance(sourceTable, property, guidance);
 }
 
 function cascadeGuidance(property: string, value: string) {

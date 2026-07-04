@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { propRender } from "../_vocab/vocabRender";
-import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../positioning/PositioningDemo";
+import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../positioning/PositioningDemo";
 
 const meta = {
   title: "standard/layouts",
@@ -17,4 +17,4 @@ export const Float: Story = { name: "float", render: propRender("layouts", "floa
 export const Clear: Story = { name: "clear", render: propRender("layouts", "clear", ClearDemo) };
 export const Inset: Story = { name: "inset", render: propRender("layouts", "inset", InsetDemo) };
 export const ZIndex: Story = { name: "z-index", render: propRender("layouts", "z-index", ZIndexDemo) };
-export const Overlay: Story = { name: "overlay", render: propRender("layouts", "overlay") };
+export const Overlay: Story = { name: "overlay", render: propRender("layouts", "overlay", OverlayDemo) };

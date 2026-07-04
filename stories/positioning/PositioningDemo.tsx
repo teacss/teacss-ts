@@ -244,6 +244,63 @@ export function ZIndexDemo() {
   );
 }
 
+function OverlayLayerSample({ className, state, supporting }: { className: string; state: "closing" | "removed"; supporting: string }) {
+  const isClosing = state === "closing";
+
+  return (
+    <div style={{ ...frame, position: "relative", minHeight: 172, overflow: "hidden", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 132px", gap: 12, alignItems: "stretch" }}>
+      <div style={{ display: "grid", gap: 7, alignContent: "start", minWidth: 0 }}>
+        <div style={{ height: 10, width: "68%", borderRadius: 2, background: "color-mix(in oklab, currentColor 16%, transparent)" }} />
+        <div style={{ height: 10, width: "92%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
+        <div style={{ height: 10, width: "78%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
+        <span style={{ ...box, width: "fit-content", marginTop: 8 }}>open popover</span>
+        <p style={{ margin: "8px 0 0", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{supporting}</p>
+      </div>
+
+      <div style={{ position: "relative", minHeight: 132, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)" }}>
+        {isClosing ? <div style={{ position: "absolute", inset: 0, background: "rgb(15 23 42 / 0.28)" }} /> : null}
+        <div
+          className={className}
+          style={{
+            position: "absolute",
+            insetInline: 14,
+            top: isClosing ? 26 : 70,
+            minHeight: 74,
+            display: "grid",
+            alignContent: "center",
+            justifyItems: "center",
+            gap: 4,
+            padding: 12,
+            border: "1px solid color-mix(in oklab, #0f766e 58%, currentColor)",
+            background: isClosing ? "#f8fafc" : "color-mix(in oklab, currentColor 8%, transparent)",
+            color: isClosing ? "#111827" : "color-mix(in oklab, currentColor 45%, transparent)",
+            boxShadow: isClosing ? "0 18px 38px rgb(15 23 42 / 0.24)" : "none",
+            opacity: isClosing ? 1 : 0.54,
+            outline: isClosing ? "3px solid rgb(20 184 166 / 0.22)" : "1px dashed color-mix(in oklab, currentColor 22%, transparent)",
+          }}
+        >
+          <strong style={{ fontSize: 12.5 }}>{isClosing ? "top-layer panel" : "no overlay panel"}</strong>
+          <span style={{ fontSize: 11.5 }}>{isClosing ? "discrete exit" : "removed immediately"}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function OverlayDemo() {
+  return (
+    <DemoCanvas title="overlay" intro="Controls whether a top-layer element remains rendered as an overlay while display or overlay changes transition discretely.">
+      <DemoSection label="overlay:auto" note="Keeps the top-layer panel represented during a discrete exit, so a closing animation can still be seen before the element is removed.">
+        <OverlayLayerSample className="overlay:auto" state="closing" supporting="The page is dimmed while the top-layer panel finishes its exit." />
+      </DemoSection>
+
+      <DemoSection label="overlay:none" note="Leaves no preserved overlay rendering. Use this when a dialog or popover should disappear as soon as it is closed.">
+        <OverlayLayerSample className="overlay:none" state="removed" supporting="The page returns to normal immediately because no overlay exit state is kept." />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
 export function InsetDemo() {
   return (
     <DemoCanvas title="inset" intro="Pins the edges of an absolutely positioned child — all four at once, or per axis.">
@@ -316,6 +373,252 @@ export function PositionAreaDemo() {
           </div>
         </div>
       </PositioningGuidance>
+    </DemoCanvas>
+  );
+}
+
+function PositionVisibilityScene({ className, anchorLabel, panelTitle, panelDetail, status, overflow = false, dimAnchor = false, combined = false }: { className: string; anchorLabel: string; panelTitle: string; panelDetail: string; status: string; overflow?: boolean; dimAnchor?: boolean; combined?: boolean }) {
+  const suppressed = status === "suppressed";
+
+  return (
+    <div style={{ ...frame, minHeight: 152, display: "grid", gridTemplateColumns: "minmax(110px, 0.85fr) minmax(170px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
+      <div style={{ display: "grid", alignContent: "center", gap: 8, minWidth: 0 }}>
+        <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{combined ? "two guards" : status}</span>
+        <span
+          style={{
+            ...box,
+            width: "fit-content",
+            opacity: dimAnchor ? 0.42 : 1,
+            outline: anchorLabel === "missing anchor" ? "1px dashed color-mix(in oklab, currentColor 34%, transparent)" : undefined,
+            background: anchorLabel === "missing anchor" ? "transparent" : box.background,
+            color: anchorLabel === "missing anchor" ? "color-mix(in oklab, currentColor 58%, transparent)" : box.color,
+          }}
+        >
+          {anchorLabel}
+        </span>
+      </div>
+
+      <div style={{ position: "relative", minHeight: 124, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "linear-gradient(135deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", overflow: overflow ? "hidden" : "visible" }}>
+        <span style={{ position: "absolute", insetInlineStart: 10, insetBlockStart: 8, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>{overflow ? "viewport edge" : "anchor field"}</span>
+        <div
+          className={className}
+          style={{
+            position: "absolute",
+            insetBlockStart: 42,
+            insetInlineStart: overflow ? "58%" : "18%",
+            width: 126,
+            minHeight: 62,
+            display: "grid",
+            alignContent: "center",
+            justifyItems: "center",
+            gap: 3,
+            padding: 10,
+            border: suppressed ? "1px dashed color-mix(in oklab, currentColor 30%, transparent)" : "1px solid color-mix(in oklab, #0f766e 60%, currentColor)",
+            background: suppressed ? "color-mix(in oklab, currentColor 4%, transparent)" : "#f8fafc",
+            color: suppressed ? "color-mix(in oklab, currentColor 52%, transparent)" : "#111827",
+            opacity: suppressed ? 0.52 : 1,
+            boxShadow: suppressed ? "none" : "0 12px 28px rgb(15 23 42 / 0.14)",
+          }}
+        >
+          <strong style={{ fontSize: 12 }}>{panelTitle}</strong>
+          <span style={{ fontSize: 11.5, textAlign: "center" }}>{panelDetail}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PositionVisibilityDemo() {
+  return (
+    <DemoCanvas title="position-visibility" intro="Controls when an anchor-positioned element is hidden because its anchor is invalid, invisible, or overflowing.">
+      <DemoSection label="position-vis:always" note="Keeps the anchored panel represented even when the anchor state would otherwise be guarded.">
+        <PositionVisibilityScene className="position-vis:always" anchorLabel="visible anchor" panelTitle="panel remains" panelDetail="always" status="visible" />
+      </DemoSection>
+
+      <DemoSection label="position-vis:anchors-valid" note="Suppresses the panel when the referenced anchor is missing or no longer resolves.">
+        <PositionVisibilityScene className="position-vis:anchors-valid" anchorLabel="missing anchor" panelTitle="panel hidden" panelDetail="invalid anchor" status="suppressed" />
+      </DemoSection>
+
+      <DemoSection label="position-vis:anchors-visible" note="Suppresses the panel when the anchor exists but is not visibly represented.">
+        <PositionVisibilityScene className="position-vis:anchors-visible" anchorLabel="hidden anchor" panelTitle="panel hidden" panelDetail="anchor not visible" status="suppressed" dimAnchor />
+      </DemoSection>
+
+      <DemoSection label="position-vis:no-overflow" note="Suppresses a placement that would push the anchored panel beyond the viewport or scrollport edge.">
+        <PositionVisibilityScene className="position-vis:no-overflow" anchorLabel="edge anchor" panelTitle="panel hidden" panelDetail="would overflow" status="suppressed" overflow />
+      </DemoSection>
+
+      <DemoSection label="position-vis:[anchors-valid_no-overflow]" note="Combines two guards: the anchor must resolve and the positioned panel must fit.">
+        <PositionVisibilityScene className="position-vis:[anchors-valid_no-overflow]" anchorLabel="valid anchor" panelTitle="panel allowed" panelDetail="valid + fits" status="visible" combined />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+function TryStep({ children, active = false }: { children: string; active?: boolean }) {
+  return (
+    <span
+      style={{
+        padding: "3px 6px",
+        border: active ? "1px solid color-mix(in oklab, #0f766e 70%, currentColor)" : "1px solid color-mix(in oklab, currentColor 16%, transparent)",
+        background: active ? "#0f766e" : "color-mix(in oklab, currentColor 4%, transparent)",
+        color: active ? "#fff" : "color-mix(in oklab, currentColor 62%, transparent)",
+        fontSize: 11.5,
+        fontWeight: active ? 650 : 500,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function PositionTryFallbackScene({ className, result, detail, steps, placement }: { className: string; result: string; detail: string; steps: string[]; placement: "clipped" | "block" | "inline" | "named" | "ordered" }) {
+  const panelStyle =
+    placement === "clipped"
+      ? { insetBlockStart: -8, insetInlineEnd: 18, opacity: 0.58 }
+      : placement === "block"
+        ? { insetBlockStart: 76, insetInlineEnd: 18 }
+        : placement === "inline"
+          ? { insetBlockStart: 38, insetInlineStart: 14 }
+          : placement === "named"
+            ? { insetBlockStart: 74, insetInlineStart: 26 }
+            : { insetBlockStart: 72, insetInlineStart: 78 };
+
+  return (
+    <div style={{ ...frame, minHeight: 166, display: "grid", gridTemplateColumns: "minmax(128px, 0.85fr) minmax(220px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
+      <div style={{ display: "grid", alignContent: "center", gap: 10, minWidth: 0 }}>
+        <strong style={{ fontSize: 12.5 }}>{result}</strong>
+        <span style={{ fontSize: 11.5, lineHeight: 1.35, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{detail}</span>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
+          {steps.map((step, index) => (
+            <TryStep key={step} active={index === steps.length - 1}>
+              {step}
+            </TryStep>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ position: "relative", minHeight: 142, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "linear-gradient(135deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", overflow: "hidden" }}>
+        <span style={{ position: "absolute", insetBlockStart: 9, insetInlineStart: 10, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>viewport edge</span>
+        <span style={{ ...box, position: "absolute", insetBlockStart: 34, insetInlineEnd: 18, fontSize: 12 }}>anchor</span>
+        <span style={{ position: "absolute", insetBlockStart: -10, insetInlineEnd: 18, width: 116, minHeight: 46, display: "grid", placeItems: "center", border: "1px dashed color-mix(in oklab, currentColor 30%, transparent)", color: "color-mix(in oklab, currentColor 48%, transparent)", fontSize: 11.5 }}>
+          preferred
+        </span>
+        <div
+          className={className}
+          style={{
+            position: "absolute",
+            width: 126,
+            minHeight: 52,
+            display: "grid",
+            alignContent: "center",
+            justifyItems: "center",
+            gap: 3,
+            padding: 9,
+            border: "1px solid color-mix(in oklab, #0f766e 62%, currentColor)",
+            background: "#f8fafc",
+            color: "#111827",
+            boxShadow: "0 12px 28px rgb(15 23 42 / 0.14)",
+            ...panelStyle,
+          }}
+        >
+          <strong style={{ fontSize: 12 }}>{result}</strong>
+          <span style={{ fontSize: 11.5 }}>{detail}</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PositionTryFallbacksDemo() {
+  return (
+    <DemoCanvas title="position-try-fallbacks" intro="Lists fallback placements for an anchor-positioned element when its preferred placement does not fit.">
+      <DemoSection label="position-try-fallbacks:none" note="Leaves the preferred placement in place, even when it overflows the available viewport area.">
+        <PositionTryFallbackScene className="position-try-fallbacks:none" result="preferred overflows" detail="no fallback" steps={["preferred"]} placement="clipped" />
+      </DemoSection>
+
+      <DemoSection label="position-try-fallbacks:flip-block" note="Tries the opposite block side so a panel above an anchor can move below it when the top edge is crowded.">
+        <PositionTryFallbackScene className="position-try-fallbacks:flip-block" result="flipped block" detail="below anchor" steps={["preferred", "flip-block"]} placement="block" />
+      </DemoSection>
+
+      <DemoSection label="position-try-fallbacks:flip-inline" note="Tries the opposite inline side so a panel near the right edge can move to the left side of the anchor.">
+        <PositionTryFallbackScene className="position-try-fallbacks:flip-inline" result="flipped inline" detail="left side" steps={["preferred", "flip-inline"]} placement="inline" />
+      </DemoSection>
+
+      <DemoSection label="position-try-fallbacks:--fallback" note="Uses a named @position-try option when a project needs a custom fallback placement.">
+        <PositionTryFallbackScene className="position-try-fallbacks:--fallback" result="named try option" detail="--fallback" steps={["preferred", "--fallback"]} placement="named" />
+      </DemoSection>
+
+      <DemoSection label="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" note="Lists multiple fallback attempts in order, including a named custom option after built-in flips.">
+        <PositionTryFallbackScene className="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" result="ordered fallback" detail="third option" steps={["flip-inline", "flip-block", "--fallback"]} placement="ordered" />
+      </DemoSection>
+    </DemoCanvas>
+  );
+}
+
+function PositionTryOrderCandidate({ active, className, title, detail, style }: { active: boolean; className: string; title: string; detail: string; style: Record<string, string | number> }) {
+  return (
+    <div
+      className={active ? className : undefined}
+      style={{
+        position: "absolute",
+        display: "grid",
+        alignContent: "center",
+        justifyItems: "center",
+        gap: 2,
+        padding: 8,
+        border: active ? "1px solid color-mix(in oklab, #0f766e 62%, currentColor)" : "1px dashed color-mix(in oklab, currentColor 26%, transparent)",
+        background: active ? "#f8fafc" : "color-mix(in oklab, currentColor 4%, transparent)",
+        color: active ? "#111827" : "color-mix(in oklab, currentColor 52%, transparent)",
+        boxShadow: active ? "0 12px 28px rgb(15 23 42 / 0.14)" : "none",
+        ...style,
+      }}
+    >
+      <strong style={{ fontSize: 12 }}>{title}</strong>
+      <span style={{ fontSize: 11.5 }}>{detail}</span>
+    </div>
+  );
+}
+
+function PositionTryOrderScene({ className, metric, active }: { className: string; metric: string; active: "first" | "wide" | "tall" | "block" | "inline" }) {
+  return (
+    <div style={{ ...frame, minHeight: 166, display: "grid", gridTemplateColumns: "minmax(128px, 0.85fr) minmax(220px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
+      <div style={{ display: "grid", alignContent: "center", gap: 8, minWidth: 0 }}>
+        <strong style={{ fontSize: 12.5 }}>{metric}</strong>
+        <span style={{ fontSize: 11.5, lineHeight: 1.35, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>The highlighted candidate is the one this ordering mode prefers.</span>
+      </div>
+
+      <div style={{ position: "relative", minHeight: 142, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "linear-gradient(135deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", overflow: "hidden" }}>
+        <span style={{ ...box, position: "absolute", insetBlockStart: 57, insetInlineStart: "44%", fontSize: 12 }}>anchor</span>
+        <PositionTryOrderCandidate active={active === "first"} className={className} title="source order" detail="first fit" style={{ insetBlockStart: 16, insetInlineStart: 14, width: 92, minHeight: 42 }} />
+        <PositionTryOrderCandidate active={active === "wide" || active === "inline"} className={className} title={active === "inline" ? "inline axis" : "more width"} detail="wide slot" style={{ insetBlockStart: 16, insetInlineEnd: 12, width: 128, minHeight: 42 }} />
+        <PositionTryOrderCandidate active={active === "tall" || active === "block"} className={className} title={active === "block" ? "block axis" : "more height"} detail="tall slot" style={{ insetBlockEnd: 12, insetInlineStart: 38, width: 92, minHeight: 64 }} />
+      </div>
+    </div>
+  );
+}
+
+export function PositionTryOrderDemo() {
+  return (
+    <DemoCanvas title="position-try-order" intro="Ranks anchor-position fallback candidates when more than one placement can fit.">
+      <DemoSection label="position-try-order:normal" note="Keeps the declared fallback order: the first successful placement wins.">
+        <PositionTryOrderScene className="position-try-order:normal" metric="source order" active="first" />
+      </DemoSection>
+
+      <DemoSection label="position-try-order:most-width" note="Chooses the fitting fallback with the most available width.">
+        <PositionTryOrderScene className="position-try-order:most-width" metric="more width" active="wide" />
+      </DemoSection>
+
+      <DemoSection label="position-try-order:most-height" note="Chooses the fitting fallback with the most available height.">
+        <PositionTryOrderScene className="position-try-order:most-height" metric="more height" active="tall" />
+      </DemoSection>
+
+      <DemoSection label="position-try-order:most-block-size" note="Chooses by the writing-mode block axis instead of physical height.">
+        <PositionTryOrderScene className="position-try-order:most-block-size" metric="block axis" active="block" />
+      </DemoSection>
+
+      <DemoSection label="position-try-order:most-inline-size" note="Chooses by the writing-mode inline axis instead of physical width.">
+        <PositionTryOrderScene className="position-try-order:most-inline-size" metric="inline axis" active="inline" />
+      </DemoSection>
     </DemoCanvas>
   );
 }
