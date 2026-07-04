@@ -12,7 +12,7 @@ import { colors } from "../../packages-presets/preset-standard/src/themes/colors
 import { spacing } from "../../packages-presets/preset-standard/src/themes/spacing";
 
 export type VocabGroup = {
-  /** Page name for this group — the CSS property (e.g. "width", "min-width"). */
+  /** Page name for this group — shared values merge into one page (e.g. "width"). */
   property: string;
   /** Class prefixes, e.g. ["p", "px", "py"]. Ignored when `bare` is true. */
   prefixes: string[];
@@ -103,17 +103,17 @@ export const categories: Record<string, VocabGroup[]> = {
 
   sizing: [
     { property: "width", prefixes: ["w"], values: c.sizingValues },
+    { property: "width", prefixes: ["min-w"], values: c.sizingValues },
+    { property: "width", prefixes: ["max-w"], values: [...c.sizingValues, "none"] },
     { property: "height", prefixes: ["h"], values: c.sizingValues },
-    { property: "min-width", prefixes: ["min-w"], values: c.sizingValues },
-    { property: "max-width", prefixes: ["max-w"], values: c.sizingValues },
-    { property: "min-height", prefixes: ["min-h"], values: c.sizingValues },
-    { property: "max-height", prefixes: ["max-h"], values: c.sizingValues },
-    { property: "x-size", prefixes: ["x-size"], values: c.sizingValues },
-    { property: "y-size", prefixes: ["y-size"], values: c.sizingValues },
-    { property: "min-x-size", prefixes: ["min-x-size"], values: c.sizingValues },
-    { property: "max-x-size", prefixes: ["max-x-size"], values: c.sizingValues },
-    { property: "min-y-size", prefixes: ["min-y-size"], values: c.sizingValues },
-    { property: "max-y-size", prefixes: ["max-y-size"], values: c.sizingValues },
+    { property: "height", prefixes: ["min-h"], values: c.sizingValues },
+    { property: "height", prefixes: ["max-h"], values: [...c.sizingValues, "none"] },
+    { property: "inline-size", prefixes: ["x-size"], values: c.sizingValues },
+    { property: "inline-size", prefixes: ["min-x-size"], values: c.sizingValues },
+    { property: "inline-size", prefixes: ["max-x-size"], values: [...c.sizingValues, "none"] },
+    { property: "block-size", prefixes: ["y-size"], values: c.sizingValues },
+    { property: "block-size", prefixes: ["min-y-size"], values: c.sizingValues },
+    { property: "block-size", prefixes: ["max-y-size"], values: [...c.sizingValues, "none"] },
     { property: "min-intrinsic-sizing", prefixes: ["min-intrinsic-sizing"], values: [...c.minIntrinsicSizingValues, "[zero-if-scroll_zero-if-extrinsic]"] },
     { property: "interpolate-size", prefixes: ["interpolate-size"], values: c.interpolateSizeValues },
   ],

@@ -874,6 +874,7 @@ function semanticExplanationFor(decl: CssLearningDeclaration): string | null {
   if (box) return box;
 
   if (sizeProperties.has(decl.property)) {
+    if (decl.value === "none" && decl.property.startsWith("max-")) return `Removes the upper limit for ${humanizeProperty(decl.property)}.`;
     if (decl.value === "auto") return `Lets the browser calculate ${humanizeProperty(decl.property)} automatically.`;
     if (decl.value === "100%") return `Makes ${humanizeProperty(decl.property)} fill the available parent size.`;
     if (decl.value === "min-content") return `Shrinks ${humanizeProperty(decl.property)} to the smallest content-based size.`;

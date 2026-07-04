@@ -1,113 +1,177 @@
 import { expect, test } from "bun:test";
-import type { ComponentType } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import tables from "../_vocab/tables.generated.json";
 import type { VocabRow } from "../_vocab/VocabTable";
-import { HeightDemo, InterpolateSizeDemo, MaxHeightDemo, MaxWidthDemo, MaxXSizeDemo, MaxYSizeDemo, MinHeightDemo, MinIntrinsicSizingDemo, MinWidthDemo, MinXSizeDemo, MinYSizeDemo, WidthDemo, XSizeDemo, YSizeDemo } from "./SizingDemo";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo, WidthDemo } from "./SizingDemo";
 
 const sizingTable = tables.sizing as Record<string, VocabRow[]>;
 const generatedTokens = (property: string) => sizingTable[property]?.map((row) => row.class) ?? [];
-const sizingDemos: [string, ComponentType][] = [
-  ["width", WidthDemo],
-  ["min-width", MinWidthDemo],
-  ["max-width", MaxWidthDemo],
-  ["height", HeightDemo],
-  ["min-height", MinHeightDemo],
-  ["max-height", MaxHeightDemo],
-  ["x-size", XSizeDemo],
-  ["y-size", YSizeDemo],
-  ["min-x-size", MinXSizeDemo],
-  ["max-x-size", MaxXSizeDemo],
-  ["min-y-size", MinYSizeDemo],
-  ["max-y-size", MaxYSizeDemo],
-  ["min-intrinsic-sizing", MinIntrinsicSizingDemo],
-  ["interpolate-size", InterpolateSizeDemo],
-];
-const dimensionalReferenceFamilies = ["theme-size-scale", "numeric-length-forms", "keyword-values", "viewport-units", "variables-and-arbitrary-values"] as const;
-const groupedSizingDemos: [string, ComponentType, readonly string[]][] = [
-  ...sizingDemos.slice(0, 12).map(([property, Demo]) => [property, Demo, dimensionalReferenceFamilies] as [string, ComponentType, readonly string[]]),
-  ["min-intrinsic-sizing", MinIntrinsicSizingDemo, ["keyword-values", "global-keywords", "arbitrary-values"]],
-  ["interpolate-size", InterpolateSizeDemo, ["keyword-values", "global-keywords"]],
-];
+
+function expectGeneratedTokens(property: string, html: string) {
+  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
+  expect(missingTokens).toEqual([]);
+}
+
+function expectCommonSizingStory(html: string, title: string) {
+  expect(html.includes(`>${title}</h2>`)).toEqual(true);
+  expect(html.includes(`aria-label="Description"`)).toEqual(true);
+  expect(html.includes(">Core examples</span>")).toEqual(true);
+  expect(html.includes(">Token reference</span>")).toEqual(true);
+  expect(html.match(/data-sizing-example-row=""/g)?.length).toEqual(1);
+  expect(html.includes('data-sizing-example-list=""')).toEqual(true);
+  expect(html.includes("grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr)")).toEqual(true);
+  expect(html.includes("Complete list of")).toEqual(true);
+  expect(html.includes("data-token-columns=")).toEqual(false);
+}
+
+function expectDimensionalReferenceFamilies(html: string) {
+  expect(html.includes('data-family="theme-size-scale"')).toEqual(true);
+  expect(html.includes('data-family="numeric-length-forms"')).toEqual(true);
+  expect(html.includes('data-family="keyword-values"')).toEqual(true);
+  expect(html.includes('data-family="viewport-units"')).toEqual(true);
+  expect(html.includes('data-family="variables-and-arbitrary-values"')).toEqual(true);
+  expect(html.includes('data-family="reset-values"')).toEqual(true);
+}
 
 function styleForClass(html: string, className: string) {
   const pattern = new RegExp(`class="${className.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" style="([^"]*)"`);
   return pattern.exec(html)?.[1] ?? "";
 }
 
-test.each(sizingDemos)("%s demo teaches every generated sizing token", (property, Demo) => {
-  const html = renderToStaticMarkup(<Demo />);
-  const missingTokens = generatedTokens(property).filter((token) => !html.includes(`data-token="${token}"`));
-
-  expect(missingTokens).toEqual([]);
-});
-
-test.each(sizingDemos)("%s demo pairs sizing tokens with beginner descriptions", (_property, Demo) => {
-  const html = renderToStaticMarkup(<Demo />);
-
-  expect(html).toContain(`aria-label="Description"`);
-});
-
-test.each(groupedSizingDemos)("%s demo uses padding-style example rows and grouped token reference", (property, Demo, families) => {
-  const html = renderToStaticMarkup(<Demo />);
-
-  expect(html.match(/data-sizing-example-row=""/g)?.length).toBe(1);
-  expect(html).toContain('data-sizing-example-list=""');
-  expect(html).toContain("grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr)");
-  expect(html).toContain(">Core examples</span>");
-  expect(html).toContain(">Token reference</span>");
-  expect(html).toContain("Complete list of");
-  for (const family of families) expect(html).toContain(`data-family="${family}"`);
-  expect(html).not.toContain("data-token-columns=");
-  expect(html).not.toContain(`data-reference-group="${property}"`);
-});
-
-test("width preview renders every w:1x through w:9x spacing value", () => {
+test("width story follows the padding-style example and reference layout", () => {
   const html = renderToStaticMarkup(<WidthDemo />);
 
-  for (const value of ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"]) {
-    expect(html).toContain(`class="w:${value}"`);
-  }
-
-  expect(html).toContain(`class="w:1/2"`);
-  expect(html).toContain(`class="w:full"`);
-  expect(html).not.toContain(">w:</code>");
-  expect(html.indexOf('data-family="theme-size-scale"')).toBeLessThan(html.indexOf('data-token="w:1c"'));
+  expectGeneratedTokens("width", html);
+  expectCommonSizingStory(html, "width");
+  expectDimensionalReferenceFamilies(html);
+  expect(html.includes("w: / min-w: / max-w:")).toEqual(true);
+  expect(html.includes('data-reference-group="width"')).toEqual(false);
+  expect(html.includes('data-token="w:1c"')).toEqual(true);
+  expect(html.includes('data-token="min-w:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-w:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-w:none"')).toEqual(true);
+  expect(html.includes('class="w:1x"')).toEqual(true);
+  expect(html.includes('class="w:9x"')).toEqual(true);
+  expect(html.includes('class="w:1/2"')).toEqual(true);
+  expect(html.includes('class="w:full"')).toEqual(true);
+  expect(html.includes('class="min-w:6x"')).toEqual(true);
+  expect(html.includes('class="min-w:9x"')).toEqual(true);
+  expect(html.includes('class="max-w:10"')).toEqual(true);
+  expect(html.includes('class="max-w:1c"')).toEqual(true);
+  expect(styleForClass(html, "w:1x").includes("width:")).toEqual(false);
+  expect(styleForClass(html, "min-w:6x").includes("min-width:")).toEqual(false);
+  expect(styleForClass(html, "max-w:10").includes("max-width:")).toEqual(false);
 });
 
-test("logical size previews render x/y aliases and token references", () => {
-  const html = [renderToStaticMarkup(<XSizeDemo />), renderToStaticMarkup(<YSizeDemo />), renderToStaticMarkup(<MinXSizeDemo />), renderToStaticMarkup(<MaxXSizeDemo />), renderToStaticMarkup(<MinYSizeDemo />), renderToStaticMarkup(<MaxYSizeDemo />)].join("");
+test("height story follows the padding-style example and reference layout", () => {
+  const html = renderToStaticMarkup(<HeightDemo />);
 
-  for (const token of ["x-size:1c", "y-size:4x", "min-x-size:6x", "max-x-size:1c", "min-y-size:6x", "max-y-size:4x"]) {
-    expect(html).toContain(`class="${token}`);
-    expect(html).toContain(`data-token="${token}"`);
-  }
-
-  for (const oldPrefix of ["inline-size", "block-size", "min-inline-size", "max-inline-size", "min-block-size", "max-block-size", "square", "min-square", "max-square"]) {
-    expect(html).not.toContain(`data-token="${oldPrefix}:`);
-    expect(html).not.toContain(`class="${oldPrefix}:`);
-  }
+  expectGeneratedTokens("height", html);
+  expectCommonSizingStory(html, "height");
+  expectDimensionalReferenceFamilies(html);
+  expect(html.includes("h: / min-h: / max-h:")).toEqual(true);
+  expect(html.includes('data-reference-group="height"')).toEqual(false);
+  expect(html.includes('data-token="h:1c"')).toEqual(true);
+  expect(html.includes('data-token="min-h:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-h:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-h:none"')).toEqual(true);
+  expect(html.includes('class="h:4x"')).toEqual(true);
+  expect(html.includes('class="h:6x"')).toEqual(true);
+  expect(html.includes('class="h:9x"')).toEqual(true);
+  expect(html.includes('class="min-h:6x"')).toEqual(true);
+  expect(html.includes('class="min-h:9x"')).toEqual(true);
+  expect(html.includes('class="max-h:4x overflow:hidden"')).toEqual(true);
+  expect(html.includes('class="max-h:8x overflow:hidden"')).toEqual(true);
+  expect(styleForClass(html, "h:4x").includes("height:")).toEqual(false);
+  expect(styleForClass(html, "min-h:6x").includes("min-height:")).toEqual(false);
+  expect(styleForClass(html, "max-h:4x overflow:hidden").includes("max-height:")).toEqual(false);
 });
 
-test("sizing preview targets do not inline the sizing property they demonstrate", () => {
-  const cases: [ComponentType, string, string[]][] = [
-    [WidthDemo, "w:1x", ["width:"]],
-    [MinWidthDemo, "min-w:6x", ["min-width:"]],
-    [MaxWidthDemo, "max-w:10", ["max-width:"]],
-    [HeightDemo, "h:4x", ["height:"]],
-    [MinHeightDemo, "min-h:6x", ["min-height:"]],
-    [MaxHeightDemo, "max-h:4x overflow:hidden", ["max-height:"]],
-    [XSizeDemo, "x-size:1c", ["inline-size:"]],
-    [YSizeDemo, "y-size:4x", ["block-size:"]],
-    [MinXSizeDemo, "min-x-size:6x", ["min-inline-size:"]],
-    [MaxXSizeDemo, "max-x-size:1c", ["max-inline-size:"]],
-    [MinYSizeDemo, "min-y-size:6x", ["min-block-size:"]],
-    [MaxYSizeDemo, "max-y-size:4x overflow:hidden", ["max-block-size:"]],
-  ];
+test("inline-size story follows the padding-style example and reference layout", () => {
+  const html = renderToStaticMarkup(<InlineSizeDemo />);
 
-  for (const [Demo, className, forbiddenProperties] of cases) {
-    const style = styleForClass(renderToStaticMarkup(<Demo />), className);
-    expect(style).not.toEqual("");
-    for (const property of forbiddenProperties) expect(style).not.toContain(property);
-  }
+  expectGeneratedTokens("inline-size", html);
+  expectCommonSizingStory(html, "inline-size");
+  expectDimensionalReferenceFamilies(html);
+  expect(html.includes("x-size: / min-x-size: / max-x-size:")).toEqual(true);
+  expect(html.includes('data-reference-group="inline-size"')).toEqual(false);
+  expect(html.includes('data-token="x-size:1c"')).toEqual(true);
+  expect(html.includes('data-token="min-x-size:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-x-size:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-x-size:none"')).toEqual(true);
+  expect(html.includes('class="x-size:1c"')).toEqual(true);
+  expect(html.includes('class="x-size:2c"')).toEqual(true);
+  expect(html.includes('class="min-x-size:6x"')).toEqual(true);
+  expect(html.includes('class="min-x-size:9x"')).toEqual(true);
+  expect(html.includes('class="max-x-size:1c"')).toEqual(true);
+  expect(html.includes('class="max-x-size:2c"')).toEqual(true);
+  expect(html.includes('data-token="inline-size:')).toEqual(false);
+  expect(html.includes('data-token="min-inline-size:')).toEqual(false);
+  expect(html.includes('data-token="max-inline-size:')).toEqual(false);
+  expect(styleForClass(html, "x-size:1c").includes("inline-size:")).toEqual(false);
+  expect(styleForClass(html, "min-x-size:6x").includes("min-inline-size:")).toEqual(false);
+  expect(styleForClass(html, "max-x-size:1c").includes("max-inline-size:")).toEqual(false);
+});
+
+test("block-size story follows the padding-style example and reference layout", () => {
+  const html = renderToStaticMarkup(<BlockSizeDemo />);
+
+  expectGeneratedTokens("block-size", html);
+  expectCommonSizingStory(html, "block-size");
+  expectDimensionalReferenceFamilies(html);
+  expect(html.includes("y-size: / min-y-size: / max-y-size:")).toEqual(true);
+  expect(html.includes('data-reference-group="block-size"')).toEqual(false);
+  expect(html.includes('data-token="y-size:1c"')).toEqual(true);
+  expect(html.includes('data-token="min-y-size:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-y-size:1c"')).toEqual(true);
+  expect(html.includes('data-token="max-y-size:none"')).toEqual(true);
+  expect(html.includes('class="y-size:4x"')).toEqual(true);
+  expect(html.includes('class="y-size:8x"')).toEqual(true);
+  expect(html.includes('class="min-y-size:6x"')).toEqual(true);
+  expect(html.includes('class="min-y-size:9x"')).toEqual(true);
+  expect(html.includes('class="max-y-size:4x overflow:hidden"')).toEqual(true);
+  expect(html.includes('class="max-y-size:8x overflow:hidden"')).toEqual(true);
+  expect(html.includes('data-token="block-size:')).toEqual(false);
+  expect(html.includes('data-token="min-block-size:')).toEqual(false);
+  expect(html.includes('data-token="max-block-size:')).toEqual(false);
+  expect(styleForClass(html, "y-size:4x").includes("block-size:")).toEqual(false);
+  expect(styleForClass(html, "min-y-size:6x").includes("min-block-size:")).toEqual(false);
+  expect(styleForClass(html, "max-y-size:4x overflow:hidden").includes("max-block-size:")).toEqual(false);
+});
+
+test("min-intrinsic-sizing story follows the padding-style example and reference layout", () => {
+  const html = renderToStaticMarkup(<MinIntrinsicSizingDemo />);
+
+  expectGeneratedTokens("min-intrinsic-sizing", html);
+  expectCommonSizingStory(html, "min-intrinsic-sizing");
+  expect(html.includes("min-intrinsic-sizing:")).toEqual(true);
+  expect(html.includes('data-family="keyword-values"')).toEqual(true);
+  expect(html.includes('data-family="global-keywords"')).toEqual(true);
+  expect(html.includes('data-family="arbitrary-values"')).toEqual(true);
+  expect(html.includes('data-token="min-intrinsic-sizing:legacy"')).toEqual(true);
+  expect(html.includes('data-token="min-intrinsic-sizing:zero-if-scroll"')).toEqual(true);
+  expect(html.includes('data-token="min-intrinsic-sizing:zero-if-extrinsic"')).toEqual(true);
+  expect(html.includes('data-token="min-intrinsic-sizing:[zero-if-scroll_zero-if-extrinsic]"')).toEqual(true);
+  expect(html.includes('class="min-intrinsic-sizing:legacy"')).toEqual(true);
+  expect(html.includes('class="min-intrinsic-sizing:zero-if-scroll"')).toEqual(true);
+  expect(html.includes('class="min-intrinsic-sizing:zero-if-extrinsic"')).toEqual(true);
+  expect(html.includes('data-reference-group="min-intrinsic-sizing"')).toEqual(false);
+});
+
+test("interpolate-size story follows the padding-style example and reference layout", () => {
+  const html = renderToStaticMarkup(<InterpolateSizeDemo />);
+
+  expectGeneratedTokens("interpolate-size", html);
+  expectCommonSizingStory(html, "interpolate-size");
+  expect(html.includes("interpolate-size:")).toEqual(true);
+  expect(html.includes('data-family="keyword-values"')).toEqual(true);
+  expect(html.includes('data-family="global-keywords"')).toEqual(true);
+  expect(html.includes('data-family="arbitrary-values"')).toEqual(false);
+  expect(html.includes('data-token="interpolate-size:numeric-only"')).toEqual(true);
+  expect(html.includes('data-token="interpolate-size:allow-keywords"')).toEqual(true);
+  expect(html.includes('data-token="interpolate-size:inherit"')).toEqual(true);
+  expect(html.includes('data-token="interpolate-size:unset"')).toEqual(true);
+  expect(html.includes('class="interpolate-size:numeric-only"')).toEqual(true);
+  expect(html.includes('class="interpolate-size:allow-keywords"')).toEqual(true);
+  expect(html.includes('data-reference-group="interpolate-size"')).toEqual(false);
 });

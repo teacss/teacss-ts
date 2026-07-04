@@ -925,6 +925,11 @@ export function SpaceDemo() {
             <div style={inner}>two</div>
             <div style={inner}>three</div>
           </div>
+          <div className="space-y:4x space-y:reverse" style={{ ...frame, display: "flex", flexDirection: "column-reverse" }}>
+            <div style={inner}>one</div>
+            <div style={inner}>two</div>
+            <div style={inner}>three</div>
+          </div>
         </div>
       </RuleExample>
 
@@ -936,6 +941,11 @@ export function SpaceDemo() {
             <div style={inner}>three</div>
           </div>
           <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
+            <div style={inner}>one</div>
+            <div style={inner}>two</div>
+            <div style={inner}>three</div>
+          </div>
+          <div className="space-x:4x space-x:reverse" style={{ ...frame, display: "flex", flexDirection: "row-reverse" }}>
             <div style={inner}>one</div>
             <div style={inner}>two</div>
             <div style={inner}>three</div>

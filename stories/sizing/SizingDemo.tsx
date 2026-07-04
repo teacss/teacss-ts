@@ -121,10 +121,10 @@ function sizeRow(prefix: string, declarations: readonly SizeDeclaration[], value
   };
 }
 
-function sizeGroups(title: string, prefix: string, declarations: readonly SizeDeclaration[], allowNone = false): RuleTokenGroup[] {
+function sizeGroup(title: string, prefix: string, declarations: readonly SizeDeclaration[], allowNone = false): RuleTokenGroup {
   const values: SizeValue[] = [...sizeThemeValues, ...sizeOtherValues];
   if (allowNone) values.push("none");
-  return [{ title, rows: values.map((value) => sizeRow(prefix, declarations, value)) }];
+  return { title, rows: values.map((value) => sizeRow(prefix, declarations, value)) };
 }
 
 function valueFromClassName(className: string) {
@@ -160,16 +160,18 @@ function sizeValueGuidance(value: string, target: string) {
   return `Sets ${target} to ${value}.`;
 }
 
-function sizingReferenceRowsForValues(group: RuleTokenGroup, values: readonly string[]) {
+function sizingReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
   const valueSet = new Set(values);
-  const target = readableTarget(group.title);
-  return group.rows
-    .filter((row) => valueSet.has(valueFromClassName(row.className)))
-    .map((row) => ({
-      className: row.className,
-      css: row.css,
-      guidance: sizeValueGuidance(valueFromClassName(row.className), target),
-    }));
+  return groups.flatMap((group) => {
+    const target = readableTarget(group.title);
+    return group.rows
+      .filter((row) => valueSet.has(valueFromClassName(row.className)))
+      .map((row) => ({
+        className: row.className,
+        css: row.css,
+        guidance: sizeValueGuidance(valueFromClassName(row.className), target),
+      }));
+  });
 }
 
 function SizingReferencePreview({ labels }: { labels: readonly string[] }) {
@@ -185,45 +187,44 @@ function SizingReferencePreview({ labels }: { labels: readonly string[] }) {
 }
 
 function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReferenceGroup[] {
-  const group = groups[0];
-  if (!group) return [];
+  if (groups.length === 0) return [];
 
   const definitions: RuleReferenceGroup[] = [
     {
       title: "Theme size scale",
       dataValue: "theme-size-scale",
       preview: <SizingReferencePreview labels={["1c", "...", "9c", "1x", "...", "9x"]} />,
-      rows: sizingReferenceRowsForValues(group, sizeThemeValues),
+      rows: sizingReferenceRowsForValues(groups, sizeThemeValues),
     },
     {
       title: "Numeric and length forms",
       dataValue: "numeric-length-forms",
       preview: <SizingReferencePreview labels={["0", "1/2", "10px"]} />,
-      rows: sizingReferenceRowsForValues(group, sizeNumericLengthValues),
+      rows: sizingReferenceRowsForValues(groups, sizeNumericLengthValues),
     },
     {
       title: "CSS keywords and TeaCSS aliases",
       dataValue: "keyword-values",
       preview: <SizingReferencePreview labels={["auto", "full", "min", "fit"]} />,
-      rows: sizingReferenceRowsForValues(group, sizeKeywordValues),
+      rows: sizingReferenceRowsForValues(groups, sizeKeywordValues),
     },
     {
       title: "Viewport units",
       dataValue: "viewport-units",
       preview: <SizingReferencePreview labels={["screen", "dvw", "svh"]} />,
-      rows: sizingReferenceRowsForValues(group, sizeViewportValues),
+      rows: sizingReferenceRowsForValues(groups, sizeViewportValues),
     },
     {
       title: "Variables and arbitrary values",
       dataValue: "variables-and-arbitrary-values",
       preview: <SizingReferencePreview labels={["$value", "[2px]", "$x|2px"]} />,
-      rows: sizingReferenceRowsForValues(group, sizeVariableAndArbitraryValues),
+      rows: sizingReferenceRowsForValues(groups, sizeVariableAndArbitraryValues),
     },
     {
       title: "Reset values",
       dataValue: "reset-values",
       preview: <SizingReferencePreview labels={["none"]} />,
-      rows: sizingReferenceRowsForValues(group, sizeResetValues),
+      rows: sizingReferenceRowsForValues(groups, sizeResetValues),
     },
   ];
 
@@ -504,128 +505,67 @@ function MaxYSizePreview() {
   );
 }
 
+const widthGroups = [sizeGroup("width", "w", [{ property: "width", axis: "w" }]), sizeGroup("min-width", "min-w", [{ property: "min-width", axis: "w" }]), sizeGroup("max-width", "max-w", [{ property: "max-width", axis: "w" }], true)];
+const heightGroups = [sizeGroup("height", "h", [{ property: "height", axis: "h" }]), sizeGroup("min-height", "min-h", [{ property: "min-height", axis: "h" }]), sizeGroup("max-height", "max-h", [{ property: "max-height", axis: "h" }], true)];
+const xSizeGroups = [sizeGroup("inline-size", "x-size", [{ property: "inline-size", axis: "w" }]), sizeGroup("min-inline-size", "min-x-size", [{ property: "min-inline-size", axis: "w" }]), sizeGroup("max-inline-size", "max-x-size", [{ property: "max-inline-size", axis: "w" }], true)];
+const ySizeGroups = [sizeGroup("block-size", "y-size", [{ property: "block-size", axis: "h" }]), sizeGroup("min-block-size", "min-y-size", [{ property: "min-block-size", axis: "h" }]), sizeGroup("max-block-size", "max-y-size", [{ property: "max-block-size", axis: "h" }], true)];
+
 export function WidthDemo() {
   return (
     <SizingPage
       title="width"
-      intro="Width sets an element's physical inline dimension in horizontal writing modes."
-      label="w:"
-      note="Use width when the element needs an explicit inline size, percentage, content keyword, viewport size, or custom value."
-      groups={sizeGroups("width", "w", [{ property: "width", axis: "w" }])}
+      intro="Width groups the physical inline-size controls for horizontal writing modes: direct width, lower bound, and upper bound."
+      label="w: / min-w: / max-w:"
+      note="Use w: for an explicit width, min-w: when the element needs a readable floor, and max-w: when it should stop growing."
+      groups={widthGroups}
     >
-      <WidthPreview />
-    </SizingPage>
-  );
-}
-
-export function MinWidthDemo() {
-  return (
-    <SizingPage
-      title="min-width"
-      intro="Min-width floors the physical inline dimension so the element cannot shrink below that value."
-      label="min-w:"
-      note="Use min-width when content may be short but the control, column, or region still needs a readable lower bound."
-      groups={sizeGroups("min-width", "min-w", [{ property: "min-width", axis: "w" }])}
-    >
-      <MinWidthPreview />
-    </SizingPage>
-  );
-}
-
-export function MaxWidthDemo() {
-  return (
-    <SizingPage
-      title="max-width"
-      intro="Max-width caps the physical inline dimension so the element cannot grow past that value."
-      label="max-w:"
-      note="Use max-width for readable text measures, bounded cards, and containers that should stop expanding."
-      groups={sizeGroups("max-width", "max-w", [{ property: "max-width", axis: "w" }], true)}
-    >
-      <MaxWidthPreview />
+      <div style={sizingStack}>
+        <WidthPreview />
+        <MinWidthPreview />
+        <MaxWidthPreview />
+      </div>
     </SizingPage>
   );
 }
 
 export function HeightDemo() {
   return (
-    <SizingPage title="height" intro="Height sets an element's physical block dimension in horizontal writing modes." label="h:" note="Use height when the element needs an explicit block size, viewport height, content keyword, or custom value." groups={sizeGroups("height", "h", [{ property: "height", axis: "h" }])}>
-      <HeightPreview />
-    </SizingPage>
-  );
-}
-
-export function MinHeightDemo() {
-  return (
     <SizingPage
-      title="min-height"
-      intro="Min-height floors the physical block dimension so the element cannot collapse below that value."
-      label="min-h:"
-      note="Use min-height for panels, empty states, and controls that need a stable minimum block size."
-      groups={sizeGroups("min-height", "min-h", [{ property: "min-height", axis: "h" }])}
+      title="height"
+      intro="Height groups the physical block-size controls for horizontal writing modes: direct height, lower bound, and upper bound."
+      label="h: / min-h: / max-h:"
+      note="Use h: for an explicit height, min-h: for stable panels or empty states, and max-h: for bounded scroll or clipped regions."
+      groups={heightGroups}
     >
-      <MinHeightPreview />
+      <div style={sizingStack}>
+        <HeightPreview />
+        <MinHeightPreview />
+        <MaxHeightPreview />
+      </div>
     </SizingPage>
   );
 }
 
-export function MaxHeightDemo() {
+export function InlineSizeDemo() {
   return (
-    <SizingPage
-      title="max-height"
-      intro="Max-height caps the physical block dimension so taller content can be clipped or scrolled."
-      label="max-h:"
-      note="Use max-height for bounded popovers, scroll regions, and previews that should not exceed a fixed block size."
-      groups={sizeGroups("max-height", "max-h", [{ property: "max-height", axis: "h" }], true)}
-    >
-      <MaxHeightPreview />
+    <SizingPage title="inline-size" intro="Inline-size groups the logical inline-size controls, following the element's writing mode." label="x-size: / min-x-size: / max-x-size:" note="Use x-size: for logical inline size, min-x-size: for an inline floor, and max-x-size: for an inline ceiling." groups={xSizeGroups}>
+      <div style={sizingStack}>
+        <XSizePreview />
+        <MinXSizePreview />
+        <MaxXSizePreview />
+      </div>
     </SizingPage>
   );
 }
 
-export function XSizeDemo() {
+export function BlockSizeDemo() {
   return (
-    <SizingPage title="x-size" intro="X-size sets the logical inline dimension, following the element's writing mode." label="x-size:" note="Use x-size when layout should adapt across horizontal and vertical writing modes." groups={sizeGroups("x-size", "x-size", [{ property: "inline-size", axis: "w" }])}>
-      <XSizePreview />
-    </SizingPage>
-  );
-}
-
-export function YSizeDemo() {
-  return (
-    <SizingPage title="y-size" intro="Y-size sets the logical block dimension, following the element's writing mode." label="y-size:" note="Use y-size when the block axis matters more than the physical height property." groups={sizeGroups("y-size", "y-size", [{ property: "block-size", axis: "h" }])}>
-      <YSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MinXSizeDemo() {
-  return (
-    <SizingPage title="min-x-size" intro="Min-x-size floors the logical inline dimension." label="min-x-size:" note="Use min-x-size for writing-mode-aware controls and columns that need a readable inline floor." groups={sizeGroups("min-x-size", "min-x-size", [{ property: "min-inline-size", axis: "w" }])}>
-      <MinXSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MaxXSizeDemo() {
-  return (
-    <SizingPage title="max-x-size" intro="Max-x-size caps the logical inline dimension." label="max-x-size:" note="Use max-x-size for writing-mode-aware content measures and containers with an inline ceiling." groups={sizeGroups("max-x-size", "max-x-size", [{ property: "max-inline-size", axis: "w" }], true)}>
-      <MaxXSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MinYSizeDemo() {
-  return (
-    <SizingPage title="min-y-size" intro="Min-y-size floors the logical block dimension." label="min-y-size:" note="Use min-y-size for writing-mode-aware panels, regions, and empty states with a stable block floor." groups={sizeGroups("min-y-size", "min-y-size", [{ property: "min-block-size", axis: "h" }])}>
-      <MinYSizePreview />
-    </SizingPage>
-  );
-}
-
-export function MaxYSizeDemo() {
-  return (
-    <SizingPage title="max-y-size" intro="Max-y-size caps the logical block dimension." label="max-y-size:" note="Use max-y-size for writing-mode-aware scroll regions, popovers, and previews with a block ceiling." groups={sizeGroups("max-y-size", "max-y-size", [{ property: "max-block-size", axis: "h" }], true)}>
-      <MaxYSizePreview />
+    <SizingPage title="block-size" intro="Block-size groups the logical block-size controls, following the element's writing mode." label="y-size: / min-y-size: / max-y-size:" note="Use y-size: for logical block size, min-y-size: for a block floor, and max-y-size: for a block ceiling." groups={ySizeGroups}>
+      <div style={sizingStack}>
+        <YSizePreview />
+        <MinYSizePreview />
+        <MaxYSizePreview />
+      </div>
     </SizingPage>
   );
 }

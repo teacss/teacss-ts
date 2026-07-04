@@ -1094,6 +1094,258 @@
       {
         "class": "w:stretch",
         "css": "width:stretch;"
+      },
+      {
+        "class": "min-w:auto",
+        "css": "min-width:auto;"
+      },
+      {
+        "class": "min-w:full",
+        "css": "min-width:100%;"
+      },
+      {
+        "class": "min-w:1c",
+        "css": "min-width:var(--container-1c);"
+      },
+      {
+        "class": "min-w:2c",
+        "css": "min-width:var(--container-2c);"
+      },
+      {
+        "class": "min-w:3c",
+        "css": "min-width:var(--container-3c);"
+      },
+      {
+        "class": "min-w:4c",
+        "css": "min-width:var(--container-4c);"
+      },
+      {
+        "class": "min-w:5c",
+        "css": "min-width:var(--container-5c);"
+      },
+      {
+        "class": "min-w:6c",
+        "css": "min-width:var(--container-6c);"
+      },
+      {
+        "class": "min-w:7c",
+        "css": "min-width:var(--container-7c);"
+      },
+      {
+        "class": "min-w:8c",
+        "css": "min-width:var(--container-8c);"
+      },
+      {
+        "class": "min-w:9c",
+        "css": "min-width:var(--container-9c);"
+      },
+      {
+        "class": "min-w:1x",
+        "css": "min-width:var(--spacing-1x);"
+      },
+      {
+        "class": "min-w:2x",
+        "css": "min-width:var(--spacing-2x);"
+      },
+      {
+        "class": "min-w:3x",
+        "css": "min-width:var(--spacing-3x);"
+      },
+      {
+        "class": "min-w:4x",
+        "css": "min-width:var(--spacing-4x);"
+      },
+      {
+        "class": "min-w:5x",
+        "css": "min-width:var(--spacing-5x);"
+      },
+      {
+        "class": "min-w:6x",
+        "css": "min-width:var(--spacing-6x);"
+      },
+      {
+        "class": "min-w:7x",
+        "css": "min-width:var(--spacing-7x);"
+      },
+      {
+        "class": "min-w:8x",
+        "css": "min-width:var(--spacing-8x);"
+      },
+      {
+        "class": "min-w:9x",
+        "css": "min-width:var(--spacing-9x);"
+      },
+      {
+        "class": "min-w:screen",
+        "css": "min-width:100vw;"
+      },
+      {
+        "class": "min-w:dvw",
+        "css": "min-width:100dvw;"
+      },
+      {
+        "class": "min-w:dvh",
+        "css": "min-width:100dvh;"
+      },
+      {
+        "class": "min-w:lvw",
+        "css": "min-width:100lvw;"
+      },
+      {
+        "class": "min-w:lvh",
+        "css": "min-width:100lvh;"
+      },
+      {
+        "class": "min-w:svw",
+        "css": "min-width:100svw;"
+      },
+      {
+        "class": "min-w:svh",
+        "css": "min-width:100svh;"
+      },
+      {
+        "class": "min-w:min",
+        "css": "min-width:min-content;"
+      },
+      {
+        "class": "min-w:max",
+        "css": "min-width:max-content;"
+      },
+      {
+        "class": "min-w:fit",
+        "css": "min-width:fit-content;"
+      },
+      {
+        "class": "min-w:stretch",
+        "css": "min-width:stretch;"
+      },
+      {
+        "class": "max-w:auto",
+        "css": "max-width:auto;"
+      },
+      {
+        "class": "max-w:full",
+        "css": "max-width:100%;"
+      },
+      {
+        "class": "max-w:1c",
+        "css": "max-width:var(--container-1c);"
+      },
+      {
+        "class": "max-w:2c",
+        "css": "max-width:var(--container-2c);"
+      },
+      {
+        "class": "max-w:3c",
+        "css": "max-width:var(--container-3c);"
+      },
+      {
+        "class": "max-w:4c",
+        "css": "max-width:var(--container-4c);"
+      },
+      {
+        "class": "max-w:5c",
+        "css": "max-width:var(--container-5c);"
+      },
+      {
+        "class": "max-w:6c",
+        "css": "max-width:var(--container-6c);"
+      },
+      {
+        "class": "max-w:7c",
+        "css": "max-width:var(--container-7c);"
+      },
+      {
+        "class": "max-w:8c",
+        "css": "max-width:var(--container-8c);"
+      },
+      {
+        "class": "max-w:9c",
+        "css": "max-width:var(--container-9c);"
+      },
+      {
+        "class": "max-w:1x",
+        "css": "max-width:var(--spacing-1x);"
+      },
+      {
+        "class": "max-w:2x",
+        "css": "max-width:var(--spacing-2x);"
+      },
+      {
+        "class": "max-w:3x",
+        "css": "max-width:var(--spacing-3x);"
+      },
+      {
+        "class": "max-w:4x",
+        "css": "max-width:var(--spacing-4x);"
+      },
+      {
+        "class": "max-w:5x",
+        "css": "max-width:var(--spacing-5x);"
+      },
+      {
+        "class": "max-w:6x",
+        "css": "max-width:var(--spacing-6x);"
+      },
+      {
+        "class": "max-w:7x",
+        "css": "max-width:var(--spacing-7x);"
+      },
+      {
+        "class": "max-w:8x",
+        "css": "max-width:var(--spacing-8x);"
+      },
+      {
+        "class": "max-w:9x",
+        "css": "max-width:var(--spacing-9x);"
+      },
+      {
+        "class": "max-w:screen",
+        "css": "max-width:100vw;"
+      },
+      {
+        "class": "max-w:dvw",
+        "css": "max-width:100dvw;"
+      },
+      {
+        "class": "max-w:dvh",
+        "css": "max-width:100dvh;"
+      },
+      {
+        "class": "max-w:lvw",
+        "css": "max-width:100lvw;"
+      },
+      {
+        "class": "max-w:lvh",
+        "css": "max-width:100lvh;"
+      },
+      {
+        "class": "max-w:svw",
+        "css": "max-width:100svw;"
+      },
+      {
+        "class": "max-w:svh",
+        "css": "max-width:100svh;"
+      },
+      {
+        "class": "max-w:min",
+        "css": "max-width:min-content;"
+      },
+      {
+        "class": "max-w:max",
+        "css": "max-width:max-content;"
+      },
+      {
+        "class": "max-w:fit",
+        "css": "max-width:fit-content;"
+      },
+      {
+        "class": "max-w:stretch",
+        "css": "max-width:stretch;"
+      },
+      {
+        "class": "max-w:none",
+        "css": "max-width:none;"
       }
     ],
     "height": [
@@ -1220,261 +1472,7 @@
       {
         "class": "h:stretch",
         "css": "height:stretch;"
-      }
-    ],
-    "min-width": [
-      {
-        "class": "min-w:auto",
-        "css": "min-width:auto;"
       },
-      {
-        "class": "min-w:full",
-        "css": "min-width:100%;"
-      },
-      {
-        "class": "min-w:1c",
-        "css": "min-width:var(--container-1c);"
-      },
-      {
-        "class": "min-w:2c",
-        "css": "min-width:var(--container-2c);"
-      },
-      {
-        "class": "min-w:3c",
-        "css": "min-width:var(--container-3c);"
-      },
-      {
-        "class": "min-w:4c",
-        "css": "min-width:var(--container-4c);"
-      },
-      {
-        "class": "min-w:5c",
-        "css": "min-width:var(--container-5c);"
-      },
-      {
-        "class": "min-w:6c",
-        "css": "min-width:var(--container-6c);"
-      },
-      {
-        "class": "min-w:7c",
-        "css": "min-width:var(--container-7c);"
-      },
-      {
-        "class": "min-w:8c",
-        "css": "min-width:var(--container-8c);"
-      },
-      {
-        "class": "min-w:9c",
-        "css": "min-width:var(--container-9c);"
-      },
-      {
-        "class": "min-w:1x",
-        "css": "min-width:var(--spacing-1x);"
-      },
-      {
-        "class": "min-w:2x",
-        "css": "min-width:var(--spacing-2x);"
-      },
-      {
-        "class": "min-w:3x",
-        "css": "min-width:var(--spacing-3x);"
-      },
-      {
-        "class": "min-w:4x",
-        "css": "min-width:var(--spacing-4x);"
-      },
-      {
-        "class": "min-w:5x",
-        "css": "min-width:var(--spacing-5x);"
-      },
-      {
-        "class": "min-w:6x",
-        "css": "min-width:var(--spacing-6x);"
-      },
-      {
-        "class": "min-w:7x",
-        "css": "min-width:var(--spacing-7x);"
-      },
-      {
-        "class": "min-w:8x",
-        "css": "min-width:var(--spacing-8x);"
-      },
-      {
-        "class": "min-w:9x",
-        "css": "min-width:var(--spacing-9x);"
-      },
-      {
-        "class": "min-w:screen",
-        "css": "min-width:100vw;"
-      },
-      {
-        "class": "min-w:dvw",
-        "css": "min-width:100dvw;"
-      },
-      {
-        "class": "min-w:dvh",
-        "css": "min-width:100dvh;"
-      },
-      {
-        "class": "min-w:lvw",
-        "css": "min-width:100lvw;"
-      },
-      {
-        "class": "min-w:lvh",
-        "css": "min-width:100lvh;"
-      },
-      {
-        "class": "min-w:svw",
-        "css": "min-width:100svw;"
-      },
-      {
-        "class": "min-w:svh",
-        "css": "min-width:100svh;"
-      },
-      {
-        "class": "min-w:min",
-        "css": "min-width:min-content;"
-      },
-      {
-        "class": "min-w:max",
-        "css": "min-width:max-content;"
-      },
-      {
-        "class": "min-w:fit",
-        "css": "min-width:fit-content;"
-      },
-      {
-        "class": "min-w:stretch",
-        "css": "min-width:stretch;"
-      }
-    ],
-    "max-width": [
-      {
-        "class": "max-w:auto",
-        "css": "max-width:auto;"
-      },
-      {
-        "class": "max-w:full",
-        "css": "max-width:100%;"
-      },
-      {
-        "class": "max-w:1c",
-        "css": "max-width:var(--container-1c);"
-      },
-      {
-        "class": "max-w:2c",
-        "css": "max-width:var(--container-2c);"
-      },
-      {
-        "class": "max-w:3c",
-        "css": "max-width:var(--container-3c);"
-      },
-      {
-        "class": "max-w:4c",
-        "css": "max-width:var(--container-4c);"
-      },
-      {
-        "class": "max-w:5c",
-        "css": "max-width:var(--container-5c);"
-      },
-      {
-        "class": "max-w:6c",
-        "css": "max-width:var(--container-6c);"
-      },
-      {
-        "class": "max-w:7c",
-        "css": "max-width:var(--container-7c);"
-      },
-      {
-        "class": "max-w:8c",
-        "css": "max-width:var(--container-8c);"
-      },
-      {
-        "class": "max-w:9c",
-        "css": "max-width:var(--container-9c);"
-      },
-      {
-        "class": "max-w:1x",
-        "css": "max-width:var(--spacing-1x);"
-      },
-      {
-        "class": "max-w:2x",
-        "css": "max-width:var(--spacing-2x);"
-      },
-      {
-        "class": "max-w:3x",
-        "css": "max-width:var(--spacing-3x);"
-      },
-      {
-        "class": "max-w:4x",
-        "css": "max-width:var(--spacing-4x);"
-      },
-      {
-        "class": "max-w:5x",
-        "css": "max-width:var(--spacing-5x);"
-      },
-      {
-        "class": "max-w:6x",
-        "css": "max-width:var(--spacing-6x);"
-      },
-      {
-        "class": "max-w:7x",
-        "css": "max-width:var(--spacing-7x);"
-      },
-      {
-        "class": "max-w:8x",
-        "css": "max-width:var(--spacing-8x);"
-      },
-      {
-        "class": "max-w:9x",
-        "css": "max-width:var(--spacing-9x);"
-      },
-      {
-        "class": "max-w:screen",
-        "css": "max-width:100vw;"
-      },
-      {
-        "class": "max-w:dvw",
-        "css": "max-width:100dvw;"
-      },
-      {
-        "class": "max-w:dvh",
-        "css": "max-width:100dvh;"
-      },
-      {
-        "class": "max-w:lvw",
-        "css": "max-width:100lvw;"
-      },
-      {
-        "class": "max-w:lvh",
-        "css": "max-width:100lvh;"
-      },
-      {
-        "class": "max-w:svw",
-        "css": "max-width:100svw;"
-      },
-      {
-        "class": "max-w:svh",
-        "css": "max-width:100svh;"
-      },
-      {
-        "class": "max-w:min",
-        "css": "max-width:min-content;"
-      },
-      {
-        "class": "max-w:max",
-        "css": "max-width:max-content;"
-      },
-      {
-        "class": "max-w:fit",
-        "css": "max-width:fit-content;"
-      },
-      {
-        "class": "max-w:stretch",
-        "css": "max-width:stretch;"
-      }
-    ],
-    "min-height": [
       {
         "class": "min-h:auto",
         "css": "min-height:auto;"
@@ -1598,9 +1596,7 @@
       {
         "class": "min-h:stretch",
         "css": "min-height:stretch;"
-      }
-    ],
-    "max-height": [
+      },
       {
         "class": "max-h:auto",
         "css": "max-height:auto;"
@@ -1724,9 +1720,13 @@
       {
         "class": "max-h:stretch",
         "css": "max-height:stretch;"
+      },
+      {
+        "class": "max-h:none",
+        "css": "max-height:none;"
       }
     ],
-    "x-size": [
+    "inline-size": [
       {
         "class": "x-size:auto",
         "css": "inline-size:auto;"
@@ -1850,135 +1850,7 @@
       {
         "class": "x-size:stretch",
         "css": "inline-size:stretch;"
-      }
-    ],
-    "y-size": [
-      {
-        "class": "y-size:auto",
-        "css": "block-size:auto;"
       },
-      {
-        "class": "y-size:full",
-        "css": "block-size:100%;"
-      },
-      {
-        "class": "y-size:1c",
-        "css": "block-size:var(--container-1c);"
-      },
-      {
-        "class": "y-size:2c",
-        "css": "block-size:var(--container-2c);"
-      },
-      {
-        "class": "y-size:3c",
-        "css": "block-size:var(--container-3c);"
-      },
-      {
-        "class": "y-size:4c",
-        "css": "block-size:var(--container-4c);"
-      },
-      {
-        "class": "y-size:5c",
-        "css": "block-size:var(--container-5c);"
-      },
-      {
-        "class": "y-size:6c",
-        "css": "block-size:var(--container-6c);"
-      },
-      {
-        "class": "y-size:7c",
-        "css": "block-size:var(--container-7c);"
-      },
-      {
-        "class": "y-size:8c",
-        "css": "block-size:var(--container-8c);"
-      },
-      {
-        "class": "y-size:9c",
-        "css": "block-size:var(--container-9c);"
-      },
-      {
-        "class": "y-size:1x",
-        "css": "block-size:var(--spacing-1x);"
-      },
-      {
-        "class": "y-size:2x",
-        "css": "block-size:var(--spacing-2x);"
-      },
-      {
-        "class": "y-size:3x",
-        "css": "block-size:var(--spacing-3x);"
-      },
-      {
-        "class": "y-size:4x",
-        "css": "block-size:var(--spacing-4x);"
-      },
-      {
-        "class": "y-size:5x",
-        "css": "block-size:var(--spacing-5x);"
-      },
-      {
-        "class": "y-size:6x",
-        "css": "block-size:var(--spacing-6x);"
-      },
-      {
-        "class": "y-size:7x",
-        "css": "block-size:var(--spacing-7x);"
-      },
-      {
-        "class": "y-size:8x",
-        "css": "block-size:var(--spacing-8x);"
-      },
-      {
-        "class": "y-size:9x",
-        "css": "block-size:var(--spacing-9x);"
-      },
-      {
-        "class": "y-size:screen",
-        "css": "block-size:100vh;"
-      },
-      {
-        "class": "y-size:dvw",
-        "css": "block-size:100dvw;"
-      },
-      {
-        "class": "y-size:dvh",
-        "css": "block-size:100dvh;"
-      },
-      {
-        "class": "y-size:lvw",
-        "css": "block-size:100lvw;"
-      },
-      {
-        "class": "y-size:lvh",
-        "css": "block-size:100lvh;"
-      },
-      {
-        "class": "y-size:svw",
-        "css": "block-size:100svw;"
-      },
-      {
-        "class": "y-size:svh",
-        "css": "block-size:100svh;"
-      },
-      {
-        "class": "y-size:min",
-        "css": "block-size:min-content;"
-      },
-      {
-        "class": "y-size:max",
-        "css": "block-size:max-content;"
-      },
-      {
-        "class": "y-size:fit",
-        "css": "block-size:fit-content;"
-      },
-      {
-        "class": "y-size:stretch",
-        "css": "block-size:stretch;"
-      }
-    ],
-    "min-x-size": [
       {
         "class": "min-x-size:auto",
         "css": "min-inline-size:auto;"
@@ -2102,9 +1974,7 @@
       {
         "class": "min-x-size:stretch",
         "css": "min-inline-size:stretch;"
-      }
-    ],
-    "max-x-size": [
+      },
       {
         "class": "max-x-size:auto",
         "css": "max-inline-size:auto;"
@@ -2228,9 +2098,137 @@
       {
         "class": "max-x-size:stretch",
         "css": "max-inline-size:stretch;"
+      },
+      {
+        "class": "max-x-size:none",
+        "css": "max-inline-size:none;"
       }
     ],
-    "min-y-size": [
+    "block-size": [
+      {
+        "class": "y-size:auto",
+        "css": "block-size:auto;"
+      },
+      {
+        "class": "y-size:full",
+        "css": "block-size:100%;"
+      },
+      {
+        "class": "y-size:1c",
+        "css": "block-size:var(--container-1c);"
+      },
+      {
+        "class": "y-size:2c",
+        "css": "block-size:var(--container-2c);"
+      },
+      {
+        "class": "y-size:3c",
+        "css": "block-size:var(--container-3c);"
+      },
+      {
+        "class": "y-size:4c",
+        "css": "block-size:var(--container-4c);"
+      },
+      {
+        "class": "y-size:5c",
+        "css": "block-size:var(--container-5c);"
+      },
+      {
+        "class": "y-size:6c",
+        "css": "block-size:var(--container-6c);"
+      },
+      {
+        "class": "y-size:7c",
+        "css": "block-size:var(--container-7c);"
+      },
+      {
+        "class": "y-size:8c",
+        "css": "block-size:var(--container-8c);"
+      },
+      {
+        "class": "y-size:9c",
+        "css": "block-size:var(--container-9c);"
+      },
+      {
+        "class": "y-size:1x",
+        "css": "block-size:var(--spacing-1x);"
+      },
+      {
+        "class": "y-size:2x",
+        "css": "block-size:var(--spacing-2x);"
+      },
+      {
+        "class": "y-size:3x",
+        "css": "block-size:var(--spacing-3x);"
+      },
+      {
+        "class": "y-size:4x",
+        "css": "block-size:var(--spacing-4x);"
+      },
+      {
+        "class": "y-size:5x",
+        "css": "block-size:var(--spacing-5x);"
+      },
+      {
+        "class": "y-size:6x",
+        "css": "block-size:var(--spacing-6x);"
+      },
+      {
+        "class": "y-size:7x",
+        "css": "block-size:var(--spacing-7x);"
+      },
+      {
+        "class": "y-size:8x",
+        "css": "block-size:var(--spacing-8x);"
+      },
+      {
+        "class": "y-size:9x",
+        "css": "block-size:var(--spacing-9x);"
+      },
+      {
+        "class": "y-size:screen",
+        "css": "block-size:100vh;"
+      },
+      {
+        "class": "y-size:dvw",
+        "css": "block-size:100dvw;"
+      },
+      {
+        "class": "y-size:dvh",
+        "css": "block-size:100dvh;"
+      },
+      {
+        "class": "y-size:lvw",
+        "css": "block-size:100lvw;"
+      },
+      {
+        "class": "y-size:lvh",
+        "css": "block-size:100lvh;"
+      },
+      {
+        "class": "y-size:svw",
+        "css": "block-size:100svw;"
+      },
+      {
+        "class": "y-size:svh",
+        "css": "block-size:100svh;"
+      },
+      {
+        "class": "y-size:min",
+        "css": "block-size:min-content;"
+      },
+      {
+        "class": "y-size:max",
+        "css": "block-size:max-content;"
+      },
+      {
+        "class": "y-size:fit",
+        "css": "block-size:fit-content;"
+      },
+      {
+        "class": "y-size:stretch",
+        "css": "block-size:stretch;"
+      },
       {
         "class": "min-y-size:auto",
         "css": "min-block-size:auto;"
@@ -2354,9 +2352,7 @@
       {
         "class": "min-y-size:stretch",
         "css": "min-block-size:stretch;"
-      }
-    ],
-    "max-y-size": [
+      },
       {
         "class": "max-y-size:auto",
         "css": "max-block-size:auto;"
@@ -2480,6 +2476,10 @@
       {
         "class": "max-y-size:stretch",
         "css": "max-block-size:stretch;"
+      },
+      {
+        "class": "max-y-size:none",
+        "css": "max-block-size:none;"
       }
     ],
     "min-intrinsic-sizing": [

@@ -1,6 +1,6 @@
 # TeaCSS preset-standard 词汇表
 
-`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 rule / property。
+`presetStandard` 的词汇参考按 `stories/_vocab/categories.ts` 的 canonical group 顺序排列。每个二级标题是 canonical group id,每个三级标题是一页 canonical rule / property 页面;多个前缀可以合并到同一页面。
 
 - 语法以 v00 为准:冒号 `property:value`、统一 `@cond` 条件轴、值后 `!` important。
 - 本文件列每页的代表性生成示例;完整逐值表以 Storybook `standard/<group>` 页面和 `stories/_vocab/tables.generated.json` 为准。
@@ -123,10 +123,13 @@ Group order:
 | `w:auto` | `width:auto;` |
 | `w:full` | `width:100%;` |
 | `w:1c` | `width:var(--container-1c);` |
-| `w:2c` | `width:var(--container-2c);` |
-| `w:3c` | `width:var(--container-3c);` |
-| `w:4c` | `width:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
+| `min-w:auto` | `min-width:auto;` |
+| `min-w:full` | `min-width:100%;` |
+| `min-w:1c` | `min-width:var(--container-1c);` |
+| `max-w:auto` | `max-width:auto;` |
+| `max-w:full` | `max-width:100%;` |
+| `max-w:none` | `max-width:none;` |
+| … | Storybook 展示剩余 85 条生成示例 |
 
 ### height
 
@@ -135,130 +138,43 @@ Group order:
 | `h:auto` | `height:auto;` |
 | `h:full` | `height:100%;` |
 | `h:1c` | `height:var(--container-1c);` |
-| `h:2c` | `height:var(--container-2c);` |
-| `h:3c` | `height:var(--container-3c);` |
-| `h:4c` | `height:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### min-width
-
-| 名称 | 结果 |
-|---|---|
-| `min-w:auto` | `min-width:auto;` |
-| `min-w:full` | `min-width:100%;` |
-| `min-w:1c` | `min-width:var(--container-1c);` |
-| `min-w:2c` | `min-width:var(--container-2c);` |
-| `min-w:3c` | `min-width:var(--container-3c);` |
-| `min-w:4c` | `min-width:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### max-width
-
-| 名称 | 结果 |
-|---|---|
-| `max-w:auto` | `max-width:auto;` |
-| `max-w:full` | `max-width:100%;` |
-| `max-w:1c` | `max-width:var(--container-1c);` |
-| `max-w:2c` | `max-width:var(--container-2c);` |
-| `max-w:3c` | `max-width:var(--container-3c);` |
-| `max-w:4c` | `max-width:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### min-height
-
-| 名称 | 结果 |
-|---|---|
 | `min-h:auto` | `min-height:auto;` |
 | `min-h:full` | `min-height:100%;` |
 | `min-h:1c` | `min-height:var(--container-1c);` |
-| `min-h:2c` | `min-height:var(--container-2c);` |
-| `min-h:3c` | `min-height:var(--container-3c);` |
-| `min-h:4c` | `min-height:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### max-height
-
-| 名称 | 结果 |
-|---|---|
 | `max-h:auto` | `max-height:auto;` |
 | `max-h:full` | `max-height:100%;` |
-| `max-h:1c` | `max-height:var(--container-1c);` |
-| `max-h:2c` | `max-height:var(--container-2c);` |
-| `max-h:3c` | `max-height:var(--container-3c);` |
-| `max-h:4c` | `max-height:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
+| `max-h:none` | `max-height:none;` |
+| … | Storybook 展示剩余 85 条生成示例 |
 
-### x-size
+### inline-size
 
 | 名称 | 结果 |
 |---|---|
 | `x-size:auto` | `inline-size:auto;` |
 | `x-size:full` | `inline-size:100%;` |
 | `x-size:1c` | `inline-size:var(--container-1c);` |
-| `x-size:2c` | `inline-size:var(--container-2c);` |
-| `x-size:3c` | `inline-size:var(--container-3c);` |
-| `x-size:4c` | `inline-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
+| `min-x-size:auto` | `min-inline-size:auto;` |
+| `min-x-size:full` | `min-inline-size:100%;` |
+| `min-x-size:1c` | `min-inline-size:var(--container-1c);` |
+| `max-x-size:auto` | `max-inline-size:auto;` |
+| `max-x-size:full` | `max-inline-size:100%;` |
+| `max-x-size:none` | `max-inline-size:none;` |
+| … | Storybook 展示剩余 85 条生成示例 |
 
-### y-size
+### block-size
 
 | 名称 | 结果 |
 |---|---|
 | `y-size:auto` | `block-size:auto;` |
 | `y-size:full` | `block-size:100%;` |
 | `y-size:1c` | `block-size:var(--container-1c);` |
-| `y-size:2c` | `block-size:var(--container-2c);` |
-| `y-size:3c` | `block-size:var(--container-3c);` |
-| `y-size:4c` | `block-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### min-x-size
-
-| 名称 | 结果 |
-|---|---|
-| `min-x-size:auto` | `min-inline-size:auto;` |
-| `min-x-size:full` | `min-inline-size:100%;` |
-| `min-x-size:1c` | `min-inline-size:var(--container-1c);` |
-| `min-x-size:2c` | `min-inline-size:var(--container-2c);` |
-| `min-x-size:3c` | `min-inline-size:var(--container-3c);` |
-| `min-x-size:4c` | `min-inline-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### max-x-size
-
-| 名称 | 结果 |
-|---|---|
-| `max-x-size:auto` | `max-inline-size:auto;` |
-| `max-x-size:full` | `max-inline-size:100%;` |
-| `max-x-size:1c` | `max-inline-size:var(--container-1c);` |
-| `max-x-size:2c` | `max-inline-size:var(--container-2c);` |
-| `max-x-size:3c` | `max-inline-size:var(--container-3c);` |
-| `max-x-size:4c` | `max-inline-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### min-y-size
-
-| 名称 | 结果 |
-|---|---|
 | `min-y-size:auto` | `min-block-size:auto;` |
 | `min-y-size:full` | `min-block-size:100%;` |
 | `min-y-size:1c` | `min-block-size:var(--container-1c);` |
-| `min-y-size:2c` | `min-block-size:var(--container-2c);` |
-| `min-y-size:3c` | `min-block-size:var(--container-3c);` |
-| `min-y-size:4c` | `min-block-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
-
-### max-y-size
-
-| 名称 | 结果 |
-|---|---|
 | `max-y-size:auto` | `max-block-size:auto;` |
 | `max-y-size:full` | `max-block-size:100%;` |
-| `max-y-size:1c` | `max-block-size:var(--container-1c);` |
-| `max-y-size:2c` | `max-block-size:var(--container-2c);` |
-| `max-y-size:3c` | `max-block-size:var(--container-3c);` |
-| `max-y-size:4c` | `max-block-size:var(--container-4c);` |
-| … | Storybook 展示剩余 25 条生成示例 |
+| `max-y-size:none` | `max-block-size:none;` |
+| … | Storybook 展示剩余 85 条生成示例 |
 
 ### min-intrinsic-sizing
 
