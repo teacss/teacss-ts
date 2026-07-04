@@ -1,10 +1,12 @@
-import type { StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react";
 import { AspectRatioDemo, ObjectFitDemo, ObjectPositionDemo } from "../_shared/LayoutContextDemos";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import { standardStory } from "../_vocab/standardStory";
 import { DynamicRangeLimitDemo } from "../adjustments/InteractivityDemo";
 import { ImageOrientationDemo, ImageRenderingDemo, ImageResolutionDemo, TextRenderingDemo, WillChangeDemo } from "./RenderingDemo";
 
-const meta = standardMeta("graphics");
+const meta = {
+  title: "standard/graphics",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

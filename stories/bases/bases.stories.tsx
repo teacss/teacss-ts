@@ -1,11 +1,13 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { ConditionsReference } from "../conditions/ConditionsReference";
 import { ResetDemo } from "../reset/ResetDemo";
 import { ResponsiveDemo } from "../responsive/ResponsiveDemo";
 import { VariableDemo } from "./VariableDemo";
 
-const meta = standardMeta("bases");
+const meta = {
+  title: "standard/bases",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

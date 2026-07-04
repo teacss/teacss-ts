@@ -1,5 +1,5 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import {
   BoxShadowBlurDemo,
   BoxShadowColorDemo,
@@ -20,7 +20,9 @@ import {
   TextShadowDemo,
 } from "./ShadowDemo";
 
-const meta = standardMeta("shadows");
+const meta = {
+  title: "standard/shadows",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

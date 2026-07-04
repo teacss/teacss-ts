@@ -1,10 +1,12 @@
-import type { StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react";
 import { OverflowAnchorDemo, OverflowClipMarginDemo, OverflowDemo } from "../_shared/LayoutContextDemos";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import { standardStory } from "../_vocab/standardStory";
 import { TextOverflowDemo } from "../typography/TextDemo";
 import { LineClampDemo } from "../typography/TypographyDemo";
 
-const meta = standardMeta("overflows");
+const meta = {
+  title: "standard/overflows",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,5 +1,5 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import {
   FlowToleranceDemo,
   GridAreaDemo,
@@ -24,7 +24,9 @@ import {
   ItemWrapDemo,
 } from "./GridDemo";
 
-const meta = standardMeta("grids");
+const meta = {
+  title: "standard/grids",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

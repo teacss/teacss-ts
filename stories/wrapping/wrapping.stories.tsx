@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react";
 import { BorderBoundaryDemo, ShapeImageThresholdDemo, ShapeInsideDemo, ShapeMarginDemo, ShapeOutsideDemo, WrapFlowDemo, WrapThroughDemo } from "../_shared/LayoutContextDemos";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import { standardStory } from "../_vocab/standardStory";
 
-const meta = standardMeta("wrapping");
+const meta = {
+  title: "standard/wrapping",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

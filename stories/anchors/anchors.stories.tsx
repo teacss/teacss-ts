@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react";
 import { AnchorNameDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo } from "../_shared/PositioningContextDemos";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import { standardStory } from "../_vocab/standardStory";
 
-const meta = standardMeta("anchors");
+const meta = {
+  title: "standard/anchors",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

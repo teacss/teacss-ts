@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { FlexBasisDemo, FlexDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, OrderDemo } from "./FlexboxDemo";
 
-const meta = standardMeta("flexbox");
+const meta = {
+  title: "standard/flexbox",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

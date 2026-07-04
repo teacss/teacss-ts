@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { CueAfterDemo, CueBeforeDemo, CueDemo, PauseAfterDemo, PauseBeforeDemo, PauseDemo, RestAfterDemo, RestBeforeDemo, RestDemo, SpeakAsDemo, SpeakDemo, VoiceBalanceDemo, VoiceDurationDemo, VoiceFamilyDemo, VoicePitchDemo, VoiceRangeDemo, VoiceRateDemo, VoiceStressDemo, VoiceVolumeDemo } from "./SpeechDemo";
 
-const meta = standardMeta("speech");
+const meta = {
+  title: "standard/speech",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

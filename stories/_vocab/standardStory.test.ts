@@ -1,9 +1,5 @@
 import { expect, test } from "bun:test";
-import { standardMeta, standardStory } from "./standardStory";
-
-test("standardMeta builds a standard gallery title", () => {
-  expect(standardMeta("sizing")).toEqual({ title: "standard/sizing" });
-});
+import { standardStory } from "./standardStory";
 
 test("standardStory wires the property name and render function", () => {
   const story = standardStory("sizing", "width");

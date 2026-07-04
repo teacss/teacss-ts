@@ -40,9 +40,11 @@ stories/
 
 4. **Generate**: `bun run gen:vocab` → `tables.generated.json`. Every property page must be non-empty; tokens that emit no CSS are dropped and logged. The `concept/syntax` page is generated separately with `bun run gen:syntax` → `stories/syntax/segments.generated.json`; the `concept/coverage` page is maintained directly in `stories/concept/w3cPropertyCoverage.ts`, which is the source of truth for TeaCSS W3C coverage. `bun run docs:build` refreshes generated Storybook files before building. When the W3C CSS property index changes, run `bun run gen:w3c-css` to refresh the local property→spec links used by `DemoCanvas`.
 
-5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Use the shared `standardMeta` and `standardStory` helpers so every standard page gets the same title, story name, and generated render wiring. Pass the property's demo component as the third arg, or omit it for reference-only pages:
+5. **Story file** `stories/<group>/<group>.stories.tsx` — one **static** export per property (the CSF indexer needs static named exports; `name` must match the `property` key). Keep the default `meta` export as an object literal because Storybook's CSF indexer requires it. Use the shared `standardStory` helper for story name and generated render wiring. Pass the property's demo component as the third arg, or omit it for reference-only pages:
    ```tsx
-   const meta = standardMeta("sizing");
+   const meta = {
+     title: "standard/sizing",
+   } satisfies Meta;
    export default meta;
    export const Width: Story = standardStory("sizing", "width", WidthDemo);
    export const Height: Story = standardStory("sizing", "height");

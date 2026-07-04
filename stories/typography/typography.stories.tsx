@@ -1,5 +1,5 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { TextAlignDemo, TextAlignLastDemo, TextColorDemo, TextIndentDemo, TextJustifyDemo, TextOrientationDemo, TextTransformDemo, TextWrapDemo, TextWrapModeDemo, TextWrapStyleDemo } from "./TextDemo";
 import {
   AlignmentBaselineDemo,
@@ -40,7 +40,9 @@ import {
   WritingModeDemo,
 } from "./TypographyDemo";
 
-const meta = standardMeta("typography");
+const meta = {
+  title: "standard/typography",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

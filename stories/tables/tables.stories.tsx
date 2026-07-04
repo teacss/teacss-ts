@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { BorderCollapseDemo, BorderSpacingDemo, CaptionSideDemo, EmptyCellsDemo, TableLayoutDemo } from "./TablesDemo";
 
-const meta = standardMeta("tables");
+const meta = {
+  title: "standard/tables",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

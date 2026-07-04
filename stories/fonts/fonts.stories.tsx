@@ -1,5 +1,5 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import {
   FontFamilyDemo,
   FontFeatureSettingsDemo,
@@ -29,7 +29,9 @@ import {
   FontWidthDemo,
 } from "./FontsDemo";
 
-const meta = standardMeta("fonts");
+const meta = {
+  title: "standard/fonts",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

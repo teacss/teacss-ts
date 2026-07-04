@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react";
 import { BoxSizingDemo, ClearDemo, DisplayDemo, FloatDemo, InsetDemo, OverlayDemo, PositionDemo, VisibilityDemo, ZIndexDemo } from "../_shared/PositioningContextDemos";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import { standardStory } from "../_vocab/standardStory";
 
-const meta = standardMeta("layouts");
+const meta = {
+  title: "standard/layouts",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

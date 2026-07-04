@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { ScrollbarColorDemo, ScrollbarGutterDemo, ScrollbarThumbDemo, ScrollbarTrackDemo, ScrollbarWidthDemo } from "../scrolling/ScrollingDemo";
 
-const meta = standardMeta("scrollbars");
+const meta = {
+  title: "standard/scrollbars",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

@@ -1,9 +1,11 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { MaskConicDemo, MaskEdgesDemo, MaskLinearDemo, MaskRadialDemo } from "./MaskGradientsDemo";
 import { ClipPathDemo, MaskBorderModeDemo, MaskBorderOutsetDemo, MaskBorderRepeatDemo, MaskBorderSliceDemo, MaskBorderSourceDemo, MaskBorderWidthDemo, MaskClipDemo, MaskCompositeDemo, MaskImageDemo, MaskModeDemo, MaskOriginDemo, MaskPositionDemo, MaskRepeatDemo, MaskSizeDemo, MaskTypeDemo } from "./MasksDemo";
 
-const meta = standardMeta("masking");
+const meta = {
+  title: "standard/masking",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

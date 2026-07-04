@@ -1,8 +1,10 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { DivideColorDemo, DivideStyleDemo, DivideWidthDemo } from "../borders/BordersDemo";
 
-const meta = standardMeta("dividers");
+const meta = {
+  title: "standard/dividers",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

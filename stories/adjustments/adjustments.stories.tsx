@@ -1,5 +1,5 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { ForcedColorAdjustDemo } from "../navigations/A11yDemo";
 import {
   AppearanceDemo,
@@ -21,7 +21,9 @@ import {
 } from "./InteractivityAuthoredDemo";
 import { AccentColorDemo, CaretColorDemo, ColorSchemeDemo } from "./InteractivityDemo";
 
-const meta = standardMeta("adjustments");
+const meta = {
+  title: "standard/adjustments",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

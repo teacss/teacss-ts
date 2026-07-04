@@ -33,6 +33,12 @@ describe("vocab gallery data ↔ stories", () => {
   });
 
   for (const [category, pages] of Object.entries(data)) {
+    test(`${category}: story file keeps a CSF-static default meta object`, () => {
+      const src = readFileSync(storyFile(category), "utf8");
+      expect(src).toContain(`const meta = {\n  title: "standard/${category}",\n} satisfies Meta;`);
+      expect(src).not.toContain("standardMeta(");
+    });
+
     test(`${category}: story exports match property keys`, () => {
       const src = readFileSync(storyFile(category), "utf8");
       const names = storyNames(src);

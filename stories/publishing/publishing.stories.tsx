@@ -1,6 +1,6 @@
-import type { StoryObj } from "@storybook/react";
+import type { Meta, StoryObj } from "@storybook/react";
 import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo, ColumnsDemo } from "../_shared/LayoutContextDemos";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import { standardStory } from "../_vocab/standardStory";
 import {
   BookmarkLabelPublishingDemo,
   BookmarkLevelPublishingDemo,
@@ -19,7 +19,9 @@ import {
   WidowsDemo,
 } from "./PublishingDemo";
 
-const meta = standardMeta("publishing");
+const meta = {
+  title: "standard/publishing",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

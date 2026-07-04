@@ -1,9 +1,11 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { ScreenReaderDemo } from "./A11yDemo";
 import { NavDownDemo, NavLeftDemo, NavRightDemo, NavUpDemo, ReadingFlowDemo, ReadingOrderDemo, SpatialNavigationActionDemo, SpatialNavigationContainDemo, SpatialNavigationFunctionDemo } from "./NavigationsDemo";
 
-const meta = standardMeta("navigations");
+const meta = {
+  title: "standard/navigations",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;

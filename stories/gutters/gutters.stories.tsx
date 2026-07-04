@@ -1,5 +1,5 @@
-import type { StoryObj } from "@storybook/react";
-import { standardMeta, standardStory } from "../_vocab/standardStory";
+import type { Meta, StoryObj } from "@storybook/react";
+import { standardStory } from "../_vocab/standardStory";
 import { GapDemo } from "../flexbox/FlexboxDemo";
 import {
   ColumnRuleBreakDemo,
@@ -23,7 +23,9 @@ import {
   RuleOverlapDemo,
 } from "./GapsDemo";
 
-const meta = standardMeta("gutters");
+const meta = {
+  title: "standard/gutters",
+} satisfies Meta;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
