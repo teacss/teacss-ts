@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, WidthDemo } from "./SizingDemo";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, MinIntrinsicSizingDemo, WidthDemo } from "./SizingDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -79,6 +79,20 @@ describe("BlockSizeDemo", () => {
     expect(html.includes('data-reference-subgroup="block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="max-block-size"')).toEqual(true);
+  });
+});
+
+describe("MinIntrinsicSizingDemo", () => {
+  it("renders an effective min-content contribution example", () => {
+    const html = renderToStaticMarkup(<MinIntrinsicSizingDemo />);
+
+    expect(html.includes('data-min-intrinsic-sizing-example=""')).toEqual(true);
+    expect(html.includes('data-min-intrinsic-sizing-scroll-case=""')).toEqual(true);
+    expect(html.includes('data-min-intrinsic-sizing-support="unsupported"')).toEqual(true);
+    expect(html.includes('class="min-intrinsic-sizing:zero-if-scroll"')).toEqual(true);
+    expect(html.includes("inline-size: min-content;")).toEqual(true);
+    expect(html.includes("overflow: auto;")).toEqual(true);
+    expect(html.includes("@supports (min-intrinsic-sizing: zero-if-scroll)")).toEqual(true);
   });
 });
 

@@ -274,15 +274,6 @@ function sizingExample(title: ReactNode, note: ReactNode, sample: ReactNode): Si
   return { title, note, samples: [sample] };
 }
 
-function sizingExampleTitle(label: string, title: ReactNode = "representative values") {
-  if (!title) return label;
-  return (
-    <>
-      {label} {title}
-    </>
-  );
-}
-
 function SizingExamplesSection({ groups }: { groups: readonly SizingExampleGroup[] }) {
   return (
     <>
@@ -321,9 +312,70 @@ function SizingPage({ title, intro, groups, exampleGroups }: { title: string; in
   );
 }
 
-const keywordSampleGrid: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "stretch" };
-const keywordSampleCard: CSSProperties = { ...ruleFrame, display: "grid", alignContent: "center", gap: 8, minHeight: 76, minWidth: 176, padding: 12, background: "color-mix(in oklab, currentColor 3%, transparent)" };
-const keywordSampleSubject: CSSProperties = { display: "inline-grid", placeItems: "center", minHeight: 32, padding: "5px 9px", background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 12, lineHeight: 1.2, textAlign: "center" };
+const minIntrinsicSizingExampleCss = `
+[data-min-intrinsic-sizing-example] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+[data-min-intrinsic-sizing-support] {
+  grid-column: 1 / -1;
+  padding: 7px 9px;
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+[data-min-intrinsic-sizing-support="supported"] {
+  display: none;
+}
+
+@supports (min-intrinsic-sizing: zero-if-scroll) {
+  [data-min-intrinsic-sizing-support="unsupported"] {
+    display: none;
+  }
+
+  [data-min-intrinsic-sizing-support="supported"] {
+    display: block;
+  }
+}
+
+[data-min-intrinsic-sizing-case] {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  background: color-mix(in oklab, currentColor 3%, transparent);
+}
+
+[data-min-intrinsic-sizing-shell] {
+  inline-size: min-content;
+  max-inline-size: 100%;
+  padding: 6px;
+  border: 1px dashed color-mix(in oklab, currentColor 18%, transparent);
+  background: color-mix(in oklab, currentColor 4%, transparent);
+}
+
+[data-min-intrinsic-sizing-scroll-case],
+[data-min-intrinsic-sizing-extrinsic-case] {
+  overflow: auto;
+  padding: 7px 9px;
+  background: #0f766e;
+  color: #fff;
+  font-family: ${ruleMono};
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+[data-min-intrinsic-sizing-extrinsic-case] {
+  inline-size: 132px;
+  max-inline-size: 132px;
+}
+`;
 const interpolateSizeExampleCss = `
 [data-interpolate-size-example] {
   display: grid;
@@ -375,18 +427,33 @@ const interpolateSizeExampleCss = `
 }
 `;
 
-function KeywordSizingSamples({ rows }: { rows: readonly RuleTokenRow[] }) {
+function MinIntrinsicSizingCase({ className, title, variant }: { className: string; title: string; variant: "scroll" | "extrinsic" }) {
+  const dataAttribute = variant === "scroll" ? "data-min-intrinsic-sizing-scroll-case" : "data-min-intrinsic-sizing-extrinsic-case";
+
   return (
-    <div style={keywordSampleGrid}>
-      {rows.map((row) => (
-        <div key={row.className} style={keywordSampleCard}>
-          <code style={previewLabel}>{row.className}</code>
-          <span className={row.className} style={keywordSampleSubject}>
-            {tokenValueFromClassName(row.className)}
-          </span>
+    <div data-min-intrinsic-sizing-case="">
+      <PreviewLabel>{title}</PreviewLabel>
+      <div data-min-intrinsic-sizing-shell="">
+        <div {...{ [dataAttribute]: "" }} className={className}>
+          extraordinarily-long-unbreakable-content
         </div>
-      ))}
+      </div>
     </div>
+  );
+}
+
+function MinIntrinsicSizingSamples() {
+  return (
+    <>
+      <style>{minIntrinsicSizingExampleCss}</style>
+      <div data-min-intrinsic-sizing-example="">
+        <div data-min-intrinsic-sizing-support="unsupported">This browser does not support min-intrinsic-sizing yet, so the demo shows the supported TeaCSS classes and the fallback layout.</div>
+        <div data-min-intrinsic-sizing-support="supported">The parent uses inline-size: min-content. zero-if-scroll lets the scroll container stop expanding that min-content contribution.</div>
+        <MinIntrinsicSizingCase className="min-intrinsic-sizing:legacy" title="legacy scroll container" variant="scroll" />
+        <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-scroll" title="zero-if-scroll" variant="scroll" />
+        <MinIntrinsicSizingCase className="min-intrinsic-sizing:zero-if-extrinsic" title="zero-if-extrinsic" variant="extrinsic" />
+      </div>
+    </>
   );
 }
 
@@ -417,39 +484,6 @@ function InterpolateSizeSamples() {
         <InterpolateSizeCase id="interpolate-size-allow-keywords" className="interpolate-size:allow-keywords" title="allow-keywords" />
       </div>
     </>
-  );
-}
-
-function KeywordSizingPage({
-  title,
-  intro,
-  label,
-  note,
-  rows,
-  keywordValues,
-  supportedFormValues = [],
-  sampleRows,
-}: {
-  title: string;
-  intro: ReactNode;
-  label: string;
-  note: ReactNode;
-  rows: readonly RuleTokenRow[];
-  keywordValues: readonly string[];
-  supportedFormValues?: readonly string[];
-  sampleRows: readonly RuleTokenRow[];
-}) {
-  const anchorPrefix = title.replace(/[^a-z0-9]+/g, "-");
-  return (
-    <DemoCanvasWithReference
-      title={title}
-      intro={intro}
-      examplesNote={`Each example focuses on representative ${title} keyword forms, with the complete token surface grouped below.`}
-      reference={<TokenReferenceGroups groups={keywordSizingReferenceGroups(title, rows, keywordValues, supportedFormValues)} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />}
-      referenceNote={keywordSizingReferenceNote}
-    >
-      <SizingExamplesSection groups={[sizingExample(sizingExampleTitle(label), note, <KeywordSizingSamples rows={sampleRows} />)]} />
-    </DemoCanvasWithReference>
   );
 }
 
@@ -630,17 +664,20 @@ export function BlockSizeDemo() {
 }
 
 export function MinIntrinsicSizingDemo() {
+  const title = "min-intrinsic-sizing";
+  const contributionNote = "The sample puts a scroll container inside a parent sized with inline-size: min-content. When supported, zero-if-scroll prevents the long scrollable content from inflating that parent contribution.";
+  const groups = [sizingExample("min-content contribution", contributionNote, <MinIntrinsicSizingSamples />)];
+
   return (
-    <KeywordSizingPage
-      title="min-intrinsic-sizing"
+    <DemoCanvasWithReference
+      title={title}
       intro="Min-intrinsic-sizing controls how scroll containers and extrinsic sizing affect minimum intrinsic size."
-      label="min-intrinsic-sizing:"
-      note="Use these keywords when minimum intrinsic sizing needs explicit scroll-container or extrinsic-size behavior."
-      rows={minIntrinsicSizingRows}
-      keywordValues={minIntrinsicSizingKeywordValues}
-      supportedFormValues={minIntrinsicSizingSupportedFormValues}
-      sampleRows={minIntrinsicSizingRows.slice(0, 3)}
-    />
+      examplesNote="The example uses a min-content parent so scroll-container minimum intrinsic contributions can become visible where the browser supports the property."
+      reference={<TokenReferenceGroups groups={keywordSizingReferenceGroups(title, minIntrinsicSizingRows, minIntrinsicSizingKeywordValues, minIntrinsicSizingSupportedFormValues)} anchorPrefix={title} groupDataAttribute="data-family" />}
+      referenceNote={keywordSizingReferenceNote}
+    >
+      <SizingExamplesSection groups={groups} />
+    </DemoCanvasWithReference>
   );
 }
 
