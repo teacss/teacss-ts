@@ -526,9 +526,9 @@ export function InlineSizeDemo() {
       intro="Inline-size groups the logical inline-size controls, following the element's writing mode."
       groups={xSizeGroups}
       exampleGroups={[
-        sizingExample(sizingExampleTitle("x-size:"), "Use x-size: for the element's logical inline size, so the axis follows the writing mode.", <XSizePreview />),
-        sizingExample(sizingExampleTitle("min-x-size:"), "Use min-x-size: for a logical inline floor when content must keep enough readable space.", <MinXSizePreview />),
-        sizingExample(sizingExampleTitle("max-x-size:"), "Use max-x-size: for a logical inline ceiling when the element should stop expanding.", <MaxXSizePreview />),
+        sizingExample("inline-size", "x-size:* sets the CSS inline-size property: the element's preferred logical inline size, following writing mode instead of physical left-to-right assumptions.", <XSizePreview />),
+        sizingExample("min-inline-size", "min-x-size:* sets the CSS min-inline-size property. It keeps enough logical inline space for readable content while still allowing growth.", <MinXSizePreview />),
+        sizingExample("max-inline-size", "max-x-size:* sets the CSS max-inline-size property. It caps logical inline growth without hard-coding a physical width.", <MaxXSizePreview />),
       ]}
     />
   );
@@ -541,9 +541,9 @@ export function BlockSizeDemo() {
       intro="Block-size groups the logical block-size controls, following the element's writing mode."
       groups={ySizeGroups}
       exampleGroups={[
-        sizingExample(sizingExampleTitle("y-size:"), "Use y-size: for the element's logical block size, so vertical and horizontal writing modes stay predictable.", <YSizePreview />),
-        sizingExample(sizingExampleTitle("min-y-size:"), "Use min-y-size: for a logical block floor when a component needs stable depth.", <MinYSizePreview />),
-        sizingExample(sizingExampleTitle("max-y-size:"), "Use max-y-size: for a logical block ceiling when overflow or clipping should begin after a limit.", <MaxYSizePreview />),
+        sizingExample("block-size", "y-size:* sets the CSS block-size property: the element's preferred logical block size, so vertical and horizontal writing modes stay predictable.", <YSizePreview />),
+        sizingExample("min-block-size", "min-y-size:* sets the CSS min-block-size property for a logical block floor when a component needs stable depth.", <MinYSizePreview />),
+        sizingExample("max-block-size", "max-y-size:* sets the CSS max-block-size property for a logical block ceiling when overflow or clipping should begin after a limit.", <MaxYSizePreview />),
       ]}
     />
   );

@@ -45,6 +45,15 @@ describe("HeightDemo", () => {
 });
 
 describe("InlineSizeDemo", () => {
+  it("organizes examples by concrete inline-size property", () => {
+    const html = renderToStaticMarkup(<InlineSizeDemo />);
+
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
+    expect(html.includes(">inline-size</h4>")).toEqual(true);
+    expect(html.includes(">min-inline-size</h4>")).toEqual(true);
+    expect(html.includes(">max-inline-size</h4>")).toEqual(true);
+  });
+
   it("groups token references by concrete inline-size property", () => {
     const html = renderToStaticMarkup(<InlineSizeDemo />);
 
@@ -55,6 +64,15 @@ describe("InlineSizeDemo", () => {
 });
 
 describe("BlockSizeDemo", () => {
+  it("organizes examples by concrete block-size property", () => {
+    const html = renderToStaticMarkup(<BlockSizeDemo />);
+
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
+    expect(html.includes(">block-size</h4>")).toEqual(true);
+    expect(html.includes(">min-block-size</h4>")).toEqual(true);
+    expect(html.includes(">max-block-size</h4>")).toEqual(true);
+  });
+
   it("groups token references by concrete block-size property", () => {
     const html = renderToStaticMarkup(<BlockSizeDemo />);
 
