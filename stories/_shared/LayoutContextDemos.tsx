@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import tables from "../_vocab/tables.generated.json";
 import { demoSampleGrid, LabeledSample } from "./DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
-import { StandardGeneratedDemo } from "./StandardGeneratedSections";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "./SupportNotes";
 
 type ContextRow = GeneratedGuidanceRow;
@@ -153,11 +153,11 @@ function wrapThroughGuidance(value: string) {
   return cascadeGuidance("wrap-through", value);
 }
 
-function GuidedContextDemo({ title, intro, label, note, rows, children, support }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly ContextRow[]; children: ReactNode; support?: ReactNode }) {
+function GuidedContextDemo({ title, intro, label, note, rows, children, support, exampleGroups }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly ContextRow[]; children: ReactNode; support?: ReactNode; exampleGroups?: readonly StandardGeneratedExampleGroup[] }) {
   const guidance = (value: string, className: string) => rows.find((row) => row.className === className)?.guidance ?? rows.find((row) => row.value === value)?.guidance ?? `Sets ${title} to ${value}.`;
 
   return (
-    <StandardGeneratedDemo anchorPrefix={`context-${title}`} guidance={guidance} intro={intro} label={label ?? `${title}:`} note={note} property={title} table={contextTable} title={title}>
+    <StandardGeneratedDemo anchorPrefix={`context-${title}`} exampleGroups={exampleGroups} guidance={guidance} intro={intro} label={label ?? `${title}:`} note={note} property={title} table={contextTable} title={title}>
       {children}
       {support}
     </StandardGeneratedDemo>
@@ -220,6 +220,106 @@ function FragmentationSample({ className, children }: { className: string; child
     </LabeledSample>
   );
 }
+
+const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Neutral breaks",
+    note: "auto lets the formatter decide; avoid asks every fragmentation context to keep the element with previous content when possible.",
+    samples: [
+      {
+        key: "break-before-neutral",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-before:auto">browser decides before this box</FragmentationSample>
+            <FragmentationSample className="break-before:avoid">avoid a break before this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Forced breaks",
+    note: "always requests a break in the current fragmentation context; all forces every relevant fragmentation context.",
+    samples: [
+      {
+        key: "break-before-forced",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-before:always">force a break before this box</FragmentationSample>
+            <FragmentationSample className="break-before:all">force all breaks before this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Page breaks",
+    note: "page-oriented values target printed or paged output, including left/right page sides and recto/verso book sides.",
+    samples: [
+      {
+        key: "break-before-page",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-before:avoid-page">avoid a page break before this box</FragmentationSample>
+            <FragmentationSample className="break-before:page">start a page before this box</FragmentationSample>
+            <FragmentationSample className="break-before:left">start on a left page</FragmentationSample>
+            <FragmentationSample className="break-before:right">start on a right page</FragmentationSample>
+            <FragmentationSample className="break-before:recto">start on a recto page</FragmentationSample>
+            <FragmentationSample className="break-before:verso">start on a verso page</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Column breaks",
+    note: "column and avoid-column are the easiest values to inspect in the browser because they affect multi-column layout.",
+    samples: [
+      {
+        key: "break-before-column",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-before:avoid-column">try to avoid a column break before this box</FragmentationSample>
+            <FragmentationSample className="break-before:column">start a new column before this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Region breaks",
+    note: "region values document CSS Region intent for engines or output targets that support region fragmentation.",
+    samples: [
+      {
+        key: "break-before-region",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-before:avoid-region">avoid a region break before this box</FragmentationSample>
+            <FragmentationSample className="break-before:region">start a region before this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when a break decision needs to inherit, reset, or roll back through the cascade.",
+    samples: [
+      {
+        key: "break-before-global",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-before:inherit">inherits the parent break behavior</FragmentationSample>
+            <FragmentationSample className="break-before:initial">uses the initial break behavior</FragmentationSample>
+            <FragmentationSample className="break-before:revert">reverts the break behavior</FragmentationSample>
+            <FragmentationSample className="break-before:revert-layer">reverts the current cascade layer</FragmentationSample>
+            <FragmentationSample className="break-before:unset">unsets the break behavior</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+];
 
 function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
@@ -303,7 +403,13 @@ export function ColumnSpanDemo() {
 export function BreakBeforeDemo() {
   const rows = rowsFor("break-before", (value) => breakGuidance("break-before", value));
   return (
-    <GuidedContextDemo title="break-before" intro="Controls fragmentation before an element: column breaks, page breaks, and region breaks." note="Fragmentation values only become visible in multi-column or paged contexts; outside those contexts they still document print/column intent." rows={rows}>
+    <GuidedContextDemo
+      title="break-before"
+      intro="Controls fragmentation before an element: column breaks, page breaks, and region breaks."
+      note="Fragmentation values only become visible in multi-column or paged contexts; outside those contexts they still document print/column intent."
+      rows={rows}
+      exampleGroups={breakBeforeExampleGroups}
+    >
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-before:column">starts a new column before this box</FragmentationSample>
         <FragmentationSample className="break-before:avoid-column">tries to avoid a column break before this box</FragmentationSample>
