@@ -98,6 +98,13 @@ const groupedCssKeywordProperties = {
     prefixedPrefix: "float:",
     prefixedTitle: "float",
   },
+  overlay: {
+    aliasDataValue: "overlay-aliases",
+    aliasTitle: "overlay aliases",
+    prefixedDataValue: "overlay",
+    prefixedPrefix: "overlay:",
+    prefixedTitle: "overlay",
+  },
   position: {
     aliasDataValue: "position-aliases",
     aliasTitle: "position aliases",

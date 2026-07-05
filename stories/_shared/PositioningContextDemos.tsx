@@ -851,48 +851,140 @@ export function ZIndexDemo() {
   );
 }
 
-function OverlayLayerSample({ className, state, supporting }: { className: string; state: "closing" | "removed"; supporting: string }) {
+const overlaySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const overlaySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 320px", minWidth: 0 };
+const overlaySampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+
+function OverlayToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function OverlayTokenRow({ tokens }: { tokens: readonly string[] }) {
+  return (
+    <p style={overlaySampleLabel}>
+      {tokens.map((token) => (
+        <OverlayToken key={token} className={token} />
+      ))}
+    </p>
+  );
+}
+
+function OverlayLayerSample({ className, panelStyle, state, supporting, tokens = [className] }: { className: string; panelStyle?: CSSProperties; state: "closing" | "removed"; supporting: string; tokens?: readonly string[] }) {
   const isClosing = state === "closing";
 
   return (
-    <div style={{ ...frame, position: "relative", minHeight: 172, overflow: "hidden", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 132px", gap: 12, alignItems: "stretch" }}>
-      <div style={{ display: "grid", gap: 7, alignContent: "start", minWidth: 0 }}>
-        <div style={{ height: 10, width: "68%", borderRadius: 2, background: "color-mix(in oklab, currentColor 16%, transparent)" }} />
-        <div style={{ height: 10, width: "92%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
-        <div style={{ height: 10, width: "78%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
-        <span style={{ ...box, width: "fit-content", marginTop: 8 }}>open popover</span>
-        <p style={{ margin: "8px 0 0", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{supporting}</p>
-      </div>
+    <div style={overlaySample}>
+      <OverlayTokenRow tokens={tokens} />
+      <div style={{ ...frame, position: "relative", minHeight: 172, overflow: "hidden", display: "grid", gridTemplateColumns: "minmax(0, 1fr) 132px", gap: 12, alignItems: "stretch" }}>
+        <div style={{ display: "grid", gap: 7, alignContent: "start", minWidth: 0 }}>
+          <div style={{ height: 10, width: "68%", borderRadius: 2, background: "color-mix(in oklab, currentColor 16%, transparent)" }} />
+          <div style={{ height: 10, width: "92%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
+          <div style={{ height: 10, width: "78%", borderRadius: 2, background: "color-mix(in oklab, currentColor 10%, transparent)" }} />
+          <span style={{ ...box, width: "fit-content", marginTop: 8 }}>open popover</span>
+          <p style={{ margin: "8px 0 0", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>{supporting}</p>
+        </div>
 
-      <div style={{ position: "relative", minHeight: 132, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)" }}>
-        {isClosing ? <div style={{ position: "absolute", inset: 0, background: "rgb(15 23 42 / 0.28)" }} /> : null}
-        <div
-          className={className}
-          style={{
-            position: "absolute",
-            insetInline: 14,
-            top: isClosing ? 26 : 70,
-            minHeight: 74,
-            display: "grid",
-            alignContent: "center",
-            justifyItems: "center",
-            gap: 4,
-            padding: 12,
-            border: "1px solid color-mix(in oklab, #0f766e 58%, currentColor)",
-            background: isClosing ? "#f8fafc" : "color-mix(in oklab, currentColor 8%, transparent)",
-            color: isClosing ? "#111827" : "color-mix(in oklab, currentColor 45%, transparent)",
-            boxShadow: isClosing ? "0 18px 38px rgb(15 23 42 / 0.24)" : "none",
-            opacity: isClosing ? 1 : 0.54,
-            outline: isClosing ? "3px solid rgb(20 184 166 / 0.22)" : "1px dashed color-mix(in oklab, currentColor 22%, transparent)",
-          }}
-        >
-          <strong style={{ fontSize: 12.5 }}>{isClosing ? "top-layer panel" : "no overlay panel"}</strong>
-          <span style={{ fontSize: 11.5 }}>{isClosing ? "discrete exit" : "removed immediately"}</span>
+        <div style={{ position: "relative", minHeight: 132, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)" }}>
+          {isClosing ? <div style={{ position: "absolute", inset: 0, background: "rgb(15 23 42 / 0.28)" }} /> : null}
+          <div
+            className={className}
+            style={{
+              position: "absolute",
+              insetInline: 14,
+              top: isClosing ? 26 : 70,
+              minHeight: 74,
+              display: "grid",
+              alignContent: "center",
+              justifyItems: "center",
+              gap: 4,
+              padding: 12,
+              border: "1px solid color-mix(in oklab, #0f766e 58%, currentColor)",
+              background: isClosing ? "#f8fafc" : "color-mix(in oklab, currentColor 8%, transparent)",
+              color: isClosing ? "#111827" : "color-mix(in oklab, currentColor 45%, transparent)",
+              boxShadow: isClosing ? "0 18px 38px rgb(15 23 42 / 0.24)" : "none",
+              opacity: isClosing ? 1 : 0.54,
+              outline: isClosing ? "3px solid rgb(20 184 166 / 0.22)" : "1px dashed color-mix(in oklab, currentColor 22%, transparent)",
+              ...panelStyle,
+            }}
+          >
+            <strong style={{ fontSize: 12.5 }}>{isClosing ? "top-layer panel" : "no overlay panel"}</strong>
+            <span style={{ fontSize: 11.5 }}>{isClosing ? "discrete exit" : "removed immediately"}</span>
+          </div>
         </div>
       </div>
     </div>
   );
 }
+
+function OverlayGlobalKeywordsSample() {
+  const tokens = ["overlay:inherit", "overlay:initial", "overlay:revert", "overlay:revert-layer", "overlay:unset"] as const;
+
+  return (
+    <div style={overlaySample}>
+      <OverlayTokenRow tokens={tokens} />
+      <div style={{ ...frame, minHeight: 136, display: "grid", gap: 8, alignContent: "start", overflow: "auto" }}>
+        <p style={{ margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>Cascade keywords choose where the overlay value comes from while keeping the same top-layer transition surface.</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <span className="overlay:inherit" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+            inherit
+          </span>
+          <span className="overlay:initial" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+            initial
+          </span>
+          <span className="overlay:revert" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+            revert
+          </span>
+          <span className="overlay:revert-layer" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+            revert-layer
+          </span>
+          <span className="overlay:unset" style={{ ...box, minWidth: 86, textAlign: "center" }}>
+            unset
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const overlayExtraReferenceRows = [standardGeneratedReferenceRow("overlay:[auto]", "overlay:auto;", "Uses bracket syntax for an exact overlay value."), standardGeneratedReferenceRow("overlay:$overlay", "overlay:var(--overlay);", "Reads the overlay value from a CSS variable.")];
+
+const overlayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Top-layer transition states",
+    note: "overlay:auto preserves top-layer rendering during a discrete exit. overlay:none lets the panel disappear immediately.",
+    samples: [
+      {
+        key: "overlay-keywords",
+        node: (
+          <div style={overlaySamples}>
+            <OverlayLayerSample className="overlay:auto" state="closing" supporting="The page stays dimmed while the panel finishes its exit." />
+            <OverlayLayerSample className="overlay:none" state="removed" supporting="The page returns to normal immediately because no overlay exit state is kept." />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Authored values",
+    note: "Bracket syntax preserves an exact overlay value. $ variables allow a custom property to decide whether the top-layer overlay is kept.",
+    samples: [
+      {
+        key: "overlay-authored",
+        node: (
+          <div style={overlaySamples}>
+            <OverlayLayerSample className="overlay:[auto]" state="closing" supporting="Bracket syntax emits the exact auto value for the discrete overlay exit." />
+            <OverlayLayerSample className="overlay:$overlay" panelStyle={{ "--overlay": "auto" } as CSSProperties} state="closing" supporting="The custom property resolves to auto, so the panel remains represented during exit." />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when overlay should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "overlay-globals", node: <OverlayGlobalKeywordsSample /> }],
+  },
+];
 
 export function OverlayDemo() {
   return (
@@ -902,15 +994,9 @@ export function OverlayDemo() {
       property="overlay"
       label="overlay:"
       note="Overlay utilities are useful for discrete top-layer exits, where a popover or dialog needs to remain represented during its closing transition."
-    >
-      <DemoSection label="overlay:auto" note="Keeps the top-layer panel represented during a discrete exit, so a closing animation can still be seen before the element is removed.">
-        <OverlayLayerSample className="overlay:auto" state="closing" supporting="The page is dimmed while the top-layer panel finishes its exit." />
-      </DemoSection>
-
-      <DemoSection label="overlay:none" note="Leaves no preserved overlay rendering. Use this when a dialog or popover should disappear as soon as it is closed.">
-        <OverlayLayerSample className="overlay:none" state="removed" supporting="The page returns to normal immediately because no overlay exit state is kept." />
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={overlayExampleGroups}
+      extraReferenceRows={overlayExtraReferenceRows}
+    />
   );
 }
 

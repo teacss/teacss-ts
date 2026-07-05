@@ -125,6 +125,25 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(3);
   });
 
+  it("groups overlay keywords while keeping supported forms separate", () => {
+    const rows = [
+      standardGeneratedReferenceRow("overlay:auto", "overlay:auto;", "Keeps the top-layer overlay represented."),
+      standardGeneratedReferenceRow("overlay:none", "overlay:none;", "Removes the preserved overlay state."),
+      standardGeneratedReferenceRow("overlay:[auto]", "overlay:auto;", "Uses bracket syntax."),
+      standardGeneratedReferenceRow("overlay:$overlay", "overlay:var(--overlay);", "Uses a CSS variable."),
+      standardGeneratedReferenceRow("overlay:inherit", "overlay:inherit;", "Uses the inherited overlay value."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="overlay-test" property="overlay" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overlay"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="overlay-aliases"')).toEqual(false);
+    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(3);
+  });
+
   it("splits position keywords into prefixed and bare alias groups", () => {
     const rows = [
       standardGeneratedReferenceRow("position:static", "position:static;", "Keeps normal flow."),
