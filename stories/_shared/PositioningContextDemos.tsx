@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoSection } from "./DemoCanvas";
 import { demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
 import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
@@ -2219,9 +2218,6 @@ export function PositionTryFallbacksDemo() {
   );
 }
 
-// Remaining anchor-positioning properties below keep compact examples until
-// their paired placement pages are organized.
-
 function PositionTryOrderCandidate({ active, className, title, detail, style }: { active: boolean; className: string; title: string; detail: string; style: Record<string, string | number> }) {
   return (
     <div
@@ -2248,7 +2244,7 @@ function PositionTryOrderCandidate({ active, className, title, detail, style }: 
 
 function PositionTryOrderScene({ className, metric, active }: { className: string; metric: string; active: "first" | "wide" | "tall" | "block" | "inline" }) {
   return (
-    <div style={{ ...frame, minHeight: 166, display: "grid", gridTemplateColumns: "minmax(128px, 0.85fr) minmax(220px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
+    <div style={{ ...frame, minHeight: 166, display: "grid", gridTemplateColumns: "minmax(126px, 0.75fr) minmax(238px, 1.25fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
       <div style={{ display: "grid", alignContent: "center", gap: 8, minWidth: 0 }}>
         <strong style={{ fontSize: 12.5 }}>{metric}</strong>
         <span style={{ fontSize: 11.5, lineHeight: 1.35, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>The highlighted candidate is the one this ordering mode prefers.</span>
@@ -2256,36 +2252,128 @@ function PositionTryOrderScene({ className, metric, active }: { className: strin
 
       <div style={{ position: "relative", minHeight: 142, border: "1px solid color-mix(in oklab, currentColor 12%, transparent)", background: "linear-gradient(135deg, color-mix(in oklab, currentColor 6%, transparent), color-mix(in oklab, currentColor 2%, transparent))", overflow: "hidden" }}>
         <span style={{ ...box, position: "absolute", insetBlockStart: 57, insetInlineStart: "44%", fontSize: 12 }}>anchor</span>
-        <PositionTryOrderCandidate active={active === "first"} className={className} title="source order" detail="first fit" style={{ insetBlockStart: 16, insetInlineStart: 14, width: 92, minHeight: 42 }} />
-        <PositionTryOrderCandidate active={active === "wide" || active === "inline"} className={className} title={active === "inline" ? "inline axis" : "more width"} detail="wide slot" style={{ insetBlockStart: 16, insetInlineEnd: 12, width: 128, minHeight: 42 }} />
-        <PositionTryOrderCandidate active={active === "tall" || active === "block"} className={className} title={active === "block" ? "block axis" : "more height"} detail="tall slot" style={{ insetBlockEnd: 12, insetInlineStart: 38, width: 92, minHeight: 64 }} />
+        <PositionTryOrderCandidate active={active === "first"} className={className} title="source order" detail="first fit" style={{ insetBlockStart: 16, insetInlineStart: 12, width: 88, minHeight: 42 }} />
+        <PositionTryOrderCandidate active={active === "wide" || active === "inline"} className={className} title={active === "inline" ? "inline axis" : "more width"} detail="wide slot" style={{ insetBlockStart: 16, insetInlineEnd: 10, width: 104, minHeight: 42 }} />
+        <PositionTryOrderCandidate active={active === "tall" || active === "block"} className={className} title={active === "block" ? "block axis" : "more height"} detail="tall slot" style={{ insetBlockEnd: 12, insetInlineStart: 40, width: 88, minHeight: 64 }} />
       </div>
     </div>
   );
 }
 
+function PositionTryOrderSample({ className, scene, surfaceStyle, tokens = [className] }: { className: string; scene: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={surfaceStyle}>{scene}</div>
+    </div>
+  );
+}
+
+const positionTryOrderGlobalTokens = ["position-try-order:inherit", "position-try-order:initial", "position-try-order:revert", "position-try-order:revert-layer", "position-try-order:unset"] as const;
+
+function PositionTryOrderGlobalKeywordsSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={positionTryOrderGlobalTokens} />
+      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
+        <span className="position-try-order:inherit" style={anchorScopeTarget}>
+          inherit
+        </span>
+        <span className="position-try-order:initial" style={anchorScopeTarget}>
+          initial
+        </span>
+        <span className="position-try-order:revert" style={anchorScopeTarget}>
+          revert
+        </span>
+        <span className="position-try-order:revert-layer" style={anchorScopeTarget}>
+          revert-layer
+        </span>
+        <span className="position-try-order:unset" style={anchorScopeTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const positionTryOrderExtraReferenceRows = [
+  standardGeneratedReferenceRow("position-try-order:[most-width]", "position-try-order:most-width;", "Uses bracket syntax for an exact authored ordering keyword."),
+  standardGeneratedReferenceRow("position-try-order:$order", "position-try-order:var(--order);", "Reads the fallback ordering mode from a CSS variable."),
+];
+
+const positionTryOrderExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Declared order",
+    note: "position-try-order:normal keeps the declared fallback order: the first candidate that fits wins.",
+    samples: [
+      {
+        key: "position-try-order-normal",
+        node: <PositionTryOrderSample className="position-try-order:normal" scene={<PositionTryOrderScene className="position-try-order:normal" metric="source order" active="first" />} />,
+      },
+    ],
+  },
+  {
+    title: "Physical available size",
+    note: "most-width and most-height choose the fitting candidate with the most physical horizontal or vertical room.",
+    samples: [
+      {
+        key: "position-try-order-physical-size",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryOrderSample className="position-try-order:most-width" scene={<PositionTryOrderScene className="position-try-order:most-width" metric="more width" active="wide" />} />
+            <PositionTryOrderSample className="position-try-order:most-height" scene={<PositionTryOrderScene className="position-try-order:most-height" metric="more height" active="tall" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical available size",
+    note: "most-block-size and most-inline-size follow writing mode instead of fixed physical width or height.",
+    samples: [
+      {
+        key: "position-try-order-logical-size",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryOrderSample className="position-try-order:most-block-size" scene={<PositionTryOrderScene className="position-try-order:most-block-size" metric="block axis" active="block" />} />
+            <PositionTryOrderSample className="position-try-order:most-inline-size" scene={<PositionTryOrderScene className="position-try-order:most-inline-size" metric="inline axis" active="inline" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Authored values",
+    note: "Bracket syntax and CSS variables keep the ordering mode explicit when it is supplied by component data.",
+    samples: [
+      {
+        key: "position-try-order-authored",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryOrderSample className="position-try-order:[most-width]" scene={<PositionTryOrderScene className="position-try-order:[most-width]" metric="bracket value" active="wide" />} />
+            <PositionTryOrderSample className="position-try-order:$order" surfaceStyle={{ "--order": "most-height" } as CSSProperties} scene={<PositionTryOrderScene className="position-try-order:$order" metric="variable order" active="tall" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when fallback ordering should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "position-try-order-globals", node: <PositionTryOrderGlobalKeywordsSample /> }],
+  },
+];
+
 export function PositionTryOrderDemo() {
   return (
-    <PositioningCanvas title="position-try-order" intro="Ranks anchor-position fallback candidates when more than one placement can fit." property="position-try-order" label="position-try-order:" note="Try order controls how the browser chooses among multiple successful anchor fallback placements.">
-      <DemoSection label="position-try-order:normal" note="Keeps the declared fallback order: the first successful placement wins.">
-        <PositionTryOrderScene className="position-try-order:normal" metric="source order" active="first" />
-      </DemoSection>
-
-      <DemoSection label="position-try-order:most-width" note="Chooses the fitting fallback with the most available width.">
-        <PositionTryOrderScene className="position-try-order:most-width" metric="more width" active="wide" />
-      </DemoSection>
-
-      <DemoSection label="position-try-order:most-height" note="Chooses the fitting fallback with the most available height.">
-        <PositionTryOrderScene className="position-try-order:most-height" metric="more height" active="tall" />
-      </DemoSection>
-
-      <DemoSection label="position-try-order:most-block-size" note="Chooses by the writing-mode block axis instead of physical height.">
-        <PositionTryOrderScene className="position-try-order:most-block-size" metric="block axis" active="block" />
-      </DemoSection>
-
-      <DemoSection label="position-try-order:most-inline-size" note="Chooses by the writing-mode inline axis instead of physical width.">
-        <PositionTryOrderScene className="position-try-order:most-inline-size" metric="inline axis" active="inline" />
-      </DemoSection>
-    </PositioningCanvas>
+    <PositioningCanvas
+      title="position-try-order"
+      intro="Ranks anchor-position fallback candidates when more than one placement can fit."
+      property="position-try-order"
+      label="position-try-order:"
+      note="Try order controls how the browser chooses among multiple successful anchor fallback placements."
+      exampleGroups={positionTryOrderExampleGroups}
+      extraReferenceRows={positionTryOrderExtraReferenceRows}
+    />
   );
 }

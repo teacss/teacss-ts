@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionVisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionTryOrderDemo, PositionVisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -249,5 +249,29 @@ describe("PositionTryFallbacksDemo", () => {
     expect(html.includes("position-try-fallbacks:revert")).toEqual(true);
     expect(html.includes("position-try-fallbacks:revert-layer")).toEqual(true);
     expect(html.includes("position-try-fallbacks:unset")).toEqual(true);
+  });
+});
+
+describe("PositionTryOrderDemo", () => {
+  it("organizes examples across position-try-order forms", () => {
+    const html = renderToStaticMarkup(<PositionTryOrderDemo />);
+
+    expect(html.includes("Declared order")).toEqual(true);
+    expect(html.includes("Physical available size")).toEqual(true);
+    expect(html.includes("Logical available size")).toEqual(true);
+    expect(html.includes("Authored values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("position-try-order:normal")).toEqual(true);
+    expect(html.includes("position-try-order:most-width")).toEqual(true);
+    expect(html.includes("position-try-order:most-height")).toEqual(true);
+    expect(html.includes("position-try-order:most-block-size")).toEqual(true);
+    expect(html.includes("position-try-order:most-inline-size")).toEqual(true);
+    expect(html.includes("position-try-order:[most-width]")).toEqual(true);
+    expect(html.includes("position-try-order:$order")).toEqual(true);
+    expect(html.includes("position-try-order:inherit")).toEqual(true);
+    expect(html.includes("position-try-order:initial")).toEqual(true);
+    expect(html.includes("position-try-order:revert")).toEqual(true);
+    expect(html.includes("position-try-order:revert-layer")).toEqual(true);
+    expect(html.includes("position-try-order:unset")).toEqual(true);
   });
 });
