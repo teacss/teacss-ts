@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "../_shared/StandardGeneratedSections";
@@ -40,6 +39,10 @@ const placeItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", ga
 const placeItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const placeItemsFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
 const placeItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", height: 72, overflow: "auto" };
+const placeSelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const placeSelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const placeSelfFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
+const placeSelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", height: 72, overflow: "auto" };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -163,6 +166,14 @@ function PlaceContentSample({ label, children }: { label: string; children: Reac
 function PlaceItemsSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeItemsSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function PlaceSelfSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeSelfSample}>
       {children}
     </LabeledSample>
   );
@@ -1372,40 +1383,168 @@ export function PlaceItemsDemo() {
 
 export function PlaceSelfDemo() {
   return (
-    <AlignmentCanvas property="place-self" intro="Aligns a single item within its cell on both axes, overriding the container's place-items." note="Use place-self on one item when both axes need a local override from the container's place-items value.">
-      <DemoSection label="place-self:auto / stretch" note="auto follows the container's place-items; stretch makes one item fill its grid cell on both axes.">
-        <div className="grid grid-columns:2 gap:2x place-items:center" style={{ ...frame, height: 80 }}>
-          <span className="place-self:auto" style={box}>
-            auto
-          </span>
-          <span className="place-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
-            stretch
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-self:start / center / end" note="Three items in identical cells, each overriding its own placement on both axes.">
-        <div className="grid grid-columns:3 gap:2x" style={{ ...frame, height: 80 }}>
-          <span className="place-self:start" style={box}>
-            start
-          </span>
-          <span className="place-self:center" style={box}>
-            center
-          </span>
-          <span className="place-self:end" style={box}>
-            end
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-self:center-safe / end-safe" note="Safe placement tries the requested corner but keeps that single item visible if it overflows.">
-        <div className="grid grid-columns:2 gap:2x" style={{ ...frame, height: 72, overflow: "auto" }}>
-          <span className="place-self:center-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
-            center safe
-          </span>
-          <span className="place-self:end-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
-            end safe
-          </span>
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="place-self"
+      intro="Aligns a single item within its cell on both axes, overriding the container's place-items."
+      note="Use place-self on one item when both axes need a local override from the container's place-items value."
+      exampleGroups={[
+        {
+          title: "Auto and stretch",
+          note: "auto follows the container's place-items; stretch makes one selected grid item fill its cell on both axes.",
+          samples: [
+            {
+              key: "auto-and-stretch",
+              node: (
+                <div style={placeSelfSamples}>
+                  <PlaceSelfSample label="place-self:auto">
+                    <div className="grid grid-columns:2 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span className="place-self:auto" style={box}>
+                        auto
+                      </span>
+                      <span style={box}>2</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:stretch">
+                    <div className="grid grid-columns:2 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
+                        stretch
+                      </span>
+                    </div>
+                  </PlaceSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Two-axis self placement",
+          note: "start, center, and end override one grid item's placement inside its own cell on both axes.",
+          samples: [
+            {
+              key: "two-axis-self-placement",
+              node: (
+                <div style={placeSelfSamples}>
+                  <PlaceSelfSample label="place-self:start">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:start" style={box}>
+                        start
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:center">
+                    <div className="grid grid-columns:3 gap:2x place-items:start" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:center" style={box}>
+                        center
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:end">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:end" style={box}>
+                        end
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end placement only while the selected oversized item can stay visible.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={placeSelfSamples}>
+                  <PlaceSelfSample label="place-self:center-safe">
+                    <div className="grid grid-columns:2 gap:2x place-items:start" style={placeSelfSafeFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:center-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
+                        center safe
+                      </span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:end-safe">
+                    <div className="grid grid-columns:2 gap:2x place-items:start" style={placeSelfSafeFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:end-safe" style={{ ...box, minWidth: 96, minHeight: 44 }}>
+                        end safe
+                      </span>
+                    </div>
+                  </PlaceSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when one item's two-axis alignment needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={placeSelfSamples}>
+                  <PlaceSelfSample label="place-self:inherit">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:inherit" style={box}>
+                        inherit
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:initial">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:initial" style={box}>
+                        initial
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:revert">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:revert" style={box}>
+                        revert
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:revert-layer">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:revert-layer" style={box}>
+                        revert-layer
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                  <PlaceSelfSample label="place-self:unset">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="place-self:unset" style={box}>
+                        unset
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </PlaceSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }

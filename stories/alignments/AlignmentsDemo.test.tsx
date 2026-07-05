@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo, PlaceItemsDemo } from "./AlignmentsDemo";
+import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo, PlaceContentDemo, PlaceItemsDemo, PlaceSelfDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
@@ -196,5 +196,28 @@ describe("PlaceItemsDemo", () => {
     expect(html.includes("place-items:revert")).toEqual(true);
     expect(html.includes("place-items:revert-layer")).toEqual(true);
     expect(html.includes("place-items:unset")).toEqual(true);
+  });
+});
+
+describe("PlaceSelfDemo", () => {
+  it("organizes examples across auto stretching, two-axis self placement, safe overflow, and globals", () => {
+    const html = renderToStaticMarkup(<PlaceSelfDemo />);
+
+    expect(html.includes("Auto and stretch")).toEqual(true);
+    expect(html.includes("Two-axis self placement")).toEqual(true);
+    expect(html.includes("Safe overflow alignment")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("place-self:auto")).toEqual(true);
+    expect(html.includes("place-self:stretch")).toEqual(true);
+    expect(html.includes("place-self:start")).toEqual(true);
+    expect(html.includes("place-self:center")).toEqual(true);
+    expect(html.includes("place-self:end")).toEqual(true);
+    expect(html.includes("place-self:center-safe")).toEqual(true);
+    expect(html.includes("place-self:end-safe")).toEqual(true);
+    expect(html.includes("place-self:inherit")).toEqual(true);
+    expect(html.includes("place-self:initial")).toEqual(true);
+    expect(html.includes("place-self:revert")).toEqual(true);
+    expect(html.includes("place-self:revert-layer")).toEqual(true);
+    expect(html.includes("place-self:unset")).toEqual(true);
   });
 });
