@@ -1,11 +1,40 @@
-import type { ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import type { CSSProperties, ReactNode } from "react";
+import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
+import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
+
+type GradientSample = {
+  className: string;
+  sampleClassName?: string;
+  children?: ReactNode;
+  style?: CSSProperties;
+};
+
+function gradientTokenValue(className: string) {
+  const colonIndex = className.indexOf(":");
+  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
+}
+
+function GradientSamples({ samples, sampleStyle = swatch }: { samples: readonly GradientSample[]; sampleStyle?: CSSProperties }) {
+  return (
+    <div style={demoSampleGrid}>
+      {samples.map((sample) => (
+        <LabeledSample key={sample.className} label={sample.className}>
+          <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
+            {sample.children ?? gradientTokenValue(sample.className)}
+          </div>
+        </LabeledSample>
+      ))}
+    </div>
+  );
+}
 
 function gradientColorStopGuidance(stop: "from" | "via" | "to", value: string) {
   const label = stop === "from" ? "start" : stop === "via" ? "middle" : "end";
@@ -59,6 +88,122 @@ function GradientCanvas({ property, intro, children }: { property: string; intro
   );
 }
 
+function gradientReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
+  return {
+    className,
+    css,
+    guidance,
+    value: gradientTokenValue(className),
+  };
+}
+
+function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
+  const seen = new Set(rows.map((row) => row.className));
+  return [
+    ...rows,
+    ...additionalRows.filter((row) => {
+      if (seen.has(row.className)) return false;
+      seen.add(row.className);
+      return true;
+    }),
+  ];
+}
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+const bgLinearGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-linear", (value, className) => gradientGuidance("bg-linear", value, className));
+const bgLinearSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(bgLinearGuidanceRows, [
+  gradientReferenceRow("bg-linear:0", "--T-bg-gradient-position:0deg;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses a numeric angle; unitless numbers resolve to degrees."),
+  gradientReferenceRow("bg-linear:-45", "--T-bg-gradient-position:-45deg;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Accepts negative angles for the gradient axis."),
+  gradientReferenceRow("bg-linear:30deg", "--T-bg-gradient-position:30deg;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Passes an explicit CSS angle unit through as the linear gradient direction."),
+  gradientReferenceRow("bg-linear:100grad", "--T-bg-gradient-position:100grad;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Accepts CSS angle units such as grad, rad, and turn."),
+  gradientReferenceRow("bg-linear:srgb", "--T-bg-gradient-interp:in srgb;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Sets the interpolation color space to sRGB."),
+  gradientReferenceRow("bg-linear:hsl", "--T-bg-gradient-interp:in hsl;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Sets the interpolation color space to HSL."),
+  gradientReferenceRow("bg-linear:shorter", "--T-bg-gradient-interp:in oklch shorter hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses the shorter hue interpolation path in OKLCH."),
+  gradientReferenceRow("bg-linear:increasing", "--T-bg-gradient-interp:in oklch increasing hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses the increasing hue interpolation path in OKLCH."),
+  gradientReferenceRow("bg-linear:decreasing", "--T-bg-gradient-interp:in oklch decreasing hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses the decreasing hue interpolation path in OKLCH."),
+  gradientReferenceRow("bg-linear:oklch-longer", "--T-bg-gradient-interp:in oklch longer hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines a polar color space with a hue interpolation method."),
+  gradientReferenceRow("bg-linear:hsl-shorter", "--T-bg-gradient-interp:in hsl shorter hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines HSL interpolation with the shorter hue path."),
+  gradientReferenceRow("bg-linear:srgb-linear", "--T-bg-gradient-interp:in srgb-linear;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Sets a rectangular color interpolation space."),
+  gradientReferenceRow("bg-linear:display-p3", "--T-bg-gradient-interp:in display-p3;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Sets a wide-gamut color interpolation space."),
+  gradientReferenceRow("bg-linear:rec2020", "--T-bg-gradient-interp:in rec2020;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Sets a Rec. 2020 color interpolation space."),
+  gradientReferenceRow("bg-linear-to:[10deg]", "--T-bg-gradient-position:to 10deg;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax for an exact direction fragment after to."),
+  gradientReferenceRow("bg-linear-to:$value", "--T-bg-gradient-position:to var(--value);background-image:linear-gradient(var(--T-bg-gradient-stops));", "Reads the direction from a value-side CSS variable."),
+  gradientReferenceRow("bg-linear:45/oklch", "--T-bg-gradient-position:45deg;--T-bg-gradient-interp:in oklch;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines an angle and interpolation modifier in one token."),
+  gradientReferenceRow("bg-linear:30deg/longer", "--T-bg-gradient-position:30deg;--T-bg-gradient-interp:in oklch longer hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines an explicit CSS angle with a hue interpolation modifier."),
+  gradientReferenceRow("bg-linear-to:top/longer", "--T-bg-gradient-position:to top;--T-bg-gradient-interp:in oklch longer hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines a side direction with a hue interpolation modifier."),
+  gradientReferenceRow("bg-linear-to:right/hsl", "--T-bg-gradient-position:to right;--T-bg-gradient-interp:in hsl;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines a side direction with a color interpolation space."),
+  gradientReferenceRow("bg-linear:[0.5turn]/hsl-shorter", "--T-bg-gradient-position:0.5turn;--T-bg-gradient-interp:in hsl shorter hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Combines an arbitrary angle token with an interpolation modifier."),
+  gradientReferenceRow("bg-linear-to:top/[in_oklch_longer_hue]", "--T-bg-gradient-position:to top;--T-bg-gradient-interp:in oklch longer hue;background-image:linear-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax for a complete interpolation modifier."),
+]);
+
+function BgLinearTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(bgLinearSupportedFormRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="bg-linear" groups={groups} />;
+}
+
+const bgLinearSamples = [
+  { className: "bg-linear bg-from:teal-500 bg-to:pink-500", sampleClassName: "bg-linear bg-from:teal-500 bg-to:pink-500", children: "default" },
+  { className: "bg-linear-to:right bg-from:teal-500 bg-to:pink-500", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:pink-500", children: "to right" },
+  { className: "bg-linear-to:bottom-right bg-from:cyan-500 bg-to:teal-900", sampleClassName: "bg-linear-to:bottom-right bg-from:cyan-500 bg-to:teal-900", children: "corner" },
+  { className: "bg-linear:45 bg-from:amber-400 bg-to:pink-500", sampleClassName: "bg-linear:45 bg-from:amber-400 bg-to:pink-500", children: "45deg" },
+  { className: "bg-linear:135 bg-from:cyan-500 bg-to:teal-600", sampleClassName: "bg-linear:135 bg-from:cyan-500 bg-to:teal-600", children: "135deg" },
+  { className: "bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "via stop" },
+  { className: "bg-linear-to:right bg-linear:oklch bg-from:cyan-500 bg-to:pink-500", sampleClassName: "bg-linear-to:right bg-linear:oklch bg-from:cyan-500 bg-to:pink-500", children: "oklch" },
+  { className: "bg-linear-to:right bg-linear:longer bg-from:cyan-500 bg-to:pink-500", sampleClassName: "bg-linear-to:right bg-linear:longer bg-from:cyan-500 bg-to:pink-500", children: "longer hue" },
+  { className: "bg-linear:45/oklch bg-from:amber-400 bg-to:pink-500", sampleClassName: "bg-linear:45/oklch bg-from:amber-400 bg-to:pink-500", children: "angle + oklch" },
+  { className: "bg-linear-to:top/longer bg-from:cyan-500 bg-to:pink-500", sampleClassName: "bg-linear-to:top/longer bg-from:cyan-500 bg-to:pink-500", children: "to top + hue" },
+] as const;
+
+const bgLinearExampleGroups: readonly CoreExampleGroup<GradientSample>[] = [
+  {
+    title: "Default gradient",
+    note: "bg-linear creates a linear-gradient background layer. Pair it with bg-from: and bg-to: color stops so the gradient has visible endpoints.",
+    samples: bgLinearSamples.slice(0, 1),
+  },
+  {
+    title: "Direction keywords",
+    note: "bg-linear-to: points the gradient toward a side or corner while keeping the color stops independent.",
+    samples: bgLinearSamples.slice(1, 3),
+  },
+  {
+    title: "Angle values",
+    note: "bg-linear:<angle> accepts unitless degrees and CSS angle units for exact control over the gradient axis.",
+    samples: bgLinearSamples.slice(3, 5),
+  },
+  {
+    title: "Color stops",
+    note: "Adding bg-via: inserts a middle stop between bg-from: and bg-to: without changing the gradient direction.",
+    samples: bgLinearSamples.slice(5, 6),
+  },
+  {
+    title: "Interpolation keywords",
+    note: "Interpolation tokens set the color space or hue path used while blending the existing stops.",
+    samples: bgLinearSamples.slice(6, 8),
+  },
+  {
+    title: "Slash modifiers",
+    note: "Use /<interpolation> when the geometry and interpolation should live in one authored token.",
+    samples: bgLinearSamples.slice(8),
+  },
+];
+
+const bgLinearExamplesNote = "Each row focuses on one bg-linear authoring form: default gradient layer, direction, angle, stops, interpolation, and slash modifiers.";
+const bgLinearReferenceNote = "TeaCSS-supported bg-linear forms for direction, angle, interpolation, CSS variables, arbitrary values, and combined modifiers.";
+
+function BgLinearExamplesSection() {
+  return <CoreExampleGroups groups={bgLinearExampleGroups} listAttribute="data-bglinear-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bglinear-example-row" />;
+}
+
 // Per-property demos: each renders above its property's reference list. The
 // gradient utilities compose from independent direction, color-stop, and
 // stop-position classes that stack instead of overwriting.
@@ -69,49 +214,15 @@ function GradientCanvas({ property, intro, children }: { property: string; intro
 
 export function BgLinearDemo() {
   return (
-    <GradientCanvas property="bg-linear" intro="Linear gradient — colors blend along a straight line. The direction is a side/corner keyword (`bg-linear-to:`) or a numeric angle (`bg-linear:<deg>`); pair with `bg-from:`/`bg-to:` color stops.">
-      <DemoSection label="bg-linear  bg-from:teal-500 bg-to:pink-500" note="Bare `bg-linear` defaults to top → bottom.">
-        <div className="bg-linear bg-from:teal-500 bg-to:pink-500" style={swatch}>
-          default ↓
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right  …" note="`bg-linear-to:` aims the line at a side — here, left → right.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500" style={swatch}>
-          to right →
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:bottom-right  …" note="The direction can be a corner, not just a side.">
-        <div className="bg-linear-to:bottom-right bg-from:cyan-500 bg-to:teal-900" style={swatch}>
-          to bottom-right ↘
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear:45  …" note="A numeric angle (degrees) sets the exact direction — 45° points up-and-to-the-right.">
-        <div className="bg-linear:45 bg-from:amber-400 bg-to:pink-500" style={swatch}>
-          angle 45°
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear:135  …" note="135° points down-and-to-the-right.">
-        <div className="bg-linear:135 bg-from:cyan-500 bg-to:teal-600" style={swatch}>
-          angle 135°
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear-to:right  bg-via:cyan-500  …" note="A `bg-via:` middle stop blends through a third color.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
-          from → via → to
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-linear:oklch  …" note="An interpolation keyword (`bg-linear:oklch`) blends in a wider gamut for a more even color path than the sRGB default.">
-        <div className="bg-linear-to:right bg-linear:oklch bg-from:cyan-500 bg-to:pink-500" style={swatch}>
-          oklch interpolation
-        </div>
-      </DemoSection>
-    </GradientCanvas>
+    <DemoCanvasWithReference
+      title="bg-linear"
+      intro="Linear gradient — colors blend along a straight line. The direction is a side/corner keyword (`bg-linear-to:`) or an angle (`bg-linear:<angle>`); pair with `bg-from:`/`bg-to:` color stops."
+      examplesNote={bgLinearExamplesNote}
+      reference={<BgLinearTokenReference />}
+      referenceNote={bgLinearReferenceNote}
+    >
+      <BgLinearExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 
