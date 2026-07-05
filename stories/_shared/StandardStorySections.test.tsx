@@ -48,6 +48,25 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
   });
 
+  it("groups float keywords under the float subgroup", () => {
+    const rows = [
+      standardGeneratedReferenceRow("float:left", "float:left;", "Floats left."),
+      standardGeneratedReferenceRow("float:right", "float:right;", "Floats right."),
+      standardGeneratedReferenceRow("float:start", "float:inline-start;", "Floats to inline start."),
+      standardGeneratedReferenceRow("float:end", "float:inline-end;", "Floats to inline end."),
+      standardGeneratedReferenceRow("float:inline-start", "float:inline-start;", "Uses the CSS logical start keyword."),
+      standardGeneratedReferenceRow("float:inline-end", "float:inline-end;", "Uses the CSS logical end keyword."),
+      standardGeneratedReferenceRow("float:none", "float:none;", "Disables floating."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="float-test" property="float" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="float"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="float-aliases"')).toEqual(false);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(1);
+  });
+
   it("splits visibility keywords into prefixed and bare alias groups", () => {
     const rows = [
       standardGeneratedReferenceRow("vis:visible", "visibility:visible;", "Paints the element normally."),

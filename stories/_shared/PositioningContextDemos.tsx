@@ -202,6 +202,106 @@ const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const floatSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const floatSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 245px", minWidth: 0 };
+const floatSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const floatSurface: CSSProperties = { ...frame, minHeight: 118, padding: 12, overflow: "auto", boxSizing: "border-box", lineHeight: 1.55, unicodeBidi: "plaintext" };
+const floatCopy = "Inline content wraps around the floated box and then continues below it when the line needs more space.";
+
+function FloatToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function FloatWrapSample({ className, dir = "ltr", label }: { className: string; dir?: "ltr" | "rtl"; label: string }) {
+  const side = className.includes("right") || className.endsWith(":end") || className.endsWith("inline-end") ? "end" : "start";
+  const margin = side === "end" ? { marginInlineStart: 10 } : { marginInlineEnd: 10 };
+
+  return (
+    <div style={floatSample}>
+      <p style={floatSampleLabel}>
+        <FloatToken className={className} />
+      </p>
+      <div dir={dir} style={floatSurface}>
+        <span style={{ display: "block", marginBottom: 6, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>dir={dir}</span>
+        <span className={className} style={{ ...box, ...margin, marginBlockEnd: 6 }}>
+          {label}
+        </span>
+        {floatCopy} {floatCopy}
+      </div>
+    </div>
+  );
+}
+
+function FloatNoneSample() {
+  return (
+    <div style={floatSample}>
+      <p style={floatSampleLabel}>
+        <FloatToken className="float:none" />
+      </p>
+      <div style={floatSurface}>
+        <span>Text stays in normal flow before </span>
+        <span className="float:none" style={box}>
+          none
+        </span>
+        <span> and after the element; no side wrapping slot is created.</span>
+      </div>
+    </div>
+  );
+}
+
+const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Physical sides",
+    note: "float:left and float:right pin the box to the physical side so following inline content wraps around it.",
+    samples: [
+      {
+        key: "float-physical",
+        node: (
+          <div style={floatSamples}>
+            <FloatWrapSample className="float:left" label="left" />
+            <FloatWrapSample className="float:right" label="right" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical shorthands",
+    note: "float:start and float:end map to logical inline-start and inline-end, so the side follows the element direction.",
+    samples: [
+      {
+        key: "float-logical-shorthands",
+        node: (
+          <div style={floatSamples}>
+            <FloatWrapSample className="float:start" label="start" />
+            <FloatWrapSample className="float:end" dir="rtl" label="end" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical keywords",
+    note: "float:inline-start and float:inline-end expose the CSS logical keywords directly when that spelling is clearer.",
+    samples: [
+      {
+        key: "float-logical-keywords",
+        node: (
+          <div style={floatSamples}>
+            <FloatWrapSample className="float:inline-start" dir="rtl" label="inline-start" />
+            <FloatWrapSample className="float:inline-end" label="inline-end" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "No floating",
+    note: "float:none keeps the element in normal flow so surrounding inline content does not wrap around a floated side.",
+    samples: [{ key: "float-none", node: <FloatNoneSample /> }],
+  },
+];
+
 const visibilitySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const visibilitySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
 const visibilitySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
@@ -477,23 +577,7 @@ export function VisibilityDemo() {
 }
 
 export function FloatDemo() {
-  return (
-    <PositioningCanvas title="float" intro="Floats the element so surrounding text wraps around it." property="float" label="float:" note="Float pulls a box to one side and lets inline content wrap around it. Logical values follow writing mode.">
-      <div style={frame}>
-        <span className="float:left" style={{ ...box, marginRight: 8 }}>
-          left
-        </span>
-        Surrounding text flows around the floated element, wrapping below once it clears the box.
-      </div>
-
-      <div style={frame}>
-        <span className="float:right" style={{ ...box, marginLeft: 8 }}>
-          right
-        </span>
-        Surrounding text flows around the floated element, wrapping below once it clears the box.
-      </div>
-    </PositioningCanvas>
-  );
+  return <PositioningCanvas title="float" intro="Floats the element so surrounding text wraps around it." property="float" label="float:" note="Float pulls a box to one side and lets inline content wrap around it. Logical values follow writing mode." exampleGroups={floatExampleGroups} />;
 }
 
 export function BoxSizingDemo() {
