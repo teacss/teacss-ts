@@ -105,6 +105,26 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
   });
 
+  it("groups z-index keywords while keeping supported forms separate", () => {
+    const rows = [
+      standardGeneratedReferenceRow("z:auto", "z-index:auto;", "Uses normal stacking order."),
+      standardGeneratedReferenceRow("z:1", "z-index:1;", "Uses a positive stacking level."),
+      standardGeneratedReferenceRow("z:-1", "z-index:-1;", "Uses a negative stacking level."),
+      standardGeneratedReferenceRow("z:[5]", "z-index:5;", "Uses bracket syntax."),
+      standardGeneratedReferenceRow("z:$layer", "z-index:var(--layer);", "Uses a CSS variable."),
+      standardGeneratedReferenceRow("z:inherit", "z-index:inherit;", "Uses the inherited stacking level."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="z-index-test" property="z-index" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="z-index"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="z-index-aliases"')).toEqual(false);
+    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(3);
+  });
+
   it("splits position keywords into prefixed and bare alias groups", () => {
     const rows = [
       standardGeneratedReferenceRow("position:static", "position:static;", "Keeps normal flow."),

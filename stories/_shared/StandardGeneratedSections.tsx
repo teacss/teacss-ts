@@ -112,6 +112,13 @@ const groupedCssKeywordProperties = {
     prefixedPrefix: "vis:",
     prefixedTitle: "visibility",
   },
+  "z-index": {
+    aliasDataValue: "z-index-aliases",
+    aliasTitle: "z-index aliases",
+    prefixedDataValue: "z-index",
+    prefixedPrefix: "z:",
+    prefixedTitle: "z-index",
+  },
 } as const;
 
 function groupedCssKeywordSections(property: string, rows: readonly GeneratedGuidanceRow[]) {

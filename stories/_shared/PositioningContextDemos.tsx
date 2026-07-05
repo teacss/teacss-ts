@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "./DemoCanvas";
 import { demoCompactFrame as frame, TokenLabel } from "./DemoPrimitives";
 import { PositioningCanvas } from "./PositioningGuidance";
-import type { StandardGeneratedExampleGroup } from "./StandardGeneratedSections";
+import { type StandardGeneratedExampleGroup, standardGeneratedReferenceRow } from "./StandardGeneratedSections";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 const displaySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
@@ -639,6 +639,141 @@ const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const zIndexSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 260px", minWidth: 0 };
+const zIndexSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const zIndexSurface: CSSProperties = { ...frame, minHeight: 156, padding: 12, overflow: "hidden", boxSizing: "border-box", position: "relative", isolation: "isolate" };
+const zIndexGuide: CSSProperties = { position: "absolute", inset: "42px 16px 28px", border: "1px dashed color-mix(in oklab, currentColor 22%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)" };
+const zIndexLayer: CSSProperties = { ...box, minWidth: 78, textAlign: "center", boxShadow: "0 10px 22px rgb(15 23 42 / 0.18)", border: "1px solid rgb(255 255 255 / 0.24)" };
+
+type ZIndexLayer = {
+  className: string;
+  label: string;
+  style: CSSProperties;
+};
+
+function ZIndexToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function ZIndexTokenRow({ tokens }: { tokens: readonly string[] }) {
+  return (
+    <p style={zIndexSampleLabel}>
+      {tokens.map((token) => (
+        <ZIndexToken key={token} className={token} />
+      ))}
+    </p>
+  );
+}
+
+function ZIndexStackSample({ layers, surfaceStyle }: { layers: readonly ZIndexLayer[]; surfaceStyle?: CSSProperties }) {
+  return (
+    <div style={zIndexSample}>
+      <ZIndexTokenRow tokens={layers.map((layer) => layer.className)} />
+      <div className="relative" style={{ ...zIndexSurface, ...surfaceStyle }}>
+        <span style={{ position: "absolute", top: 12, left: 12, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>same stacking context</span>
+        <span aria-hidden="true" style={zIndexGuide} />
+        <span className="absolute z:auto" style={{ ...zIndexLayer, top: 54, left: 20, background: "#64748b" }}>
+          baseline
+        </span>
+        {layers.map((layer) => (
+          <span key={layer.className} className={`absolute ${layer.className}`} style={{ ...zIndexLayer, ...layer.style }}>
+            {layer.label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const zIndexExtraReferenceRows = [
+  standardGeneratedReferenceRow("z:5", "z-index:5;", "Uses any numeric stacking level through the z: dynamic form."),
+  standardGeneratedReferenceRow("z:[5]", "z-index:5;", "Uses bracket syntax for an exact z-index value."),
+  standardGeneratedReferenceRow("z:$layer", "z-index:var(--layer);", "Reads the stacking level from a CSS variable."),
+  standardGeneratedReferenceRow("z:inherit", "z-index:inherit;", "Inherits the z-index value from the parent."),
+  standardGeneratedReferenceRow("z:initial", "z-index:initial;", "Resets z-index to its initial value."),
+  standardGeneratedReferenceRow("z:revert", "z-index:revert;", "Reverts z-index to the previous cascade origin."),
+  standardGeneratedReferenceRow("z:revert-layer", "z-index:revert-layer;", "Reverts z-index within the current cascade layer."),
+  standardGeneratedReferenceRow("z:unset", "z-index:unset;", "Unsets z-index according to the normal cascade rules."),
+];
+
+const zIndexExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Stacking levels",
+    note: "z:1, z:10, and z:100 assign positive stacking levels. Larger values paint above lower values in the same stacking context.",
+    samples: [
+      {
+        key: "z-index-levels",
+        node: (
+          <ZIndexStackSample
+            layers={[
+              { className: "z:1", label: "z:1", style: { top: 64, left: 88, background: "#14b8a6" } },
+              { className: "z:10", label: "z:10", style: { top: 82, left: 146, background: "#0f766e" } },
+              { className: "z:100", label: "z:100", style: { top: 100, left: 204, background: "#134e4a" } },
+            ]}
+          />
+        ),
+      },
+    ],
+  },
+  {
+    title: "Auto and negative",
+    note: "z:auto keeps normal stacking order. z:-1 places a positioned element behind auto and positive siblings inside the same stacking context.",
+    samples: [
+      {
+        key: "z-index-auto-negative",
+        node: (
+          <ZIndexStackSample
+            layers={[
+              { className: "z:-1", label: "z:-1", style: { top: 76, left: 92, background: "#334155" } },
+              { className: "z:auto", label: "z:auto", style: { top: 96, left: 150, background: "#0f766e" } },
+            ]}
+          />
+        ),
+      },
+    ],
+  },
+  {
+    title: "Authored values",
+    note: "z:<num> accepts numeric levels. Brackets preserve an exact value, and $ variables read the level from a CSS custom property.",
+    samples: [
+      {
+        key: "z-index-authored",
+        node: (
+          <ZIndexStackSample
+            surfaceStyle={{ "--layer": 20 } as CSSProperties}
+            layers={[
+              { className: "z:5", label: "z:5", style: { top: 70, left: 92, background: "#0ea5e9" } },
+              { className: "z:[5]", label: "z:[5]", style: { top: 88, left: 150, background: "#0284c7" } },
+              { className: "z:$layer", label: "z:$layer", style: { top: 106, left: 208, background: "#0f766e" } },
+            ]}
+          />
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available through z: when the stacking level should come from inheritance, reset, or cascade rollback.",
+    samples: [
+      {
+        key: "z-index-globals",
+        node: (
+          <ZIndexStackSample
+            surfaceStyle={{ zIndex: 12 }}
+            layers={[
+              { className: "z:inherit", label: "inherit", style: { top: 58, left: 54, background: "#0f766e" } },
+              { className: "z:initial", label: "initial", style: { top: 82, left: 116, background: "#64748b" } },
+              { className: "z:revert", label: "revert", style: { top: 106, left: 172, background: "#475569" } },
+              { className: "z:revert-layer", label: "revert-layer", style: { top: 58, left: 238, background: "#334155" } },
+              { className: "z:unset", label: "unset", style: { top: 116, left: 300, background: "#134e4a" } },
+            ]}
+          />
+        ),
+      },
+    ],
+  },
+];
+
 // Per-property demos keep reference tokens and visual examples together; each
 // token carries its specific usage explanation in the hover card.
 
@@ -704,19 +839,15 @@ export function ClearDemo() {
 
 export function ZIndexDemo() {
   return (
-    <PositioningCanvas title="z-index" intro="Controls stacking order of positioned, overlapping boxes." property="z-index" label="z:" note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements.">
-      <div className="relative" style={{ ...frame, height: 84 }}>
-        <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#5eead4" }}>
-          z:1
-        </span>
-        <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#2dd4bf" }}>
-          z:10
-        </span>
-        <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>
-          z:100
-        </span>
-      </div>
-    </PositioningCanvas>
+    <PositioningCanvas
+      title="z-index"
+      intro="Controls stacking order of positioned, overlapping boxes."
+      property="z-index"
+      label="z:"
+      note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements."
+      exampleGroups={zIndexExampleGroups}
+      extraReferenceRows={zIndexExtraReferenceRows}
+    />
   );
 }
 
