@@ -36,6 +36,10 @@ const placeContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", 
 const placeContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const placeContentFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 128 };
 const placeContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 220px)", height: 92, overflow: "auto" };
+const placeItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const placeItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const placeItemsFrame: CSSProperties = { ...frame, width: "min(100%, 300px)", height: 96 };
+const placeItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", height: 72, overflow: "auto" };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -151,6 +155,14 @@ function AlignContentSample({ label, children }: { label: string; children: Reac
 function PlaceContentSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeContentSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function PlaceItemsSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={placeItemsSample}>
       {children}
     </LabeledSample>
   );
@@ -1230,49 +1242,131 @@ export function PlaceContentDemo() {
 
 export function PlaceItemsDemo() {
   return (
-    <AlignmentCanvas property="place-items" intro="Shorthand for align-items + justify-items — aligns every item within its cell on both axes." note="Use place-items when the default item alignment should be the same on the block and inline axes.">
-      <DemoSection label="place-items:center" note="Centers every item within its cell on both axes.">
-        <div className="grid grid-columns:3 gap:2x place-items:center" style={{ ...frame, height: 96 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-items:center-safe" note="Centers each item in its cell, but safe prevents overflowing items from being hidden.">
-        <div className="grid grid-columns:3 gap:2x place-items:center-safe" style={{ ...frame, height: 72, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-items:start" note="Pins every item to the start corner of its cell.">
-        <div className="grid grid-columns:3 gap:2x place-items:start" style={{ ...frame, height: 96 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-items:end" note="Pins every item to the end corner of its cell.">
-        <div className="grid grid-columns:3 gap:2x place-items:end" style={{ ...frame, height: 96 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="place-items:end-safe" note="Tries the end corner, then falls back if the item would clip outside its cell.">
-        <div className="grid grid-columns:3 gap:2x place-items:end-safe" style={{ ...frame, height: 72, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-          <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-items:baseline" note="Aligns grid items by their text baseline while keeping inline-axis placement normal.">
-        <div className="grid grid-columns:3 gap:2x place-items:baseline" style={{ ...frame, height: 96 }}>
-          <span style={{ ...box, fontSize: 22 }}>1</span>
-          <span style={box}>2</span>
-          <span style={{ ...box, fontSize: 13 }}>3</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="place-items:stretch" note="Stretches every auto-sized item across both axes of its grid cell.">
-        <div className="grid grid-columns:3 gap:2x place-items:stretch" style={{ ...frame, height: 96 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="place-items"
+      intro="Shorthand for align-items + justify-items — aligns every item within its cell on both axes."
+      note="Use place-items when the default item alignment should be the same on the block and inline axes."
+      exampleGroups={[
+        {
+          title: "Two-axis item placement",
+          note: "center, start, and end place every grid item inside its own cell on both axes.",
+          samples: [
+            {
+              key: "two-axis-item-placement",
+              node: (
+                <div style={placeItemsSamples}>
+                  <PlaceItemsSample label="place-items:center">
+                    <div className="grid grid-columns:3 gap:2x place-items:center" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:start">
+                    <div className="grid grid-columns:3 gap:2x place-items:start" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:end">
+                    <div className="grid grid-columns:3 gap:2x place-items:end" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end placement only while oversized items can remain visible in their cells.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={placeItemsSamples}>
+                  <PlaceItemsSample label="place-items:center-safe">
+                    <div className="grid grid-columns:3 gap:2x place-items:center-safe" style={placeItemsSafeFrame}>
+                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:end-safe">
+                    <div className="grid grid-columns:3 gap:2x place-items:end-safe" style={placeItemsSafeFrame}>
+                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                      <span style={{ ...box, minWidth: 84, minHeight: 44 }}>wide</span>
+                    </div>
+                  </PlaceItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Baseline and stretch",
+          note: "baseline aligns items by text baselines; stretch fills each auto-sized grid cell on both axes.",
+          samples: [
+            {
+              key: "baseline-and-stretch",
+              node: (
+                <div style={placeItemsSamples}>
+                  <PlaceItemsSample label="place-items:baseline">
+                    <div className="grid grid-columns:3 gap:2x place-items:baseline" style={placeItemsFrame}>
+                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span style={box}>2</span>
+                      <span style={{ ...box, fontSize: 13 }}>3</span>
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:stretch">
+                    <div className="grid grid-columns:3 gap:2x place-items:stretch" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when every item's two-axis alignment needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={placeItemsSamples}>
+                  <PlaceItemsSample label="place-items:inherit">
+                    <div className="grid grid-columns:3 gap:2x place-items:inherit" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:initial">
+                    <div className="grid grid-columns:3 gap:2x place-items:initial" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:revert">
+                    <div className="grid grid-columns:3 gap:2x place-items:revert" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:revert-layer">
+                    <div className="grid grid-columns:3 gap:2x place-items:revert-layer" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                  <PlaceItemsSample label="place-items:unset">
+                    <div className="grid grid-columns:3 gap:2x place-items:unset" style={placeItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </PlaceItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 
