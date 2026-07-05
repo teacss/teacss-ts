@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FlexDirectionDemo } from "./FlexboxDemo";
+import { FlexDirectionDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
@@ -19,5 +19,30 @@ describe("FlexDirectionDemo", () => {
     expect(html.includes("flex-column-reverse")).toEqual(true);
     expect(html.includes("CSS keywords")).toEqual(true);
     expect(html.includes("Supported forms")).toEqual(true);
+  });
+});
+
+describe("OrderDemo", () => {
+  it("organizes examples across order shortcuts, values, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<OrderDemo />);
+
+    expect(html.includes("Semantic shortcuts")).toEqual(true);
+    expect(html.includes("Numeric values")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("order:first")).toEqual(true);
+    expect(html.includes("order:last")).toEqual(true);
+    expect(html.includes("order:none")).toEqual(true);
+    expect(html.includes("order:-2")).toEqual(true);
+    expect(html.includes("order:0")).toEqual(true);
+    expect(html.includes("order:1")).toEqual(true);
+    expect(html.includes("order:2")).toEqual(true);
+    expect(html.includes("order:[3]")).toEqual(true);
+    expect(html.includes("order:$x")).toEqual(true);
+    expect(html.includes("order:inherit")).toEqual(true);
+    expect(html.includes("order:initial")).toEqual(true);
+    expect(html.includes("order:revert")).toEqual(true);
+    expect(html.includes("order:revert-layer")).toEqual(true);
+    expect(html.includes("order:unset")).toEqual(true);
   });
 });

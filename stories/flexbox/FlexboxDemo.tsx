@@ -17,8 +17,11 @@ const flexboxSampleStack: CSSProperties = { display: "grid", gap: 10, minWidth: 
 const flexDirectionSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const flexDirectionSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 260px", minWidth: 0 };
 const flexDirectionSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const orderSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const orderSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const orderSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const flexboxSourceHint =
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-shrink:0 flex-shrink:1 flex-shrink:none order:first order:last order:none order:1 order:2 order:-2 gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
+  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-shrink:0 flex-shrink:1 flex-shrink:none order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
 
 type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
 type FlexboxRow = GeneratedGuidanceRow;
@@ -257,6 +260,19 @@ function FlexDirectionSample({ className, label, vertical = false }: { className
       </p>
       <div className={className} style={{ ...frame, minHeight: vertical ? 128 : 78, gap: 8, alignItems: vertical ? "stretch" : "center" }}>
         <Boxes />
+      </div>
+    </div>
+  );
+}
+
+function OrderSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+  return (
+    <div style={orderSample}>
+      <p style={orderSampleLabel}>
+        <TokenLabel>{label}</TokenLabel>
+      </p>
+      <div className="flex gap:2x" style={{ ...frame, minHeight: 78, alignItems: "center", flexWrap: "wrap", ...style }}>
+        {children}
       </div>
     </div>
   );
@@ -592,7 +608,7 @@ export function OrderDemo() {
     <FlexboxCanvas
       title="order"
       intro="Reorders a flex item independent of its DOM position."
-      examplesNote="Core order examples: first/last shortcuts, reset, and numeric ordering."
+      examplesNote="Core order examples: semantic shortcuts, numeric ordering, dynamic values, and global cascade keywords."
       reference={<FlexboxTokenReference anchorPrefix="flexbox-order" globalKeywordPrefixes={[{ prefix: "order", property: "order" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["first", "last", "none"]} />}
       referenceNote="TeaCSS order shortcuts, numeric forms, dynamic forms, and global keywords for order."
     >
@@ -602,30 +618,69 @@ export function OrderDemo() {
             title: "Semantic shortcuts",
             note: "first and last move an item to the visual edge of the flex line without changing DOM order.",
             samples: [
-              <div key="first" className="flex gap:2x" style={frame}>
-                <DemoBox>1st in DOM</DemoBox>
-                <DemoBox>2nd in DOM</DemoBox>
-                <DemoBox className="order:first">order:first</DemoBox>
-              </div>,
-              <div key="last" className="flex gap:2x" style={frame}>
-                <DemoBox className="order:last">order:last</DemoBox>
-                <DemoBox>2nd in DOM</DemoBox>
-                <DemoBox>3rd in DOM</DemoBox>
+              <div key="semantic" style={orderSamples}>
+                <OrderSample label="order:first">
+                  <DemoBox>DOM 1</DemoBox>
+                  <DemoBox>DOM 2</DemoBox>
+                  <DemoBox className="order:first">order:first</DemoBox>
+                </OrderSample>
+                <OrderSample label="order:last">
+                  <DemoBox className="order:last">order:last</DemoBox>
+                  <DemoBox>DOM 2</DemoBox>
+                  <DemoBox>DOM 3</DemoBox>
+                </OrderSample>
               </div>,
             ],
           },
           {
-            title: "Supported forms",
-            note: "Numeric order changes visual order only. The DOM and reading order stay the same, so use it carefully for accessibility.",
+            title: "Numeric values",
+            note: "Numeric order changes visual order only. Lower numbers appear earlier, while order:none resets the item to zero.",
             samples: [
-              <div key="numeric">
-                <div className="flex gap:2x" style={frame}>
+              <div key="numeric" style={orderSamples}>
+                <OrderSample label="order:-2 order:0 order:1 order:2">
                   <DemoBox className="order:2">DOM 1 / order:2</DemoBox>
                   <DemoBox className="order:-2">DOM 2 / order:-2</DemoBox>
                   <DemoBox className="order:1">DOM 3 / order:1</DemoBox>
+                  <DemoBox className="order:0">DOM 4 / order:0</DemoBox>
+                </OrderSample>
+                <OrderSample label="order:none">
                   <DemoBox className="order:none">DOM 4 / order:none</DemoBox>
-                </div>
-                <p style={{ margin: "6px 0 0", fontSize: 12, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>The visual order changes, but source order remains the order shown in each label.</p>
+                  <DemoBox className="order:1">DOM 2 / order:1</DemoBox>
+                  <DemoBox className="order:-2">DOM 3 / order:-2</DemoBox>
+                </OrderSample>
+              </div>,
+            ],
+          },
+          {
+            title: "Dynamic values",
+            note: "Bracket syntax and value-side variables cover authored values that come from component data.",
+            samples: [
+              <div key="dynamic" style={orderSamples}>
+                <OrderSample label="order:[3]">
+                  <DemoBox>DOM 1</DemoBox>
+                  <DemoBox className="order:[3]">order:[3]</DemoBox>
+                  <DemoBox>DOM 3</DemoBox>
+                </OrderSample>
+                <OrderSample label="order:$x" style={{ "--x": "-1" } as CSSProperties}>
+                  <DemoBox>DOM 1</DemoBox>
+                  <DemoBox className="order:$x">order:$x</DemoBox>
+                  <DemoBox>DOM 3</DemoBox>
+                </OrderSample>
+              </div>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Global cascade keywords let order inherit, reset, or roll back through the cascade without changing the DOM.",
+            samples: [
+              <div key="globals" style={orderSamples}>
+                <OrderSample label="order global keywords">
+                  <DemoBox className="order:inherit">order:inherit</DemoBox>
+                  <DemoBox className="order:initial">order:initial</DemoBox>
+                  <DemoBox className="order:revert">order:revert</DemoBox>
+                  <DemoBox className="order:revert-layer">order:revert-layer</DemoBox>
+                  <DemoBox className="order:unset">order:unset</DemoBox>
+                </OrderSample>
               </div>,
             ],
           },
