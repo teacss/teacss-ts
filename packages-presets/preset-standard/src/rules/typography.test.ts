@@ -172,10 +172,10 @@ describe("white-space (full name only — no abbrev)", () => {
   assertRule("white-space:$x", ".white-space\\:\\$x{white-space:var(--x);}");
   assertRule("white-space:inherit", ".white-space\\:inherit{white-space:inherit;}");
 
-  for (const narrow of ["white-space-collapse:preserve", "text-wrap-mode:nowrap"]) {
-    assertMerge(["white-space:nowrap", narrow], `white-space:nowrap ${narrow}`);
-    assertMerge([narrow, "white-space:nowrap"], "white-space:nowrap");
-  }
+  assertMerge(["white-space:nowrap", "white-space-collapse:preserve"], "white-space:nowrap white-space-collapse:preserve");
+  assertMerge(["white-space-collapse:preserve", "white-space:nowrap"], "white-space:nowrap");
+  assertMerge(["white-space:nowrap", "text-wrap-mode:nowrap"], "white-space:nowrap text-wrap-mode:nowrap");
+  assertMerge(["text-wrap-mode:nowrap", "white-space:nowrap"], "white-space:nowrap");
   assertMerge(["white-space:normal", "white-space:nowrap"], "white-space:nowrap");
   assertMerge(["white-space:nowrap!", "white-space-collapse:preserve"], "white-space:nowrap!");
   assertMerge(["white-space-collapse:preserve", "white-space:nowrap!"], "white-space:nowrap!");
@@ -376,9 +376,11 @@ describe("v00.52 white-space trim and text wrapping controls", () => {
   assertRule("wrap-inside:avoid", ".wrap-inside\\:avoid{wrap-inside:avoid;}");
   assertRule("wrap-before:[avoid-flex]", ".wrap-before\\:\\[avoid-flex\\]{wrap-before:avoid-flex;}");
 
-  for (const prefix of ["white-space-trim", "word-space-transform", "wrap-before", "wrap-after", "wrap-inside"]) {
-    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
-  }
+  assertMerge(["white-space-trim:inherit", "white-space-trim:unset"], "white-space-trim:unset");
+  assertMerge(["word-space-transform:inherit", "word-space-transform:unset"], "word-space-transform:unset");
+  assertMerge(["wrap-before:inherit", "wrap-before:unset"], "wrap-before:unset");
+  assertMerge(["wrap-after:inherit", "wrap-after:unset"], "wrap-after:unset");
+  assertMerge(["wrap-inside:inherit", "wrap-inside:unset"], "wrap-inside:unset");
 });
 
 describe("hyphenate-character", () => {
@@ -407,9 +409,10 @@ describe("v00.52 hyphenate limit controls", () => {
   assertRule("hyphenate-limit-chars:0", "");
   assertRule("hyphenate-limit-lines:0", "");
 
-  for (const prefix of ["hyphenate-limit-zone", "hyphenate-limit-chars", "hyphenate-limit-lines", "hyphenate-limit-last"]) {
-    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
-  }
+  assertMerge(["hyphenate-limit-zone:inherit", "hyphenate-limit-zone:unset"], "hyphenate-limit-zone:unset");
+  assertMerge(["hyphenate-limit-chars:inherit", "hyphenate-limit-chars:unset"], "hyphenate-limit-chars:unset");
+  assertMerge(["hyphenate-limit-lines:inherit", "hyphenate-limit-lines:unset"], "hyphenate-limit-lines:unset");
+  assertMerge(["hyphenate-limit-last:inherit", "hyphenate-limit-last:unset"], "hyphenate-limit-last:unset");
 });
 
 describe("text-combine-upright", () => {
@@ -451,9 +454,11 @@ describe("v00.52 ruby and bidi typography controls", () => {
   assertRule("ruby-align:space-around", ".ruby-align\\:space-around{ruby-align:space-around;}");
   assertRule("ruby-overhang:none", ".ruby-overhang\\:none{ruby-overhang:none;}");
 
-  for (const prefix of ["unicode-bidi", "ruby-position", "ruby-merge", "ruby-align", "ruby-overhang"]) {
-    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
-  }
+  assertMerge(["unicode-bidi:inherit", "unicode-bidi:unset"], "unicode-bidi:unset");
+  assertMerge(["ruby-position:inherit", "ruby-position:unset"], "ruby-position:unset");
+  assertMerge(["ruby-merge:inherit", "ruby-merge:unset"], "ruby-merge:unset");
+  assertMerge(["ruby-align:inherit", "ruby-align:unset"], "ruby-align:unset");
+  assertMerge(["ruby-overhang:inherit", "ruby-overhang:unset"], "ruby-overhang:unset");
 });
 
 describe("initial-letter", () => {

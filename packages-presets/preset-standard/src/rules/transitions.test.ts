@@ -19,10 +19,12 @@ describe("transition", () => {
   assertRule("transition:inherit", `.transition\\:inherit{${T("inherit")}}`);
   assertRule("transition:foo", "");
 
-  for (const narrow of ["transition-property:opacity", "transition-duration:300", "transition-timing:linear"]) {
-    assertMerge(["transition", narrow], `transition ${narrow}`);
-    assertMerge([narrow, "transition"], "transition");
-  }
+  assertMerge(["transition", "transition-property:opacity"], "transition transition-property:opacity");
+  assertMerge(["transition-property:opacity", "transition"], "transition");
+  assertMerge(["transition", "transition-duration:300"], "transition transition-duration:300");
+  assertMerge(["transition-duration:300", "transition"], "transition");
+  assertMerge(["transition", "transition-timing:linear"], "transition transition-timing:linear");
+  assertMerge(["transition-timing:linear", "transition"], "transition");
   assertMerge(["transition:all", "transition:colors"], "transition:colors");
   assertMerge(["transition", "transition-delay:100"], "transition transition-delay:100");
   assertMerge(["transition-delay:100", "transition"], "transition-delay:100 transition");

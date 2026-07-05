@@ -165,10 +165,10 @@ describe("place-content (place-content)", () => {
   assertRule("place-content:revert-layer", ".place-content\\:revert-layer{place-content:revert-layer;}");
   assertRule("place-content:unset", ".place-content\\:unset{place-content:unset;}");
 
-  for (const narrow of ["align-content:start", "justify-content:start"]) {
-    assertMerge(["place-content:center", narrow], `place-content:center ${narrow}`);
-    assertMerge([narrow, "place-content:center"], "place-content:center");
-  }
+  assertMerge(["place-content:center", "align-content:start"], "place-content:center align-content:start");
+  assertMerge(["align-content:start", "place-content:center"], "place-content:center");
+  assertMerge(["place-content:center", "justify-content:start"], "place-content:center justify-content:start");
+  assertMerge(["justify-content:start", "place-content:center"], "place-content:center");
   assertMerge(["place-content:center", "place-content:start"], "place-content:start");
   assertMerge(["place-content:center!", "align-content:start"], "place-content:center!");
   assertMerge(["align-content:start", "place-content:center!"], "place-content:center!");
@@ -191,10 +191,10 @@ describe("place-items (place-items)", () => {
   assertRule("place-items:revert-layer", ".place-items\\:revert-layer{place-items:revert-layer;}");
   assertRule("place-items:unset", ".place-items\\:unset{place-items:unset;}");
 
-  for (const narrow of ["align-items:start", "justify-items:start"]) {
-    assertMerge(["place-items:center", narrow], `place-items:center ${narrow}`);
-    assertMerge([narrow, "place-items:center"], "place-items:center");
-  }
+  assertMerge(["place-items:center", "align-items:start"], "place-items:center align-items:start");
+  assertMerge(["align-items:start", "place-items:center"], "place-items:center");
+  assertMerge(["place-items:center", "justify-items:start"], "place-items:center justify-items:start");
+  assertMerge(["justify-items:start", "place-items:center"], "place-items:center");
   assertMerge(["place-items:center", "place-items:start"], "place-items:start");
   assertMerge(["place-items:center!", "align-items:start"], "place-items:center!");
   assertMerge(["align-items:start", "place-items:center!"], "place-items:center!");
@@ -217,10 +217,10 @@ describe("place-self (place-self)", () => {
   assertRule("place-self:revert-layer", ".place-self\\:revert-layer{place-self:revert-layer;}");
   assertRule("place-self:unset", ".place-self\\:unset{place-self:unset;}");
 
-  for (const narrow of ["align-self:start", "justify-self:start"]) {
-    assertMerge(["place-self:center", narrow], `place-self:center ${narrow}`);
-    assertMerge([narrow, "place-self:center"], "place-self:center");
-  }
+  assertMerge(["place-self:center", "align-self:start"], "place-self:center align-self:start");
+  assertMerge(["align-self:start", "place-self:center"], "place-self:center");
+  assertMerge(["place-self:center", "justify-self:start"], "place-self:center justify-self:start");
+  assertMerge(["justify-self:start", "place-self:center"], "place-self:center");
   assertMerge(["place-self:center", "place-self:start"], "place-self:start");
   assertMerge(["place-self:center!", "align-self:start"], "place-self:center!");
   assertMerge(["align-self:start", "place-self:center!"], "place-self:center!");

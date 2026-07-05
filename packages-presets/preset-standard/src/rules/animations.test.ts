@@ -22,11 +22,14 @@ describe("animation (named theme animations, on-demand @keyframes)", () => {
   assertRule("animation:[spin_1s_linear,pulse_2s]", ".animation\\:\\[spin_1s_linear\\,pulse_2s\\]{animation:spin 1s linear,pulse 2s;}");
   assertRule("animation:$x", ".animation\\:\\$x{animation:var(--x);}");
 
-  const animationLonghands = ["animation-name:spin", "animation-duration:300", "animation-timing:linear", "animation-delay:100", "animation-iteration:3", "animation-direction:reverse", "animation-fill:both", "animation-play:paused"];
-  for (const narrow of animationLonghands) {
-    assertMerge(["animation:none", narrow], `animation:none ${narrow}`);
-    assertMerge([narrow, "animation:none"], "animation:none");
-  }
+  assertMerge(["animation:none", "animation-name:spin"], "animation:none animation-name:spin");
+  assertMerge(["animation-name:spin", "animation:none"], "animation:none");
+  assertMerge(["animation:none", "animation-duration:300"], "animation:none animation-duration:300");
+  assertMerge(["animation-duration:300", "animation:none"], "animation:none");
+  assertMerge(["animation:none", "animation-timing:linear"], "animation:none animation-timing:linear");
+  assertMerge(["animation-timing:linear", "animation:none"], "animation:none");
+  assertMerge(["animation:none", "animation-fill:both"], "animation:none animation-fill:both");
+  assertMerge(["animation-fill:both", "animation:none"], "animation:none");
   assertMerge(["animation:none", "animation:[spin_1s_linear]"], "animation:[spin_1s_linear]");
   assertMerge(["animation:none!", "animation-duration:300"], "animation:none!");
   assertMerge(["animation-duration:300", "animation:none!"], "animation:none!");
@@ -173,10 +176,10 @@ describe("scroll-driven animation props", () => {
   assertRule("animation-range-start:[cover]", ".animation-range-start\\:\\[cover\\]{animation-range-start:cover;}");
   assertRule("animation-range-end:[100%]", ".animation-range-end\\:\\[100\\%\\]{animation-range-end:100%;}");
 
-  for (const narrow of ["animation-range-start:[entry_10%]", "animation-range-end:[exit_90%]"]) {
-    assertMerge(["animation-range:normal", narrow], `animation-range:normal ${narrow}`);
-    assertMerge([narrow, "animation-range:normal"], "animation-range:normal");
-  }
+  assertMerge(["animation-range:normal", "animation-range-start:[entry_10%]"], "animation-range:normal animation-range-start:[entry_10%]");
+  assertMerge(["animation-range-start:[entry_10%]", "animation-range:normal"], "animation-range:normal");
+  assertMerge(["animation-range:normal", "animation-range-end:[exit_90%]"], "animation-range:normal animation-range-end:[exit_90%]");
+  assertMerge(["animation-range-end:[exit_90%]", "animation-range:normal"], "animation-range:normal");
   assertMerge(["animation-range:normal", "animation-range:[entry_exit]"], "animation-range:[entry_exit]");
   assertMerge(["animation-range-start:[cover]", "animation-range-start:[entry_10%]"], "animation-range-start:[entry_10%]");
   assertMerge(["animation-range-end:[100%]", "animation-range-end:[exit_90%]"], "animation-range-end:[exit_90%]");

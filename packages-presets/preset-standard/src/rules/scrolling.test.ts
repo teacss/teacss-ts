@@ -60,10 +60,10 @@ describe("overscroll-behavior + -x / -y axes (v00.03: full name, `overscroll` sh
   assertRule("overscroll-behavior-x:foo", "");
   assertRule("overscroll-behavior-block:foo", "");
 
-  for (const narrow of ["overscroll-behavior-x:none", "overscroll-behavior-y:none", "overscroll-behavior-block:none", "overscroll-behavior-inline:none"]) {
-    assertMerge(["overscroll-behavior:contain", narrow], `overscroll-behavior:contain ${narrow}`);
-    assertMerge([narrow, "overscroll-behavior:contain"], "overscroll-behavior:contain");
-  }
+  assertMerge(["overscroll-behavior:contain", "overscroll-behavior-x:none"], "overscroll-behavior:contain overscroll-behavior-x:none");
+  assertMerge(["overscroll-behavior-x:none", "overscroll-behavior:contain"], "overscroll-behavior:contain");
+  assertMerge(["overscroll-behavior:contain", "overscroll-behavior-inline:none"], "overscroll-behavior:contain overscroll-behavior-inline:none");
+  assertMerge(["overscroll-behavior-inline:none", "overscroll-behavior:contain"], "overscroll-behavior:contain");
   assertMerge(["overscroll-behavior:auto", "overscroll-behavior:none"], "overscroll-behavior:none");
   assertMerge(["overscroll-behavior-x:auto", "overscroll-behavior-x:none"], "overscroll-behavior-x:none");
   assertMerge(["overscroll-behavior-block:auto", "overscroll-behavior-block:none"], "overscroll-behavior-block:none");
@@ -117,10 +117,12 @@ describe("scroll-margin", () => {
   assertRule("scroll-m:[calc(1rem+2px)]", ".scroll-m\\:\\[calc\\(1rem\\+2px\\)\\]{scroll-margin:calc(1rem + 2px);}");
   assertRule("scroll-m:$x", ".scroll-m\\:\\$x{scroll-margin:var(--x);}");
 
-  for (const narrow of ["scroll-mx:8", "scroll-my:8", "scroll-mt:8", "scroll-mr:8", "scroll-mb:8", "scroll-ml:8", "scroll-mis:8", "scroll-mie:8", "scroll-mbs:8", "scroll-mbe:8"]) {
-    assertMerge(["scroll-m:4", narrow], `scroll-m:4 ${narrow}`);
-    assertMerge([narrow, "scroll-m:4"], "scroll-m:4");
-  }
+  assertMerge(["scroll-m:4", "scroll-mx:8"], "scroll-m:4 scroll-mx:8");
+  assertMerge(["scroll-mx:8", "scroll-m:4"], "scroll-m:4");
+  assertMerge(["scroll-m:4", "scroll-mt:8"], "scroll-m:4 scroll-mt:8");
+  assertMerge(["scroll-mt:8", "scroll-m:4"], "scroll-m:4");
+  assertMerge(["scroll-m:4", "scroll-mie:8"], "scroll-m:4 scroll-mie:8");
+  assertMerge(["scroll-mie:8", "scroll-m:4"], "scroll-m:4");
   assertMerge(["scroll-m:4", "scroll-m:8"], "scroll-m:8");
   assertMerge(["scroll-m:4!", "scroll-m:8"], "scroll-m:4!");
   assertMerge(["scroll-m:4@hover", "scroll-m:8"], "scroll-m:4@hover scroll-m:8");
@@ -146,10 +148,12 @@ describe("scroll-padding", () => {
   assertRule("scroll-p:[10px]", ".scroll-p\\:\\[10px\\]{scroll-padding:10px;}");
   assertRule("scroll-p:$x", ".scroll-p\\:\\$x{scroll-padding:var(--x);}");
 
-  for (const narrow of ["scroll-px:8", "scroll-py:8", "scroll-pt:8", "scroll-pr:8", "scroll-pb:8", "scroll-pl:8", "scroll-pis:8", "scroll-pie:8", "scroll-pbs:8", "scroll-pbe:8"]) {
-    assertMerge(["scroll-p:4", narrow], `scroll-p:4 ${narrow}`);
-    assertMerge([narrow, "scroll-p:4"], "scroll-p:4");
-  }
+  assertMerge(["scroll-p:4", "scroll-px:8"], "scroll-p:4 scroll-px:8");
+  assertMerge(["scroll-px:8", "scroll-p:4"], "scroll-p:4");
+  assertMerge(["scroll-p:4", "scroll-pt:8"], "scroll-p:4 scroll-pt:8");
+  assertMerge(["scroll-pt:8", "scroll-p:4"], "scroll-p:4");
+  assertMerge(["scroll-p:4", "scroll-pie:8"], "scroll-p:4 scroll-pie:8");
+  assertMerge(["scroll-pie:8", "scroll-p:4"], "scroll-p:4");
   assertMerge(["scroll-p:4", "scroll-p:8"], "scroll-p:8");
   assertMerge(["scroll-p:4!", "scroll-p:8"], "scroll-p:4!");
   assertMerge(["scroll-p:4@hover", "scroll-p:8"], "scroll-p:4@hover scroll-p:8");

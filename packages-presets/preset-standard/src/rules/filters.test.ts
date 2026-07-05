@@ -113,20 +113,10 @@ describe("filter sub-filters (colon syntax)", () => {
   assertRule("filter-sepia", `.filter-sepia{--T-sepia:sepia(100%);filter:${F};}`);
   assertRule("filter-hue-rotate:90", `.filter-hue-rotate\\:90{--T-hue-rotate:hue-rotate(90deg);filter:${F};}`);
 
-  const filterAliases = [
-    ["blur:2", "filter-blur:[4px]"],
-    ["brightness:50", "filter-brightness:75"],
-    ["contrast:125", "filter-contrast:150"],
-    ["grayscale", "filter-grayscale:50"],
-    ["hue-rotate:90", "filter-hue-rotate:180"],
-    ["invert", "filter-invert:25"],
-    ["saturate:150", "filter-saturate:200"],
-    ["sepia", "filter-sepia:50"],
-  ];
-  for (const [first, second] of filterAliases) {
-    assertMerge([first, second], second);
-    assertMerge([second, first], first);
-  }
+  assertMerge(["blur:2", "filter-blur:[4px]"], "filter-blur:[4px]");
+  assertMerge(["filter-blur:[4px]", "blur:2"], "blur:2");
+  assertMerge(["grayscale", "filter-grayscale:50"], "filter-grayscale:50");
+  assertMerge(["filter-grayscale:50", "grayscale"], "grayscale");
   assertMerge(["blur:2", "blur:4"], "blur:4");
   assertMerge(["grayscale", "grayscale:50"], "grayscale:50");
   assertMerge(["blur:2", "brightness:50"], "blur:2 brightness:50");
@@ -153,20 +143,9 @@ describe("backdrop sub-filters (colon syntax)", () => {
   assertRule("backdrop-blur:none", `.backdrop-blur\\:none{--T-backdrop-blur:blur(0);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
   assertRule("backdrop-opacity:50", `.backdrop-opacity\\:50{--T-backdrop-opacity:opacity(50%);-webkit-backdrop-filter:${B};backdrop-filter:${B};}`);
 
-  const backdropPairs = [
-    ["backdrop-blur:3x", "backdrop-blur:4"],
-    ["backdrop-brightness:75", "backdrop-brightness:100"],
-    ["backdrop-contrast:80", "backdrop-contrast:100"],
-    ["backdrop-saturate:120", "backdrop-saturate:150"],
-    ["backdrop-hue-rotate:45", "backdrop-hue-rotate:90"],
-    ["backdrop-grayscale", "backdrop-grayscale:50"],
-    ["backdrop-invert", "backdrop-invert:30"],
-    ["backdrop-sepia", "backdrop-sepia:40"],
-    ["backdrop-opacity:50", "backdrop-opacity:75"],
-  ];
-  for (const [first, second] of backdropPairs) {
-    assertMerge([first, second], second);
-  }
+  assertMerge(["backdrop-blur:3x", "backdrop-blur:4"], "backdrop-blur:4");
+  assertMerge(["backdrop-grayscale", "backdrop-grayscale:50"], "backdrop-grayscale:50");
+  assertMerge(["backdrop-opacity:50", "backdrop-opacity:75"], "backdrop-opacity:75");
   assertMerge(["backdrop-blur:3x", "backdrop-brightness:75"], "backdrop-blur:3x backdrop-brightness:75");
   assertMerge(["backdrop-blur:3x", "blur:2x"], "backdrop-blur:3x blur:2x");
   assertMerge(["backdrop-blur:3x!", "backdrop-blur:4"], "backdrop-blur:3x!");

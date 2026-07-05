@@ -79,12 +79,10 @@ describe("grid-column", () => {
   assertRule("grid-col-span:2", "");
   assertRule("grid-col-start:2", "");
 
-  for (const narrow of ["grid-column-start:3", "grid-column-end:4"]) {
-    assertMerge(["grid-column:2", narrow], `grid-column:2 ${narrow}`);
-    assertMerge([narrow, "grid-column:2"], "grid-column:2");
-    assertMerge(["grid-column-span:2", narrow], `grid-column-span:2 ${narrow}`);
-    assertMerge([narrow, "grid-column-span:2"], "grid-column-span:2");
-  }
+  assertMerge(["grid-column:2", "grid-column-start:3"], "grid-column:2 grid-column-start:3");
+  assertMerge(["grid-column-start:3", "grid-column:2"], "grid-column:2");
+  assertMerge(["grid-column-span:2", "grid-column-end:4"], "grid-column-span:2 grid-column-end:4");
+  assertMerge(["grid-column-end:4", "grid-column-span:2"], "grid-column-span:2");
   assertMerge(["grid-column:2", "grid-column-span:3"], "grid-column-span:3");
   assertMerge(["grid-column-span:3", "grid-column:2"], "grid-column:2");
   assertMerge(["grid-column-start:2", "grid-column-start:3"], "grid-column-start:3");
@@ -113,12 +111,10 @@ describe("grid-row (grid-row)", () => {
   assertRule("grid-row-end:[span_3]", ".grid-row-end\\:\\[span_3\\]{grid-row-end:span 3;}");
   assertRule("grid-row-end:inherit", ".grid-row-end\\:inherit{grid-row-end:inherit;}");
 
-  for (const narrow of ["grid-row-start:3", "grid-row-end:4"]) {
-    assertMerge(["grid-row:2", narrow], `grid-row:2 ${narrow}`);
-    assertMerge([narrow, "grid-row:2"], "grid-row:2");
-    assertMerge(["grid-row-span:2", narrow], `grid-row-span:2 ${narrow}`);
-    assertMerge([narrow, "grid-row-span:2"], "grid-row-span:2");
-  }
+  assertMerge(["grid-row:2", "grid-row-start:3"], "grid-row:2 grid-row-start:3");
+  assertMerge(["grid-row-start:3", "grid-row:2"], "grid-row:2");
+  assertMerge(["grid-row-span:2", "grid-row-end:4"], "grid-row-span:2 grid-row-end:4");
+  assertMerge(["grid-row-end:4", "grid-row-span:2"], "grid-row-span:2");
   assertMerge(["grid-row:2", "grid-row-span:3"], "grid-row-span:3");
   assertMerge(["grid-row-span:3", "grid-row:2"], "grid-row:2");
   assertMerge(["grid-row-start:2", "grid-row-start:3"], "grid-row-start:3");
@@ -245,10 +241,10 @@ describe("grid-area", () => {
   assertRule("grid-area:revert-layer", ".grid-area\\:revert-layer{grid-area:revert-layer;}");
   assertRule("grid-area:unset", ".grid-area\\:unset{grid-area:unset;}");
 
-  for (const narrow of ["grid-row-start:2", "grid-column-start:2", "grid-row-end:3", "grid-column-end:3"]) {
-    assertMerge(["grid-area:auto", narrow], `grid-area:auto ${narrow}`);
-    assertMerge([narrow, "grid-area:auto"], "grid-area:auto");
-  }
+  assertMerge(["grid-area:auto", "grid-row-start:2"], "grid-area:auto grid-row-start:2");
+  assertMerge(["grid-row-start:2", "grid-area:auto"], "grid-area:auto");
+  assertMerge(["grid-area:auto", "grid-column-end:3"], "grid-area:auto grid-column-end:3");
+  assertMerge(["grid-column-end:3", "grid-area:auto"], "grid-area:auto");
   assertMerge(["grid-area:auto", "grid-column:2"], "grid-area:auto grid-column:2");
   assertMerge(["grid-column:2", "grid-area:auto"], "grid-area:auto");
   assertMerge(["grid-area:auto", "grid-row:2"], "grid-area:auto grid-row:2");

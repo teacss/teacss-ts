@@ -135,10 +135,10 @@ describe("gap", () => {
   assertRule("gap:revert-layer", ".gap\\:revert-layer{gap:revert-layer;}");
   assertRule("gap:unset", ".gap\\:unset{gap:unset;}");
 
-  for (const narrow of ["gap-x:8", "gap-y:8"]) {
-    assertMerge(["gap:4", narrow], `gap:4 ${narrow}`);
-    assertMerge([narrow, "gap:4"], "gap:4");
-  }
+  assertMerge(["gap:4", "gap-x:8"], "gap:4 gap-x:8");
+  assertMerge(["gap-x:8", "gap:4"], "gap:4");
+  assertMerge(["gap:4", "gap-y:8"], "gap:4 gap-y:8");
+  assertMerge(["gap-y:8", "gap:4"], "gap:4");
   assertMerge(["gap:4", "gap:8"], "gap:8");
   assertMerge(["gap:4!", "gap-x:8"], "gap:4!");
   assertMerge(["gap-x:8", "gap:4!"], "gap:4!");

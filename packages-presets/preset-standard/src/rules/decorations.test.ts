@@ -63,9 +63,11 @@ describe("v00.52 text level 4 alignment and spacing", () => {
   assertRule("text-spacing:none", ".text-spacing\\:none{text-spacing:none;}");
   assertRule("text-spacing:[trim-both_ideograph-alpha]", ".text-spacing\\:\\[trim-both_ideograph-alpha\\]{text-spacing:trim-both ideograph-alpha;}");
 
-  for (const prefix of ["text-align-all", "text-group-align", "text-autospace", "text-spacing-trim", "text-spacing"]) {
-    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
-  }
+  assertMerge(["text-align-all:inherit", "text-align-all:unset"], "text-align-all:unset");
+  assertMerge(["text-group-align:inherit", "text-group-align:unset"], "text-group-align:unset");
+  assertMerge(["text-autospace:inherit", "text-autospace:unset"], "text-autospace:unset");
+  assertMerge(["text-spacing-trim:inherit", "text-spacing-trim:unset"], "text-spacing-trim:unset");
+  assertMerge(["text-spacing:inherit", "text-spacing:unset"], "text-spacing:unset");
 });
 
 describe("text-wrap (text-wrap)", () => {
@@ -82,10 +84,10 @@ describe("text-wrap (text-wrap)", () => {
   assertRule("text-wrap:inherit", ".text-wrap\\:inherit{text-wrap:inherit;}");
   assertRule("text-wrap:unset", ".text-wrap\\:unset{text-wrap:unset;}");
 
-  for (const narrow of ["text-wrap-mode:nowrap", "text-wrap-style:pretty"]) {
-    assertMerge(["text-wrap:balance", narrow], `text-wrap:balance ${narrow}`);
-    assertMerge([narrow, "text-wrap:balance"], "text-wrap:balance");
-  }
+  assertMerge(["text-wrap:balance", "text-wrap-mode:nowrap"], "text-wrap:balance text-wrap-mode:nowrap");
+  assertMerge(["text-wrap-mode:nowrap", "text-wrap:balance"], "text-wrap:balance");
+  assertMerge(["text-wrap:balance", "text-wrap-style:pretty"], "text-wrap:balance text-wrap-style:pretty");
+  assertMerge(["text-wrap-style:pretty", "text-wrap:balance"], "text-wrap:balance");
   assertMerge(["text-wrap:wrap", "text-wrap:nowrap"], "text-wrap:nowrap");
   assertMerge(["text-wrap:balance!", "text-wrap-mode:nowrap"], "text-wrap:balance!");
   assertMerge(["text-wrap-mode:nowrap", "text-wrap:balance!"], "text-wrap:balance!");
@@ -208,9 +210,14 @@ describe("v00.52 text decoration level 3/4 controls", () => {
   assertRule("text-emphasis-skip:spaces", ".text-emphasis-skip\\:spaces{text-emphasis-skip:spaces;}");
   assertRule("text-emphasis-skip:[spaces_punctuation]", ".text-emphasis-skip\\:\\[spaces_punctuation\\]{text-emphasis-skip:spaces punctuation;}");
 
-  for (const prefix of ["text-underline-position", "text-decoration-inset", "text-decoration-skip", "text-decoration-skip-box", "text-decoration-skip-inset", "text-decoration-skip-self", "text-decoration-skip-spaces", "text-emphasis-skip"]) {
-    assertMerge([`${prefix}:inherit`, `${prefix}:unset`], `${prefix}:unset`);
-  }
+  assertMerge(["text-underline-position:inherit", "text-underline-position:unset"], "text-underline-position:unset");
+  assertMerge(["text-decoration-inset:inherit", "text-decoration-inset:unset"], "text-decoration-inset:unset");
+  assertMerge(["text-decoration-skip:inherit", "text-decoration-skip:unset"], "text-decoration-skip:unset");
+  assertMerge(["text-decoration-skip-box:inherit", "text-decoration-skip-box:unset"], "text-decoration-skip-box:unset");
+  assertMerge(["text-decoration-skip-inset:inherit", "text-decoration-skip-inset:unset"], "text-decoration-skip-inset:unset");
+  assertMerge(["text-decoration-skip-self:inherit", "text-decoration-skip-self:unset"], "text-decoration-skip-self:unset");
+  assertMerge(["text-decoration-skip-spaces:inherit", "text-decoration-skip-spaces:unset"], "text-decoration-skip-spaces:unset");
+  assertMerge(["text-emphasis-skip:inherit", "text-emphasis-skip:unset"], "text-emphasis-skip:unset");
 });
 
 describe("text-underline-offset (text-underline-offset / underline-offset)", () => {
@@ -239,10 +246,10 @@ describe("text-stroke (-webkit-text-stroke / -width / -color)", () => {
   assertRule("text-stroke-color:[#abc]", ".text-stroke-color\\:\\[\\#abc\\]{-webkit-text-stroke-color:#abc;}");
   assertRule("text-stroke-color:inherit", ".text-stroke-color\\:inherit{-webkit-text-stroke-color:inherit;}");
 
-  for (const narrow of ["text-stroke-width:4", "text-stroke-color:red-800"]) {
-    assertMerge(["text-stroke:1", narrow], `text-stroke:1 ${narrow}`);
-    assertMerge([narrow, "text-stroke:1"], "text-stroke:1");
-  }
+  assertMerge(["text-stroke:1", "text-stroke-width:4"], "text-stroke:1 text-stroke-width:4");
+  assertMerge(["text-stroke-width:4", "text-stroke:1"], "text-stroke:1");
+  assertMerge(["text-stroke:1", "text-stroke-color:red-800"], "text-stroke:1 text-stroke-color:red-800");
+  assertMerge(["text-stroke-color:red-800", "text-stroke:1"], "text-stroke:1");
   assertMerge(["text-stroke:1", "text-stroke:2"], "text-stroke:2");
   assertMerge(["text-stroke-width:1", "text-stroke-width:2"], "text-stroke-width:2");
   assertMerge(["text-stroke-color:red-800", "text-stroke-color:blue-800"], "text-stroke-color:blue-800");
@@ -276,10 +283,10 @@ describe("text-emphasis (style / color / position + shorthand)", () => {
   assertRule("text-emphasis-color:red-500", "");
   assertRule("text-emphasis-position:over", "");
 
-  for (const narrow of ["emphasis-style:dot", "emphasis-color:red-800"]) {
-    assertMerge(["text-emphasis:none", narrow], `text-emphasis:none ${narrow}`);
-    assertMerge([narrow, "text-emphasis:none"], "text-emphasis:none");
-  }
+  assertMerge(["text-emphasis:none", "emphasis-style:dot"], "text-emphasis:none emphasis-style:dot");
+  assertMerge(["emphasis-style:dot", "text-emphasis:none"], "text-emphasis:none");
+  assertMerge(["text-emphasis:none", "emphasis-color:red-800"], "text-emphasis:none emphasis-color:red-800");
+  assertMerge(["emphasis-color:red-800", "text-emphasis:none"], "text-emphasis:none");
   assertMerge(["text-emphasis:none", "text-emphasis:[filled_red]"], "text-emphasis:[filled_red]");
   assertMerge(["emphasis-style:dot", "emphasis-style:sesame"], "emphasis-style:sesame");
   assertMerge(["emphasis-color:red-500", "emphasis-color:blue-800"], "emphasis-color:blue-800");

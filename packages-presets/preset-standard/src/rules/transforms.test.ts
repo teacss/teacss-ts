@@ -108,10 +108,10 @@ describe("translate", () => {
   assertRule("translate:none", ".translate\\:none{translate:none;}");
   assertRule("translate:foo", "");
 
-  for (const narrow of ["translate-x:8", "translate-y:8"]) {
-    assertMerge(["translate:4", narrow], `translate:4 ${narrow}`);
-    assertMerge([narrow, "translate:4"], "translate:4");
-  }
+  assertMerge(["translate:4", "translate-x:8"], "translate:4 translate-x:8");
+  assertMerge(["translate-x:8", "translate:4"], "translate:4");
+  assertMerge(["translate:4", "translate-y:8"], "translate:4 translate-y:8");
+  assertMerge(["translate-y:8", "translate:4"], "translate:4");
   assertMerge(["translate-x:4", "translate-x:8"], "translate-x:8");
   assertMerge(["translate-y:4", "translate-y:8"], "translate-y:8");
   assertMerge(["translate-x:4", "translate-y:8"], "translate-x:4 translate-y:8");
@@ -154,10 +154,10 @@ describe("scale", () => {
   assertRule("scale-x:inherit", ".scale-x\\:inherit{scale:inherit;}");
   assertRule("scale:foo", "");
 
-  for (const narrow of ["scale-x:75", "scale-y:75"]) {
-    assertMerge(["scale:50", narrow], `scale:50 ${narrow}`);
-    assertMerge([narrow, "scale:50"], "scale:50");
-  }
+  assertMerge(["scale:50", "scale-x:75"], "scale:50 scale-x:75");
+  assertMerge(["scale-x:75", "scale:50"], "scale:50");
+  assertMerge(["scale:50", "scale-y:75"], "scale:50 scale-y:75");
+  assertMerge(["scale-y:75", "scale:50"], "scale:50");
   assertMerge(["scale-x:50", "scale-x:75"], "scale-x:75");
   assertMerge(["scale-y:50", "scale-y:75"], "scale-y:75");
   assertMerge(["scale-x:50", "scale-y:75"], "scale-x:50 scale-y:75");
@@ -179,10 +179,10 @@ describe("skew", () => {
   assertRule("skew-x:[0.5turn]", `.skew-x\\:\\[0\\.5turn\\]{--T-skew-x:skewX(0.5turn);transform:${TF};}`);
   assertRule(["rotate-z:90", "skew-x:6"], `.rotate-z\\:90{--T-rotate-z:rotateZ(90deg);transform:${TF};}.skew-x\\:6{--T-skew-x:skewX(6deg);transform:${TF};}`);
 
-  for (const narrow of ["skew-x:12", "skew-y:12"]) {
-    assertMerge(["skew:6", narrow], `skew:6 ${narrow}`);
-    assertMerge([narrow, "skew:6"], "skew:6");
-  }
+  assertMerge(["skew:6", "skew-x:12"], "skew:6 skew-x:12");
+  assertMerge(["skew-x:12", "skew:6"], "skew:6");
+  assertMerge(["skew:6", "skew-y:12"], "skew:6 skew-y:12");
+  assertMerge(["skew-y:12", "skew:6"], "skew:6");
   assertMerge(["skew-x:6", "skew-x:12"], "skew-x:12");
   assertMerge(["skew-y:6", "skew-y:12"], "skew-y:12");
   assertMerge(["skew-x:6", "skew-y:12"], "skew-x:6 skew-y:12");

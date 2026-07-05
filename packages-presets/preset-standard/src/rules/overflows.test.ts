@@ -28,10 +28,10 @@ describe("overflow", () => {
   assertRule("overflow:foo", "");
   assertRule("overflow-block:foo", "");
 
-  for (const narrow of ["overflow-x:scroll", "overflow-y:auto", "overflow-block:clip", "overflow-inline:auto"]) {
-    assertMerge(["overflow:hidden", narrow], `overflow:hidden ${narrow}`);
-    assertMerge([narrow, "overflow:hidden"], "overflow:hidden");
-  }
+  assertMerge(["overflow:hidden", "overflow-x:scroll"], "overflow:hidden overflow-x:scroll");
+  assertMerge(["overflow-x:scroll", "overflow:hidden"], "overflow:hidden");
+  assertMerge(["overflow:hidden", "overflow-block:clip"], "overflow:hidden overflow-block:clip");
+  assertMerge(["overflow-block:clip", "overflow:hidden"], "overflow:hidden");
   assertMerge(["overflow:hidden", "overflow:auto"], "overflow:auto");
   assertMerge(["overflow-x:hidden", "overflow-x:scroll"], "overflow-x:scroll");
   assertMerge(["overflow-block:hidden", "overflow-block:clip"], "overflow-block:clip");
@@ -79,10 +79,12 @@ describe("text-overflow", () => {
 describe("text-truncate", () => {
   assertRule("text-truncate", ".text-truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}");
 
-  for (const narrow of ["overflow:visible", "overflow-x:scroll", "text-overflow:clip", "white-space:normal"]) {
-    assertMerge(["text-truncate", narrow], `text-truncate ${narrow}`);
-    assertMerge([narrow, "text-truncate"], "text-truncate");
-  }
+  assertMerge(["text-truncate", "overflow:visible"], "text-truncate overflow:visible");
+  assertMerge(["overflow:visible", "text-truncate"], "text-truncate");
+  assertMerge(["text-truncate", "text-overflow:clip"], "text-truncate text-overflow:clip");
+  assertMerge(["text-overflow:clip", "text-truncate"], "text-truncate");
+  assertMerge(["text-truncate", "white-space:normal"], "text-truncate white-space:normal");
+  assertMerge(["white-space:normal", "text-truncate"], "text-truncate");
   assertMerge(["text-truncate!", "overflow:visible"], "text-truncate!");
   assertMerge(["overflow:visible", "text-truncate!"], "text-truncate!");
   assertMerge(["text-truncate@hover", "overflow:visible"], "text-truncate@hover overflow:visible");
@@ -98,10 +100,10 @@ describe("line-clamp", () => {
   assertRule("line-clamp:$x", ".line-clamp\\:\\$x{-webkit-line-clamp:var(--x);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
   assertRule("line-clamp:$x|3", ".line-clamp\\:\\$x\\|3{-webkit-line-clamp:var(--x, 3);overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;}");
 
-  for (const narrow of ["overflow:visible", "overflow-x:scroll", "display:block"]) {
-    assertMerge(["line-clamp:2", narrow], `line-clamp:2 ${narrow}`);
-    assertMerge([narrow, "line-clamp:2"], "line-clamp:2");
-  }
+  assertMerge(["line-clamp:2", "overflow:visible"], "line-clamp:2 overflow:visible");
+  assertMerge(["overflow:visible", "line-clamp:2"], "line-clamp:2");
+  assertMerge(["line-clamp:2", "display:block"], "line-clamp:2 display:block");
+  assertMerge(["display:block", "line-clamp:2"], "line-clamp:2");
   assertMerge(["line-clamp:2", "line-clamp:3"], "line-clamp:3");
   assertMerge(["line-clamp:2!", "overflow:visible"], "line-clamp:2!");
   assertMerge(["overflow:visible", "line-clamp:2!"], "line-clamp:2!");

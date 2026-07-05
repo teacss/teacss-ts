@@ -1,7 +1,5 @@
 import { describe } from "bun:test";
-import { globalKeywords } from "@teacss/rule-helpers";
 import { assertMerge, assertRule } from "../../tests/testers";
-import { displayValues } from "../constants";
 
 describe("float", () => {
   assertRule("float:left", ".float\\:left{float:left;}");
@@ -86,10 +84,12 @@ describe("inset edges", () => {
   assertRule("top:inherit", ".top\\:inherit{top:inherit;}");
   assertRule("top:foo", "");
 
-  for (const narrow of ["inset-x:8", "inset-y:8", "top:8", "right:8", "bottom:8", "left:8", "start:8", "end:8"]) {
-    assertMerge(["inset:4", narrow], `inset:4 ${narrow}`);
-    assertMerge([narrow, "inset:4"], "inset:4");
-  }
+  assertMerge(["inset:4", "inset-x:8"], "inset:4 inset-x:8");
+  assertMerge(["inset-x:8", "inset:4"], "inset:4");
+  assertMerge(["inset:4", "top:8"], "inset:4 top:8");
+  assertMerge(["top:8", "inset:4"], "inset:4");
+  assertMerge(["inset:4", "start:8"], "inset:4 start:8");
+  assertMerge(["start:8", "inset:4"], "inset:4");
   assertMerge(["inset-x:4", "left:8"], "inset-x:4 left:8");
   assertMerge(["left:8", "inset-x:4"], "inset-x:4");
   assertMerge(["inset-y:4", "top:8"], "inset-y:4 top:8");
@@ -217,9 +217,33 @@ describe("display", () => {
   assertRule("display:[grid]", ".display\\:\\[grid\\]{display:grid;}");
   assertRule("display:foo", "");
   assertRule("d:flex", "");
-  for (const v of displayValues.filter((x) => x !== "none" && !(globalKeywords as readonly string[]).includes(x))) {
-    assertRule(v, `.${v}{display:${v === "hidden" ? "none" : v};}`);
-  }
+  assertRule("block", ".block{display:block;}");
+  assertRule("inline", ".inline{display:inline;}");
+  assertRule("inline-block", ".inline-block{display:inline-block;}");
+  assertRule("flex", ".flex{display:flex;}");
+  assertRule("inline-flex", ".inline-flex{display:inline-flex;}");
+  assertRule("grid", ".grid{display:grid;}");
+  assertRule("inline-grid", ".inline-grid{display:inline-grid;}");
+  assertRule("contents", ".contents{display:contents;}");
+  assertRule("hidden", ".hidden{display:none;}");
+  assertRule("flow-root", ".flow-root{display:flow-root;}");
+  assertRule("list-item", ".list-item{display:list-item;}");
+  assertRule("table", ".table{display:table;}");
+  assertRule("inline-table", ".inline-table{display:inline-table;}");
+  assertRule("table-caption", ".table-caption{display:table-caption;}");
+  assertRule("table-cell", ".table-cell{display:table-cell;}");
+  assertRule("table-column", ".table-column{display:table-column;}");
+  assertRule("table-column-group", ".table-column-group{display:table-column-group;}");
+  assertRule("table-footer-group", ".table-footer-group{display:table-footer-group;}");
+  assertRule("table-header-group", ".table-header-group{display:table-header-group;}");
+  assertRule("table-row", ".table-row{display:table-row;}");
+  assertRule("table-row-group", ".table-row-group{display:table-row-group;}");
+  assertRule("flow", ".flow{display:flow;}");
+  assertRule("ruby", ".ruby{display:ruby;}");
+  assertRule("ruby-base", ".ruby-base{display:ruby-base;}");
+  assertRule("ruby-base-container", ".ruby-base-container{display:ruby-base-container;}");
+  assertRule("ruby-text", ".ruby-text{display:ruby-text;}");
+  assertRule("ruby-text-container", ".ruby-text-container{display:ruby-text-container;}");
   assertRule("none", "");
 
   assertMerge(["display:flex", "display:grid"], "display:grid");

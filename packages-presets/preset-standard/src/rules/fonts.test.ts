@@ -216,15 +216,26 @@ describe("font-synthesis (font-synthesis / fsn)", () => {
 });
 
 describe("font-synthesis longhands", () => {
-  for (const prefix of ["font-synthesis-weight", "font-synthesis-small-caps", "font-synthesis-position"]) {
-    assertRule(`${prefix}:auto`, `.${prefix}\\:auto{${prefix}:auto;}`);
-    assertRule(`${prefix}:none`, `.${prefix}\\:none{${prefix}:none;}`);
-    assertRule(`${prefix}:$x`, `.${prefix}\\:\\$x{${prefix}:var(--x);}`);
-    assertRule(`${prefix}:inherit`, `.${prefix}\\:inherit{${prefix}:inherit;}`);
-    assertRule(`${prefix}:style`, "");
+  assertRule("font-synthesis-weight:auto", ".font-synthesis-weight\\:auto{font-synthesis-weight:auto;}");
+  assertRule("font-synthesis-weight:none", ".font-synthesis-weight\\:none{font-synthesis-weight:none;}");
+  assertRule("font-synthesis-weight:$x", ".font-synthesis-weight\\:\\$x{font-synthesis-weight:var(--x);}");
+  assertRule("font-synthesis-weight:inherit", ".font-synthesis-weight\\:inherit{font-synthesis-weight:inherit;}");
+  assertRule("font-synthesis-weight:style", "");
+  assertMerge(["font-synthesis-weight:auto", "font-synthesis-weight:none"], "font-synthesis-weight:none");
 
-    assertMerge([`${prefix}:auto`, `${prefix}:none`], `${prefix}:none`);
-  }
+  assertRule("font-synthesis-small-caps:auto", ".font-synthesis-small-caps\\:auto{font-synthesis-small-caps:auto;}");
+  assertRule("font-synthesis-small-caps:none", ".font-synthesis-small-caps\\:none{font-synthesis-small-caps:none;}");
+  assertRule("font-synthesis-small-caps:$x", ".font-synthesis-small-caps\\:\\$x{font-synthesis-small-caps:var(--x);}");
+  assertRule("font-synthesis-small-caps:inherit", ".font-synthesis-small-caps\\:inherit{font-synthesis-small-caps:inherit;}");
+  assertRule("font-synthesis-small-caps:style", "");
+  assertMerge(["font-synthesis-small-caps:auto", "font-synthesis-small-caps:none"], "font-synthesis-small-caps:none");
+
+  assertRule("font-synthesis-position:auto", ".font-synthesis-position\\:auto{font-synthesis-position:auto;}");
+  assertRule("font-synthesis-position:none", ".font-synthesis-position\\:none{font-synthesis-position:none;}");
+  assertRule("font-synthesis-position:$x", ".font-synthesis-position\\:\\$x{font-synthesis-position:var(--x);}");
+  assertRule("font-synthesis-position:inherit", ".font-synthesis-position\\:inherit{font-synthesis-position:inherit;}");
+  assertRule("font-synthesis-position:style", "");
+  assertMerge(["font-synthesis-position:auto", "font-synthesis-position:none"], "font-synthesis-position:none");
 
   assertRule("font-synthesis-style:auto", ".font-synthesis-style\\:auto{font-synthesis-style:auto;}");
   assertRule("font-synthesis-style:none", ".font-synthesis-style\\:none{font-synthesis-style:none;}");
