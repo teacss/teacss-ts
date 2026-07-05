@@ -2,7 +2,20 @@ import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { BlockSizeDemo, HeightDemo, InlineSizeDemo, WidthDemo } from "./SizingDemo";
 
+function countOccurrences(source: string, needle: string) {
+  return source.split(needle).length - 1;
+}
+
 describe("WidthDemo", () => {
+  it("organizes examples by concrete width property", () => {
+    const html = renderToStaticMarkup(<WidthDemo />);
+
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
+    expect(html.includes(">width</h4>")).toEqual(true);
+    expect(html.includes(">min-width</h4>")).toEqual(true);
+    expect(html.includes(">max-width</h4>")).toEqual(true);
+  });
+
   it("groups token references by concrete width property", () => {
     const html = renderToStaticMarkup(<WidthDemo />);
 
@@ -13,6 +26,15 @@ describe("WidthDemo", () => {
 });
 
 describe("HeightDemo", () => {
+  it("organizes examples by concrete height property", () => {
+    const html = renderToStaticMarkup(<HeightDemo />);
+
+    expect(countOccurrences(html, 'data-sizing-example-row=""')).toEqual(3);
+    expect(html.includes(">height</h4>")).toEqual(true);
+    expect(html.includes(">min-height</h4>")).toEqual(true);
+    expect(html.includes(">max-height</h4>")).toEqual(true);
+  });
+
   it("groups token references by concrete height property", () => {
     const html = renderToStaticMarkup(<HeightDemo />);
 

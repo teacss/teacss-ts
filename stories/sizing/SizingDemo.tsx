@@ -373,13 +373,14 @@ function KeywordSizingPage({
   );
 }
 
-function widthValueExample(className: string, note: ReactNode): SizingExampleGroup {
-  return sizingExample(
-    className,
-    note,
+function WidthPreview() {
+  return (
     <div style={{ ...track, ...previewGrid }}>
-      <HorizontalSizeSample className={className} />
-    </div>,
+      <HorizontalSizeSample className="w:1c" />
+      <HorizontalSizeSample className="w:9x" />
+      <HorizontalSizeSample className="w:1/2" />
+      <HorizontalSizeSample className="w:full" />
+    </div>
   );
 }
 
@@ -495,13 +496,9 @@ export function WidthDemo() {
       intro="Width groups the physical inline-size controls for horizontal writing modes: direct width, lower bound, and upper bound."
       groups={widthGroups}
       exampleGroups={[
-        widthValueExample("w:1c", "Sets the actual width from the container size scale before min/max constraints are applied."),
-        widthValueExample("w:9x", "Sets the actual width from the spacing scale, useful for fixed rails and compact UI pieces."),
-        widthValueExample("w:1/2", "Sets the actual width to half of the available parent size."),
-        widthValueExample("w:full", "Sets the actual width to the full available parent size."),
-        widthValueExample("w:fit", "Lets the content decide the actual width while still respecting the available space."),
-        sizingExample(sizingExampleTitle("min-w:", "sets the minimum width"), "Protects content from becoming too narrow. The element may grow wider, but flex, grid, or viewport changes cannot shrink it below this floor.", <MinWidthPreview />),
-        sizingExample(sizingExampleTitle("max-w:", "sets the maximum width"), "Caps growth after the normal width is resolved. Use it for readable text lines, cards, and media that should not stretch across the whole container.", <MaxWidthPreview />),
+        sizingExample("width", "w:* sets the CSS width property: the element's preferred physical inline size before min-width and max-width constraints are applied.", <WidthPreview />),
+        sizingExample("min-width", "min-w:* sets the CSS min-width property. It protects content from becoming too narrow while still allowing the element to grow wider.", <MinWidthPreview />),
+        sizingExample("max-width", "max-w:* sets the CSS max-width property. It caps growth for readable text lines, cards, and media that should not stretch across the whole container.", <MaxWidthPreview />),
       ]}
     />
   );
@@ -514,9 +511,9 @@ export function HeightDemo() {
       intro="Height groups the physical block-size controls for horizontal writing modes: direct height, lower bound, and upper bound."
       groups={heightGroups}
       exampleGroups={[
-        sizingExample(sizingExampleTitle("h:"), "Use h: for an explicit physical block size when a region needs a fixed height.", <HeightPreview />),
-        sizingExample(sizingExampleTitle("min-h:"), "Use min-h: for stable panels, empty states, and layouts that need a minimum height.", <MinHeightPreview />),
-        sizingExample(sizingExampleTitle("max-h:"), "Use max-h: for bounded scroll regions, clipped previews, and content that should stop growing vertically.", <MaxHeightPreview />),
+        sizingExample("height", "h:* sets the CSS height property: the element's preferred physical block size before min-height and max-height constraints are applied.", <HeightPreview />),
+        sizingExample("min-height", "min-h:* sets the CSS min-height property for stable panels, empty states, and layouts that need a minimum physical block size.", <MinHeightPreview />),
+        sizingExample("max-height", "max-h:* sets the CSS max-height property for bounded scroll regions, clipped previews, and content that should stop growing vertically.", <MaxHeightPreview />),
       ]}
     />
   );
