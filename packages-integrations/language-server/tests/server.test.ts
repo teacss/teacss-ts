@@ -1,16 +1,34 @@
 import { expect, it } from "bun:test";
-import { type ChildProcess, spawn, spawnSync } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
 const server = join(here, "..", "dist", "server.js");
 
 function buildServer() {
-  const result = spawnSync("bun", ["run", "--filter", "@teacss/language-server", "build"], { cwd: repoRoot, stdio: "inherit" });
-  if (result.status !== 0 || !existsSync(server)) throw new Error("[server.test] dist/server.js missing after `bun run --filter @teacss/language-server build`");
+  ensureFreshBuild({
+    command: ["bun", "run", "--filter", "@teacss/language-server", "build"],
+    cwd: repoRoot,
+    output: server,
+    inputs: [
+      join(here, "..", "src"),
+      join(here, "..", "package.json"),
+      join(here, "..", "tsdown.config.mts"),
+      join(repoRoot, "packages-integrations", "language-service", "src"),
+      join(repoRoot, "packages-engine", "autocomplete", "src"),
+      join(repoRoot, "packages-engine", "config", "src"),
+      join(repoRoot, "packages-engine", "core", "src"),
+      join(repoRoot, "packages-engine", "runtime", "src"),
+      join(repoRoot, "packages-presets", "preset-standard", "src"),
+      join(repoRoot, "packages-presets", "rule-helpers", "src"),
+    ],
+    missingMessage: "[server.test] dist/server.js missing after `bun run --filter @teacss/language-server build`",
+  });
+  if (!existsSync(server)) throw new Error("[server.test] dist/server.js missing");
 }
 
 buildServer();
@@ -65,8 +83,9 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
           options.onServerRequest?.(msg);
           frame({ jsonrpc: "2.0", id: msg.id, result: msg.method === "workspace/configuration" ? (msg.params?.items ?? []).map(() => ({})) : null });
           maybeResolve();
+          continue;
         }
-        if (typeof msg.id === "number" && wantIds.includes(msg.id)) {
+        if (typeof msg.id === "number") {
           out.set(msg.id, msg);
           maybeResolve();
         }
@@ -91,6 +110,9 @@ it("resolves config from the index.css entry and emits semantic tokens", async (
   const rootUri = pathToFileURL(dir).href;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  const semanticRequestIds: number[] = [];
+  let nextRequestId = 2;
+  let semanticRetryTimer: ReturnType<typeof setInterval> | undefined;
   try {
     const responses = await lspSession(
       child,
@@ -98,15 +120,26 @@ it("resolves config from the index.css entry and emits semantic tokens", async (
         api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: { workspace: { configuration: true } } });
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
-        setTimeout(() => api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } }), 3500);
+        const requestSemanticTokens = () => {
+          const id = nextRequestId++;
+          semanticRequestIds.push(id);
+          api.request(id, "textDocument/semanticTokens/full", { textDocument: { uri } });
+        };
+        requestSemanticTokens();
+        semanticRetryTimer = setInterval(requestSemanticTokens, 50);
       },
-      [1, 2],
+      [1],
+      {
+        ready: (responses) => semanticRequestIds.some((id) => ((responses.get(id)?.result?.data ?? []) as number[]).length > 0),
+      },
     );
+    clearInterval(semanticRetryTimer);
 
     expect(responses.get(1).result.capabilities.semanticTokensProvider).toBeTruthy();
-    const data: number[] = responses.get(2).result?.data ?? [];
+    const data: number[] = semanticRequestIds.map((id) => responses.get(id)?.result?.data ?? []).find((item) => item.length > 0) ?? [];
     expect(data.length).toBeGreaterThan(0);
   } finally {
+    clearInterval(semanticRetryTimer);
     child.kill();
     rmSync(dir, { recursive: true, force: true });
   }

@@ -43,6 +43,16 @@ interface DocumentTokenRequest {
   promise: Promise<SemanticTokensResult>;
 }
 
+interface SyntaxHighlightTimings {
+  debounceMs: number;
+  initialRefreshMs: number;
+}
+
+const syntaxHighlightTimings: SyntaxHighlightTimings = {
+  debounceMs: 120,
+  initialRefreshMs: 2500,
+};
+
 const importantBit = 1 << TOKEN_MODIFIERS.indexOf("important");
 const pseudoClassBit = 1 << TOKEN_MODIFIERS.indexOf("pseudoClass");
 const pseudoElementBit = 1 << TOKEN_MODIFIERS.indexOf("pseudoElement");
@@ -139,6 +149,10 @@ function paletteKey(type: TokenType | undefined, modifierMask: number): PaletteK
 
 export function __getPaletteKeyForTest(type: TokenType | undefined, modifierMask: number): PaletteKey | undefined {
   return paletteKey(type, modifierMask);
+}
+
+export function __setSyntaxHighlightTimingsForTest(timings: Partial<SyntaxHighlightTimings>) {
+  Object.assign(syntaxHighlightTimings, timings);
 }
 
 function createDecorationTypes(palette: Palette): Map<PaletteKey, TextEditorDecorationType> {
@@ -272,7 +286,7 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
       setTimeout(() => {
         timers.delete(uri);
         void updateDocument(document);
-      }, 120),
+      }, syntaxHighlightTimings.debounceMs),
     );
   };
 
@@ -309,7 +323,7 @@ export function activateSyntaxHighlightDecorations(context: ExtensionContext, cl
   ];
 
   updateVisibleEditors();
-  const initialRefresh = setTimeout(() => refreshVisibleEditors(true), 2500);
+  const initialRefresh = setTimeout(() => refreshVisibleEditors(true), syntaxHighlightTimings.initialRefreshMs);
 
   let disposed = false;
   const disposable = {

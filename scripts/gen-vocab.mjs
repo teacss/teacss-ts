@@ -35,7 +35,7 @@ for (const [category, groups] of Object.entries(categories)) {
         const cls = group.bare ? value : `${prefix}:${value}`;
         if (seen.has(cls)) continue;
         seen.add(cls);
-        const { css } = await gen.generate(cls);
+        const { css } = await gen.generate(cls, { preflights: false });
         const decls = declsOf(css);
         // A real utility's declarations are short; a multi-KB result means the
         // token pulled in a preflight/palette dump (e.g. bare global keywords),

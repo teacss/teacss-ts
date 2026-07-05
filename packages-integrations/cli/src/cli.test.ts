@@ -4,14 +4,30 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
 const bin = join(here, "..", "bin", "teacss.mjs");
+const builtCli = join(here, "..", "dist", "cli.mjs");
 
 function buildBin() {
-  const result = spawnSync("bun", ["run", "--filter", "@teacss/cli", "build"], { cwd: repoRoot, stdio: "inherit" });
-  if (result.status !== 0 || !existsSync(bin)) throw new Error("[cli.test] dist bin missing after `bun run --filter @teacss/cli build`");
+  ensureFreshBuild({
+    command: ["bun", "run", "--filter", "@teacss/cli", "build"],
+    cwd: repoRoot,
+    output: builtCli,
+    inputs: [
+      join(here, "..", "src"),
+      join(here, "..", "package.json"),
+      join(here, "..", "tsdown.config.mts"),
+      join(repoRoot, "packages-integrations", "directives", "src"),
+      join(repoRoot, "packages-engine", "config", "src"),
+      join(repoRoot, "packages-engine", "core", "src"),
+      join(repoRoot, "packages-engine", "runtime", "src"),
+    ],
+    missingMessage: "[cli.test] dist bin missing after `bun run --filter @teacss/cli build`",
+  });
+  if (!existsSync(bin) || !existsSync(builtCli)) throw new Error("[cli.test] dist bin missing");
 }
 
 buildBin();

@@ -155,6 +155,10 @@ function renderedGeneratedPreviewClassTokens(html) {
   return tokens;
 }
 
+function tokenSelector(token) {
+  return `.${token.replace(/[^\w-]/g, (ch) => `\\${ch}`)}`;
+}
+
 async function createStorybookGenerator() {
   const cwd = process.cwd();
   const entryPath = resolve(cwd, "index.css");
@@ -167,24 +171,28 @@ async function createStorybookGenerator() {
   const excludes = entry.sources.filter((source) => source.exclude).map((source) => source.glob);
   const files = globFiles(includes, { cwd: base, absolute: true, ignore: excludes });
   const source = files.map((file) => readFileSync(file, "utf8")).join("\n");
-  const result = await generator.generate(source);
+  const result = await generator.generate(source, { preflights: false });
   return { generator, scanned: result.matched };
 }
 
-async function emitsCss(generator, cache, token) {
-  if (!cache.has(token)) {
-    const { css } = await generator.generate([token], { minify: true, preflights: false });
-    cache.set(token, css.trim().length > 0);
-  }
-  return cache.get(token);
+async function matchedTokenSet(generator, tokens) {
+  const { matched } = await generator.generate([...tokens], { minify: true, preflights: false });
+  return matched;
 }
 
-async function expectedTooltipCss(generator, cache, token) {
-  if (!cache.has(token)) {
-    const { css } = await generator.generate(token);
-    cache.set(token, formatCss(token, declsOf(css)).trim());
+async function expectedTooltipCssMap(generator, tokens) {
+  const { matched } = await generator.generate([...tokens], { extendedInfo: true, preflights: false });
+  const out = new Map();
+  for (const token of tokens) {
+    const selector = tokenSelector(token);
+    let body = matched.get(token)?.data.find((item) => item[1]?.includes(selector))?.[2] ?? "";
+    if (!body && matched.has(token)) {
+      const { css } = await generator.generate(token, { preflights: false });
+      body = declsOf(css);
+    }
+    if (body) out.set(token, formatCss(token, body).trim());
   }
-  return cache.get(token);
+  return out;
 }
 
 function printFailures(title, failures) {
@@ -206,17 +214,12 @@ for (const f of demoFiles("stories")) {
 }
 
 const { generator, scanned } = await createStorybookGenerator();
-const cssCache = new Map();
-const tooltipCssCache = new Map();
-const invalidSourceTokens = [];
-for (const [token, file] of sourceTokens) {
-  if (!(await emitsCss(generator, cssCache, token))) invalidSourceTokens.push(`${token}   (${file})`);
-}
 
 // 2. Render every Storybook story so dynamic className values are checked too.
 const renderedClassTokens = new Map(); // class token -> first story
 const renderedReferenceTokens = new Map(); // data-token -> first story
 const generatedPreviewClassTokens = new Map(); // class token -> first story
+const renderedTooltipRowList = [];
 const invalidRenderedReferenceTokens = [];
 const invalidRenderedTooltips = [];
 const storyFiles = globFiles(["stories/**/*.stories.tsx"], { cwd: process.cwd(), absolute: true });
@@ -245,22 +248,35 @@ for (const file of storyFiles) {
     }
     for (const row of renderedTooltipRows(html)) {
       if (!row.token) continue;
-      const expected = await expectedTooltipCss(generator, tooltipCssCache, row.token);
-      if (row.css !== expected) {
-        invalidRenderedTooltips.push(`${row.token}   (${location})\n    shown:    ${row.css.replace(/\n/g, "\\n")}\n    expected: ${expected.replace(/\n/g, "\\n")}`);
-      }
+      renderedTooltipRowList.push({ ...row, location });
     }
   }
 }
 
+const allTokens = new Set([...sourceTokens.keys(), ...renderedReferenceTokens.keys(), ...renderedClassTokens.keys()]);
+const cssTokens = await matchedTokenSet(generator, allTokens);
+const tooltipCssCache = await expectedTooltipCssMap(generator, new Set(renderedTooltipRowList.map((row) => row.token)));
+
+const invalidSourceTokens = [];
+for (const [token, file] of sourceTokens) {
+  if (!cssTokens.has(token)) invalidSourceTokens.push(`${token}   (${file})`);
+}
+
+for (const row of renderedTooltipRowList) {
+  const expected = tooltipCssCache.get(row.token) ?? "";
+  if (row.css !== expected) {
+    invalidRenderedTooltips.push(`${row.token}   (${row.location})\n    shown:    ${row.css.replace(/\n/g, "\\n")}\n    expected: ${expected.replace(/\n/g, "\\n")}`);
+  }
+}
+
 for (const [token, location] of renderedReferenceTokens) {
-  if (!(await emitsCss(generator, cssCache, token))) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
+  if (!cssTokens.has(token)) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
 }
 
 const invalidRenderedClassTokens = [];
 const missingScannedClassTokens = [];
 for (const [token, location] of renderedClassTokens) {
-  const valid = await emitsCss(generator, cssCache, token);
+  const valid = cssTokens.has(token);
   if (!valid) {
     if (token.includes(":") || token.startsWith("$")) invalidRenderedClassTokens.push(`${token}   (${location})`);
     continue;

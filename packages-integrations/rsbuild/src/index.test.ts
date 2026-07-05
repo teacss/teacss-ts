@@ -22,8 +22,8 @@ describe("@teacss/rsbuild plugin @apply transform", () => {
   });
 
   it("splices the entry (index.css with a real @teacss directive)", async () => {
-    const run = harness(pluginTeacss(CONFIG));
-    const out = text(await run('<div class="p:4" />\n@teacss;', "/proj/index.css"));
+    const run = harness(pluginTeacss({ ...CONFIG, contents: ['<div class="p:4" />'] }));
+    const out = text(await run("@teacss;", "/proj/index.css"));
     expect(out).not.toContain("@teacss;");
     expect(out).toContain("padding"); // generated utility spliced in
   });

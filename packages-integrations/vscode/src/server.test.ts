@@ -1,24 +1,43 @@
 import { expect, it } from "bun:test";
-import { type ChildProcess, spawn, spawnSync } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { ensureFreshBuild } from "../../../scripts/test-build-cache";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const repoRoot = join(here, "..", "..", "..");
 const server = join(here, "..", "dist", "server.mjs");
 
 function buildServer() {
-  const result = spawnSync("bun", ["run", "--filter", "@teacss/vscode", "build"], { cwd: repoRoot, stdio: "inherit" });
-  if (result.status !== 0 || !existsSync(server)) throw new Error("[server.test] dist/server.mjs missing after `bun run --filter @teacss/vscode build`");
+  ensureFreshBuild({
+    command: ["bun", "run", "--filter", "@teacss/vscode", "build"],
+    cwd: repoRoot,
+    output: server,
+    inputs: [
+      join(here, "server.ts"),
+      join(here, "..", "package.json"),
+      join(here, "..", "tsdown.config.mts"),
+      join(repoRoot, "packages-integrations", "language-service", "src"),
+      join(repoRoot, "packages-engine", "autocomplete", "src"),
+      join(repoRoot, "packages-engine", "config", "src"),
+      join(repoRoot, "packages-engine", "core", "src"),
+      join(repoRoot, "packages-engine", "runtime", "src"),
+      join(repoRoot, "packages-presets", "preset-standard", "src"),
+      join(repoRoot, "packages-presets", "rule-helpers", "src"),
+    ],
+    missingMessage: "[server.test] dist/server.mjs missing after `bun run --filter @teacss/vscode build`",
+  });
+  if (!existsSync(server)) throw new Error("[server.test] dist/server.mjs missing");
 }
 
 buildServer();
 
 /** Minimal LSP-over-stdio client: send `messages`, resolve a map of response id → message. */
-function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[]): Promise<Map<number, any>> {
+function lspSession(child: ChildProcess, send: (api: { request: (id: number, method: string, params: unknown) => void; notify: (method: string, params: unknown) => void }) => void, wantIds: number[], ready: (responses: Map<number, any>) => boolean = () => true): Promise<Map<number, any>> {
   return new Promise((resolve, reject) => {
     const out = new Map<number, any>();
+    let settled = false;
     let buf = Buffer.alloc(0);
     const stdin = child.stdin!;
     const frame = (msg: unknown) => {
@@ -29,6 +48,13 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
     const api = {
       request: (id: number, method: string, params: unknown) => frame({ jsonrpc: "2.0", id, method, params }),
       notify: (method: string, params: unknown) => frame({ jsonrpc: "2.0", method, params }),
+    };
+    const maybeResolve = () => {
+      if (settled) return;
+      if (wantIds.every((id) => out.has(id)) && ready(out)) {
+        settled = true;
+        resolve(out);
+      }
     };
     child.stdout!.on("data", (d: Buffer) => {
       buf = Buffer.concat([buf, d]);
@@ -48,9 +74,9 @@ function lspSession(child: ChildProcess, send: (api: { request: (id: number, met
         if (buf.length < start + len) break;
         const msg = JSON.parse(buf.slice(start, start + len).toString("utf8"));
         buf = buf.slice(start + len);
-        if (typeof msg.id === "number" && wantIds.includes(msg.id)) {
+        if (typeof msg.id === "number") {
           out.set(msg.id, msg);
-          if (wantIds.every((id) => out.has(id))) resolve(out);
+          maybeResolve();
         }
       }
     });
@@ -73,6 +99,9 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
   const rootUri = pathToFileURL(dir).href;
 
   const child = spawn("node", [server, "--stdio"], { stdio: ["pipe", "pipe", "ignore"] });
+  const semanticRequestIds: number[] = [];
+  let nextRequestId = 2;
+  let semanticRetryTimer: ReturnType<typeof setInterval> | undefined;
   try {
     const responses = await lspSession(
       child,
@@ -80,10 +109,18 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
         api.request(1, "initialize", { processId: process.pid, rootUri, workspaceFolders: [{ uri: rootUri, name: "demo" }], capabilities: {} });
         api.notify("initialized", {});
         api.notify("textDocument/didOpen", { textDocument: { uri, languageId: "html", version: 1, text: code } });
-        setTimeout(() => api.request(2, "textDocument/semanticTokens/full", { textDocument: { uri } }), 2500);
+        const requestSemanticTokens = () => {
+          const id = nextRequestId++;
+          semanticRequestIds.push(id);
+          api.request(id, "textDocument/semanticTokens/full", { textDocument: { uri } });
+        };
+        requestSemanticTokens();
+        semanticRetryTimer = setInterval(requestSemanticTokens, 50);
       },
-      [1, 2],
+      [1],
+      (responses) => semanticRequestIds.some((id) => ((responses.get(id)?.result?.data ?? []) as number[]).length > 0),
     );
+    clearInterval(semanticRetryTimer);
 
     const caps = responses.get(1).result.capabilities;
     expect(caps.hoverProvider).toBeTruthy();
@@ -91,9 +128,10 @@ it("the bundled server speaks LSP: capabilities + semantic tokens", async () => 
     expect(caps.colorProvider).toBeTruthy();
     expect(caps.semanticTokensProvider?.legend?.tokenTypes).toContain("property");
 
-    const data: number[] = responses.get(2).result?.data ?? [];
+    const data: number[] = semanticRequestIds.map((id) => responses.get(id)?.result?.data ?? []).find((item) => item.length > 0) ?? [];
     expect(data.length).toBeGreaterThan(0); // 5 ints per token
   } finally {
+    clearInterval(semanticRetryTimer);
     child.kill();
     rmSync(dir, { recursive: true, force: true });
   }

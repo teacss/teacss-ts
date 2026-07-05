@@ -12,6 +12,15 @@ let decorationApplications = 0;
 let semanticRequests = 0;
 let semanticResponses = [{ data: [] as number[] }];
 
+async function waitFor(predicate: () => boolean, timeoutMs = 750) {
+  const startedAt = Date.now();
+  while (Date.now() - startedAt < timeoutMs) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  expect(predicate()).toBe(true);
+}
+
 class Position {
   constructor(
     readonly line: number,
@@ -76,8 +85,17 @@ mock.module("vscode-languageclient/node", () => ({
 }));
 
 it("activate registers commands, starts the client, points at the bundled server, and refreshes startup token misses", async () => {
+  const { __setSyntaxHighlightTimingsForTest } = await import("./highlight");
   const { activate } = await import("./extension");
   const subscriptions: Array<{ dispose(): void }> = [];
+  registered.length = 0;
+  visibleTextEditors.length = 0;
+  decoratedColors.clear();
+  started = false;
+  serverModule = "";
+  decorationTypes = 0;
+  decorationApplications = 0;
+  semanticRequests = 0;
   semanticResponses = [
     { data: [] },
     {
@@ -104,21 +122,27 @@ it("activate registers commands, starts the client, points at the bundled server
     },
   });
 
-  await activate({ subscriptions } as any);
-  await new Promise((resolve) => setTimeout(resolve, 2750));
+  __setSyntaxHighlightTimingsForTest({ debounceMs: 0, initialRefreshMs: 0 });
+  try {
+    await activate({ subscriptions } as any);
+    await waitFor(() => semanticRequests === 2 && decorationApplications === 12);
 
-  expect(registered).toContain("teacss.reload");
-  expect(registered).toContain("teacss.restart");
-  expect(started).toBe(true);
-  expect(serverModule.endsWith("server.mjs")).toBe(true);
-  expect(decorationTypes).toBeGreaterThan(0);
-  expect(semanticRequests).toBe(2);
-  expect(decorationApplications).toBe(12);
-  expect(decoratedColors.get("#AFCEF6")).toBe(1);
-  expect(decoratedColors.get("#F390B3")).toBe(1);
-  expect(decoratedColors.get("#C5B698")).toBe(2);
-  expect(decoratedColors.get("#D2A3FF")).toBe(1);
-  expect(decoratedColors.get("#67C7C9")).toBe(1);
+    expect(registered).toContain("teacss.reload");
+    expect(registered).toContain("teacss.restart");
+    expect(started).toBe(true);
+    expect(serverModule.endsWith("server.mjs")).toBe(true);
+    expect(decorationTypes).toBeGreaterThan(0);
+    expect(semanticRequests).toBe(2);
+    expect(decorationApplications).toBe(12);
+    expect(decoratedColors.get("#AFCEF6")).toBe(1);
+    expect(decoratedColors.get("#F390B3")).toBe(1);
+    expect(decoratedColors.get("#C5B698")).toBe(2);
+    expect(decoratedColors.get("#D2A3FF")).toBe(1);
+    expect(decoratedColors.get("#67C7C9")).toBe(1);
+  } finally {
+    for (const subscription of subscriptions) subscription.dispose();
+    __setSyntaxHighlightTimingsForTest({ debounceMs: 120, initialRefreshMs: 2500 });
+  }
 });
 
 it("maps condition and combinator operators to distinct TeaCSS palette scopes", async () => {
