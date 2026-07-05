@@ -1,12 +1,16 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { DemoSection } from "../_shared/DemoCanvas";
-import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
+import { demoCompactFrame as frame, LabeledSample, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
+import { StandardGeneratedDemo, type StandardGeneratedExampleGroup } from "../_shared/StandardGeneratedSections";
 import tables from "../_vocab/tables.generated.json";
 
 const alignmentsTable = tables.alignments as GeneratedVocabTable;
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
+const justifyContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const justifyContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const justifyContentFrame: CSSProperties = { ...frame, minHeight: 58 };
+const justifyContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", minHeight: 58, overflow: "auto" };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -36,10 +40,11 @@ function alignmentGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function AlignmentCanvas({ property, intro, note, children }: { property: string; intro: string; note: string; children: ReactNode }) {
+function AlignmentCanvas({ property, intro, note, children = null, exampleGroups }: { property: string; intro: string; note: string; children?: ReactNode; exampleGroups?: readonly StandardGeneratedExampleGroup[] }) {
   return (
     <StandardGeneratedDemo
       anchorPrefix={`alignments-${property}`}
+      exampleGroups={exampleGroups}
       guidance={(value) => alignmentGuidance(property, value)}
       intro={intro}
       label={`${property}:`}
@@ -70,62 +75,165 @@ function Boxes({ n = 3 }: { n?: number }) {
   );
 }
 
+function JustifyContentSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifyContentSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
 export function JustifyContentDemo() {
   return (
-    <AlignmentCanvas property="justify-content" intro="Distributes free space along the main (inline) axis of a flex/grid container." note="Use justify-content on the container when the whole row or track group needs inline-axis packing.">
-      <DemoSection label="justify-content:normal" note="Lets the layout mode choose its normal packing behavior; in flex rows this reads like start.">
-        <div className="flex justify-content:normal" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:start" note="Packs items at the main-axis start (the default).">
-        <div className="flex justify-content:start" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:center" note="Packs items in the center.">
-        <div className="flex justify-content:center" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:center-safe" note="Centers when there is room; safe keeps the item visible by falling back toward the start if centering would overflow.">
-        <div className="flex justify-content:center-safe" style={{ ...frame, width: 130, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 72 }}>wide</span>
-          <span style={{ ...box, minWidth: 72 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:end" note="Packs items at the main-axis end.">
-        <div className="flex justify-content:end" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:end-safe" note="Tries to pack at the end, but safe alignment avoids hiding the leading edge when content overflows.">
-        <div className="flex justify-content:end-safe" style={{ ...frame, width: 130, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 72 }}>wide</span>
-          <span style={{ ...box, minWidth: 72 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:between" note="Equal space between items; first and last touch the edges.">
-        <div className="flex justify-content:between" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:around" note="Equal space around each item (half-size gaps at the edges).">
-        <div className="flex justify-content:around" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:evenly" note="Equal space between items and at both edges.">
-        <div className="flex justify-content:evenly" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-content:stretch" note="Stretches auto-sized grid tracks across the inline axis; fixed-size tracks would not visibly change.">
-        <div className="grid grid-columns:[auto_auto_auto] justify-content:stretch gap:2x" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="justify-content"
+      intro="Distributes free space along the main (inline) axis of a flex/grid container."
+      note="Use justify-content on the container when the whole row or track group needs inline-axis packing."
+      exampleGroups={[
+        {
+          title: "Packing modes",
+          note: "normal, start, center, and end choose where the whole flex line sits along the main axis.",
+          samples: [
+            {
+              key: "packing-modes",
+              node: (
+                <div style={justifyContentSamples}>
+                  <JustifyContentSample label="justify-content:normal">
+                    <div className="flex justify-content:normal gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:start">
+                    <div className="flex justify-content:start gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:center">
+                    <div className="flex justify-content:center gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:end">
+                    <div className="flex justify-content:end gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end alignment only when the content can stay visible inside the container.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={justifyContentSamples}>
+                  <JustifyContentSample label="justify-content:center-safe">
+                    <div className="flex justify-content:center-safe gap:2x" style={justifyContentSafeFrame}>
+                      <span style={{ ...box, minWidth: 84 }}>wide</span>
+                      <span style={{ ...box, minWidth: 84 }}>wide</span>
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:end-safe">
+                    <div className="flex justify-content:end-safe gap:2x" style={justifyContentSafeFrame}>
+                      <span style={{ ...box, minWidth: 84 }}>wide</span>
+                      <span style={{ ...box, minWidth: 84 }}>wide</span>
+                    </div>
+                  </JustifyContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Distributed spacing",
+          note: "between, around, and evenly distribute free space around the items instead of moving the whole group.",
+          samples: [
+            {
+              key: "distributed-spacing",
+              node: (
+                <div style={justifyContentSamples}>
+                  <JustifyContentSample label="justify-content:between">
+                    <div className="flex justify-content:between gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:around">
+                    <div className="flex justify-content:around gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:evenly">
+                    <div className="flex justify-content:evenly gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Grid track stretching",
+          note: "stretch is easiest to see on auto-sized grid tracks, where available inline space can expand the tracks.",
+          samples: [
+            {
+              key: "grid-track-stretching",
+              node: (
+                <div style={justifyContentSamples}>
+                  <JustifyContentSample label="justify-content:stretch">
+                    <div className="grid grid-columns:[auto_auto_auto] justify-content:stretch gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when a component needs to inherit, reset, or defer cascade behavior.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={justifyContentSamples}>
+                  <JustifyContentSample label="justify-content:inherit">
+                    <div className="flex justify-content:inherit gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:initial">
+                    <div className="flex justify-content:initial gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:revert">
+                    <div className="flex justify-content:revert gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:revert-layer">
+                    <div className="flex justify-content:revert-layer gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                  <JustifyContentSample label="justify-content:unset">
+                    <div className="flex justify-content:unset gap:2x" style={justifyContentFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 
