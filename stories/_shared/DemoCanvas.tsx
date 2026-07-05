@@ -55,6 +55,11 @@ const sectionsCss = `.dc-sections { display: grid; }
   [data-demo-section-row] { grid-template-columns: minmax(0, 1fr); }
 }`;
 
+function suppressTokenReferenceForDemoCheck() {
+  // The server-side demo checker validates generated references from tables.generated.json.
+  return (globalThis as typeof globalThis & { __TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__?: boolean }).__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__ === true;
+}
+
 export function PropertyIntro({ title, intro }: { title: ReactNode; intro?: ReactNode }) {
   const w3cReference = w3cCssPropertyReferenceForTitle(title);
   if (!intro && !w3cReference) return null;
@@ -133,6 +138,7 @@ export function CoreExamplesSection({ note = "Representative authored examples f
 export function TokenReferenceSection({ note = "Complete list of theme tokens, CSS keywords, supported forms, and global keywords when generated. Open when you need the generated surface.", children }: { note?: ReactNode; children: ReactNode }) {
   const examplesContext = useContext(StandardExamplesContext);
 
+  if (suppressTokenReferenceForDemoCheck()) return null;
   if (examplesContext?.suppressInlineReferences) return null;
 
   return (

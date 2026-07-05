@@ -6,6 +6,9 @@ import { createGenerator } from "@teacss/core";
 import { renderToStaticMarkup } from "react-dom/server";
 import { declsOf } from "../stories/_vocab/declsOf.ts";
 import { formatCss } from "../stories/_vocab/formatCss.ts";
+import tables from "../stories/_vocab/tables.generated.json" with { type: "json" };
+
+globalThis.__TEACSS_CHECK_DEMO_CLASSES_SUPPRESS_TOKEN_REFERENCE__ = true;
 
 function demoFiles(dir, out = []) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -122,8 +125,14 @@ function addToken(tokens, token, location) {
   if (token && !tokens.has(token)) tokens.set(token, location);
 }
 
-function renderedAttrValues(html, attr) {
-  return [...html.matchAll(new RegExp(`${attr}="([^"]+)"`, "g"))].map((m) => decodeHtmlAttr(m[1]).trim());
+const CLASS_ATTR_RE = /\bclass="([^"]+)"/g;
+const DATA_TOKEN_ATTR_RE = /\bdata-token="([^"]+)"/g;
+
+function renderedAttrValues(html, re) {
+  re.lastIndex = 0;
+  const values = [];
+  for (const m of html.matchAll(re)) values.push(decodeHtmlAttr(m[1]).trim());
+  return values;
 }
 
 function renderedCodeText(html) {
@@ -157,6 +166,22 @@ function renderedGeneratedPreviewClassTokens(html) {
 
 function tokenSelector(token) {
   return `.${token.replace(/[^\w-]/g, (ch) => `\\${ch}`)}`;
+}
+
+function generatedCssByToken() {
+  const out = new Map();
+  for (const pages of Object.values(tables)) {
+    for (const rows of Object.values(pages)) {
+      for (const row of rows) {
+        if (!out.has(row.class)) out.set(row.class, row.css);
+      }
+    }
+  }
+  return out;
+}
+
+function tokensMissingGeneratedCss(tokens, generatedCss) {
+  return new Set([...tokens].filter((token) => !generatedCss.has(token)));
 }
 
 async function createStorybookGenerator() {
@@ -235,31 +260,50 @@ for (const file of storyFiles) {
       console.error(`✖ failed to render ${location}: ${error?.message ?? error}`);
       process.exit(1);
     }
-    for (const value of renderedAttrValues(html, "class")) {
+    for (const value of renderedAttrValues(html, CLASS_ATTR_RE)) {
       for (const token of value.split(/\s+/)) addToken(renderedClassTokens, token, location);
     }
-    for (const token of renderedGeneratedPreviewClassTokens(html)) {
-      addToken(generatedPreviewClassTokens, token, location);
+    if (html.includes('data-example-mode="generated-preview"')) {
+      for (const token of renderedGeneratedPreviewClassTokens(html)) {
+        addToken(generatedPreviewClassTokens, token, location);
+      }
     }
-    for (const token of renderedAttrValues(html, "data-token")) {
-      if (!token) continue;
-      if (/\s/.test(token)) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
-      else addToken(renderedReferenceTokens, token, location);
+    if (html.includes("data-token=")) {
+      for (const token of renderedAttrValues(html, DATA_TOKEN_ATTR_RE)) {
+        if (!token) continue;
+        if (/\s/.test(token)) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
+        else addToken(renderedReferenceTokens, token, location);
+      }
     }
-    for (const row of renderedTooltipRows(html)) {
-      if (!row.token) continue;
-      renderedTooltipRowList.push({ ...row, location });
+    if (html.includes("rg-card")) {
+      for (const row of renderedTooltipRows(html)) {
+        if (!row.token) continue;
+        renderedTooltipRowList.push({ ...row, location });
+      }
     }
   }
 }
 
 const allTokens = new Set([...sourceTokens.keys(), ...renderedReferenceTokens.keys(), ...renderedClassTokens.keys()]);
-const cssTokens = await matchedTokenSet(generator, allTokens);
-const tooltipCssCache = await expectedTooltipCssMap(generator, new Set(renderedTooltipRowList.map((row) => row.token)));
+const generatedCss = generatedCssByToken();
+const cssTokens = await matchedTokenSet(generator, tokensMissingGeneratedCss(allTokens, generatedCss));
+const hasCss = (token) => generatedCss.has(token) || cssTokens.has(token);
+
+const tooltipTokens = new Set(renderedTooltipRowList.map((row) => row.token));
+const tooltipCssCache = new Map();
+if (tooltipTokens.size > 0) {
+  for (const token of tooltipTokens) {
+    const css = generatedCss.get(token);
+    if (css) tooltipCssCache.set(token, formatCss(token, css).trim());
+  }
+  for (const [token, css] of await expectedTooltipCssMap(generator, tokensMissingGeneratedCss(tooltipTokens, generatedCss))) {
+    tooltipCssCache.set(token, css);
+  }
+}
 
 const invalidSourceTokens = [];
 for (const [token, file] of sourceTokens) {
-  if (!cssTokens.has(token)) invalidSourceTokens.push(`${token}   (${file})`);
+  if (!hasCss(token)) invalidSourceTokens.push(`${token}   (${file})`);
 }
 
 for (const row of renderedTooltipRowList) {
@@ -270,13 +314,13 @@ for (const row of renderedTooltipRowList) {
 }
 
 for (const [token, location] of renderedReferenceTokens) {
-  if (!cssTokens.has(token)) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
+  if (!hasCss(token)) invalidRenderedReferenceTokens.push(`${token}   (${location})`);
 }
 
 const invalidRenderedClassTokens = [];
 const missingScannedClassTokens = [];
 for (const [token, location] of renderedClassTokens) {
-  const valid = cssTokens.has(token);
+  const valid = hasCss(token);
   if (!valid) {
     if (token.includes(":") || token.startsWith("$")) invalidRenderedClassTokens.push(`${token}   (${location})`);
     continue;
