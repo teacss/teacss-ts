@@ -1,4 +1,4 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, demoCompactFrame as frame, LabeledSample } from "../_shared/DemoPrimitives";
@@ -6,6 +6,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
+import { isGlobalKeywordValue, referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const guttersTable = tables.gutters as GeneratedVocabTable;
@@ -83,19 +84,6 @@ type PaletteSwatchRow = GeneratedGuidanceRow & {
   family: string;
   step: string;
 };
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(row.value));
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
-}
 
 function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
   const dash = row.value.lastIndexOf("-");

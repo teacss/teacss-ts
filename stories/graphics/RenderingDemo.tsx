@@ -5,6 +5,7 @@ import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrim
 import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 type RenderingRow = RuleGuidanceRow & {
   sample: ReactNode;
@@ -79,20 +80,6 @@ function cssWideRenderingRows(prefix: string, property: string): RenderingRow[] 
   }));
 }
 
-function tokenValue(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
-function referenceRows(rows: readonly RenderingRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly RenderingRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(tokenValue(row.className)));
-}
-
 function RenderingCoreExamples({ children, groups }: { children?: ReactNode; groups: readonly RenderingExampleGroup[] }) {
   return (
     <>
@@ -103,8 +90,8 @@ function RenderingCoreExamples({ children, groups }: { children?: ReactNode; gro
 }
 
 function RenderingTokenReference({ anchorPrefix, rows, cssKeywordValues, supportedFormValues = [] }: { anchorPrefix: string; rows: readonly RenderingRow[]; cssKeywordValues: readonly string[]; supportedFormValues?: readonly string[] }) {
-  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
-  const supportedFormRows = rowsByValue(rows, supportedFormValues);
+  const cssKeywordRows = rowsByTokenValue(rows, cssKeywordValues);
+  const supportedFormRows = rowsByTokenValue(rows, supportedFormValues);
   const globalKeywordRows = rows.filter((row) => !cssKeywordRows.includes(row) && !supportedFormRows.includes(row));
   const groups: RuleReferenceGroup[] = [];
 
@@ -188,12 +175,12 @@ export function ImageRenderingDemo() {
           {
             title: "CSS keywords",
             note: "Use this when scaled pixel art, icons, photos, or low-resolution images need a specific interpolation style.",
-            samples: rowsByValue(rows, ["auto", "crisp-edges", "pixelated", "smooth"]),
+            samples: rowsByTokenValue(rows, ["auto", "crisp-edges", "pixelated", "smooth"]),
           },
           {
             title: "TeaCSS aliases",
             note: "edge maps to crisp-edges for shorter authoring when the intent is sharp pixel edges.",
-            samples: rowsByValue(rows, ["edge"]),
+            samples: rowsByTokenValue(rows, ["edge"]),
           },
         ]}
       />
@@ -258,12 +245,12 @@ export function WillChangeDemo() {
           {
             title: "CSS keywords",
             note: "Use only for elements that are about to change; leaving it on permanently can waste memory.",
-            samples: rowsByValue(rows, ["auto", "contents", "transform"]),
+            samples: rowsByTokenValue(rows, ["auto", "contents", "transform"]),
           },
           {
             title: "TeaCSS aliases",
             note: "scroll maps to scroll-position for concise authoring around imminent scroll updates.",
-            samples: rowsByValue(rows, ["scroll"]),
+            samples: rowsByTokenValue(rows, ["scroll"]),
           },
         ]}
       />
@@ -330,12 +317,12 @@ export function TextRenderingDemo() {
           {
             title: "CSS keywords",
             note: "The visual effect is subtle and browser dependent, so use it as a rendering hint rather than a layout control.",
-            samples: rowsByValue(rows, ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]),
+            samples: rowsByTokenValue(rows, ["auto", "optimizeSpeed", "optimizeLegibility", "geometricPrecision"]),
           },
           {
             title: "TeaCSS aliases",
             note: "Aliases map to the longer CSS keywords when the intent is speed, legibility, or geometric precision.",
-            samples: rowsByValue(rows, ["speed", "legibility", "precision"]),
+            samples: rowsByTokenValue(rows, ["speed", "legibility", "precision"]),
           },
         ]}
       />
@@ -379,12 +366,12 @@ export function ImageOrientationDemo() {
           {
             title: "CSS keywords",
             note: "The visible effect requires image orientation data or a source where rotation and flip are meaningful.",
-            samples: rowsByValue(rows, ["from-image", "none"]),
+            samples: rowsByTokenValue(rows, ["from-image", "none"]),
           },
           {
             title: "Supported forms",
             note: "Bracket syntax keeps a manual orientation fragment intact; underscores become spaces in the emitted CSS.",
-            samples: rowsByValue(rows, ["[90deg_flip]"]),
+            samples: rowsByTokenValue(rows, ["[90deg_flip]"]),
           },
         ]}
       />
@@ -490,12 +477,12 @@ export function ImageResolutionDemo() {
           {
             title: "CSS keywords",
             note: "This affects raster images, including content images and decorative image layers; vector formats do not have a natural pixel density to override.",
-            samples: rowsByValue(rows, ["from-image"]),
+            samples: rowsByTokenValue(rows, ["from-image"]),
           },
           {
             title: "Supported forms",
             note: "Density values and bracketed fragments keep resolution plus snap fallback syntax inspectable.",
-            samples: rowsByValue(rows, ["1dppx", "2dppx", "300dpi", "[from-image_300dpi]", "[300dpi_snap]"]),
+            samples: rowsByTokenValue(rows, ["1dppx", "2dppx", "300dpi", "[from-image_300dpi]", "[300dpi_snap]"]),
           },
         ]}
       />
@@ -549,12 +536,12 @@ export function ViewTransitionNameDemo() {
           {
             title: "CSS keywords",
             note: "none opts an element out of having its own named view transition group.",
-            samples: rowsByValue(rows, ["none"]),
+            samples: rowsByTokenValue(rows, ["none"]),
           },
           {
             title: "Supported forms",
             note: "This is a marker for transitions between document states, so the static demo shows the named element rather than an animation.",
-            samples: rowsByValue(rows, ["header", "[a]"]),
+            samples: rowsByTokenValue(rows, ["header", "[a]"]),
           },
         ]}
       />

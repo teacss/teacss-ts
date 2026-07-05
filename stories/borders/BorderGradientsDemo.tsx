@@ -1,4 +1,4 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
@@ -6,6 +6,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGu
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { globalKeywordValues, referenceRows, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 // A gradient border needs a width — `border-width:4` here. The interior stays
@@ -87,22 +88,6 @@ function borderGradientReferenceRow(className: string, css: string, guidance: Re
     guidance,
     value: gradientTokenValue(className),
   };
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
 }
 
 function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
@@ -204,7 +189,7 @@ function borderGradientStopTokenReference(property: "border-from" | "border-to",
     borderGradientStopColorRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color at the ${label} stop.`),
     borderGradientStopColorRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color at the ${label} stop.`),
   ]);
-  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => borderGradientStopColorRow(property, value, value, `Uses the CSS-wide ${value} keyword for the ${label} border gradient stop.`));
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => borderGradientStopColorRow(property, value, value, `Uses the CSS-wide ${value} keyword for the ${label} border gradient stop.`));
   const scopeAttribute = `data-${property.replace("-", "")}-token-reference` as `data-${string}`;
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({

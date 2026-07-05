@@ -1,4 +1,4 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
@@ -7,6 +7,7 @@ import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGu
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 type SvgDemoRow = {
@@ -74,8 +75,6 @@ const strokeDasharrayClasses = ["stroke-dasharray:1", "stroke-dasharray:2", "str
 const strokeDashoffsetClasses = ["stroke-dashoffset:1", "stroke-dashoffset:2", "stroke-dashoffset:3", "stroke-dashoffset:4", "stroke-dashoffset:5", "stroke-dashoffset:6", "stroke-dashoffset:7", "stroke-dashoffset:8", "stroke-dashoffset:9"] as const;
 const strokeLinecapWideClasses = ["stroke-linecap:inherit", "stroke-linecap:initial", "stroke-linecap:revert", "stroke-linecap:revert-layer", "stroke-linecap:unset"] as const;
 const strokeLinejoinWideClasses = ["stroke-linejoin:inherit", "stroke-linejoin:initial", "stroke-linejoin:revert", "stroke-linejoin:revert-layer", "stroke-linejoin:unset"] as const;
-const tokenValue = (className: string) => className.slice(className.indexOf(":") + 1);
-
 function SvgFrame({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return <div style={{ ...sampleSurface, ...style }}>{children}</div>;
 }
@@ -96,33 +95,13 @@ function dataKey(value: string) {
   return value.replace(/[^a-z0-9]+/g, "");
 }
 
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
 function asReferenceRow(row: SvgDemoRow): GeneratedGuidanceRow {
   return {
     className: row.className,
     css: row.css,
     guidance: row.guidance,
-    value: tokenValue(row.className),
+    value: tokenValueFromClassName(row.className),
   };
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
 }
 
 function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
@@ -202,7 +181,7 @@ function SvgColorTokenReference({ property, rows, target }: { property: SvgColor
     svgColorReferenceRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for SVG ${target}.`),
     svgColorReferenceRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for SVG ${target}.`),
   ];
-  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => svgColorReferenceRow(property, value, value, `Uses the CSS-wide ${value} keyword for SVG ${target}.`));
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => svgColorReferenceRow(property, value, value, `Uses the CSS-wide ${value} keyword for SVG ${target}.`));
   const scopeAttribute = `data-svg${dataKey(property)}-token-reference` as `data-${string}`;
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({
@@ -254,7 +233,7 @@ function svgPropertyReferenceRow(classPrefix: string, cssProperty: string, value
 }
 
 function svgGlobalKeywordRows(property: string, classPrefix = property): GeneratedGuidanceRow[] {
-  return globalKeywords.map((value) => svgPropertyReferenceRow(classPrefix, property, value, value, cssWideKeywordGuidance(property, value as CssWideKeyword)));
+  return globalKeywordValues.map((value) => svgPropertyReferenceRow(classPrefix, property, value, value, cssWideKeywordGuidance(property, value as CssWideKeyword)));
 }
 
 function svgSupportedFormRows(property: string, classPrefix = property): GeneratedGuidanceRow[] {
@@ -391,7 +370,7 @@ function SvgColorGuidedDemo({ title, intro, label, note, property, target, rows 
 
 function svgWideRows(classNames: readonly string[], property: string, sample: (className: string) => ReactNode): SvgDemoRow[] {
   return classNames.map((className) => {
-    const value = tokenValue(className) as CssWideKeyword;
+    const value = tokenValueFromClassName(className) as CssWideKeyword;
     return {
       className,
       guidance: cssWideKeywordGuidance(property, value),
@@ -605,7 +584,7 @@ export function FillDemo() {
 
 export function FillOpacityDemo() {
   const rows: SvgDemoRow[] = fillOpacityClasses.map((className) => {
-    const value = tokenValue(className);
+    const value = tokenValueFromClassName(className);
     return {
       className,
       css: `fill-opacity:${value}%;`,
@@ -642,7 +621,7 @@ export function StrokeDemo() {
 
 export function StrokeOpacityDemo() {
   const rows: SvgDemoRow[] = strokeOpacityClasses.map((className) => {
-    const value = tokenValue(className);
+    const value = tokenValueFromClassName(className);
     return {
       className,
       css: `stroke-opacity:${value}%;`,
@@ -656,7 +635,7 @@ export function StrokeOpacityDemo() {
 export function StrokeDasharrayDemo() {
   const rows: SvgDemoRow[] = [
     ...strokeDasharrayClasses.map((className): SvgDemoRow => {
-      const value = tokenValue(className);
+      const value = tokenValueFromClassName(className);
       return {
         className,
         css: `stroke-dasharray:${value};`,
@@ -671,7 +650,7 @@ export function StrokeDasharrayDemo() {
 
 export function StrokeDashoffsetDemo() {
   const rows: SvgDemoRow[] = strokeDashoffsetClasses.map((className) => {
-    const value = tokenValue(className);
+    const value = tokenValueFromClassName(className);
     return {
       className,
       css: `stroke-dashoffset:${value}px;`,
@@ -729,7 +708,7 @@ export function FillRuleDemo() {
 
 export function StrokeWidthDemo() {
   const rows: SvgDemoRow[] = strokeWidthClasses.map((className) => {
-    const value = tokenValue(className);
+    const value = tokenValueFromClassName(className);
     return {
       className,
       css: `stroke-width:${value};`,

@@ -3,6 +3,7 @@ import { DemoSection } from "../_shared/DemoCanvas";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { width: 80, height: 56, display: "grid", placeItems: "center", color: "#fff", background: "#0f766e" } as const;
@@ -37,10 +38,6 @@ type TransformSample = {
   parentClassName?: string;
   parentStyle?: CSSProperties;
 };
-
-function tokenValue(token: string) {
-  return token.slice(token.indexOf(":") + 1);
-}
 
 function transformGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -127,7 +124,7 @@ function TransformCanvas({ property, intro, children }: { property: string; intr
 function TransformSampleCell({ className, label, children, stageStyle, boxStyle, withGhost = false, parentClassName, parentStyle }: TransformSample) {
   const content = (
     <div className={className} style={{ ...box, ...boxStyle }}>
-      {children ?? tokenValue(className)}
+      {children ?? tokenValueFromClassName(className)}
     </div>
   );
 

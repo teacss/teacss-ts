@@ -1,10 +1,11 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 type FilterTarget = "foreground" | "backdrop";
@@ -69,31 +70,6 @@ const labelValue = (value: string) => {
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
   const sourceTable = Object.values(generatedTables).find((table) => Object.hasOwn(table, property)) ?? filterTable;
   return rowsForGeneratedGuidance(sourceTable, property, guidance);
-}
-
-function referenceRows(rows: readonly FilterDemoRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly FilterDemoRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(row.value));
-}
-
-function withAdditionalRows(rows: readonly FilterDemoRow[], additionalRows: readonly FilterDemoRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
 }
 
 function parsePaletteSwatch(row: FilterDemoRow): PaletteSwatchRow | null {
@@ -363,7 +339,7 @@ function FilterColorTokenReference({ property, rows }: { property: "flood-color"
     filterColorInputRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for ${property}.`),
     filterColorInputRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for ${property}.`),
   ];
-  const globalKeywordRows = (globalKeywords as readonly string[]).map((value) => filterColorInputRow(property, value, value, cascadeGuidance(property, value)));
+  const globalKeywordRows = globalKeywordValues.map((value) => filterColorInputRow(property, value, value, cascadeGuidance(property, value)));
   const scopeAttribute = `data-${property.replace("-", "")}-token-reference` as `data-${string}`;
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({

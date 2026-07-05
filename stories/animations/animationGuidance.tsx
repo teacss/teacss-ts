@@ -1,10 +1,10 @@
-import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 export type AnimationDemoRow = GeneratedGuidanceRow & {
@@ -18,31 +18,6 @@ export type AuthoredAnimationRow = Omit<AnimationDemoRow, "css" | "value">;
 export type AnimationExampleGroup = CoreExampleGroup<ReactNode>;
 
 const animationsTable = tables.animations as GeneratedVocabTable;
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(row.value));
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
-}
 
 function animationFallbackGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
@@ -61,7 +36,7 @@ export function animationReferenceRow(className: string, css: string, guidance: 
 }
 
 export function animationGlobalKeywordRows(prefix: string, cssProperty: string) {
-  return (globalKeywords as readonly string[]).map((value) => animationReferenceRow(`${prefix}:${value}`, `${cssProperty}:${value};`, cascadeGuidance(cssProperty, value)));
+  return globalKeywordValues.map((value) => animationReferenceRow(`${prefix}:${value}`, `${cssProperty}:${value};`, cascadeGuidance(cssProperty, value)));
 }
 
 export function animationRows(property: string, rows: readonly AuthoredAnimationRow[]): AnimationDemoRow[] {

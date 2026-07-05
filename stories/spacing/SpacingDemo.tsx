@@ -4,6 +4,7 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { TokenLabel } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const inner: CSSProperties = { background: "#0f766e", color: "#fff", padding: "4px 8px" };
@@ -622,10 +623,6 @@ function MarginExamplesSection() {
   );
 }
 
-function tokenValue(className: string) {
-  return className.slice(className.indexOf(":") + 1);
-}
-
 function readableTarget(target: string) {
   return target.replace(/-/g, " ");
 }
@@ -670,7 +667,7 @@ function guidanceRowsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "
     group.rows.map((row) => ({
       className: row.className,
       css: row.css,
-      guidance: spacingValueGuidance(tokenValue(row.className), group.title, kind),
+      guidance: spacingValueGuidance(tokenValueFromClassName(row.className), group.title, kind),
     })),
   );
 }
@@ -705,12 +702,7 @@ function paddingReferenceRows(groups: readonly RuleTokenGroup[]) {
 }
 
 function paddingReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  const scopedGroups = groups.map((group) => ({
-    ...group,
-    rows: group.rows.filter((row) => valueSet.has(tokenValue(row.className))),
-  }));
-  return paddingReferenceRows(scopedGroups);
+  return paddingReferenceRows(tokenGroupsByTokenValue(groups, values));
 }
 
 function marginReferenceRows(groups: readonly RuleTokenGroup[]) {
@@ -718,12 +710,7 @@ function marginReferenceRows(groups: readonly RuleTokenGroup[]) {
 }
 
 function marginReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  const scopedGroups = groups.map((group) => ({
-    ...group,
-    rows: group.rows.filter((row) => valueSet.has(tokenValue(row.className))),
-  }));
-  return marginReferenceRows(scopedGroups);
+  return marginReferenceRows(tokenGroupsByTokenValue(groups, values));
 }
 
 function spaceReferenceRows(groups: readonly RuleTokenGroup[]) {
@@ -819,13 +806,13 @@ function SpaceTokenReference() {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
       preview: <PaddingReferencePreview labels={["space-x:1x", "...", "space-x:9x"]} />,
-      rows: spaceReferenceRows([spaceXGroups[0], spaceYGroups[0]].map((group) => ({ ...group, rows: group.rows.filter((row) => spaceThemeScaleValues.includes(tokenValue(row.className) as (typeof spaceThemeScaleValues)[number])) }))),
+      rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0]], spaceThemeScaleValues)),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
       preview: <PaddingReferencePreview labels={["$value", "[2px]", "reverse"]} />,
-      rows: spaceReferenceRows([spaceXGroups[0], spaceYGroups[0]].map((group) => ({ ...group, rows: group.rows.filter((row) => spaceSupportedFormValues.includes(tokenValue(row.className) as (typeof spaceSupportedFormValues)[number])) }))),
+      rows: spaceReferenceRows(tokenGroupsByTokenValue([spaceXGroups[0], spaceYGroups[0]], spaceSupportedFormValues)),
     },
   ];
 

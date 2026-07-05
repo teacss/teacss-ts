@@ -1,9 +1,9 @@
-import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { ReactNode } from "react";
 import { demoSampleGrid } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, rowsByValue, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const maskingTable = tables.masking as GeneratedVocabTable;
@@ -185,31 +185,6 @@ function maskGuidance(property: string, value: string, className: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
-}
-
-function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(row.value));
-}
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
 export function maskReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
   const colonIndex = className.indexOf(":");
   return {
@@ -221,7 +196,7 @@ export function maskReferenceRow(className: string, css: string, guidance: React
 }
 
 export function maskGlobalKeywordRows(property: string) {
-  return (globalKeywords as readonly string[]).map((value) => maskReferenceRow(`${property}:${value}`, `${property}:${value};`, cascadeGuidance(property, value)));
+  return globalKeywordValues.map((value) => maskReferenceRow(`${property}:${value}`, `${property}:${value};`, cascadeGuidance(property, value)));
 }
 
 export function rowsForMasking(property: string) {

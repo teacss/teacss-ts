@@ -5,6 +5,7 @@ import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { referenceRows, rowsByValue, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px", minWidth: 18, textAlign: "center" } as const;
@@ -28,32 +29,6 @@ type FlexboxReferenceRow = {
 
 // Flexbox demos (flex-* / order / gap): each renders above its property's
 // reference list, illustrating its representative values.
-
-function valueFromClassName(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
-function referenceRows(rows: readonly (FlexboxRow | FlexboxReferenceRow)[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue<T extends FlexboxRow | FlexboxReferenceRow>(rows: readonly T[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(row.value));
-}
-
-function withAdditionalRows(rows: readonly (FlexboxRow | FlexboxReferenceRow)[], additionalRows: readonly FlexboxReferenceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
 
 function isGlobalKeywordValue(value: string) {
   return (cssWideKeywords as readonly string[]).includes(value);
@@ -153,7 +128,7 @@ function rowsForFlexbox(tableName: FlexboxTableName, property: string) {
 }
 
 function referenceRow(className: string, css: string, guidance: ReactNode): FlexboxReferenceRow {
-  return { className, css, guidance, value: valueFromClassName(className) };
+  return { className, css, guidance, value: tokenValueFromClassName(className) };
 }
 
 function valueRow(prefix: string, cssProperty: string, value: string, cssValue: string, guidance: ReactNode) {
@@ -163,8 +138,8 @@ function valueRow(prefix: string, cssProperty: string, value: string, cssValue: 
 function globalRows(prefix: string, cssProperty: string, excludeValues: readonly string[] = []) {
   const excluded = new Set(excludeValues);
   return cssWideGuidanceRows(prefix, cssProperty)
-    .filter((row) => !excluded.has(valueFromClassName(row.className)))
-    .map((row) => referenceRow(row.className, row.css ?? `${cssProperty}:${valueFromClassName(row.className)};`, row.guidance));
+    .filter((row) => !excluded.has(tokenValueFromClassName(row.className)))
+    .map((row) => referenceRow(row.className, row.css ?? `${cssProperty}:${tokenValueFromClassName(row.className)};`, row.guidance));
 }
 
 function FlexboxCoreExamples({ groups }: { groups: readonly FlexboxExampleGroup[] }) {

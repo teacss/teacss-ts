@@ -1,4 +1,4 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
@@ -7,6 +7,7 @@ import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { padding: "10px 14px", background: "color-mix(in oklab, currentColor 3%, transparent)", display: "inline-block" } as const;
@@ -59,18 +60,13 @@ type BorderSample = {
   style?: CSSProperties;
 };
 
-function tokenValue(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
 function BorderSamples({ samples, sampleStyle = box }: { samples: readonly BorderSample[]; sampleStyle?: CSSProperties }) {
   return (
     <div style={demoSampleGrid}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
-            {sample.children ?? tokenValue(sample.className)}
+            {sample.children ?? tokenValueFromClassName(sample.className)}
           </div>
         </LabeledSample>
       ))}
@@ -341,10 +337,6 @@ function BorderCanvas({ title, intro, property, label, note, children }: { title
   );
 }
 
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
 type PaletteSwatchRow = GeneratedGuidanceRow & {
   family: string;
   step: string;
@@ -366,18 +358,6 @@ function borderColorInputRow(prefix: string, property: string, value: string, cs
     guidance,
     value,
   };
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
 }
 
 const borderColorGuidanceRows = rowsForGeneratedGuidance(bordersTable, "border-color", (value, className) => borderGuidance("border-color", value, className));
@@ -445,7 +425,7 @@ const borderColorSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
     borderColorInputRow("border-bs-color", "border-block-start-color", "$value", "var(--value)", "Reads a logical block-start border color from a value-side CSS variable."),
   ],
 );
-const borderColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => borderColorInputRow("border-color", "border-color", value, value, cascadeGuidance("border-color", value)));
+const borderColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => borderColorInputRow("border-color", "border-color", value, value, cascadeGuidance("border-color", value)));
 const borderColorReferenceScope = "data-bordercolor-token-reference";
 const borderColorReferenceCss = tokenReferenceNaturalColumnsCss(borderColorReferenceScope, 6);
 
@@ -541,7 +521,7 @@ const borderRepeatSupportedFormRows: GeneratedGuidanceRow[] = [
     value: "$value",
   },
 ];
-const borderRepeatGlobalKeywordRows = borderRepeatGuidanceRows.filter((row) => (globalKeywords as readonly string[]).includes(row.value));
+const borderRepeatGlobalKeywordRows = borderRepeatGuidanceRows.filter((row) => isGlobalKeywordValue(row.value));
 
 function BorderRepeatTokenReference() {
   const groups: RuleReferenceGroup[] = [

@@ -2,9 +2,10 @@ import type { CSSProperties, ReactNode } from "react";
 import { cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrame, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { referenceRows, rowsByValue } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const containmentTable = tables.containments as GeneratedVocabTable;
@@ -33,15 +34,6 @@ const intrinsicBox: CSSProperties = {
   verticalAlign: "top",
 };
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(row.value));
-}
 
 function containmentRows(property: string) {
   return rowsForGeneratedGuidance(containmentTable, property, (value) => containmentGuidance(property, value));

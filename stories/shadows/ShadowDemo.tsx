@@ -1,4 +1,4 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
@@ -6,6 +6,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const box = { width: 140, height: 56, display: "grid", placeItems: "center", background: "#fff", color: "#18181b" } as const;
@@ -34,11 +35,6 @@ type ShadowExampleSample = {
   node: ReactNode;
 };
 
-function tokenValue(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
 function shadowColorTarget(property: string) {
   if (property === "box-shadow-color") return "CSS box-shadow longhand";
   if (property === "shadow-color") return "outer box shadow";
@@ -65,20 +61,12 @@ function ShadowSamples({ samples, sampleStyle = box }: { samples: readonly Shado
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
-            {sample.children ?? tokenValue(sample.className)}
+            {sample.children ?? tokenValueFromClassName(sample.className)}
           </div>
         </LabeledSample>
       ))}
     </div>
   );
-}
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
 }
 
 function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
@@ -110,18 +98,6 @@ function paletteGroups(rows: readonly GeneratedGuidanceRow[]) {
     palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
     special,
   };
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
 }
 
 const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
@@ -186,7 +162,7 @@ function ShadowColorTokenReference({ property, rows }: { property: string; rows:
     shadowColorInputRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for the ${target}.`),
     shadowColorInputRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for the ${target}.`),
   ]);
-  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => shadowColorInputRow(property, value, value, cascadeGuidance(property, value)));
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => shadowColorInputRow(property, value, value, cascadeGuidance(property, value)));
   const scopeAttribute = `data-${property.replaceAll("-", "")}-token-reference` as `data-${string}`;
   const groups: RuleReferenceGroup[] = [
     ...grouped.palettes.map((group) => ({

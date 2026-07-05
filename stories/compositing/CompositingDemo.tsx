@@ -4,6 +4,7 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample, demoSampleGrid as sampleGrid } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { referenceRows, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 type CompositingRow = RuleGuidanceRow;
 type CompositingExampleGroup = CoreExampleGroup<ReactNode>;
@@ -21,26 +22,12 @@ const compositingSourceHint = [
   "mix-blend-mode:normal mix-blend-mode:multiply mix-blend-mode:screen mix-blend-mode:overlay mix-blend-mode:darken mix-blend-mode:lighten mix-blend-mode:color-dodge mix-blend-mode:color-burn mix-blend-mode:hard-light mix-blend-mode:soft-light mix-blend-mode:difference mix-blend-mode:exclusion mix-blend-mode:hue mix-blend-mode:saturation mix-blend-mode:color mix-blend-mode:luminosity mix-blend-mode:plus-darker mix-blend-mode:plus-lighter",
   "bg-blend-mode:normal bg-blend-mode:multiply bg-blend-mode:screen bg-blend-mode:overlay bg-blend-mode:darken bg-blend-mode:lighten bg-blend-mode:color-dodge bg-blend-mode:color-burn bg-blend-mode:hard-light bg-blend-mode:soft-light bg-blend-mode:difference bg-blend-mode:exclusion bg-blend-mode:hue bg-blend-mode:saturation bg-blend-mode:color bg-blend-mode:luminosity",
 ].join(" ");
-function tokenValue(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
-function referenceRows(rows: readonly CompositingRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly CompositingRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(tokenValue(row.className)));
-}
-
 function CompositingCoreExamples({ groups }: { groups: readonly CompositingExampleGroup[] }) {
   return <CoreExampleGroups groups={groups} listAttribute="data-compositing-example-list" renderSamples={(group) => <div style={sampleGrid}>{group.samples}</div>} rowAttribute="data-compositing-example-row" sourceHint={compositingSourceHint} />;
 }
 
 function cssKeywordTokenReference(anchorPrefix: string, rows: readonly CompositingRow[], cssKeywordValues: readonly string[]) {
-  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const cssKeywordRows = rowsByTokenValue(rows, cssKeywordValues);
   const globalKeywordRows = rows.filter((row) => !cssKeywordRows.includes(row));
   const groups: RuleReferenceGroup[] = [
     {

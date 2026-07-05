@@ -1,10 +1,10 @@
-import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
-import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const speechTable = tables.speech as GeneratedVocabTable;
@@ -37,14 +37,6 @@ function speechGuidance(property: string, value: string) {
   if (property === "voice-family") return `Chooses the speech synthesis voice family ${value}.`;
   if (property.startsWith("voice-")) return `Adjusts ${property.replace("voice-", "voice ")} for speech synthesis with ${value}.`;
   return `Sets ${property} to ${value}.`;
-}
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
 }
 
 function isSupportedSpeechForm(value: string) {

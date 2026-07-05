@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import type { VocabRow } from "../_vocab/VocabTable";
 import type { RuleGuidanceRow } from "./RuleTokenGallery";
+import { tokenValueFromClassName } from "./tokenReferenceRows";
 
 export type GeneratedVocabTable = Record<string, VocabRow[]>;
 
@@ -8,10 +9,7 @@ export type GeneratedGuidanceRow = RuleGuidanceRow & {
   value: string;
 };
 
-export const tokenValue = (className: string) => {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-};
+export const tokenValue = tokenValueFromClassName;
 
 export function cascadeGuidance(property: string, value: string) {
   if (value === "inherit") return `Uses the parent element's ${property} value.`;

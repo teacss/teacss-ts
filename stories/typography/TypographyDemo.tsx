@@ -1,10 +1,10 @@
-import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { isGlobalKeywordValue, referenceRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 type TypographyRow = GeneratedGuidanceRow;
@@ -285,14 +285,6 @@ function hangingPunctuationGuidance(value: string) {
   if (value === "allow-end") return "Allows end punctuation to hang when it improves line fitting.";
   if (value.startsWith("[")) return "Combines multiple punctuation hanging keywords in one exact value.";
   return cascadeGuidance("hanging-punctuation", value);
-}
-
-function referenceRows(rows: readonly TypographyRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
 }
 
 function isThemeTypographyRow(row: TypographyRow) {

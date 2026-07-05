@@ -1,9 +1,9 @@
-import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
 import type { RuleReferenceGroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
+import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "./tokenReferenceRows";
 
 type DataAttribute = `data-${string}`;
 
@@ -58,31 +58,11 @@ function dataKey(value: ReactNode) {
   return "generated";
 }
 
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
-}
-
 function defaultIsSupportedForm(row: GeneratedGuidanceRow) {
   if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
   if (/^-?\d/.test(row.value)) return true;
   if (row.value.startsWith("url(")) return true;
   return false;
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[] = []) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
 }
 
 export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, isSupportedForm = defaultIsSupportedForm, rows }: StandardGeneratedTokenReferenceProps) {

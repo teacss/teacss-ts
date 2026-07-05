@@ -4,33 +4,15 @@ import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { LabeledSample as TableSample } from "../_shared/DemoPrimitives";
 import { type RuleGuidanceRow, type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { referenceRows, rowsByClassName, rowsByTokenValue } from "../_shared/tokenReferenceRows";
 
 const cell: CSSProperties = { border: "1px solid #5eead4", padding: "6px 10px", background: "#fff" };
 const caption: CSSProperties = { padding: 4, color: "#71717a" };
 const spacingValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 type TableExampleGroup = CoreExampleGroup<ReactNode>;
 
-function tokenValue(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
-function referenceRows(rows: readonly RuleGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function rowsByValue(rows: readonly RuleGuidanceRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows.filter((row) => valueSet.has(tokenValue(row.className)));
-}
-
-function rowsByClassName(rows: readonly RuleGuidanceRow[], classNames: readonly string[]) {
-  const classNameSet = new Set(classNames);
-  return rows.filter((row) => classNameSet.has(row.className));
-}
-
 function keywordTokenReference(anchorPrefix: string, rows: readonly RuleGuidanceRow[], cssKeywordValues: readonly string[], supportedFormClassNames: readonly string[] = []) {
-  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const cssKeywordRows = rowsByTokenValue(rows, cssKeywordValues);
   const supportedFormRows = rowsByClassName(rows, supportedFormClassNames);
   const globalKeywordRows = rows.filter((row) => !cssKeywordRows.includes(row) && !supportedFormRows.includes(row));
   const groups: RuleReferenceGroup[] = [

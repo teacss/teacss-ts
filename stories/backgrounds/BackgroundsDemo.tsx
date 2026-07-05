@@ -1,4 +1,4 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
@@ -6,6 +6,7 @@ import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, r
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { StandardGeneratedTokenReference } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { globalKeywordValues, isGlobalKeywordValue, referenceRows, tokenValueFromClassName, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 220, height: 64, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
@@ -29,18 +30,13 @@ type BackgroundSample = {
   style?: CSSProperties;
 };
 
-function tokenValue(className: string) {
-  const colonIndex = className.indexOf(":");
-  return colonIndex === -1 ? className : className.slice(colonIndex + 1);
-}
-
 function BackgroundSamples({ samples, sampleStyle = swatch }: { samples: readonly BackgroundSample[]; sampleStyle?: CSSProperties }) {
   return (
     <div style={demoSampleGrid}>
       {samples.map((sample) => (
         <LabeledSample key={sample.className} label={sample.className}>
           <div className={sample.sampleClassName ?? sample.className} style={{ ...sampleStyle, ...sample.style }}>
-            {sample.children ?? tokenValue(sample.className)}
+            {sample.children ?? tokenValueFromClassName(sample.className)}
           </div>
         </LabeledSample>
       ))}
@@ -196,26 +192,6 @@ function backgroundCssVariableFormRow(prefix: string, property: string) {
   return backgroundInputRow(prefix, property, "$value", "var(--value)", `Reads a value-side CSS variable for ${property}.`);
 }
 
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
-}
-
-function isGlobalKeywordValue(value: string) {
-  return (globalKeywords as readonly string[]).includes(value);
-}
-
 const backgroundColorInputFormRows: GeneratedGuidanceRow[] = [
   backgroundColorInputRow("#fff", "#fff", "Passes a raw hex color through unchanged."),
   backgroundColorInputRow("rgb(0,0,0)", "rgb(0,0,0)", "Passes a raw CSS color function through unchanged."),
@@ -236,7 +212,7 @@ const backgroundColorCssKeywordRows: GeneratedGuidanceRow[] = [
     .map((value) => backgroundColorInputRow(value, value, `Passes the CSS ${value} color keyword through as a raw background-color value.`)),
 ];
 
-const backgroundColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundColorInputRow(value, value, cascadeGuidance("background-color", value)));
+const backgroundColorGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundColorInputRow(value, value, cascadeGuidance("background-color", value)));
 const backgroundColorSourceHint = "bg-color:black bg-color:white";
 
 function ColorRampPreview({ rows }: { rows: readonly PaletteSwatchRow[] }) {
@@ -429,7 +405,7 @@ const backgroundRepeatSupportedFormRows: GeneratedGuidanceRow[] = withAdditional
   backgroundRepeatGuidanceRows.filter((row) => !backgroundRepeatCssKeywordValues.has(row.value)),
   [backgroundInputRow("bg-repeat", "background-repeat", "[repeat_space]", "repeat space", "Uses bracket syntax for a two-value background-repeat pattern."), backgroundCssVariableFormRow("bg-repeat", "background-repeat")],
 );
-const backgroundRepeatGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundInputRow("bg-repeat", "background-repeat", value, value, cascadeGuidance("background-repeat", value)));
+const backgroundRepeatGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-repeat", "background-repeat", value, value, cascadeGuidance("background-repeat", value)));
 
 function BackgroundRepeatTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -633,7 +609,7 @@ const backgroundSizeSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRo
     backgroundCssVariableFormRow("bg-size", "background-size"),
   ],
 );
-const backgroundSizeGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundInputRow("bg-size", "background-size", value, value, cascadeGuidance("background-size", value)));
+const backgroundSizeGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-size", "background-size", value, value, cascadeGuidance("background-size", value)));
 
 function BackgroundSizeTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -714,7 +690,7 @@ const backgroundClipSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRo
   backgroundClipGuidanceRows.filter((row) => !backgroundClipCssKeywordValues.has(row.value)),
   [backgroundInputRow("bg-clip", "background-clip", "[text]", "text", "Uses bracket syntax for an arbitrary background-clip value."), backgroundCssVariableFormRow("bg-clip", "background-clip")],
 );
-const backgroundClipGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundInputRow("bg-clip", "background-clip", value, value, cascadeGuidance("background-clip", value)));
+const backgroundClipGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-clip", "background-clip", value, value, cascadeGuidance("background-clip", value)));
 
 function BackgroundClipTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -772,7 +748,7 @@ const backgroundOriginSupportedFormRows: GeneratedGuidanceRow[] = withAdditional
   backgroundOriginGuidanceRows.filter((row) => !backgroundOriginCssKeywordValues.has(row.value)),
   [backgroundInputRow("bg-origin", "background-origin", "[content-box]", "content-box", "Uses bracket syntax for an arbitrary background-origin value."), backgroundCssVariableFormRow("bg-origin", "background-origin")],
 );
-const backgroundOriginGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundInputRow("bg-origin", "background-origin", value, value, cascadeGuidance("background-origin", value)));
+const backgroundOriginGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-origin", "background-origin", value, value, cascadeGuidance("background-origin", value)));
 
 function BackgroundOriginTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -827,7 +803,7 @@ const backgroundImageSupportedFormRows: GeneratedGuidanceRow[] = [
   backgroundInputRow("bg-image", "background-image", "[linear-gradient(135deg,#0f766e,#ec4899)]", "linear-gradient(135deg,#0f766e,#ec4899)", "Uses bracket syntax for a complete CSS image function."),
   backgroundInputRow("bg-image", "background-image", "[radial-gradient(circle,#0f766e,#22d3ee)]", "radial-gradient(circle,#0f766e,#22d3ee)", "Uses bracket syntax for a complete CSS image function."),
 ];
-const backgroundImageGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundInputRow("bg-image", "background-image", value, value, cascadeGuidance("background-image", value)));
+const backgroundImageGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-image", "background-image", value, value, cascadeGuidance("background-image", value)));
 
 function BackgroundImageTokenReference() {
   const groups: RuleReferenceGroup[] = [
@@ -882,7 +858,7 @@ const backgroundAttachmentExampleGroups = [
 const backgroundAttachmentExamplesNote = "Each example shows where the background image is anchored while the page or element scrolls.";
 const backgroundAttachmentReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-attachment.";
 const backgroundAttachmentSupportedFormRows: GeneratedGuidanceRow[] = [backgroundInputRow("bg-attachment", "background-attachment", "[fixed]", "fixed", "Uses bracket syntax for an arbitrary background-attachment value."), backgroundCssVariableFormRow("bg-attachment", "background-attachment")];
-const backgroundAttachmentGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => backgroundInputRow("bg-attachment", "background-attachment", value, value, cascadeGuidance("background-attachment", value)));
+const backgroundAttachmentGlobalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => backgroundInputRow("bg-attachment", "background-attachment", value, value, cascadeGuidance("background-attachment", value)));
 
 function BackgroundAttachmentTokenReference() {
   const groups: RuleReferenceGroup[] = [

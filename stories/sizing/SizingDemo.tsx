@@ -3,6 +3,7 @@ import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "..
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { type RuleReferenceGroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { rowsByTokenValue, tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
 const track: CSSProperties = { ...ruleFrame, padding: 8, overflow: "hidden" };
 const previewGrid: CSSProperties = { display: "grid", gap: 8 };
@@ -101,10 +102,6 @@ function sizeGroup(title: string, prefix: string, declarations: readonly SizeDec
   return { title, rows: values.map((value) => sizeRow(prefix, declarations, value)) };
 }
 
-function valueFromClassName(className: string) {
-  return className.slice(className.indexOf(":") + 1);
-}
-
 function readableTarget(title: string) {
   return title.replaceAll("-", " ");
 }
@@ -136,16 +133,13 @@ function sizeValueGuidance(value: string, target: string) {
 }
 
 function sizingReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return groups.flatMap((group) => {
+  return tokenGroupsByTokenValue(groups, values).flatMap((group) => {
     const target = readableTarget(group.title);
-    return group.rows
-      .filter((row) => valueSet.has(valueFromClassName(row.className)))
-      .map((row) => ({
-        className: row.className,
-        css: row.css,
-        guidance: sizeValueGuidance(valueFromClassName(row.className), target),
-      }));
+    return group.rows.map((row) => ({
+      className: row.className,
+      css: row.css,
+      guidance: sizeValueGuidance(tokenValueFromClassName(row.className), target),
+    }));
   });
 }
 
@@ -207,14 +201,11 @@ function keywordSizingGuidance(property: string, value: string) {
 }
 
 function keywordReferenceRowsForValues(property: string, rows: readonly RuleTokenRow[], values: readonly string[]) {
-  const valueSet = new Set(values);
-  return rows
-    .filter((row) => valueSet.has(valueFromClassName(row.className)))
-    .map((row) => ({
-      className: row.className,
-      css: row.css,
-      guidance: keywordSizingGuidance(property, valueFromClassName(row.className)),
-    }));
+  return rowsByTokenValue(rows, values).map((row) => ({
+    className: row.className,
+    css: row.css,
+    guidance: keywordSizingGuidance(property, tokenValueFromClassName(row.className)),
+  }));
 }
 
 function keywordSizingReferenceGroups(property: string, rows: readonly RuleTokenRow[], keywordValues: readonly string[], supportedFormValues: readonly string[] = []): RuleReferenceGroup[] {
@@ -333,7 +324,7 @@ function KeywordSizingSamples({ rows }: { rows: readonly RuleTokenRow[] }) {
         <div key={row.className} style={keywordSampleCard}>
           <code style={previewLabel}>{row.className}</code>
           <span className={row.className} style={keywordSampleSubject}>
-            {valueFromClassName(row.className)}
+            {tokenValueFromClassName(row.className)}
           </span>
         </div>
       ))}

@@ -1,10 +1,11 @@
-import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
+import { cssNamedColors } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { globalKeywordValues, referenceRows, withAdditionalRows } from "../_shared/tokenReferenceRows";
 import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
@@ -86,22 +87,6 @@ function gradientReferenceRow(className: string, css: string, guidance: ReactNod
     guidance,
     value: gradientTokenValue(className),
   };
-}
-
-function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRows: readonly GeneratedGuidanceRow[]) {
-  const seen = new Set(rows.map((row) => row.className));
-  return [
-    ...rows,
-    ...additionalRows.filter((row) => {
-      if (seen.has(row.className)) return false;
-      seen.add(row.className);
-      return true;
-    }),
-  ];
-}
-
-function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
-  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
 }
 
 type PaletteSwatchRow = GeneratedGuidanceRow & {
@@ -215,7 +200,7 @@ function gradientStopTokenReference(property: "bg-from" | "bg-via" | "bg-to", gu
     gradientStopPositionRow(property, "$value", "var(--value)", `Reads the ${stop} stop position from a value-side CSS variable.`),
     ...gradientStopCssVariableColorRows(property),
   ]);
-  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => gradientStopColorRow(property, value, value, `Uses the CSS-wide ${value} keyword for the ${stop} gradient stop.`));
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywordValues.map((value) => gradientStopColorRow(property, value, value, `Uses the CSS-wide ${value} keyword for the ${stop} gradient stop.`));
   const scopeAttribute = `data-${property.replace("-", "")}-token-reference` as const;
   const groups: RuleReferenceGroup[] = [
     ...paletteGroups.palettes.map((group) => ({
