@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AlignContentDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
+import { AlignContentDemo, AlignItemsDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
@@ -97,5 +97,29 @@ describe("AlignContentDemo", () => {
     expect(html.includes("align-content:revert")).toEqual(true);
     expect(html.includes("align-content:revert-layer")).toEqual(true);
     expect(html.includes("align-content:unset")).toEqual(true);
+  });
+});
+
+describe("AlignItemsDemo", () => {
+  it("organizes examples across cross-axis placement, safe overflow, baseline stretching, and globals", () => {
+    const html = renderToStaticMarkup(<AlignItemsDemo />);
+
+    expect(html.includes("Cross-axis placement")).toEqual(true);
+    expect(html.includes("Safe overflow alignment")).toEqual(true);
+    expect(html.includes("Baseline and stretch")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("align-items:start")).toEqual(true);
+    expect(html.includes("align-items:center")).toEqual(true);
+    expect(html.includes("align-items:end")).toEqual(true);
+    expect(html.includes("align-items:center-safe")).toEqual(true);
+    expect(html.includes("align-items:end-safe")).toEqual(true);
+    expect(html.includes("align-items:baseline")).toEqual(true);
+    expect(html.includes("align-items:baseline-last")).toEqual(true);
+    expect(html.includes("align-items:stretch")).toEqual(true);
+    expect(html.includes("align-items:inherit")).toEqual(true);
+    expect(html.includes("align-items:initial")).toEqual(true);
+    expect(html.includes("align-items:revert")).toEqual(true);
+    expect(html.includes("align-items:revert-layer")).toEqual(true);
+    expect(html.includes("align-items:unset")).toEqual(true);
   });
 });

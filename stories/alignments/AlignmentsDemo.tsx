@@ -19,6 +19,11 @@ const justifySelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", g
 const justifySelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const justifySelfFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifySelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", minHeight: 58, overflow: "auto" };
+const alignItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const alignItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
+const alignItemsFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 70 };
+const alignItemsSafeFrame: CSSProperties = { ...alignItemsFrame, height: 48, overflow: "auto" };
+const alignItemsBaselineLastFrame: CSSProperties = { ...alignItemsFrame, height: 84 };
 const alignContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const alignContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
 const alignContentFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 128 };
@@ -105,6 +110,14 @@ function JustifyItemsSample({ label, children }: { label: string; children: Reac
 function JustifySelfSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifySelfSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function AlignItemsSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignItemsSample}>
       {children}
     </LabeledSample>
   );
@@ -274,60 +287,142 @@ export function JustifyContentDemo() {
 
 export function AlignItemsDemo() {
   return (
-    <AlignmentCanvas property="align-items" intro="Aligns items along the cross (block) axis of a flex/grid container." note="Use align-items on the container to set the default cross-axis alignment for every child.">
-      <DemoSection label="align-items:start" note="Aligns items to the cross-axis start.">
-        <div className="flex align-items:start gap:2x" style={{ ...frame, height: 64 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:center" note="Centers items on the cross axis.">
-        <div className="flex align-items:center gap:2x" style={{ ...frame, height: 64 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:center-safe" note="Centers on the cross axis when possible; safe avoids clipping tall content out of view.">
-        <div className="flex align-items:center-safe gap:2x" style={{ ...frame, height: 44, overflow: "auto" }}>
-          <span style={{ ...box, minHeight: 56 }}>tall</span>
-          <span style={box}>2</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:end" note="Aligns items to the cross-axis end.">
-        <div className="flex align-items:end gap:2x" style={{ ...frame, height: 64 }}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:end-safe" note="Tries to align to the cross-axis end, then falls back if that would hide overflow.">
-        <div className="flex align-items:end-safe gap:2x" style={{ ...frame, height: 44, overflow: "auto" }}>
-          <span style={{ ...box, minHeight: 56 }}>tall</span>
-          <span style={box}>2</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:stretch" note="Stretches items to fill the cross axis (the default).">
-        <div className="flex align-items:stretch gap:2x" style={{ ...frame, height: 64 }}>
-          <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>1</span>
-          <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>2</span>
-          <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>3</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:baseline" note="Aligns items so their text baselines sit on one line, regardless of box height.">
-        <div className="flex align-items:baseline gap:2x" style={{ ...frame, height: 64 }}>
-          <span style={{ ...box, fontSize: 22 }}>1</span>
-          <span style={box}>2</span>
-          <span style={{ ...box, fontSize: 13, paddingTop: 14 }}>3</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-items:baseline-last" note="Uses the last text baseline instead of the first, useful for multi-line labels.">
-        <div className="flex align-items:baseline-last gap:2x" style={{ ...frame, height: 76 }}>
-          <span style={{ ...box, lineHeight: 1.1 }}>
-            first
-            <br />
-            last
-          </span>
-          <span style={{ ...box, fontSize: 22 }}>2</span>
-          <span style={box}>3</span>
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="align-items"
+      intro="Aligns items along the cross (block) axis of a flex/grid container."
+      note="Use align-items on the container to set the default cross-axis alignment for every child."
+      exampleGroups={[
+        {
+          title: "Cross-axis placement",
+          note: "start, center, and end position every flex or grid item along the container's cross axis.",
+          samples: [
+            {
+              key: "cross-axis-placement",
+              node: (
+                <div style={alignItemsSamples}>
+                  <AlignItemsSample label="align-items:start">
+                    <div className="flex align-items:start gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:center">
+                    <div className="flex align-items:center gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:end">
+                    <div className="flex align-items:end gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end alignment only while tall content can remain visible in the container.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={alignItemsSamples}>
+                  <AlignItemsSample label="align-items:center-safe">
+                    <div className="flex align-items:center-safe gap:2x" style={alignItemsSafeFrame}>
+                      <span style={{ ...box, minHeight: 58 }}>tall</span>
+                      <span style={box}>2</span>
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:end-safe">
+                    <div className="flex align-items:end-safe gap:2x" style={alignItemsSafeFrame}>
+                      <span style={{ ...box, minHeight: 58 }}>tall</span>
+                      <span style={box}>2</span>
+                    </div>
+                  </AlignItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Baseline and stretch",
+          note: "baseline modes line items up by text baselines; stretch expands auto-sized items through the cross axis.",
+          samples: [
+            {
+              key: "baseline-and-stretch",
+              node: (
+                <div style={alignItemsSamples}>
+                  <AlignItemsSample label="align-items:baseline">
+                    <div className="flex align-items:baseline gap:2x" style={alignItemsFrame}>
+                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span style={box}>2</span>
+                      <span style={{ ...box, fontSize: 13, paddingTop: 14 }}>3</span>
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:baseline-last">
+                    <div className="flex align-items:baseline-last gap:2x" style={alignItemsBaselineLastFrame}>
+                      <span style={{ ...box, lineHeight: 1.1 }}>
+                        first
+                        <br />
+                        last
+                      </span>
+                      <span style={{ ...box, fontSize: 22 }}>2</span>
+                      <span style={box}>3</span>
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:stretch">
+                    <div className="flex align-items:stretch gap:2x" style={alignItemsFrame}>
+                      <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>1</span>
+                      <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>2</span>
+                      <span style={{ ...box, padding: "0 10px", display: "grid", placeItems: "center" }}>3</span>
+                    </div>
+                  </AlignItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when item alignment needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={alignItemsSamples}>
+                  <AlignItemsSample label="align-items:inherit">
+                    <div className="flex align-items:inherit gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:initial">
+                    <div className="flex align-items:initial gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:revert">
+                    <div className="flex align-items:revert gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:revert-layer">
+                    <div className="flex align-items:revert-layer gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                  <AlignItemsSample label="align-items:unset">
+                    <div className="flex align-items:unset gap:2x" style={alignItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </AlignItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 
