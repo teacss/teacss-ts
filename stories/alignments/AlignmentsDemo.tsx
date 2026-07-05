@@ -15,6 +15,10 @@ const justifyItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", 
 const justifyItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const justifyItemsFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifyItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", minHeight: 58, overflow: "auto" };
+const justifySelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const justifySelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const justifySelfFrame: CSSProperties = { ...frame, minHeight: 58 };
+const justifySelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", minHeight: 58, overflow: "auto" };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -90,6 +94,14 @@ function JustifyContentSample({ label, children }: { label: string; children: Re
 function JustifyItemsSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifyItemsSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function JustifySelfSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifySelfSample}>
       {children}
     </LabeledSample>
   );
@@ -495,41 +507,171 @@ export function JustifyItemsDemo() {
 
 export function JustifySelfDemo() {
   return (
-    <AlignmentCanvas property="justify-self" intro="Aligns a single grid item on the inline axis, overriding the container's justify-items." note="Use justify-self on one grid item when it needs a different inline-axis alignment from its siblings.">
-      <DemoSection label="justify-self:auto / stretch" note="auto follows the container's justify-items; stretch makes a single grid item fill its cell inline.">
-        <div className="grid grid-columns:2 gap:2x justify-items:center" style={frame}>
-          <span className="justify-self:auto" style={box}>
-            auto
-          </span>
-          <span className="justify-self:stretch" style={{ ...box, display: "block" }}>
-            stretch
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-self:start / center / end" note="Three items in identical cells, each overriding its own inline alignment.">
-        <div className="grid grid-columns:3 gap:2x" style={frame}>
-          <span className="justify-self:start" style={box}>
-            start
-          </span>
-          <span className="justify-self:center" style={box}>
-            center
-          </span>
-          <span className="justify-self:end" style={box}>
-            end
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-self:center-safe / end-safe" note="Safe self-alignment keeps a single grid item visible if the requested side would clip it.">
-        <div className="grid grid-columns:2 gap:2x" style={{ ...frame, overflow: "auto" }}>
-          <span className="justify-self:center-safe" style={{ ...box, minWidth: 96 }}>
-            center safe
-          </span>
-          <span className="justify-self:end-safe" style={{ ...box, minWidth: 96 }}>
-            end safe
-          </span>
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="justify-self"
+      intro="Aligns a single grid item on the inline axis, overriding the container's justify-items."
+      note="Use justify-self on one grid item when it needs a different inline-axis alignment from its siblings."
+      exampleGroups={[
+        {
+          title: "Auto and stretch",
+          note: "auto follows the container's justify-items; stretch makes the selected grid item fill its cell inline.",
+          samples: [
+            {
+              key: "auto-and-stretch",
+              node: (
+                <div style={justifySelfSamples}>
+                  <JustifySelfSample label="justify-self:auto">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:auto" style={box}>
+                        auto
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:stretch">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:stretch" style={{ ...box, display: "block" }}>
+                        stretch
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Inline self placement",
+          note: "start, center, and end override one grid item's inline position without changing its siblings.",
+          samples: [
+            {
+              key: "inline-self-placement",
+              node: (
+                <div style={justifySelfSamples}>
+                  <JustifySelfSample label="justify-self:start">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:start" style={box}>
+                        start
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:center">
+                    <div className="grid grid-columns:3 gap:2x justify-items:start" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:center" style={box}>
+                        center
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:end">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:end" style={box}>
+                        end
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end alignment only while the selected item can remain visible in its grid cell.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={justifySelfSamples}>
+                  <JustifySelfSample label="justify-self:center-safe">
+                    <div className="grid grid-columns:2 gap:2x justify-items:start" style={justifySelfSafeFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:center-safe" style={{ ...box, minWidth: 112 }}>
+                        center safe
+                      </span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:end-safe">
+                    <div className="grid grid-columns:2 gap:2x justify-items:start" style={justifySelfSafeFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:end-safe" style={{ ...box, minWidth: 112 }}>
+                        end safe
+                      </span>
+                    </div>
+                  </JustifySelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when a single item's alignment needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={justifySelfSamples}>
+                  <JustifySelfSample label="justify-self:inherit">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:inherit" style={box}>
+                        inherit
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:initial">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:initial" style={box}>
+                        initial
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:revert">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:revert" style={box}>
+                        revert
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:revert-layer">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:revert-layer" style={box}>
+                        revert-layer
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                  <JustifySelfSample label="justify-self:unset">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifySelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="justify-self:unset" style={box}>
+                        unset
+                      </span>
+                      <span style={box}>3</span>
+                    </div>
+                  </JustifySelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 
