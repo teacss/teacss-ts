@@ -1,14 +1,18 @@
+import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
-import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 const swatch = { width: 280, height: 72, display: "grid", placeItems: "center", color: "#fff", fontFamily: "ui-monospace, monospace" } as const;
 const backgroundsTable = tables.backgrounds as GeneratedVocabTable;
+const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
+const bgGradientFirst = "var(--T-bg-gradient-position,) var(--T-bg-gradient-shape,) var(--T-bg-gradient-size,) var(--T-bg-gradient-at,) var(--T-bg-gradient-interp, in oklab)";
+const bgGradientStops = `var(--T-bg-gradient-via-stops, ${bgGradientFirst}, var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position))`;
+const bgGradientViaStops = `${bgGradientFirst}, var(--T-bg-gradient-from) var(--T-bg-gradient-from-position), var(--T-bg-gradient-via) var(--T-bg-gradient-via-position), var(--T-bg-gradient-to) var(--T-bg-gradient-to-position)`;
 
 type GradientSample = {
   className: string;
@@ -75,19 +79,6 @@ function gradientGuidance(property: string, value: string, className: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function GradientGuidance({ property }: { property: string }) {
-  return <GeneratedRuleGuidanceSection table={backgroundsTable} property={property} label={`${property}:`} note="Hover any gradient token for usage and emitted CSS." guidance={(value, className) => gradientGuidance(property, value, className)} anchorPrefix={`backgrounds-${property}`} />;
-}
-
-function GradientCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {
-  return (
-    <DemoCanvas title={property} intro={intro}>
-      <GradientGuidance property={property} />
-      {children}
-    </DemoCanvas>
-  );
-}
-
 function gradientReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
   return {
     className,
@@ -111,6 +102,148 @@ function withAdditionalRows(rows: readonly GeneratedGuidanceRow[], additionalRow
 
 function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
   return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+function gradientStopPaletteGroups(rows: readonly GeneratedGuidanceRow[]) {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of rows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const groupRows = groups.get(swatchRow.family);
+    if (groupRows) groupRows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+}
+
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+
+function gradientStopValue(row: GeneratedGuidanceRow, stop: "from" | "via" | "to") {
+  return row.css?.match(new RegExp(`--T-bg-gradient-${stop}:([^;]+);`))?.[1]?.trim();
+}
+
+function ColorRampPreview({ rows, stop }: { rows: readonly PaletteSwatchRow[]; stop: "from" | "via" | "to" }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: gradientStopValue(row, stop) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function gradientStopColorCss(stop: "from" | "via" | "to", cssValue: string) {
+  if (stop === "via") return `--T-bg-gradient-via:${cssValue};--T-bg-gradient-via-stops:${bgGradientViaStops};--T-bg-gradient-stops:var(--T-bg-gradient-via-stops);`;
+  return `--T-bg-gradient-${stop}:${cssValue};--T-bg-gradient-stops:${bgGradientStops};`;
+}
+
+function gradientStopColorRow(property: "bg-from" | "bg-via" | "bg-to", value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const stop = property.slice("bg-".length) as "from" | "via" | "to";
+  return gradientReferenceRow(`${property}:${value}`, gradientStopColorCss(stop, cssValue), guidance);
+}
+
+function gradientStopPositionRow(property: "bg-from" | "bg-via" | "bg-to", value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const stop = property.slice("bg-".length);
+  return gradientReferenceRow(`${property}-position:${value}`, `--T-bg-gradient-${stop}-position:${cssValue};`, guidance);
+}
+
+function gradientStopPositionShorthandRow(property: "bg-from" | "bg-via" | "bg-to", value: string, cssValue: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const stop = property.slice("bg-".length);
+  return gradientReferenceRow(`${property}:${value}`, `--T-bg-gradient-${stop}-position:${cssValue};`, guidance);
+}
+
+function gradientStopCssVariableColorRows(property: "bg-from" | "bg-via" | "bg-to") {
+  const stop = property.slice("bg-".length) as "from" | "via" | "to";
+  const label = stop === "from" ? "start" : stop === "via" ? "middle" : "end";
+  return [
+    gradientStopColorRow(property, "[#abc]", "#abc", `Uses a bracketed arbitrary color for the ${label} gradient stop.`),
+    gradientStopColorRow(property, "$value", "var(--value)", `Reads the ${label} gradient stop color from a value-side CSS variable.`),
+    gradientStopColorRow(property, "$value|transparent", "var(--value, transparent)", `Reads a CSS variable and falls back to transparent for the ${label} stop.`),
+    gradientStopColorRow(property, "blue-800/50", "color-mix(in oklab, var(--color-blue-800) 50%, transparent)", `Applies TeaCSS opacity syntax to a palette color at the ${label} stop.`),
+    gradientStopColorRow(property, "current/50", "color-mix(in oklab, currentColor 50%, transparent)", `Applies TeaCSS opacity syntax to currentColor at the ${label} stop.`),
+    gradientStopColorRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color at the ${label} stop.`),
+    gradientStopColorRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color at the ${label} stop.`),
+  ];
+}
+
+function isGradientStopPositionRow(row: GeneratedGuidanceRow, property: "bg-from" | "bg-via" | "bg-to") {
+  return row.className.startsWith(`${property}-position:`);
+}
+
+function gradientStopTokenReference(property: "bg-from" | "bg-via" | "bg-to", guidanceRows: readonly GeneratedGuidanceRow[]) {
+  const stop = property.slice("bg-".length) as "from" | "via" | "to";
+  const paletteGroups = gradientStopPaletteGroups(guidanceRows.filter((row) => !isGradientStopPositionRow(row, property)));
+  const positionRows = guidanceRows.filter((row) => isGradientStopPositionRow(row, property));
+  const specialColorRows = paletteGroups.special.filter((row) => !isGradientStopPositionRow(row, property));
+  const cssKeywordRows: GeneratedGuidanceRow[] = [
+    ...specialColorRows,
+    ...Array.from(cssNamedColors)
+      .filter((value) => !specialColorRows.some((row) => row.value === value))
+      .map((value) => gradientStopColorRow(property, value, value, `Passes the CSS ${value} color keyword through as the ${stop} gradient stop.`)),
+  ];
+  const supportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(positionRows, [
+    gradientStopPositionShorthandRow(property, "50%", "50%", `Uses the ${property}:50% shorthand to place the ${stop} stop at the midpoint.`),
+    gradientStopPositionRow(property, "20", "20%", `Uses a unitless percentage for the ${stop} stop position.`),
+    gradientStopPositionRow(property, "-10%", "-10%", `Accepts a negative percentage for the ${stop} stop position.`),
+    gradientStopPositionRow(property, "[10px]", "10px", `Uses bracket syntax for a length-based ${stop} stop position.`),
+    gradientStopPositionRow(property, "[calc(50%-1rem)]", "calc(50% - 1rem)", `Uses bracket syntax for a calc() ${stop} stop position.`),
+    gradientStopPositionRow(property, "$value", "var(--value)", `Reads the ${stop} stop position from a value-side CSS variable.`),
+    ...gradientStopCssVariableColorRows(property),
+  ]);
+  const globalKeywordRows: GeneratedGuidanceRow[] = globalKeywords.map((value) => gradientStopColorRow(property, value, value, `Uses the CSS-wide ${value} keyword for the ${stop} gradient stop.`));
+  const scopeAttribute = `data-${property.replace("-", "")}-token-reference` as const;
+  const groups: RuleReferenceGroup[] = [
+    ...paletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ColorRampPreview rows={group.rows} stop={stop} />,
+      tokenColumns: 6,
+      rows: referenceRows(group.rows),
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedFormRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={property} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
 }
 
 const bgLinearGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-linear", (value, className) => gradientGuidance("bg-linear", value, className));
@@ -204,6 +337,313 @@ function BgLinearExamplesSection() {
   return <CoreExampleGroups groups={bgLinearExampleGroups} listAttribute="data-bglinear-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bglinear-example-row" />;
 }
 
+const bgRadialGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-radial", (value, className) => gradientGuidance("bg-radial", value, className));
+const bgRadialCssKeywordValues = new Set(["circle", "ellipse", "closest-side", "closest-corner", "farthest-side", "farthest-corner", "center", "top", "bottom", "left", "right"]);
+const bgRadialCssKeywordRows = bgRadialGuidanceRows.filter((row) => bgRadialCssKeywordValues.has(row.value));
+const bgRadialSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
+  bgRadialGuidanceRows.filter((row) => !bgRadialCssKeywordValues.has(row.value)),
+  [
+    gradientReferenceRow("bg-radial:[circle_at_top]", "--T-bg-gradient-size:circle at top;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax for a complete radial geometry fragment."),
+    gradientReferenceRow("bg-radial:[ellipse_closest-side_at_center]", "--T-bg-gradient-size:ellipse closest-side at center;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax when shape, size, and center need to be authored together."),
+    gradientReferenceRow("bg-radial-at:[10px_20px]", "--T-bg-gradient-at:at 10px 20px;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax for an exact radial center position."),
+    gradientReferenceRow("bg-radial-at:left-10px-top-20px", "--T-bg-gradient-at:at left 10px top 20px;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Uses TeaCSS side-offset syntax for a two-axis radial center."),
+    gradientReferenceRow("bg-radial-at:$value", "--T-bg-gradient-at:at var(--value);background-image:radial-gradient(var(--T-bg-gradient-stops));", "Reads the radial center from a value-side CSS variable."),
+    gradientReferenceRow("bg-radial:oklch", "--T-bg-gradient-interp:in oklch;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Sets the interpolation color space to OKLCH."),
+    gradientReferenceRow("bg-radial:hsl", "--T-bg-gradient-interp:in hsl;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Sets the interpolation color space to HSL."),
+    gradientReferenceRow("bg-radial:longer", "--T-bg-gradient-interp:in oklch longer hue;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Uses the longer hue interpolation path in OKLCH."),
+    gradientReferenceRow("bg-radial:hsl-shorter", "--T-bg-gradient-interp:in hsl shorter hue;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Combines HSL interpolation with the shorter hue path."),
+    gradientReferenceRow("bg-radial:srgb-linear", "--T-bg-gradient-interp:in srgb-linear;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Sets a rectangular color interpolation space."),
+    gradientReferenceRow("bg-radial:circle/oklch", "--T-bg-gradient-shape:circle;--T-bg-gradient-interp:in oklch;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Combines the radial shape and interpolation modifier in one token."),
+    gradientReferenceRow("bg-radial:closest-side/longer", "--T-bg-gradient-size:closest-side;--T-bg-gradient-interp:in oklch longer hue;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Combines a radial size keyword with a hue interpolation modifier."),
+    gradientReferenceRow("bg-radial-at:center/hsl", "--T-bg-gradient-at:at center;--T-bg-gradient-interp:in hsl;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Combines a center position with a color interpolation space."),
+    gradientReferenceRow("bg-radial:[circle_at_top]/oklch", "--T-bg-gradient-size:circle at top;--T-bg-gradient-interp:in oklch;background-image:radial-gradient(var(--T-bg-gradient-stops));", "Combines an arbitrary radial geometry fragment with an interpolation modifier."),
+  ],
+);
+
+function BgRadialTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(bgRadialCssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(bgRadialSupportedFormRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="bg-radial" groups={groups} />;
+}
+
+const bgRadialSamples = [
+  { className: "bg-radial bg-from:teal-500 bg-to:teal-900", sampleClassName: "bg-radial bg-from:teal-500 bg-to:teal-900", children: "default ellipse" },
+  { className: "bg-radial:circle bg-from:amber-400 bg-to:pink-600", sampleClassName: "bg-radial:circle bg-from:amber-400 bg-to:pink-600", children: "circle" },
+  { className: "bg-radial:ellipse bg-from:cyan-500 bg-to:teal-900", sampleClassName: "bg-radial:ellipse bg-from:cyan-500 bg-to:teal-900", children: "ellipse" },
+  { className: "bg-radial:closest-side bg-from:cyan-500 bg-to:teal-900", sampleClassName: "bg-radial:closest-side bg-from:cyan-500 bg-to:teal-900", children: "closest-side" },
+  { className: "bg-radial:farthest-corner bg-from:amber-400 bg-to:pink-600", sampleClassName: "bg-radial:farthest-corner bg-from:amber-400 bg-to:pink-600", children: "farthest-corner" },
+  { className: "bg-radial:circle bg-radial-at:top-left bg-from:amber-400 bg-to:pink-600", sampleClassName: "bg-radial:circle bg-radial-at:top-left bg-from:amber-400 bg-to:pink-600", children: "at top-left" },
+  { className: "bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-500 bg-to:teal-900", sampleClassName: "bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-500 bg-to:teal-900", children: "at bottom-right" },
+  { className: "bg-radial:[circle_at_top] bg-from:amber-400 bg-to:pink-600", sampleClassName: "bg-radial:[circle_at_top] bg-from:amber-400 bg-to:pink-600", children: "circle at top" },
+  { className: "bg-radial:circle bg-radial-at:[30%_35%] bg-from:cyan-500 bg-to:teal-900", sampleClassName: "bg-radial:circle bg-radial-at:[30%_35%] bg-from:cyan-500 bg-to:teal-900", children: "at 30% 35%" },
+  { className: "bg-radial:circle/oklch bg-from:amber-400 bg-to:pink-600", sampleClassName: "bg-radial:circle/oklch bg-from:amber-400 bg-to:pink-600", children: "circle + oklch" },
+  { className: "bg-radial:circle bg-radial-at:center bg-from:amber-300 bg-to:transparent", sampleClassName: "bg-radial:circle bg-radial-at:center bg-from:amber-300 bg-to:transparent", children: "spotlight", style: { backgroundColor: "#1e1b4b" } },
+] as const;
+
+const bgRadialExampleGroups: readonly CoreExampleGroup<GradientSample>[] = [
+  {
+    title: "Default gradient",
+    note: "bg-radial creates a radial-gradient background layer. Pair it with bg-from: and bg-to: stops so the gradient has visible endpoints.",
+    samples: bgRadialSamples.slice(0, 1),
+  },
+  {
+    title: "Shape keywords",
+    note: "circle and ellipse choose the radial gradient shape while keeping the stop colors independent.",
+    samples: bgRadialSamples.slice(1, 3),
+  },
+  {
+    title: "Size keywords",
+    note: "Size keywords control how far the radial gradient reaches before it resolves to the final color stop.",
+    samples: bgRadialSamples.slice(3, 5),
+  },
+  {
+    title: "Position anchors",
+    note: "bg-radial-at: moves the gradient center to a side, corner, or center position without changing shape or size.",
+    samples: bgRadialSamples.slice(5, 7),
+  },
+  {
+    title: "Arbitrary geometry",
+    note: "Use bracket syntax when the radial geometry or center position needs spaces, percentages, or a complete CSS fragment.",
+    samples: bgRadialSamples.slice(7, 9),
+  },
+  {
+    title: "Modifiers and fades",
+    note: "Slash modifiers combine geometry with interpolation. Transparent color stops make radial gradients useful for spotlight effects.",
+    samples: bgRadialSamples.slice(9),
+  },
+];
+
+const bgRadialExamplesNote = "Each row focuses on one bg-radial authoring form: default layer, shape, size, position, arbitrary geometry, and composed modifiers.";
+const bgRadialReferenceNote = "CSS keywords and TeaCSS-supported bg-radial forms for shape, size, position, arbitrary values, CSS variables, interpolation, and combined modifiers.";
+
+function BgRadialExamplesSection() {
+  return <CoreExampleGroups groups={bgRadialExampleGroups} listAttribute="data-bgradial-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgradial-example-row" />;
+}
+
+const bgConicGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-conic", (value, className) => gradientGuidance("bg-conic", value, className));
+const bgConicCssKeywordValues = new Set(["top", "bottom", "left", "right", "center", "top-left", "top-right", "bottom-left", "bottom-right"]);
+const bgConicCssKeywordRows = bgConicGuidanceRows.filter((row) => row.className.startsWith("bg-conic-at:") && bgConicCssKeywordValues.has(row.value));
+const bgConicSupportedFormRows: GeneratedGuidanceRow[] = withAdditionalRows(
+  bgConicGuidanceRows.filter((row) => !bgConicCssKeywordRows.some((keywordRow) => keywordRow.className === row.className)),
+  [
+    gradientReferenceRow("bg-conic:0", "--T-bg-gradient-position:from 0deg;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Starts the conic sweep at 0deg."),
+    gradientReferenceRow("bg-conic:-45", "--T-bg-gradient-position:from -45deg;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Accepts negative unitless angles for the conic start."),
+    gradientReferenceRow("bg-conic:45deg", "--T-bg-gradient-position:from 45deg;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Passes an explicit CSS angle unit through as the conic start."),
+    gradientReferenceRow("bg-conic:100grad", "--T-bg-gradient-position:from 100grad;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Accepts CSS angle units such as grad, rad, and turn."),
+    gradientReferenceRow("bg-conic-at:[10px_20px]", "--T-bg-gradient-at:at 10px 20px;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax for an exact conic center position."),
+    gradientReferenceRow("bg-conic-at:left-10px-top-20px", "--T-bg-gradient-at:at left 10px top 20px;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Uses TeaCSS side-offset syntax for a two-axis conic center."),
+    gradientReferenceRow("bg-conic-at:$value", "--T-bg-gradient-at:at var(--value);background-image:conic-gradient(var(--T-bg-gradient-stops));", "Reads the conic center from a value-side CSS variable."),
+    gradientReferenceRow("bg-conic:[from_45deg]", "--T-bg-gradient-position:from 45deg;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax for a complete conic start fragment."),
+    gradientReferenceRow("bg-conic:[from_45deg_at_center]", "--T-bg-gradient-position:from 45deg at center;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Uses bracket syntax when the start angle and center belong together."),
+    gradientReferenceRow("bg-conic:oklch", "--T-bg-gradient-interp:in oklch;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Sets the interpolation color space to OKLCH."),
+    gradientReferenceRow("bg-conic:longer", "--T-bg-gradient-interp:in oklch longer hue;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Uses the longer hue interpolation path in OKLCH."),
+    gradientReferenceRow("bg-conic:hsl-shorter", "--T-bg-gradient-interp:in hsl shorter hue;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Combines HSL interpolation with the shorter hue path."),
+    gradientReferenceRow("bg-conic:srgb-linear", "--T-bg-gradient-interp:in srgb-linear;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Sets a rectangular color interpolation space."),
+    gradientReferenceRow("bg-conic:90/oklch", "--T-bg-gradient-position:from 90deg;--T-bg-gradient-interp:in oklch;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Combines the start angle and interpolation modifier in one token."),
+    gradientReferenceRow("bg-conic-at:center/hsl", "--T-bg-gradient-at:at center;--T-bg-gradient-interp:in hsl;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Combines the center position and interpolation modifier in one token."),
+    gradientReferenceRow("bg-conic:[from_45deg_at_center]/longer", "--T-bg-gradient-position:from 45deg at center;--T-bg-gradient-interp:in oklch longer hue;background-image:conic-gradient(var(--T-bg-gradient-stops));", "Combines an arbitrary conic fragment with an interpolation modifier."),
+  ],
+);
+
+function BgConicTokenReference() {
+  const groups: RuleReferenceGroup[] = [
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(bgConicCssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(bgConicSupportedFormRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix="bg-conic" groups={groups} />;
+}
+
+const bgConicSamples = [
+  { className: "bg-conic bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", sampleClassName: "bg-conic bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "default sweep" },
+  { className: "bg-conic:90 bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", sampleClassName: "bg-conic:90 bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "start 90deg" },
+  { className: "bg-conic:180 bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", sampleClassName: "bg-conic:180 bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", children: "start 180deg" },
+  { className: "bg-conic bg-conic-at:top-left bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", sampleClassName: "bg-conic bg-conic-at:top-left bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "at top-left" },
+  { className: "bg-conic bg-conic-at:bottom-right bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", sampleClassName: "bg-conic bg-conic-at:bottom-right bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", children: "at bottom-right" },
+  { className: "bg-conic:[from_45deg_at_center] bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", sampleClassName: "bg-conic:[from_45deg_at_center] bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "from + at" },
+  { className: "bg-conic-at:[30%_35%] bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", sampleClassName: "bg-conic bg-conic-at:[30%_35%] bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", children: "at 30% 35%" },
+  { className: "bg-conic:90/oklch bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", sampleClassName: "bg-conic:90/oklch bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "angle + oklch" },
+  { className: "bg-conic:[from_45deg_at_center]/longer bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", sampleClassName: "bg-conic:[from_45deg_at_center]/longer bg-from:amber-400 bg-via:pink-500 bg-to:teal-900", children: "fragment + hue" },
+] as const;
+
+const bgConicExampleGroups: readonly CoreExampleGroup<GradientSample>[] = [
+  {
+    title: "Default sweep",
+    note: "bg-conic creates a conic-gradient background layer that sweeps around the center. Pair it with bg-from:, bg-via:, and bg-to: stops for a visible color cycle.",
+    samples: bgConicSamples.slice(0, 1),
+  },
+  {
+    title: "Start angles",
+    note: "bg-conic:<angle> rotates where the sweep begins. Unitless values resolve to degrees, and CSS angle units are also supported.",
+    samples: bgConicSamples.slice(1, 3),
+  },
+  {
+    title: "Position anchors",
+    note: "bg-conic-at: moves the center point while keeping the same sweep and color stops.",
+    samples: bgConicSamples.slice(3, 5),
+  },
+  {
+    title: "Arbitrary geometry",
+    note: "Use bracket syntax when the conic start or center needs spaces, percentages, or a complete CSS fragment.",
+    samples: bgConicSamples.slice(5, 7),
+  },
+  {
+    title: "Slash modifiers",
+    note: "Use /<interpolation> when the angle or geometry and color interpolation should live in one token.",
+    samples: bgConicSamples.slice(7),
+  },
+];
+
+const bgConicExamplesNote = "Each row focuses on one bg-conic authoring form: default sweep, start angle, center position, arbitrary geometry, and slash modifiers.";
+const bgConicReferenceNote = "CSS position keywords and TeaCSS-supported bg-conic forms for angles, centers, arbitrary values, CSS variables, interpolation, and combined modifiers.";
+
+function BgConicExamplesSection() {
+  return <CoreExampleGroups groups={bgConicExampleGroups} listAttribute="data-bgconic-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgconic-example-row" />;
+}
+
+const bgFromGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-from", (value, className) => gradientGuidance("bg-from", value, className));
+const bgViaGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-via", (value, className) => gradientGuidance("bg-via", value, className));
+const bgToGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "bg-to", (value, className) => gradientGuidance("bg-to", value, className));
+
+function BgFromTokenReference() {
+  return gradientStopTokenReference("bg-from", bgFromGuidanceRows);
+}
+
+function BgViaTokenReference() {
+  return gradientStopTokenReference("bg-via", bgViaGuidanceRows);
+}
+
+function BgToTokenReference() {
+  return gradientStopTokenReference("bg-to", bgToGuidanceRows);
+}
+
+const bgFromSamples = [
+  { className: "bg-from:teal-500", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:pink-500", children: "from teal" },
+  { className: "bg-from:transparent", sampleClassName: "bg-linear-to:right bg-from:transparent bg-to:teal-500", children: "transparent start", style: { backgroundColor: "#1e1b4b" } },
+  { className: "bg-from:teal-500/50", sampleClassName: "bg-linear-to:right bg-from:teal-500/50 bg-to:pink-500", children: "50% start", style: { backgroundColor: "#1e1b4b" } },
+  { className: "bg-from:$brand|#0f766e", sampleClassName: "bg-linear-to:right bg-from:$brand|#0f766e bg-to:pink-500", children: "var fallback" },
+  { className: "bg-from-position:25%", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-from-position:25% bg-to:pink-500", children: "from @ 25%" },
+  { className: "bg-from-position:[10px]", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-from-position:[10px] bg-to:pink-500", children: "from @ 10px" },
+] as const;
+
+const bgViaSamples = [
+  { className: "bg-via:cyan-500", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500", children: "via cyan" },
+  { className: "bg-via:$accent|#22d3ee", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:$accent|#22d3ee bg-to:pink-500", children: "via fallback" },
+  { className: "bg-via:[color-mix(in_oklab,#22d3ee_70%,white)]", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:[color-mix(in_oklab,#22d3ee_70%,white)] bg-to:pink-500", children: "mixed via" },
+  { className: "bg-via-position:25%", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:25% bg-to:pink-500", children: "via @ 25%" },
+  { className: "bg-via-position:75%", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:75% bg-to:pink-500", children: "via @ 75%" },
+  { className: "bg-via-position:$stop|50%", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:$stop|50% bg-to:pink-500", children: "via var position" },
+] as const;
+
+const bgToSamples = [
+  { className: "bg-to:pink-500", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:pink-500", children: "to pink" },
+  { className: "bg-to:transparent", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:transparent", children: "transparent end", style: { backgroundColor: "#1e1b4b" } },
+  { className: "bg-to:[rebeccapurple]", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:[rebeccapurple]", children: "arbitrary end" },
+  { className: "bg-to:$surface|transparent", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:$surface|transparent", children: "var fallback", style: { backgroundColor: "#1e1b4b" } },
+  { className: "bg-to-position:50%", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:50%", children: "to @ 50%" },
+  { className: "bg-to-position:[calc(100%-1rem)]", sampleClassName: "bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:[calc(100%-1rem)]", children: "to @ calc()" },
+] as const;
+
+const bgFromExampleGroups: readonly CoreExampleGroup<GradientSample>[] = [
+  {
+    title: "Theme color stop",
+    note: "bg-from:<color> sets the start color of the gradient. Pair it with bg-to: so the gradient has a visible endpoint.",
+    samples: bgFromSamples.slice(0, 1),
+  },
+  {
+    title: "Special colors and opacity",
+    note: "transparent fades the start of the gradient. Add /NN to make the same stop partially transparent while preserving the source color.",
+    samples: bgFromSamples.slice(1, 3),
+  },
+  {
+    title: "CSS variable fallback",
+    note: "Use $name|fallback when the start color is supplied at runtime but the gradient still needs a predictable fallback.",
+    samples: bgFromSamples.slice(3, 4),
+  },
+  {
+    title: "Stop positions",
+    note: "bg-from-position: moves where the start stop sits along the gradient line. Brackets preserve exact CSS lengths.",
+    samples: bgFromSamples.slice(4),
+  },
+];
+
+const bgViaExampleGroups: readonly CoreExampleGroup<GradientSample>[] = [
+  {
+    title: "Theme color stop",
+    note: "bg-via:<color> inserts a middle stop between bg-from: and bg-to:, turning a two-stop gradient into a three-stop gradient.",
+    samples: bgViaSamples.slice(0, 1),
+  },
+  {
+    title: "CSS variable and arbitrary colors",
+    note: "The middle stop accepts runtime CSS variables and bracketed CSS color functions, matching the rest of the color grammar.",
+    samples: bgViaSamples.slice(1, 3),
+  },
+  {
+    title: "Stop positions",
+    note: "bg-via-position: slides the middle color band toward the start or end of the gradient.",
+    samples: bgViaSamples.slice(3),
+  },
+];
+
+const bgToExampleGroups: readonly CoreExampleGroup<GradientSample>[] = [
+  {
+    title: "Theme color stop",
+    note: "bg-to:<color> sets the end color of the gradient. The stop composes with any bg-linear, bg-radial, or bg-conic geometry token.",
+    samples: bgToSamples.slice(0, 1),
+  },
+  {
+    title: "Special and arbitrary colors",
+    note: "transparent fades the gradient out, while bracket syntax accepts raw CSS colors outside the TeaCSS palette.",
+    samples: bgToSamples.slice(1, 3),
+  },
+  {
+    title: "CSS variable fallback",
+    note: "Use $name|fallback when the end color is supplied by theme or component state.",
+    samples: bgToSamples.slice(3, 4),
+  },
+  {
+    title: "Stop positions",
+    note: "bg-to-position: moves where the final stop is reached. Bracket syntax keeps calc() offsets exact.",
+    samples: bgToSamples.slice(4),
+  },
+];
+
+const bgFromExamplesNote = "Each row focuses on one bg-from authoring form: theme token, special colors, opacity, CSS variables, and stop positions.";
+const bgViaExamplesNote = "Each row focuses on one bg-via authoring form: theme token, runtime colors, arbitrary colors, and middle-stop positions.";
+const bgToExamplesNote = "Each row focuses on one bg-to authoring form: theme token, special colors, arbitrary colors, CSS variables, and stop positions.";
+const gradientStopReferenceNote = "Theme color tokens, CSS color keywords, TeaCSS-supported color and stop-position forms, and global keywords for gradient stops.";
+
+function BgFromExamplesSection() {
+  return <CoreExampleGroups groups={bgFromExampleGroups} listAttribute="data-bgfrom-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgfrom-example-row" />;
+}
+
+function BgViaExamplesSection() {
+  return <CoreExampleGroups groups={bgViaExampleGroups} listAttribute="data-bgvia-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgvia-example-row" />;
+}
+
+function BgToExamplesSection() {
+  return <CoreExampleGroups groups={bgToExampleGroups} listAttribute="data-bgto-example-list" renderSamples={(group) => <GradientSamples samples={group.samples} />} rowAttribute="data-bgto-example-row" />;
+}
+
 // Per-property demos: each renders above its property's reference list. The
 // gradient utilities compose from independent direction, color-stop, and
 // stop-position classes that stack instead of overwriting.
@@ -228,204 +668,46 @@ export function BgLinearDemo() {
 
 export function BgRadialDemo() {
   return (
-    <GradientCanvas property="bg-radial" intro="Radial gradient — colors blend outward from a center point. `bg-radial:` sets the shape (circle/ellipse) or size (closest-side, farthest-corner, …); `bg-radial-at:` anchors the center.">
-      <DemoSection label="bg-radial  bg-from:teal-500 bg-to:teal-900" note="Bare `bg-radial` is an ellipse reaching the farthest corner, centered.">
-        <div className="bg-radial bg-from:teal-500 bg-to:teal-900" style={swatch}>
-          default ellipse
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial:circle  …" note="`circle` forces a perfectly round gradient instead of stretching to the box.">
-        <div className="bg-radial:circle bg-from:amber-400 bg-to:pink-600" style={swatch}>
-          circle
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial:closest-side  …" note="A size keyword controls how far the gradient reaches — `closest-side` ends at the nearest edge.">
-        <div className="bg-radial:closest-side bg-from:cyan-500 bg-to:teal-900" style={swatch}>
-          closest-side
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial:circle  bg-radial-at:top-left  …" note="`bg-radial-at:` moves the center — here to the top-left corner.">
-        <div className="bg-radial:circle bg-radial-at:top-left bg-from:amber-400 bg-to:pink-600" style={swatch}>
-          at top-left
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-radial:circle  bg-radial-at:bottom-right  …" note="The same circle anchored at the opposite corner.">
-        <div className="bg-radial:circle bg-radial-at:bottom-right bg-from:cyan-500 bg-to:teal-900" style={swatch}>
-          at bottom-right
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from:amber-300 bg-to:transparent" note="Fading to `transparent` makes a soft spotlight over whatever is behind.">
-        <div className="bg-radial:circle bg-radial-at:center bg-from:amber-300 bg-to:transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
-          spotlight
-        </div>
-      </DemoSection>
-    </GradientCanvas>
+    <DemoCanvasWithReference
+      title="bg-radial"
+      intro="Radial gradient — colors blend outward from a center point. `bg-radial:` sets the shape or size; `bg-radial-at:` anchors the center. Pair with `bg-from:`/`bg-to:` color stops."
+      examplesNote={bgRadialExamplesNote}
+      reference={<BgRadialTokenReference />}
+      referenceNote={bgRadialReferenceNote}
+    >
+      <BgRadialExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BgConicDemo() {
   return (
-    <GradientCanvas property="bg-conic" intro="Conic gradient — colors sweep around a center point like a clock. `bg-conic:<deg>` rotates where the sweep starts; `bg-conic-at:` anchors the center.">
-      <DemoSection label="bg-conic  bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" note="Bare `bg-conic` sweeps clockwise starting from the top (0°), centered.">
-        <div className="bg-conic bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
-          default sweep
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-conic:90  …" note="A numeric start angle rotates where the sweep begins — 90° starts from the right.">
-        <div className="bg-conic:90 bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
-          start 90°
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-conic-at:top-left  …" note="`bg-conic-at:` moves the pivot off-center, here to the top-left.">
-        <div className="bg-conic bg-conic-at:top-left bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
-          at top-left
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from:amber-400 bg-via:pink-500 bg-to:teal-900" note="Different palette — the from color reappears at the end of the sweep, so a seam shows unless the first and last colors match.">
-        <div className="bg-conic bg-from:amber-400 bg-via:pink-500 bg-to:teal-900" style={swatch}>
-          warm sweep
-        </div>
-      </DemoSection>
-    </GradientCanvas>
+    <DemoCanvasWithReference title="bg-conic" intro="Conic gradient — colors sweep around a center point like a clock. `bg-conic:<angle>` rotates where the sweep starts; `bg-conic-at:` anchors the center." examplesNote={bgConicExamplesNote} reference={<BgConicTokenReference />} referenceNote={bgConicReferenceNote}>
+      <BgConicExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BgFromDemo() {
   return (
-    <GradientCanvas property="bg-from" intro="The start color stop — where the gradient begins. `bg-from:<color>` sets the color (with optional `/NN` opacity); `bg-from-position:` moves where it sits.">
-      <DemoSection label="bg-from:teal-500  bg-to:pink-500" note="The from color anchors the start of the blend.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500" style={swatch}>
-          from teal
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from:transparent  …" note="Starting from `transparent` fades the gradient in from nothing — useful over a background.">
-        <div className="bg-linear-to:right bg-from:transparent bg-to:teal-500" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
-          transparent → solid
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from:teal-500/50  …" note="A `/NN` suffix sets the stop's opacity (here 50%).">
-        <div className="bg-linear-to:right bg-from:teal-500/50 bg-to:pink-500" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
-          50% opacity start
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from:$brand|#0f766e  …" note="A CSS variable can provide the color; the `|` fallback keeps the gradient visible when `--brand` is not set.">
-        <div className="bg-linear-to:right bg-from:$brand|#0f766e bg-to:pink-500" style={swatch}>
-          var fallback
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from-position:25%  …" note="Pushing the start stop in to 25% holds solid teal across the first quarter, then blends.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-from-position:25% bg-to:pink-500" style={swatch}>
-          from @ 25%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-from-position:[10px]  …" note="Bracket values pass through exact CSS, useful when the stop needs a length instead of a percentage.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-from-position:[10px] bg-to:pink-500" style={swatch}>
-          from @ 10px
-        </div>
-      </DemoSection>
-    </GradientCanvas>
+    <DemoCanvasWithReference title="bg-from" intro="The start color stop — where the gradient begins. `bg-from:<color>` sets the color, and `bg-from-position:` moves where it sits." examplesNote={bgFromExamplesNote} reference={<BgFromTokenReference />} referenceNote={gradientStopReferenceNote}>
+      <BgFromExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BgViaDemo() {
   return (
-    <GradientCanvas property="bg-via" intro="The optional middle color stop — adding `bg-via:` makes a three-color gradient. `bg-via-position:` slides it along the axis.">
-      <DemoSection label="bg-from:teal-500  bg-via:cyan-500  bg-to:pink-500" note="The via color sits in the middle, so the blend passes through a third color.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-to:pink-500" style={swatch}>
-          from → via → to
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-via:$accent|#22d3ee  …" note="CSS variable fallback works for the middle stop too, keeping theme-driven gradients predictable.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:$accent|#22d3ee bg-to:pink-500" style={swatch}>
-          via var fallback
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-via:[color-mix(in_oklab,#22d3ee_70%,white)]  …" note="Bracket syntax allows a complete CSS color function; underscores become spaces inside the emitted value.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:[color-mix(in_oklab,#22d3ee_70%,white)] bg-to:pink-500" style={swatch}>
-          mixed via stop
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-via-position:25%  …" note="Pulls the via stop in to 25%, so the cyan band sits near the start.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:25% bg-to:pink-500" style={swatch}>
-          via @ 25%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-via-position:75%  …" note="Pushes the via stop out to 75%, so the cyan band sits near the end.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:75% bg-to:pink-500" style={swatch}>
-          via @ 75%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-via-position:$stop|50%  …" note="A variable fallback lets a theme or component move the middle stop while keeping a clear default.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-via:cyan-500 bg-via-position:$stop|50% bg-to:pink-500" style={swatch}>
-          via var position
-        </div>
-      </DemoSection>
-    </GradientCanvas>
+    <DemoCanvasWithReference title="bg-via" intro="The optional middle color stop — adding `bg-via:` makes a three-color gradient. `bg-via-position:` slides it along the axis." examplesNote={bgViaExamplesNote} reference={<BgViaTokenReference />} referenceNote={gradientStopReferenceNote}>
+      <BgViaExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BgToDemo() {
   return (
-    <GradientCanvas property="bg-to" intro="The end color stop — where the gradient finishes. `bg-to:<color>` sets the color; `bg-to-position:` moves where it sits.">
-      <DemoSection label="bg-from:teal-500  bg-to:pink-500" note="The to color anchors the end of the blend.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500" style={swatch}>
-          to pink
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-to:transparent  …" note="Ending at `transparent` fades the gradient out to nothing.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
-          solid → transparent
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-to:[rebeccapurple]  …" note="Bracket syntax accepts a named CSS color that is not part of the TeaCSS palette.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:[rebeccapurple]" style={swatch}>
-          arbitrary color
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-to:$surface|transparent  …" note="When the variable is missing, the fallback color still makes the final stop explicit.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:$surface|transparent" style={{ ...swatch, backgroundColor: "#1e1b4b" }}>
-          variable end stop
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-to-position:50%  …" note="Pulling the end stop in to 50% reaches solid pink by the middle, then holds it.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:50%" style={swatch}>
-          to @ 50%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-to-position:100%  …" note="The end stop reaches the far edge — a full-width blend.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:100%" style={swatch}>
-          to @ 100%
-        </div>
-      </DemoSection>
-
-      <DemoSection label="bg-to-position:[calc(100%-1rem)]  …" note="Arbitrary calc values work for precise offsets; TeaCSS restores the spacing in the emitted CSS.">
-        <div className="bg-linear-to:right bg-from:teal-500 bg-to:pink-500 bg-to-position:[calc(100%-1rem)]" style={swatch}>
-          to @ calc()
-        </div>
-      </DemoSection>
-    </GradientCanvas>
+    <DemoCanvasWithReference title="bg-to" intro="The end color stop — where the gradient finishes. `bg-to:<color>` sets the color, and `bg-to-position:` moves where it sits." examplesNote={bgToExamplesNote} reference={<BgToTokenReference />} referenceNote={gradientStopReferenceNote}>
+      <BgToExamplesSection />
+    </DemoCanvasWithReference>
   );
 }
