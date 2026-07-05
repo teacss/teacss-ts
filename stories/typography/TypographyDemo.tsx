@@ -1,11 +1,17 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrame, ruleMono } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 type TypographyRow = GeneratedGuidanceRow;
+type TypographyExampleSample = {
+  key: string;
+  node: ReactNode;
+};
 
 const typographyTable = { ...tables.typography, ...tables.overflows } as GeneratedVocabTable;
 const frame: CSSProperties = { ...ruleFrame, background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10, margin: 0, maxWidth: 380 };
@@ -281,13 +287,104 @@ function hangingPunctuationGuidance(value: string) {
   return cascadeGuidance("hanging-punctuation", value);
 }
 
+function referenceRows(rows: readonly TypographyRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function isThemeTypographyRow(row: TypographyRow) {
+  return !row.value.startsWith("$") && /var\(--(?:line-height|letter-spacing|word-spacing)-/.test(row.css ?? "");
+}
+
+function isSupportedTypographyForm(row: TypographyRow) {
+  if (row.value.startsWith("$") || row.value.startsWith("[")) return true;
+  if (/^-?\d/.test(row.value) && !/^\d+x$/.test(row.value)) return true;
+  return false;
+}
+
+function TypographyTokenReference({ rows, title }: { rows: readonly TypographyRow[]; title: string }) {
+  const themeRows = rows.filter((row) => isThemeTypographyRow(row));
+  const supportedRows = rows.filter((row) => isSupportedTypographyForm(row));
+  const globalRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rows.filter((row) => !isThemeTypographyRow(row) && !isSupportedTypographyForm(row) && !isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (themeRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: referenceRows(themeRows),
+    });
+  }
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={`typography-${title}`} groups={groups} />;
+}
+
+function TypographyExamplesSection({ note, title, children }: { note: ReactNode; title: string; children: ReactNode }) {
+  const groups: readonly CoreExampleGroup<TypographyExampleSample>[] = [
+    {
+      title: `${title}:`,
+      note,
+      samples: [{ key: "examples", node: children }],
+    },
+  ];
+
+  return (
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute="data-typography-example-list"
+      renderSamples={(group) => (
+        <div style={{ display: "grid", gap: 12 }}>
+          {group.samples.map((sample) => (
+            <div key={sample.key}>{sample.node}</div>
+          ))}
+        </div>
+      )}
+      rowAttribute="data-typography-example-row"
+    />
+  );
+}
+
 function GuidedTypographyDemo({ title, intro, note, rows, children }: { title: string; intro: ReactNode; note: ReactNode; rows: readonly TypographyRow[]; children: ReactNode }) {
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={`${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`typography-${title}`}>
+    <DemoCanvasWithReference
+      title={title}
+      intro={intro}
+      examplesNote="Representative authored examples for the main TeaCSS forms on this page. Each sample applies the real class being taught."
+      reference={<TypographyTokenReference rows={rows} title={title} />}
+      referenceNote={`Theme tokens when available, CSS keywords, TeaCSS-supported forms, and global keywords for ${title}.`}
+    >
+      <TypographyExamplesSection title={title} note={note}>
         {children}
-      </RuleGuidanceSection>
-    </DemoCanvas>
+      </TypographyExamplesSection>
+    </DemoCanvasWithReference>
   );
 }
 
