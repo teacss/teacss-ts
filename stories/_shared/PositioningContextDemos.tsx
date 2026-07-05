@@ -1322,6 +1322,160 @@ export function AnchorNameDemo() {
   );
 }
 
+const anchorScopeSurface: CSSProperties = { ...frame, minHeight: 148, padding: 12, overflow: "auto", boxSizing: "border-box", display: "grid", gap: 10 };
+const anchorScopeBoundary: CSSProperties = { border: "1px dashed color-mix(in oklab, currentColor 28%, transparent)", background: "color-mix(in oklab, currentColor 4%, transparent)", padding: 10, minHeight: 104, display: "grid", gap: 8, alignContent: "start" };
+const anchorScopeCaption: CSSProperties = { margin: 0, fontSize: 11.5, color: "color-mix(in oklab, currentColor 58%, transparent)" };
+const anchorScopeTargets: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" };
+const anchorScopeTarget: CSSProperties = { ...anchorTarget, minWidth: 116, minHeight: 30 };
+const anchorScopeHint: CSSProperties = { margin: 0, fontSize: 11.5, color: "color-mix(in oklab, currentColor 62%, transparent)" };
+
+function AnchorScopeBoundarySample({ children, className, hint, label, surfaceStyle, tokens = [className] }: { children: ReactNode; className: string; hint: ReactNode; label: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...anchorScopeSurface, ...surfaceStyle }}>
+        <div className={className} style={anchorScopeBoundary}>
+          <p style={anchorScopeCaption}>{label}</p>
+          <div style={anchorScopeTargets}>{children}</div>
+        </div>
+        <p style={anchorScopeHint}>{hint}</p>
+      </div>
+    </div>
+  );
+}
+
+function AnchorScopeTarget({ className, label, muted = false }: { className: string; label: ReactNode; muted?: boolean }) {
+  return (
+    <span className={className} style={muted ? { ...anchorScopeTarget, background: "#64748b" } : anchorScopeTarget}>
+      {label}
+    </span>
+  );
+}
+
+function AnchorScopeGlobalKeywordsSample() {
+  const tokens = ["anchor-scope:inherit", "anchor-scope:initial", "anchor-scope:revert", "anchor-scope:revert-layer", "anchor-scope:unset"] as const;
+
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
+        <span className="anchor-scope:inherit" style={anchorScopeTarget}>
+          inherit
+        </span>
+        <span className="anchor-scope:initial" style={anchorScopeTarget}>
+          initial
+        </span>
+        <span className="anchor-scope:revert" style={anchorScopeTarget}>
+          revert
+        </span>
+        <span className="anchor-scope:revert-layer" style={anchorScopeTarget}>
+          revert-layer
+        </span>
+        <span className="anchor-scope:unset" style={anchorScopeTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const anchorScopeExtraReferenceRows = [
+  standardGeneratedReferenceRow("anchor-scope:--menu", "anchor-scope:--menu;", "Scopes one custom dashed-ident anchor name to the current subtree."),
+  standardGeneratedReferenceRow("anchor-scope:[--anchor,_--tooltip]", "anchor-scope:--anchor, --tooltip;", "Uses bracket syntax for a comma-separated list of scoped anchor names."),
+  standardGeneratedReferenceRow("anchor-scope:$scope", "anchor-scope:var(--scope);", "Reads the scoped anchor name or list from a CSS variable."),
+  standardGeneratedReferenceRow("anchor-scope:inherit", "anchor-scope:inherit;", "Inherits the anchor-scope value."),
+  standardGeneratedReferenceRow("anchor-scope:initial", "anchor-scope:initial;", "Resets anchor-scope to its initial value."),
+  standardGeneratedReferenceRow("anchor-scope:revert", "anchor-scope:revert;", "Reverts anchor-scope through the cascade."),
+  standardGeneratedReferenceRow("anchor-scope:revert-layer", "anchor-scope:revert-layer;", "Reverts anchor-scope through the current cascade layer."),
+  standardGeneratedReferenceRow("anchor-scope:unset", "anchor-scope:unset;", "Unsets anchor-scope through inheritance rules."),
+];
+
+const anchorScopeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Default scope",
+    note: "anchor-scope:none keeps descendant anchor names discoverable through normal anchor lookup.",
+    samples: [
+      {
+        key: "anchor-scope-none",
+        node: (
+          <AnchorScopeBoundarySample className="anchor-scope:none" label="default lookup" hint="Descendant --anchor remains available to positioned UI outside this component boundary.">
+            <AnchorScopeTarget className="anchor-name:--anchor" label="--anchor" />
+          </AnchorScopeBoundarySample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Scope all anchors",
+    note: "anchor-scope:all contains every descendant anchor name inside the component subtree.",
+    samples: [
+      {
+        key: "anchor-scope-all",
+        node: (
+          <AnchorScopeBoundarySample className="anchor-scope:all" label="local component boundary" hint="Both descendant anchor names are scoped locally instead of leaking to sibling layouts.">
+            <AnchorScopeTarget className="anchor-name:--anchor" label="--anchor" />
+            <AnchorScopeTarget className="anchor-name:--tooltip" label="--tooltip" />
+          </AnchorScopeBoundarySample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Named scope",
+    note: "anchor-scope:--anchor scopes one named anchor while leaving other names on the default lookup path.",
+    samples: [
+      {
+        key: "anchor-scope-named",
+        node: (
+          <AnchorScopeBoundarySample className="anchor-scope:--anchor" label="only --anchor is local" hint="The selected --anchor name is contained; --tooltip continues to use normal lookup.">
+            <AnchorScopeTarget className="anchor-name:--anchor" label="scoped --anchor" />
+            <AnchorScopeTarget className="anchor-name:--tooltip" label="open --tooltip" muted />
+          </AnchorScopeBoundarySample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Multiple scoped names",
+    note: "Bracket syntax keeps a multi-name anchor-scope list as one TeaCSS value.",
+    samples: [
+      {
+        key: "anchor-scope-multiple",
+        node: (
+          <AnchorScopeBoundarySample className="anchor-scope:[--anchor,_--tooltip]" label="two local names" hint="The emitted CSS scopes --anchor and --tooltip from the same boundary.">
+            <AnchorScopeTarget className="anchor-name:--anchor" label="--anchor" />
+            <AnchorScopeTarget className="anchor-name:--tooltip" label="--tooltip" />
+          </AnchorScopeBoundarySample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Authored values",
+    note: "Custom dashed identifiers and CSS variables cover component-specific scope names beyond the generated examples.",
+    samples: [
+      {
+        key: "anchor-scope-authored",
+        node: (
+          <div style={anchorSamples}>
+            <AnchorScopeBoundarySample className="anchor-scope:--menu" label="custom menu scope" hint="Use a component-specific dashed identifier when only that anchor name should be local.">
+              <AnchorScopeTarget className="anchor-name:--menu" label="--menu" />
+            </AnchorScopeBoundarySample>
+            <AnchorScopeBoundarySample className="anchor-scope:$scope" label="variable scope" hint="A CSS variable can provide the anchor name or list used by anchor-scope." surfaceStyle={{ "--scope": "--menu" } as CSSProperties}>
+              <AnchorScopeTarget className="anchor-name:--menu" label="var(--scope)" />
+            </AnchorScopeBoundarySample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the scope should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "anchor-scope-globals", node: <AnchorScopeGlobalKeywordsSample /> }],
+  },
+];
+
 // Remaining no-visible-effect anchor-positioning properties below keep compact
 // examples until their paired placement pages are organized.
 
@@ -1333,42 +1487,9 @@ export function AnchorScopeDemo() {
       property="anchor-scope"
       label="anchor-scope:"
       note="Use anchor scope on a component boundary when its internal anchor names should stay local to that subtree."
-    >
-      <DemoSection label="anchor-scope:none" note="Default lookup behavior; anchor names are not locally scoped by this element.">
-        <div className="anchor-scope:none" style={{ ...frame, display: "grid", gap: 8 }}>
-          <span className="anchor-name:--anchor" style={box}>
-            --anchor remains globally discoverable
-          </span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="anchor-scope:all" note="Scopes every descendant anchor name to this subtree.">
-        <div className="anchor-scope:all" style={{ ...frame, display: "grid", gap: 8 }}>
-          <span className="anchor-name:--anchor" style={box}>
-            all local anchors
-          </span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="anchor-scope:--anchor" note="Scopes one named anchor while leaving other names to normal lookup.">
-        <div className="anchor-scope:--anchor" style={{ ...frame, display: "grid", gap: 8 }}>
-          <span className="anchor-name:--anchor" style={box}>
-            scoped --anchor
-          </span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="anchor-scope:[--anchor,_--tooltip]" note="Bracket syntax keeps a multi-name scope list as one TeaCSS value.">
-        <div className="anchor-scope:[--anchor,_--tooltip]" style={{ ...frame, display: "grid", gap: 8 }}>
-          <span className="anchor-name:--anchor" style={box}>
-            scoped anchor list
-          </span>
-          <span className="anchor-name:--tooltip" style={{ ...box, background: "#14b8a6" }}>
-            scoped tooltip list
-          </span>
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={anchorScopeExampleGroups}
+      extraReferenceRows={anchorScopeExtraReferenceRows}
+    />
   );
 }
 

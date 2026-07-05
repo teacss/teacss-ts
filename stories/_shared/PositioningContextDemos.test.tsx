@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, InsetDemo, OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -97,5 +97,29 @@ describe("AnchorNameDemo", () => {
     expect(html.includes("anchor-name:revert")).toEqual(true);
     expect(html.includes("anchor-name:revert-layer")).toEqual(true);
     expect(html.includes("anchor-name:unset")).toEqual(true);
+  });
+});
+
+describe("AnchorScopeDemo", () => {
+  it("organizes examples across anchor-scope forms", () => {
+    const html = renderToStaticMarkup(<AnchorScopeDemo />);
+
+    expect(html.includes("Default scope")).toEqual(true);
+    expect(html.includes("Scope all anchors")).toEqual(true);
+    expect(html.includes("Named scope")).toEqual(true);
+    expect(html.includes("Multiple scoped names")).toEqual(true);
+    expect(html.includes("Authored values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("anchor-scope:none")).toEqual(true);
+    expect(html.includes("anchor-scope:all")).toEqual(true);
+    expect(html.includes("anchor-scope:--anchor")).toEqual(true);
+    expect(html.includes("anchor-scope:[--anchor,_--tooltip]")).toEqual(true);
+    expect(html.includes("anchor-scope:--menu")).toEqual(true);
+    expect(html.includes("anchor-scope:$scope")).toEqual(true);
+    expect(html.includes("anchor-scope:inherit")).toEqual(true);
+    expect(html.includes("anchor-scope:initial")).toEqual(true);
+    expect(html.includes("anchor-scope:revert")).toEqual(true);
+    expect(html.includes("anchor-scope:revert-layer")).toEqual(true);
+    expect(html.includes("anchor-scope:unset")).toEqual(true);
   });
 });
