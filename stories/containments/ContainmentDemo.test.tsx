@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContainIntrinsicSizeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
@@ -43,6 +43,29 @@ describe("ContainerNameDemo", () => {
     expect(html.includes("container-name:revert")).toEqual(true);
     expect(html.includes("container-name:revert-layer")).toEqual(true);
     expect(html.includes("container-name:unset")).toEqual(true);
+  });
+});
+
+describe("ContainIntrinsicSizeDemo", () => {
+  it("organizes examples across placeholders, value forms, and globals", () => {
+    const html = renderToStaticMarkup(<ContainIntrinsicSizeDemo />);
+
+    expect(html.includes("No placeholder")).toEqual(true);
+    expect(html.includes("Exact CSS length")).toEqual(true);
+    expect(html.includes("TeaCSS px shorthand")).toEqual(true);
+    expect(html.includes("Auto fallback")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:none")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:300px")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:300")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:[auto_300px]")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:$x")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:inherit")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:initial")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:revert")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:revert-layer")).toEqual(true);
+    expect(html.includes("contain-intrinsic-size:unset")).toEqual(true);
   });
 });
 

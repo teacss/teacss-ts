@@ -33,6 +33,22 @@ const intrinsicBox: CSSProperties = {
   background: "#f5f3ff",
   verticalAlign: "top",
 };
+const intrinsicSizeSample: CSSProperties = { flex: "1 1 190px", minWidth: 0 };
+const intrinsicSizeStage: CSSProperties = {
+  ...ruleFrame,
+  boxSizing: "border-box",
+  minHeight: 86,
+  minWidth: 168,
+  padding: 8,
+};
+const intrinsicSizePlaceholder: CSSProperties = {
+  ...ruleFrame,
+  display: "inline-block",
+  maxWidth: "100%",
+  color: "transparent",
+  background: "#f5f3ff",
+  verticalAlign: "top",
+};
 const containSample: CSSProperties = { flex: "1 1 158px", minWidth: 0 };
 const containCard: CSSProperties = {
   ...ruleFrame,
@@ -211,11 +227,39 @@ const containerNameGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("
   value: row.className.slice(row.className.indexOf(":") + 1),
 }));
 
+const containIntrinsicSizeSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "contain-intrinsic-size:$x",
+    css: "contain-intrinsic-size:var(--x);",
+    guidance: "Reads the skipped-content placeholder size from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+const containIntrinsicSizeGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("contain-intrinsic-size", "contain-intrinsic-size").map((row) => ({
+  className: row.className,
+  css: row.css ?? `contain-intrinsic-size:${row.className.slice(row.className.indexOf(":") + 1)};`,
+  guidance: row.guidance,
+  value: row.className.slice(row.className.indexOf(":") + 1),
+}));
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
       <div className={className} style={{ ...containCard, ...style }}>
         {children}
+      </div>
+    </Sample>
+  );
+}
+
+function ContainIntrinsicSizeBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={intrinsicSizeSample}>
+      <div style={intrinsicSizeStage}>
+        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, ...style }}>
+          {children}
+        </div>
       </div>
     </Sample>
   );
@@ -298,9 +342,12 @@ function containerNameGuidance(value: string) {
 }
 
 function intrinsicSizeGuidance(property: string, value: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
   if (value === "none") return `Use to clear an inherited ${property} placeholder.`;
   if (/^\d+$/.test(value)) return `TeaCSS px shorthand for ${value}px; use when skipped content should reserve that placeholder size.`;
   if (/^\d+px$/.test(value)) return `Uses an explicit ${value} placeholder for skipped content.`;
+  if (value.startsWith("$")) return `Reads ${property} from a value-side CSS variable.`;
   return "Uses auto plus a fallback length so the browser may reuse the last rendered size, then fall back when no remembered size exists.";
 }
 
@@ -670,26 +717,76 @@ export function ContainIntrinsicSizeDemo() {
     <DemoCanvasWithReference
       title="contain-intrinsic-size"
       intro="Reserves a placeholder size for skipped content, keeping layout stable while rendering is skipped."
-      examplesNote="Core contain-intrinsic-size examples: none, px shorthand, and auto fallback forms."
-      reference={<ContainmentTokenReference property="contain-intrinsic-size" cssKeywordValues={["none"]} supportedFormValues={["300px", "300", "[auto_300px]"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-size."
+      examplesNote="Core contain-intrinsic-size examples: no placeholder, explicit lengths, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-size" cssKeywordValues={["none"]} supportedFormValues={["300px", "300", "[auto_300px]", "$x"]} supportedFormRows={containIntrinsicSizeSupportedFormRows} globalKeywordRows={containIntrinsicSizeGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-size."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "The content is hidden, so the visible box comes from contain-intrinsic-size rather than the text.",
+            title: "No placeholder",
+            note: "contain-intrinsic-size:none clears the skipped-content placeholder, so hidden content contributes no reserved size.",
             samples: [
-              <Sample key="300" label="contain-intrinsic-size:300">
-                <div className="content-vis:hidden contain-intrinsic-size:300" style={intrinsicBox}>
-                  hidden content
-                </div>
-              </Sample>,
-              <Sample key="auto" label="contain-intrinsic-size:[auto_300px]">
-                <div className="content-vis:hidden contain-intrinsic-size:[auto_300px]" style={intrinsicBox}>
-                  hidden content
-                </div>
-              </Sample>,
+              <ContainIntrinsicSizeBox key="none" label="contain-intrinsic-size:none" className="contain-intrinsic-size:none">
+                hidden content
+              </ContainIntrinsicSizeBox>,
+            ],
+          },
+          {
+            title: "Exact CSS length",
+            note: "An explicit CSS length reserves that same placeholder width and height while rendering is skipped.",
+            samples: [
+              <ContainIntrinsicSizeBox key="300px" label="contain-intrinsic-size:300px" className="contain-intrinsic-size:300px">
+                hidden content
+              </ContainIntrinsicSizeBox>,
+            ],
+          },
+          {
+            title: "TeaCSS px shorthand",
+            note: "A bare number is normalized to px, so contain-intrinsic-size:300 emits a 300px placeholder.",
+            samples: [
+              <ContainIntrinsicSizeBox key="300" label="contain-intrinsic-size:300" className="contain-intrinsic-size:300">
+                hidden content
+              </ContainIntrinsicSizeBox>,
+            ],
+          },
+          {
+            title: "Auto fallback",
+            note: "auto plus a fallback length lets the browser reuse the last remembered size, then fall back to the authored length.",
+            samples: [
+              <ContainIntrinsicSizeBox key="auto" label="contain-intrinsic-size:[auto_300px]" className="contain-intrinsic-size:[auto_300px]">
+                hidden content
+              </ContainIntrinsicSizeBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Value-side variables keep project-level placeholder sizes inspectable in markup.",
+            samples: [
+              <ContainIntrinsicSizeBox key="variable" label="contain-intrinsic-size:$x" className="contain-intrinsic-size:$x" style={{ "--x": "auto 300px" } as CSSProperties}>
+                hidden content
+              </ContainIntrinsicSizeBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let contain-intrinsic-size inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContainIntrinsicSizeBox key="inherit" label="contain-intrinsic-size:inherit" className="contain-intrinsic-size:inherit" skipped={false}>
+                inherit
+              </ContainIntrinsicSizeBox>,
+              <ContainIntrinsicSizeBox key="initial" label="contain-intrinsic-size:initial" className="contain-intrinsic-size:initial" skipped={false}>
+                initial
+              </ContainIntrinsicSizeBox>,
+              <ContainIntrinsicSizeBox key="revert" label="contain-intrinsic-size:revert" className="contain-intrinsic-size:revert" skipped={false}>
+                revert
+              </ContainIntrinsicSizeBox>,
+              <ContainIntrinsicSizeBox key="revert-layer" label="contain-intrinsic-size:revert-layer" className="contain-intrinsic-size:revert-layer" skipped={false}>
+                revert-layer
+              </ContainIntrinsicSizeBox>,
+              <ContainIntrinsicSizeBox key="unset" label="contain-intrinsic-size:unset" className="contain-intrinsic-size:unset" skipped={false}>
+                unset
+              </ContainIntrinsicSizeBox>,
             ],
           },
         ]}
