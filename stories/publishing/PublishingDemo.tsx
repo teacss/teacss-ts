@@ -15,7 +15,14 @@ function publishingGuidance(property: string, value: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
   if (property === "column-count") return value === "auto" ? "Lets column width and available space decide the number of columns." : `Requests ${value} column${value === "1" ? "" : "s"} for multi-column content.`;
-  if (property === "column-width") return value === "auto" ? "Lets the browser choose the preferred column width." : `Uses ${value.startsWith("[") ? "an explicit" : "a scale"} preferred column width.`;
+  if (property === "column-width") {
+    if (value === "auto") return "Lets the browser choose the preferred column width.";
+    if (value.startsWith("[")) return "Uses an explicit preferred column width.";
+    if (value.startsWith("$")) return "Reads the preferred column width from a CSS variable.";
+    if (value.endsWith("c")) return "Uses the container scale as the preferred column width.";
+    if (/^\d/.test(value)) return "Uses a bare number as a pixel preferred column width.";
+    return `Uses ${value} preferred column width.`;
+  }
   if (property === "column-fill") return value === "auto" ? "Fills one column before continuing into the next." : `Uses ${value} column balancing behavior.`;
   if (property === "column-span") return value === "all" ? "Lets the element span across every column." : "Keeps the element inside the current column flow.";
   if (property === "margin-trim") return value.startsWith("[") ? "Combines margin-trim axes with bracket syntax." : `Trims child margins on the ${value} edge set.`;
@@ -73,6 +80,14 @@ const columnCountExtraReferenceRows = [
   standardGeneratedReferenceRow("column-count:revert", "column-count:revert;", "Reverts column-count to the previous cascade origin."),
   standardGeneratedReferenceRow("column-count:revert-layer", "column-count:revert-layer;", "Reverts column-count within the current cascade layer."),
   standardGeneratedReferenceRow("column-count:unset", "column-count:unset;", "Unsets column-count according to inheritance rules."),
+];
+
+const columnWidthExtraReferenceRows = [
+  standardGeneratedReferenceRow("column-width:inherit", "column-width:inherit;", "Inherits the preferred column width from the parent."),
+  standardGeneratedReferenceRow("column-width:initial", "column-width:initial;", "Resets column-width to its CSS initial value."),
+  standardGeneratedReferenceRow("column-width:revert", "column-width:revert;", "Reverts column-width to the previous cascade origin."),
+  standardGeneratedReferenceRow("column-width:revert-layer", "column-width:revert-layer;", "Reverts column-width within the current cascade layer."),
+  standardGeneratedReferenceRow("column-width:unset", "column-width:unset;", "Unsets column-width according to inheritance rules."),
 ];
 
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
@@ -257,17 +272,88 @@ export function ColumnCountDemo() {
 
 export function ColumnWidthDemo() {
   return (
-    <PublishingCanvas title="column-width" intro="Sets the preferred width of columns in a multi-column container.">
+    <PublishingCanvas
+      title="column-width"
+      intro="Sets the preferred width of columns in a multi-column container."
+      examplesNote="Core column-width examples: automatic layout, generated width values, dynamic forms, and cascade keywords."
+      extraReferenceRows={columnWidthExtraReferenceRows}
+      exampleGroups={[
+        {
+          title: "Automatic width",
+          note: "column-width:auto leaves the preferred column measure to the browser, often paired with a column count.",
+          samples: [
+            {
+              key: "auto",
+              node: <MultiColumnBlock className="column-width:auto column-count:3" style={{ width: 340 }} />,
+            },
+          ],
+        },
+        {
+          title: "Generated widths",
+          note: "Generated examples cover a bare pixel number and the theme container scale.",
+          samples: [
+            {
+              key: "number",
+              node: (
+                <MultiColumnBlock className="column-width:12" style={{ width: 180, columnGap: 8, fontSize: 10, lineHeight: 1.25 }}>
+                  a b c d e f g h i j k l
+                </MultiColumnBlock>
+              ),
+            },
+            {
+              key: "container",
+              node: <MultiColumnBlock className="column-width:1c" style={{ width: 340 }} />,
+            },
+          ],
+        },
+        {
+          title: "Dynamic values",
+          note: "Bracket syntax and value-side variables cover exact measures outside the generated list.",
+          samples: [
+            {
+              key: "bracket",
+              node: (
+                <MultiColumnBlock className="column-width:[20ch]" style={{ width: 360 }}>
+                  <strong>preferred measure</strong> {articleText}
+                </MultiColumnBlock>
+              ),
+            },
+            {
+              key: "variable",
+              node: <MultiColumnBlock className="column-width:$measure" style={{ "--measure": "18ch", width: 360 } as CSSProperties} />,
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "Cascade keywords inherit, reset, or roll back the preferred column width with the same explicit prefix.",
+          samples: [
+            {
+              key: "inherit",
+              node: <MultiColumnBlock className="column-width:inherit" style={{ width: 340 }} />,
+            },
+            {
+              key: "initial",
+              node: <MultiColumnBlock className="column-width:initial" style={{ width: 340 }} />,
+            },
+            {
+              key: "revert",
+              node: <MultiColumnBlock className="column-width:revert" style={{ width: 340 }} />,
+            },
+            {
+              key: "revert-layer",
+              node: <MultiColumnBlock className="column-width:revert-layer" style={{ width: 340 }} />,
+            },
+            {
+              key: "unset",
+              node: <MultiColumnBlock className="column-width:unset" style={{ width: 340 }} />,
+            },
+          ],
+        },
+      ]}
+    >
       <DemoSection label="column-width:12" note="Creates narrow columns when the container has room.">
         <MultiColumnBlock className="column-width:12" style={{ width: 300 }} />
-      </DemoSection>
-      <DemoSection label="column-width:1c" note="Uses the theme container scale as a preferred measure.">
-        <MultiColumnBlock className="column-width:1c" style={{ width: 340 }} />
-      </DemoSection>
-      <DemoSection label="column-width:[20ch]" note="Uses an exact readable measure for prose columns.">
-        <MultiColumnBlock className="column-width:[20ch]" style={{ width: 360 }}>
-          <strong>preferred measure</strong> {articleText}
-        </MultiColumnBlock>
       </DemoSection>
     </PublishingCanvas>
   );

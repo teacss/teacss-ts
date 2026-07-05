@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ColumnCountDemo } from "./PublishingDemo";
+import { ColumnCountDemo, ColumnWidthDemo } from "./PublishingDemo";
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
@@ -23,5 +23,26 @@ describe("ColumnCountDemo", () => {
     expect(html.includes("column-count:revert")).toEqual(true);
     expect(html.includes("column-count:revert-layer")).toEqual(true);
     expect(html.includes("column-count:unset")).toEqual(true);
+  });
+});
+
+describe("ColumnWidthDemo", () => {
+  it("organizes examples across automatic width, generated widths, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<ColumnWidthDemo />);
+
+    expect(html.includes("Automatic width")).toEqual(true);
+    expect(html.includes("Generated widths")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("column-width:auto")).toEqual(true);
+    expect(html.includes("column-width:12")).toEqual(true);
+    expect(html.includes("column-width:1c")).toEqual(true);
+    expect(html.includes("column-width:[20ch]")).toEqual(true);
+    expect(html.includes("column-width:$measure")).toEqual(true);
+    expect(html.includes("column-width:inherit")).toEqual(true);
+    expect(html.includes("column-width:initial")).toEqual(true);
+    expect(html.includes("column-width:revert")).toEqual(true);
+    expect(html.includes("column-width:revert-layer")).toEqual(true);
+    expect(html.includes("column-width:unset")).toEqual(true);
   });
 });
