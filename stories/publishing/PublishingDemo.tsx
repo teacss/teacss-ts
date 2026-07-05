@@ -31,7 +31,13 @@ function publishingGuidance(property: string, value: string) {
     if (value.startsWith("$")) return "Reads the column-fill behavior from a CSS variable.";
     return `Uses ${value} column-fill behavior.`;
   }
-  if (property === "column-span") return value === "all" ? "Lets the element span across every column." : "Keeps the element inside the current column flow.";
+  if (property === "column-span") {
+    if (value === "all") return "Lets the element span across every column.";
+    if (value === "none") return "Keeps the element inside the current column flow.";
+    if (value.startsWith("[")) return "Uses an explicit column-span value.";
+    if (value.startsWith("$")) return "Reads the span behavior from a CSS variable.";
+    return `Uses ${value} column-span behavior.`;
+  }
   if (property === "margin-trim") return value.startsWith("[") ? "Combines margin-trim axes with bracket syntax." : `Trims child margins on the ${value} edge set.`;
   if (property === "page") return value === "auto" ? "Uses the default page context." : `Assigns the element to the ${value} named page.`;
   if (property === "orphans" || property === "widows") return `Requires at least ${value} line${value === "1" ? "" : "s"} around a fragmentation break.`;
@@ -102,6 +108,8 @@ const columnFillExtraReferenceRows = [
   standardGeneratedReferenceRow("column-fill:$fill", "column-fill:var(--fill);", "Reads the column-fill behavior from a value-side CSS variable."),
 ];
 
+const columnSpanExtraReferenceRows = [standardGeneratedReferenceRow("column-span:[all]", "column-span:all;", "Uses bracket syntax for an explicit column-span keyword."), standardGeneratedReferenceRow("column-span:$span", "column-span:var(--span);", "Reads the span behavior from a value-side CSS variable.")];
+
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
@@ -118,6 +126,19 @@ function ColumnFillBlock({ className, label, style }: { className: string; label
       <div className={className} style={{ ...frame, width: 300, minHeight: 132, columnCount: 3, columnGap: 12, lineHeight: 1.35, ...style }}>
         <strong style={{ display: "block", marginBottom: 6 }}>{label}</strong>
         alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
+      </div>
+    </LabeledSample>
+  );
+}
+
+function ColumnSpanBlock({ className, label, style }: { className: string; label: string; style?: CSSProperties }) {
+  return (
+    <LabeledSample label={className}>
+      <div className="columns:3" style={{ ...frame, width: 340, columnGap: 14, lineHeight: 1.35 }}>
+        <h3 className={className} style={{ ...box, margin: "0 0 8px", ...style }}>
+          {label}
+        </h3>
+        {articleText}
       </div>
     </LabeledSample>
   );
@@ -448,22 +469,70 @@ export function ColumnFillDemo() {
 
 export function ColumnSpanPublishingDemo() {
   return (
-    <PublishingCanvas title="column-span" intro="Controls whether an element stays in one column or spans across all columns in a multi-column layout.">
+    <PublishingCanvas
+      title="column-span"
+      intro="Controls whether an element stays in one column or spans across all columns in a multi-column layout."
+      examplesNote="Core column-span examples: span keywords, dynamic forms, and cascade keywords."
+      extraReferenceRows={columnSpanExtraReferenceRows}
+      exampleGroups={[
+        {
+          title: "Span keywords",
+          note: "The generated keywords cover staying in the current column flow or spanning the full column set.",
+          samples: [
+            {
+              key: "none",
+              node: <ColumnSpanBlock className="column-span:none" label="stays in flow" />,
+            },
+            {
+              key: "all",
+              node: <ColumnSpanBlock className="column-span:all" label="spans all columns" />,
+            },
+          ],
+        },
+        {
+          title: "Dynamic values",
+          note: "Bracket syntax and value-side variables keep project-specific span behavior explicit.",
+          samples: [
+            {
+              key: "bracket",
+              node: <ColumnSpanBlock className="column-span:[all]" label="explicit full span" />,
+            },
+            {
+              key: "variable",
+              node: <ColumnSpanBlock className="column-span:$span" label="variable span" style={{ "--span": "all" } as CSSProperties} />,
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "Cascade keywords inherit, reset, or roll back column-span with the same explicit prefix.",
+          samples: [
+            {
+              key: "inherit",
+              node: <ColumnSpanBlock className="column-span:inherit" label="inherit span" />,
+            },
+            {
+              key: "initial",
+              node: <ColumnSpanBlock className="column-span:initial" label="initial span" />,
+            },
+            {
+              key: "revert",
+              node: <ColumnSpanBlock className="column-span:revert" label="revert span" />,
+            },
+            {
+              key: "revert-layer",
+              node: <ColumnSpanBlock className="column-span:revert-layer" label="revert layer" />,
+            },
+            {
+              key: "unset",
+              node: <ColumnSpanBlock className="column-span:unset" label="unset span" />,
+            },
+          ],
+        },
+      ]}
+    >
       <DemoSection label="column-span:all" note="A heading can interrupt the full column set before prose continues below it.">
-        <MultiColumnBlock className="columns:3" style={{ width: 340 }}>
-          <h3 className="column-span:all" style={{ ...box, margin: "0 0 8px" }}>
-            spans all columns
-          </h3>
-          {articleText}
-        </MultiColumnBlock>
-      </DemoSection>
-      <DemoSection label="column-span:none" note="The marker remains inside the current column flow.">
-        <MultiColumnBlock className="columns:3" style={{ width: 340 }}>
-          <strong className="column-span:none" style={box}>
-            stays in flow
-          </strong>{" "}
-          {articleText}
-        </MultiColumnBlock>
+        <ColumnSpanBlock className="column-span:all" label="spans all columns" />
       </DemoSection>
     </PublishingCanvas>
   );
