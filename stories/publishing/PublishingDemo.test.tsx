@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo } from "./PublishingDemo";
+import { BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo } from "./PublishingDemo";
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
@@ -83,5 +83,21 @@ describe("ColumnSpanPublishingDemo", () => {
     expect(html.includes("column-span:revert")).toEqual(true);
     expect(html.includes("column-span:revert-layer")).toEqual(true);
     expect(html.includes("column-span:unset")).toEqual(true);
+  });
+});
+
+describe("BoxDecorationBreakPublishingDemo", () => {
+  it("organizes examples across fragment keywords and globals", () => {
+    const html = renderToStaticMarkup(<BoxDecorationBreakPublishingDemo />);
+
+    expect(html.includes("Fragment keywords")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("box-decoration:slice")).toEqual(true);
+    expect(html.includes("box-decoration:clone")).toEqual(true);
+    expect(html.includes("box-decoration:inherit")).toEqual(true);
+    expect(html.includes("box-decoration:initial")).toEqual(true);
+    expect(html.includes("box-decoration:revert")).toEqual(true);
+    expect(html.includes("box-decoration:revert-layer")).toEqual(true);
+    expect(html.includes("box-decoration:unset")).toEqual(true);
   });
 });

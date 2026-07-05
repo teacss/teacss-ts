@@ -144,6 +144,18 @@ function ColumnSpanBlock({ className, label, style }: { className: string; label
   );
 }
 
+function BoxDecorationInlineSample({ className, children }: { className: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={className}>
+      <div style={{ ...frame, width: 180 }}>
+        <span className={className} style={{ ...box, lineHeight: 2.2 }}>
+          {children}
+        </span>
+      </div>
+    </LabeledSample>
+  );
+}
+
 function PageSheet({ className, label, children, style }: { className: string; label: string; children: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
@@ -607,20 +619,58 @@ export function WidowsDemo() {
 
 export function BoxDecorationBreakPublishingDemo() {
   return (
-    <PublishingCanvas title="box-decoration-break" intro="Controls how borders/backgrounds render when an inline box wraps lines.">
+    <PublishingCanvas
+      title="box-decoration-break"
+      intro="Controls how borders/backgrounds render when an inline box wraps lines."
+      examplesNote="Core box-decoration-break examples: fragment painting keywords and cascade keywords."
+      exampleGroups={[
+        {
+          title: "Fragment keywords",
+          note: "slice paints one continuous decoration across wrapped fragments; clone paints each fragment independently.",
+          samples: [
+            {
+              key: "slice",
+              node: <BoxDecorationInlineSample className="box-decoration:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>,
+            },
+            {
+              key: "clone",
+              node: <BoxDecorationInlineSample className="box-decoration:clone">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>,
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "Cascade keywords inherit, reset, or roll back fragment decoration behavior with the same explicit prefix.",
+          samples: [
+            {
+              key: "inherit",
+              node: <BoxDecorationInlineSample className="box-decoration:inherit">inherits decoration break behavior</BoxDecorationInlineSample>,
+            },
+            {
+              key: "initial",
+              node: <BoxDecorationInlineSample className="box-decoration:initial">uses the initial decoration break behavior</BoxDecorationInlineSample>,
+            },
+            {
+              key: "revert",
+              node: <BoxDecorationInlineSample className="box-decoration:revert">reverts decoration break behavior</BoxDecorationInlineSample>,
+            },
+            {
+              key: "revert-layer",
+              node: <BoxDecorationInlineSample className="box-decoration:revert-layer">reverts the current cascade layer</BoxDecorationInlineSample>,
+            },
+            {
+              key: "unset",
+              node: <BoxDecorationInlineSample className="box-decoration:unset">unsets decoration break behavior</BoxDecorationInlineSample>,
+            },
+          ],
+        },
+      ]}
+    >
       <DemoSection label="box-decoration:slice" note="The border and background are sliced across wrapped line fragments.">
-        <div style={{ ...frame, width: 180 }}>
-          <span className="box-decoration:slice" style={{ ...box, lineHeight: 2.2 }}>
-            this highlighted phrase wraps onto two lines
-          </span>
-        </div>
+        <BoxDecorationInlineSample className="box-decoration:slice">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>
       </DemoSection>
       <DemoSection label="box-decoration:clone" note="Each wrapped line fragment gets its own full border/background.">
-        <div style={{ ...frame, width: 180 }}>
-          <span className="box-decoration:clone" style={{ ...box, lineHeight: 2.2 }}>
-            this highlighted phrase wraps onto two lines
-          </span>
-        </div>
+        <BoxDecorationInlineSample className="box-decoration:clone">this highlighted phrase wraps onto two lines</BoxDecorationInlineSample>
       </DemoSection>
     </PublishingCanvas>
   );
