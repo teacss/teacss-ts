@@ -1,7 +1,7 @@
 import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { type RuleReferenceGroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, type RuleReferenceSubgroup, type RuleTokenGroup, type RuleTokenRow, ruleFrame, ruleMono, rulePreviewRow } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { rowsByTokenValue, tokenGroupsByTokenValue, tokenValueFromClassName } from "../_shared/tokenReferenceRows";
 
@@ -132,14 +132,18 @@ function sizeValueGuidance(value: string, target: string) {
   return `Sets ${target} to ${value}.`;
 }
 
-function sizingReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
-  return tokenGroupsByTokenValue(groups, values).flatMap((group) => {
+function sizingReferenceSectionsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]): RuleReferenceSubgroup[] {
+  return tokenGroupsByTokenValue(groups, values).map((group) => {
     const target = readableTarget(group.title);
-    return group.rows.map((row) => ({
-      className: row.className,
-      css: row.css,
-      guidance: sizeValueGuidance(tokenValueFromClassName(row.className), target),
-    }));
+    return {
+      title: group.title,
+      dataValue: group.title,
+      rows: group.rows.map((row) => ({
+        className: row.className,
+        css: row.css,
+        guidance: sizeValueGuidance(tokenValueFromClassName(row.className), target),
+      })),
+    };
   });
 }
 
@@ -163,29 +167,33 @@ function sizingReferenceGroups(groups: readonly RuleTokenGroup[]): RuleReference
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
       preview: <SizingReferencePreview labels={["1c", "...", "9c", "1x", "...", "9x"]} />,
-      rows: sizingReferenceRowsForValues(groups, sizeThemeValues),
+      rows: [],
+      sections: sizingReferenceSectionsForValues(groups, sizeThemeValues),
     },
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
       preview: <SizingReferencePreview labels={["auto", "stretch", "none"]} />,
-      rows: sizingReferenceRowsForValues(groups, sizeCssKeywordValues),
+      rows: [],
+      sections: sizingReferenceSectionsForValues(groups, sizeCssKeywordValues),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
       preview: <SizingReferencePreview labels={["0", "full", "screen", "$value", "[2px]"]} />,
-      rows: sizingReferenceRowsForValues(groups, sizeSupportedFormValues),
+      rows: [],
+      sections: sizingReferenceSectionsForValues(groups, sizeSupportedFormValues),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
       preview: <SizingReferencePreview labels={["inherit", "initial", "unset"]} />,
-      rows: sizingReferenceRowsForValues(groups, cssWideKeywords),
+      rows: [],
+      sections: sizingReferenceSectionsForValues(groups, cssWideKeywords),
     },
   ];
 
-  return definitions.filter((definition) => definition.rows.length > 0);
+  return definitions.filter((definition) => definition.sections?.some((section) => section.rows.length > 0));
 }
 
 function keywordSizingGuidance(property: string, value: string) {

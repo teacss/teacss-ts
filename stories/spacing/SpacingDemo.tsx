@@ -684,19 +684,6 @@ function guidanceSectionsForSpacingGroups(groups: readonly RuleTokenGroup[], kin
   }));
 }
 
-function spacingGlobalRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[] {
-  return groups.flatMap((group) => {
-    const prefix = group.rows[0]?.className.split(":")[0];
-    if (!prefix) return [];
-
-    return cssWideKeywords.map((keyword: CssWideKeyword) => ({
-      className: `${prefix}:${keyword}`,
-      css: `${group.title}:${keyword};`,
-      guidance: cssWideKeywordGuidance(readableTarget(group.title), keyword),
-    }));
-  });
-}
-
 function spacingGlobalSections(groups: readonly RuleTokenGroup[]): RuleReferenceSubgroup[] {
   return groups.map((group) => {
     const prefix = group.rows[0]?.className.split(":")[0];
@@ -731,12 +718,8 @@ function paddingReferenceSectionsForValues(groups: readonly RuleTokenGroup[], va
   return guidanceSectionsForSpacingGroups(tokenGroupsByTokenValue(groups, values), "padding");
 }
 
-function marginReferenceRows(groups: readonly RuleTokenGroup[]) {
-  return guidanceRowsForSpacingGroups(groups, "margin");
-}
-
-function marginReferenceRowsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
-  return marginReferenceRows(tokenGroupsByTokenValue(groups, values));
+function marginReferenceSectionsForValues(groups: readonly RuleTokenGroup[], values: readonly string[]) {
+  return guidanceSectionsForSpacingGroups(tokenGroupsByTokenValue(groups, values), "margin");
 }
 
 function spaceReferenceRows(groups: readonly RuleTokenGroup[]) {
@@ -799,25 +782,29 @@ function MarginTokenReference() {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
       preview: <PaddingReferencePreview labels={["m:1x", "mx:1x", "mt:1x", "..."]} />,
-      rows: marginReferenceRowsForValues(marginReferenceGroups, marginThemeScaleValues),
+      rows: [],
+      sections: marginReferenceSectionsForValues(marginReferenceGroups, marginThemeScaleValues),
     },
     {
       title: tokenReferenceTitles.cssKeywords,
       dataValue: "css-keywords",
       preview: <PaddingReferencePreview labels={["auto"]} />,
-      rows: marginReferenceRowsForValues(marginReferenceGroups, marginCssKeywordValues),
+      rows: [],
+      sections: marginReferenceSectionsForValues(marginReferenceGroups, marginCssKeywordValues),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
       preview: <PaddingReferencePreview labels={["m:0", "m:-1x", "mx:*", "mt:*", "$value", "[...]"]} />,
-      rows: marginReferenceRowsForValues(marginReferenceGroups, marginSupportedFormValues),
+      rows: [],
+      sections: marginReferenceSectionsForValues(marginReferenceGroups, marginSupportedFormValues),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
       preview: <PaddingReferencePreview labels={["inherit", "initial", "unset"]} />,
-      rows: spacingGlobalRows(marginReferenceGroups),
+      rows: [],
+      sections: spacingGlobalSections(marginReferenceGroups),
     },
   ];
 

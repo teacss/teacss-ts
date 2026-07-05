@@ -13,11 +13,13 @@ describe("PaddingDemo", () => {
 });
 
 describe("MarginDemo", () => {
-  it("omits reference preview labels from margin groups", () => {
+  it("omits reference preview labels while keeping concrete margin groups", () => {
     const html = renderToStaticMarkup(<MarginDemo />);
 
     expect(html.includes('data-reference-preview=""')).toEqual(false);
     expect(html.includes('data-family="theme-tokens"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="margin"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="margin-inline"')).toEqual(true);
     expect(html.includes("m:1x")).toEqual(true);
   });
 });

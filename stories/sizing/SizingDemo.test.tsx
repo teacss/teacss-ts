@@ -1,0 +1,43 @@
+import { describe, expect, it } from "bun:test";
+import { renderToStaticMarkup } from "react-dom/server";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, WidthDemo } from "./SizingDemo";
+
+describe("WidthDemo", () => {
+  it("groups token references by concrete width property", () => {
+    const html = renderToStaticMarkup(<WidthDemo />);
+
+    expect(html.includes('data-reference-subgroup="width"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="min-width"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="max-width"')).toEqual(true);
+  });
+});
+
+describe("HeightDemo", () => {
+  it("groups token references by concrete height property", () => {
+    const html = renderToStaticMarkup(<HeightDemo />);
+
+    expect(html.includes('data-reference-subgroup="height"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="min-height"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="max-height"')).toEqual(true);
+  });
+});
+
+describe("InlineSizeDemo", () => {
+  it("groups token references by concrete inline-size property", () => {
+    const html = renderToStaticMarkup(<InlineSizeDemo />);
+
+    expect(html.includes('data-reference-subgroup="inline-size"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="min-inline-size"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="max-inline-size"')).toEqual(true);
+  });
+});
+
+describe("BlockSizeDemo", () => {
+  it("groups token references by concrete block-size property", () => {
+    const html = renderToStaticMarkup(<BlockSizeDemo />);
+
+    expect(html.includes('data-reference-subgroup="block-size"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="min-block-size"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="max-block-size"')).toEqual(true);
+  });
+});
