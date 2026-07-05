@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { InsetDemo, OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, InsetDemo, OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -74,5 +74,28 @@ describe("InsetDemo", () => {
     expect(html.includes("top:-2x")).toEqual(true);
     expect(html.includes("top:[10px]")).toEqual(true);
     expect(html.includes("top:$gap")).toEqual(true);
+  });
+});
+
+describe("AnchorNameDemo", () => {
+  it("organizes examples across anchor-name forms", () => {
+    const html = renderToStaticMarkup(<AnchorNameDemo />);
+
+    expect(html.includes("Named anchors")).toEqual(true);
+    expect(html.includes("Multiple anchor names")).toEqual(true);
+    expect(html.includes("Disabled anchor")).toEqual(true);
+    expect(html.includes("Authored values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("anchor-name:--anchor")).toEqual(true);
+    expect(html.includes("anchor-name:--tooltip")).toEqual(true);
+    expect(html.includes("anchor-name:[--anchor,_--tooltip]")).toEqual(true);
+    expect(html.includes("anchor-name:none")).toEqual(true);
+    expect(html.includes("anchor-name:--menu")).toEqual(true);
+    expect(html.includes("anchor-name:$anchor")).toEqual(true);
+    expect(html.includes("anchor-name:inherit")).toEqual(true);
+    expect(html.includes("anchor-name:initial")).toEqual(true);
+    expect(html.includes("anchor-name:revert")).toEqual(true);
+    expect(html.includes("anchor-name:revert-layer")).toEqual(true);
+    expect(html.includes("anchor-name:unset")).toEqual(true);
   });
 });

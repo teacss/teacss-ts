@@ -1153,21 +1153,177 @@ export function InsetDemo() {
   );
 }
 
-// No-visible-effect anchor-positioning properties below: each keeps a single
-// clear example, since they need a paired anchor/positioned element to show
-// any on-screen change.
+const anchorSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const anchorSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 280px", minWidth: 0 };
+const anchorSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const anchorSurface: CSSProperties = { ...frame, position: "relative", minHeight: 148, padding: 14, overflow: "hidden", boxSizing: "border-box", display: "grid", placeItems: "center" };
+const anchorTarget: CSSProperties = { ...box, minWidth: 116, minHeight: 34, display: "grid", placeItems: "center", textAlign: "center", boxSizing: "border-box" };
+const anchorCallout: CSSProperties = { ...box, position: "absolute", top: 14, left: 14, minWidth: 104, background: "#0ea5e9", boxShadow: "0 8px 18px rgb(15 23 42 / 0.16)", textAlign: "center" };
+const anchorMutedTarget: CSSProperties = { ...anchorTarget, background: "color-mix(in oklab, currentColor 18%, transparent)", color: "color-mix(in oklab, currentColor 58%, transparent)" };
+
+function anchorPosition(anchor: string, area = "top"): CSSProperties {
+  return { positionAnchor: anchor, positionArea: area } as CSSProperties;
+}
+
+function AnchorToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function AnchorTokenRow({ tokens }: { tokens: readonly string[] }) {
+  return (
+    <p style={anchorSampleLabel}>
+      {tokens.map((token) => (
+        <AnchorToken key={token} className={token} />
+      ))}
+    </p>
+  );
+}
+
+function AnchorNamePairSample({ anchor, calloutLabel, className, surfaceStyle, targetLabel, targetStyle, tokens = [className] }: { anchor: string; calloutLabel: ReactNode; className: string; surfaceStyle?: CSSProperties; targetLabel: ReactNode; targetStyle?: CSSProperties; tokens?: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...anchorSurface, ...surfaceStyle }}>
+        <span className={className} style={{ ...anchorTarget, ...targetStyle }}>
+          {targetLabel}
+        </span>
+        <span style={{ ...anchorCallout, ...anchorPosition(anchor), transform: "translateY(-4px)" }}>{calloutLabel}</span>
+      </div>
+    </div>
+  );
+}
+
+function AnchorNameMultiSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={["anchor-name:[--anchor,_--tooltip]"]} />
+      <div style={anchorSurface}>
+        <span className="anchor-name:[--anchor,_--tooltip]" style={{ ...anchorTarget, minWidth: 150 }}>
+          shared target
+        </span>
+        <span style={{ ...anchorCallout, ...anchorPosition("--anchor"), left: 16, background: "#0ea5e9" }}>--anchor</span>
+        <span style={{ ...anchorCallout, ...anchorPosition("--tooltip", "bottom"), top: "auto", bottom: 14, left: "auto", right: 14, background: "#14b8a6" }}>--tooltip</span>
+      </div>
+    </div>
+  );
+}
+
+function AnchorNameNoneSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={["anchor-name:none"]} />
+      <div style={anchorSurface}>
+        <span className="anchor-name:none" style={anchorMutedTarget}>
+          not an anchor
+        </span>
+        <span style={{ ...anchorCallout, background: "#64748b", opacity: 0.72 }}>no target name</span>
+      </div>
+    </div>
+  );
+}
+
+function AnchorNameGlobalKeywordsSample() {
+  const tokens = ["anchor-name:inherit", "anchor-name:initial", "anchor-name:revert", "anchor-name:revert-layer", "anchor-name:unset"] as const;
+
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...anchorSurface, minHeight: 104, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", justifyContent: "flex-start" }}>
+        <span className="anchor-name:inherit" style={anchorTarget}>
+          inherit
+        </span>
+        <span className="anchor-name:initial" style={anchorTarget}>
+          initial
+        </span>
+        <span className="anchor-name:revert" style={anchorTarget}>
+          revert
+        </span>
+        <span className="anchor-name:revert-layer" style={anchorTarget}>
+          revert-layer
+        </span>
+        <span className="anchor-name:unset" style={anchorTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const anchorNameExtraReferenceRows = [
+  standardGeneratedReferenceRow("anchor-name:--menu", "anchor-name:--menu;", "Registers a custom dashed-ident anchor name."),
+  standardGeneratedReferenceRow("anchor-name:[--anchor,_--tooltip]", "anchor-name:--anchor, --tooltip;", "Uses bracket syntax for multiple anchor names."),
+  standardGeneratedReferenceRow("anchor-name:$anchor", "anchor-name:var(--anchor);", "Reads the anchor name from a CSS variable."),
+  standardGeneratedReferenceRow("anchor-name:inherit", "anchor-name:inherit;", "Inherits the anchor-name value."),
+  standardGeneratedReferenceRow("anchor-name:initial", "anchor-name:initial;", "Resets anchor-name to its initial value."),
+  standardGeneratedReferenceRow("anchor-name:revert", "anchor-name:revert;", "Reverts anchor-name through the cascade."),
+  standardGeneratedReferenceRow("anchor-name:revert-layer", "anchor-name:revert-layer;", "Reverts anchor-name through the current cascade layer."),
+  standardGeneratedReferenceRow("anchor-name:unset", "anchor-name:unset;", "Unsets anchor-name through inheritance rules."),
+];
+
+const anchorNameExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Named anchors",
+    note: "anchor-name:* registers an element as a named target that anchor-positioned UI can reference.",
+    samples: [
+      {
+        key: "anchor-name-named",
+        node: (
+          <div style={anchorSamples}>
+            <AnchorNamePairSample className="anchor-name:--anchor" anchor="--anchor" targetLabel="anchor" calloutLabel="position-anchor:--anchor" />
+            <AnchorNamePairSample className="anchor-name:--tooltip" anchor="--tooltip" targetLabel="tooltip anchor" calloutLabel="position-anchor:--tooltip" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Multiple anchor names",
+    note: "Bracket syntax preserves a comma-separated anchor-name list when one element needs to expose more than one target name.",
+    samples: [{ key: "anchor-name-multiple", node: <AnchorNameMultiSample /> }],
+  },
+  {
+    title: "Disabled anchor",
+    note: "anchor-name:none removes any anchor target name from the element.",
+    samples: [{ key: "anchor-name-none", node: <AnchorNameNoneSample /> }],
+  },
+  {
+    title: "Authored values",
+    note: "Custom dashed identifiers and CSS variables cover component-specific anchor names beyond the generated examples.",
+    samples: [
+      {
+        key: "anchor-name-authored",
+        node: (
+          <div style={anchorSamples}>
+            <AnchorNamePairSample className="anchor-name:--menu" anchor="--menu" targetLabel="menu anchor" calloutLabel="--menu" />
+            <AnchorNamePairSample className="anchor-name:$anchor" anchor="--menu" targetLabel="$anchor" calloutLabel="var(--anchor)" surfaceStyle={{ "--anchor": "--menu" } as CSSProperties} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the anchor name should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "anchor-name-globals", node: <AnchorNameGlobalKeywordsSample /> }],
+  },
+];
 
 export function AnchorNameDemo() {
   return (
-    <PositioningCanvas title="anchor-name" intro="Names an element as a CSS anchor that other elements can be positioned against." property="anchor-name" label="anchor-name:" note="Anchor names are setup utilities: they register an element as a target for CSS anchor positioning, but do not move anything on their own.">
-      <DemoSection label="anchor-name:--anchor" note="Registers this box as anchor '--anchor' for anchor positioning. No visible change on its own.">
-        <div className="anchor-name:--anchor" style={box}>
-          anchor
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+    <PositioningCanvas
+      title="anchor-name"
+      intro="Names an element as a CSS anchor that other elements can be positioned against."
+      property="anchor-name"
+      label="anchor-name:"
+      note="Anchor names are setup utilities: they register an element as a target for CSS anchor positioning before position-anchor and position-area place related UI."
+      exampleGroups={anchorNameExampleGroups}
+      extraReferenceRows={anchorNameExtraReferenceRows}
+    />
   );
 }
+
+// Remaining no-visible-effect anchor-positioning properties below keep compact
+// examples until their paired placement pages are organized.
 
 export function AnchorScopeDemo() {
   return (
