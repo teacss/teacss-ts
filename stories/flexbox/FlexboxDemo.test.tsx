@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FlexDirectionDemo, FlexShrinkDemo, OrderDemo } from "./FlexboxDemo";
+import { FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
@@ -65,5 +65,26 @@ describe("FlexShrinkDemo", () => {
     expect(html.includes("flex-shrink:revert")).toEqual(true);
     expect(html.includes("flex-shrink:revert-layer")).toEqual(true);
     expect(html.includes("flex-shrink:unset")).toEqual(true);
+  });
+});
+
+describe("FlexGrowDemo", () => {
+  it("organizes examples across flex-grow values, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<FlexGrowDemo />);
+
+    expect(html.includes("No growth")).toEqual(true);
+    expect(html.includes("Free-space growth")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("flex-grow:0")).toEqual(true);
+    expect(html.includes("flex-grow:1")).toEqual(true);
+    expect(html.includes("flex-grow:2")).toEqual(true);
+    expect(html.includes("flex-grow:[--var]")).toEqual(true);
+    expect(html.includes("flex-grow:$x")).toEqual(true);
+    expect(html.includes("flex-grow:inherit")).toEqual(true);
+    expect(html.includes("flex-grow:initial")).toEqual(true);
+    expect(html.includes("flex-grow:revert")).toEqual(true);
+    expect(html.includes("flex-grow:revert-layer")).toEqual(true);
+    expect(html.includes("flex-grow:unset")).toEqual(true);
   });
 });

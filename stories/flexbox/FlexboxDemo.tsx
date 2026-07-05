@@ -20,11 +20,14 @@ const flexDirectionSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color
 const orderSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const orderSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const orderSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const flexGrowSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const flexGrowSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 320px", minWidth: 0 };
+const flexGrowSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const flexShrinkSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const flexShrinkSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const flexShrinkSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const flexboxSourceHint =
-  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
+  "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-grow:[--var] flex-grow:$x flex-grow:inherit flex-grow:initial flex-grow:revert flex-grow:revert-layer flex-grow:unset flex-shrink:0 flex-shrink:1 flex-shrink:none flex-shrink:[--var] flex-shrink:$x flex-shrink:inherit flex-shrink:initial flex-shrink:revert flex-shrink:revert-layer flex-shrink:unset order:first order:last order:none order:0 order:1 order:2 order:-2 order:[3] order:$x order:inherit order:initial order:revert order:revert-layer order:unset gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
 
 type FlexboxExampleGroup = CoreExampleGroup<ReactNode>;
 type FlexboxRow = GeneratedGuidanceRow;
@@ -275,6 +278,19 @@ function OrderSample({ children, label, style }: { children: ReactNode; label: s
         <TokenLabel>{label}</TokenLabel>
       </p>
       <div className="flex gap:2x" style={{ ...frame, minHeight: 78, alignItems: "center", flexWrap: "wrap", ...style }}>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function FlexGrowSample({ children, label, style }: { children: ReactNode; label: string; style?: CSSProperties }) {
+  return (
+    <div style={flexGrowSample}>
+      <p style={flexGrowSampleLabel}>
+        <TokenLabel>{label}</TokenLabel>
+      </p>
+      <div className="flex gap:2x" style={{ ...frame, width: "min(100%, 340px)", minHeight: 78, alignItems: "center", overflow: "hidden", ...style }}>
         {children}
       </div>
     </div>
@@ -536,28 +552,69 @@ export function FlexGrowDemo() {
     <FlexboxCanvas
       title="flex-grow"
       intro="Controls the share of free space an item absorbs."
-      examplesNote="Core flex-grow examples: zero growth, one growing item, and numeric growth ratios."
+      examplesNote="Core flex-grow examples: no growth, free-space ratios, dynamic values, and global cascade keywords."
       reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-grow" globalKeywordPrefixes={[{ prefix: "flex-grow", property: "flex-grow" }]} rows={rows} supportedFormRows={supportedFormRows} supportedFormValues={["0", "1"]} />}
       referenceNote="Numeric values, TeaCSS-supported dynamic forms, and global keywords for flex-grow."
     >
       <FlexboxCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "flex-grow:0 leaves free space unused, while positive numbers divide leftover space as ratios.",
+            title: "No growth",
+            note: "flex-grow:0 keeps the item at its content width and leaves remaining free space for other items or the container.",
             samples: [
-              <div key="zero" className="flex gap:2x" style={frame}>
-                <DemoBox className="flex-grow:0">grow:0</DemoBox>
-                <DemoBox className="flex-grow:0">grow:0</DemoBox>
+              <div key="no-growth" style={flexGrowSamples}>
+                <FlexGrowSample label="flex-grow:0">
+                  <DemoBox className="flex-grow:0">flex-grow:0</DemoBox>
+                  <DemoBox className="flex-grow:0">other</DemoBox>
+                </FlexGrowSample>
               </div>,
-              <div key="one" className="flex gap:2x" style={frame}>
-                <DemoBox>fixed</DemoBox>
-                <DemoBox className="flex-grow:1">grow:1</DemoBox>
-                <DemoBox>fixed</DemoBox>
+            ],
+          },
+          {
+            title: "Free-space growth",
+            note: "Positive grow factors divide leftover inline space after fixed items keep their own width.",
+            samples: [
+              <div key="free-space" style={flexGrowSamples}>
+                <FlexGrowSample label="flex-grow:1">
+                  <DemoBox style={{ flexGrow: 0 }}>fixed</DemoBox>
+                  <DemoBox className="flex-grow:1">flex-grow:1</DemoBox>
+                  <DemoBox style={{ flexGrow: 0 }}>fixed</DemoBox>
+                </FlexGrowSample>
+                <FlexGrowSample label="flex-grow:1 / flex-grow:2">
+                  <DemoBox className="flex-grow:1">flex-grow:1</DemoBox>
+                  <DemoBox className="flex-grow:2">flex-grow:2</DemoBox>
+                </FlexGrowSample>
               </div>,
-              <div key="ratio" className="flex gap:2x" style={frame}>
-                <DemoBox className="flex-grow:1">grow:1</DemoBox>
-                <DemoBox className="flex-grow:2">grow:2</DemoBox>
+            ],
+          },
+          {
+            title: "Dynamic values",
+            note: "Bracket syntax and value-side variables keep custom grow factors explicit when component data supplies them.",
+            samples: [
+              <div key="dynamic" style={flexGrowSamples}>
+                <FlexGrowSample label="flex-grow:[--var]" style={{ "--var": "2" } as CSSProperties}>
+                  <DemoBox className="flex-grow:[--var]">flex-grow:[--var]</DemoBox>
+                  <DemoBox style={{ flexGrow: 1 }}>other</DemoBox>
+                </FlexGrowSample>
+                <FlexGrowSample label="flex-grow:$x" style={{ "--x": "1" } as CSSProperties}>
+                  <DemoBox className="flex-grow:$x">flex-grow:$x</DemoBox>
+                  <DemoBox style={{ flexGrow: 0 }}>fixed</DemoBox>
+                </FlexGrowSample>
+              </div>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Global cascade keywords are available when grow behavior should inherit, reset, or roll back through the cascade.",
+            samples: [
+              <div key="globals" style={flexGrowSamples}>
+                <FlexGrowSample label="flex-grow global keywords" style={{ width: "min(100%, 520px)", flexWrap: "wrap" }}>
+                  <DemoBox className="flex-grow:inherit">flex-grow:inherit</DemoBox>
+                  <DemoBox className="flex-grow:initial">flex-grow:initial</DemoBox>
+                  <DemoBox className="flex-grow:revert">flex-grow:revert</DemoBox>
+                  <DemoBox className="flex-grow:revert-layer">flex-grow:revert-layer</DemoBox>
+                  <DemoBox className="flex-grow:unset">flex-grow:unset</DemoBox>
+                </FlexGrowSample>
               </div>,
             ],
           },
