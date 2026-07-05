@@ -1,7 +1,12 @@
+import { globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { LabeledSample } from "../_shared/DemoPrimitives";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
 const muted = "color-mix(in oklab, currentColor 58%, transparent)";
@@ -9,6 +14,111 @@ const accent = "#0f766e";
 const accentSoft = "color-mix(in oklab, #0f766e 16%, transparent)";
 const pathLine = "1px dashed color-mix(in oklab, #0f766e 45%, transparent)";
 const navigationSourceHint = "nav-up:auto nav-up:[#next_current] nav-right:auto nav-right:[#next_current] nav-down:auto nav-down:[#next_current] nav-left:auto nav-left:[#next_current]";
+const navigationsTable = tables.navigations as GeneratedVocabTable;
+
+type NavigationExampleGroup = CoreExampleGroup<ReactNode>;
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(row.value));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function navigationGuidance(property: string, value: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+
+  if (property === "reading-flow") {
+    if (value === "normal") return "Uses the browser's normal sequential reading and focus order.";
+    if (value === "source-order") return "Keeps speech and sequential focus aligned with the source markup.";
+    if (value === "flex-visual") return "Uses visual flex order as the reading path when reordered cards carry meaning.";
+    if (value === "flex-flow") return "Uses the flex flow direction to choose the reading path.";
+    if (value === "grid-rows") return "Reads a grid row by row, matching horizontal scanning.";
+    if (value === "grid-columns") return "Reads a grid column by column when vertical grouping carries the structure.";
+    if (value === "grid-order") return "Uses grid placement order for the reading path.";
+  }
+
+  if (property === "reading-order") {
+    if (value.startsWith("$")) return "Reads the reading order from a value-side CSS variable.";
+    return `Places this item in reading order group ${value}.`;
+  }
+
+  if (property.startsWith("nav-")) {
+    if (value === "auto") return "Lets the browser choose the next focusable element from geometry and source order.";
+    if (value.startsWith("[")) return "Uses bracket syntax for an explicit directional focus target selector.";
+  }
+
+  if (property === "spatial-navigation-contain") {
+    if (value === "auto") return "Uses default container discovery for directional focus search.";
+    if (value === "contain") return "Keeps directional search inside this menu, grid, or remote-control surface first.";
+  }
+
+  if (property === "spatial-navigation-action") {
+    if (value === "auto") return "Lets the browser decide between focus movement and scrolling.";
+    if (value === "focus") return "Prioritizes moving focus to the next control in the requested direction.";
+    if (value === "scroll") return "Keeps a scroll container moving before focus leaves for another target.";
+  }
+
+  if (property === "spatial-navigation-function") {
+    if (value === "normal") return "Uses distance-based selection, so the nearest directional candidate wins.";
+    if (value === "grid") return "Favors aligned rows and columns for grid-oriented movement.";
+  }
+
+  return `Sets ${property} to ${value}.`;
+}
+
+function rowsForNavigation(property: string) {
+  return rowsForGeneratedGuidance(navigationsTable, property, (value) => navigationGuidance(property, value));
+}
+
+function NavigationTokenReference({ cssKeywordValues = [], property }: { cssKeywordValues?: readonly string[]; property: string }) {
+  const rows = rowsForNavigation(property);
+  const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const supportedFormRows = rows.filter((row) => !isGlobalKeywordValue(row.value) && !cssKeywordValues.includes(row.value));
+  const groups: RuleReferenceGroup[] = [
+    ...(cssKeywordRows.length
+      ? [
+          {
+            title: tokenReferenceTitles.cssKeywords,
+            dataValue: "css-keywords",
+            rows: referenceRows(cssKeywordRows),
+          },
+        ]
+      : []),
+    ...(supportedFormRows.length
+      ? [
+          {
+            title: tokenReferenceTitles.supportedForms,
+            dataValue: "supported-forms",
+            rows: referenceRows(supportedFormRows),
+          },
+        ]
+      : []),
+    ...(globalKeywordRows.length
+      ? [
+          {
+            title: tokenReferenceTitles.globalKeywords,
+            dataValue: "global-keywords",
+            rows: referenceRows(globalKeywordRows),
+          },
+        ]
+      : []),
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
+}
+
+function NavigationCoreExamples({ groups, sourceHint }: { groups: readonly NavigationExampleGroup[]; sourceHint?: string }) {
+  return <CoreExampleGroups groups={groups} listAttribute="data-navigation-example-list" renderSamples={(group) => <div style={demoSampleGrid}>{group.samples}</div>} rowAttribute="data-navigation-example-row" sourceHint={sourceHint} />;
+}
 
 function FocusTile({ children, active = false, target = false, style }: { children: ReactNode; active?: boolean; target?: boolean; style?: CSSProperties }) {
   return (
@@ -177,59 +287,83 @@ function SpatialFunctionMap({ className, title, caption, aligned = false }: { cl
 }
 
 export function ReadingFlowDemo() {
-  return (
-    <DemoCanvas title="reading-flow" intro="Controls the reading and sequential navigation order inside a layout container.">
-      <DemoSection label="reading-flow:source-order" note="Keeps speech and sequential focus aligned with the source markup.">
-        <ReadingFlowBoard className="reading-flow:source-order" mode="source order">
+  const groups: NavigationExampleGroup[] = [
+    {
+      title: "Source and visual order",
+      note: "Choose whether the reading path follows source markup or meaningful visual flex order.",
+      samples: [
+        <ReadingFlowBoard key="source-order" className="reading-flow:source-order" mode="source order">
           <ReadingCard label="A" detail="read first" />
           <ReadingCard label="B" detail="read second" />
           <ReadingCard label="C" detail="read third" />
-        </ReadingFlowBoard>
-      </DemoSection>
-      <DemoSection label="reading-flow:flex-visual" note="Uses visual flex order as the reading path when reordered cards carry meaning.">
-        <ReadingFlowBoard className="reading-flow:flex-visual" mode="visual flex order">
+        </ReadingFlowBoard>,
+        <ReadingFlowBoard key="flex-visual" className="reading-flow:flex-visual" mode="visual flex order">
           <ReadingCard label="A" detail="source first" order={2} />
           <ReadingCard label="B" detail="visual first" order={1} />
           <ReadingCard label="C" detail="visual third" order={3} />
-        </ReadingFlowBoard>
-      </DemoSection>
-      <DemoSection label="reading-flow:grid-rows" note="Reads a grid row by row, matching horizontal scanning.">
-        <ReadingFlowBoard className="reading-flow:grid-rows" mode="row path" grid>
+        </ReadingFlowBoard>,
+      ],
+    },
+    {
+      title: "Grid paths",
+      note: "Use row or column reading paths when a grid's visual grouping carries the structure.",
+      samples: [
+        <ReadingFlowBoard key="grid-rows" className="reading-flow:grid-rows" mode="row path" grid>
           <ReadingCard label="1" detail="row 1" />
           <ReadingCard label="2" detail="row 1" />
           <ReadingCard label="3" detail="row 1" />
           <ReadingCard label="4" detail="row 2" />
           <ReadingCard label="5" detail="row 2" />
           <ReadingCard label="6" detail="row 2" />
-        </ReadingFlowBoard>
-      </DemoSection>
-      <DemoSection label="reading-flow:grid-columns" note="Reads a grid column by column when vertical grouping carries the structure.">
-        <ReadingFlowBoard className="reading-flow:grid-columns" mode="column path" grid>
+        </ReadingFlowBoard>,
+        <ReadingFlowBoard key="grid-columns" className="reading-flow:grid-columns" mode="column path" grid>
           <ReadingCard label="1" detail="col 1" />
           <ReadingCard label="3" detail="col 2" />
           <ReadingCard label="5" detail="col 3" />
           <ReadingCard label="2" detail="col 1" />
           <ReadingCard label="4" detail="col 2" />
           <ReadingCard label="6" detail="col 3" />
-        </ReadingFlowBoard>
-      </DemoSection>
-    </DemoCanvas>
+        </ReadingFlowBoard>,
+      ],
+    },
+  ];
+
+  return (
+    <DemoCanvasWithReference
+      title="reading-flow"
+      intro="Controls the reading and sequential navigation order inside a layout container."
+      examplesNote="Core reading-flow forms: source order, visual flex order, and grid row or column paths."
+      reference={<NavigationTokenReference property="reading-flow" cssKeywordValues={["normal", "source-order", "flex-visual", "flex-flow", "grid-rows", "grid-columns", "grid-order"]} />}
+      referenceNote="CSS keywords and global keywords for reading-flow."
+    >
+      <NavigationCoreExamples groups={groups} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ReadingOrderDemo() {
+  const groups: NavigationExampleGroup[] = [
+    {
+      title: "Supported forms",
+      note: "Use numeric reading order groups or a value-side CSS variable while the visual layout stays stable.",
+      samples: [
+        <ReadingOrderBoard key="-1" className="reading-order:-1" highlight="priority item" />,
+        <ReadingOrderBoard key="1" className="reading-order:1" highlight="follow-up item" />,
+        <ReadingOrderBoard key="$order" className="reading-order:$order" highlight="variable order" style={{ "--order": 2 } as CSSProperties} />,
+      ],
+    },
+  ];
+
   return (
-    <DemoCanvas title="reading-order" intro="Moves an item within its parent's reading flow without changing the visual layout.">
-      <DemoSection label="reading-order:-1" note="Promotes a priority item so it is encountered before neighboring content.">
-        <ReadingOrderBoard className="reading-order:-1" highlight="priority item" />
-      </DemoSection>
-      <DemoSection label="reading-order:1" note="Places a supporting item later in the reading sequence.">
-        <ReadingOrderBoard className="reading-order:1" highlight="follow-up item" />
-      </DemoSection>
-      <DemoSection label="reading-order:$order" note="Lets a parent or state class provide the reading group through a CSS variable.">
-        <ReadingOrderBoard className="reading-order:$order" highlight="variable order" style={{ "--order": 2 } as CSSProperties} />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="reading-order"
+      intro="Moves an item within its parent's reading flow without changing the visual layout."
+      examplesNote="Core reading-order forms: signed numeric groups and variable-backed order."
+      reference={<NavigationTokenReference property="reading-order" />}
+      referenceNote="TeaCSS-supported numeric and variable forms for reading-order."
+    >
+      <NavigationCoreExamples groups={groups} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -239,15 +373,24 @@ function DirectionalNavigationDemo({ direction }: { direction: Direction }) {
   const explicitToken = `${property}:[#next_current]`;
 
   return (
-    <DemoCanvas title={property} intro={`Declares the focus target when keyboard navigation moves ${direction}.`}>
-      <span hidden data-source={navigationSourceHint} />
-      <DemoSection label={`${property}:auto`} note="Lets the browser choose the next focusable element from geometry and source order.">
-        <DirectionPad className={`${property}:auto`} direction={direction} />
-      </DemoSection>
-      <DemoSection label={explicitToken} note={`Points the ${direction} movement at a specific target, then falls back to the current element if the target cannot be used.`}>
-        <DirectionPad className={explicitToken} direction={direction} explicit />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title={property}
+      intro={`Declares the focus target when keyboard navigation moves ${direction}.`}
+      examplesNote="Core directional navigation forms: automatic browser target selection and explicit selector targets."
+      reference={<NavigationTokenReference property={property} cssKeywordValues={["auto"]} />}
+      referenceNote={`CSS keywords and supported selector forms for ${property}.`}
+    >
+      <NavigationCoreExamples
+        sourceHint={navigationSourceHint}
+        groups={[
+          {
+            title: "CSS keyword and selector target",
+            note: `Let the browser choose a ${direction} target automatically, or point movement at an explicit selector target.`,
+            samples: [<DirectionPad key="auto" className={`${property}:auto`} direction={direction} />, <DirectionPad key="explicit" className={explicitToken} direction={direction} explicit />],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -269,45 +412,85 @@ export function NavLeftDemo() {
 
 export function SpatialNavigationContainDemo() {
   return (
-    <DemoCanvas title="spatial-navigation-contain" intro="Creates a boundary for directional focus navigation.">
-      <DemoSection label="spatial-navigation-contain:auto" note="Uses default container discovery for directional focus search.">
-        <SpatialGrid className="spatial-navigation-contain:auto" title="default search" caption="outer controls can be candidates" />
-      </DemoSection>
-      <DemoSection label="spatial-navigation-contain:contain" note="Keeps directional search inside a menu, grid, or remote-control surface first.">
-        <SpatialGrid className="spatial-navigation-contain:contain" title="local focus boundary" caption="search local controls first" contained />
-        <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="spatial-navigation-contain"
+      intro="Creates a boundary for directional focus navigation."
+      examplesNote="Core containment keywords: default focus search and local spatial-navigation boundaries."
+      reference={<NavigationTokenReference property="spatial-navigation-contain" cssKeywordValues={["auto", "contain"]} />}
+      referenceNote="CSS keywords and global keywords for spatial-navigation-contain."
+    >
+      <NavigationCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "Use default container discovery, or keep directional focus search inside the local surface first.",
+            samples: [
+              <SpatialGrid key="auto" className="spatial-navigation-contain:auto" title="default search" caption="outer controls can be candidates" />,
+              <div key="contain" style={{ display: "grid", gap: 8 }}>
+                <SpatialGrid className="spatial-navigation-contain:contain" title="local focus boundary" caption="search local controls first" contained />
+                <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
+              </div>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function SpatialNavigationActionDemo() {
   return (
-    <DemoCanvas title="spatial-navigation-action" intro="Chooses whether directional navigation should move focus or scroll a container.">
-      <DemoSection label="spatial-navigation-action:auto" note="Lets the browser decide between focus movement and scrolling.">
-        <SpatialActionPanel className="spatial-navigation-action:auto" title="automatic action" caption="browser chooses" />
-      </DemoSection>
-      <DemoSection label="spatial-navigation-action:focus" note="Prioritizes the next focusable control in the requested direction.">
-        <SpatialActionPanel className="spatial-navigation-action:focus" title="focus action" caption="move to neighbor" />
-      </DemoSection>
-      <DemoSection label="spatial-navigation-action:scroll" note="Keeps a scroll container moving instead of immediately leaving it for another focus target.">
-        <SpatialActionPanel className="spatial-navigation-action:scroll" title="scroll container" caption="scroll before leaving" scroll />
-        <BrowserGatedCssNote property="spatial-navigation-action" value="scroll" effect="guaranteed live keyboard scroll behavior" />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="spatial-navigation-action"
+      intro="Chooses whether directional navigation should move focus or scroll a container."
+      examplesNote="Core action keywords: automatic behavior, focus movement, and scroll-first behavior."
+      reference={<NavigationTokenReference property="spatial-navigation-action" cssKeywordValues={["auto", "focus", "scroll"]} />}
+      referenceNote="CSS keywords and global keywords for spatial-navigation-action."
+    >
+      <NavigationCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "Let the browser decide, explicitly move focus, or keep a scroll container moving first.",
+            samples: [
+              <SpatialActionPanel key="auto" className="spatial-navigation-action:auto" title="automatic action" caption="browser chooses" />,
+              <SpatialActionPanel key="focus" className="spatial-navigation-action:focus" title="focus action" caption="move to neighbor" />,
+              <div key="scroll" style={{ display: "grid", gap: 8 }}>
+                <SpatialActionPanel className="spatial-navigation-action:scroll" title="scroll container" caption="scroll before leaving" scroll />
+                <BrowserGatedCssNote property="spatial-navigation-action" value="scroll" effect="guaranteed live keyboard scroll behavior" />
+              </div>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
 
 export function SpatialNavigationFunctionDemo() {
   return (
-    <DemoCanvas title="spatial-navigation-function" intro="Chooses the algorithm used to select the next directional focus target.">
-      <DemoSection label="spatial-navigation-function:normal" note="Uses distance-based selection, so the nearest directional candidate wins.">
-        <SpatialFunctionMap className="spatial-navigation-function:normal" title="normal search" caption="nearest candidate" />
-      </DemoSection>
-      <DemoSection label="spatial-navigation-function:grid" note="Favors aligned rows and columns for grid-oriented movement.">
-        <SpatialFunctionMap className="spatial-navigation-function:grid" title="grid-oriented movement" caption="aligned candidate" aligned />
-        <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="guaranteed live spatial-navigation algorithm changes" />
-      </DemoSection>
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="spatial-navigation-function"
+      intro="Chooses the algorithm used to select the next directional focus target."
+      examplesNote="Core function keywords: nearest-candidate search and grid-oriented movement."
+      reference={<NavigationTokenReference property="spatial-navigation-function" cssKeywordValues={["normal", "grid"]} />}
+      referenceNote="CSS keywords and global keywords for spatial-navigation-function."
+    >
+      <NavigationCoreExamples
+        groups={[
+          {
+            title: "CSS keywords",
+            note: "Use distance-based selection, or favor aligned rows and columns for grid-like controls.",
+            samples: [
+              <SpatialFunctionMap key="normal" className="spatial-navigation-function:normal" title="normal search" caption="nearest candidate" />,
+              <div key="grid" style={{ display: "grid", gap: 8 }}>
+                <SpatialFunctionMap className="spatial-navigation-function:grid" title="grid-oriented movement" caption="aligned candidate" aligned />
+                <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="guaranteed live spatial-navigation algorithm changes" />
+              </div>,
+            ],
+          },
+        ]}
+      />
+    </DemoCanvasWithReference>
   );
 }
