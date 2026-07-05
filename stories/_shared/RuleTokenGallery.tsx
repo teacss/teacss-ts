@@ -3,7 +3,7 @@ import { formatCss } from "../_vocab/formatCss";
 import { SYNTAX_COLOR_STYLE, SYNTAX_COLOR_VARS, type SyntaxColorRole } from "../syntax/syntaxColors";
 import { HighlightedCode } from "./CodeHighlight";
 import { explainCssDeclarations } from "./cssValueLearning";
-import { DemoSection, useStandardExamplesContext } from "./DemoCanvas";
+import { useStandardExamplesContext } from "./DemoCanvas";
 
 export type RuleTokenRow = {
   className: string;
@@ -32,13 +32,8 @@ export type RuleReferenceGroup = {
 
 export const ruleMono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 export const ruleFrame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
-export const ruleStack: CSSProperties = { display: "grid", gap: 14 };
 export const rulePreviewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 
-const surface: CSSProperties = { ...ruleFrame, padding: 14, overflow: "auto" };
-const classGroup: CSSProperties = { display: "grid", gap: 6 };
-const classGroupTitle: CSSProperties = { margin: 0, color: "color-mix(in oklab, currentColor 58%, transparent)", fontFamily: ruleMono, fontSize: 12, fontWeight: 600 };
-const classList: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 8, fontFamily: ruleMono, fontSize: 12.5 };
 const referenceSection: CSSProperties = { display: "grid", gap: 12, paddingTop: 2 };
 const referenceGroups: CSSProperties = { display: "grid", gap: 0 };
 const referenceGroup: CSSProperties = { display: "grid", gap: 5, alignItems: "start", minInlineSize: 0, margin: 0, border: 0, padding: "1px 0 7px" };
@@ -68,11 +63,6 @@ const referenceCss = `
 `;
 const anchorName = (name: string) => ({ anchorName: name }) as unknown as CSSProperties;
 const positionAnchor = (name: string) => ({ positionAnchor: name }) as unknown as CSSProperties;
-const guidanceGroupKey = (className: string, bareGroupTitle: string) => {
-  const colonIndex = className.indexOf(":");
-  if (colonIndex === -1) return bareGroupTitle;
-  return `${className.slice(0, colonIndex)}:`;
-};
 
 type SyntaxSegment = {
   text: string;
@@ -194,10 +184,6 @@ function SyntaxTokenText({ token }: { token: string }) {
   );
 }
 
-function SyntaxColorTheme() {
-  return <style>{SYNTAX_COLOR_STYLE}</style>;
-}
-
 function RuleReferenceTheme() {
   return <style>{`${SYNTAX_COLOR_STYLE}\n${referenceCss}`}</style>;
 }
@@ -262,68 +248,6 @@ function StaticRuleToken({ className }: { className: string }) {
   );
 }
 
-export function RuleExample({ label, note, children }: { label: string; note?: ReactNode; children: ReactNode }) {
-  return (
-    <DemoSection label={label} note={note}>
-      <div style={surface}>{children}</div>
-    </DemoSection>
-  );
-}
-
-export function RuleGuidanceSection({
-  label,
-  note,
-  rows,
-  guidanceHeader = "Design guidance",
-  anchorPrefix = "guidance",
-  bareGroupTitle = "bare shorthands",
-  children,
-}: {
-  label: string;
-  note?: ReactNode;
-  rows: readonly RuleGuidanceRow[];
-  guidanceHeader?: "Design guidance" | "Description";
-  anchorPrefix?: string;
-  bareGroupTitle?: string;
-  children?: ReactNode;
-}) {
-  const examplesContext = useStandardExamplesContext();
-  if (examplesContext?.suppressInlineReferences) {
-    return children ? (
-      <DemoSection label={label} note={note}>
-        {children}
-      </DemoSection>
-    ) : null;
-  }
-
-  return (
-    <DemoSection label={label} note={note}>
-      <div style={ruleStack}>
-        <RuleGuidanceList rows={rows} guidanceHeader={guidanceHeader} anchorPrefix={anchorPrefix} bareGroupTitle={bareGroupTitle} />
-        {children}
-      </div>
-    </DemoSection>
-  );
-}
-
-export function RuleTokenGroups({ groups, anchorPrefix }: { groups: readonly RuleTokenGroup[]; anchorPrefix: string }) {
-  return (
-    <>
-      <SyntaxColorTheme />
-      {groups.map((group, groupIndex) => (
-        <div key={`${group.title}-${groupIndex}`} style={classGroup}>
-          <p style={classGroupTitle}>{group.title}</p>
-          <div style={classList}>
-            {group.rows.map((row, rowIndex) => (
-              <RuleGuidanceToken key={row.className} row={row} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} />
-            ))}
-          </div>
-        </div>
-      ))}
-    </>
-  );
-}
-
 export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute }: { groups: readonly RuleReferenceGroup[]; anchorPrefix: string; groupDataAttribute?: `data-${string}` }) {
   const examplesContext = useStandardExamplesContext();
   if (examplesContext?.suppressInlineReferences) return null;
@@ -358,36 +282,6 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
           );
         })}
       </div>
-    </section>
-  );
-}
-
-export function RuleGuidanceList({ rows, guidanceHeader = "Design guidance", anchorPrefix = "guidance", bareGroupTitle = "bare shorthands" }: { rows: readonly RuleGuidanceRow[]; guidanceHeader?: "Design guidance" | "Description"; anchorPrefix?: string; bareGroupTitle?: string }) {
-  const groups = new Map<string, RuleGuidanceRow[]>();
-  for (const row of rows) {
-    const key = guidanceGroupKey(row.className, bareGroupTitle);
-    const groupRows = groups.get(key);
-    if (groupRows) groupRows.push(row);
-    else groups.set(key, [row]);
-  }
-
-  return (
-    <section style={ruleStack} aria-label={guidanceHeader}>
-      <SyntaxColorTheme />
-      {Array.from(groups, ([title, groupRows], groupIndex) => (
-        <div key={`${title}-${groupIndex}`} style={classGroup}>
-          <p style={classGroupTitle}>{title}</p>
-          <div style={classList}>
-            {groupRows.map((row, rowIndex) =>
-              row.css ? (
-                <RuleGuidanceToken key={row.className} row={{ className: row.className, css: row.css }} anchor={`--rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} tooltipId={`rg-${anchorPrefix}-${groupIndex}-${rowIndex}`} guidance={row.guidance} />
-              ) : (
-                <StaticRuleToken key={row.className} className={row.className} />
-              ),
-            )}
-          </div>
-        </div>
-      ))}
     </section>
   );
 }
