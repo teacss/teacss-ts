@@ -1986,9 +1986,6 @@ export function PositionVisibilityDemo() {
   );
 }
 
-// Remaining anchor-positioning properties below keep compact examples until
-// their paired placement pages are organized.
-
 function TryStep({ children, active = false }: { children: string; active?: boolean }) {
   return (
     <span
@@ -2006,17 +2003,29 @@ function TryStep({ children, active = false }: { children: string; active?: bool
   );
 }
 
-function PositionTryFallbackScene({ className, result, detail, steps, placement }: { className: string; result: string; detail: string; steps: string[]; placement: "clipped" | "block" | "inline" | "named" | "ordered" }) {
+function PositionTryFallbackScene({ className, result, detail, steps, placement }: { className: string; result: string; detail: string; steps: string[]; placement: "clipped" | "block" | "inline" | "start" | "x" | "y" | "top" | "inlineEnd" | "span" | "named" | "ordered" }) {
   const panelStyle =
     placement === "clipped"
       ? { insetBlockStart: -8, insetInlineEnd: 18, opacity: 0.58 }
       : placement === "block"
         ? { insetBlockStart: 76, insetInlineEnd: 18 }
         : placement === "inline"
-          ? { insetBlockStart: 38, insetInlineStart: 14 }
-          : placement === "named"
-            ? { insetBlockStart: 74, insetInlineStart: 26 }
-            : { insetBlockStart: 72, insetInlineStart: 78 };
+          ? { insetBlockStart: 38, insetInlineStart: 10, width: 112 }
+          : placement === "start"
+            ? { insetBlockStart: 38, insetInlineStart: 10, width: 112 }
+            : placement === "x"
+              ? { insetBlockStart: 38, insetInlineStart: 10, width: 112 }
+              : placement === "y"
+                ? { insetBlockStart: 84, insetInlineEnd: 18 }
+                : placement === "top"
+                  ? { insetBlockStart: 22, insetInlineStart: "42%" }
+                  : placement === "inlineEnd"
+                    ? { insetBlockStart: 54, insetInlineEnd: 8 }
+                    : placement === "span"
+                      ? { insetBlockStart: 56, insetInlineStart: 28, insetInlineEnd: 28, width: "auto" }
+                      : placement === "named"
+                        ? { insetBlockStart: 74, insetInlineStart: 12, width: 118 }
+                        : { insetBlockStart: 72, insetInlineStart: 22, width: 118 };
 
   return (
     <div style={{ ...frame, minHeight: 166, display: "grid", gridTemplateColumns: "minmax(128px, 0.85fr) minmax(220px, 1.15fr)", gap: 12, alignItems: "stretch", overflow: "hidden" }}>
@@ -2064,6 +2073,138 @@ function PositionTryFallbackScene({ className, result, detail, steps, placement 
   );
 }
 
+function PositionTryFallbackSample({ className, scene, surfaceStyle, tokens = [className] }: { className: string; scene: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={surfaceStyle}>{scene}</div>
+    </div>
+  );
+}
+
+const positionTryFallbacksGlobalTokens = ["position-try-fallbacks:inherit", "position-try-fallbacks:initial", "position-try-fallbacks:revert", "position-try-fallbacks:revert-layer", "position-try-fallbacks:unset"] as const;
+
+function PositionTryFallbacksGlobalKeywordsSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={positionTryFallbacksGlobalTokens} />
+      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
+        <span className="position-try-fallbacks:inherit" style={anchorScopeTarget}>
+          inherit
+        </span>
+        <span className="position-try-fallbacks:initial" style={anchorScopeTarget}>
+          initial
+        </span>
+        <span className="position-try-fallbacks:revert" style={anchorScopeTarget}>
+          revert
+        </span>
+        <span className="position-try-fallbacks:revert-layer" style={anchorScopeTarget}>
+          revert-layer
+        </span>
+        <span className="position-try-fallbacks:unset" style={anchorScopeTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const positionTryFallbacksExtraReferenceRows = [
+  standardGeneratedReferenceRow("position-try-fallbacks:flip-x", "position-try-fallbacks:flip-x;", "Tries the opposite physical x-axis side when the preferred placement does not fit."),
+  standardGeneratedReferenceRow("position-try-fallbacks:flip-y", "position-try-fallbacks:flip-y;", "Tries the opposite physical y-axis side when the preferred placement does not fit."),
+  standardGeneratedReferenceRow("position-try-fallbacks:span-all", "position-try-fallbacks:span-all;", "Uses a spanning anchor-position area as a fallback candidate."),
+  standardGeneratedReferenceRow("position-try-fallbacks:$fallbacks", "position-try-fallbacks:var(--fallbacks);", "Reads the fallback placement list from a CSS variable."),
+  standardGeneratedReferenceRow("position-try-fallbacks:inherit", "position-try-fallbacks:inherit;", "Inherits the position-try-fallbacks list."),
+  standardGeneratedReferenceRow("position-try-fallbacks:initial", "position-try-fallbacks:initial;", "Resets position-try-fallbacks to its initial value."),
+  standardGeneratedReferenceRow("position-try-fallbacks:revert", "position-try-fallbacks:revert;", "Reverts position-try-fallbacks through the cascade."),
+  standardGeneratedReferenceRow("position-try-fallbacks:revert-layer", "position-try-fallbacks:revert-layer;", "Reverts position-try-fallbacks through the current cascade layer."),
+  standardGeneratedReferenceRow("position-try-fallbacks:unset", "position-try-fallbacks:unset;", "Unsets position-try-fallbacks through inheritance rules."),
+];
+
+const positionTryFallbacksExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Preferred placement",
+    note: "position-try-fallbacks:none keeps only the preferred placement, so an overflowing panel has no alternate candidate.",
+    samples: [
+      {
+        key: "position-try-fallbacks-none",
+        node: <PositionTryFallbackSample className="position-try-fallbacks:none" scene={<PositionTryFallbackScene className="position-try-fallbacks:none" result="preferred overflows" detail="no fallback" steps={["preferred"]} placement="clipped" />} />,
+      },
+    ],
+  },
+  {
+    title: "Built-in flips",
+    note: "Flip keywords try the opposite block, inline, logical start, or physical axis side when the preferred side is crowded.",
+    samples: [
+      {
+        key: "position-try-fallbacks-flips",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryFallbackSample className="position-try-fallbacks:flip-block" scene={<PositionTryFallbackScene className="position-try-fallbacks:flip-block" result="flipped block" detail="below anchor" steps={["preferred", "flip-block"]} placement="block" />} />
+            <PositionTryFallbackSample className="position-try-fallbacks:flip-inline" scene={<PositionTryFallbackScene className="position-try-fallbacks:flip-inline" result="flipped inline" detail="left side" steps={["preferred", "flip-inline"]} placement="inline" />} />
+            <PositionTryFallbackSample className="position-try-fallbacks:flip-start" scene={<PositionTryFallbackScene className="position-try-fallbacks:flip-start" result="flipped start" detail="logical start" steps={["preferred", "flip-start"]} placement="start" />} />
+            <PositionTryFallbackSample className="position-try-fallbacks:flip-x" scene={<PositionTryFallbackScene className="position-try-fallbacks:flip-x" result="flipped x" detail="physical x" steps={["preferred", "flip-x"]} placement="x" />} />
+            <PositionTryFallbackSample className="position-try-fallbacks:flip-y" scene={<PositionTryFallbackScene className="position-try-fallbacks:flip-y" result="flipped y" detail="physical y" steps={["preferred", "flip-y"]} placement="y" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Area fallback placements",
+    note: "Position-area keywords can be used directly as fallback candidates when a specific anchor grid region should be tried.",
+    samples: [
+      {
+        key: "position-try-fallbacks-areas",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryFallbackSample className="position-try-fallbacks:top" scene={<PositionTryFallbackScene className="position-try-fallbacks:top" result="top area" detail="above anchor" steps={["preferred", "top"]} placement="top" />} />
+            <PositionTryFallbackSample className="position-try-fallbacks:inline-end" scene={<PositionTryFallbackScene className="position-try-fallbacks:inline-end" result="inline end" detail="right side" steps={["preferred", "inline-end"]} placement="inlineEnd" />} />
+            <PositionTryFallbackSample className="position-try-fallbacks:span-all" scene={<PositionTryFallbackScene className="position-try-fallbacks:span-all" result="span all" detail="full area" steps={["preferred", "span-all"]} placement="span" />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Custom fallback names",
+    note: "Dashed identifiers reference named @position-try options for project-specific placement recipes.",
+    samples: [
+      {
+        key: "position-try-fallbacks-custom",
+        node: <PositionTryFallbackSample className="position-try-fallbacks:--fallback" scene={<PositionTryFallbackScene className="position-try-fallbacks:--fallback" result="named try option" detail="--fallback" steps={["preferred", "--fallback"]} placement="named" />} />,
+      },
+    ],
+  },
+  {
+    title: "Ordered and variable lists",
+    note: "Bracket syntax preserves a comma-separated fallback list; CSS variables keep the list configurable per component.",
+    samples: [
+      {
+        key: "position-try-fallbacks-lists",
+        node: (
+          <div style={anchorSamples}>
+            <PositionTryFallbackSample
+              className="position-try-fallbacks:[flip-inline_flip-block,_--fallback]"
+              scene={<PositionTryFallbackScene className="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" result="ordered fallback" detail="third option" steps={["flip-inline", "flip-block", "--fallback"]} placement="ordered" />}
+            />
+            <PositionTryFallbackSample
+              className="position-try-fallbacks:$fallbacks"
+              surfaceStyle={{ "--fallbacks": "flip-block" } as CSSProperties}
+              scene={<PositionTryFallbackScene className="position-try-fallbacks:$fallbacks" result="variable list" detail="var(--fallbacks)" steps={["preferred", "var(--fallbacks)"]} placement="block" />}
+            />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the fallback list should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "position-try-fallbacks-globals", node: <PositionTryFallbacksGlobalKeywordsSample /> }],
+  },
+];
+
 export function PositionTryFallbacksDemo() {
   return (
     <PositioningCanvas
@@ -2072,29 +2213,14 @@ export function PositionTryFallbacksDemo() {
       property="position-try-fallbacks"
       label="position-try-fallbacks:"
       note="Fallback lists give an anchored panel alternate placements when the preferred side is clipped or crowded."
-    >
-      <DemoSection label="position-try-fallbacks:none" note="Leaves the preferred placement in place, even when it overflows the available viewport area.">
-        <PositionTryFallbackScene className="position-try-fallbacks:none" result="preferred overflows" detail="no fallback" steps={["preferred"]} placement="clipped" />
-      </DemoSection>
-
-      <DemoSection label="position-try-fallbacks:flip-block" note="Tries the opposite block side so a panel above an anchor can move below it when the top edge is crowded.">
-        <PositionTryFallbackScene className="position-try-fallbacks:flip-block" result="flipped block" detail="below anchor" steps={["preferred", "flip-block"]} placement="block" />
-      </DemoSection>
-
-      <DemoSection label="position-try-fallbacks:flip-inline" note="Tries the opposite inline side so a panel near the right edge can move to the left side of the anchor.">
-        <PositionTryFallbackScene className="position-try-fallbacks:flip-inline" result="flipped inline" detail="left side" steps={["preferred", "flip-inline"]} placement="inline" />
-      </DemoSection>
-
-      <DemoSection label="position-try-fallbacks:--fallback" note="Uses a named @position-try option when a project needs a custom fallback placement.">
-        <PositionTryFallbackScene className="position-try-fallbacks:--fallback" result="named try option" detail="--fallback" steps={["preferred", "--fallback"]} placement="named" />
-      </DemoSection>
-
-      <DemoSection label="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" note="Lists multiple fallback attempts in order, including a named custom option after built-in flips.">
-        <PositionTryFallbackScene className="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" result="ordered fallback" detail="third option" steps={["flip-inline", "flip-block", "--fallback"]} placement="ordered" />
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={positionTryFallbacksExampleGroups}
+      extraReferenceRows={positionTryFallbacksExtraReferenceRows}
+    />
   );
 }
+
+// Remaining anchor-positioning properties below keep compact examples until
+// their paired placement pages are organized.
 
 function PositionTryOrderCandidate({ active, className, title, detail, style }: { active: boolean; className: string; title: string; detail: string; style: Record<string, string | number> }) {
   return (

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionVisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionTryFallbacksDemo, PositionVisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -219,5 +219,35 @@ describe("PositionVisibilityDemo", () => {
     expect(html.includes("position-vis:revert")).toEqual(true);
     expect(html.includes("position-vis:revert-layer")).toEqual(true);
     expect(html.includes("position-vis:unset")).toEqual(true);
+  });
+});
+
+describe("PositionTryFallbacksDemo", () => {
+  it("organizes examples across position-try-fallbacks forms", () => {
+    const html = renderToStaticMarkup(<PositionTryFallbacksDemo />);
+
+    expect(html.includes("Preferred placement")).toEqual(true);
+    expect(html.includes("Built-in flips")).toEqual(true);
+    expect(html.includes("Area fallback placements")).toEqual(true);
+    expect(html.includes("Custom fallback names")).toEqual(true);
+    expect(html.includes("Ordered and variable lists")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:none")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:flip-block")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:flip-inline")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:flip-start")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:flip-x")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:flip-y")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:top")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:inline-end")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:span-all")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:--fallback")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:[flip-inline_flip-block,_--fallback]")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:$fallbacks")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:inherit")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:initial")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:revert")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:revert-layer")).toEqual(true);
+    expect(html.includes("position-try-fallbacks:unset")).toEqual(true);
   });
 });
