@@ -447,6 +447,7 @@ const borderFromSamples = [
 const borderToSamples = [
   { className: "border-to:pink-500", sampleClassName: "border-width:4 border-linear-to:right border-from:teal-500 border-to:pink-500", children: "to pink" },
   { className: "border-to:transparent", sampleClassName: "border-width:4 border-linear-to:right border-from:teal-500 border-to:transparent", children: "transparent end" },
+  { className: "border-to:pink-500/50", sampleClassName: "border-width:4 border-linear-to:right border-from:teal-500 border-to:pink-500/50", children: "50% end" },
   { className: "border-to:[rebeccapurple]", sampleClassName: "border-width:4 border-linear-to:right border-from:teal-500 border-to:[rebeccapurple]", children: "arbitrary end" },
   { className: "border-to:$surface|transparent", sampleClassName: "border-width:4 border-linear-to:right border-from:teal-500 border-to:$surface|transparent", children: "var fallback" },
   { className: "border-to-position:50%", sampleClassName: "border-width:4 border-linear-to:right border-from:teal-500 border-to:pink-500 border-to-position:50%", children: "to @ 50%" },
@@ -483,24 +484,24 @@ const borderToExampleGroups: readonly CoreExampleGroup<BorderGradientSample>[] =
     samples: borderToSamples.slice(0, 1),
   },
   {
-    title: "Special and arbitrary colors",
-    note: "transparent fades the border out, while bracket syntax accepts raw CSS colors outside the TeaCSS palette.",
-    samples: borderToSamples.slice(1, 3),
+    title: "Special colors, opacity, and arbitrary colors",
+    note: "transparent fades the border out, /NN makes a palette stop partially transparent, and bracket syntax accepts raw CSS colors outside the TeaCSS palette.",
+    samples: borderToSamples.slice(1, 4),
   },
   {
     title: "CSS variable fallback",
     note: "Use $name|fallback when the end color is supplied by theme or component state.",
-    samples: borderToSamples.slice(3, 4),
+    samples: borderToSamples.slice(4, 5),
   },
   {
     title: "Stop positions",
     note: "border-to-position: moves where the final stop is reached. Bracket syntax keeps calc() offsets exact.",
-    samples: borderToSamples.slice(4),
+    samples: borderToSamples.slice(5),
   },
 ];
 
 const borderFromExamplesNote = "Each row focuses on one border-from authoring form: theme token, special colors, opacity, CSS variables, and stop positions.";
-const borderToExamplesNote = "Each row focuses on one border-to authoring form: theme token, special colors, arbitrary colors, CSS variables, and stop positions.";
+const borderToExamplesNote = "Each row focuses on one border-to authoring form: theme token, special colors, opacity, arbitrary colors, CSS variables, and stop positions.";
 const borderGradientStopReferenceNote = "Theme color tokens, CSS color keywords, TeaCSS-supported color and stop-position forms, and global keywords for gradient border stops.";
 
 function BorderFromExamplesSection() {

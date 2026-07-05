@@ -1,12 +1,19 @@
+import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { RuleGuidanceSection, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, ruleFrame } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 type FilterTarget = "foreground" | "backdrop";
 type FilterDemoRow = GeneratedGuidanceRow;
+type FilterExampleGroup = CoreExampleGroup<ReactNode>;
+type PaletteSwatchRow = FilterDemoRow & {
+  family: string;
+  step: string;
+};
 
 const filterTable = tables.filters as GeneratedVocabTable;
 const generatedTables = tables as Record<string, GeneratedVocabTable>;
@@ -62,6 +69,44 @@ const labelValue = (value: string) => {
 function rowsFor(property: string, guidance: (value: string, className: string) => ReactNode): FilterDemoRow[] {
   const sourceTable = Object.values(generatedTables).find((table) => Object.hasOwn(table, property)) ?? filterTable;
   return rowsForGeneratedGuidance(sourceTable, property, guidance);
+}
+
+function referenceRows(rows: readonly FilterDemoRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function rowsByValue(rows: readonly FilterDemoRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(row.value));
+}
+
+function withAdditionalRows(rows: readonly FilterDemoRow[], additionalRows: readonly FilterDemoRow[]) {
+  const seen = new Set(rows.map((row) => row.className));
+  return [
+    ...rows,
+    ...additionalRows.filter((row) => {
+      if (seen.has(row.className)) return false;
+      seen.add(row.className);
+      return true;
+    }),
+  ];
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function parsePaletteSwatch(row: FilterDemoRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+function FilterCoreExamples({ groups }: { groups: readonly FilterExampleGroup[] }) {
+  return <CoreExampleGroups groups={groups} listAttribute="data-filter-example-list" renderSamples={(group) => <>{group.samples}</>} rowAttribute="data-filter-example-row" sourceHint={filterSourceHint} />;
 }
 
 function cascadeGuidance(property: string, value: string) {
@@ -145,6 +190,91 @@ function backdropFilterKeywordGuidance(value: string) {
   return cascadeGuidance("backdrop-filter", value);
 }
 
+function filterReferenceRow(className: string, css: string, guidance: ReactNode): FilterDemoRow {
+  const colonIndex = className.indexOf(":");
+  return {
+    className,
+    css,
+    guidance,
+    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
+  };
+}
+
+function filterCss(property: "filter" | "backdrop-filter", value: string) {
+  if (property === "backdrop-filter") return `-webkit-backdrop-filter:${value};backdrop-filter:${value};`;
+  return `${property}:${value};`;
+}
+
+function filterArbitraryRow(property: "filter" | "backdrop-filter") {
+  return filterReferenceRow(`${property}:[blur(4px)]`, filterCss(property, "blur(4px)"), `Uses bracket syntax for a one-off ${property} function list.`);
+}
+
+function filterVariableRow(property: "filter" | "backdrop-filter") {
+  return filterReferenceRow(`${property}:$value`, filterCss(property, "var(--value)"), `Reads the full ${property} function list from a value-side CSS variable.`);
+}
+
+function FilterTokenReference({
+  anchorPrefix,
+  cssKeywordValues = [],
+  rows,
+  supportedFormRows = [],
+  supportedFormValues = [],
+  themeTokenValues = [],
+  title,
+}: {
+  anchorPrefix: string;
+  cssKeywordValues?: readonly string[];
+  rows: readonly FilterDemoRow[];
+  supportedFormRows?: readonly FilterDemoRow[];
+  supportedFormValues?: readonly string[];
+  themeTokenValues?: readonly string[];
+  title?: ReactNode;
+}) {
+  const themeTokenRows = rowsByValue(rows, themeTokenValues);
+  const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
+  const generatedSupportedRows = rows.filter((row) => !themeTokenRows.includes(row) && !cssKeywordRows.includes(row) && !isGlobalKeywordValue(row.value));
+  const supportedRows = withAdditionalRows(
+    generatedSupportedRows.filter((row) => !supportedFormValues.length || supportedFormValues.includes(row.value)),
+    supportedFormRows,
+  );
+  const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [];
+
+  if (themeTokenRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      rows: referenceRows(themeTokenRows),
+    });
+  }
+
+  if (cssKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(cssKeywordRows),
+    });
+  }
+
+  if (supportedRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedRows),
+    });
+  }
+
+  if (globalKeywordRows.length) {
+    groups.push({
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    });
+  }
+
+  return <TokenReferenceGroups anchorPrefix={anchorPrefix} groups={groups} title={title} />;
+}
+
 function safeSvgId(prefix: string, value: string) {
   return `${prefix}-${value.replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
 }
@@ -165,6 +295,105 @@ function filterColorGuidance(property: "flood-color" | "lighting-color", value: 
   return `Uses the ${value} palette color for ${target}.`;
 }
 
+function filterColorValue(row: FilterDemoRow, property: "flood-color" | "lighting-color") {
+  return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
+}
+
+const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+
+function ColorRampPreview({ property, rows }: { property: "flood-color" | "lighting-color"; rows: readonly PaletteSwatchRow[] }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: filterColorValue(row, property) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function filterColorPaletteGroups(rows: readonly FilterDemoRow[]) {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: FilterDemoRow[] = [];
+
+  for (const row of rows) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const groupRows = groups.get(swatchRow.family);
+    if (groupRows) groupRows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+}
+
+function filterColorInputRow(property: "flood-color" | "lighting-color", value: string, cssValue: string, guidance: ReactNode): FilterDemoRow {
+  return {
+    className: `${property}:${value}`,
+    css: `${property}:${cssValue};`,
+    guidance,
+    value,
+  };
+}
+
+function FilterColorTokenReference({ property, rows }: { property: "flood-color" | "lighting-color"; rows: readonly FilterDemoRow[] }) {
+  const paletteGroups = filterColorPaletteGroups(rows.filter((row) => !isGlobalKeywordValue(row.value)));
+  const specialColorRows = paletteGroups.special.filter((row) => !isGlobalKeywordValue(row.value));
+  const cssKeywordRows: FilterDemoRow[] = [
+    ...specialColorRows,
+    ...Array.from(cssNamedColors)
+      .filter((value) => !specialColorRows.some((row) => row.value === value))
+      .map((value) => filterColorInputRow(property, value, value, `Passes the CSS ${value} color keyword through as ${property}.`)),
+  ];
+  const supportedFormRows: FilterDemoRow[] = [
+    filterColorInputRow(property, "[#abc]", "#abc", `Uses a bracketed arbitrary color for ${property}.`),
+    filterColorInputRow(property, "[lab(50%_40_59.5)]", "lab(50% 40 59.5)", `Uses a bracketed CSS color function for ${property}.`),
+    filterColorInputRow(property, "$value", "var(--value)", `Reads ${property} from a value-side CSS variable.`),
+    filterColorInputRow(property, "$value|transparent", "var(--value, transparent)", `Reads ${property} from a CSS variable with a transparent fallback.`),
+    filterColorInputRow(property, "blue-800/50", "color-mix(in oklab, var(--color-blue-800) 50%, transparent)", `Applies TeaCSS opacity syntax to a palette color for ${property}.`),
+    filterColorInputRow(property, "current/50", "color-mix(in oklab, currentColor 50%, transparent)", `Applies TeaCSS opacity syntax to currentColor for ${property}.`),
+    filterColorInputRow(property, "$value/50", "color-mix(in oklab, var(--value) 50%, transparent)", `Applies TeaCSS opacity syntax to a CSS variable color for ${property}.`),
+    filterColorInputRow(property, "[#abc]/30", "color-mix(in oklab, #abc 30%, transparent)", `Applies TeaCSS opacity syntax to a bracketed arbitrary color for ${property}.`),
+  ];
+  const globalKeywordRows = (globalKeywords as readonly string[]).map((value) => filterColorInputRow(property, value, value, cascadeGuidance(property, value)));
+  const scopeAttribute = `data-${property.replace("-", "")}-token-reference` as `data-${string}`;
+  const groups: RuleReferenceGroup[] = [
+    ...paletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ColorRampPreview property={property} rows={group.rows} />,
+      tokenColumns: 6,
+      rows: referenceRows(group.rows),
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedFormRows),
+    },
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={property} css={tokenReferenceNaturalColumnsCss(scopeAttribute, 6)} groupDataAttribute="data-family" groups={groups} scopeAttribute={scopeAttribute} title={tokenReferenceTitles.themeTokens} />;
+}
+
 function floodOpacityGuidance(value: string) {
   if (value === "0") return "Makes the flood filter primitive fully transparent.";
   if (value === "100") return "Uses the flood filter primitive at full opacity.";
@@ -176,17 +405,6 @@ function colorInterpolationFiltersGuidance(value: string) {
   if (value === "sRGB") return "Runs filter primitive color operations in sRGB, matching common screen color math.";
   if (value === "linearRGB") return "Runs filter primitive color operations in linear RGB, the W3C initial value for SVG filter effects.";
   return cascadeGuidance("color-interpolation-filters", value);
-}
-
-function FilterGuidedDemo({ title, intro, label, note, rows, children }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly FilterDemoRow[]; children: ReactNode }) {
-  return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`filters-${title}`}>
-        {children}
-        <span hidden data-source={filterSourceHint} />
-      </RuleGuidanceSection>
-    </DemoCanvas>
-  );
 }
 
 function FloodPreview({ className, label }: { className: string; label: string }) {
@@ -400,30 +618,45 @@ function BackdropKeywordSamples({ rows }: { rows: readonly FilterDemoRow[] }) {
   );
 }
 
+const filterReferenceNote = "Generated TeaCSS filter tokens, supported forms, and global keywords for this property.";
+const filterColorReferenceNote = "Theme color tokens, CSS color keywords, TeaCSS-supported color forms, and global keywords for this SVG filter color property.";
+const percentExampleValues = ["0", "50", "100"] as const;
+const hueExampleValues = ["0", "90", "180", "270"] as const;
+const blurThemeValues = ["1x", "2x", "3x", "4x", "5x", "6x"] as const;
+const blurExampleValues = ["none", "2x", "4x", "6x"] as const;
+const dropShadowThemeValues = ["1x", "2x", "3x", "4x", "5x"] as const;
+const dropShadowExampleValues = ["none", "1x", "3x", "5x"] as const;
+
 function PercentForegroundDemo({ property, kind, intro, note }: { property: string; kind: Exclude<Parameters<typeof percentGuidance>[0], "opacity">; intro: ReactNode; note: ReactNode }) {
   const rows = rowsFor(property, (value) => percentGuidance(kind, value, "foreground"));
   return (
-    <FilterGuidedDemo title={property} intro={intro} note={note} rows={rows}>
-      <ForegroundSamples rows={rows} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference title={property} intro={intro} examplesNote={note} reference={<FilterTokenReference anchorPrefix={`filters-${property}`} rows={rows} />} referenceNote={filterReferenceNote}>
+      <FilterCoreExamples groups={[{ title: "Supported forms", note, samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, percentExampleValues)} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 function PercentBackdropDemo({ property, kind, intro, note }: { property: string; kind: Parameters<typeof percentGuidance>[0]; intro: ReactNode; note: ReactNode }) {
   const rows = rowsFor(property, (value) => percentGuidance(kind, value, "backdrop"));
   return (
-    <FilterGuidedDemo title={property} intro={intro} note={note} rows={rows}>
-      <BackdropSamples property={property} rows={rows} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference title={property} intro={intro} examplesNote={note} reference={<FilterTokenReference anchorPrefix={`filters-${property}`} rows={rows} />} referenceNote={filterReferenceNote}>
+      <FilterCoreExamples groups={[{ title: "Supported forms", note, samples: [<BackdropSamples key="samples" property={property} rows={rowsByValue(rows, percentExampleValues)} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BlurDemo() {
   const rows = rowsFor("blur", (value) => blurGuidance(value, "foreground"));
   return (
-    <FilterGuidedDemo title="blur" intro="Gaussian blur softens the whole element. Larger steps spread pixels farther from their original edge." note="Use blur for foreground effects; use backdrop-blur when the page behind a translucent panel should soften." rows={rows}>
-      <ForegroundSamples rows={rows} baseStyle={swatch} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="blur"
+      intro="Gaussian blur softens the whole element. Larger steps spread pixels farther from their original edge."
+      examplesNote="Use blur for foreground effects; use backdrop-blur when the page behind a translucent panel should soften."
+      reference={<FilterTokenReference anchorPrefix="filters-blur" rows={rows} themeTokenValues={blurThemeValues} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Theme blur tokens", note: "blur:<step> uses the generated blur scale; blur:none clears the foreground blur.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, blurExampleValues)} baseStyle={swatch} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -454,36 +687,60 @@ export function InvertDemo() {
 export function HueRotateDemo() {
   const rows = rowsFor("hue-rotate", (value) => hueGuidance(value, "foreground"));
   return (
-    <FilterGuidedDemo title="hue-rotate" intro="Hue rotation moves colors around the color wheel without directly changing brightness." note="The generated examples use common angles; arbitrary angle values can be used when a precise rotation is needed." rows={rows}>
-      <ForegroundSamples rows={rows} baseStyle={swatch} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="hue-rotate"
+      intro="Hue rotation moves colors around the color wheel without directly changing brightness."
+      examplesNote="The generated examples use common angles; arbitrary angle values can be used when a precise rotation is needed."
+      reference={<FilterTokenReference anchorPrefix="filters-hue-rotate" rows={rows} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Angle steps", note: "Unitless values resolve to degrees and move the element's colors around the hue wheel.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, hueExampleValues)} baseStyle={swatch} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function DropShadowDemo() {
   const rows = rowsFor("drop-shadow", dropShadowGuidance);
   return (
-    <FilterGuidedDemo title="drop-shadow" intro="Drop shadow is a filter shadow that follows the rendered alpha shape, not the element's rectangular box." note="Use box-shadow for layout boxes. Use drop-shadow for transparent PNGs, clipped shapes, and icons." rows={rows}>
-      <ForegroundSamples rows={rows} baseStyle={shapeSwatch} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="drop-shadow"
+      intro="Drop shadow is a filter shadow that follows the rendered alpha shape, not the element's rectangular box."
+      examplesNote="Use box-shadow for layout boxes. Use drop-shadow for transparent PNGs, clipped shapes, and icons."
+      reference={<FilterTokenReference anchorPrefix="filters-drop-shadow" rows={rows} themeTokenValues={dropShadowThemeValues} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Theme shadow tokens", note: "drop-shadow:<step> follows the element alpha mask, while drop-shadow:none clears the effect.", samples: [<ForegroundSamples key="samples" rows={rowsByValue(rows, dropShadowExampleValues)} baseStyle={shapeSwatch} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function FilterDemo() {
   const rows = rowsFor("filter", filterKeywordGuidance);
   return (
-    <FilterGuidedDemo title="filter" label="filter: / filter" intro="filter controls the final foreground filter pipeline." note="Filters compose: sub-filter utilities write CSS variables, and the bare filter utility emits the composed pipeline." rows={rows}>
-      <FilterKeywordSamples rows={rows} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="filter"
+      intro="filter controls the final foreground filter pipeline."
+      examplesNote="Filters compose: sub-filter utilities write CSS variables, and the bare filter utility emits the composed pipeline."
+      reference={<FilterTokenReference anchorPrefix="filters-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("filter"), filterVariableRow("filter")]} supportedFormValues={["filter"]} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: "filter enables the composed CSS variable pipeline, and filter:none clears every foreground filter.", samples: [<FilterKeywordSamples key="samples" rows={rowsByValue(rows, ["filter", "none"])} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function BackdropBlurDemo() {
   const rows = rowsFor("backdrop-blur", (value) => blurGuidance(value, "backdrop"));
   return (
-    <FilterGuidedDemo title="backdrop-blur" intro="Backdrop blur softens the content behind a translucent panel, not the panel's own text." note="Use it when foreground UI should stay readable while the page behind it becomes secondary." rows={rows}>
-      <BackdropSamples property="backdrop-blur" rows={rows} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="backdrop-blur"
+      intro="Backdrop blur softens the content behind a translucent panel, not the panel's own text."
+      examplesNote="Use it when foreground UI should stay readable while the page behind it becomes secondary."
+      reference={<FilterTokenReference anchorPrefix="filters-backdrop-blur" rows={rows} themeTokenValues={blurThemeValues} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Theme blur tokens", note: "backdrop-blur:<step> softens only the content behind the panel; backdrop-blur:none clears it.", samples: [<BackdropSamples key="samples" property="backdrop-blur" rows={rowsByValue(rows, blurExampleValues)} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -502,9 +759,15 @@ export function BackdropGrayscaleDemo() {
 export function BackdropHueRotateDemo() {
   const rows = rowsFor("backdrop-hue-rotate", (value) => hueGuidance(value, "backdrop"));
   return (
-    <FilterGuidedDemo title="backdrop-hue-rotate" intro="Backdrop hue rotation recolors the content behind the panel." note="Hue rotation affects only the content behind the overlay; the foreground text and border keep their own colors." rows={rows}>
-      <BackdropSamples property="backdrop-hue-rotate" rows={rows} />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="backdrop-hue-rotate"
+      intro="Backdrop hue rotation recolors the content behind the panel."
+      examplesNote="Hue rotation affects only the content behind the overlay; the foreground text and border keep their own colors."
+      reference={<FilterTokenReference anchorPrefix="filters-backdrop-hue-rotate" rows={rows} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Angle steps", note: "Unitless values resolve to degrees and rotate the backdrop hue without changing the foreground content.", samples: [<BackdropSamples key="samples" property="backdrop-hue-rotate" rows={rowsByValue(rows, hueExampleValues)} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
@@ -527,50 +790,74 @@ export function BackdropSepiaDemo() {
 export function BackdropFilterDemo() {
   const rows = rowsFor("backdrop-filter", backdropFilterKeywordGuidance);
   return (
-    <FilterGuidedDemo
+    <DemoCanvasWithReference
       title="backdrop-filter"
-      label="backdrop-filter: / backdrop-filter"
       intro="backdrop-filter controls the final pipeline for content behind an element."
-      note="backdrop-filter composes the generated backdrop-* utilities; arbitrary functions are available when a one-off filter function is clearer."
-      rows={rows}
+      examplesNote="backdrop-filter composes the generated backdrop-* utilities; arbitrary functions are available when a one-off filter function is clearer."
+      reference={<FilterTokenReference anchorPrefix="filters-backdrop-filter" cssKeywordValues={["none"]} rows={rows} supportedFormRows={[filterArbitraryRow("backdrop-filter"), filterVariableRow("backdrop-filter")]} supportedFormValues={["backdrop-filter"]} />}
+      referenceNote={filterReferenceNote}
     >
-      <BackdropKeywordSamples rows={rows} />
-    </FilterGuidedDemo>
+      <FilterCoreExamples groups={[{ title: "Pipeline controls", note: "backdrop-filter enables the composed backdrop pipeline, and backdrop-filter:none clears it.", samples: [<BackdropKeywordSamples key="samples" rows={rowsByValue(rows, ["backdrop-filter", "none"])} />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function ColorInterpolationFiltersDemo() {
   const rows = rowsFor("color-interpolation-filters", colorInterpolationFiltersGuidance);
   return (
-    <FilterGuidedDemo title="color-interpolation-filters" intro="color-interpolation-filters chooses the color space used by SVG filter primitive operations." note="Use this when an SVG filter needs predictable color math; the W3C initial value is linearRGB." rows={rows}>
-      <ColorInterpolationFiltersSamples />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="color-interpolation-filters"
+      intro="color-interpolation-filters chooses the color space used by SVG filter primitive operations."
+      examplesNote="Use this when an SVG filter needs predictable color math; the W3C initial value is linearRGB."
+      reference={<FilterTokenReference anchorPrefix="filters-color-interpolation-filters" cssKeywordValues={["auto", "sRGB", "linearRGB"]} rows={rows} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "CSS keywords", note: "The SVG keywords choose whether filter primitive color operations use browser defaults, sRGB, or linear RGB.", samples: [<ColorInterpolationFiltersSamples key="samples" />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function FloodColorDemo() {
   const rows = rowsFor("flood-color", (value) => filterColorGuidance("flood-color", value));
   return (
-    <FilterGuidedDemo title="flood-color" intro="flood-color fills the rectangle generated by an feFlood filter primitive." note="Pair it with flood-opacity when the flood should tint another shape without fully covering it." rows={rows}>
-      <FloodColorSamples />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="flood-color"
+      intro="flood-color fills the rectangle generated by an feFlood filter primitive."
+      examplesNote="Pair it with flood-opacity when the flood should tint another shape without fully covering it."
+      reference={<FilterColorTokenReference property="flood-color" rows={rows} />}
+      referenceNote={filterColorReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Theme colors and special values", note: "flood-color accepts theme palette tokens, currentColor, transparent, raw CSS colors, and variable-backed values.", samples: [<FloodColorSamples key="samples" />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function FloodOpacityDemo() {
   const rows = rowsFor("flood-opacity", floodOpacityGuidance);
   return (
-    <FilterGuidedDemo title="flood-opacity" intro="flood-opacity controls how strongly an feFlood filter primitive contributes its color." note="TeaCSS follows the same SVG opacity convention as fill-opacity: decimals pass through, while bare whole numbers become percentages." rows={rows}>
-      <FloodOpacitySamples />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="flood-opacity"
+      intro="flood-opacity controls how strongly an feFlood filter primitive contributes its color."
+      examplesNote="TeaCSS follows the same SVG opacity convention as fill-opacity: decimals pass through, while bare whole numbers become percentages."
+      reference={<FilterTokenReference anchorPrefix="filters-flood-opacity" rows={rows} />}
+      referenceNote={filterReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Opacity scale", note: "Bare whole numbers resolve to percentages, matching the other generated opacity scales.", samples: [<FloodOpacitySamples key="samples" />] }]} />
+    </DemoCanvasWithReference>
   );
 }
 
 export function LightingColorDemo() {
   const rows = rowsFor("lighting-color", (value) => filterColorGuidance("lighting-color", value));
   return (
-    <FilterGuidedDemo title="lighting-color" intro="lighting-color sets the light color used by SVG diffuse and specular lighting filter primitives." note="Use it on feDiffuseLighting or feSpecularLighting when the filter should cast tinted highlights." rows={rows}>
-      <LightingColorSamples />
-    </FilterGuidedDemo>
+    <DemoCanvasWithReference
+      title="lighting-color"
+      intro="lighting-color sets the light color used by SVG diffuse and specular lighting filter primitives."
+      examplesNote="Use it on feDiffuseLighting or feSpecularLighting when the filter should cast tinted highlights."
+      reference={<FilterColorTokenReference property="lighting-color" rows={rows} />}
+      referenceNote={filterColorReferenceNote}
+    >
+      <FilterCoreExamples groups={[{ title: "Theme colors and special values", note: "lighting-color accepts theme palette tokens, currentColor, transparent, raw CSS colors, and variable-backed values.", samples: [<LightingColorSamples key="samples" />] }]} />
+    </DemoCanvasWithReference>
   );
 }
