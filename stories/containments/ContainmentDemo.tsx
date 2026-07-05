@@ -52,6 +52,12 @@ const contentVisibilityBox: CSSProperties = {
   minHeight: 62,
   minWidth: 168,
 };
+const containerTypeSample: CSSProperties = { flex: "1 1 190px", minWidth: 0 };
+const containerTypeCard: CSSProperties = {
+  ...frame,
+  minHeight: 62,
+  minWidth: 168,
+};
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -160,10 +166,35 @@ const contentVisibilityGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRo
   value: row.className.slice(row.className.indexOf(":") + 1),
 }));
 
+const containerTypeSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "container-type:[size]",
+    css: "container-type:size;",
+    guidance: "Uses bracket syntax for an exact container-type keyword.",
+    value: "[size]",
+  },
+  {
+    className: "container-type:$x",
+    css: "container-type:var(--x);",
+    guidance: "Reads the query container mode from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
       <div className={className} style={{ ...containCard, ...style }}>
+        {children}
+      </div>
+    </Sample>
+  );
+}
+
+function ContainerTypeBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={containerTypeSample}>
+      <div className={className} style={{ ...containerTypeCard, ...style }}>
         {children}
       </div>
     </Sample>
@@ -207,9 +238,12 @@ function contentVisibilityGuidance(value: string) {
 function containerTypeGuidance(value: string) {
   const cascade = cascadeGuidance("container-type", value);
   if (cascade) return cascade;
+  if (value === "normal") return "Use to opt out of container query behavior.";
   if (value === "inline-size") return "Use for component containers whose descendants should respond to available inline width.";
   if (value === "size") return "Use when descendants may query both inline and block size.";
-  return "Use to opt out of container query behavior.";
+  if (value.startsWith("[")) return "Use bracket syntax for an exact container-type value.";
+  if (value.startsWith("$")) return "Read container-type from a value-side CSS variable.";
+  return `Sets container-type to ${value}.`;
 }
 
 function containerNameGuidance(value: string) {
@@ -239,15 +273,24 @@ export function ContainerTypeDemo() {
     <DemoCanvasWithReference
       title="container-type"
       intro="Makes the element a query container so descendants can react to its size."
-      examplesNote="Core container-type examples: opt out, inline-size queries, and two-axis size queries."
-      reference={<ContainmentTokenReference property="container-type" cssKeywordValues={["normal", "inline-size", "size"]} />}
-      referenceNote="CSS keywords and global keywords for container-type."
+      examplesNote="Core container-type examples: opt out, inline-size queries, two-axis size queries, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="container-type" cssKeywordValues={["normal", "inline-size", "size"]} supportedFormValues={["[size]", "$x"]} supportedFormRows={containerTypeSupportedFormRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for container-type."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "CSS keywords",
-            note: "The child switches from column to row at @container-sm because the parent is an inline-size query container.",
+            title: "No query container",
+            note: "container-type:normal opts the element out of query container behavior.",
+            samples: [
+              <ContainerTypeBox key="normal" label="container-type:normal" className="container-type:normal">
+                normal container
+              </ContainerTypeBox>,
+            ],
+          },
+          {
+            title: "Inline-size query container",
+            note: "container-type:inline-size lets descendants react to available inline width.",
             samples: [
               <Sample key="inline-size" label="container-type:inline-size">
                 <div className="container-type:inline-size" style={{ ...frame, resize: "horizontal", overflow: "auto", width: 420, minWidth: 220, maxWidth: "100%" }}>
@@ -261,11 +304,48 @@ export function ContainerTypeDemo() {
                   </div>
                 </div>
               </Sample>,
-              <Sample key="normal" label="container-type:normal">
-                <div className="container-type:normal" style={{ ...frame, width: 220 }}>
-                  normal container
-                </div>
-              </Sample>,
+            ],
+          },
+          {
+            title: "Size query container",
+            note: "container-type:size exposes both inline and block dimensions for descendants that need two-axis query context.",
+            samples: [
+              <ContainerTypeBox key="size" label="container-type:size" className="container-type:size" style={{ minHeight: 92 }}>
+                two-axis container
+              </ContainerTypeBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Bracket syntax and value-side variables keep exact or project-level container modes inspectable.",
+            samples: [
+              <ContainerTypeBox key="bracket" label="container-type:[size]" className="container-type:[size]" style={{ minHeight: 92 }}>
+                bracket size
+              </ContainerTypeBox>,
+              <ContainerTypeBox key="variable" label="container-type:$x" className="container-type:$x" style={{ "--x": "inline-size" } as CSSProperties}>
+                from --x
+              </ContainerTypeBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let container-type inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContainerTypeBox key="inherit" label="container-type:inherit" className="container-type:inherit">
+                inherit
+              </ContainerTypeBox>,
+              <ContainerTypeBox key="initial" label="container-type:initial" className="container-type:initial">
+                initial
+              </ContainerTypeBox>,
+              <ContainerTypeBox key="revert" label="container-type:revert" className="container-type:revert">
+                revert
+              </ContainerTypeBox>,
+              <ContainerTypeBox key="revert-layer" label="container-type:revert-layer" className="container-type:revert-layer">
+                revert-layer
+              </ContainerTypeBox>,
+              <ContainerTypeBox key="unset" label="container-type:unset" className="container-type:unset">
+                unset
+              </ContainerTypeBox>,
             ],
           },
         ]}

@@ -1,6 +1,28 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerTypeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+
+describe("ContainerTypeDemo", () => {
+  it("organizes examples across query container modes, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<ContainerTypeDemo />);
+
+    expect(html.includes("No query container")).toEqual(true);
+    expect(html.includes("Inline-size query container")).toEqual(true);
+    expect(html.includes("Size query container")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("container-type:normal")).toEqual(true);
+    expect(html.includes("container-type:inline-size")).toEqual(true);
+    expect(html.includes("container-type:size")).toEqual(true);
+    expect(html.includes("container-type:[size]")).toEqual(true);
+    expect(html.includes("container-type:$x")).toEqual(true);
+    expect(html.includes("container-type:inherit")).toEqual(true);
+    expect(html.includes("container-type:initial")).toEqual(true);
+    expect(html.includes("container-type:revert")).toEqual(true);
+    expect(html.includes("container-type:revert-layer")).toEqual(true);
+    expect(html.includes("container-type:unset")).toEqual(true);
+  });
+});
 
 describe("ContentVisibilityDemo", () => {
   it("organizes examples across rendering states, dynamic forms, and globals", () => {
