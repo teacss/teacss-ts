@@ -6,6 +6,6 @@ describe("Storybook manager config", () => {
     const source = readFileSync(".storybook/manager.ts", "utf8");
 
     expect(source).toContain("navSize");
-    expect(/navSize:\s*240\b/.test(source)).toEqual(true);
+    expect(/navSize:\s*220\b/.test(source)).toEqual(true);
   });
 });
