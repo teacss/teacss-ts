@@ -321,6 +321,106 @@ const breakBeforeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Neutral breaks",
+    note: "auto lets the formatter decide; avoid asks every fragmentation context to keep following content with this element when possible.",
+    samples: [
+      {
+        key: "break-after-neutral",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-after:auto">browser decides after this box</FragmentationSample>
+            <FragmentationSample className="break-after:avoid">avoid a break after this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Forced breaks",
+    note: "always requests a break in the current fragmentation context; all forces every relevant fragmentation context.",
+    samples: [
+      {
+        key: "break-after-forced",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-after:always">force a break after this box</FragmentationSample>
+            <FragmentationSample className="break-after:all">force all breaks after this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Page breaks",
+    note: "page-oriented values target printed or paged output, including left/right page sides and recto/verso book sides.",
+    samples: [
+      {
+        key: "break-after-page",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-after:avoid-page">avoid a page break after this box</FragmentationSample>
+            <FragmentationSample className="break-after:page">start a page after this box</FragmentationSample>
+            <FragmentationSample className="break-after:left">continue after a left page break</FragmentationSample>
+            <FragmentationSample className="break-after:right">continue after a right page break</FragmentationSample>
+            <FragmentationSample className="break-after:recto">continue after a recto page break</FragmentationSample>
+            <FragmentationSample className="break-after:verso">continue after a verso page break</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Column breaks",
+    note: "column and avoid-column are the easiest values to inspect in the browser because they affect multi-column layout.",
+    samples: [
+      {
+        key: "break-after-column",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-after:avoid-column">try to keep following content with this box</FragmentationSample>
+            <FragmentationSample className="break-after:column">start a new column after this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Region breaks",
+    note: "region values document CSS Region intent for engines or output targets that support region fragmentation.",
+    samples: [
+      {
+        key: "break-after-region",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-after:avoid-region">avoid a region break after this box</FragmentationSample>
+            <FragmentationSample className="break-after:region">start a region after this box</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when a break decision needs to inherit, reset, or roll back through the cascade.",
+    samples: [
+      {
+        key: "break-after-global",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-after:inherit">inherits the parent break behavior</FragmentationSample>
+            <FragmentationSample className="break-after:initial">uses the initial break behavior</FragmentationSample>
+            <FragmentationSample className="break-after:revert">reverts the break behavior</FragmentationSample>
+            <FragmentationSample className="break-after:revert-layer">reverts the current cascade layer</FragmentationSample>
+            <FragmentationSample className="break-after:unset">unsets the break behavior</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+];
+
 function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
@@ -421,7 +521,7 @@ export function BreakBeforeDemo() {
 export function BreakAfterDemo() {
   const rows = rowsFor("break-after", (value) => breakGuidance("break-after", value));
   return (
-    <GuidedContextDemo title="break-after" intro="Controls fragmentation after an element: column breaks, page breaks, and region breaks." note="Fragmentation values are most useful for print, generated documents, and multi-column text." rows={rows}>
+    <GuidedContextDemo title="break-after" intro="Controls fragmentation after an element: column breaks, page breaks, and region breaks." note="Fragmentation values are most useful for print, generated documents, and multi-column text." rows={rows} exampleGroups={breakAfterExampleGroups}>
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-after:column">starts a new column after this box</FragmentationSample>
         <FragmentationSample className="break-after:avoid-column">tries to keep following content with this box</FragmentationSample>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BreakBeforeDemo } from "./LayoutContextDemos";
+import { BreakAfterDemo, BreakBeforeDemo } from "./LayoutContextDemos";
 
 describe("BreakBeforeDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
@@ -31,5 +31,37 @@ describe("BreakBeforeDemo", () => {
     expect(html.includes("break-before:revert")).toEqual(true);
     expect(html.includes("break-before:revert-layer")).toEqual(true);
     expect(html.includes("break-before:unset")).toEqual(true);
+  });
+});
+
+describe("BreakAfterDemo", () => {
+  it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
+    const html = renderToStaticMarkup(<BreakAfterDemo />);
+
+    expect(html.includes("Neutral breaks")).toEqual(true);
+    expect(html.includes("Forced breaks")).toEqual(true);
+    expect(html.includes("Page breaks")).toEqual(true);
+    expect(html.includes("Column breaks")).toEqual(true);
+    expect(html.includes("Region breaks")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("break-after:auto")).toEqual(true);
+    expect(html.includes("break-after:avoid")).toEqual(true);
+    expect(html.includes("break-after:always")).toEqual(true);
+    expect(html.includes("break-after:all")).toEqual(true);
+    expect(html.includes("break-after:avoid-page")).toEqual(true);
+    expect(html.includes("break-after:page")).toEqual(true);
+    expect(html.includes("break-after:left")).toEqual(true);
+    expect(html.includes("break-after:right")).toEqual(true);
+    expect(html.includes("break-after:recto")).toEqual(true);
+    expect(html.includes("break-after:verso")).toEqual(true);
+    expect(html.includes("break-after:avoid-column")).toEqual(true);
+    expect(html.includes("break-after:column")).toEqual(true);
+    expect(html.includes("break-after:avoid-region")).toEqual(true);
+    expect(html.includes("break-after:region")).toEqual(true);
+    expect(html.includes("break-after:inherit")).toEqual(true);
+    expect(html.includes("break-after:initial")).toEqual(true);
+    expect(html.includes("break-after:revert")).toEqual(true);
+    expect(html.includes("break-after:revert-layer")).toEqual(true);
+    expect(html.includes("break-after:unset")).toEqual(true);
   });
 });
