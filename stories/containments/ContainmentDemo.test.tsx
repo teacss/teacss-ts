@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo, ContainerTypeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+import { ContainDemo, ContainerNameDemo, ContainerTypeDemo, ContentVisibilityDemo } from "./ContainmentDemo";
 
 describe("ContainerTypeDemo", () => {
   it("organizes examples across query container modes, dynamic forms, and globals", () => {
@@ -21,6 +21,28 @@ describe("ContainerTypeDemo", () => {
     expect(html.includes("container-type:revert")).toEqual(true);
     expect(html.includes("container-type:revert-layer")).toEqual(true);
     expect(html.includes("container-type:unset")).toEqual(true);
+  });
+});
+
+describe("ContainerNameDemo", () => {
+  it("organizes examples across named containers, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<ContainerNameDemo />);
+
+    expect(html.includes("No named container")).toEqual(true);
+    expect(html.includes("Named query containers")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("container-name:none")).toEqual(true);
+    expect(html.includes("container-name:sidebar")).toEqual(true);
+    expect(html.includes("container-name:main")).toEqual(true);
+    expect(html.includes("container-name:card")).toEqual(true);
+    expect(html.includes("container-name:[sidebar_card]")).toEqual(true);
+    expect(html.includes("container-name:$x")).toEqual(true);
+    expect(html.includes("container-name:inherit")).toEqual(true);
+    expect(html.includes("container-name:initial")).toEqual(true);
+    expect(html.includes("container-name:revert")).toEqual(true);
+    expect(html.includes("container-name:revert-layer")).toEqual(true);
+    expect(html.includes("container-name:unset")).toEqual(true);
   });
 });
 

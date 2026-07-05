@@ -58,6 +58,14 @@ const containerTypeCard: CSSProperties = {
   minHeight: 62,
   minWidth: 168,
 };
+const containerNameSample: CSSProperties = { flex: "1 1 390px", minWidth: 0 };
+const containerNameCard: CSSProperties = {
+  ...frame,
+  boxSizing: "border-box",
+  minHeight: 62,
+  minWidth: 168,
+  width: "100%",
+};
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -181,10 +189,42 @@ const containerTypeSupportedFormRows: ContainmentReferenceRow[] = [
   },
 ];
 
+const containerNameSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "container-name:[sidebar_card]",
+    css: "container-name:sidebar card;",
+    guidance: "Uses bracket syntax when an element should expose multiple container names.",
+    value: "[sidebar_card]",
+  },
+  {
+    className: "container-name:$x",
+    css: "container-name:var(--x);",
+    guidance: "Reads the query container name from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+const containerNameGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("container-name", "container-name").map((row) => ({
+  className: row.className,
+  css: row.css ?? `container-name:${row.className.slice(row.className.indexOf(":") + 1)};`,
+  guidance: row.guidance,
+  value: row.className.slice(row.className.indexOf(":") + 1),
+}));
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
       <div className={className} style={{ ...containCard, ...style }}>
+        {children}
+      </div>
+    </Sample>
+  );
+}
+
+function ContainerNameBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={containerNameSample}>
+      <div className={className} style={{ ...containerNameCard, ...style }}>
         {children}
       </div>
     </Sample>
@@ -247,9 +287,13 @@ function containerTypeGuidance(value: string) {
 }
 
 function containerNameGuidance(value: string) {
+  const cascade = cascadeGuidance("container-name", value);
+  if (cascade) return cascade;
   if (value === "none") return "Use to clear a container name.";
   if (value === "sidebar") return "Use a stable name when a descendant query should target a sidebar-like ancestor container.";
   if (value === "main") return "Use different names when sibling layout regions expose different query contexts.";
+  if (value.startsWith("[")) return "Use bracket syntax when one container should expose multiple query names.";
+  if (value.startsWith("$")) return "Read the query container name from a value-side CSS variable.";
   return "Use a component-scoped name such as card when a descendant query should target repeated card containers.";
 }
 
@@ -359,30 +403,79 @@ export function ContainerNameDemo() {
     <DemoCanvasWithReference
       title="container-name"
       intro="Names a query container so @container rules can target it specifically."
-      examplesNote="Core container-name examples: named query containers and the none keyword."
-      reference={<ContainmentTokenReference property="container-name" cssKeywordValues={["none"]} supportedFormValues={["sidebar", "main", "card"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported container name forms."
+      examplesNote="Core container-name examples: unnamed containers, named query containers, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="container-name" cssKeywordValues={["none"]} supportedFormValues={["sidebar", "main", "card", "[sidebar_card]", "$x"]} supportedFormRows={containerNameSupportedFormRows} globalKeywordRows={containerNameGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for container-name."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "Only the named sidebar container satisfies @container-sm/sidebar; the unnamed container stays on the base color.",
+            title: "No named container",
+            note: "container-name:none keeps the container queryable by size, but not targetable by a name.",
             samples: [
-              <Sample key="named-sidebar" label="container-name:sidebar">
-                <div className="container-name:sidebar container-type:inline-size" style={{ ...frame, width: 420 }}>
-                  <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                    named query turns pink
-                  </span>
-                </div>
-              </Sample>,
-              <Sample key="none" label="container-name:none">
-                <div className="container-name:none container-type:inline-size" style={{ ...frame, width: 420 }}>
-                  <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
-                    stays green
-                  </span>
-                </div>
-              </Sample>,
+              <ContainerNameBox key="none" label="container-name:none" className="container-name:none container-type:inline-size">
+                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
+                  stays green
+                </span>
+              </ContainerNameBox>,
+            ],
+          },
+          {
+            title: "Named query containers",
+            note: "Raw identifiers let descendant @container rules target the intended ancestor by name.",
+            samples: [
+              <ContainerNameBox key="named-sidebar" label="container-name:sidebar" className="container-name:sidebar container-type:inline-size">
+                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
+                  named query turns pink
+                </span>
+              </ContainerNameBox>,
+              <ContainerNameBox key="main" label="container-name:main" className="container-name:main container-type:inline-size">
+                <span className="text-color:green-700 text-color:pink-500@container-sm/main" style={{ ...chip, background: "#fff" }}>
+                  main query turns pink
+                </span>
+              </ContainerNameBox>,
+              <ContainerNameBox key="card" label="container-name:card" className="container-name:card container-type:inline-size">
+                <span className="text-color:green-700 text-color:pink-500@container-sm/card" style={{ ...chip, background: "#fff" }}>
+                  card query turns pink
+                </span>
+              </ContainerNameBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Bracket syntax preserves multi-name values, while variables let projects provide names from component state.",
+            samples: [
+              <ContainerNameBox key="bracket" label="container-name:[sidebar_card]" className="container-name:[sidebar_card] container-type:inline-size">
+                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
+                  sidebar or card target
+                </span>
+              </ContainerNameBox>,
+              <ContainerNameBox key="variable" label="container-name:$x" className="container-name:$x container-type:inline-size" style={{ "--x": "sidebar" } as CSSProperties}>
+                <span className="text-color:green-700 text-color:pink-500@container-sm/sidebar" style={{ ...chip, background: "#fff" }}>
+                  name from --x
+                </span>
+              </ContainerNameBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let container-name inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContainerNameBox key="inherit" label="container-name:inherit" className="container-name:inherit">
+                inherit
+              </ContainerNameBox>,
+              <ContainerNameBox key="initial" label="container-name:initial" className="container-name:initial">
+                initial
+              </ContainerNameBox>,
+              <ContainerNameBox key="revert" label="container-name:revert" className="container-name:revert">
+                revert
+              </ContainerNameBox>,
+              <ContainerNameBox key="revert-layer" label="container-name:revert-layer" className="container-name:revert-layer">
+                revert-layer
+              </ContainerNameBox>,
+              <ContainerNameBox key="unset" label="container-name:unset" className="container-name:unset">
+                unset
+              </ContainerNameBox>,
             ],
           },
         ]}
