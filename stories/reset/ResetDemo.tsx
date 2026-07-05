@@ -1,44 +1,17 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoLabeledSample, demoSampleGrid, demoSampleLabel, demoFrame as frame, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
 const basesTable = tables.bases as GeneratedVocabTable;
-const muted = "color-mix(in oklab, currentColor 55%, transparent)";
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
 
-const resetStack: CSSProperties = { display: "grid", gap: 18 };
-const resetExampleList: CSSProperties = { display: "grid", gap: 0 };
-const resetExampleInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
-const resetExampleTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
-const resetExampleNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
 const resetSampleLabel: CSSProperties = { ...demoSampleLabel, overflowWrap: "anywhere", wordBreak: "break-word" };
 const resetSample: CSSProperties = { ...demoLabeledSample, flex: "1 1 150px", minWidth: 0 };
 const resetPreviewFrame: CSSProperties = { ...frame, minHeight: 86, display: "grid", placeItems: "center", padding: 12, overflow: "hidden" };
-const resetExamplesCss = `
-[data-reset-example-row] {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
-  gap: 16px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px dashed ${hairline};
-}
-
-[data-reset-example-row]:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-@media (max-width: 760px) {
-  [data-reset-example-row] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-`;
 
 type ResetRow = GeneratedGuidanceRow & { css: string };
 
@@ -79,18 +52,18 @@ const resetReferenceNote = "Complete list of CSS-wide reset keywords and support
 function ResetTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: "CSS-wide reset keywords",
-      dataValue: "css-wide-reset-keywords",
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
       rows: resetRows.filter((row) => !row.className.includes("$")),
     },
     {
-      title: "Supported forms",
+      title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
       rows: resetRows.filter((row) => row.className.includes("$")),
     },
   ];
 
-  return <RuleReferenceSection groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
+  return <TokenReferenceGroups groups={groups} anchorPrefix="reset" groupDataAttribute="data-family" />;
 }
 
 function ResetSample({ className, resetValue }: { className: string; resetValue?: string }) {
@@ -113,42 +86,46 @@ function ResetSample({ className, resetValue }: { className: string; resetValue?
   );
 }
 
-function ResetExampleRow({ title, note, children }: { title: string; note: ReactNode; children: ReactNode }) {
-  return (
-    <article data-reset-example-row="">
-      <div style={resetExampleInfo}>
-        <h4 style={resetExampleTitle}>{title}</h4>
-        <p style={resetExampleNote}>{note}</p>
-      </div>
-      <div style={demoSampleGrid}>{children}</div>
-    </article>
-  );
-}
+const resetExampleGroups = [
+  {
+    title: "Inherited reset",
+    note: "inherit makes every resettable property inherit from the parent, including normally non-inherited properties.",
+    samples: [<ResetSample key="all:inherit" className="all:inherit" />],
+  },
+  {
+    title: "Initial and unset",
+    note: "initial returns properties to their CSS initial values. unset inherits inherited properties and initializes the rest.",
+    samples: [<ResetSample key="all:initial" className="all:initial" />, <ResetSample key="all:unset" className="all:unset" />],
+  },
+  {
+    title: "Cascade rollback",
+    note: "revert and revert-layer roll properties back through the cascade instead of choosing a literal initial value.",
+    samples: [<ResetSample key="all:revert" className="all:revert" />, <ResetSample key="all:revert-layer" className="all:revert-layer" />],
+  },
+  {
+    title: "Variable reset value",
+    note: "Use all:$reset when the reset keyword is supplied by a component or runtime custom property.",
+    samples: [<ResetSample key="all:$reset" className="all:$reset" resetValue="unset" />],
+  },
+] as const satisfies readonly CoreExampleGroup<ReactNode>[];
 
 function ResetExamplesSection() {
   return (
-    <section style={resetStack} aria-label="Examples">
-      <div style={resetExampleList} data-reset-example-list="">
-        <ResetExampleRow title="Inherited reset" note="inherit makes every resettable property inherit from the parent, including normally non-inherited properties.">
-          <ResetSample className="all:inherit" />
-        </ResetExampleRow>
-
-        <ResetExampleRow title="Initial and unset" note="initial returns properties to their CSS initial values. unset inherits inherited properties and initializes the rest.">
-          <ResetSample className="all:initial" />
-          <ResetSample className="all:unset" />
-        </ResetExampleRow>
-
-        <ResetExampleRow title="Cascade rollback" note="revert and revert-layer roll properties back through the cascade instead of choosing a literal initial value.">
-          <ResetSample className="all:revert" />
-          <ResetSample className="all:revert-layer" />
-        </ResetExampleRow>
-
-        <ResetExampleRow title="Variable reset value" note="Use all:$reset when the reset keyword is supplied by a component or runtime custom property.">
-          <ResetSample className="all:$reset" resetValue="unset" />
-        </ResetExampleRow>
-      </div>
-      <style>{`${resetExamplesCss}\n${resetSubjectCss}`}</style>
-    </section>
+    <>
+      <CoreExampleGroups
+        groups={resetExampleGroups}
+        listAttribute="data-reset-example-list"
+        renderSamples={(group) => (
+          <div style={demoSampleGrid}>
+            {group.samples.map((sample, index) => (
+              <Fragment key={index}>{sample}</Fragment>
+            ))}
+          </div>
+        )}
+        rowAttribute="data-reset-example-row"
+      />
+      <style>{resetSubjectCss}</style>
+    </>
   );
 }
 

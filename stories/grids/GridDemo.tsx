@@ -3,7 +3,8 @@ import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
 import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, RuleReferenceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { TokenReferenceGroups } from "../_shared/StandardStorySections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -219,7 +220,7 @@ export function GridColumnsDemo() {
           <Boxes n={3} />
         </div>
       </DemoSection>
-      <RuleReferenceSection groups={gridReferenceGroups("grid-columns")} anchorPrefix="grid-columns-supported-forms" />
+      <TokenReferenceGroups groups={gridReferenceGroups("grid-columns")} anchorPrefix="grid-columns-supported-forms" />
     </DemoCanvas>
   );
 }

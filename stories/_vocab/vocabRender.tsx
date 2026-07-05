@@ -2,18 +2,14 @@ import type { ComponentType, CSSProperties, ReactNode } from "react";
 import { cssLearningDeclarations, explainCssDeclarations } from "../_shared/cssValueLearning";
 import { DemoCanvas, RuleReferenceProvider } from "../_shared/DemoCanvas";
 import { learningIntroForProperty } from "../_shared/propertyLearning";
-import { type RuleReferenceGroup, RuleReferenceSection } from "../_shared/RuleTokenGallery";
+import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "./tables.generated.json";
 import type { VocabRow } from "./VocabTable";
 
 const data = tables as Record<string, Record<string, VocabRow[]>>;
 
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const muted = "color-mix(in oklab, currentColor 55%, transparent)";
-const exampleRowList: CSSProperties = { display: "grid", gap: 0 };
-const exampleRowInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
-const exampleRowTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
-const exampleRowNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
 const exampleGrid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 10, minWidth: 0 };
 const exampleCard: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
 const exampleLabel: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, color: "var(--teacss-accent, #0f766e)", overflowWrap: "anywhere" };
@@ -21,27 +17,6 @@ const exampleFrame: CSSProperties = { minHeight: 72, display: "grid", placeItems
 const sceneShell: CSSProperties = { width: "100%", minHeight: 112, boxSizing: "border-box" };
 const sceneFineText: CSSProperties = { fontSize: 11.5, color: muted, lineHeight: 1.35 };
 const sceneAccentBox: CSSProperties = { background: "#0f766e", color: "#fff", padding: "5px 8px", fontSize: 12, fontWeight: 650 };
-const exampleRowsCss = `
-[data-generated-example-row] {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
-  gap: 16px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px dashed ${hairline};
-}
-
-[data-generated-example-row]:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
-@media (max-width: 760px) {
-  [data-generated-example-row] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-`;
 const representativeExampleLimit = 18;
 const globalKeywordValues = new Set(["inherit", "initial", "revert", "revert-layer", "unset"]);
 const themeVariablePattern = /var\(--(?:color|spacing|container|radius|shadow|inset-shadow|text-shadow|blur|drop-shadow|font-family|font-size|font-weight|line-height|letter-spacing|word-spacing|timing)-/;
@@ -77,10 +52,10 @@ function referenceRow(row: VocabRow) {
 }
 
 const semanticReferenceGroups = [
-  { key: "theme-tokens", title: "Theme tokens" },
-  { key: "css-keywords", title: "CSS keywords" },
-  { key: "supported-forms", title: "Supported forms" },
-  { key: "global-keywords", title: "Global keywords" },
+  { key: "theme-tokens", title: tokenReferenceTitles.themeTokens },
+  { key: "css-keywords", title: tokenReferenceTitles.cssKeywords },
+  { key: "supported-forms", title: tokenReferenceTitles.supportedForms },
+  { key: "global-keywords", title: tokenReferenceTitles.globalKeywords },
 ] as const;
 
 type SemanticReferenceGroupKey = (typeof semanticReferenceGroups)[number]["key"];
@@ -135,7 +110,7 @@ type ColorPaletteRow = VocabRow & {
 };
 
 const colorRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
-const colorRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: `1px solid ${hairline}`, outlineOffset: -1 };
+const colorRampSwatch: CSSProperties = { width: 11, height: 11, borderRadius: 2, outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", outlineOffset: -1 };
 const referencePreview: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
 const referencePreviewChip: CSSProperties = { fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 10.5, lineHeight: 1.3, color: "#fff", background: "#0f766e", padding: "1px 5px" };
 
@@ -268,25 +243,22 @@ function isLengthReferencePage(property: string, rows: readonly VocabRow[]) {
   return rows.some(isLengthReferenceRow);
 }
 
-type LengthReferenceKey = "theme-scale" | "numeric-and-length-forms" | "css-keywords" | "supported-forms" | "global-keywords";
+type LengthReferenceKey = "theme-tokens" | "css-keywords" | "supported-forms" | "global-keywords";
 
 const lengthReferenceDefinitions: readonly { key: LengthReferenceKey; title: string; preview: readonly string[] }[] = [
-  { key: "theme-scale", title: "Theme scale", preview: ["1x", "...", "9x"] },
-  { key: "numeric-and-length-forms", title: "Numeric and length forms", preview: ["0", "1/2", "10px"] },
-  { key: "css-keywords", title: "CSS keywords", preview: ["auto", "normal", "none"] },
-  { key: "supported-forms", title: "Supported forms", preview: ["$value", "[...]", "$x|2px"] },
-  { key: "global-keywords", title: "Global keywords", preview: ["inherit", "unset"] },
+  { key: "theme-tokens", title: tokenReferenceTitles.themeTokens, preview: ["1x", "...", "9x"] },
+  { key: "css-keywords", title: tokenReferenceTitles.cssKeywords, preview: ["auto", "normal", "none"] },
+  { key: "supported-forms", title: tokenReferenceTitles.supportedForms, preview: ["0", "1/2", "10px", "$value", "[...]"] },
+  { key: "global-keywords", title: tokenReferenceTitles.globalKeywords, preview: ["inherit", "unset"] },
 ];
 
 function lengthGroupKey(row: VocabRow): LengthReferenceKey {
   if (isGlobalKeywordRow(row)) return "global-keywords";
-  if (isVariableOrArbitraryRow(row)) return "supported-forms";
 
   const value = normalizedValue(tokenValue(row.class));
-  if (/var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-/.test(row.css)) return "theme-scale";
+  if (/var\(--(?:spacing|container|font-size|line-height|letter-spacing|word-spacing|radius|blur)-/.test(row.css)) return "theme-tokens";
   if (cssKeywordValues.has(value)) return "css-keywords";
-  if (numericValuePattern.test(value) || lengthValuePattern.test(row.css)) return "numeric-and-length-forms";
-  return "css-keywords";
+  return "supported-forms";
 }
 
 function lengthReferenceGroupsFor(rows: VocabRow[]): RuleReferenceGroup[] {
@@ -333,10 +305,9 @@ function referenceSummaryNoteFor(profile: ReferenceProfile, groups: readonly Rul
   }
   if (profile === "length") {
     const labels = groups.map((group) => {
-      if (group.dataValue === "theme-scale") return "theme scale tokens";
-      if (group.dataValue === "numeric-and-length-forms") return "numeric and CSS length forms";
+      if (group.dataValue === "theme-tokens") return "theme tokens";
       if (group.dataValue === "css-keywords") return "supported keywords";
-      if (group.dataValue === "supported-forms") return "variables and arbitrary values";
+      if (group.dataValue === "supported-forms") return "supported forms";
       if (group.dataValue === "global-keywords") return "global keywords";
       return group.title;
     });
@@ -577,19 +548,23 @@ function RuleExamplePreview({ category, property, profile, rows }: { category: s
   const previewRows = representativeRows(rows);
   const owner = exampleOwner(category, property);
   const note = exampleNote(profile, rows, previewRows);
+  const groups = [
+    {
+      title: "Representative tokens",
+      note,
+      samples: previewRows,
+    },
+  ];
 
   return (
-    <section aria-label="Examples">
-      <style>{exampleRowsCss}</style>
+    <>
       <style>{exampleCss(owner, previewRows)}</style>
-      <div style={exampleRowList} data-generated-example-list="">
-        <article data-generated-example-row="">
-          <div style={exampleRowInfo}>
-            <h4 style={exampleRowTitle}>Representative tokens</h4>
-            <p style={exampleRowNote}>{note}</p>
-          </div>
+      <CoreExampleGroups
+        groups={groups}
+        listAttribute="data-generated-example-list"
+        renderSamples={(group) => (
           <div style={exampleGrid} data-generated-example-samples="">
-            {previewRows.map((row, index) => (
+            {group.samples.map((row, index) => (
               <div key={row.class} style={exampleCard}>
                 <code style={exampleLabel}>{row.class}</code>
                 <div style={exampleFrame}>
@@ -598,9 +573,10 @@ function RuleExamplePreview({ category, property, profile, rows }: { category: s
               </div>
             ))}
           </div>
-        </article>
-      </div>
-    </section>
+        )}
+        rowAttribute="data-generated-example-row"
+      />
+    </>
   );
 }
 
@@ -608,11 +584,25 @@ function anchorPrefixFor(category: string, property: string) {
   return `${category}-${property}`.replace(/[^a-z0-9]+/g, "-");
 }
 
+function TokenReferenceForProfile({ anchorPrefix, groups, profile }: { anchorPrefix: string; groups: readonly RuleReferenceGroup[]; profile: ReferenceProfile }) {
+  if (profile !== "color") return <TokenReferenceGroups groups={groups} anchorPrefix={anchorPrefix} groupDataAttribute="data-family" />;
+
+  const themeGroups = groups.filter((group) => !["css-color-keywords", "supported-forms", "global-keywords"].includes(group.dataValue ?? ""));
+  const otherGroups = groups.filter((group) => ["css-color-keywords", "supported-forms", "global-keywords"].includes(group.dataValue ?? ""));
+
+  return (
+    <>
+      {themeGroups.length ? <TokenReferenceGroups title={tokenReferenceTitles.themeTokens} groups={themeGroups} anchorPrefix={`${anchorPrefix}-theme`} groupDataAttribute="data-family" /> : null}
+      {otherGroups.length ? <TokenReferenceGroups groups={otherGroups} anchorPrefix={`${anchorPrefix}-other`} groupDataAttribute="data-family" /> : null}
+    </>
+  );
+}
+
 export function propRender(category: string, property: string, Demo?: ComponentType) {
   const rows = rowsFor(category, property);
   const referenceProfile = referenceProfileFor(property, rows);
   const referenceGroups = referenceGroupsFor(referenceProfile, rows);
-  const tokenReference = rows.length > 0 ? <RuleReferenceSection groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} groupDataAttribute="data-family" /> : null;
+  const tokenReference = rows.length > 0 ? <TokenReferenceForProfile profile={referenceProfile} groups={referenceGroups} anchorPrefix={anchorPrefixFor(category, property)} /> : null;
 
   return () => (
     <RuleReferenceProvider reference={tokenReference} referenceNote={rows.length > 0 ? referenceSummaryNoteFor(referenceProfile, referenceGroups) : undefined}>

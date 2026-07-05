@@ -1,13 +1,13 @@
-import type { CSSProperties, ReactNode } from "react";
+import { type CSSProperties, Fragment, type ReactNode } from "react";
+import { type CssWideKeyword, cssWideKeywordGuidance, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { TokenLabel } from "../_shared/DemoPrimitives";
-import { RuleExample, type RuleGuidanceRow, type RuleReferenceGroup, RuleReferenceSection, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
+import { type RuleGuidanceRow, type RuleReferenceGroup, type RuleTokenGroup, type RuleTokenRow } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
 
 const frame: CSSProperties = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const inner: CSSProperties = { background: "#0f766e", color: "#fff", padding: "4px 8px" };
 const mono = "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace";
-const muted = "color-mix(in oklab, currentColor 55%, transparent)";
-const hairline = "color-mix(in oklab, currentColor 13%, transparent)";
 const previewSurface: CSSProperties = { ...frame, padding: 14, overflow: "auto" };
 const previewRow: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const paddingTarget: CSSProperties = { ...frame, display: "inline-block", minWidth: 92, boxSizing: "border-box" };
@@ -15,11 +15,6 @@ const paddingScaleTarget: CSSProperties = { ...paddingTarget, boxSizing: "conten
 const verticalPaddingTarget: CSSProperties = { ...paddingTarget, writingMode: "vertical-rl" };
 const paddingContent: CSSProperties = { display: "block", minWidth: 54, minHeight: 28, background: "#0f766e", color: "#fff", fontFamily: mono, fontSize: 12, lineHeight: "28px", textAlign: "center", whiteSpace: "nowrap" };
 const directionLabel: CSSProperties = { margin: "0 0 6px", color: "color-mix(in oklab, currentColor 58%, transparent)", fontSize: 12, fontFamily: mono };
-const paddingStack: CSSProperties = { display: "grid", gap: 18 };
-const paddingExampleList: CSSProperties = { display: "grid", gap: 0 };
-const paddingExampleInfo: CSSProperties = { display: "grid", alignContent: "start", gap: 5, minWidth: 0 };
-const paddingExampleTitle: CSSProperties = { margin: 0, fontSize: 12.5, fontWeight: 650 };
-const paddingExampleNote: CSSProperties = { margin: 0, color: muted, fontSize: 12.5, lineHeight: 1.5, maxWidth: "58ch" };
 const paddingSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 190px", minWidth: 0 };
 const paddingSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const paddingSampleFrame: CSSProperties = { ...previewSurface, minHeight: 76, display: "grid", alignItems: "center" };
@@ -28,20 +23,6 @@ const paddingReferencePreviewChip: CSSProperties = { fontFamily: mono, fontSize:
 const marginSampleFrame: CSSProperties = { ...previewSurface, minHeight: 84, overflow: "hidden", display: "block" };
 const marginSampleTarget: CSSProperties = { ...inner, width: 96, minHeight: 32, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: mono, fontSize: 12, lineHeight: 1.2, whiteSpace: "nowrap" };
 const paddingExamplesCss = `
-[data-padding-example-row] {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
-  gap: 16px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px dashed ${hairline};
-}
-
-[data-padding-example-row]:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
 [data-padding-example-samples] {
   display: flex;
   flex-wrap: wrap;
@@ -56,30 +37,12 @@ const paddingExamplesCss = `
 }
 
 @media (max-width: 760px) {
-  [data-padding-example-row] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   [data-padding-example-samples][data-padding-example-sample-layout="four"] {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
 }
 `;
 const marginExamplesCss = `
-[data-margin-example-row] {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.8fr) minmax(280px, 1.2fr);
-  gap: 16px;
-  align-items: start;
-  padding: 14px 0;
-  border-top: 1px dashed ${hairline};
-}
-
-[data-margin-example-row]:first-child {
-  border-top: 0;
-  padding-top: 0;
-}
-
 [data-margin-example-samples] {
   display: flex;
   flex-wrap: wrap;
@@ -94,25 +57,27 @@ const marginExamplesCss = `
 }
 
 @media (max-width: 760px) {
-  [data-margin-example-row] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   [data-margin-example-samples][data-margin-example-sample-layout="four"] {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
 }
 `;
+const spaceExamplesCss = `
+[data-space-example-samples] {
+  min-width: 0;
+}
+`;
 const paddingEdgeValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "$value", "[2px]"] as const;
 const marginValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x", "0", "auto", "-1x", "-4", "-0.5", "$value", "[2px]", "$x|2px"] as const;
-const spaceValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+const spaceThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
+const spaceSupportedFormValues = ["$value", "[2px]", "reverse"] as const;
 const paddingThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const paddingNumericScaleValues = ["0", "0.5", "1/2", "10"] as const;
 const paddingAbsoluteLengthValues = ["10px", "10pt", "10pc", "10in", "10cm", "10mm", "10rpx"] as const;
 const paddingFontRelativeLengthValues = ["10%", "10em", "10rem", "10ex", "10rex", "10ch", "10rch", "10cap", "10rcap", "10ic", "10ric", "10lh", "10rlh"] as const;
 const paddingViewportLengthValues = ["10vw", "10vh", "10vi", "10vb", "10vmin", "10vmax", "10svw", "10svh", "10svi", "10svb", "10svmin", "10svmax", "10lvw", "10lvh", "10lvi", "10lvb", "10lvmin", "10lvmax", "10dvw", "10dvh", "10dvi", "10dvb", "10dvmin", "10dvmax"] as const;
 const paddingContainerLengthValues = ["10cqw", "10cqh", "10cqi", "10cqb", "10cqmin", "10cqmax"] as const;
-const paddingVariableAndArbitraryValues = ["[--my-var]", "[2px_4px]", "[calc(1rem_+_2px)]", "$value", "$x|2px", "4!"] as const;
+const paddingVariableAndArbitraryValues = ["[--my-var]", "[2px]", "[2px_4px]", "[calc(1rem_+_2px)]", "$value", "$x|2px", "4!"] as const;
 const marginThemeScaleValues = ["1x", "2x", "3x", "4x", "5x", "6x", "7x", "8x", "9x"] as const;
 const marginNumericScaleValues = paddingNumericScaleValues;
 const marginAbsoluteLengthValues = paddingAbsoluteLengthValues;
@@ -227,6 +192,7 @@ const allSidesPaddingRows = [
   { className: "p:10cqmax", css: "padding:10cqmax;" },
   { className: "p:4!", css: "padding:calc(var(--spacing) * 4) !important;" },
   { className: "p:[--my-var]", css: "padding:var(--my-var);" },
+  { className: "p:[2px]", css: "padding:2px;" },
   { className: "p:[2px_4px]", css: "padding:2px 4px;" },
   { className: "p:[calc(1rem_+_2px)]", css: "padding:calc(1rem + 2px);" },
   { className: "p:$value", css: "padding:var(--value);" },
@@ -294,8 +260,14 @@ function marginCss(property: string, value: string) {
   return property + ":" + (resolved ?? "var(--spacing-" + rawValue + ")") + (important ? " !important" : "") + ";";
 }
 
-function spaceCss(axis: "x" | "y", value: (typeof spaceValues)[number]) {
-  const spacing = `var(--spacing-${value})`;
+function spaceValueCss(value: (typeof spaceThemeScaleValues)[number] | "$value" | "[2px]") {
+  if (value === "$value") return "var(--value)";
+  if (value === "[2px]") return "2px";
+  return `var(--spacing-${value})`;
+}
+
+function spaceCss(axis: "x" | "y", value: (typeof spaceThemeScaleValues)[number] | "$value" | "[2px]") {
+  const spacing = spaceValueCss(value);
   if (axis === "x") return `--T-space-x-reverse:0;margin-inline-start: calc(${spacing} * var(--T-space-x-reverse));margin-inline-end: calc(${spacing} * calc(1 - var(--T-space-x-reverse)));`;
   return `--T-space-y-reverse:0;margin-block-start: calc(${spacing} * var(--T-space-y-reverse));margin-block-end: calc(${spacing} * calc(1 - var(--T-space-y-reverse)));`;
 }
@@ -310,14 +282,14 @@ const allSidesMarginGroups: RuleTokenGroup[] = [
 const spaceXGroups: RuleTokenGroup[] = [
   {
     title: "space-x",
-    rows: [...spaceValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })), { className: "space-x:reverse", css: "--T-space-x-reverse:1;" }],
+    rows: [...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-x:${value}`, css: spaceCss("x", value) })), { className: "space-x:$value", css: spaceCss("x", "$value") }, { className: "space-x:[2px]", css: spaceCss("x", "[2px]") }, { className: "space-x:reverse", css: "--T-space-x-reverse:1;" }],
   },
 ];
 
 const spaceYGroups: RuleTokenGroup[] = [
   {
     title: "space-y",
-    rows: [...spaceValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })), { className: "space-y:reverse", css: "--T-space-y-reverse:1;" }],
+    rows: [...spaceThemeScaleValues.map((value): RuleTokenRow => ({ className: `space-y:${value}`, css: spaceCss("y", value) })), { className: "space-y:$value", css: spaceCss("y", "$value") }, { className: "space-y:[2px]", css: spaceCss("y", "[2px]") }, { className: "space-y:reverse", css: "--T-space-y-reverse:1;" }],
   },
 ];
 
@@ -373,97 +345,147 @@ function PaddingScenario({ label, children }: { label: string; children: ReactNo
   );
 }
 
-function PaddingExampleRow({ title, note, children, sampleLayout }: { title: string; note: ReactNode; children: ReactNode; sampleLayout?: "four" }) {
+type SpacingExampleGroup = CoreExampleGroup<ReactNode> & {
+  sampleLayout?: "four";
+};
+
+function spacingExample(title: ReactNode, note: ReactNode, sample: ReactNode, sampleLayout?: "four"): SpacingExampleGroup {
+  return { title, note, sampleLayout, samples: [sample] };
+}
+
+function SpacingExamplesSection({ css, groups, listAttribute, rowAttribute, sampleAttribute, sampleLayoutAttribute }: { css: string; groups: readonly SpacingExampleGroup[]; listAttribute: `data-${string}`; rowAttribute: `data-${string}`; sampleAttribute: `data-${string}`; sampleLayoutAttribute: `data-${string}` }) {
   return (
-    <article data-padding-example-row="">
-      <div style={paddingExampleInfo}>
-        <h4 style={paddingExampleTitle}>{title}</h4>
-        <p style={paddingExampleNote}>{note}</p>
-      </div>
-      <div data-padding-example-samples="" data-padding-example-sample-layout={sampleLayout}>
-        {children}
-      </div>
-    </article>
+    <>
+      <CoreExampleGroups
+        groups={groups}
+        listAttribute={listAttribute}
+        renderSamples={(group) => {
+          const sampleAttributes = {
+            [sampleAttribute]: "",
+            ...(group.sampleLayout ? { [sampleLayoutAttribute]: group.sampleLayout } : {}),
+          };
+
+          return (
+            <div {...sampleAttributes}>
+              {group.samples.map((sample, index) => (
+                <Fragment key={index}>{sample}</Fragment>
+              ))}
+            </div>
+          );
+        }}
+        rowAttribute={rowAttribute}
+      />
+      <style>{css}</style>
+    </>
   );
 }
 
 function PaddingExamplesSection() {
+  const groups: SpacingExampleGroup[] = [
+    spacingExample(
+      "All sides",
+      "p:* applies the same inside spacing on every side of the content box. Larger spacing tokens make the border box grow outward.",
+      <>
+        <PaddingSample className="p:2x" id="all-2x" />
+        <PaddingSample className="p:4x" id="all-4x" />
+        <PaddingSample className="p:8x" id="all-8x" />
+      </>,
+    ),
+    spacingExample(
+      "Axis shorthands",
+      "px:* targets inline start and end together. py:* targets block start and end together.",
+      <>
+        <PaddingSample className="px:4x" id="axis-inline" />
+        <PaddingSample className="py:4x" id="axis-block" />
+      </>,
+    ),
+    spacingExample(
+      "Physical edges",
+      "pt, pr, pb, and pl target top, right, bottom, and left directly when physical sides are the clearest authoring form.",
+      <>
+        <PaddingSample className="pt:6x" id="physical-top" />
+        <PaddingSample className="pr:6x" id="physical-right" />
+        <PaddingSample className="pb:6x" id="physical-bottom" />
+        <PaddingSample className="pl:6x" id="physical-left" />
+      </>,
+      "four",
+    ),
+  ];
+
   return (
-    <section style={paddingStack} aria-label="Examples">
-      <div style={paddingExampleList} data-padding-example-list="">
-        <PaddingExampleRow title="All sides" note="p:* applies the same inside spacing on every side of the content box. Larger spacing tokens make the border box grow outward.">
-          <PaddingSample className="p:2x" id="all-2x" />
-          <PaddingSample className="p:4x" id="all-4x" />
-          <PaddingSample className="p:8x" id="all-8x" />
-        </PaddingExampleRow>
-
-        <PaddingExampleRow title="Axis shorthands" note="px:* targets inline start and end together. py:* targets block start and end together.">
-          <PaddingSample className="px:4x" id="axis-inline" />
-          <PaddingSample className="py:4x" id="axis-block" />
-        </PaddingExampleRow>
-
-        <PaddingExampleRow title="Physical edges" note="pt, pr, pb, and pl target top, right, bottom, and left directly when physical sides are the clearest authoring form." sampleLayout="four">
-          <PaddingSample className="pt:6x" id="physical-top" />
-          <PaddingSample className="pr:6x" id="physical-right" />
-          <PaddingSample className="pb:6x" id="physical-bottom" />
-          <PaddingSample className="pl:6x" id="physical-left" />
-        </PaddingExampleRow>
-
-        <PaddingExampleRow title="Logical inline edges" note="px-start and px-end follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.">
-          <PaddingScenario label="dir=ltr">
-            <div dir="ltr" style={previewRow}>
-              <div className="px-start:8x" style={paddingTarget}>
-                <span style={paddingContent}>px-start:8x</span>
+    <SpacingExamplesSection
+      css={paddingExamplesCss}
+      groups={[
+        ...groups,
+        spacingExample(
+          "Logical inline edges",
+          "px-start and px-end follow inline start/end, so the same class responds to the element direction instead of hard-coding left or right.",
+          <>
+            <PaddingScenario label="dir=ltr">
+              <div dir="ltr" style={previewRow}>
+                <div className="px-start:8x" style={paddingTarget}>
+                  <span style={paddingContent}>px-start:8x</span>
+                </div>
+                <div className="px-end:8x" style={paddingTarget}>
+                  <span style={paddingContent}>px-end:8x</span>
+                </div>
               </div>
-              <div className="px-end:8x" style={paddingTarget}>
-                <span style={paddingContent}>px-end:8x</span>
+            </PaddingScenario>
+            <PaddingScenario label="dir=rtl">
+              <div dir="rtl" style={previewRow}>
+                <div className="px-start:8x" style={paddingTarget}>
+                  <span style={paddingContent}>px-start:8x</span>
+                </div>
+                <div className="px-end:8x" style={paddingTarget}>
+                  <span style={paddingContent}>px-end:8x</span>
+                </div>
               </div>
-            </div>
-          </PaddingScenario>
-          <PaddingScenario label="dir=rtl">
-            <div dir="rtl" style={previewRow}>
-              <div className="px-start:8x" style={paddingTarget}>
-                <span style={paddingContent}>px-start:8x</span>
+            </PaddingScenario>
+          </>,
+        ),
+        spacingExample(
+          "Logical block edges",
+          "py-start and py-end follow block start/end. They become especially useful when writing-mode changes.",
+          <>
+            <PaddingScenario label="writing-mode=horizontal-tb">
+              <div style={previewRow}>
+                <div className="py-start:8x" style={paddingTarget}>
+                  <span style={paddingContent}>py-start:8x</span>
+                </div>
+                <div className="py-end:8x" style={paddingTarget}>
+                  <span style={paddingContent}>py-end:8x</span>
+                </div>
               </div>
-              <div className="px-end:8x" style={paddingTarget}>
-                <span style={paddingContent}>px-end:8x</span>
+            </PaddingScenario>
+            <PaddingScenario label="writing-mode=vertical-rl">
+              <div style={previewRow}>
+                <div className="py-start:8x" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>py-start:8x</span>
+                </div>
+                <div className="py-end:8x" style={verticalPaddingTarget}>
+                  <span style={paddingContent}>py-end:8x</span>
+                </div>
               </div>
-            </div>
-          </PaddingScenario>
-        </PaddingExampleRow>
-
-        <PaddingExampleRow title="Logical block edges" note="py-start and py-end follow block start/end. They become especially useful when writing-mode changes.">
-          <PaddingScenario label="writing-mode=horizontal-tb">
-            <div style={previewRow}>
-              <div className="py-start:8x" style={paddingTarget}>
-                <span style={paddingContent}>py-start:8x</span>
-              </div>
-              <div className="py-end:8x" style={paddingTarget}>
-                <span style={paddingContent}>py-end:8x</span>
-              </div>
-            </div>
-          </PaddingScenario>
-          <PaddingScenario label="writing-mode=vertical-rl">
-            <div style={previewRow}>
-              <div className="py-start:8x" style={verticalPaddingTarget}>
-                <span style={paddingContent}>py-start:8x</span>
-              </div>
-              <div className="py-end:8x" style={verticalPaddingTarget}>
-                <span style={paddingContent}>py-end:8x</span>
-              </div>
-            </div>
-          </PaddingScenario>
-        </PaddingExampleRow>
-
-        <PaddingExampleRow title="Supported value forms" note="Padding supports zero, exact CSS values, variables with fallbacks, and important declarations. Padding values stay non-negative." sampleLayout="four">
-          <PaddingSample className="p:0" id="form-zero" />
-          <PaddingSample className="p:[2px_4px]" id="form-arbitrary" />
-          <PaddingSample className="p:$x|2px" id="form-variable" />
-          <PaddingSample className="p:4!" id="form-important" />
-        </PaddingExampleRow>
-      </div>
-      <style>{paddingExamplesCss}</style>
-    </section>
+            </PaddingScenario>
+          </>,
+        ),
+        spacingExample(
+          "Supported value forms",
+          "Padding supports zero, exact CSS values, variables with fallbacks, and important declarations. Padding values stay non-negative.",
+          <>
+            <PaddingSample className="p:0" id="form-zero" />
+            <PaddingSample className="p:[2px_4px]" id="form-arbitrary" />
+            <PaddingSample className="p:$x|2px" id="form-variable" />
+            <PaddingSample className="p:4!" id="form-important" />
+          </>,
+          "four",
+        ),
+      ]}
+      listAttribute="data-padding-example-list"
+      rowAttribute="data-padding-example-row"
+      sampleAttribute="data-padding-example-samples"
+      sampleLayoutAttribute="data-padding-example-sample-layout"
+    />
   );
 }
 
@@ -495,97 +517,108 @@ function MarginScenario({ label, children }: { label: string; children: ReactNod
   );
 }
 
-function MarginExampleRow({ title, note, children, sampleLayout }: { title: string; note: ReactNode; children: ReactNode; sampleLayout?: "four" }) {
-  return (
-    <article data-margin-example-row="">
-      <div style={paddingExampleInfo}>
-        <h4 style={paddingExampleTitle}>{title}</h4>
-        <p style={paddingExampleNote}>{note}</p>
-      </div>
-      <div data-margin-example-samples="" data-margin-example-sample-layout={sampleLayout}>
-        {children}
-      </div>
-    </article>
-  );
-}
-
 function MarginExamplesSection() {
   return (
-    <section style={paddingStack} aria-label="Examples">
-      <div style={paddingExampleList} data-margin-example-list="">
-        <MarginExampleRow title="All sides" note="m:* creates outside spacing around the element. Use it when the space belongs outside the border box.">
-          <MarginSample className="m:2x" id="all-2x" />
-          <MarginSample className="m:4x" id="all-4x" />
-          <MarginSample className="m:8x" id="all-8x" />
-        </MarginExampleRow>
-
-        <MarginExampleRow title="Axis shorthands" note="mx:* targets inline start and end together. my:* targets block start and end together, and mx:auto is useful for centering fixed-width boxes.">
-          <MarginSample className="mx:auto" id="axis-inline-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
-          <MarginSample className="my:6x" id="axis-block" />
-        </MarginExampleRow>
-
-        <MarginExampleRow title="Physical edges" note="mt, mr, mb, and ml target top, right, bottom, and left directly when physical sides are the clearest authoring form." sampleLayout="four">
-          <MarginSample className="mt:6x" id="physical-top" />
-          <MarginSample className="mr:6x" id="physical-right" />
-          <MarginSample className="mb:6x" id="physical-bottom" />
-          <MarginSample className="ml:6x" id="physical-left" />
-        </MarginExampleRow>
-
-        <MarginExampleRow title="Logical inline edges" note="mx-start and mx-end follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.">
-          <MarginScenario label="dir=ltr">
-            <div dir="ltr" style={previewRow}>
-              <div className="mx-start:6x" style={marginSampleTarget}>
-                mx-start:6x
+    <SpacingExamplesSection
+      css={marginExamplesCss}
+      groups={[
+        spacingExample(
+          "All sides",
+          "m:* creates outside spacing around the element. Use it when the space belongs outside the border box.",
+          <>
+            <MarginSample className="m:2x" id="all-2x" />
+            <MarginSample className="m:4x" id="all-4x" />
+            <MarginSample className="m:8x" id="all-8x" />
+          </>,
+        ),
+        spacingExample(
+          "Axis shorthands",
+          "mx:* targets inline start and end together. my:* targets block start and end together, and mx:auto is useful for centering fixed-width boxes.",
+          <>
+            <MarginSample className="mx:auto" id="axis-inline-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
+            <MarginSample className="my:6x" id="axis-block" />
+          </>,
+        ),
+        spacingExample(
+          "Physical edges",
+          "mt, mr, mb, and ml target top, right, bottom, and left directly when physical sides are the clearest authoring form.",
+          <>
+            <MarginSample className="mt:6x" id="physical-top" />
+            <MarginSample className="mr:6x" id="physical-right" />
+            <MarginSample className="mb:6x" id="physical-bottom" />
+            <MarginSample className="ml:6x" id="physical-left" />
+          </>,
+          "four",
+        ),
+        spacingExample(
+          "Logical inline edges",
+          "mx-start and mx-end follow inline start/end, so the same class responds to text direction instead of hard-coding left or right.",
+          <>
+            <MarginScenario label="dir=ltr">
+              <div dir="ltr" style={previewRow}>
+                <div className="mx-start:6x" style={marginSampleTarget}>
+                  mx-start:6x
+                </div>
+                <div className="mx-end:6x" style={marginSampleTarget}>
+                  mx-end:6x
+                </div>
               </div>
-              <div className="mx-end:6x" style={marginSampleTarget}>
-                mx-end:6x
+            </MarginScenario>
+            <MarginScenario label="dir=rtl">
+              <div dir="rtl" style={previewRow}>
+                <div className="mx-start:6x" style={marginSampleTarget}>
+                  mx-start:6x
+                </div>
+                <div className="mx-end:6x" style={marginSampleTarget}>
+                  mx-end:6x
+                </div>
               </div>
-            </div>
-          </MarginScenario>
-          <MarginScenario label="dir=rtl">
-            <div dir="rtl" style={previewRow}>
-              <div className="mx-start:6x" style={marginSampleTarget}>
-                mx-start:6x
+            </MarginScenario>
+          </>,
+        ),
+        spacingExample(
+          "Logical block edges",
+          "my-start and my-end follow block start/end. They become useful when writing-mode changes.",
+          <>
+            <MarginScenario label="writing-mode=horizontal-tb">
+              <div style={previewRow}>
+                <div className="my-start:6x" style={marginSampleTarget}>
+                  my-start:6x
+                </div>
+                <div className="my-end:6x" style={marginSampleTarget}>
+                  my-end:6x
+                </div>
               </div>
-              <div className="mx-end:6x" style={marginSampleTarget}>
-                mx-end:6x
+            </MarginScenario>
+            <MarginScenario label="writing-mode=vertical-rl">
+              <div style={previewRow}>
+                <div className="my-start:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                  my-start:6x
+                </div>
+                <div className="my-end:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
+                  my-end:6x
+                </div>
               </div>
-            </div>
-          </MarginScenario>
-        </MarginExampleRow>
-
-        <MarginExampleRow title="Logical block edges" note="my-start and my-end follow block start/end. They become useful when writing-mode changes.">
-          <MarginScenario label="writing-mode=horizontal-tb">
-            <div style={previewRow}>
-              <div className="my-start:6x" style={marginSampleTarget}>
-                my-start:6x
-              </div>
-              <div className="my-end:6x" style={marginSampleTarget}>
-                my-end:6x
-              </div>
-            </div>
-          </MarginScenario>
-          <MarginScenario label="writing-mode=vertical-rl">
-            <div style={previewRow}>
-              <div className="my-start:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                my-start:6x
-              </div>
-              <div className="my-end:6x" style={{ ...marginSampleTarget, writingMode: "vertical-rl" }}>
-                my-end:6x
-              </div>
-            </div>
-          </MarginScenario>
-        </MarginExampleRow>
-
-        <MarginExampleRow title="Supported value forms" note="Margin supports zero, auto, negative values, exact CSS values, and variables with fallbacks." sampleLayout="four">
-          <MarginSample className="m:0" id="form-zero" />
-          <MarginSample className="m:auto" id="form-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
-          <MarginSample className="m:-1x" id="form-negative" />
-          <MarginSample className="m:$x|2px" id="form-variable" />
-        </MarginExampleRow>
-      </div>
-      <style>{marginExamplesCss}</style>
-    </section>
+            </MarginScenario>
+          </>,
+        ),
+        spacingExample(
+          "Supported value forms",
+          "Margin supports zero, auto, negative values, exact CSS values, and variables with fallbacks.",
+          <>
+            <MarginSample className="m:0" id="form-zero" />
+            <MarginSample className="m:auto" id="form-auto" targetStyle={{ ...marginSampleTarget, width: 120, textAlign: "center" }} />
+            <MarginSample className="m:-1x" id="form-negative" />
+            <MarginSample className="m:$x|2px" id="form-variable" />
+          </>,
+          "four",
+        ),
+      ]}
+      listAttribute="data-margin-example-list"
+      rowAttribute="data-margin-example-row"
+      sampleAttribute="data-margin-example-samples"
+      sampleLayoutAttribute="data-margin-example-sample-layout"
+    />
   );
 }
 
@@ -605,6 +638,8 @@ function spacingValueGuidance(value: string, target: string, kind: "padding" | "
   if (kind === "space") {
     const axis = target.endsWith("-x") ? "inline axis" : "block axis";
     if (raw === "reverse") return `Flips the between-children spacing to the opposite side on the ${axis}.`;
+    if (raw === "$value") return `Reads between-children spacing on the ${axis} from the CSS variable --value.${emphasis}`;
+    if (raw.startsWith("[") && raw.endsWith("]")) return `Uses an exact between-children spacing value on the ${axis}; underscores inside brackets become spaces.${emphasis}`;
     if (/^\d+x$/.test(raw)) return `Adds the ${raw} spacing token between sibling children on the ${axis}; no extra gap is added before the first or after the last child.${emphasis}`;
     return `Adds ${raw} between sibling children on the ${axis}.${emphasis}`;
   }
@@ -640,11 +675,24 @@ function guidanceRowsForSpacingGroups(groups: readonly RuleTokenGroup[], kind: "
   );
 }
 
+function spacingGlobalRows(groups: readonly RuleTokenGroup[]): RuleGuidanceRow[] {
+  return groups.flatMap((group) => {
+    const prefix = group.rows[0]?.className.split(":")[0];
+    if (!prefix) return [];
+
+    return cssWideKeywords.map((keyword: CssWideKeyword) => ({
+      className: `${prefix}:${keyword}`,
+      css: `${group.title}:${keyword};`,
+      guidance: cssWideKeywordGuidance(readableTarget(group.title), keyword),
+    }));
+  });
+}
+
 function PaddingReferencePreview({ labels }: { labels: readonly string[] }) {
   return (
     <div style={paddingReferencePreview}>
-      {labels.map((label) => (
-        <code key={label} style={paddingReferencePreviewChip}>
+      {labels.map((label, index) => (
+        <code key={`${label}-${index}`} style={paddingReferencePreviewChip}>
           {label}
         </code>
       ))}
@@ -686,79 +734,33 @@ const paddingAxisGroups = [...inlineAxisPaddingRichGroups, ...blockAxisPaddingRi
 const paddingPhysicalGroups = paddingClassGroups(physicalPaddingGroups);
 const paddingLogicalInlineGroups = paddingClassGroups(logicalInlinePaddingGroups);
 const paddingLogicalBlockGroups = paddingClassGroups(logicalBlockPaddingGroups);
-const paddingReferenceNote = "Complete list of spacing scale tokens, edge prefixes, CSS length forms, variables, arbitrary values, and supported important forms. Open when you need the full generated surface.";
+const paddingReferenceGroups = [...allSidesPaddingGroups, ...paddingAxisGroups, ...paddingPhysicalGroups, ...paddingLogicalInlineGroups, ...paddingLogicalBlockGroups];
+const paddingSupportedFormValues = [...paddingNumericScaleValues, ...paddingAbsoluteLengthValues, ...paddingFontRelativeLengthValues, ...paddingViewportLengthValues, ...paddingContainerLengthValues, ...paddingVariableAndArbitraryValues] as const;
+const paddingReferenceNote = "Complete list of theme spacing tokens, supported TeaCSS forms, directional prefixes, and global keywords. Open when you need the full generated surface.";
 
 function PaddingTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: "Theme spacing scale",
-      dataValue: "all-sides-theme-scale",
-      preview: <PaddingReferencePreview labels={["p:1x", "...", "p:9x"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingThemeScaleValues),
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      preview: <PaddingReferencePreview labels={["p:1x", "px:1x", "pt:1x", "..."]} />,
+      rows: paddingReferenceRowsForValues(paddingReferenceGroups, paddingThemeScaleValues),
     },
     {
-      title: "Numeric scale values",
-      dataValue: "all-sides-numeric-scale",
-      preview: <PaddingReferencePreview labels={["p:0", "p:0.5", "p:1/2", "p:10"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingNumericScaleValues),
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      preview: <PaddingReferencePreview labels={["p:0", "p:10px", "px:*", "pt:*", "$value", "[...]"]} />,
+      rows: paddingReferenceRowsForValues(paddingReferenceGroups, paddingSupportedFormValues),
     },
     {
-      title: "Absolute CSS lengths",
-      dataValue: "all-sides-absolute-lengths",
-      preview: <PaddingReferencePreview labels={["px", "pt", "cm"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingAbsoluteLengthValues),
-    },
-    {
-      title: "Font and percent units",
-      dataValue: "all-sides-font-percent-units",
-      preview: <PaddingReferencePreview labels={["%", "em", "lh"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingFontRelativeLengthValues),
-    },
-    {
-      title: "Viewport units",
-      dataValue: "all-sides-viewport-units",
-      preview: <PaddingReferencePreview labels={["vw", "svh", "dvi"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingViewportLengthValues),
-    },
-    {
-      title: "Container query units",
-      dataValue: "all-sides-container-units",
-      preview: <PaddingReferencePreview labels={["cqw", "cqi", "cqmax"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingContainerLengthValues),
-    },
-    {
-      title: "Variables, arbitrary values, and important",
-      dataValue: "all-sides-supported-forms",
-      preview: <PaddingReferencePreview labels={["$value", "[...]", "!"]} />,
-      rows: paddingReferenceRowsForValues(allSidesPaddingGroups, paddingVariableAndArbitraryValues),
-    },
-    {
-      title: "Axis shorthands",
-      dataValue: "axis-shorthands",
-      preview: <PaddingReferencePreview labels={["px:*", "py:*"]} />,
-      rows: paddingReferenceRows(paddingAxisGroups),
-    },
-    {
-      title: "Physical edges",
-      dataValue: "physical-edges",
-      preview: <PaddingReferencePreview labels={["pt:*", "pr:*", "pb:*", "pl:*"]} />,
-      rows: paddingReferenceRows(paddingPhysicalGroups),
-    },
-    {
-      title: "Logical inline edges",
-      dataValue: "logical-inline-edges",
-      preview: <PaddingReferencePreview labels={["px-start:*", "px-end:*"]} />,
-      rows: paddingReferenceRows(paddingLogicalInlineGroups),
-    },
-    {
-      title: "Logical block edges",
-      dataValue: "logical-block-edges",
-      preview: <PaddingReferencePreview labels={["py-start:*", "py-end:*"]} />,
-      rows: paddingReferenceRows(paddingLogicalBlockGroups),
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      preview: <PaddingReferencePreview labels={["inherit", "initial", "unset"]} />,
+      rows: spacingGlobalRows(paddingReferenceGroups),
     },
   ];
 
-  return <RuleReferenceSection groups={groups} anchorPrefix="padding-theme-tokens" groupDataAttribute="data-family" />;
+  return <TokenReferenceGroups groups={groups} anchorPrefix="padding" groupDataAttribute="data-family" />;
 }
 
 const marginAxisGroups: RuleTokenGroup[] = [
@@ -774,91 +776,39 @@ const marginAxisGroups: RuleTokenGroup[] = [
 const marginPhysicalGroups = marginClassGroups(physicalMarginGroups);
 const marginLogicalInlineGroups = marginClassGroups(logicalInlineMarginGroups);
 const marginLogicalBlockGroups = marginClassGroups(logicalBlockMarginGroups);
-const marginReferenceNote = "Complete list of spacing scale tokens, numeric values, CSS length forms, margin CSS keywords, edge prefixes, negative values, variables, arbitrary values, and supported important forms. Open when you need the full generated surface.";
+const marginReferenceGroups = [...allSidesMarginGroups, ...marginAxisGroups, ...marginPhysicalGroups, ...marginLogicalInlineGroups, ...marginLogicalBlockGroups];
+const marginSupportedFormValues = [...marginNumericScaleValues, ...marginAbsoluteLengthValues, ...marginFontRelativeLengthValues, ...marginViewportLengthValues, ...marginContainerLengthValues, ...marginNegativeValues, ...marginVariableAndArbitraryValues] as const;
+const marginReferenceNote = "Complete list of theme spacing tokens, margin CSS keywords, supported TeaCSS forms, directional prefixes, and global keywords. Open when you need the full generated surface.";
 
 function MarginTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: "Theme spacing scale",
-      dataValue: "all-sides-theme-scale",
-      preview: <PaddingReferencePreview labels={["m:1x", "...", "m:9x"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginThemeScaleValues),
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
+      preview: <PaddingReferencePreview labels={["m:1x", "mx:1x", "mt:1x", "..."]} />,
+      rows: marginReferenceRowsForValues(marginReferenceGroups, marginThemeScaleValues),
     },
     {
-      title: "Numeric scale values",
-      dataValue: "all-sides-numeric-scale",
-      preview: <PaddingReferencePreview labels={["m:0", "m:0.5", "m:1/2", "m:10"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginNumericScaleValues),
-    },
-    {
-      title: "Absolute CSS lengths",
-      dataValue: "all-sides-absolute-lengths",
-      preview: <PaddingReferencePreview labels={["px", "pt", "cm"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginAbsoluteLengthValues),
-    },
-    {
-      title: "Font and percent units",
-      dataValue: "all-sides-font-percent-units",
-      preview: <PaddingReferencePreview labels={["%", "em", "lh"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginFontRelativeLengthValues),
-    },
-    {
-      title: "Viewport units",
-      dataValue: "all-sides-viewport-units",
-      preview: <PaddingReferencePreview labels={["vw", "svh", "dvi"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginViewportLengthValues),
-    },
-    {
-      title: "Container query units",
-      dataValue: "all-sides-container-units",
-      preview: <PaddingReferencePreview labels={["cqw", "cqi", "cqmax"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginContainerLengthValues),
-    },
-    {
-      title: "CSS keyword values",
-      dataValue: "all-sides-css-keywords",
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
       preview: <PaddingReferencePreview labels={["auto"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginCssKeywordValues),
+      rows: marginReferenceRowsForValues(marginReferenceGroups, marginCssKeywordValues),
     },
     {
-      title: "Negative values",
-      dataValue: "all-sides-negative-values",
-      preview: <PaddingReferencePreview labels={["-1x", "-4", "-0.5"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginNegativeValues),
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      preview: <PaddingReferencePreview labels={["m:0", "m:-1x", "mx:*", "mt:*", "$value", "[...]"]} />,
+      rows: marginReferenceRowsForValues(marginReferenceGroups, marginSupportedFormValues),
     },
     {
-      title: "Variables, arbitrary values, and important",
-      dataValue: "all-sides-supported-forms",
-      preview: <PaddingReferencePreview labels={["$value", "[...]", "!"]} />,
-      rows: marginReferenceRowsForValues(allSidesMarginGroups, marginVariableAndArbitraryValues),
-    },
-    {
-      title: "Axis shorthands",
-      dataValue: "axis-shorthands",
-      preview: <PaddingReferencePreview labels={["mx:*", "my:*"]} />,
-      rows: marginReferenceRows(marginAxisGroups),
-    },
-    {
-      title: "Physical edges",
-      dataValue: "physical-edges",
-      preview: <PaddingReferencePreview labels={["mt:*", "mr:*", "mb:*", "ml:*"]} />,
-      rows: marginReferenceRows(marginPhysicalGroups),
-    },
-    {
-      title: "Logical inline edges",
-      dataValue: "logical-inline-edges",
-      preview: <PaddingReferencePreview labels={["mx-start:*", "mx-end:*"]} />,
-      rows: marginReferenceRows(marginLogicalInlineGroups),
-    },
-    {
-      title: "Logical block edges",
-      dataValue: "logical-block-edges",
-      preview: <PaddingReferencePreview labels={["my-start:*", "my-end:*"]} />,
-      rows: marginReferenceRows(marginLogicalBlockGroups),
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      preview: <PaddingReferencePreview labels={["inherit", "initial", "unset"]} />,
+      rows: spacingGlobalRows(marginReferenceGroups),
     },
   ];
 
-  return <RuleReferenceSection groups={groups} anchorPrefix="margin-theme-tokens" groupDataAttribute="data-family" />;
+  return <TokenReferenceGroups groups={groups} anchorPrefix="margin" groupDataAttribute="data-family" />;
 }
 
 const spaceReferenceNote = "Complete list of child-spacing scale tokens and reverse forms for inline and block axes. Open when you need the full generated surface.";
@@ -866,20 +816,20 @@ const spaceReferenceNote = "Complete list of child-spacing scale tokens and reve
 function SpaceTokenReference() {
   const groups: RuleReferenceGroup[] = [
     {
-      title: "Inline child spacing",
-      dataValue: "inline-child-spacing",
+      title: tokenReferenceTitles.themeTokens,
+      dataValue: "theme-tokens",
       preview: <PaddingReferencePreview labels={["space-x:1x", "...", "space-x:9x"]} />,
-      rows: spaceReferenceRows(spaceXGroups),
+      rows: spaceReferenceRows([spaceXGroups[0], spaceYGroups[0]].map((group) => ({ ...group, rows: group.rows.filter((row) => spaceThemeScaleValues.includes(tokenValue(row.className) as (typeof spaceThemeScaleValues)[number])) }))),
     },
     {
-      title: "Block child spacing",
-      dataValue: "block-child-spacing",
-      preview: <PaddingReferencePreview labels={["space-y:1x", "...", "space-y:9x"]} />,
-      rows: spaceReferenceRows(spaceYGroups),
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      preview: <PaddingReferencePreview labels={["$value", "[2px]", "reverse"]} />,
+      rows: spaceReferenceRows([spaceXGroups[0], spaceYGroups[0]].map((group) => ({ ...group, rows: group.rows.filter((row) => spaceSupportedFormValues.includes(tokenValue(row.className) as (typeof spaceSupportedFormValues)[number])) }))),
     },
   ];
 
-  return <RuleReferenceSection groups={groups} anchorPrefix="space-theme-tokens" groupDataAttribute="data-family" />;
+  return <TokenReferenceGroups groups={groups} anchorPrefix="space" groupDataAttribute="data-family" />;
 }
 
 export function PaddingDemo() {
@@ -912,46 +862,64 @@ export function MarginDemo() {
 
 export function SpaceDemo() {
   return (
-    <DemoCanvasWithReference title="space" intro="Gap inserted between stacked or inline children via the space-between utilities." reference={<SpaceTokenReference />} referenceNote={spaceReferenceNote}>
-      <RuleExample label="space-y:" note="Vertical gap inserted between stacked children — wider value, wider gaps.">
-        <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
-          <div className="space-y:2x" style={frame}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-          <div className="space-y:6x" style={frame}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-          <div className="space-y:4x space-y:reverse" style={{ ...frame, display: "flex", flexDirection: "column-reverse" }}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-        </div>
-      </RuleExample>
-
-      <RuleExample label="space-x:" note="Horizontal gap inserted between inline children.">
-        <div style={{ display: "grid", gap: 8 }}>
-          <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-          <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-          <div className="space-x:4x space-x:reverse" style={{ ...frame, display: "flex", flexDirection: "row-reverse" }}>
-            <div style={inner}>one</div>
-            <div style={inner}>two</div>
-            <div style={inner}>three</div>
-          </div>
-        </div>
-      </RuleExample>
+    <DemoCanvasWithReference
+      title="space"
+      intro="Gap inserted between stacked or inline children via the space-between utilities."
+      examplesNote="Each example shows one child-spacing axis, including the reverse form used with reversed flex directions."
+      reference={<SpaceTokenReference />}
+      referenceNote={spaceReferenceNote}
+    >
+      <SpacingExamplesSection
+        css={spaceExamplesCss}
+        groups={[
+          spacingExample(
+            "space-y:",
+            "Vertical spacing inserted between stacked children. Larger values create larger spaces, and reverse moves the spacing to the opposite side for reversed columns.",
+            <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+              <div className="space-y:2x" style={frame}>
+                <div style={inner}>one</div>
+                <div style={inner}>two</div>
+                <div style={inner}>three</div>
+              </div>
+              <div className="space-y:6x" style={frame}>
+                <div style={inner}>one</div>
+                <div style={inner}>two</div>
+                <div style={inner}>three</div>
+              </div>
+              <div className="space-y:4x space-y:reverse" style={{ ...frame, display: "flex", flexDirection: "column-reverse" }}>
+                <div style={inner}>one</div>
+                <div style={inner}>two</div>
+                <div style={inner}>three</div>
+              </div>
+            </div>,
+          ),
+          spacingExample(
+            "space-x:",
+            "Horizontal spacing inserted between inline children. Use reverse with a reversed row direction so the visible gap stays between siblings.",
+            <div style={{ display: "grid", gap: 8 }}>
+              <div className="space-x:2x" style={{ ...frame, display: "flex" }}>
+                <div style={inner}>one</div>
+                <div style={inner}>two</div>
+                <div style={inner}>three</div>
+              </div>
+              <div className="space-x:6x" style={{ ...frame, display: "flex" }}>
+                <div style={inner}>one</div>
+                <div style={inner}>two</div>
+                <div style={inner}>three</div>
+              </div>
+              <div className="space-x:4x space-x:reverse" style={{ ...frame, display: "flex", flexDirection: "row-reverse" }}>
+                <div style={inner}>one</div>
+                <div style={inner}>two</div>
+                <div style={inner}>three</div>
+              </div>
+            </div>,
+          ),
+        ]}
+        listAttribute="data-space-example-list"
+        rowAttribute="data-space-example-row"
+        sampleAttribute="data-space-example-samples"
+        sampleLayoutAttribute="data-space-example-sample-layout"
+      />
     </DemoCanvasWithReference>
   );
 }
