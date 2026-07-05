@@ -1,7 +1,14 @@
+import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { demoSampleGrid, demoCompactFrame as frame, LabeledSample } from "../_shared/DemoPrimitives";
+import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
+import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
+import tables from "../_vocab/tables.generated.json";
+
+const guttersTable = tables.gutters as GeneratedVocabTable;
 
 const cellStyle: CSSProperties = {
   display: "grid",
@@ -23,8 +30,6 @@ const boardStyle: CSSProperties = {
   backgroundImage:
     "linear-gradient(to right, transparent 0 42px, var(--preview-column-rule) 42px 54px, transparent 54px 96px, var(--preview-column-rule) 96px 108px, transparent 108px), linear-gradient(to bottom, transparent 0 32px, var(--preview-row-rule) 32px 44px, transparent 44px 76px, var(--preview-row-rule) 76px 88px, transparent 88px)",
 };
-
-const toneStyle: CSSProperties = { display: "grid", gap: 8 };
 
 const breakTokens = {
   column: ["column-rule-break:normal", "column-rule-break:none", "column-rule-break:intersection"] as const,
@@ -63,6 +68,262 @@ const widthTokens = {
 };
 
 const overlapTokens = ["rule-overlap:row-over-column", "rule-overlap:column-over-row"] as const;
+const gutterReferenceScope = "data-gutter-color-token-reference";
+const gutterColorReferenceCss = tokenReferenceNaturalColumnsCss(gutterReferenceScope, 6);
+
+type GapExampleSample = {
+  token: string;
+  columnColor?: string;
+  rowColor?: string;
+  mode?: string;
+};
+
+type GapExampleGroup = CoreExampleGroup<GapExampleSample>;
+type PaletteSwatchRow = GeneratedGuidanceRow & {
+  family: string;
+  step: string;
+};
+
+function referenceRows(rows: readonly GeneratedGuidanceRow[]) {
+  return rows.map((row) => ({ className: row.className, css: row.css, guidance: row.guidance }));
+}
+
+function rowsByValue(rows: readonly GeneratedGuidanceRow[], values: readonly string[]) {
+  const valueSet = new Set(values);
+  return rows.filter((row) => valueSet.has(row.value));
+}
+
+function isGlobalKeywordValue(value: string) {
+  return (globalKeywords as readonly string[]).includes(value);
+}
+
+function parsePaletteSwatch(row: GeneratedGuidanceRow): PaletteSwatchRow | null {
+  const dash = row.value.lastIndexOf("-");
+  if (dash <= 0) return null;
+  const family = row.value.slice(0, dash);
+  const step = row.value.slice(dash + 1);
+  if (!/^\d+$/.test(step)) return null;
+  return { ...row, family, step };
+}
+
+function colorCssValue(row: GeneratedGuidanceRow, property: string) {
+  return row.css?.match(new RegExp(`${property}:([^;]+);`))?.[1]?.trim();
+}
+
+const paletteRamp: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 3, alignItems: "center" };
+const paletteRampSwatch: CSSProperties = {
+  width: 11,
+  height: 11,
+  borderRadius: 2,
+  outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)",
+  outlineOffset: -1,
+};
+
+function ColorRampPreview({ property, rows }: { property: string; rows: readonly PaletteSwatchRow[] }) {
+  return (
+    <div style={paletteRamp}>
+      {rows.map((row) => (
+        <span key={row.className} style={{ ...paletteRampSwatch, backgroundColor: colorCssValue(row, property) }} data-step={row.step} />
+      ))}
+    </div>
+  );
+}
+
+function gutterReferenceRow(className: string, css: string, guidance: ReactNode): GeneratedGuidanceRow {
+  const colonIndex = className.indexOf(":");
+  return {
+    className,
+    css,
+    guidance,
+    value: colonIndex === -1 ? className : className.slice(colonIndex + 1),
+  };
+}
+
+function colorReferenceRow(property: string, value: string, cssValue: string, guidance: ReactNode) {
+  return gutterReferenceRow(`${property}:${value}`, `${property}:${cssValue};`, guidance);
+}
+
+function gutterGuidance(property: string, value: string) {
+  const cascade = cascadeGuidance(property, value);
+  if (cascade) return cascade;
+
+  if (property.endsWith("-rule-break")) {
+    if (value === "normal") return "Lets the browser choose where gap decoration segments break.";
+    if (value === "none") return "Keeps the decoration continuous behind spanning items.";
+    if (value === "intersection") return "Breaks decoration segments at row and column intersections.";
+  }
+
+  if (property.endsWith("-rule-visibility-items")) {
+    if (value === "all") return "Draws every item-related gap decoration segment.";
+    if (value === "around") return "Focuses gap decoration around item edges.";
+    if (value === "between") return "Keeps only the segments between neighboring items.";
+    if (value === "normal") return "Lets the browser choose the default item visibility behavior.";
+  }
+
+  if (property === "rule-overlap") {
+    if (value === "row-over-column") return "Paints row-direction gap decorations above column-direction decorations.";
+    if (value === "column-over-row") return "Paints column-direction gap decorations above row-direction decorations.";
+  }
+
+  if (property.endsWith("-rule-inset-cap-start") || property.endsWith("-rule-inset-cap-end") || property.endsWith("-rule-inset-junction-start") || property.endsWith("-rule-inset-junction-end")) {
+    if (value === "0") return "Keeps this endpoint flush with its default cap or junction.";
+    if (value === "1x") return "Uses the 1x spacing token for this gap decoration endpoint.";
+    if (value === "1" || value === "2") return `Moves this endpoint by ${value} spacing unit${value === "1" ? "" : "s"}.`;
+    if (value === "overlap-join") return "Lets neighboring decoration segments overlap and join at this endpoint.";
+    if (value.startsWith("[")) return "Uses bracket syntax for an exact gap decoration endpoint length.";
+    if (value.startsWith("$")) return "Reads the endpoint length from a value-side CSS variable.";
+  }
+
+  if (property.endsWith("-rule-color")) {
+    if (value === "transparent") return "Makes the gap decoration color transparent.";
+    if (value === "current") return "Uses currentColor so the decoration follows text color.";
+    if (value === "black" || value === "white") return `Uses literal ${value} for the gap decoration color.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for a color list or repeat() color pattern.";
+    if (value.startsWith("$")) return "Reads the color list from a value-side CSS variable.";
+    if ((cssNamedColors as ReadonlySet<string>).has(value)) return `Passes the CSS ${value} color keyword through.`;
+    return `Uses the ${value} palette color for the gap decoration.`;
+  }
+
+  if (property.endsWith("-rule-style")) {
+    if (value.startsWith("[")) return "Uses bracket syntax for a comma-separated style list or repeat() style pattern.";
+    if (value.startsWith("$")) return "Reads the style list from a value-side CSS variable.";
+    return `Sets the gap decoration style to ${value}.`;
+  }
+
+  if (property.endsWith("-rule-width")) {
+    if (value === "thin" || value === "medium" || value === "thick") return `Uses the CSS ${value} line width keyword.`;
+    if (value === "1" || value === "2") return `Sets a ${value}px gap decoration width.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for a comma-separated width list or repeat() width pattern.";
+    if (value.startsWith("$")) return "Reads the width list from a value-side CSS variable.";
+  }
+
+  return `Sets ${property} to ${value}.`;
+}
+
+function rowsForGutter(property: string) {
+  return rowsForGeneratedGuidance(guttersTable, property, (value) => gutterGuidance(property, value));
+}
+
+function colorPaletteGroups(property: string) {
+  const groups = new Map<string, PaletteSwatchRow[]>();
+  const special: GeneratedGuidanceRow[] = [];
+
+  for (const row of rowsForGutter(property)) {
+    const swatchRow = parsePaletteSwatch(row);
+    if (!swatchRow) {
+      special.push(row);
+      continue;
+    }
+
+    const rows = groups.get(swatchRow.family);
+    if (rows) rows.push(swatchRow);
+    else groups.set(swatchRow.family, [swatchRow]);
+  }
+
+  return {
+    palettes: Array.from(groups, ([family, rows]) => ({ family, rows })),
+    special,
+  };
+}
+
+function GutterColorTokenReference({ property }: { property: string }) {
+  const paletteGroups = colorPaletteGroups(property);
+  const cssKeywordRows = [
+    ...paletteGroups.special.filter((row) => !row.value.startsWith("[") && !row.value.startsWith("$")),
+    ...Array.from(cssNamedColors)
+      .filter((value) => !paletteGroups.special.some((row) => row.value === value))
+      .map((value) => colorReferenceRow(property, value, value, `Passes the CSS ${value} color keyword through as a gap decoration color.`)),
+  ];
+  const supportedFormRows = paletteGroups.special.filter((row) => row.value.startsWith("[") || row.value.startsWith("$"));
+  const groups: RuleReferenceGroup[] = [
+    ...paletteGroups.palettes.map((group) => ({
+      title: group.family,
+      dataValue: group.family,
+      hideTitle: true,
+      preview: <ColorRampPreview property={property} rows={group.rows} />,
+      rows: referenceRows(group.rows),
+      tokenColumns: 6,
+    })),
+    {
+      title: tokenReferenceTitles.cssColorKeywords,
+      dataValue: "css-color-keywords",
+      rows: referenceRows(cssKeywordRows),
+    },
+    {
+      title: tokenReferenceTitles.supportedForms,
+      dataValue: "supported-forms",
+      rows: referenceRows(supportedFormRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={property} css={gutterColorReferenceCss} groupDataAttribute="data-family" groups={groups} scopeAttribute={gutterReferenceScope} title={tokenReferenceTitles.themeTokens} />;
+}
+
+function GutterTokenReference({ cssKeywordValues, property, themeTokenValues = [] }: { cssKeywordValues: readonly string[]; property: string; themeTokenValues?: readonly string[] }) {
+  const rows = rowsForGutter(property);
+  const usedValues = new Set([...cssKeywordValues, ...themeTokenValues]);
+  const globalKeywordRows = rows.filter((row) => isGlobalKeywordValue(row.value));
+  const supportedFormRows = rows.filter((row) => !usedValues.has(row.value) && !isGlobalKeywordValue(row.value));
+  const groups: RuleReferenceGroup[] = [
+    ...(themeTokenValues.length
+      ? [
+          {
+            title: tokenReferenceTitles.themeTokens,
+            dataValue: "theme-tokens",
+            rows: referenceRows(rowsByValue(rows, themeTokenValues)),
+          },
+        ]
+      : []),
+    {
+      title: tokenReferenceTitles.cssKeywords,
+      dataValue: "css-keywords",
+      rows: referenceRows(rowsByValue(rows, cssKeywordValues)),
+    },
+    ...(supportedFormRows.length
+      ? [
+          {
+            title: tokenReferenceTitles.supportedForms,
+            dataValue: "supported-forms",
+            rows: referenceRows(supportedFormRows),
+          },
+        ]
+      : []),
+    {
+      title: tokenReferenceTitles.globalKeywords,
+      dataValue: "global-keywords",
+      rows: referenceRows(globalKeywordRows),
+    },
+  ];
+
+  return <TokenReferenceGroups anchorPrefix={property} groups={groups} />;
+}
+
+function GutterCoreExamples({ groups }: { groups: readonly GapExampleGroup[] }) {
+  return (
+    <CoreExampleGroups
+      groups={groups}
+      listAttribute="data-gutter-example-list"
+      renderSamples={(group) => (
+        <div style={demoSampleGrid}>
+          {group.samples.map((sample) => (
+            <LabeledSample key={sample.token} label={sample.token}>
+              <GapBoard token={sample.token} columnColor={sample.columnColor} rowColor={sample.rowColor} mode={sample.mode} />
+            </LabeledSample>
+          ))}
+        </div>
+      )}
+      rowAttribute="data-gutter-example-row"
+    />
+  );
+}
+
+function exampleGroup(title: ReactNode, note: ReactNode, tokens: readonly string[], options: Omit<GapExampleSample, "token"> = {}): GapExampleGroup {
+  return {
+    title,
+    note,
+    samples: tokens.map((token) => ({ ...options, token })),
+  };
+}
 
 export function GapsSourceScanAnchors() {
   return (
@@ -104,18 +365,6 @@ function GapBoard({ token, columnColor = "#0f766e66", rowColor = "#0f766e66", mo
   );
 }
 
-function Examples({ tokens, notes, columnColor, rowColor, mode }: { tokens: readonly string[]; notes: readonly string[]; columnColor?: string; rowColor?: string; mode?: string }) {
-  return (
-    <div style={toneStyle}>
-      {tokens.map((token, index) => (
-        <DemoSection key={token} label={token} note={notes[index] ?? "Applies this longhand directly to the grid, flex, or multicol container."}>
-          <GapBoard token={token} columnColor={columnColor} rowColor={rowColor} mode={mode} />
-        </DemoSection>
-      ))}
-    </div>
-  );
-}
-
 function GapDecorationComputedNote() {
   return <BrowserGatedNote>Computed-reference preview: the board uses static background guide lines while the real TeaCSS class remains inspectable, so treat this as emitted CSS and computed-value proof rather than browser-painted gap-decoration geometry.</BrowserGatedNote>;
 }
@@ -123,46 +372,80 @@ function GapDecorationComputedNote() {
 function BreakDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
   const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   return (
-    <DemoCanvas title={title} intro="Controls where visible gap decoration segments stop when items span across gaps.">
-      <Examples tokens={tokens} notes={["Default segment breaks chosen by the layout mode.", "Keeps decorations continuous behind spanning items.", "Keeps each visible gap segment separated at intersections."]} {...color} />
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title={title}
+      intro="Controls where visible gap decoration segments stop when items span across gaps."
+      examplesNote="Core break keywords: normal browser behavior, continuous decoration, and explicit intersection breaks."
+      reference={<GutterTokenReference property={title} cssKeywordValues={["normal", "none", "intersection"]} />}
+      referenceNote={`CSS keywords and global keywords for ${title}.`}
+    >
+      <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Choose whether gap decoration segments break normally, stay continuous, or split at intersections.", tokens, color)]} />
+    </DemoCanvasWithReference>
   );
 }
 
 function InsetDemo({ title, tokens }: { title: keyof typeof insetTokens; tokens: readonly string[] }) {
   return (
-    <DemoCanvas title={title} intro="Adjusts one endpoint family for gap decoration segments, so caps and junctions can be shortened, extended, or joined.">
-      <Examples tokens={tokens} notes={["Length values move that endpoint inward or outward.", "Use overlap-join, variables, or arbitrary lengths when the endpoint needs exact draft CSS grammar."]} mode="computed-reference" />
+    <DemoCanvasWithReference
+      title={title}
+      intro="Adjusts one endpoint family for gap decoration segments, so caps and junctions can be shortened, extended, or joined."
+      examplesNote="Core inset forms: spacing values and draft keywords for cap or junction endpoints."
+      reference={<GutterTokenReference property={title} cssKeywordValues={["overlap-join"]} themeTokenValues={["1x"]} />}
+      referenceNote={`Theme spacing tokens, CSS keywords, supported forms, and global keywords for ${title}.`}
+    >
+      <GutterCoreExamples groups={[exampleGroup("Supported forms", "Length values move that endpoint inward or outward; overlap-join keeps draft CSS grammar visible.", tokens, { mode: "computed-reference" })]} />
       <GapDecorationComputedNote />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
 
 function VisibilityDemo({ title, tokens, axis }: { title: string; tokens: readonly string[]; axis: "column" | "row" }) {
   const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   return (
-    <DemoCanvas title={title} intro="Chooses which gap decoration segments are drawn around items versus only between neighboring items.">
-      <Examples tokens={tokens} notes={["Draw every item-related segment.", "Focus decoration around item edges.", "Keep only decoration between neighboring items."]} mode="computed-reference" {...color} />
+    <DemoCanvasWithReference
+      title={title}
+      intro="Chooses which gap decoration segments are drawn around items versus only between neighboring items."
+      examplesNote="Core visibility keywords: draw all item segments, around-item segments, or only between-neighbor segments."
+      reference={<GutterTokenReference property={title} cssKeywordValues={["all", "around", "between", "normal"]} />}
+      referenceNote={`CSS keywords and global keywords for ${title}.`}
+    >
+      <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Select which item-related gap decoration segments remain visible.", tokens, { ...color, mode: "computed-reference" })]} />
       <GapDecorationComputedNote />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
 
 function RuleOverlapDemoBase() {
   return (
-    <DemoCanvas title="rule-overlap" intro="Controls paint order where row-direction and column-direction gap decorations cross.">
-      <Examples tokens={overlapTokens} notes={["Row-direction decoration paints above column-direction decoration.", "Column-direction decoration paints above row-direction decoration."]} columnColor="#0f766e88" rowColor="#0f766e88" />
-    </DemoCanvas>
+    <DemoCanvasWithReference
+      title="rule-overlap"
+      intro="Controls paint order where row-direction and column-direction gap decorations cross."
+      examplesNote="Core overlap keywords: choose which axis paints on top at row/column intersections."
+      reference={<GutterTokenReference property="rule-overlap" cssKeywordValues={["row-over-column", "column-over-row"]} />}
+      referenceNote="CSS keywords and global keywords for rule-overlap."
+    >
+      <GutterCoreExamples groups={[exampleGroup("CSS keywords", "Choose whether row-direction or column-direction decorations paint above the other at intersections.", overlapTokens, { columnColor: "#0f766e88", rowColor: "#0f766e88" })]} />
+    </DemoCanvasWithReference>
   );
 }
 
 function PaintDemo({ title, tokens, axis, kind }: { title: string; tokens: readonly string[]; axis: "column" | "row"; kind: "color" | "style" | "width" }) {
   const color = axis === "column" ? { columnColor: "#0f766e99" } : { rowColor: "#0f766e99" };
   const intro = kind === "color" ? "Sets the color list used by gap decorations in one direction." : kind === "style" ? "Sets the border-style-like line style list used by gap decorations in one direction." : "Sets the line width list used by gap decorations in one direction.";
+  const reference =
+    kind === "color" ? (
+      <GutterColorTokenReference property={title} />
+    ) : kind === "style" ? (
+      <GutterTokenReference property={title} cssKeywordValues={["solid", "dashed", "dotted", "double", "groove", "ridge", "inset", "outset", "hidden", "none"]} />
+    ) : (
+      <GutterTokenReference property={title} cssKeywordValues={["thin", "medium", "thick"]} />
+    );
+  const examplesNote = kind === "color" ? "Core color forms: theme color, arbitrary color list, and variable-backed list." : kind === "style" ? "Core style forms: CSS style keyword, arbitrary style list, and variable-backed list." : "Core width forms: CSS width keyword, pixel number, and arbitrary width list.";
+  const referenceNote = kind === "color" ? `Theme color tokens, CSS color keywords, and supported forms for ${title}.` : kind === "style" ? `CSS keywords, supported forms, and global keywords for ${title}.` : `CSS keywords, supported forms, and global keywords for ${title}.`;
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <Examples tokens={tokens} notes={["Single values apply to every decoration in that direction.", "Bracketed values carry comma-separated lists and repeat() notation.", "Variables keep the draft list grammar explicit when runtime state chooses it."]} {...color} />
-    </DemoCanvas>
+    <DemoCanvasWithReference title={title} intro={intro} examplesNote={examplesNote} reference={reference} referenceNote={referenceNote}>
+      <GutterCoreExamples groups={[exampleGroup(kind === "color" ? "Color values" : kind === "style" ? "Line styles" : "Line widths", "Single values apply to every decoration in that direction; bracketed values and variables keep draft list grammar explicit.", tokens, color)]} />
+    </DemoCanvasWithReference>
   );
 }
 
