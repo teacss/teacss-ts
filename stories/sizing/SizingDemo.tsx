@@ -324,6 +324,56 @@ function SizingPage({ title, intro, groups, exampleGroups }: { title: string; in
 const keywordSampleGrid: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "stretch" };
 const keywordSampleCard: CSSProperties = { ...ruleFrame, display: "grid", alignContent: "center", gap: 8, minHeight: 76, minWidth: 176, padding: 12, background: "color-mix(in oklab, currentColor 3%, transparent)" };
 const keywordSampleSubject: CSSProperties = { display: "inline-grid", placeItems: "center", minHeight: 32, padding: "5px 9px", background: "#0f766e", color: "#fff", fontFamily: ruleMono, fontSize: 12, lineHeight: 1.2, textAlign: "center" };
+const interpolateSizeExampleCss = `
+[data-interpolate-size-example] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+[data-interpolate-size-case] {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid color-mix(in oklab, currentColor 12%, transparent);
+  background: color-mix(in oklab, currentColor 3%, transparent);
+}
+
+[data-interpolate-size-toggle] {
+  margin: 0;
+  accent-color: #0f766e;
+}
+
+[data-interpolate-size-label] {
+  font-family: ${ruleMono};
+  font-size: 12.5px;
+  color: #0f766e;
+}
+
+[data-interpolate-size-panel] {
+  grid-column: 1 / -1;
+  block-size: 2.5rem;
+  overflow: clip;
+  transition: block-size 280ms ease;
+  border: 1px dashed color-mix(in oklab, currentColor 18%, transparent);
+  background: color-mix(in oklab, currentColor 5%, transparent);
+}
+
+[data-interpolate-size-toggle]:checked ~ [data-interpolate-size-panel] {
+  block-size: max-content;
+}
+
+[data-interpolate-size-content] {
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+`;
 
 function KeywordSizingSamples({ rows }: { rows: readonly RuleTokenRow[] }) {
   return (
@@ -337,6 +387,36 @@ function KeywordSizingSamples({ rows }: { rows: readonly RuleTokenRow[] }) {
         </div>
       ))}
     </div>
+  );
+}
+
+function InterpolateSizeCase({ className, id, title }: { className: string; id: string; title: string }) {
+  return (
+    <div data-interpolate-size-case="">
+      <input id={id} data-interpolate-size-toggle="" type="checkbox" />
+      <label htmlFor={id} data-interpolate-size-label="">
+        {title}
+      </label>
+      <div className={className} data-interpolate-size-panel="">
+        <div data-interpolate-size-content="">
+          <strong>{className}</strong>
+          <span>Collapsed block-size starts from a fixed length.</span>
+          <span>The checked state changes block-size to max-content, so allow-keywords has an intrinsic size transition to animate.</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function InterpolateSizeSamples() {
+  return (
+    <>
+      <style>{interpolateSizeExampleCss}</style>
+      <div data-interpolate-size-example="">
+        <InterpolateSizeCase id="interpolate-size-numeric-only" className="interpolate-size:numeric-only" title="numeric-only" />
+        <InterpolateSizeCase id="interpolate-size-allow-keywords" className="interpolate-size:allow-keywords" title="allow-keywords" />
+      </div>
+    </>
   );
 }
 
@@ -565,16 +645,19 @@ export function MinIntrinsicSizingDemo() {
 }
 
 export function InterpolateSizeDemo() {
+  const title = "interpolate-size";
+  const transitionNote = "numeric-only keeps the conservative behavior. allow-keywords enables interpolation when a size transitions between a length and an intrinsic keyword such as max-content.";
+  const groups = [sizingExample("intrinsic keyword transition", transitionNote, <InterpolateSizeSamples />)];
+
   return (
-    <KeywordSizingPage
-      title="interpolate-size"
+    <DemoCanvasWithReference
+      title={title}
       intro="Interpolate-size controls whether intrinsic size keywords can participate in CSS interpolation and transitions."
-      label="interpolate-size:"
-      note="Use numeric-only for the conservative default, or allow-keywords when intrinsic size keywords should animate where supported."
-      rows={interpolateSizeRows}
-      keywordValues={interpolateSizeKeywordValues}
-      supportedFormValues={interpolateSizeSupportedFormValues}
-      sampleRows={interpolateSizeRows.slice(0, 2)}
-    />
+      examplesNote="The example changes block-size from a fixed length to max-content so intrinsic keyword interpolation can be observed."
+      reference={<TokenReferenceGroups groups={keywordSizingReferenceGroups(title, interpolateSizeRows, interpolateSizeKeywordValues, interpolateSizeSupportedFormValues)} anchorPrefix={title} groupDataAttribute="data-family" />}
+      referenceNote={keywordSizingReferenceNote}
+    >
+      <SizingExamplesSection groups={groups} />
+    </DemoCanvasWithReference>
   );
 }

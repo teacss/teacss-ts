@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BlockSizeDemo, HeightDemo, InlineSizeDemo, WidthDemo } from "./SizingDemo";
+import { BlockSizeDemo, HeightDemo, InlineSizeDemo, InterpolateSizeDemo, WidthDemo } from "./SizingDemo";
 
 function countOccurrences(source: string, needle: string) {
   return source.split(needle).length - 1;
@@ -79,5 +79,17 @@ describe("BlockSizeDemo", () => {
     expect(html.includes('data-reference-subgroup="block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="min-block-size"')).toEqual(true);
     expect(html.includes('data-reference-subgroup="max-block-size"')).toEqual(true);
+  });
+});
+
+describe("InterpolateSizeDemo", () => {
+  it("renders an effective intrinsic size transition example", () => {
+    const html = renderToStaticMarkup(<InterpolateSizeDemo />);
+
+    expect(html.includes('data-interpolate-size-example=""')).toEqual(true);
+    expect(html.includes('data-interpolate-size-toggle=""')).toEqual(true);
+    expect(html.includes('data-interpolate-size-panel=""')).toEqual(true);
+    expect(html.includes('class="interpolate-size:allow-keywords"')).toEqual(true);
+    expect(html.includes("block-size: max-content;")).toEqual(true);
   });
 });
