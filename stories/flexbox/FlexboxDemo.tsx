@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
-import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
+import { demoCompactFrame as frame, TokenLabel } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "../_shared/StandardStorySections";
@@ -14,6 +14,9 @@ const rowLabel = { minWidth: 92, color: "#0f766e", fontFamily: "ui-monospace, SF
 const flexboxTable = tables.flexbox as GeneratedVocabTable;
 const guttersTable = tables.gutters as GeneratedVocabTable;
 const flexboxSampleStack: CSSProperties = { display: "grid", gap: 10, minWidth: 0 };
+const flexDirectionSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const flexDirectionSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 260px", minWidth: 0 };
+const flexDirectionSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const flexboxSourceHint =
   "flex flex-direction:row flex-direction:row-reverse flex-direction:column flex-direction:column-reverse flex-row flex-row-reverse flex-column flex-column-reverse flex-wrap:nowrap flex-wrap:wrap flex-wrap:wrap-reverse flex-nowrap flex-wrap flex-wrap-reverse flex:none flex:initial flex:auto flex:1 flex:2 flex:[2_2_0%] flex:$x flex-basis:auto flex-basis:full flex-basis:content flex-basis:min flex-basis:max flex-basis:fit flex-basis:stretch flex-basis:1c flex-basis:2c flex-basis:3c flex-basis:4c flex-basis:5c flex-basis:6c flex-basis:7c flex-basis:8c flex-basis:9c flex-basis:[10rem] flex-basis:$x flex-grow:0 flex-grow:1 flex-grow:2 flex-shrink:0 flex-shrink:1 flex-shrink:none order:first order:last order:none order:1 order:2 order:-2 gap:0 gap:normal gap:1x gap:2x gap:3x gap:4x gap:5x gap:6x gap:7x gap:8x gap:9x gap-x:1x gap-x:4x gap-y:1x gap-y:4x grid grid-columns:3";
 
@@ -246,45 +249,60 @@ function FlowRow({ label, className, children }: { label: string; className: str
   );
 }
 
+function FlexDirectionSample({ className, label, vertical = false }: { className: string; label: string; vertical?: boolean }) {
+  return (
+    <div style={flexDirectionSample}>
+      <p style={flexDirectionSampleLabel}>
+        <TokenLabel>{label}</TokenLabel>
+      </p>
+      <div className={className} style={{ ...frame, minHeight: vertical ? 128 : 78, gap: 8, alignItems: vertical ? "stretch" : "center" }}>
+        <Boxes />
+      </div>
+    </div>
+  );
+}
+
 export function FlexDirectionDemo() {
   const rows = rowsForFlexbox("flexbox", "flex-direction");
   return (
     <FlexboxCanvas
       title="flex-direction"
       intro="Sets the main axis and the direction items flow along it."
-      examplesNote="Core flex-direction examples: CSS direction keywords and TeaCSS bare shorthands."
+      examplesNote="Core flex-direction examples: implemented longhand values and TeaCSS bare shorthand aliases."
       reference={<FlexboxTokenReference anchorPrefix="flexbox-flex-direction" cssKeywordValues={["row", "row-reverse", "column", "column-reverse"]} rows={rows} supportedFormValues={["flex-row", "flex-row-reverse", "flex-column", "flex-column-reverse"]} />}
-      referenceNote="CSS keywords and TeaCSS bare shorthand forms for flex-direction."
+      referenceNote="CSS keywords and TeaCSS-supported bare shorthand forms for flex-direction."
     >
       <FlexboxCoreExamples
         groups={[
           {
-            title: "CSS keywords",
-            note: "The longhand form maps directly to CSS flex-direction values.",
+            title: "Inline axis",
+            note: "row follows the inline axis in source order; row-reverse uses the same axis while reversing the visual flow.",
             samples: [
-              <div key="row" className="flex flex-direction:row gap:2x" style={frame}>
-                <Boxes />
-              </div>,
-              <div key="row-reverse" className="flex flex-direction:row-reverse gap:2x" style={frame}>
-                <Boxes />
-              </div>,
-              <div key="column" className="flex flex-direction:column gap:2x" style={frame}>
-                <Boxes />
-              </div>,
-              <div key="column-reverse" className="flex flex-direction:column-reverse gap:2x" style={frame}>
-                <Boxes />
+              <div key="inline-axis" style={flexDirectionSamples}>
+                <FlexDirectionSample label="flex-direction:row" className="flex flex-direction:row gap:2x" />
+                <FlexDirectionSample label="flex-direction:row-reverse" className="flex flex-direction:row-reverse gap:2x" />
               </div>,
             ],
           },
           {
-            title: "TeaCSS bare shorthands",
-            note: "Bare flex-row and flex-column forms emit the same flex-direction CSS as their longhand equivalents.",
+            title: "Block axis",
+            note: "column stacks along the block axis; column-reverse keeps the vertical axis but flips visual order.",
             samples: [
-              <div key="bare" style={{ display: "grid", gap: 8 }}>
-                <FlowRow label="flex-row" className="flex flex-row gap:2x" />
-                <FlowRow label="flex-row-reverse" className="flex flex-row-reverse gap:2x" />
-                <FlowRow label="flex-column" className="flex flex-column gap:2x" />
-                <FlowRow label="flex-column-reverse" className="flex flex-column-reverse gap:2x" />
+              <div key="block-axis" style={flexDirectionSamples}>
+                <FlexDirectionSample label="flex-direction:column" className="flex flex-direction:column gap:2x" vertical />
+                <FlexDirectionSample label="flex-direction:column-reverse" className="flex flex-direction:column-reverse gap:2x" vertical />
+              </div>,
+            ],
+          },
+          {
+            title: "Bare shorthands",
+            note: "Bare flex-row and flex-column aliases emit the same flex-direction CSS when the shorter class is easier to scan.",
+            samples: [
+              <div key="bare" style={flexDirectionSamples}>
+                <FlexDirectionSample label="flex-row" className="flex flex-row gap:2x" />
+                <FlexDirectionSample label="flex-row-reverse" className="flex flex-row-reverse gap:2x" />
+                <FlexDirectionSample label="flex-column" className="flex flex-column gap:2x" vertical />
+                <FlexDirectionSample label="flex-column-reverse" className="flex flex-column-reverse gap:2x" vertical />
               </div>,
             ],
           },
