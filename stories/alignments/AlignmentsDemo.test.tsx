@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AlignContentDemo, AlignItemsDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
+import { AlignContentDemo, AlignItemsDemo, AlignSelfDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
@@ -121,5 +121,31 @@ describe("AlignItemsDemo", () => {
     expect(html.includes("align-items:revert")).toEqual(true);
     expect(html.includes("align-items:revert-layer")).toEqual(true);
     expect(html.includes("align-items:unset")).toEqual(true);
+  });
+});
+
+describe("AlignSelfDemo", () => {
+  it("organizes examples across auto stretching, self placement, safe overflow, baseline alignment, and globals", () => {
+    const html = renderToStaticMarkup(<AlignSelfDemo />);
+
+    expect(html.includes("Auto and stretch")).toEqual(true);
+    expect(html.includes("Cross-axis self placement")).toEqual(true);
+    expect(html.includes("Safe overflow alignment")).toEqual(true);
+    expect(html.includes("Baseline self alignment")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("align-self:auto")).toEqual(true);
+    expect(html.includes("align-self:stretch")).toEqual(true);
+    expect(html.includes("align-self:start")).toEqual(true);
+    expect(html.includes("align-self:center")).toEqual(true);
+    expect(html.includes("align-self:end")).toEqual(true);
+    expect(html.includes("align-self:center-safe")).toEqual(true);
+    expect(html.includes("align-self:end-safe")).toEqual(true);
+    expect(html.includes("align-self:baseline")).toEqual(true);
+    expect(html.includes("align-self:baseline-last")).toEqual(true);
+    expect(html.includes("align-self:inherit")).toEqual(true);
+    expect(html.includes("align-self:initial")).toEqual(true);
+    expect(html.includes("align-self:revert")).toEqual(true);
+    expect(html.includes("align-self:revert-layer")).toEqual(true);
+    expect(html.includes("align-self:unset")).toEqual(true);
   });
 });

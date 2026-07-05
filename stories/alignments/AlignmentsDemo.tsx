@@ -24,6 +24,11 @@ const alignItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 15
 const alignItemsFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 70 };
 const alignItemsSafeFrame: CSSProperties = { ...alignItemsFrame, height: 48, overflow: "auto" };
 const alignItemsBaselineLastFrame: CSSProperties = { ...alignItemsFrame, height: 84 };
+const alignSelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const alignSelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
+const alignSelfFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 72 };
+const alignSelfSafeFrame: CSSProperties = { ...alignSelfFrame, height: 48, overflow: "auto" };
+const alignSelfBaselineLastFrame: CSSProperties = { ...alignSelfFrame, height: 84 };
 const alignContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const alignContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
 const alignContentFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 128 };
@@ -118,6 +123,14 @@ function JustifySelfSample({ label, children }: { label: string; children: React
 function AlignItemsSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignItemsSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function AlignSelfSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignSelfSample}>
       {children}
     </LabeledSample>
   );
@@ -865,53 +878,192 @@ export function JustifySelfDemo() {
 
 export function AlignSelfDemo() {
   return (
-    <AlignmentCanvas property="align-self" intro="Aligns a single item on the cross axis, overriding the container's align-items." note="Use align-self on one item when it needs a different cross-axis alignment from the container default.">
-      <DemoSection label="align-self:auto / stretch" note="auto inherits the container alignment; stretch fills the cross-axis space for that one item.">
-        <div className="flex gap:2x align-items:center" style={{ ...frame, height: 96 }}>
-          <span className="align-self:auto" style={box}>
-            auto
-          </span>
-          <span className="align-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
-            stretch
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-self:start / center / end" note="Three flex items, each overriding its own cross-axis alignment.">
-        <div className="flex gap:2x" style={{ ...frame, height: 96 }}>
-          <span className="align-self:start" style={box}>
-            start
-          </span>
-          <span className="align-self:center" style={box}>
-            center
-          </span>
-          <span className="align-self:end" style={box}>
-            end
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-self:center-safe / end-safe" note="Safe self-alignment falls back when a tall item would be clipped along the cross axis.">
-        <div className="flex gap:2x" style={{ ...frame, height: 50, overflow: "auto" }}>
-          <span className="align-self:center-safe" style={{ ...box, minHeight: 68 }}>
-            center safe
-          </span>
-          <span className="align-self:end-safe" style={{ ...box, minHeight: 68 }}>
-            end safe
-          </span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-self:baseline / baseline-last" note="Baseline self-alignment uses the first text baseline; baseline-last uses the last line of multi-line content.">
-        <div className="flex gap:2x" style={{ ...frame, height: 86 }}>
-          <span className="align-self:baseline" style={{ ...box, fontSize: 22 }}>
-            baseline
-          </span>
-          <span className="align-self:baseline-last" style={{ ...box, lineHeight: 1.1 }}>
-            first
-            <br />
-            last
-          </span>
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="align-self"
+      intro="Aligns a single item on the cross axis, overriding the container's align-items."
+      note="Use align-self on one item when it needs a different cross-axis alignment from the container default."
+      exampleGroups={[
+        {
+          title: "Auto and stretch",
+          note: "auto follows the container's align-items; stretch makes the selected flex item fill the cross-axis space.",
+          samples: [
+            {
+              key: "auto-and-stretch",
+              node: (
+                <div style={alignSelfSamples}>
+                  <AlignSelfSample label="align-self:auto">
+                    <div className="flex align-items:end gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:auto" style={box}>
+                        auto
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:stretch">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:stretch" style={{ ...box, display: "grid", placeItems: "center" }}>
+                        stretch
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Cross-axis self placement",
+          note: "start, center, and end move one item along the cross axis without changing its siblings.",
+          samples: [
+            {
+              key: "cross-axis-self-placement",
+              node: (
+                <div style={alignSelfSamples}>
+                  <AlignSelfSample label="align-self:start">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:start" style={box}>
+                        start
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:center">
+                    <div className="flex align-items:start gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:center" style={box}>
+                        center
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:end">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:end" style={box}>
+                        end
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end alignment only while the selected tall item can remain visible.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={alignSelfSamples}>
+                  <AlignSelfSample label="align-self:center-safe">
+                    <div className="flex align-items:start gap:2x" style={alignSelfSafeFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:center-safe" style={{ ...box, minHeight: 58 }}>
+                        center safe
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:end-safe">
+                    <div className="flex align-items:start gap:2x" style={alignSelfSafeFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:end-safe" style={{ ...box, minHeight: 58 }}>
+                        end safe
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Baseline self alignment",
+          note: "baseline and baseline-last align one selected item to sibling text baselines.",
+          samples: [
+            {
+              key: "baseline-self-alignment",
+              node: (
+                <div style={alignSelfSamples}>
+                  <AlignSelfSample label="align-self:baseline">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span className="align-self:baseline" style={box}>
+                        baseline
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:baseline-last">
+                    <div className="flex align-items:center gap:2x" style={alignSelfBaselineLastFrame}>
+                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span className="align-self:baseline-last" style={{ ...box, lineHeight: 1.1 }}>
+                        first
+                        <br />
+                        last
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when one item's cross-axis alignment needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={alignSelfSamples}>
+                  <AlignSelfSample label="align-self:inherit">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:inherit" style={box}>
+                        inherit
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:initial">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:initial" style={box}>
+                        initial
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:revert">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:revert" style={box}>
+                        revert
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:revert-layer">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:revert-layer" style={box}>
+                        revert-layer
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                  <AlignSelfSample label="align-self:unset">
+                    <div className="flex align-items:center gap:2x" style={alignSelfFrame}>
+                      <span style={box}>1</span>
+                      <span className="align-self:unset" style={box}>
+                        unset
+                      </span>
+                    </div>
+                  </AlignSelfSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 
