@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BreakAfterDemo, BreakBeforeDemo } from "./LayoutContextDemos";
+import { BreakAfterDemo, BreakBeforeDemo, BreakInsideDemo } from "./LayoutContextDemos";
 
 describe("BreakBeforeDemo", () => {
   it("organizes examples across neutral, forced, page, column, region, and global break values", () => {
@@ -63,5 +63,28 @@ describe("BreakAfterDemo", () => {
     expect(html.includes("break-after:revert")).toEqual(true);
     expect(html.includes("break-after:revert-layer")).toEqual(true);
     expect(html.includes("break-after:unset")).toEqual(true);
+  });
+});
+
+describe("BreakInsideDemo", () => {
+  it("organizes examples across neutral, avoid, page, column, region, and global break values", () => {
+    const html = renderToStaticMarkup(<BreakInsideDemo />);
+
+    expect(html.includes("Neutral splitting")).toEqual(true);
+    expect(html.includes("Avoid all breaks")).toEqual(true);
+    expect(html.includes("Page splits")).toEqual(true);
+    expect(html.includes("Column splits")).toEqual(true);
+    expect(html.includes("Region splits")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("break-inside:auto")).toEqual(true);
+    expect(html.includes("break-inside:avoid")).toEqual(true);
+    expect(html.includes("break-inside:avoid-page")).toEqual(true);
+    expect(html.includes("break-inside:avoid-column")).toEqual(true);
+    expect(html.includes("break-inside:avoid-region")).toEqual(true);
+    expect(html.includes("break-inside:inherit")).toEqual(true);
+    expect(html.includes("break-inside:initial")).toEqual(true);
+    expect(html.includes("break-inside:revert")).toEqual(true);
+    expect(html.includes("break-inside:revert-layer")).toEqual(true);
+    expect(html.includes("break-inside:unset")).toEqual(true);
   });
 });

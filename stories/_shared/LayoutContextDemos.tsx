@@ -421,6 +421,97 @@ const breakAfterExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const breakInsideExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Neutral splitting",
+    note: "auto leaves the split decision to the formatter when content crosses a page, column, or region boundary.",
+    samples: [
+      {
+        key: "break-inside-neutral",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-inside:auto">content may split when needed</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Avoid all breaks",
+    note: "avoid asks every fragmentation context to keep the element together when possible.",
+    samples: [
+      {
+        key: "break-inside-avoid",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-inside:avoid">keep this box together</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Page splits",
+    note: "avoid-page protects the element from being split across printed or paged output.",
+    samples: [
+      {
+        key: "break-inside-page",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-inside:avoid-page">keep out of page splits</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Column splits",
+    note: "avoid-column is the browser-visible value for multi-column layouts.",
+    samples: [
+      {
+        key: "break-inside-column",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-inside:avoid-column">keep out of column splits</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Region splits",
+    note: "avoid-region documents CSS Region intent for engines or output targets that support region fragmentation.",
+    samples: [
+      {
+        key: "break-inside-region",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-inside:avoid-region">keep out of region splits</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when a split decision needs to inherit, reset, or roll back through the cascade.",
+    samples: [
+      {
+        key: "break-inside-global",
+        node: (
+          <div style={demoSampleGrid}>
+            <FragmentationSample className="break-inside:inherit">inherits the parent split behavior</FragmentationSample>
+            <FragmentationSample className="break-inside:initial">uses the initial split behavior</FragmentationSample>
+            <FragmentationSample className="break-inside:revert">reverts the split behavior</FragmentationSample>
+            <FragmentationSample className="break-inside:revert-layer">reverts the current cascade layer</FragmentationSample>
+            <FragmentationSample className="break-inside:unset">unsets the split behavior</FragmentationSample>
+          </div>
+        ),
+      },
+    ],
+  },
+];
+
 function PageSheetSample({ className, label, children }: { className: string; label: string; children: ReactNode }) {
   return (
     <LabeledSample label={className}>
@@ -533,7 +624,7 @@ export function BreakAfterDemo() {
 export function BreakInsideDemo() {
   const rows = rowsFor("break-inside", (value) => breakGuidance("break-inside", value));
   return (
-    <GuidedContextDemo title="break-inside" intro="Controls whether an element may be split across fragmentation boundaries." note="Use break-inside values when cards, figures, or code blocks should not be split across columns or printed pages." rows={rows}>
+    <GuidedContextDemo title="break-inside" intro="Controls whether an element may be split across fragmentation boundaries." note="Use break-inside values when cards, figures, or code blocks should not be split across columns or printed pages." rows={rows} exampleGroups={breakInsideExampleGroups}>
       <div style={demoSampleGrid}>
         <FragmentationSample className="break-inside:avoid">kept together</FragmentationSample>
         <FragmentationSample className="break-inside:avoid-column">kept out of column splits</FragmentationSample>
