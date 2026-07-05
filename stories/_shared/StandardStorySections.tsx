@@ -51,7 +51,7 @@ export function coreExampleGroupsCss(rowAttribute: DataAttribute) {
   return `
 [${rowAttribute}] {
   display: grid;
-  grid-template-columns: minmax(168px, 0.55fr) minmax(360px, 1.45fr);
+  grid-template-columns: minmax(168px, 0.55fr) minmax(300px, 1.45fr);
   gap: 16px;
   align-items: start;
   padding: 14px 0;
