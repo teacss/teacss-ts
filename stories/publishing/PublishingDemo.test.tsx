@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ColumnCountDemo, ColumnWidthDemo } from "./PublishingDemo";
+import { ColumnCountDemo, ColumnFillDemo, ColumnWidthDemo } from "./PublishingDemo";
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
@@ -44,5 +44,25 @@ describe("ColumnWidthDemo", () => {
     expect(html.includes("column-width:revert")).toEqual(true);
     expect(html.includes("column-width:revert-layer")).toEqual(true);
     expect(html.includes("column-width:unset")).toEqual(true);
+  });
+});
+
+describe("ColumnFillDemo", () => {
+  it("organizes examples across fill keywords, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<ColumnFillDemo />);
+
+    expect(html.includes("Fill keywords")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("column-fill:auto")).toEqual(true);
+    expect(html.includes("column-fill:balance")).toEqual(true);
+    expect(html.includes("column-fill:balance-all")).toEqual(true);
+    expect(html.includes("column-fill:[balance]")).toEqual(true);
+    expect(html.includes("column-fill:$fill")).toEqual(true);
+    expect(html.includes("column-fill:inherit")).toEqual(true);
+    expect(html.includes("column-fill:initial")).toEqual(true);
+    expect(html.includes("column-fill:revert")).toEqual(true);
+    expect(html.includes("column-fill:revert-layer")).toEqual(true);
+    expect(html.includes("column-fill:unset")).toEqual(true);
   });
 });

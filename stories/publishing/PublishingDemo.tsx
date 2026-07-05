@@ -23,7 +23,14 @@ function publishingGuidance(property: string, value: string) {
     if (/^\d/.test(value)) return "Uses a bare number as a pixel preferred column width.";
     return `Uses ${value} preferred column width.`;
   }
-  if (property === "column-fill") return value === "auto" ? "Fills one column before continuing into the next." : `Uses ${value} column balancing behavior.`;
+  if (property === "column-fill") {
+    if (value === "auto") return "Fills one column before continuing into the next.";
+    if (value === "balance") return "Balances content so columns end at similar heights.";
+    if (value === "balance-all") return "Balances all columns, including fragmented or paged output.";
+    if (value.startsWith("[")) return "Uses an explicit column-fill value.";
+    if (value.startsWith("$")) return "Reads the column-fill behavior from a CSS variable.";
+    return `Uses ${value} column-fill behavior.`;
+  }
   if (property === "column-span") return value === "all" ? "Lets the element span across every column." : "Keeps the element inside the current column flow.";
   if (property === "margin-trim") return value.startsWith("[") ? "Combines margin-trim axes with bracket syntax." : `Trims child margins on the ${value} edge set.`;
   if (property === "page") return value === "auto" ? "Uses the default page context." : `Assigns the element to the ${value} named page.`;
@@ -90,6 +97,11 @@ const columnWidthExtraReferenceRows = [
   standardGeneratedReferenceRow("column-width:unset", "column-width:unset;", "Unsets column-width according to inheritance rules."),
 ];
 
+const columnFillExtraReferenceRows = [
+  standardGeneratedReferenceRow("column-fill:[balance]", "column-fill:balance;", "Uses bracket syntax for an explicit column-fill keyword."),
+  standardGeneratedReferenceRow("column-fill:$fill", "column-fill:var(--fill);", "Reads the column-fill behavior from a value-side CSS variable."),
+];
+
 function MultiColumnBlock({ className, children, style }: { className: string; children?: ReactNode; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
@@ -100,10 +112,10 @@ function MultiColumnBlock({ className, children, style }: { className: string; c
   );
 }
 
-function ColumnFillBlock({ className, label }: { className: string; label: string }) {
+function ColumnFillBlock({ className, label, style }: { className: string; label: string; style?: CSSProperties }) {
   return (
     <LabeledSample label={className}>
-      <div className={className} style={{ ...frame, width: 300, minHeight: 132, columnCount: 3, columnGap: 12, lineHeight: 1.35 }}>
+      <div className={className} style={{ ...frame, width: 300, minHeight: 132, columnCount: 3, columnGap: 12, lineHeight: 1.35, ...style }}>
         <strong style={{ display: "block", marginBottom: 6 }}>{label}</strong>
         alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu
       </div>
@@ -361,15 +373,74 @@ export function ColumnWidthDemo() {
 
 export function ColumnFillDemo() {
   return (
-    <PublishingCanvas title="column-fill" intro="Chooses whether multi-column content is balanced across columns or filled sequentially.">
+    <PublishingCanvas
+      title="column-fill"
+      intro="Chooses whether multi-column content is balanced across columns or filled sequentially."
+      examplesNote="Core column-fill examples: fill keywords, dynamic forms, and cascade keywords."
+      extraReferenceRows={columnFillExtraReferenceRows}
+      exampleGroups={[
+        {
+          title: "Fill keywords",
+          note: "The generated keywords cover sequential filling, balanced columns, and balancing across fragments.",
+          samples: [
+            {
+              key: "auto",
+              node: <ColumnFillBlock className="column-fill:auto" label="sequential fill" />,
+            },
+            {
+              key: "balance",
+              node: <ColumnFillBlock className="column-fill:balance" label="balanced columns" />,
+            },
+            {
+              key: "balance-all",
+              node: <ColumnFillBlock className="column-fill:balance-all" label="balanced all fragments" />,
+            },
+          ],
+        },
+        {
+          title: "Dynamic values",
+          note: "Bracket syntax and value-side variables keep project-specific fill behavior explicit.",
+          samples: [
+            {
+              key: "bracket",
+              node: <ColumnFillBlock className="column-fill:[balance]" label="explicit balance" />,
+            },
+            {
+              key: "variable",
+              node: <ColumnFillBlock className="column-fill:$fill" label="variable fill" style={{ "--fill": "balance" } as CSSProperties} />,
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "Cascade keywords inherit, reset, or roll back column-fill with the same explicit prefix.",
+          samples: [
+            {
+              key: "inherit",
+              node: <ColumnFillBlock className="column-fill:inherit" label="inherit fill" />,
+            },
+            {
+              key: "initial",
+              node: <ColumnFillBlock className="column-fill:initial" label="initial fill" />,
+            },
+            {
+              key: "revert",
+              node: <ColumnFillBlock className="column-fill:revert" label="revert fill" />,
+            },
+            {
+              key: "revert-layer",
+              node: <ColumnFillBlock className="column-fill:revert-layer" label="revert layer" />,
+            },
+            {
+              key: "unset",
+              node: <ColumnFillBlock className="column-fill:unset" label="unset fill" />,
+            },
+          ],
+        },
+      ]}
+    >
       <DemoSection label="column-fill:balance" note="Balances content so columns end at similar heights.">
         <ColumnFillBlock className="column-fill:balance" label="balanced columns" />
-      </DemoSection>
-      <DemoSection label="column-fill:auto" note="Fills one column before continuing into the next, useful for paged or fixed-height contexts.">
-        <ColumnFillBlock className="column-fill:auto" label="sequential fill" />
-      </DemoSection>
-      <DemoSection label="column-fill:balance-all" note="Asks the formatter to balance all columns, including fragmented/paged output.">
-        <ColumnFillBlock className="column-fill:balance-all" label="balanced all fragments" />
       </DemoSection>
     </PublishingCanvas>
   );
