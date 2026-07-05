@@ -1000,6 +1000,145 @@ export function OverlayDemo() {
   );
 }
 
+const insetSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const insetSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
+const insetSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const insetSurface: CSSProperties = { ...frame, position: "relative", minHeight: 112, padding: 12, overflow: "hidden", boxSizing: "border-box" };
+const insetTarget: CSSProperties = { ...box, minWidth: 78, minHeight: 30, boxSizing: "border-box", display: "grid", placeItems: "center", fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", fontSize: 12, lineHeight: 1.2, textAlign: "center", whiteSpace: "nowrap" };
+
+function InsetToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function InsetTokenRow({ tokens }: { tokens: readonly string[] }) {
+  return (
+    <p style={insetSampleLabel}>
+      {tokens.map((token) => (
+        <InsetToken key={token} className={token} />
+      ))}
+    </p>
+  );
+}
+
+function InsetBoxSample({ className, dir, label = className, style, surfaceStyle, tokens = [className] }: { className: string; dir?: "ltr" | "rtl"; label?: ReactNode; style?: CSSProperties; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+  return (
+    <div style={insetSample}>
+      <InsetTokenRow tokens={tokens} />
+      <div dir={dir} className="relative" style={{ ...insetSurface, ...surfaceStyle }}>
+        <span className={`absolute ${className}`} style={{ ...insetTarget, ...style }}>
+          {label}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const insetExtraReferenceRows = [
+  standardGeneratedReferenceRow("top:1/2", "top:50%;", "Offsets the physical top edge by half of the containing block."),
+  standardGeneratedReferenceRow("top:[10px]", "top:10px;", "Uses bracket syntax for an exact top offset."),
+  standardGeneratedReferenceRow("top:$gap", "top:var(--gap);", "Reads the physical top offset from a CSS variable."),
+];
+
+const insetExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "All sides",
+    note: "inset:* pins every edge of an absolutely positioned child inside its positioned parent.",
+    samples: [
+      {
+        key: "inset-all-sides",
+        node: (
+          <div style={insetSamples}>
+            <InsetBoxSample className="inset:4x" label="inset:4x" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Axis shorthands",
+    note: "inset-x:* writes the physical left and right offsets. inset-y:* writes the physical top and bottom offsets.",
+    samples: [
+      {
+        key: "inset-axis",
+        node: (
+          <div style={insetSamples}>
+            <InsetBoxSample className="inset-x:4x" label="inset-x:4x" style={{ top: 34, height: 30 }} />
+            <InsetBoxSample className="inset-y:4x" label="inset-y:4x" style={{ left: 64, width: 94 }} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Physical edges",
+    note: "top, right, bottom, and left target one physical side directly.",
+    samples: [
+      {
+        key: "inset-physical",
+        node: (
+          <div style={insetSamples}>
+            <InsetBoxSample className="top:2x" label="top:2x" style={{ left: 20 }} />
+            <InsetBoxSample className="right:2x" label="right:2x" style={{ top: 34 }} />
+            <InsetBoxSample className="bottom:2x" label="bottom:2x" style={{ left: 20 }} />
+            <InsetBoxSample className="left:2x" label="left:2x" style={{ top: 34 }} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical edges",
+    note: "start:* and end:* write logical inline offsets, so the physical side follows writing direction.",
+    samples: [
+      {
+        key: "inset-logical-edges",
+        node: (
+          <div style={insetSamples}>
+            <InsetBoxSample className="start:2x" label="start:2x" style={{ top: 34 }} />
+            <InsetBoxSample className="end:2x" label="end:2x" style={{ top: 34 }} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical longhands",
+    note: "inset-inline and inset-block use CSS logical axes. Block start/end target a single logical block side.",
+    samples: [
+      {
+        key: "inset-logical-longhands",
+        node: (
+          <div style={insetSamples}>
+            <InsetBoxSample className="inset-inline:2x" label="inset-inline:2x" style={{ top: 34, height: 30 }} />
+            <InsetBoxSample className="inset-block:2x" label="inset-block:2x" style={{ left: 52, width: 126 }} />
+            <InsetBoxSample className="inset-block-start:2x" label="inset-block-start:2x" style={{ left: 20, minWidth: 132 }} />
+            <InsetBoxSample className="inset-block-end:2x" label="inset-block-end:2x" style={{ left: 20, minWidth: 132 }} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Supported value forms",
+    note: "Inset offsets accept auto, full, fractions, negative spacing, bracket values, and CSS variables.",
+    samples: [
+      {
+        key: "inset-supported-forms",
+        node: (
+          <div style={insetSamples}>
+            <InsetBoxSample className="top:auto" label="top:auto" style={{ left: 20 }} />
+            <InsetBoxSample className="top:full" label="top:full" style={{ left: 20, transform: "translateY(-100%)" }} />
+            <InsetBoxSample className="top:1/2" label="top:1/2" style={{ left: 20, transform: "translateY(-50%)" }} />
+            <InsetBoxSample className="top:-2x" label="top:-2x" style={{ left: 20 }} />
+            <InsetBoxSample className="top:[10px]" label="top:[10px]" style={{ left: 20 }} />
+            <InsetBoxSample className="top:$gap" label="top:$gap" surfaceStyle={{ "--gap": "22px" } as CSSProperties} style={{ left: 20 }} />
+          </div>
+        ),
+      },
+    ],
+  },
+];
+
 export function InsetDemo() {
   return (
     <PositioningCanvas
@@ -1008,23 +1147,9 @@ export function InsetDemo() {
       property="inset"
       label="inset: / inset-x: / inset-y: / edges"
       note="Inset utilities offset positioned elements. Shorthands affect all sides or an axis; top/right/bottom/left are physical edges, while start/end follow writing mode."
-    >
-      <DemoSection label="inset:4x" note="Insets the child equally from every edge of its relative parent.">
-        <div className="relative" style={{ ...frame, height: 96 }}>
-          <span className="absolute inset:4x" style={{ ...box, display: "grid", placeItems: "center" }}>
-            inset:4x
-          </span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="inset-x:4x" note="Pins only the inline (left/right) edges; the block axis stays auto.">
-        <div className="relative" style={{ ...frame, height: 64 }}>
-          <span className="absolute inset-x:4x top:2x" style={{ ...box, display: "grid", placeItems: "center" }}>
-            inset-x:4x
-          </span>
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={insetExampleGroups}
+      extraReferenceRows={insetExtraReferenceRows}
+    />
   );
 }
 

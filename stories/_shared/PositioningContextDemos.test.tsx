@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { InsetDemo, OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -42,5 +42,37 @@ describe("OverlayDemo", () => {
     expect(html.includes("overlay:revert")).toEqual(true);
     expect(html.includes("overlay:revert-layer")).toEqual(true);
     expect(html.includes("overlay:unset")).toEqual(true);
+  });
+});
+
+describe("InsetDemo", () => {
+  it("organizes examples across inset edge families", () => {
+    const html = renderToStaticMarkup(<InsetDemo />);
+
+    expect(html.includes("All sides")).toEqual(true);
+    expect(html.includes("Axis shorthands")).toEqual(true);
+    expect(html.includes("Physical edges")).toEqual(true);
+    expect(html.includes("Logical edges")).toEqual(true);
+    expect(html.includes("Logical longhands")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
+    expect(html.includes("inset:4x")).toEqual(true);
+    expect(html.includes("inset-x:4x")).toEqual(true);
+    expect(html.includes("inset-y:4x")).toEqual(true);
+    expect(html.includes("top:2x")).toEqual(true);
+    expect(html.includes("right:2x")).toEqual(true);
+    expect(html.includes("bottom:2x")).toEqual(true);
+    expect(html.includes("left:2x")).toEqual(true);
+    expect(html.includes("start:2x")).toEqual(true);
+    expect(html.includes("end:2x")).toEqual(true);
+    expect(html.includes("inset-inline:2x")).toEqual(true);
+    expect(html.includes("inset-block:2x")).toEqual(true);
+    expect(html.includes("inset-block-start:2x")).toEqual(true);
+    expect(html.includes("inset-block-end:2x")).toEqual(true);
+    expect(html.includes("top:auto")).toEqual(true);
+    expect(html.includes("top:full")).toEqual(true);
+    expect(html.includes("top:1/2")).toEqual(true);
+    expect(html.includes("top:-2x")).toEqual(true);
+    expect(html.includes("top:[10px]")).toEqual(true);
+    expect(html.includes("top:$gap")).toEqual(true);
   });
 });

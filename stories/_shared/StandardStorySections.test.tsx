@@ -163,4 +163,33 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="position-aliases"')).toEqual(true);
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
   });
+
+  it("splits inset references by concrete TeaCSS prefix across value groups", () => {
+    const rows = [
+      standardGeneratedReferenceRow("inset-y:auto", "top:auto;bottom:auto;", "Leaves the block axis auto."),
+      standardGeneratedReferenceRow("top:full", "top:100%;", "Moves from the top edge by the full size."),
+      standardGeneratedReferenceRow("inset:4", "inset:calc(var(--spacing) * 4);", "Offsets all edges."),
+      standardGeneratedReferenceRow("inset-x:2", "left:calc(var(--spacing) * 2);right:calc(var(--spacing) * 2);", "Offsets inline physical edges."),
+      standardGeneratedReferenceRow("top:1/2", "top:50%;", "Offsets top by half."),
+      standardGeneratedReferenceRow("start:$gap", "inset-inline-start:var(--gap);", "Reads the logical start edge from a variable."),
+      standardGeneratedReferenceRow("inset-block:[2ch]", "inset-block:2ch;", "Uses an exact logical block inset."),
+      standardGeneratedReferenceRow("inset:inherit", "inset:inherit;", "Inherits all inset edges."),
+      standardGeneratedReferenceRow("top:unset", "top:unset;", "Unsets top."),
+      standardGeneratedReferenceRow("inset-inline:revert", "inset-inline:revert;", "Reverts the inline axis."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="inset-test" property="inset" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-group="supported-forms"')).toEqual(true);
+    expect(html.includes('data-reference-group="global-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-x"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-y"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="top"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="start"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-block"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="inset-inline"')).toEqual(true);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(10);
+  });
 });

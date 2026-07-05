@@ -45,11 +45,33 @@ function positionGuidance(value: string, className: string) {
 
 function insetGuidance(value: string, className: string) {
   const prefix = className.slice(0, className.indexOf(":"));
-  const target = prefix === "inset" ? "all four inset edges" : prefix === "inset-x" ? "inline start and inline end" : prefix === "inset-y" ? "block start and block end" : prefix === "start" ? "logical inline start" : prefix === "end" ? "logical inline end" : `the physical ${prefix} edge`;
+  const target =
+    prefix === "inset"
+      ? "all four inset edges"
+      : prefix === "inset-x"
+        ? "physical left and right"
+        : prefix === "inset-y"
+          ? "physical top and bottom"
+          : prefix === "inset-block"
+            ? "logical block start and block end"
+            : prefix === "inset-block-start"
+              ? "logical block start"
+              : prefix === "inset-block-end"
+                ? "logical block end"
+                : prefix === "inset-inline"
+                  ? "logical inline start and inline end"
+                  : prefix === "start"
+                    ? "logical inline start"
+                    : prefix === "end"
+                      ? "logical inline end"
+                      : `the physical ${prefix} edge`;
 
   if (value === "auto") return `Leaves ${target} as auto, so normal positioning rules decide that edge.`;
   if (value === "full") return `Offsets ${target} by 100%, often moving the positioned box completely across that side.`;
   if (value === "0") return `Pins ${target} directly to the containing block.`;
+  if (value.startsWith("$")) return `Reads ${target} from CSS variable ${value}.`;
+  if (value.startsWith("[")) return `Uses the exact authored value for ${target}.`;
+  if (value.includes("/")) return `Offsets ${target} inward by fractional value ${value}.`;
   if (value.startsWith("-")) return `Pulls ${target} outward by spacing scale ${value.slice(1)}.`;
   return `Offsets ${target} inward by spacing scale ${value}.`;
 }

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { DemoCanvasWithReference } from "./DemoCanvas";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
-import type { RuleReferenceGroup } from "./RuleTokenGallery";
+import type { RuleReferenceGroup, RuleReferenceSubgroup } from "./RuleTokenGallery";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceTitles } from "./StandardStorySections";
 import { isGlobalKeywordValue, referenceRows, withAdditionalRows } from "./tokenReferenceRows";
 
@@ -128,6 +128,24 @@ const groupedCssKeywordProperties = {
   },
 } as const;
 
+const groupedPrefixReferenceProperties = {
+  inset: [
+    { title: "inset", dataValue: "inset", prefix: "inset:" },
+    { title: "inset-x", dataValue: "inset-x", prefix: "inset-x:" },
+    { title: "inset-y", dataValue: "inset-y", prefix: "inset-y:" },
+    { title: "inset-block", dataValue: "inset-block", prefix: "inset-block:" },
+    { title: "inset-block-start", dataValue: "inset-block-start", prefix: "inset-block-start:" },
+    { title: "inset-block-end", dataValue: "inset-block-end", prefix: "inset-block-end:" },
+    { title: "inset-inline", dataValue: "inset-inline", prefix: "inset-inline:" },
+    { title: "top", dataValue: "top", prefix: "top:" },
+    { title: "right", dataValue: "right", prefix: "right:" },
+    { title: "bottom", dataValue: "bottom", prefix: "bottom:" },
+    { title: "left", dataValue: "left", prefix: "left:" },
+    { title: "start", dataValue: "start", prefix: "start:" },
+    { title: "end", dataValue: "end", prefix: "end:" },
+  ],
+} as const;
+
 function groupedCssKeywordSections(property: string, rows: readonly GeneratedGuidanceRow[]) {
   const group = groupedCssKeywordProperties[property as keyof typeof groupedCssKeywordProperties];
   if (!group) return null;
@@ -146,6 +164,24 @@ function groupedCssKeywordSections(property: string, rows: readonly GeneratedGui
   ].filter((section) => section.rows.length > 0);
 }
 
+function groupedPrefixReferenceSections(property: string, rows: readonly GeneratedGuidanceRow[]): RuleReferenceSubgroup[] | null {
+  const groups = groupedPrefixReferenceProperties[property as keyof typeof groupedPrefixReferenceProperties];
+  if (!groups) return null;
+
+  const sections = groups
+    .map((group): RuleReferenceSubgroup => {
+      const groupRows = rows.filter((row) => row.className.startsWith(group.prefix));
+      return {
+        title: group.title,
+        dataValue: group.dataValue,
+        rows: referenceRows(groupRows),
+      };
+    })
+    .filter((section) => section.rows.length > 0);
+
+  return sections.length ? sections : null;
+}
+
 export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle = tokenReferenceTitles.cssKeywords, extraRows, isSupportedForm = defaultIsSupportedForm, property = "", rows }: StandardGeneratedTokenReferenceProps) {
   const allRows = withAdditionalRows(rows, extraRows);
   const cssKeywordRows = allRows.filter((row) => !isSupportedForm(row) && !isGlobalKeywordValue(row.value));
@@ -154,7 +190,7 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   const groups: RuleReferenceGroup[] = [];
 
   if (cssKeywordRows.length) {
-    const cssKeywordSections = groupedCssKeywordSections(property, cssKeywordRows);
+    const cssKeywordSections = groupedPrefixReferenceSections(property, cssKeywordRows) ?? groupedCssKeywordSections(property, cssKeywordRows);
     if (cssKeywordSections) {
       groups.push({
         title: cssKeywordTitle,
@@ -172,18 +208,22 @@ export function StandardGeneratedTokenReference({ anchorPrefix, cssKeywordTitle 
   }
 
   if (supportedRows.length) {
+    const supportedSections = groupedPrefixReferenceSections(property, supportedRows);
     groups.push({
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      rows: referenceRows(supportedRows),
+      rows: supportedSections ? [] : referenceRows(supportedRows),
+      sections: supportedSections ?? undefined,
     });
   }
 
   if (globalRows.length) {
+    const globalSections = groupedPrefixReferenceSections(property, globalRows);
     groups.push({
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      rows: referenceRows(globalRows),
+      rows: globalSections ? [] : referenceRows(globalRows),
+      sections: globalSections ?? undefined,
     });
   }
 
