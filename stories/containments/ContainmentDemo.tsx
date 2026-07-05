@@ -259,6 +259,22 @@ const containIntrinsicWidthGlobalRows: ContainmentReferenceRow[] = cssWideGuidan
   value: row.className.slice(row.className.indexOf(":") + 1),
 }));
 
+const containIntrinsicHeightSupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "contain-intrinsic-height:$x",
+    css: "contain-intrinsic-height:var(--x);",
+    guidance: "Reads the skipped-content placeholder height from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+const containIntrinsicHeightGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("contain-intrinsic-height", "contain-intrinsic-height").map((row) => ({
+  className: row.className,
+  css: row.css ?? `contain-intrinsic-height:${row.className.slice(row.className.indexOf(":") + 1)};`,
+  guidance: row.guidance,
+  value: row.className.slice(row.className.indexOf(":") + 1),
+}));
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
@@ -286,6 +302,18 @@ function ContainIntrinsicWidthBox({ children, className, label, skipped = true, 
     <Sample label={label} style={intrinsicSizeSample}>
       <div style={intrinsicSizeStage}>
         <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, minHeight: 44, ...style }}>
+          {children}
+        </div>
+      </div>
+    </Sample>
+  );
+}
+
+function ContainIntrinsicHeightBox({ children, className, label, skipped = true, style }: { children: ReactNode; className: string; label: ReactNode; skipped?: boolean; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={intrinsicSizeSample}>
+      <div style={intrinsicSizeStage}>
+        <div className={skipped ? `content-vis:hidden ${className}` : className} style={{ ...intrinsicSizePlaceholder, width: 180, ...style }}>
           {children}
         </div>
       </div>
@@ -911,26 +939,76 @@ export function ContainIntrinsicHeightDemo() {
     <DemoCanvasWithReference
       title="contain-intrinsic-height"
       intro="The height axis of contain-intrinsic-size: placeholder height for skipped content."
-      examplesNote="Core contain-intrinsic-height examples: explicit lengths and auto fallback forms."
-      reference={<ContainmentTokenReference property="contain-intrinsic-height" cssKeywordValues={["none"]} supportedFormValues={["200px", "200", "[auto_200px]"]} />}
-      referenceNote="CSS keywords and TeaCSS-supported forms for contain-intrinsic-height."
+      examplesNote="Core contain-intrinsic-height examples: no placeholder, explicit heights, px shorthand, auto fallback forms, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="contain-intrinsic-height" cssKeywordValues={["none"]} supportedFormValues={["200px", "200", "[auto_200px]", "$x"]} supportedFormRows={containIntrinsicHeightSupportedFormRows} globalKeywordRows={containIntrinsicHeightGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for contain-intrinsic-height."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "Supported forms",
-            note: "The visible height is reserved by the class while the content itself is skipped.",
+            title: "No placeholder",
+            note: "contain-intrinsic-height:none clears the skipped-content height placeholder, so hidden content contributes no reserved block height.",
             samples: [
-              <Sample key="200px" label="contain-intrinsic-height:200px">
-                <div className="content-vis:hidden contain-intrinsic-height:200px" style={{ ...intrinsicBox, width: 180 }}>
-                  hidden height
-                </div>
-              </Sample>,
-              <Sample key="auto" label="contain-intrinsic-height:[auto_200px]">
-                <div className="content-vis:hidden contain-intrinsic-height:[auto_200px]" style={{ ...intrinsicBox, width: 180 }}>
-                  hidden height
-                </div>
-              </Sample>,
+              <ContainIntrinsicHeightBox key="none" label="contain-intrinsic-height:none" className="contain-intrinsic-height:none">
+                hidden height
+              </ContainIntrinsicHeightBox>,
+            ],
+          },
+          {
+            title: "Exact CSS length",
+            note: "An explicit CSS length reserves that placeholder height while rendering is skipped.",
+            samples: [
+              <ContainIntrinsicHeightBox key="200px" label="contain-intrinsic-height:200px" className="contain-intrinsic-height:200px">
+                hidden height
+              </ContainIntrinsicHeightBox>,
+            ],
+          },
+          {
+            title: "TeaCSS px shorthand",
+            note: "A bare number is normalized to px, so contain-intrinsic-height:200 emits a 200px placeholder height.",
+            samples: [
+              <ContainIntrinsicHeightBox key="200" label="contain-intrinsic-height:200" className="contain-intrinsic-height:200">
+                hidden height
+              </ContainIntrinsicHeightBox>,
+            ],
+          },
+          {
+            title: "Auto fallback",
+            note: "auto plus a fallback length lets the browser reuse the last remembered height, then fall back to the authored length.",
+            samples: [
+              <ContainIntrinsicHeightBox key="auto" label="contain-intrinsic-height:[auto_200px]" className="contain-intrinsic-height:[auto_200px]">
+                hidden height
+              </ContainIntrinsicHeightBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Value-side variables keep project-level placeholder heights inspectable in markup.",
+            samples: [
+              <ContainIntrinsicHeightBox key="variable" label="contain-intrinsic-height:$x" className="contain-intrinsic-height:$x" style={{ "--x": "auto 200px" } as CSSProperties}>
+                hidden height
+              </ContainIntrinsicHeightBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let contain-intrinsic-height inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContainIntrinsicHeightBox key="inherit" label="contain-intrinsic-height:inherit" className="contain-intrinsic-height:inherit" skipped={false}>
+                inherit
+              </ContainIntrinsicHeightBox>,
+              <ContainIntrinsicHeightBox key="initial" label="contain-intrinsic-height:initial" className="contain-intrinsic-height:initial" skipped={false}>
+                initial
+              </ContainIntrinsicHeightBox>,
+              <ContainIntrinsicHeightBox key="revert" label="contain-intrinsic-height:revert" className="contain-intrinsic-height:revert" skipped={false}>
+                revert
+              </ContainIntrinsicHeightBox>,
+              <ContainIntrinsicHeightBox key="revert-layer" label="contain-intrinsic-height:revert-layer" className="contain-intrinsic-height:revert-layer" skipped={false}>
+                revert-layer
+              </ContainIntrinsicHeightBox>,
+              <ContainIntrinsicHeightBox key="unset" label="contain-intrinsic-height:unset" className="contain-intrinsic-height:unset" skipped={false}>
+                unset
+              </ContainIntrinsicHeightBox>,
             ],
           },
         ]}
