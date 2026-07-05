@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -143,5 +143,58 @@ describe("PositionAnchorDemo", () => {
     expect(html.includes("position-anchor:revert")).toEqual(true);
     expect(html.includes("position-anchor:revert-layer")).toEqual(true);
     expect(html.includes("position-anchor:unset")).toEqual(true);
+  });
+});
+
+describe("PositionAreaDemo", () => {
+  it("organizes examples across position-area forms", () => {
+    const html = renderToStaticMarkup(<PositionAreaDemo />);
+
+    expect(html.includes("Physical regions")).toEqual(true);
+    expect(html.includes("Logical regions")).toEqual(true);
+    expect(html.includes("Axis regions")).toEqual(true);
+    expect(html.includes("Span regions")).toEqual(true);
+    expect(html.includes("Arbitrary pairs")).toEqual(true);
+    expect(html.includes("Disabled and authored values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("position-area:center")).toEqual(true);
+    expect(html.includes("position-area:top")).toEqual(true);
+    expect(html.includes("position-area:bottom")).toEqual(true);
+    expect(html.includes("position-area:left")).toEqual(true);
+    expect(html.includes("position-area:right")).toEqual(true);
+    expect(html.includes("position-area:start")).toEqual(true);
+    expect(html.includes("position-area:end")).toEqual(true);
+    expect(html.includes("position-area:self-start")).toEqual(true);
+    expect(html.includes("position-area:self-end")).toEqual(true);
+    expect(html.includes("position-area:block-start")).toEqual(true);
+    expect(html.includes("position-area:block-end")).toEqual(true);
+    expect(html.includes("position-area:inline-start")).toEqual(true);
+    expect(html.includes("position-area:inline-end")).toEqual(true);
+    expect(html.includes("position-area:x-start")).toEqual(true);
+    expect(html.includes("position-area:x-end")).toEqual(true);
+    expect(html.includes("position-area:y-start")).toEqual(true);
+    expect(html.includes("position-area:y-end")).toEqual(true);
+    expect(html.includes("position-area:span-start")).toEqual(true);
+    expect(html.includes("position-area:span-end")).toEqual(true);
+    expect(html.includes("position-area:span-self-start")).toEqual(true);
+    expect(html.includes("position-area:span-self-end")).toEqual(true);
+    expect(html.includes("position-area:span-all")).toEqual(true);
+    expect(html.includes("position-area:span-x-start")).toEqual(true);
+    expect(html.includes("position-area:span-x-end")).toEqual(true);
+    expect(html.includes("position-area:span-y-start")).toEqual(true);
+    expect(html.includes("position-area:span-y-end")).toEqual(true);
+    expect(html.includes("position-area:span-block-start")).toEqual(true);
+    expect(html.includes("position-area:span-block-end")).toEqual(true);
+    expect(html.includes("position-area:span-inline-start")).toEqual(true);
+    expect(html.includes("position-area:span-inline-end")).toEqual(true);
+    expect(html.includes("position-area:[top_left]")).toEqual(true);
+    expect(html.includes("position-area:[bottom_right]")).toEqual(true);
+    expect(html.includes("position-area:none")).toEqual(true);
+    expect(html.includes("position-area:$area")).toEqual(true);
+    expect(html.includes("position-area:inherit")).toEqual(true);
+    expect(html.includes("position-area:initial")).toEqual(true);
+    expect(html.includes("position-area:revert")).toEqual(true);
+    expect(html.includes("position-area:revert-layer")).toEqual(true);
+    expect(html.includes("position-area:unset")).toEqual(true);
   });
 });

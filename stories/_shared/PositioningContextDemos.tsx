@@ -1627,26 +1627,210 @@ export function PositionAnchorDemo() {
   );
 }
 
-// Remaining anchor-positioning properties below keep compact examples until
-// their paired placement pages are organized.
+const positionAreaSurface: CSSProperties = { ...frame, position: "relative", minHeight: 178, padding: 12, overflow: "hidden", boxSizing: "border-box" };
+const positionAreaAnchor: CSSProperties = { ...anchorTarget, position: "absolute", insetInlineStart: "50%", insetBlockStart: "50%", minWidth: 82, minHeight: 34, transform: "translate(-50%, -50%)", background: "#134e4a", zIndex: 1 };
+const positionAreaChip: CSSProperties = { ...box, position: "absolute", minWidth: 94, textAlign: "center", boxShadow: "0 8px 18px rgb(15 23 42 / 0.12)", zIndex: 2 };
+const positionAreaGuideLine: CSSProperties = { position: "absolute", insetInlineStart: 12, insetInlineEnd: 12, insetBlockStart: "50%", height: 1, background: "color-mix(in oklab, currentColor 12%, transparent)" };
+const positionAreaGuideColumn: CSSProperties = { position: "absolute", insetBlockStart: 12, insetBlockEnd: 12, insetInlineStart: "50%", width: 1, background: "color-mix(in oklab, currentColor 12%, transparent)" };
+const positionAreaTokenSurface: CSSProperties = { ...frame, minHeight: 132, padding: 12, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center", boxSizing: "border-box" };
+const positionAreaTokenChip: CSSProperties = { ...box, minWidth: 104, textAlign: "center" };
+
+function PositionAreaMapSample({ children, tokens }: { children: ReactNode; tokens: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={positionAreaSurface}>
+        <span aria-hidden="true" style={positionAreaGuideLine} />
+        <span aria-hidden="true" style={positionAreaGuideColumn} />
+        <span className="anchor-name:--anchor" style={positionAreaAnchor}>
+          anchor
+        </span>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+function PositionAreaChip({ className, label, style }: { className: string; label: ReactNode; style: CSSProperties }) {
+  return (
+    <span className={`position-anchor:--anchor ${className}`} style={{ ...positionAreaChip, ...style }}>
+      {label}
+    </span>
+  );
+}
+
+function PositionAreaTokenCloudSample({ surfaceStyle, tokens }: { surfaceStyle?: CSSProperties; tokens: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...positionAreaTokenSurface, ...surfaceStyle }}>
+        <span className="anchor-name:--anchor" style={{ ...positionAreaTokenChip, background: "#134e4a" }}>
+          anchor
+        </span>
+        {tokens.map((token) => (
+          <span className={`position-anchor:--anchor ${token}`} key={token} style={positionAreaTokenChip}>
+            {token.slice("position-area:".length)}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function PositionAreaGlobalKeywordsSample() {
+  const tokens = ["position-area:inherit", "position-area:initial", "position-area:revert", "position-area:revert-layer", "position-area:unset"] as const;
+
+  return <PositionAreaTokenCloudSample tokens={tokens} />;
+}
+
+const positionAreaPhysicalTokens = ["position-area:center", "position-area:top", "position-area:bottom", "position-area:left", "position-area:right"] as const;
+const positionAreaLogicalTokens = ["position-area:start", "position-area:end", "position-area:self-start", "position-area:self-end", "position-area:block-start", "position-area:block-end", "position-area:inline-start", "position-area:inline-end"] as const;
+const positionAreaAxisTokens = ["position-area:x-start", "position-area:x-end", "position-area:y-start", "position-area:y-end"] as const;
+const positionAreaSpanTokens = [
+  "position-area:span-start",
+  "position-area:span-end",
+  "position-area:span-self-start",
+  "position-area:span-self-end",
+  "position-area:span-all",
+  "position-area:span-x-start",
+  "position-area:span-x-end",
+  "position-area:span-y-start",
+  "position-area:span-y-end",
+  "position-area:span-block-start",
+  "position-area:span-block-end",
+  "position-area:span-inline-start",
+  "position-area:span-inline-end",
+] as const;
+const positionAreaPairTokens = ["position-area:[top_left]", "position-area:[bottom_right]"] as const;
+const positionAreaAuthoredTokens = ["position-area:none", "position-area:$area"] as const;
+
+const positionAreaExtraReferenceRows = [
+  standardGeneratedReferenceRow("position-area:self-start", "position-area:self-start;", "Targets the self-start region of the anchor positioning grid."),
+  standardGeneratedReferenceRow("position-area:self-end", "position-area:self-end;", "Targets the self-end region of the anchor positioning grid."),
+  standardGeneratedReferenceRow("position-area:span-start", "position-area:span-start;", "Spans from the start side of the anchor positioning grid."),
+  standardGeneratedReferenceRow("position-area:span-end", "position-area:span-end;", "Spans from the end side of the anchor positioning grid."),
+  standardGeneratedReferenceRow("position-area:span-self-start", "position-area:span-self-start;", "Spans from the self-start side of the anchor positioning grid."),
+  standardGeneratedReferenceRow("position-area:span-self-end", "position-area:span-self-end;", "Spans from the self-end side of the anchor positioning grid."),
+  standardGeneratedReferenceRow("position-area:x-start", "position-area:x-start;", "Targets the x-axis start region."),
+  standardGeneratedReferenceRow("position-area:x-end", "position-area:x-end;", "Targets the x-axis end region."),
+  standardGeneratedReferenceRow("position-area:span-x-start", "position-area:span-x-start;", "Spans from the x-axis start region."),
+  standardGeneratedReferenceRow("position-area:span-x-end", "position-area:span-x-end;", "Spans from the x-axis end region."),
+  standardGeneratedReferenceRow("position-area:y-start", "position-area:y-start;", "Targets the y-axis start region."),
+  standardGeneratedReferenceRow("position-area:y-end", "position-area:y-end;", "Targets the y-axis end region."),
+  standardGeneratedReferenceRow("position-area:span-y-start", "position-area:span-y-start;", "Spans from the y-axis start region."),
+  standardGeneratedReferenceRow("position-area:span-y-end", "position-area:span-y-end;", "Spans from the y-axis end region."),
+  standardGeneratedReferenceRow("position-area:block-end", "position-area:block-end;", "Targets the logical block-end region."),
+  standardGeneratedReferenceRow("position-area:span-block-start", "position-area:span-block-start;", "Spans from the logical block-start region."),
+  standardGeneratedReferenceRow("position-area:span-block-end", "position-area:span-block-end;", "Spans from the logical block-end region."),
+  standardGeneratedReferenceRow("position-area:inline-start", "position-area:inline-start;", "Targets the logical inline-start region."),
+  standardGeneratedReferenceRow("position-area:span-inline-start", "position-area:span-inline-start;", "Spans from the logical inline-start region."),
+  standardGeneratedReferenceRow("position-area:span-inline-end", "position-area:span-inline-end;", "Spans from the logical inline-end region."),
+  standardGeneratedReferenceRow("position-area:$area", "position-area:var(--area);", "Reads the preferred anchor-position area from a CSS variable."),
+  standardGeneratedReferenceRow("position-area:inherit", "position-area:inherit;", "Inherits the position-area value."),
+  standardGeneratedReferenceRow("position-area:initial", "position-area:initial;", "Resets position-area to its initial value."),
+  standardGeneratedReferenceRow("position-area:revert", "position-area:revert;", "Reverts position-area through the cascade."),
+  standardGeneratedReferenceRow("position-area:revert-layer", "position-area:revert-layer;", "Reverts position-area through the current cascade layer."),
+  standardGeneratedReferenceRow("position-area:unset", "position-area:unset;", "Unsets position-area through inheritance rules."),
+];
+
+const positionAreaExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Physical regions",
+    note: "Physical keywords choose the top, bottom, left, right, or center area around the anchor.",
+    samples: [
+      {
+        key: "position-area-physical",
+        node: (
+          <PositionAreaMapSample tokens={positionAreaPhysicalTokens}>
+            <PositionAreaChip className="position-area:top" label="top" style={{ insetInlineStart: "50%", insetBlockStart: 12, transform: "translateX(-50%)" }} />
+            <PositionAreaChip className="position-area:bottom" label="bottom" style={{ insetInlineStart: "50%", insetBlockEnd: 12, transform: "translateX(-50%)" }} />
+            <PositionAreaChip className="position-area:left" label="left" style={{ insetInlineStart: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
+            <PositionAreaChip className="position-area:right" label="right" style={{ insetInlineEnd: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
+            <PositionAreaChip className="position-area:center" label="center" style={{ insetInlineStart: "50%", insetBlockStart: "50%", minHeight: 72, minWidth: 132, display: "grid", alignItems: "end", transform: "translate(-50%, -50%)", background: "#14b8a6", zIndex: 0 }} />
+          </PositionAreaMapSample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical regions",
+    note: "Logical keywords follow writing mode and self-alignment instead of hard-coding physical sides.",
+    samples: [
+      {
+        key: "position-area-logical",
+        node: (
+          <div style={anchorSamples}>
+            <PositionAreaTokenCloudSample tokens={positionAreaLogicalTokens} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Axis regions",
+    note: "x-* and y-* keywords select the explicit axis start or end region.",
+    samples: [
+      {
+        key: "position-area-axis",
+        node: (
+          <PositionAreaMapSample tokens={positionAreaAxisTokens}>
+            <PositionAreaChip className="position-area:x-start" label="x-start" style={{ insetInlineStart: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
+            <PositionAreaChip className="position-area:x-end" label="x-end" style={{ insetInlineEnd: 12, insetBlockStart: "50%", transform: "translateY(-50%)" }} />
+            <PositionAreaChip className="position-area:y-start" label="y-start" style={{ insetInlineStart: "50%", insetBlockStart: 12, transform: "translateX(-50%)" }} />
+            <PositionAreaChip className="position-area:y-end" label="y-end" style={{ insetInlineStart: "50%", insetBlockEnd: 12, transform: "translateX(-50%)" }} />
+          </PositionAreaMapSample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Span regions",
+    note: "Span keywords let the positioned element occupy a larger region from a side, axis, or logical edge.",
+    samples: [{ key: "position-area-span", node: <PositionAreaTokenCloudSample tokens={positionAreaSpanTokens} /> }],
+  },
+  {
+    title: "Arbitrary pairs",
+    note: "Bracket syntax preserves two-word position-area pairs such as top left and bottom right.",
+    samples: [
+      {
+        key: "position-area-pairs",
+        node: (
+          <PositionAreaMapSample tokens={positionAreaPairTokens}>
+            <PositionAreaChip className="position-area:[top_left]" label="top left" style={{ insetInlineStart: 12, insetBlockStart: 12 }} />
+            <PositionAreaChip className="position-area:[bottom_right]" label="bottom right" style={{ insetInlineEnd: 12, insetBlockEnd: 12 }} />
+          </PositionAreaMapSample>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Disabled and authored values",
+    note: "position-area:none clears the preferred area; CSS variables keep component-specific placement configurable.",
+    samples: [{ key: "position-area-authored", node: <PositionAreaTokenCloudSample surfaceStyle={{ "--area": "top" } as CSSProperties} tokens={positionAreaAuthoredTokens} /> }],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the selected area should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "position-area-globals", node: <PositionAreaGlobalKeywordsSample /> }],
+  },
+];
 
 export function PositionAreaDemo() {
   return (
-    <PositioningCanvas title="position-area" intro="Places an anchor-positioned element on a region of the anchor's grid." property="position-area" label="position-area:" note="Position area chooses the preferred region around an anchor; arbitrary pairs use bracket syntax when the area needs two words.">
-      <div style={{ ...frame, position: "relative", minHeight: 148, display: "grid", placeItems: "center", overflow: "hidden" }}>
-        <div className="anchor-name:--anchor" style={{ ...box, background: "#134e4a" }}>
-          anchor
-        </div>
-        <div className="absolute position-anchor:--anchor position-area:top" style={box}>
-          top region
-        </div>
-        <div className="absolute position-anchor:--anchor position-area:bottom" style={{ ...box, background: "#14b8a6" }}>
-          bottom region
-        </div>
-      </div>
-    </PositioningCanvas>
+    <PositioningCanvas
+      title="position-area"
+      intro="Places an anchor-positioned element on a region of the anchor's grid."
+      property="position-area"
+      label="position-area:"
+      note="Position area chooses the preferred region around an anchor; arbitrary pairs use bracket syntax when the area needs two words."
+      exampleGroups={positionAreaExampleGroups}
+      extraReferenceRows={positionAreaExtraReferenceRows}
+    />
   );
 }
+
+// Remaining anchor-positioning properties below keep compact examples until
+// their paired placement pages are organized.
 
 function PositionVisibilityScene({ className, anchorLabel, panelTitle, panelDetail, status, overflow = false, dimAnchor = false, combined = false }: { className: string; anchorLabel: string; panelTitle: string; panelDetail: string; status: string; overflow?: boolean; dimAnchor?: boolean; combined?: boolean }) {
   const suppressed = status === "suppressed";
