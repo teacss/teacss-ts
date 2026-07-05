@@ -77,6 +77,13 @@ const groupedCssKeywordProperties = {
     prefixedPrefix: "display:",
     prefixedTitle: "display",
   },
+  position: {
+    aliasDataValue: "position-aliases",
+    aliasTitle: "position aliases",
+    prefixedDataValue: "position",
+    prefixedPrefix: "position:",
+    prefixedTitle: "position",
+  },
   visibility: {
     aliasDataValue: "visibility-aliases",
     aliasTitle: "visibility aliases",

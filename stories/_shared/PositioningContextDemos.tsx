@@ -214,6 +214,149 @@ const visibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const positionSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const positionSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 230px", minWidth: 0 };
+const positionSampleLabel: CSSProperties = { margin: 0, display: "flex", flexWrap: "wrap", gap: 4, alignItems: "center", fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const positionSurface: CSSProperties = { ...frame, minHeight: 92, padding: 12, overflow: "hidden", boxSizing: "border-box" };
+
+function PositionToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function PositionTokenRow({ tokens }: { tokens: readonly string[] }) {
+  return (
+    <p style={positionSampleLabel}>
+      {tokens.map((token) => (
+        <PositionToken key={token} className={token} />
+      ))}
+    </p>
+  );
+}
+
+function PositionFlowSample({ className, label }: { className: string; label: string }) {
+  return (
+    <div style={positionSample}>
+      <PositionTokenRow tokens={[className, "top:1x", "left:2x"]} />
+      <div style={{ ...positionSurface, minHeight: 86, display: "flex", gap: 8, alignItems: "center" }}>
+        <span style={{ ...box, opacity: 0.52 }}>before</span>
+        <span className={`${className} top:1x left:2x`} style={box}>
+          {label}
+        </span>
+        <span style={{ ...box, opacity: 0.52 }}>after</span>
+      </div>
+    </div>
+  );
+}
+
+function PositionCornerSample({ containerClassName, childClassName }: { containerClassName: string; childClassName: string }) {
+  return (
+    <div style={positionSample}>
+      <PositionTokenRow tokens={[containerClassName, childClassName, "top:2x", "right:2x"]} />
+      <div className={containerClassName} style={{ ...positionSurface, minHeight: 104 }}>
+        <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>containing block</span>
+        <span className={`${childClassName} top:2x right:2x z:10`} style={box}>
+          top-right
+        </span>
+        <span className={`${childClassName} bottom:2x left:2x z:10`} style={box}>
+          bottom-left
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function PositionFixedSample({ className }: { className: string }) {
+  return (
+    <div style={positionSample}>
+      <PositionTokenRow tokens={[className, "top:2x", "right:2x"]} />
+      <div style={{ ...positionSurface, minHeight: 96, position: "relative", transform: "translateZ(0)" }}>
+        <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>transformed viewport</span>
+        <span className={`${className} top:2x right:2x z:10`} style={box}>
+          fixed
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function PositionStickySample({ className }: { className: string }) {
+  return (
+    <div style={positionSample}>
+      <PositionTokenRow tokens={[className, "top:0"]} />
+      <div style={{ ...positionSurface, height: 128, overflow: "auto", padding: 0 }}>
+        <div className={`${className} top:0 z:10`} style={box}>
+          sticky header
+        </div>
+        <div style={{ padding: 8, display: "grid", gap: 6 }}>
+          {Array.from({ length: 7 }, (_, i) => (
+            <div key={i} style={{ ...box, background: "#2dd4bf" }}>
+              row {i + 1}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const positionExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Normal and relative flow",
+    note: "position:static keeps the normal flow box and ignores inset offsets. position:relative keeps its slot but can be nudged by inset utilities.",
+    samples: [
+      {
+        key: "position-flow",
+        node: (
+          <div style={positionSamples}>
+            <PositionFlowSample className="position:static" label="static" />
+            <PositionFlowSample className="position:relative" label="relative" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Absolute positioning",
+    note: "position:absolute removes the child from normal flow and positions it against the nearest positioned ancestor.",
+    samples: [
+      {
+        key: "position-absolute",
+        node: <PositionCornerSample containerClassName="position:relative" childClassName="position:absolute" />,
+      },
+    ],
+  },
+  {
+    title: "Viewport and sticky layers",
+    note: "position:fixed pins to the viewport. position:sticky flows normally until the scroll container reaches the chosen inset.",
+    samples: [
+      {
+        key: "position-layered",
+        node: (
+          <div style={positionSamples}>
+            <PositionFixedSample className="position:fixed" />
+            <PositionStickySample className="position:sticky" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Bare aliases",
+    note: "Bare position keywords emit the same CSS when the shorter class is easier to read in markup.",
+    samples: [
+      {
+        key: "position-bare",
+        node: (
+          <div style={positionSamples}>
+            <PositionCornerSample containerClassName="relative" childClassName="absolute" />
+            <PositionStickySample className="sticky" />
+          </div>
+        ),
+      },
+    ],
+  },
+];
+
 // Per-property demos keep reference tokens and visual examples together; each
 // token carries its specific usage explanation in the hover card.
 
@@ -232,33 +375,14 @@ export function DisplayDemo() {
 
 export function PositionDemo() {
   return (
-    <PositioningCanvas title="position" intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling." property="position" label="position: / bare shorthands" note="Choose how the element participates in normal flow before using inset, z-index, or sticky offsets.">
-      <DemoSection label="relative + absolute (corner pinning)" note="An absolutely positioned child pinned to a corner of its relative ancestor, layered with z-index.">
-        <div className="relative" style={{ ...frame, height: 64 }}>
-          <span className="absolute top:2x right:2x z:10" style={box}>
-            top-right
-          </span>
-          <span className="absolute bottom:2x left:2x z:10" style={box}>
-            bottom-left
-          </span>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="sticky" note="The header sticks to the top of the scroll container as the list scrolls under it.">
-        <div style={{ ...frame, height: 120, overflow: "auto", padding: 0 }}>
-          <div className="sticky top:0" style={box}>
-            sticky header
-          </div>
-          <div style={{ padding: 8, display: "grid", gap: 6 }}>
-            {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} style={{ ...box, background: "#2dd4bf" }}>
-                row {i + 1}
-              </div>
-            ))}
-          </div>
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+    <PositioningCanvas
+      title="position"
+      intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling."
+      property="position"
+      label="position: / bare shorthands"
+      note="Choose how the element participates in normal flow before using inset, z-index, or sticky offsets."
+      exampleGroups={positionExampleGroups}
+    />
   );
 }
 

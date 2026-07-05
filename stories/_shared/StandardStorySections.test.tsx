@@ -47,4 +47,24 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.includes('data-reference-subgroup="visibility-aliases"')).toEqual(true);
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
   });
+
+  it("splits position keywords into prefixed and bare alias groups", () => {
+    const rows = [
+      standardGeneratedReferenceRow("position:static", "position:static;", "Keeps normal flow."),
+      standardGeneratedReferenceRow("position:relative", "position:relative;", "Creates a positioning context."),
+      standardGeneratedReferenceRow("position:absolute", "position:absolute;", "Positions against the containing block."),
+      standardGeneratedReferenceRow("position:sticky", "position:sticky;", "Sticks inside the scroll container."),
+      standardGeneratedReferenceRow("static", "position:static;", "Bare alias for static."),
+      standardGeneratedReferenceRow("relative", "position:relative;", "Bare alias for relative."),
+      standardGeneratedReferenceRow("absolute", "position:absolute;", "Bare alias for absolute."),
+      standardGeneratedReferenceRow("sticky", "position:sticky;", "Bare alias for sticky."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="position-test" property="position" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="position"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="position-aliases"')).toEqual(true);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+  });
 });
