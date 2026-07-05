@@ -77,6 +77,13 @@ const groupedCssKeywordProperties = {
     prefixedPrefix: "box-sizing:",
     prefixedTitle: "box-sizing",
   },
+  clear: {
+    aliasDataValue: "clear-aliases",
+    aliasTitle: "clear aliases",
+    prefixedDataValue: "clear",
+    prefixedPrefix: "clear:",
+    prefixedTitle: "clear",
+  },
   display: {
     aliasDataValue: "display-aliases",
     aliasTitle: "display aliases",

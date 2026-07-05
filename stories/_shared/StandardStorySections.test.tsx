@@ -30,6 +30,26 @@ describe("StandardGeneratedTokenReference", () => {
     expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
   });
 
+  it("groups clear keywords under the clear subgroup", () => {
+    const rows = [
+      standardGeneratedReferenceRow("clear:left", "clear:left;", "Clears left floats."),
+      standardGeneratedReferenceRow("clear:right", "clear:right;", "Clears right floats."),
+      standardGeneratedReferenceRow("clear:both", "clear:both;", "Clears both physical sides."),
+      standardGeneratedReferenceRow("clear:start", "clear:inline-start;", "Clears inline start."),
+      standardGeneratedReferenceRow("clear:end", "clear:inline-end;", "Clears inline end."),
+      standardGeneratedReferenceRow("clear:inline-start", "clear:inline-start;", "Uses the CSS logical start keyword."),
+      standardGeneratedReferenceRow("clear:inline-end", "clear:inline-end;", "Uses the CSS logical end keyword."),
+      standardGeneratedReferenceRow("clear:none", "clear:none;", "Disables clearing."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="clear-test" property="clear" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="clear"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="clear-aliases"')).toEqual(false);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(1);
+  });
+
   it("splits display keywords into prefixed and bare alias groups", () => {
     const rows = [
       standardGeneratedReferenceRow("display:block", "display:block;", "Uses block display."),

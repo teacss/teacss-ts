@@ -302,6 +302,111 @@ const floatExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const clearSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const clearSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 245px", minWidth: 0 };
+const clearSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const clearSurface: CSSProperties = { ...frame, minHeight: 136, padding: 12, overflow: "auto", boxSizing: "border-box", lineHeight: 1.45, unicodeBidi: "plaintext" };
+const clearLine: CSSProperties = { margin: "8px 0 0", padding: "6px 8px", background: "color-mix(in oklab, #0f766e 10%, transparent)", border: "1px solid color-mix(in oklab, #0f766e 42%, transparent)", color: "#134e4a", fontWeight: 650 };
+
+function ClearToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function ClearSample({ className, dir = "ltr", floats, label }: { className: string; dir?: "ltr" | "rtl"; floats: readonly { className: string; label: string }[]; label: string }) {
+  return (
+    <div style={clearSample}>
+      <p style={clearSampleLabel}>
+        <ClearToken className={className} />
+      </p>
+      <div dir={dir} style={clearSurface}>
+        <span dir="ltr" style={{ display: "block", marginBottom: 6, fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>
+          dir={dir}
+        </span>
+        {floats.map((item) => {
+          const isEnd = item.className.includes("right") || item.className.endsWith(":end") || item.className.endsWith("inline-end");
+          const margin = isEnd ? { marginInlineStart: 8 } : { marginInlineEnd: 8 };
+
+          return (
+            <span key={item.className} className={item.className} style={{ ...box, ...margin, marginBlockEnd: 6 }}>
+              {item.label}
+            </span>
+          );
+        })}
+        <p dir="ltr" style={{ margin: 0 }}>
+          Text before the clearing box wraps beside the floated sibling.
+        </p>
+        <div className={className} style={clearLine}>
+          {label}
+        </div>
+        <p dir="ltr" style={{ margin: "6px 0 0", fontSize: 12.5, color: "color-mix(in oklab, currentColor 58%, transparent)" }}>
+          Following content starts after the clear decision.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+const clearExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Physical sides",
+    note: "clear:left clears earlier left floats. clear:right clears earlier right floats. clear:both clears either physical side.",
+    samples: [
+      {
+        key: "clear-physical",
+        node: (
+          <div style={clearSamples}>
+            <ClearSample className="clear:left" floats={[{ className: "float:left", label: "left float" }]} label="clear:left" />
+            <ClearSample className="clear:right" floats={[{ className: "float:right", label: "right float" }]} label="clear:right" />
+            <ClearSample
+              className="clear:both"
+              floats={[
+                { className: "float:left", label: "left float" },
+                { className: "float:right", label: "right float" },
+              ]}
+              label="clear:both"
+            />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical shorthands",
+    note: "clear:start and clear:end map to logical inline-start and inline-end, following the element direction.",
+    samples: [
+      {
+        key: "clear-logical-shorthands",
+        node: (
+          <div style={clearSamples}>
+            <ClearSample className="clear:start" floats={[{ className: "float:start", label: "start float" }]} label="clear:start" />
+            <ClearSample className="clear:end" dir="rtl" floats={[{ className: "float:end", label: "end float" }]} label="clear:end" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Logical keywords",
+    note: "clear:inline-start and clear:inline-end expose the CSS logical keywords directly when that spelling is clearer.",
+    samples: [
+      {
+        key: "clear-logical-keywords",
+        node: (
+          <div style={clearSamples}>
+            <ClearSample className="clear:inline-start" dir="rtl" floats={[{ className: "float:inline-start", label: "inline-start float" }]} label="clear:inline-start" />
+            <ClearSample className="clear:inline-end" floats={[{ className: "float:inline-end", label: "inline-end float" }]} label="clear:inline-end" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "No clearing",
+    note: "clear:none leaves the element in normal flow, so it does not wait for preceding floats to finish.",
+    samples: [{ key: "clear-none", node: <ClearSample className="clear:none" floats={[{ className: "float:left", label: "left float" }]} label="clear:none" /> }],
+  },
+];
+
 const visibilitySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const visibilitySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
 const visibilitySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
@@ -594,19 +699,7 @@ export function BoxSizingDemo() {
 }
 
 export function ClearDemo() {
-  return (
-    <PositioningCanvas title="clear" intro="Pushes the element below any preceding floated siblings." property="clear" label="clear:" note="Clear moves an element below earlier floats. Logical values clear the start or end side for the current writing mode.">
-      <div style={frame}>
-        <span className="float:left" style={{ ...box, marginRight: 8 }}>
-          float
-        </span>
-        <span style={box}>beside</span>
-        <p className="clear:both" style={{ margin: "8px 0 0" }}>
-          This line clears both sides and sits below the float.
-        </p>
-      </div>
-    </PositioningCanvas>
-  );
+  return <PositioningCanvas title="clear" intro="Pushes the element below any preceding floated siblings." property="clear" label="clear:" note="Clear moves an element below earlier floats. Logical values clear the start or end side for the current writing mode." exampleGroups={clearExampleGroups} />;
 }
 
 export function ZIndexDemo() {
