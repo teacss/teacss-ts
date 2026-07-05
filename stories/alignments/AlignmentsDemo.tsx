@@ -19,6 +19,9 @@ const justifySelfSamples: CSSProperties = { display: "flex", flexWrap: "wrap", g
 const justifySelfSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const justifySelfFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifySelfSafeFrame: CSSProperties = { ...frame, width: "min(100%, 260px)", minHeight: 58, overflow: "auto" };
+const alignContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const alignContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 150px", minWidth: 0 };
+const alignContentFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", height: 128 };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -102,6 +105,14 @@ function JustifyItemsSample({ label, children }: { label: string; children: Reac
 function JustifySelfSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifySelfSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function AlignContentSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={alignContentSample}>
       {children}
     </LabeledSample>
   );
@@ -322,58 +333,140 @@ export function AlignItemsDemo() {
 
 export function AlignContentDemo() {
   return (
-    <AlignmentCanvas property="align-content" intro="Distributes free space between rows on the cross (block) axis; it only matters after content wraps onto multiple lines." note="Use align-content on a multi-line container when wrapped rows or grid tracks need cross-axis distribution.">
-      <DemoSection label="align-content:normal" note="Lets the layout mode pick its normal wrapped-row distribution.">
-        <div className="flex flex-wrap gap:2x align-content:normal" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:start" note="Packs the wrapped rows at the block-axis start.">
-        <div className="flex flex-wrap gap:2x align-content:start" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:center" note="Packs the rows in the center of the block axis.">
-        <div className="flex flex-wrap gap:2x align-content:center" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:end" note="Packs the wrapped rows at the block-axis end.">
-        <div className="flex flex-wrap gap:2x align-content:end" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:between" note="Pushes the rows to opposite ends with equal space between.">
-        <div className="flex flex-wrap gap:2x align-content:between" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:around" note="Adds equal space around each wrapped row; the top and bottom edges get half gaps.">
-        <div className="flex flex-wrap gap:2x align-content:around" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:evenly" note="Equal space between every row and at both ends.">
-        <div className="flex flex-wrap gap:2x align-content:evenly" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:baseline" note="Aligns wrapped tracks by their baseline when the layout mode can expose one.">
-        <div className="flex flex-wrap gap:2x align-content:baseline" style={{ ...frame, height: 150, width: 150 }}>
-          <span style={{ ...box, fontSize: 22 }}>1</span>
-          <span style={box}>2</span>
-          <span style={{ ...box, fontSize: 13 }}>3</span>
-          <span style={{ ...box, fontSize: 22 }}>4</span>
-          <span style={box}>5</span>
-          <span style={{ ...box, fontSize: 13 }}>6</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="align-content:stretch" note="Stretches the wrapped row tracks so they fill the extra block-axis space.">
-        <div className="flex flex-wrap gap:2x align-content:stretch" style={{ ...frame, height: 150, width: 150 }}>
-          <Boxes n={6} />
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="align-content"
+      intro="Distributes free space between rows on the cross (block) axis; it only matters after content wraps onto multiple lines."
+      note="Use align-content on a multi-line container when wrapped rows or grid tracks need cross-axis distribution."
+      exampleGroups={[
+        {
+          title: "Wrapped-row packing",
+          note: "normal, start, center, and end choose where the whole set of wrapped rows sits on the block axis.",
+          samples: [
+            {
+              key: "wrapped-row-packing",
+              node: (
+                <div style={alignContentSamples}>
+                  <AlignContentSample label="align-content:normal">
+                    <div className="flex flex-wrap gap:2x align-content:normal" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:start">
+                    <div className="flex flex-wrap gap:2x align-content:start" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:center">
+                    <div className="flex flex-wrap gap:2x align-content:center" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:end">
+                    <div className="flex flex-wrap gap:2x align-content:end" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Distributed rows",
+          note: "between, around, and evenly distribute the remaining block-axis space between wrapped row lines.",
+          samples: [
+            {
+              key: "distributed-rows",
+              node: (
+                <div style={alignContentSamples}>
+                  <AlignContentSample label="align-content:between">
+                    <div className="flex flex-wrap gap:2x align-content:between" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:around">
+                    <div className="flex flex-wrap gap:2x align-content:around" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:evenly">
+                    <div className="flex flex-wrap gap:2x align-content:evenly" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Baseline and stretch",
+          note: "baseline aligns wrapped row tracks by text baselines; stretch expands auto-sized row tracks through the free space.",
+          samples: [
+            {
+              key: "baseline-and-stretch",
+              node: (
+                <div style={alignContentSamples}>
+                  <AlignContentSample label="align-content:baseline">
+                    <div className="flex flex-wrap gap:2x align-content:baseline" style={alignContentFrame}>
+                      <span style={{ ...box, fontSize: 22 }}>1</span>
+                      <span style={box}>2</span>
+                      <span style={{ ...box, fontSize: 13 }}>3</span>
+                      <span style={{ ...box, fontSize: 22 }}>4</span>
+                      <span style={box}>5</span>
+                      <span style={{ ...box, fontSize: 13 }}>6</span>
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:stretch">
+                    <div className="flex flex-wrap gap:2x align-content:stretch" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when wrapped-row distribution needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={alignContentSamples}>
+                  <AlignContentSample label="align-content:inherit">
+                    <div className="flex flex-wrap gap:2x align-content:inherit" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:initial">
+                    <div className="flex flex-wrap gap:2x align-content:initial" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:revert">
+                    <div className="flex flex-wrap gap:2x align-content:revert" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:revert-layer">
+                    <div className="flex flex-wrap gap:2x align-content:revert-layer" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                  <AlignContentSample label="align-content:unset">
+                    <div className="flex flex-wrap gap:2x align-content:unset" style={alignContentFrame}>
+                      <Boxes n={6} />
+                    </div>
+                  </AlignContentSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 

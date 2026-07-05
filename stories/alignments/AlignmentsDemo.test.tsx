@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
+import { AlignContentDemo, JustifyContentDemo, JustifyItemsDemo, JustifySelfDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
@@ -72,5 +72,30 @@ describe("JustifySelfDemo", () => {
     expect(html.includes("justify-self:revert")).toEqual(true);
     expect(html.includes("justify-self:revert-layer")).toEqual(true);
     expect(html.includes("justify-self:unset")).toEqual(true);
+  });
+});
+
+describe("AlignContentDemo", () => {
+  it("organizes examples across wrapped-row packing, distribution, baseline stretching, and globals", () => {
+    const html = renderToStaticMarkup(<AlignContentDemo />);
+
+    expect(html.includes("Wrapped-row packing")).toEqual(true);
+    expect(html.includes("Distributed rows")).toEqual(true);
+    expect(html.includes("Baseline and stretch")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("align-content:normal")).toEqual(true);
+    expect(html.includes("align-content:start")).toEqual(true);
+    expect(html.includes("align-content:center")).toEqual(true);
+    expect(html.includes("align-content:end")).toEqual(true);
+    expect(html.includes("align-content:between")).toEqual(true);
+    expect(html.includes("align-content:around")).toEqual(true);
+    expect(html.includes("align-content:evenly")).toEqual(true);
+    expect(html.includes("align-content:baseline")).toEqual(true);
+    expect(html.includes("align-content:stretch")).toEqual(true);
+    expect(html.includes("align-content:inherit")).toEqual(true);
+    expect(html.includes("align-content:initial")).toEqual(true);
+    expect(html.includes("align-content:revert")).toEqual(true);
+    expect(html.includes("align-content:revert-layer")).toEqual(true);
+    expect(html.includes("align-content:unset")).toEqual(true);
   });
 });
