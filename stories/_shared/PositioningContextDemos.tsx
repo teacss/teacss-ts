@@ -125,6 +125,83 @@ const displayExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
+const boxSizingSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const boxSizingSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 245px", minWidth: 0 };
+const boxSizingSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const boxSizingSurface: CSSProperties = { ...frame, minHeight: 128, padding: 14, overflow: "auto", boxSizing: "border-box" };
+const boxSizingGuide: CSSProperties = { width: 160, height: 5, borderRadius: 2, background: "color-mix(in oklab, currentColor 16%, transparent)" };
+
+function BoxSizingToken({ className }: { className: string }) {
+  return <TokenLabel>{className}</TokenLabel>;
+}
+
+function BoxSizingSample({ className, label }: { className: string; label: string }) {
+  return (
+    <div style={boxSizingSample}>
+      <p style={boxSizingSampleLabel}>
+        <BoxSizingToken className={className} />
+      </p>
+      <div style={boxSizingSurface}>
+        <div style={{ display: "grid", gap: 8, justifyItems: "start" }}>
+          <span style={{ fontSize: 11.5, color: "color-mix(in oklab, currentColor 55%, transparent)" }}>declared width: 160px</span>
+          <span aria-hidden="true" style={boxSizingGuide} />
+          <div className={className} style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
+            {label}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+const boxSizingExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "TeaCSS shorthands",
+    note: "box-sizing:border emits border-box and keeps padding and border inside the declared width. box-sizing:content emits content-box and adds padding and border outside it.",
+    samples: [
+      {
+        key: "box-sizing-shorthands",
+        node: (
+          <div style={boxSizingSamples}>
+            <BoxSizingSample className="box-sizing:border" label="outer stays 160px" />
+            <BoxSizingSample className="box-sizing:content" label="outer grows" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "CSS keyword spellings",
+    note: "box-sizing:border-box and box-sizing:content-box keep the full CSS keyword visible when that is clearer than the shorthand.",
+    samples: [
+      {
+        key: "box-sizing-keywords",
+        node: (
+          <div style={boxSizingSamples}>
+            <BoxSizingSample className="box-sizing:border-box" label="border-box" />
+            <BoxSizingSample className="box-sizing:content-box" label="content-box" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Bare aliases",
+    note: "border-box and content-box emit the same box-sizing CSS without the property prefix.",
+    samples: [
+      {
+        key: "box-sizing-aliases",
+        node: (
+          <div style={boxSizingSamples}>
+            <BoxSizingSample className="border-box" label="border-box" />
+            <BoxSizingSample className="content-box" label="content-box" />
+          </div>
+        ),
+      },
+    ],
+  },
+];
+
 const visibilitySamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const visibilitySample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 220px", minWidth: 0 };
 const visibilitySampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
@@ -427,31 +504,8 @@ export function BoxSizingDemo() {
       property="box-sizing"
       label="box-sizing:"
       note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are grouped separately below."
-    >
-      <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
-        <div style={frame}>
-          <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
-            declared 160px
-          </div>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
-        <div style={frame}>
-          <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
-            declared 160px
-          </div>
-        </div>
-      </DemoSection>
-
-      <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
-        <div style={frame}>
-          <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
-            declared 160px → wider
-          </div>
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={boxSizingExampleGroups}
+    />
   );
 }
 

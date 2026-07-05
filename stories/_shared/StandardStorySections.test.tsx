@@ -12,6 +12,24 @@ describe("coreExampleGroupsCss", () => {
 });
 
 describe("StandardGeneratedTokenReference", () => {
+  it("splits box-sizing keywords into prefixed and bare alias groups", () => {
+    const rows = [
+      standardGeneratedReferenceRow("box-sizing:border", "box-sizing:border-box;", "Uses border-box sizing."),
+      standardGeneratedReferenceRow("box-sizing:content", "box-sizing:content-box;", "Uses content-box sizing."),
+      standardGeneratedReferenceRow("box-sizing:border-box", "box-sizing:border-box;", "Uses the full border-box keyword."),
+      standardGeneratedReferenceRow("box-sizing:content-box", "box-sizing:content-box;", "Uses the full content-box keyword."),
+      standardGeneratedReferenceRow("border-box", "box-sizing:border-box;", "Bare alias for border-box."),
+      standardGeneratedReferenceRow("content-box", "box-sizing:content-box;", "Bare alias for content-box."),
+    ];
+
+    const html = renderToStaticMarkup(<StandardGeneratedTokenReference anchorPrefix="box-sizing-test" property="box-sizing" rows={rows} />);
+
+    expect(html.includes('data-reference-group="css-keywords"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="box-sizing"')).toEqual(true);
+    expect(html.includes('data-reference-subgroup="box-sizing-aliases"')).toEqual(true);
+    expect(html.match(/class="rr-token-list"/g)?.length).toEqual(2);
+  });
+
   it("splits display keywords into prefixed and bare alias groups", () => {
     const rows = [
       standardGeneratedReferenceRow("display:block", "display:block;", "Uses block display."),

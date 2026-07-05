@@ -70,6 +70,13 @@ function defaultIsSupportedForm(row: GeneratedGuidanceRow) {
 }
 
 const groupedCssKeywordProperties = {
+  "box-sizing": {
+    aliasDataValue: "box-sizing-aliases",
+    aliasTitle: "box-sizing aliases",
+    prefixedDataValue: "box-sizing",
+    prefixedPrefix: "box-sizing:",
+    prefixedTitle: "box-sizing",
+  },
   display: {
     aliasDataValue: "display-aliases",
     aliasTitle: "display aliases",
