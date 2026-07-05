@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { FlexBasisDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, OrderDemo } from "./FlexboxDemo";
+import { FlexBasisDemo, FlexDirectionDemo, FlexGrowDemo, FlexShrinkDemo, FlexWrapDemo, OrderDemo } from "./FlexboxDemo";
 
 describe("FlexDirectionDemo", () => {
   it("organizes examples across implemented flex-direction forms", () => {
@@ -118,5 +118,21 @@ describe("FlexBasisDemo", () => {
     expect(html.includes("flex-basis:revert")).toEqual(true);
     expect(html.includes("flex-basis:revert-layer")).toEqual(true);
     expect(html.includes("flex-basis:unset")).toEqual(true);
+  });
+});
+
+describe("FlexWrapDemo", () => {
+  it("organizes examples across flex-wrap longhands and bare shorthands", () => {
+    const html = renderToStaticMarkup(<FlexWrapDemo />);
+
+    expect(html.includes("No wrapping")).toEqual(true);
+    expect(html.includes("Wrapping")).toEqual(true);
+    expect(html.includes("Reverse wrapping")).toEqual(true);
+    expect(html.includes("flex-wrap:nowrap")).toEqual(true);
+    expect(html.includes("flex-wrap:wrap")).toEqual(true);
+    expect(html.includes("flex-wrap:wrap-reverse")).toEqual(true);
+    expect(html.includes("flex-nowrap")).toEqual(true);
+    expect(html.includes("flex-wrap")).toEqual(true);
+    expect(html.includes("flex-wrap-reverse")).toEqual(true);
   });
 });

@@ -17,6 +17,9 @@ const flexboxSampleStack: CSSProperties = { display: "grid", gap: 10, minWidth: 
 const flexDirectionSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const flexDirectionSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 260px", minWidth: 0 };
 const flexDirectionSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
+const flexWrapSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const flexWrapSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const flexWrapSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
 const orderSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
 const orderSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const orderSampleLabel: CSSProperties = { margin: 0, fontSize: 12, color: "color-mix(in oklab, currentColor 58%, transparent)", overflowWrap: "anywhere", wordBreak: "break-word" };
@@ -253,15 +256,6 @@ function DemoBox({ children, className, style }: { children: ReactNode; classNam
   );
 }
 
-function FlowRow({ label, className, children }: { label: string; className: string; children?: ReactNode }) {
-  return (
-    <div className={className} style={frame}>
-      <span style={rowLabel}>{label}</span>
-      {children ?? <Boxes />}
-    </div>
-  );
-}
-
 function FlexDirectionSample({ className, label, vertical = false }: { className: string; label: string; vertical?: boolean }) {
   return (
     <div style={flexDirectionSample}>
@@ -270,6 +264,19 @@ function FlexDirectionSample({ className, label, vertical = false }: { className
       </p>
       <div className={className} style={{ ...frame, minHeight: vertical ? 128 : 78, gap: 8, alignItems: vertical ? "stretch" : "center" }}>
         <Boxes />
+      </div>
+    </div>
+  );
+}
+
+function FlexWrapSample({ className, label }: { className: string; label: string }) {
+  return (
+    <div style={flexWrapSample}>
+      <p style={flexWrapSampleLabel}>
+        <TokenLabel>{label}</TokenLabel>
+      </p>
+      <div className={className} style={{ ...frame, width: "min(100%, 220px)", minHeight: 96, alignContent: "flex-start", overflow: "hidden" }}>
+        <Boxes n={5} />
       </div>
     </div>
   );
@@ -390,28 +397,32 @@ export function FlexWrapDemo() {
       <FlexboxCoreExamples
         groups={[
           {
-            title: "CSS keywords",
-            note: "The longhand form maps directly to CSS flex-wrap values.",
+            title: "No wrapping",
+            note: "nowrap keeps every item on one flex line; the bare flex-nowrap shorthand emits the same CSS.",
             samples: [
-              <div key="nowrap" className="flex flex-wrap:nowrap gap:2x" style={{ ...frame, width: 200 }}>
-                <Boxes n={5} />
-              </div>,
-              <div key="wrap" className="flex flex-wrap:wrap gap:2x" style={{ ...frame, width: 200 }}>
-                <Boxes n={5} />
-              </div>,
-              <div key="wrap-reverse" className="flex flex-wrap:wrap-reverse gap:2x" style={{ ...frame, width: 200 }}>
-                <Boxes n={5} />
+              <div key="nowrap" style={flexWrapSamples}>
+                <FlexWrapSample label="flex-wrap:nowrap" className="flex flex-wrap:nowrap gap:2x" />
+                <FlexWrapSample label="flex-nowrap" className="flex flex-nowrap gap:2x" />
               </div>,
             ],
           },
           {
-            title: "TeaCSS bare shorthands",
-            note: "Bare wrap shorthands are easier to scan in markup and emit the same CSS as their longhand flex-wrap:* tokens.",
+            title: "Wrapping",
+            note: "wrap lets items move onto additional lines when the inline space runs out.",
             samples: [
-              <div key="bare" style={{ display: "grid", gap: 8 }}>
-                <FlowRow label="flex-nowrap" className="flex flex-nowrap gap:2x" />
-                <FlowRow label="flex-wrap" className="flex flex-wrap gap:2x" />
-                <FlowRow label="flex-wrap-reverse" className="flex flex-wrap-reverse gap:2x" />
+              <div key="wrap" style={flexWrapSamples}>
+                <FlexWrapSample label="flex-wrap:wrap" className="flex flex-wrap:wrap gap:2x" />
+                <FlexWrapSample label="flex-wrap" className="flex flex-wrap gap:2x" />
+              </div>,
+            ],
+          },
+          {
+            title: "Reverse wrapping",
+            note: "wrap-reverse creates new lines in the reverse cross-axis direction; flex-wrap-reverse is the bare shorthand.",
+            samples: [
+              <div key="wrap-reverse" style={flexWrapSamples}>
+                <FlexWrapSample label="flex-wrap:wrap-reverse" className="flex flex-wrap:wrap-reverse gap:2x" />
+                <FlexWrapSample label="flex-wrap-reverse" className="flex flex-wrap-reverse gap:2x" />
               </div>,
             ],
           },
