@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import tables from "../_vocab/tables.generated.json";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 8, margin: 0 } as const;
@@ -167,8 +167,12 @@ function textGuidance(property: string, value: string, className: string): React
   return `Sets ${property} to ${value}.`;
 }
 
-function TextGuidance({ property, label, note }: { property: string; label: string; note: ReactNode }) {
-  return <GeneratedRuleGuidanceSection table={textTable} property={property} label={label} note={note} guidance={(value, className) => textGuidance(property, value, className)} anchorPrefix={`text-${property}`} />;
+function TextCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
+  return (
+    <StandardGeneratedDemo anchorPrefix={`text-${property}`} guidance={(value, className) => textGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={textTable} title={title}>
+      {children}
+    </StandardGeneratedDemo>
+  );
 }
 
 function BrowserGatedNote({ children }: { children: ReactNode }) {
@@ -220,13 +224,12 @@ type TextDemoSample = {
 
 function DecorationPropertyDemo({ title, intro, note, samples, supportNote }: { title: string; intro: ReactNode; note: ReactNode; samples: readonly TextDemoSample[]; supportNote?: ReactNode }) {
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <TextGuidance property={title} label={`${title}:`} note={note} />
+    <TextCanvas title={title} intro={intro} property={title} label={`${title}:`} note={note}>
       <DemoSection label={`${title}:`} note={note}>
         <TextSamples samples={samples} />
         {supportNote ? <BrowserGatedNote>{supportNote}</BrowserGatedNote> : null}
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
@@ -235,43 +238,39 @@ function DecorationPropertyDemo({ title, intro, note, samples, supportNote }: { 
 
 export function TextAlignDemo() {
   return (
-    <DemoCanvas title="text-align" intro="Aligns inline text within its box.">
-      <TextGuidance property="text-align" label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads full lines." />
+    <TextCanvas title="text-align" intro="Aligns inline text within its box." property="text-align" label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads full lines.">
       <DemoSection label="text-align:" note="left/center/right pick physical edges; start/end follow writing direction; justify spreads words so full lines touch both sides.">
         <TextSamples samples={textAlignSamples} />
         <BrowserGatedNote>Browser-gated reference: CSS.supports("text-align", "justify-all") may be false, so unsupported browsers compute a fallback instead of proving every-line justification visually.</BrowserGatedNote>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextTransformDemo() {
   return (
-    <DemoCanvas title="text-transform" intro="Changes the case of the rendered text without altering the source.">
-      <TextGuidance property="text-transform" label="text-transform:" note="Use these values for visual casing only; the DOM text stays exactly as authored." />
+    <TextCanvas title="text-transform" intro="Changes the case of the rendered text without altering the source." property="text-transform" label="text-transform:" note="Use these values for visual casing only; the DOM text stays exactly as authored.">
       <DemoSection label="text-transform:" note="Use this for visual casing only: the DOM text stays the same, while the browser changes how it is painted.">
         <TextSamples samples={textTransformSamples} />
         <BrowserGatedNote>Browser-gated reference: CSS.supports("text-transform", "full-width") and CSS.supports("text-transform", "full-size-kana") may be false, so those rows keep the real classes visible while documenting fallback behavior.</BrowserGatedNote>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextWrapDemo() {
   return (
-    <DemoCanvas title="text-wrap" intro="Controls how text wraps across lines.">
-      <TextGuidance property="text-wrap" label="text-wrap:" note="Use wrap/nowrap for the main wrapping mode, then balance/pretty/stable when line quality matters." />
+    <TextCanvas title="text-wrap" intro="Controls how text wraps across lines." property="text-wrap" label="text-wrap:" note="Use wrap/nowrap for the main wrapping mode, then balance/pretty/stable when line quality matters.">
       <DemoSection label="text-wrap:" note="wrap/nowrap decide whether soft line breaks are allowed; balance, pretty, and stable tune the quality of those breaks.">
         <TextSamples samples={textWrapSamples} sampleStyle={{ ...frame, maxWidth: 260 }} />
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextOverflowDemo() {
   return (
-    <DemoCanvas title="text-overflow" intro="Controls how clipped inline text is signalled (needs overflow + nowrap).">
-      <TextGuidance property="text-overflow" label="text-overflow:" note="text-overflow only shows when the text is clipped, usually with overflow hidden and no wrapping." />
+    <TextCanvas title="text-overflow" intro="Controls how clipped inline text is signalled (needs overflow + nowrap)." property="text-overflow" label="text-overflow:" note="text-overflow only shows when the text is clipped, usually with overflow hidden and no wrapping.">
       <DemoSection label="text-overflow:ellipsis" note="Marks truncated text with a trailing ellipsis.">
         <p className="text-overflow:ellipsis" style={{ ...frame, maxWidth: 220, overflow: "hidden", whiteSpace: "nowrap" }}>
           This sentence is far too long to fit on a single line here.
@@ -282,27 +281,31 @@ export function TextOverflowDemo() {
           This sentence is far too long to fit on a single line here.
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextTruncateDemo() {
   return (
-    <DemoCanvas title="text-truncate" intro="text-truncate is a bare one-line overflow shortcut. It combines no wrapping, hidden overflow, and an ellipsis marker.">
-      <TextGuidance property="text-truncate" label="text-truncate" note="Use this for compact labels, table cells, and navigation items where one line is the desired limit." />
+    <TextCanvas title="text-truncate" intro="text-truncate is a bare one-line overflow shortcut. It combines no wrapping, hidden overflow, and an ellipsis marker." property="text-truncate" label="text-truncate" note="Use this for compact labels, table cells, and navigation items where one line is the desired limit.">
       <DemoSection label="text-truncate" note="The full sentence remains in the DOM, but the visual box stays on one line and marks overflow with an ellipsis.">
         <p className="text-truncate" style={{ ...frame, maxWidth: 220 }}>
           This filename is intentionally long so it demonstrates single-line truncation.
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function BlockEllipsisDemo() {
   return (
-    <DemoCanvas title="block-ellipsis" intro="block-ellipsis controls the marker used when block fragmentation clips text. It pairs with max-lines-style behavior rather than single-line inline overflow.">
-      <TextGuidance property="block-ellipsis" label="block-ellipsis:" note="Use no-ellipsis to suppress the marker, auto for the browser marker, or an arbitrary quoted marker when the design needs explicit copy." />
+    <TextCanvas
+      title="block-ellipsis"
+      intro="block-ellipsis controls the marker used when block fragmentation clips text. It pairs with max-lines-style behavior rather than single-line inline overflow."
+      property="block-ellipsis"
+      label="block-ellipsis:"
+      note="Use no-ellipsis to suppress the marker, auto for the browser marker, or an arbitrary quoted marker when the design needs explicit copy."
+    >
       <DemoSection label="block-ellipsis:auto max-lines:3" note="auto lets the browser choose the block overflow marker.">
         <p className="block-ellipsis:auto max-lines:3" style={{ ...frame, maxWidth: 260 }}>
           {textBlock} {textBlock}
@@ -320,14 +323,19 @@ export function BlockEllipsisDemo() {
           {textBlock} {textBlock}
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function MaxLinesDemo() {
   return (
-    <DemoCanvas title="max-lines" intro="max-lines limits how many lines of fragmented block content remain visible. It is a block-fragmentation control, not the single-line text-truncate shortcut.">
-      <TextGuidance property="max-lines" label="max-lines:" note="Use none to clear the limit, or a positive number when a block should stop after a fixed number of lines." />
+    <TextCanvas
+      title="max-lines"
+      intro="max-lines limits how many lines of fragmented block content remain visible. It is a block-fragmentation control, not the single-line text-truncate shortcut."
+      property="max-lines"
+      label="max-lines:"
+      note="Use none to clear the limit, or a positive number when a block should stop after a fixed number of lines."
+    >
       <DemoSection label="max-lines:2 block-ellipsis:auto" note="Two visible lines, then the block overflow behavior takes over.">
         <p className="max-lines:2 block-ellipsis:auto" style={{ ...frame, maxWidth: 260 }}>
           {textBlock} {textBlock}
@@ -345,14 +353,19 @@ export function MaxLinesDemo() {
           {textBlock} {textBlock}
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function ContinueDemo() {
   return (
-    <DemoCanvas title="continue" intro="continue controls what happens to fragmented content after the available fragmentainer ends. Browser support is still uneven, so examples keep the real tokens visible and explain intent.">
-      <TextGuidance property="continue" label="continue:" note="Use auto for default continuation, discard to drop overflow fragments, and collapse where the CSS fragmentation behavior is supported." />
+    <TextCanvas
+      title="continue"
+      intro="continue controls what happens to fragmented content after the available fragmentainer ends. Browser support is still uneven, so examples keep the real tokens visible and explain intent."
+      property="continue"
+      label="continue:"
+      note="Use auto for default continuation, discard to drop overflow fragments, and collapse where the CSS fragmentation behavior is supported."
+    >
       <DemoSection label="continue:auto" note="Default continuation behavior for fragmented content.">
         <p className="continue:auto" style={{ ...frame, maxWidth: 260 }}>
           {textBlock}
@@ -371,14 +384,13 @@ export function ContinueDemo() {
         </p>
         <BrowserGatedNote>Browser-gated reference: CSS fragmentation support for continue values varies, so visual rendering may fall back even though the TeaCSS tokens emit the correct declarations.</BrowserGatedNote>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextColorDemo() {
   return (
-    <DemoCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale.">
-      <TextGuidance property="text-color" label="text-color:" note="Use palette colors for text color; currentColor keeps icon/text systems inheritable." />
+    <TextCanvas title="text-color" intro="Sets the text fill — any palette token works; see the Colors story for the full scale." property="text-color" label="text-color:" note="Use palette colors for text color; currentColor keeps icon/text systems inheritable.">
       <DemoSection label="text-color:red-500" note="A palette token as the text color.">
         <p className="text-color:red-500" style={frame}>
           red text
@@ -394,14 +406,13 @@ export function TextColorDemo() {
           current color text
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextDecorationLineDemo() {
   return (
-    <DemoCanvas title="text-decoration-line" intro="Adds decoration lines to the text — verbose or bare forms.">
-      <TextGuidance property="text-decoration-line" label="decoration-line: / bare shorthands" note="Use prefixed utilities when teaching the CSS property; bare shorthands are compact markup aliases." />
+    <TextCanvas title="text-decoration-line" intro="Adds decoration lines to the text — verbose or bare forms." property="text-decoration-line" label="decoration-line: / bare shorthands" note="Use prefixed utilities when teaching the CSS property; bare shorthands are compact markup aliases.">
       <DemoSection label="decoration-line:underline" note="Adds a line under the text.">
         <p className="decoration-line:underline" style={frame}>
           underlined
@@ -422,14 +433,13 @@ export function TextDecorationLineDemo() {
           <span className="underline">underline</span> · <span className="strikeline">strikeline</span>
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextDecorationStyleDemo() {
   return (
-    <DemoCanvas title="text-decoration-style" intro="Sets the line style of the decoration.">
-      <TextGuidance property="text-decoration-style" label="decoration-style:" note="Style changes only how an existing underline, overline, or line-through is drawn." />
+    <TextCanvas title="text-decoration-style" intro="Sets the line style of the decoration." property="text-decoration-style" label="decoration-style:" note="Style changes only how an existing underline, overline, or line-through is drawn.">
       <DemoSection label="decoration-style:solid" note="A plain solid line.">
         <p className="decoration-line:underline decoration-style:solid" style={frame}>
           solid underline
@@ -455,7 +465,7 @@ export function TextDecorationStyleDemo() {
           double underline
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
@@ -493,8 +503,7 @@ export function TextDecorationSkipDemo() {
 
 export function TextUnderlineOffsetDemo() {
   return (
-    <DemoCanvas title="text-underline-offset" intro="Distances the underline from the baseline.">
-      <TextGuidance property="text-underline-offset" label="underline-offset:" note="Offset only matters when an underline is present; use it to keep links readable around descenders." />
+    <TextCanvas title="text-underline-offset" intro="Distances the underline from the baseline." property="text-underline-offset" label="underline-offset:" note="Offset only matters when an underline is present; use it to keep links readable around descenders.">
       <DemoSection label="underline-offset:auto" note="Lets the browser pick the offset (the default).">
         <p className="decoration-line:underline underline-offset:auto" style={frame}>
           auto offset underline
@@ -510,7 +519,7 @@ export function TextUnderlineOffsetDemo() {
           4px offset underline
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
@@ -593,8 +602,7 @@ export function TextUnderlinePositionDemo() {
 
 export function TextIndentDemo() {
   return (
-    <DemoCanvas title="text-indent" intro="Indents the first line of a block.">
-      <TextGuidance property="text-indent" label="text-indent:" note="Use text-indent for first-line paragraph indentation, not for moving the entire block." />
+    <TextCanvas title="text-indent" intro="Indents the first line of a block." property="text-indent" label="text-indent:" note="Use text-indent for first-line paragraph indentation, not for moving the entire block.">
       <DemoSection label="text-indent:8" note="Indents the first line by two character widths.">
         <p className="text-indent:8" style={{ ...frame, maxWidth: 280 }}>
           The first line of this paragraph is indented while the following lines start flush at the edge.
@@ -605,14 +613,13 @@ export function TextIndentDemo() {
           The first line of this paragraph is indented while the following lines start flush at the edge.
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextEmphasisStyleDemo() {
   return (
-    <DemoCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography.">
-      <TextGuidance property="text-emphasis-style" label="emphasis-style:" note="Choose fill/open and a mark shape; pair with emphasis-color when the marks need their own color." />
+    <TextCanvas title="text-emphasis-style" intro="Draws emphasis marks alongside each character — common in East Asian typography." property="text-emphasis-style" label="emphasis-style:" note="Choose fill/open and a mark shape; pair with emphasis-color when the marks need their own color.">
       <DemoSection label="emphasis-style:filled" note="A solid filled mark over each character.">
         <p className="emphasis-style:filled emphasis-color:red-500" style={frame}>
           filled marks
@@ -633,14 +640,13 @@ export function TextEmphasisStyleDemo() {
           sesame marks
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextOrientationDemo() {
   return (
-    <DemoCanvas title="text-orientation" intro="Sets how characters sit within a vertical writing mode.">
-      <TextGuidance property="text-orientation" label="text-orientation:" note="These values only become visible in a vertical writing mode such as vertical-rl." />
+    <TextCanvas title="text-orientation" intro="Sets how characters sit within a vertical writing mode." property="text-orientation" label="text-orientation:" note="These values only become visible in a vertical writing mode such as vertical-rl.">
       <DemoSection label="text-orientation:mixed" note="Rotates Latin glyphs sideways, keeps CJK upright (the default).">
         <p className="text-orientation:mixed" style={{ ...frame, writingMode: "vertical-rl", height: 140 }}>
           mixed 縦書き text
@@ -651,14 +657,13 @@ export function TextOrientationDemo() {
           upright text
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextAlignLastDemo() {
   return (
-    <DemoCanvas title="text-align-last" intro="Aligns the final line of a justified block.">
-      <TextGuidance property="text-align-last" label="text-align-last:" note="Use this with multi-line text when the final line needs a different alignment than the earlier lines." />
+    <TextCanvas title="text-align-last" intro="Aligns the final line of a justified block." property="text-align-last" label="text-align-last:" note="Use this with multi-line text when the final line needs a different alignment than the earlier lines.">
       <DemoSection label="text-align-last:left" note="Leaves the last line at the start edge (the default).">
         <p className="text-align-last:left" style={{ ...frame, maxWidth: 240, textAlign: "justify" }}>
           This justified paragraph spreads its lines, but the last line stays at the left edge.
@@ -674,14 +679,13 @@ export function TextAlignLastDemo() {
           This justified paragraph spreads its lines, and the last line is justified too.
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextDecorationColorDemo() {
   return (
-    <DemoCanvas title="text-decoration-color" intro="Tints the decoration line independently of the text color.">
-      <TextGuidance property="text-decoration-color" label="decoration-color:" note="Decoration color affects underline, overline, and line-through color, not the glyph fill." />
+    <TextCanvas title="text-decoration-color" intro="Tints the decoration line independently of the text color." property="text-decoration-color" label="decoration-color:" note="Decoration color affects underline, overline, and line-through color, not the glyph fill.">
       <DemoSection label="decoration-color:teal-500" note="A palette token colors the underline.">
         <p className="decoration-line:underline decoration-color:teal-500" style={frame}>
           teal underline
@@ -697,14 +701,13 @@ export function TextDecorationColorDemo() {
           current-color underline
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextDecorationThicknessDemo() {
   return (
-    <DemoCanvas title="text-decoration-thickness" intro="Sets how thick the decoration line is drawn.">
-      <TextGuidance property="text-decoration-thickness" label="decoration-thickness:" note="Thickness affects decoration lines only; it does not change the text glyph weight." />
+    <TextCanvas title="text-decoration-thickness" intro="Sets how thick the decoration line is drawn." property="text-decoration-thickness" label="decoration-thickness:" note="Thickness affects decoration lines only; it does not change the text glyph weight.">
       <DemoSection label="decoration-thickness:from-font" note="Takes the underline thickness from the font metrics.">
         <p className="decoration-line:underline decoration-thickness:from-font" style={frame}>
           from-font underline
@@ -720,14 +723,13 @@ export function TextDecorationThicknessDemo() {
           4px underline
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextEmphasisPositionDemo() {
   return (
-    <DemoCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on.">
-      <TextGuidance property="text-emphasis-position" label="emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently." />
+    <TextCanvas title="text-emphasis-position" intro="Sets which side of the text the emphasis marks sit on." property="text-emphasis-position" label="emphasis-position:" note="Position is relative to the text flow, so vertical writing modes may place marks differently.">
       <DemoSection label="emphasis-position:over" note="Places the emphasis marks above the text (the default).">
         <p className="emphasis-style:filled emphasis-color:red-500 emphasis-position:over" style={frame}>
           marks above
@@ -738,7 +740,7 @@ export function TextEmphasisPositionDemo() {
           marks below
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
@@ -760,8 +762,7 @@ export function TextEmphasisSkipDemo() {
 
 export function TextEmphasisColorDemo() {
   return (
-    <DemoCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color.">
-      <TextGuidance property="text-emphasis-color" label="emphasis-color:" note="Use emphasis color when the annotation marks need to stand apart from the text color." />
+    <TextCanvas title="text-emphasis-color" intro="Tints the emphasis marks independently of the text color." property="text-emphasis-color" label="emphasis-color:" note="Use emphasis color when the annotation marks need to stand apart from the text color.">
       <DemoSection label="emphasis-color:red-500" note="A palette token colors the marks.">
         <p className="emphasis-style:filled emphasis-color:red-500" style={frame}>
           red marks
@@ -772,14 +773,13 @@ export function TextEmphasisColorDemo() {
           blue marks
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextEmphasisDemo() {
   return (
-    <DemoCanvas title="text-emphasis" intro="The shorthand for emphasis mark fill, shape, and color in one prefix.">
-      <TextGuidance property="text-emphasis" label="text-emphasis:" note="The shorthand sets emphasis mark style and color together; narrow utilities can override each part." />
+    <TextCanvas title="text-emphasis" intro="The shorthand for emphasis mark fill, shape, and color in one prefix." property="text-emphasis" label="text-emphasis:" note="The shorthand sets emphasis mark style and color together; narrow utilities can override each part.">
       <DemoSection label="text-emphasis:[filled_red]" note="A filled red mark.">
         <p className="text-emphasis:[filled_red]" style={frame}>
           filled red
@@ -790,14 +790,13 @@ export function TextEmphasisDemo() {
           open dot
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextStrokeWidthDemo() {
   return (
-    <DemoCanvas title="text-stroke-width" intro="Sets how thick the outline drawn around each glyph is.">
-      <TextGuidance property="text-stroke-width" label="text-stroke-width:" note="Stroke width outlines glyphs; keep it small unless the text is large display type." />
+    <TextCanvas title="text-stroke-width" intro="Sets how thick the outline drawn around each glyph is." property="text-stroke-width" label="text-stroke-width:" note="Stroke width outlines glyphs; keep it small unless the text is large display type.">
       <DemoSection label="text-stroke-width:1" note="A thin 1px glyph outline.">
         <p className="text-stroke-width:1 text-stroke-color:teal-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           THIN
@@ -813,14 +812,13 @@ export function TextStrokeWidthDemo() {
           HEAVY
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextStrokeColorDemo() {
   return (
-    <DemoCanvas title="text-stroke-color" intro="Tints the outline drawn around each glyph.">
-      <TextGuidance property="text-stroke-color" label="text-stroke-color:" note="Stroke color affects the glyph outline; pair it with a non-zero text-stroke-width." />
+    <TextCanvas title="text-stroke-color" intro="Tints the outline drawn around each glyph." property="text-stroke-color" label="text-stroke-color:" note="Stroke color affects the glyph outline; pair it with a non-zero text-stroke-width.">
       <DemoSection label="text-stroke-color:teal-500" note="A palette token colors the glyph outline.">
         <p className="text-stroke-width:2 text-stroke-color:teal-500" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           VIOLET
@@ -831,27 +829,25 @@ export function TextStrokeColorDemo() {
           RED
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextStrokeDemo() {
   return (
-    <DemoCanvas title="text-stroke" intro="The shorthand for the glyph outline width and color.">
-      <TextGuidance property="text-stroke" label="text-stroke:" note="Use the shorthand when width and color belong together; use longhands when one part changes independently." />
+    <TextCanvas title="text-stroke" intro="The shorthand for the glyph outline width and color." property="text-stroke" label="text-stroke:" note="Use the shorthand when width and color belong together; use longhands when one part changes independently.">
       <DemoSection label="text-stroke:[2px_red]" note="A 2px red glyph outline in one shorthand.">
         <p className="text-stroke:[2px_red]" style={{ ...frame, fontSize: 40, fontWeight: 800 }}>
           STROKE
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextJustifyDemo() {
   return (
-    <DemoCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect.">
-      <TextGuidance property="text-justify" label="text-justify:" note="This only matters when text-align:justify is active; otherwise there is no extra line filling to tune." />
+    <TextCanvas title="text-justify" intro="Selects the justification algorithm used when text-align:justify is in effect." property="text-justify" label="text-justify:" note="This only matters when text-align:justify is active; otherwise there is no extra line filling to tune.">
       <DemoSection label="text-justify:inter-word" note="Distributes extra space between words (default for Latin text).">
         <p className="text-align:justify text-justify:inter-word" style={{ ...frame, maxWidth: 220 }}>
           Justified copy spreads the spaces between words to fill each line.
@@ -862,14 +858,13 @@ export function TextJustifyDemo() {
           Justified copy spreads the spaces between words to fill each line.
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextDecorationSkipInkDemo() {
   return (
-    <DemoCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross.">
-      <TextGuidance property="text-decoration-skip-ink" label="text-decoration-skip-ink:" note="Use skip ink to keep underlined text readable around descenders like g, j, p, and y." />
+    <TextCanvas title="text-decoration-skip-ink" intro="Whether underlines/overlines skip over the glyph descenders they cross." property="text-decoration-skip-ink" label="text-decoration-skip-ink:" note="Use skip ink to keep underlined text readable around descenders like g, j, p, and y.">
       <DemoSection label="text-decoration-skip-ink:auto" note="The underline lifts around descenders like g, j, p, y.">
         <p className="decoration-line:underline text-decoration-skip-ink:auto" style={{ ...frame, fontSize: 24 }}>
           jumping greyhounds
@@ -880,14 +875,13 @@ export function TextDecorationSkipInkDemo() {
           jumping greyhounds
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextWrapModeDemo() {
   return (
-    <DemoCanvas title="text-wrap-mode" intro="Whether lines may wrap at soft break opportunities — wrap (yes) or nowrap (no).">
-      <TextGuidance property="text-wrap-mode" label="text-wrap-mode:" note="This is the mode half of text-wrap; it answers whether soft wrapping is allowed at all." />
+    <TextCanvas title="text-wrap-mode" intro="Whether lines may wrap at soft break opportunities — wrap (yes) or nowrap (no)." property="text-wrap-mode" label="text-wrap-mode:" note="This is the mode half of text-wrap; it answers whether soft wrapping is allowed at all.">
       <DemoSection label="text-wrap-mode:wrap" note="Soft wrapping enabled — text breaks onto new lines.">
         <p className="text-wrap-mode:wrap" style={{ ...frame, maxWidth: 200 }}>
           This sentence wraps onto multiple lines inside its box.
@@ -898,14 +892,13 @@ export function TextWrapModeDemo() {
           This sentence stays on a single line regardless of width.
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }
 
 export function TextWrapStyleDemo() {
   return (
-    <DemoCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few.">
-      <TextGuidance property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed." />
+    <TextCanvas title="text-wrap-style" intro="How wrapping balances line lengths — balance evens ragged lines, pretty improves the last few." property="text-wrap-style" label="text-wrap-style:" note="This is the quality half of text-wrap; it only matters when wrapping is allowed.">
       <DemoSection label="text-wrap-style:balance" note="Evens out the length of each wrapped line (best for short headings).">
         <p className="text-wrap-style:balance" style={{ ...frame, maxWidth: 260 }}>
           {wrapComparisonText}
@@ -916,6 +909,6 @@ export function TextWrapStyleDemo() {
           {wrapComparisonText}
         </p>
       </DemoSection>
-    </DemoCanvas>
+    </TextCanvas>
   );
 }

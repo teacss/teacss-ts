@@ -1,10 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { demoCompactFrame as frame } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
-import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
-import { type RuleReferenceGroup, rulePreviewRow } from "../_shared/RuleTokenGallery";
-import { TokenReferenceGroups } from "../_shared/StandardStorySections";
+import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -106,22 +105,16 @@ function gridGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function GridGuidance({ property, note }: { property: string; note: string }) {
-  return <GeneratedRuleGuidanceSection table={gridTable} property={property} label={`${property}:`} note={note} guidance={(value) => gridGuidance(property, value)} anchorPrefix={`grid-${property}`} />;
+function GridCanvas({ property, intro, note, children }: { property: string; intro: ReactNode; note: ReactNode; children: ReactNode }) {
+  return (
+    <StandardGeneratedDemo anchorPrefix={`grid-${property}`} guidance={(value) => gridGuidance(property, value)} intro={intro} label={`${property}:`} note={note} property={property} referenceNote={`CSS grid keywords, TeaCSS-supported forms, and global keywords for ${property}.`} table={gridTable} title={property}>
+      {children}
+    </StandardGeneratedDemo>
+  );
 }
 
 function GridDraftSupportNote({ property, value }: { property: string; value: string }) {
   return <BrowserGatedCssNote property={property} value={value} effect="a guaranteed Grid 3 live layout effect" />;
-}
-
-function gridReferenceGroups(property: string): RuleReferenceGroup[] {
-  return [
-    {
-      title: property,
-      dataValue: property,
-      rows: rowsForGeneratedGuidance(gridTable, property, (value) => gridGuidance(property, value)),
-    },
-  ];
 }
 
 // CSS Grid demos: each property starts with its generated token guidance, then
@@ -196,7 +189,7 @@ function RowTrackPreview({ className, children, height, style }: { className: st
 
 export function GridColumnsDemo() {
   return (
-    <DemoCanvas title="grid-columns" intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list.">
+    <GridCanvas property="grid-columns" intro="Defines the explicit column tracks in a grid: equal repeat counts for common layouts, or a CSS variable for a custom track list." note="Use grid-columns on the grid container when you know the explicit column structure before items are placed.">
       <DemoSection label="grid-columns:1 through grid-columns:9" note="The numeric scale creates equal-width explicit columns. More columns make each track narrower inside the same container.">
         <GridColumnScalePreview />
       </DemoSection>
@@ -220,15 +213,13 @@ export function GridColumnsDemo() {
           <Boxes n={3} />
         </div>
       </DemoSection>
-      <TokenReferenceGroups groups={gridReferenceGroups("grid-columns")} anchorPrefix="grid-columns-supported-forms" />
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridRowsDemo() {
   return (
-    <DemoCanvas title="grid-rows" intro="Defines the explicit row tracks in a grid: equal repeat counts for simple stacks, or a CSS variable for a custom track list.">
-      <GridGuidance property="grid-rows" note="Use grid-rows on the grid container when you know the explicit row structure before items are placed." />
+    <GridCanvas property="grid-rows" intro="Defines the explicit row tracks in a grid: equal repeat counts for simple stacks, or a CSS variable for a custom track list." note="Use grid-rows on the grid container when you know the explicit row structure before items are placed.">
       <DemoSection label="grid-rows:1 through grid-rows:9" note="The numeric scale creates equal-height explicit rows. The preview keeps the same height so the tracks get tighter as the count grows.">
         <GridRowScalePreview />
       </DemoSection>
@@ -247,14 +238,13 @@ export function GridRowsDemo() {
           <Boxes n={5} />
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridAutoFlowDemo() {
   return (
-    <DemoCanvas title="grid-auto-flow" intro="Controls the direction and packing of auto-placed items.">
-      <GridGuidance property="grid-auto-flow" note="Use grid-auto-flow on the grid container to decide how auto-placed children fill available cells." />
+    <GridCanvas property="grid-auto-flow" intro="Controls the direction and packing of auto-placed items." note="Use grid-auto-flow on the grid container to decide how auto-placed children fill available cells.">
       <DemoSection label="grid-auto-flow:row" note="Auto-placed items fill across each row, then wrap down (the default).">
         <div className="grid grid-columns:3 grid-auto-flow:row gap:2x" style={frame}>
           <Boxes n={6} />
@@ -306,7 +296,7 @@ export function GridAutoFlowDemo() {
           <span style={box}>e</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
@@ -320,8 +310,11 @@ function ItemFlowPreview({ className, children, style }: { className: string; ch
 
 export function ItemDirectionDemo() {
   return (
-    <DemoCanvas title="item-direction" intro="Draft flow-oriented generic item placement control. It asks flex, grid, and grid-lanes style layouts whether items should flow as rows or columns, including reverse directions.">
-      <GridGuidance property="item-direction" note="Use item-direction as the flow-oriented draft name when the primary item placement axis should be explicit." />
+    <GridCanvas
+      property="item-direction"
+      intro="Draft flow-oriented generic item placement control. It asks flex, grid, and grid-lanes style layouts whether items should flow as rows or columns, including reverse directions."
+      note="Use item-direction as the flow-oriented draft name when the primary item placement axis should be explicit."
+    >
       <GridDraftSupportNote property="item-direction" value="row" />
       <DemoSection label="item-direction:row" note="The flow-oriented row value matches the usual left-to-right row-primary mental model.">
         <ItemFlowPreview className="item-direction:row" />
@@ -336,14 +329,13 @@ export function ItemDirectionDemo() {
           <Boxes n={4} />
         </ItemFlowPreview>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function ItemTrackDemo() {
   return (
-    <DemoCanvas title="item-track" intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into.">
-      <GridGuidance property="item-track" note="Use item-track when following the track-oriented name from the Grid 3 draft discussion." />
+    <GridCanvas property="item-track" intro="Draft track-oriented pair for item-direction. It uses the same value grammar, but describes the orientation of the tracks items are placed into." note="Use item-track when following the track-oriented name from the Grid 3 draft discussion.">
       <GridDraftSupportNote property="item-track" value="column" />
       <DemoSection label="item-track:column" note="The track-oriented column value describes placement into column-oriented tracks.">
         <ItemFlowPreview className="item-track:column" />
@@ -358,14 +350,13 @@ export function ItemTrackDemo() {
           <Boxes n={4} />
         </ItemFlowPreview>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function ItemWrapDemo() {
   return (
-    <DemoCanvas title="item-wrap" intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use.">
-      <GridGuidance property="item-wrap" note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls." />
+    <GridCanvas property="item-wrap" intro="Draft flow-oriented control for whether generic layout items wrap, and which cross-axis direction wrapped tracks use." note="Use item-wrap as the generic counterpart to flex-wrap and the new Grid 3 wrapping controls.">
       <GridDraftSupportNote property="item-wrap" value="wrap" />
       <DemoSection label="item-wrap:wrap" note="Wrap lets items move onto another track when the primary axis runs out of room.">
         <ItemFlowPreview className="item-wrap:wrap" />
@@ -378,14 +369,13 @@ export function ItemWrapDemo() {
           <Boxes n={5} />
         </ItemFlowPreview>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function ItemCrossDemo() {
   return (
-    <DemoCanvas title="item-cross" intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis.">
-      <GridGuidance property="item-cross" note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap." />
+    <GridCanvas property="item-cross" intro="Draft track-oriented pair for item-wrap. It has the same grammar as item-wrap, but describes placement in the axis opposite the primary track axis." note="Use item-cross when following the track-oriented spelling from the draft; it shares the same grammar as item-wrap.">
       <GridDraftSupportNote property="item-cross" value="nowrap" />
       <DemoSection label="item-cross:nowrap" note="No wrapping means items keep occupying the primary placement axis.">
         <ItemFlowPreview className="item-cross:nowrap" />
@@ -400,14 +390,13 @@ export function ItemCrossDemo() {
           <Boxes n={4} />
         </ItemFlowPreview>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function ItemPackDemo() {
   return (
-    <DemoCanvas title="item-pack" intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form.">
-      <GridGuidance property="item-pack" note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls." />
+    <GridCanvas property="item-pack" intro="Configures how generic layout items are packed into tracks: normal placement, dense backfilling, balancing, or the combined dense balance form." note="Use item-pack to describe the packing strategy separately from the item direction and wrap controls.">
       <GridDraftSupportNote property="item-pack" value="dense" />
       <DemoSection label="item-pack:dense" note="Dense packing allows later items to fill earlier skipped spaces when they fit.">
         <ItemFlowPreview className="item-pack:dense">
@@ -427,14 +416,13 @@ export function ItemPackDemo() {
           <Boxes n={5} />
         </ItemFlowPreview>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function FlowToleranceDemo() {
   return (
-    <DemoCanvas title="flow-tolerance" intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied.">
-      <GridGuidance property="flow-tolerance" note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking." />
+    <GridCanvas property="flow-tolerance" intro="Sets the placement slack used when Grid 3 layout decides whether candidate tracks are close enough to be treated as tied." note="Use flow-tolerance on Grid 3 lanes containers when small differences in track height should not cause visual backtracking.">
       <GridDraftSupportNote property="flow-tolerance" value="infinite" />
       <DemoSection label="flow-tolerance:normal" note="Normal uses the browser's default placement slack.">
         <ItemFlowPreview className="flow-tolerance:normal">
@@ -456,14 +444,13 @@ export function FlowToleranceDemo() {
           <Boxes n={5} />
         </ItemFlowPreview>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridAutoColumnsDemo() {
   return (
-    <DemoCanvas title="grid-auto-columns" intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs columns beyond the grid you declared.">
-      <GridGuidance property="grid-auto-columns" note="Use grid-auto-columns for columns that Grid creates after the explicit template runs out." />
+    <GridCanvas property="grid-auto-columns" intro="Sizes column tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs columns beyond the grid you declared." note="Use grid-auto-columns for columns that Grid creates after the explicit template runs out.">
       <DemoSection label="grid-auto-columns:auto" note="The browser chooses the implicit column width from the item content and the available inline space.">
         <ColumnTrackPreview className="grid-auto-columns:auto">
           <span style={box}>a</span>
@@ -509,14 +496,13 @@ export function GridAutoColumnsDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridAutoRowsDemo() {
   return (
-    <DemoCanvas title="grid-auto-rows" intro="Sizes row tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs rows beyond the grid you declared.">
-      <GridGuidance property="grid-auto-rows" note="Use grid-auto-rows for rows that Grid creates after the explicit template runs out." />
+    <GridCanvas property="grid-auto-rows" intro="Sizes row tracks that CSS Grid creates implicitly when auto-placement or an explicit placement needs rows beyond the grid you declared." note="Use grid-auto-rows for rows that Grid creates after the explicit template runs out.">
       <DemoSection label="grid-auto-rows:auto" note="The browser chooses the implicit row height from the row's content and the available block space.">
         <RowTrackPreview className="grid-auto-rows:auto">
           <Boxes n={4} />
@@ -562,7 +548,7 @@ export function GridAutoRowsDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
@@ -574,8 +560,7 @@ export function GridAreaDemo() {
   } as CSSProperties;
 
   return (
-    <DemoCanvas title="grid-area" intro="Places an item by row and column lines at once, or places it into a named grid-template-areas region.">
-      <GridGuidance property="grid-area" note="Use grid-area on a grid item when a child needs a named area or all four line positions at once." />
+    <GridCanvas property="grid-area" intro="Places an item by row and column lines at once, or places it into a named grid-template-areas region." note="Use grid-area on a grid item when a child needs a named area or all four line positions at once.">
       <DemoSection label="grid-area:[1/1/2/3]" note="The item spans both columns of the top row (rows 1→2, columns 1→3).">
         <div className="grid grid-columns:2 gap:2x" style={frame}>
           <span className="grid-area:[1/1/2/3]" style={box}>
@@ -607,14 +592,13 @@ export function GridAreaDemo() {
           <span style={box}>c</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridColumnDemo() {
   return (
-    <DemoCanvas title="grid-column" intro="Sets which column lines an item starts and ends on.">
-      <GridGuidance property="grid-column" note="Use grid-column on an item when both column start and end need to travel together." />
+    <GridCanvas property="grid-column" intro="Sets which column lines an item starts and ends on." note="Use grid-column on an item when both column start and end need to travel together.">
       <DemoSection label="grid-column:[1/3]" note="The item stretches from column line 1 to line 3, covering two tracks.">
         <div className="grid grid-columns:2 gap:2x" style={frame}>
           <span className="grid-column:[1/3]" style={box}>
@@ -633,14 +617,13 @@ export function GridColumnDemo() {
           <span style={box}>c</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridRowDemo() {
   return (
-    <DemoCanvas title="grid-row" intro="Sets which row lines an item starts and ends on.">
-      <GridGuidance property="grid-row" note="Use grid-row on an item when both row start and end need to travel together." />
+    <GridCanvas property="grid-row" intro="Sets which row lines an item starts and ends on." note="Use grid-row on an item when both row start and end need to travel together.">
       <DemoSection label="grid-row:[1/3]" note="The item stretches down from row line 1 to line 3, covering two tracks.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2x" style={frame}>
           <span className="grid-row:[1/3]" style={{ ...box, height: "100%" }}>
@@ -659,14 +642,13 @@ export function GridRowDemo() {
           <span style={box}>c</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridColumnSpanDemo() {
   return (
-    <DemoCanvas title="grid-column-span" intro="Spans an item across a number of column tracks.">
-      <GridGuidance property="grid-column-span" note="Use grid-column-span when the item should keep its auto start line but cover more column tracks." />
+    <GridCanvas property="grid-column-span" intro="Spans an item across a number of column tracks." note="Use grid-column-span when the item should keep its auto start line but cover more column tracks.">
       <DemoSection label="grid-column-span:2" note="The first item spans two columns.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="grid-column-span:2" style={box}>
@@ -698,14 +680,13 @@ export function GridColumnSpanDemo() {
           <span style={box}>e</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridRowSpanDemo() {
   return (
-    <DemoCanvas title="grid-row-span" intro="Spans an item across a number of row tracks.">
-      <GridGuidance property="grid-row-span" note="Use grid-row-span when the item should keep its auto start line but cover more row tracks." />
+    <GridCanvas property="grid-row-span" intro="Spans an item across a number of row tracks." note="Use grid-row-span when the item should keep its auto start line but cover more row tracks.">
       <DemoSection label="grid-row-span:2" note="The first item spans two rows.">
         <div className="grid grid-columns:2 grid-rows:2 gap:2x" style={frame}>
           <span className="grid-row-span:2" style={{ ...box, height: "100%" }}>
@@ -735,14 +716,13 @@ export function GridRowSpanDemo() {
           <span style={box}>d</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridColumnStartDemo() {
   return (
-    <DemoCanvas title="grid-column-start" intro="The column grid line where an item starts — one half of the grid-column shorthand. (Lines in a 3-column grid run 1…4.)">
-      <GridGuidance property="grid-column-start" note="Use grid-column-start when only the starting column line should be controlled." />
+    <GridCanvas property="grid-column-start" intro="The column grid line where an item starts — one half of the grid-column shorthand. (Lines in a 3-column grid run 1…4.)" note="Use grid-column-start when only the starting column line should be controlled.">
       <DemoSection label="grid-column-start:1  (… end:4)" note="Starting at line 1, the item begins in the first track and spans the full width.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="grid-column-start:1 grid-column-end:4" style={box}>
@@ -757,14 +737,13 @@ export function GridColumnStartDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridColumnEndDemo() {
   return (
-    <DemoCanvas title="grid-column-end" intro="The column grid line where an item ends — one half of the grid-column shorthand.">
-      <GridGuidance property="grid-column-end" note="Use grid-column-end when only the ending column line should be controlled." />
+    <GridCanvas property="grid-column-end" intro="The column grid line where an item ends — one half of the grid-column shorthand." note="Use grid-column-end when only the ending column line should be controlled.">
       <DemoSection label="grid-column-start:1  grid-column-end:2" note="Ending at line 2 stops the item after the first track.">
         <div className="grid grid-columns:3 gap:2x" style={frame}>
           <span className="grid-column-start:1 grid-column-end:2" style={box}>
@@ -779,14 +758,13 @@ export function GridColumnEndDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridRowStartDemo() {
   return (
-    <DemoCanvas title="grid-row-start" intro="The row grid line where an item starts — one half of the grid-row shorthand.">
-      <GridGuidance property="grid-row-start" note="Use grid-row-start when only the starting row line should be controlled." />
+    <GridCanvas property="grid-row-start" intro="The row grid line where an item starts — one half of the grid-row shorthand." note="Use grid-row-start when only the starting row line should be controlled.">
       <DemoSection label="grid-row-start:1  (… end:4)" note="Starting at line 1, the item begins in the top row and fills the full height.">
         <div className="grid grid-rows:3 gap:2x" style={{ ...frame, height: 150 }}>
           <span className="grid-row-start:1 grid-row-end:4" style={{ ...box, display: "grid", placeItems: "center" }}>
@@ -801,14 +779,13 @@ export function GridRowStartDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
 export function GridRowEndDemo() {
   return (
-    <DemoCanvas title="grid-row-end" intro="The row grid line where an item ends — one half of the grid-row shorthand.">
-      <GridGuidance property="grid-row-end" note="Use grid-row-end when only the ending row line should be controlled." />
+    <GridCanvas property="grid-row-end" intro="The row grid line where an item ends — one half of the grid-row shorthand." note="Use grid-row-end when only the ending row line should be controlled.">
       <DemoSection label="grid-row-start:1  grid-row-end:2" note="Ending at line 2 stops the item after the top row.">
         <div className="grid grid-rows:3 gap:2x" style={{ ...frame, height: 150 }}>
           <span className="grid-row-start:1 grid-row-end:2" style={{ ...box, display: "grid", placeItems: "center" }}>
@@ -823,7 +800,7 @@ export function GridRowEndDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }
 
@@ -837,8 +814,11 @@ export function GridTemplateAreasDemo() {
   } as CSSProperties;
 
   return (
-    <DemoCanvas title="grid-template-areas" intro="Names grid cells so items can be placed by `grid-area`. Put the quoted row template in a CSS variable, then place children with TeaCSS grid-area tokens.">
-      <GridGuidance property="grid-template-areas" note="Use grid-template-areas on the grid container when layout regions are easier to understand by name than by line number." />
+    <GridCanvas
+      property="grid-template-areas"
+      intro="Names grid cells so items can be placed by `grid-area`. Put the quoted row template in a CSS variable, then place children with TeaCSS grid-area tokens."
+      note="Use grid-template-areas on the grid container when layout regions are easier to understand by name than by line number."
+    >
       <DemoSection label='grid-template-areas:$layout  (--layout: "head head" "nav main")' note="The parent defines named regions, then each child chooses one region with grid-area:[name].">
         <div className="grid grid-template-areas:$layout gap:2x" style={layoutStyle}>
           <span className="grid-area:[head]" style={box}>
@@ -857,6 +837,6 @@ export function GridTemplateAreasDemo() {
           no named areas
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </GridCanvas>
   );
 }

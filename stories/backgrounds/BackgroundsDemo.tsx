@@ -1,9 +1,10 @@
 import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoCanvasWithReference } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import { type RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedTokenReference } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
 
@@ -74,6 +75,14 @@ function backgroundGuidance(property: string, value: string, className: string) 
     if (value.includes("-")) return `Anchors the image to the ${value.replace("-", " ")} corner.`;
     return `Anchors the image to the ${value} side of the background positioning area.`;
   }
+  if (property === "background-position-x") {
+    if (value === "left" || value === "center" || value === "right") return `Anchors the image on the inline axis at ${value}.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for an exact inline-axis background position.";
+  }
+  if (property === "background-position-y") {
+    if (value === "top" || value === "center" || value === "bottom") return `Anchors the image on the block axis at ${value}.`;
+    if (value.startsWith("[")) return "Uses bracket syntax for an exact block-axis background position.";
+  }
 
   if (property === "background-size") {
     if (value === "auto") return "Keeps the image at its natural size.";
@@ -108,6 +117,8 @@ const backgroundClipGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "b
 const backgroundImageGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-image", (value, className) => backgroundGuidance("background-image", value, className));
 const backgroundOriginGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-origin", (value, className) => backgroundGuidance("background-origin", value, className));
 const backgroundPositionGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position", (value, className) => backgroundGuidance("background-position", value, className));
+const backgroundPositionXGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position-x", (value, className) => backgroundGuidance("background-position-x", value, className));
+const backgroundPositionYGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-position-y", (value, className) => backgroundGuidance("background-position-y", value, className));
 const backgroundRepeatGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-repeat", (value, className) => backgroundGuidance("background-repeat", value, className));
 const backgroundSizeGuidanceRows = rowsForGeneratedGuidance(backgroundsTable, "background-size", (value, className) => backgroundGuidance("background-size", value, className));
 
@@ -576,6 +587,19 @@ const backgroundPositionYExampleGroups = [
   },
 ] as const satisfies readonly BackgroundExampleGroup[];
 
+const backgroundPositionXExamplesNote = "Each example changes only the inline-axis background position while the block axis stays centered.";
+const backgroundPositionYExamplesNote = "Each example changes only the block-axis background position while the inline axis stays centered.";
+const backgroundPositionXReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position-x.";
+const backgroundPositionYReferenceNote = "CSS keywords, TeaCSS-supported forms, and global keywords for background-position-y.";
+
+function BackgroundPositionXTokenReference() {
+  return <StandardGeneratedTokenReference anchorPrefix="bg-position-x" rows={backgroundPositionXGuidanceRows} />;
+}
+
+function BackgroundPositionYTokenReference() {
+  return <StandardGeneratedTokenReference anchorPrefix="bg-position-y" rows={backgroundPositionYGuidanceRows} />;
+}
+
 const backgroundSizeSamples = [
   { className: "bg-size:auto", sampleClassName: "bg-size:auto" },
   { className: "bg-size:cover", sampleClassName: "bg-size:cover" },
@@ -924,18 +948,30 @@ export function BackgroundPositionDemo() {
 export function BackgroundPositionXDemo() {
   const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto", backgroundPositionY: "center" } as const;
   return (
-    <DemoCanvas title="background-position-x" intro="Moves only the inline-axis coordinate of a background image. Pair it with background-position-y when both axes need explicit control.">
+    <DemoCanvasWithReference
+      title="background-position-x"
+      intro="Moves only the inline-axis coordinate of a background image. Pair it with background-position-y when both axes need explicit control."
+      examplesNote={backgroundPositionXExamplesNote}
+      reference={<BackgroundPositionXTokenReference />}
+      referenceNote={backgroundPositionXReferenceNote}
+    >
       <BackgroundExamplesSection groups={backgroundPositionXExampleGroups} sampleStyle={base} />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
 
 export function BackgroundPositionYDemo() {
   const base = { ...swatch, ...photo, backgroundRepeat: "no-repeat", backgroundSize: "72px auto", backgroundPositionX: "center" } as const;
   return (
-    <DemoCanvas title="background-position-y" intro="Moves only the block-axis coordinate of a background image. Pair it with background-position-x when both axes need explicit control.">
+    <DemoCanvasWithReference
+      title="background-position-y"
+      intro="Moves only the block-axis coordinate of a background image. Pair it with background-position-x when both axes need explicit control."
+      examplesNote={backgroundPositionYExamplesNote}
+      reference={<BackgroundPositionYTokenReference />}
+      referenceNote={backgroundPositionYReferenceNote}
+    >
       <BackgroundExamplesSection groups={backgroundPositionYExampleGroups} sampleStyle={base} />
-    </DemoCanvas>
+    </DemoCanvasWithReference>
   );
 }
 

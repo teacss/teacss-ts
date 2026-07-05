@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import tables from "../_vocab/tables.generated.json";
-import { GeneratedRuleGuidanceSection } from "./GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "./generatedGuidance";
+import { StandardGeneratedDemo } from "./StandardGeneratedSections";
 
 const positioningTable = { ...tables.layouts, ...tables.anchors } as GeneratedVocabTable;
 
@@ -113,6 +113,31 @@ function positionVisibilityGuidance(value: string) {
   return cascadeGuidance("position-visibility", value);
 }
 
+function overlayGuidance(value: string) {
+  if (value === "auto") return "Keeps a top-layer element represented during discrete display or overlay transitions.";
+  if (value === "none") return "Removes the preserved overlay state so the top-layer element disappears immediately.";
+  return cascadeGuidance("overlay", value);
+}
+
+function positionTryFallbacksGuidance(value: string) {
+  if (value === "none") return "Does not try alternate anchor placements when the preferred position overflows.";
+  if (value === "flip-block") return "Tries the opposite block-side placement when the preferred anchor position does not fit.";
+  if (value === "flip-inline" || value === "flip-start") return "Tries the opposite inline-side placement when the preferred anchor position does not fit.";
+  if (value === "top" || value === "inline-end") return `Tries the ${value.replace("-", " ")} anchor position as a named fallback area.`;
+  if (value.startsWith("--")) return `Uses the named @position-try fallback ${value}.`;
+  if (value.startsWith("[")) return "Uses bracket syntax to list multiple fallback placements in order.";
+  return cascadeGuidance("position-try-fallbacks", value);
+}
+
+function positionTryOrderGuidance(value: string) {
+  if (value === "normal") return "Keeps the declared fallback order: the first fitting placement wins.";
+  if (value === "most-width") return "Chooses the fitting fallback with the most available width.";
+  if (value === "most-height") return "Chooses the fitting fallback with the most available height.";
+  if (value === "most-block-size") return "Chooses the fitting fallback with the most available logical block size.";
+  if (value === "most-inline-size") return "Chooses the fitting fallback with the most available logical inline size.";
+  return cascadeGuidance("position-try-order", value);
+}
+
 function positioningGuidance(property: string, value: string, className: string): ReactNode {
   if (property === "display") return displayGuidance(value, className);
   if (property === "box-sizing") return boxSizingGuidance(value, className);
@@ -132,13 +157,16 @@ function positioningGuidance(property: string, value: string, className: string)
   if (property === "position-anchor") return positionAnchorGuidance(value);
   if (property === "position-area") return positionAreaGuidance(value);
   if (property === "position-visibility") return positionVisibilityGuidance(value);
+  if (property === "overlay") return overlayGuidance(value);
+  if (property === "position-try-fallbacks") return positionTryFallbacksGuidance(value);
+  if (property === "position-try-order") return positionTryOrderGuidance(value);
   return `Sets ${property} to ${value}.`;
 }
 
-export function PositioningGuidance({ property, label = `${property}:`, note, bareGroupTitle, children }: { property: string; label?: string; note: ReactNode; bareGroupTitle?: string; children?: ReactNode }) {
+export function PositioningCanvas({ title, intro, property, label = `${property}:`, note, children }: { title: string; intro: ReactNode; property: string; label?: ReactNode; note: ReactNode; children?: ReactNode }) {
   return (
-    <GeneratedRuleGuidanceSection table={positioningTable} property={property} label={label} note={note} guidance={(value, className) => positioningGuidance(property, value, className)} anchorPrefix={`positioning-${property}`} bareGroupTitle={bareGroupTitle}>
+    <StandardGeneratedDemo anchorPrefix={`positioning-${property}`} guidance={(value, className) => positioningGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={positioningTable} title={title}>
       {children}
-    </GeneratedRuleGuidanceSection>
+    </StandardGeneratedDemo>
   );
 }

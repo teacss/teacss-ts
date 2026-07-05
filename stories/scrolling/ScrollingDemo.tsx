@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
 import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -137,11 +137,11 @@ function scrollingGuidance(property: string, value: string, className: string) {
   return `Uses ${className} to set ${property} to ${value}.`;
 }
 
-function GuidedScrollingSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+function ScrollingCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: ReactNode; note: ReactNode; children: ReactNode }) {
   return (
-    <GeneratedRuleGuidanceSection table={scrollingTable} property={property} label={label} note={note} guidance={(value, className) => scrollingGuidance(property, value, className)} anchorPrefix={`scrolling-${property}`}>
+    <StandardGeneratedDemo anchorPrefix={`scrolling-${property}`} guidance={(value, className) => scrollingGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={scrollingTable} title={title}>
       {children}
-    </GeneratedRuleGuidanceSection>
+    </StandardGeneratedDemo>
   );
 }
 
@@ -151,193 +151,189 @@ function PlatformScrollbarNote({ property }: { property: string }) {
 
 export function ScrollSnapTypeDemo() {
   return (
-    <DemoCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis and strictness.">
-      <GuidedScrollingSection property="scroll-snap-type" label="snap-type:" note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points.">
-        <div style={rulePreviewRow}>
-          <section className="snap-type:x-mandatory" style={scroller} aria-label="snap-type:x-mandatory horizontal scroller">
-            {["one", "two", "three", "four", "five"].map((t) => (
-              <div key={t} className="snap-align:start" style={card}>
-                {t}
-              </div>
-            ))}
-          </section>
-          <section className="snap-type:y-mandatory" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="snap-type:y-mandatory vertical scroller">
-            {["top", "mid", "end"].map((t) => (
-              <div key={t} className="snap-align:start" style={card}>
-                {t}
-              </div>
-            ))}
-          </section>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-snap-type" intro="Turns a scroll container into a snap container and sets the snap axis and strictness." property="scroll-snap-type" label="snap-type:" note="Choose an axis first, then add mandatory or proximity strictness when the scroll should settle on snap points.">
+      <div style={rulePreviewRow}>
+        <section className="snap-type:x-mandatory" style={scroller} aria-label="snap-type:x-mandatory horizontal scroller">
+          {["one", "two", "three", "four", "five"].map((t) => (
+            <div key={t} className="snap-align:start" style={card}>
+              {t}
+            </div>
+          ))}
+        </section>
+        <section className="snap-type:y-mandatory" style={{ ...scroller, display: "grid", height: 120, overflowX: "hidden", overflowY: "auto" }} aria-label="snap-type:y-mandatory vertical scroller">
+          {["top", "mid", "end"].map((t) => (
+            <div key={t} className="snap-align:start" style={card}>
+              {t}
+            </div>
+          ))}
+        </section>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollSnapAlignDemo() {
   return (
-    <DemoCanvas title="scroll-snap-align" intro="Sets which edge of a snap child aligns to the snap viewport.">
-      <GuidedScrollingSection property="scroll-snap-align" label="snap-align:" note="Scroll snap align belongs on each snapped child and chooses which child edge lines up with the snap viewport.">
-        <div className="snap-type:x-mandatory" style={scroller}>
-          {["a", "b", "c", "d", "e"].map((t) => (
-            <div key={t} className="snap-align:center" style={card}>
-              {t}
-            </div>
-          ))}
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-snap-align" intro="Sets which edge of a snap child aligns to the snap viewport." property="scroll-snap-align" label="snap-align:" note="Scroll snap align belongs on each snapped child and chooses which child edge lines up with the snap viewport.">
+      <div className="snap-type:x-mandatory" style={scroller}>
+        {["a", "b", "c", "d", "e"].map((t) => (
+          <div key={t} className="snap-align:center" style={card}>
+            {t}
+          </div>
+        ))}
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollPaddingDemo() {
   return (
-    <DemoCanvas title="scroll-padding" intro="Insets the snap viewport so snapped items stop short of the container edge.">
-      <GuidedScrollingSection property="scroll-padding" label="scroll-p:" note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container.">
-        <div className="snap-type:x-mandatory scroll-p:8x" style={scroller}>
-          {["1", "2", "3", "4", "5"].map((t) => (
-            <div key={t} className="snap-align:start" style={card}>
-              {t}
-            </div>
-          ))}
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-padding" intro="Insets the snap viewport so snapped items stop short of the container edge." property="scroll-padding" label="scroll-p:" note="Scroll padding is directional padding for the snap viewport; it belongs on the scroll container.">
+      <div className="snap-type:x-mandatory scroll-p:8x" style={scroller}>
+        {["1", "2", "3", "4", "5"].map((t) => (
+          <div key={t} className="snap-align:start" style={card}>
+            {t}
+          </div>
+        ))}
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollMarginDemo() {
   return (
-    <DemoCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start.">
-      <GuidedScrollingSection property="scroll-margin" label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child.">
-        <div className="snap-type:x-mandatory" style={scroller}>
-          {["w", "x", "y", "z"].map((t, i) => (
-            <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8x" : "snap-align:start"} style={card}>
-              {t}
-            </div>
-          ))}
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-margin" intro="Offsets a snap child's snap area from the container start." property="scroll-margin" label="scroll-m:" note="Scroll margin is directional margin for the target's snap area; it belongs on the snapped child.">
+      <div className="snap-type:x-mandatory" style={scroller}>
+        {["w", "x", "y", "z"].map((t, i) => (
+          <div key={t} className={i === 1 ? "snap-align:start scroll-ml:8x" : "snap-align:start"} style={card}>
+            {t}
+          </div>
+        ))}
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollBehaviorDemo() {
   return (
-    <DemoCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping.">
-      <GuidedScrollingSection property="scroll-behavior" label="scroll-behavior:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
-        <div className="scroll-behavior:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
-          <a href="#scroll-bottom" style={{ color: "#0f766e" }}>
-            jump to bottom ↓
-          </a>
-          <div style={{ height: 220 }} />
-          <div id="scroll-bottom">↑ smoothly scrolled here</div>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-behavior" intro="Makes programmatic and anchor scrolling animate smoothly instead of jumping." property="scroll-behavior" label="scroll-behavior:" note="Scroll behavior affects anchor jumps and scripted scrolling inside the element.">
+      <div className="scroll-behavior:smooth" style={{ ...box, height: 100, overflowY: "auto" }}>
+        <a href="#scroll-bottom" style={{ color: "#0f766e" }}>
+          jump to bottom ↓
+        </a>
+        <div style={{ height: 220 }} />
+        <div id="scroll-bottom">↑ smoothly scrolled here</div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function OverscrollBehaviorDemo() {
   return (
-    <DemoCanvas title="overscroll-behavior" intro="Controls scroll chaining when a scrollable area reaches its edge.">
-      <GuidedScrollingSection property="overscroll-behavior" label="overscroll-behavior:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining.">
-        <div style={rulePreviewRow}>
-          <div className="overscroll-behavior:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 260 }}>vertical chaining is contained at this edge</div>
-          </div>
-          <div className="overscroll-behavior-x:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
-            <div style={{ width: 520 }}>axis-specific horizontal chaining is contained</div>
-          </div>
-          <div className="overscroll-behavior-y:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 260 }}>vertical edge effects and chaining are both blocked</div>
-          </div>
+    <ScrollingCanvas title="overscroll-behavior" intro="Controls scroll chaining when a scrollable area reaches its edge." property="overscroll-behavior" label="overscroll-behavior:" note="Use the shorthand for both axes, or axis-specific x/y utilities when only one scroll direction should stop chaining.">
+      <div style={rulePreviewRow}>
+        <div className="overscroll-behavior:contain" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 260 }}>vertical chaining is contained at this edge</div>
         </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+        <div className="overscroll-behavior-x:contain" style={{ ...box, height: 100, overflowX: "auto", width: 220, whiteSpace: "nowrap" }}>
+          <div style={{ width: 520 }}>axis-specific horizontal chaining is contained</div>
+        </div>
+        <div className="overscroll-behavior-y:none" style={{ ...box, height: 100, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 260 }}>vertical edge effects and chaining are both blocked</div>
+        </div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollbarWidthDemo() {
   return (
-    <DemoCanvas title="scrollbar-width" intro="Selects a thin scrollbar, hides it, or keeps the default width.">
-      <GuidedScrollingSection property="scrollbar-width" label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling.">
-        <div style={rulePreviewRow}>
-          <div data-example-mode="platform-dependent" className="scrollbar-width:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 200 }}>auto scrollbar</div>
-          </div>
-          <div data-example-mode="platform-dependent" className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 200 }}>thin scrollbar</div>
-          </div>
-          <div data-example-mode="platform-dependent" className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 200 }}>hidden scrollbar, still scrolls</div>
-          </div>
+    <ScrollingCanvas title="scrollbar-width" intro="Selects a thin scrollbar, hides it, or keeps the default width." property="scrollbar-width" label="scrollbar-width:" note="Scrollbar width utilities choose the default width, a thinner scrollbar, or a hidden scrollbar while preserving scrolling.">
+      <div style={rulePreviewRow}>
+        <div data-example-mode="platform-dependent" className="scrollbar-width:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 200 }}>auto scrollbar</div>
         </div>
-      </GuidedScrollingSection>
+        <div data-example-mode="platform-dependent" className="scrollbar-width:thin" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 200 }}>thin scrollbar</div>
+        </div>
+        <div data-example-mode="platform-dependent" className="scrollbar-width:none" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 200 }}>hidden scrollbar, still scrolls</div>
+        </div>
+      </div>
       <PlatformScrollbarNote property="scrollbar-width" />
-    </DemoCanvas>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollbarColorDemo() {
   return (
-    <DemoCanvas title="scrollbar-color" intro="Sets the scrollbar thumb (and track) color where supported.">
-      <GuidedScrollingSection property="scrollbar-color" label="scrollbar-color:" note="Scrollbar color accepts the TeaCSS palette plus transparent, currentColor, black, and white. The single-token utility colors the thumb and leaves the track transparent.">
-        <div className="scrollbar-color:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>colored scrollbar thumb</div>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas
+      title="scrollbar-color"
+      intro="Sets the scrollbar thumb (and track) color where supported."
+      property="scrollbar-color"
+      label="scrollbar-color:"
+      note="Scrollbar color accepts the TeaCSS palette plus transparent, currentColor, black, and white. The single-token utility colors the thumb and leaves the track transparent."
+    >
+      <div className="scrollbar-color:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
+        <div style={{ height: 200 }}>colored scrollbar thumb</div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollbarThumbDemo() {
   return (
-    <DemoCanvas title="scrollbar-thumb" intro="The thumb half of the two-value `scrollbar-color`. Composable: pair with `scrollbar-track:` to set both; the unused half stays transparent. Firefox / Chromium.">
-      <GuidedScrollingSection property="scrollbar-thumb" label="scrollbar-thumb:" note="Thumb utilities set the moving scrollbar part; compose with scrollbar-track:* when the groove needs its own color.">
-        <div style={{ display: "grid", gap: 8 }}>
-          <div className="scrollbar-thumb:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
-            <div style={{ height: 200 }}>teal thumb, transparent track</div>
-          </div>
-          <div className="scrollbar-thumb:teal-500 scrollbar-track:teal-100" style={{ ...box, height: 80, overflowY: "auto" }}>
-            <div style={{ height: 200 }}>thumb + track together</div>
-          </div>
+    <ScrollingCanvas
+      title="scrollbar-thumb"
+      intro="The thumb half of the two-value `scrollbar-color`. Composable: pair with `scrollbar-track:` to set both; the unused half stays transparent. Firefox / Chromium."
+      property="scrollbar-thumb"
+      label="scrollbar-thumb:"
+      note="Thumb utilities set the moving scrollbar part; compose with scrollbar-track:* when the groove needs its own color."
+    >
+      <div style={{ display: "grid", gap: 8 }}>
+        <div className="scrollbar-thumb:teal-500" style={{ ...box, height: 80, overflowY: "auto" }}>
+          <div style={{ height: 200 }}>teal thumb, transparent track</div>
         </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+        <div className="scrollbar-thumb:teal-500 scrollbar-track:teal-100" style={{ ...box, height: 80, overflowY: "auto" }}>
+          <div style={{ height: 200 }}>thumb + track together</div>
+        </div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollbarTrackDemo() {
   return (
-    <DemoCanvas title="scrollbar-track" intro="The track half of the two-value `scrollbar-color`. Composable with `scrollbar-thumb:`; the unused half stays transparent. Firefox / Chromium.">
-      <GuidedScrollingSection property="scrollbar-track" label="scrollbar-track:" note="Track utilities set the scrollbar groove behind the thumb; compose with scrollbar-thumb:* for a complete two-color scrollbar.">
-        <div className="scrollbar-thumb:jade-600 scrollbar-track:jade-100" style={{ ...box, height: 80, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>jade thumb on a pale track</div>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas
+      title="scrollbar-track"
+      intro="The track half of the two-value `scrollbar-color`. Composable with `scrollbar-thumb:`; the unused half stays transparent. Firefox / Chromium."
+      property="scrollbar-track"
+      label="scrollbar-track:"
+      note="Track utilities set the scrollbar groove behind the thumb; compose with scrollbar-thumb:* for a complete two-color scrollbar."
+    >
+      <div className="scrollbar-thumb:jade-600 scrollbar-track:jade-100" style={{ ...box, height: 80, overflowY: "auto" }}>
+        <div style={{ height: 200 }}>jade thumb on a pale track</div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollbarGutterDemo() {
   return (
-    <DemoCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears.">
-      <GuidedScrollingSection property="scrollbar-gutter" label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges.">
-        <div style={rulePreviewRow}>
-          <div data-example-mode="platform-dependent" className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 200 }}>auto gutter</div>
-          </div>
-          <div data-example-mode="platform-dependent" className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 200 }}>stable gutter</div>
-          </div>
-          <div data-example-mode="platform-dependent" className="scrollbar-gutter:both-edges" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
-            <div style={{ height: 200 }}>stable both-edges</div>
-          </div>
+    <ScrollingCanvas title="scrollbar-gutter" intro="Reserves space for the scrollbar so content doesn't shift when it appears." property="scrollbar-gutter" label="scrollbar-gutter:" note="Use stable gutters when layout shift from appearing scrollbars would be distracting; both-edges emits stable both-edges.">
+      <div style={rulePreviewRow}>
+        <div data-example-mode="platform-dependent" className="scrollbar-gutter:auto" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 200 }}>auto gutter</div>
         </div>
-      </GuidedScrollingSection>
+        <div data-example-mode="platform-dependent" className="scrollbar-gutter:stable" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 200 }}>stable gutter</div>
+        </div>
+        <div data-example-mode="platform-dependent" className="scrollbar-gutter:both-edges" style={{ ...box, height: 80, overflowY: "auto", width: 220 }}>
+          <div style={{ height: 200 }}>stable both-edges</div>
+        </div>
+      </div>
       <PlatformScrollbarNote property="scrollbar-gutter" />
-    </DemoCanvas>
+    </ScrollingCanvas>
   );
 }
 
@@ -347,232 +343,230 @@ export function ScrollbarGutterDemo() {
 
 export function ScrollSnapStopDemo() {
   return (
-    <DemoCanvas title="scroll-snap-stop" intro="Forces the scroll to stop at every snap point instead of skipping past them.">
-      <GuidedScrollingSection property="scroll-snap-stop" label="snap-stop:" note="Snap stop belongs on snap children and decides whether momentum can skip over that child's snap point.">
-        <div className="snap-type:x-mandatory" style={scroller}>
-          {["one", "two", "three", "four", "five"].map((t) => (
-            <div key={t} className="snap-align:start snap-stop:always" style={card}>
-              {t}
-            </div>
-          ))}
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-snap-stop" intro="Forces the scroll to stop at every snap point instead of skipping past them." property="scroll-snap-stop" label="snap-stop:" note="Snap stop belongs on snap children and decides whether momentum can skip over that child's snap point.">
+      <div className="snap-type:x-mandatory" style={scroller}>
+        {["one", "two", "three", "four", "five"].map((t) => (
+          <div key={t} className="snap-align:start snap-stop:always" style={card}>
+            {t}
+          </div>
+        ))}
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollMarkerGroupDemo() {
   return (
-    <DemoCanvas title="scroll-marker-group" intro="Controls generated scroll marker groups for scroll containers where the draft feature is supported.">
-      <GuidedScrollingSection property="scroll-marker-group" label="scroll-marker-group:" note="Use these on the scroll container when a component wants generated marker controls such as before, after, links, or tabs.">
-        <DemoSection label="scroll-marker-group:none" note="Leaves the scroller without a generated marker group.">
-          <section className="scroll-marker-group:none" style={scroller} aria-label="scroll-marker-group none">
-            {["one", "two", "three"].map((item) => (
-              <div key={item} style={card}>
-                {item}
-              </div>
-            ))}
-          </section>
-        </DemoSection>
+    <ScrollingCanvas
+      title="scroll-marker-group"
+      intro="Controls generated scroll marker groups for scroll containers where the draft feature is supported."
+      property="scroll-marker-group"
+      label="scroll-marker-group:"
+      note="Use these on the scroll container when a component wants generated marker controls such as before, after, links, or tabs."
+    >
+      <DemoSection label="scroll-marker-group:none" note="Leaves the scroller without a generated marker group.">
+        <section className="scroll-marker-group:none" style={scroller} aria-label="scroll-marker-group none">
+          {["one", "two", "three"].map((item) => (
+            <div key={item} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </DemoSection>
 
-        <DemoSection label="scroll-marker-group:before" note="Requests the marker group before the scroll container.">
-          <section className="scroll-marker-group:before" style={scroller} aria-label="scroll-marker-group before">
-            {["intro", "setup", "done"].map((item) => (
-              <div key={item} style={card}>
-                {item}
-              </div>
-            ))}
-          </section>
-        </DemoSection>
+      <DemoSection label="scroll-marker-group:before" note="Requests the marker group before the scroll container.">
+        <section className="scroll-marker-group:before" style={scroller} aria-label="scroll-marker-group before">
+          {["intro", "setup", "done"].map((item) => (
+            <div key={item} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </DemoSection>
 
-        <DemoSection label="scroll-marker-group:after" note="Requests the marker group after the scroll container.">
-          <section className="scroll-marker-group:after" style={scroller} aria-label="scroll-marker-group after">
-            {["start", "middle", "end"].map((item) => (
-              <div key={item} style={card}>
-                {item}
-              </div>
-            ))}
-          </section>
-        </DemoSection>
+      <DemoSection label="scroll-marker-group:after" note="Requests the marker group after the scroll container.">
+        <section className="scroll-marker-group:after" style={scroller} aria-label="scroll-marker-group after">
+          {["start", "middle", "end"].map((item) => (
+            <div key={item} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </DemoSection>
 
-        <DemoSection label="scroll-marker-group:[before_tabs]" note="Bracket syntax keeps a combined marker-group value as one token.">
-          <section className="scroll-marker-group:[before_tabs]" style={scroller} aria-label="scroll-marker-group before tabs">
-            {["plan", "build", "ship"].map((item) => (
-              <div key={item} style={card}>
-                {item}
-              </div>
-            ))}
-          </section>
-        </DemoSection>
-      </GuidedScrollingSection>
+      <DemoSection label="scroll-marker-group:[before_tabs]" note="Bracket syntax keeps a combined marker-group value as one token.">
+        <section className="scroll-marker-group:[before_tabs]" style={scroller} aria-label="scroll-marker-group before tabs">
+          {["plan", "build", "ship"].map((item) => (
+            <div key={item} style={card}>
+              {item}
+            </div>
+          ))}
+        </section>
+      </DemoSection>
       <BrowserGatedNote>Browser-gated reference: generated scroll marker rendering depends on draft CSS support, so the examples focus on emitted classes and placement intent.</BrowserGatedNote>
-    </DemoCanvas>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollTargetGroupDemo() {
   return (
-    <DemoCanvas title="scroll-target-group" intro="Controls whether descendants participate in scroll target grouping where the draft feature is supported.">
-      <GuidedScrollingSection property="scroll-target-group" label="scroll-target-group:" note="Use auto for the browser's grouping behavior, or none when a subtree should not participate.">
-        <DemoSection label="scroll-target-group:auto" note="Allows the browser to group scroll targets for this subtree.">
-          <nav className="scroll-target-group:auto" aria-label="scroll target group auto" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <a href="#target-auto-a" style={{ color: "#0f766e" }}>
-              target a
-            </a>
-            <a href="#target-auto-b" style={{ color: "#0f766e" }}>
-              target b
-            </a>
-          </nav>
-        </DemoSection>
+    <ScrollingCanvas
+      title="scroll-target-group"
+      intro="Controls whether descendants participate in scroll target grouping where the draft feature is supported."
+      property="scroll-target-group"
+      label="scroll-target-group:"
+      note="Use auto for the browser's grouping behavior, or none when a subtree should not participate."
+    >
+      <DemoSection label="scroll-target-group:auto" note="Allows the browser to group scroll targets for this subtree.">
+        <nav className="scroll-target-group:auto" aria-label="scroll target group auto" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <a href="#target-auto-a" style={{ color: "#0f766e" }}>
+            target a
+          </a>
+          <a href="#target-auto-b" style={{ color: "#0f766e" }}>
+            target b
+          </a>
+        </nav>
+      </DemoSection>
 
-        <DemoSection label="scroll-target-group:none" note="Opts this subtree out of scroll target grouping.">
-          <nav className="scroll-target-group:none" aria-label="scroll target group none" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
-            <a href="#target-none-a" style={{ color: "#0f766e" }}>
-              target a
-            </a>
-            <a href="#target-none-b" style={{ color: "#0f766e" }}>
-              target b
-            </a>
-          </nav>
-        </DemoSection>
-      </GuidedScrollingSection>
+      <DemoSection label="scroll-target-group:none" note="Opts this subtree out of scroll target grouping.">
+        <nav className="scroll-target-group:none" aria-label="scroll target group none" style={{ ...box, display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <a href="#target-none-a" style={{ color: "#0f766e" }}>
+            target a
+          </a>
+          <a href="#target-none-b" style={{ color: "#0f766e" }}>
+            target b
+          </a>
+        </nav>
+      </DemoSection>
       <BrowserGatedNote>Browser-gated reference: scroll target grouping is still draft behavior, so support can vary by browser.</BrowserGatedNote>
-    </DemoCanvas>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollStartTargetDemo() {
   return (
-    <DemoCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout.">
-      <GuidedScrollingSection property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
-        <p data-support="browser-gated" style={{ margin: 0, maxWidth: 620 }}>
-          Browser-gated FPWD reference: CSS.supports(&quot;scroll-start-target&quot;, &quot;auto&quot;) may be false, so this static row verifies emitted classes and fallback behavior instead of claiming a guaranteed first-layout scroll offset.
-        </p>
-        <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
-          {["intro", "setup", "start", "details"].map((item) => (
-            <div key={item} className={item === "start" ? "snap-align:start scroll-start-target:auto" : "snap-align:start scroll-start-target:none"} style={card}>
-              {item}
-            </div>
-          ))}
-        </section>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-start-target" intro="Marks the child that a scroll container should start scrolled to on first layout." property="scroll-start-target" label="scroll-start-target:" note="The FPWD name uses auto to mark a starting target. Put it on the child, not the scroll container.">
+      <p data-support="browser-gated" style={{ margin: 0, maxWidth: 620 }}>
+        Browser-gated FPWD reference: CSS.supports(&quot;scroll-start-target&quot;, &quot;auto&quot;) may be false, so this static row verifies emitted classes and fallback behavior instead of claiming a guaranteed first-layout scroll offset.
+      </p>
+      <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-start-target:auto carousel">
+        {["intro", "setup", "start", "details"].map((item) => (
+          <div key={item} className={item === "start" ? "snap-align:start scroll-start-target:auto" : "snap-align:start scroll-start-target:none"} style={card}>
+            {item}
+          </div>
+        ))}
+      </section>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollInitialTargetDemo() {
   return (
-    <DemoCanvas title="scroll-initial-target" intro="Marks the child that the nearest scroll container should initially scroll to.">
-      <GuidedScrollingSection property="scroll-initial-target" label="scroll-initial-target:" note="The current Editor's Draft name uses nearest to mark the initial target for its nearest scroll container.">
-        <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
-          {["one", "two", "origin", "four"].map((item) => (
-            <div key={item} className={item === "origin" ? "snap-align:start scroll-initial-target:nearest" : "snap-align:start scroll-initial-target:none"} style={card}>
-              {item}
-            </div>
-          ))}
-        </section>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-initial-target" intro="Marks the child that the nearest scroll container should initially scroll to." property="scroll-initial-target" label="scroll-initial-target:" note="The current Editor's Draft name uses nearest to mark the initial target for its nearest scroll container.">
+      <section className="snap-type:x-mandatory" style={scroller} aria-label="scroll-initial-target:nearest carousel">
+        {["one", "two", "origin", "four"].map((item) => (
+          <div key={item} className={item === "origin" ? "snap-align:start scroll-initial-target:nearest" : "snap-align:start scroll-initial-target:none"} style={card}>
+            {item}
+          </div>
+        ))}
+      </section>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollTimelineAxisDemo() {
   return (
-    <DemoCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks.">
-      <GuidedScrollingSection property="scroll-timeline-axis" label="scroll-timeline-axis:" note="Timeline axis values decide which scroll direction drives the scroll-progress timeline.">
-        <div className="scroll-timeline-axis:inline" style={{ ...box, height: 60, overflowX: "auto" }}>
-          <div style={{ width: 600 }}>scroll-timeline tracks the inline axis</div>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-timeline-axis" intro="Picks which scroll axis a named scroll-timeline tracks." property="scroll-timeline-axis" label="scroll-timeline-axis:" note="Timeline axis values decide which scroll direction drives the scroll-progress timeline.">
+      <div className="scroll-timeline-axis:inline" style={{ ...box, height: 60, overflowX: "auto" }}>
+        <div style={{ width: 600 }}>scroll-timeline tracks the inline axis</div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ViewTimelineAxisDemo() {
   return (
-    <DemoCanvas title="view-timeline-axis" intro="Picks which scroll axis a named view-timeline tracks as the element enters the viewport.">
-      <GuidedScrollingSection property="view-timeline-axis" label="view-timeline-axis:" note="View timeline axis values decide which scroll direction measures the element crossing the viewport.">
-        <div className="view-timeline-axis:block" style={box}>
-          view-timeline tracks the block axis
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="view-timeline-axis" intro="Picks which scroll axis a named view-timeline tracks as the element enters the viewport." property="view-timeline-axis" label="view-timeline-axis:" note="View timeline axis values decide which scroll direction measures the element crossing the viewport.">
+      <div className="view-timeline-axis:block" style={box}>
+        view-timeline tracks the block axis
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollTimelineNameDemo() {
   return (
-    <DemoCanvas title="scroll-timeline-name" intro="Names a scroll-progress timeline that animations can reference by name.">
-      <GuidedScrollingSection property="scroll-timeline-name" label="scroll-timeline-name:" note="Timeline names are custom identifiers that animations can reference. The demo values use readable names instead of anonymous timelines.">
-        <div className="scroll-timeline-name:--reveal" style={{ ...box, height: 60, overflowY: "auto" }}>
-          <div style={{ height: 200 }}>names a --reveal scroll-timeline</div>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas
+      title="scroll-timeline-name"
+      intro="Names a scroll-progress timeline that animations can reference by name."
+      property="scroll-timeline-name"
+      label="scroll-timeline-name:"
+      note="Timeline names are custom identifiers that animations can reference. The demo values use readable names instead of anonymous timelines."
+    >
+      <div className="scroll-timeline-name:--reveal" style={{ ...box, height: 60, overflowY: "auto" }}>
+        <div style={{ height: 200 }}>names a --reveal scroll-timeline</div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function TimelineScopeDemo() {
   return (
-    <DemoCanvas title="timeline-scope" intro="Extends where a named scroll or view timeline can be referenced.">
-      <GuidedScrollingSection property="timeline-scope" label="timeline-scope:" note="Use timeline-scope on a shared ancestor when an animation needs to reference a timeline defined by a sibling, cousin, or descendant. Timeline names are dashed identifiers such as --reveal.">
-        <div className="timeline-scope:--reveal" style={{ ...box, display: "grid", gap: 8 }}>
-          <div className="animation-timeline:--reveal" style={{ padding: 8, background: "color-mix(in oklab, currentColor 8%, transparent)" }}>
-            animation can look up --reveal inside this scope
-          </div>
-          <div className="scroll-timeline-name:--reveal" style={{ height: 56, overflowY: "auto", padding: 8, background: "color-mix(in oklab, currentColor 6%, transparent)" }}>
-            <div style={{ height: 140 }}>descendant declares the scroll timeline</div>
-          </div>
+    <ScrollingCanvas
+      title="timeline-scope"
+      intro="Extends where a named scroll or view timeline can be referenced."
+      property="timeline-scope"
+      label="timeline-scope:"
+      note="Use timeline-scope on a shared ancestor when an animation needs to reference a timeline defined by a sibling, cousin, or descendant. Timeline names are dashed identifiers such as --reveal."
+    >
+      <div className="timeline-scope:--reveal" style={{ ...box, display: "grid", gap: 8 }}>
+        <div className="animation-timeline:--reveal" style={{ padding: 8, background: "color-mix(in oklab, currentColor 8%, transparent)" }}>
+          animation can look up --reveal inside this scope
         </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+        <div className="scroll-timeline-name:--reveal" style={{ height: 56, overflowY: "auto", padding: 8, background: "color-mix(in oklab, currentColor 6%, transparent)" }}>
+          <div style={{ height: 140 }}>descendant declares the scroll timeline</div>
+        </div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ScrollTimelineDemo() {
   return (
-    <DemoCanvas title="scroll-timeline" intro="Shorthand that names a scroll-timeline and sets its axis at once.">
-      <GuidedScrollingSection property="scroll-timeline" label="scroll-timeline:" note="The shorthand sets a scroll timeline name and can be paired with axis utilities when direction needs to be explicit.">
-        <div className="scroll-timeline:--reveal" style={{ ...box, height: 60, overflowX: "auto" }}>
-          <div style={{ width: 600 }}>scroll-timeline shorthand</div>
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="scroll-timeline" intro="Shorthand that names a scroll-timeline and sets its axis at once." property="scroll-timeline" label="scroll-timeline:" note="The shorthand sets a scroll timeline name and can be paired with axis utilities when direction needs to be explicit.">
+      <div className="scroll-timeline:--reveal" style={{ ...box, height: 60, overflowX: "auto" }}>
+        <div style={{ width: 600 }}>scroll-timeline shorthand</div>
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ViewTimelineNameDemo() {
   return (
-    <DemoCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport.">
-      <GuidedScrollingSection property="view-timeline-name" label="view-timeline-name:" note="View timeline names let animations reference the progress of this element entering and leaving the viewport.">
-        <div className="view-timeline-name:--reveal" style={box}>
-          names a --reveal view-timeline
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="view-timeline-name" intro="Names a view-progress timeline driven by the element crossing the viewport." property="view-timeline-name" label="view-timeline-name:" note="View timeline names let animations reference the progress of this element entering and leaving the viewport.">
+      <div className="view-timeline-name:--reveal" style={box}>
+        names a --reveal view-timeline
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ViewTimelineDemo() {
   return (
-    <DemoCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once.">
-      <GuidedScrollingSection property="view-timeline" label="view-timeline:" note="The shorthand creates a view-progress timeline for the element and gives it a reusable name.">
-        <div className="view-timeline:--reveal" style={box}>
-          view-timeline shorthand
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="view-timeline" intro="Shorthand that names a view-timeline and sets its axis at once." property="view-timeline" label="view-timeline:" note="The shorthand creates a view-progress timeline for the element and gives it a reusable name.">
+      <div className="view-timeline:--reveal" style={box}>
+        view-timeline shorthand
+      </div>
+    </ScrollingCanvas>
   );
 }
 
 export function ViewTimelineInsetDemo() {
   return (
-    <DemoCanvas title="view-timeline-inset" intro="Insets the view-timeline's scrollport so the element's range starts/ends short of the edges.">
-      <GuidedScrollingSection property="view-timeline-inset" label="view-timeline-inset:" note="View timeline inset adjusts where the element's progress range starts and ends inside the scrollport.">
-        <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>
-          view-timeline inset by 10%
-        </div>
-      </GuidedScrollingSection>
-    </DemoCanvas>
+    <ScrollingCanvas title="view-timeline-inset" intro="Insets the view-timeline's scrollport so the element's range starts/ends short of the edges." property="view-timeline-inset" label="view-timeline-inset:" note="View timeline inset adjusts where the element's progress range starts and ends inside the scrollport.">
+      <div className="view-timeline-name:--reveal view-timeline-inset:[10%]" style={box}>
+        view-timeline inset by 10%
+      </div>
+    </ScrollingCanvas>
   );
 }

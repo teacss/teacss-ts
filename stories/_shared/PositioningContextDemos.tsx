@@ -1,6 +1,6 @@
-import { DemoCanvas, DemoSection } from "./DemoCanvas";
+import { DemoSection } from "./DemoCanvas";
 import { demoCompactFrame as frame } from "./DemoPrimitives";
-import { PositioningGuidance } from "./PositioningGuidance";
+import { PositioningCanvas } from "./PositioningGuidance";
 
 const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as const;
 
@@ -9,9 +9,13 @@ const box = { background: "#0f766e", color: "#fff", padding: "6px 10px" } as con
 
 export function DisplayDemo() {
   return (
-    <DemoCanvas title="display" intro="Switches the box's outer/inner display mode — flex, grid, inline-block, inline, and none.">
-      <PositioningGuidance property="display" label="display: / display" note="Display controls whether a box behaves like block, inline, flex, grid, table, ruby, list item, contents, or none. Bare aliases emit the same display CSS." />
-
+    <PositioningCanvas
+      title="display"
+      intro="Switches the box's outer/inner display mode — flex, grid, inline-block, inline, and none."
+      property="display"
+      label="display: / display"
+      note="Display controls whether a box behaves like block, inline, flex, grid, table, ruby, list item, contents, or none. Bare aliases emit the same display CSS."
+    >
       <DemoSection label="display:flex" note="Lays children out in a row on the main axis.">
         <div className="display:flex" style={{ ...frame, gap: 8 }}>
           <span style={box}>a</span>
@@ -56,15 +60,13 @@ export function DisplayDemo() {
           <span style={box}>after</span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
 export function PositionDemo() {
   return (
-    <DemoCanvas title="position" intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling.">
-      <PositioningGuidance property="position" label="position: / bare shorthands" note="Choose how the element participates in normal flow before using inset, z-index, or sticky offsets." />
-
+    <PositioningCanvas title="position" intro="Pins a positioned child to its containing block, and keeps a sticky element in view while scrolling." property="position" label="position: / bare shorthands" note="Choose how the element participates in normal flow before using inset, z-index, or sticky offsets.">
       <DemoSection label="relative + absolute (corner pinning)" note="An absolutely positioned child pinned to a corner of its relative ancestor, layered with z-index.">
         <div className="relative" style={{ ...frame, height: 64 }}>
           <span className="absolute top:2x right:2x z:10" style={box}>
@@ -90,141 +92,137 @@ export function PositionDemo() {
           </div>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
 export function VisibilityDemo() {
   return (
-    <DemoCanvas title="visibility" intro="Hides an element while keeping (or collapsing) its layout space.">
-      <PositioningGuidance property="visibility" label="vis:" note="Visibility changes painting without removing the element from layout. Bare aliases cover the common visible, invisible, and collapse states.">
-        <div style={{ ...frame, display: "flex", gap: 8 }}>
-          <span style={box}>visible</span>
-          <span className="vis:hidden" style={box}>
-            hidden
-          </span>
-          <span style={box}>visible</span>
-        </div>
+    <PositioningCanvas title="visibility" intro="Hides an element while keeping (or collapsing) its layout space." property="visibility" label="vis:" note="Visibility changes painting without removing the element from layout. Bare aliases cover the common visible, invisible, and collapse states.">
+      <div style={{ ...frame, display: "flex", gap: 8 }}>
+        <span style={box}>visible</span>
+        <span className="vis:hidden" style={box}>
+          hidden
+        </span>
+        <span style={box}>visible</span>
+      </div>
 
-        <div style={{ ...frame, display: "flex", gap: 8 }}>
-          <span className="visible" style={box}>
-            visible
-          </span>
-          <span className="invisible" style={box}>
-            invisible
-          </span>
-          <span className="visible" style={box}>
-            visible
-          </span>
-        </div>
+      <div style={{ ...frame, display: "flex", gap: 8 }}>
+        <span className="visible" style={box}>
+          visible
+        </span>
+        <span className="invisible" style={box}>
+          invisible
+        </span>
+        <span className="visible" style={box}>
+          visible
+        </span>
+      </div>
 
-        <table style={{ ...frame, borderCollapse: "collapse" }}>
-          <tbody>
-            <tr>
-              <td style={{ ...box }}>row 1</td>
-            </tr>
-            <tr className="vis:collapse">
-              <td style={{ ...box }}>row 2 (collapsed)</td>
-            </tr>
-            <tr>
-              <td style={{ ...box }}>row 3</td>
-            </tr>
-          </tbody>
-        </table>
-      </PositioningGuidance>
-    </DemoCanvas>
+      <table style={{ ...frame, borderCollapse: "collapse" }}>
+        <tbody>
+          <tr>
+            <td style={{ ...box }}>row 1</td>
+          </tr>
+          <tr className="vis:collapse">
+            <td style={{ ...box }}>row 2 (collapsed)</td>
+          </tr>
+          <tr>
+            <td style={{ ...box }}>row 3</td>
+          </tr>
+        </tbody>
+      </table>
+    </PositioningCanvas>
   );
 }
 
 export function FloatDemo() {
   return (
-    <DemoCanvas title="float" intro="Floats the element so surrounding text wraps around it.">
-      <PositioningGuidance property="float" label="float:" note="Float pulls a box to one side and lets inline content wrap around it. Logical values follow writing mode.">
-        <div style={frame}>
-          <span className="float:left" style={{ ...box, marginRight: 8 }}>
-            left
-          </span>
-          Surrounding text flows around the floated element, wrapping below once it clears the box.
-        </div>
+    <PositioningCanvas title="float" intro="Floats the element so surrounding text wraps around it." property="float" label="float:" note="Float pulls a box to one side and lets inline content wrap around it. Logical values follow writing mode.">
+      <div style={frame}>
+        <span className="float:left" style={{ ...box, marginRight: 8 }}>
+          left
+        </span>
+        Surrounding text flows around the floated element, wrapping below once it clears the box.
+      </div>
 
-        <div style={frame}>
-          <span className="float:right" style={{ ...box, marginLeft: 8 }}>
-            right
-          </span>
-          Surrounding text flows around the floated element, wrapping below once it clears the box.
-        </div>
-      </PositioningGuidance>
-    </DemoCanvas>
+      <div style={frame}>
+        <span className="float:right" style={{ ...box, marginLeft: 8 }}>
+          right
+        </span>
+        Surrounding text flows around the floated element, wrapping below once it clears the box.
+      </div>
+    </PositioningCanvas>
   );
 }
 
 export function BoxSizingDemo() {
   return (
-    <DemoCanvas title="box-sizing" intro="Decides whether width/height include padding and border. `border-box` and `content-box` are also available as bare values (no prefix).">
-      <PositioningGuidance property="box-sizing" label="box-sizing:" note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are grouped separately below." bareGroupTitle="bare values">
-        <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
-          <div style={frame}>
-            <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
-              declared 160px
-            </div>
+    <PositioningCanvas
+      title="box-sizing"
+      intro="Decides whether width/height include padding and border. `border-box` and `content-box` are also available as bare values (no prefix)."
+      property="box-sizing"
+      label="box-sizing:"
+      note="Box sizing utilities choose whether width and height include padding and border. Bare `border-box` and `content-box` are grouped separately below."
+    >
+      <DemoSection label="box-sizing:border" note="Width includes padding and border, so the box stays the declared 160px.">
+        <div style={frame}>
+          <div className="box-sizing:border" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
+            declared 160px
           </div>
-        </DemoSection>
+        </div>
+      </DemoSection>
 
-        <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
-          <div style={frame}>
-            <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
-              declared 160px
-            </div>
+      <DemoSection label="border-box" note="The bare value — same effect as box-sizing:border. The box stays 160px wide.">
+        <div style={frame}>
+          <div className="border-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
+            declared 160px
           </div>
-        </DemoSection>
+        </div>
+      </DemoSection>
 
-        <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
-          <div style={frame}>
-            <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
-              declared 160px → wider
-            </div>
+      <DemoSection label="content-box" note="The bare default — padding and border add onto the width, so this box renders wider than 160px.">
+        <div style={frame}>
+          <div className="content-box" style={{ ...box, width: 160, padding: 16, border: "4px solid #134e4a" }}>
+            declared 160px → wider
           </div>
-        </DemoSection>
-      </PositioningGuidance>
-    </DemoCanvas>
+        </div>
+      </DemoSection>
+    </PositioningCanvas>
   );
 }
 
 export function ClearDemo() {
   return (
-    <DemoCanvas title="clear" intro="Pushes the element below any preceding floated siblings.">
-      <PositioningGuidance property="clear" label="clear:" note="Clear moves an element below earlier floats. Logical values clear the start or end side for the current writing mode.">
-        <div style={frame}>
-          <span className="float:left" style={{ ...box, marginRight: 8 }}>
-            float
-          </span>
-          <span style={box}>beside</span>
-          <p className="clear:both" style={{ margin: "8px 0 0" }}>
-            This line clears both sides and sits below the float.
-          </p>
-        </div>
-      </PositioningGuidance>
-    </DemoCanvas>
+    <PositioningCanvas title="clear" intro="Pushes the element below any preceding floated siblings." property="clear" label="clear:" note="Clear moves an element below earlier floats. Logical values clear the start or end side for the current writing mode.">
+      <div style={frame}>
+        <span className="float:left" style={{ ...box, marginRight: 8 }}>
+          float
+        </span>
+        <span style={box}>beside</span>
+        <p className="clear:both" style={{ margin: "8px 0 0" }}>
+          This line clears both sides and sits below the float.
+        </p>
+      </div>
+    </PositioningCanvas>
   );
 }
 
 export function ZIndexDemo() {
   return (
-    <DemoCanvas title="z-index" intro="Controls stacking order of positioned, overlapping boxes.">
-      <PositioningGuidance property="z-index" label="z:" note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements.">
-        <div className="relative" style={{ ...frame, height: 84 }}>
-          <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#5eead4" }}>
-            z:1
-          </span>
-          <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#2dd4bf" }}>
-            z:10
-          </span>
-          <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>
-            z:100
-          </span>
-        </div>
-      </PositioningGuidance>
-    </DemoCanvas>
+    <PositioningCanvas title="z-index" intro="Controls stacking order of positioned, overlapping boxes." property="z-index" label="z:" note="z-index only compares boxes inside the same stacking context, so it works best with positioned or stacking-context elements.">
+      <div className="relative" style={{ ...frame, height: 84 }}>
+        <span className="absolute z:1" style={{ ...box, top: 8, left: 8, background: "#5eead4" }}>
+          z:1
+        </span>
+        <span className="absolute z:10" style={{ ...box, top: 24, left: 40, background: "#2dd4bf" }}>
+          z:10
+        </span>
+        <span className="absolute z:100" style={{ ...box, top: 40, left: 72 }}>
+          z:100
+        </span>
+      </div>
+    </PositioningCanvas>
   );
 }
 
@@ -273,7 +271,13 @@ function OverlayLayerSample({ className, state, supporting }: { className: strin
 
 export function OverlayDemo() {
   return (
-    <DemoCanvas title="overlay" intro="Controls whether a top-layer element remains rendered as an overlay while display or overlay changes transition discretely.">
+    <PositioningCanvas
+      title="overlay"
+      intro="Controls whether a top-layer element remains rendered as an overlay while display or overlay changes transition discretely."
+      property="overlay"
+      label="overlay:"
+      note="Overlay utilities are useful for discrete top-layer exits, where a popover or dialog needs to remain represented during its closing transition."
+    >
       <DemoSection label="overlay:auto" note="Keeps the top-layer panel represented during a discrete exit, so a closing animation can still be seen before the element is removed.">
         <OverlayLayerSample className="overlay:auto" state="closing" supporting="The page is dimmed while the top-layer panel finishes its exit." />
       </DemoSection>
@@ -281,15 +285,19 @@ export function OverlayDemo() {
       <DemoSection label="overlay:none" note="Leaves no preserved overlay rendering. Use this when a dialog or popover should disappear as soon as it is closed.">
         <OverlayLayerSample className="overlay:none" state="removed" supporting="The page returns to normal immediately because no overlay exit state is kept." />
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
 export function InsetDemo() {
   return (
-    <DemoCanvas title="inset" intro="Pins the edges of an absolutely positioned child — all four at once, or per axis.">
-      <PositioningGuidance property="inset" label="inset: / inset-x: / inset-y: / edges" note="Inset utilities offset positioned elements. Shorthands affect all sides or an axis; top/right/bottom/left are physical edges, while start/end follow writing mode." />
-
+    <PositioningCanvas
+      title="inset"
+      intro="Pins the edges of an absolutely positioned child — all four at once, or per axis."
+      property="inset"
+      label="inset: / inset-x: / inset-y: / edges"
+      note="Inset utilities offset positioned elements. Shorthands affect all sides or an axis; top/right/bottom/left are physical edges, while start/end follow writing mode."
+    >
       <DemoSection label="inset:4x" note="Insets the child equally from every edge of its relative parent.">
         <div className="relative" style={{ ...frame, height: 96 }}>
           <span className="absolute inset:4x" style={{ ...box, display: "grid", placeItems: "center" }}>
@@ -305,7 +313,7 @@ export function InsetDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
@@ -315,23 +323,25 @@ export function InsetDemo() {
 
 export function AnchorNameDemo() {
   return (
-    <DemoCanvas title="anchor-name" intro="Names an element as a CSS anchor that other elements can be positioned against.">
-      <PositioningGuidance property="anchor-name" label="anchor-name:" note="Anchor names are setup utilities: they register an element as a target for CSS anchor positioning, but do not move anything on their own." />
-
+    <PositioningCanvas title="anchor-name" intro="Names an element as a CSS anchor that other elements can be positioned against." property="anchor-name" label="anchor-name:" note="Anchor names are setup utilities: they register an element as a target for CSS anchor positioning, but do not move anything on their own.">
       <DemoSection label="anchor-name:--anchor" note="Registers this box as anchor '--anchor' for anchor positioning. No visible change on its own.">
         <div className="anchor-name:--anchor" style={box}>
           anchor
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
 export function AnchorScopeDemo() {
   return (
-    <DemoCanvas title="anchor-scope" intro="Limits which named anchors can be found from a subtree, so repeated component anchors do not leak into sibling layouts.">
-      <PositioningGuidance property="anchor-scope" label="anchor-scope:" note="Use anchor scope on a component boundary when its internal anchor names should stay local to that subtree." />
-
+    <PositioningCanvas
+      title="anchor-scope"
+      intro="Limits which named anchors can be found from a subtree, so repeated component anchors do not leak into sibling layouts."
+      property="anchor-scope"
+      label="anchor-scope:"
+      note="Use anchor scope on a component boundary when its internal anchor names should stay local to that subtree."
+    >
       <DemoSection label="anchor-scope:none" note="Default lookup behavior; anchor names are not locally scoped by this element.">
         <div className="anchor-scope:none" style={{ ...frame, display: "grid", gap: 8 }}>
           <span className="anchor-name:--anchor" style={box}>
@@ -366,41 +376,37 @@ export function AnchorScopeDemo() {
           </span>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
 export function PositionAnchorDemo() {
   return (
-    <DemoCanvas title="position-anchor" intro="Binds a positioned element to a named anchor for anchor positioning.">
-      <PositioningGuidance property="position-anchor" label="position-anchor:" note="Position anchors connect a positioned element to a named anchor before position-area chooses where it sits." />
-
+    <PositioningCanvas title="position-anchor" intro="Binds a positioned element to a named anchor for anchor positioning." property="position-anchor" label="position-anchor:" note="Position anchors connect a positioned element to a named anchor before position-area chooses where it sits.">
       <DemoSection label="position-anchor:--anchor" note="Ties this element to the anchor named '--anchor'. No visible change on its own.">
         <div className="position-anchor:--anchor" style={box}>
           positioned to anchor
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
 export function PositionAreaDemo() {
   return (
-    <DemoCanvas title="position-area" intro="Places an anchor-positioned element on a region of the anchor's grid.">
-      <PositioningGuidance property="position-area" label="position-area:" note="Position area chooses the preferred region around an anchor; arbitrary pairs use bracket syntax when the area needs two words.">
-        <div style={{ ...frame, position: "relative", minHeight: 148, display: "grid", placeItems: "center", overflow: "hidden" }}>
-          <div className="anchor-name:--anchor" style={{ ...box, background: "#134e4a" }}>
-            anchor
-          </div>
-          <div className="absolute position-anchor:--anchor position-area:top" style={box}>
-            top region
-          </div>
-          <div className="absolute position-anchor:--anchor position-area:bottom" style={{ ...box, background: "#14b8a6" }}>
-            bottom region
-          </div>
+    <PositioningCanvas title="position-area" intro="Places an anchor-positioned element on a region of the anchor's grid." property="position-area" label="position-area:" note="Position area chooses the preferred region around an anchor; arbitrary pairs use bracket syntax when the area needs two words.">
+      <div style={{ ...frame, position: "relative", minHeight: 148, display: "grid", placeItems: "center", overflow: "hidden" }}>
+        <div className="anchor-name:--anchor" style={{ ...box, background: "#134e4a" }}>
+          anchor
         </div>
-      </PositioningGuidance>
-    </DemoCanvas>
+        <div className="absolute position-anchor:--anchor position-area:top" style={box}>
+          top region
+        </div>
+        <div className="absolute position-anchor:--anchor position-area:bottom" style={{ ...box, background: "#14b8a6" }}>
+          bottom region
+        </div>
+      </div>
+    </PositioningCanvas>
   );
 }
 
@@ -457,7 +463,13 @@ function PositionVisibilityScene({ className, anchorLabel, panelTitle, panelDeta
 
 export function PositionVisibilityDemo() {
   return (
-    <DemoCanvas title="position-visibility" intro="Controls when an anchor-positioned element is hidden because its anchor is invalid, invisible, or overflowing.">
+    <PositioningCanvas
+      title="position-visibility"
+      intro="Controls when an anchor-positioned element is hidden because its anchor is invalid, invisible, or overflowing."
+      property="position-visibility"
+      label="position-vis:"
+      note="Position visibility guards anchor-positioned UI when anchors are missing, hidden, or would push the panel out of the available area."
+    >
       <DemoSection label="position-vis:always" note="Keeps the anchored panel represented even when the anchor state would otherwise be guarded.">
         <PositionVisibilityScene className="position-vis:always" anchorLabel="visible anchor" panelTitle="panel remains" panelDetail="always" status="visible" />
       </DemoSection>
@@ -477,7 +489,7 @@ export function PositionVisibilityDemo() {
       <DemoSection label="position-vis:[anchors-valid_no-overflow]" note="Combines two guards: the anchor must resolve and the positioned panel must fit.">
         <PositionVisibilityScene className="position-vis:[anchors-valid_no-overflow]" anchorLabel="valid anchor" panelTitle="panel allowed" panelDetail="valid + fits" status="visible" combined />
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
@@ -558,7 +570,13 @@ function PositionTryFallbackScene({ className, result, detail, steps, placement 
 
 export function PositionTryFallbacksDemo() {
   return (
-    <DemoCanvas title="position-try-fallbacks" intro="Lists fallback placements for an anchor-positioned element when its preferred placement does not fit.">
+    <PositioningCanvas
+      title="position-try-fallbacks"
+      intro="Lists fallback placements for an anchor-positioned element when its preferred placement does not fit."
+      property="position-try-fallbacks"
+      label="position-try-fallbacks:"
+      note="Fallback lists give an anchored panel alternate placements when the preferred side is clipped or crowded."
+    >
       <DemoSection label="position-try-fallbacks:none" note="Leaves the preferred placement in place, even when it overflows the available viewport area.">
         <PositionTryFallbackScene className="position-try-fallbacks:none" result="preferred overflows" detail="no fallback" steps={["preferred"]} placement="clipped" />
       </DemoSection>
@@ -578,7 +596,7 @@ export function PositionTryFallbacksDemo() {
       <DemoSection label="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" note="Lists multiple fallback attempts in order, including a named custom option after built-in flips.">
         <PositionTryFallbackScene className="position-try-fallbacks:[flip-inline_flip-block,_--fallback]" result="ordered fallback" detail="third option" steps={["flip-inline", "flip-block", "--fallback"]} placement="ordered" />
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }
 
@@ -626,7 +644,7 @@ function PositionTryOrderScene({ className, metric, active }: { className: strin
 
 export function PositionTryOrderDemo() {
   return (
-    <DemoCanvas title="position-try-order" intro="Ranks anchor-position fallback candidates when more than one placement can fit.">
+    <PositioningCanvas title="position-try-order" intro="Ranks anchor-position fallback candidates when more than one placement can fit." property="position-try-order" label="position-try-order:" note="Try order controls how the browser chooses among multiple successful anchor fallback placements.">
       <DemoSection label="position-try-order:normal" note="Keeps the declared fallback order: the first successful placement wins.">
         <PositionTryOrderScene className="position-try-order:normal" metric="source order" active="first" />
       </DemoSection>
@@ -646,6 +664,6 @@ export function PositionTryOrderDemo() {
       <DemoSection label="position-try-order:most-inline-size" note="Chooses by the writing-mode inline axis instead of physical width.">
         <PositionTryOrderScene className="position-try-order:most-inline-size" metric="inline axis" active="inline" />
       </DemoSection>
-    </DemoCanvas>
+    </PositioningCanvas>
   );
 }

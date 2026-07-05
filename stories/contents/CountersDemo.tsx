@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import type { GeneratedVocabTable } from "../_shared/generatedGuidance";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
@@ -148,11 +148,21 @@ function counterGuidance(property: string, value: string) {
   return `Sets ${property} to ${value}.`;
 }
 
-function GuidedCounterSection({ property, label, note, children }: { property: string; label: string; note: ReactNode; children: ReactNode }) {
+function CounterCanvas({ title, intro, property, label, note, children }: { title: string; intro: ReactNode; property: string; label: string; note: ReactNode; children: ReactNode }) {
   return (
-    <GeneratedRuleGuidanceSection table={countersTable} property={property} label={label} note={note} guidance={(value) => counterGuidance(property, value)} anchorPrefix={`counters-${property}`}>
+    <StandardGeneratedDemo
+      anchorPrefix={`counters-${property}`}
+      guidance={(value) => counterGuidance(property, value)}
+      intro={intro}
+      label={label}
+      note={note}
+      property={property}
+      referenceNote={`CSS content/list/counter keywords, TeaCSS-supported forms, and global keywords for ${property}.`}
+      table={countersTable}
+      title={title}
+    >
       {children}
-    </GeneratedRuleGuidanceSection>
+    </StandardGeneratedDemo>
   );
 }
 
@@ -165,89 +175,99 @@ function PagedFormatterSupportNote({ property, value }: { property: string; valu
 
 export function ListStyleTypeDemo() {
   return (
-    <DemoCanvas title="list-style-type" intro="Sets the marker shown on list items: bullets, numbers, alphabets, or named numbering systems.">
-      <GuidedCounterSection property="list-style-type" label="list-style-type:" note="Use bullets for unordered lists, numbering systems for ordered steps, and none when the marker is decorative or replaced by custom content.">
-        <div style={demoSampleGrid}>
-          <MarkerListSample className="list-style-type:none">no marker</MarkerListSample>
-          <MarkerListSample className="list-style-type:disc" />
-          <MarkerListSample className="list-style-type:circle" />
-          <MarkerListSample className="list-style-type:square" />
-          <MarkerListSample className="list-style-type:decimal" ordered />
-          <MarkerListSample className="list-style-type:decimal-leading-zero" ordered />
-          <MarkerListSample className="list-style-type:lower-roman" ordered />
-          <MarkerListSample className="list-style-type:upper-roman" ordered />
-          <MarkerListSample className="list-style-type:lower-greek" ordered />
-          <MarkerListSample className="list-style-type:lower-latin" ordered />
-          <MarkerListSample className="list-style-type:upper-latin" ordered />
-          <MarkerListSample className="list-style-type:armenian" ordered />
-          <MarkerListSample className="list-style-type:georgian" ordered />
-          <MarkerListSample className="list-style-type:lower-alpha" ordered />
-          <MarkerListSample className="list-style-type:upper-alpha" ordered />
-          <MarkerListSample className="list-style-type:upper-greek" ordered />
-          <MarkerListSample className="list-style-type:zero" ordered />
-        </div>
-      </GuidedCounterSection>
-    </DemoCanvas>
+    <CounterCanvas
+      title="list-style-type"
+      intro="Sets the marker shown on list items: bullets, numbers, alphabets, or named numbering systems."
+      property="list-style-type"
+      label="list-style-type:"
+      note="Use bullets for unordered lists, numbering systems for ordered steps, and none when the marker is decorative or replaced by custom content."
+    >
+      <div style={demoSampleGrid}>
+        <MarkerListSample className="list-style-type:none">no marker</MarkerListSample>
+        <MarkerListSample className="list-style-type:disc" />
+        <MarkerListSample className="list-style-type:circle" />
+        <MarkerListSample className="list-style-type:square" />
+        <MarkerListSample className="list-style-type:decimal" ordered />
+        <MarkerListSample className="list-style-type:decimal-leading-zero" ordered />
+        <MarkerListSample className="list-style-type:lower-roman" ordered />
+        <MarkerListSample className="list-style-type:upper-roman" ordered />
+        <MarkerListSample className="list-style-type:lower-greek" ordered />
+        <MarkerListSample className="list-style-type:lower-latin" ordered />
+        <MarkerListSample className="list-style-type:upper-latin" ordered />
+        <MarkerListSample className="list-style-type:armenian" ordered />
+        <MarkerListSample className="list-style-type:georgian" ordered />
+        <MarkerListSample className="list-style-type:lower-alpha" ordered />
+        <MarkerListSample className="list-style-type:upper-alpha" ordered />
+        <MarkerListSample className="list-style-type:upper-greek" ordered />
+        <MarkerListSample className="list-style-type:zero" ordered />
+      </div>
+    </CounterCanvas>
   );
 }
 
 export function ListStylePositionDemo() {
   return (
-    <DemoCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box.">
-      <GuidedCounterSection property="list-style-position" label="list-style-position:" note="outside keeps a clean text edge; inside makes the marker part of the first text line, which is useful for compact inline lists.">
-        <div style={demoSampleGrid}>
-          <LabeledSample label="list-style-position:outside">
-            <ul className="list-style-position:outside list-style-type:disc" style={listStyle}>
-              <li>An item long enough to wrap so the hanging marker is clear.</li>
-              <li>outside marker two</li>
-            </ul>
-          </LabeledSample>
-          <LabeledSample label="list-style-position:inside">
-            <ul className="list-style-position:inside list-style-type:disc" style={{ ...listStyle, paddingLeft: 8 }}>
-              <li>An item long enough to wrap so the inline marker is clear.</li>
-              <li>inside marker two</li>
-            </ul>
-          </LabeledSample>
-        </div>
-      </GuidedCounterSection>
-    </DemoCanvas>
+    <CounterCanvas title="list-style-position" intro="Places the marker inside or outside the list item's content box." property="list-style-position" label="list-style-position:" note="outside keeps a clean text edge; inside makes the marker part of the first text line, which is useful for compact inline lists.">
+      <div style={demoSampleGrid}>
+        <LabeledSample label="list-style-position:outside">
+          <ul className="list-style-position:outside list-style-type:disc" style={listStyle}>
+            <li>An item long enough to wrap so the hanging marker is clear.</li>
+            <li>outside marker two</li>
+          </ul>
+        </LabeledSample>
+        <LabeledSample label="list-style-position:inside">
+          <ul className="list-style-position:inside list-style-type:disc" style={{ ...listStyle, paddingLeft: 8 }}>
+            <li>An item long enough to wrap so the inline marker is clear.</li>
+            <li>inside marker two</li>
+          </ul>
+        </LabeledSample>
+      </div>
+    </CounterCanvas>
   );
 }
 
 export function MarkerSideDemo() {
   return (
-    <DemoCanvas title="marker-side" intro="Chooses whether outside list markers follow each item direction or the parent list direction.">
-      <GuidedCounterSection property="marker-side" label="list-marker-side:" note="Use marker-side with outside markers in mixed-direction lists: match-self lets each item decide its side, while match-parent keeps one shared gutter.">
-        <div style={demoSampleGrid}>
-          <BidiMarkerSideSample className="list-marker-side:match-self" />
-          <BidiMarkerSideSample className="list-marker-side:match-parent" />
-          <BidiMarkerSideSample className="list-marker-side:inherit" />
-          <BidiMarkerSideSample className="list-marker-side:initial" />
-          <BidiMarkerSideSample className="list-marker-side:revert" />
-          <BidiMarkerSideSample className="list-marker-side:revert-layer" />
-          <BidiMarkerSideSample className="list-marker-side:unset" />
-        </div>
-      </GuidedCounterSection>
+    <CounterCanvas
+      title="marker-side"
+      intro="Chooses whether outside list markers follow each item direction or the parent list direction."
+      property="marker-side"
+      label="list-marker-side:"
+      note="Use marker-side with outside markers in mixed-direction lists: match-self lets each item decide its side, while match-parent keeps one shared gutter."
+    >
+      <div style={demoSampleGrid}>
+        <BidiMarkerSideSample className="list-marker-side:match-self" />
+        <BidiMarkerSideSample className="list-marker-side:match-parent" />
+        <BidiMarkerSideSample className="list-marker-side:inherit" />
+        <BidiMarkerSideSample className="list-marker-side:initial" />
+        <BidiMarkerSideSample className="list-marker-side:revert" />
+        <BidiMarkerSideSample className="list-marker-side:revert-layer" />
+        <BidiMarkerSideSample className="list-marker-side:unset" />
+      </div>
       <BrowserGatedCssNote property="marker-side" value="match-self" effect="a visible marker-side comparison" />
-    </DemoCanvas>
+    </CounterCanvas>
   );
 }
 
 export function ContentDemo() {
   return (
-    <DemoCanvas title="content" intro="Sets generated content, most often on ::before or ::after. Quote values cooperate with the quotes property; normal and none reset generated content.">
-      <GuidedCounterSection property="content" label="content:" note="The direct content:* samples document the generated values; the before/after samples show the common pseudo-element pattern where content becomes visible.">
-        <div style={demoSampleGrid}>
-          <ContentValueSample className="content:normal">normal keeps the default generated content behavior</ContentValueSample>
-          <ContentValueSample className="content:none" mode="pseudo-element-reference">
-            none suppresses generated content on ::before or ::after; direct element computed values can fall back in browsers
-          </ContentValueSample>
-          <ContentValueSample className="content:open-quote">open-quote inserts the current opening quote on pseudo-elements</ContentValueSample>
-          <ContentValueSample className="content:close-quote">close-quote inserts the current closing quote on pseudo-elements</ContentValueSample>
-          <ContentValueSample className="content:no-open-quote">no-open-quote changes quote nesting without drawing a glyph</ContentValueSample>
-          <ContentValueSample className="content:no-close-quote">no-close-quote closes nesting without drawing a glyph</ContentValueSample>
-        </div>
-      </GuidedCounterSection>
+    <CounterCanvas
+      title="content"
+      intro="Sets generated content, most often on ::before or ::after. Quote values cooperate with the quotes property; normal and none reset generated content."
+      property="content"
+      label="content:"
+      note="The direct content:* samples document the generated values; the before/after samples show the common pseudo-element pattern where content becomes visible."
+    >
+      <div style={demoSampleGrid}>
+        <ContentValueSample className="content:normal">normal keeps the default generated content behavior</ContentValueSample>
+        <ContentValueSample className="content:none" mode="pseudo-element-reference">
+          none suppresses generated content on ::before or ::after; direct element computed values can fall back in browsers
+        </ContentValueSample>
+        <ContentValueSample className="content:open-quote">open-quote inserts the current opening quote on pseudo-elements</ContentValueSample>
+        <ContentValueSample className="content:close-quote">close-quote inserts the current closing quote on pseudo-elements</ContentValueSample>
+        <ContentValueSample className="content:no-open-quote">no-open-quote changes quote nesting without drawing a glyph</ContentValueSample>
+        <ContentValueSample className="content:no-close-quote">no-close-quote closes nesting without drawing a glyph</ContentValueSample>
+      </div>
       <DemoSection label="before:content:['+_'] / after:content:['_ok']" note="In day-to-day UI code, content is usually attached to a pseudo-element so the generated glyph has a place to render.">
         <div style={demoSampleGrid}>
           <p className="before:content:['+_']" style={textSampleStyle}>
@@ -258,127 +278,133 @@ export function ContentDemo() {
           </p>
         </div>
       </DemoSection>
-    </DemoCanvas>
+    </CounterCanvas>
   );
 }
 
 export function CounterIncrementDemo() {
   return (
-    <DemoCanvas title="counter-increment" intro="Advances a named CSS counter on each element. Paired with counter-reset and content:counter(), it can number items without an ordered list.">
-      <GuidedCounterSection property="counter-increment" label="counter-increment:" note="A plain name increments by 1, a name plus number increments by that amount, and none leaves the counter unchanged.">
-        <ul className="counter-reset:[section] list-style-type:none" style={counterListStyle}>
-          <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">increments section by one</li>
-          <li className="counter-increment:[section_2] before:content:[counter(section)_'.'_]">increments section by two</li>
-          <li className="counter-increment:none before:content:[counter(section)_'.'_]">does not advance the counter</li>
-        </ul>
-      </GuidedCounterSection>
-    </DemoCanvas>
+    <CounterCanvas
+      title="counter-increment"
+      intro="Advances a named CSS counter on each element. Paired with counter-reset and content:counter(), it can number items without an ordered list."
+      property="counter-increment"
+      label="counter-increment:"
+      note="A plain name increments by 1, a name plus number increments by that amount, and none leaves the counter unchanged."
+    >
+      <ul className="counter-reset:[section] list-style-type:none" style={counterListStyle}>
+        <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">increments section by one</li>
+        <li className="counter-increment:[section_2] before:content:[counter(section)_'.'_]">increments section by two</li>
+        <li className="counter-increment:none before:content:[counter(section)_'.'_]">does not advance the counter</li>
+      </ul>
+    </CounterCanvas>
   );
 }
 
 export function CounterResetDemo() {
   return (
-    <DemoCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element, establishing the scope its descendants count within.">
-      <GuidedCounterSection property="counter-reset" label="counter-reset:" note="Use reset on the container that owns the numbering scope; none opts out of creating a reset at that point.">
-        <div style={demoSampleGrid}>
-          <LabeledSample label="counter-reset:[section]">
-            <ul className="counter-reset:[section] list-style-type:none" style={counterListStyle}>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">starts at one</li>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">then two</li>
-            </ul>
-          </LabeledSample>
-          <LabeledSample label="counter-reset:[section_0]">
-            <ul className="counter-reset:[section_0] list-style-type:none" style={counterListStyle}>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">explicit zero start</li>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">then two</li>
-            </ul>
-          </LabeledSample>
-          <LabeledSample label="counter-reset:none">
-            <ul className="counter-reset:none list-style-type:none" style={counterListStyle}>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">does not create a reset scope</li>
-            </ul>
-          </LabeledSample>
-        </div>
-      </GuidedCounterSection>
-    </DemoCanvas>
+    <CounterCanvas title="counter-reset" intro="Creates or resets a named CSS counter on the element, establishing the scope its descendants count within." property="counter-reset" label="counter-reset:" note="Use reset on the container that owns the numbering scope; none opts out of creating a reset at that point.">
+      <div style={demoSampleGrid}>
+        <LabeledSample label="counter-reset:[section]">
+          <ul className="counter-reset:[section] list-style-type:none" style={counterListStyle}>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">starts at one</li>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">then two</li>
+          </ul>
+        </LabeledSample>
+        <LabeledSample label="counter-reset:[section_0]">
+          <ul className="counter-reset:[section_0] list-style-type:none" style={counterListStyle}>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">explicit zero start</li>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">then two</li>
+          </ul>
+        </LabeledSample>
+        <LabeledSample label="counter-reset:none">
+          <ul className="counter-reset:none list-style-type:none" style={counterListStyle}>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">does not create a reset scope</li>
+          </ul>
+        </LabeledSample>
+      </div>
+    </CounterCanvas>
   );
 }
 
 export function CounterSetDemo() {
   return (
-    <DemoCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating a new nesting scope.">
-      <GuidedCounterSection property="counter-set" label="counter-set:" note="Use set when a sequence needs to jump to a known value; none leaves the current counter value alone.">
-        <div style={demoSampleGrid}>
-          <LabeledSample label="counter-set:[section]">
-            <ul className="counter-set:[section] list-style-type:none" style={counterListStyle}>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">sets section, then increments</li>
-            </ul>
-          </LabeledSample>
-          <LabeledSample label="counter-set:[section_1]">
-            <ul className="counter-set:[section_1] list-style-type:none" style={counterListStyle}>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">starts from two after increment</li>
-            </ul>
-          </LabeledSample>
-          <LabeledSample label="counter-set:none">
-            <ul className="counter-set:none list-style-type:none" style={counterListStyle}>
-              <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">does not set the counter</li>
-            </ul>
-          </LabeledSample>
-        </div>
-      </GuidedCounterSection>
-    </DemoCanvas>
+    <CounterCanvas title="counter-set" intro="Sets a named CSS counter to a specific value without creating a new nesting scope." property="counter-set" label="counter-set:" note="Use set when a sequence needs to jump to a known value; none leaves the current counter value alone.">
+      <div style={demoSampleGrid}>
+        <LabeledSample label="counter-set:[section]">
+          <ul className="counter-set:[section] list-style-type:none" style={counterListStyle}>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">sets section, then increments</li>
+          </ul>
+        </LabeledSample>
+        <LabeledSample label="counter-set:[section_1]">
+          <ul className="counter-set:[section_1] list-style-type:none" style={counterListStyle}>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">starts from two after increment</li>
+          </ul>
+        </LabeledSample>
+        <LabeledSample label="counter-set:none">
+          <ul className="counter-set:none list-style-type:none" style={counterListStyle}>
+            <li className="counter-increment:[section] before:content:[counter(section)_'.'_]">does not set the counter</li>
+          </ul>
+        </LabeledSample>
+      </div>
+    </CounterCanvas>
   );
 }
 
 export function ListImageDemo() {
   return (
-    <DemoCanvas title="list-style-image" intro="Sets an image marker for list items. none clears the image marker; an arbitrary bracket value can hold a real image URL.">
-      <GuidedCounterSection property="list-style-image" label="list-style-image:" note="Use an image marker only when the asset is meaningful and still readable if it fails to load; keep a regular list-style-type as a fallback.">
-        <div style={demoSampleGrid}>
-          <MarkerListSample className="list-style-image:none" extraClassName="list-style-type:disc">
-            regular fallback marker
-          </MarkerListSample>
-          <LabeledSample label={listStyleImageUrlToken}>
-            <ul data-example-mode="asset-placeholder" className="list-style-image:none list-style-type:disc" style={compactListStyle}>
-              <li>replace checkmark.png with a real asset path</li>
-              <li>keep list-style-type as the fallback marker</li>
-            </ul>
-          </LabeledSample>
-        </div>
-      </GuidedCounterSection>
+    <CounterCanvas
+      title="list-style-image"
+      intro="Sets an image marker for list items. none clears the image marker; an arbitrary bracket value can hold a real image URL."
+      property="list-style-image"
+      label="list-style-image:"
+      note="Use an image marker only when the asset is meaningful and still readable if it fails to load; keep a regular list-style-type as a fallback."
+    >
+      <div style={demoSampleGrid}>
+        <MarkerListSample className="list-style-image:none" extraClassName="list-style-type:disc">
+          regular fallback marker
+        </MarkerListSample>
+        <LabeledSample label={listStyleImageUrlToken}>
+          <ul data-example-mode="asset-placeholder" className="list-style-image:none list-style-type:disc" style={compactListStyle}>
+            <li>replace checkmark.png with a real asset path</li>
+            <li>keep list-style-type as the fallback marker</li>
+          </ul>
+        </LabeledSample>
+      </div>
       <BrowserGatedNote>Asset placeholder reference: {listStyleImageUrlToken} is documented for emitted CSS, while the visible list keeps list-style-image:none until a project supplies a real asset path.</BrowserGatedNote>
-    </DemoCanvas>
+    </CounterCanvas>
   );
 }
 
 export function StringSetDemo() {
   return (
-    <DemoCanvas title="string-set" intro="Captures text into named strings that paged media can reuse in running headers and footers.">
-      <GuidedCounterSection property="string-set" label="string-set:" note="Named strings are for paged output: a chapter heading can be captured once, then reused in a print header on later pages.">
-        <div style={demoSampleGrid}>
-          <PagedMediaSample className="string-set:none" title="No named string" detail="This heading is not captured for page furniture." />
-          <PagedMediaSample className="string-set:[heading_content(text)]" title="Chapter title" detail="Captures the text content into the heading string." />
-          <PagedMediaSample className="string-set:[chapter_'_'counter(chapter)]" title="Chapter counter" detail="Combines literal text and counter(chapter) for running headers." />
-          <PagedMediaSample className="string-set:$strings" title="Theme string recipe" detail="A variable can hold the capture recipe for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
-        </div>
-      </GuidedCounterSection>
+    <CounterCanvas title="string-set" intro="Captures text into named strings that paged media can reuse in running headers and footers." property="string-set" label="string-set:" note="Named strings are for paged output: a chapter heading can be captured once, then reused in a print header on later pages.">
+      <div style={demoSampleGrid}>
+        <PagedMediaSample className="string-set:none" title="No named string" detail="This heading is not captured for page furniture." />
+        <PagedMediaSample className="string-set:[heading_content(text)]" title="Chapter title" detail="Captures the text content into the heading string." />
+        <PagedMediaSample className="string-set:[chapter_'_'counter(chapter)]" title="Chapter counter" detail="Combines literal text and counter(chapter) for running headers." />
+        <PagedMediaSample className="string-set:$strings" title="Theme string recipe" detail="A variable can hold the capture recipe for a publishing system." style={{ ["--strings" as string]: "heading content(text)" }} />
+      </div>
       <PagedFormatterSupportNote property="string-set" value="heading content(text)" />
-    </DemoCanvas>
+    </CounterCanvas>
   );
 }
 
 export function QuotesDemo() {
   return (
-    <DemoCanvas title="quotes" intro="Chooses the glyphs used by content:open-quote and content:close-quote. none suppresses them, auto uses locale defaults, and a custom pair list comes through a CSS variable.">
-      <GuidedCounterSection property="quotes" label="quotes:" note="The q element uses open/close quote content internally, so it is a compact way to compare quote glyph choices.">
-        <div style={demoSampleGrid}>
-          <QuoteSample className="quotes:auto">locale default quotes</QuoteSample>
-          <QuoteSample className="quotes:none">no quote glyphs</QuoteSample>
-          <QuoteSample className="quotes:$q" style={{ ["--q" as string]: '"[" "]"' }}>
-            custom bracket quotes
-          </QuoteSample>
-        </div>
-      </GuidedCounterSection>
-    </DemoCanvas>
+    <CounterCanvas
+      title="quotes"
+      intro="Chooses the glyphs used by content:open-quote and content:close-quote. none suppresses them, auto uses locale defaults, and a custom pair list comes through a CSS variable."
+      property="quotes"
+      label="quotes:"
+      note="The q element uses open/close quote content internally, so it is a compact way to compare quote glyph choices."
+    >
+      <div style={demoSampleGrid}>
+        <QuoteSample className="quotes:auto">locale default quotes</QuoteSample>
+        <QuoteSample className="quotes:none">no quote glyphs</QuoteSample>
+        <QuoteSample className="quotes:$q" style={{ ["--q" as string]: '"[" "]"' }}>
+          custom bracket quotes
+        </QuoteSample>
+      </div>
+    </CounterCanvas>
   );
 }

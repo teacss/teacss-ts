@@ -1,7 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoSection } from "../_shared/DemoCanvas";
+import { DemoSection } from "../_shared/DemoCanvas";
 import { LabeledSample } from "../_shared/DemoPrimitives";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
+import { adjustmentsTable, interactivityGuidance } from "./InteractivityDemo";
 
 const frame = { outline: "1px solid color-mix(in oklab, currentColor 13%, transparent)", background: "color-mix(in oklab, currentColor 3%, transparent)", padding: 10 } as const;
 const muted = "color-mix(in oklab, currentColor 58%, transparent)";
@@ -101,9 +103,17 @@ function PrintSheet({ className, title, exact = false }: { className: string; ti
   );
 }
 
+function AuthoredInteractivityCanvas({ title, intro, property = title, label = `${property}:`, note = `Representative authored examples for ${property}.`, children }: { title: string; intro: ReactNode; property?: string; label?: ReactNode; note?: ReactNode; children: ReactNode }) {
+  return (
+    <StandardGeneratedDemo anchorPrefix={`adjustments-${property}`} guidance={(value, className) => interactivityGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={adjustmentsTable} title={title}>
+      {children}
+    </StandardGeneratedDemo>
+  );
+}
+
 export function CursorDemo() {
   return (
-    <DemoCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
+    <AuthoredInteractivityCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
       <DemoSection label="cursor:pointer" note="Signals that a target performs a click action.">
         <div style={row}>
           <ControlButton className="cursor:pointer">click action</ControlButton>
@@ -127,13 +137,13 @@ export function CursorDemo() {
           </div>
         </Surface>
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function PointerEventsDemo() {
   return (
-    <DemoCanvas title="pointer-events" intro="Controls whether an element responds to pointer input.">
+    <AuthoredInteractivityCanvas title="pointer-events" intro="Controls whether an element responds to pointer input.">
       <DemoSection label="pointer-events:auto" note="The element remains the active click target.">
         <Surface className="pointer-events:auto" title="normal target" detail="button receives the pointer event">
           <ControlButton className="pointer-events:auto">open menu</ControlButton>
@@ -162,13 +172,13 @@ export function PointerEventsDemo() {
           </svg>
         </LabeledSample>
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function UserSelectDemo() {
   return (
-    <DemoCanvas title="user-select" intro="Controls whether text can be selected.">
+    <AuthoredInteractivityCanvas title="user-select" intro="Controls whether text can be selected.">
       <DemoSection label="user-select:none" note="Prevents accidental selection on drag handles and command surfaces.">
         <Surface className="user-select:none" title="drag handle" detail="selection disabled" />
       </DemoSection>
@@ -178,13 +188,13 @@ export function UserSelectDemo() {
       <DemoSection label="user-select:text" note="Keeps normal paragraph selection available inside richer surfaces.">
         <Surface className="user-select:text" title="readable note" detail="select any part of this text normally" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function UserDragDemo() {
   return (
-    <DemoCanvas title="user-drag" intro="Controls whether an element can become the dragged item in WebKit-compatible browsers.">
+    <AuthoredInteractivityCanvas title="user-drag" intro="Controls whether an element can become the dragged item in WebKit-compatible browsers.">
       <DemoSection label="user-drag:auto" note="Leaves the browser's default drag behavior in place.">
         <Surface className="user-drag:auto" title="image card" detail="browser decides whether it can be dragged" />
       </DemoSection>
@@ -192,13 +202,13 @@ export function UserDragDemo() {
         <Surface className="user-drag:none" title="drag locked" detail="element itself will not be picked up" />
         <BrowserGatedCssNote property="user-drag" value="none" effect="a guaranteed drag-disable behavior outside WebKit-compatible implementations" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function TouchActionDemo() {
   return (
-    <DemoCanvas title="touch-action" intro="Declares which touch gestures the browser may handle.">
+    <AuthoredInteractivityCanvas title="touch-action" intro="Declares which touch gestures the browser may handle.">
       <DemoSection label="touch-action:auto" note="Keeps normal browser gestures such as scroll and pinch zoom.">
         <GesturePad className="touch-action:auto" title="browser gestures" axis="free" />
       </DemoSection>
@@ -214,13 +224,13 @@ export function TouchActionDemo() {
       <DemoSection label="touch-action:manipulation" note="Keeps pan and pinch behavior while removing double-tap delays.">
         <GesturePad className="touch-action:manipulation" title="fast manipulation" axis="free" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function ResizeDemo() {
   return (
-    <DemoCanvas title="resize" intro="Lets the user drag-resize an element in one or both axes.">
+    <AuthoredInteractivityCanvas title="resize" intro="Lets the user drag-resize an element in one or both axes.">
       <DemoSection label="resize:both" note="A note or editor can grow in both axes.">
         <ResizeBox className="resize:both" label="resizable note" />
       </DemoSection>
@@ -233,13 +243,13 @@ export function ResizeDemo() {
       <DemoSection label="resize:none" note="Removes the resize handle from fixed controls.">
         <ResizeBox className="resize:none" label="fixed size" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function InteractivityControlDemo() {
   return (
-    <DemoCanvas title="interactivity" intro="Controls whether a subtree participates in user interaction.">
+    <AuthoredInteractivityCanvas title="interactivity" intro="Controls whether a subtree participates in user interaction.">
       <DemoSection label="interactivity:auto" note="The panel remains interactive and participates in normal focus and hit testing.">
         <Surface className="interactivity:auto" title="active panel" detail="controls are available">
           <ControlButton className="interactivity:auto">continue</ControlButton>
@@ -253,13 +263,13 @@ export function InteractivityControlDemo() {
         </Surface>
         <BrowserGatedCssNote property="interactivity" value="inert" effect="guaranteed inert-subtree behavior in every browser" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function InterestDelayDemo() {
   return (
-    <DemoCanvas title="interest-delay" intro="Sets the delay before interest-triggered UI opens and closes.">
+    <AuthoredInteractivityCanvas title="interest-delay" intro="Sets the delay before interest-triggered UI opens and closes.">
       <DemoSection label="interest-delay:normal" note="Uses the browser's normal hover or interest timing.">
         <Surface className="interest-delay:normal" title="normal preview" detail="default open and close timing" />
       </DemoSection>
@@ -269,39 +279,39 @@ export function InterestDelayDemo() {
       <DemoSection label="interest-delay:[120ms_400ms]" note="Sets asymmetric timing for fast open and calmer close behavior.">
         <Surface className="interest-delay:[120ms_400ms]" title="asymmetric delay" detail="120ms open, 400ms close" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function InterestDelayStartDemo() {
   return (
-    <DemoCanvas title="interest-delay-start" intro="Sets the opening delay for interest-triggered UI.">
+    <AuthoredInteractivityCanvas title="interest-delay-start" intro="Sets the opening delay for interest-triggered UI.">
       <DemoSection label="interest-delay-start:100" note="Opens the preview quickly after intent is detected.">
         <Surface className="interest-delay-start:100" title="quick open" detail="100ms before showing" />
       </DemoSection>
       <DemoSection label="interest-delay-start:200" note="Requires a more deliberate hover or focus before showing extra UI.">
         <Surface className="interest-delay-start:200" title="delayed open" detail="200ms before showing" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function InterestDelayEndDemo() {
   return (
-    <DemoCanvas title="interest-delay-end" intro="Sets the closing delay for interest-triggered UI.">
+    <AuthoredInteractivityCanvas title="interest-delay-end" intro="Sets the closing delay for interest-triggered UI.">
       <DemoSection label="interest-delay-end:100" note="Hides the preview quickly after interest ends.">
         <Surface className="interest-delay-end:100" title="quick hide" detail="100ms before closing" />
       </DemoSection>
       <DemoSection label="interest-delay-end:[0.4s]" note="Keeps the popover open briefly so small pointer slips do not dismiss it.">
         <Surface className="interest-delay-end:[0.4s]" title="delayed hide" detail="400ms before closing" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function WindowDragDemo() {
   return (
-    <DemoCanvas title="window-drag" intro="Marks regions that can drag an app window in supporting environments.">
+    <AuthoredInteractivityCanvas title="window-drag" intro="Marks regions that can drag an app window in supporting environments.">
       <DemoSection label="window-drag:move" note="A custom title bar can become the drag region.">
         <Surface className="window-drag:move" title="drag region" detail="move the app window" style={{ width: 320 }}>
           <div style={{ display: "flex", gap: 6 }}>
@@ -316,13 +326,13 @@ export function WindowDragDemo() {
           <ControlButton className="window-drag:none">settings</ControlButton>
         </Surface>
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function AppearanceDemo() {
   return (
-    <DemoCanvas title="appearance" intro="Chooses native control chrome or removes it for custom styling.">
+    <AuthoredInteractivityCanvas title="appearance" intro="Chooses native control chrome or removes it for custom styling.">
       <DemoSection label="appearance:auto" note="Uses the platform's normal native control rendering.">
         <LabeledSample label="appearance:auto">
           <select className="appearance:auto" defaultValue="native" style={{ ...frame, width: 220 }}>
@@ -347,13 +357,13 @@ export function AppearanceDemo() {
           </label>
         </LabeledSample>
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function FieldSizingDemo() {
   return (
-    <DemoCanvas title="field-sizing" intro="Lets a form control stay fixed or size itself from its content.">
+    <AuthoredInteractivityCanvas title="field-sizing" intro="Lets a form control stay fixed or size itself from its content.">
       <DemoSection label="field-sizing:fixed" note="Keeps the declared width even when the value is short.">
         <EditableField className="field-sizing:fixed" label="fixed control" value="fixed width control" style={{ width: 260 }} />
       </DemoSection>
@@ -361,13 +371,13 @@ export function FieldSizingDemo() {
         <EditableField className="field-sizing:content" label="content-sized control" value="content-sized control" />
         <BrowserGatedCssNote property="field-sizing" value="content" effect="guaranteed content-sized form controls in every browser" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function CaretShapeDemo() {
   return (
-    <DemoCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
+    <AuthoredInteractivityCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
       <DemoSection label="caret-shape:bar" note="Uses the familiar vertical insertion marker.">
         <CaretPreview className="caret-shape:bar" label="bar caret" caret="bar" />
       </DemoSection>
@@ -378,13 +388,13 @@ export function CaretShapeDemo() {
         <CaretPreview className="caret-shape:underscore" label="underscore caret" caret="underscore" />
         <BrowserGatedCssNote property="caret-shape" value="block" effect="guaranteed live caret-shape rendering" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function CaretAnimationDemo() {
   return (
-    <DemoCanvas title="caret-animation" intro="Controls whether the insertion caret follows browser-managed animation.">
+    <AuthoredInteractivityCanvas title="caret-animation" intro="Controls whether the insertion caret follows browser-managed animation.">
       <DemoSection label="caret-animation:auto" note="Lets the browser manage the caret blink.">
         <CaretPreview className="caret-animation:auto" label="automatic blink" caret="blink" />
       </DemoSection>
@@ -392,19 +402,19 @@ export function CaretAnimationDemo() {
         <CaretPreview className="caret-animation:manual" label="manual blink" caret="manual" />
         <BrowserGatedCssNote property="caret-animation" value="manual" effect="guaranteed live caret animation behavior" />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }
 
 export function PrintColorAdjustDemo() {
   return (
-    <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may simplify backgrounds and colors when printing.">
+    <AuthoredInteractivityCanvas title="print-color-adjust" intro="Tells the browser whether it may simplify backgrounds and colors when printing.">
       <DemoSection label="print-color-adjust:economy" note="Allows decorative color to be simplified for ink or contrast.">
         <PrintSheet className="print-color-adjust:economy" title="economy print" />
       </DemoSection>
       <DemoSection label="print-color-adjust:exact" note="Preserves brand-critical colors when the color carries meaning.">
         <PrintSheet className="print-color-adjust:exact" title="brand-critical colors" exact />
       </DemoSection>
-    </DemoCanvas>
+    </AuthoredInteractivityCanvas>
   );
 }

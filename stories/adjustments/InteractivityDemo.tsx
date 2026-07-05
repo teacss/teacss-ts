@@ -1,15 +1,14 @@
 import type { ReactNode } from "react";
-import { DemoCanvas } from "../_shared/DemoCanvas";
 import { demoChip, demoFrame } from "../_shared/DemoPrimitives";
-import { GeneratedRuleGuidanceSection } from "../_shared/GeneratedRuleGuidanceSection";
 import { cascadeGuidance, type GeneratedVocabTable } from "../_shared/generatedGuidance";
-import { type RuleGuidanceRow, RuleGuidanceSection, rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { rulePreviewRow } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { BrowserGatedCssNote } from "../_shared/SupportNotes";
 import tables from "../_vocab/tables.generated.json";
 
 const frame = demoFrame;
 const chip = { ...demoChip, padding: "6px 10px", background: "#fff" } as const;
-const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
+export const adjustmentsTable = { ...tables.adjustments, ...tables.navigations } as GeneratedVocabTable;
 
 // Per-property demos: each renders above its property's reference list.
 
@@ -39,13 +38,7 @@ const appearanceValues = [
   ["unset", "Use inherit when inherited, otherwise use the initial value."],
 ] as const;
 
-const appearanceRows = appearanceValues.map(
-  ([value, guidance]): RuleGuidanceRow => ({
-    className: `appearance:${value}`,
-    guidance,
-    css: `appearance:${value};`,
-  }),
-);
+const appearanceGuidanceByValue = new Map<string, ReactNode>(appearanceValues);
 
 function paletteColorGuidance(property: string, value: string) {
   if (value === "transparent") return `Makes ${property} transparent.`;
@@ -89,11 +82,12 @@ function cursorGuidance(value: string) {
   return `Shows the ${value} cursor.`;
 }
 
-function interactivityGuidance(property: string, value: string, className: string) {
+export function interactivityGuidance(property: string, value: string, className: string) {
   const cascade = cascadeGuidance(property, value);
   if (cascade) return cascade;
 
   if (property === "accent-color") return paletteColorGuidance(property, value);
+  if (property === "appearance") return appearanceGuidanceByValue.get(value) ?? `Uses ${className} to set appearance to ${value}.`;
   if (property === "caret-color") return paletteColorGuidance(property, value);
   if (property === "cursor") return cursorGuidance(value);
 
@@ -202,11 +196,11 @@ function interactivityGuidance(property: string, value: string, className: strin
   return `Uses ${className} to set ${property} to ${value}.`;
 }
 
-function GuidedInteractivitySection({ property, label = `${property}:`, note, children }: { property: string; label?: string; note: ReactNode; children: ReactNode }) {
+function InteractivityCanvas({ title, intro, property, label = `${property}:`, note, children }: { title: string; intro: ReactNode; property: string; label?: ReactNode; note: ReactNode; children: ReactNode }) {
   return (
-    <GeneratedRuleGuidanceSection table={adjustmentsTable} property={property} label={label} note={note} guidance={(value, className) => interactivityGuidance(property, value, className)} anchorPrefix={`adjustments-${property}`}>
+    <StandardGeneratedDemo anchorPrefix={`adjustments-${property}`} guidance={(value, className) => interactivityGuidance(property, value, className)} intro={intro} label={label} note={note} property={property} table={adjustmentsTable} title={title}>
       {children}
-    </GeneratedRuleGuidanceSection>
+    </StandardGeneratedDemo>
   );
 }
 
@@ -230,269 +224,255 @@ function SpatialNavGrid({ className, label, caption, activeIndex = 4 }: { classN
 
 export function CursorDemo() {
   return (
-    <DemoCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element.">
-      <GuidedInteractivitySection property="cursor" label="cursor:" note="Cursor utilities communicate what kind of mouse interaction is available. Hover the representative chips after the value list to see common shapes.">
-        <div style={{ ...frame, display: "flex", gap: 8, flexWrap: "wrap" }}>
-          <span className="cursor:pointer" style={chip}>
-            pointer
-          </span>
-          <span className="cursor:grab" style={chip}>
-            grab
-          </span>
-          <span className="cursor:move" style={chip}>
-            move
-          </span>
-          <span className="cursor:text" style={chip}>
-            text
-          </span>
-          <span className="cursor:crosshair" style={chip}>
-            crosshair
-          </span>
-          <span className="cursor:help" style={chip}>
-            help
-          </span>
-          <span className="cursor:not-allowed" style={chip}>
-            not-allowed
-          </span>
-          <span className="cursor:wait" style={chip}>
-            wait
-          </span>
-          <span className="cursor:progress" style={chip}>
-            progress
-          </span>
-          <span className="cursor:zoom-in" style={chip}>
-            zoom-in
-          </span>
-          <span className="cursor:col-resize" style={chip}>
-            col-resize
-          </span>
-          <span className="cursor:ns-resize" style={chip}>
-            ns-resize
-          </span>
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="cursor" intro="Sets the mouse cursor shown when hovering the element." property="cursor" label="cursor:" note="Cursor utilities communicate what kind of mouse interaction is available. Hover the representative chips after the value list to see common shapes.">
+      <div style={{ ...frame, display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <span className="cursor:pointer" style={chip}>
+          pointer
+        </span>
+        <span className="cursor:grab" style={chip}>
+          grab
+        </span>
+        <span className="cursor:move" style={chip}>
+          move
+        </span>
+        <span className="cursor:text" style={chip}>
+          text
+        </span>
+        <span className="cursor:crosshair" style={chip}>
+          crosshair
+        </span>
+        <span className="cursor:help" style={chip}>
+          help
+        </span>
+        <span className="cursor:not-allowed" style={chip}>
+          not-allowed
+        </span>
+        <span className="cursor:wait" style={chip}>
+          wait
+        </span>
+        <span className="cursor:progress" style={chip}>
+          progress
+        </span>
+        <span className="cursor:zoom-in" style={chip}>
+          zoom-in
+        </span>
+        <span className="cursor:col-resize" style={chip}>
+          col-resize
+        </span>
+        <span className="cursor:ns-resize" style={chip}>
+          ns-resize
+        </span>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function AccentColorDemo() {
   return (
-    <DemoCanvas title="accent-color" intro="Tints native form controls without restyling them from scratch.">
-      <GuidedInteractivitySection property="accent-color" label="accent-color:" note="Accent color accepts TeaCSS palette values plus transparent, currentColor, black, and white. It affects native form controls that expose an accent.">
-        <div style={{ display: "grid", gap: 8 }}>
-          <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-            <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
-            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
-            </label>
-            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
-            </label>
-            <input className="accent-color:teal-500" type="range" defaultValue={60} />
-          </div>
-          <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
-            <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
-            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
-            </label>
-            <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
-              <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
-            </label>
-            <input className="accent-color:teal-500" type="range" defaultValue={40} />
-          </div>
+    <InteractivityCanvas title="accent-color" intro="Tints native form controls without restyling them from scratch." property="accent-color" label="accent-color:" note="Accent color accepts TeaCSS palette values plus transparent, currentColor, black, and white. It affects native form controls that expose an accent.">
+      <div style={{ display: "grid", gap: 8 }}>
+        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
+          <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
+          </label>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
+          </label>
+          <input className="accent-color:teal-500" type="range" defaultValue={60} />
         </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+        <div style={{ ...frame, display: "flex", gap: 16, alignItems: "center" }}>
+          <span style={{ minWidth: 92, fontFamily: "ui-monospace, monospace", color: "#0f766e" }}>teal-500</span>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input className="accent-color:teal-500" type="checkbox" defaultChecked /> checkbox
+          </label>
+          <label style={{ display: "flex", gap: 6, alignItems: "center" }}>
+            <input className="accent-color:teal-500" type="radio" defaultChecked /> radio
+          </label>
+          <input className="accent-color:teal-500" type="range" defaultValue={40} />
+        </div>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function CaretColorDemo() {
   return (
-    <DemoCanvas title="caret-color" intro="Colors the text-insertion caret in editable fields.">
-      <GuidedInteractivitySection property="caret-color" label="caret-color:" note="Caret color accepts the TeaCSS palette plus transparent, currentColor, black, and white. Click into the field to see the representative color.">
-        <input className="caret-color:pink-500" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="caret-color" intro="Colors the text-insertion caret in editable fields." property="caret-color" label="caret-color:" note="Caret color accepts the TeaCSS palette plus transparent, currentColor, black, and white. Click into the field to see the representative color.">
+      <input className="caret-color:pink-500" defaultValue="click to see the caret" style={{ ...frame, width: 240 }} />
+    </InteractivityCanvas>
   );
 }
 
 export function CaretShapeDemo() {
   return (
-    <DemoCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore.">
-      <GuidedInteractivitySection property="caret-shape" label="caret-shape:" note="Caret shape changes the insertion marker in editable text fields where the browser supports it. Click into the field to inspect the representative block value.">
-        <input className="caret-shape:block caret-color:teal-500" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="caret-shape" intro="Renders the text caret as a bar, block, or underscore." property="caret-shape" label="caret-shape:" note="Caret shape changes the insertion marker in editable text fields where the browser supports it. Click into the field to inspect the representative block value.">
+      <input className="caret-shape:block caret-color:teal-500" defaultValue="block-shaped caret" style={{ ...frame, width: 240 }} />
+    </InteractivityCanvas>
   );
 }
 
 export function UserSelectDemo() {
   return (
-    <DemoCanvas title="user-select" intro="Controls whether text can be selected with the mouse or keyboard.">
-      <GuidedInteractivitySection property="user-select" label="user-select:" note="Selection utilities are useful when a surface alternates between readable text, copyable snippets, and drag-like controls.">
-        <div style={{ display: "grid", gap: 8 }}>
-          <p className="user-select:none" style={{ ...frame, margin: 0 }}>
-            try to select this drag handle text
-          </p>
-          <p className="user-select:all" style={{ ...frame, margin: 0 }}>
-            click once to select this whole copyable token
-          </p>
-          <p className="user-select:text" style={{ ...frame, margin: 0 }}>
-            select any part of this normal paragraph freely
-          </p>
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="user-select" intro="Controls whether text can be selected with the mouse or keyboard." property="user-select" label="user-select:" note="Selection utilities are useful when a surface alternates between readable text, copyable snippets, and drag-like controls.">
+      <div style={{ display: "grid", gap: 8 }}>
+        <p className="user-select:none" style={{ ...frame, margin: 0 }}>
+          try to select this drag handle text
+        </p>
+        <p className="user-select:all" style={{ ...frame, margin: 0 }}>
+          click once to select this whole copyable token
+        </p>
+        <p className="user-select:text" style={{ ...frame, margin: 0 }}>
+          select any part of this normal paragraph freely
+        </p>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function PointerEventsDemo() {
   return (
-    <DemoCanvas title="pointer-events" intro="Controls whether an element responds to mouse and pointer input.">
-      <GuidedInteractivitySection property="pointer-events" label="pointer-events:" note="HTML mostly uses auto or none; SVG adds paint-aware click target values for fill, stroke, and bounding boxes.">
-        <div style={rulePreviewRow}>
-          <button type="button" className="pointer-events:auto" style={frame}>
-            normal click target
-          </button>
-          <button type="button" className="pointer-events:none" style={{ ...frame, opacity: 0.6, cursor: "default" }}>
-            pass-through target
-          </button>
-          <svg className="pointer-events:stroke" aria-label="SVG stroke click target" viewBox="0 0 120 64" style={{ ...frame, width: 160, height: 88 }}>
-            <title>SVG stroke click target</title>
-            <circle cx="60" cy="32" r="22" fill="transparent" stroke="#0f766e" strokeWidth="14" />
-          </svg>
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="pointer-events" intro="Controls whether an element responds to mouse and pointer input." property="pointer-events" label="pointer-events:" note="HTML mostly uses auto or none; SVG adds paint-aware click target values for fill, stroke, and bounding boxes.">
+      <div style={rulePreviewRow}>
+        <button type="button" className="pointer-events:auto" style={frame}>
+          normal click target
+        </button>
+        <button type="button" className="pointer-events:none" style={{ ...frame, opacity: 0.6, cursor: "default" }}>
+          pass-through target
+        </button>
+        <svg className="pointer-events:stroke" aria-label="SVG stroke click target" viewBox="0 0 120 64" style={{ ...frame, width: 160, height: 88 }}>
+          <title>SVG stroke click target</title>
+          <circle cx="60" cy="32" r="22" fill="transparent" stroke="#0f766e" strokeWidth="14" />
+        </svg>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function ResizeDemo() {
   return (
-    <DemoCanvas title="resize" intro="Lets the user drag-resize an element, in one or both axes.">
-      <GuidedInteractivitySection property="resize" label="resize:" note="Physical values name screen axes; logical values follow writing mode. TeaCSS also keeps x/y aliases for horizontal/vertical.">
-        <div style={rulePreviewRow}>
-          <textarea className="resize:both" defaultValue="both axes" style={{ ...frame, width: 180, height: 60 }} />
-          <textarea className="resize:horizontal" defaultValue="horizontal only" style={{ ...frame, width: 180, height: 60 }} />
-          <textarea className="resize:vertical" defaultValue="vertical only" style={{ ...frame, width: 180, height: 60 }} />
-          <textarea className="resize:none" defaultValue="no handle" style={{ ...frame, width: 180, height: 60 }} />
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="resize" intro="Lets the user drag-resize an element, in one or both axes." property="resize" label="resize:" note="Physical values name screen axes; logical values follow writing mode. TeaCSS also keeps x/y aliases for horizontal/vertical.">
+      <div style={rulePreviewRow}>
+        <textarea className="resize:both" defaultValue="both axes" style={{ ...frame, width: 180, height: 60 }} />
+        <textarea className="resize:horizontal" defaultValue="horizontal only" style={{ ...frame, width: 180, height: 60 }} />
+        <textarea className="resize:vertical" defaultValue="vertical only" style={{ ...frame, width: 180, height: 60 }} />
+        <textarea className="resize:none" defaultValue="no handle" style={{ ...frame, width: 180, height: 60 }} />
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function AppearanceDemo() {
   return (
-    <DemoCanvas title="appearance" intro="Strips a control's native chrome so it can be styled from scratch.">
-      <RuleGuidanceSection label="appearance:" note="Appearance utilities choose the browser-native control style, or remove it for custom styling." rows={appearanceRows} guidanceHeader="Description" anchorPrefix="appearance">
-        <div style={rulePreviewRow}>
-          <select className="appearance:auto" defaultValue="native" style={{ ...frame, width: 190 }}>
-            <option value="native">appearance:auto</option>
-          </select>
-          <select className="appearance:none" defaultValue="custom" style={{ ...frame, width: 190, borderRadius: 0, border: "2px solid #0f766e" }}>
-            <option value="custom">appearance:none</option>
-          </select>
-          <input className="appearance:searchfield" type="search" defaultValue="searchfield" style={{ ...frame, width: 190 }} />
-          <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center" }}>
-            <input className="appearance:checkbox" type="checkbox" defaultChecked /> checkbox
-          </label>
-          <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center" }}>
-            <input className="appearance:radio" type="radio" defaultChecked /> radio
-          </label>
-          <meter className="appearance:meter" min={0} max={100} value={72} style={{ ...frame, width: 190 }}>
-            72%
-          </meter>
-          <progress className="appearance:progress-bar" max={100} value={52} style={{ ...frame, width: 190 }}>
-            52%
-          </progress>
-        </div>
-      </RuleGuidanceSection>
-    </DemoCanvas>
+    <InteractivityCanvas title="appearance" intro="Strips a control's native chrome so it can be styled from scratch." property="appearance" label="appearance:" note="Appearance utilities choose the browser-native control style, or remove it for custom styling.">
+      <div style={rulePreviewRow}>
+        <select className="appearance:auto" defaultValue="native" style={{ ...frame, width: 190 }}>
+          <option value="native">appearance:auto</option>
+        </select>
+        <select className="appearance:none" defaultValue="custom" style={{ ...frame, width: 190, borderRadius: 0, border: "2px solid #0f766e" }}>
+          <option value="custom">appearance:none</option>
+        </select>
+        <input className="appearance:searchfield" type="search" defaultValue="searchfield" style={{ ...frame, width: 190 }} />
+        <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center" }}>
+          <input className="appearance:checkbox" type="checkbox" defaultChecked /> checkbox
+        </label>
+        <label style={{ ...frame, display: "flex", gap: 8, alignItems: "center" }}>
+          <input className="appearance:radio" type="radio" defaultChecked /> radio
+        </label>
+        <meter className="appearance:meter" min={0} max={100} value={72} style={{ ...frame, width: 190 }}>
+          72%
+        </meter>
+        <progress className="appearance:progress-bar" max={100} value={52} style={{ ...frame, width: 190 }}>
+          52%
+        </progress>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function TouchActionDemo() {
   return (
-    <DemoCanvas title="touch-action" intro="Declares which touch gestures the browser may handle on the element.">
-      <GuidedInteractivitySection property="touch-action" label="touch-action:" note="Touch action is a contract with the browser: keep browser gestures when the page should scroll or zoom, remove them for a custom gesture surface.">
-        <div style={rulePreviewRow}>
-          <div className="touch-action:auto" style={frame}>
-            browser gestures allowed
-          </div>
-          <div className="touch-action:pan-x" style={frame}>
-            horizontal pan surface
-          </div>
-          <div className="touch-action:pan-y" style={frame}>
-            vertical pan surface
-          </div>
-          <div className="touch-action:none" style={frame}>
-            custom gesture surface
-          </div>
+    <InteractivityCanvas
+      title="touch-action"
+      intro="Declares which touch gestures the browser may handle on the element."
+      property="touch-action"
+      label="touch-action:"
+      note="Touch action is a contract with the browser: keep browser gestures when the page should scroll or zoom, remove them for a custom gesture surface."
+    >
+      <div style={rulePreviewRow}>
+        <div className="touch-action:auto" style={frame}>
+          browser gestures allowed
         </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+        <div className="touch-action:pan-x" style={frame}>
+          horizontal pan surface
+        </div>
+        <div className="touch-action:pan-y" style={frame}>
+          vertical pan surface
+        </div>
+        <div className="touch-action:none" style={frame}>
+          custom gesture surface
+        </div>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function ColorSchemeDemo() {
   return (
-    <DemoCanvas title="color-scheme" intro="Opts a subtree into the browser's light or dark UI for native widgets.">
-      <GuidedInteractivitySection property="color-scheme" label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals.">
-        <div style={rulePreviewRow}>
-          <div className="color-scheme:light" style={{ ...frame, background: "#fff", color: "#18181b" }}>
-            <input defaultValue="light native widgets" style={{ width: 180 }} />
-          </div>
-          <div className="color-scheme:dark" style={{ ...frame, background: "#27272a", color: "#fafafa" }}>
-            <input defaultValue="dark native widgets" style={{ width: 180 }} />
-          </div>
-          <div className="color-scheme:light-dark" style={{ ...frame }}>
-            <input defaultValue="light dark support" style={{ width: 180 }} />
-          </div>
+    <InteractivityCanvas title="color-scheme" intro="Opts a subtree into the browser's light or dark UI for native widgets." property="color-scheme" label="color-scheme:" note="Color scheme affects browser-rendered native widgets such as inputs, selects, scrollbars, and form control internals.">
+      <div style={rulePreviewRow}>
+        <div className="color-scheme:light" style={{ ...frame, background: "#fff", color: "#18181b" }}>
+          <input defaultValue="light native widgets" style={{ width: 180 }} />
         </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+        <div className="color-scheme:dark" style={{ ...frame, background: "#27272a", color: "#fafafa" }}>
+          <input defaultValue="dark native widgets" style={{ width: 180 }} />
+        </div>
+        <div className="color-scheme:light-dark" style={{ ...frame }}>
+          <input defaultValue="light dark support" style={{ width: 180 }} />
+        </div>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function FieldSizingDemo() {
   return (
-    <DemoCanvas title="field-sizing" intro="Lets a form control size itself to its content instead of a fixed box.">
-      <GuidedInteractivitySection property="field-sizing" label="field-sizing:" note="Fixed controls obey the declared box; content-sized controls can grow to fit their own value in supported browsers.">
-        <div style={rulePreviewRow}>
-          <input className="field-sizing:fixed" defaultValue="fixed width control" style={{ ...frame, width: 180 }} />
-          <input className="field-sizing:content" defaultValue="content-sized control" style={frame} />
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="field-sizing" intro="Lets a form control size itself to its content instead of a fixed box." property="field-sizing" label="field-sizing:" note="Fixed controls obey the declared box; content-sized controls can grow to fit their own value in supported browsers.">
+      <div style={rulePreviewRow}>
+        <input className="field-sizing:fixed" defaultValue="fixed width control" style={{ ...frame, width: 180 }} />
+        <input className="field-sizing:content" defaultValue="content-sized control" style={frame} />
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function UserDragDemo() {
   return (
-    <DemoCanvas title="user-drag" intro="Controls whether an element can be picked up and dragged with the mouse (WebKit).">
-      <GuidedInteractivitySection property="user-drag" label="user-drag:" note="User drag is WebKit-specific. It controls whether an element itself can become the dragged item.">
-        <BrowserGatedCssNote property="user-drag" value="none" effect="a guaranteed drag-disable behavior outside WebKit-compatible implementations" />
-        <div style={{ ...frame, display: "flex", gap: 8 }}>
-          <span style={chip}>draggable (default)</span>
-          <span className="user-drag:none" style={chip}>
-            user-drag:none
-          </span>
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas title="user-drag" intro="Controls whether an element can be picked up and dragged with the mouse (WebKit)." property="user-drag" label="user-drag:" note="User drag is WebKit-specific. It controls whether an element itself can become the dragged item.">
+      <BrowserGatedCssNote property="user-drag" value="none" effect="a guaranteed drag-disable behavior outside WebKit-compatible implementations" />
+      <div style={{ ...frame, display: "flex", gap: 8 }}>
+        <span style={chip}>draggable (default)</span>
+        <span className="user-drag:none" style={chip}>
+          user-drag:none
+        </span>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function PrintColorAdjustDemo() {
   return (
-    <DemoCanvas title="print-color-adjust" intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing.">
-      <GuidedInteractivitySection property="print-color-adjust" label="print-color-adjust:" note="Print color adjustment only affects printed output. Use exact when color is part of the information, not just decoration.">
-        <div className="print-color-adjust:exact bg-color:teal-500" style={{ ...frame, color: "#fff" }}>
-          prints its background exactly
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas
+      title="print-color-adjust"
+      intro="Tells the browser whether it may strip backgrounds and colors to save ink when printing."
+      property="print-color-adjust"
+      label="print-color-adjust:"
+      note="Print color adjustment only affects printed output. Use exact when color is part of the information, not just decoration."
+    >
+      <div className="print-color-adjust:exact bg-color:teal-500" style={{ ...frame, color: "#fff" }}>
+        prints its background exactly
+      </div>
+    </InteractivityCanvas>
   );
 }
 
@@ -504,91 +484,107 @@ export function DynamicRangeLimitDemo() {
   ] as const;
 
   return (
-    <DemoCanvas title="dynamic-range-limit" intro="Controls how much HDR highlight range descendants may use.">
-      <GuidedInteractivitySection property="dynamic-range-limit" label="dynamic-range-limit:" note="Dynamic range limit is inherited. Use the keywords for broad SDR/HDR policy, or a bracketed dynamic-range-limit-mix() function when a gradual mix is needed.">
-        <div style={{ ...frame, display: "grid", gap: 8, maxWidth: 620 }}>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
-            {panels.map((panel) => (
-              <div key={panel.token} className={panel.token} style={{ border: "1px solid #d4d4d8", background: panel.background, color: panel.color, padding: 12 }}>
-                <strong style={{ display: "block", marginBottom: 6 }}>{panel.label}</strong>
-                <span style={{ fontSize: 13, lineHeight: 1.35 }}>{panel.caption}</span>
-              </div>
-            ))}
-          </div>
-          <code className="dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]" style={{ display: "block", padding: "8px 10px", background: "#f4f4f5", border: "1px solid #d4d4d8", whiteSpace: "normal" }}>
-            dynamic-range-limit: dynamic-range-limit-mix(standard 40%, no-limit 60%)
-          </code>
+    <InteractivityCanvas
+      title="dynamic-range-limit"
+      intro="Controls how much HDR highlight range descendants may use."
+      property="dynamic-range-limit"
+      label="dynamic-range-limit:"
+      note="Dynamic range limit is inherited. Use the keywords for broad SDR/HDR policy, or a bracketed dynamic-range-limit-mix() function when a gradual mix is needed."
+    >
+      <div style={{ ...frame, display: "grid", gap: 8, maxWidth: 620 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8 }}>
+          {panels.map((panel) => (
+            <div key={panel.token} className={panel.token} style={{ border: "1px solid #d4d4d8", background: panel.background, color: panel.color, padding: 12 }}>
+              <strong style={{ display: "block", marginBottom: 6 }}>{panel.label}</strong>
+              <span style={{ fontSize: 13, lineHeight: 1.35 }}>{panel.caption}</span>
+            </div>
+          ))}
         </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+        <code className="dynamic-range-limit:[dynamic-range-limit-mix(standard_40%,no-limit_60%)]" style={{ display: "block", padding: "8px 10px", background: "#f4f4f5", border: "1px solid #d4d4d8", whiteSpace: "normal" }}>
+          dynamic-range-limit: dynamic-range-limit-mix(standard 40%, no-limit 60%)
+        </code>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function SpatialNavigationContainDemo() {
   return (
-    <DemoCanvas title="spatial-navigation-contain" intro="Creates a boundary for directional focus navigation.">
-      <GuidedInteractivitySection property="spatial-navigation-contain" label="spatial-navigation-contain:" note="Use contain when a related grid, menu, or remote-control surface should search its own focusable items before jumping to surrounding controls.">
-        <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
-        <div style={rulePreviewRow}>
-          <SpatialNavGrid className="spatial-navigation-contain:auto" label="auto" caption="Uses default container discovery." />
-          <SpatialNavGrid className="spatial-navigation-contain:contain" label="contain" caption="Keeps directional focus local first." />
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas
+      title="spatial-navigation-contain"
+      intro="Creates a boundary for directional focus navigation."
+      property="spatial-navigation-contain"
+      label="spatial-navigation-contain:"
+      note="Use contain when a related grid, menu, or remote-control surface should search its own focusable items before jumping to surrounding controls."
+    >
+      <BrowserGatedCssNote property="spatial-navigation-contain" value="contain" effect="guaranteed live directional focus containment" />
+      <div style={rulePreviewRow}>
+        <SpatialNavGrid className="spatial-navigation-contain:auto" label="auto" caption="Uses default container discovery." />
+        <SpatialNavGrid className="spatial-navigation-contain:contain" label="contain" caption="Keeps directional focus local first." />
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function SpatialNavigationActionDemo() {
   return (
-    <DemoCanvas title="spatial-navigation-action" intro="Chooses whether directional navigation moves focus or scrolls a scroll container.">
-      <GuidedInteractivitySection property="spatial-navigation-action" label="spatial-navigation-action:" note="Set action on a scroll container when a direction key should consistently favor focus movement, scrolling, or the browser default.">
-        <BrowserGatedCssNote property="spatial-navigation-action" value="focus" effect="guaranteed live keyboard directional navigation behavior" />
-        <div style={rulePreviewRow}>
-          <div className="spatial-navigation-action:auto" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
-            <strong>auto</strong>
-            <span>browser chooses focus or scroll</span>
+    <InteractivityCanvas
+      title="spatial-navigation-action"
+      intro="Chooses whether directional navigation moves focus or scrolls a scroll container."
+      property="spatial-navigation-action"
+      label="spatial-navigation-action:"
+      note="Set action on a scroll container when a direction key should consistently favor focus movement, scrolling, or the browser default."
+    >
+      <BrowserGatedCssNote property="spatial-navigation-action" value="focus" effect="guaranteed live keyboard directional navigation behavior" />
+      <div style={rulePreviewRow}>
+        <div className="spatial-navigation-action:auto" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+          <strong>auto</strong>
+          <span>browser chooses focus or scroll</span>
+          <button type="button" style={chip}>
+            first item
+          </button>
+          <button type="button" style={chip}>
+            second item
+          </button>
+        </div>
+        <div className="spatial-navigation-action:focus" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+          <strong>focus</strong>
+          <span>move to the next focus target</span>
+          <button type="button" style={chip}>
+            nearby item
+          </button>
+          <button type="button" style={chip}>
+            aligned item
+          </button>
+        </div>
+        <div className="spatial-navigation-action:scroll" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
+          <strong>scroll</strong>
+          <span>scroll container first</span>
+          <div style={{ height: 88, display: "grid", alignContent: "end" }}>
             <button type="button" style={chip}>
-              first item
+              lower item
             </button>
-            <button type="button" style={chip}>
-              second item
-            </button>
-          </div>
-          <div className="spatial-navigation-action:focus" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
-            <strong>focus</strong>
-            <span>move to the next focus target</span>
-            <button type="button" style={chip}>
-              nearby item
-            </button>
-            <button type="button" style={chip}>
-              aligned item
-            </button>
-          </div>
-          <div className="spatial-navigation-action:scroll" style={{ ...frame, display: "grid", gap: 8, maxHeight: 120, overflowY: "auto", minWidth: 180 }}>
-            <strong>scroll</strong>
-            <span>scroll container first</span>
-            <div style={{ height: 88, display: "grid", alignContent: "end" }}>
-              <button type="button" style={chip}>
-                lower item
-              </button>
-            </div>
           </div>
         </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+      </div>
+    </InteractivityCanvas>
   );
 }
 
 export function SpatialNavigationFunctionDemo() {
   return (
-    <DemoCanvas title="spatial-navigation-function" intro="Chooses the algorithm used to pick the next directional focus target.">
-      <GuidedInteractivitySection property="spatial-navigation-function" label="spatial-navigation-function:" note="Use normal for distance-based selection, or grid when aligned rows and columns should be favored by directional focus navigation.">
-        <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="a guaranteed live spatial-navigation algorithm change" />
-        <div style={rulePreviewRow}>
-          <SpatialNavGrid className="spatial-navigation-function:normal" label="normal" caption="Nearest candidate wins by distance." activeIndex={1} />
-          <SpatialNavGrid className="spatial-navigation-function:grid" label="grid" caption="Grid-oriented movement favors alignment." activeIndex={3} />
-        </div>
-      </GuidedInteractivitySection>
-    </DemoCanvas>
+    <InteractivityCanvas
+      title="spatial-navigation-function"
+      intro="Chooses the algorithm used to pick the next directional focus target."
+      property="spatial-navigation-function"
+      label="spatial-navigation-function:"
+      note="Use normal for distance-based selection, or grid when aligned rows and columns should be favored by directional focus navigation."
+    >
+      <BrowserGatedCssNote property="spatial-navigation-function" value="grid" effect="a guaranteed live spatial-navigation algorithm change" />
+      <div style={rulePreviewRow}>
+        <SpatialNavGrid className="spatial-navigation-function:normal" label="normal" caption="Nearest candidate wins by distance." activeIndex={1} />
+        <SpatialNavGrid className="spatial-navigation-function:grid" label="grid" caption="Grid-oriented movement favors alignment." activeIndex={3} />
+      </div>
+    </InteractivityCanvas>
   );
 }

@@ -1,12 +1,12 @@
 import { cssNamedColors, globalKeywords } from "@teacss/rule-helpers/constants";
 import type { CSSProperties, ReactNode } from "react";
-import { DemoCanvas, DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
+import { DemoCanvasWithReference, DemoSection } from "../_shared/DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "../_shared/DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
 import type { RuleReferenceGroup } from "../_shared/RuleTokenGallery";
+import { StandardGeneratedDemo } from "../_shared/StandardGeneratedSections";
 import { type CoreExampleGroup, CoreExampleGroups, TokenReferenceGroups, tokenReferenceNaturalColumnsCss, tokenReferenceTitles } from "../_shared/StandardStorySections";
 import tables from "../_vocab/tables.generated.json";
-import { GuidedBorderSection } from "./BordersDemo";
 
 // A gradient border needs a width — `border-width:4` here. The interior stays
 // transparent; the gradient paints the 4px border. (border-image ignores
@@ -50,6 +50,13 @@ function BorderGradientSamples({ samples, sampleStyle = box }: { samples: readon
 }
 
 function borderGradientGuidance(property: string, value: string, className: string) {
+  if (property === "border-linear") {
+    if (className === "border-linear") return "Creates a default top-to-bottom linear gradient border.";
+    if (className.startsWith("border-linear-to:")) return `Points the linear border gradient toward ${value.replace("-", " ")}.`;
+    if (value === "oklch") return "Blends border gradient colors through OKLCH for a more perceptual color path.";
+    if (value === "longer") return "Uses the longer hue interpolation path for hue-aware border gradient blending.";
+    return `Sets the linear border gradient angle to ${value}.`;
+  }
   if (property === "border-radial") {
     if (className === "border-radial") return "Creates the default centered radial gradient border.";
     if (className.startsWith("border-radial-at:")) return `Moves the radial border gradient center to ${value.replace("-", " ")}.`;
@@ -61,10 +68,10 @@ function borderGradientGuidance(property: string, value: string, className: stri
     if (className.startsWith("border-conic-at:")) return `Moves the conic border gradient center to ${value.replace("-", " ")}.`;
     return `Starts the conic border gradient sweep at ${value}.`;
   }
-  if (property === "border-from" || property === "border-to") {
-    const stop = property.slice("border-".length) as "from" | "to";
+  if (property === "border-from" || property === "border-via" || property === "border-to") {
+    const stop = property.slice("border-".length) as "from" | "via" | "to";
     if (className.includes("-position:")) return `Places the ${stop} border gradient stop at ${value}.`;
-    const label = stop === "from" ? "start" : "end";
+    const label = stop === "from" ? "start" : stop === "via" ? "middle" : "end";
     if (value === "transparent") return `Makes the ${label} gradient border color stop transparent.`;
     if (value === "current") return `Uses currentColor for the ${label} gradient border color stop.`;
     if (value === "black" || value === "white") return `Uses literal ${value} for the ${label} gradient border color stop.`;
@@ -230,11 +237,18 @@ function borderGradientStopTokenReference(property: "border-from" | "border-to",
 
 function GradientBorderCanvas({ property, intro, children }: { property: string; intro: string; children: ReactNode }) {
   return (
-    <DemoCanvas title={property} intro={intro}>
-      <GuidedBorderSection property={property} label={`${property}:`} note="Hover any gradient-border token for usage and emitted border-image CSS.">
-        {children}
-      </GuidedBorderSection>
-    </DemoCanvas>
+    <StandardGeneratedDemo
+      anchorPrefix={`borders-${property}`}
+      guidance={(value, className) => borderGradientGuidance(property, value, className)}
+      intro={intro}
+      label={`${property}:`}
+      note="Hover any gradient-border token for usage and emitted border-image CSS."
+      property={property}
+      table={bordersTable}
+      title={property}
+    >
+      {children}
+    </StandardGeneratedDemo>
   );
 }
 

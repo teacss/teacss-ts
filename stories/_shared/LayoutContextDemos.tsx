@@ -1,9 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
 import tables from "../_vocab/tables.generated.json";
-import { DemoCanvas } from "./DemoCanvas";
 import { demoSampleGrid, LabeledSample } from "./DemoPrimitives";
 import { type GeneratedGuidanceRow, type GeneratedVocabTable, rowsForGeneratedGuidance } from "./generatedGuidance";
-import { RuleGuidanceSection } from "./RuleTokenGallery";
+import { StandardGeneratedDemo } from "./StandardGeneratedSections";
 import { BrowserGatedCssNote, BrowserGatedNote } from "./SupportNotes";
 
 type ContextRow = GeneratedGuidanceRow;
@@ -155,13 +154,13 @@ function wrapThroughGuidance(value: string) {
 }
 
 function GuidedContextDemo({ title, intro, label, note, rows, children, support }: { title: string; intro: ReactNode; label?: string; note: ReactNode; rows: readonly ContextRow[]; children: ReactNode; support?: ReactNode }) {
+  const guidance = (value: string, className: string) => rows.find((row) => row.className === className)?.guidance ?? rows.find((row) => row.value === value)?.guidance ?? `Sets ${title} to ${value}.`;
+
   return (
-    <DemoCanvas title={title} intro={intro}>
-      <RuleGuidanceSection label={label ?? `${title}:`} note={note} rows={rows} guidanceHeader="Description" anchorPrefix={`context-${title}`}>
-        {children}
-      </RuleGuidanceSection>
+    <StandardGeneratedDemo anchorPrefix={`context-${title}`} guidance={guidance} intro={intro} label={label ?? `${title}:`} note={note} property={title} table={contextTable} title={title}>
+      {children}
       {support}
-    </DemoCanvas>
+    </StandardGeneratedDemo>
   );
 }
 
