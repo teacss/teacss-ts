@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -121,5 +121,27 @@ describe("AnchorScopeDemo", () => {
     expect(html.includes("anchor-scope:revert")).toEqual(true);
     expect(html.includes("anchor-scope:revert-layer")).toEqual(true);
     expect(html.includes("anchor-scope:unset")).toEqual(true);
+  });
+});
+
+describe("PositionAnchorDemo", () => {
+  it("organizes examples across position-anchor forms", () => {
+    const html = renderToStaticMarkup(<PositionAnchorDemo />);
+
+    expect(html.includes("Named anchors")).toEqual(true);
+    expect(html.includes("Auto anchor")).toEqual(true);
+    expect(html.includes("Authored values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("position-anchor:--anchor")).toEqual(true);
+    expect(html.includes("position-anchor:--tooltip")).toEqual(true);
+    expect(html.includes("position-anchor:auto")).toEqual(true);
+    expect(html.includes("position-anchor:--menu")).toEqual(true);
+    expect(html.includes("position-anchor:[--menu]")).toEqual(true);
+    expect(html.includes("position-anchor:$anchor")).toEqual(true);
+    expect(html.includes("position-anchor:inherit")).toEqual(true);
+    expect(html.includes("position-anchor:initial")).toEqual(true);
+    expect(html.includes("position-anchor:revert")).toEqual(true);
+    expect(html.includes("position-anchor:revert-layer")).toEqual(true);
+    expect(html.includes("position-anchor:unset")).toEqual(true);
   });
 });

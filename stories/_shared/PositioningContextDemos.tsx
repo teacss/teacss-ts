@@ -1476,9 +1476,6 @@ const anchorScopeExampleGroups: readonly StandardGeneratedExampleGroup[] = [
   },
 ];
 
-// Remaining no-visible-effect anchor-positioning properties below keep compact
-// examples until their paired placement pages are organized.
-
 export function AnchorScopeDemo() {
   return (
     <PositioningCanvas
@@ -1493,17 +1490,145 @@ export function AnchorScopeDemo() {
   );
 }
 
-export function PositionAnchorDemo() {
+const positionAnchorSurface: CSSProperties = { ...anchorSurface, minHeight: 156, placeItems: "stretch", alignItems: "stretch", padding: 14 };
+const positionAnchorTarget: CSSProperties = { ...anchorTarget, position: "absolute", insetInlineStart: 18, insetBlockStart: 58, minWidth: 118 };
+const positionAnchorPanel: CSSProperties = { ...anchorCallout, insetInlineStart: "auto", insetBlockStart: "auto", insetInlineEnd: 16, insetBlockEnd: 16, top: "auto", left: "auto", minWidth: 152, boxShadow: "0 10px 22px rgb(15 23 42 / 0.16)" };
+const positionAnchorGuide: CSSProperties = { position: "absolute", insetInlineStart: 14, insetBlockStart: 12, fontSize: 11.5, color: "color-mix(in oklab, currentColor 58%, transparent)" };
+const positionAnchorLine: CSSProperties = { position: "absolute", insetInlineStart: 122, insetInlineEnd: 168, insetBlockStart: 76, height: 1, background: "color-mix(in oklab, currentColor 18%, transparent)" };
+
+function PositionAnchorPairSample({ anchorClassName, anchorLabel, className, panelLabel, surfaceStyle, tokens = [className] }: { anchorClassName: string; anchorLabel: ReactNode; className: string; panelLabel: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
   return (
-    <PositioningCanvas title="position-anchor" intro="Binds a positioned element to a named anchor for anchor positioning." property="position-anchor" label="position-anchor:" note="Position anchors connect a positioned element to a named anchor before position-area chooses where it sits.">
-      <DemoSection label="position-anchor:--anchor" note="Ties this element to the anchor named '--anchor'. No visible change on its own.">
-        <div className="position-anchor:--anchor" style={box}>
-          positioned to anchor
-        </div>
-      </DemoSection>
-    </PositioningCanvas>
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...positionAnchorSurface, ...surfaceStyle }}>
+        <span style={positionAnchorGuide}>anchor target + positioned panel</span>
+        <span aria-hidden="true" style={positionAnchorLine} />
+        <span className={anchorClassName} style={positionAnchorTarget}>
+          {anchorLabel}
+        </span>
+        <span className={`${className} position-area:top`} style={positionAnchorPanel}>
+          {panelLabel}
+        </span>
+      </div>
+    </div>
   );
 }
+
+function PositionAnchorAutoSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={["position-anchor:auto"]} />
+      <div style={positionAnchorSurface}>
+        <span style={positionAnchorGuide}>default anchor selection</span>
+        <span className="anchor-name:--anchor" style={positionAnchorTarget}>
+          --anchor
+        </span>
+        <span className="position-anchor:auto position-area:top" style={{ ...positionAnchorPanel, background: "#64748b" }}>
+          auto
+        </span>
+      </div>
+    </div>
+  );
+}
+
+function PositionAnchorGlobalKeywordsSample() {
+  const tokens = ["position-anchor:inherit", "position-anchor:initial", "position-anchor:revert", "position-anchor:revert-layer", "position-anchor:unset"] as const;
+
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
+        <span className="position-anchor:inherit" style={anchorScopeTarget}>
+          inherit
+        </span>
+        <span className="position-anchor:initial" style={anchorScopeTarget}>
+          initial
+        </span>
+        <span className="position-anchor:revert" style={anchorScopeTarget}>
+          revert
+        </span>
+        <span className="position-anchor:revert-layer" style={anchorScopeTarget}>
+          revert-layer
+        </span>
+        <span className="position-anchor:unset" style={anchorScopeTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const positionAnchorExtraReferenceRows = [
+  standardGeneratedReferenceRow("position-anchor:--menu", "position-anchor:--menu;", "Binds the positioned element to a custom dashed-ident anchor name."),
+  standardGeneratedReferenceRow("position-anchor:[--menu]", "position-anchor:var(--menu);", "Uses bracket syntax for an authored value; a bracketed custom property becomes var(--menu)."),
+  standardGeneratedReferenceRow("position-anchor:$anchor", "position-anchor:var(--anchor);", "Reads the anchor name from a CSS variable."),
+  standardGeneratedReferenceRow("position-anchor:inherit", "position-anchor:inherit;", "Inherits the position-anchor value."),
+  standardGeneratedReferenceRow("position-anchor:initial", "position-anchor:initial;", "Resets position-anchor to its initial value."),
+  standardGeneratedReferenceRow("position-anchor:revert", "position-anchor:revert;", "Reverts position-anchor through the cascade."),
+  standardGeneratedReferenceRow("position-anchor:revert-layer", "position-anchor:revert-layer;", "Reverts position-anchor through the current cascade layer."),
+  standardGeneratedReferenceRow("position-anchor:unset", "position-anchor:unset;", "Unsets position-anchor through inheritance rules."),
+];
+
+const positionAnchorExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Named anchors",
+    note: "position-anchor:* chooses which named anchor the positioned panel should use before position-area places it.",
+    samples: [
+      {
+        key: "position-anchor-named",
+        node: (
+          <div style={anchorSamples}>
+            <PositionAnchorPairSample className="position-anchor:--anchor" anchorClassName="anchor-name:--anchor" anchorLabel="--anchor" panelLabel="targets --anchor" />
+            <PositionAnchorPairSample className="position-anchor:--tooltip" anchorClassName="anchor-name:--tooltip" anchorLabel="--tooltip" panelLabel="targets --tooltip" />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Auto anchor",
+    note: "position-anchor:auto uses the default anchor lookup behavior instead of binding to a named anchor.",
+    samples: [{ key: "position-anchor-auto", node: <PositionAnchorAutoSample /> }],
+  },
+  {
+    title: "Authored values",
+    note: "Custom dashed identifiers, bracket values, and CSS variables cover component-specific anchor names beyond the generated examples.",
+    samples: [
+      {
+        key: "position-anchor-authored",
+        node: (
+          <div style={anchorSamples}>
+            <PositionAnchorPairSample className="position-anchor:--menu" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="custom --menu" />
+            <PositionAnchorPairSample className="position-anchor:[--menu]" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--menu)" surfaceStyle={{ "--menu": "--menu" } as CSSProperties} />
+            <PositionAnchorPairSample className="position-anchor:$anchor" anchorClassName="anchor-name:--menu" anchorLabel="--menu" panelLabel="var(--anchor)" surfaceStyle={{ "--anchor": "--menu" } as CSSProperties} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the selected anchor should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "position-anchor-globals", node: <PositionAnchorGlobalKeywordsSample /> }],
+  },
+];
+
+export function PositionAnchorDemo() {
+  return (
+    <PositioningCanvas
+      title="position-anchor"
+      intro="Binds a positioned element to a named anchor for anchor positioning."
+      property="position-anchor"
+      label="position-anchor:"
+      note="Position anchors connect a positioned element to a named anchor before position-area chooses where it sits."
+      exampleGroups={positionAnchorExampleGroups}
+      extraReferenceRows={positionAnchorExtraReferenceRows}
+    />
+  );
+}
+
+// Remaining anchor-positioning properties below keep compact examples until
+// their paired placement pages are organized.
 
 export function PositionAreaDemo() {
   return (
