@@ -49,7 +49,6 @@ const referenceGroup: CSSProperties = { display: "grid", gap: 5, alignItems: "st
 const separatedReferenceGroup: CSSProperties = { ...referenceGroup, borderTop: "1px dashed color-mix(in oklab, currentColor 13%, transparent)", paddingTop: 9 };
 const referenceGroupHeader: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px", minWidth: 0 };
 const referenceGroupTitle: CSSProperties = { margin: 0, fontFamily: ruleMono, fontSize: 12, fontWeight: 650, color: "color-mix(in oklab, currentColor 55%, transparent)" };
-const referenceGroupPreview: CSSProperties = { display: "flex", flexWrap: "wrap", alignItems: "center", gap: 3, minWidth: 0 };
 const referenceSubgroups: CSSProperties = { display: "grid", gap: 8, minWidth: 0 };
 const referenceSubgroup: CSSProperties = { display: "grid", gap: 4, minWidth: 0 };
 const referenceSubgroupTitle: CSSProperties = { margin: 0, fontFamily: ruleMono, fontSize: 11.5, fontWeight: 650, color: "color-mix(in oklab, currentColor 48%, transparent)" };
@@ -289,14 +288,7 @@ export function RuleReferenceSection({ groups, anchorPrefix, groupDataAttribute 
 
           return (
             <fieldset key={`${group.title}-${groupIndex}`} style={groupIndex === 0 ? referenceGroup : separatedReferenceGroup} aria-label={group.title} {...dataAttributes}>
-              <div style={referenceGroupHeader}>
-                {group.hideTitle ? null : <p style={referenceGroupTitle}>{group.title}</p>}
-                {group.preview ? (
-                  <div style={referenceGroupPreview} data-reference-preview="" aria-hidden="true">
-                    {group.preview}
-                  </div>
-                ) : null}
-              </div>
+              <div style={referenceGroupHeader}>{group.hideTitle ? null : <p style={referenceGroupTitle}>{group.title}</p>}</div>
               {group.sections ? (
                 <div style={referenceSubgroups}>
                   {group.sections.map((section, sectionIndex) => (

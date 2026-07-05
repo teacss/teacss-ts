@@ -756,21 +756,18 @@ function PaddingTokenReference() {
     {
       title: tokenReferenceTitles.themeTokens,
       dataValue: "theme-tokens",
-      preview: <PaddingReferencePreview labels={["p:1x", "px:1x", "pt:1x", "..."]} />,
       rows: [],
       sections: paddingReferenceSectionsForValues(paddingReferenceGroups, paddingThemeScaleValues),
     },
     {
       title: tokenReferenceTitles.supportedForms,
       dataValue: "supported-forms",
-      preview: <PaddingReferencePreview labels={["p:0", "p:10px", "px:*", "pt:*", "$value", "[...]"]} />,
       rows: [],
       sections: paddingReferenceSectionsForValues(paddingReferenceGroups, paddingSupportedFormValues),
     },
     {
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      preview: <PaddingReferencePreview labels={["inherit", "initial", "unset"]} />,
       rows: [],
       sections: spacingGlobalSections(paddingReferenceGroups),
     },
