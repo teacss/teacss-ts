@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, ZIndexDemo } from "./PositioningContextDemos";
+import { AnchorNameDemo, AnchorScopeDemo, InsetDemo, OverlayDemo, PositionAnchorDemo, PositionAreaDemo, PositionVisibilityDemo, ZIndexDemo } from "./PositioningContextDemos";
 
 describe("ZIndexDemo", () => {
   it("organizes examples across z-index authoring forms", () => {
@@ -196,5 +196,28 @@ describe("PositionAreaDemo", () => {
     expect(html.includes("position-area:revert")).toEqual(true);
     expect(html.includes("position-area:revert-layer")).toEqual(true);
     expect(html.includes("position-area:unset")).toEqual(true);
+  });
+});
+
+describe("PositionVisibilityDemo", () => {
+  it("organizes examples across position-visibility forms", () => {
+    const html = renderToStaticMarkup(<PositionVisibilityDemo />);
+
+    expect(html.includes("Anchor state guards")).toEqual(true);
+    expect(html.includes("Overflow guard")).toEqual(true);
+    expect(html.includes("Combined guards")).toEqual(true);
+    expect(html.includes("Authored values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("position-vis:always")).toEqual(true);
+    expect(html.includes("position-vis:anchors-valid")).toEqual(true);
+    expect(html.includes("position-vis:anchors-visible")).toEqual(true);
+    expect(html.includes("position-vis:no-overflow")).toEqual(true);
+    expect(html.includes("position-vis:[anchors-valid_no-overflow]")).toEqual(true);
+    expect(html.includes("position-vis:$visibility")).toEqual(true);
+    expect(html.includes("position-vis:inherit")).toEqual(true);
+    expect(html.includes("position-vis:initial")).toEqual(true);
+    expect(html.includes("position-vis:revert")).toEqual(true);
+    expect(html.includes("position-vis:revert-layer")).toEqual(true);
+    expect(html.includes("position-vis:unset")).toEqual(true);
   });
 });

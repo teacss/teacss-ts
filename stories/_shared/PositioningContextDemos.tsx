@@ -1829,9 +1829,6 @@ export function PositionAreaDemo() {
   );
 }
 
-// Remaining anchor-positioning properties below keep compact examples until
-// their paired placement pages are organized.
-
 function PositionVisibilityScene({ className, anchorLabel, panelTitle, panelDetail, status, overflow = false, dimAnchor = false, combined = false }: { className: string; anchorLabel: string; panelTitle: string; panelDetail: string; status: string; overflow?: boolean; dimAnchor?: boolean; combined?: boolean }) {
   const suppressed = status === "suppressed";
 
@@ -1883,6 +1880,98 @@ function PositionVisibilityScene({ className, anchorLabel, panelTitle, panelDeta
   );
 }
 
+function PositionVisibilitySample({ className, scene, surfaceStyle, tokens = [className] }: { className: string; scene: ReactNode; surfaceStyle?: CSSProperties; tokens?: readonly string[] }) {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={tokens} />
+      <div style={surfaceStyle}>{scene}</div>
+    </div>
+  );
+}
+
+const positionVisibilityGlobalTokens = ["position-vis:inherit", "position-vis:initial", "position-vis:revert", "position-vis:revert-layer", "position-vis:unset"] as const;
+
+function PositionVisibilityGlobalKeywordsSample() {
+  return (
+    <div style={anchorSample}>
+      <AnchorTokenRow tokens={positionVisibilityGlobalTokens} />
+      <div style={{ ...anchorScopeSurface, minHeight: 108, display: "flex", flexWrap: "wrap", gap: 8, alignContent: "center", alignItems: "center" }}>
+        <span className="position-vis:inherit" style={anchorScopeTarget}>
+          inherit
+        </span>
+        <span className="position-vis:initial" style={anchorScopeTarget}>
+          initial
+        </span>
+        <span className="position-vis:revert" style={anchorScopeTarget}>
+          revert
+        </span>
+        <span className="position-vis:revert-layer" style={anchorScopeTarget}>
+          revert-layer
+        </span>
+        <span className="position-vis:unset" style={anchorScopeTarget}>
+          unset
+        </span>
+      </div>
+    </div>
+  );
+}
+
+const positionVisibilityExtraReferenceRows = [standardGeneratedReferenceRow("position-vis:$visibility", "position-visibility:var(--visibility);", "Reads the position-visibility guard from a CSS variable.")];
+
+const positionVisibilityExampleGroups: readonly StandardGeneratedExampleGroup[] = [
+  {
+    title: "Anchor state guards",
+    note: "always keeps the positioned panel represented, while anchors-valid and anchors-visible suppress it when the anchor cannot resolve or is not visible.",
+    samples: [
+      {
+        key: "position-visibility-anchor-state",
+        node: (
+          <div style={anchorSamples}>
+            <PositionVisibilitySample className="position-vis:always" scene={<PositionVisibilityScene className="position-vis:always" anchorLabel="visible anchor" panelTitle="panel remains" panelDetail="always" status="visible" />} />
+            <PositionVisibilitySample className="position-vis:anchors-valid" scene={<PositionVisibilityScene className="position-vis:anchors-valid" anchorLabel="missing anchor" panelTitle="panel hidden" panelDetail="invalid anchor" status="suppressed" />} />
+            <PositionVisibilitySample className="position-vis:anchors-visible" scene={<PositionVisibilityScene className="position-vis:anchors-visible" anchorLabel="hidden anchor" panelTitle="panel hidden" panelDetail="anchor not visible" status="suppressed" dimAnchor />} />
+          </div>
+        ),
+      },
+    ],
+  },
+  {
+    title: "Overflow guard",
+    note: "no-overflow suppresses an anchored panel when its chosen placement would exceed the relevant viewport or scrollport.",
+    samples: [
+      {
+        key: "position-visibility-overflow",
+        node: <PositionVisibilitySample className="position-vis:no-overflow" scene={<PositionVisibilityScene className="position-vis:no-overflow" anchorLabel="edge anchor" panelTitle="panel hidden" panelDetail="would overflow" status="suppressed" overflow />} />,
+      },
+    ],
+  },
+  {
+    title: "Combined guards",
+    note: "Bracket syntax keeps multiple guard keywords together when the anchor must resolve and the positioned panel must fit.",
+    samples: [
+      {
+        key: "position-visibility-combined",
+        node: <PositionVisibilitySample className="position-vis:[anchors-valid_no-overflow]" scene={<PositionVisibilityScene className="position-vis:[anchors-valid_no-overflow]" anchorLabel="valid anchor" panelTitle="panel allowed" panelDetail="valid + fits" status="visible" combined />} />,
+      },
+    ],
+  },
+  {
+    title: "Authored values",
+    note: "CSS variables keep the selected position-visibility guard configurable per component instance.",
+    samples: [
+      {
+        key: "position-visibility-authored",
+        node: <PositionVisibilitySample className="position-vis:$visibility" surfaceStyle={{ "--visibility": "always" } as CSSProperties} scene={<PositionVisibilityScene className="position-vis:$visibility" anchorLabel="variable guard" panelTitle="panel remains" panelDetail="var(--visibility)" status="visible" />} />,
+      },
+    ],
+  },
+  {
+    title: "Global keywords",
+    note: "Global cascade keywords are available when the guard should inherit, reset, or roll back through the cascade.",
+    samples: [{ key: "position-visibility-globals", node: <PositionVisibilityGlobalKeywordsSample /> }],
+  },
+];
+
 export function PositionVisibilityDemo() {
   return (
     <PositioningCanvas
@@ -1891,29 +1980,14 @@ export function PositionVisibilityDemo() {
       property="position-visibility"
       label="position-vis:"
       note="Position visibility guards anchor-positioned UI when anchors are missing, hidden, or would push the panel out of the available area."
-    >
-      <DemoSection label="position-vis:always" note="Keeps the anchored panel represented even when the anchor state would otherwise be guarded.">
-        <PositionVisibilityScene className="position-vis:always" anchorLabel="visible anchor" panelTitle="panel remains" panelDetail="always" status="visible" />
-      </DemoSection>
-
-      <DemoSection label="position-vis:anchors-valid" note="Suppresses the panel when the referenced anchor is missing or no longer resolves.">
-        <PositionVisibilityScene className="position-vis:anchors-valid" anchorLabel="missing anchor" panelTitle="panel hidden" panelDetail="invalid anchor" status="suppressed" />
-      </DemoSection>
-
-      <DemoSection label="position-vis:anchors-visible" note="Suppresses the panel when the anchor exists but is not visibly represented.">
-        <PositionVisibilityScene className="position-vis:anchors-visible" anchorLabel="hidden anchor" panelTitle="panel hidden" panelDetail="anchor not visible" status="suppressed" dimAnchor />
-      </DemoSection>
-
-      <DemoSection label="position-vis:no-overflow" note="Suppresses a placement that would push the anchored panel beyond the viewport or scrollport edge.">
-        <PositionVisibilityScene className="position-vis:no-overflow" anchorLabel="edge anchor" panelTitle="panel hidden" panelDetail="would overflow" status="suppressed" overflow />
-      </DemoSection>
-
-      <DemoSection label="position-vis:[anchors-valid_no-overflow]" note="Combines two guards: the anchor must resolve and the positioned panel must fit.">
-        <PositionVisibilityScene className="position-vis:[anchors-valid_no-overflow]" anchorLabel="valid anchor" panelTitle="panel allowed" panelDetail="valid + fits" status="visible" combined />
-      </DemoSection>
-    </PositioningCanvas>
+      exampleGroups={positionVisibilityExampleGroups}
+      extraReferenceRows={positionVisibilityExtraReferenceRows}
+    />
   );
 }
+
+// Remaining anchor-positioning properties below keep compact examples until
+// their paired placement pages are organized.
 
 function TryStep({ children, active = false }: { children: string; active?: boolean }) {
   return (
