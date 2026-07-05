@@ -11,6 +11,10 @@ const justifyContentSamples: CSSProperties = { display: "flex", flexWrap: "wrap"
 const justifyContentSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
 const justifyContentFrame: CSSProperties = { ...frame, minHeight: 58 };
 const justifyContentSafeFrame: CSSProperties = { ...frame, width: "min(100%, 150px)", minHeight: 58, overflow: "auto" };
+const justifyItemsSamples: CSSProperties = { display: "flex", flexWrap: "wrap", gap: 10, alignItems: "flex-start" };
+const justifyItemsSample: CSSProperties = { display: "grid", gap: 6, flex: "1 1 300px", minWidth: 0 };
+const justifyItemsFrame: CSSProperties = { ...frame, minHeight: 58 };
+const justifyItemsSafeFrame: CSSProperties = { ...frame, width: "min(100%, 270px)", minHeight: 58, overflow: "auto" };
 
 function alignmentTarget(property: string) {
   if (property.endsWith("-content")) return "content tracks";
@@ -78,6 +82,14 @@ function Boxes({ n = 3 }: { n?: number }) {
 function JustifyContentSample({ label, children }: { label: string; children: ReactNode }) {
   return (
     <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifyContentSample}>
+      {children}
+    </LabeledSample>
+  );
+}
+
+function JustifyItemsSample({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <LabeledSample label={<TokenLabel>{label}</TokenLabel>} style={justifyItemsSample}>
       {children}
     </LabeledSample>
   );
@@ -355,47 +367,129 @@ export function AlignContentDemo() {
 
 export function JustifyItemsDemo() {
   return (
-    <AlignmentCanvas property="justify-items" intro="Sets the default inline-axis alignment of every grid item within its cell." note="Use justify-items on a grid container to set the default inline-axis position inside each grid cell.">
-      <DemoSection label="justify-items:normal" note="Lets the grid item's normal inline alignment apply, usually stretching auto-sized items.">
-        <div className="grid grid-columns:3 gap:2x justify-items:normal" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-items:start" note="Each item sits at the inline start of its cell.">
-        <div className="grid grid-columns:3 gap:2x justify-items:start" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-items:center" note="Each item centers within its cell.">
-        <div className="grid grid-columns:3 gap:2x justify-items:center" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-items:center-safe" note="Centers each item only when it can stay visible inside its grid cell.">
-        <div className="grid grid-columns:3 gap:2x justify-items:center-safe" style={{ ...frame, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 84 }}>wide</span>
-          <span style={{ ...box, minWidth: 84 }}>wide</span>
-          <span style={{ ...box, minWidth: 84 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-items:end" note="Each item sits at the inline end of its cell.">
-        <div className="grid grid-columns:3 gap:2x justify-items:end" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-items:end-safe" note="Tries the inline end, but safe alignment can fall back to avoid clipped content.">
-        <div className="grid grid-columns:3 gap:2x justify-items:end-safe" style={{ ...frame, overflow: "auto" }}>
-          <span style={{ ...box, minWidth: 84 }}>wide</span>
-          <span style={{ ...box, minWidth: 84 }}>wide</span>
-          <span style={{ ...box, minWidth: 84 }}>wide</span>
-        </div>
-      </DemoSection>
-      <DemoSection label="justify-items:stretch" note="Each item stretches to fill its cell's inline size (the default).">
-        <div className="grid grid-columns:3 gap:2x justify-items:stretch" style={frame}>
-          <Boxes />
-        </div>
-      </DemoSection>
-    </AlignmentCanvas>
+    <AlignmentCanvas
+      property="justify-items"
+      intro="Sets the default inline-axis alignment of every grid item within its cell."
+      note="Use justify-items on a grid container to set the default inline-axis position inside each grid cell."
+      exampleGroups={[
+        {
+          title: "Default and stretch",
+          note: "normal lets the grid item use its normal inline alignment; stretch fills each auto-sized cell inline.",
+          samples: [
+            {
+              key: "default-and-stretch",
+              node: (
+                <div style={justifyItemsSamples}>
+                  <JustifyItemsSample label="justify-items:normal">
+                    <div className="grid grid-columns:3 gap:2x justify-items:normal" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:stretch">
+                    <div className="grid grid-columns:3 gap:2x justify-items:stretch" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Inline item placement",
+          note: "start, center, and end place every grid item inside its own inline-axis cell.",
+          samples: [
+            {
+              key: "inline-item-placement",
+              node: (
+                <div style={justifyItemsSamples}>
+                  <JustifyItemsSample label="justify-items:start">
+                    <div className="grid grid-columns:3 gap:2x justify-items:start" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:center">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:end">
+                    <div className="grid grid-columns:3 gap:2x justify-items:end" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Safe overflow alignment",
+          note: "safe variants request center or end placement only while the item can remain visible in its grid cell.",
+          samples: [
+            {
+              key: "safe-overflow",
+              node: (
+                <div style={justifyItemsSamples}>
+                  <JustifyItemsSample label="justify-items:center-safe">
+                    <div className="grid grid-columns:3 gap:2x justify-items:center-safe" style={justifyItemsSafeFrame}>
+                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:end-safe">
+                    <div className="grid grid-columns:3 gap:2x justify-items:end-safe" style={justifyItemsSafeFrame}>
+                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                      <span style={{ ...box, minWidth: 108 }}>wide</span>
+                    </div>
+                  </JustifyItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+        {
+          title: "Global keywords",
+          note: "CSS-wide keywords are valid authoring forms when grid item alignment needs cascade-level control.",
+          samples: [
+            {
+              key: "global-keywords",
+              node: (
+                <div style={justifyItemsSamples}>
+                  <JustifyItemsSample label="justify-items:inherit">
+                    <div className="grid grid-columns:3 gap:2x justify-items:inherit" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:initial">
+                    <div className="grid grid-columns:3 gap:2x justify-items:initial" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:revert">
+                    <div className="grid grid-columns:3 gap:2x justify-items:revert" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:revert-layer">
+                    <div className="grid grid-columns:3 gap:2x justify-items:revert-layer" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                  <JustifyItemsSample label="justify-items:unset">
+                    <div className="grid grid-columns:3 gap:2x justify-items:unset" style={justifyItemsFrame}>
+                      <Boxes />
+                    </div>
+                  </JustifyItemsSample>
+                </div>
+              ),
+            },
+          ],
+        },
+      ]}
+    />
   );
 }
 

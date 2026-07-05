@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { JustifyContentDemo } from "./AlignmentsDemo";
+import { JustifyContentDemo, JustifyItemsDemo } from "./AlignmentsDemo";
 
 describe("JustifyContentDemo", () => {
   it("organizes examples across packing, safe overflow, distribution, stretch, and globals", () => {
@@ -26,5 +26,28 @@ describe("JustifyContentDemo", () => {
     expect(html.includes("justify-content:revert")).toEqual(true);
     expect(html.includes("justify-content:revert-layer")).toEqual(true);
     expect(html.includes("justify-content:unset")).toEqual(true);
+  });
+});
+
+describe("JustifyItemsDemo", () => {
+  it("organizes examples across default stretching, item placement, safe overflow, and globals", () => {
+    const html = renderToStaticMarkup(<JustifyItemsDemo />);
+
+    expect(html.includes("Default and stretch")).toEqual(true);
+    expect(html.includes("Inline item placement")).toEqual(true);
+    expect(html.includes("Safe overflow alignment")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("justify-items:normal")).toEqual(true);
+    expect(html.includes("justify-items:start")).toEqual(true);
+    expect(html.includes("justify-items:center")).toEqual(true);
+    expect(html.includes("justify-items:center-safe")).toEqual(true);
+    expect(html.includes("justify-items:end")).toEqual(true);
+    expect(html.includes("justify-items:end-safe")).toEqual(true);
+    expect(html.includes("justify-items:stretch")).toEqual(true);
+    expect(html.includes("justify-items:inherit")).toEqual(true);
+    expect(html.includes("justify-items:initial")).toEqual(true);
+    expect(html.includes("justify-items:revert")).toEqual(true);
+    expect(html.includes("justify-items:revert-layer")).toEqual(true);
+    expect(html.includes("justify-items:unset")).toEqual(true);
   });
 });
