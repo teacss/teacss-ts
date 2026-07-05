@@ -1,6 +1,28 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { ContainDemo } from "./ContainmentDemo";
+import { ContainDemo, ContentVisibilityDemo } from "./ContainmentDemo";
+
+describe("ContentVisibilityDemo", () => {
+  it("organizes examples across rendering states, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<ContentVisibilityDemo />);
+
+    expect(html.includes("Always rendered")).toEqual(true);
+    expect(html.includes("Skipped subtree")).toEqual(true);
+    expect(html.includes("Automatic rendering")).toEqual(true);
+    expect(html.includes("Supported value forms")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("content-vis:visible")).toEqual(true);
+    expect(html.includes("content-vis:hidden")).toEqual(true);
+    expect(html.includes("content-vis:auto")).toEqual(true);
+    expect(html.includes("content-vis:[auto]")).toEqual(true);
+    expect(html.includes("content-vis:$x")).toEqual(true);
+    expect(html.includes("content-vis:inherit")).toEqual(true);
+    expect(html.includes("content-vis:initial")).toEqual(true);
+    expect(html.includes("content-vis:revert")).toEqual(true);
+    expect(html.includes("content-vis:revert-layer")).toEqual(true);
+    expect(html.includes("content-vis:unset")).toEqual(true);
+  });
+});
 
 describe("ContainDemo", () => {
   it("organizes examples across containment keywords, dynamic forms, and globals", () => {

@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { cssWideKeywords } from "../_shared/cssWideKeywords";
+import { cssWideGuidanceRows, cssWideKeywords } from "../_shared/cssWideKeywords";
 import { DemoCanvasWithReference } from "../_shared/DemoCanvas";
 import { demoChip as chip, demoFrame as frame, LabeledSample as Sample } from "../_shared/DemoPrimitives";
 import { cascadeGuidance, type GeneratedVocabTable, rowsForGeneratedGuidance } from "../_shared/generatedGuidance";
@@ -46,6 +46,12 @@ const containKeywordChip: CSSProperties = {
   color: "#fff",
   background: "#0f766e",
 };
+const contentVisibilitySample: CSSProperties = { flex: "1 1 190px", minWidth: 0 };
+const contentVisibilityBox: CSSProperties = {
+  ...frame,
+  minHeight: 62,
+  minWidth: 168,
+};
 type ContainmentExampleGroup = CoreExampleGroup<ReactNode>;
 type ContainmentReferenceRow = {
   className: string;
@@ -62,11 +68,26 @@ function ContainmentCoreExamples({ groups }: { groups: readonly ContainmentExamp
   return <CoreExampleGroups groups={groups} listAttribute="data-containment-example-list" renderSamples={(group) => <div style={rulePreviewRow}>{group.samples}</div>} rowAttribute="data-containment-example-row" />;
 }
 
-function ContainmentTokenReference({ property, cssKeywordValues, supportedFormValues = [], supportedFormRows = [] }: { property: string; cssKeywordValues: readonly string[]; supportedFormRows?: readonly ContainmentReferenceRow[]; supportedFormValues?: readonly string[] }) {
+function ContainmentTokenReference({
+  property,
+  cssKeywordValues,
+  globalKeywordRows = [],
+  supportedFormValues = [],
+  supportedFormRows = [],
+}: {
+  property: string;
+  cssKeywordValues: readonly string[];
+  globalKeywordRows?: readonly ContainmentReferenceRow[];
+  supportedFormRows?: readonly ContainmentReferenceRow[];
+  supportedFormValues?: readonly string[];
+}) {
   const rows = containmentRows(property);
   const cssKeywordRows = rowsByValue(rows, cssKeywordValues);
   const resolvedSupportedFormRows = withAdditionalRows(rowsByValue(rows, supportedFormValues), supportedFormRows);
-  const globalKeywordRows = rows.filter((row) => (cssWideKeywords as readonly string[]).includes(row.value));
+  const resolvedGlobalKeywordRows = withAdditionalRows(
+    rows.filter((row) => (cssWideKeywords as readonly string[]).includes(row.value)),
+    globalKeywordRows,
+  );
   const groups: RuleReferenceGroup[] = [];
 
   if (cssKeywordRows.length) {
@@ -85,11 +106,11 @@ function ContainmentTokenReference({ property, cssKeywordValues, supportedFormVa
     });
   }
 
-  if (globalKeywordRows.length) {
+  if (resolvedGlobalKeywordRows.length) {
     groups.push({
       title: tokenReferenceTitles.globalKeywords,
       dataValue: "global-keywords",
-      rows: referenceRows(globalKeywordRows),
+      rows: referenceRows(resolvedGlobalKeywordRows),
     });
   }
 
@@ -117,10 +138,42 @@ const containSupportedFormRows: ContainmentReferenceRow[] = [
   },
 ];
 
+const contentVisibilitySupportedFormRows: ContainmentReferenceRow[] = [
+  {
+    className: "content-vis:[auto]",
+    css: "content-visibility:auto;",
+    guidance: "Uses bracket syntax for an exact content-visibility keyword.",
+    value: "[auto]",
+  },
+  {
+    className: "content-vis:$x",
+    css: "content-visibility:var(--x);",
+    guidance: "Reads the content-visibility mode from a value-side CSS variable.",
+    value: "$x",
+  },
+];
+
+const contentVisibilityGlobalRows: ContainmentReferenceRow[] = cssWideGuidanceRows("content-vis", "content-visibility").map((row) => ({
+  className: row.className,
+  css: row.css ?? `content-visibility:${row.className.slice(row.className.indexOf(":") + 1)};`,
+  guidance: row.guidance,
+  value: row.className.slice(row.className.indexOf(":") + 1),
+}));
+
 function ContainBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
   return (
     <Sample label={label} style={containSample}>
       <div className={className} style={{ ...containCard, ...style }}>
+        {children}
+      </div>
+    </Sample>
+  );
+}
+
+function ContentVisibilityBox({ children, className, label, style }: { children: ReactNode; className: string; label: ReactNode; style?: CSSProperties }) {
+  return (
+    <Sample label={label} style={contentVisibilitySample}>
+      <div className={className} style={{ ...contentVisibilityBox, ...style }}>
         {children}
       </div>
     </Sample>
@@ -141,9 +194,14 @@ function containGuidance(value: string) {
 }
 
 function contentVisibilityGuidance(value: string) {
+  const cascade = cascadeGuidance("content-visibility", value);
+  if (cascade) return cascade;
   if (value === "visible") return "Use for normal rendering when content should always be painted.";
   if (value === "hidden") return "Use to keep the element's box while skipping its subtree.";
-  return "Use for long off-screen regions that the browser may skip until near the viewport.";
+  if (value === "auto") return "Use for long off-screen regions that the browser may skip until near the viewport.";
+  if (value.startsWith("[")) return "Use bracket syntax for an exact content-visibility value.";
+  if (value.startsWith("$")) return "Read content-visibility from a value-side CSS variable.";
+  return `Sets content-visibility to ${value}.`;
 }
 
 function containerTypeGuidance(value: string) {
@@ -258,31 +316,70 @@ export function ContentVisibilityDemo() {
     <DemoCanvasWithReference
       title="content-visibility"
       intro="Lets the browser skip rendering content until it is needed, while the element can still reserve layout space."
-      examplesNote="Core content-visibility examples: visible, hidden, and automatic rendering skips."
-      reference={<ContainmentTokenReference property="content-visibility" cssKeywordValues={["visible", "hidden", "auto"]} />}
-      referenceNote="CSS keywords for content-visibility."
+      examplesNote="Core content-visibility examples: visible rendering, hidden subtrees, automatic rendering skips, dynamic values, and cascade keywords."
+      reference={<ContainmentTokenReference property="content-visibility" cssKeywordValues={["visible", "hidden", "auto"]} supportedFormValues={["[auto]", "$x"]} supportedFormRows={contentVisibilitySupportedFormRows} globalKeywordRows={contentVisibilityGlobalRows} />}
+      referenceNote="CSS keywords, TeaCSS-supported forms, and global keywords for content-visibility."
     >
       <ContainmentCoreExamples
         groups={[
           {
-            title: "CSS keywords",
-            note: "The hidden sample keeps its outer box but skips drawing the text inside it.",
+            title: "Always rendered",
+            note: "content-vis:visible keeps the subtree rendered and painted normally.",
             samples: [
-              <Sample key="visible" label="content-vis:visible">
-                <div className="content-vis:visible" style={{ ...frame, width: 210, minHeight: 56 }}>
-                  visible content
-                </div>
-              </Sample>,
-              <Sample key="hidden" label="content-vis:hidden">
-                <div className="content-vis:hidden" style={{ ...frame, width: 210, minHeight: 56 }}>
-                  hidden content
-                </div>
-              </Sample>,
-              <Sample key="auto" label="content-vis:auto">
-                <div className="content-vis:auto" style={{ ...frame, width: 210, minHeight: 56 }}>
-                  auto content
-                </div>
-              </Sample>,
+              <ContentVisibilityBox key="visible" label="content-vis:visible" className="content-vis:visible">
+                visible content
+              </ContentVisibilityBox>,
+            ],
+          },
+          {
+            title: "Skipped subtree",
+            note: "content-vis:hidden keeps the outer box available while the subtree itself is skipped.",
+            samples: [
+              <ContentVisibilityBox key="hidden" label="content-vis:hidden" className="content-vis:hidden">
+                hidden content
+              </ContentVisibilityBox>,
+            ],
+          },
+          {
+            title: "Automatic rendering",
+            note: "content-vis:auto lets the browser skip off-screen rendering work and resume when the element nears the viewport.",
+            samples: [
+              <ContentVisibilityBox key="auto" label="content-vis:auto" className="content-vis:auto">
+                auto content
+              </ContentVisibilityBox>,
+            ],
+          },
+          {
+            title: "Supported value forms",
+            note: "Bracket syntax and value-side variables cover exact values or project-level runtime choices.",
+            samples: [
+              <ContentVisibilityBox key="bracket" label="content-vis:[auto]" className="content-vis:[auto]">
+                bracket auto
+              </ContentVisibilityBox>,
+              <ContentVisibilityBox key="variable" label="content-vis:$x" className="content-vis:$x" style={{ "--x": "auto" } as CSSProperties}>
+                from --x
+              </ContentVisibilityBox>,
+            ],
+          },
+          {
+            title: "Global keywords",
+            note: "Cascade keywords let content-visibility inherit, reset, or roll back without changing the utility prefix.",
+            samples: [
+              <ContentVisibilityBox key="inherit" label="content-vis:inherit" className="content-vis:inherit">
+                inherit
+              </ContentVisibilityBox>,
+              <ContentVisibilityBox key="initial" label="content-vis:initial" className="content-vis:initial">
+                initial
+              </ContentVisibilityBox>,
+              <ContentVisibilityBox key="revert" label="content-vis:revert" className="content-vis:revert">
+                revert
+              </ContentVisibilityBox>,
+              <ContentVisibilityBox key="revert-layer" label="content-vis:revert-layer" className="content-vis:revert-layer">
+                revert-layer
+              </ContentVisibilityBox>,
+              <ContentVisibilityBox key="unset" label="content-vis:unset" className="content-vis:unset">
+                unset
+              </ContentVisibilityBox>,
             ],
           },
         ]}
