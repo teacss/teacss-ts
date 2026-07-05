@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo } from "./PublishingDemo";
+import { BoxDecorationBreakPublishingDemo, ColumnCountDemo, ColumnFillDemo, ColumnSpanPublishingDemo, ColumnWidthDemo, MarginTrimDemo } from "./PublishingDemo";
 
 describe("ColumnCountDemo", () => {
   it("organizes examples across automatic counts, generated counts, dynamic forms, and globals", () => {
@@ -99,5 +99,31 @@ describe("BoxDecorationBreakPublishingDemo", () => {
     expect(html.includes("box-decoration:revert")).toEqual(true);
     expect(html.includes("box-decoration:revert-layer")).toEqual(true);
     expect(html.includes("box-decoration:unset")).toEqual(true);
+  });
+});
+
+describe("MarginTrimDemo", () => {
+  it("organizes examples across disabled trimming, axes, edges, dynamic forms, and globals", () => {
+    const html = renderToStaticMarkup(<MarginTrimDemo />);
+
+    expect(html.includes("No trimming")).toEqual(true);
+    expect(html.includes("Axis trimming")).toEqual(true);
+    expect(html.includes("Edge trimming")).toEqual(true);
+    expect(html.includes("Dynamic values")).toEqual(true);
+    expect(html.includes("Global keywords")).toEqual(true);
+    expect(html.includes("margin-trim:none")).toEqual(true);
+    expect(html.includes("margin-trim:block")).toEqual(true);
+    expect(html.includes("margin-trim:inline")).toEqual(true);
+    expect(html.includes("margin-trim:block-start")).toEqual(true);
+    expect(html.includes("margin-trim:inline-start")).toEqual(true);
+    expect(html.includes("margin-trim:block-end")).toEqual(true);
+    expect(html.includes("margin-trim:inline-end")).toEqual(true);
+    expect(html.includes("margin-trim:[block_inline]")).toEqual(true);
+    expect(html.includes("margin-trim:$trim")).toEqual(true);
+    expect(html.includes("margin-trim:inherit")).toEqual(true);
+    expect(html.includes("margin-trim:initial")).toEqual(true);
+    expect(html.includes("margin-trim:revert")).toEqual(true);
+    expect(html.includes("margin-trim:revert-layer")).toEqual(true);
+    expect(html.includes("margin-trim:unset")).toEqual(true);
   });
 });
